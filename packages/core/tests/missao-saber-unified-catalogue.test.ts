@@ -42,7 +42,7 @@ test('os nove recortes são os mesmos itens nas bibliotecas canônicas, sem trê
   }
 })
 
-test('o inventário distingue quatro propostas do restante pendente e conserva os bancos reservados', async () => {
+test('o inventário conserva 896 revisões editoriais e os 28 bancos com 336 questões', async () => {
   const queue = await createPedagogicalReviewQueue()
   const stored = JSON.parse(
     await readFile(
@@ -54,24 +54,36 @@ test('o inventário distingue quatro propostas do restante pendente e conserva o
     ),
   )
   expect(stored).toEqual(queue)
-  expect(queue.counts).toEqual({
+  expect(queue.schemaVersion).toBe(2)
+  expect(queue.validation).toContain('Não houve validação empírica com aprendizes')
+  expect(queue.counts).toMatchObject({
     activities: 896,
     libraries: 16,
-    proposed: 4,
-    reviewed: 0,
-    pending: 892,
+    proposed: 0,
+    reviewed: 896,
+    pending: 0,
     reserved: 28,
+    questionsReviewed: 336,
   })
+  expect(queue.counts.bnccMapped + queue.counts.bnccWithoutDirectMatch).toBe(896)
   expect(
-    queue.activities.filter((row) => row.reserved).every((row) => row.reviewState === 'pending'),
+    queue.activities.every(
+      (row) =>
+        row.reviewState === 'reviewed' &&
+        row.classifications.length > 0 &&
+        row.classifications.every((value) => value.status === 'reviewed'),
+    ),
   ).toBe(true)
-  expect(
-    queue.activities
-      .filter((row) => row.reviewState === 'proposed')
-      .every((row) =>
-        row.classifications.every(
-          (value) => value.ageBand === 'explorador' && value.topic === 'Padrões de repetição',
-        ),
-      ),
-  ).toBe(true)
+  const banks = queue.activities.filter((row) => row.reserved)
+  expect(banks).toHaveLength(28)
+  expect(banks.reduce((total, row) => total + (row.questionReviews?.length ?? 0), 0)).toBe(336)
+  for (const bank of banks) {
+    expect(bank.file.startsWith('acervo/avaliacoes-reservadas/')).toBe(true)
+    expect(bank.questionReviews).toHaveLength(12)
+  }
+  for (const row of queue.activities) {
+    expect(row.reviewedContentSha256).toMatch(/^[a-f0-9]{64}$/)
+    expect(row.bnccNote.length).toBeGreaterThanOrEqual(10)
+    expect(row.bncc.every((link) => link.coverage === 'partial')).toBe(true)
+  }
 })

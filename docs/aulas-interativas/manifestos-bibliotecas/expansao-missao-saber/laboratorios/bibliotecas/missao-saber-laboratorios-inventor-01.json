@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-inventor",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-inventor",
     "title": "Missão Saber · Laboratórios · Inventor",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.fracao-de-quantidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma fração de uma coleção",
         "description": "Frações e inteiro de referência. O inteiro representa a coleção indicada. Divida a faixa e pinte a fração que quer separar. Quantos objetos essa fração representa? A resposta pode ser fracionária; para separar objetos inteiros, escolha uma divisão que dê uma quantidade inteira.",
@@ -36,7 +36,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O inteiro representa a coleção indicada. Divida a faixa e pinte a fração que quer separar. Quantos objetos essa fração representa? A resposta pode ser fracionária; para separar objetos inteiros, escolha uma divisão que dê uma quantidade inteira.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -341,6 +354,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Fração de uma quantidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a representação fracionária ao tamanho da coleção e considera quando a partilha produz objetos inteiros.",
+              "objective": "Investigar a situação proposta: O inteiro representa a coleção indicada. Divida a faixa e pinte a fração que quer separar. Quantos objetos essa fração representa? A resposta pode ser fracionária; para separar objetos inteiros, escolha uma divisão que dê uma quantidade inteira.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -361,7 +396,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.recuperar-inteiro",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Conhecer a parte, descobrir o todo",
         "description": "Frações e inteiro de referência. A parte pintada corresponde à quantidade indicada. Pinte uma fração diferente de zero e descubra quantos objetos corresponderiam ao inteiro. Dividir a quantidade pela fração recupera o todo.",
@@ -383,7 +418,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A parte pintada corresponde à quantidade indicada. Pinte uma fração diferente de zero e descubra quantos objetos corresponderiam ao inteiro. Dividir a quantidade pela fração recupera o todo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -688,6 +730,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Fração e reconstrução do inteiro",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Parte de uma quantidade fracionária conhecida e inverte a relação para recuperar o inteiro, excluindo a fração zero.",
+              "objective": "Investigar a situação proposta: A parte pintada corresponde à quantidade indicada. Pinte uma fração diferente de zero e descubra quantos objetos corresponderiam ao inteiro. Dividir a quantidade pela fração recupera o todo.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -708,7 +772,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.complemento-do-inteiro",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quanto falta para completar?",
         "description": "Frações e inteiro de referência. Pinte a parte que já foi usada. Que fração do inteiro ainda está sem pintar? Confira que a parte usada e a parte que falta somam um inteiro.",
@@ -730,7 +794,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte a parte que já foi usada. Que fração do inteiro ainda está sem pintar? Confira que a parte usada e a parte que falta somam um inteiro.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1035,6 +1106,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Complemento de uma fração",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Usa uma única relação explícita entre a parte usada e o complemento que recompõe o inteiro.",
+              "objective": "Investigar a situação proposta: Pinte a parte que já foi usada. Que fração do inteiro ainda está sem pintar? Confira que a parte usada e a parte que falta somam um inteiro.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1055,7 +1148,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.dividir-por-fracao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quantas medidas cabem?",
         "description": "Frações e inteiro de referência. A faixa A pintada é o comprimento disponível. A faixa B pintada é o comprimento de cada pedaço. Quantas medidas B cabem em A? Pode haver uma parte de medida no final; responda a razão completa, não só os pedaços inteiros.",
@@ -1077,7 +1170,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A faixa A pintada é o comprimento disponível. A faixa B pintada é o comprimento de cada pedaço. Quantas medidas B cabem em A? Pode haver uma parte de medida no final; responda a razão completa, não só os pedaços inteiros.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1382,6 +1482,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Divisão de números racionais",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Interpreta divisão como quantidade de medidas que cabem em outra e inclui a parte fracionária do quociente.",
+              "objective": "Investigar a situação proposta: A faixa A pintada é o comprimento disponível. A faixa B pintada é o comprimento de cada pedaço. Quantas medidas B cabem em A? Pode haver uma parte de medida no final; responda a razão completa, não só os pedaços inteiros.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1402,7 +1524,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.comparar-fracoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Comparar duas quantidades",
         "description": "Frações e inteiro de referência. Pinte as duas faixas e compare suas medidas, considerando o inteiro de cada uma. Quanto B tem a mais que A, em metros? Um resultado negativo significa que B é menor.",
@@ -1424,7 +1546,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte as duas faixas e compare suas medidas, considerando o inteiro de cada uma. Quanto B tem a mais que A, em metros? Um resultado negativo significa que B é menor.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1729,6 +1864,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação e diferença de frações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a fração pintada, a medida do inteiro e a diferença orientada entre duas quantidades.",
+              "objective": "Investigar a situação proposta: Pinte as duas faixas e compare suas medidas, considerando o inteiro de cada uma. Quanto B tem a mais que A, em metros? Um resultado negativo significa que B é menor.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1749,7 +1906,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.equivalencia-geral",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A mesma fração em outra divisão",
         "description": "Frações e inteiro de referência. Pinte uma fração não nula na faixa A e represente essa mesma fração em outra divisão na faixa B. Escreva a fração representada, em qualquer forma equivalente.",
@@ -1771,7 +1928,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte uma fração não nula na faixa A e represente essa mesma fração em outra divisão na faixa B. Escreva a fração representada, em qualquer forma equivalente.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2076,6 +2240,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações equivalentes",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe uma fração não nula e coordena duas partições diferentes para produzir representações equivalentes.",
+              "objective": "Investigar a situação proposta: Pinte uma fração não nula na faixa A e represente essa mesma fração em outra divisão na faixa B. Escreva a fração representada, em qualquer forma equivalente.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2096,7 +2282,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.partes-iguais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Metade do inteiro",
         "description": "Frações e inteiro de referência. Pinte metade do comprimento de cada inteiro. As partes podem ter tamanhos diferentes: compare o comprimento pintado, não só a quantidade de pedaços. Escreva a parte do inteiro que você pintou na faixa A.",
@@ -2118,7 +2304,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte metade do comprimento de cada inteiro. As partes podem ter tamanhos diferentes: compare o comprimento pintado, não só a quantidade de pedaços. Escreva a parte do inteiro que você pintou na faixa A.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2423,6 +2616,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e tamanho das partes",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa distinguir quantidade de pedaços de quantidade medida, pois as subdivisões têm comprimentos desiguais.",
+              "objective": "Investigar a situação proposta: Pinte metade do comprimento de cada inteiro. As partes podem ter tamanhos diferentes: compare o comprimento pintado, não só a quantidade de pedaços. Escreva a parte do inteiro que você pintou na faixa A.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2443,7 +2658,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.comparar-referencias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Metades de inteiros diferentes",
         "description": "Frações e inteiro de referência. Pinte a mesma fração nas duas faixas. Cada faixa tem seu próprio comprimento total, indicado em metros. Quantos metros a faixa B pintada tem a mais que a faixa A? Se B for menor, use um valor negativo.",
@@ -2465,7 +2680,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte a mesma fração nas duas faixas. Cada faixa tem seu próprio comprimento total, indicado em metros. Quantos metros a faixa B pintada tem a mais que a faixa A? Se B for menor, use um valor negativo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2770,6 +2998,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Mantém a mesma fração e altera o inteiro; precisa converter ambas as partes em medidas antes de compará-las.",
+              "objective": "Investigar a situação proposta: Pinte a mesma fração nas duas faixas. Cada faixa tem seu próprio comprimento total, indicado em metros. Quantos metros a faixa B pintada tem a mais que a faixa A? Se B for menor, use um valor negativo.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2790,7 +3040,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.equivalencia-e-razao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Outra divisão, mesma quantidade",
         "description": "Frações e inteiro de referência. Faça duas divisões diferentes e pinte metade de cada inteiro. Confira pela medida: 1/2 e 2/4 podem cobrir a mesma parte mesmo com números diferentes. Escreva a fração pintada na faixa A.",
@@ -2812,7 +3062,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Faça duas divisões diferentes e pinte metade de cada inteiro. Confira pela medida: 1/2 e 2/4 podem cobrir a mesma parte mesmo com números diferentes. Escreva a fração pintada na faixa A.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3117,6 +3374,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações equivalentes",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A fração a representar é fornecida; compara duas partições e reconhece a mesma metade apesar das escritas diferentes.",
+              "objective": "Investigar a situação proposta: Faça duas divisões diferentes e pinte metade de cada inteiro. Confira pela medida: 1/2 e 2/4 podem cobrir a mesma parte mesmo com números diferentes. Escreva a fração pintada na faixa A.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3137,7 +3416,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.operacoes-e-receitas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Juntar medidas de uma receita",
         "description": "Frações e inteiro de referência. Cada faixa representa uma jarra, e o inteiro indica sua capacidade em litros. Pinte o que vai usar de cada jarra. Quantos litros você juntou? A soma depende tanto da fração quanto da capacidade de cada jarra.",
@@ -3159,7 +3438,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada faixa representa uma jarra, e o inteiro indica sua capacidade em litros. Pinte o que vai usar de cada jarra. Quantos litros você juntou? A soma depende tanto da fração quanto da capacidade de cada jarra.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3464,6 +3756,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Adição de medidas fracionárias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena fração e capacidade de cada jarra antes de somar as medidas de líquido obtidas.",
+              "objective": "Investigar a situação proposta: Cada faixa representa uma jarra, e o inteiro indica sua capacidade em litros. Pinte o que vai usar de cada jarra. Quantos litros você juntou? A soma depende tanto da fração quanto da capacidade de cada jarra.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3484,7 +3798,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.argumentar-referencias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Qual é o inteiro?",
         "description": "Frações e inteiro de referência. Construa duas metades de inteiros com comprimentos diferentes. Explique por que ser metade não garante ter a mesma quantidade em metros. Cite as medidas da sua montagem.",
@@ -3506,7 +3820,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa duas metades de inteiros com comprimentos diferentes. Explique por que ser metade não garante ter a mesma quantidade em metros. Cite as medidas da sua montagem.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3807,6 +4128,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói um contraexemplo à ideia de que metades têm sempre a mesma medida e justifica a dependência em relação ao inteiro.",
+              "objective": "Investigar a situação proposta: Construa duas metades de inteiros com comprimentos diferentes. Explique por que ser metade não garante ter a mesma quantidade em metros. Cite as medidas da sua montagem.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3827,7 +4170,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l02.fracao-decimal-unidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Meio metro de quatro jeitos",
         "description": "Frações e inteiro de referência. A faixa A inteira mede 1 m. Pinte metade dela e escreva o comprimento pintado. Você pode usar fração ou decimal. A unidade m já está indicada no campo.",
@@ -3849,7 +4192,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A faixa A inteira mede 1 m. Pinte metade dela e escreva o comprimento pintado. Você pode usar fração ou decimal. A unidade m já está indicada no campo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4154,6 +4504,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Representações fracionária e decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A unidade e a metade são dadas; liga uma medida conhecida à escrita fracionária ou decimal.",
+              "objective": "Investigar a situação proposta: A faixa A inteira mede 1 m. Pinte metade dela e escreva o comprimento pintado. Você pode usar fração ou decimal. A unidade m já está indicada no campo.",
+              "prerequisites": [
+                "Reconhecer o inteiro de referência e comparar comprimentos representados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4174,7 +4546,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.parte-e-base",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A parte conhecida revela o todo",
         "description": "Razões e porcentagens. A quantidade conhecida corresponde à porcentagem indicada do todo. Qual é a quantidade total? A porcentagem descreve uma parte da base, sem acrescentar um aumento ao valor.",
@@ -4196,7 +4568,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A quantidade conhecida corresponde à porcentagem indicada do todo. Qual é a quantidade total? A porcentagem descreve uma parte da base, sem acrescentar um aumento ao valor.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4501,6 +4880,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagem e reconstrução do todo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona parte, taxa e todo e inverte o cálculo percentual sem confundir a parte conhecida com um aumento.",
+              "objective": "Investigar a situação proposta: A quantidade conhecida corresponde à porcentagem indicada do todo. Qual é a quantidade total? A porcentagem descreve uma parte da base, sem acrescentar um aumento ao valor.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4521,7 +4922,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.percentual-como-fracao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Por cento em forma de fração",
         "description": "Razões e porcentagens. A barra inteira vale 100%. Escreva a porcentagem escolhida como fração ou decimal do inteiro. Procure uma fração equivalente mais simples.",
@@ -4543,7 +4944,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A barra inteira vale 100%. Escreva a porcentagem escolhida como fração ou decimal do inteiro. Procure uma fração equivalente mais simples.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4848,6 +5262,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagem e frações equivalentes",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A barra explicita o inteiro; converte uma taxa percentual em fração ou decimal e busca escrita equivalente.",
+              "objective": "Investigar a situação proposta: A barra inteira vale 100%. Escreva a porcentagem escolhida como fração ou decimal do inteiro. Procure uma fração equivalente mais simples.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4868,7 +5304,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.mudancas-sucessivas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Cada mudança tem uma base",
         "description": "Razões e porcentagens. Aplique as duas mudanças em sequência. A segunda porcentagem incide sobre o valor que restou após a primeira. Qual é o valor final?",
@@ -4890,7 +5326,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Aplique as duas mudanças em sequência. A segunda porcentagem incide sobre o valor que restou após a primeira. Qual é o valor final?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5195,6 +5638,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Percentuais sucessivos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena mudanças em sequência e substitui a base para calcular a segunda porcentagem.",
+              "objective": "Investigar a situação proposta: Aplique as duas mudanças em sequência. A segunda porcentagem incide sobre o valor que restou após a primeira. Qual é o valor final?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5215,7 +5680,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.base-desconhecida",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Voltar ao valor inicial",
         "description": "Razões e porcentagens. A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
@@ -5237,7 +5702,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5542,6 +6014,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagem e operação inversa",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Reconstrói a base a partir do valor final, relacionando a taxa ao fator multiplicativo inverso.",
+              "objective": "Investigar a situação proposta: A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5562,7 +6056,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.parte-parte-e-todo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma receita na mesma proporção",
         "description": "Razões e porcentagens. A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
@@ -5584,7 +6078,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5889,6 +6396,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Razão e proporcionalidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara estratégias aditiva e multiplicativa, justifica a preservação da razão e distingue parte-parte de parte-todo.",
+              "objective": "Investigar a situação proposta: A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5909,7 +6438,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.conversoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A medida muda de unidade",
         "description": "Medidas e tempo. O segmento tem a medida indicada em centímetros. Escolha milímetros, centímetros ou metros para expressar o mesmo comprimento. Qual é o valor na unidade escolhida?",
@@ -5931,7 +6460,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O segmento tem a medida indicada em centímetros. Escolha milímetros, centímetros ou metros para expressar o mesmo comprimento. Qual é o valor na unidade escolhida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6232,6 +6768,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Conversão de comprimentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O comprimento é dado e permanece fixo; aplica uma conversão direta entre unidades usuais.",
+              "objective": "Investigar a situação proposta: O segmento tem a medida indicada em centímetros. Escolha milímetros, centímetros ou metros para expressar o mesmo comprimento. Qual é o valor na unidade escolhida?",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6252,7 +6808,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.area-e-contorno",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Dentro e em volta",
         "description": "Construção de figuras e áreas. Pinte quadradinhos para construir uma figura. A área conta o que está dentro; o perímetro mede as bordas expostas. Qual é o perímetro da sua figura?",
@@ -6274,7 +6830,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte quadradinhos para construir uma figura. A área conta o que está dentro; o perímetro mede as bordas expostas. Qual é o perímetro da sua figura?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6767,6 +7330,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área e perímetro",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue superfície e contorno e conta somente bordas expostas numa figura composta criada na malha.",
+              "objective": "Investigar a situação proposta: Pinte quadradinhos para construir uma figura. A área conta o que está dentro; o perímetro mede as bordas expostas. Qual é o perímetro da sua figura?",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6787,7 +7370,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.retirar-canto-e-borda",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Tirar uma peça muda o contorno?",
         "description": "Construção de figuras e áreas. Comece com o retângulo e retire um quadrado de um canto. Depois compare com retirar um quadrado do meio da borda. Qual é o perímetro da montagem atual? Bordas de um buraco também contam.",
@@ -6809,7 +7392,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece com o retângulo e retire um quadrado de um canto. Depois compare com retirar um quadrado do meio da borda. Qual é o perímetro da montagem atual? Bordas de um buraco também contam.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7302,6 +7892,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área e perímetro",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara duas retiradas de mesma área que alteram o contorno de formas diferentes, incluindo bordas de buracos.",
+              "objective": "Investigar a situação proposta: Comece com o retângulo e retire um quadrado de um canto. Depois compare com retirar um quadrado do meio da borda. Qual é o perímetro da montagem atual? Bordas de um buraco também contam.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7322,7 +7932,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.unidades-area-perimetro",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma unidade para cada medida",
         "description": "Construção de figuras e áreas. Pinte a figura e escolha o comprimento do lado de cada quadrado em centímetros. Qual é a área em cm²? Duplicar o lado multiplica a área de cada quadrado por quatro.",
@@ -7344,7 +7954,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA29",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pinte a figura e escolha o comprimento do lado de cada quadrado em centímetros. Qual é a área em cm²? Duplicar o lado multiplica a área de cada quadrado por quatro.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7837,6 +8460,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Escala das unidades de área",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena quantidade de quadrados e área de cada unidade, distinguindo mudança linear do lado e mudança quadrática da área.",
+              "objective": "Investigar a situação proposta: Pinte a figura e escolha o comprimento do lado de cada quadrado em centímetros. Qual é a área em cm²? Duplicar o lado multiplica a área de cada quadrado por quatro.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7857,7 +8500,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.coloracao-e-cobertura",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas cores, uma condição",
         "description": "Construção de figuras e áreas. Um dominó cobre dois quadrados vizinhos: um claro e um escuro. Remova peças e conte as duas cores. Qual é a diferença absoluta entre suas quantidades? Se a diferença não é zero, cobrir com dominós é impossível; diferença zero sozinha não garante cobertura.",
@@ -7879,7 +8522,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT505",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um dominó cobre dois quadrados vizinhos: um claro e um escuro. Remova peças e conte as duas cores. Qual é a diferença absoluta entre suas quantidades? Se a diferença não é zero, cobrir com dominós é impossível; diferença zero sozinha não garante cobertura.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8372,6 +9022,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Cobertura e condições de possibilidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a coloração à composição de cada dominó e interpreta uma condição necessária sem tratá-la como suficiente.",
+              "objective": "Investigar a situação proposta: Um dominó cobre dois quadrados vizinhos: um claro e um escuro. Remova peças e conte as duas cores. Qual é a diferença absoluta entre suas quantidades? Se a diferença não é zero, cobrir com dominós é impossível; diferença zero sozinha não garante cobertura.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8392,7 +9062,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.lados-compartilhados",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O lado que ficou escondido",
         "description": "Construção de figuras e áreas. Aproxime peças até que dividam um lado. Cada lado compartilhado deixa de aparecer duas vezes no contorno. Quantos lados são compartilhados na sua montagem?",
@@ -8414,7 +9084,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Aproxime peças até que dividam um lado. Cada lado compartilhado deixa de aparecer duas vezes no contorno. Quantos lados são compartilhados na sua montagem?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8907,6 +9584,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contorno de figuras compostas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona lados internos e externos e considera que um contato retira duas bordas do contorno.",
+              "objective": "Investigar a situação proposta: Aproxime peças até que dividam um lado. Cada lado compartilhado deixa de aparecer duas vezes no contorno. Quantos lados são compartilhados na sua montagem?",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8927,7 +9624,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.cobrir-regiao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Cobrir sem sobrepor",
         "description": "Construção de figuras e áreas. Cubra a região que você desenhar com quadrados inteiros, sem colocar dois no mesmo lugar. Conte a área da região atual.",
@@ -8949,7 +9646,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cubra a região que você desenhar com quadrados inteiros, sem colocar dois no mesmo lugar. Conte a área da região atual.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9442,6 +10146,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área por unidades quadradas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O procedimento é direto: cobrir sem sobrepor e contar unidades de área da região.",
+              "objective": "Investigar a situação proposta: Cubra a região que você desenhar com quadrados inteiros, sem colocar dois no mesmo lugar. Conte a área da região atual.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9462,7 +10186,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.simetria-rotacional",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Girar e voltar a coincidir",
         "description": "Transformações e semelhança. Escolha uma figura e gire ao redor de seu centro. A imagem girada aparece sobre a original. As figuras coincidem por inteiro depois desse giro? Teste um quarto e meia volta, sem confundir giro com reflexão.",
@@ -9484,7 +10208,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha uma figura e gire ao redor de seu centro. A imagem girada aparece sobre a original. As figuras coincidem por inteiro depois desse giro? Teste um quarto e meia volta, sem confundir giro com reflexão.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9797,6 +10528,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria de rotação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara diferentes giros e decide a coincidência integral da figura, distinguindo-a de reflexão.",
+              "objective": "Investigar a situação proposta: Escolha uma figura e gire ao redor de seu centro. A imagem girada aparece sobre a original. As figuras coincidem por inteiro depois desse giro? Teste um quarto e meia volta, sem confundir giro com reflexão.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9817,7 +10570,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.simetria-de-figuras",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O eixo realmente divide em espelhos?",
         "description": "Transformações e semelhança. Escolha uma figura e incline a linha do espelho. A imagem refletida aparece sobre a original. Esse eixo é um eixo de simetria? Para ser, as figuras devem coincidir por inteiro, não apenas em um ponto.",
@@ -9839,7 +10592,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha uma figura e incline a linha do espelho. A imagem refletida aparece sobre a original. Esse eixo é um eixo de simetria? Para ser, as figuras devem coincidir por inteiro, não apenas em um ponto.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10152,6 +10912,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Eixos de simetria",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Testa a coincidência de toda a figura, evitando concluir simetria por apenas um ponto coincidente.",
+              "objective": "Investigar a situação proposta: Escolha uma figura e incline a linha do espelho. A imagem refletida aparece sobre a original. Esse eixo é um eixo de simetria? Para ser, as figuras devem coincidir por inteiro, não apenas em um ponto.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10172,7 +10954,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.refletir",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Do outro lado do espelho",
         "description": "Transformações e semelhança. Mova o ponto e escolha o eixo do espelho. Qual é a coordenada que muda de sinal na reflexão? Se o eixo é vertical, responda x; se é horizontal, responda y.",
@@ -10194,7 +10976,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova o ponto e escolha o eixo do espelho. Qual é a coordenada que muda de sinal na reflexão? Se o eixo é vertical, responda x; se é horizontal, responda y.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10507,6 +11296,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Reflexão e coordenadas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O enunciado fornece qual coordenada muda para cada eixo; identifica a aplicação dessa regra.",
+              "objective": "Investigar a situação proposta: Mova o ponto e escolha o eixo do espelho. Qual é a coordenada que muda de sinal na reflexão? Se o eixo é vertical, responda x; se é horizontal, responda y.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10527,7 +11338,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.mover-e-preservar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Deslocar sem deformar",
         "description": "Transformações e semelhança. Desloque a figura horizontal e verticalmente. Observe que os lados não mudam. Qual é a nova coordenada x do ponto marcado?",
@@ -10549,7 +11360,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Desloque a figura horizontal e verticalmente. Observe que os lados não mudam. Qual é a nova coordenada x do ponto marcado?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10862,6 +11680,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Translação no plano",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica deslocamentos conhecidos e lê a nova coordenada, observando a preservação dos lados.",
+              "objective": "Investigar a situação proposta: Desloque a figura horizontal e verticalmente. Observe que os lados não mudam. Qual é a nova coordenada x do ponto marcado?",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10882,7 +11722,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.construir-reflexao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir o ponto espelhado",
         "description": "Transformações e semelhança. Construa o reflexo escolhendo um ponto e um eixo. Compare as distâncias dos dois pontos ao eixo. Qual é a coordenada perpendicular ao eixo depois da reflexão?",
@@ -10904,7 +11744,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa o reflexo escolhendo um ponto e um eixo. Compare as distâncias dos dois pontos ao eixo. Qual é a coordenada perpendicular ao eixo depois da reflexão?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11217,6 +12064,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Reflexão no plano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena eixo, distância e coordenada perpendicular para construir e explicar a posição refletida.",
+              "objective": "Investigar a situação proposta: Construa o reflexo escolhendo um ponto e um eixo. Compare as distâncias dos dois pontos ao eixo. Qual é a coordenada perpendicular ao eixo depois da reflexão?",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11237,7 +12106,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.reflexao-rotacao-translacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um quarto de volta",
         "description": "Transformações e semelhança. Gire o ponto ao redor da origem, em quartos de volta no sentido anti-horário. Qual é sua coordenada x depois do giro? Compare um giro com o efeito de um espelho.",
@@ -11259,7 +12128,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Gire o ponto ao redor da origem, em quartos de volta no sentido anti-horário. Qual é sua coordenada x depois do giro? Compare um giro com o efeito de um espelho.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11572,6 +12448,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Rotação no plano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona giro em torno da origem às novas coordenadas e distingue rotação de reflexão.",
+              "objective": "Investigar a situação proposta: Gire o ponto ao redor da origem, em quartos de volta no sentido anti-horário. Qual é sua coordenada x depois do giro? Compare um giro com o efeito de um espelho.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11592,7 +12490,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.compor-transformacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A ordem das transformações",
         "description": "Transformações e semelhança. Primeiro reflita o ponto no eixo escolhido; você pode marcar uma segunda reflexão no mesmo eixo. Depois gire e por último desloque. Qual é a coordenada x final? Trocar a ordem pode mudar o resultado.",
@@ -11614,7 +12512,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Primeiro reflita o ponto no eixo escolhido; você pode marcar uma segunda reflexão no mesmo eixo. Depois gire e por último desloque. Qual é a coordenada x final? Trocar a ordem pode mudar o resultado.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11927,6 +12832,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Composição de transformações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena reflexões, rotação e translação em ordem definida e analisa a dependência do resultado em relação à ordem.",
+              "objective": "Investigar a situação proposta: Primeiro reflita o ponto no eixo escolhido; você pode marcar uma segunda reflexão no mesmo eixo. Depois gire e por último desloque. Qual é a coordenada x final? Trocar a ordem pode mudar o resultado.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11947,7 +12874,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.refletir-no-plano",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Reflexão no plano",
         "description": "Transformações e semelhança. Escolha um ponto em qualquer quadrante e reflita no eixo indicado. Qual coordenada muda de sinal e qual fica igual? Responda o valor da coordenada que muda.",
@@ -11969,7 +12896,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha um ponto em qualquer quadrante e reflita no eixo indicado. Qual coordenada muda de sinal e qual fica igual? Responda o valor da coordenada que muda.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12282,6 +13216,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Reflexão e coordenadas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena sinais, eixo e quadrante para determinar a coordenada refletida e a que permanece.",
+              "objective": "Investigar a situação proposta: Escolha um ponto em qualquer quadrante e reflita no eixo indicado. Qual coordenada muda de sinal e qual fica igual? Responda o valor da coordenada que muda.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12302,7 +13258,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.espelhos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Perto e longe do espelho",
         "description": "Transformações e semelhança. Leve a marca para perto e para longe do espelho. O reflexo fica à mesma distância, do outro lado. A quantos passos do espelho fica a marca refletida?",
@@ -12324,7 +13280,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Leve a marca para perto e para longe do espelho. O reflexo fica à mesma distância, do outro lado. A quantos passos do espelho fica a marca refletida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12637,6 +13600,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Distância ao eixo de reflexão",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A igualdade das distâncias é fornecida; identifica a distância da imagem ao eixo.",
+              "objective": "Investigar a situação proposta: Leve a marca para perto e para longe do espelho. O reflexo fica à mesma distância, do outro lado. A quantos passos do espelho fica a marca refletida?",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12657,7 +13642,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.giros",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Para onde estou olhando?",
         "description": "Caminhos e coordenadas. Comece olhando na direção indicada. Gire à esquerda ou à direita, ou avance. Qual é a direção para a qual você olha no final?",
@@ -12679,7 +13664,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece olhando na direção indicada. Gire à esquerda ou à direita, ou avance. Qual é a direção para a qual você olha no final?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12988,6 +13980,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orientação e giros",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Segue uma direção inicial e mudanças explícitas de orientação para identificar a direção final.",
+              "objective": "Investigar a situação proposta: Comece olhando na direção indicada. Gire à esquerda ou à direita, ou avance. Qual é a direção para a qual você olha no final?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13008,7 +14022,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.mapas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A escala do mapa",
         "description": "Caminhos e coordenadas. Crie um caminho de A até B. Cada passo tem o comprimento indicado em metros. Qual é a distância total percorrida?",
@@ -13030,7 +14044,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Crie um caminho de A até B. Cada passo tem o comprimento indicado em metros. Qual é a distância total percorrida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13343,6 +14364,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Escala de percursos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona cada passo a uma medida fixa e aplica a multiplicação para obter a distância total.",
+              "objective": "Investigar a situação proposta: Crie um caminho de A até B. Cada passo tem o comprimento indicado em metros. Qual é a distância total percorrida?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13363,7 +14406,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.enumerar-caminhos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Todos os caminhos curtos",
         "description": "Caminhos e coordenadas. Vá de A até B usando somente movimentos para cima e para a direita. Guarde os caminhos que encontrar, sem repetir a mesma sequência. Quantos caminhos diferentes existem?",
@@ -13385,7 +14428,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Vá de A até B usando somente movimentos para cima e para a direita. Guarde os caminhos que encontrar, sem repetir a mesma sequência. Quantos caminhos diferentes existem?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13698,6 +14754,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Enumeração de percursos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa construir uma enumeração completa de sequências, distinguindo caminhos e evitando repetições e omissões.",
+              "objective": "Investigar a situação proposta: Vá de A até B usando somente movimentos para cima e para a direita. Guarde os caminhos que encontrar, sem repetir a mesma sequência. Quantos caminhos diferentes existem?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13718,7 +14796,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.testar-regras",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Os exemplos não escolhem uma única regra",
         "description": "Padrões e sequências. Duas regras coincidem nas três primeiras posições. Qual será o valor da regra B na posição indicada? Um número finito de exemplos não determina uma única regra; investigue onde elas deixam de coincidir.",
@@ -13740,7 +14818,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Duas regras coincidem nas três primeiras posições. Qual será o valor da regra B na posição indicada? Um número finito de exemplos não determina uma única regra; investigue onde elas deixam de coincidir.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14037,6 +15122,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Conjecturas e regras de sequências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Investiga contraexemplos e explica por que concordância inicial não demonstra equivalência de regras.",
+              "objective": "Investigar a situação proposta: Duas regras coincidem nas três primeiras posições. Qual será o valor da regra B na posição indicada? Um número finito de exemplos não determina uma única regra; investigue onde elas deixam de coincidir.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14057,7 +15164,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.regra-com-exemplos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
@@ -14079,7 +15186,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14376,6 +15490,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Sequências aditivas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A regra está declarada; aplica incrementos constantes a partir de uma posição inicial explícita.",
+              "objective": "Investigar a situação proposta: Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14396,7 +15532,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.termo-geral",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Escreva uma regra para qualquer posição n da PA, contando desde 1. Use n, números, +, −, *, / e parênteses; por exemplo, 3 + (n-1)*2. Formas algébricas equivalentes são aceitas.",
@@ -14418,7 +15554,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escreva uma regra para qualquer posição n da PA, contando desde 1. Use n, números, +, −, *, / e parênteses; por exemplo, 3 + (n-1)*2. Formas algébricas equivalentes são aceitas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14715,6 +15864,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Generalização algébrica de sequências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa produzir uma regra válida para qualquer posição e reconhecer expressões algébricas equivalentes.",
+              "objective": "Investigar a situação proposta: Escreva uma regra para qualquer posição n da PA, contando desde 1. Use n, números, +, −, *, / e parênteses; por exemplo, 3 + (n-1)*2. Formas algébricas equivalentes são aceitas.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14735,7 +15906,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.diferencas-ciclos-recorrencias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.",
@@ -14757,7 +15928,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15054,6 +16232,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Sequências recursivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Mantém memória de dois termos e analisa como a mudança de uma semente se propaga pelos próximos termos.",
+              "objective": "Investigar a situação proposta: Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15074,7 +16274,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.maquina-de-instrucoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Máquina de instruções",
         "description": "Padrões e sequências. Passe a posição n pela máquina. Qual será a saída na entrada indicada? Troque a ordem entre somar e multiplicar e compare as duas saídas.",
@@ -15096,7 +16296,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Passe a posição n pela máquina. Qual será a saída na entrada indicada? Troque a ordem entre somar e multiplicar e compare as duas saídas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15393,6 +16606,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Composição de operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara saídas ao trocar a ordem de somar e multiplicar e relaciona a sequência de operações ao resultado.",
+              "objective": "Investigar a situação proposta: Passe a posição n pela máquina. Qual será a saída na entrada indicada? Troque a ordem entre somar e multiplicar e compare as duas saídas.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15413,7 +16648,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.blocos-repetidos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O bloco pode repetir a mesma figura",
         "description": "Padrões e sequências. Monte o bloco que se repete e escolha uma posição, contando desde 1. Qual figura ou dia ocupa essa posição? Marque o bloco inteiro; uma figura repetida dentro dele não inicia automaticamente outro bloco.",
@@ -15435,7 +16670,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte o bloco que se repete e escolha uma posição, contando desde 1. Qual figura ou dia ocupa essa posição? Marque o bloco inteiro; uma figura repetida dentro dele não inicia automaticamente outro bloco.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15708,6 +16956,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue a unidade inteira de repetição de figuras iguais dentro dela e relaciona bloco e posição.",
+              "objective": "Investigar a situação proposta: Monte o bloco que se repete e escolha uma posição, contando desde 1. Qual figura ou dia ocupa essa posição? Marque o bloco inteiro; uma figura repetida dentro dele não inicia automaticamente outro bloco.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15728,7 +16998,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.figuras-por-regra",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quadrados, faixas e peças fixas",
         "description": "Padrões e sequências. Cada figura tem a·n² + b·n + c peças. Construa quadrados, faixas e peças fixas; valores negativos retiram peças. Quantas peças tem a posição indicada? Compare o crescimento linear (a=0) com o quadrático.",
@@ -15750,7 +17020,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada figura tem a·n² + b·n + c peças. Construa quadrados, faixas e peças fixas; valores negativos retiram peças. Quantas peças tem a posição indicada? Compare o crescimento linear (a=0) com o quadrático.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16027,6 +17310,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Expressões de crescimento",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena parcela quadrática, linear e constante e compara a ausência ou presença do termo quadrático.",
+              "objective": "Investigar a situação proposta: Cada figura tem a·n² + b·n + c peças. Construa quadrados, faixas e peças fixas; valores negativos retiram peças. Quantas peças tem a posição indicada? Compare o crescimento linear (a=0) com o quadrático.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16047,7 +17352,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.maquina-inversa",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Descubra o número que entrou",
         "description": "Padrões e sequências. A máquina fez duas operações e mostrou a saída. Qual número entrou? Volte pelo caminho: desfaça primeiro a última operação, usando subtração para desfazer adição e divisão para desfazer multiplicação.",
@@ -16069,7 +17374,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A máquina fez duas operações e mostrou a saída. Qual número entrou? Volte pelo caminho: desfaça primeiro a última operação, usando subtração para desfazer adição e divisão para desfazer multiplicação.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16346,6 +17658,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Operações inversas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Reverte duas operações na ordem inversa para reconstruir a entrada, coordenando inversão da ação e da sequência.",
+              "objective": "Investigar a situação proposta: A máquina fez duas operações e mostrou a saída. Qual número entrou? Volte pelo caminho: desfaça primeiro a última operação, usando subtração para desfazer adição e divisão para desfazer multiplicação.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16366,7 +17700,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.classes-de-resto",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
@@ -16388,7 +17722,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16689,6 +18036,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Divisão e classes de resto",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona agrupamento, quociente e resto e explica por que o resto precisa ser menor que o divisor.",
+              "objective": "Investigar a situação proposta: Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16709,7 +18078,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.pares-e-restos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.",
@@ -16731,7 +18100,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17032,6 +18408,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Paridade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a definição de paridade por formação de pares e explica o papel da sobra de uma unidade.",
+              "objective": "Investigar a situação proposta: Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17052,7 +18450,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.classes-e-multiplos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. No relógio modular, avance pelo passo escolhido. Quantos passos positivos são necessários para voltar pela primeira vez à posição inicial? Investigue a relação com MDC e múltiplos.",
@@ -17074,7 +18472,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "No relógio modular, avance pelo passo escolhido. Quantos passos positivos são necessários para voltar pela primeira vez à posição inicial? Investigue a relação com MDC e múltiplos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17375,6 +18780,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Períodos, divisores e múltiplos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena passo e módulo para determinar o primeiro retorno e justificar a relação com divisores comuns.",
+              "objective": "Investigar a situação proposta: No relógio modular, avance pelo passo escolhido. Quantos passos positivos são necessários para voltar pela primeira vez à posição inicial? Investigue a relação com MDC e múltiplos.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17395,7 +18822,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.arvore-de-escolhas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma escolha em cada etapa",
         "description": "Casos, combinações e gavetas. Cada lanche tem uma fruta e uma bebida. Marque todos os pares e conte os lanches diferentes.",
@@ -17417,7 +18844,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada lanche tem uma fruta e uma bebida. Marque todos os pares e conte os lanches diferentes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17682,6 +19116,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Princípio multiplicativo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Organiza a enumeração de pares por etapas e explica por que cada combinação aparece uma vez.",
+              "objective": "Investigar a situação proposta: Cada lanche tem uma fruta e uma bebida. Marque todos os pares e conte os lanches diferentes.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17702,7 +19158,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.combinacoes-visuais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Combine camisetas e bonés",
         "description": "Casos, combinações e gavetas. Monte um conjunto com uma camiseta e um boné. Toque nos pares para marcar os que já contou.",
@@ -17724,7 +19180,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte um conjunto com uma camiseta e um boné. Toque nos pares para marcar os que já contou.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17989,6 +19452,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Princípio multiplicativo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona duas coleções e organiza o registro de todos os pares para evitar omissões.",
+              "objective": "Investigar a situação proposta: Monte um conjunto com uma camiseta e um boné. Toque nos pares para marcar os que já contou.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18009,7 +19494,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.soma-ou-produto",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma opção ou duas etapas?",
         "description": "Casos, combinações e gavetas. Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
@@ -18031,7 +19516,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18296,6 +19788,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Princípios aditivo e multiplicativo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue escolher uma opção de escolher uma opção em cada etapa, justificando operações de contagem diferentes.",
+              "objective": "Investigar a situação proposta: Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

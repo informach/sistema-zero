@@ -281,6 +281,12 @@ export const CREATION_CUT_SKIP_REASONS = [
   'not_anchored',
 ] as const
 export type CreationCutSkipReason = (typeof CREATION_CUT_SKIP_REASONS)[number]
+/**
+ * Os motivos da lista dos pulados ativos da ativação: os do livro do selo e, depois da virada
+ * (09/12/2026), `unanchored_history`: o sujeito com histórico sem âncora e sem nenhuma linha V1 (o
+ * corte não o vê, e o primeiro acesso dele recusa em `canonical`). Fora do livro do selo.
+ */
+export type CreationActiveSkipReason = CreationCutSkipReason | 'unanchored_history'
 export interface CreationCutSkipEntry {
   keyHash: string
   itemHash: string
@@ -494,7 +500,8 @@ export const CREATION_SOURCE_ACTIVATION_BLOCKERS = {
   imported_rows_changed: 'linha importada diferente do livro',
   imported_rows_missing: 'linha importada sumida sem apagamento legítimo',
   imported_rows_outside_cut: 'linha importada fora deste corte',
-  active_skipped_subjects: 'sujeito pulado ativo com histórico V1 (resolver antes de ativar)',
+  active_skipped_subjects:
+    'sujeito pulado ativo com histórico V1, ou com histórico sem âncora e sem V1 (resolver antes de ativar)',
 } as const
 export type CreationSourceActivationBlocker = keyof typeof CREATION_SOURCE_ACTIVATION_BLOCKERS
 
@@ -512,13 +519,15 @@ export interface CreationSourceActivationPreview {
   /**
    * Os sujeitos do livro do selo, nem cercados nem apagados, que ainda têm linhas V1: depois da
    * ativação o V1 deles some da tela e salvar falha (o qualify recusa sujeito com histórico).
-   * A lista tem ids e fica só no arquivo do operador.
+   * Depois da virada (09/12/2026), também os ativos com histórico sem âncora e sem nenhuma linha V1
+   * (`unanchored_history`, fora da origem escola): a gamificação, as missões e a persona deles
+   * recusam em `canonical` até o qualify. A lista tem ids e fica só no arquivo do operador.
    */
   activeSkipped: {
     subjects: number
-    reasons: Partial<Record<CreationCutSkipReason, number>>
+    reasons: Partial<Record<CreationActiveSkipReason, number>>
     root: string
-    list: { subjectKind: string; subjectId: string; reason: CreationCutSkipReason }[]
+    list: { subjectKind: string; subjectId: string; reason: CreationActiveSkipReason }[]
   }
   native: { subjects: number; rows: number; intents: number; baselineHash: string }
   blockers: Partial<Record<CreationSourceActivationBlocker, number>>

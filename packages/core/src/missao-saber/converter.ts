@@ -21,7 +21,11 @@ import {
 import { AGE_BAND_DEFINITIONS, type AgeBand } from '../age-bands'
 import { canonicalJson } from '../creations/content-fingerprint'
 import { missaoSaberBandForGrades, missaoSaberMarkings } from './markings'
-import { missaoSaberPedagogicalClassification } from './pedagogical-review'
+import {
+  MISSAO_SABER_CLASSIFICATION_REVISION,
+  missaoSaberCurricularReferences,
+  missaoSaberPedagogicalClassifications,
+} from './pedagogical-review'
 import {
   auditMissaoSaberSnapshot,
   MISSAO_SABER_ADAPTATION_VERSION,
@@ -188,7 +192,7 @@ function commonContent(
   }))
   const grades = course?.grades ?? skill.grades
   const record = missaoSaberMarkings(skill)
-  const classification = missaoSaberPedagogicalClassification(
+  const classifications = missaoSaberPedagogicalClassifications(
     MISSAO_SABER_NAMESPACE,
     missaoSaberManifestKey(sourceId),
   )
@@ -221,7 +225,10 @@ function commonContent(
     ],
     criteria,
     skillsPracticed: ['planejar', 'testar'],
-    curricularReferences: [],
+    curricularReferences: missaoSaberCurricularReferences(
+      MISSAO_SABER_NAMESPACE,
+      missaoSaberManifestKey(sourceId),
+    ),
     startingInstructions: `${introduction}\n\n${reserved ? 'Responda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.' : 'Você pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.'}`,
     playtestProcedure: [],
     homeGuide: null,
@@ -236,7 +243,7 @@ function commonContent(
     ],
     record: {
       ...record,
-      ...(classification ? { pedagogicalClassifications: [classification] } : {}),
+      ...(classifications.length ? { pedagogicalClassifications: classifications } : {}),
     },
     learning: {
       sourceNamespace: MISSAO_SABER_NAMESPACE,
@@ -336,7 +343,9 @@ export function convertMissaoSaberLesson(
       contentVersion:
         unit.version * 100 +
         MISSAO_SABER_ADAPTATION_VERSION +
-        (content.record?.pedagogicalClassifications?.length ? 1 : 0),
+        (content.record?.pedagogicalClassifications?.length
+          ? MISSAO_SABER_CLASSIFICATION_REVISION
+          : 0),
       content,
     },
   }
@@ -404,7 +413,9 @@ export function convertMissaoSaberDeepChallenge(
       contentVersion:
         100 +
         MISSAO_SABER_ADAPTATION_VERSION +
-        (content.record?.pedagogicalClassifications?.length ? 1 : 0),
+        (content.record?.pedagogicalClassifications?.length
+          ? MISSAO_SABER_CLASSIFICATION_REVISION
+          : 0),
       content,
     },
   }
@@ -423,7 +434,7 @@ function libraryManifest(
     kind: 'library',
     sourceNamespace: MISSAO_SABER_NAMESPACE,
     key,
-    contentVersion: includesCurated ? 2 : MISSAO_SABER_ADAPTATION_VERSION,
+    contentVersion: MISSAO_SABER_ADAPTATION_VERSION + MISSAO_SABER_CLASSIFICATION_REVISION,
     library: {
       slug: key,
       title: `${reserved ? 'Percursos de avaliação' : 'Missão Saber'} · ${name}`,

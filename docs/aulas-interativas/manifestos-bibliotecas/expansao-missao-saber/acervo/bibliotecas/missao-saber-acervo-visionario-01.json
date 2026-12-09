@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-visionario",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-visionario",
     "title": "Missão Saber · Visionário",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "funcoes-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Uma regra, muitos valores",
         "description": "Avaliar funções, ler domínio e imagem e reconhecer quando uma relação é função.",
@@ -101,7 +101,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma função associa a cada entrada exatamente uma saída. Avaliar é substituir; o domínio é o conjunto das entradas permitidas e a imagem é o conjunto das saídas que de fato aparecem.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1057,6 +1070,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções, gráficos e modelos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena regra, domínio, imagem e composição, distinguindo repetição de saídas de mais de uma saída para a mesma entrada. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Avaliar funções, ler domínio e imagem e reconhecer quando uma relação é função.",
+              "prerequisites": [
+                "Substituir valores em expressões, ler pares ordenados e resolver equações lineares ou quadráticas simples."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1077,7 +1112,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "funcoes-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Retas e taxas",
         "description": "Trabalhar funções afins: coeficiente angular, intercepto, retas por dois pontos e crescimento.",
@@ -1164,7 +1199,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT401",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT301",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma função afim f(x) = ax + b varia sempre à mesma taxa a: cada unidade a mais em x soma a à saída. O b é o valor em x = 0. Dois pontos determinam a e b.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2120,6 +2174,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções, gráficos e modelos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona coeficientes a inclinação, interceptos e crescimento e usa dois pontos ou duas regras para resolver uma situação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Trabalhar funções afins: coeficiente angular, intercepto, retas por dois pontos e crescimento.",
+              "prerequisites": [
+                "Substituir valores em expressões, ler pares ordenados e resolver equações lineares ou quadráticas simples."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2140,7 +2216,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "funcoes-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Parábolas",
         "description": "Trabalhar funções quadráticas: raízes, vértice, concavidade e valor máximo ou mínimo.",
@@ -2245,7 +2321,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "f(x) = ax² + bx + c é uma parábola: para cima se a > 0, para baixo se a < 0. O vértice fica em x = −b/(2a) e é o ponto de mínimo ou de máximo. As raízes, se existem, são simétricas em relação ao eixo da parábola, a reta vertical que passa pelo vértice.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3417,6 +3512,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções, gráficos e modelos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena raízes, concavidade, vértice e parâmetro para determinar extremos e interpretar a otimização de uma área. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Trabalhar funções quadráticas: raízes, vértice, concavidade e valor máximo ou mínimo.",
+              "prerequisites": [
+                "Substituir valores em expressões, ler pares ordenados e resolver equações lineares ou quadráticas simples."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3437,7 +3554,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "funcoes-4",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Ler o gráfico",
         "description": "Extrair informações de gráficos: crescimento, sinal, máximos, interseções e transformações.",
@@ -3542,7 +3659,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT401",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT105",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um gráfico conta a história da função: onde sobe, onde desce, onde é positiva, onde cruza os eixos. Transformações como f(x) + k ou f(x − h) deslocam a curva sem mudar sua forma.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5220,6 +5356,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções, gráficos e modelos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Converte informações de retas e parábolas entre desenho e expressão, reconhece transformações e justifica uma relação de simetria. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Extrair informações de gráficos: crescimento, sinal, máximos, interseções e transformações.",
+              "prerequisites": [
+                "Substituir valores em expressões, ler pares ordenados e resolver equações lineares ou quadráticas simples."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5240,7 +5398,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "funcoes-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Funções para modelar",
         "description": "Traduzir situações em funções, compor, inverter e decidir com o modelo.",
@@ -5345,7 +5503,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Modelar é escolher a função que descreve a situação e depois perguntar a ela. Compor funções encadeia processos; inverter responde 'que entrada dá esta saída'. O modelo tem limites, e vale dizer quais.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6517,6 +6694,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções, gráficos e modelos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Combina composição, inversão, otimização e comparação de modelos e formula um critério geral de escolha com limites de validade contextual. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Traduzir situações em funções, compor, inverter e decidir com o modelo.",
+              "prerequisites": [
+                "Substituir valores em expressões, ler pares ordenados e resolver equações lineares ou quadráticas simples."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6537,7 +6736,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "recorrencias-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Progressões aritméticas",
         "description": "Reconhecer PA, achar o termo geral e um termo distante.",
@@ -6624,7 +6823,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Numa progressão aritmética cada termo é o anterior mais uma razão fixa r. O termo geral é aₙ = a₁ + (n − 1)r: para chegar ao n-ésimo termo dão-se n − 1 saltos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7580,6 +7786,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências, progressões e recorrências",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a diferença constante explicitada para obter razão, posição, termo e quantidade de termos de uma progressão. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer PA, achar o termo geral e um termo distante.",
+              "prerequisites": [
+                "Relacionar índice e termo de uma sequência; operar com acréscimos, fatores e potências."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7600,7 +7828,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "recorrencias-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Somas de progressões",
         "description": "Somar termos de uma PA e reconhecer somas por emparelhamento.",
@@ -7687,7 +7915,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2. É o truque de emparelhar o primeiro com o último, o segundo com o penúltimo, e assim por diante.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8643,6 +8878,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências, progressões e recorrências",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena termo final, número de termos, soma e limite de acumulação, incluindo recuperar uma quantidade a partir da soma. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Somar termos de uma PA e reconhecer somas por emparelhamento.",
+              "prerequisites": [
+                "Relacionar índice e termo de uma sequência; operar com acréscimos, fatores e potências."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8663,7 +8920,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "recorrencias-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Progressões geométricas",
         "description": "Reconhecer PG, achar o termo geral, somar termos e comparar crescimentos.",
@@ -8768,7 +9025,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT508",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Numa progressão geométrica cada termo é o anterior vezes uma razão q. O termo geral é aₙ = a₁·qⁿ⁻¹ e a soma dos n primeiros termos é a₁(qⁿ − 1)/(q − 1), para q ≠ 1. Com termos positivos e razão q > 1, PGs acabam crescendo muito mais rápido que qualquer PA.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9940,6 +10210,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências, progressões e recorrências",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona termo, fator, soma e tempo em progressões geométricas, comparando crescimento e retomando uma justificativa sobre índice de PA. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer PG, achar o termo geral, somar termos e comparar crescimentos.",
+              "prerequisites": [
+                "Relacionar índice e termo de uma sequência; operar com acréscimos, fatores e potências."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9960,7 +10252,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "recorrencias-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Relações de recorrência",
         "description": "Ler uma regra que depende dos termos anteriores, calcular termos e reconhecer padrões.",
@@ -10065,7 +10357,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT508",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂. Para termos próximos, calcula-se passo a passo; para termos distantes, procura-se um padrão ou uma fórmula fechada.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11237,6 +11548,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências, progressões e recorrências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Passa de regras recorrentes a relações gerais e precisa justificar o comportamento de crescimento para além dos primeiros termos calculados. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Ler uma regra que depende dos termos anteriores, calcular termos e reconhecer padrões.",
+              "prerequisites": [
+                "Relacionar índice e termo de uma sequência; operar com acréscimos, fatores e potências."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11257,7 +11590,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "recorrencias-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Sequências para decidir",
         "description": "Modelar situações com sequências, comparar crescimentos e prever com cuidado.",
@@ -11362,7 +11695,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT508",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Muitas situações são PA (acréscimo fixo) ou PG (fator fixo). Reconhecer qual é decide a previsão: uma PG de termos positivos e razão maior que 1 sempre acaba ultrapassando uma PA. E toda previsão vale enquanto a regra valer.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12552,6 +12904,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências, progressões e recorrências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe entre modelos aditivos e multiplicativos, interpreta a ultrapassagem e explica por que poucos termos não determinam a regra nem garantem uma previsão ilimitada. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Modelar situações com sequências, comparar crescimentos e prever com cuidado.",
+              "prerequisites": [
+                "Relacionar índice e termo de uma sequência; operar com acréscimos, fatores e potências."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12572,7 +12946,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "estruturas-numericas-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Fatorar para enxergar",
         "description": "Usar a fatoração em primos para contar divisores, reconhecer quadrados e resolver equações em inteiros.",
@@ -12659,7 +13033,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Todo inteiro maior que 1 se escreve de um único jeito como produto de primos. Essa escrita revela os divisores, diz se o número é quadrado perfeito e transforma perguntas sobre produtos em perguntas sobre expoentes.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13615,6 +14002,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas dos números inteiros",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona expoentes primos, pares de fatores e paridade para contar divisores ou reconstruir um número sob uma condição. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar a fatoração em primos para contar divisores, reconhecer quadrados e resolver equações em inteiros.",
+              "prerequisites": [
+                "Fatorar números naturais e interpretar divisibilidade, valor posicional e paridade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13635,7 +14044,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "estruturas-numericas-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "MDC e MMC",
         "description": "Calcular e interpretar mdc e mmc, e usar a relação mdc × mmc = a × b.",
@@ -13722,7 +14131,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O mdc é o maior divisor comum; o mmc é o menor múltiplo comum. Na fatoração, o mdc pega os menores expoentes e o mmc os maiores. Para dois números, mdc × mmc = a × b.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14678,6 +15100,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas dos números inteiros",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe entre divisor comum, múltiplo comum e relação de produto, adaptando a interpretação a cortes, ciclos e união de conjuntos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Calcular e interpretar mdc e mmc, e usar a relação mdc × mmc = a × b.",
+              "prerequisites": [
+                "Fatorar números naturais e interpretar divisibilidade, valor posicional e paridade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14698,7 +15142,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "estruturas-numericas-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Restos e congruências",
         "description": "Trabalhar com restos: potências, somas e produtos módulo m, e problemas de ciclo.",
@@ -14803,7 +15247,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Dois números são congruentes módulo m quando têm o mesmo resto na divisão por m. Restos se somam e se multiplicam: o resto de uma potência se acha olhando o ciclo dos restos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15975,6 +16438,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas dos números inteiros",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena ciclos de restos, potências e condições simultâneas e justifica a contagem de divisores por escolhas de expoentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Trabalhar com restos: potências, somas e produtos módulo m, e problemas de ciclo.",
+              "prerequisites": [
+                "Fatorar números naturais e interpretar divisibilidade, valor posicional e paridade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15995,7 +16480,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "estruturas-numericas-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Dígitos e representações",
         "description": "Trabalhar com algarismos, critérios de divisibilidade, números escritos em outras bases e equações com dígitos.",
@@ -16100,7 +16585,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um número de dois algarismos ab vale 10a + b. Critérios de divisibilidade vêm dessa escrita: por 3 e 9 pela soma dos dígitos, por 11 pela soma alternada. Outras bases usam a mesma ideia com outra potência.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17272,6 +17776,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas dos números inteiros",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena representação posicional, bases, restrições de algarismos e uma prova de impossibilidade que precisa valer para quaisquer inteiros. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Trabalhar com algarismos, critérios de divisibilidade, números escritos em outras bases e equações com dígitos.",
+              "prerequisites": [
+                "Fatorar números naturais e interpretar divisibilidade, valor posicional e paridade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17292,7 +17818,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "estruturas-numericas-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Provar com inteiros",
         "description": "Construir argumentos curtos sobre inteiros: paridade, contradição, casos e existência.",
@@ -17397,7 +17923,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma prova com inteiros costuma usar poucas ideias: paridade, restos, fatoração, o menor contraexemplo. O objetivo é fechar todos os casos ou mostrar que um caso impossível decorreria da suposição.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18587,6 +19126,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas dos números inteiros",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue existência de universalidade, seleciona contraexemplos e escreve um argumento algébrico válido para toda uma família de números. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Construir argumentos curtos sobre inteiros: paridade, contradição, casos e existência.",
+              "prerequisites": [
+                "Fatorar números naturais e interpretar divisibilidade, valor posicional e paridade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18607,7 +19168,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "geometria-plana-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Ângulos que se encontram",
         "description": "Usar soma de ângulos em triângulos e polígonos, ângulos em paralelas e ângulos externos.",
@@ -18694,7 +19255,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Os ângulos de um triângulo somam 180°; os de um polígono de n lados somam (n − 2) × 180°. Em retas paralelas cortadas por uma transversal, ângulos correspondentes são iguais. O ângulo externo de um triângulo é a soma dos dois internos não adjacentes.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -19650,6 +20230,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Geometria plana e argumentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica diretamente relações conhecidas de soma, suplementação e razão entre ângulos em figuras com dados explícitos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar soma de ângulos em triângulos e polígonos, ângulos em paralelas e ângulos externos.",
+              "prerequisites": [
+                "Reconhecer propriedades de triângulos, polígonos e círculos e distinguir medidas lineares, angulares e de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -19670,7 +20272,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "geometria-plana-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Semelhança e razões",
         "description": "Reconhecer triângulos semelhantes e usar razões entre lados, alturas e áreas.",
@@ -19757,7 +20359,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k. Alturas e perímetros escalam por k; áreas escalam por k².\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -20713,6 +21328,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Geometria plana e argumentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona critérios de semelhança a lados, perímetros e áreas e reconstrói a razão correta em medidas indiretas e escalas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer triângulos semelhantes e usar razões entre lados, alturas e áreas.",
+              "prerequisites": [
+                "Reconhecer propriedades de triângulos, polígonos e círculos e distinguir medidas lineares, angulares e de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -20733,7 +21370,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "geometria-plana-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Áreas por decomposição",
         "description": "Calcular áreas cortando, completando e comparando figuras, e usar razões de áreas.",
@@ -20838,7 +21475,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT307",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Muitas áreas se calculam sem fórmula nova: cortar em triângulos e retângulos, completar até um retângulo e subtrair, ou comparar triângulos de mesma altura, cujas áreas estão na razão das bases.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -22010,6 +22654,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Geometria plana e argumentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe uma decomposição ou complementação e compara áreas usando bases e alturas comuns, explicando por que uma parte corresponde à metade. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Calcular áreas cortando, completando e comparando figuras, e usar razões de áreas.",
+              "prerequisites": [
+                "Reconhecer propriedades de triângulos, polígonos e círculos e distinguir medidas lineares, angulares e de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -22030,7 +22696,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "geometria-plana-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Círculos",
         "description": "Trabalhar comprimento e área do círculo, ângulos inscritos e centrais, e tangentes.",
@@ -22135,7 +22801,32 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA33",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comprimento 2πr, área πr². Um ângulo inscrito mede metade do central que abrange o mesmo arco; um ângulo inscrito num semicírculo é reto. A tangente é perpendicular ao raio no ponto de contato.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -23307,6 +23998,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Geometria plana e argumentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena área, comprimento, fração angular e propriedades de tangentes ou ângulos inscritos, distinguindo ainda condições de classificação de quadriláteros. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Trabalhar comprimento e área do círculo, ângulos inscritos e centrais, e tangentes.",
+              "prerequisites": [
+                "Reconhecer propriedades de triângulos, polígonos e círculos e distinguir medidas lineares, angulares e de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -23327,7 +24040,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "geometria-plana-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Argumentar com figuras",
         "description": "Construir e avaliar justificativas geométricas: congruência, casos e contraexemplos.",
@@ -23432,7 +24145,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança. Um bom desenho ajuda, mas não substitui o argumento; um contraexemplo derruba uma afirmação geral.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -24622,6 +25354,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Geometria plana e argumentos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Avalia condições suficientes de congruência e semelhança, separa aparência de demonstração e sustenta uma relação geral entre áreas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Construir e avaliar justificativas geométricas: congruência, casos e contraexemplos.",
+              "prerequisites": [
+                "Reconhecer propriedades de triângulos, polígonos e círculos e distinguir medidas lineares, angulares e de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -24642,7 +25396,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Multiplicar escolhas",
         "description": "Usar o princípio multiplicativo e o aditivo com clareza sobre quando cada um vale.",
@@ -24729,7 +25483,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolhas em sequência se multiplicam; alternativas que se excluem se somam. A pergunta certa em cada etapa é: quantas opções sobram agora, dado o que já foi escolhido?\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -25685,6 +26446,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Contagem e combinações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Ajusta fatores conforme repetição, paridade, posição inicial e proibição de repetir uma estrada na volta, antes de multiplicar escolhas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar o princípio multiplicativo e o aditivo com clareza sobre quando cada um vale.",
+              "prerequisites": [
+                "Distinguir ordem, repetição e restrição; organizar escolhas por etapas ou por casos."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -25705,7 +26488,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Ordem importa ou não?",
         "description": "Distinguir arranjos de combinações e calcular C(n, k).",
@@ -25792,7 +26575,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1). Quando não importa, cada grupo foi contado k! vezes, então divide-se: C(n, k) = n!/(k!(n − k)!).\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -26748,6 +27538,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Contagem e combinações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe entre ordem e conjunto, agrupa elementos que precisam ficar juntos e soma casos com tamanhos distintos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Distinguir arranjos de combinações e calcular C(n, k).",
+              "prerequisites": [
+                "Distinguir ordem, repetição e restrição; organizar escolhas por etapas ou por casos."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -26768,7 +27580,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar pelo complementar",
         "description": "Contar 'pelo menos um' e 'nenhum' pelo complementar, e usar inclusão e exclusão.",
@@ -26873,7 +27685,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Muitas vezes é mais fácil contar o que não queremos e subtrair do total. 'Pelo menos um' é o total menos 'nenhum'. Quando duas condições se sobrepõem, soma-se cada uma e subtrai-se a interseção.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -28045,6 +28864,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Contagem e combinações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói o complementar de uma condição, desconta interseções e justifica por que diferentes ordens representam a mesma escolha. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Contar 'pelo menos um' e 'nenhum' pelo complementar, e usar inclusão e exclusão.",
+              "prerequisites": [
+                "Distinguir ordem, repetição e restrição; organizar escolhas por etapas ou por casos."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -28065,7 +28906,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Repetições e arrumações",
         "description": "Contar anagramas com letras repetidas, distribuições e caminhos em malha.",
@@ -28170,7 +29011,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição. Caminhos numa malha e distribuições de bolas em caixas são o mesmo tipo de conta.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -29342,6 +30190,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Contagem e combinações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Redefine a unidade contada para objetos idênticos, distribuição entre destinatários e equivalência por rotação, articulando modelos combinatórios diferentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Contar anagramas com letras repetidas, distribuições e caminhos em malha.",
+              "prerequisites": [
+                "Distinguir ordem, repetição e restrição; organizar escolhas por etapas ou por casos."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -29362,7 +30232,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar com estratégia",
         "description": "Escolher a estratégia de contagem e organizar casos em problemas com várias restrições.",
@@ -29467,7 +30337,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte. Quando as restrições se misturam, divide-se em casos disjuntos e soma-se. Conferir com um caso pequeno evita erros de dupla contagem.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -30639,6 +31516,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Contagem e combinações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina restrições em posições e casos e escolhe entre contagem direta e complementar, justificando o desconto de repetições. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Escolher a estratégia de contagem e organizar casos em problemas com várias restrições.",
+              "prerequisites": [
+                "Distinguir ordem, repetição e restrição; organizar escolhas por etapas ou por casos."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -30659,7 +31558,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Casos favoráveis, casos possíveis",
         "description": "Montar o espaço amostral e calcular probabilidades em situações equiprováveis.",
@@ -30746,7 +31645,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT311",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando todos os resultados são igualmente prováveis, a probabilidade é o número de casos favoráveis dividido pelo total. O cuidado está em listar o espaço amostral certo: (cara, coroa) e (coroa, cara) são resultados diferentes.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31702,6 +32608,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade e decisões",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Organiza espaços amostrais, identifica interseções e conta resultados ordenados antes de calcular a razão de casos favoráveis. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Montar o espaço amostral e calcular probabilidades em situações equiprováveis.",
+              "prerequisites": [
+                "Descrever resultados possíveis, contar casos e representar razões e percentuais; distinguir condição de independência."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31722,7 +32650,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar para calcular",
         "description": "Usar combinações e permutações no cálculo de probabilidades.",
@@ -31809,7 +32737,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT311",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando os resultados são muitos, conta-se com combinatória: favoráveis e possíveis pela mesma regra. É essencial contar os dois com o mesmo critério, com ordem ou sem ordem nos dois.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -32765,6 +33706,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade e decisões",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe combinações, agrupamento, complementar ou produto de probabilidades, mantendo coerentes espaço amostral, ordem e reposição. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar combinações e permutações no cálculo de probabilidades.",
+              "prerequisites": [
+                "Descrever resultados possíveis, contar casos e representar razões e percentuais; distinguir condição de independência."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -32785,7 +33748,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Ou, e, não",
         "description": "Usar complementar, união e produto para eventos independentes.",
@@ -32890,7 +33853,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT311",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "P(não A) = 1 − P(A). Para 'A ou B': P(A) + P(B) − P(A e B). Para eventos independentes, P(A e B) = P(A) × P(B). 'Pelo menos um' quase sempre pede o complementar.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -34062,6 +35044,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade e decisões",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue união, interseção, complementar e independência e justifica por que exclusividade e independência não são equivalentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar complementar, união e produto para eventos independentes.",
+              "prerequisites": [
+                "Descrever resultados possíveis, contar casos e representar razões e percentuais; distinguir condição de independência."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -34082,7 +35086,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Dado que...",
         "description": "Calcular probabilidades condicionais e usar tabelas e árvores para informação parcial.",
@@ -34187,7 +35191,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "P(A | B) é a probabilidade de A sabendo que B aconteceu: P(A e B)/P(B). A informação reduz o espaço amostral. Tabelas de dupla entrada e árvores tornam a conta visível.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -35359,6 +36376,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade e decisões",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Redefine o espaço amostral diante de informação parcial e compara taxas condicionais e prevalência para avaliar conclusões contraintuitivas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Calcular probabilidades condicionais e usar tabelas e árvores para informação parcial.",
+              "prerequisites": [
+                "Descrever resultados possíveis, contar casos e representar razões e percentuais; distinguir condição de independência."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -35379,7 +36418,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Decidir com probabilidade",
         "description": "Usar valor esperado e comparação de riscos para escolher entre alternativas.",
@@ -35484,7 +36523,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT106",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT511",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Valor esperado é a média ponderada dos resultados pelas suas probabilidades. Ele orienta decisões repetidas, mas não descreve o que acontece numa única vez; risco e variabilidade também importam.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36664,6 +37722,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade e decisões",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Combina resultados e probabilidades, distingue média esperada de garantia individual e explica o papel da taxa de base numa decisão. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar valor esperado e comparação de riscos para escolher entre alternativas.",
+              "prerequisites": [
+                "Descrever resultados possíveis, contar casos e representar razões e percentuais; distinguir condição de independência."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -36684,7 +37764,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "argumentacao-em-1",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Se, então",
         "description": "Distinguir implicação, recíproca e contrapositiva, e usar contraexemplos.",
@@ -36771,7 +37851,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "'Se A, então B' não é o mesmo que 'se B, então A' (a recíproca). Mas é o mesmo que 'se não B, então não A' (a contrapositiva). Para derrubar um 'se A, então B' basta um caso com A verdadeiro e B falso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -37763,6 +38856,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Argumentação e demonstração",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue implicação, recíproca e contrapositiva e seleciona contraexemplos, controlando o alcance lógico das premissas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Distinguir implicação, recíproca e contrapositiva, e usar contraexemplos.",
+              "prerequisites": [
+                "Distinguir hipótese, conclusão e exemplo; interpretar negação e relações numéricas ou geométricas do enunciado."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -37783,7 +38898,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "argumentacao-em-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Casos e absurdo",
         "description": "Provar por divisão em casos exaustivos e por redução ao absurdo.",
@@ -37870,7 +38985,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Prova por casos: divide-se o universo em casos que cobrem tudo e prova-se cada um. Prova por absurdo: supõe-se o contrário do que se quer e chega-se a uma contradição.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -38862,6 +39996,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Argumentação e demonstração",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Analisa provas por casos e absurdo, controla exaustividade e transforma a hipótese em uma contradição que vale além dos exemplos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Provar por divisão em casos exaustivos e por redução ao absurdo.",
+              "prerequisites": [
+                "Distinguir hipótese, conclusão e exemplo; interpretar negação e relações numéricas ou geométricas do enunciado."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -38882,7 +40038,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "argumentacao-em-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Gavetas e invariantes",
         "description": "Aplicar o princípio das gavetas e reconhecer invariantes em processos.",
@@ -38987,7 +40143,32 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT505",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Se há mais objetos que gavetas, alguma gaveta recebe dois. Um invariante é algo que não muda a cada passo de um processo: se o estado final teria de mudá-lo, o processo não chega lá.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -40159,6 +41340,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Argumentação e demonstração",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe partições ou invariantes e produz uma prova por contraposição, substituindo a enumeração de estados por um argumento geral. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Aplicar o princípio das gavetas e reconhecer invariantes em processos.",
+              "prerequisites": [
+                "Distinguir hipótese, conclusão e exemplo; interpretar negação e relações numéricas ou geométricas do enunciado."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -40167,1357 +41370,6 @@
           "sourceKind": "mission",
           "skillKeys": ["argumentacao-em"],
           "prerequisiteKeys": ["argumentacao-em-2"],
-          "trackKeys": ["obmep-n3"],
-          "stage": "practice",
-          "gradeRange": {
-            "from": 10,
-            "to": 12
-          }
-        }
-      }
-    },
-    {
-      "sourceNamespace": "informach.missao-saber.acervo",
-      "key": "argumentacao-em-4",
-      "contentVersion": 101,
-      "content": {
-        "title": "Ler uma solução",
-        "description": "Avaliar soluções escritas: identificar passos não justificados, casos faltantes e conclusões indevidas.",
-        "objectives": [
-          {
-            "key": "objetivo-principal",
-            "observableResult": "Avaliar soluções escritas: identificar passos não justificados, casos faltantes e conclusões indevidas.",
-            "criterionKeys": [
-              "resposta.argumentacao-em-4-1",
-              "resposta.argumentacao-em-4-2",
-              "resposta.argumentacao-em-4-3",
-              "resposta.argumentacao-em-4-4",
-              "resposta.argumentacao-em-4-5",
-              "resposta.argumentacao-em-4-6",
-              "resposta.argumentacao-em-4-7",
-              "resposta.argumentacao-em-4-8",
-              "resposta.argumentacao-em-4-9",
-              "resposta.argumentacao-em-4-10"
-            ]
-          }
-        ],
-        "criteria": [
-          {
-            "key": "resposta.argumentacao-em-4-1",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-2",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-3",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-4",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-5",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-6",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-7",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-8",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-9",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.argumentacao-em-4-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          }
-        ],
-        "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
-        "startingInstructions": "Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo. Erros comuns: dividir por algo que pode ser zero, esquecer um caso, usar a recíproca, concluir de exemplos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
-        "playtestProcedure": [],
-        "homeGuide": null,
-        "professionalGuide": null,
-        "homeGuidance": [
-          "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Quando alguém disser 'sempre acontece', perguntem se conhecem um caso em que não aconteça e conversem sobre contraexemplos.",
-          "Discutam a diferença entre 'se chove, a rua molha' e 'se a rua está molhada, choveu' com situações do dia a dia.",
-          "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
-        ],
-        "professionalGuidance": [
-          "Habilidade de referência: Argumentar e provar. Avaliar soluções escritas: identificar passos não justificados, casos faltantes e conclusões indevidas.",
-          "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
-          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
-        ],
-        "variants": [
-          {
-            "key": "familia",
-            "title": "Explorar em família",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: argumentacao-em-3."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "argumentacao-em-4-1",
-                "title": "1. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução resolve x² = 5x dividindo os dois lados por x e conclui x = 5. O erro é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-17d459441ffc25a8d40c21e6",
-                          "label": "Dividir por x, que pode ser zero; perdeu-se x = 0"
-                        },
-                        {
-                          "id": "opcao-ddccf4c14ce384ba52079b3d",
-                          "label": "Faltou a raiz negativa, x = −5"
-                        },
-                        {
-                          "id": "opcao-9b0c9cef9f74a18c521365ff",
-                          "label": "Nenhum: dividir os dois lados por x é permitido"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-17d459441ffc25a8d40c21e6",
-                      "feedbackByChoiceId": {
-                        "opcao-ddccf4c14ce384ba52079b3d": "x = −5 não serve: (−5)² = 25 e 5 · (−5) = −25. A solução que falta é x = 0. x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5.",
-                        "opcao-9b0c9cef9f74a18c521365ff": "Só se pode dividir por x quando x ≠ 0; aqui isso fez sumir a solução x = 0. x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5."
-                      },
-                      "explanation": "x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-1"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-1"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-2",
-                "title": "2. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução afirma: 'testei n = 1 até 6 e n² + n + 41 deu primo; logo é primo para todo n'. O erro é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. n = 40 dá 41², que não é primo."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-a16a9f791e4b3abd317bc733",
-                          "label": "Algum dos testes de n = 1 a 6 está errado"
-                        },
-                        {
-                          "id": "opcao-1546e6bfc16dcb7ed51d8bf7",
-                          "label": "Concluir uma afirmação geral a partir de exemplos"
-                        },
-                        {
-                          "id": "opcao-9312bb918ef512e13b39070d",
-                          "label": "Deveria ter testado até n = 10 para concluir"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-1546e6bfc16dcb7ed51d8bf7",
-                      "feedbackByChoiceId": {
-                        "opcao-a16a9f791e4b3abd317bc733": "Os testes estão certos: de n = 1 a 6 os valores são primos; a conclusão é que não segue. n = 40 dá 41², que não é primo.",
-                        "opcao-9312bb918ef512e13b39070d": "Nenhuma quantidade finita de testes prova o caso geral; o primeiro valor composto só aparece em n = 40. n = 40 dá 41², que não é primo."
-                      },
-                      "explanation": "n = 40 dá 41², que não é primo."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-2"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-2"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-3",
-                "title": "3. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma prova de que 'se x² > 4 então x > 2' está errada porque:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Esqueceu o caso negativo."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-ebabc93fc289aca853f3ac39",
-                          "label": "A conclusão deveria ser x > 4"
-                        },
-                        {
-                          "id": "opcao-52dc9385dd39152a2515659e",
-                          "label": "x = −3 tem x² = 9 > 4 e x < 2"
-                        },
-                        {
-                          "id": "opcao-50341eddfd96638816f3cc2f",
-                          "label": "x² > 4 nunca acontece"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-52dc9385dd39152a2515659e",
-                      "feedbackByChoiceId": {
-                        "opcao-ebabc93fc289aca853f3ac39": "A conclusão correta é |x| > 2. Esqueceu o caso negativo.",
-                        "opcao-50341eddfd96638816f3cc2f": "Acontece para muitos x. Esqueceu o caso negativo."
-                      },
-                      "explanation": "Esqueceu o caso negativo."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-3"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-3"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-4",
-                "title": "4. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução conclui que uma equação do 2º grau tem 3 raízes reais distintas. Sem ler o resto, quantas raízes reais distintas ela pode ter no máximo?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Uma equação do 2º grau tem no máximo 2 raízes."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 2,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3,
-                          "feedback": "3 raízes distintas é impossível para grau 2."
-                        }
-                      ],
-                      "explanation": "Uma equação do 2º grau tem no máximo 2 raízes."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-4"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-4"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-5",
-                "title": "5. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução escreve: 'como a soma dos ângulos é 180°, e o triângulo é isósceles, os ângulos são 60°, 60°, 60°'. O que falta?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Isósceles tem pelo menos dois ângulos iguais, não necessariamente três."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6da3c9d55f5c3885b0f0cef0",
-                          "label": "Nada, pois todo triângulo isósceles é equilátero"
-                        },
-                        {
-                          "id": "opcao-c0bee2426b63e0bb1e9d46ae",
-                          "label": "Isósceles não garante equilátero; falta hipótese ou passo"
-                        },
-                        {
-                          "id": "opcao-00a5920e790362eedcdb1e18",
-                          "label": "A soma dos ângulos internos deveria ser 360°"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-c0bee2426b63e0bb1e9d46ae",
-                      "feedbackByChoiceId": {
-                        "opcao-6da3c9d55f5c3885b0f0cef0": "Isósceles é mais geral que equilátero. Isósceles tem pelo menos dois ângulos iguais, não necessariamente três.",
-                        "opcao-00a5920e790362eedcdb1e18": "A soma dos ângulos de um triângulo é 180°. Isósceles tem pelo menos dois ângulos iguais, não necessariamente três."
-                      },
-                      "explanation": "Isósceles tem pelo menos dois ângulos iguais, não necessariamente três."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-5"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-5"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-6",
-                "title": "6. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução usa 'se a > b então a² > b²' para números reais quaisquer. Isso é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Vale para não negativos."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-004b4fcccdecd2f5385af084",
-                          "label": "Falso em geral: −1 > −2, mas 1 < 4"
-                        },
-                        {
-                          "id": "opcao-51a6b770f96b539e98534aee",
-                          "label": "Verdadeiro sempre"
-                        },
-                        {
-                          "id": "opcao-ff3cada2bae3d839769d2ada",
-                          "label": "Verdadeiro só para inteiros"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-004b4fcccdecd2f5385af084",
-                      "feedbackByChoiceId": {
-                        "opcao-51a6b770f96b539e98534aee": "Números negativos quebram a implicação. Vale para não negativos.",
-                        "opcao-ff3cada2bae3d839769d2ada": "Os inteiros negativos também quebram. Vale para não negativos."
-                      },
-                      "explanation": "Vale para não negativos."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-6"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-6"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-7",
-                "title": "7. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução termina com 'portanto o valor é 12' sem verificar as condições do problema. Qual é o risco?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-c40aae1dd0e7b06a77b43e83",
-                          "label": "Só o risco de ter errado alguma conta"
-                        },
-                        {
-                          "id": "opcao-69ccaf72ee6946760ecbf07d",
-                          "label": "O 12 pode não cumprir uma condição do enunciado"
-                        },
-                        {
-                          "id": "opcao-d0c5b26f0af8c78eeef480f9",
-                          "label": "Nenhum, contas certas garantem a resposta"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-69ccaf72ee6946760ecbf07d",
-                      "feedbackByChoiceId": {
-                        "opcao-c40aae1dd0e7b06a77b43e83": "O erro é de lógica, não de conta. Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso.",
-                        "opcao-d0c5b26f0af8c78eeef480f9": "Contas certas podem produzir raízes que o contexto exclui. Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso."
-                      },
-                      "explanation": "Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-7"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-7"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-8",
-                "title": "8. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Numa prova por casos, um leitor percebe que o caso 'n = 0' não está em nenhum dos casos listados. A prova:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Exaustividade é requisito."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-d894bf15b0a7367851872eab",
-                          "label": "Está errada em todos os casos"
-                        },
-                        {
-                          "id": "opcao-6bc96def912661801211af58",
-                          "label": "Está correta, porque n = 0 é trivial"
-                        },
-                        {
-                          "id": "opcao-93a3c6890e825462834ac0f8",
-                          "label": "Está incompleta até esse caso ser tratado"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-93a3c6890e825462834ac0f8",
-                      "feedbackByChoiceId": {
-                        "opcao-d894bf15b0a7367851872eab": "Os outros casos podem estar certos; falta um. Exaustividade é requisito.",
-                        "opcao-6bc96def912661801211af58": "Mesmo trivial, precisa ser dito. Exaustividade é requisito."
-                      },
-                      "explanation": "Exaustividade é requisito."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-8"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-8"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Ler uma solução”, coloque em ordem os passos para conferir a resposta.",
-                    "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:verificacao-de-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-9"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-9"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Explique por que retirar dois cantos opostos de um tabuleiro 8 × 8 impede a cobertura por dominós.",
-                    "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Pinte o tabuleiro como um tabuleiro de xadrez. Dois cantos opostos têm a mesma cor, digamos preta. Ficam 30 casas pretas e 32 brancas. Cada dominó cobre exatamente uma preta e uma branca, então 31 dominós cobririam 31 de cada cor. Como não há 31 pretas, a cobertura é impossível.",
-                      "rubric": [
-                        "Usa com correção a ideia central: a estrutura lógica do argumento.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:argumentacao-2",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-10"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-10"],
-                "assets": []
-              }
-            ]
-          },
-          {
-            "key": "profissional",
-            "title": "Explorar com mediação",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "professional",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: argumentacao-em-3."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "argumentacao-em-4-1",
-                "title": "1. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução resolve x² = 5x dividindo os dois lados por x e conclui x = 5. O erro é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-17d459441ffc25a8d40c21e6",
-                          "label": "Dividir por x, que pode ser zero; perdeu-se x = 0"
-                        },
-                        {
-                          "id": "opcao-ddccf4c14ce384ba52079b3d",
-                          "label": "Faltou a raiz negativa, x = −5"
-                        },
-                        {
-                          "id": "opcao-9b0c9cef9f74a18c521365ff",
-                          "label": "Nenhum: dividir os dois lados por x é permitido"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-17d459441ffc25a8d40c21e6",
-                      "feedbackByChoiceId": {
-                        "opcao-ddccf4c14ce384ba52079b3d": "x = −5 não serve: (−5)² = 25 e 5 · (−5) = −25. A solução que falta é x = 0. x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5.",
-                        "opcao-9b0c9cef9f74a18c521365ff": "Só se pode dividir por x quando x ≠ 0; aqui isso fez sumir a solução x = 0. x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5."
-                      },
-                      "explanation": "x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-1"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-1"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-2",
-                "title": "2. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução afirma: 'testei n = 1 até 6 e n² + n + 41 deu primo; logo é primo para todo n'. O erro é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. n = 40 dá 41², que não é primo."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-a16a9f791e4b3abd317bc733",
-                          "label": "Algum dos testes de n = 1 a 6 está errado"
-                        },
-                        {
-                          "id": "opcao-1546e6bfc16dcb7ed51d8bf7",
-                          "label": "Concluir uma afirmação geral a partir de exemplos"
-                        },
-                        {
-                          "id": "opcao-9312bb918ef512e13b39070d",
-                          "label": "Deveria ter testado até n = 10 para concluir"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-1546e6bfc16dcb7ed51d8bf7",
-                      "feedbackByChoiceId": {
-                        "opcao-a16a9f791e4b3abd317bc733": "Os testes estão certos: de n = 1 a 6 os valores são primos; a conclusão é que não segue. n = 40 dá 41², que não é primo.",
-                        "opcao-9312bb918ef512e13b39070d": "Nenhuma quantidade finita de testes prova o caso geral; o primeiro valor composto só aparece em n = 40. n = 40 dá 41², que não é primo."
-                      },
-                      "explanation": "n = 40 dá 41², que não é primo."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-2"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-2"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-3",
-                "title": "3. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma prova de que 'se x² > 4 então x > 2' está errada porque:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Esqueceu o caso negativo."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-ebabc93fc289aca853f3ac39",
-                          "label": "A conclusão deveria ser x > 4"
-                        },
-                        {
-                          "id": "opcao-52dc9385dd39152a2515659e",
-                          "label": "x = −3 tem x² = 9 > 4 e x < 2"
-                        },
-                        {
-                          "id": "opcao-50341eddfd96638816f3cc2f",
-                          "label": "x² > 4 nunca acontece"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-52dc9385dd39152a2515659e",
-                      "feedbackByChoiceId": {
-                        "opcao-ebabc93fc289aca853f3ac39": "A conclusão correta é |x| > 2. Esqueceu o caso negativo.",
-                        "opcao-50341eddfd96638816f3cc2f": "Acontece para muitos x. Esqueceu o caso negativo."
-                      },
-                      "explanation": "Esqueceu o caso negativo."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-3"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-3"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-4",
-                "title": "4. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução conclui que uma equação do 2º grau tem 3 raízes reais distintas. Sem ler o resto, quantas raízes reais distintas ela pode ter no máximo?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Uma equação do 2º grau tem no máximo 2 raízes."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 2,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3,
-                          "feedback": "3 raízes distintas é impossível para grau 2."
-                        }
-                      ],
-                      "explanation": "Uma equação do 2º grau tem no máximo 2 raízes."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-4"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-4"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-5",
-                "title": "5. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução escreve: 'como a soma dos ângulos é 180°, e o triângulo é isósceles, os ângulos são 60°, 60°, 60°'. O que falta?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Isósceles tem pelo menos dois ângulos iguais, não necessariamente três."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6da3c9d55f5c3885b0f0cef0",
-                          "label": "Nada, pois todo triângulo isósceles é equilátero"
-                        },
-                        {
-                          "id": "opcao-c0bee2426b63e0bb1e9d46ae",
-                          "label": "Isósceles não garante equilátero; falta hipótese ou passo"
-                        },
-                        {
-                          "id": "opcao-00a5920e790362eedcdb1e18",
-                          "label": "A soma dos ângulos internos deveria ser 360°"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-c0bee2426b63e0bb1e9d46ae",
-                      "feedbackByChoiceId": {
-                        "opcao-6da3c9d55f5c3885b0f0cef0": "Isósceles é mais geral que equilátero. Isósceles tem pelo menos dois ângulos iguais, não necessariamente três.",
-                        "opcao-00a5920e790362eedcdb1e18": "A soma dos ângulos de um triângulo é 180°. Isósceles tem pelo menos dois ângulos iguais, não necessariamente três."
-                      },
-                      "explanation": "Isósceles tem pelo menos dois ângulos iguais, não necessariamente três."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-5"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-5"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-6",
-                "title": "6. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução usa 'se a > b então a² > b²' para números reais quaisquer. Isso é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Vale para não negativos."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-004b4fcccdecd2f5385af084",
-                          "label": "Falso em geral: −1 > −2, mas 1 < 4"
-                        },
-                        {
-                          "id": "opcao-51a6b770f96b539e98534aee",
-                          "label": "Verdadeiro sempre"
-                        },
-                        {
-                          "id": "opcao-ff3cada2bae3d839769d2ada",
-                          "label": "Verdadeiro só para inteiros"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-004b4fcccdecd2f5385af084",
-                      "feedbackByChoiceId": {
-                        "opcao-51a6b770f96b539e98534aee": "Números negativos quebram a implicação. Vale para não negativos.",
-                        "opcao-ff3cada2bae3d839769d2ada": "Os inteiros negativos também quebram. Vale para não negativos."
-                      },
-                      "explanation": "Vale para não negativos."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-6"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-6"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-7",
-                "title": "7. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma solução termina com 'portanto o valor é 12' sem verificar as condições do problema. Qual é o risco?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-c40aae1dd0e7b06a77b43e83",
-                          "label": "Só o risco de ter errado alguma conta"
-                        },
-                        {
-                          "id": "opcao-69ccaf72ee6946760ecbf07d",
-                          "label": "O 12 pode não cumprir uma condição do enunciado"
-                        },
-                        {
-                          "id": "opcao-d0c5b26f0af8c78eeef480f9",
-                          "label": "Nenhum, contas certas garantem a resposta"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-69ccaf72ee6946760ecbf07d",
-                      "feedbackByChoiceId": {
-                        "opcao-c40aae1dd0e7b06a77b43e83": "O erro é de lógica, não de conta. Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso.",
-                        "opcao-d0c5b26f0af8c78eeef480f9": "Contas certas podem produzir raízes que o contexto exclui. Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso."
-                      },
-                      "explanation": "Soluções algébricas podem gerar valores estranhos ao problema: o valor encontrado pode não satisfazer uma condição que não entrou nas contas, como ser ímpar, ser menor que 10 ou caber num intervalo dado. Só a verificação final pega isso."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-7"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-7"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-8",
-                "title": "8. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Numa prova por casos, um leitor percebe que o caso 'n = 0' não está em nenhum dos casos listados. A prova:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Ler uma solução é conferir cada passo: de onde veio, o que usa, se cobre tudo.",
-                      "Confira cada etapa. Exaustividade é requisito."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-d894bf15b0a7367851872eab",
-                          "label": "Está errada em todos os casos"
-                        },
-                        {
-                          "id": "opcao-6bc96def912661801211af58",
-                          "label": "Está correta, porque n = 0 é trivial"
-                        },
-                        {
-                          "id": "opcao-93a3c6890e825462834ac0f8",
-                          "label": "Está incompleta até esse caso ser tratado"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-93a3c6890e825462834ac0f8",
-                      "feedbackByChoiceId": {
-                        "opcao-d894bf15b0a7367851872eab": "Os outros casos podem estar certos; falta um. Exaustividade é requisito.",
-                        "opcao-6bc96def912661801211af58": "Mesmo trivial, precisa ser dito. Exaustividade é requisito."
-                      },
-                      "explanation": "Exaustividade é requisito."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:ler-solucao",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-8"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-8"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Ler uma solução”, coloque em ordem os passos para conferir a resposta.",
-                    "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:verificacao-de-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-9"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-9"],
-                "assets": []
-              },
-              {
-                "key": "argumentacao-em-4-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Explique por que retirar dois cantos opostos de um tabuleiro 8 × 8 impede a cobertura por dominós.",
-                    "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Pinte o tabuleiro como um tabuleiro de xadrez. Dois cantos opostos têm a mesma cor, digamos preta. Ficam 30 casas pretas e 32 brancas. Cada dominó cobre exatamente uma preta e uma branca, então 31 dominós cobririam 31 de cada cor. Como não há 31 pretas, a cobertura é impossível.",
-                      "rubric": [
-                        "Usa com correção a ideia central: a estrutura lógica do argumento.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "argumentacao-em-4-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "argumentacao-em",
-                  "problemFamilyKey": "argumentacao-em:learn:argumentacao-2",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "argumentacao-em-4-10"
-                },
-                "criterionKeys": ["resposta.argumentacao-em-4-10"],
-                "assets": []
-              }
-            ]
-          }
-        ],
-        "record": {
-          "levels": {
-            "from": 10,
-            "to": 12
-          },
-          "suggestedAges": {
-            "from": 15,
-            "to": 17
-          },
-          "primaryArea": "pc-logica-decisoes",
-          "secondaryAreas": [],
-          "ageBand": "visionario",
-          "learningArea": "matematica"
-        },
-        "learning": {
-          "sourceNamespace": "informach.missao-saber.acervo",
-          "sourceKey": "argumentacao-em-4",
-          "sourceKind": "mission",
-          "skillKeys": ["argumentacao-em"],
-          "prerequisiteKeys": ["argumentacao-em-3"],
           "trackKeys": ["obmep-n3"],
           "stage": "practice",
           "gradeRange": {

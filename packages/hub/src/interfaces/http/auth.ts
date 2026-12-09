@@ -13,7 +13,7 @@ import {
   SESSION_EXPIRATION_HEADER,
 } from '@sistemazero/core/security'
 import type { Actor } from '../../application/access/access-resolution.service'
-import { KidsOnlyError, NotWallStaffError } from '../../domain/hub-errors'
+import { AccessDeniedError, KidsOnlyError, NotWallStaffError } from '../../domain/hub-errors'
 
 /**
  * Papéis com acesso ao painel admin. O RBAC REAL é do gateway (JWT + `authorize.roles`);
@@ -142,12 +142,16 @@ export function resolveActor(headers: Record<string, string | undefined>): Actor
 
 /** O namespace vem do contexto autenticado, nunca da audiência de um curso ou igualdade de UUID. */
 export function resolveLearningActor(headers: Record<string, string | undefined>) {
-  if (headers['x-auth-impersonator-id'] || headers['x-auth-desktop-device-id']) return undefined
+  if (headers['x-auth-desktop-device-id']) return undefined
+  const context = headers[KIDS_IDENTITY_HEADERS.context]
+  // Suporte na área da criança (09/12/2026): a sessão `support` lê como a criança. A sessão, a
+  // guarda e a autorização são do Auth; a escrita é recusada antes (`assertSupportReadOnly`).
+  const support = isSupportChildView(headers)
+  if (headers['x-auth-impersonator-id'] && !support) return undefined
   const sessionExpiresAt = headers[SESSION_EXPIRATION_HEADER],
-    userId = headers['x-auth-user-id'],
-    context = headers[KIDS_IDENTITY_HEADERS.context]
+    userId = headers['x-auth-user-id']
   const parsed = LearningDeliveryActorSchema.safeParse(
-    context === 'student'
+    context === 'student' || support
       ? {
           kind: 'learner_profile',
           actor: {
@@ -175,7 +179,7 @@ export function resolveLearningActor(headers: Record<string, string | undefined>
  */
 export function assertKidsProfileSession(headers: Record<string, string | undefined>): void {
   const profileSession = Boolean(headers['x-auth-account-id']?.trim())
-  const student = headers['x-auth-kids-context'] === 'student'
+  const student = headers['x-auth-kids-context'] === 'student' || isSupportChildView(headers)
   if (profileSession && (student || isPrivilegedActor(headers))) return
   throw new KidsOnlyError()
 }
@@ -232,4 +236,28 @@ export function assertInternalCaller(
   if (!provided || !safeEqual(provided, expected)) {
     throw new UnauthorizedError('Chamada não autorizada (token interno ausente/inválido)')
   }
+}
+
+/**
+ * Suporte na área da criança (09/12/2026): a sessão de suporte que olha a área de uma criança
+ * (`x-auth-kids-context: support`, com o operador e fora do modo escrita). Só lê.
+ */
+export function isSupportChildView(headers: Record<string, string | undefined>): boolean {
+  return (
+    headers['x-auth-kids-context'] === 'support' &&
+    Boolean(headers['x-auth-impersonator-id']?.trim()) &&
+    headers['x-auth-impersonation-mode'] !== 'write'
+  )
+}
+
+/**
+ * A sessão de suporte na área da criança nunca grava no Hub: tudo o que não é GET ou HEAD é
+ * recusado aqui, além da borda. Inclui o contexto `support` em modo escrita (que não lê).
+ */
+export function assertSupportReadOnly(method: string, headers: Record<string, string | undefined>) {
+  if (headers['x-auth-kids-context'] !== 'support') return
+  if (method === 'GET' || method === 'HEAD') {
+    if (isSupportChildView(headers)) return
+  }
+  throw new AccessDeniedError('A sessão de suporte só pode ver a área da criança.')
 }

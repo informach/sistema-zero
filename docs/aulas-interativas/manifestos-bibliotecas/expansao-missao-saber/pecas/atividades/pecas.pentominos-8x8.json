@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber.pecas",
   "key": "pecas.pentominos-8x8",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Tabuleiro 8 × 8 com furo",
     "description": "Cubra o tabuleiro com as doze peças, deixando vazio só o quadrado do meio.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["planejar", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF08MA18",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Cubra o tabuleiro com as doze peças, deixando vazio só o quadrado do meio.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -778,6 +785,30 @@
       "primaryArea": "ma-formas-transformacoes",
       "secondaryAreas": [],
       "ageBand": "inventor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "inventor",
+          "topic": "Composição de figuras planas",
+          "difficulty": {
+            "from": "advanced",
+            "to": "advanced"
+          },
+          "status": "reviewed",
+          "rationale": "Além de combinar contornos e orientações, cada decisão deve preservar a restrição do furo central e a possibilidade de cobrir todas as regiões restantes. A demanda é coordenar restrições, não apenas manipular muitas peças.",
+          "objective": "Cobrir a região do tabuleiro preservando o vazio central e sem deixar outras lacunas.",
+          "prerequisites": [
+            "Distinguir peça, alvo, espaço vazio e sobreposição.",
+            "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+          ],
+          "supports": [
+            "Usar botões ou teclado como alternativa ao arrasto.",
+            "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+            "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+            "Salvar a montagem e fazer pausas."
+          ],
+          "rubricVersion": 1
+        }
+      ],
       "learningArea": "matematica"
     },
     "learning": {

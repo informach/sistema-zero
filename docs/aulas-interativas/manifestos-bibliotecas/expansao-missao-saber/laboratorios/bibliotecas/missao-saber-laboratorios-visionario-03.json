@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-visionario",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-visionario",
     "title": "Missão Saber · Laboratórios · Visionário",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.prazo-carencia-liquidez",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Vencimento não é disponibilidade imediata",
         "description": "Dinheiro no tempo e cenários. Pela carência informada, será possível usar o dinheiro até o mês da necessidade? A disponibilidade acontece no fim do mês de carência.",
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pela carência informada, será possível usar o dinheiro até o mês da necessidade? A disponibilidade acontece no fim do mês de carência.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -461,6 +468,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Prazos e disponibilidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Compara diretamente a data de disponibilidade à data da necessidade, respeitando a convenção de fim do mês.",
+              "objective": "Investigar a situação proposta: Pela carência informada, será possível usar o dinheiro até o mês da necessidade? A disponibilidade acontece no fim do mês de carência.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -481,7 +510,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.impostos-taxas-liquido",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Do valor bruto ao valor líquido",
         "description": "Dinheiro no tempo e cenários. Qual é o montante líquido no resgate? Neste modelo, a taxa de imposto didática incide só sobre rendimento positivo; a tarifa fixa é cobrada no resgate. Arredonde apenas o resultado final aos centavos.",
@@ -503,7 +532,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o montante líquido no resgate? Neste modelo, a taxa de imposto didática incide só sobre rendimento positivo; a tarifa fixa é cobrada no resgate. Arredonde apenas o resultado final aos centavos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -924,6 +966,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Rendimento bruto e líquido",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena montante, rendimento positivo, base de imposto e tarifa fixa, respeitando a ordem dos descontos.",
+              "objective": "Investigar a situação proposta: Qual é o montante líquido no resgate? Neste modelo, a taxa de imposto didática incide só sobre rendimento positivo; a tarifa fixa é cobrada no resgate. Arredonde apenas o resultado final aos centavos.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -944,7 +1008,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.credito-garantias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Garantia exige condições",
         "description": "Dinheiro no tempo e cenários. Dois emissores podem ter a mesma projeção e riscos diferentes. Liste quais condições precisaria conhecer sobre emissor, cobertura, limite e prazo de ressarcimento antes de concluir que existe proteção adequada.",
@@ -1387,6 +1451,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Risco de crédito e condições de proteção",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena informações de emissor, limite e prazo e distingue promessa de rendimento de proteção efetiva.",
+              "objective": "Investigar a situação proposta: Dois emissores podem ter a mesma projeção e riscos diferentes. Liste quais condições precisaria conhecer sobre emissor, cobertura, limite e prazo de ressarcimento antes de concluir que existe proteção adequada.",
+              "prerequisites": [
+                "Distinguir quem emite uma promessa financeira, prazo e condições declaradas de proteção."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1407,7 +1493,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.comparar-objetivos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um bom cenário para qual objetivo?",
         "description": "Dinheiro no tempo e cenários. Compare o valor líquido e a data disponível com a necessidade. Justifique a adequação ao objetivo e diga quais custos ou riscos ainda precisam ser conhecidos.",
@@ -1429,7 +1515,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare o valor líquido e a data disponível com a necessidade. Justifique a adequação ao objetivo e diga quais custos ou riscos ainda precisam ser conhecidos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1850,6 +1943,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Adequação financeira a objetivos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Integra valor líquido, disponibilidade e informação ausente e explica a adequação de um cenário a uma necessidade.",
+              "objective": "Investigar a situação proposta: Compare o valor líquido e a data disponível com a necessidade. Justifique a adequação ao objetivo e diga quais custos ou riscos ainda precisam ser conhecidos.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1870,7 +1985,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.preco-retorno",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Variação do preço e retorno",
         "description": "Dinheiro no tempo e cenários. Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
@@ -1892,7 +2007,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2313,6 +2435,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Taxa de retorno",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Os preços inicial e final são dados; calcula a variação relativa usando explicitamente o preço inicial como base.",
+              "objective": "Investigar a situação proposta: Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2333,7 +2477,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.oscilacao-perdas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Subir depois de cair",
         "description": "Dinheiro no tempo e cenários. Aplique primeiro o retorno A e depois o retorno B ao saldo restante. Qual é o retorno percentual acumulado? Uma alta e uma queda do mesmo percentual não se anulam.",
@@ -2355,7 +2499,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Aplique primeiro o retorno A e depois o retorno B ao saldo restante. Qual é o retorno percentual acumulado? Uma alta e uma queda do mesmo percentual não se anulam.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2776,6 +2927,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Retornos percentuais sucessivos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Atualiza a base entre períodos e explica por que altas e quedas percentuais iguais não se anulam.",
+              "objective": "Investigar a situação proposta: Aplique primeiro o retorno A e depois o retorno B ao saldo restante. Qual é o retorno percentual acumulado? Uma alta e uma queda do mesmo percentual não se anulam.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2796,7 +2969,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.pesos-carteira",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O retorno de uma carteira",
         "description": "Dinheiro no tempo e cenários. Os dois retornos ocorrem no mesmo período. Qual é o retorno percentual da carteira, usando os pesos iniciais? Não há rebalanceamento, aportes nem custos neste modo.",
@@ -2818,7 +2991,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Os dois retornos ocorrem no mesmo período. Qual é o retorno percentual da carteira, usando os pesos iniciais? Não há rebalanceamento, aportes nem custos neste modo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3239,6 +3425,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Retorno ponderado de uma carteira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas participações e retornos do mesmo período, distinguindo combinação ponderada de soma simples.",
+              "objective": "Investigar a situação proposta: Os dois retornos ocorrem no mesmo período. Qual é o retorno percentual da carteira, usando os pesos iniciais? Não há rebalanceamento, aportes nem custos neste modo.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3259,7 +3467,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.medias-e-passado",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A média aritmética não é o crescimento composto",
         "description": "Dinheiro no tempo e cenários. Aplique os retornos A e B em dois meses consecutivos. Qual é o retorno acumulado? Compare a média aritmética com a taxa constante equivalente; o histórico não garante o próximo retorno.",
@@ -3281,7 +3489,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Aplique os retornos A e B em dois meses consecutivos. Qual é o retorno acumulado? Compare a média aritmética com a taxa constante equivalente; o histórico não garante o próximo retorno.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3702,6 +3923,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Retornos sucessivos e taxa equivalente",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena fatores de dois períodos e distingue média aritmética de taxa constante que produz o mesmo acumulado.",
+              "objective": "Investigar a situação proposta: Aplique os retornos A e B em dois meses consecutivos. Qual é o retorno acumulado? Compare a média aritmética com a taxa constante equivalente; o histórico não garante o próximo retorno.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3722,7 +3965,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.cenarios-carteira",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pesos diante de cenários diferentes",
         "description": "Dinheiro no tempo e cenários. Varie pesos e retornos e compare os três cenários. Justifique qual perda sua conclusão admite e por que o cenário central não é uma promessa.",
@@ -3744,7 +3987,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Varie pesos e retornos e compare os três cenários. Justifique qual perda sua conclusão admite e por que o cenário central não é uma promessa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4165,6 +4421,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Carteiras e cenários",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena pesos e retornos, compara perdas possíveis e justifica uma conclusão condicionada a hipóteses.",
+              "objective": "Investigar a situação proposta: Varie pesos e retornos e compare os três cenários. Justifique qual perda sua conclusão admite e por que o cenário central não é uma promessa.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4185,7 +4463,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.dados-premissas-faltantes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O que sabemos e o que estamos supondo?",
         "description": "Dinheiro no tempo e cenários. Marque as informações que precisam ser confirmadas. Explique quais são dados do cenário, quais são hipóteses e quais informações faltam para uma decisão.",
@@ -4207,7 +4485,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Marque as informações que precisam ser confirmadas. Explique quais são dados do cenário, quais são hipóteses e quais informações faltam para uma decisão.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4628,6 +4913,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Hipóteses de modelos financeiros",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue dados, hipóteses e lacunas e limita a decisão ao que o cenário sustenta.",
+              "objective": "Investigar a situação proposta: Marque as informações que precisam ser confirmadas. Explique quais são dados do cenário, quais são hipóteses e quais informações faltam para uma decisão.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4648,7 +4955,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.sensibilidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma mudança de cada vez",
         "description": "Dinheiro no tempo e cenários. Mude apenas a taxa mensal e compare as curvas para taxa menor, central e maior. Qual é o montante do cenário central no prazo indicado? A diferença entre cenários mostra sensibilidade, não uma faixa garantida.",
@@ -4670,7 +4977,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT403",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude apenas a taxa mensal e compare as curvas para taxa menor, central e maior. Qual é o montante do cenário central no prazo indicado? A diferença entre cenários mostra sensibilidade, não uma faixa garantida.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5091,6 +5411,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sensibilidade de juros compostos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Isola a taxa como variável e compara montantes em três trajetórias sem atribuir garantia aos extremos.",
+              "objective": "Investigar a situação proposta: Mude apenas a taxa mensal e compare as curvas para taxa menor, central e maior. Qual é o montante do cenário central no prazo indicado? A diferença entre cenários mostra sensibilidade, não uma faixa garantida.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5111,7 +5453,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.tres-cenarios",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Adverso, central e favorável",
         "description": "Dinheiro no tempo e cenários. Compare três trajetórias: taxa mensal 1 ponto percentual abaixo, igual e 1 ponto acima da hipótese central. Apresente uma conclusão que continue explícita sobre qual cenário está sendo usado.",
@@ -5133,7 +5475,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare três trajetórias: taxa mensal 1 ponto percentual abaixo, igual e 1 ponto acima da hipótese central. Apresente uma conclusão que continue explícita sobre qual cenário está sendo usado.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5554,6 +5909,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Cenários e limites da projeção",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara trajetórias sob parâmetros distintos e formula uma conclusão sem atribuir probabilidades ausentes do modelo.",
+              "objective": "Investigar a situação proposta: Compare três trajetórias: taxa mensal 1 ponto percentual abaixo, igual e 1 ponto acima da hipótese central. Apresente uma conclusão que continue explícita sobre qual cenário está sendo usado.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5574,7 +5951,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.multiplos-criterios",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Não existe uma só coluna na decisão",
         "description": "Dinheiro no tempo e cenários. Compare retorno, custo e disponibilidade. Explique um compromisso entre os critérios e qual prioridade decorre da data da necessidade.",
@@ -5596,7 +5973,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare retorno, custo e disponibilidade. Explique um compromisso entre os critérios e qual prioridade decorre da data da necessidade.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6017,6 +6401,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Decisão financeira com vários critérios",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona retorno, custo e prazo e explicita uma prioridade e o compromisso entre critérios.",
+              "objective": "Investigar a situação proposta: Compare retorno, custo e disponibilidade. Explique um compromisso entre os critérios e qual prioridade decorre da data da necessidade.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6037,7 +6443,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.conclusao-condicional",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Se as hipóteses mudarem…",
         "description": "Dinheiro no tempo e cenários. Escreva uma conclusão no formato “Se …, então …; caso …, a escolha muda”. Teste no controle pelo menos uma mudança que poderia alterar a conclusão.",
@@ -6059,7 +6465,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escreva uma conclusão no formato “Se …, então …; caso …, a escolha muda”. Teste no controle pelo menos uma mudança que poderia alterar a conclusão.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6480,6 +6899,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Modelos e decisões condicionais",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói uma conclusão com hipóteses explícitas e testa uma mudança capaz de inverter a decisão.",
+              "objective": "Investigar a situação proposta: Escreva uma conclusão no formato “Se …, então …; caso …, a escolha muda”. Teste no controle pelo menos uma mudança que poderia alterar a conclusão.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6500,7 +6941,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.angulos-e-paralelas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma transversal entre paralelas",
         "description": "Geometria plana e trigonometria. Duas paralelas são cortadas por uma transversal. O ângulo azul mede o valor indicado. Quanto mede o ângulo adjacente vermelho, que completa uma linha reta com ele? Compare também os correspondentes nas duas paralelas. Para resultados irracionais, use 3 casas decimais.",
@@ -6522,7 +6963,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Duas paralelas são cortadas por uma transversal. O ângulo azul mede o valor indicado. Quanto mede o ângulo adjacente vermelho, que completa uma linha reta com ele? Compare também os correspondentes nas duas paralelas. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6815,6 +7263,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Ângulos em retas paralelas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O ângulo adjacente e a linha reta são explícitos; aplica suplementaridade e compara ângulos correspondentes.",
+              "objective": "Investigar a situação proposta: Duas paralelas são cortadas por uma transversal. O ângulo azul mede o valor indicado. Quanto mede o ângulo adjacente vermelho, que completa uma linha reta com ele? Compare também os correspondentes nas duas paralelas. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6835,7 +7303,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.circulos-e-tangentes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Do centro até a tangente",
         "description": "Geometria plana e trigonometria. De um ponto externo, trace uma tangente à circunferência. Conhecendo o raio e a distância ao centro, qual é o comprimento do segmento tangente? O raio no ponto de contato é perpendicular à tangente. Para resultados irracionais, use 3 casas decimais.",
@@ -6857,7 +7325,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "De um ponto externo, trace uma tangente à circunferência. Conhecendo o raio e a distância ao centro, qual é o comprimento do segmento tangente? O raio no ponto de contato é perpendicular à tangente. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7150,6 +7625,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Tangência e triângulo retângulo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona raio, tangente e distância ao centro para reconhecer e resolver o triângulo retângulo adequado.",
+              "objective": "Investigar a situação proposta: De um ponto externo, trace uma tangente à circunferência. Conhecendo o raio e a distância ao centro, qual é o comprimento do segmento tangente? O raio no ponto de contato é perpendicular à tangente. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7170,7 +7665,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.construcoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Construa o triângulo a partir das três medidas. Qual é sua área? A altura deve ser perpendicular à base; ela pode cair fora da base quando o triângulo é obtusângulo. Para resultados irracionais, use 3 casas decimais.",
@@ -7192,7 +7687,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT307",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa o triângulo a partir das três medidas. Qual é sua área? A altura deve ser perpendicular à base; ela pode cair fora da base quando o triângulo é obtusângulo. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7485,6 +7993,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Área a partir dos lados",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona três comprimentos à altura perpendicular e considera configurações obtusângulas em que a altura cai fora da base.",
+              "objective": "Investigar a situação proposta: Construa o triângulo a partir das três medidas. Qual é sua área? A altura deve ser perpendicular à base; ela pode cair fora da base quando o triângulo é obtusângulo. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7505,7 +8033,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.razoes-triangulo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. No triângulo retângulo, o ângulo A fica no extremo direito da base. O cateto a é oposto a A, e b é adjacente. Calcule a razão escolhida (seno, cosseno ou tangente). Mudar a escala dos dois catetos pelo mesmo fator conserva a razão. Para resultados irracionais, use 3 casas decimais.",
@@ -7527,7 +8055,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "No triângulo retângulo, o ângulo A fica no extremo direito da base. O cateto a é oposto a A, e b é adjacente. Calcule a razão escolhida (seno, cosseno ou tangente). Mudar a escala dos dois catetos pelo mesmo fator conserva a razão. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7820,6 +8355,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Razões trigonométricas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona o ângulo de referência a catetos e hipotenusa e verifica a invariância da razão sob mudança de escala.",
+              "objective": "Investigar a situação proposta: No triângulo retângulo, o ângulo A fica no extremo direito da base. O cateto a é oposto a A, e b é adjacente. Calcule a razão escolhida (seno, cosseno ou tangente). Mudar a escala dos dois catetos pelo mesmo fator conserva a razão. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7840,7 +8395,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.angulos-notaveis",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Escolha 30°, 45° ou 60°. Qual é o seno do ângulo escolhido? Compare triângulos de tamanhos diferentes com o mesmo ângulo. Para resultados irracionais, use 3 casas decimais.",
@@ -7862,7 +8417,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha 30°, 45° ou 60°. Qual é o seno do ângulo escolhido? Compare triângulos de tamanhos diferentes com o mesmo ângulo. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8155,6 +8717,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Razões trigonométricas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara triângulos de tamanhos distintos com mesmo ângulo e relaciona semelhança à conservação do seno.",
+              "objective": "Investigar a situação proposta: Escolha 30°, 45° ou 60°. Qual é o seno do ângulo escolhido? Compare triângulos de tamanhos diferentes com o mesmo ângulo. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8175,7 +8757,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.lei-senos-cossenos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Na lei dos cossenos, dados os lados a e b e o ângulo entre eles, encontre o terceiro lado. Na lei dos senos, dados A, B e o lado a oposto a A, encontre o lado b oposto a B. Escolha a lei no painel; os desenhos respeitam esses dados. Para resultados irracionais, use 3 casas decimais.",
@@ -8197,7 +8779,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na lei dos cossenos, dados os lados a e b e o ângulo entre eles, encontre o terceiro lado. Na lei dos senos, dados A, B e o lado a oposto a A, encontre o lado b oposto a B. Escolha a lei no painel; os desenhos respeitam esses dados. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8490,6 +9079,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Leis dos senos e cossenos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona a relação adequada aos dados e mantém a correspondência entre ângulos e lados opostos.",
+              "objective": "Investigar a situação proposta: Na lei dos cossenos, dados os lados a e b e o ângulo entre eles, encontre o terceiro lado. Na lei dos senos, dados A, B e o lado a oposto a A, encontre o lado b oposto a B. Escolha a lei no painel; os desenhos respeitam esses dados. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8510,7 +9119,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.area-seno",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. São conhecidos dois lados a e b e o ângulo entre eles. Qual é a área? Projete um dos lados para obter a altura e compare com a·b·sen(ângulo)/2. Para resultados irracionais, use 3 casas decimais.",
@@ -8532,7 +9141,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT307",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "São conhecidos dois lados a e b e o ângulo entre eles. Qual é a área? Projete um dos lados para obter a altura e compare com a·b·sen(ângulo)/2. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8825,6 +9447,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Área e trigonometria",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona projeção de um lado, altura e dois lados com ângulo incluído para calcular a área.",
+              "objective": "Investigar a situação proposta: São conhecidos dois lados a e b e o ângulo entre eles. Qual é a área? Projete um dos lados para obter a altura e compare com a·b·sen(ângulo)/2. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8845,7 +9487,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.alturas-distancias-navegacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. A uma distância horizontal conhecida de uma torre, a linha de visão faz o ângulo indicado com o chão. Qual é a altura acima da linha horizontal do observador? O terreno é plano e a altura dos olhos não entra nessa diferença. Para resultados irracionais, use 3 casas decimais.",
@@ -8867,7 +9509,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A uma distância horizontal conhecida de uma torre, a linha de visão faz o ângulo indicado com o chão. Qual é a altura acima da linha horizontal do observador? O terreno é plano e a altura dos olhos não entra nessa diferença. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9160,6 +9809,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Razões trigonométricas e alturas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a linha de visão ao triângulo retângulo e distingue altura relativa de altura total dos olhos.",
+              "objective": "Investigar a situação proposta: A uma distância horizontal conhecida de uma torre, a linha de visão faz o ângulo indicado com o chão. Qual é a altura acima da linha horizontal do observador? O terreno é plano e a altura dos olhos não entra nessa diferença. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9180,7 +9849,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.circulos-medidas-e-angulos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Em volta, por dentro e sobre o arco",
         "description": "Geometria plana e trigonometria. Escolha o que medir: contorno, área, arco, setor ou ângulo inscrito. Mude o raio e o ângulo central, compare duas montagens e responda à medida escolhida. Use π da calculadora e três casas decimais quando precisar. O vértice do ângulo inscrito fica fora do arco destacado.",
@@ -9202,7 +9871,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA33",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha o que medir: contorno, área, arco, setor ou ângulo inscrito. Mude o raio e o ângulo central, compare duas montagens e responda à medida escolhida. Use π da calculadora e três casas decimais quando precisar. O vértice do ângulo inscrito fica fora do arco destacado.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9487,6 +10175,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Medidas de círculos e arcos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue comprimento, área e ângulo e relaciona a parte da volta completa à grandeza escolhida.",
+              "objective": "Investigar a situação proposta: Escolha o que medir: contorno, área, arco, setor ou ângulo inscrito. Mude o raio e o ângulo central, compare duas montagens e responda à medida escolhida. Use π da calculadora e três casas decimais quando precisar. O vértice do ângulo inscrito fica fora do arco destacado.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9507,7 +10215,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.poligonos-angulos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "De um polígono a vários triângulos",
         "description": "Geometria plana e trigonometria. Escolha uma medida de ângulos. Trace diagonais de um vértice para dividir o polígono convexo em triângulos. Relacione essa divisão com a soma dos ângulos internos. Você também pode descobrir o ângulo que falta em um triângulo.",
@@ -9529,7 +10237,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha uma medida de ângulos. Trace diagonais de um vértice para dividir o polígono convexo em triângulos. Relacione essa divisão com a soma dos ângulos internos. Você também pode descobrir o ângulo que falta em um triângulo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9814,6 +10535,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Soma de ângulos de polígonos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona decomposição em triângulos à soma dos ângulos e distingue soma total de ângulo individual.",
+              "objective": "Investigar a situação proposta: Escolha uma medida de ângulos. Trace diagonais de um vértice para dividir o polígono convexo em triângulos. Relacione essa divisão com a soma dos ângulos internos. Você também pode descobrir o ângulo que falta em um triângulo.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9834,7 +10575,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.cortes-obliquos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um cubo pode mostrar um hexágono?",
         "description": "Sólidos, vistas e planificações. Incline o plano de corte mudando sua direção e posição. O contorno amarelo é a interseção real do plano com o bloco. Quantos lados tem a seção? Se o plano tocar somente um vértice ou uma aresta, ainda não há um polígono: responda zero.",
@@ -9856,7 +10597,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Incline o plano de corte mudando sua direção e posição. O contorno amarelo é a interseção real do plano com o bloco. Quantos lados tem a seção? Se o plano tocar somente um vértice ou uma aresta, ainda não há um polígono: responda zero.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10177,6 +10925,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Seções de sólidos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona orientação e posição do plano à forma da seção e distingue contato em vértice ou aresta de polígono.",
+              "objective": "Investigar a situação proposta: Incline o plano de corte mudando sua direção e posição. O contorno amarelo é a interseção real do plano com o bloco. Quantos lados tem a seção? Se o plano tocar somente um vértice ou uma aresta, ainda não há um polígono: responda zero.",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10197,7 +10967,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.planificacoes-area",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Abrir a superfície",
         "description": "Sólidos, vistas e planificações. Escolha o sólido e examine as partes da superfície. Some as áreas das bases e da parte lateral. Qual é a área total? Uma esfera não tem uma planificação plana exata sem deformação. Nos valores com π, use o valor de π e arredonde para 4 casas.",
@@ -10219,7 +10989,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT309",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha o sólido e examine as partes da superfície. Some as áreas das bases e da parte lateral. Qual é a área total? Uma esfera não tem uma planificação plana exata sem deformação. Nos valores com π, use o valor de π e arredonde para 4 casas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10544,6 +11327,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Área de superfícies de sólidos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Decompõe a superfície em bases e parte lateral e distingue planificação exata de representação deformada.",
+              "objective": "Investigar a situação proposta: Escolha o sólido e examine as partes da superfície. Some as áreas das bases e da parte lateral. Qual é a área total? Uma esfera não tem uma planificação plana exata sem deformação. Nos valores com π, use o valor de π e arredonde para 4 casas.",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10564,7 +11369,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.volumes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O espaço que cabe dentro",
         "description": "Sólidos, vistas e planificações. Compare blocos, prismas, cilindros, pirâmides, cones e esferas. Ajuste as medidas e calcule o volume do sólido escolhido. Cone e pirâmide têm um terço do volume do cilindro ou prisma de mesma base e altura. Arredonde para 4 casas se precisar.",
@@ -10586,7 +11391,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT309",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare blocos, prismas, cilindros, pirâmides, cones e esferas. Ajuste as medidas e calcule o volume do sólido escolhido. Cone e pirâmide têm um terço do volume do cilindro ou prisma de mesma base e altura. Arredonde para 4 casas se precisar.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10911,6 +11723,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Volumes de sólidos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona a relação adequada ao sólido e coordena dimensões, área da base e altura, distinguindo fator de um terço.",
+              "objective": "Investigar a situação proposta: Compare blocos, prismas, cilindros, pirâmides, cones e esferas. Ajuste as medidas e calcule o volume do sólido escolhido. Cone e pirâmide têm um terço do volume do cilindro ou prisma de mesma base e altura. Arredonde para 4 casas se precisar.",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10931,7 +11765,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.coordenadas-capacidade-embalagem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quantas caixas realmente cabem?",
         "description": "Sólidos, vistas e planificações. Localize o ponto P pelas três coordenadas a partir do vértice O. Preencha o bloco retangular com caixas cúbicas alinhadas aos eixos, sem cortar caixas. Quantas cabem? Dividir somente os volumes pode ignorar espaços que sobram nas bordas.",
@@ -10953,7 +11787,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA30",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Localize o ponto P pelas três coordenadas a partir do vértice O. Preencha o bloco retangular com caixas cúbicas alinhadas aos eixos, sem cortar caixas. Quantas cabem? Dividir somente os volumes pode ignorar espaços que sobram nas bordas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11274,6 +12121,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Empacotamento e medidas espaciais",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena três dimensões e quantidades inteiras por eixo, distinguindo encaixe de uma simples razão de volumes.",
+              "objective": "Investigar a situação proposta: Localize o ponto P pelas três coordenadas a partir do vértice O. Preencha o bloco retangular com caixas cúbicas alinhadas aos eixos, sem cortar caixas. Quantas cabem? Dividir somente os volumes pode ignorar espaços que sobram nas bordas.",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

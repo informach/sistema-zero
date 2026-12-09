@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-arquiteto",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-arquiteto",
     "title": "Missão Saber · Laboratórios · Arquiteto",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.taxa-de-variacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Descobrir a mudança percentual",
         "description": "Razões e porcentagens. Compare o valor antes e depois. Qual é a variação percentual em relação ao valor inicial? Use um número negativo para uma redução.",
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare o valor antes e depois. Qual é a variação percentual em relação ao valor inicial? Use um número negativo para uma redução.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -341,6 +348,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Taxa de variação percentual",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona diferença absoluta e valor inicial para calcular a mudança relativa e interpretar o sinal.",
+              "objective": "Investigar a situação proposta: Compare o valor antes e depois. Qual é a variação percentual em relação ao valor inicial? Use um número negativo para uma redução.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -361,7 +390,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.pontos-percentuais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pontos percentuais e variação relativa",
         "description": "Razões e porcentagens. Compare as duas taxas. Quantos pontos percentuais a segunda tem a mais que a primeira? Essa diferença não é igual à variação relativa em porcentagem.",
@@ -383,7 +412,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare as duas taxas. Quantos pontos percentuais a segunda tem a mais que a primeira? Essa diferença não é igual à variação relativa em porcentagem.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -688,6 +724,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Comparação de taxas percentuais",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue diferença entre taxas e variação relativa, escolhendo a grandeza correta para responder.",
+              "objective": "Investigar a situação proposta: Compare as duas taxas. Quantos pontos percentuais a segunda tem a mais que a primeira? Essa diferença não é igual à variação relativa em porcentagem.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -708,7 +766,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.porcentagem-de-porcentagem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma parte dentro de outra",
         "description": "Razões e porcentagens. A primeira porcentagem seleciona parte do grupo. A segunda seleciona uma parte apenas desse subgrupo. Que porcentagem do grupo inteiro foi selecionada no fim?",
@@ -730,7 +788,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A primeira porcentagem seleciona parte do grupo. A segunda seleciona uma parte apenas desse subgrupo. Que porcentagem do grupo inteiro foi selecionada no fim?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1035,6 +1100,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Porcentagem de um subgrupo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas referências de inteiro: o grupo original e o subgrupo ao qual se aplica a segunda taxa.",
+              "objective": "Investigar a situação proposta: A primeira porcentagem seleciona parte do grupo. A segunda seleciona uma parte apenas desse subgrupo. Que porcentagem do grupo inteiro foi selecionada no fim?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1055,7 +1142,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.base-percentual",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma parte de cem",
         "description": "Razões e porcentagens. O valor inicial é a base de 100%. Mude a porcentagem e observe a barra. Que quantidade corresponde à porcentagem escolhida?",
@@ -1077,7 +1164,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O valor inicial é a base de 100%. Mude a porcentagem e observe a barra. Que quantidade corresponde à porcentagem escolhida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1382,6 +1476,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Porcentagem de uma quantidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A base e a taxa são explícitas; a tarefa pede a quantidade correspondente a uma única porcentagem.",
+              "objective": "Investigar a situação proposta: O valor inicial é a base de 100%. Mude a porcentagem e observe a barra. Que quantidade corresponde à porcentagem escolhida?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1402,7 +1518,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.razao-sobre-base",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Qual parte é a base?",
         "description": "Razões e porcentagens. Misture as quantidades A e B. A base agora é a mistura inteira, A + B. Quantos por cento da mistura são do ingrediente A?",
@@ -1424,7 +1540,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Misture as quantidades A e B. A base agora é a mistura inteira, A + B. Quantos por cento da mistura são do ingrediente A?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1729,6 +1858,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão entre parte e todo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói a base somando as duas partes e a utiliza para transformar a participação de A em porcentagem.",
+              "objective": "Investigar a situação proposta: Misture as quantidades A e B. A base agora é a mistura inteira, A + B. Quantos por cento da mistura são do ingrediente A?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1749,7 +1900,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.aumento-e-desconto",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Aumentar e depois diminuir",
         "description": "Razões e porcentagens. Teste um aumento e um desconto com a mesma taxa. Você volta ao começo? Calcule o valor final usando a base de cada etapa.",
@@ -1771,7 +1922,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Teste um aumento e um desconto com a mesma taxa. Você volta ao começo? Calcule o valor final usando a base de cada etapa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2076,6 +2234,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Percentuais sucessivos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara duas aplicações da mesma taxa sobre bases diferentes e verifica que aumento e desconto não se anulam.",
+              "objective": "Investigar a situação proposta: Teste um aumento e um desconto com a mesma taxa. Você volta ao começo? Calcule o valor final usando a base de cada etapa.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2096,7 +2276,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.taxa-unitaria",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quanto corresponde a um?",
         "description": "Razões e porcentagens. Uma quantidade de litros percorre a distância indicada. Mantendo o consumo proporcional, quantos quilômetros são percorridos com um litro?",
@@ -2118,7 +2298,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma quantidade de litros percorre a distância indicada. Mantendo o consumo proporcional, quantos quilômetros são percorridos com um litro?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2423,6 +2610,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Taxa unitária",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A proporcionalidade de consumo é dada; calcula diretamente quantos quilômetros correspondem a um litro.",
+              "objective": "Investigar a situação proposta: Uma quantidade de litros percorre a distância indicada. Mantendo o consumo proporcional, quantos quilômetros são percorridos com um litro?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2443,7 +2652,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.grandezas-e-unidades",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Velocidade e unidade",
         "description": "Razões e porcentagens. A distância está em quilômetros e o tempo em horas. Mantendo velocidade constante, qual é a distância percorrida a cada hora?",
@@ -2465,7 +2674,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A distância está em quilômetros e o tempo em horas. Mantendo velocidade constante, qual é a distância percorrida a cada hora?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2770,6 +2986,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão entre grandezas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "As unidades e a hipótese de velocidade constante são fornecidas; basta obter a razão distância por tempo.",
+              "objective": "Investigar a situação proposta: A distância está em quilômetros e o tempo em horas. Mantendo velocidade constante, qual é a distância percorrida a cada hora?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2790,7 +3028,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.inversa-produto-constante",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Mais equipes, menos tempo",
         "description": "Razões e porcentagens. O trabalho total é medido em pessoa-horas. Todos trabalham no mesmo ritmo e sem interferência. Quantas horas cada equipe levará? Confira que pessoas × horas fica constante.",
@@ -2812,7 +3050,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O trabalho total é medido em pessoa-horas. Todos trabalham no mesmo ritmo e sem interferência. Quantas horas cada equipe levará? Confira que pessoas × horas fica constante.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3117,6 +3362,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Proporcionalidade inversa",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona quantidade de pessoas e tempo, mantendo o trabalho total e as hipóteses explícitas de produtividade.",
+              "objective": "Investigar a situação proposta: O trabalho total é medido em pessoa-horas. Todos trabalham no mesmo ritmo e sem interferência. Quantas horas cada equipe levará? Confira que pessoas × horas fica constante.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3137,7 +3404,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.partilha-e-grandezas-compostas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Repartir na razão escolhida",
         "description": "Razões e porcentagens. Reparta o valor total entre A e B na razão indicada pelas fichas. Quanto deve receber A? A soma das duas partes precisa ser o total.",
@@ -3159,7 +3426,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Reparta o valor total entre A e B na razão indicada pelas fichas. Quanto deve receber A? A soma das duas partes precisa ser o total.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3464,6 +3738,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Partilha proporcional",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa passar da razão entre partes à participação no todo e conferir que as partes recompõem a quantidade total.",
+              "objective": "Investigar a situação proposta: Reparta o valor total entre A e B na razão indicada pelas fichas. Quanto deve receber A? A soma das duas partes precisa ser o total.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3484,7 +3780,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.base-e-acima-de-cem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Mais que um inteiro",
         "description": "Razões e porcentagens. Uma porcentagem pode passar de 100%. Compare a barra do resultado com uma e duas barras da base. Qual é o valor da porcentagem escolhida?",
@@ -3506,7 +3802,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma porcentagem pode passar de 100%. Compare a barra do resultado com uma e duas barras da base. Qual é o valor da porcentagem escolhida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3811,6 +4114,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Porcentagem de uma quantidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica diretamente uma porcentagem maior que cem à base e interpreta a comparação com um ou dois inteiros.",
+              "objective": "Investigar a situação proposta: Uma porcentagem pode passar de 100%. Compare a barra do resultado com uma e duas barras da base. Qual é o valor da porcentagem escolhida?",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3831,7 +4156,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.fatores-sucessivos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Multiplicar fatores",
         "description": "Razões e porcentagens. Transforme cada variação percentual em um fator e multiplique os fatores. Qual é o valor final? Somar taxas em bases diferentes pode dar outro resultado.",
@@ -3853,7 +4178,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Transforme cada variação percentual em um fator e multiplique os fatores. Qual é o valor final? Somar taxas em bases diferentes pode dar outro resultado.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4158,6 +4490,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Percentuais sucessivos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Converte taxas em fatores e coordena duas transformações multiplicativas, diferenciando composição de soma de taxas.",
+              "objective": "Investigar a situação proposta: Transforme cada variação percentual em um fator e multiplique os fatores. Qual é o valor final? Somar taxas em bases diferentes pode dar outro resultado.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4178,7 +4532,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.recuperar-base",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Desfazer a variação",
         "description": "Razões e porcentagens. Conhecemos o valor final e a taxa aplicada uma vez. Recupere a base dividindo pelo fator. Uma redução de 20% deixa 80% da base.",
@@ -4200,7 +4554,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Conhecemos o valor final e a taxa aplicada uma vez. Recupere a base dividindo pelo fator. Uma redução de 20% deixa 80% da base.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4505,6 +4866,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Porcentagem e operação inversa",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Reconhece a fração da base que restou e desfaz a variação por divisão pelo fator correspondente.",
+              "objective": "Investigar a situação proposta: Conhecemos o valor final e a taxa aplicada uma vez. Recupere a base dividindo pelo fator. Uma redução de 20% deixa 80% da base.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4525,7 +4908,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l03.promocoes-impostos-e-critica",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Desconto seguido de imposto",
         "description": "Razões e porcentagens. O primeiro ajuste representa a promoção e o segundo é o imposto sobre o preço já ajustado. Qual é o total? Neste modelo didático, ambos são aplicados uma vez e não há outras taxas.",
@@ -4547,7 +4930,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O primeiro ajuste representa a promoção e o segundo é o imposto sobre o preço já ajustado. Qual é o total? Neste modelo didático, ambos são aplicados uma vez e não há outras taxas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4852,6 +5242,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Percentuais sucessivos em preços",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica desconto e imposto na ordem indicada e mantém a base correta de cada transformação.",
+              "objective": "Investigar a situação proposta: O primeiro ajuste representa a promoção e o segundo é o imposto sobre o preço já ajustado. Qual é o total? Neste modelo didático, ambos são aplicados uma vez e não há outras taxas.",
+              "prerequisites": [
+                "Relacionar parte e total e usar multiplicação e divisão nos cálculos indicados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4872,7 +5284,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.coloracao-triminos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Três casas em forma de L",
         "description": "Construção de figuras e áreas. Mova e gire a peça de três casas em forma de L sobre uma pintura de xadrez. Quantas cores diferentes ela cobre? Registre também quantas casas de cada cor aparecem. Testar posições ajuda a formular a ideia; explique pela vizinhança por que ela vale em todas as posições.",
@@ -4894,7 +5306,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova e gire a peça de três casas em forma de L sobre uma pintura de xadrez. Quantas cores diferentes ela cobre? Registre também quantas casas de cada cor aparecem. Testar posições ajuda a formular a ideia; explique pela vizinhança por que ela vale em todas as posições.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5387,6 +5806,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Transformações e invariantes de cor",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige passar de exemplos de posições a uma explicação pela vizinhança que valha em todas as posições da peça.",
+              "objective": "Investigar a situação proposta: Mova e gire a peça de três casas em forma de L sobre uma pintura de xadrez. Quantas cores diferentes ela cobre? Registre também quantas casas de cada cor aparecem. Testar posições ajuda a formular a ideia; explique pela vizinhança por que ela vale em todas as posições.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5407,7 +5846,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.decompor-e-recortar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Recortar sem criar área",
         "description": "Construção de figuras e áreas. Selecione uma peça pintada e mova para um espaço vazio. Compare a figura antes e depois. Quantos quadradinhos formam a área atual? Mover conserva a quantidade de peças.",
@@ -5429,7 +5868,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Selecione uma peça pintada e mova para um espaço vazio. Compare a figura antes e depois. Quantos quadradinhos formam a área atual? Mover conserva a quantidade de peças.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5922,6 +6368,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Conservação de área",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Move uma unidade sem criar nem retirar peças e verifica diretamente a conservação da contagem.",
+              "objective": "Investigar a situação proposta: Selecione uma peça pintada e mova para um espaço vazio. Compare a figura antes e depois. Quantos quadradinhos formam a área atual? Mover conserva a quantidade de peças.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5942,7 +6408,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.area-coordenadas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Área pelos vértices",
         "description": "Construção de figuras e áreas. Mova os três vértices do triângulo. Observe sua posição no plano. Qual é a área em unidades quadradas? Use base e altura ou a decomposição no retângulo que o envolve.",
@@ -5964,7 +6430,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova os três vértices do triângulo. Observe sua posição no plano. Qual é a área em unidades quadradas? Use base e altura ou a decomposição no retângulo que o envolve.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6461,6 +6934,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Área no plano cartesiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona posições dos vértices, base e altura e escolhe decomposição ou expressão de área.",
+              "objective": "Investigar a situação proposta: Mova os três vértices do triângulo. Observe sua posição no plano. Qual é a área em unidades quadradas? Use base e altura ou a decomposição no retângulo que o envolve.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6481,7 +6974,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.escalas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Da planta à construção",
         "description": "Transformações e semelhança. Amplie ou reduza o retângulo pelo fator indicado. Todos os comprimentos usam a mesma unidade. Qual será a medida do lado horizontal da imagem?",
@@ -6503,7 +6996,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Amplie ou reduza o retângulo pelo fator indicado. Todos os comprimentos usam a mesma unidade. Qual será a medida do lado horizontal da imagem?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6816,6 +7316,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Escalas e comprimentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica um fator de escala explícito a um lado identificado, mantendo a unidade de comprimento.",
+              "objective": "Investigar a situação proposta: Amplie ou reduza o retângulo pelo fator indicado. Todos os comprimentos usam a mesma unidade. Qual será a medida do lado horizontal da imagem?",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6836,7 +7358,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.forma-e-razao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Mudar o tamanho mantendo a forma",
         "description": "Transformações e semelhança. Mude o fator que multiplica os dois lados do retângulo. Um fator menor que 1 reduz a figura. Qual é a nova medida horizontal? A razão entre lados correspondentes deve ser a mesma.",
@@ -6858,7 +7380,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude o fator que multiplica os dois lados do retângulo. Um fator menor que 1 reduz a figura. Qual é a nova medida horizontal? A razão entre lados correspondentes deve ser a mesma.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7171,6 +7700,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Escalas e comprimentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Usa o mesmo fator nos lados e calcula diretamente um comprimento da imagem, incluindo redução.",
+              "objective": "Investigar a situação proposta: Mude o fator que multiplica os dois lados do retângulo. Um fator menor que 1 reduz a figura. Qual é a nova medida horizontal? A razão entre lados correspondentes deve ser a mesma.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7191,7 +7742,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.escala-e-area",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Lados em dobro, área em quanto?",
         "description": "Transformações e semelhança. Mude os dois lados do retângulo pelo mesmo fator. Qual é a área do segundo retângulo? Compare o fator de comprimento com o fator de área.",
@@ -7213,7 +7764,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude os dois lados do retângulo pelo mesmo fator. Qual é a área do segundo retângulo? Compare o fator de comprimento com o fator de área.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7526,6 +8090,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e razão de áreas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena dois comprimentos multiplicados pelo mesmo fator e compara a razão linear com a razão de áreas.",
+              "objective": "Investigar a situação proposta: Mude os dois lados do retângulo pelo mesmo fator. Qual é a área do segundo retângulo? Compare o fator de comprimento com o fator de área.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7546,7 +8132,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.criterios",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O que garante a semelhança?",
         "description": "Transformações e semelhança. Compare os retângulos, as razões dos lados correspondentes e seus ângulos retos. Explique por que são semelhantes. Diga também por que só ter um par de lados proporcionais não bastaria para figuras quaisquer.",
@@ -7568,7 +8154,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare os retângulos, as razões dos lados correspondentes e seus ângulos retos. Explique por que são semelhantes. Diga também por que só ter um par de lados proporcionais não bastaria para figuras quaisquer.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7877,6 +8470,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Condições de semelhança",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Justifica semelhança coordenando ângulos e razões e explica por que uma condição isolada não basta.",
+              "objective": "Investigar a situação proposta: Compare os retângulos, as razões dos lados correspondentes e seus ângulos retos. Explique por que são semelhantes. Diga também por que só ter um par de lados proporcionais não bastaria para figuras quaisquer.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7897,7 +8512,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.pontos-quadrantes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Sinais no plano",
         "description": "Caminhos e coordenadas. Mova o ponto A pelo plano. Em qual quadrante ele está? Pontos nos eixos não pertencem a quadrantes.",
@@ -7919,7 +8534,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova o ponto A pelo plano. Em qual quadrante ele está? Pontos nos eixos não pertencem a quadrantes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8228,6 +8850,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Localização no plano cartesiano",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Usa os sinais de duas coordenadas para reconhecer uma região, distinguindo os pontos sobre os eixos.",
+              "objective": "Investigar a situação proposta: Mova o ponto A pelo plano. Em qual quadrante ele está? Pontos nos eixos não pertencem a quadrantes.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8248,7 +8892,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.deslocamentos-caminhos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Caminho e deslocamento",
         "description": "Caminhos e coordenadas. Faça um percurso e compare seu comprimento com a mudança de posição. Qual é a coordenada x da posição final? Voltar sobre os próprios passos aumenta o caminho, mas pode anular o deslocamento.",
@@ -8270,7 +8914,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Faça um percurso e compare seu comprimento com a mudança de posição. Qual é a coordenada x da posição final? Voltar sobre os próprios passos aumenta o caminho, mas pode anular o deslocamento.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8583,6 +9240,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Percurso e deslocamento",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona comandos e posição final e distingue comprimento percorrido de mudança de posição.",
+              "objective": "Investigar a situação proposta: Faça um percurso e compare seu comprimento com a mudança de posição. Qual é a coordenada x da posição final? Voltar sobre os próprios passos aumenta o caminho, mas pode anular o deslocamento.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8603,7 +9282,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.distancias-e-areas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um retângulo entre pontos",
         "description": "Caminhos e coordenadas. A e B são vértices opostos de um retângulo com lados paralelos aos eixos. Ajuste os pontos. Qual é a área desse retângulo?",
@@ -8625,7 +9304,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A e B são vértices opostos de um retângulo com lados paralelos aos eixos. Ajuste os pontos. Qual é a área desse retângulo?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8938,6 +9630,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Área no plano cartesiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Obtém dois comprimentos a partir das coordenadas de vértices opostos e os relaciona à área.",
+              "objective": "Investigar a situação proposta: A e B são vértices opostos de um retângulo com lados paralelos aos eixos. Ajuste os pontos. Qual é a área desse retângulo?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8958,7 +9672,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.problemas-com-transformacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Deslocar no plano",
         "description": "Caminhos e coordenadas. Construa uma translação em passos horizontais e verticais. Qual é a coordenada x final do ponto A? Compare a ordem dos passos com o deslocamento total.",
@@ -8980,7 +9694,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa uma translação em passos horizontais e verticais. Qual é a coordenada x final do ponto A? Compare a ordem dos passos com o deslocamento total.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9293,6 +10014,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Translação e composição de deslocamentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena movimentos horizontais e verticais e compara a ordem das etapas com o deslocamento resultante.",
+              "objective": "Investigar a situação proposta: Construa uma translação em passos horizontais e verticais. Qual é a coordenada x final do ponto A? Compare a ordem dos passos com o deslocamento total.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9313,7 +10056,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.traduzir-e-resolver",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Objetos viram uma equação",
         "description": "Balanças e álgebra. Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
@@ -9335,7 +10078,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9636,6 +10386,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e equivalência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a representação por objetos à igualdade algébrica e mantém equivalência nas transformações.",
+              "objective": "Investigar a situação proposta: Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9656,7 +10428,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.dois-lados-e-parenteses",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A mesma operação nos dois lados",
         "description": "Balanças e álgebra. Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
@@ -9678,7 +10450,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9979,6 +10758,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e equivalência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena transformações nos dois membros e verifica a solução, distinguindo igualdade impossível ou válida para todos os valores.",
+              "objective": "Investigar a situação proposta: Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9999,7 +10800,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.modelar-e-interpretar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O preço de cada viagem",
         "description": "Balanças e álgebra. Um serviço cobra a por viagem mais uma taxa b; o outro cobra c por viagem mais uma taxa d. Para que quantidade x os custos ficam iguais? Discuta se a resposta faz sentido no contexto (viagens inteiras e não negativas).",
@@ -10021,7 +10822,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um serviço cobra a por viagem mais uma taxa b; o outro cobra c por viagem mais uma taxa d. Para que quantidade x os custos ficam iguais? Discuta se a resposta faz sentido no contexto (viagens inteiras e não negativas).\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10322,6 +11130,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Modelagem por equações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além de resolver a igualdade, deve interpretar as restrições do contexto e rejeitar quantidades inadequadas de viagens.",
+              "objective": "Investigar a situação proposta: Um serviço cobra a por viagem mais uma taxa b; o outro cobra c por viagem mais uma taxa d. Para que quantidade x os custos ficam iguais? Discuta se a resposta faz sentido no contexto (viagens inteiras e não negativas).",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10342,7 +11172,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.sistemas-substituir-eliminar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas condições ao mesmo tempo",
         "description": "Balanças e álgebra. As duas linhas impõem condições a x e y. Descubra o par que serve nas duas. Escreva x; y, nessa ordem. Se não houver solução única, responda “nenhuma” ou “infinitas”.",
@@ -10364,7 +11194,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As duas linhas impõem condições a x e y. Descubra o par que serve nas duas. Escreva x; y, nessa ordem. Se não houver solução única, responda “nenhuma” ou “infinitas”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10669,6 +11506,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Sistemas de equações lineares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe substituição ou eliminação para satisfazer as duas condições e interpreta ausência ou multiplicidade de soluções.",
+              "objective": "Investigar a situação proposta: As duas linhas impõem condições a x e y. Descubra o par que serve nas duas. Escreva x; y, nessa ordem. Se não houver solução única, responda “nenhuma” ou “infinitas”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10689,7 +11548,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.modelar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Monte um modelo e confira",
         "description": "Balanças e álgebra. Um serviço cobra a por viagem mais uma taxa b; o outro cobra c por viagem mais uma taxa d. Para que quantidade x os custos ficam iguais? Discuta se a resposta faz sentido no contexto (viagens inteiras e não negativas).",
@@ -10711,7 +11570,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um serviço cobra a por viagem mais uma taxa b; o outro cobra c por viagem mais uma taxa d. Para que quantidade x os custos ficam iguais? Discuta se a resposta faz sentido no contexto (viagens inteiras e não negativas).\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11012,6 +11878,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Modelagem por equações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona dois modelos de custo, encontra a igualdade e avalia se a solução respeita o contexto de viagens inteiras e não negativas.",
+              "objective": "Investigar a situação proposta: Um serviço cobra a por viagem mais uma taxa b; o outro cobra c por viagem mais uma taxa d. Para que quantidade x os custos ficam iguais? Discuta se a resposta faz sentido no contexto (viagens inteiras e não negativas).",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11032,7 +11920,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.pa-termo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. A sequência começa no valor inicial e muda pelo passo indicado. Qual é o termo da posição escolhida? Relacione a posição n com as n − 1 mudanças desde o começo.",
@@ -11054,7 +11942,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A sequência começa no valor inicial e muda pelo passo indicado. Qual é o termo da posição escolhida? Relacione a posição n com as n − 1 mudanças desde o começo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11351,6 +12246,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Termo de progressão aritmética",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O valor inicial e a razão são explícitos; aplica a relação entre posição n e n−1 incrementos.",
+              "objective": "Investigar a situação proposta: A sequência começa no valor inicial e muda pelo passo indicado. Qual é o termo da posição escolhida? Relacione a posição n com as n − 1 mudanças desde o começo.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11371,7 +12288,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.pa-soma",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. As barras representam os termos de uma PA. Qual é a soma desde a posição 1 até a posição indicada? Forme pares do primeiro com o último termo.",
@@ -11393,7 +12310,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As barras representam os termos de uma PA. Qual é a soma desde a posição 1 até a posição indicada? Forme pares do primeiro com o último termo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11690,6 +12614,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Soma de progressão aritmética",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona termos extremos, número de posições e soma acumulada utilizando pares de mesmo total.",
+              "objective": "Investigar a situação proposta: As barras representam os termos de uma PA. Qual é a soma desde a posição 1 até a posição indicada? Forme pares do primeiro com o último termo.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11710,7 +12656,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.recorrencia-afim",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A saída volta para a máquina",
         "description": "Padrões e sequências. Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
@@ -11732,7 +12678,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12009,6 +12968,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Recorrência afim",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Atualiza o estado por multiplicação e adição e diferencia essa dependência da soma de dois termos anteriores.",
+              "objective": "Investigar a situação proposta: Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12029,7 +13010,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.maquinas-condicionais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A regra depende da entrada",
         "description": "Padrões e sequências. Aplique a regra indicada exatamente uma vez por passo. Qual é a saída depois dos passos escolhidos? Para a regra par/ímpar, escolha o ramo usando o número atual, não o inicial. Experimentar casos não prova que todos terminam em 1.",
@@ -12051,7 +13032,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Aplique a regra indicada exatamente uma vez por passo. Qual é a saída depois dos passos escolhidos? Para a regra par/ímpar, escolha o ramo usando o número atual, não o inicial. Experimentar casos não prova que todos terminam em 1.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12324,6 +13312,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Algoritmos com condição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a condição ao estado atualizado a cada passo e distingue simulação finita de uma afirmação sobre toda execução.",
+              "objective": "Investigar a situação proposta: Aplique a regra indicada exatamente uma vez por passo. Qual é a saída depois dos passos escolhidos? Para a regra par/ímpar, escolha o ramo usando o número atual, não o inicial. Experimentar casos não prova que todos terminam em 1.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12344,7 +13354,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.invariante",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O resto que o processo conserva",
         "description": "Números, divisores e restos. Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
@@ -12366,7 +13376,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12667,6 +13690,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de resto",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue exemplos de uma prova de impossibilidade e justifica a condição que permanece em todas as operações.",
+              "objective": "Investigar a situação proposta: Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12687,7 +13732,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.paridade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.",
@@ -12709,7 +13754,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13010,6 +14062,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Paridade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A organização em pares torna explícito o critério de classificação como par ou ímpar.",
+              "objective": "Investigar a situação proposta: Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13030,7 +14104,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.ciclos-e-algarismos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Calcule o resto de n elevado ao expoente indicado, usando o módulo escolhido. Acompanhe os restos das potências; não é necessário calcular uma potência enorme. Módulo 10 revela o algarismo das unidades.",
@@ -13052,7 +14126,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Calcule o resto de n elevado ao expoente indicado, usando o módulo escolhido. Acompanhe os restos das potências; não é necessário calcular uma potência enorme. Módulo 10 revela o algarismo das unidades.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13353,6 +14440,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Ciclos de restos de potências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica ciclos de potências e usa sua estrutura para evitar cálculos extensos, justificando a redução pelo período.",
+              "objective": "Investigar a situação proposta: Calcule o resto de n elevado ao expoente indicado, usando o módulo escolhido. Acompanhe os restos das potências; não é necessário calcular uma potência enorme. Módulo 10 revela o algarismo das unidades.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13373,7 +14482,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.quociente-e-resto",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
@@ -13395,7 +14504,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13696,6 +14818,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Divisão e resto",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Interpreta a divisão na montagem e explica a restrição que impede um resto maior ou igual ao divisor.",
+              "objective": "Investigar a situação proposta: Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13716,7 +14860,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.aritmetica-modular",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
@@ -13738,7 +14882,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14039,6 +15190,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e ciclos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona deslocamentos no relógio à retirada de voltas completas e explica a preservação da classe de resto.",
+              "objective": "Investigar a situação proposta: Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14059,7 +15232,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.multiplas-condicoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Encontre o menor inteiro não negativo que deixa os dois restos indicados. Se as condições forem incompatíveis, escreva “nenhum”. O padrão se repete a cada MMC dos divisores.",
@@ -14081,7 +15254,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Encontre o menor inteiro não negativo que deixa os dois restos indicados. Se as condições forem incompatíveis, escreva “nenhum”. O padrão se repete a cada MMC dos divisores.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14382,6 +15568,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Condições simultâneas de restos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas classes de resto, procura o menor representante e analisa incompatibilidade e repetição pelo MMC.",
+              "objective": "Investigar a situação proposta: Encontre o menor inteiro não negativo que deixa os dois restos indicados. Se as condições forem incompatíveis, escreva “nenhum”. O padrão se repete a cada MMC dos divisores.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14402,7 +15610,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.restos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
@@ -14424,7 +15632,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14725,6 +15946,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Divisão e resto",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena quantidade, tamanho do grupo e sobra e justifica a condição geral do resto.",
+              "objective": "Investigar a situação proposta: Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14745,7 +15988,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.processos-invariantes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O resto que o processo conserva",
         "description": "Números, divisores e restos. Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
@@ -14767,7 +16010,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15068,6 +16324,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de resto",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma propriedade preservada em todos os passos e distinguir tentativa finita de argumento geral.",
+              "objective": "Investigar a situação proposta: Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15088,7 +16366,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.produto",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Decisões em sequência",
         "description": "Casos, combinações e gavetas. Uma senha tem um símbolo da primeira lista e um da segunda. Quantas senhas existem?",
@@ -15110,7 +16388,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma senha tem um símbolo da primeira lista e um da segunda. Quantas senhas existem?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15375,6 +16660,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Princípio multiplicativo",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "As duas etapas são independentes e explícitas; organiza ou multiplica as opções e explica a contagem.",
+              "objective": "Investigar a situação proposta: Uma senha tem um símbolo da primeira lista e um da segunda. Quantas senhas existem?",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15395,7 +16702,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.filas-anagramas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Filas com letras repetidas",
         "description": "Casos, combinações e gavetas. Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
@@ -15417,7 +16724,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15690,6 +17004,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Permutações com repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica que a posição da única letra distinta determina a palavra, sem contar trocas entre letras iguais.",
+              "objective": "Investigar a situação proposta: Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15710,7 +17046,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.escolhas-sem-ordem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma equipe, sem cargos",
         "description": "Casos, combinações e gavetas. Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
@@ -15732,7 +17068,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16005,6 +17348,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Combinações sem ordem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Organiza equipes e elimina as diferentes ordens que representam a mesma seleção.",
+              "objective": "Investigar a situação proposta: Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16025,7 +17390,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.restricoes-caminhos-e-distribuicoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Caminhos com passos obrigatórios",
         "description": "Casos, combinações e gavetas. Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 2 passos D e 2 passos C.",
@@ -16047,7 +17412,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 2 passos D e 2 passos C.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16320,6 +17692,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem de percursos restritos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena quantidades fixas de passos e proibição de adjacência, eliminando ordens inválidas e duplicatas.",
+              "objective": "Investigar a situação proposta: Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 2 passos D e 2 passos C.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16340,7 +17734,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.complementar-inclusao-exclusao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Sobreposição entre conjuntos",
         "description": "Casos, combinações e gavetas. Nos números de 1 até o limite, conte os múltiplos de A OU de B. Mostre quais foram contados duas vezes.",
@@ -16362,7 +17756,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Nos números de 1 até o limite, conte os múltiplos de A OU de B. Mostre quais foram contados duas vezes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16627,6 +18034,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Inclusão e exclusão",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena dois conjuntos com interseção e corrige a dupla contagem dos elementos que atendem às duas condições.",
+              "objective": "Investigar a situação proposta: Nos números de 1 até o limite, conte os múltiplos de A OU de B. Mostre quais foram contados duas vezes.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16647,7 +18076,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.contagem-dupla",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Conte as pontas e os pares",
         "description": "Casos, combinações e gavetas. Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
@@ -16669,7 +18098,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16942,6 +18378,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem de pares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a contagem por pessoa à contagem de pares e justifica a divisão por dois.",
+              "objective": "Investigar a situação proposta: Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16962,7 +18420,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.teto-media",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A média e a garantia",
         "description": "Casos, combinações e gavetas. Qual é a menor quantidade que podemos garantir em alguma caixa? Compare a média com o próximo inteiro.",
@@ -16984,7 +18442,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA35",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é a menor quantidade que podemos garantir em alguma caixa? Compare a média com o próximo inteiro.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17245,6 +18716,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Média e garantia de ocupação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona média não inteira e cota inteira e justifica por que alguma caixa precisa atingir o próximo inteiro.",
+              "objective": "Investigar a situação proposta: Qual é a menor quantidade que podemos garantir em alguma caixa? Compare a média com o próximo inteiro.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17265,7 +18758,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.algarismos-e-restricoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Números com condições nos algarismos",
         "description": "Casos, combinações e gavetas. Escolha as restrições e conte os números válidos. Números não começam por zero neste roteiro; uma condição adicional pode reduzir o conjunto até ficar vazio.",
@@ -17287,7 +18780,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha as restrições e conte os números válidos. Números não começam por zero neste roteiro; uma condição adicional pode reduzir o conjunto até ficar vazio.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17568,6 +19068,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem com restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena posição, repetição, zero inicial e condições adicionais, considerando também um conjunto vazio de resultados.",
+              "objective": "Investigar a situação proposta: Escolha as restrições e conte os números válidos. Números não começam por zero neste roteiro; uma condição adicional pode reduzir o conjunto até ficar vazio.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

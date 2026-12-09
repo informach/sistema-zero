@@ -16,6 +16,13 @@ import {
 import type { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
 import type { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
 import type { CreationCutInventory } from '../../src/domain/creations/creation-cut-inventory'
+import {
+  CREATION_ANCHORING_VERSION,
+  type CreationAnchoringPreview,
+  CreationAnchoringPreviewSchema,
+  type CreationAnchoringResult,
+  creationAnchoringOperationId,
+} from '../../src/domain/creations/creation-subject-anchoring'
 import type { CreationHistoryImportRepository } from '../../src/domain/ports/creation-history-import.port'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { creationSourceCutAdminRoutes } from '../../src/interfaces/http/routes/creation-source-cut-admin.routes'
@@ -28,7 +35,11 @@ const sha = (c: string) => c.repeat(64)
 const NOW = Date.parse('2026-12-08T12:00:00.000Z')
 
 function fixture(
-  options: { mode?: 'legacy' | 'frozen'; environment?: 'staging' | 'local' | null } = {},
+  options: {
+    mode?: 'legacy' | 'frozen'
+    environment?: 'staging' | 'local' | null
+    anchoring?: CreationSubjectAnchoringService
+  } = {},
 ) {
   let now = NOW
   const calls: { step: string; input: Record<string, unknown> }[] = []
@@ -69,7 +80,7 @@ function fixture(
       throw new Error('sem corte aberto')
     },
   } as unknown as CreationSourceCutService
-  const anchoring = {} as CreationSubjectAnchoringService
+  const anchoring = options.anchoring ?? ({} as CreationSubjectAnchoringService)
   const service = new CreationCutAdminService({
     environment: options.environment === undefined ? 'local' : options.environment,
     secret: 'segredo-interno-do-members',
@@ -261,6 +272,140 @@ describe('virada das criações pela administração: o serviço', () => {
       () => f.service.preview(actor, 'precopy', { operation }),
     ])
       expect(await refusal(work)).toBeInstanceOf(CreationCutAdminEnvironmentError)
+  })
+
+  test('depois da virada: ancorar em canonical pela página, com a prévia, a palavra ANCORAR e sem login recente', async () => {
+    const historyKid = { kind: 'learner_profile' as const, profileId: randomUUID() },
+      v1Kid = { kind: 'learner_profile' as const, profileId: randomUUID() }
+    const planned = {
+      subject: historyKid,
+      operationId: creationAnchoringOperationId(operation, historyKid),
+      domains: [
+        'creations' as const,
+        'gamification' as const,
+        'curriculum' as const,
+        'persona' as const,
+      ],
+      expectedSnapshots: (['creations', 'gamification', 'curriculum', 'persona'] as const).map(
+        (domain) => ({ domain, snapshotHash: sha('a') }),
+      ),
+    }
+    const stats = {
+      subjects: 1,
+      inspections: 1,
+      inspectionSplits: 0,
+      lifecycleReads: 1,
+      elapsedMs: 10,
+      subjectsPerMinute: 6000,
+    }
+    // A prévia em canonical: só quem tem histórico sem âncora e sem V1; o dono V1 fica pulado.
+    const canonicalPreview: CreationAnchoringPreview = CreationAnchoringPreviewSchema.parse({
+      version: CREATION_ANCHORING_VERSION,
+      kind: 'previa',
+      operation,
+      environment: 'local',
+      database: 'descartavel',
+      databaseFingerprint: sha('1'),
+      takenAt: '2026-12-09T12:00:00.000000Z',
+      sourceMode: 'canonical',
+      policy: { archivedProfiles: 'convert' },
+      owners: { learnerProfile: 2, adultAccount: 0 },
+      historyOnly: { learnerProfile: 1, adultAccount: 0 },
+      alreadyAnchored: { learnerProfile: 1, adultAccount: 0 },
+      skipped: [{ subject: v1Kid, reason: 'canonical_v1_history' }],
+      needsReview: [],
+      batches: [[planned]],
+      stats,
+    })
+    const anchoringCalls: { method: string; input: unknown }[] = []
+    const anchoring = {
+      preview: async (_actor: unknown, input: unknown) => {
+        anchoringCalls.push({ method: 'preview', input })
+        return canonicalPreview
+      },
+      apply: async (
+        _actor: unknown,
+        previewInput: CreationAnchoringPreview,
+        input: unknown,
+        result: CreationAnchoringResult,
+      ) => {
+        anchoringCalls.push({ method: 'apply', input })
+        for (const item of previewInput.batches.flat())
+          result.outcomes.push({
+            subject: item.subject,
+            operationId: item.operationId,
+            domains: item.domains,
+            state: 'applied',
+            reason: null,
+            transactionMs: 12,
+            shareHeldMs: 6,
+          })
+        result.stats.subjects = previewInput.batches.flat().length
+        result.finishedAt = new Date(NOW).toISOString()
+        return result
+      },
+    } as unknown as CreationSubjectAnchoringService
+    const f = fixture({ anchoring })
+    const preview = await f.service.preview(actor, 'qualify', { operation })
+    expect(preview).toMatchObject({
+      step: 'qualify',
+      operation,
+      sourceMode: 'canonical',
+      requires: { confirmation: 'ANCORAR', acceptSkips: null, force: null, recentLogin: false },
+    })
+    expect(preview.summary).toEqual({
+      owners: { learnerProfile: 2, adultAccount: 0 },
+      historyOnly: { learnerProfile: 1, adultAccount: 0 },
+      alreadyAnchored: { learnerProfile: 1, adultAccount: 0 },
+      planned: 1,
+      batches: 1,
+      skipped: { canonical_v1_history: 1 },
+      needsReview: 0,
+    })
+    // Nenhum id na tela: os sujeitos ficam no selo.
+    const visible = JSON.stringify({ ...preview, token: '' })
+    expect(visible).not.toContain(historyKid.profileId)
+    expect(visible).not.toContain(v1Kid.profileId)
+    expect(anchoringCalls).toEqual([
+      { method: 'preview', input: { operation, environment: 'local' } },
+    ])
+    expect(
+      await refusal(() =>
+        f.service.apply(actor, 'qualify', { token: preview.token, confirmation: 'ANCORA' }, null),
+      ),
+    ).toBeInstanceOf(CreationCutAdminRefusedError)
+    expect(anchoringCalls.filter((call) => call.method === 'apply')).toEqual([])
+    // Ancorar não pede login recente (como antes da virada): a hora antiga do login aplica.
+    const applied = await f.service.apply(
+      actor,
+      'qualify',
+      { token: preview.token, confirmation: 'ANCORAR' },
+      null,
+    )
+    expect(applied).toEqual({
+      step: 'qualify',
+      operation,
+      sourceMode: 'canonical',
+      summary: {
+        planned: 1,
+        handledBefore: 0,
+        handledNow: 1,
+        outcomes: { applied: 1 },
+        partial: 0,
+      },
+      partial: false,
+      token: null,
+    })
+    expect(anchoringCalls.at(-1)).toEqual({
+      method: 'apply',
+      input: {
+        operation,
+        environment: 'local',
+        pauseMs: 200,
+        lockTimeoutMs: 300,
+        budgetMs: 60_000,
+      },
+    })
   })
 
   test('o estado: a fonte, os sujeitos por motivo e a pré-cópia planejada e medida, sem ids', async () => {

@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-inventor",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-inventor",
     "title": "Missão Saber · Inventor",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "fracoes-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O tamanho de uma parte",
         "description": "Identifique o inteiro e divida-o em partes iguais.",
@@ -83,7 +83,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma fração compara partes iguais com um inteiro de referência. Antes de calcular, diga o que representa o inteiro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -875,6 +888,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a relação parte–todo com inteiros explícitos e divisão em partes iguais; mesmo os cálculos em duas operações seguem a mesma relação fornecida.",
+              "objective": "Identifique o inteiro e divida-o em partes iguais.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -895,7 +930,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "fracoes-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Inteiros diferentes",
         "description": "Compare frações preservando o inteiro de referência.",
@@ -964,7 +999,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Duas frações com o mesmo nome podem representar quantidades diferentes se os inteiros mudam. Para comparar quantidades, calcule cada parte usando seu próprio inteiro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1756,6 +1810,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara frações de inteiros diferentes e reconstrói um inteiro a partir de uma parte, além de usar equivalência para comparar.",
+              "objective": "Compare frações preservando o inteiro de referência.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1776,7 +1852,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "fracoes-formatos",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Quatro jeitos de mostrar uma ideia",
         "description": "Representar, calcular, ordenar e justificar relações entre frações.",
@@ -1827,7 +1903,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma ideia matemática pode aparecer como escolha, número, sequência de passos ou explicação escrita.\n\nAjuste uma barra e faça uma previsão antes de responder. O laboratório também apresenta em texto os valores inicial, intermediário e final.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2361,6 +2456,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Articula representação fracionária e decimal, cálculo de parte e comparação justificada sem recorrer ao decimal.",
+              "objective": "Representar, calcular, ordenar e justificar relações entre frações.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2381,7 +2498,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "fracoes-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Frações em relações",
         "description": "Relacionar parte, todo, razão e equivalência.",
@@ -2486,7 +2603,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma fração descreve uma relação; identifique inteiro, partes iguais e quantidade tomada.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3702,6 +3850,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena parte, inteiro, equivalência e razão, alternando cálculo de parte, comparação e divisão por uma medida fracionária.",
+              "objective": "Relacionar parte, todo, razão e equivalência.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3722,7 +3892,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "fracoes-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Frações em várias etapas",
         "description": "Combinar frações em escalas, somas e divisões.",
@@ -3827,7 +3997,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em problemas de várias etapas, preserve a unidade e registre o que cada fração representa.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5043,6 +5244,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina equivalência, proximidade de um inteiro e divisão por fração; a troca dos números não modifica a estrutura de raciocínio da atividade anterior.",
+              "objective": "Combinar frações em escalas, somas e divisões.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5063,7 +5286,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "fracoes-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Frações para argumentar",
         "description": "Escolher referências e sustentar comparações entre frações.",
@@ -5168,7 +5391,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comparar bem exige uma referência comum, uma equivalência ou um limite que possa ser explicado.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6384,6 +6638,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além das operações com frações, exige justificar a relação geral entre divisão por fração e multiplicação pelo inverso; a argumentação sustenta o aprofundamento.",
+              "objective": "Escolher referências e sustentar comparações entre frações.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6404,7 +6680,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "porcentagem-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Cem partes, uma referência",
         "description": "Localize a quantidade sobre a qual a porcentagem atua.",
@@ -6473,7 +6749,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Porcentagem significa partes em cada cem. Dez por cento é um décimo; 25% é um quarto; 50% é metade. O total de referência vem antes da conta.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7265,6 +7554,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagens e bases de comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Alterna parte, porcentagem, valor final e base desconhecida; precisa decidir qual quantidade corresponde ao inteiro em cada caso.",
+              "objective": "Localize a quantidade sobre a qual a porcentagem atua.",
+              "prerequisites": [
+                "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7285,7 +7596,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "porcentagem-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quando a base muda",
         "description": "Aplique cada porcentagem à quantidade daquele momento.",
@@ -7354,7 +7665,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mudanças sucessivas atuam sobre bases diferentes. Recalcule o valor após a primeira mudança e use esse resultado como referência da segunda.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8146,6 +8470,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagens e bases de comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena bases que mudam em duas etapas, compara desconto absoluto e relativo e recupera o preço inicial.",
+              "objective": "Aplique cada porcentagem à quantidade daquele momento.",
+              "prerequisites": [
+                "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8166,7 +8512,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "porcentagem-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "A base da porcentagem",
         "description": "Interpretar porcentagem como uma razão sobre uma base.",
@@ -8271,7 +8617,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Porcentagem sempre compara uma parte com uma base tomada como cem.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9503,6 +9868,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagens e bases de comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena parte, base, taxa e valor após mudanças; explica a necessidade de uma referência definida para cada porcentagem.",
+              "objective": "Interpretar porcentagem como uma razão sobre uma base.",
+              "prerequisites": [
+                "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9523,7 +9910,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "porcentagem-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Mudanças percentuais",
         "description": "Distinguir aumento, desconto e mudanças sucessivas.",
@@ -9628,7 +10015,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A base pode mudar depois de cada aumento ou redução; anote-a em cada etapa.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10852,6 +11258,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagens e bases de comparação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar por que variações percentuais iguais com bases diferentes não se anulam; a explicação da estrutura vai além de executar as contas.",
+              "objective": "Distinguir aumento, desconto e mudanças sucessivas.",
+              "prerequisites": [
+                "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10872,7 +11300,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "porcentagem-5",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Porcentagens de trás para frente",
         "description": "Recuperar bases desconhecidas e verificar resultados percentuais.",
@@ -10977,7 +11405,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando o valor final é conhecido, use o fator percentual para reconstruir o ponto de partida.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12201,6 +12648,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagens e bases de comparação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Recupera bases desconhecidas e justifica o procedimento inverso de uma variação, distinguindo taxa, fator multiplicativo e valor inicial.",
+              "objective": "Recuperar bases desconhecidas e verificar resultados percentuais.",
+              "prerequisites": [
+                "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12221,7 +12690,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "precos-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O preço de cada unidade",
         "description": "Compare ofertas usando uma mesma unidade.",
@@ -12290,7 +12759,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13082,6 +13564,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços e custo de uso",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Transforma ofertas para uma mesma unidade e considera quantidade mínima e frete, coordenando comparação e restrições.",
+              "objective": "Compare ofertas usando uma mesma unidade.",
+              "prerequisites": [
+                "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13102,7 +13606,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "precos-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Uma oferta que faz sentido",
         "description": "Considere quantidades, sobras e custo total antes de decidir.",
@@ -13171,7 +13675,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13963,6 +14474,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços e custo de uso",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara pacotes, necessidade real, unidades indivisíveis e compra mínima para um desconto; o menor preço anunciado não basta.",
+              "objective": "Considere quantidades, sobras e custo total antes de decidir.",
+              "prerequisites": [
+                "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13983,7 +14516,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "precos-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Preços na mesma medida",
         "description": "Comparar ofertas por uma unidade comum.",
@@ -14088,7 +14621,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Etiquetas diferentes só ficam comparáveis quando calculamos o mesmo tipo de unidade.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15320,6 +15866,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços e custo de uso",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena preço por unidade, frete, perdas e parcelamento e explica por que a etiqueta isolada não define a melhor oferta.",
+              "objective": "Comparar ofertas por uma unidade comum.",
+              "prerequisites": [
+                "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15340,7 +15908,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "precos-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O custo que fica escondido",
         "description": "Incluir frete, perdas e condições no custo total.",
@@ -15445,7 +16013,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma comparação justa inclui todos os custos obrigatórios e a quantidade realmente aproveitada.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16669,6 +17250,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços e custo de uso",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina custos obrigatórios e quantidade útil, justificando o que precisa entrar na comparação; os dados mudam, mas a estrutura permanece.",
+              "objective": "Incluir frete, perdas e condições no custo total.",
+              "prerequisites": [
+                "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16689,7 +17292,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "precos-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Escolhas pelo custo de uso",
         "description": "Relacionar custo, quantidade útil e frequência de uso.",
@@ -16794,7 +17397,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Preço de compra e custo de uso respondem a perguntas diferentes; escolha a medida adequada.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18018,6 +18634,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços e custo de uso",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona preço de compra, quantidade útil e frequência de uso para avaliar o custo efetivo; explica a adequação do critério, sem formular um modelo novo.",
+              "objective": "Relacionar custo, quantidade útil e frequência de uso.",
+              "prerequisites": [
+                "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18038,7 +18676,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orcamento-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Planejar é fazer escolhas",
         "description": "Registre entradas e saídas antes de decidir o que sobra.",
@@ -18107,7 +18745,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Saldo é o que entra menos o que sai. Uma reserva tem um propósito: separe esse valor antes de considerar dinheiro disponível para novas escolhas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18899,6 +19544,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento, metas e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena saldo, reserva e limite e resolve uma meta em prazo; interpreta a função dos valores antes de combinar operações.",
+              "objective": "Registre entradas e saídas antes de decidir o que sobra.",
+              "prerequisites": [
+                "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18919,7 +19586,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orcamento-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Comparar no tempo",
         "description": "Compare valores totais no mesmo período e explicite as condições.",
@@ -18988,7 +19655,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para comparar pagamentos, use o mesmo período. Parcelamento não muda a quantidade de parcelas; juros simples, quando informados, usam sempre o capital inicial como base.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -19780,6 +20460,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento, metas e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara pagamentos no mesmo período, calcula rendimento simples e verifica uma reserva mínima antes de decidir.",
+              "objective": "Compare valores totais no mesmo período e explicite as condições.",
+              "prerequisites": [
+                "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -19800,7 +20502,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orcamento-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Entradas, saídas e saldo",
         "description": "Organizar receitas, despesas e saldo sem duplicar valores.",
@@ -19905,7 +20607,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um orçamento registra o que entra, o que sai e quando cada valor pode ser usado.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -21137,6 +21852,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento, metas e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena entradas, valores reservados, limite de categoria e margem percentual, distinguindo recebido de disponível.",
+              "objective": "Organizar receitas, despesas e saldo sem duplicar valores.",
+              "prerequisites": [
+                "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -21157,7 +21894,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orcamento-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Metas com restrições",
         "description": "Transformar uma meta em valor, prazo e contribuição possível.",
@@ -21262,7 +21999,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma meta executável combina o que já existe, o que falta, um prazo e uma contribuição viável.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -22486,6 +23236,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento, metas e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina meta, contribuição possível e prazo e justifica essa relação, preservando restrições explícitas de gastos.",
+              "objective": "Transformar uma meta em valor, prazo e contribuição possível.",
+              "prerequisites": [
+                "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -22506,7 +23278,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orcamento-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Planos que suportam imprevistos",
         "description": "Replanejar categorias e margens quando as condições mudam.",
@@ -22611,7 +23383,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Planejar inclui reconhecer incerteza e decidir antecipadamente como ajustar itens opcionais.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -23835,6 +24620,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento, metas e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Recalcula saldo e margem e avalia ajustes diante de imprevistos; permanece uma aplicação contextualizada a dados e alternativas fornecidos.",
+              "objective": "Replanejar categorias e margens quando as condições mudam.",
+              "prerequisites": [
+                "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -23855,7 +24662,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medidas-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Por dentro e pela borda",
         "description": "Distinga a superfície coberta do contorno percorrido.",
@@ -23924,7 +24731,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -24716,6 +25530,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área, perímetro e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue área de perímetro, usa medida inversa de lado e desconta lados compartilhados; coordena duas formas de medir a mesma figura.",
+              "objective": "Distinga a superfície coberta do contorno percorrido.",
+              "prerequisites": [
+                "Distinguir unidade de comprimento e de área e decompor retângulos e figuras na malha."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -24736,7 +25572,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medidas-2",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Tirar uma peça muda o quê?",
         "description": "Analise separadamente a mudança na área e na borda.",
@@ -24805,7 +25641,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA32",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA29",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -25597,6 +26452,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área, perímetro e escala",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Analisa como recortes afetam área e borda de formas diferentes e relaciona a duplicação de lados à mudança quadrática da área.",
+              "objective": "Analise separadamente a mudança na área e na borda.",
+              "prerequisites": [
+                "Distinguir unidade de comprimento e de área e decompor retângulos e figuras na malha."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -25617,7 +26494,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medidas-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Contorno e cobertura",
         "description": "Distinguir perímetro, área e unidade de medida.",
@@ -25722,7 +26599,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA32",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Perímetro mede o contorno; área mede a cobertura. Desenhe e marque a unidade antes da conta.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -26954,6 +27844,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área, perímetro e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina decomposição de área, perímetro, transformação de unidade e escala em situações explícitas.",
+              "objective": "Distinguir perímetro, área e unidade de medida.",
+              "prerequisites": [
+                "Distinguir unidade de comprimento e de área e decompor retângulos e figuras na malha."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -26974,7 +27886,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medidas-4",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Compor e recortar áreas",
         "description": "Calcular áreas por decomposição e subtração de recortes.",
@@ -27079,7 +27991,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA32",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Figuras compostas podem ser divididas em partes conhecidas ou vistas como uma área maior com recortes.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -28303,6 +29228,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área, perímetro e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe uma decomposição e justifica a área do recorte, mantendo comprimento e área em unidades coerentes.",
+              "objective": "Calcular áreas por decomposição e subtração de recortes.",
+              "prerequisites": [
+                "Distinguir unidade de comprimento e de área e decompor retângulos e figuras na malha."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -28323,7 +29270,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medidas-5",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Medidas em representações",
         "description": "Interpretar escalas, conversões e medidas indiretas.",
@@ -28428,7 +29375,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA32",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA29",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma representação em escala conserva relações; cada segmento precisa ser convertido para a medida real.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -29652,6 +30618,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área, perímetro e escala",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além das medidas em casos dados, explica por que a mudança de escala atua de modo diferente em comprimentos e áreas.",
+              "objective": "Interpretar escalas, conversões e medidas indiretas.",
+              "prerequisites": [
+                "Distinguir unidade de comprimento e de área e decompor retângulos e figuras na malha."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -29672,7 +30660,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "simetria-1",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "O outro lado do espelho",
         "description": "Preserve a distância até o eixo em uma reflexão.",
@@ -29741,7 +30729,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -30533,6 +31534,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria e transformações",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica diretamente propriedades de uma reflexão ou meia-volta e identifica eixos de figuras familiares.",
+              "objective": "Preserve a distância até o eixo em uma reflexão.",
+              "prerequisites": [
+                "Reconhecer eixo, sentido de giro e posição na malha, consultando uma representação visual quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -30553,7 +31576,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "simetria-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Transformar sem deformar",
         "description": "Acompanhe posição, direção e medidas em transformações.",
@@ -30622,7 +31645,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31414,6 +32444,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria e transformações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena posição e orientação, distingue pontos fixos de deslocados e considera o efeito de repetir uma transformação.",
+              "objective": "Acompanhe posição, direção e medidas em transformações.",
+              "prerequisites": [
+                "Reconhecer eixo, sentido de giro e posição na malha, consultando uma representação visual quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31434,7 +32486,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "simetria-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Refletir sem deformar",
         "description": "Reconhecer e construir reflexões por um eixo.",
@@ -31539,7 +32591,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na reflexão, cada ponto conserva sua distância perpendicular ao eixo e aparece do outro lado.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -32763,6 +33834,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria e transformações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona distância ao eixo, posição cartesiana, amplitude de giro e invariantes, conferindo a construção de uma reflexão.",
+              "objective": "Reconhecer e construir reflexões por um eixo.",
+              "prerequisites": [
+                "Reconhecer eixo, sentido de giro e posição na malha, consultando uma representação visual quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -32783,7 +33876,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "simetria-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Girar e deslocar",
         "description": "Distinguir reflexão, rotação e translação.",
@@ -32888,7 +33981,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Transformações rígidas mudam posição ou orientação, preservando distâncias e ângulos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -34112,6 +35224,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria e transformações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Articula a composição de duas reflexões perpendiculares e justifica a preservação de forma e orientação numa translação.",
+              "objective": "Distinguir reflexão, rotação e translação.",
+              "prerequisites": [
+                "Reconhecer eixo, sentido de giro e posição na malha, consultando uma representação visual quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -34132,7 +35266,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "simetria-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Compor transformações",
         "description": "Prever o resultado de transformações sucessivas em malhas.",
@@ -34237,7 +35371,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Componha uma transformação por vez e registre o estado intermediário para não perder a referência.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -35461,6 +36614,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria e transformações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prevê a translação resultante de reflexões em eixos paralelos e explica o efeito de repetir a reflexão pelo mesmo eixo.",
+              "objective": "Prever o resultado de transformações sucessivas em malhas.",
+              "prerequisites": [
+                "Reconhecer eixo, sentido de giro e posição na malha, consultando uma representação visual quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -35481,7 +36656,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Organizar para não repetir",
         "description": "Liste possibilidades por etapas, sem esquecer ou contar duas vezes.",
@@ -35550,7 +36725,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36342,6 +37530,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue alternativas de etapas combinadas, considera ordem e evita contar cada par duas vezes.",
+              "objective": "Liste possibilidades por etapas, sem esquecer ou contar duas vezes.",
+              "prerequisites": [
+                "Distinguir uma escolha completa de suas etapas e registrar casos sem repetir nem omitir."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -36362,7 +37572,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar pelo que falta",
         "description": "Escolha casos disjuntos ou conte o total e retire os proibidos.",
@@ -36431,7 +37641,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -37223,6 +38446,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe entre complementar, ordenar e excluir sobreposição, respeitando restrições como não iniciar por zero.",
+              "objective": "Escolha casos disjuntos ou conte o total e retire os proibidos.",
+              "prerequisites": [
+                "Distinguir uma escolha completa de suas etapas e registrar casos sem repetir nem omitir."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -37243,7 +38488,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Listar sem perder casos",
         "description": "Organizar possibilidades sem repetir nem omitir.",
@@ -37348,7 +38593,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma lista organizada precisa de uma regra de ordem e um critério claro para saber quando terminou.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -38556,6 +39814,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena listas, pares sem ordem, interseção e escolhas binárias para contar sem repetir nem omitir casos.",
+              "objective": "Organizar possibilidades sem repetir nem omitir.",
+              "prerequisites": [
+                "Distinguir uma escolha completa de suas etapas e registrar casos sem repetir nem omitir."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -38576,7 +39856,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Escolhas em etapas",
         "description": "Usar soma ou multiplicação conforme a relação entre etapas.",
@@ -38681,7 +39961,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando cada escolha de uma etapa combina com todas da próxima, multiplicamos as quantidades.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -39889,6 +41182,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além de calcular possibilidades, exige justificar quando etapas podem ser multiplicadas e quando casos precisam ser somados.",
+              "objective": "Usar soma ou multiplicação conforme a relação entre etapas.",
+              "prerequisites": [
+                "Distinguir uma escolha completa de suas etapas e registrar casos sem repetir nem omitir."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -39899,1339 +41214,6 @@
           "prerequisiteKeys": ["contagem-3"],
           "trackKeys": ["canguru-e", "canguru-b", "obmep-n1"],
           "stage": "practice",
-          "gradeRange": {
-            "from": 5,
-            "to": 8
-          }
-        }
-      }
-    },
-    {
-      "sourceNamespace": "informach.missao-saber.acervo",
-      "key": "contagem-5",
-      "contentVersion": 101,
-      "content": {
-        "title": "Contar com restrições",
-        "description": "Separar casos, retirar proibições e conferir a exaustão.",
-        "objectives": [
-          {
-            "key": "objetivo-principal",
-            "observableResult": "Separar casos, retirar proibições e conferir a exaustão.",
-            "criterionKeys": [
-              "resposta.contagem-5-1",
-              "resposta.contagem-5-2",
-              "resposta.contagem-5-3",
-              "resposta.contagem-5-4",
-              "resposta.contagem-5-5",
-              "resposta.contagem-5-6",
-              "resposta.contagem-5-7",
-              "resposta.contagem-5-8",
-              "resposta.contagem-5-9",
-              "resposta.contagem-5-10"
-            ]
-          }
-        ],
-        "criteria": [
-          {
-            "key": "resposta.contagem-5-1",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-2",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-3",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-4",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-5",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-6",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-7",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-8",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-9",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.contagem-5-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          }
-        ],
-        "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
-        "startingInstructions": "Restrições podem ser tratadas criando casos válidos ou contando tudo e retirando o complemento.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
-        "playtestProcedure": [],
-        "homeGuide": null,
-        "professionalGuide": null,
-        "homeGuidance": [
-          "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Peça todas as combinações de duas camisetas com três calças, sem repetir nenhuma.",
-          "Pergunte de quantas formas três pessoas podem se sentar em um sofá de três lugares.",
-          "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
-        ],
-        "professionalGuidance": [
-          "Habilidade de referência: Contagem organizada. Separar casos, retirar proibições e conferir a exaustão.",
-          "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
-          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
-        ],
-        "variants": [
-          {
-            "key": "familia",
-            "title": "Explorar em família",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 18,
-            "prerequisites": ["Missão anterior: contagem-4."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "contagem-5-1",
-                "title": "1. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Há 5 opções de entrada e 6 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: principio multiplicativo.",
-                      "Confira cada etapa: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-4fc82b26aecb47d2868c4efb",
-                          "label": "11"
-                        },
-                        {
-                          "id": "opcao-35135aaa6cc23891b40cb3f3",
-                          "label": "29"
-                        },
-                        {
-                          "id": "opcao-624b60c58c9d8bfb6ff1886c",
-                          "label": "30"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-624b60c58c9d8bfb6ff1886c",
-                      "feedbackByChoiceId": {
-                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
-                        "opcao-35135aaa6cc23891b40cb3f3": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
-                      },
-                      "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:principio-multiplicativo",
-                  "purpose": "discovery",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-1"
-                },
-                "criterionKeys": ["resposta.contagem-5-1"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-2",
-                "title": "2. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Com os algarismos 1, 3, 5, 7, 9, quantos números de dois algarismos distintos podem ser formados?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: lista sem repetir.",
-                      "Confira cada etapa: Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
-                          "label": "20"
-                        },
-                        {
-                          "id": "opcao-4a44dc15364204a80fe80e90",
-                          "label": "10"
-                        },
-                        {
-                          "id": "opcao-b7a56873cd771f2c446d369b",
-                          "label": "25"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
-                      "feedbackByChoiceId": {
-                        "opcao-4a44dc15364204a80fe80e90": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
-                        "opcao-b7a56873cd771f2c446d369b": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
-                      },
-                      "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:lista-sem-repetir",
-                  "purpose": "discovery",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-2"
-                },
-                "criterionKeys": ["resposta.contagem-5-2"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-3",
-                "title": "3. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um grupo de 8 pessoas, quantos pares diferentes podem conversar uma vez?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: pares sem ordem.",
-                      "Confira cada etapa: Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-59e19706d51d39f66711c265",
-                          "label": "28"
-                        },
-                        {
-                          "id": "opcao-7688b6ef52555962d008fff8",
-                          "label": "56"
-                        },
-                        {
-                          "id": "opcao-c2356069e9d1e79ca9243781",
-                          "label": "24"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-59e19706d51d39f66711c265",
-                      "feedbackByChoiceId": {
-                        "opcao-7688b6ef52555962d008fff8": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
-                        "opcao-c2356069e9d1e79ca9243781": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
-                      },
-                      "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:pares-sem-ordem",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-3"
-                },
-                "criterionKeys": ["resposta.contagem-5-3"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-4",
-                "title": "4. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Há 80 cartões numerados. 21 têm estrela. Quantos não têm estrela?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: contagem por complemento.",
-                      "Confira cada etapa: O complemento é o total menos os casos que possuem a propriedade."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6f4b6612125fb3a0daecd279",
-                          "label": "21"
-                        },
-                        {
-                          "id": "opcao-3e1e967e9b793e908f8eae83",
-                          "label": "59"
-                        },
-                        {
-                          "id": "opcao-16dc368a89b428b248548431",
-                          "label": "101"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-3e1e967e9b793e908f8eae83",
-                      "feedbackByChoiceId": {
-                        "opcao-6f4b6612125fb3a0daecd279": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade.",
-                        "opcao-16dc368a89b428b248548431": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade."
-                      },
-                      "explanation": "O complemento é o total menos os casos que possuem a propriedade."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:contagem-por-complemento",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-4"
-                },
-                "criterionKeys": ["resposta.contagem-5-4"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-5",
-                "title": "5. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em 50 estudantes, 31 gostam de desenho, 24 de música e 12 de ambos. Quantos gostam de pelo menos uma atividade?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: inclusao exclusao.",
-                      "Confira cada etapa: Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-44cb730c420480a0477b505a",
-                          "label": "43"
-                        },
-                        {
-                          "id": "opcao-02d20bbd7e394ad5999a4ceb",
-                          "label": "55"
-                        },
-                        {
-                          "id": "opcao-49d180ecf56132819571bf39",
-                          "label": "67"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-44cb730c420480a0477b505a",
-                      "feedbackByChoiceId": {
-                        "opcao-02d20bbd7e394ad5999a4ceb": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
-                        "opcao-49d180ecf56132819571bf39": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
-                      },
-                      "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:inclusao-exclusao",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-5"
-                },
-                "criterionKeys": ["resposta.contagem-5-5"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-6",
-                "title": "6. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma senha tem uma letra entre 5 opções e um algarismo entre 6 opções, mas uma combinação específica é proibida. Quantas senhas são válidas?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: casos com restricao.",
-                      "Confira cada etapa: Contamos todas as combinações e retiramos exatamente o caso proibido."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-624b60c58c9d8bfb6ff1886c",
-                          "label": "30"
-                        },
-                        {
-                          "id": "opcao-4fc82b26aecb47d2868c4efb",
-                          "label": "11"
-                        },
-                        {
-                          "id": "opcao-35135aaa6cc23891b40cb3f3",
-                          "label": "29"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-35135aaa6cc23891b40cb3f3",
-                      "feedbackByChoiceId": {
-                        "opcao-624b60c58c9d8bfb6ff1886c": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido.",
-                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido."
-                      },
-                      "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:casos-com-restricao",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-6"
-                },
-                "criterionKeys": ["resposta.contagem-5-6"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-7",
-                "title": "7. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um percurso exige escolher uma de 4 pontes, depois uma de 5 trilhas e, por fim, uma de 3 saídas. Quantos percursos existem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: caminhos em etapas.",
-                      "Confira cada etapa: As escolhas independentes de cada etapa são multiplicadas."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 60,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 12,
-                          "feedback": "Você somou as opções de cada etapa. Escolhas independentes se multiplicam, porque cada ponte combina com cada trilha."
-                        }
-                      ],
-                      "explanation": "As escolhas independentes de cada etapa são multiplicadas."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:caminhos-em-etapas",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-7"
-                },
-                "criterionKeys": ["resposta.contagem-5-7"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-8",
-                "title": "8. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma pessoa pode escolher incluir ou não cada um de 6 adesivos diferentes. Quantas seleções existem, incluindo não escolher nenhum?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: subconjuntos simples.",
-                      "Confira cada etapa: Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 64,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 12,
-                          "feedback": "Você multiplicou 2 pelo número de adesivos. Cada adesivo dobra o total de seleções possíveis."
-                        }
-                      ],
-                      "explanation": "Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:subconjuntos-simples",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-8"
-                },
-                "criterionKeys": ["resposta.contagem-5-8"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma contagem por casos.",
-                    "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:comparacao-de-metodos",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-9"
-                },
-                "criterionKeys": ["resposta.contagem-5-9"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Explique como conferir que uma divisão em casos cobre todas as possibilidades.",
-                    "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Ao contar números por paridade, separo todos os casos em pares e ímpares. Nenhum número inteiro pertence aos dois grupos e todo inteiro pertence a um deles. Como os casos são disjuntos e cobrem o universo, somar as duas contagens dá o total sem duplicação.",
-                      "rubric": [
-                        "Declara e usa corretamente casos disjuntos e cobertura completa.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa liga a ideia “Restrições podem ser tratadas criando casos válidos ou contando tudo e retirando o complemento.” a uma conclusão verificável."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:argumentacao-3",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-10"
-                },
-                "criterionKeys": ["resposta.contagem-5-10"],
-                "assets": []
-              }
-            ]
-          },
-          {
-            "key": "profissional",
-            "title": "Explorar com mediação",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "professional",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 18,
-            "prerequisites": ["Missão anterior: contagem-4."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "contagem-5-1",
-                "title": "1. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Há 5 opções de entrada e 6 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: principio multiplicativo.",
-                      "Confira cada etapa: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-4fc82b26aecb47d2868c4efb",
-                          "label": "11"
-                        },
-                        {
-                          "id": "opcao-35135aaa6cc23891b40cb3f3",
-                          "label": "29"
-                        },
-                        {
-                          "id": "opcao-624b60c58c9d8bfb6ff1886c",
-                          "label": "30"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-624b60c58c9d8bfb6ff1886c",
-                      "feedbackByChoiceId": {
-                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
-                        "opcao-35135aaa6cc23891b40cb3f3": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
-                      },
-                      "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:principio-multiplicativo",
-                  "purpose": "discovery",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-1"
-                },
-                "criterionKeys": ["resposta.contagem-5-1"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-2",
-                "title": "2. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Com os algarismos 1, 3, 5, 7, 9, quantos números de dois algarismos distintos podem ser formados?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: lista sem repetir.",
-                      "Confira cada etapa: Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
-                          "label": "20"
-                        },
-                        {
-                          "id": "opcao-4a44dc15364204a80fe80e90",
-                          "label": "10"
-                        },
-                        {
-                          "id": "opcao-b7a56873cd771f2c446d369b",
-                          "label": "25"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
-                      "feedbackByChoiceId": {
-                        "opcao-4a44dc15364204a80fe80e90": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
-                        "opcao-b7a56873cd771f2c446d369b": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
-                      },
-                      "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:lista-sem-repetir",
-                  "purpose": "discovery",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-2"
-                },
-                "criterionKeys": ["resposta.contagem-5-2"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-3",
-                "title": "3. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um grupo de 8 pessoas, quantos pares diferentes podem conversar uma vez?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: pares sem ordem.",
-                      "Confira cada etapa: Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-59e19706d51d39f66711c265",
-                          "label": "28"
-                        },
-                        {
-                          "id": "opcao-7688b6ef52555962d008fff8",
-                          "label": "56"
-                        },
-                        {
-                          "id": "opcao-c2356069e9d1e79ca9243781",
-                          "label": "24"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-59e19706d51d39f66711c265",
-                      "feedbackByChoiceId": {
-                        "opcao-7688b6ef52555962d008fff8": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
-                        "opcao-c2356069e9d1e79ca9243781": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
-                      },
-                      "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:pares-sem-ordem",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-3"
-                },
-                "criterionKeys": ["resposta.contagem-5-3"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-4",
-                "title": "4. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Há 80 cartões numerados. 21 têm estrela. Quantos não têm estrela?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: contagem por complemento.",
-                      "Confira cada etapa: O complemento é o total menos os casos que possuem a propriedade."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6f4b6612125fb3a0daecd279",
-                          "label": "21"
-                        },
-                        {
-                          "id": "opcao-3e1e967e9b793e908f8eae83",
-                          "label": "59"
-                        },
-                        {
-                          "id": "opcao-16dc368a89b428b248548431",
-                          "label": "101"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-3e1e967e9b793e908f8eae83",
-                      "feedbackByChoiceId": {
-                        "opcao-6f4b6612125fb3a0daecd279": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade.",
-                        "opcao-16dc368a89b428b248548431": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade."
-                      },
-                      "explanation": "O complemento é o total menos os casos que possuem a propriedade."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:contagem-por-complemento",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-4"
-                },
-                "criterionKeys": ["resposta.contagem-5-4"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-5",
-                "title": "5. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em 50 estudantes, 31 gostam de desenho, 24 de música e 12 de ambos. Quantos gostam de pelo menos uma atividade?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: inclusao exclusao.",
-                      "Confira cada etapa: Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-44cb730c420480a0477b505a",
-                          "label": "43"
-                        },
-                        {
-                          "id": "opcao-02d20bbd7e394ad5999a4ceb",
-                          "label": "55"
-                        },
-                        {
-                          "id": "opcao-49d180ecf56132819571bf39",
-                          "label": "67"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-44cb730c420480a0477b505a",
-                      "feedbackByChoiceId": {
-                        "opcao-02d20bbd7e394ad5999a4ceb": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
-                        "opcao-49d180ecf56132819571bf39": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
-                      },
-                      "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:inclusao-exclusao",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-5"
-                },
-                "criterionKeys": ["resposta.contagem-5-5"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-6",
-                "title": "6. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma senha tem uma letra entre 5 opções e um algarismo entre 6 opções, mas uma combinação específica é proibida. Quantas senhas são válidas?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: casos com restricao.",
-                      "Confira cada etapa: Contamos todas as combinações e retiramos exatamente o caso proibido."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-624b60c58c9d8bfb6ff1886c",
-                          "label": "30"
-                        },
-                        {
-                          "id": "opcao-4fc82b26aecb47d2868c4efb",
-                          "label": "11"
-                        },
-                        {
-                          "id": "opcao-35135aaa6cc23891b40cb3f3",
-                          "label": "29"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-35135aaa6cc23891b40cb3f3",
-                      "feedbackByChoiceId": {
-                        "opcao-624b60c58c9d8bfb6ff1886c": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido.",
-                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido."
-                      },
-                      "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:casos-com-restricao",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-6"
-                },
-                "criterionKeys": ["resposta.contagem-5-6"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-7",
-                "title": "7. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um percurso exige escolher uma de 4 pontes, depois uma de 5 trilhas e, por fim, uma de 3 saídas. Quantos percursos existem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: caminhos em etapas.",
-                      "Confira cada etapa: As escolhas independentes de cada etapa são multiplicadas."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 60,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 12,
-                          "feedback": "Você somou as opções de cada etapa. Escolhas independentes se multiplicam, porque cada ponte combina com cada trilha."
-                        }
-                      ],
-                      "explanation": "As escolhas independentes de cada etapa são multiplicadas."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:caminhos-em-etapas",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-7"
-                },
-                "criterionKeys": ["resposta.contagem-5-7"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-8",
-                "title": "8. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma pessoa pode escolher incluir ou não cada um de 6 adesivos diferentes. Quantas seleções existem, incluindo não escolher nenhum?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: subconjuntos simples.",
-                      "Confira cada etapa: Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 64,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 12,
-                          "feedback": "Você multiplicou 2 pelo número de adesivos. Cada adesivo dobra o total de seleções possíveis."
-                        }
-                      ],
-                      "explanation": "Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:subconjuntos-simples",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-8"
-                },
-                "criterionKeys": ["resposta.contagem-5-8"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma contagem por casos.",
-                    "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:comparacao-de-metodos",
-                  "purpose": "guided-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-9"
-                },
-                "criterionKeys": ["resposta.contagem-5-9"],
-                "assets": []
-              },
-              {
-                "key": "contagem-5-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Explique como conferir que uma divisão em casos cobre todas as possibilidades.",
-                    "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Ao contar números por paridade, separo todos os casos em pares e ímpares. Nenhum número inteiro pertence aos dois grupos e todo inteiro pertence a um deles. Como os casos são disjuntos e cobrem o universo, somar as duas contagens dá o total sem duplicação.",
-                      "rubric": [
-                        "Declara e usa corretamente casos disjuntos e cobertura completa.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa liga a ideia “Restrições podem ser tratadas criando casos válidos ou contando tudo e retirando o complemento.” a uma conclusão verificável."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "contagem-5-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "contagem",
-                  "problemFamilyKey": "contagem:learn:argumentacao-3",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "contagem-5-10"
-                },
-                "criterionKeys": ["resposta.contagem-5-10"],
-                "assets": []
-              }
-            ]
-          }
-        ],
-        "record": {
-          "levels": {
-            "from": 5,
-            "to": 8
-          },
-          "suggestedAges": {
-            "from": 11,
-            "to": 12
-          },
-          "primaryArea": "ma-contagem-numeracao",
-          "secondaryAreas": [],
-          "ageBand": "inventor",
-          "learningArea": "matematica"
-        },
-        "learning": {
-          "sourceNamespace": "informach.missao-saber.acervo",
-          "sourceKey": "contagem-5",
-          "sourceKind": "mission",
-          "skillKeys": ["contagem"],
-          "prerequisiteKeys": ["contagem-4"],
-          "trackKeys": ["canguru-e", "canguru-b", "obmep-n1"],
-          "stage": "challenge",
           "gradeRange": {
             "from": 5,
             "to": 8

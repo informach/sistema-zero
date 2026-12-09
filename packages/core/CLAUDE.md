@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/core
 
+## Classificação completa de dificuldade e BNCC (09/12/2026)
+
+- `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades
+  versionadas, incluindo 28 bancos e suas 336 questões. `pedagogical-review.ts` valida o catálogo;
+  consultas exigem namespace + key e devolvem cópias. Não reexportar no barrel público/infantil.
+- Cada vínculo BNCC tem código válido, evidência e chaves de etapas reais. São vínculos parciais;
+  `bncc: []` com justificativa expressa ausência de correspondência direta, nunca pendência oculta.
+  Não atribuir códigos pelo título, pelo ano, pelo motor ou por uma operação auxiliar isolada.
+- `reviewedContentSha256` congela o conteúdo examinado, incluindo variantes, soluções e faixa.
+  `scripts/missao-saber/review-content.ts` exclui só os metadados BNCC/classificações acrescentados
+  pela própria revisão. Os geradores nunca renovam os hashes: mudança exige nova leitura editorial.
+- O inventário e as quatro tabelas em `expansao-missao-saber/` são determinísticos; gerar e conferir
+  com `generate-review-queue.ts` e `generate-classification-tables.ts`. O inventário falha diante
+  de item sem revisão, revisão órfã, conteúdo alterado ou evidência/código/questão inconsistente.
+- `MISSAO_SABER_CLASSIFICATION_REVISION = 2`; acervo usa fonte×100 + adaptação1 + editorial2,
+  e piloto/laboratórios/peças usam versão3. Preservar snapshots, identidades, políticas e soluções.
+  Atualizar manifestos não importa, não publica e não executa consolidação de banco da plataforma.
+
 ## Dificuldade relativa à faixa e ao tema (09/12/2026)
 
 - Subpath `learning-difficulty`: básico/intermediário/avançado, intervalo ordenado e marcação

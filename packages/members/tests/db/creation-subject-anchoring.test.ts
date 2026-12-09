@@ -16,7 +16,7 @@ import { CreationSubjectAnchoringService } from '../../src/application/creations
 import { CurrentOwnedLessonService } from '../../src/application/creations/current-owned-lesson.service'
 import {
   type CreationAnchoringPreview,
-  CreationAnchoringSourceClosedError,
+  CreationAnchoringSubjectRefusedError,
 } from '../../src/domain/creations/creation-subject-anchoring'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import {
@@ -967,7 +967,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(latencies.length).toBeGreaterThan(0)
     }, 120000)
 
-    test('fonte virada (a ativação de verdade num banco próprio): a prévia e a transação recusam', async () => {
+    test('fonte virada (a ativação de verdade num banco próprio): o dono V1 fica pulado na prévia e a transação o recusa', async () => {
       // Lote V7a (revisão): as provas de cima deixam V1 de sujeitos ancorados sem importação (o
       // selo recusaria a virada), então esta prova roda num banco próprio, por último.
       const shared = { database, journey }
@@ -999,11 +999,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         const expected = await repository.preview(await capture(), selection)
         // A fonte virada: o V1 do perfil sem âncora fica no livro do selo (pulado), aceito.
         await enterCanonicalCreationSource(database.connection)
-        expect(
-          await failure(
-            service(auth).preview(actor, { operation: randomUUID(), environment: 'local' }),
-          ),
-        ).toBeInstanceOf(CreationAnchoringSourceClosedError)
+        // Depois da virada (09/12/2026) a prévia roda, mas o dono V1 sem a origem creations fica
+        // pulado: a âncora agora deixaria o V1 dele de fora do canônico.
+        const canonical = await service(auth).preview(actor, {
+          operation: randomUUID(),
+          environment: 'local',
+        })
+        expect(canonical.sourceMode).toBe('canonical')
+        expect(canonical.skipped).toEqual([{ subject, reason: 'canonical_v1_history' }])
+        expect(canonical.batches).toEqual([])
         // O tipo do porto: a revisão entrega a transação opaca, como no serviço.
         const store: CreationSubjectAnchoringStore = new DrizzleCreationSubjectAnchoringStore(db())
         const refused = await failure(
@@ -1017,12 +1021,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             {
               learnerProfile: 'lock_if_present',
               lockTimeoutMs: 300,
-              beforeTableLock: (tx, before) => store.assertSourceOn(tx, before),
+              beforeTableLock: (tx, before) => store.assertSourceOn(tx, before, subject),
             },
           ),
         )
-        expect(refused).toBeInstanceOf(CreationAnchoringSourceClosedError)
-        expect((refused as CreationAnchoringSourceClosedError).refusal).toBe('source_canonical')
+        expect(refused).toBeInstanceOf(CreationAnchoringSubjectRefusedError)
+        expect((refused as CreationAnchoringSubjectRefusedError).refusal).toBe(
+          'canonical_v1_history',
+        )
         expect(await count('creation_subject_generations', 'subject_id', kid)).toBe(0)
         expect(await count('subject_domain_review_receipts', 'subject_id', kid)).toBe(0)
       } finally {

@@ -25,6 +25,7 @@ import {
   CREATION_SOURCE_ACTIVATION_BLOCKERS,
   CREATION_SOURCE_DRAIN_GRACE_MS,
   CREATION_SOURCE_NATIVE_PROJECTION,
+  type CreationActiveSkipReason,
   CreationCutConflictError,
   CreationCutOperationRecordSchema,
   type CreationCutSkipReason,
@@ -43,6 +44,7 @@ import {
 } from '../../../domain/creations/creation-source-cut'
 import type { CreationHistoryAuthorityInput } from '../../../domain/ports/creation-history-repository.port'
 import type { CreationSourceActivationRepository } from '../../../domain/ports/creation-source-activation.port'
+import { activeUnanchoredHistoryWithoutV1Sql } from './creation-cut-inventory'
 import {
   type CreationHistoryContext,
   type CreationHistoryTransaction,
@@ -530,6 +532,12 @@ async function measureActivation(
   CreationSourceActivationPreview & { nativeBaseline: CreationSourceNativeBaselineEntry[] }
 > {
   const beforeSql = () => current.beforeSql(tx)
+  // ⚠️ A medida roda uma vez, na janela de 2 s da autoridade (a ativação, sob a trava exclusiva da
+  // fonte). O JIT, escolhido pelo custo estimado (a união de todas as fontes do histórico e a função
+  // da cerca por linha), compila por segundos o que executa em milissegundos e estoura a janela: no
+  // CI, a ativação da fixture em banco novo (tabelas sem estatística). Desligado só nesta transação.
+  await beforeSql()
+  await tx.execute(sql`set local jit = off`)
   const freeze = await readVersionedCreationSourceOperation(tx, current, cut.freeze.operationId)
   if (freeze?.version !== 'creation-source-operation-v1') throw new CreationCutConflictError()
   const drain: CreationSourceDrainReceipt = {
@@ -624,12 +632,27 @@ async function measureActivation(
           where g.subject_kind=s.subject_kind and g.subject_id=s.subject_id)`,
       )}
     order by 1, 2`)
-  const activeList = Array.from(skippedActive).map((row) => ({
-    subjectKind: row.kind,
-    subjectId: row.id,
-    reason: row.reason,
-  }))
-  const activeReasons: Partial<Record<CreationCutSkipReason, number>> = {}
+  // Depois da virada (09/12/2026): o sujeito ativo com histórico sem âncora e sem nenhuma linha V1
+  // não está no corte (não tem chave V1), mas o primeiro acesso dele recusa em `canonical`. Conta
+  // aqui também: ancorar antes (o qualify o seleciona) ou aceitar a lista (só na staging).
+  await beforeSql()
+  const historyActive = await tx.execute<{ kind: string; id: string }>(
+    activeUnanchoredHistoryWithoutV1Sql(),
+  )
+  const activeList: { subjectKind: string; subjectId: string; reason: CreationActiveSkipReason }[] =
+    [
+      ...Array.from(skippedActive).map((row) => ({
+        subjectKind: row.kind,
+        subjectId: row.id,
+        reason: row.reason,
+      })),
+      ...Array.from(historyActive).map((row) => ({
+        subjectKind: row.kind,
+        subjectId: row.id,
+        reason: 'unanchored_history' as const,
+      })),
+    ]
+  const activeReasons: Partial<Record<CreationActiveSkipReason, number>> = {}
   for (const entry of activeList)
     activeReasons[entry.reason] = (activeReasons[entry.reason] ?? 0) + 1
   const rows = await readCreationImportProofOn(tx, beforeSql, cut.id)

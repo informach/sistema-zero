@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-explorador-bloco-repete",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "content": {
     "title": "O bloco que se repete",
     "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["passos", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF02MA11",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5? Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -264,17 +271,17 @@
             "from": "basic",
             "to": "basic"
           },
-          "status": "proposed",
-          "rationale": "Aplica uma única relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, quantidade de cliques e ajuda para operar não definem o nível.",
+          "status": "reviewed",
+          "rationale": "Aplica uma relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, cliques e apoio para operar não definem o nível.",
           "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
           "prerequisites": [
-            "Reconhecer as figuras usadas ou combinar seus nomes antes de começar.",
-            "Acompanhar as posições a partir de um, com apontamento ou contagem quando necessário."
+            "Reconhecer as figuras ou combinar seus nomes antes de começar.",
+            "Acompanhar as posições a partir de um."
           ],
           "supports": [
-            "Um adulto pode ler o enunciado e os nomes das figuras.",
-            "Apontar as posições e repetir oralmente o bloco, preservando a escolha da criança.",
-            "Fazer uma pausa e continuar a mesma tentativa."
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
           ],
           "rubricVersion": 1
         }

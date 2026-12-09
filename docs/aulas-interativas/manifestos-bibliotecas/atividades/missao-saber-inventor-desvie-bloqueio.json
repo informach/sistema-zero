@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-inventor-desvie-bloqueio",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Desvie do bloqueio",
     "description": "Compare rotas e procure uma solução que chegue ao destino com menos passos.",
@@ -25,7 +25,20 @@
       }
     ],
     "skillsPracticed": ["planejar", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      },
+      {
+        "framework": "BNCC",
+        "code": "EF04MA16",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Chegue de A até B sem atravessar os bloqueios. Procure uma rota com o menor número de passos. Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -241,7 +254,30 @@
       },
       "primaryArea": "pc-programacao-depuracao",
       "secondaryAreas": ["ma-localizacao-caminhos"],
-      "ageBand": "inventor"
+      "ageBand": "inventor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "inventor",
+          "topic": "Algoritmos com restrições",
+          "difficulty": {
+            "from": "advanced",
+            "to": "advanced"
+          },
+          "status": "reviewed",
+          "rationale": "Além de alcançar o destino, a solução precisa atender a um critério de otimização: escolher desvios e eliminar percursos excedentes, comparando a rota com alternativas válidas. A restrição de menor percurso, e não o tamanho visual da malha, fundamenta o nível.",
+          "objective": "Construir uma rota válida e com o menor número de movimentos num mapa com bloqueios.",
+          "prerequisites": [
+            "Construir e revisar rotas que respeitem bloqueios.",
+            "Contar movimentos e comparar comprimentos de sequências."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }

@@ -3,6 +3,7 @@ import {
   createMissaoSaberDraft,
   MISSAO_SABER_PILOT_ACTIVITIES,
 } from '../activity-interactions/pilot'
+import { MISSAO_SABER_CLASSIFICATION_REVISION } from '../missao-saber/pedagogical-review'
 import { exportActivityManifestContent } from './conversion'
 import {
   type ActivityManifest,
@@ -57,7 +58,7 @@ export function createMissaoSaberManifestEntries() {
   return MISSAO_SABER_PILOT_ACTIVITIES.map((activity) => ({
     sourceNamespace: MISSAO_SABER_MANIFEST_NAMESPACE,
     key: activity.id,
-    contentVersion: activity.id === 'missao-saber-explorador-bloco-repete' ? 2 : 1,
+    contentVersion: 1 + MISSAO_SABER_CLASSIFICATION_REVISION,
     content: pilotContent(activity.id),
   }))
 }
@@ -72,7 +73,7 @@ export function createMissaoSaberManifestFiles(): readonly ActivityManifestPilot
       kind: 'library',
       sourceNamespace: 'informach.missao-saber.acervo',
       key: `missao-saber-acervo-${band.key}`,
-      contentVersion: 2,
+      contentVersion: 1 + MISSAO_SABER_CLASSIFICATION_REVISION,
       library: {
         slug: `missao-saber-acervo-${band.key}`,
         title: `Missão Saber · ${band.name}`,

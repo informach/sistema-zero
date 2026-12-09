@@ -1,6 +1,6 @@
 # Consolidar bibliotecas do piloto que ainda são rascunhos
 
-Este comando resolve somente a instalação em que as bibliotecas piloto e as bibliotecas do acervo já existem, foram importadas com identidade editorial e **nunca foram publicadas**. Ele transfere as atividades existentes para o acervo, mantendo seus UUIDs e rascunhos. Não realiza a classificação pedagógica: essa revisão é uma mudança editorial separada, descrita em `REVISAO-PEDAGOGICA.md`.
+Este comando resolve somente a instalação em que as bibliotecas piloto e as bibliotecas do acervo já existem, foram importadas com identidade editorial e **nunca foram publicadas**. Ele transfere as atividades existentes para o acervo, mantendo seus UUIDs e rascunhos. A classificação pedagógica é uma mudança editorial separada, descrita em [CLASSIFICACAO-COMPLETA.md](CLASSIFICACAO-COMPLETA.md), e entra nos rascunhos pela importação normal dos manifestos atualizados.
 
 ## Pares exatos
 

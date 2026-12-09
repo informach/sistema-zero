@@ -19,6 +19,33 @@
   futuro). `tests/unit/course-audience-sync.test.ts` e `tests/db/course-audience-sync.test.ts`
   cobrem a sincronização sem transferir ou apagar revisões editoriais de faixa.
 
+## Ancoragem depois da virada: histórico sem âncora e sem V1 (09/12/2026, sem migration)
+
+- **O defeito:** o perfil convertido só com `kids_journey_earned` (sem V1, sem âncora) recusava
+  `/gamification/me`, missões (409 `LEARNING_SUBJECT_CLASSIFICATION_REQUIRED`), avatar, quarto e casa
+  (409 `CREATION_SUBJECT_GENERATION_CONFLICT`) em `canonical`. ⚠️ `hasUnanchoredSubjectHistoryOn` e a
+  recusa do primeiro acesso NÃO mudaram (impedem adotar o histórico de outro sujeito com o mesmo
+  UUID): a correção é a ancoragem revisada.
+- **Seleção do qualify:** além dos donos V1 (`creationAnchoringSelectionSql`, a mesma da importação,
+  sem mudança), `creationAnchoringHistoryOnlySql` traz quem tem histórico sem âncora e sem nenhuma
+  linha V1 (`unanchoredHistoryWithoutV1Sql` em `creation-cut-inventory.ts`, as fontes de
+  `hasUnanchoredSubjectHistoryOn`). ⚠️ Tabela nova no guarda entra em `UNANCHORED_*` (o teste de
+  unidade compara as duas listas e a enumeração).
+- **Em `canonical`, só sem V1:** `creationAnchoringModeRefusal` deixa a rodada começar; a seleção pula
+  o dono V1 sem a origem creations (`canonical_v1_history`); `assertSourceOn(tx, before, subject)` lê
+  as seis tabelas V1 do sujeito sob as travas e recusa só ele com
+  `CreationAnchoringSubjectRefusedError` (`needs_review`, a rodada segue).
+- **Produção:** o aviso `unanchored_history_without_v1` no inventário e o motivo `unanchored_history`
+  em `active_skipped_subjects` da ativação (`activeUnanchoredHistoryWithoutV1Sql`, tipo
+  `CreationActiveSkipReason`, fora do livro do selo). Ancorar antes; nunca aceitar.
+- ⚠️ **A medida da ativação roda na janela de 2 s da autoridade** (`measureActivation`, com
+  `set local jit = off`). Consulta nova ali: sem OR de EXISTS por linha (subplanos cujo custo
+  estimado, em banco novo sem estatística, dispara o JIT e estoura a janela; foi o que derrubou 8
+  provas da ci-banco em 72badc4a6e). Use NOT EXISTS no AND de cima (anti-junções).
+- Testes: `tests/unit/creation-subject-anchoring.test.ts`, `creation-cut-inventory`,
+  `creation-cut-admin`; no banco real `tests/db/creation-anchoring-after-virada.test.ts`. Detalhes:
+  `docs/implantacao/escola/README.md`, "Ancoragem depois da virada".
+
 ## Suporte na área da criança: o progresso só para olhar (09/12/2026, sem migration)
 
 - As LEITURAS do progresso da criança aceitam a sessão de suporte (`x-auth-kids-context: support`,
@@ -291,7 +318,8 @@ O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola
   volta (`leaveCanonicalCreationSource`). Depois de escrita nativa a fonte fica em `canonical`:
   a prova que semeia V1 depois disso usa outro banco. O selo recusa V1 de sujeito ativo sem
   importação: semeie esse V1 depois da virada, ou importe-o antes.
-- **A ancoragem do lote V3** conta só os cortes do freeze atual.
+- **A ancoragem do lote V3** conta só os cortes do freeze atual. Depois da virada (09/12) ela
+  roda em `canonical` só para quem não tem linha V1 (ver "Ancoragem depois da virada", no topo).
 - **Pensa:** fica no V1 até a frente V6b (o canônico com a restauração); a V7b exige a V6b.
 
 ## Virada, lote V6: a fonte para os clientes (07/12/2026)

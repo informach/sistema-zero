@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-avaliacoes-arquiteto",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-avaliacoes-arquiteto",
     "title": "Percursos de avaliação · Arquiteto",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-b",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Conectar ideias",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -137,7 +137,74 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1635,6 +1702,141 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Partes, inteiros e operações",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Multiplicar a quantidade de trechos usados pelo comprimento de cada trecho. O enunciado não exige representar ou operar uma fração, apesar do tema de origem. Item 8: Reconstruir o inteiro multiplicando o valor de uma unidade fracionária pelo número de partes iguais que formam o todo.",
+              "objective": "Resolver as questões deste recorte de partes, inteiros e operações, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Comprimentos e áreas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Combinar a área do retângulo em quadradinhos com a retirada de um canto quadrado. Item 9: Calcular o contorno do retângulo a partir das medidas dos lados; não há comparação de áreas.",
+              "objective": "Resolver as questões deste recorte de comprimentos e áreas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Transformações geométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Compor rotações sucessivas de um quarto de volta para determinar a figura orientada; o vínculo é parcial, sem exigir construção de todas as isometrias. Item 10: Representar o ponto simétrico em relação ao eixo vertical conservando uma coordenada e alterando o sinal da outra.",
+              "objective": "Resolver as questões deste recorte de transformações geométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Contar combinações pelo princípio multiplicativo e retirar a única combinação incompatível. Item 11: Contar pares não ordenados e multiplicar pelo número de rodadas, evitando contar duas vezes o mesmo par.",
+              "objective": "Resolver as questões deste recorte de contagem de possibilidades, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Divisibilidade, restos e paridade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Combinar os restos das parcelas para obter o resto da soma, sem efetuar a soma completa. O vínculo descreve a estratégia de cálculo com números naturais. Item 12: Usar divisibilidade por dois e a quantidade de parcelas ímpares para inferir a paridade da soma.",
+              "objective": "Resolver as questões deste recorte de divisibilidade, restos e paridade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Probabilidades",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Calcular a razão entre resultados favoráveis e o total de resultados equiprováveis de uma única retirada ou giro.",
+              "objective": "Resolver as questões deste recorte de probabilidades, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Condições e argumentos lógicos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Combinar uma posição afirmada e uma condição negada para eliminar possibilidades. A questão mobiliza conjunção e negação em uma situação concreta.",
+              "objective": "Resolver as questões deste recorte de condições e argumentos lógicos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1663,7 +1865,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-b",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Conectar ideias",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -1786,7 +1988,74 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3284,6 +3553,141 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Partes, inteiros e operações",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Multiplicar a quantidade de trechos usados pelo comprimento de cada trecho. O enunciado não exige representar ou operar uma fração, apesar do tema de origem. Item 8: Reconstruir o inteiro multiplicando o valor de uma unidade fracionária pelo número de partes iguais que formam o todo.",
+              "objective": "Resolver as questões deste recorte de partes, inteiros e operações, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Comprimentos e áreas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Combinar a área do retângulo em quadradinhos com a retirada de um canto quadrado. Item 9: Calcular o contorno do retângulo a partir das medidas dos lados; não há comparação de áreas.",
+              "objective": "Resolver as questões deste recorte de comprimentos e áreas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Transformações geométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Compor rotações sucessivas de um quarto de volta para determinar a figura orientada; o vínculo é parcial, sem exigir construção de todas as isometrias. Item 10: Representar o ponto simétrico em relação ao eixo vertical conservando uma coordenada e alterando o sinal da outra.",
+              "objective": "Resolver as questões deste recorte de transformações geométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Contar combinações pelo princípio multiplicativo e retirar a única combinação incompatível. Item 11: Contar pares não ordenados e multiplicar pelo número de rodadas, evitando contar duas vezes o mesmo par.",
+              "objective": "Resolver as questões deste recorte de contagem de possibilidades, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Divisibilidade, restos e paridade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Combinar os restos das parcelas para obter o resto da soma, sem efetuar a soma completa. O vínculo descreve a estratégia de cálculo com números naturais. Item 12: Usar divisibilidade por dois e a quantidade de parcelas ímpares para inferir a paridade da soma.",
+              "objective": "Resolver as questões deste recorte de divisibilidade, restos e paridade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Probabilidades",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Calcular a razão entre resultados favoráveis e o total de resultados equiprováveis de uma única retirada ou giro.",
+              "objective": "Resolver as questões deste recorte de probabilidades, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Condições e argumentos lógicos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Combinar uma posição afirmada e uma condição negada para eliminar possibilidades. A questão mobiliza conjunção e negação em uma situação concreta.",
+              "objective": "Resolver as questões deste recorte de condições e argumentos lógicos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3312,7 +3716,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.obmep-n2",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Provar e generalizar",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -3435,7 +3839,56 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4933,6 +5386,141 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razões e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Repartir um total em partes proporcionais e identificar a maior parte. Item 8: Aplicar a escala linear declarada no mapa para obter uma distância real.",
+              "objective": "Resolver as questões deste recorte de razões e proporcionalidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e ciclos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Determinar o resto de uma divisão em grupos completos de tamanho conhecido. Item 9: Relacionar o resto da posição com a cor do bloco repetitivo, tratando o resto zero como última posição do bloco.",
+              "objective": "Resolver as questões deste recorte de restos e ciclos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações de primeiro grau",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Resolver uma equação de primeiro grau apresentada explicitamente por operações inversas. Item 10: Traduzir soma e diferença entre dois números em uma relação de primeiro grau e determinar o maior.",
+              "objective": "Resolver as questões deste recorte de equações de primeiro grau, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Relacionar as alturas e os comprimentos das sombras por uma proporção, considerando as mesmas condições de iluminação e a verticalidade dos objetos. Item 11: Relacionar o fator de ampliação linear ao fator de área, reconhecendo que a área varia com o quadrado da escala.",
+              "objective": "Resolver as questões deste recorte de semelhança e escala, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Triângulo retângulo",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Aplicar a relação de Pitágoras com duas medidas conhecidas em um triângulo retângulo. Item 12: Aplicar a relação de Pitágoras com duas medidas conhecidas em um triângulo retângulo.",
+              "objective": "Resolver as questões deste recorte de triângulo retângulo, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Contar escolhas independentes de pão, recheio e molho pelo princípio multiplicativo.",
+              "objective": "Resolver as questões deste recorte de contagem por casos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes numéricos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Usar a conservação da soma ao substituir duas parcelas pela sua soma para organizar o cálculo final. O vínculo curricular cobre operações e suas propriedades; não afirma uma habilidade exclusiva de invariantes.",
+              "objective": "Resolver as questões deste recorte de invariantes numéricos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4961,7 +5549,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.obmep-n2",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Provar e generalizar",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -5084,7 +5672,56 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6582,6 +7219,141 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razões e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Repartir um total em partes proporcionais e identificar a maior parte. Item 8: Aplicar a escala linear declarada no mapa para obter uma distância real.",
+              "objective": "Resolver as questões deste recorte de razões e proporcionalidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e ciclos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Determinar o resto de uma divisão em grupos completos de tamanho conhecido. Item 9: Relacionar o resto da posição com a cor do bloco repetitivo, tratando o resto zero como última posição do bloco.",
+              "objective": "Resolver as questões deste recorte de restos e ciclos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações de primeiro grau",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Resolver uma equação de primeiro grau apresentada explicitamente por operações inversas. Item 10: Traduzir soma e diferença entre dois números em uma relação de primeiro grau e determinar o maior.",
+              "objective": "Resolver as questões deste recorte de equações de primeiro grau, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Relacionar as alturas e os comprimentos das sombras por uma proporção, considerando as mesmas condições de iluminação e a verticalidade dos objetos. Item 11: Relacionar o fator de ampliação linear ao fator de área, reconhecendo que a área varia com o quadrado da escala.",
+              "objective": "Resolver as questões deste recorte de semelhança e escala, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Triângulo retângulo",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Aplicar a relação de Pitágoras com duas medidas conhecidas em um triângulo retângulo. Item 12: Aplicar a relação de Pitágoras com duas medidas conhecidas em um triângulo retângulo.",
+              "objective": "Resolver as questões deste recorte de triângulo retângulo, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Contar escolhas independentes de pão, recheio e molho pelo princípio multiplicativo.",
+              "objective": "Resolver as questões deste recorte de contagem por casos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes numéricos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Usar a conservação da soma ao substituir duas parcelas pela sua soma para organizar o cálculo final. O vínculo curricular cobre operações e suas propriedades; não afirma uma habilidade exclusiva de invariantes.",
+              "objective": "Resolver as questões deste recorte de invariantes numéricos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6610,7 +7382,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-c",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Descobrir a relação",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -6733,7 +7505,50 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8231,6 +9046,122 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razões e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Repartir um total em partes proporcionais e identificar a maior parte. Item 7: Aplicar a escala linear declarada no mapa para obter uma distância real.",
+              "objective": "Resolver as questões deste recorte de razões e proporcionalidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações de primeiro grau",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Resolver uma equação de primeiro grau apresentada explicitamente por operações inversas. Item 8: Traduzir soma e diferença entre dois números em uma relação de primeiro grau e determinar o maior.",
+              "objective": "Resolver as questões deste recorte de equações de primeiro grau, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Relacionar as alturas e os comprimentos das sombras por uma proporção, considerando as mesmas condições de iluminação e a verticalidade dos objetos. Item 9: Relacionar o fator de ampliação linear ao fator de área, reconhecendo que a área varia com o quadrado da escala.",
+              "objective": "Resolver as questões deste recorte de semelhança e escala, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Contar escolhas independentes de pão, recheio e molho pelo princípio multiplicativo. Item 10: Contar pares de participantes sem repetição de ordem, no contexto de um torneio.",
+              "objective": "Resolver as questões deste recorte de contagem por casos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Plano cartesiano",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Representar uma translação por deslocamentos horizontais e verticais, operando coordenadas inteiras. Item 11: Determinar distância entre pontos a partir das diferenças de coordenadas e do triângulo retângulo formado.",
+              "objective": "Resolver as questões deste recorte de plano cartesiano, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Raciocínio inverso e garantias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Modelar ou desfazer na ordem inversa uma sequência de multiplicação e adição para recuperar a entrada. Item 12: Raciocinar sobre o pior caso para garantir uma repetição. Não equiparar esse argumento de existência a um cálculo de probabilidade.",
+              "objective": "Resolver as questões deste recorte de raciocínio inverso e garantias, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8258,7 +9189,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-c",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Descobrir a relação",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -8381,7 +9312,50 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9879,6 +10853,122 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razões e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Repartir um total em partes proporcionais e identificar a maior parte. Item 7: Aplicar a escala linear declarada no mapa para obter uma distância real.",
+              "objective": "Resolver as questões deste recorte de razões e proporcionalidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações de primeiro grau",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Resolver uma equação de primeiro grau apresentada explicitamente por operações inversas. Item 8: Traduzir soma e diferença entre dois números em uma relação de primeiro grau e determinar o maior.",
+              "objective": "Resolver as questões deste recorte de equações de primeiro grau, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Relacionar as alturas e os comprimentos das sombras por uma proporção, considerando as mesmas condições de iluminação e a verticalidade dos objetos. Item 9: Relacionar o fator de ampliação linear ao fator de área, reconhecendo que a área varia com o quadrado da escala.",
+              "objective": "Resolver as questões deste recorte de semelhança e escala, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Contar escolhas independentes de pão, recheio e molho pelo princípio multiplicativo. Item 10: Contar pares de participantes sem repetição de ordem, no contexto de um torneio.",
+              "objective": "Resolver as questões deste recorte de contagem por casos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Plano cartesiano",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Representar uma translação por deslocamentos horizontais e verticais, operando coordenadas inteiras. Item 11: Determinar distância entre pontos a partir das diferenças de coordenadas e do triângulo retângulo formado.",
+              "objective": "Resolver as questões deste recorte de plano cartesiano, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Raciocínio inverso e garantias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Modelar ou desfazer na ordem inversa uma sequência de multiplicação e adição para recuperar a entrada. Item 12: Raciocinar sobre o pior caso para garantir uma repetição. Não equiparar esse argumento de existência a um cálculo de probabilidade.",
+              "objective": "Resolver as questões deste recorte de raciocínio inverso e garantias, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9906,7 +10996,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.olitef-n2",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Dinheiro no tempo",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -10029,7 +11119,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11527,6 +12672,122 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razões e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Repartir um total em partes proporcionais e identificar a maior parte. Item 7: Aplicar a escala linear declarada no mapa para obter uma distância real.",
+              "objective": "Resolver as questões deste recorte de razões e proporcionalidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Variações percentuais",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Recuperar a quantidade inicial a partir do valor após um acréscimo percentual simples. Item 8: Compor fatores de aumento e desconto sucessivos, distinguindo-os da soma direta das taxas.",
+              "objective": "Resolver as questões deste recorte de variações percentuais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Juros e custo de parcelas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Calcular o acréscimo percentual sobre um capital constante durante períodos informados; não se exige comparação gráfica entre juros simples e compostos. Item 9: Somar parcelas iguais e comparar o total nominal com o preço à vista; não há desconto a valor presente.",
+              "objective": "Resolver as questões deste recorte de juros e custo de parcelas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Orçamento e escolhas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Agregar despesas de diferentes categorias e subtrair o total da renda para obter o saldo. Item 10: Calcular o custo por dia acumulado no mês, comparar com o passe e determinar a economia.",
+              "objective": "Resolver as questões deste recorte de orçamento e escolhas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Inflação e reajustes",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Aplicar um acréscimo percentual simples ao valor de uma mesada para simular a reposição da inflação. Item 11: Calcular um índice de inflação a partir dos pesos e das variações dos grupos da cesta. Mobiliza o processo de cálculo, sem completar a análise crítica da realidade prevista no código.",
+              "objective": "Resolver as questões deste recorte de inflação e reajustes, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Rendimentos e carteiras",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Atualizar a base após o primeiro rendimento e aplicar a taxa sobre a nova base no segundo período. Item 12: Ponderar rendimentos de parcelas de um capital e somar ganhos e perdas para obter o resultado total.",
+              "objective": "Resolver as questões deste recorte de rendimentos e carteiras, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11554,7 +12815,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.olitef-n2",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Dinheiro no tempo",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -11677,7 +12938,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13175,6 +14491,122 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razões e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Repartir um total em partes proporcionais e identificar a maior parte. Item 7: Aplicar a escala linear declarada no mapa para obter uma distância real.",
+              "objective": "Resolver as questões deste recorte de razões e proporcionalidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Variações percentuais",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Recuperar a quantidade inicial a partir do valor após um acréscimo percentual simples. Item 8: Compor fatores de aumento e desconto sucessivos, distinguindo-os da soma direta das taxas.",
+              "objective": "Resolver as questões deste recorte de variações percentuais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Juros e custo de parcelas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Calcular o acréscimo percentual sobre um capital constante durante períodos informados; não se exige comparação gráfica entre juros simples e compostos. Item 9: Somar parcelas iguais e comparar o total nominal com o preço à vista; não há desconto a valor presente.",
+              "objective": "Resolver as questões deste recorte de juros e custo de parcelas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Orçamento e escolhas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Agregar despesas de diferentes categorias e subtrair o total da renda para obter o saldo. Item 10: Calcular o custo por dia acumulado no mês, comparar com o passe e determinar a economia.",
+              "objective": "Resolver as questões deste recorte de orçamento e escolhas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Inflação e reajustes",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Aplicar um acréscimo percentual simples ao valor de uma mesada para simular a reposição da inflação. Item 11: Calcular um índice de inflação a partir dos pesos e das variações dos grupos da cesta. Mobiliza o processo de cálculo, sem completar a análise crítica da realidade prevista no código.",
+              "objective": "Resolver as questões deste recorte de inflação e reajustes, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "arquiteto",
+              "topic": "Rendimentos e carteiras",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Atualizar a base após o primeiro rendimento e aplicar a taxa sobre a nova base no segundo período. Item 12: Ponderar rendimentos de parcelas de um capital e somar ganhos e perdas para obter o resultado total.",
+              "objective": "Resolver as questões deste recorte de rendimentos e carteiras, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-construtor-conferir-regra",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Descobrir e conferir a regra",
     "description": "Organize um método para investigar uma sequência e verificar sua previsão.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["planejar", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Organize os passos de um método para descobrir um termo distante de uma sequência. Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -211,7 +218,29 @@
       },
       "primaryArea": "pc-algoritmos-sequencia",
       "secondaryAreas": ["ma-padroes-igualdade"],
-      "ageBand": "construtor"
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Métodos para investigar sequências",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "A tarefa efetiva é ordenar quatro cartões de um método já escrito. O tema envolve termos distantes, mas nenhum termo precisa ser calculado nem a regra precisa ser criada pela pessoa nesta atividade.",
+          "objective": "Organizar observação, representação da regra, contagem de passos e conferência de uma previsão.",
+          "prerequisites": [
+            "Reconhecer que uma regra precisa ser identificada antes de ser usada."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }

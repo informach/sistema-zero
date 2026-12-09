@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-explorador",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-explorador",
     "title": "Missão Saber · Explorador",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quantos são?",
         "description": "Contar objetos com cuidado, em grupos de dez, e ler números até 100.",
@@ -101,7 +101,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para contar muitas coisas, junte de 10 em 10. Cada grupo de 10 é uma dezena. As que sobram são as unidades. 3 dezenas e 4 unidades são 34.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1057,6 +1070,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Compõe dezenas e unidades e identifica vizinhos imediatos usando uma única organização decimal explícita; não exige escolher um modelo entre relações concorrentes.",
+              "objective": "Contar objetos com cuidado, em grupos de dez, e ler números até 100.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1077,7 +1112,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Mais ou menos?",
         "description": "Comparar números e quantidades e dizer quantos a mais ou a menos.",
@@ -1164,7 +1199,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior. Para saber quantos a mais, conte do menor até o maior.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2120,6 +2168,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Cada pergunta explicita a comparação ou diferença a encontrar; basta ordenar números ou aplicar uma subtração direta.",
+              "objective": "Comparar números e quantidades e dizer quantos a mais ou a menos.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2140,7 +2210,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Juntar e separar",
         "description": "Resolver problemas de juntar, acrescentar, tirar e separar com números até 100.",
@@ -2245,7 +2315,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Juntar e acrescentar aumentam: usamos a conta de mais. Tirar, perder e dar diminuem: usamos a conta de menos. Pense no que aconteceu com as coisas antes de escolher a conta.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3417,6 +3494,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina mudanças sucessivas, recupera a quantidade inicial e precisa justificar a escolha da operação; o nível decorre dessas relações, não dos dez itens.",
+              "objective": "Resolver problemas de juntar, acrescentar, tirar e separar com números até 100.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3437,7 +3536,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Dobro, metade e grupos",
         "description": "Entender dobro, metade e grupos iguais com números pequenos.",
@@ -3542,7 +3641,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4714,6 +4826,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Alterna agrupamento, dobro, metade e a recuperação de um número a partir de seu dobro; articula multiplicação e repartição.",
+              "objective": "Entender dobro, metade e grupos iguais com números pequenos.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4734,7 +4868,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Pensar antes de contar",
         "description": "Escolher a conta certa e conferir se a resposta faz sentido.",
@@ -4839,7 +4973,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir. Depois de resolver, confira se a resposta faz sentido com a história.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6011,6 +6158,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona operações em situações diversas, distingue posição de quantidade e verifica uma resposta incompatível com a história; há cálculos de duas etapas.",
+              "objective": "Escolher a conta certa e conferir se a resposta faz sentido.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6031,7 +6200,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Lados e cantos",
         "description": "Reconhecer triângulo, quadrado, retângulo e círculo pelos lados e cantos.",
@@ -6118,7 +6287,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para reconhecer uma figura, conte os lados e os cantos. O triângulo tem 3 lados e 3 cantos. O retângulo tem 4 lados e 4 cantos retos, como o canto de uma folha; no quadrado, os 4 lados são iguais. O círculo é redondo e não tem lados retos nem cantos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7074,6 +7256,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Além de reconhecer nomes, combina contagens de lados e trata a inclusão do quadrado entre os retângulos; precisa coordenar propriedades.",
+              "objective": "Reconhecer triângulo, quadrado, retângulo e círculo pelos lados e cantos.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7094,7 +7298,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Sólidos à nossa volta",
         "description": "Reconhecer cubo, bola (esfera), cilindro, cone e caixa pelas faces e pelo que rola.",
@@ -7181,7 +7385,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone. Esses sólidos ocupam espaço. Os que têm partes redondas podem rolar; os que só têm partes planas não rolam.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8155,6 +8372,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona sólidos conhecidos a objetos e identifica faces ou comportamento de rolar em exemplos explícitos.",
+              "objective": "Reconhecer cubo, bola (esfera), cilindro, cone e caixa pelas faces e pelo que rola.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8175,7 +8414,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Direita, esquerda e entre",
         "description": "Usar em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
@@ -8280,7 +8519,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás. A esquerda e a direita dependem de para onde a gente está olhando.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9470,6 +9722,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Encadeia pistas de posição, inclui a própria pessoa nas contagens e troca o referencial ao explicar a direita de quem está de frente.",
+              "objective": "Usar em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9490,7 +9764,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Caminhos na malha",
         "description": "Seguir e dar instruções de caminho com passos para cima, baixo, esquerda e direita.",
@@ -9595,7 +9869,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima. Conte os passos com o dedo para não se perder.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10785,6 +11072,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena deslocamentos em eixos diferentes e compara percursos de ordens distintas com o mesmo ponto final.",
+              "objective": "Seguir e dar instruções de caminho com passos para cima, baixo, esquerda e direita.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10805,7 +11114,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-5",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Montar e ver",
         "description": "Montar figuras com peças e imaginar o que aparece de cada lado.",
@@ -10910,7 +11219,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Com peças podemos montar figuras novas. Dois triângulos iguais, como os de um quadrado cortado de um canto ao outro, formam um quadrado; quatro quadradinhos formam um quadrado maior. Olhando de cima ou de lado, as coisas parecem diferentes.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12082,6 +12410,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona partes planas, vistas de sólidos, agrupamentos e o efeito de uma dobra; exige alternar representações.",
+              "objective": "Montar figuras com peças e imaginar o que aparece de cada lado.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12102,7 +12452,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-1",
-      "contentVersion": 102,
+      "contentVersion": 103,
       "content": {
         "title": "O que se repete",
         "description": "Descobrir o pedaço que se repete num padrão de cores ou formas e continuar.",
@@ -12189,7 +12539,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado. Descobrir esse pedaço ajuda a saber o que vem depois.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13153,18 +13522,16 @@
                 "from": "intermediate",
                 "to": "intermediate"
               },
-              "status": "proposed",
-              "rationale": "O conjunto relaciona unidade de repetição, posição e quantidade: distingue posições de tipos de figura e conta ocorrências em vários blocos. Essa combinação, e não os oito itens ou sua leitura, fundamenta a dificuldade.",
-              "objective": "Reconhecer o bloco repetido e usá-lo para prever posições e contar elementos em sequências apresentadas.",
+              "status": "reviewed",
+              "rationale": "Relaciona unidade de repetição, posição e quantidade de ocorrências em vários blocos; distinguir tipos de figura de número de posições é parte da tarefa.",
+              "objective": "Descobrir o pedaço que se repete num padrão de cores ou formas e continuar.",
               "prerequisites": [
-                "Acompanhar um bloco de repetição conhecido.",
-                "Contar pequenas coleções e distinguir posição de quantidade, com ensino ou apoio quando necessário."
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
               ],
               "supports": [
-                "Um adulto pode ler as perguntas sem indicar a solução.",
-                "Usar papel, desenhos ou objetos para organizar os blocos e a contagem.",
-                "Explicar oralmente com alguém registrando fielmente as palavras da criança.",
-                "Salvar, fazer uma pausa e continuar depois."
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
             }
@@ -13189,7 +13556,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "De 2 em 2, de 5 em 5",
         "description": "Contar pulando de 2, de 5 e de 10 para a frente e para trás.",
@@ -13276,7 +13643,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30). Também dá para pular para trás: 20, 18, 16.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14232,6 +14612,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências numéricas por passo fixo",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A regularidade é fornecida ou imediatamente verificável; continua contagens por passos fixos e identifica uma posição próxima.",
+              "objective": "Contar pulando de 2, de 5 e de 10 para a frente e para trás.",
+              "prerequisites": [
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14252,7 +14654,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Sequências que crescem",
         "description": "Descobrir quanto uma sequência cresce ou diminui e achar o próximo número.",
@@ -14357,7 +14759,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3. Para descobrir, veja quanto se soma de um número para o outro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15529,6 +15938,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências numéricas por passo fixo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Passa da observação das diferenças à descrição da regra, usa uma condição inicial e explica a inconsistência de um termo.",
+              "objective": "Descobrir quanto uma sequência cresce ou diminui e achar o próximo número.",
+              "prerequisites": [
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15549,7 +15980,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Figuras que crescem",
         "description": "Contar peças em figuras que crescem passo a passo e prever o próximo passo.",
@@ -15654,7 +16085,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Algumas figuras crescem: cada passo ganha mais peças. Conte as peças de cada passo e veja quantas foram acrescentadas; assim dá para prever o próximo.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16826,6 +17276,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências figurais de crescimento",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona figura, posição e acréscimo, distinguindo lados compartilhados de novos palitos e total acumulado de quantidade de uma etapa.",
+              "objective": "Contar peças em figuras que crescem passo a passo e prever o próximo passo.",
+              "prerequisites": [
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16846,7 +17318,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Achar o que falta",
         "description": "Completar sequências com um número ou uma figura que falta e explicar a regra.",
@@ -16951,7 +17423,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos. Depois confira: a regra funciona para todos os números?\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18123,6 +18608,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências e termos ausentes",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona a regularidade adequada, identifica um termo destoante e confere a hipótese em mais de uma posição.",
+              "objective": "Completar sequências com um número ou uma figura que falta e explicar a regra.",
+              "prerequisites": [
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18143,7 +18650,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Maior, menor, mais comprido",
         "description": "Comparar comprimentos e medir com palmos, clipes e centímetros.",
@@ -18230,7 +18737,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para medir, usamos algo que se repete: palmos, clipes ou centímetros da régua. Quanto mais vezes cabe, mais comprido é o objeto. Para comparar, use sempre a mesma unidade.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -19186,6 +19712,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona medida e tamanho da unidade, converte metro em centímetros e escolhe instrumentos para comparar comprimentos.",
+              "objective": "Comparar comprimentos e medir com palmos, clipes e centímetros.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -19206,7 +19754,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Pesado e leve, cheio e vazio",
         "description": "Comparar massas e capacidades com balança de pratos e recipientes.",
@@ -19293,7 +19841,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na balança de pratos, o lado mais pesado desce. Para saber o que cabe mais, enchemos um recipiente e despejamos no outro. Uma caixa de leite tem 1 litro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -20249,6 +20816,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena equivalência de massas, composição de grupos e comparação de capacidades, incluindo retirada de uma mesma massa dos dois pratos.",
+              "objective": "Comparar massas e capacidades com balança de pratos e recipientes.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -20269,7 +20858,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Horas e dias",
         "description": "Ler horas cheias e meias horas e usar dias da semana e meses.",
@@ -20374,7 +20963,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF01MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma hora tem 60 minutos e meia hora tem 30. A semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. O ano tem 12 meses.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -21572,6 +22180,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona horários, durações e unidades de tempo, inclusive a passagem de meia hora para minutos.",
+              "objective": "Ler horas cheias e meias horas e usar dias da semana e meses.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -21592,7 +22222,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Dinheiro de brincadeira",
         "description": "Somar moedas e notas, comparar preços e dar troco simples.",
@@ -21697,7 +22327,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Moedas e notas têm valores diferentes: duas moedas de 1 real valem o mesmo que uma nota de 2 reais. Para saber o troco, conte do preço até o valor que foi pago.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -22869,6 +23512,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina equivalência de cédulas, cálculo de troco e comparação da compra com um orçamento; não basta reconhecer o valor de uma moeda.",
+              "objective": "Somar moedas e notas, comparar preços e dar troco simples.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -22889,7 +23554,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Qual medida usar?",
         "description": "Escolher a medida certa e resolver problemas do dia a dia.",
@@ -22994,7 +23659,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Antes de responder, pense no que está sendo medido: comprimento, peso, quanto cabe, tempo ou dinheiro. Depois escolha a conta e confira se a resposta faz sentido.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -24184,6 +24868,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe grandeza e unidade e combina multiplicação com diferença para conferir resultados em situações de medida e compra.",
+              "objective": "Escolher a medida certa e resolver problemas do dia a dia.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -24204,7 +24910,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Desenhar para entender",
         "description": "Representar um problema com bolinhas ou tracinhos antes de fazer a conta.",
@@ -24291,7 +24997,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa. O desenho mostra o que está acontecendo, e a resposta fica mais fácil de ver.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -25247,6 +25966,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona uma representação para grupos e intervalos e acompanha movimentos de subida e descida; distingue objetos, ligações e total.",
+              "objective": "Representar um problema com bolinhas ou tracinhos antes de fazer a conta.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -25267,7 +26008,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Repartir igualmente",
         "description": "Repartir coisas em grupos iguais desenhando e ver se sobra.",
@@ -25354,7 +26095,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar. Se sobrar alguma que não dá para dar a todos, ela é a sobra.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -26310,6 +27058,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue divisão por repartição e por medida e interpreta a sobra, incluindo o limite do resto.",
+              "objective": "Repartir coisas em grupos iguais desenhando e ver se sobra.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -26330,7 +27100,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quem é maior? Quem vem antes?",
         "description": "Comparar e ordenar pessoas e coisas com pistas, desenhando uma fila ou uma escada.",
@@ -26435,7 +27205,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -27607,6 +28396,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina comparações transitivas com contagens de posição e quantidades; explicita a pessoa central que poderia ser omitida.",
+              "objective": "Comparar e ordenar pessoas e coisas com pistas, desenhando uma fila ou uma escada.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -27627,7 +28438,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Tentar e conferir",
         "description": "Resolver problemas testando possibilidades e conferindo cada tentativa.",
@@ -27732,7 +28543,32 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro. Anote as tentativas para não repetir.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -28904,6 +29740,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena simultaneamente total, diferença ou número de patas, organiza tentativas e verifica impossibilidades; são problemas inversos com restrições.",
+              "objective": "Resolver problemas testando possibilidades e conferindo cada tentativa.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -28924,7 +29782,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Explicar a resposta",
         "description": "Resolver problemas de mais de um passo e explicar com desenho ou frase como chegou à resposta.",
@@ -29029,7 +29887,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra. Desenhe cada passo e, no final, explique com uma frase o que você fez.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -30201,6 +31072,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Encadeia duas operações e justifica a relação entre a história, o desenho e a conta, incluindo agrupamento seguido de retirada.",
+              "objective": "Resolver problemas de mais de um passo e explicar com desenho ou frase como chegou à resposta.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -30221,7 +31114,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-recuperacao-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar e comparar: novo encontro 1",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -30263,7 +31156,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -30617,6 +31529,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Retoma composição decimal e comparação, depois acompanha duas alterações sucessivas em uma quantidade; a combinação de relações sustenta o nível.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -30637,7 +31571,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-recuperacao-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar e comparar: novo encontro 2",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -30679,7 +31613,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31033,6 +31986,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Retoma composição decimal e comparação, depois acompanha duas alterações sucessivas em uma quantidade; a combinação de relações sustenta o nível.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31053,7 +32028,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-recuperacao-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Formas e posições: novo encontro 1",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -31095,7 +32070,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31505,6 +32499,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Pede reconhecimento direto de lados, posição e sólido em três casos independentes, sem reconstruir uma vista ou coordenar restrições.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31525,7 +32541,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-recuperacao-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Formas e posições: novo encontro 2",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -31567,7 +32583,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31949,6 +32984,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Pede reconhecimento direto de lados, posição e sólido em três casos independentes, sem reconstruir uma vista ou coordenar restrições.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31969,7 +33026,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-recuperacao-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Sequências: novo encontro 1",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -32011,7 +33068,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -32393,6 +33469,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona ciclo e posição ou quantidade de ocorrências e aplica contagem a partir de uma posição inicial, coordenando bloco e total.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -32413,7 +33511,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-recuperacao-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Sequências: novo encontro 2",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -32455,7 +33553,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -32809,6 +33926,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona ciclo e posição ou quantidade de ocorrências e aplica contagem a partir de uma posição inicial, coordenando bloco e total.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -32829,7 +33968,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-recuperacao-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Medir e comparar: novo encontro 1",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -32871,7 +34010,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -33225,6 +34383,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona origem de medida, valor monetário composto e intervalo de tempo; precisa interpretar a referência antes de calcular.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -33245,7 +34425,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-recuperacao-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Medir e comparar: novo encontro 2",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -33287,7 +34467,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -33641,6 +34840,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona origem de medida, valor monetário composto e intervalo de tempo; precisa interpretar a referência antes de calcular.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -33661,7 +34882,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-recuperacao-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Resolver com desenho: novo encontro 1",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -33703,7 +34924,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -34057,6 +35297,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena grupos iguais, repartição e a relação entre posição e quantidade em uma fila, usando desenhos como forma de organizar os dados.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -34077,7 +35339,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-recuperacao-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Resolver com desenho: novo encontro 2",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -34119,7 +35381,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -34473,6 +35754,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena grupos iguais, repartição e a relação entre posição e quantidade em uma fila, usando desenhos como forma de organizar os dados.",
+              "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -34493,7 +35796,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.contar-e-comparar",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "A coleção em dezenas",
         "description": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.",
@@ -34531,7 +35834,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -34879,6 +36195,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem, comparação e operações",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança escolhe dados reais, organiza dezenas e unidades e compara a diferença entre coleções; aplica relações conhecidas em um contexto próprio, sem exigir generalização.",
+              "objective": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.",
+              "prerequisites": [
+                "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -34899,7 +36237,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.formas-e-posicoes",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Caça às formas",
         "description": "Procure pela casa 5 objetos com formas diferentes (círculo, quadrado, retângulo, triângulo, cubo, cilindro). Desenhe cada um e escreva quantos lados ou faces ele tem.",
@@ -34937,7 +36275,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -35285,6 +36642,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona objetos reais, nomes de formas, lados ou faces e duas vistas; essa coordenação sustenta a dificuldade, não a liberdade para escolher objetos.",
+              "objective": "Procure pela casa 5 objetos com formas diferentes (círculo, quadrado, retângulo, triângulo, cubo, cilindro). Desenhe cada um e escreva quantos lados ou faces ele tem.",
+              "prerequisites": [
+                "Reconhecer figuras e termos de localização; combinar antes o ponto de vista adotado."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -35305,7 +36684,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.sequencias-iniciais",
-      "contentVersion": 102,
+      "contentVersion": 103,
       "content": {
         "title": "Meu colar de padrões",
         "description": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.",
@@ -35343,7 +36722,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -35699,18 +37091,16 @@
                 "from": "advanced",
                 "to": "advanced"
               },
-              "status": "proposed",
-              "rationale": "Combina autoria da regra, previsão de uma posição sem montar toda a sequência e conferência posterior. A restrição e a explicação sustentam o aprofundamento; quantidade de peças, escrita e ajuda recebida não definem o nível.",
-              "objective": "Criar um padrão, identificar sua unidade de repetição e conferir uma previsão feita antes de completar a montagem.",
+              "status": "reviewed",
+              "rationale": "Exige criar a regra, prever a vigésima peça sem montar toda a fila e conferir depois, justificando a ligação entre unidade e posição.",
+              "objective": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.",
               "prerequisites": [
-                "Manter uma regra de repetição escolhida e relacionar blocos com posições.",
-                "Representar uma sequência e comparar a previsão com o resultado observado."
+                "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
               ],
               "supports": [
-                "Usar objetos, cores e desenho em papel para montar e representar o padrão.",
-                "Explicar oralmente com alguém registrando fielmente as palavras da criança.",
-                "Um adulto pode ler a proposta, mantendo as decisões com a criança.",
-                "Salvar, fazer uma pausa e retomar a investigação."
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
             }
@@ -35735,7 +37125,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.medir-e-comparar",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Medir a casa",
         "description": "Escolha 4 objetos da casa e meça cada um de dois jeitos: com o seu palmo e com a régua ou fita. Compare os números e explique por que são diferentes.",
@@ -35773,7 +37163,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36121,6 +37524,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas no cotidiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Planeja estimativas e compara duas medições do mesmo objeto, explicando a diferença produzida pela unidade; não exige uma lei geral.",
+              "objective": "Escolha 4 objetos da casa e meça cada um de dois jeitos: com o seu palmo e com a régua ou fita. Compare os números e explique por que são diferentes.",
+              "prerequisites": [
+                "Distinguir o atributo que se mede e acompanhar pequenas adições e subtrações."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -36141,7 +37566,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.problemas-com-desenho",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Meu problema desenhado",
         "description": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.",
@@ -36179,7 +37604,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36527,6 +37959,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Problemas com desenhos e estratégias",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói uma situação própria e precisa manter coerência entre enunciado, representação, conta e explicação, assumindo a escolha das relações do problema.",
+              "objective": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.",
+              "prerequisites": [
+                "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -36547,7 +38001,7 @@
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-explicar-caminho",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Como explicar um caminho",
         "description": "Organize quatro cartões para ensinar alguém a chegar a um lugar.",
@@ -36569,7 +38023,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "passos"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Como você ensinaria alguém a chegar a um lugar? Coloque os cartões na ordem. Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36755,14 +38216,36 @@
           },
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": ["ma-localizacao-caminhos"],
-          "ageBand": "explorador"
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Algoritmos e orientação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A pessoa organiza instruções já formuladas segundo uma dependência cotidiana explícita. Não precisa criar o trajeto nem comparar algoritmos.",
+              "objective": "Ordenar cartões fornecidos em uma sequência linear de orientação: começo, percurso, viradas e chegada.",
+              "prerequisites": [
+                "Reconhecer começo, direção, trecho e chegada, com leitura em voz alta se necessário."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     },
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-de-as-instrucoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Dê as instruções",
         "description": "Monte uma sequência de setas para levar o personagem até o destino.",
@@ -36784,7 +38267,20 @@
           }
         ],
         "skillsPracticed": ["passos", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho. Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36966,14 +38462,37 @@
           },
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": ["ma-localizacao-caminhos"],
-          "ageBand": "explorador"
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Algoritmos e orientação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena deslocamento em duas direções, posição atual e destino ao produzir a própria sequência. Poder desfazer é apoio ao teste, não um fator que diminui a dificuldade.",
+              "objective": "Construir e executar uma sequência de setas que leve do início ao destino numa malha sem obstáculos.",
+              "prerequisites": [
+                "Relacionar cada seta a um deslocamento de uma casa.",
+                "Distinguir posição inicial e destino na malha."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     },
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-bloco-repete",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "O bloco que se repete",
         "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
@@ -36995,7 +38514,14 @@
           }
         ],
         "skillsPracticed": ["passos", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5? Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -37234,17 +38760,17 @@
                 "from": "basic",
                 "to": "basic"
               },
-              "status": "proposed",
-              "rationale": "Aplica uma única relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, quantidade de cliques e ajuda para operar não definem o nível.",
+              "status": "reviewed",
+              "rationale": "Aplica uma relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, cliques e apoio para operar não definem o nível.",
               "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
               "prerequisites": [
-                "Reconhecer as figuras usadas ou combinar seus nomes antes de começar.",
-                "Acompanhar as posições a partir de um, com apontamento ou contagem quando necessário."
+                "Reconhecer as figuras ou combinar seus nomes antes de começar.",
+                "Acompanhar as posições a partir de um."
               ],
               "supports": [
-                "Um adulto pode ler o enunciado e os nomes das figuras.",
-                "Apontar as posições e repetir oralmente o bloco, preservando a escolha da criança.",
-                "Fazer uma pausa e continuar a mesma tentativa."
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
               ],
               "rubricVersion": 1
             }

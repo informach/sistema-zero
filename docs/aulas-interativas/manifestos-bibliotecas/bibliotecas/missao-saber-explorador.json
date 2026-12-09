@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-explorador",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-explorador",
     "title": "Missão Saber · Explorador",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-explicar-caminho",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Como explicar um caminho",
         "description": "Organize quatro cartões para ensinar alguém a chegar a um lugar.",
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "passos"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Como você ensinaria alguém a chegar a um lugar? Coloque os cartões na ordem. Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -222,14 +229,36 @@
           },
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": ["ma-localizacao-caminhos"],
-          "ageBand": "explorador"
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Algoritmos e orientação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A pessoa organiza instruções já formuladas segundo uma dependência cotidiana explícita. Não precisa criar o trajeto nem comparar algoritmos.",
+              "objective": "Ordenar cartões fornecidos em uma sequência linear de orientação: começo, percurso, viradas e chegada.",
+              "prerequisites": [
+                "Reconhecer começo, direção, trecho e chegada, com leitura em voz alta se necessário."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     },
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-de-as-instrucoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Dê as instruções",
         "description": "Monte uma sequência de setas para levar o personagem até o destino.",
@@ -251,7 +280,20 @@
           }
         ],
         "skillsPracticed": ["passos", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho. Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -433,14 +475,37 @@
           },
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": ["ma-localizacao-caminhos"],
-          "ageBand": "explorador"
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Algoritmos e orientação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena deslocamento em duas direções, posição atual e destino ao produzir a própria sequência. Poder desfazer é apoio ao teste, não um fator que diminui a dificuldade.",
+              "objective": "Construir e executar uma sequência de setas que leve do início ao destino numa malha sem obstáculos.",
+              "prerequisites": [
+                "Relacionar cada seta a um deslocamento de uma casa.",
+                "Distinguir posição inicial e destino na malha."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     },
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-bloco-repete",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "O bloco que se repete",
         "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
@@ -462,7 +527,14 @@
           }
         ],
         "skillsPracticed": ["passos", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Repita sempre o bloco círculo, quadrado. Qual figura ocupa a posição 5? Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -701,17 +773,17 @@
                 "from": "basic",
                 "to": "basic"
               },
-              "status": "proposed",
-              "rationale": "Aplica uma única relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, quantidade de cliques e ajuda para operar não definem o nível.",
+              "status": "reviewed",
+              "rationale": "Aplica uma relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, cliques e apoio para operar não definem o nível.",
               "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
               "prerequisites": [
-                "Reconhecer as figuras usadas ou combinar seus nomes antes de começar.",
-                "Acompanhar as posições a partir de um, com apontamento ou contagem quando necessário."
+                "Reconhecer as figuras ou combinar seus nomes antes de começar.",
+                "Acompanhar as posições a partir de um."
               ],
               "supports": [
-                "Um adulto pode ler o enunciado e os nomes das figuras.",
-                "Apontar as posições e repetir oralmente o bloco, preservando a escolha da criança.",
-                "Fazer uma pausa e continuar a mesma tentativa."
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
               ],
               "rubricVersion": 1
             }

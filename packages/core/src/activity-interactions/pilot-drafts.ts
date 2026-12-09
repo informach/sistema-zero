@@ -1,7 +1,10 @@
 import { INTERACTIVE_CRITERION_RULE_REF } from '../activity-library/criteria'
 import { type ActivityDraftContent, ActivityDraftContentSchema } from '../activity-library/drafts'
 import type { ActivityAreaId } from '../activity-library/record'
-import { missaoSaberPedagogicalClassification } from '../missao-saber/pedagogical-review'
+import {
+  missaoSaberCurricularReferences,
+  missaoSaberPedagogicalClassifications,
+} from '../missao-saber/pedagogical-review'
 import type { SkillId } from '../skills'
 import { findMissaoSaberPilotActivity } from './pilot'
 
@@ -62,7 +65,7 @@ const markings: Readonly<Record<string, PilotMarkings>> = {
 /**
  * Prepara conteúdo editável; não cria revisão, recibo de aprovação, acesso ou publicação.
  * O id vem do chamador para manter a função pura e tornar repetição de pedido controlável no BFF.
- * A referência BNCC fica vazia até a curadoria; a política da biblioteca continua valendo.
+ * Dificuldade e referências BNCC vêm da curadoria privada; a política da biblioteca continua valendo.
  */
 export function createMissaoSaberDraft(
   templateId: string,
@@ -72,7 +75,10 @@ export function createMissaoSaberDraft(
   const marking = markings[templateId]
   if (!template || !marking) throw new Error('Modelo do Missão Saber não encontrado.')
   const criterionId = newId()
-  const classification = missaoSaberPedagogicalClassification('informach.missao-saber', templateId)
+  const classifications = missaoSaberPedagogicalClassifications(
+    'informach.missao-saber',
+    templateId,
+  )
   return ActivityDraftContentSchema.parse({
     title: template.title,
     description: template.summary,
@@ -90,7 +96,7 @@ export function createMissaoSaberDraft(
       },
     ],
     skillsPracticed: marking.skills,
-    curricularReferences: [],
+    curricularReferences: missaoSaberCurricularReferences('informach.missao-saber', templateId),
     startingInstructions: `${template.interaction.prompt} Use as dicas se precisar. Você pode salvar e continuar depois.`,
     playtestProcedure: [],
     homeGuide: null,
@@ -111,7 +117,7 @@ export function createMissaoSaberDraft(
       ageBand: template.recommendedAgeBand,
       primaryArea: marking.primaryArea,
       secondaryAreas: marking.secondaryAreas,
-      ...(classification ? { pedagogicalClassifications: [classification] } : {}),
+      ...(classifications.length ? { pedagogicalClassifications: classifications } : {}),
     },
     variants: (['home', 'professional'] as const).map((audience) => ({
       id: newId(),

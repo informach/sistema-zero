@@ -44,9 +44,11 @@ Os arquivos individuais também conservam a origem e a chave de cada atividade.
 
 Faixa e referência curricular são pontos de partida para revisão pedagógica. O campo histórico
 `levels` representa anos/referências curriculares. A dificuldade usa `pedagogicalClassifications`,
-com faixa, tema, básico/intermediário/avançado e estado editorial próprios. Os arquivos mantêm referências curriculares vazias
-até a curadoria: importar um arquivo não comprova alinhamento BNCC. A política curricular da
-biblioteca de destino continua sendo conferida na publicação.
+com faixa, tema, básico/intermediário/avançado e estado editorial próprios. O acervo tem
+[classificação editorial completa](expansao-missao-saber/CLASSIFICACAO-COMPLETA.md), com códigos
+BNCC sustentados por evidências por etapa e registro explícito dos casos sem vínculo direto.
+Esses vínculos são parciais; não comprovam domínio nem aprovação de publicação. A política
+curricular da biblioteca de destino continua sendo conferida na publicação.
 
 ## Como usar
 

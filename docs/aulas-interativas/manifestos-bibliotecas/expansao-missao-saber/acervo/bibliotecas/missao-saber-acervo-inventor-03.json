@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-inventor",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-inventor",
     "title": "Missão Saber · Inventor",
@@ -13,8 +13,449 @@
   "activities": [
     {
       "sourceNamespace": "informach.missao-saber.acervo",
+      "key": "investigacao.fracoes",
+      "contentVersion": 103,
+      "content": {
+        "title": "Quando a metade não é a metade",
+        "description": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.",
+            "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "investigar-1",
+            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "investigar-2",
+            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "investigar-3",
+            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
+          "Na cozinha, peça para dividir uma receita pela metade em voz alta, dizendo o que acontece com cada ingrediente.",
+          "Corte uma fruta em partes iguais e pergunte quantas partes já passam da metade.",
+          "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
+        ],
+        "professionalGuidance": [
+          "Habilidade de referência: Frações e referência. Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.",
+          "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
+          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 25,
+            "prerequisites": ["Missão anterior: fracoes-5."],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+            ],
+            "steps": [
+              {
+                "key": "investigacao-1",
+                "title": "Encontre exemplos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.\n\nRegistre dois exemplos com os valores de cada inteiro de referência.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte o que você investigou",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "rubric": [
+                        "Exemplos válidos e diferentes entre si (0–2)",
+                        "Inteiro de referência identificado em cada um (0–3)",
+                        "Explicação de por que o mesmo nome dá valores diferentes (0–3)",
+                        "Tentativa de enunciar uma regra geral (0–2)"
+                      ],
+                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/desafios-profundos.ts",
+                      "sourceActivityId": "investigacao:fracoes:1",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "investigacao:fracoes",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "investigacao:fracoes:1"
+                },
+                "criterionKeys": ["investigar-1"],
+                "assets": []
+              },
+              {
+                "key": "investigacao-2",
+                "title": "Explique a estratégia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.\n\nExplique o que a metade está medindo em cada caso.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte o que você investigou",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "rubric": [
+                        "Exemplos válidos e diferentes entre si (0–2)",
+                        "Inteiro de referência identificado em cada um (0–3)",
+                        "Explicação de por que o mesmo nome dá valores diferentes (0–3)",
+                        "Tentativa de enunciar uma regra geral (0–2)"
+                      ],
+                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/desafios-profundos.ts",
+                      "sourceActivityId": "investigacao:fracoes:2",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "investigacao:fracoes",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "investigacao:fracoes:2"
+                },
+                "criterionKeys": ["investigar-2"],
+                "assets": []
+              },
+              {
+                "key": "investigacao-3",
+                "title": "Explore outro caso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.\n\nProcure um exemplo em que as duas metades dão o mesmo número e diga por quê.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte o que você investigou",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "rubric": [
+                        "Exemplos válidos e diferentes entre si (0–2)",
+                        "Inteiro de referência identificado em cada um (0–3)",
+                        "Explicação de por que o mesmo nome dá valores diferentes (0–3)",
+                        "Tentativa de enunciar uma regra geral (0–2)"
+                      ],
+                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/desafios-profundos.ts",
+                      "sourceActivityId": "investigacao:fracoes:3",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "investigacao:fracoes",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "investigacao:fracoes:3"
+                },
+                "criterionKeys": ["investigar-3"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 25,
+            "prerequisites": ["Missão anterior: fracoes-5."],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+            ],
+            "steps": [
+              {
+                "key": "investigacao-1",
+                "title": "Encontre exemplos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.\n\nRegistre dois exemplos com os valores de cada inteiro de referência.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte o que você investigou",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "rubric": [
+                        "Exemplos válidos e diferentes entre si (0–2)",
+                        "Inteiro de referência identificado em cada um (0–3)",
+                        "Explicação de por que o mesmo nome dá valores diferentes (0–3)",
+                        "Tentativa de enunciar uma regra geral (0–2)"
+                      ],
+                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/desafios-profundos.ts",
+                      "sourceActivityId": "investigacao:fracoes:1",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "investigacao:fracoes",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "investigacao:fracoes:1"
+                },
+                "criterionKeys": ["investigar-1"],
+                "assets": []
+              },
+              {
+                "key": "investigacao-2",
+                "title": "Explique a estratégia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.\n\nExplique o que a metade está medindo em cada caso.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte o que você investigou",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "rubric": [
+                        "Exemplos válidos e diferentes entre si (0–2)",
+                        "Inteiro de referência identificado em cada um (0–3)",
+                        "Explicação de por que o mesmo nome dá valores diferentes (0–3)",
+                        "Tentativa de enunciar uma regra geral (0–2)"
+                      ],
+                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/desafios-profundos.ts",
+                      "sourceActivityId": "investigacao:fracoes:2",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "investigacao:fracoes",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "investigacao:fracoes:2"
+                },
+                "criterionKeys": ["investigar-2"],
+                "assets": []
+              },
+              {
+                "key": "investigacao-3",
+                "title": "Explore outro caso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.\n\nProcure um exemplo em que as duas metades dão o mesmo número e diga por quê.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte o que você investigou",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "rubric": [
+                        "Exemplos válidos e diferentes entre si (0–2)",
+                        "Inteiro de referência identificado em cada um (0–3)",
+                        "Explicação de por que o mesmo nome dá valores diferentes (0–3)",
+                        "Tentativa de enunciar uma regra geral (0–2)"
+                      ],
+                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/desafios-profundos.ts",
+                      "sourceActivityId": "investigacao:fracoes:3",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "investigacao:fracoes",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "investigacao:fracoes:3"
+                },
+                "criterionKeys": ["investigar-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 5,
+            "to": 8
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frações e inteiro de referência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe inteiros de referência diferentes, calcula suas metades e compara os resultados; coordena parte e todo sem exigir uma generalização formal.",
+              "objective": "Encontre duas situações em que “metade” significa quantidades diferentes. Depois explique o que muda de uma para a outra.",
+              "prerequisites": [
+                "Reconhecer o inteiro e partes iguais; representar numerador, denominador e equivalência."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.missao-saber.acervo",
+          "sourceKey": "investigacao:fracoes",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["fracoes"],
+          "prerequisiteKeys": ["fracoes-5"],
+          "trackKeys": ["olitef-n1", "canguru-e", "canguru-b", "obmep-n1"],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 5,
+            "to": 8
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.porcentagem",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Dois descontos e uma armadilha",
         "description": "Investigue se 20% e depois 10% é igual a 30% de uma vez. Depois descubra se existe alguma ordem que muda o resultado.",
@@ -52,7 +493,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -400,6 +848,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Porcentagens e bases de comparação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara descontos sucessivos com um desconto único, explica a mudança de base e testa o efeito de inverter a ordem; precisa justificar uma conclusão sobre a composição.",
+              "objective": "Investigue se 20% e depois 10% é igual a 30% de uma vez. Depois descubra se existe alguma ordem que muda o resultado.",
+              "prerequisites": [
+                "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -420,7 +890,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.precos",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "A embalagem maior compensa sempre?",
         "description": "Encontre um caso em que a embalagem maior sai mais cara por unidade. Depois descreva o que faz isso acontecer.",
@@ -458,7 +928,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -806,6 +1283,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços e custo de uso",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói um contraexemplo e um caso favorável para a compra de uma embalagem maior, usando custo por unidade para justificar os limites da regra intuitiva.",
+              "objective": "Encontre um caso em que a embalagem maior sai mais cara por unidade. Depois descreva o que faz isso acontecer.",
+              "prerequisites": [
+                "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -826,7 +1325,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.orcamento",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "A meta que cabe no mês",
         "description": "Monte duas formas de juntar o mesmo valor em prazos diferentes e descubra o que muda para quem guarda.",
@@ -864,7 +1363,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1212,6 +1724,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento, metas e restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Cria planos para uma mesma meta, coordena contribuição e prazo e adapta o modelo a um imprevisto; toma decisões sob restrições explícitas.",
+              "objective": "Monte duas formas de juntar o mesmo valor em prazos diferentes e descubra o que muda para quem guarda.",
+              "prerequisites": [
+                "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1232,7 +1766,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.medidas",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Uma borda, muitas possibilidades",
         "description": "Na malha, construa duas figuras de mesma área e perímetros diferentes. Depois tente manter o perímetro e mudar a área.",
@@ -1270,7 +1804,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1618,6 +2159,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Área, perímetro e escala",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Produz e mede figuras que preservam uma grandeza e alteram outra, depois busca um contraexemplo à ideia inicial; exige autoria e análise de condições.",
+              "objective": "Na malha, construa duas figuras de mesma área e perímetros diferentes. Depois tente manter o perímetro e mudar a área.",
+              "prerequisites": [
+                "Distinguir unidade de comprimento e de área e decompor retângulos e figuras na malha."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1638,7 +2201,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.simetria",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quantos eixos cabem numa figura",
         "description": "Monte figuras na malha com exatamente um, dois e nenhum eixo de simetria. Depois descubra o que decide essa quantidade.",
@@ -1676,7 +2239,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2024,6 +2594,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Simetria e transformações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói figuras sob a restrição de ter exatamente zero, um, dois ou quatro eixos e precisa verificar que não há eixos adicionais.",
+              "objective": "Monte figuras na malha com exatamente um, dois e nenhum eixo de simetria. Depois descubra o que decide essa quantidade.",
+              "prerequisites": [
+                "Reconhecer eixo, sentido de giro e posição na malha, consultando uma representação visual quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2044,7 +2636,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.contagem",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar sem repetir e sem esquecer",
         "description": "Organize todas as combinações de três escolhas e encontre um jeito de ter certeza de que nenhuma ficou de fora.",
@@ -2082,7 +2674,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2430,6 +3029,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem de possibilidades",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Planeja uma enumeração em três etapas, justifica que ela é completa e sem duplicação e prevê a mudança do total antes de refazer a lista.",
+              "objective": "Organize todas as combinações de três escolhas e encontre um jeito de ter certeza de que nenhuma ficou de fora.",
+              "prerequisites": [
+                "Distinguir uma escolha completa de suas etapas e registrar casos sem repetir nem omitir."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2450,7 +3071,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.gavetas",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O número que obriga a repetir",
         "description": "Descubra a menor quantidade de peças que obriga alguma caixa a receber duas. Depois explique por que uma a menos não obriga.",
@@ -2488,7 +3109,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2836,6 +3464,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Distribuição, garantias e princípio das gavetas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além de obter uma garantia, constrói o caso com uma peça a menos e compara outras quantidades de caixas; precisa justificar minimalidade.",
+              "objective": "Descubra a menor quantidade de peças que obriga alguma caixa a receber duas. Depois explique por que uma a menos não obriga.",
+              "prerequisites": [
+                "Reconhecer objetos e categorias e interpretar divisão, resto e limite de ocupação."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2856,7 +3506,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.probabilidade",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O que a previsão promete e o que não promete",
         "description": "Compare o que o modelo prevê com o que acontece em poucas repetições. Depois descubra o que muda com muitas.",
@@ -2894,7 +3544,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA30",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA34",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3242,6 +3905,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Probabilidade, modelo e frequência",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Confronta previsão e observação, considera a variação entre amostras e explica o que mais repetições permite esperar sem transformar frequência em garantia.",
+              "objective": "Compare o que o modelo prevê com o que acontece em poucas repetições. Depois descubra o que muda com muitas.",
+              "prerequisites": [
+                "Identificar resultados possíveis, frações e condições de equiprobabilidade."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3262,7 +3947,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.paridade",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O resto que não muda",
         "description": "Investigue o que acontece com o resto de uma divisão quando você soma sempre o mesmo número. Depois use isso para prever um caso distante.",
@@ -3300,7 +3985,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3648,6 +4340,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Paridade, restos e ciclos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Cria uma sequência de acréscimos, registra restos e usa a regularidade para prever uma posição distante antes de conferir; a exigência é formular e testar a regra.",
+              "objective": "Investigue o que acontece com o resto de uma divisão quando você soma sempre o mesmo número. Depois use isso para prever um caso distante.",
+              "prerequisites": [
+                "Reconhecer pares, ímpares, múltiplos e o significado do resto de uma divisão."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3668,7 +4382,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.padroes",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Da figura para a fórmula",
         "description": "Construa uma sequência de figuras que cresce sempre do mesmo jeito e descreva a figura de posição dez sem montá-la.",
@@ -3706,7 +4420,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4054,6 +4775,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Padrões e generalização",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Cria uma sequência figural, explicita a regra de crescimento e prevê o décimo termo sem construir todos os anteriores; precisa sustentar a passagem do caso próximo ao distante.",
+              "objective": "Construa uma sequência de figuras que cresce sempre do mesmo jeito e descreva a figura de posição dez sem montá-la.",
+              "prerequisites": [
+                "Distinguir posição e termo e acompanhar regras de crescimento e expressões simples."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4074,7 +4817,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investigacao.logica",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Um contraexemplo vale mais que dez acertos",
         "description": "Enuncie uma afirmação que pareça verdadeira e procure um caso que a derrube. Depois conserte a afirmação.",
@@ -4460,6 +5203,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Lógica, condições e argumentos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Formula uma afirmação, distingue três exemplos favoráveis de uma justificativa geral, encontra um contraexemplo e modifica as condições da afirmação.",
+              "objective": "Enuncie uma afirmação que pareça verdadeira e procure um caso que a derrube. Depois conserte a afirmação.",
+              "prerequisites": [
+                "Ler condições e conclusões como afirmações distintas, com exemplos concretos quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4480,7 +5245,7 @@
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-inventor-passos-independentes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Contar caminhos com passos independentes",
         "description": "Organize uma solução respeitando as dependências entre os passos.",
@@ -4502,7 +5267,14 @@
           }
         ],
         "skillsPracticed": ["dividir", "planejar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar. Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4696,14 +5468,37 @@
           },
           "primaryArea": "pc-decomposicao-reuso",
           "secondaryAreas": ["ma-localizacao-caminhos"],
-          "ageBand": "inventor"
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Decomposição e dependência de passos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Há mais de uma ordem válida: as duas contagens independentes podem trocar de posição, mas a multiplicação depende de ambas. Reconhecer esse conjunto de precedências vai além de reproduzir uma única lista.",
+              "objective": "Organizar um método de contagem distinguindo etapas independentes e etapas que precisam dos dois resultados anteriores.",
+              "prerequisites": [
+                "Distinguir trechos de um percurso.",
+                "Compreender que combinar escolhas pode usar multiplicação."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     },
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-inventor-desvie-bloqueio",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Desvie do bloqueio",
         "description": "Compare rotas e procure uma solução que chegue ao destino com menos passos.",
@@ -4725,7 +5520,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Chegue de A até B sem atravessar os bloqueios. Procure uma rota com o menor número de passos. Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4941,14 +5749,37 @@
           },
           "primaryArea": "pc-programacao-depuracao",
           "secondaryAreas": ["ma-localizacao-caminhos"],
-          "ageBand": "inventor"
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Algoritmos com restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além de alcançar o destino, a solução precisa atender a um critério de otimização: escolher desvios e eliminar percursos excedentes, comparando a rota com alternativas válidas. A restrição de menor percurso, e não o tamanho visual da malha, fundamenta o nível.",
+              "objective": "Construir uma rota válida e com o menor número de movimentos num mapa com bloqueios.",
+              "prerequisites": [
+                "Construir e revisar rotas que respeitem bloqueios.",
+                "Contar movimentos e comparar comprimentos de sequências."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     },
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-inventor-maquina-instrucoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Máquina de instruções",
         "description": "Acompanhe uma entrada passando por duas operações e preveja uma nova saída.",
@@ -4970,7 +5801,14 @@
           }
         ],
         "skillsPracticed": ["passos", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5164,7 +6002,30 @@
           },
           "primaryArea": "pc-codigos-maquinas",
           "secondaryAreas": ["ma-operacoes-calculo"],
-          "ageBand": "inventor"
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Sequências de operações",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A entrada e as duas operações estão explícitas. Calcular o valor intermediário e a saída não exige descobrir a regra nem generalizá-la. A discussão sobre trocar a ordem é uma extensão, não a exigência de conclusão.",
+              "objective": "Aplicar, na ordem declarada, uma adição e uma multiplicação à entrada de uma máquina.",
+              "prerequisites": [
+                "Somar e multiplicar pequenos números naturais.",
+                "Compreender que uma operação usa o resultado da anterior."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+                "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+                "Fazer pausas e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     }

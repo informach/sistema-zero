@@ -4,6 +4,7 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import {
   CreationSubjectAnchoringService,
+  classifyCreationAnchoringError,
   nextCreationAnchoringBudget,
 } from '../../src/application/creations/creation-subject-anchoring.service'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
@@ -12,10 +13,12 @@ import {
   type CreationAnchoringCandidate,
   type CreationAnchoringSelection,
   CreationAnchoringSourceClosedError,
+  CreationAnchoringSubjectRefusedError,
   creationAnchoringDomains,
   creationAnchoringModeRefusal,
   creationAnchoringOperationId,
   creationAnchoringSubjectId,
+  creationAnchoringSubjectRefusal,
 } from '../../src/domain/creations/creation-subject-anchoring'
 import {
   JourneyHistoryIntegrityError,
@@ -74,15 +77,32 @@ describe('ancoragem das criações (lote V3): regras puras', () => {
     ])
   })
 
-  test('modo: legacy sempre; frozen só antes da captura; canonical e sem linha, nunca', () => {
+  test('modo: legacy sempre; frozen só antes da captura; sem linha, nunca; canonical sujeito a sujeito', () => {
     expect(creationAnchoringModeRefusal('legacy', 3)).toBeNull()
     expect(creationAnchoringModeRefusal('frozen', 0)).toBeNull()
     expect(creationAnchoringModeRefusal('frozen', 1)).toBe('cut_started')
-    expect(creationAnchoringModeRefusal('canonical', 0)).toBe('source_canonical')
     expect(creationAnchoringModeRefusal(null, 0)).toBe('source_missing')
-    expect(new CreationAnchoringSourceClosedError('source_canonical').message).toContain(
-      'só roda antes da ativação',
-    )
+    expect(creationAnchoringModeRefusal('outro', 0)).toBe('source_missing')
+    // Depois da virada a rodada começa; o corte ativado é de outro freeze e não fecha nada.
+    expect(creationAnchoringModeRefusal('canonical', 0)).toBeNull()
+    expect(creationAnchoringModeRefusal('canonical', 2)).toBeNull()
+    // Em canonical, só o sujeito sem nenhuma linha V1; antes da virada, a régua não pesa.
+    expect(creationAnchoringSubjectRefusal('canonical', true)).toBe('canonical_v1_history')
+    expect(creationAnchoringSubjectRefusal('canonical', false)).toBeNull()
+    expect(creationAnchoringSubjectRefusal('legacy', true)).toBeNull()
+    expect(creationAnchoringSubjectRefusal('frozen', true)).toBeNull()
+    const refused = new CreationAnchoringSubjectRefusedError('canonical_v1_history')
+    expect(refused.code).toBe('CREATION_ANCHORING_SUBJECT_REFUSED')
+    expect(refused.refusal).toBe('canonical_v1_history')
+    expect(refused.message).toContain('linhas V1')
+    // O motivo do sujeito vira revisão (a rodada segue); a fonte fechada para a rodada.
+    expect(classifyCreationAnchoringError(refused)).toEqual({
+      kind: 'review',
+      reason: 'canonical_v1_history',
+    })
+    expect(() =>
+      classifyCreationAnchoringError(new CreationAnchoringSourceClosedError('source_missing')),
+    ).toThrow(CreationAnchoringSourceClosedError)
   })
 })
 
@@ -194,13 +214,15 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       count?: number
       failIds?: Set<string>
       stepMs?: number
-      mode?: string
+      mode?: 'legacy' | 'frozen' | 'canonical' | null
       deadlockTimeoutMs?: number
       /** Quanto cada revisão leva, por índice de chamada (padrão: `stepMs`). */
       step?: (call: number) => number
       preview?: (operationId: string) => Error | null
       lifecycleFails?: ReadonlySet<string>
       apply?: (operationId: string) => 'applied' | 'replayed' | Error
+      /** A régua da fonte dentro da transação (recebe o sujeito de cada revisão). */
+      sourceOn?: (subject: LearningSubject) => Error | null
     } = {},
   ) {
     let now = Date.parse('2026-12-07T12:00:00.000Z')
@@ -220,26 +242,33 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       },
     )
     const fingerprint = hash(99)
+    const mode = options.mode === undefined ? 'legacy' : options.mode
     const selection: CreationAnchoringSelection = {
       database: 'disposable',
       databaseFingerprint: fingerprint,
       takenAt: '2026-12-07T12:00:00.000000Z',
-      sourceMode: 'legacy',
+      sourceMode: mode,
       owners: { learnerProfile: 0, adultAccount: candidates.length },
+      historyOnly: { learnerProfile: 0, adultAccount: 0 },
       alreadyAnchored: { learnerProfile: 0, adultAccount: 0 },
       candidates,
       skipped: [],
     }
+    const sourceChecks: LearningSubject[] = []
     const store: CreationSubjectAnchoringStore = {
       select: async () => selection,
       sourceState: async () => ({
         database: 'disposable',
         databaseFingerprint: fingerprint,
-        mode: options.mode ?? 'legacy',
+        mode,
         startedCuts: 0,
         deadlockTimeoutMs: options.deadlockTimeoutMs ?? 1000,
       }),
-      assertSourceOn: async () => {},
+      assertSourceOn: async (_tx, _before, subject) => {
+        sourceChecks.push(subject)
+        const refused = options.sourceOn?.(subject)
+        if (refused) throw refused
+      },
     }
     let calls = 0
     const step = () => options.step?.(calls++) ?? options.stepMs ?? 0
@@ -260,6 +289,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       apply: async (context, command, applyOptions) => {
         now += step()
         context.assertCurrent()
+        await applyOptions?.beforeTableLock?.({}, async () => {})
         applyOptions?.onTablesLocked?.()
         const outcome = options.apply?.(command.operationId) ?? 'applied'
         if (outcome instanceof Error) throw outcome
@@ -285,7 +315,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
         now += ms
       },
     })
-    return { service, auth, candidates }
+    return { service, auth, candidates, selection, sourceChecks }
   }
 
   test('201 sujeitos: dois lotes, inspeções de até 200 ids, um ciclo de vida por sujeito', async () => {
@@ -408,7 +438,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
     expect(refused).toBeInstanceOf(RangeError)
     expect(result.stoppedBy).toBe('preview_mismatch')
     expect(result.outcomes).toEqual([])
-    const closed = harness({ count: 1, mode: 'canonical' })
+    const closed = harness({ count: 1, mode: null })
     let modeError: unknown = null
     try {
       await closed.service.preview(actor, { operation: randomUUID(), environment: 'local' })
@@ -416,6 +446,57 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       modeError = error
     }
     expect(modeError).toBeInstanceOf(CreationAnchoringSourceClosedError)
+    expect((modeError as CreationAnchoringSourceClosedError).refusal).toBe('source_missing')
+  })
+
+  test('depois da virada: a prévia em canonical planeja quem tem histórico sem V1; a transação recusa só o sujeito com V1 e a rodada segue', async () => {
+    const withV1 = new Set<string>()
+    const h = harness({
+      count: 3,
+      mode: 'canonical',
+      sourceOn: (subject) =>
+        withV1.has(creationAnchoringSubjectId(subject))
+          ? new CreationAnchoringSubjectRefusedError('canonical_v1_history')
+          : null,
+    })
+    // Os três vieram da seleção dos sujeitos com histórico sem âncora e sem V1.
+    h.selection.owners = { learnerProfile: 0, adultAccount: 0 }
+    h.selection.historyOnly = { learnerProfile: 0, adultAccount: 3 }
+    const operation = randomUUID()
+    const preview = await h.service.preview(actor, { operation, environment: 'staging' })
+    expect(preview.sourceMode).toBe('canonical')
+    expect(preview.historyOnly).toEqual({ learnerProfile: 0, adultAccount: 3 })
+    expect(preview.owners).toEqual({ learnerProfile: 0, adultAccount: 0 })
+    const planned = preview.batches.flat()
+    expect(planned).toHaveLength(3)
+    expect(planned.every((item) => item.domains[0] === 'creations')).toBe(true)
+    // O segundo ganhou uma linha V1 desde a prévia (só defesa: o gatilho 0219 recusa em canonical).
+    const [first, second, third] = planned
+    if (!first || !second || !third) throw new Error('Prévia incompleta')
+    withV1.add(creationAnchoringSubjectId(second.subject))
+    const result = CreationSubjectAnchoringService.emptyResult({
+      operation,
+      database: preview.database,
+      previewSha256: CreationSubjectAnchoringService.previewSha256(preview),
+      pauseMs: 0,
+      lockTimeoutMs: 300,
+      startedAt: new Date().toISOString(),
+    })
+    await h.service.apply(
+      actor,
+      preview,
+      { operation, environment: 'staging', pauseMs: 0, lockTimeoutMs: 300 },
+      result,
+    )
+    expect(result.outcomes.map((o) => [o.state, o.reason])).toEqual([
+      ['applied', null],
+      ['needs_review', 'canonical_v1_history'],
+      ['applied', null],
+    ])
+    expect(result.stoppedBy).toBeNull()
+    expect(result.finishedAt).not.toBeNull()
+    // A régua da fonte recebeu o sujeito de cada transação, na ordem.
+    expect(h.sourceChecks).toEqual([first.subject, second.subject, third.subject])
   })
 
   function emptyResult(

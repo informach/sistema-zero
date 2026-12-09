@@ -22,6 +22,7 @@ import {
   CreationAnchoringSettingsError,
   CreationAnchoringSourceClosedError,
   type CreationAnchoringStats,
+  CreationAnchoringSubjectRefusedError,
   creationAnchoringModeRefusal,
   creationAnchoringOperationId,
   creationAnchoringSubjectId,
@@ -81,6 +82,9 @@ type Classified =
 /** Só os erros conhecidos viram estado; o resto sobe e para a rodada (o arquivo guarda o parcial). */
 export function classifyCreationAnchoringError(error: unknown): Classified {
   if (error instanceof CreationAnchoringSourceClosedError) throw error
+  // Depois da virada: só este sujeito (com linhas V1 em `canonical`) fica de fora; a rodada segue.
+  if (error instanceof CreationAnchoringSubjectRefusedError)
+    return { kind: 'review', reason: error.refusal }
   if (error instanceof JourneyHistoryReviewChangedError) return { kind: 'changed' }
   if (error instanceof JourneyHistoryReviewBusyError) return { kind: 'busy' }
   // O limite do inventário é do sujeito (fica de fora, a rodada segue). A corrupção para a rodada:
@@ -124,10 +128,12 @@ interface WindowedItem {
 }
 
 /**
- * Virada, lote V3. Seleciona os donos V1 sem origem `creations`, confere cada um no Auth (uma
- * inspeção por pedaço que cabe na janela de 2 s, até 200 ids, e um ciclo de vida por sujeito, como
- * exige o recibo) e revisa pelo caminho da Jornada, uma transação por sujeito: `creations` mais os
- * domínios da Jornada sem origem. Nunca cria a linha canônica do perfil.
+ * Virada, lote V3. Seleciona os donos V1 sem origem `creations` e os sujeitos com histórico sem
+ * âncora e sem V1 (depois da virada, 09/12/2026), confere cada um no Auth (uma inspeção por pedaço
+ * que cabe na janela de 2 s, até 200 ids, e um ciclo de vida por sujeito, como exige o recibo) e
+ * revisa pelo caminho da Jornada, uma transação por sujeito: `creations` mais os domínios da
+ * Jornada sem origem. Nunca cria a linha canônica do perfil. Em `canonical`, só o sujeito sem
+ * nenhuma linha V1 (a seleção pula o dono V1 e a transação confere de novo, sob as travas).
  */
 export class CreationSubjectAnchoringService {
   private readonly timer: () => number
@@ -150,10 +156,8 @@ export class CreationSubjectAnchoringService {
   ): Promise<CreationAnchoringPreview> {
     await this.assertSource()
     const selection = await this.deps.store.select()
-    if (selection.sourceMode !== 'legacy' && selection.sourceMode !== 'frozen')
-      throw new CreationAnchoringSourceClosedError(
-        selection.sourceMode === 'canonical' ? 'source_canonical' : 'source_missing',
-      )
+    if (selection.sourceMode === null)
+      throw new CreationAnchoringSourceClosedError('source_missing')
     const started = this.timer(),
       stats = this.emptyStats(),
       planned: CreationAnchoringPlanned[] = [],
@@ -195,6 +199,7 @@ export class CreationSubjectAnchoringService {
       sourceMode: selection.sourceMode,
       policy: V3_POLICY,
       owners: selection.owners,
+      historyOnly: selection.historyOnly,
       alreadyAnchored: selection.alreadyAnchored,
       skipped: selection.skipped,
       needsReview,
@@ -431,7 +436,7 @@ export class CreationSubjectAnchoringService {
         labelInventoryFailures: true,
         learnerProfile: 'lock_if_present',
         lockTimeoutMs: input.lockTimeoutMs,
-        beforeTableLock: (tx, before) => this.deps.store.assertSourceOn(tx, before),
+        beforeTableLock: (tx, before) => this.deps.store.assertSourceOn(tx, before, item.subject),
         onTablesLocked: () => {
           timing.lockedAt = this.timer()
         },

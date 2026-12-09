@@ -19,10 +19,18 @@ Os nove recortes do antigo piloto pertencem às bibliotecas canônicas de Explor
 e Inventor; mantêm suas origens, chaves e áreas. Os arquivos de compatibilidade da pasta superior
 identificam essas mesmas bibliotecas, sem acrescentar três coleções separadas.
 
-A [revisão pedagógica](REVISAO-PEDAGOGICA.md) registra o primeiro lote de quatro propostas de
-padrões de repetição para Explorador. O inventário `revisao-pedagogica.json` tem **896 atividades,
-quatro propostas e 892 pendências**, em 16 bibliotecas. Nenhuma proposta está marcada como
-revisada; testes de software não validam dificuldade no uso com aprendizes.
+A [classificação completa](CLASSIFICACAO-COMPLETA.md) registra **896 atividades revisadas
+editorialmente**, em 16 bibliotecas: 868 práticas e 28 bancos reservados. A dificuldade é relativa
+à faixa e ao assunto; os vínculos BNCC têm evidências por etapa. Os bancos também têm as
+**336 questões classificadas individualmente**. A régua e os quatro exemplos iniciais permanecem
+na [revisão pedagógica](REVISAO-PEDAGOGICA.md). Revisão editorial não significa validação com
+aprendizes, domínio de uma habilidade ou aprovação de publicação.
+
+As tabelas completas são [atividades](classificacao-atividades.csv),
+[vínculos BNCC](classificacao-bncc-vinculos.csv),
+[questões reservadas](classificacao-questoes-reservadas.csv) e
+[habilidades utilizadas](habilidades-bncc-utilizadas.csv). O inventário reproduzível é
+`revisao-pedagogica.json`.
 
 Os 15 manifestos avulsos em `pecas/atividades/` são uma alternativa à biblioteca completa de
 peças. Eles usam as mesmas identidades; não representam 15 atividades adicionais. Os arquivos
@@ -86,5 +94,7 @@ dispara o workflow canônico; o job de deploy permanece restrito a `staging`.
 ## Conferência da revisão pedagógica
 
 Depois de regenerar os manifestos, execute `bun --no-env-file scripts/missao-saber/generate-review-queue.ts`.
-O mesmo comando com `--check` confere o inventário. Ele distingue prática, avaliações reservadas,
-propostas e pendências; nunca preenche dificuldade pela idade ou pelo ano escolar.
+O mesmo comando com `--check` confere o inventário. Ele exige revisão para toda identidade,
+confere o hash do conteúdo examinado, as faixas, os códigos e as etapas de evidência, e mantém
+avaliações reservadas separadas da prática. `generate-classification-tables.ts` gera as quatro
+tabelas; `--check` confere seus bytes. Nenhum gerador infere dificuldade pela idade ou pelo ano.

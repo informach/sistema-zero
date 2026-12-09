@@ -1,8 +1,11 @@
 # Dificuldade dentro da faixa e revisão do acervo
 
-Primeiro lote proposto em 09/12/2026: **Padrões de repetição · Explorador (7–8)**.
-As quatro classificações estão em `status: proposed`: são propostas editoriais para validação.
-Não houve validação com aprendizes, e testes de software não produzem esse resultado.
+O primeiro recorte da proposta, em 09/12/2026, foi **Padrões de repetição · Explorador (7–8)**.
+A solicitação posterior ampliou a revisão para todo o acervo. As quatro entradas abaixo integram
+agora as **896 classificações com revisão editorial**, descritas em
+[CLASSIFICACAO-COMPLETA.md](CLASSIFICACAO-COMPLETA.md). `status: reviewed` significa leitura e
+análise do conteúdo. Não houve validação com aprendizes, e testes de software não produzem esse
+resultado. Este documento conserva a régua e os exemplos que fundamentaram a proposta.
 
 ## Dimensões diferentes
 
@@ -53,10 +56,10 @@ Os campos de cada proposta registram objetivo, justificativa, pré-requisitos e 
 ou formas de mediação descritas nos guias. “Um adulto pode ler” não promete narração automática
 no aplicativo; uso de desenho em papel não promete um editor de desenho dentro da resposta.
 
-As quatro entradas vivem no módulo privado
-`packages/core/src/missao-saber/pedagogical-review.ts`. A busca exige namespace **e** key exatos.
-Não há inferência de dificuldade para o restante do acervo. Esse módulo não integra o barrel
-público e não deve ser importado pelo player.
+As entradas vivem no catálogo privado `packages/core/src/missao-saber/classification-data/`,
+carregado por `pedagogical-review.ts`. A busca exige namespace **e** key exatos. Todo o acervo
+atual tem classificação explícita; uma identidade futura desconhecida continua sem marcação.
+Esse módulo não integra o barrel público e não deve ser importado pelo player.
 
 ### Evidências a observar na validação
 
@@ -91,7 +94,7 @@ Os três destinos de prática correspondentes são:
 
 As nove atividades conservam o namespace `informach.missao-saber`, suas keys e áreas temáticas.
 O destino usa `informach.missao-saber.acervo`; um cabeçalho de biblioteca não substitui a origem
-dos itens. A união não atribui dificuldade aos outros oito itens do piloto.
+dos itens. As nove atividades têm classificação individual na curadoria completa.
 
 O piloto e o laboratório chamados “O bloco que se repete” são recursos diferentes: uma pergunta
 delimitada e uma investigação com dois casos. Não deduplicar pelo título ou pelo motor de origem.
@@ -105,7 +108,7 @@ Os bancos `bank.diagnostic.mirim-1` e `bank.exam.mirim-1`, da biblioteca
 `missao-saber-avaliacoes-explorador`, continuam reservados e fora da prática. O lote não muda
 suas políticas nem utiliza itens de avaliação para completar a sequência.
 
-## Cursos, trilhas e próximos lotes
+## Cursos, trilhas e validação no uso
 
 Trilhas podem combinar cursos e atividades existentes sem copiar conteúdo. Esta amostra contém
 quatro atividades reais: não foi identificado, na busca de metadados locais, um curso Explorador
@@ -116,7 +119,7 @@ A sequência sugerida começa pela relação explícita, relaciona bloco/posiç�
 variar o bloco e termina com autoria e conferência. Retomadas e alternativas continuam possíveis;
 dificuldade não exige uma progressão rígida ou bloqueio automático.
 
-Antes de ampliar:
+Para validar e manter a classificação:
 
 1. Conferir se objetivos, pré-requisitos, apoios e justificativas representam as versões reais.
 2. Verificar o funcionamento de importação, edição, filtro e retomada, conservando versões
@@ -124,7 +127,8 @@ Antes de ampliar:
 3. Observar participantes no uso e registrar discrepâncias entre a proposta e a tarefa vivida.
 4. Ajustar a régua e registrar a decisão editorial. A marca `reviewed` não declara, sozinha,
    validação no uso ou eficácia pedagógica.
-5. Revisar o próximo conjunto tema × faixa; manter os demais sem classificação automática.
+5. Revisar cada alteração futura de conteúdo por tema × faixa. Uma atividade nova não recebe
+   dificuldade nem códigos automaticamente, e um enunciado alterado invalida o hash da revisão.
 
 Uma pendência já observada para o lote de crescimento: o laboratório de figuras crescentes
 propõe n×n mais peças fixas na faixa Explorador, enquanto o piloto Construtor pede apenas a

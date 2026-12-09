@@ -19,7 +19,9 @@ não são usados como indicação pedagógica automática.
 
 Os nomes e limites das faixas seguem o Sistema Zero. A classificação inicial é editável e não
 concede acesso. A fonte não tem conteúdo específico suficiente para gerar um conjunto Faísca
-ou Realizador. Não foram inferidas correspondências BNCC nem aprovação da adaptação.
+ou Realizador. A [curadoria completa](../CLASSIFICACAO-COMPLETA.md) examinou os 379 modos,
+incluindo os dois casos, e acrescenta dificuldade e vínculos BNCC por evidência. Dois modos ficam
+sem código específico defensável, com justificativa explícita. A curadoria não aprova publicação.
 
 ## O que importar
 

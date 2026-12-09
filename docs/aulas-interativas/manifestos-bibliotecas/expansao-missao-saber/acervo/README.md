@@ -38,7 +38,8 @@ Faixa sugerida usa o ano central superior dos anos de referência de cada habili
 originais permanecem nos metadados, inclusive 10–12 para os três anos do Ensino Médio. O Ensino
 Médio fica em Visionário, de 15 a 17 anos. Esta captura não possui conteúdo específico suficiente
 para gerar bibliotecas Faísca ou Realizador. A classificação é editorial e ajustável; ela não decide
-acesso, não é diagnóstico e não inventa correspondências BNCC.
+acesso e não é diagnóstico. A [curadoria completa](../CLASSIFICACAO-COMPLETA.md) acrescenta
+dificuldade dentro da faixa e códigos BNCC com evidências por etapa, sem derivá-los dos anos.
 
 ## Arquivos e importação
 
@@ -122,10 +123,10 @@ O modo sem `--check` regenera a captura. O script só carrega módulos autorais 
 sessões de estudantes, credenciais nem serviços da aplicação. O snapshot e o conversor não fazem
 parte do bundle do player.
 
-Para a captura, `contentVersion` parte de `versãoDaFonte × 100 + versãoDaAdaptação`. A primeira
-adaptação usa `1`; os dois itens que receberam proposta de dificuldade neste lote têm incremento
-editorial de uma unidade. As entradas do piloto e do laboratório conservam suas numerações, com
-incremento apenas onde houve alteração de conteúdo.
+Para a captura, `contentVersion` usa `versãoDaFonte × 100 + versãoDaAdaptação + revisãoEditorial`.
+A adaptação usa `1` e a classificação completa usa revisão editorial `2`: entradas de origem v1
+ficam em `103`, e de origem v2 em `203`. Piloto, laboratórios e peças usam `3`. A versão de origem
+continua explícita na proveniência; estes incrementos representam os novos metadados de curadoria.
 Mudanças futuras na transformação exigem aumentar a versão de adaptação e conferir novamente o
 acervo; a versão de origem continua explícita na proveniência. Os hashes originais são conferidos
 antes de converter, e uma lacuna, alteração não revisada ou mistura de famílias reservadas impede

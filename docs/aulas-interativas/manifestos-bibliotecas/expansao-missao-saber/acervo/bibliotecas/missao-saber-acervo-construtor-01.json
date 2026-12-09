@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-construtor",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-construtor",
     "title": "Missão Saber · Construtor",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar sem esquecer e sem repetir",
         "description": "Contar objetos com uma ordem e contar de 2 em 2, de 5 em 5 e de 10 em 10.",
@@ -101,7 +101,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para não errar a contagem, escolha uma ordem e siga sempre ela. Contar em grupos de 2, 5 ou 10 é mais rápido do que contar de 1 em 1.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1057,6 +1070,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem organizada",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica agrupamentos conhecidos e uma ordem de contagem, com relações diretas entre pares, grupos e total.",
+              "objective": "Contar objetos com uma ordem e contar de 2 em 2, de 5 em 5 e de 10 em 10.",
+              "prerequisites": [
+                "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1077,7 +1112,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Grupos e sobras",
         "description": "Repartir uma quantidade em grupos iguais e descobrir quantos grupos se formam e o que sobra.",
@@ -1164,7 +1199,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Repartir é fazer grupos do mesmo tamanho. Às vezes sobra alguma coisa que não completa um grupo. A sobra é sempre menor que o tamanho do grupo.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2120,6 +2162,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem organizada",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Interpreta o resto conforme a situação: páginas completas, pessoas sem grupo ou uma viagem adicional; a divisão não encerra a decisão.",
+              "objective": "Repartir uma quantidade em grupos iguais e descobrir quantos grupos se formam e o que sobra.",
+              "prerequisites": [
+                "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2140,7 +2204,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "De quantas maneiras?",
         "description": "Contar combinações simples com uma lista ou uma tabela.",
@@ -2245,7 +2309,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra. Uma tabela ajuda a não esquecer nenhuma.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3417,6 +3494,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem organizada",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue escolhas ordenadas de duplas sem ordem e organiza listas para evitar contagens repetidas.",
+              "objective": "Contar combinações simples com uma lista ou uma tabela.",
+              "prerequisites": [
+                "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3437,7 +3536,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar o que a figura esconde",
         "description": "Contar peças, faces e partes de figuras descritas, inclusive as que não aparecem de frente.",
@@ -3542,7 +3641,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas. Contar por partes ajuda a não esquecer nada.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4714,6 +4832,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem organizada",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena partes visíveis e ocultas, quadrados de tamanhos distintos e lados compartilhados para decidir o que entra na contagem.",
+              "objective": "Contar peças, faces e partes de figuras descritas, inclusive as que não aparecem de frente.",
+              "prerequisites": [
+                "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4734,7 +4874,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contar para decidir",
         "description": "Escolher a contagem certa em situações do dia a dia e explicar o resultado.",
@@ -4839,7 +4979,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras. Depois vem a conta. Conferir com um desenho evita erro.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6011,6 +6164,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem organizada",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe entre contagem de objetos, intervalos, algarismos e combinações e precisa justificar que todos os pares foram incluídos uma única vez.",
+              "objective": "Escolher a contagem certa em situações do dia a dia e explicar o resultado.",
+              "prerequisites": [
+                "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6031,7 +6206,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "padroes-iniciais-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O que vem depois?",
         "description": "Continuar sequências que se repetem e sequências que crescem sempre do mesmo jeito.",
@@ -6118,7 +6293,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um padrão é uma regra que se repete. Em alguns, um pedaço volta sempre igual: bola, estrela, bola, estrela. Em outros, cada número cresce a mesma quantidade: 3, 6, 9, 12.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7074,6 +7268,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Continua regras de repetição ou crescimento próximas e explicitáveis por uma única operação; não exige formular um termo geral.",
+              "objective": "Continuar sequências que se repetem e sequências que crescem sempre do mesmo jeito.",
+              "prerequisites": [
+                "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7094,7 +7310,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "padroes-iniciais-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Qual é a regra?",
         "description": "Descobrir a regra de uma sequência e usá-la para achar um termo mais distante.",
@@ -7181,7 +7397,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para achar um termo distante, não é preciso escrever todos. Descubra a regra, veja quantos passos faltam e calcule.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8137,6 +8372,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona índice e número de saltos, usa a regra no sentido inverso e combina crescimento linear, quadrático ou por duplicação em casos delimitados.",
+              "objective": "Descobrir a regra de uma sequência e usá-la para achar um termo mais distante.",
+              "prerequisites": [
+                "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8157,7 +8414,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "padroes-iniciais-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Padrões que dão voltas",
         "description": "Usar a repetição em ciclos para descobrir posições distantes, como dias da semana e cores que se repetem.",
@@ -8262,7 +8519,32 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo. Dividir a posição pelo tamanho do ciclo mostra onde ela cai: o resto diz a resposta.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9478,6 +9760,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena tamanho do ciclo, quociente, resto e posição para prever elementos distantes e explicar o procedimento.",
+              "objective": "Usar a repetição em ciclos para descobrir posições distantes, como dias da semana e cores que se repetem.",
+              "prerequisites": [
+                "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9498,7 +9802,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "padroes-iniciais-4",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Padrões em tabelas e figuras",
         "description": "Reconhecer padrões em quadros de números e em figuras que crescem em etapas.",
@@ -9603,7 +9907,32 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Padrões também aparecem em tabelas de números e em figuras que crescem. Em uma tabela, olhe linhas e colunas; em figuras, veja o que muda de uma etapa para a outra.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10775,6 +11104,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Conecta tabelas e figuras a uma expressão válida para várias posições e justifica a diferença entre posição e número de saltos.",
+              "objective": "Reconhecer padrões em quadros de números e em figuras que crescem em etapas.",
+              "prerequisites": [
+                "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10795,7 +11146,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "padroes-iniciais-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Padrões para resolver problemas",
         "description": "Usar um padrão para prever, conferir e explicar a resposta de um problema.",
@@ -10900,7 +11251,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar. Depois vale conferir com um caso que já se conhece.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12072,6 +12442,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Resolve o padrão em sentidos direto e inverso, combina duplicações e agrupamentos e precisa discutir a validade de uma regra antes de extrapolar.",
+              "objective": "Usar um padrão para prever, conferir e explicar a resposta de um problema.",
+              "prerequisites": [
+                "Reconhecer uma unidade de repetição e relacionar posição, quantidade e acréscimo."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12092,7 +12484,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Onde está?",
         "description": "Descrever posições com esquerda, direita, em cima, embaixo, entre e ao lado.",
@@ -12179,7 +12571,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre. A posição depende de quem olha e de onde está o objeto.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13153,6 +13558,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação, mapas e vistas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Muda o referencial do observador e cruza pistas de ordem com o número de posições entre pessoas.",
+              "objective": "Descrever posições com esquerda, direita, em cima, embaixo, entre e ao lado.",
+              "prerequisites": [
+                "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13173,7 +13600,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Passos na malha",
         "description": "Seguir e escrever caminhos em uma malha quadriculada usando passos para os lados, para cima e para baixo.",
@@ -13260,7 +13687,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Numa malha, cada casa tem uma coluna (letra) e uma linha (número). Um caminho é uma lista de passos: 2 para a direita, 1 para cima. Contar os passos com cuidado leva à casa certa.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14234,6 +14674,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação, mapas e vistas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena linha e coluna, cancelamento de deslocamentos e igualdade de destino entre duas ordens de passos.",
+              "objective": "Seguir e escrever caminhos em uma malha quadriculada usando passos para os lados, para cima e para baixo.",
+              "prerequisites": [
+                "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14254,7 +14716,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Giros e voltas",
         "description": "Reconhecer giros de um quarto, meia volta e volta inteira e o que muda na direção.",
@@ -14359,7 +14821,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um giro muda para onde se olha. Um quarto de volta para a direita, olhando para o norte, faz olhar para o leste. Meia volta faz olhar para trás. Uma volta inteira volta ao começo.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15549,6 +16024,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação, mapas e vistas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compõe giros parciais, considera sentido e direção inicial e desconta voltas completas.",
+              "objective": "Reconhecer giros de um quarto, meia volta e volta inteira e o que muda na direção.",
+              "prerequisites": [
+                "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15569,7 +16066,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "De que lado se vê",
         "description": "Imaginar como um objeto ou uma cena aparece vista de outro lugar: de cima, de frente, de lado, no espelho.",
@@ -15674,7 +16171,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A mesma coisa parece diferente de lugares diferentes. Vista de cima, uma pilha mostra só o topo; no espelho, esquerda e direita trocam de lugar.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16864,6 +17380,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação, mapas e vistas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Reconstrói uma configuração mínima a partir de vistas diferentes e articula reflexão, rotação e partes ocultas.",
+              "objective": "Imaginar como um objeto ou uma cena aparece vista de outro lugar: de cima, de frente, de lado, no espelho.",
+              "prerequisites": [
+                "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16884,7 +17422,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Mapas e instruções",
         "description": "Ler um mapa simples, seguir e criar instruções para chegar a um lugar.",
@@ -16989,7 +17527,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um mapa é a cena vista de cima. Para dar um caminho, dizemos quantos quarteirões andar e para que lado virar. Quem segue as instruções precisa saber para onde está olhando.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18179,6 +18730,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação, mapas e vistas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Avalia instruções incompletas, distingue referência relativa de direção absoluta e articula mapa, escala e deslocamentos sucessivos.",
+              "objective": "Ler um mapa simples, seguir e criar instruções para chegar a um lugar.",
+              "prerequisites": [
+                "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18199,7 +18772,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "composicao-de-figuras-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Peças que formam figuras",
         "description": "Montar figuras conhecidas com peças e contar quantas peças são necessárias.",
@@ -18286,7 +18859,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Figuras podem ser montadas com peças menores, como um quebra-cabeça. Dois triângulos iguais podem formar um quadrado; quatro quadradinhos formam um quadrado maior.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -19242,6 +19828,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Composição de figuras, área e contorno",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona composição de peças, organização retangular e área total; usa a compatibilidade entre partes e figura resultante.",
+              "objective": "Montar figuras conhecidas com peças e contar quantas peças são necessárias.",
+              "prerequisites": [
+                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -19262,7 +19870,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "composicao-de-figuras-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O contorno da figura",
         "description": "Contar o contorno de figuras montadas com quadradinhos e ver que juntar peças esconde lados.",
@@ -19349,7 +19957,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O contorno é a linha que dá a volta na figura. Quando dois quadradinhos se encostam, os lados encostados somem do contorno. Por isso figuras com a mesma quantidade de peças podem ter contornos diferentes.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -20305,6 +20926,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Composição de figuras, área e contorno",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Separa contorno externo de lados internos e compara figuras com a mesma área e perímetros diferentes.",
+              "objective": "Contar o contorno de figuras montadas com quadradinhos e ver que juntar peças esconde lados.",
+              "prerequisites": [
+                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -20325,7 +20968,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "composicao-de-figuras-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Dobrar, cortar e abrir",
         "description": "Prever o que acontece ao dobrar um papel, cortar e abrir, e reconhecer partes iguais.",
@@ -20430,7 +21073,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada. Depois de uma dobra ao meio, aparecem dois furos separados, um de cada lado da dobra. Um recorte na própria dobra pode abrir um único buraco ao desdobrar.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -21628,6 +22290,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Composição de figuras, área e contorno",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena número de camadas, partes iguais e simetria de uma dobra, prevendo o que aparece depois de abrir o papel.",
+              "objective": "Prever o que acontece ao dobrar um papel, cortar e abrir, e reconhecer partes iguais.",
+              "prerequisites": [
+                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -21648,7 +22332,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "composicao-de-figuras-4",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Cobrir sem deixar buracos",
         "description": "Cobrir uma região com peças iguais e decidir se dá certo, contando quadradinhos.",
@@ -21753,7 +22437,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos. Contar os quadradinhos da região e os de cada peça já diz se a conta fecha; depois é preciso ver se o encaixe é possível.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -22925,6 +23622,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Composição de figuras, área e contorno",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue uma condição numérica necessária de uma garantia de encaixe, usa paridade e interpreta uma tentativa malsucedida sem concluir impossibilidade.",
+              "objective": "Cobrir uma região com peças iguais e decidir se dá certo, contando quadradinhos.",
+              "prerequisites": [
+                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -22945,7 +23664,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "composicao-de-figuras-5",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Mover sem mudar",
         "description": "Reconhecer quando uma figura é a mesma peça girada ou virada e quando é uma peça diferente.",
@@ -23050,7 +23769,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno. Duas figuras que parecem diferentes podem ser a mesma peça em outra posição.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -24240,6 +24978,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Composição de figuras, área e contorno",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Classifica peças até giros e reflexões, enumera formas e distingue invariantes necessários de critérios suficientes para congruência.",
+              "objective": "Reconhecer quando uma figura é a mesma peça girada ou virada e quando é uma peça diferente.",
+              "prerequisites": [
+                "Reconhecer quadrados unitários, lados compartilhados e giros; representar as peças em papel se necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -24260,7 +25020,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Horas e minutos",
         "description": "Ler horas, calcular quanto tempo passou e a que horas algo termina.",
@@ -24347,7 +25107,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma hora tem 60 minutos e meia hora tem 30. Para saber quanto tempo passou, conte de um horário até o outro, passando pelas horas cheias.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -25303,6 +26070,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona horas e minutos, atravessa a hora cheia e compõe durações de partes e intervalo.",
+              "objective": "Ler horas, calcular quanto tempo passou e a que horas algo termina.",
+              "prerequisites": [
+                "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -25323,7 +26112,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Dias, semanas e meses",
         "description": "Contar dias entre datas, usar semanas de 7 dias e ler um calendário.",
@@ -25410,7 +26199,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma semana tem 7 dias. No calendário, os dias de uma mesma coluna são o mesmo dia da semana, sempre 7 a mais. Contar dias entre duas datas pede atenção para incluir ou não as pontas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -26366,6 +27168,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue intervalo entre datas de contagem inclusiva e usa ciclos de sete dias para prever dias da semana.",
+              "objective": "Contar dias entre datas, usar semanas de 7 dias e ler um calendário.",
+              "prerequisites": [
+                "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -26386,7 +27210,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Comprimentos",
         "description": "Medir e comparar comprimentos com centímetros e metros e somar pedaços.",
@@ -26491,7 +27315,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um metro tem 100 centímetros. Para comparar comprimentos, as medidas precisam estar na mesma unidade. Pedaços em fila se somam; o que se dobra se divide.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -27663,6 +28500,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Converte unidades antes de operar, relaciona medida de cada parte e quantidade de partes e justifica uma duração atravessando uma hora.",
+              "objective": "Medir e comparar comprimentos com centímetros e metros e somar pedaços.",
+              "prerequisites": [
+                "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -27683,7 +28542,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Peso e capacidade",
         "description": "Comparar massas e capacidades, usar quilos, gramas, litros e mililitros.",
@@ -27788,7 +28647,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros. Meio quilo são 500 gramas; meio litro são 500 mililitros. Comparar exige a mesma unidade.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -28960,6 +29826,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina conversão, composição e repartição de massas ou capacidades; precisa manter unidade comum antes de comparar.",
+              "objective": "Comparar massas e capacidades, usar quilos, gramas, litros e mililitros.",
+              "prerequisites": [
+                "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -28980,7 +29868,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Medir para resolver",
         "description": "Escolher a unidade e a conta certas em problemas com tempo, comprimento, peso e capacidade.",
@@ -29085,7 +29973,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer. Uma estimativa antes da conta ajuda a perceber erros.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -30257,6 +31164,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona a unidade e encadeia contas de duração, distância, massa ou capacidade, distinguindo intervalos de quantidade de eventos.",
+              "objective": "Escolher a unidade e a conta certas em problemas com tempo, comprimento, peso e capacidade.",
+              "prerequisites": [
+                "Ler unidades usuais e operar com números naturais; consultar uma tabela de unidades quando necessário."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -30277,7 +31206,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "balancas-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Pratos em equilíbrio",
         "description": "Ler uma balança de dois pratos e dizer qual lado é mais pesado ou se há equilíbrio.",
@@ -30364,7 +31293,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Numa balança de dois pratos, o prato que desce é o mais pesado. Se os pratos ficam na mesma altura, os dois lados pesam o mesmo. Tirar ou pôr a mesma coisa dos dois lados não muda o equilíbrio.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31338,6 +32286,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Balanças, equivalência e comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Vai além de ler o prato mais baixo: compõe equivalências entre frutas, encontra uma massa desconhecida e considera mudanças iguais nos dois pratos.",
+              "objective": "Ler uma balança de dois pratos e dizer qual lado é mais pesado ou se há equilíbrio.",
+              "prerequisites": [
+                "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31358,7 +32328,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "balancas-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Trocas justas",
         "description": "Trocar um objeto por outros de mesmo peso e usar uma troca para descobrir outra.",
@@ -31445,7 +32415,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Se 1 pera pesa o mesmo que 2 ameixas, podemos trocar uma pela outra em qualquer balança sem mudar nada. Encadear trocas leva a descobrir pesos que não aparecem direto.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -32401,6 +33378,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Balanças, equivalência e comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Encadeia duas ou três trocas e combina equivalências para descobrir a massa representada por outro objeto.",
+              "objective": "Trocar um objeto por outros de mesmo peso e usar uma troca para descobrir outra.",
+              "prerequisites": [
+                "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -32421,7 +33420,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "balancas-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quem é mais pesado?",
         "description": "Ordenar objetos pelo peso a partir de comparações duas a duas.",
@@ -32526,7 +33525,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Com várias comparações de dois em dois, dá para colocar tudo em ordem. Se A é mais pesado que B, e B é mais pesado que C, então A é mais pesado que C, mesmo sem pesar A com C.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -33752,6 +34764,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Balanças, equivalência e comparação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Combina comparações indiretas e planeja uma pesagem que distingue casos; precisa argumentar sobre mínimo e consistência das relações.",
+              "objective": "Ordenar objetos pelo peso a partir de comparações duas a duas.",
+              "prerequisites": [
+                "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -33772,7 +34806,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "balancas-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O peso escondido",
         "description": "Descobrir o peso de um objeto desconhecido usando equilíbrio e pesos conhecidos.",
@@ -33877,7 +34911,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando um objeto desconhecido aparece com pesos conhecidos, tire dos dois lados o que é igual até sobrar o objeto sozinho de um lado. O que ficar do outro lado é o peso dele.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -35049,6 +36096,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Balanças, equivalência e comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena equilíbrio, cancelamento de objetos comuns e divisão entre objetos iguais, verificando uma situação incompatível.",
+              "objective": "Descobrir o peso de um objeto desconhecido usando equilíbrio e pesos conhecidos.",
+              "prerequisites": [
+                "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -35069,7 +36138,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "balancas-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Balanças com números",
         "description": "Usar a ideia de balança para resolver igualdades com um número escondido.",
@@ -35174,7 +36243,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma igualdade é como uma balança: os dois lados valem o mesmo. Um número escondido se descobre tirando ou dividindo igual dos dois lados, como se faz com os pesos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36346,6 +37428,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Balanças, equivalência e comparação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Traduz objetos em valores desconhecidos e encadeia retirada e divisão, justificando que os dois lados precisam continuar iguais.",
+              "objective": "Usar a ideia de balança para resolver igualdades com um número escondido.",
+              "prerequisites": [
+                "Entender o significado de equilíbrio e acompanhar substituições de quantidades equivalentes."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -36366,7 +37470,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "caminhos-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quantos caminhos?",
         "description": "Contar caminhos diferentes entre dois lugares quando há poucas escolhas.",
@@ -36453,7 +37557,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta. Se do ponto A ao B há 2 caminhos e do B ao C há 3, de A a C passando por B há 2 × 3 = 6 caminhos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -37409,6 +38526,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Caminhos e escolhas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue trechos em sequência de rotas alternativas, combina soma e produto e enumera ordens de passos sem duplicar.",
+              "objective": "Contar caminhos diferentes entre dois lugares quando há poucas escolhas.",
+              "prerequisites": [
+                "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -37429,7 +38568,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "caminhos-2",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "O caminho mais curto",
         "description": "Comparar caminhos e escolher o mais curto somando os trechos.",
@@ -37516,7 +38655,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para achar o caminho mais curto, some os trechos de cada caminho possível e compare. Um caminho com mais curvas pode ser mais curto se os trechos forem pequenos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -38472,6 +39624,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Caminhos e escolhas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara somas de trechos, conserva a distância mínima na malha e distingue aparência do desenho de comprimento informado.",
+              "objective": "Comparar caminhos e escolher o mais curto somando os trechos.",
+              "prerequisites": [
+                "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -38492,7 +39666,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "caminhos-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Caminhos com regras",
         "description": "Contar ou escolher caminhos que obedecem a uma regra: não repetir lugar, não passar por um ponto, passar por outro.",
@@ -38597,7 +39771,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro. Aí contamos só os caminhos que obedecem, e uma lista organizada ajuda.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -39777,6 +40964,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Caminhos e escolhas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina trecho obrigatório, exclusões e contagem complementar para escolher e enumerar caminhos válidos.",
+              "objective": "Contar ou escolher caminhos que obedecem a uma regra: não repetir lugar, não passar por um ponto, passar por outro.",
+              "prerequisites": [
+                "Reconhecer origem, destino, trechos e restrições e registrar percursos sem repeti-los."
+              ],
+              "supports": [
+                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Salvar, fazer pausas e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -39785,1321 +40994,6 @@
           "sourceKind": "mission",
           "skillKeys": ["caminhos"],
           "prerequisiteKeys": ["caminhos-2"],
-          "trackKeys": ["canguru-p"],
-          "stage": "practice",
-          "gradeRange": {
-            "from": 3,
-            "to": 4
-          }
-        }
-      }
-    },
-    {
-      "sourceNamespace": "informach.missao-saber.acervo",
-      "key": "caminhos-4",
-      "contentVersion": 101,
-      "content": {
-        "title": "Labirintos e becos",
-        "description": "Resolver labirintos descritos em palavras e usar a estratégia de voltar quando o caminho fecha.",
-        "objectives": [
-          {
-            "key": "objetivo-principal",
-            "observableResult": "Resolver labirintos descritos em palavras e usar a estratégia de voltar quando o caminho fecha.",
-            "criterionKeys": [
-              "resposta.caminhos-4-1",
-              "resposta.caminhos-4-2",
-              "resposta.caminhos-4-3",
-              "resposta.caminhos-4-4",
-              "resposta.caminhos-4-5",
-              "resposta.caminhos-4-6",
-              "resposta.caminhos-4-7",
-              "resposta.caminhos-4-8",
-              "resposta.caminhos-4-9",
-              "resposta.caminhos-4-10"
-            ]
-          }
-        ],
-        "criteria": [
-          {
-            "key": "resposta.caminhos-4-1",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-2",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-3",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-4",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-5",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-6",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-7",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-8",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-9",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.caminhos-4-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          }
-        ],
-        "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
-        "startingInstructions": "Num labirinto, alguns caminhos terminam em beco. A estratégia é tentar, e, se fechar, voltar até a última bifurcação (o lugar onde o caminho se divide) e tentar outra saída. Marcar por onde já passou evita rodar em círculos.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
-        "playtestProcedure": [],
-        "homeGuide": null,
-        "professionalGuide": null,
-        "homeGuidance": [
-          "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "No caminho para algum lugar, perguntem quantos jeitos diferentes existem de chegar e testem um jeito novo na volta.",
-          "Montem um labirinto com fita no chão ou desenhado e brinquem de resolver marcando os becos.",
-          "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
-        ],
-        "professionalGuidance": [
-          "Habilidade de referência: Caminhos e escolhas. Resolver labirintos descritos em palavras e usar a estratégia de voltar quando o caminho fecha.",
-          "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
-          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
-        ],
-        "variants": [
-          {
-            "key": "familia",
-            "title": "Explorar em família",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: caminhos-3."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "caminhos-4-1",
-                "title": "1. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Num labirinto, na primeira bifurcação a esquerda leva a um beco e a direita segue. Na segunda bifurcação, a esquerda leva à saída. Qual sequência de escolhas sai do labirinto?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-eb9c5fe8d771382d8552cf31",
-                          "label": "Direita, depois direita"
-                        },
-                        {
-                          "id": "opcao-35f9c07e1a0e3e63c01cf51c",
-                          "label": "Direita, depois esquerda"
-                        },
-                        {
-                          "id": "opcao-eca11258da87a59ae06a7f58",
-                          "label": "Esquerda, depois direita"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-35f9c07e1a0e3e63c01cf51c",
-                      "feedbackByChoiceId": {
-                        "opcao-eb9c5fe8d771382d8552cf31": "Na segunda bifurcação a saída é à esquerda. Primeiro direita (a esquerda é beco), depois esquerda (é a saída).",
-                        "opcao-eca11258da87a59ae06a7f58": "Esquerda na primeira é beco. Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
-                      },
-                      "explanation": "Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "discovery",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-1"
-                },
-                "criterionKeys": ["resposta.caminhos-4-1"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-2",
-                "title": "2. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Num labirinto, a primeira bifurcação tem 2 saídas; cada saída leva a outra bifurcação com 2 saídas, e cada uma dessas leva a mais uma bifurcação com 2 saídas. Só um dos caminhos leva ao fim. Quantos caminhos diferentes existem para tentar?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. 2 × 2 × 2 = 8 caminhos; no pior caso, o certo é o último tentado."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 8,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 6,
-                          "feedback": "Somou 2 três vezes; cada bifurcação dobra os caminhos."
-                        }
-                      ],
-                      "explanation": "2 × 2 × 2 = 8 caminhos; no pior caso, o certo é o último tentado."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "discovery",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-2"
-                },
-                "criterionKeys": ["resposta.caminhos-4-2"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-3",
-                "title": "3. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Ao chegar a um beco sem saída, o melhor a fazer é:",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-f458e207a79fc3cc3c9bcf55",
-                          "label": "Tentar de novo o mesmo caminho, com mais cuidado"
-                        },
-                        {
-                          "id": "opcao-94adec39e6cf3d3faff5dd69",
-                          "label": "Voltar até o começo e tentar tudo de novo"
-                        },
-                        {
-                          "id": "opcao-30249b93ade1123db00336a1",
-                          "label": "Voltar à última bifurcação e tentar outra saída"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-30249b93ade1123db00336a1",
-                      "feedbackByChoiceId": {
-                        "opcao-f458e207a79fc3cc3c9bcf55": "Um beco continua sendo beco: repetir o mesmo caminho leva ao mesmo lugar. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez.",
-                        "opcao-94adec39e6cf3d3faff5dd69": "Voltar ao começo repete trechos que já se sabe que funcionam. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
-                      },
-                      "explanation": "Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-3"
-                },
-                "criterionKeys": ["resposta.caminhos-4-3"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-4",
-                "title": "4. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Num labirinto, Bia entra, anda 5 passos, encontra um beco e volta os 5 passos. Depois anda 8 passos até a saída. Quantos passos ela deu ao todo?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. 5 + 5 + 8 = 18."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 18,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 13,
-                          "feedback": "Esqueceu os 5 passos de volta do beco."
-                        }
-                      ],
-                      "explanation": "5 + 5 + 8 = 18."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-4"
-                },
-                "criterionKeys": ["resposta.caminhos-4-4"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-5",
-                "title": "5. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Duas crianças resolvem o mesmo labirinto. Uma marca com giz os caminhos que deram em beco; a outra não marca. Quem tem menos chance de repetir um beco?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. A marcação guarda a informação do que já falhou."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1de9a1c083b46c9484631aac",
-                          "label": "A que marca, porque reconhece o caminho já tentado"
-                        },
-                        {
-                          "id": "opcao-46e33a003461238cd455a049",
-                          "label": "As duas têm a mesma chance"
-                        },
-                        {
-                          "id": "opcao-c4b901ef638ef37bc077db31",
-                          "label": "A que não marca, porque anda mais rápido"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-1de9a1c083b46c9484631aac",
-                      "feedbackByChoiceId": {
-                        "opcao-46e33a003461238cd455a049": "Sem marcar, é fácil esquecer qual saída já foi tentada. A marcação guarda a informação do que já falhou.",
-                        "opcao-c4b901ef638ef37bc077db31": "Andar rápido não evita entrar no mesmo beco de novo. A marcação guarda a informação do que já falhou."
-                      },
-                      "explanation": "A marcação guarda a informação do que já falhou."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-5"
-                },
-                "criterionKeys": ["resposta.caminhos-4-5"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-6",
-                "title": "6. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um labirinto em forma de árvore tem 1 bifurcação com 3 saídas; cada saída leva a outra bifurcação com 2 saídas. Quantos finais diferentes o labirinto tem?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. 3 × 2 = 6 finais."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 6,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 5,
-                          "feedback": "Somou 3 com 2; cada uma das 3 saídas abre em 2."
-                        }
-                      ],
-                      "explanation": "3 × 2 = 6 finais."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-6"
-                },
-                "criterionKeys": ["resposta.caminhos-4-6"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-7",
-                "title": "7. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Numa descrição: 'siga em frente, na primeira bifurcação vá à direita, na segunda à esquerda, na terceira à direita'. Quantas decisões a pessoa toma?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Três bifurcações, três decisões; 'siga em frente' não é escolha."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-4b227777d4dd1fc61c6f884f",
-                          "label": "4"
-                        },
-                        {
-                          "id": "opcao-4e07408562bedb8b60ce05c1",
-                          "label": "3"
-                        },
-                        {
-                          "id": "opcao-d4735e3a265e16eee03f5971",
-                          "label": "2"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
-                      "feedbackByChoiceId": {
-                        "opcao-4b227777d4dd1fc61c6f884f": "'Siga em frente' não tem alternativa. Três bifurcações, três decisões; 'siga em frente' não é escolha.",
-                        "opcao-d4735e3a265e16eee03f5971": "São três bifurcações descritas. Três bifurcações, três decisões; 'siga em frente' não é escolha."
-                      },
-                      "explanation": "Três bifurcações, três decisões; 'siga em frente' não é escolha."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "independent-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-7"
-                },
-                "criterionKeys": ["resposta.caminhos-4-7"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-8",
-                "title": "8. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Por que marcar o caminho evita andar em círculos num labirinto com voltas?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-bb341ec8c921ba3b2d21714a",
-                          "label": "Porque a marca deixa o caminho mais curto"
-                        },
-                        {
-                          "id": "opcao-35c2bbf2a826bf45c16fbef0",
-                          "label": "Porque a marca mostra por onde já se passou"
-                        },
-                        {
-                          "id": "opcao-9a11a3296b1afe538640291b",
-                          "label": "Porque a marca mostra onde fica a saída"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-35c2bbf2a826bf45c16fbef0",
-                      "feedbackByChoiceId": {
-                        "opcao-bb341ec8c921ba3b2d21714a": "O labirinto continua do mesmo tamanho; a marca só evita que a pessoa repita trechos. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível.",
-                        "opcao-9a11a3296b1afe538640291b": "A marca não mostra a saída; ela só mostra os lugares por onde a pessoa já andou. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
-                      },
-                      "explanation": "Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "independent-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-8"
-                },
-                "criterionKeys": ["resposta.caminhos-4-8"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Na missão “Labirintos e becos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
-                    "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:verificacao-de-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-9"
-                },
-                "criterionKeys": ["resposta.caminhos-4-9"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Explique por que todos os caminhos numa malha, andando só para a direita e para cima, têm o mesmo número de passos.",
-                    "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Para chegar ao canto de cima à direita, preciso andar certo número de casas para a direita e certo número para cima. Sem voltar, não dá para pular nenhuma nem repetir. Só muda a ordem dos passos, não a quantidade. Numa malha 2 por 2 são sempre 2 para a direita e 2 para cima: 4 passos.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a combinação de escolhas em sequência.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:argumentacao-2",
-                  "purpose": "independent-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-10"
-                },
-                "criterionKeys": ["resposta.caminhos-4-10"],
-                "assets": []
-              }
-            ]
-          },
-          {
-            "key": "profissional",
-            "title": "Explorar com mediação",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "professional",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: caminhos-3."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "caminhos-4-1",
-                "title": "1. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Num labirinto, na primeira bifurcação a esquerda leva a um beco e a direita segue. Na segunda bifurcação, a esquerda leva à saída. Qual sequência de escolhas sai do labirinto?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-eb9c5fe8d771382d8552cf31",
-                          "label": "Direita, depois direita"
-                        },
-                        {
-                          "id": "opcao-35f9c07e1a0e3e63c01cf51c",
-                          "label": "Direita, depois esquerda"
-                        },
-                        {
-                          "id": "opcao-eca11258da87a59ae06a7f58",
-                          "label": "Esquerda, depois direita"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-35f9c07e1a0e3e63c01cf51c",
-                      "feedbackByChoiceId": {
-                        "opcao-eb9c5fe8d771382d8552cf31": "Na segunda bifurcação a saída é à esquerda. Primeiro direita (a esquerda é beco), depois esquerda (é a saída).",
-                        "opcao-eca11258da87a59ae06a7f58": "Esquerda na primeira é beco. Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
-                      },
-                      "explanation": "Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "discovery",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-1"
-                },
-                "criterionKeys": ["resposta.caminhos-4-1"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-2",
-                "title": "2. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Num labirinto, a primeira bifurcação tem 2 saídas; cada saída leva a outra bifurcação com 2 saídas, e cada uma dessas leva a mais uma bifurcação com 2 saídas. Só um dos caminhos leva ao fim. Quantos caminhos diferentes existem para tentar?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. 2 × 2 × 2 = 8 caminhos; no pior caso, o certo é o último tentado."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 8,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 6,
-                          "feedback": "Somou 2 três vezes; cada bifurcação dobra os caminhos."
-                        }
-                      ],
-                      "explanation": "2 × 2 × 2 = 8 caminhos; no pior caso, o certo é o último tentado."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "discovery",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-2"
-                },
-                "criterionKeys": ["resposta.caminhos-4-2"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-3",
-                "title": "3. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Ao chegar a um beco sem saída, o melhor a fazer é:",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-f458e207a79fc3cc3c9bcf55",
-                          "label": "Tentar de novo o mesmo caminho, com mais cuidado"
-                        },
-                        {
-                          "id": "opcao-94adec39e6cf3d3faff5dd69",
-                          "label": "Voltar até o começo e tentar tudo de novo"
-                        },
-                        {
-                          "id": "opcao-30249b93ade1123db00336a1",
-                          "label": "Voltar à última bifurcação e tentar outra saída"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-30249b93ade1123db00336a1",
-                      "feedbackByChoiceId": {
-                        "opcao-f458e207a79fc3cc3c9bcf55": "Um beco continua sendo beco: repetir o mesmo caminho leva ao mesmo lugar. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez.",
-                        "opcao-94adec39e6cf3d3faff5dd69": "Voltar ao começo repete trechos que já se sabe que funcionam. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
-                      },
-                      "explanation": "Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-3"
-                },
-                "criterionKeys": ["resposta.caminhos-4-3"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-4",
-                "title": "4. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Num labirinto, Bia entra, anda 5 passos, encontra um beco e volta os 5 passos. Depois anda 8 passos até a saída. Quantos passos ela deu ao todo?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. 5 + 5 + 8 = 18."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 18,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 13,
-                          "feedback": "Esqueceu os 5 passos de volta do beco."
-                        }
-                      ],
-                      "explanation": "5 + 5 + 8 = 18."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-4"
-                },
-                "criterionKeys": ["resposta.caminhos-4-4"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-5",
-                "title": "5. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Duas crianças resolvem o mesmo labirinto. Uma marca com giz os caminhos que deram em beco; a outra não marca. Quem tem menos chance de repetir um beco?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. A marcação guarda a informação do que já falhou."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1de9a1c083b46c9484631aac",
-                          "label": "A que marca, porque reconhece o caminho já tentado"
-                        },
-                        {
-                          "id": "opcao-46e33a003461238cd455a049",
-                          "label": "As duas têm a mesma chance"
-                        },
-                        {
-                          "id": "opcao-c4b901ef638ef37bc077db31",
-                          "label": "A que não marca, porque anda mais rápido"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-1de9a1c083b46c9484631aac",
-                      "feedbackByChoiceId": {
-                        "opcao-46e33a003461238cd455a049": "Sem marcar, é fácil esquecer qual saída já foi tentada. A marcação guarda a informação do que já falhou.",
-                        "opcao-c4b901ef638ef37bc077db31": "Andar rápido não evita entrar no mesmo beco de novo. A marcação guarda a informação do que já falhou."
-                      },
-                      "explanation": "A marcação guarda a informação do que já falhou."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-5"
-                },
-                "criterionKeys": ["resposta.caminhos-4-5"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-6",
-                "title": "6. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um labirinto em forma de árvore tem 1 bifurcação com 3 saídas; cada saída leva a outra bifurcação com 2 saídas. Quantos finais diferentes o labirinto tem?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. 3 × 2 = 6 finais."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 6,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 5,
-                          "feedback": "Somou 3 com 2; cada uma das 3 saídas abre em 2."
-                        }
-                      ],
-                      "explanation": "3 × 2 = 6 finais."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-6"
-                },
-                "criterionKeys": ["resposta.caminhos-4-6"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-7",
-                "title": "7. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Numa descrição: 'siga em frente, na primeira bifurcação vá à direita, na segunda à esquerda, na terceira à direita'. Quantas decisões a pessoa toma?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Três bifurcações, três decisões; 'siga em frente' não é escolha."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-4b227777d4dd1fc61c6f884f",
-                          "label": "4"
-                        },
-                        {
-                          "id": "opcao-4e07408562bedb8b60ce05c1",
-                          "label": "3"
-                        },
-                        {
-                          "id": "opcao-d4735e3a265e16eee03f5971",
-                          "label": "2"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
-                      "feedbackByChoiceId": {
-                        "opcao-4b227777d4dd1fc61c6f884f": "'Siga em frente' não tem alternativa. Três bifurcações, três decisões; 'siga em frente' não é escolha.",
-                        "opcao-d4735e3a265e16eee03f5971": "São três bifurcações descritas. Três bifurcações, três decisões; 'siga em frente' não é escolha."
-                      },
-                      "explanation": "Três bifurcações, três decisões; 'siga em frente' não é escolha."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "independent-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-7"
-                },
-                "criterionKeys": ["resposta.caminhos-4-7"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-8",
-                "title": "8. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Por que marcar o caminho evita andar em círculos num labirinto com voltas?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
-                      "Veja como se resolve. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-bb341ec8c921ba3b2d21714a",
-                          "label": "Porque a marca deixa o caminho mais curto"
-                        },
-                        {
-                          "id": "opcao-35c2bbf2a826bf45c16fbef0",
-                          "label": "Porque a marca mostra por onde já se passou"
-                        },
-                        {
-                          "id": "opcao-9a11a3296b1afe538640291b",
-                          "label": "Porque a marca mostra onde fica a saída"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-35c2bbf2a826bf45c16fbef0",
-                      "feedbackByChoiceId": {
-                        "opcao-bb341ec8c921ba3b2d21714a": "O labirinto continua do mesmo tamanho; a marca só evita que a pessoa repita trechos. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível.",
-                        "opcao-9a11a3296b1afe538640291b": "A marca não mostra a saída; ela só mostra os lugares por onde a pessoa já andou. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
-                      },
-                      "explanation": "Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:labirinto",
-                  "purpose": "independent-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-8"
-                },
-                "criterionKeys": ["resposta.caminhos-4-8"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Na missão “Labirintos e becos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
-                    "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:verificacao-de-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-9"
-                },
-                "criterionKeys": ["resposta.caminhos-4-9"],
-                "assets": []
-              },
-              {
-                "key": "caminhos-4-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Explique por que todos os caminhos numa malha, andando só para a direita e para cima, têm o mesmo número de passos.",
-                    "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Para chegar ao canto de cima à direita, preciso andar certo número de casas para a direita e certo número para cima. Sem voltar, não dá para pular nenhuma nem repetir. Só muda a ordem dos passos, não a quantidade. Numa malha 2 por 2 são sempre 2 para a direita e 2 para cima: 4 passos.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a combinação de escolhas em sequência.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "caminhos-4-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "caminhos",
-                  "problemFamilyKey": "caminhos:learn:argumentacao-2",
-                  "purpose": "independent-practice",
-                  "domain": "canguru",
-                  "sourceItemId": "caminhos-4-10"
-                },
-                "criterionKeys": ["resposta.caminhos-4-10"],
-                "assets": []
-              }
-            ]
-          }
-        ],
-        "record": {
-          "levels": {
-            "from": 3,
-            "to": 4
-          },
-          "suggestedAges": {
-            "from": 9,
-            "to": 10
-          },
-          "primaryArea": "ma-localizacao-caminhos",
-          "secondaryAreas": [],
-          "ageBand": "construtor",
-          "learningArea": "matematica"
-        },
-        "learning": {
-          "sourceNamespace": "informach.missao-saber.acervo",
-          "sourceKey": "caminhos-4",
-          "sourceKind": "mission",
-          "skillKeys": ["caminhos"],
-          "prerequisiteKeys": ["caminhos-3"],
           "trackKeys": ["canguru-p"],
           "stage": "practice",
           "gradeRange": {

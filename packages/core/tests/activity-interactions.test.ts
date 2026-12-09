@@ -17,6 +17,7 @@ import {
   MISSAO_SABER_SOURCE_COMMIT,
 } from '../src/activity-interactions/pilot'
 import { ActivityPublicationContentSchema, diagnoseActivityDraft } from '../src/activity-library'
+import { missaoSaberCurricularReferences } from '../src/missao-saber/pedagogical-review'
 
 function interaction(id: string) {
   const activity = findMissaoSaberPilotActivity(`missao-saber-${id}`)
@@ -226,7 +227,10 @@ describe('editorial pilot import', () => {
       const draft = createMissaoSaberDraft(template.id, randomUUID)
       expect(ActivityPublicationContentSchema.safeParse(draft).success).toBe(true)
       expect(diagnoseActivityDraft(draft, { curriculumFramework: null }).issues).toEqual([])
-      expect(draft.curricularReferences).toEqual([])
+      expect(draft.curricularReferences.length).toBeGreaterThan(0)
+      expect(draft.curricularReferences).toEqual(
+        missaoSaberCurricularReferences('informach.missao-saber', template.id),
+      )
       expect(draft.record?.levels).toEqual(template.levels)
       expect(draft.record?.ageBand).toBe(template.recommendedAgeBand)
       expect(draft.variants.map((variant) => variant.audience)).toEqual(['home', 'professional'])

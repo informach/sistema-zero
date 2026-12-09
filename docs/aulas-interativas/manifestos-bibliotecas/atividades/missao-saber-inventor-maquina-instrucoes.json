@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-inventor-maquina-instrucoes",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Máquina de instruções",
     "description": "Acompanhe uma entrada passando por duas operações e preveja uma nova saída.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["passos", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF06MA03",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -219,7 +226,30 @@
       },
       "primaryArea": "pc-codigos-maquinas",
       "secondaryAreas": ["ma-operacoes-calculo"],
-      "ageBand": "inventor"
+      "ageBand": "inventor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "inventor",
+          "topic": "Sequências de operações",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "A entrada e as duas operações estão explícitas. Calcular o valor intermediário e a saída não exige descobrir a regra nem generalizá-la. A discussão sobre trocar a ordem é uma extensão, não a exigência de conclusão.",
+          "objective": "Aplicar, na ordem declarada, uma adição e uma multiplicação à entrada de uma máquina.",
+          "prerequisites": [
+            "Somar e multiplicar pequenos números naturais.",
+            "Compreender que uma operação usa o resultado da anterior."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }
