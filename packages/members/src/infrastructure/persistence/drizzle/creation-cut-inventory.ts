@@ -546,9 +546,14 @@ const V1_OWNER_TABLES = [
  * Depois da virada (09/12/2026): os sujeitos com histórico nas fontes de
  * `hasUnanchoredSubjectHistoryOn` que não têm âncora nem nenhuma linha V1 das criações no próprio
  * público (as seis tabelas V1). O primeiro acesso deles recusa e o corte não os vê (não têm chave
- * V1). Colunas: `user_id` (uuid), `audience` (texto) e `subject_kind` (texto). A lista de
- * candidatos sai das mesmas fontes, e a condição final é a mesma por linha
- * (`unanchoredSubjectHistoryByRowSql`): tabela nova no guarda entra aqui (o teste de unidade compara).
+ * V1). Colunas: `user_id` (uuid), `audience` (texto) e `subject_kind` (texto).
+ *
+ * Cada ramo da união é o predicado do guarda na própria tabela, com a mesma chave (o público da
+ * linha; o tipo do sujeito nas tabelas nativas; só perfil nas fontes do perfil e só adulto nas da
+ * Jornada adulta): estar na união JÁ é a condição por linha, e o teste de unidade compara as
+ * tabelas com o guarda (tabela nova no guarda entra aqui). ⚠️ Roda dentro da janela de 2 s da
+ * ativação: nada de OR de EXISTS por linha (subplanos que o Postgres não vira junção e cujo custo
+ * estimado dispara o JIT); a âncora e as seis tabelas V1 são NOT EXISTS no AND de cima (anti-junções).
  */
 export function unanchoredHistoryWithoutV1Sql(): SQL {
   const from = (table: string, user: string, audience: SQL) =>
@@ -568,12 +573,12 @@ export function unanchoredHistoryWithoutV1Sql(): SQL {
     ],
     sql` union `,
   )
-  const v1 = sql.join(
+  const withoutV1 = sql.join(
     V1_OWNER_TABLES.map(
-      (table) => sql`exists(select 1 from members.${sql.identifier(table)} v
+      (table) => sql`not exists(select 1 from members.${sql.identifier(table)} v
         where v.user_id=o.user_id and v.audience::text=o.audience)`,
     ),
-    sql` or `,
+    sql` and `,
   )
   return sql`select o.user_id, o.audience, o.subject_kind from (
       select f.user_id, f.audience,
@@ -582,8 +587,7 @@ export function unanchoredHistoryWithoutV1Sql(): SQL {
     ) o
     where not exists(select 1 from members.creation_subject_generations g
         where g.subject_kind=o.subject_kind and g.subject_id=o.user_id)
-      and not (${v1})
-      and ${unanchoredSubjectHistoryByRowSql()}`
+      and ${withoutV1}`
 }
 
 /**

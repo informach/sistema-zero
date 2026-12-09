@@ -74,19 +74,34 @@ describe('inventário da virada (V0)', () => {
     })
     const guard = new Set([...tables(profile), ...tables(adult)])
     const candidates = dialect.sqlToQuery(unanchoredHistoryWithoutV1Sql()).sql
-    // A lista de candidatos (antes da condição por linha) lê cada fonte do guarda.
+    // A união dos candidatos lê cada fonte do guarda, uma vez cada: estar nela é a condição por linha.
     const enumeration = candidates.slice(0, candidates.indexOf(') f where'))
     expect([...tables(enumeration)].sort()).toEqual([...guard].sort())
-    // E o resto: a âncora, as seis tabelas V1 do próprio público e a condição por linha.
+    expect(enumeration.split(' from members.').length - 1).toBe(guard.size)
+    // E o resto: só a âncora e as seis tabelas V1 do próprio público.
     expect([...tables(candidates)].sort()).toEqual(
       [
         ...new Set([...guard, 'creation_subject_generations', ...CREATION_ANCHORING_V1_TABLES]),
       ].sort(),
     )
+    // Barata na janela de 2 s da ativação: nenhum OR de EXISTS por linha (subplanos com custo que
+    // dispara o JIT); a âncora e as seis tabelas V1 são NOT EXISTS no AND de cima (anti-junções).
+    expect(candidates).not.toContain(dialect.sqlToQuery(unanchoredSubjectHistoryByRowSql()).sql)
+    expect(candidates).not.toContain(' or exists(')
+    expect(candidates.split('exists(').length - 1).toBe(7)
+    expect(candidates.split('not exists(').length - 1).toBe(7)
     expect(candidates).toContain('not exists(select 1 from members.creation_subject_generations g')
-    expect(candidates).toContain('v.audience::text=o.audience')
-    expect(candidates).toContain(dialect.sqlToQuery(unanchoredSubjectHistoryByRowSql()).sql)
-    // Os perfis só do Kids, os adultos só do adulto.
+    for (const table of CREATION_ANCHORING_V1_TABLES)
+      expect(candidates).toContain(`not exists(select 1 from members."${table}" v
+        where v.user_id=o.user_id and v.audience::text=o.audience)`)
+    // As chaves de cada ramo: o público da linha, o tipo do sujeito nas nativas, e só perfil ou só
+    // adulto nas fontes do perfil e da Jornada adulta.
+    expect(candidates).toContain(
+      `select "user_id" as user_id, audience::text as audience from members."xp_events"`,
+    )
+    expect(candidates).toContain(
+      `select "subject_id" as user_id, case when subject_kind='adult_account' then 'adult' else 'kids' end as audience from members."learning_lesson_subjects"`,
+    )
     expect(candidates).toContain(
       `select "user_id" as user_id, 'kids' as audience from members."kids_journey_earned"`,
     )

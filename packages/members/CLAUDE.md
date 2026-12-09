@@ -19,6 +19,10 @@
 - **Produção:** o aviso `unanchored_history_without_v1` no inventário e o motivo `unanchored_history`
   em `active_skipped_subjects` da ativação (`activeUnanchoredHistoryWithoutV1Sql`, tipo
   `CreationActiveSkipReason`, fora do livro do selo). Ancorar antes; nunca aceitar.
+- ⚠️ **A medida da ativação roda na janela de 2 s da autoridade** (`measureActivation`, com
+  `set local jit = off`). Consulta nova ali: sem OR de EXISTS por linha (subplanos cujo custo
+  estimado, em banco novo sem estatística, dispara o JIT e estoura a janela; foi o que derrubou 8
+  provas da ci-banco em 72badc4a6e). Use NOT EXISTS no AND de cima (anti-junções).
 - Testes: `tests/unit/creation-subject-anchoring.test.ts`, `creation-cut-inventory`,
   `creation-cut-admin`; no banco real `tests/db/creation-anchoring-after-virada.test.ts`. Detalhes:
   `docs/implantacao/escola/README.md`, "Ancoragem depois da virada".

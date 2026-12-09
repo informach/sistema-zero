@@ -6831,6 +6831,17 @@ fechada para esse perfil (a regra da V8): em `legacy` e `frozen` nada muda.
 - A prévia da ativação agora lê as fontes do histórico inteiras (uma união por tabela) dentro da
   janela de 2 s da autoridade. Na staging é pouco; em produção, medir com a prévia do `activate`
   (portão c da V7b) antes da virada.
+- **Correção do CI (72badc4a6e, ci-banco).** A primeira versão estourava a janela de 2 s da
+  ativação: 8 provas de outras suítes caíram na ativação da fixture (`enterCanonicalCreationSource`,
+  `CreationHistoryUnavailableError` da autoridade), e a primeira prova do C3b venceu os 5 s no meio da
+  virada e deixou o banco do arquivo pausado para as seguintes. Cada suíte já tem o próprio banco; a
+  causa era a medida da ativação: a consulta nova tinha um OR de 27 EXISTS por linha (o Postgres não
+  vira junção) e a função da cerca por linha, e em banco novo, sem estatística, o custo estimado
+  disparava o JIT, que compilava por segundos o que executa em milissegundos. Agora a consulta é a
+  união das fontes (estar nela já é a condição por linha) com a âncora e as seis tabelas V1 em
+  NOT EXISTS no AND de cima (anti-junções), e a medida da ativação roda com `set local jit = off`
+  (só naquela transação). ⚠️ Consulta nova dentro de uma janela da autoridade: sem OR de EXISTS por
+  linha.
 - O perfil da escola sem âncora com histórico fica fora da contagem da ativação e do inventário (a
   âncora dele só vem pela admissão, e a casa dele recusa sem ela em qualquer modo). A admissão desse
   perfil recusa com histórico sem âncora (`LearnerProfileConflictError`), um limite de antes, à parte.

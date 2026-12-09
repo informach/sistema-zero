@@ -532,6 +532,12 @@ async function measureActivation(
   CreationSourceActivationPreview & { nativeBaseline: CreationSourceNativeBaselineEntry[] }
 > {
   const beforeSql = () => current.beforeSql(tx)
+  // ⚠️ A medida roda uma vez, na janela de 2 s da autoridade (a ativação, sob a trava exclusiva da
+  // fonte). O JIT, escolhido pelo custo estimado (a união de todas as fontes do histórico e a função
+  // da cerca por linha), compila por segundos o que executa em milissegundos e estoura a janela: no
+  // CI, a ativação da fixture em banco novo (tabelas sem estatística). Desligado só nesta transação.
+  await beforeSql()
+  await tx.execute(sql`set local jit = off`)
   const freeze = await readVersionedCreationSourceOperation(tx, current, cut.freeze.operationId)
   if (freeze?.version !== 'creation-source-operation-v1') throw new CreationCutConflictError()
   const drain: CreationSourceDrainReceipt = {
