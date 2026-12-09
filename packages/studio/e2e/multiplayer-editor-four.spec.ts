@@ -692,7 +692,10 @@ test('saved-factory room restarts revoke old transports and retain exactly four 
   // O supervisor diz qual limite encerrou a sala, em que operação e com que durações medidas.
   const deadlines: string[] = []
   page.on('console', (message) => {
-    if (message.text().startsWith('[multiplayer-simulator] prazo')) deadlines.push(message.text())
+    if (!message.text().startsWith('[multiplayer-simulator] prazo')) return
+    deadlines.push(message.text())
+    // Na hora: a sala pode cair depois do último ciclo, fora do registro da falha de um ciclo.
+    console.log('ROOM_DEADLINE', message.text())
   })
   for (let cycle = 1; cycle <= totalCycles; cycle++) {
     progress.cycle = cycle
