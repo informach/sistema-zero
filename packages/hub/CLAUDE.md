@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Suporte na área da criança: o Hub só para olhar (09/12/2026, sem migration)
+
+- A sessão de suporte que olha a área de uma criança (`x-auth-kids-context: support`, com o operador
+  e fora do modo escrita, `isSupportChildView` em `interfaces/http/auth.ts`) lê como a criança:
+  `resolveLearningActor` devolve o ator da criança e `assertKidsProfileSession` (`GET /hub/my-walls`)
+  aceita. A sessão, a guarda e a autorização `support_access` são do Auth (as mesmas fontes do
+  resolvedor de atores).
+- ⚠️ A trava `assertSupportReadOnly` roda no `onRequest` global (antes da leitura e da validação do
+  corpo): qualquer método que não seja GET ou HEAD com o contexto `support`, e o `support` em modo
+  escrita, recebe 403 `ACCESS_DENIED`. Não depende só da borda, que também só deixa o suporte ler.
+- Teste: `tests/integration/support-child-view.test.ts`.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migration 0041)
 
 `POST /hub/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`, o token

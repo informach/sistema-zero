@@ -135,5 +135,9 @@ respondem recusa ou erro, porque só aceitam a sessão do aluno. Ficam para a co
   suporte é decisão à parte.
 - **09/12, decisão da Helena (abrir só para olhar):** o Members passou a aceitar o suporte nas
   leituras de pontos, missões, avatar, casa, quarto e trilhas (`ownPersonaReadActor`); a visita do
-  suporte não gasta a comemoração da faixa nova. Os murais do Hub ficam para o passo seguinte: abrir
-  pede o ator de leitura em todas as rotas de leitura do Hub.
+  suporte não gasta a comemoração da faixa nova. O Hub também lê como a criança (murais, Clube e
+  Mural), com a trava `assertSupportReadOnly` no começo de todo pedido (só GET e HEAD).
+- **09/12, na staging:** as Trilhas abrem para o suporte. Pontos, missões, avatar, quarto e casa da
+  criança de QA respondem 409 para qualquer sessão, inclusive a dela: ela só tem o registro da
+  admissão, sem âncora (a ancoragem do lote V3 não pegou quem não tinha criação V1). A frente da
+  Escola corrige a ancoragem.
