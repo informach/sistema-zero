@@ -63,6 +63,8 @@ const executeCourseSync = (
 ) => executeWithDependencies(db, request, { parseBlock: parsePublishedLessonBlock })
 
 const url = process.env.COURSE_SYNC_TEST_DATABASE_URL
+if (process.env.COURSE_SYNC_TEST_REQUIRED === '1' && !url)
+  throw new Error('A qualificação exige COURSE_SYNC_TEST_DATABASE_URL; não pode pular a prova SQL.')
 if (
   url &&
   (!['localhost', '127.0.0.1'].includes(new URL(url).hostname) ||
