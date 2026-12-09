@@ -3,6 +3,7 @@ import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
 import {
   ROOM_CONTROL_DEADLINE_MS,
   ROOM_SETUP_DEADLINE_MS,
+  type RoomBudgetDiagnostic,
   type RoomKernelEvent,
   type RoomWorkerFailure,
 } from './roomDeadlines'
@@ -71,7 +72,7 @@ function rig() {
 const budget = MULTIPLAYER_LIMITS_V1.kernelDeadlineMs
 /** The failure names the clock, the request, the kernel operation and the measured durations. */
 const budgetDiagnostic = (
-  clock: string,
+  clock: RoomBudgetDiagnostic['clock'],
   method: string,
   operation: string,
   callId: number,
