@@ -33,7 +33,10 @@ export const productionCiJobs = Object.freeze([
   'studio-e2e-chromium-3',
   'studio-e2e-firefox',
   'studio-e2e-firefox-webgl',
-  'studio-e2e-webkit',
+  'studio-e2e-webkit-1',
+  'studio-e2e-webkit-2',
+  'studio-e2e-webkit-3',
+  'studio-e2e-webkit-4',
 ])
 
 /** No Railway provider is touched until the promoted tree, CI attempt and PR plan are proven. */

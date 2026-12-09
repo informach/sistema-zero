@@ -1475,12 +1475,19 @@ jobs:
   # O WebKit é o motor do iPad, onde a gravação de saída era a mais frágil (antes do
   # commit explícito de 11/09/2026, 0 de 10 recargas guardavam a mudança). Roda só os
   # specs dessa gravação (`testMatch` do projeto `webkit` no playwright.config.ts).
+  # Quatro partes, como o Chromium: com a Cena Viva, o job único (~18 min de testes mais ~4 de
+  # preparo) passava do limite de 20 min (09/12/2026, runs 48256491614 e 48262886341). Cada parte
+  # fica perto de 10 min, com folga para uma nova tentativa do teste mais longo (~4 min).
   studio-e2e-webkit:
-    name: studio-e2e-webkit
+    name: studio-e2e-webkit-${{ matrix.shard }}
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: macos-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v5
 
@@ -1502,15 +1509,15 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps webkit
 
-      - name: E2E da gravação de saída no WebKit
+      - name: E2E da gravação de saída no WebKit (shard ${{ matrix.shard }}/4)
         working-directory: packages/studio
-        run: bunx playwright test --project=webkit
+        run: bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4
 
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: studio-playwright-webkit
+          name: studio-playwright-webkit-${{ matrix.shard }}
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 

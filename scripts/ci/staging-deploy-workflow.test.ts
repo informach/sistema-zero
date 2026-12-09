@@ -12,7 +12,11 @@ const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
 const { jobs } = Bun.YAML.parse(workflow) as {
   jobs: Record<
     string,
-    { 'timeout-minutes': number; steps: Array<{ name: string; 'timeout-minutes'?: number }> }
+    {
+      'timeout-minutes': number
+      strategy?: { matrix?: { shard?: number[] } }
+      steps: Array<{ name: string; run?: string; 'timeout-minutes'?: number }>
+    }
   >
 }
 const deploy = workflow.slice(workflow.indexOf('\n  deploy-staging:'))
@@ -179,6 +183,15 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'molda-cenarios-e2e': 25,
   })
   expect(deploy).toContain('needs: [ci, arquipelago, studio-python-extensions,')
+  // O WebKit roda em quatro partes de 20 min cada; o deploy espera o job inteiro (todas as partes).
+  expect(jobs['studio-e2e-webkit']!.strategy?.matrix?.shard).toEqual([1, 2, 3, 4])
+  expect(
+    jobs['studio-e2e-webkit']!.steps.filter((step) =>
+      step.run?.includes('bunx playwright test --project=webkit'),
+    ).map((step) => step.run),
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression, not JavaScript interpolation.
+  ).toEqual(['bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4'])
+  expect(deploy).toContain('studio-e2e-webkit,')
   expect(
     jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Verificar cancelamento Python por RPC no runtime real',
