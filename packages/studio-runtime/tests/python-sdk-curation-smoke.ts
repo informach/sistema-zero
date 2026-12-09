@@ -13,12 +13,16 @@ import {
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
 import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
 import { prepareStudioPythonSdkCuration } from '@sistemazero/core/studio/python-sdk-curation'
+import { STUDIO_PYTHON_SDK_CURATION_SOURCE } from '@sistemazero/core/studio/python-sdk-curation-source'
+import { createStudioPythonSdkRequest } from '@sistemazero/core/studio/python-sdk-service'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { z } from 'zod'
 import {
   buildPythonRuntimeDistribution,
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../studio/scripts/build-python-runtime'
+import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
+import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Exact SDK proof runs on GitHub only.')
 const root = path.resolve(import.meta.dirname, '../../..')
@@ -272,6 +276,30 @@ for (const item of cases) {
     })
     assert.equal(sdk.runtimeManifestSha256, target.configuration.runtime.manifestSha256)
     assert.equal(sdk.projectRevision, target.revision)
+    if (!originalArtifact) {
+      const owned = await pythonSdkDockerSandbox(path.join(directory, 'service-adapter'), image)
+      const request = await createStudioPythonSdkRequest({
+        version: 1,
+        contextSha256: await sha256Hex(`private-sdk-service-${item.name}`),
+        curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
+        target,
+        imports: item.imports,
+      })
+      const serviceSdk = await runIsolatedPythonSdkCuration({
+        request,
+        approvedDeployment: { release, distribution: build.manifest },
+        bootstrapProjectId: `service_sdk_${item.name}`,
+        signal: new AbortController().signal,
+        assertCurrent() {},
+        createSandbox: () => owned.sandbox,
+        readRuntime: async (file) => Bun.file(path.join(build.directory, file)).stream(),
+      })
+      assert.equal(owned.confirmed(), true)
+      assert.deepEqual(serviceSdk, sdk)
+      console.log(
+        JSON.stringify({ sdkServiceAdapter: true, case: item.name, stoppedAndDestroyed: true }),
+      )
+    }
     assert(
       sdk.modules
         .find((module) => module.name === item.api)
