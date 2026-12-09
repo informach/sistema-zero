@@ -86,8 +86,12 @@
   (`creationsCloudFor`, a fila causal, o Estúdio selado) passa ao transporte canônico. ⚠️ Rota V1
   nova no BFF repassa o corpo da recusa (`details`) sem trocar o código.
 - O recado `CREATION_PROFILE_SCHOOL_ORIGIN` só aparece fora de `canonical`. A galeria de sempre do
-  perfil de origem da escola abre no Members em `canonical`, mas o player do Kids segue com a
-  galeria da aula (D3) para ele. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V8".
+  perfil de origem da escola abre no Members em `canonical`. Desde 09/12 ("Galeria da aula em
+  casa"), a leitura da aula dele em casa traz `creationSource: 'canonical_subject'` nesse modo
+  (`LessonDetailView.creationSource` em `lib/types.ts`) e o player de casa do Kids troca a galeria
+  da aula (D3) pela galeria de sempre (sem `lessonGallery`, com `creationSource: 'canonical'` no
+  contexto). O tablet segue no D3. Nenhum componente do member-shell mudou. Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V8" e "Galeria da aula em casa".
 
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
@@ -97,7 +101,9 @@
   criações; `createCreationsCloud` direto ignora a fonte.
 - A fonte vem do servidor: `lessonDraftSource` na leitura da aula (`canonical_subject`,
   `migrating`), `creationSource` em `/members/access`, na lista e na baixa V1, e
-  `details.creationSource` na recusa `CREATION_REOPEN_REQUIRED`. Em `legacy`, nada muda.
+  `details.creationSource` na recusa `CREATION_REOPEN_REQUIRED`. Em `legacy`, nada muda. O perfil de
+  origem da escola em casa recebe também `creationSource` na leitura da aula (só em `canonical`,
+  09/12), porque o `lessonDraftSource: 'canonical'` dele não diz o modo.
 - BFF novo: `/api/criacoes/livres/studio/:id/seal/:op`, a paleta nos endereços do item reservado e
   `/api/criacoes/livres/pinta/causal/*` (a porta canônica de `routes/pinta-causal.ts`).
 - As marcas `sz:creations-synced:*` são as mesmas nos dois lados. Detalhes, testes e riscos:

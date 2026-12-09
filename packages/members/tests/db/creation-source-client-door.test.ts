@@ -6,11 +6,14 @@
  *   em `canonical` (a ativação de verdade deste banco, ida e volta); o perfil da escola segue o C3b.
  * - A lista V1 e a leitura de acesso das ferramentas: `creationSource` só fora do `legacy`.
  * - O "envio em dia" do perfil da escola lê o canônico em qualquer modo (a decisão do lote V6).
+ * - Galeria da aula em casa (09/12/2026): `creationSource: 'canonical_subject'` na leitura da aula
+ *   só do perfil da escola e só em `canonical` (o leitor com o registro da ativação de verdade).
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { LearningExecutionService } from '../../src/application/learning/learning-execution.service'
 import type { Course, LessonWithContent } from '../../src/domain/course/course'
+import { DrizzleCreationSourceModeReader } from '../../src/infrastructure/persistence/drizzle/creation-source-control'
 import {
   DrizzleCreationSourceGateReader,
   subjectCreationReadSelection,
@@ -41,6 +44,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const service = new LearningExecutionService({
         schoolOriginAdmission: { admitted: async () => true },
         creationSourceGate: new DrizzleCreationSourceGateReader(database.connection.db),
+        // Galeria da aula em casa: o leitor da composição (o mesmo da galeria de sempre, V8).
+        creationSource: new DrizzleCreationSourceModeReader(database.connection.db),
         authorization: {
           lesson: async (_actor: unknown, _storage: unknown, id: string) => ({
             context:
@@ -75,6 +80,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
       return service.open(home as never, course.slug, randomUUID()) as Promise<{
         lessonDraftSource?: string
+        creationSource?: string
       }>
     }
 
@@ -94,6 +100,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         )
         // O perfil da escola nunca recebe o valor de todo sujeito.
         expect((await open({ creator: null })).lessonDraftSource).toBe('canonical')
+      })
+    }, 60000)
+
+    test('galeria da aula em casa: creationSource só ao perfil da escola e só em canonical', async () => {
+      const connection = database.connection
+      await withCreationSourceMode(connection, 'legacy', async () => {
+        const school = await open({ creator: null })
+        expect(school.lessonDraftSource).toBe('canonical')
+        // A produção em `legacy`: a resposta de antes (a galeria da aula do D3).
+        expect('creationSource' in school).toBe(false)
+      })
+      await withCreationSourceMode(connection, 'canonical', async () => {
+        const school = await open({ creator: null })
+        expect(school.lessonDraftSource).toBe('canonical')
+        expect(school.creationSource).toBe('canonical_subject')
+        // A família e o adulto seguem só com o `lessonDraftSource`.
+        expect('creationSource' in (await open({ creator: randomUUID() }))).toBe(false)
+        expect('creationSource' in (await open({ creator: null, kind: 'adult_account' }))).toBe(
+          false,
+        )
       })
     }, 60000)
 

@@ -117,6 +117,9 @@ function ResumedLessonPlayer({
   // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula. Revisão do C3b:
   // antes da admissão (`school_origin_preparing`) nenhum escritor guardaria, então não há nuvem.
   const draftSource = lesson.lessonDraftSource
+  // Galeria da aula em casa (09/12/2026): o perfil de origem da escola com a fonte em `canonical`
+  // usa a galeria de sempre (o servidor diz, na leitura da aula).
+  const schoolOriginCreationSource = lesson.creationSource
   const lessonDrafts = useMemo(
     () =>
       lessonDraftsEnabled &&
@@ -265,8 +268,11 @@ function ResumedLessonPlayer({
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
       // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
-      // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
-      ...schoolOriginLessonPlayer(draftSource),
+      // (revisão do C3b) e a galeria é a da aula (D3); antes da admissão, o editor não abre.
+      // Galeria da aula em casa (09/12/2026): com a fonte em `canonical`, a galeria de sempre,
+      // listando do canônico (`creationSource` vem daqui; o valor `canonical` da escola não muda
+      // a fonte abaixo).
+      ...schoolOriginLessonPlayer(draftSource, schoolOriginCreationSource),
       // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
       ...(creationSourceFromServer(draftSource) === 'legacy'
         ? {}
@@ -302,6 +308,7 @@ function ResumedLessonPlayer({
       refreshLesson,
       lessonDrafts,
       draftSource,
+      schoolOriginCreationSource,
       streakHidden,
     ],
   )

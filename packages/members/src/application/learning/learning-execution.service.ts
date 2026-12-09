@@ -120,6 +120,8 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       /**
        * Revisão do C3: o modo da fonte global das criações, para o tablet dizer se o perfil da
        * família guarda os rascunhos da aula. Sem a porta, vale o modo antigo (o mais restritivo).
+       * Galeria da aula em casa (09/12/2026): o mesmo leitor diz `creationSource` ao perfil de
+       * origem da escola em casa (ver `schoolOriginCreationSource`).
        */
       creationSource?: CreationSourceModeReader
       /**
@@ -746,8 +748,9 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       scope.assertCurrent()
       return result
     }
-    // Revisão do C3b: a leitura da admissão de casa vai junto com a da aula, na mesma janela.
-    const [view, lessonDraftSource] = await Promise.all([
+    // Revisão do C3b: a leitura da admissão de casa vai junto com a da aula, na mesma janela. A
+    // galeria da aula em casa: a fonte das criações do perfil de origem da escola também.
+    const [view, lessonDraftSource, creationSource] = await Promise.all([
       this.deps.view.read(scope.context, scope.lesson, {
         // A autorização devolve o curso sem a trava quando a aula abriu só pela vaga.
         sequenceSettled:
@@ -755,6 +758,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
           (!scope.privileged && !usesSequentialLock(scope.course)),
       }),
       this.lessonDraftSource(request, scope.context),
+      this.schoolOriginCreationSource(request, scope.context),
     ])
     const result = { ...view, commerceAccessSource: scope.commerceAccessSource }
     if (isSchoolLearningExecutionRequest(request)) {
@@ -779,7 +783,33 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       return { ...result, tabletCompletion, tabletLessonDrafts }
     }
     scope.assertCurrent()
-    return lessonDraftSource ? { ...result, lessonDraftSource } : result
+    const sourced = lessonDraftSource ? { ...result, lessonDraftSource } : result
+    return creationSource ? { ...sourced, creationSource } : sourced
+  }
+
+  /**
+   * Galeria da aula em casa (decisão de 09/12/2026): a fonte das criações livres do perfil de
+   * origem da escola (o que a família assumiu), só com a fonte global em `canonical`
+   * (`canonical_subject`, o valor da porta da V6). É o mesmo leitor (com o registro da ativação) e
+   * a mesma régua que abrem a galeria de sempre dele em casa (`LearnerGalleryDeliveryService`, lote
+   * V8): com o campo, o player de casa troca a galeria da aula do D3 pela galeria de sempre, que
+   * lista do canônico. Em `legacy` e `frozen`, sem a porta ou com a leitura falhando, nada (a
+   * galeria do D3, como antes, e a resposta igual). O crachá nunca recebe: o tablet segue no D3.
+   * Para os outros sujeitos, `lessonDraftSource` já diz a fonte.
+   */
+  private async schoolOriginCreationSource(
+    request: LearningExecutionRequest,
+    context: AuthorizedLearningLesson['context'],
+  ) {
+    if (isSchoolLearningExecutionRequest(request) || !isSchoolOriginLearningStorageContext(context))
+      return undefined
+    const reader = this.deps.creationSource
+    if (!reader) return undefined
+    try {
+      return (await reader.mode()) === 'canonical' ? ('canonical_subject' as const) : undefined
+    } catch {
+      return undefined
+    }
   }
 
   /**

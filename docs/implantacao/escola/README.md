@@ -6523,7 +6523,8 @@ sujeito, e as travas não fazem mais falta. Sem migration.
   aula seguem os caminhos do C3b e do D3, em qualquer modo.
 - O player do Kids segue mostrando a galeria da aula (D3) para esse perfil, a decisão de 06/12.
   Trocar pela galeria de sempre em `canonical` é decisão de produto e não entrou. O envio do desenho
-  do Pinta em casa já estava aberto pelo caminho do C3b.
+  do Pinta em casa já estava aberto pelo caminho do C3b. Atualização (09/12): a Helena decidiu a
+  troca; ver "Galeria da aula em casa", logo depois deste lote.
 
 #### O perfil criado pela família no tablet
 
@@ -6605,7 +6606,8 @@ Este lote prova os dois lados no banco real e corrige o comentário de `school-l
   canônicos (conflito); o V1 também recusa: nenhum dos dois grava.
 - A galeria de sempre do perfil da escola em `canonical` não foi provada de ponta a ponta no banco
   (a composição da entrega com bytes do BFF); está provada a recusa por modo, o leitor e o caminho
-  da conferência SQL. O player não oferece essa galeria (ver acima).
+  da conferência SQL. Desde 09/12 o player de casa oferece essa galeria em `canonical` ("Galeria da
+  aula em casa", abaixo); a prova de ponta a ponta no banco segue faltando.
 - As ferramentas livres desse perfil no canônico dependem dos fatos de licença da sessão de casa (a
   alocação do perfil): é o mesmo caminho da família, não provado no banco para esse perfil.
 - Os órfãos da pré-cópia do rascunho da aula (`subject-lesson-creations/...`) ficam no R2 canônico:
@@ -6661,6 +6663,56 @@ Este lote prova os dois lados no banco real e corrige o comentário de `school-l
   mudança; a desativação fechada; o trabalhador da fila retira e grava o recibo; o órfão retirado não
   volta; o V1 igual).
 - **Sem migration.**
+
+### Galeria da aula em casa (09/12/2026, na staging)
+
+Decisão da Helena (09/12): com a fonte das criações em `canonical`, o perfil que a família assumiu
+da escola vê **em casa** a galeria de sempre da aula, igual a todo perfil da família (as criações
+livres guardadas na conta). **No tablet** (a sessão do crachá), segue a galeria da aula do D3 (os
+trabalhos desta aula). A produção fica em `legacy` por semanas, e lá a galeria de sempre segue
+fechada para esse perfil (a regra da V8): em `legacy` e `frozen` nada muda.
+
+| Sessão e fonte | Galeria do bloco | Quem entrega |
+| --- | --- | --- |
+| Casa, perfil da escola, `canonical` | a de sempre, listando do canônico (`/api/criacoes/livres/<ferramenta>`) | `/api/members/lessons/:aula/blocks/:bloco/gallery-delivery` (o Members abre desde a V8) |
+| Casa, perfil da escola, `legacy` ou `frozen` | a da aula (D3), como antes | `/api/aulas/:aula/entregas/galeria/:bloco` |
+| Casa, perfil da escola ainda em preparo | o texto do preparo, como antes (sem a admissão ele não guarda criação nenhuma) | ninguém |
+| Tablet (crachá), qualquer fonte | a da aula (D3), como antes | o BFF do crachá |
+
+- **Onde a decisão mora: no Members, na leitura da aula.** `LearningExecutionService.open` diz
+  `creationSource: 'canonical_subject'` (o valor da porta da V6) só na sessão de casa do perfil de
+  origem da escola (conta criadora nula) e só com a fonte em `canonical`
+  (`schoolOriginCreationSource`). O leitor é o mesmo `DrizzleCreationSourceModeReader` (com o
+  registro da ativação) que abre a galeria de sempre desse perfil em `LearnerGalleryDeliveryService`:
+  o player oferece a galeria exatamente quando o Members a aceita. Sem a porta ou com a leitura
+  falhando, sem o campo (a galeria do D3, o mais restritivo). O crachá nunca recebe o campo, e a
+  família e o adulto também não (para eles, `lessonDraftSource` já diz a fonte).
+- **Por que no servidor.** O cliente não tinha como saber o modo para esse perfil: a leitura da aula
+  diz `lessonDraftSource: 'canonical'` em todo modo (o escritor do C3b), e a página da aula não lê
+  `/members/access`. O Members já lê a admissão e a fonte na mesma janela da leitura da aula; nenhum
+  pedido novo sai do navegador nem do servidor do Kids.
+- **O player de casa** (`schoolOriginLessonPlayer(lessonDraftSource, creationSource)`, no Kids, para
+  a aula gravada e a oficina ao vivo): com `canonical` e `canonical_subject`, sem `lessonGallery` e
+  com `creationSource: 'canonical'` (o seletor lista do canônico). O envio do desenho do Pinta e os
+  rascunhos da aula seguem pelo C3b. O tablet (`school-lesson-player.tsx`) não mudou.
+- **Por que `legacy` não muda.** A resposta de `legacy` e `frozen` é a mesma. Por dentro, a leitura
+  da aula do perfil de origem da escola em casa passa a ler o modo (uma transação curta só de
+  leitura, a mesma da galeria de sempre).
+- **Testes (locais, um arquivo por vez):** Members `school-origin-home-gallery` (6: o campo em
+  `canonical`; nada em `legacy`, `frozen`, sem a porta e com a leitura falhando; o perfil em preparo;
+  a família; o crachá em todo modo), `canonical-creation-transports` (15),
+  `school-origin-lesson-creations` (8) e `school-lesson-sequence` (10); Kids
+  `school-origin-lesson-player` (7: os três casos das opções do player, a galeria de sempre do
+  canônico entregando pela rota de sempre e a galeria do D3 sem o campo) e `school-lesson-player`
+  (9: o tablet no D3 mesmo com o campo).
+- **No CI (não rodou aqui):** `tests/db/creation-source-client-door.test.ts` ganhou o caso no
+  Postgres real (o campo só para o perfil da escola em `canonical`, com a ativação de verdade);
+  `escola-casa-browser.mjs` ganhou a fase em `canonical` (a mesma aula com `?fonte=canonical_subject`
+  lista `Meu dino` de `/api/criacoes/livres/pinta` e entrega pela rota de sempre, sem o BFF da galeria
+  da aula); `typecheck` e as suítes inteiras.
+- **Limites.** A galeria de sempre desse perfil em `canonical` segue sem a prova de ponta a ponta no
+  banco (a composição da entrega com bytes do BFF), o mesmo limite da V8. Sem migration; a borda e o
+  member-shell (fora o tipo da leitura da aula) não mudaram.
 
 ### Lote M. A junção do perfil da escola no perfil da família (na staging)
 

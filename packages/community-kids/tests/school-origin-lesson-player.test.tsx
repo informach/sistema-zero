@@ -1,5 +1,6 @@
 import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
-import { render, screen, waitFor } from '@testing-library/react'
+import { LESSON_GALLERY_WORKS_COPY } from '@sistemazero/member-shell/components/lesson-gallery-works'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
@@ -17,7 +18,9 @@ import type { CourseDetailView, LessonDetailView } from '../src/lib/types'
  * vai ao BFF do objeto canônico (`/api/aulas/:aula/entregas/pinta/:bloco`) e, desde o D3, a galeria
  * da aula também (`/api/aulas/:aula/entregas/galeria/:bloco`). `school_origin_preparing`: o perfil ainda não foi admitido, nenhum escritor guardaria, então
  * o Estúdio, o Pinta e o Molda mostram o texto do preparo no lugar do editor e nenhum rascunho é
- * pedido. Compara textos e booleanos.
+ * pedido. Galeria da aula em casa (09/12/2026): com `creationSource: 'canonical_subject'` na leitura
+ * (a fonte global em `canonical`), a galeria é a de sempre, listando do canônico; sem o campo
+ * (`legacy`, `frozen`), a galeria da aula do D3. Compara textos e booleanos.
  */
 const previousNavigation = { ...(await import('next/navigation')) }
 mock.module('next/navigation', () => ({
@@ -324,4 +327,163 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
       else Reflect.deleteProperty(globalThis, 'IDBKeyRange')
     }
   }, 30_000)
+})
+
+describe('galeria da aula em casa: a galeria de sempre com a fonte em canonical', () => {
+  const GALERIA = 'f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2'
+  const galleryLesson = (extra: Partial<LessonDetailView>) =>
+    ({
+      id: AULA,
+      slug: AULA,
+      title: 'O farol em casa',
+      courseSlug: course.slug,
+      moduleId: 'unidade',
+      estimatedMinutes: null,
+      completed: false,
+      positionSeconds: null,
+      attachments: [],
+      lessonDraftSource: 'canonical',
+      blocks: [editor(GALERIA, 'pinta', { gallery: { minItems: 1, maxItems: 1 } })],
+      ...extra,
+    }) as unknown as LessonDetailView
+
+  /** O BFF falso de casa: a releitura, a lista do canônico e a entrega da galeria de sempre. */
+  function mountGallery(lesson: LessonDetailView) {
+    const seen: { url: string; method: string; body: unknown; viewer: string | null }[] = []
+    globalThis.fetch = Object.assign(
+      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input), 'http://kids.test')
+        seen.push({
+          url: url.pathname,
+          method: init?.method ?? 'GET',
+          body: typeof init?.body === 'string' && init.body ? JSON.parse(init.body) : null,
+          viewer: new Headers(init?.headers).get('x-sz-viewer'),
+        })
+        if (url.pathname === `/api/members/courses/${course.slug}/lessons/${AULA}`)
+          return Response.json(lesson)
+        if (url.pathname.endsWith('/navigation')) return Response.json({ sectionId: null })
+        if (url.pathname === '/api/criacoes/livres/pinta')
+          return Response.json({
+            items: [
+              {
+                itemId: 'dino',
+                name: 'Meu dino',
+                kind: 'pixel-sprite',
+                revision: 3,
+                thumb: null,
+                itemUpdatedAt: '2026-12-09T10:00:00.000Z',
+              },
+            ],
+            nextCursor: null,
+          })
+        if (url.pathname.endsWith('/gallery-delivery') && init?.method === 'POST')
+          return Response.json({ submittedAt: '2026-12-09T10:00:00.000Z' })
+        return Response.json({ error: { code: 'NOT_IN_FIXTURE' } }, { status: 404 })
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+    const router = {
+      back() {},
+      forward() {},
+      push() {},
+      replace() {},
+      prefetch() {},
+      refresh() {},
+      bfcacheId: 'test',
+    }
+    render(
+      <AppRouterContext.Provider value={router}>
+        <PathnameContext.Provider value={`/cursos/${course.slug}/aulas/${AULA}`}>
+          <LessonCompletionRefreshProvider>
+            <LessonPlayer
+              course={course}
+              lesson={lesson}
+              nextLessonHref={null}
+              viewerId={PERFIL}
+              viewerWatermark={null}
+              ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
+              shareUrl={null}
+              lessonDraftsEnabled
+            />
+          </LessonCompletionRefreshProvider>
+        </PathnameContext.Provider>
+      </AppRouterContext.Provider>,
+    )
+    return seen
+  }
+
+  afterEach(async () => {
+    // A nuvem do rascunho de casa sobrevive ao player: desligada aqui, com o `fetch` deste caso.
+    const { disposeSchoolOriginLessonDraftCloudsForTests } = await import(
+      '@sistemazero/member-shell/lib/school-lesson-draft-transport'
+    )
+    await disposeSchoolOriginLessonDraftCloudsForTests()
+  })
+
+  test('as opções do player pelos dois campos da leitura (os três casos)', () => {
+    // canonical: a galeria de sempre do canônico; o envio do desenho segue pelo BFF de casa (C3b).
+    const canonical = schoolOriginLessonPlayer('canonical', 'canonical_subject')
+    expect(canonical.lessonGallery === undefined).toBe(true)
+    expect(canonical.creationSource).toBe('canonical')
+    expect(canonical.pintaDeliveryUrl?.(AULA, 'b/1')).toBe(
+      `/api/aulas/${AULA}/entregas/pinta/b%2F1`,
+    )
+    expect(canonical.deliveryUnavailable === undefined).toBe(true)
+    expect(canonical.editorUnavailable === undefined).toBe(true)
+    // legacy e frozen (sem o campo): a galeria da aula do D3, como antes.
+    const legacy = schoolOriginLessonPlayer('canonical')
+    expect(legacy.lessonGallery?.url?.(AULA, 'g/1')).toBe(
+      `/api/aulas/${AULA}/entregas/galeria/g%2F1`,
+    )
+    expect(legacy.creationSource === undefined).toBe(true)
+    // O perfil ainda em preparo segue com o texto do preparo, também em canonical.
+    expect(schoolOriginLessonPlayer('school_origin_preparing', 'canonical_subject')).toEqual(
+      schoolOriginLessonPlayer('school_origin_preparing'),
+    )
+    // O perfil criado pela família não passa por aqui.
+    expect(schoolOriginLessonPlayer(undefined, 'canonical_subject')).toEqual({})
+    expect(schoolOriginLessonPlayer('canonical_subject')).toEqual({})
+  })
+
+  test('canonical: a galeria de sempre lista do canônico e entrega pela rota de sempre, nunca pelo D3', async () => {
+    const seen = mountGallery(galleryLesson({ creationSource: 'canonical_subject' }))
+    const choose = await screen.findByRole('button', { name: 'Escolher no Pinta' })
+    expect(
+      screen.queryAllByRole('button', { name: LESSON_GALLERY_WORKS_COPY.escolher }).length,
+    ).toBe(0)
+    fireEvent.click(choose)
+    await waitFor(() => expect(screen.queryAllByLabelText('Meu dino').length).toBe(1))
+    fireEvent.click(screen.getByLabelText('Meu dino'))
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar (1)' }))
+    await waitFor(() =>
+      expect(
+        seen.some((call) => call.method === 'POST' && call.url.endsWith('/gallery-delivery')),
+      ).toBe(true),
+    )
+    // A lista veio do armazenamento canônico (a porta da V6), com o perfil da aba.
+    const list = seen.find((call) => call.url === '/api/criacoes/livres/pinta')
+    expect(list?.viewer).toBe(PERFIL)
+    const sent = seen.filter((call) => call.method === 'POST' && call.url.includes('/blocks/'))
+    expect(sent.map((call) => call.url)).toEqual([
+      `/api/members/lessons/${AULA}/blocks/${GALERIA}/gallery-delivery`,
+    ])
+    expect((sent[0]?.body as { items?: unknown }).items).toEqual([{ itemId: 'dino', revision: 3 }])
+    expect(sent[0]?.viewer).toBe(PERFIL)
+    // Nada vai ao BFF da galeria da aula, à lista V1 nem aos rascunhos da aula.
+    expect(seen.some((call) => call.url.startsWith(`/api/aulas/${AULA}/entregas/`))).toBe(false)
+    expect(seen.some((call) => call.url.startsWith('/api/members/creations'))).toBe(false)
+    expect(seen.some((call) => call.url.includes('/rascunhos/'))).toBe(false)
+  })
+
+  test('legacy e frozen (sem o campo): a galeria da aula do D3, como antes', async () => {
+    const seen = mountGallery(galleryLesson({}))
+    await waitFor(() =>
+      expect(
+        screen.queryAllByRole('button', { name: LESSON_GALLERY_WORKS_COPY.escolher }).length,
+      ).toBe(1),
+    )
+    expect(screen.queryAllByRole('button', { name: 'Escolher no Pinta' }).length).toBe(0)
+    expect(seen.some((call) => call.url.startsWith('/api/criacoes/'))).toBe(false)
+    expect(seen.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
+  })
 })

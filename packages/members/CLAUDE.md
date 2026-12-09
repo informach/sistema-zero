@@ -213,6 +213,14 @@ O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola
   com `creationSource`); `subjectCreationReadSelection` sem a opção trata o perfil da escola como
   todo perfil; `assertLearningSubmissionSource` manda a galeria sem a impressão (a de sempre) à
   conferência de todo perfil. A galeria do D3 leva sempre a impressão.
+- **Galeria da aula em casa (09/12/2026):** `LearningExecutionService.open` diz
+  `creationSource: 'canonical_subject'` na sessão de casa do perfil de origem da escola, só em
+  `canonical` (`schoolOriginCreationSource`, com o mesmo `DrizzleCreationSourceModeReader` da galeria
+  de sempre, a porta `creationSource` do serviço); o player de casa do Kids troca então o D3 pela
+  galeria de sempre. Em `legacy`/`frozen`, sem a porta, com a leitura falhando, no crachá e para a
+  família e o adulto, sem o campo (resposta de antes). ⚠️ Mudou a régua da galeria de sempre desse
+  perfil? Mude as duas juntas: o player só oferece o que o serviço aceita. Testes:
+  `tests/unit/school-origin-home-gallery.test.ts` e o caso novo de `tests/db/creation-source-client-door.test.ts`.
 - **Perfil da família no tablet:** já abria em `canonical` desde a revisão do C3 (prova nova).
 - **Compactação canônica:** `DrizzleCanonicalCreationTombstonesRepository`, chamada por
   `CompactCreationTombstonesService` quando o V1 recusa com o 409 (só em `canonical`); a mesma

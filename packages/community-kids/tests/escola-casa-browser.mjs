@@ -7,6 +7,7 @@ import {
   BLOCO_GALERIA,
   COURSE_SLUG,
   HOME_LESSON,
+  HOME_LESSON_CANONICAL,
   HOME_LESSON_PATH,
   PERFIL,
 } from './fixtures/school-origin-lesson-data.mjs'
@@ -22,10 +23,16 @@ import {
 // D3: a galeria da aula escolhe entre os trabalhos DESTA aula (o desenho guardado no bloco do Pinta)
 // e entrega pelo BFF de casa (`/api/aulas/:aula/entregas/galeria/:bloco`), nunca pela galeria de
 // sempre (as criações livres, `/api/members/lessons/.../gallery-delivery`).
+// Galeria da aula em casa (09/12/2026): com a fonte global em `canonical` (a leitura da aula traz
+// `creationSource: 'canonical_subject'`), a mesma aula mostra a galeria de sempre: lista as criações
+// livres do canônico (`/api/criacoes/livres/pinta`) e entrega pela rota de sempre, nunca pelo BFF da
+// galeria da aula. O rascunho segue no escritor canônico do C3b.
 const SESSAO = '44444444-cccc-4444-8444-444444444444'
 const RASCUNHO = `/api/aulas/${AULA}/rascunhos/lesson-pinta/${BLOCO}`
 const ENTREGA = `/api/aulas/${AULA}/entregas/pinta/${BLOCO}`
 const GALERIA = `/api/aulas/${AULA}/entregas/galeria/${BLOCO_GALERIA}`
+const LIVRES = '/api/criacoes/livres/pinta'
+const GALERIA_DE_SEMPRE = `/api/members/lessons/${AULA}/blocks/${BLOCO_GALERIA}/gallery-delivery`
 const ENVIADO_EM = '2026-12-05T13:00:00.000Z'
 
 async function bodyOf(request) {
@@ -38,6 +45,8 @@ const posts = []
 let revision = 0
 /** A impressão do último desenho reservado: a leitura do rascunho confirma a mesma. */
 let fingerprint = null
+/** A fonte global que a leitura da aula simula (`canonical_subject` na última fase). */
+let fonte = null
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/school-origin-lesson-browser.tsx',
@@ -56,7 +65,8 @@ await runKidsComponentBrowser(
       })
       // O player relê a aula ao montar para recuperar o progresso: a mesma leitura da página
       // (`fixtures/school-origin-lesson-data.mjs`), com `lessonDraftSource: 'canonical'`.
-      if (url.pathname === HOME_LESSON_PATH && request.method === 'GET') return send(HOME_LESSON)
+      if (url.pathname === HOME_LESSON_PATH && request.method === 'GET')
+        return send(fonte === 'canonical_subject' ? HOME_LESSON_CANONICAL : HOME_LESSON)
       if (url.pathname === RASCUNHO && request.method === 'GET')
         return send(
           revision
@@ -89,6 +99,23 @@ await runKidsComponentBrowser(
       if (url.pathname === `${RASCUNHO}/confirmar`) return send({ item: { revision } })
       if (url.pathname === ENTREGA) return send({ submittedAt: ENVIADO_EM })
       if (url.pathname === GALERIA) return send({ submittedAt: ENVIADO_EM })
+      // A galeria de sempre só existe com a fonte em `canonical` (a última fase).
+      if (fonte === 'canonical_subject' && url.pathname === LIVRES && request.method === 'GET')
+        return send({
+          items: [
+            {
+              itemId: 'dino',
+              name: 'Meu dino',
+              kind: 'pixel-sprite',
+              revision: 3,
+              thumb: null,
+              itemUpdatedAt: ENVIADO_EM,
+            },
+          ],
+          nextCursor: null,
+        })
+      if (fonte === 'canonical_subject' && url.pathname === GALERIA_DE_SEMPRE)
+        return send({ submittedAt: ENVIADO_EM })
       if (url.pathname.endsWith('/navigation')) return send({ sectionId: null })
       return send({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
     },
@@ -168,7 +195,10 @@ await runKidsComponentBrowser(
     assert.equal(typeof galeria.body.requestId, 'string')
     assert.equal(
       posts.some(
-        (p) => p.path.endsWith('/gallery-delivery') || p.path.startsWith('/api/creations'),
+        (p) =>
+          p.path.endsWith('/gallery-delivery') ||
+          p.path.startsWith('/api/creations') ||
+          p.path.startsWith('/api/criacoes/'),
       ),
       false,
       'nada vai para a galeria de sempre',
@@ -188,8 +218,54 @@ await runKidsComponentBrowser(
         animations: 'disabled',
       })
     }
+
+    // Galeria da aula em casa (09/12/2026): a fonte global em `canonical`. A mesma aula, relida com
+    // `creationSource: 'canonical_subject'`, mostra a galeria de sempre (as criações livres do
+    // canônico) e entrega pela rota de sempre; o rascunho segue no escritor canônico do C3b.
+    fonte = 'canonical_subject'
+    const antes = posts.length
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await page.goto(`${origin}/cursos/${COURSE_SLUG}/aulas/${AULA}?fonte=canonical_subject`)
+    await page.getByText('Desenhe a luz do farol do seu jeito.').waitFor()
+    await page.getByRole('button', { name: 'Enviar meu desenho' }).waitFor({ timeout: 60_000 })
+    await waitForCall('com a fonte em canonical o bloco segue no escritor canônico do C3b', () =>
+      posts.slice(antes).some((p) => p.path === RASCUNHO && p.method === 'GET'),
+    )
+    assert.equal(await page.getByRole('button', { name: 'Escolher nesta aula' }).count(), 0)
+    await page.getByRole('button', { name: 'Escolher no Pinta' }).click()
+    const sempre = page.getByRole('dialog').filter({ hasText: 'Minhas criações do Pinta' })
+    await sempre.getByText('Meu dino').waitFor({ timeout: 60_000 })
+    await sempre.getByRole('radio').first().check()
+    await sempre.getByRole('button', { name: 'Enviar (1)' }).click()
+    await page.getByText('Recebido!').waitFor({ timeout: 60_000 })
+    const lista = posts.slice(antes).find((p) => p.path === LIVRES && p.method === 'GET')
+    assert.ok(lista, 'a galeria de sempre listou as criações livres do canônico')
+    assert.equal(lista.viewer, PERFIL)
+    const deSempre = posts.slice(antes).find((p) => p.path === GALERIA_DE_SEMPRE)
+    assert.ok(deSempre, 'a galeria de sempre entregou pela rota de sempre')
+    assert.equal(deSempre.method, 'POST')
+    assert.equal(deSempre.viewer, PERFIL)
+    assert.equal(deSempre.body.revision, 'g'.repeat(32))
+    assert.deepEqual(deSempre.body.items, [{ itemId: 'dino', revision: 3 }])
+    assert.equal(
+      posts
+        .slice(antes)
+        .some(
+          (p) =>
+            p.path === GALERIA ||
+            p.path.startsWith('/api/creations') ||
+            p.path.startsWith('/api/members/creations'),
+        ),
+      false,
+      'com a fonte em canonical nada vai ao BFF da galeria da aula nem à lista V1',
+    )
+    await page.screenshot({
+      path: join(artifacts, 'aula-casa-canonico.png'),
+      fullPage: true,
+      animations: 'disabled',
+    })
     console.log(
-      'OK: C3b aula de casa do perfil da escola pelo escritor canônico; envio do desenho e galeria da aula pelo objeto canônico.',
+      'OK: C3b aula de casa do perfil da escola pelo escritor canônico; envio do desenho e galeria da aula pelo objeto canônico; com a fonte em canonical, a galeria de sempre.',
     )
   },
 )
