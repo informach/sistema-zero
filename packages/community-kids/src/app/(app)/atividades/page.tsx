@@ -19,14 +19,16 @@ async function readList<T>(path: string, schema: z.ZodType<T>): Promise<T[] | nu
 }
 
 /**
- * As bibliotecas vêm em páginas (`{items, nextCursor, hasMore}`, a régua do catálogo): aqui só o
- * primeiro lote. A lista inteira, com "ver mais", é a da página das bibliotecas. Antes esta página
- * lia a resposta como lista e dizia a toda criança que "uma parte das atividades não carregou".
+ * As bibliotecas vêm em páginas (`{items, nextCursor, hasMore}`, a régua do catálogo, até
+ * `ACTIVITY_CATALOGUE_PAGE_LIMIT` = 20 por vez; a criança não tem teto de bibliotecas): aqui só o
+ * primeiro lote, e com `hasMore` a tela leva à lista inteira (`/bibliotecas`, com a paginação
+ * própria). Antes esta página lia a resposta como lista e dizia a toda criança que "uma parte das
+ * atividades não carregou".
  */
 async function readLibraries() {
   const response = await shell.gateway.gatewayFetchReadonly('/members/activity-libraries')
   const parsed = LearnerLibraryPageSchema.safeParse(response.body)
-  return response.status === 200 && parsed.success ? parsed.data.items : null
+  return response.status === 200 && parsed.success ? parsed.data : null
 }
 
 /**
@@ -52,7 +54,8 @@ export default async function ActivitiesPage({
         sections={{
           school: null,
           home: null,
-          libraries: libraries ?? [],
+          libraries: libraries?.items ?? [],
+          librariesMoreHref: libraries?.hasMore ? '/bibliotecas' : null,
           continuing: continuing ?? [],
         }}
         tab={activityTabOf(parte)}

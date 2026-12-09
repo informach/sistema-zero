@@ -169,7 +169,23 @@ describe('Atividades em casa (K7)', () => {
     expect(screen.getByRole('link', { name: /Mercadinho/ }).getAttribute('href')).toBe(
       `/bibliotecas/${libraries[0]?.libraryId}`,
     )
+    // Lista completa: nada de "Ver todas".
+    expect(screen.queryByRole('link', { name: 'Ver todas as bibliotecas' }) === null).toBe(true)
     unmount()
+    // Mais bibliotecas do que o primeiro lote: o link leva à lista inteira.
+    const more = render(
+      <ActivitiesView
+        sections={{ ...sections, librariesMoreHref: '/bibliotecas' }}
+        tab="bibliotecas"
+        basePath="/atividades"
+        schoolHref={(id) => id}
+        atHome
+      />,
+    )
+    expect(
+      screen.getByRole('link', { name: 'Ver todas as bibliotecas' }).getAttribute('href'),
+    ).toBe('/bibliotecas')
+    more.unmount()
     render(
       <ActivitiesView
         sections={sections}

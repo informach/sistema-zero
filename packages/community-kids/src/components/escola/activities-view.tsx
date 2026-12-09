@@ -24,6 +24,11 @@ export interface ActivitiesSections {
   /** "De casa" (sugestão dos responsáveis): da frente Família; enquanto não existir, `null`. */
   home: null
   libraries: LearnerLibraryCard[] | null
+  /**
+   * Mais bibliotecas do que o primeiro lote do Members (a página é de 20): o endereço da lista
+   * inteira, que tem a própria paginação. Sem ele, a lista é completa.
+   */
+  librariesMoreHref?: string | null
   continuing: ActivityAttemptCard[] | null
 }
 
@@ -206,6 +211,15 @@ export function ActivitiesView({
               </p>
             </div>
           )}
+          {sections.libraries?.length && sections.librariesMoreHref ? (
+            <Link
+              href={sections.librariesMoreHref}
+              prefetch={false}
+              className="inline-flex min-h-11 w-fit items-center self-start font-extrabold text-primary hover:underline"
+            >
+              Ver todas as bibliotecas
+            </Link>
+          ) : null}
         </section>
       ) : (
         <section aria-label="Continuar" className="flex flex-col gap-3">
