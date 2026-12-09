@@ -22,7 +22,9 @@ describe('suporte na área da criança no Hub', () => {
     const ctx = buildApp()
     await seedCreatorsMural(ctx)
     const child = kid(ctx, () => [])
-    const own = await ctx.app.handle(jsonRequest('GET', '/hub/my-walls', { headers: child.headers }))
+    const own = await ctx.app.handle(
+      jsonRequest('GET', '/hub/my-walls', { headers: child.headers }),
+    )
     const seen = await ctx.app.handle(
       jsonRequest('GET', '/hub/my-walls', { headers: supportOf(child.headers) }),
     )
