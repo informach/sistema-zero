@@ -6293,7 +6293,32 @@ fonte segue em `legacy` até a V7b.
   de novo depois de uma desativação, use uma `--operacao` nova. Nenhum UPDATE direto tira a fonte
   de `canonical`: a 0308 recusa sem a desativação na mesma transação.
 
-### Virada, lote V7a2: portões da V7b (commit local)
+#### A V7b feita na staging (08/12/2026)
+
+- **Resultado.** A fonte das criações da staging está em `canonical` desde 21:23:49 UTC (18:23 de
+  Brasília). O corte foi ativado na revisão 1100, com 546 chaves admitidas e confirmadas
+  (`import_admission` e `import_commit`) e 1.708 arquivos medidos. O V1 ficou intacto, como prova.
+- **Operação.** A usuária operou pela página "Virada das criações" (Admin › Transição › aba), na
+  ordem: ancorar, pré-copiar, pausar (20:45:48 UTC), capturar, classificar, pré-copiar o que mudou,
+  importar, selar e ativar. A cópia dos bytes rodou pelo `scripts/criacoes/copiar-bytes.ts` em
+  passadas de `--lote 50 --paginas 2` (a passada padrão estoura os 8 minutos do contêiner).
+- **O que deu errado e foi corrigido.**
+  - O pausar voltou 403 duas vezes: o passo pede login de menos de 15 minutos, e o painel
+    "Confirme a sua identidade" abria acima dos passos, fora da vista. Correção: o painel rola até
+    ficar visível (2a4e81af15). Na prática, sair e entrar de novo antes de pausar e de ativar.
+  - O aplicar da classificação voltou 413: o Members usava o teto padrão de 64 KB no aplicar da
+    virada, e o selo da prévia leva o arquivo inteiro do passo. Correção: o aplicar ganhou o teto de
+    4 MiB da rota e do gateway (2a4e81af15), publicado na staging por deploy manual
+    (`railway redeploy --from-source`) com a fonte pausada.
+- **Portões, na staging.** O portão 2 (famílias legadas) ficou com 18 de 20 perfis convertidos; as 2
+  contas bloqueadas esperam a decisão da usuária e não mudam com a virada. O portão 7 não teve
+  linha (nenhum jogo adulto do Pensa fora do lugar). O recarregamento das abas foi pedido à mão.
+- **Depois.** A junção (lote M) foi ligada na staging em 09/12 (`PROFILE_MERGE_ENABLED=true` no
+  Auth, com `INSTITUTIONS_BASE_URL` e `INSTITUTIONS_INTERNAL_TOKEN` como referências ao serviço
+  institutions). Produção: nada; a virada da produção exige antes o recarregamento automático das
+  abas abertas (portão a).
+
+### Virada, lote V7a2: portões da V7b (na staging)
 
 #### O jogo do Pensa do adulto fora do lugar (portão 7)
 
@@ -6356,7 +6381,7 @@ fonte segue em `legacy` até a V7b.
   limpeza do Pensa agendada para o jogo fora do lugar; nada para o bem guardado nem para o item com
   linha Kids do mesmo UUID; repetir não agenda de novo).
 
-### Virada, lote V7b-admin: a página "Virada das criações" (commit local)
+### Virada, lote V7b-admin: a página "Virada das criações" (na staging)
 
 A decisão (08/12/2026): a V7b é conduzida por uma página do Admin, não pelo CLI. A autoridade do
 corte pede a sessão VIVA da administradora (`readCurrentStaffSession` no Auth); pelo CLI seria
@@ -6413,7 +6438,7 @@ preciso colar o id da sessão. Pela página, a sessão vai sozinha pelo Gateway.
 - **No Postgres real (escrito, roda no CI):** `creation-cut-admin`: do legado à fonte virada só
   pelas rotas, com a prévia e a palavra em cada passo.
 
-### Virada, lote V8: selar o V1 e tirar as travas (commit local)
+### Virada, lote V8: selar o V1 e tirar as travas (na staging)
 
 Linha do plano: "Selar o V1 e tirar as travas: rotas V1 `CREATION_REOPEN_REQUIRED`; sai
 `assertLegacyCreationProfileOrigin`, `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED` em casa,
@@ -6637,7 +6662,7 @@ Este lote prova os dois lados no banco real e corrige o comentário de `school-l
   volta; o V1 igual).
 - **Sem migration.**
 
-### Lote M. A junção do perfil da escola no perfil da família (commit local)
+### Lote M. A junção do perfil da escola no perfil da família (na staging)
 
 #### Nota de desenho (antes do código)
 
