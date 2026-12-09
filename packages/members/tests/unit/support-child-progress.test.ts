@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { NativeOwnGamificationService } from '../../src/application/gamification/native-own-gamification.service'
 import { UNKNOWN_LEARNER_BAND_READING } from '../../src/domain/learner-band/learner-band-snapshot'
@@ -61,7 +62,7 @@ describe('a gamificação vista pelo suporte', () => {
     return new NativeOwnGamificationService({
       clock,
       actors: {
-        resolve: async (delivery) =>
+        resolve: async (delivery: LearningDeliveryActor) =>
           currentLearningActorFixture({
             kind: 'learner_profile',
             profileId: profile,
