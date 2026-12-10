@@ -36,6 +36,20 @@ a dona da voz. Teste: `tests/professor-bff.test.ts`.
 - **Agenda:** mostra a frase "Gravação pedida: N dias…".
 - **Autorização:** quem autoriza é cada família, no Família.
 
+## Os pedidos de ajuda das oficinas (E-7, 10/12/2026)
+
+- **Telas:** `/oficinas/ajuda` (lista) e `/oficinas/ajuda/[id]` (conversa e resposta), na seção
+  Oficinas; o cartão "Pedidos de ajuda" na página das Oficinas leva à lista. Vista
+  `components/screens/oficinas-ajuda-screen.tsx`, resposta `oficinas-ajuda-reply.tsx` (abrir com
+  recado novo marca como lida; o id do recado se repete na nova tentativa do mesmo texto), frases
+  puras em `lib/school-workshop-help.ts`.
+- **Leituras:** `readWorkshopHelp` e `readWorkshopHelpConversation` (`server/teaching-reads.ts`,
+  `/members/school/workshop-help`). **BFF:** `app/api/oficinas/ajuda/[id]/[acao]` (`responder` e
+  `lida`), só id e texto no corpo.
+- Quem vê é o Members (a delegação de agora para conduzir ou ajudar a turma do encontro). A conversa
+  é da criança: o responsável a lê no Família, e a equipe do Sistema Zero acompanha.
+- Testes: `tests/oficinas-ajuda.test.tsx`.
+
 ## As oficinas da escola (E-9, 06/12/2026)
 
 Área **Oficinas** (`/oficinas`, no menu depois de Atividades, para os três papéis; o serviço das
