@@ -1955,3 +1955,21 @@ Ligar esse mapa à resolução atual de papéis e imports, selando também os SD
 referências usadas. Falta/ambiguidade não viram aprovação. Testes primeiro no GitHub,
 Core/Members, grafos nativos e imagem com files renomeados. Observar o programa
 original com nomes/SHAs reais, sem materializar modelos privados no observador.
+
+
+Andamento:4 contratos Members novos publicados em200fc49807. Matriz48536765356
+registrou4 falhas esperadas(renomeação, storage da cópia, empate pelo filename e
+arquivo antigo não importado), com41 contratos anteriores verdes. Implementação
+55646f8f43:8 contratos Core novos+4 Members, focal48538390468 APROVADO(112 contratos,
+2 wrappers SQL/RPC e tipos). Matriz COMPLETA48538865079 APROVADA em6687ceaf72,
+incluindo smoke novo tipado; imagem dessa fonte48538872108 foi cancelada antes do
+aceite para fechar revisão dos limites. Não é imagem qualificada.
+
+Dois controles de revisão: SDK512 módulos mais fontes próprias deve manter o teto
+1024 já admitido pelo namespace, não512. Teste em2bac8052b8 ficou vermelho no focal
+48539237955,28 casos Core verdes e1 falha esperada; conserto cba1661afb centraliza
+STUDIO_PYTHON_NAMESPACE_MODULES_MAX e passou os contratos(113). Jobs de tipos ainda
+abertos foram cancelados para a rodada seguinte; o focal parcial não é aceite final.
+Outro controle registra100 imports star de256 exportações: histórico deve ter100
+entradas, sem multiplicar por exportação. A correção mantém o orçamento de trabalho
+e os valores projetados, sem baixar limite válido no percurso comum.

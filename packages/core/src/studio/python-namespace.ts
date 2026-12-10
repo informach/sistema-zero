@@ -194,7 +194,7 @@ export function prepareStudioPythonNamespace(input: {
   ) => {
     spend()
     if (!from.file) unresolved()
-    if (importGraph.length >= limits.bindingTokens) throw new ProjectStructureAnalysisLimitError()
+    if (importGraph.length >= limits.nodes) throw new ProjectStructureAnalysisLimitError()
     importGraph.push({
       from: { module: from.id, file: from.file },
       loaded: { module: loaded.id, file: loaded.file, source: loaded.source },
@@ -515,7 +515,6 @@ export function prepareStudioPythonNamespace(input: {
             unresolved()
           for (const name of names) {
             const value = cloneValue(member(loaded, name))
-            recordImport(module, loaded, 'star', value)
             setSlot(module, name, value, null, event)
           }
         } else {
