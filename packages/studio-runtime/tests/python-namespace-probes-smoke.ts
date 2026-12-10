@@ -9,6 +9,7 @@ import {
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { prepareStudioPythonFileRoles } from '@sistemazero/core/studio/python-file-roles'
 import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
+import { prepareStudioPythonMemberRoles } from '@sistemazero/core/studio/python-member-roles'
 import {
   StudioPythonMissionFrameObservationSchema,
   verifyStudioPythonMissionObservation,
@@ -113,7 +114,7 @@ for (const { wrong, renamedFiles } of [
           }
         : {
             'src/main.py':
-              'from helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport left.worker as um\nimport right.worker as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
+              'import helper as ferramentas\nfrom helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport left.worker as um\nimport right.worker as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
             'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
             'src/left/__init__.py': '',
             'src/left/worker.py': 'def work(x): return x+1\n',
@@ -317,6 +318,20 @@ for (const { wrong, renamedFiles } of [
   assert(first.status === 'mapped' && second.status === 'mapped')
   assert.equal(first.name, 'primeira')
   assert.equal(second.name, 'segunda')
+  const resolveMember = prepareStudioPythonMemberRoles({
+    current: program('learner'),
+    references,
+    fileRole: (owner, path) => files.target(owner, path),
+    declarationRole: (owner, request) => {
+      const file = files.target(owner, request.file)
+      assert(file)
+      return resolve({ ...request, file })
+    },
+  })
+  const memberVariable = resolveMember({ file: 'src/main.py', path: ['ferramentas', 'saldo'] })
+  const memberFunction = resolveMember({ file: 'src/main.py', path: ['ferramentas', 'somar'] })
+  assert.deepEqual(memberVariable, { module: '__main__', path: ['caixa', 'moeda'] })
+  assert.deepEqual(memberFunction, { module: '__main__', path: ['caixa', 'juntar'] })
   const namespace = program('learner').namespace
   const probes = await prepareStudioPythonNamespaceProbes({
     snapshot: current.snapshot,
@@ -324,12 +339,12 @@ for (const { wrong, renamedFiles } of [
     namespace,
     requests: [
       {
-        selector: { module: '__main__', path: ['caixa', variable.name] },
+        selector: memberVariable,
         recipe: { type: 'projectValue' },
       },
       { selector: { module: '__main__', path: ['copiada'] }, recipe: { type: 'projectValue' } },
       {
-        selector: { module: learnerModule, path: [mapped.name] },
+        selector: memberFunction,
         recipe: {
           type: 'projectFunctionReturns',
           id: 'sum',
@@ -357,13 +372,14 @@ for (const { wrong, renamedFiles } of [
       },
     ],
   })
-  const variableLookup = namespace.lookup({ module: '__main__', path: ['caixa', variable.name] })
-  const functionLookup = namespace.lookup({ module: learnerModule, path: [mapped.name] })
+  const variableLookup = namespace.lookup(memberVariable)
+  const functionLookup = namespace.lookup(memberFunction)
   assert(variableLookup.status === 'candidate' && functionLookup.status === 'candidate')
   assert.equal(variableLookup.storage.binding, variable.binding)
   assert.equal(functionLookup.storage.binding, mapped.binding)
   assert.equal(probes[0]?.address.modules.length, 2)
   assert.equal(probes[1]?.address.modules.length, 1)
+  assert.equal(probes[2]?.address.modules.length, 2)
   assert(!JSON.stringify(probes).includes('expected'))
   await mkdir(path.join(directory, 'project/src'), { recursive: true })
   await mkdir(path.join(directory, 'runtime'))
@@ -572,6 +588,7 @@ for (const { wrong, renamedFiles } of [
       mappedVariable: variable.name,
       observations: 7,
       packageInitializers,
+      mappedMemberPaths: [memberVariable, memberFunction],
       wrappedFunctions: [first.name, second.name],
       wrappedFunctionsPassed: [verdict[3]?.passed, verdict[4]?.passed],
       sdkApiPassed: verdict[1]?.passed,

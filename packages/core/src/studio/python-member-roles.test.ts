@@ -52,7 +52,7 @@ function program(renamed = false, aliases = false, mutate = false) {
   const main = graph(true)
   if (!main.namespace) throw new Error('Facts required')
   if (aliases) {
-    main.symbols.push({ ...structuredClone(main.symbols[0]!), id: 'b1', name: 'somar' })
+    main.symbols.push({ ...structuredClone(main.symbols[0]!), id: 'b1', name: 'ferramenta' })
     main.imports.push({
       kind: 'module',
       scope: 's0',

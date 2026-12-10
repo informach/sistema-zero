@@ -421,3 +421,19 @@ test('already captured preloads outrank own files; dynamic import state remains 
     expect(error).not.toBeInstanceOf(StudioPythonSdkNamespaceRequiredError)
   }
 })
+
+test('member snapshots expose only reached dictionary slots and cannot mutate the projection', () => {
+  const projected = prepareStudioPythonNamespace(input())
+  const first = projected.members('__main__')
+  expect(first).toMatchObject([
+    { name: 'value', storage: { binding: 'b0' }, value: { kind: 'declaration' } },
+  ])
+  first[0]!.name = 'changed'
+  first[0]!.storage.binding = 'b999'
+  if (first[0]!.value.kind === 'declaration') first[0]!.value.name = 'changed'
+  first.length = 0
+  expect(projected.members('__main__')).toMatchObject([
+    { name: 'value', storage: { binding: 'b0' }, value: { name: 'value' } },
+  ])
+  expect(() => projected.members('not_loaded')).toThrow(ProjectSymbolResolutionError)
+})

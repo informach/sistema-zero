@@ -13,6 +13,7 @@ on:
       - packages/studio/scripts/python/verify-python-namespace-projects.py
       - packages/studio/scripts/verify-python-namespace-projects.ts
       - packages/studio/scripts/python-namespace-typecheck.tsconfig.json
+      - packages/core/src/studio/python-member-*
       - packages/core/src/studio/python-symbol-roles*
       - packages/studio/scripts/verify-python-structure.ts
       - scripts/ci/verify-inspection-bind-mount.mjs

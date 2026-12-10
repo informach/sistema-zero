@@ -712,6 +712,18 @@ export function prepareStudioPythonNamespace(input: {
         ...(edge.binding ? { binding: edge.binding } : {}),
         ...(edge.value ? { value: cloneValue(edge.value) } : {}),
       })),
+    // Bounded snapshots of already reached dictionary slots. No import, dynamic
+    // getattr or source execution is performed; caller still owns live leases.
+    members: (name: string) => {
+      const module = modules.get(StudioPythonModuleNameSchema.parse(name)) ?? unresolved()
+      if (module.opaque) unresolved()
+      spend(module.slots.size)
+      return [...module.slots].map(([name, slot]) => ({
+        name,
+        storage: { ...slot.storage },
+        value: cloneValue(slot.value),
+      }))
+    },
     lookup: (request: { module: string; path: readonly string[] }) => access(request),
     trace: (request: { module: string; path: readonly string[] }) => {
       const owners: Module[] = []
