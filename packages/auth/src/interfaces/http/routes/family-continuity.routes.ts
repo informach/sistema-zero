@@ -3,6 +3,7 @@ import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero
 import {
   AdultLearnerDelegationCommandSchema,
   FamilyContinuityClaimCommandSchema,
+  FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityStudyCodeCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
@@ -36,6 +37,11 @@ export function familyContinuityRoutes(deps: {
     .get('/own', async ({ headers }) => ({
       ownership: await deps.service.readOwn(await claims(headers)),
     }))
+    .get(
+      '/directory',
+      async ({ headers, query }) => deps.service.readDirectory(await claims(headers), query),
+      { query: FamilyContinuityDirectoryQuerySchema },
+    )
     .get(
       '/profiles/:profileId/removal',
       async ({ headers, params }) => ({

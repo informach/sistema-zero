@@ -9,6 +9,7 @@ import {
   FAMILY_CONTINUITY_POLICY_VERSION,
   type FamilyContinuityClaimCommand,
   FamilyContinuityClaimCommandSchema,
+  type FamilyContinuityDirectoryQuery,
   type FamilyContinuityInvitationCommand,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityInvitationViewSchema,
@@ -33,6 +34,7 @@ import { lockActiveAccounts } from './account-deletion-state'
 import { readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
+import { readFamilyContinuityDirectory } from './family-continuity-directory'
 import {
   guardianSessionState,
   verifyGuardianSessionRow,
@@ -85,6 +87,9 @@ const invitationView = (
 
 /** Vínculo, consumo do contato e auditoria são atômicos. Não muda autor, família ou licença. */
 export class DrizzleFamilyContinuityRepository implements FamilyContinuityRepository {
+  readDirectory(actor: RegularSessionActor, query: FamilyContinuityDirectoryQuery) {
+    return readFamilyContinuityDirectory(this.db, this.clock, actor, query)
+  }
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,

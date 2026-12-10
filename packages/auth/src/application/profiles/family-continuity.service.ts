@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import {
   AdultLearnerDelegationCommandSchema,
   FamilyContinuityClaimCommandSchema,
+  FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityStudyCodeCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
@@ -25,6 +26,13 @@ export class FamilyContinuityService {
 
   readOwn(claims: AccessTokenClaims) {
     return this.repository.readOwn(requireOwnRegularSession(claims))
+  }
+
+  readDirectory(claims: AccessTokenClaims, query: unknown) {
+    return this.repository.readDirectory(
+      requireOwnRegularSession(claims),
+      FamilyContinuityDirectoryQuerySchema.parse(query),
+    )
   }
 
   withdraw(claims: AccessTokenClaims, input: unknown) {

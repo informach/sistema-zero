@@ -314,12 +314,12 @@ describe.skipIf(!url)(
       expect((await current())?.profileName).toBe('Apelido aprovado')
       await db
         .update(profileGuardians)
-        .set({ state: 'revoked' })
+        .set({ state: 'revoked', endsAt: new Date() })
         .where(eq(profileGuardians.profileId, s.profile.id))
       expect(await current()).toBeUndefined()
       await db
         .update(profileGuardians)
-        .set({ state: 'active' })
+        .set({ state: 'active', endsAt: null })
         .where(eq(profileGuardians.profileId, s.profile.id))
       await db.update(users).set({ status: 'blocked' }).where(eq(users.id, s.parent.userId))
       expect(await current()).toBeUndefined()
@@ -327,6 +327,72 @@ describe.skipIf(!url)(
       expect(await current()).toBeDefined()
       await s.repository.claim(s.owner, s.claim)
       expect(await current()).toBeUndefined()
+    })
+
+    test('diretório nominal pagina sem dados privados, exclui menor e ponte revogada e respeita a janela original', async () => {
+      const s = await setup(),
+        db = fixture.connection.db
+      const otherIds = [randomUUID(), randomUUID()]
+      await db.insert(profiles).values([
+        ...otherIds.map((id) => ({
+          id,
+          accountUserId: s.parent.userId,
+          name: 'Nome civil reservado',
+          publicNickname: `Apelido ${id}`,
+          birthDate: s.birthDate,
+          admissionState: 'ready' as const,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        })),
+        {
+          id: randomUUID(),
+          accountUserId: s.parent.userId,
+          name: 'Menor reservado',
+          birthDate: `${new Date().getUTCFullYear() - 10}-01-01`,
+          admissionState: 'ready',
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+      ])
+      const ids: string[] = []
+      let cursor: string | null = null
+      do {
+        const page = await s.repository.readDirectory(s.parent, { cursor, limit: 1 })
+        expect(page.items.length).toBe(1)
+        ids.push(...page.items.map((item) => item.profileId))
+        cursor = page.nextCursor
+      } while (cursor)
+      expect(ids).toEqual([s.profile.id, ...otherIds].sort())
+      const stranger = await fixture.session()
+      expect(
+        (await s.repository.readDirectory(stranger, { cursor: null, limit: 100 })).items,
+      ).toEqual([])
+      await db
+        .update(profileGuardians)
+        .set({ state: 'revoked', endsAt: new Date() })
+        .where(eq(profileGuardians.profileId, s.profile.id))
+      expect(
+        (await s.repository.readDirectory(s.parent, { cursor: null, limit: 100 })).items.map(
+          (item) => item.profileId,
+        ),
+      ).not.toContain(s.profile.id)
+      const start = Date.now()
+      let reads = 0
+      const expired = new DrizzleFamilyContinuityRepository(
+        db,
+        () => new Date(start + (++reads >= 3 ? 2000 : 0)),
+        { maxAttempts: 5, matches: codeMatchesHash },
+      )
+      expect(
+        await rejectionOf(() => expired.readDirectory(s.parent, { cursor: null, limit: 100 })),
+      ).toBeInstanceOf(FamilyAuthorityUnavailableError)
+      await db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, s.parent.sessionId))
+      expect(
+        await rejectionOf(() => s.repository.readDirectory(s.parent, { cursor: null, limit: 100 })),
+      ).toBeInstanceOf(UnauthorizedError)
     })
 
     test('a exclusão parental não atravessa os 18: propósito expira no aniversário e pedidos antigos param antes dos pares', async () => {
@@ -854,6 +920,28 @@ describe.skipIf(!url)(
         authorization: `Bearer ${s.parent.tokens.accessToken}`,
         'x-internal-token': internalToken,
       }
+      const directory = await call('directory', parentHeaders)
+      expect(directory.status).toBe(200)
+      expect(directory.headers.get('cache-control')).toBe('private, no-store')
+      const directoryBody = await directory.json()
+      expect(directoryBody).toMatchObject({
+        items: [
+          {
+            profileId: s.profile.id,
+            label: 'Perfil familiar',
+            invitation: { requestId: s.command.requestId, canWithdraw: true },
+          },
+        ],
+        nextCursor: null,
+      })
+      expect(directoryBody.items[0]).not.toHaveProperty('birthDate')
+      expect(directoryBody.items[0]).not.toHaveProperty('recipientEmail')
+      expect(directoryBody.items[0].invitation).not.toHaveProperty('token')
+      expect(await (await call('directory', ownHeaders)).json()).toMatchObject({ items: [] })
+      expect((await call('directory?limit=101', parentHeaders)).status).toBe(400)
+      expect((await call('directory', { authorization: parentHeaders.authorization })).status).toBe(
+        401,
+      )
       expect(
         (await call('own', { 'x-internal-token': internalToken, 'x-auth-user-id': s.owner.userId }))
           .status,
@@ -878,6 +966,7 @@ describe.skipIf(!url)(
         ownership: { profileId: s.profile.id, userId: s.owner.userId },
       })
       expect(await (await call('own', parentHeaders)).json()).toEqual({ ownership: null })
+      expect(await (await call('directory', parentHeaders)).json()).toMatchObject({ items: [] })
       const selection = {
         profileId: s.profile.id,
         purpose: 'conversational_ai',

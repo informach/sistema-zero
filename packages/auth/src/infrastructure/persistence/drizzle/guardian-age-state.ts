@@ -1,4 +1,6 @@
 import {
+  FAMILY_AUTONOMY_AGE,
+  FAMILY_DEPENDENT_END_AGE,
   familyContinuityMilestones,
   familyDependentStage,
 } from '@sistemazero/core/family-continuity'
@@ -16,13 +18,18 @@ import {
 
 type PermissionSelection = { permission: ProfileGuardianPermission } | { permissions: SQLWrapper }
 
+export function profileAutonomousAgePredicate(now: Date) {
+  const today = saoPauloDayKey(now)
+  return sql<boolean>`${profiles.birthDate} <= (${today}::date - ${FAMILY_AUTONOMY_AGE} * interval '1 year')::date`
+}
+
 /** A identidade privada e as decisões de menor nunca fazem parte de uma delegação adulta. */
 export function guardianMinorAgePredicate(now: Date) {
   const today = saoPauloDayKey(now)
   return sql<boolean>`(
     (${profiles.birthDate} is null or
       (${profiles.birthDate} <= ${today}::date
-        and ${profiles.birthDate} > (${today}::date - interval '18 years')::date))
+        and not ${profileAutonomousAgePredicate(now)}))
     and not exists (select 1 from ${profileAdultOwners}
       where ${profileAdultOwners.profileId} = ${profiles.id})
   )`
@@ -41,8 +48,8 @@ export function guardianParentalAgePredicate(
       : sql`${selection.permissions} && ${profileAdultDelegations.permissions}`
   return sql<boolean>`(
     ${guardianMinorAgePredicate(now)}
-    or (${profiles.birthDate} <= (${today}::date - interval '18 years')::date
-      and ${profiles.birthDate} > (${today}::date - interval '25 years')::date
+    or (${profileAutonomousAgePredicate(now)}
+      and ${profiles.birthDate} > (${today}::date - ${FAMILY_DEPENDENT_END_AGE} * interval '1 year')::date
       and exists (
         select 1 from ${profileAdultDelegations}
         join ${profileAdultOwners} on ${profileAdultOwners.profileId} = ${profileAdultDelegations.profileId}

@@ -62,6 +62,45 @@ export const FamilyContinuityInvitationViewSchema = z.strictObject({
 })
 export type FamilyContinuityInvitationView = z.infer<typeof FamilyContinuityInvitationViewSchema>
 
+export const FamilyContinuityDirectoryQuerySchema = z.strictObject({
+  cursor: IdentityUuidSchema.nullable().default(null),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+})
+export type FamilyContinuityDirectoryQuery = z.infer<typeof FamilyContinuityDirectoryQuerySchema>
+
+/** Apenas o necessário à confirmação nominal; sem nascimento, nome civil, contato ou atividade. */
+export const FamilyContinuityDirectoryPageSchema = z
+  .strictObject({
+    items: z
+      .array(
+        z.strictObject({
+          profileId: IdentityUuidSchema,
+          label: z.string().min(1).max(200),
+          invitation: z
+            .strictObject({
+              requestId: IdentityUuidSchema,
+              expiresAt: InstantSchema,
+              canWithdraw: z.boolean(),
+            })
+            .nullable(),
+        }),
+      )
+      .max(100),
+    nextCursor: IdentityUuidSchema.nullable(),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((page, ctx) => {
+    const start = Date.parse(page.checkedAt),
+      end = Date.parse(page.validUntil)
+    if (end <= start || end > start + 2000)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Janela do diretório de continuidade inconsistente.',
+      })
+  })
+export type FamilyContinuityDirectoryPage = z.infer<typeof FamilyContinuityDirectoryPageSchema>
+
 export const AdultLearnerDelegationCommandSchema = z.strictObject({
   profileId: IdentityUuidSchema,
   guardianUserId: IdentityUuidSchema,

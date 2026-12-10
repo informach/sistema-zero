@@ -2,6 +2,8 @@ import type {
   AdultLearnerDelegationCommand,
   AdultLearnerOwnership,
   FamilyContinuityClaimCommand,
+  FamilyContinuityDirectoryPage,
+  FamilyContinuityDirectoryQuery,
   FamilyContinuityInvitationCommand,
   FamilyContinuityInvitationView,
   FamilyContinuityWithdrawCommand,
@@ -14,6 +16,10 @@ export type ContinuityClaimResult =
   | Readonly<{ kind: 'invalid_contact_code' }>
 
 export interface FamilyContinuityRepository {
+  readDirectory(
+    actor: RegularSessionActor,
+    query: FamilyContinuityDirectoryQuery,
+  ): Promise<FamilyContinuityDirectoryPage>
   readOwn(actor: RegularSessionActor): Promise<AdultLearnerOwnership | null>
   withdraw(
     actor: RegularSessionActor,
