@@ -7,6 +7,7 @@ import {
   prepareStudioPythonFileRoles,
   StudioPythonFileNamespaceRequiredError,
 } from '@sistemazero/core/studio/python-file-roles'
+import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
 import type { StudioPythonMissionProbe } from '@sistemazero/core/studio/python-mission-observation'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
@@ -34,6 +35,7 @@ import {
 } from '@sistemazero/core/studio/python-source-analysis'
 import {
   prepareStudioPythonRoleResolution,
+  StudioPythonImportIdentityRequiredError,
   type StudioPythonRoleRequest,
   type StudioPythonRoleTarget,
 } from '@sistemazero/core/studio/python-symbol-roles'
@@ -532,6 +534,10 @@ export class PythonObjectiveNamespaceService {
             })
           let fileRoles = prepareFiles()
           const resolvers = new Map<string, ReturnType<typeof prepareStudioPythonRoleResolution>>()
+          const importIdentities = new Map<
+            StudioPythonSourceInputId,
+            ReturnType<typeof prepareStudioPythonImportIdentities>
+          >()
           const projection = async (id: StudioPythonSourceInputId) => {
             let result = projections.get(id)
             if (!result) {
@@ -544,6 +550,7 @@ export class PythonObjectiveNamespaceService {
             for (const input of report.inputs) await projection(input.id)
             fileRoles = prepareFiles()
             resolvers.clear()
+            importIdentities.clear()
           }
           const storageFile = (path: string) => {
             const candidates = new Set<string>()
@@ -564,6 +571,32 @@ export class PythonObjectiveNamespaceService {
               const current = roleFiles('learner').find((file) => file.path === request.file)
               resolve = prepareStudioPythonRoleResolution({
                 current: current ? [current] : [],
+                importIdentity: ({ owner, file, binding }) => {
+                  const input = owner === null ? { id: 'learner' as const } : references[owner]
+                  if (!input) throw new StudioPythonProjectCheckUnavailableError()
+                  const original = owner === null ? file : fileRoles.modelFile(owner, file)
+                  if (!original) throw new StudioPythonProjectCheckUnavailableError()
+                  let identify = importIdentities.get(input.id)
+                  if (!identify) {
+                    const data = project(input.id)
+                    identify = prepareStudioPythonImportIdentities({
+                      files: data.files,
+                      namespace: data.namespace,
+                      fileRole: (path) => (owner === null ? path : fileRoles.target(owner, path)),
+                      declarationRole: (request) => {
+                        if (owner === null) return { file: request.file, binding: request.binding }
+                        const role = fileRoles.target(owner, request.file)
+                        if (!role) throw new StudioPythonProjectCheckUnavailableError()
+                        const target = resolver({ ...request, file: role })
+                        if (target.status !== 'mapped')
+                          throw new StudioPythonProjectCheckUnavailableError()
+                        return target
+                      },
+                    })
+                    importIdentities.set(input.id, identify)
+                  }
+                  return identify(original, binding)
+                },
                 references: references.map((input, index) => {
                   const path = fileRoles.modelFile(index, request.file)
                   if (!path) return []
@@ -577,17 +610,24 @@ export class PythonObjectiveNamespaceService {
             return resolve(request)
           }
           for (const item of selections) {
-            try {
+            const select = () => {
               item.storageFile = storageFile(item.reference.file)
-            } catch (error) {
-              if (!(error instanceof StudioPythonFileNamespaceRequiredError)) throw error
-              await ensureNamespaces()
-              item.storageFile = storageFile(item.reference.file)
+              if (item.reference.kind !== 'import') {
+                const target = resolver({ ...item.reference, file: item.storageFile })
+                if (target.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
+                item.target = target
+              }
             }
-            if (item.reference.kind !== 'import') {
-              const target = resolver({ ...item.reference, file: item.storageFile })
-              if (target.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
-              item.target = target
+            try {
+              select()
+            } catch (error) {
+              if (
+                !(error instanceof StudioPythonFileNamespaceRequiredError) &&
+                !(error instanceof StudioPythonImportIdentityRequiredError)
+              )
+                throw error
+              await ensureNamespaces()
+              select()
             }
           }
           const imports = selections.filter((item) => item.reference.kind === 'import')

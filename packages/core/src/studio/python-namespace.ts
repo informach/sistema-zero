@@ -57,6 +57,8 @@ export type StudioPythonNamespaceImport = {
   from: { module: string; file: string }
   loaded: { module: string; file: string | null; source: 'project' | 'sdk' | 'namespace' }
   kind: 'module' | 'member' | 'star'
+  index: number
+  binding?: string
   value?: StudioPythonNamespaceValue
 }
 
@@ -190,7 +192,9 @@ export function prepareStudioPythonNamespace(input: {
     from: Module,
     loaded: Module,
     kind: StudioPythonNamespaceImport['kind'],
+    index: number,
     value?: StudioPythonNamespaceValue,
+    binding?: string,
   ) => {
     spend()
     if (!from.file) unresolved()
@@ -199,6 +203,8 @@ export function prepareStudioPythonNamespace(input: {
       from: { module: from.id, file: from.file },
       loaded: { module: loaded.id, file: loaded.file, source: loaded.source },
       kind,
+      index,
+      ...(binding ? { binding } : {}),
       ...(value ? { value: cloneValue(value) } : {}),
     })
   }
@@ -496,7 +502,7 @@ export function prepareStudioPythonNamespace(input: {
         const item = bindings.imports[step.index] ?? unresolved()
         const loaded = load(baseName(module, item))
         if (item.kind === 'star') {
-          recordImport(module, loaded, 'star')
+          recordImport(module, loaded, 'star', step.index)
           if (loaded.facts?.namespace?.issues.includes('dynamic-exports')) unresolved()
           const descriptor = loaded.source !== 'project' ? sdkModules.get(loaded.id) : undefined
           const policy = descriptor
@@ -538,7 +544,7 @@ export function prepareStudioPythonNamespace(input: {
             }
             value = moduleValue(loaded)
           }
-          recordImport(module, loaded, item.kind, value)
+          recordImport(module, loaded, item.kind, step.index, value, item.binding)
           setSlot(module, symbol.name, value, symbol.id, event)
         }
       }
@@ -702,6 +708,8 @@ export function prepareStudioPythonNamespace(input: {
         from: { ...edge.from },
         loaded: { ...edge.loaded },
         kind: edge.kind,
+        index: edge.index,
+        ...(edge.binding ? { binding: edge.binding } : {}),
         ...(edge.value ? { value: cloneValue(edge.value) } : {}),
       })),
     lookup: (request: { module: string; path: readonly string[] }) => access(request),

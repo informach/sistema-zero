@@ -112,6 +112,20 @@ export function prepareStudioPythonFileRoles(input: {
       if (facts.status === 'complete' && facts.namespace) node.profile = JSON.stringify(body.sort())
       nodes.set(module.file, node)
     }
+    // A loaded child implies that its package initializers have run. These
+    // edges come from the loader's actual module hierarchy, not path guesses.
+    for (const module of modules) {
+      if (module.source !== 'project' || module.file === null) continue
+      const node = nodes.get(module.file) ?? unavailable()
+      let parentName = module.module
+      while (parentName.includes('.')) {
+        spend()
+        parentName = parentName.slice(0, parentName.lastIndexOf('.'))
+        const parent = byModule.get(parentName) ?? unavailable()
+        if (parent.kind === 'module') unavailable()
+        if (parent.source === 'project' && parent.file !== null) node.dependencies.add(parent.file)
+      }
+    }
     const external = new Map<string, Set<string>>()
     for (const edge of namespace.importGraph()) {
       spend()

@@ -1,6 +1,8 @@
+import { z } from 'zod'
 import { ProjectStructureAnalysisLimitError } from '../learning/project-analysis-limit'
 import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolution'
 import { StudioPortablePathSchema } from './project-environment'
+import { copyStudioProjectJson } from './project-json'
 import { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
 import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
@@ -13,6 +15,13 @@ export type StudioPythonRoleRequest = { file: string; name: string; kind: Kind }
 export type StudioPythonRoleTarget =
   | { status: 'mapped'; file: string; name: string; binding: string }
   | { status: 'absent'; file: string }
+export class StudioPythonImportIdentityRequiredError extends Error {
+  constructor() {
+    super('Verified import identities are required.')
+    this.name = 'StudioPythonImportIdentityRequiredError'
+  }
+}
+
 type Role = {
   id: string
   witnesses: { file: StudioPythonRoleFile; symbol: Symbol; owner: number }[]
@@ -24,6 +33,9 @@ type Role = {
 export function prepareStudioPythonRoleResolution(input: {
   current: readonly StudioPythonRoleFile[]
   references: readonly (readonly StudioPythonRoleFile[])[]
+  /** Host-owned callback backed by source/SDK namespace leases. No callback means
+   * unknown import identity, never a spelling-based import signature. */
+  importIdentity?(input: { owner: number | null; file: string; binding: string }): readonly string[]
 }) {
   let remaining = limits.nodes * 8
   const spend = (count = 1) => {
@@ -49,6 +61,12 @@ export function prepareStudioPythonRoleResolution(input: {
   }
   const current = detach(input.current)
   const references = input.references.map(detach)
+  const owners = new Map<StudioPythonRoleFile, number | null>()
+  for (const file of current) owners.set(file, null)
+  references.forEach((files, index) => {
+    for (const file of files) owners.set(file, index)
+  })
+  const importSignatures = new Map<StudioPythonRoleFile, Map<string, string | undefined>>()
   const referencePaths = new Set(references.flatMap((files) => files.map((file) => file.path)))
   const indices = new Map<StudioPythonRoleFile, Map<string, Symbol>>()
   const importIndices = new Map<StudioPythonRoleFile, Map<string, Import[]>>()
@@ -95,7 +113,35 @@ export function prepareStudioPythonRoleResolution(input: {
       const origins = importIndices.get(file)!.get(symbol.id) ?? []
       spend(origins.length)
       if (origins.length !== symbol.definitions.length) return undefined
-      return JSON.stringify(origins.map(importIdentity))
+      let cached = importSignatures.get(file)
+      if (!cached) {
+        cached = new Map()
+        importSignatures.set(file, cached)
+      }
+      if (cached.has(symbol.id)) return cached.get(symbol.id)
+      if (!input.importIdentity) {
+        cached.set(symbol.id, undefined)
+        return undefined
+      }
+      const owner = owners.get(file)
+      if (owner === undefined) throw new ProjectSymbolResolutionError()
+      const identities = z
+        .array(z.string().min(1).max(STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes))
+        .max(limits.bindingDefinitions)
+        .parse(
+          copyStudioProjectJson(
+            input.importIdentity({ owner, file: file.path, binding: symbol.id }),
+            {
+              nodes: limits.nodes,
+              textChars: STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes,
+              depth: 8,
+            },
+          ),
+        )
+      if (identities.length !== origins.length) throw new ProjectSymbolResolutionError()
+      const identity = JSON.stringify(identities)
+      cached.set(symbol.id, identity)
+      return identity
     }
     const symbols = indices.get(file)!
     const result: unknown[] = []
@@ -141,6 +187,7 @@ export function prepareStudioPythonRoleResolution(input: {
     return { key, ids }
   }
   const cache = new Map<string, (request: StudioPythonRoleRequest) => StudioPythonRoleTarget>()
+  const preparing = new Set<string>()
   const prepareFile = (path: string) => {
     // Check only evidence used by this file-local resolver. An unsupported generic
     // stub or unrelated module cannot veto a clear role in the requested source.
@@ -384,20 +431,15 @@ export function prepareStudioPythonRoleResolution(input: {
       throw new ProjectSymbolResolutionError()
     let resolve = cache.get(path)
     if (!resolve) {
-      resolve = prepareFile(path)
-      cache.set(path, resolve)
+      if (preparing.has(path)) throw new ProjectSymbolResolutionError()
+      preparing.add(path)
+      try {
+        resolve = prepareFile(path)
+        cache.set(path, resolve)
+      } finally {
+        preparing.delete(path)
+      }
     }
     return resolve(request)
-  }
-}
-
-function importIdentity(item: Import): unknown {
-  switch (item.kind) {
-    case 'module':
-      return ['module', item.bound === 'root' ? item.module.split('.')[0] : item.module]
-    case 'member':
-      return ['member', item.level, item.module, item.imported]
-    case 'star':
-      return ['star', item.level, item.module]
   }
 }
