@@ -15,7 +15,6 @@ import {
   studioPythonSourceJobId,
 } from '@sistemazero/core/studio/python-source-service'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
-import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-python-snapshot'
 import { PythonObjectiveNamespaceService } from '../../members/src/application/studio/python-objective-namespace.service'
 import { capturePythonObjectiveReferences } from '../../members/src/application/studio/python-objective-references'
 import { authoringFixture } from '../../members/tests/fakes/studio-authoring-policy'
@@ -23,6 +22,7 @@ import {
   buildPythonRuntimeDistribution,
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../studio/scripts/build-python-runtime'
+import { preparePythonExecutionSnapshot } from '../../studio/src/runtime/python/snapshot'
 import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
 import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
 import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
@@ -33,6 +33,11 @@ import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy benchmark runs on GitHub only')
 const root = path.resolve(import.meta.dirname, '../../..')
 const output = path.join(root, '.cache/private-namespace-benchmark')
+const originalArtifact = process.env.SDK_CURATION_ORIGINAL_ARTIFACT
+const image = originalArtifact
+  ? (await readFile(path.join(originalArtifact, 'image-id.txt'), 'utf8')).trim()
+  : 'sistemazero-studio-runtime:verify'
+if (originalArtifact) assert.match(image, /^sha256:[a-f0-9]{64}$/)
 await mkdir(output, { recursive: true })
 const build = await buildPythonRuntimeDistribution({
   ...PYTHON_RELEASE_BUILD_OPTIONS,
@@ -45,6 +50,11 @@ const build = await buildPythonRuntimeDistribution({
     'distributions',
   ),
 })
+if (originalArtifact)
+  assert.equal(
+    build.hash,
+    (await readFile(path.join(originalArtifact, 'python-distribution-sha.txt'), 'utf8')).trim(),
+  )
 const release = await createStudioRuntimeRelease({
   manifestVersion: 1,
   profileId: 'namespace-benchmark',
@@ -105,7 +115,7 @@ const batch = await prepareStudioPythonSourceBatch({
 const readRuntime = async (file: string) => Bun.file(path.join(build.directory, file)).stream()
 const sourceSandbox = await pythonSdkDockerSandbox(
   path.join(output, 'compile'),
-  'sistemazero-studio-runtime:verify',
+  image,
   'source-analysis',
 )
 const compileStarted = performance.now()
@@ -252,7 +262,7 @@ const fetchImpl = async (
   assert(job && !job.retired)
   const owned = await pythonSdkDockerSandbox(
     path.join(output, 'captures', `${iteration}-${captures.length}`),
-    'sistemazero-studio-runtime:verify',
+    image,
   )
   const phases = { execMs: 0, writeMs: 0, readMs: 0, cleanupMs: 0 }
   const started = performance.now()
@@ -337,6 +347,7 @@ const samples: {
   execMs: number
   writeMs: number
   cleanupMs: number
+  parentRssBytes: number
 }[] = []
 for (iteration = -3; iteration < 10; iteration++) {
   const before = captures.length
@@ -377,6 +388,7 @@ for (iteration = -3; iteration < 10; iteration++) {
       execMs: current.reduce((sum, item) => sum + item.execMs, 0),
       writeMs: current.reduce((sum, item) => sum + item.writeMs, 0),
       cleanupMs: current.reduce((sum, item) => sum + item.cleanupMs, 0),
+      parentRssBytes: process.memoryUsage().rss,
     })
   console.log(
     JSON.stringify({
@@ -413,6 +425,10 @@ const summary = {
   targetRevision: metadata.revision,
   sdkSha256: build.hash,
   compileOnceMs: compileMs,
+  throughputRunsPerSecond:
+    samples.length / (samples.reduce((sum, item) => sum + item.totalMs, 0) / 1000),
+  parentRssObservedMaxBytes: Math.max(...samples.map((item) => item.parentRssBytes)),
+  sandboxMemoryLimitBytes: 1024 ** 3,
   p50Ms: percentile(0.5),
   p95Ms: percentile(0.95),
   p99Ms: percentile(0.99),

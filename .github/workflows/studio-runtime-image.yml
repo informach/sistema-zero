@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       namespace_baseline_run_id:
-        description: 'Opcional: run do baseline para conferir golden/SKD/revisão sem baixar imagem localmente'
+        description: 'Opcional: run do baseline para conferir golden/SDK/revisão sem baixar imagem localmente'
         type: string
         default: ''
       curation_only:
@@ -205,6 +205,26 @@ jobs:
         env:
           SDK_CURATION_ORIGINAL_ARTIFACT: ${{ github.workspace }}/.cache/sdk-curation-original
         run: bun --no-env-file packages/studio-runtime/tests/python-sdk-curation-smoke.ts
+      - uses: actions/download-artifact@v4
+        if: inputs.namespace_benchmark == true && inputs.namespace_baseline_run_id != ''
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.namespace_baseline_run_id }}
+          name: private-namespace-benchmark
+          path: .cache/namespace-baseline
+      - name: Medir consumidor no SDK preservado e conferir a distribuição exata
+        if: inputs.namespace_benchmark == true
+        env:
+          SDK_CURATION_ORIGINAL_ARTIFACT: ${{ github.workspace }}/.cache/sdk-curation-original
+          NAMESPACE_BASELINE_JSON: ${{ inputs.namespace_baseline_run_id != '' && format('{0}/.cache/namespace-baseline/summary.json', github.workspace) || '' }}
+        run: bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.namespace_benchmark == true
+        with:
+          name: private-namespace-benchmark
+          path: .cache/private-namespace-benchmark/summary.json
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
