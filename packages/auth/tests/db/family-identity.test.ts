@@ -6459,7 +6459,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(await repository.preserveLegacyOwner(userId, profileId, now)).not.toBeNull()
     const canonical = await service.read(actor(userId), profileId)
     expect('kind' in canonical).toBe(false)
-    const guest = await companion(profileId, ['organize_activities'])
+    const guest = await companion(profileId, ['read_progress'])
     expect(await rejectionOf(() => service.read(actor(guest.userId), profileId))).toMatchObject({
       code: 'PROFILE_NOT_FOUND',
     })
