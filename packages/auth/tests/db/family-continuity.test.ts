@@ -2077,6 +2077,17 @@ describe.skipIf(!url)(
         .from(profiles)
         .where(eq(profiles.id, s.profile.id))
       if (!profile?.familyId) throw new Error('Família sintética ausente.')
+      const milestones = familyContinuityMilestones(profile.birthDate)
+      if (!milestones) throw new Error('Nascimento sintético ausente.')
+      const familyDependency = {
+        state: 'known',
+        profileId: profile.id,
+        familyId: profile.familyId,
+        profileAgeVersion: profile.ageVersion,
+        dependentUntil: milestones.dependentUntil,
+      }
+      expect(await storage.read(actor)).toMatchObject({ familyDependency })
+      expect(await storage.read(regularActor)).toMatchObject({ familyDependency })
       await fixture.connection.db
         .update(familyAccounts)
         .set({ state: 'closed', principalUserId: null })
@@ -2125,7 +2136,14 @@ describe.skipIf(!url)(
       // Aos 25 o Kids fecha, mas a seleção do mesmo perfil na sessão Família preserva o histórico.
       expect(await study.recognizedProfiles(deviceHash, new Date())).toEqual([])
       expect(await storage.read(actor)).toMatchObject({ state: 'denied' })
-      expect(await storage.read(regularActor)).toMatchObject(expected)
+      const after25 = await storage.read(regularActor)
+      expect(after25).toMatchObject({
+        ...expected,
+        familyDependency: {
+          ...familyDependency,
+          dependentUntil: `${today}T03:00:00.000Z`,
+        },
+      })
       expect(
         await rejectionOf(() =>
           s.repository.createOwnStudyCode(s.owner, {

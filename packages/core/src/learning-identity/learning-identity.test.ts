@@ -40,6 +40,53 @@ test('scope preserves creator provenance separately from the current session aut
   if (parsed.state !== 'resolved') throw new Error('Fixture sem scope.')
   expect(Object.isFrozen(parsed.verifiedActor)).toBe(true)
 })
+
+test('o fato financeiro é privado, correlacionado e não encerra a identidade após25', () => {
+  const familyDependency = {
+    state: 'known',
+    profileId,
+    familyId: scope.verifiedActor.familyId,
+    profileAgeVersion: 2,
+    dependentUntil: '2026-11-30T03:00:00.000Z',
+  }
+  expect(LearnerStorageScopeSchema.safeParse({ ...scope, familyDependency }).success).toBe(true)
+  expect(
+    LearnerStorageScopeSchema.safeParse({
+      ...scope,
+      familyDependency: { ...familyDependency, profileId: randomUUID() },
+    }).success,
+  ).toBe(false)
+  expect(
+    LearnerStorageScopeSchema.safeParse({
+      ...scope,
+      familyDependency: { ...familyDependency, familyId: randomUUID() },
+    }).success,
+  ).toBe(false)
+  expect(
+    LearnerStorageScopeSchema.safeParse({
+      ...scope,
+      familyDependency: { state: 'unknown', profileId },
+    }).success,
+  ).toBe(true)
+})
+
+test('a janela da identidade não atravessa o corte financeiro futuro', () => {
+  const familyDependency = {
+    state: 'known',
+    profileId,
+    familyId: scope.verifiedActor.familyId,
+    profileAgeVersion: 2,
+    dependentUntil: '2026-12-01T00:00:01.000Z',
+  }
+  expect(LearnerStorageScopeSchema.safeParse({ ...scope, familyDependency }).success).toBe(false)
+  expect(
+    LearnerStorageScopeSchema.safeParse({
+      ...scope,
+      validUntil: familyDependency.dependentUntil,
+      familyDependency,
+    }).success,
+  ).toBe(true)
+})
 test('storage context requires a resolved child scope and keeps account namespace closed', () => {
   expect(LearningStorageContextSchema.safeParse({ kind: 'learner_profile', scope }).success).toBe(
     true,

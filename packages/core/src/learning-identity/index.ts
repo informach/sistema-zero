@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { AuthorityWindowSchema, InstantSchema, VersionSchema } from '../contracts'
+import { FamilyDependencyFactSchema } from '../family-continuity/dependency-facts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 import { ResolvedSchoolLearningScopeSchema } from './school-scope'
@@ -27,6 +28,8 @@ export const ResolvedLearnerStorageScopeSchema = z
     /** Auth attests the current study actor; meaningful only within this scope's window. */
     verifiedActor: VerifiedActorSchema.readonly(),
     identity: LearnerStorageIdentitySchema,
+    /** Fato privado do mesmo snapshot; não concede licença, guarda ou identidade. */
+    familyDependency: FamilyDependencyFactSchema.readonly().optional(),
     /** Immutable Auth birth, mandatory for an institutional origin. Never inferred from custody. */
     authCreatedAtUTC6: z.iso.datetime({ precision: 6 }).optional(),
     authorizationVersion: VersionSchema,
@@ -45,6 +48,12 @@ export const ResolvedLearnerStorageScopeSchema = z
       scope.verifiedActor.authorizationVersion !== scope.authorizationVersion ||
       (scope.identity.creatorAccountSnapshotId === null && !scope.authCreatedAtUTC6) ||
       (scope.authCreatedAtUTC6 !== undefined && Date.parse(scope.authCreatedAtUTC6) > start) ||
+      (scope.familyDependency !== undefined &&
+        (scope.familyDependency.profileId !== scope.actor.profileId ||
+          (scope.familyDependency.state === 'known' &&
+            (scope.familyDependency.familyId !== scope.verifiedActor.familyId ||
+              (Date.parse(scope.familyDependency.dependentUntil) > start &&
+                end > Date.parse(scope.familyDependency.dependentUntil)))))) ||
       end <= start ||
       end > start + 2000
     )

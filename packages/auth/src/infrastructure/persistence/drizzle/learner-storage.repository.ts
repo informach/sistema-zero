@@ -7,6 +7,7 @@ import { eq, sql } from 'drizzle-orm'
 import type { LearnerStorageRepository } from '../../../domain/ports/learner-storage-repository.port'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import type { Database } from './db'
+import { familyDependencyFact } from './family-dependency-fact'
 import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { profileCreationIntents } from './schema'
 import { readCurrentLearnerAuthorization } from './study-session-state'
@@ -79,6 +80,12 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
               intent?.creator ?? scope.profile.accountUserId,
               budget,
             )
+            const familyDependency = familyDependencyFact(actor.profileId, scope.profile, at)
+            if (
+              familyDependency.state === 'known' &&
+              Date.parse(familyDependency.dependentUntil) > started
+            )
+              deadline = Math.min(deadline, Date.parse(familyDependency.dependentUntil))
             result = LearnerStorageScopeSchema.parse({
               state: 'resolved',
               actor,
@@ -95,6 +102,7 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
                 authorizationVersion: scope.authorizationVersion,
               },
               identity: provenance.identity,
+              familyDependency,
               ...(provenance.identity.creatorAccountSnapshotId === null
                 ? { authCreatedAtUTC6: provenance.authCreatedAtUTC6 }
                 : {}),

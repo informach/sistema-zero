@@ -1,15 +1,12 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import {
-  type FamilyDependencyFact,
   FamilyDependencyFactsRequestSchema,
   FamilyDependencyFactsSchema,
-  familyContinuityMilestones,
-  familyDependentStage,
 } from '@sistemazero/core/family-continuity'
-import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq, inArray, isNotNull, lte } from 'drizzle-orm'
 import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
+import { familyDependencyFact } from './family-dependency-fact'
 import { profiles } from './schema'
 
 /**
@@ -36,6 +33,9 @@ export class DrizzleFamilyDependencyFactsRepository {
             familyId: profiles.familyId,
             birthDate: profiles.birthDate,
             ageVersion: profiles.ageVersion,
+            status: profiles.status,
+            custodyKind: profiles.custodyKind,
+            createdAt: profiles.createdAt,
           })
           .from(profiles)
           .where(
@@ -48,23 +48,10 @@ export class DrizzleFamilyDependencyFactsRepository {
             ),
           )
           .limit(request.profileIds.length)
-        const byId = new Map(rows.map((row) => [row.id, row])),
-          today = saoPauloDayKey(window.now)
-        const records = request.profileIds.map((profileId): FamilyDependencyFact => {
-          const row = byId.get(profileId),
-            milestones = familyContinuityMilestones(row?.birthDate ?? null)
-          return row?.familyId &&
-            milestones &&
-            familyDependentStage(row.birthDate, today) !== 'unknown'
-            ? {
-                state: 'known',
-                profileId,
-                familyId: row.familyId,
-                profileAgeVersion: row.ageVersion,
-                dependentUntil: milestones.dependentUntil,
-              }
-            : { state: 'unknown', profileId }
-        })
+        const byId = new Map(rows.map((row) => [row.id, row]))
+        const records = request.profileIds.map((profileId) =>
+          familyDependencyFact(profileId, byId.get(profileId), window.now),
+        )
         return FamilyDependencyFactsSchema.parse({
           source: 'auth-family-dependency-facts-v1',
           request,
