@@ -7,17 +7,13 @@ import {
   learnerRemovalPurposeHash,
 } from '../src/account-removal/learner'
 import { LearnerRemovalReplySchema as portable } from '../src/account-removal/learner-view'
+import { browserBundle } from './support/browser-bundle'
 
 test('o contrato de interface é o mesmo do servidor e compila sem criptografia Node', async () => {
   expect(portable).toBe(LearnerRemovalReplySchema)
-  const build = await Bun.build({
-    entrypoints: [resolve(import.meta.dir, '../src/account-removal/learner-view.ts')],
-    target: 'browser',
-  })
-  expect(build.success).toBe(true)
-  expect(build.logs).toEqual([])
-  expect(build.outputs).toHaveLength(1)
-  const output = await build.outputs[0]?.text()
+  const output = await browserBundle(
+    resolve(import.meta.dir, '../src/account-removal/learner-view.ts'),
+  )
   expect(output).toBeString()
   expect(output).not.toContain('node:crypto')
   expect(output).not.toContain('timingSafeEqual')

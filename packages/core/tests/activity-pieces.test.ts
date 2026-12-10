@@ -25,6 +25,7 @@ import { evaluateActivityPieces } from '../src/activity-pieces/evaluate'
 import { createActivityPiecesManifestFiles } from '../src/activity-pieces/manifests'
 import { mesa } from '../src/activity-pieces/mesa-estado'
 import type { Montagem } from '../src/activity-pieces/tipos'
+import { browserBundle } from './support/browser-bundle'
 
 const expected = [
   'katamino-5x3',
@@ -87,13 +88,9 @@ describe('desafios de peças do Missão Saber', () => {
       expect(json.includes('solucao')).toBe(false)
       expect(json.includes('provenance')).toBe(false)
     }
-    const built = await Bun.build({
-      entrypoints: [resolve(import.meta.dirname, '../src/activity-pieces/index.ts')],
-      target: 'browser',
-      minify: true,
-    })
-    expect(built.success).toBe(true)
-    const source = await built.outputs[0]?.text()
+    const source = await browserBundle(
+      resolve(import.meta.dirname, '../src/activity-pieces/index.ts'),
+    )
     expect(source?.includes('Katamino')).toBe(false)
     expect(source?.includes('solucoesMalha')).toBe(false)
     expect(source?.includes('function verificar(')).toBe(false)
