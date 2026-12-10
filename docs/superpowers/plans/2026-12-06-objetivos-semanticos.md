@@ -2773,3 +2773,22 @@ pequenos de revisão apenas. Seus quatro blob IDs foram conferidos localmente.
 Sem benchmark novo, alteração de fonte/progresso do aluno, migração, integração
 ou implantação. Prosseguir pela base conciliada/inventário vivo e pelos gates
 restantes de julgamento, destinos, migração e desempenho público.
+
+
+#### Em execução — conciliação da base, 10/12
+
+Staging consultada em a395dd944bf2a063a5173c517fce477043789251. Referência
+qualificada de implementação preservada em6285473a7415c69ad0cb4c314cf8efe3839a8d53
+(produto e imagem na fonte ccb1a2b222). Não reescrever a história ou promover o
+motor incompleto. Primeiro simular o merge no GitHub, com SHAs fixados e token
+somente de leitura. Git merge-tree não altera índice/working tree nem cria commit.
+O job de prévia não publica, aplica resolução, muda branch ou executa código da
+staging. Conflito deve produzir relatório e falha explícita, nunca falso aceite.
+
+O relatório inclui todos os caminhos sobrepostos, mensagens Git e snapshots
+textuais limitados dos conflitos, com IDs de blob; não depende do limite300 da
+API compare. Antes da prévia, seis controles em repositórios Git descartáveis
+cobrem merge limpo, conflito de conteúdo, modify/delete, nomes com tab/quebra de
+linha, status de conflito sem caminhos e limites de exportação. Tudo no GitHub,
+sem merge pesado, teste ou build local. Após conferir o relatório, resolver cada
+conflito preservando as regras novas e requalificar a fonte conciliada.
