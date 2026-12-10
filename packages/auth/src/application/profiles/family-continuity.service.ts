@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import {
   AdultLearnerDelegationCommandSchema,
+  AdultLearnerPreferencesQuerySchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
@@ -19,6 +20,12 @@ import { createStudyCode, STUDY_CODE_TTL_MS } from '../../domain/study-access/po
 
 /** A confirmação parental só seleciona o perfil; o contato e a continuidade são do titular. */
 export class FamilyContinuityService {
+  readPreferences(claims: AccessTokenClaims, input: unknown) {
+    return this.repository.readPreferences(
+      requireOwnRegularSession(claims),
+      AdultLearnerPreferencesQuerySchema.parse(input),
+    )
+  }
   constructor(
     private readonly repository: FamilyContinuityRepository,
     private readonly studyAttempts: Pick<StudyAccessRepository, 'takeAttempt'>,

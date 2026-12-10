@@ -49,6 +49,15 @@ export function familyContinuityRoutes(deps: {
       { query: FamilyContinuityDirectoryQuerySchema },
     )
     .get(
+      '/profiles/:profileId/preferences',
+      async ({ headers, params, query }) =>
+        deps.service.readPreferences(await claims(headers), {
+          ...query,
+          profileId: params.profileId,
+        }),
+      { params: profileParams, query: FamilyContinuityDirectoryQuerySchema },
+    )
+    .get(
       '/profiles/:profileId/removal',
       async ({ headers, params }) => ({
         removal: await deps.removal.readOwn(

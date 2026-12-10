@@ -121,6 +121,78 @@ export const AdultLearnerOwnershipSchema = z.strictObject({
 })
 export type AdultLearnerOwnership = z.infer<typeof AdultLearnerOwnershipSchema>
 
+export const AdultLearnerPreferencesQuerySchema = FamilyContinuityDirectoryQuerySchema.extend({
+  profileId: IdentityUuidSchema,
+})
+export type AdultLearnerPreferencesQuery = z.infer<typeof AdultLearnerPreferencesQuerySchema>
+
+/** O calendário limita o estudo Kids; esta leitura não afirma vigência de uma licença financeira. */
+export const AdultLearnerPreferencesSchema = z
+  .strictObject({
+    ownership: AdultLearnerOwnershipSchema,
+    label: z.string().min(1).max(200),
+    stage: z.enum(['adult_dependent', 'independent', 'review_required']),
+    dependentUntil: InstantSchema.nullable(),
+    guardians: z
+      .array(
+        z.strictObject({
+          userId: IdentityUuidSchema,
+          label: z.string().min(1).max(100),
+          version: z.number().int().min(0),
+          permissions: AdultLearnerDelegationPermissionsSchema,
+          canDelegate: z.boolean(),
+          canWithdraw: z.boolean(),
+          expiresAt: InstantSchema.nullable(),
+        }),
+      )
+      .max(100),
+    nextCursor: IdentityUuidSchema.nullable(),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((view, ctx) => {
+    const start = Date.parse(view.checkedAt),
+      end = Date.parse(view.validUntil)
+    if (end <= start || end > start + 2000)
+      ctx.addIssue({ code: 'custom', message: 'Janela de preferências inconsistente.' })
+    const dependentEnd = view.dependentUntil === null ? null : Date.parse(view.dependentUntil)
+    if (
+      (view.stage === 'adult_dependent' &&
+        (dependentEnd === null || dependentEnd <= start || end > dependentEnd)) ||
+      (view.stage === 'independent' && (dependentEnd === null || dependentEnd > start))
+    )
+      ctx.addIssue({ code: 'custom', message: 'Marco de continuidade inconsistente.' })
+    const ids = new Set<string>()
+    for (const guardian of view.guardians) {
+      if (ids.has(guardian.userId) || guardian.userId === view.ownership.userId)
+        ctx.addIssue({ code: 'custom', message: 'Responsável repetido ou igual ao titular.' })
+      ids.add(guardian.userId)
+      if (
+        (guardian.canDelegate || guardian.permissions.length > 0) &&
+        view.stage !== 'adult_dependent'
+      )
+        ctx.addIssue({ code: 'custom', message: 'Acompanhamento fora do período permitido.' })
+      if (
+        (guardian.version === 0) !== (guardian.expiresAt === null) ||
+        (guardian.canWithdraw && guardian.version === 0)
+      )
+        ctx.addIssue({ code: 'custom', message: 'Versão de acompanhamento inconsistente.' })
+      if (
+        guardian.permissions.length > 0 &&
+        (!guardian.canWithdraw ||
+          guardian.expiresAt === null ||
+          Date.parse(guardian.expiresAt) <= start ||
+          Date.parse(guardian.expiresAt) < end ||
+          dependentEnd === null ||
+          Date.parse(guardian.expiresAt) > dependentEnd)
+      )
+        ctx.addIssue({ code: 'custom', message: 'Vigência de acompanhamento inconsistente.' })
+    }
+    if (view.nextCursor !== null && view.guardians.at(-1)?.userId !== view.nextCursor)
+      ctx.addIssue({ code: 'custom', message: 'Cursor de acompanhamento inconsistente.' })
+  })
+export type AdultLearnerPreferences = z.infer<typeof AdultLearnerPreferencesSchema>
+
 /** O destinatário autenticado vê só o apelido e quem confirmou o vínculo antes de aceitar. */
 export const FamilyContinuityPreviewSchema = z.discriminatedUnion('state', [
   z.strictObject({

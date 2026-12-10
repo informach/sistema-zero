@@ -11,6 +11,7 @@ import {
 import type { ConsentPurpose } from '@sistemazero/core/consents'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
+  AdultLearnerPreferencesSchema,
   FAMILY_CONTINUITY_POLICY_VERSION,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryPageSchema,
@@ -49,6 +50,7 @@ import { DrizzleProfileAdultNoticeRepository } from '../../src/infrastructure/pe
 import {
   consentPolicies,
   familyAccounts,
+  guardianAuthorities,
   learnerRemovalOperations,
   otpCodes,
   profileAdultDelegations,
@@ -985,6 +987,18 @@ describe.skipIf(!url)(
         ownership: { profileId: s.profile.id, userId: s.owner.userId },
       })
       expect(await (await call('own', parentHeaders)).json()).toEqual({ ownership: null })
+      const preferencesPath = `profiles/${s.profile.id}/preferences`
+      const preferences = await call(preferencesPath, ownHeaders)
+      expect(preferences.status).toBe(200)
+      expect(preferences.headers.get('cache-control')).toBe('private, no-store')
+      expect(AdultLearnerPreferencesSchema.parse(await preferences.json()).ownership).toMatchObject(
+        { profileId: s.profile.id, userId: s.owner.userId },
+      )
+      expect((await call(preferencesPath, parentHeaders)).status).toBe(400)
+      expect(
+        (await call(preferencesPath, { authorization: ownHeaders.authorization })).status,
+      ).toBe(401)
+      expect((await call(`${preferencesPath}?limit=101`, ownHeaders)).status).toBe(400)
       expect(
         await (await call('preview', ownHeaders, { token: s.claim.token })).json(),
       ).toMatchObject({
@@ -1087,6 +1101,158 @@ describe.skipIf(!url)(
         profileId: s.profile.id,
         userId: s.owner.userId,
       })
+    })
+
+    test('preferências mostram somente o acompanhamento escolhido e continuam sob controle próprio aos25', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const query = { profileId: s.profile.id, cursor: null, limit: 1 }
+      const initial = await s.repository.readPreferences(s.owner, query)
+      expect(initial.ownership).toMatchObject({ userId: s.owner.userId, profileId: s.profile.id })
+      expect(initial.stage).toBe('adult_dependent')
+      expect(initial.guardians).toMatchObject([
+        {
+          userId: s.parent.userId,
+          version: 0,
+          permissions: [],
+          canDelegate: true,
+          canWithdraw: false,
+        },
+      ])
+      expect(initial.nextCursor).toBeNull()
+      const command = {
+        profileId: s.profile.id,
+        guardianUserId: s.parent.userId,
+        expectedVersion: 0,
+        permissions: ['read_progress' as const],
+      }
+      await s.repository.delegate(s.owner, command)
+      expect((await s.repository.readPreferences(s.owner, query)).guardians).toMatchObject([
+        { version: 1, permissions: ['read_progress'], canDelegate: true, canWithdraw: true },
+      ])
+      expect(await rejectionOf(() => s.repository.readPreferences(s.parent, query))).toBeInstanceOf(
+        ValidationError,
+      )
+      expect(
+        await rejectionOf(() =>
+          s.repository.readPreferences(s.owner, { ...query, profileId: randomUUID() }),
+        ),
+      ).toBeInstanceOf(ValidationError)
+      const serialized = JSON.stringify(initial)
+      for (const privateField of ['birthDate', 'recipientEmail', 'token', 'fullName'])
+        expect(serialized).not.toContain(privateField)
+      await fixture.connection.db
+        .update(guardianAuthorities)
+        .set({ state: 'revoked' })
+        .where(eq(guardianAuthorities.id, s.profile.proof))
+      expect((await s.repository.readPreferences(s.owner, query)).guardians).toMatchObject([
+        { version: 1, permissions: [], canDelegate: false, canWithdraw: true },
+      ])
+      const today = saoPauloDayKey(new Date())
+      await fixture.connection.db
+        .update(profiles)
+        .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
+        .where(eq(profiles.id, s.profile.id))
+      const after = await s.repository.readPreferences(s.owner, query)
+      expect(after.stage).toBe('independent')
+      expect(after.guardians).toMatchObject([
+        { version: 1, permissions: [], canDelegate: false, canWithdraw: true },
+      ])
+      await s.repository.delegate(s.owner, { ...command, expectedVersion: 1, permissions: [] })
+      expect((await s.repository.readPreferences(s.owner, query)).guardians).toMatchObject([
+        { version: 2, permissions: [], canDelegate: false, canWithdraw: false },
+      ])
+    })
+
+    test('preferências paginam os vínculos nominais sem perder ou repetir responsáveis', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const extra = await Promise.all(Array.from({ length: 4 }, () => fixture.account()))
+      const db = fixture.connection.db
+      for (const person of extra) {
+        const id = randomUUID()
+        const at = new Date()
+        await db.insert(guardianAuthorities).values({
+          id,
+          profileId: s.profile.id,
+          userId: person.id,
+          method: 'manual_review',
+          purpose: 'profile_guardianship',
+          state: 'confirmed',
+          policyVersion: 'synthetic-preferences-test',
+          evidenceRef: randomUUID(),
+          verifiedBy: s.parent.userId,
+          assessedAt: at,
+        })
+        await db.insert(profileGuardians).values({
+          profileId: s.profile.id,
+          userId: person.id,
+          role: 'companion',
+          state: 'active',
+          permissions: ['read_progress'],
+          authorityDecisionRef: id,
+          activationBasis: 'verified_transfer',
+          startsAt: at,
+        })
+      }
+      const ids: string[] = []
+      let cursor: string | null = null
+      for (let page = 0; page < 3; page++) {
+        const result = await s.repository.readPreferences(s.owner, {
+          profileId: s.profile.id,
+          cursor,
+          limit: 2,
+        })
+        ids.push(...result.guardians.map((row) => row.userId))
+        cursor = result.nextCursor
+      }
+      expect(cursor).toBeNull()
+      expect(ids).toEqual([s.parent.userId, ...extra.map((person) => person.id)].sort())
+      expect(new Set(ids).size).toBe(5)
+    })
+
+    test('retirar acompanhamento não depende do nascimento e retirada inexistente não cria registro', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const db = fixture.connection.db
+      const command = {
+        profileId: s.profile.id,
+        guardianUserId: s.parent.userId,
+        expectedVersion: 0,
+        permissions: [],
+      }
+      expect(await s.repository.delegate(s.owner, command)).toEqual({ version: 0 })
+      expect(
+        await db
+          .select()
+          .from(profileAdultDelegations)
+          .where(eq(profileAdultDelegations.profileId, s.profile.id)),
+      ).toEqual([])
+      await s.repository.delegate(s.owner, { ...command, permissions: ['read_progress'] })
+      const [before] = await db
+        .select()
+        .from(profileAdultDelegations)
+        .where(eq(profileAdultDelegations.profileId, s.profile.id))
+      await db.update(profiles).set({ birthDate: null }).where(eq(profiles.id, s.profile.id))
+      expect(
+        (
+          await s.repository.readPreferences(s.owner, {
+            profileId: s.profile.id,
+            cursor: null,
+            limit: 20,
+          })
+        ).stage,
+      ).toBe('review_required')
+      expect(await s.repository.delegate(s.owner, { ...command, expectedVersion: 1 })).toEqual({
+        version: 2,
+      })
+      const [after] = await db
+        .select()
+        .from(profileAdultDelegations)
+        .where(eq(profileAdultDelegations.profileId, s.profile.id))
+      expect(after?.expiresAt).toEqual(before?.expiresAt)
+      expect(after?.permissions).toEqual([])
+      expect(after?.revokedAt).not.toBeNull()
     })
 
     test('delegação nasce apenas por escolha do titular, expira aos 25 e retirada recusa replay antigo', async () => {
@@ -1382,6 +1548,42 @@ describe.skipIf(!url)(
         matches: codeMatchesHash,
       })
       expect(await after.delegate(s.owner, { ...delegation, permissions: [] })).toEqual({
+        version: 0,
+      })
+    })
+
+    test('leitura própria cancela espera SQL na janela original e conserva a titularidade', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      let release: () => void = () => {
+        throw new Error('Barreira ausente.')
+      }
+      let ready: () => void = () => {
+        throw new Error('Barreira ausente.')
+      }
+      const released = new Promise<void>((resolve) => {
+        release = resolve
+      })
+      const acquired = new Promise<void>((resolve) => {
+        ready = resolve
+      })
+      const blocker = fixture.connection.sql.begin(async (tx) => {
+        await tx`lock table auth.profile_adult_owners in access exclusive mode`
+        ready()
+        await released
+      })
+      await acquired
+      try {
+        expect(await rejectionOf(() => s.repository.readOwn(s.owner))).toBeInstanceOf(
+          FamilyAuthorityUnavailableError,
+        )
+      } finally {
+        release()
+        await blocker
+      }
+      expect(await s.repository.readOwn(s.owner)).toMatchObject({
+        profileId: s.profile.id,
+        userId: s.owner.userId,
         version: 1,
       })
     })

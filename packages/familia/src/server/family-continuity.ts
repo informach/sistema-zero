@@ -1,6 +1,8 @@
 import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerOwnershipSchema,
+  AdultLearnerPreferencesQuerySchema,
+  AdultLearnerPreferencesSchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryPageSchema,
   FamilyContinuityDirectoryQuerySchema,
@@ -102,6 +104,32 @@ export function createFamilyContinuityRoutes(deps: Deps) {
       })
   }
   return {
+    preferences: {
+      GET: (req: Request) =>
+        run(req, async (user) => {
+          const search = new URL(req.url).searchParams
+          if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
+            return refuse('INVALID_INPUT', 400)
+          const query = AdultLearnerPreferencesQuerySchema.safeParse(Object.fromEntries(search))
+          if (!query.success) return refuse('INVALID_INPUT', 400)
+          const params = new URLSearchParams({ limit: String(query.data.limit) })
+          if (query.data.cursor) params.set('cursor', query.data.cursor)
+          const result = await deps.gatewayFetch(
+            `${PREFIX}/profiles/${query.data.profileId}/preferences?${params}`,
+          )
+          if (result.status !== 200) return upstreamRefusal(result)
+          const parsed = AdultLearnerPreferencesSchema.safeParse(result.body)
+          if (
+            !parsed.success ||
+            parsed.data.ownership.profileId !== query.data.profileId ||
+            parsed.data.ownership.userId !== user.id ||
+            Date.parse(parsed.data.checkedAt) > clock() ||
+            Date.parse(parsed.data.validUntil) <= clock()
+          )
+            return refuse('SERVICE_UNAVAILABLE', 503)
+          return NextResponse.json(parsed.data, { headers: NO_STORE })
+        }),
+    },
     code: {
       POST: (req: Request) =>
         run(req, async () => {

@@ -15,7 +15,10 @@ import { continuityInvitation } from '@/lib/continuity-invitation'
 import { continuityFailure } from './continuity-errors'
 
 type View =
-  | { kind: 'loading' | 'missing' | 'unavailable' | 'session_changed' }
+  | { kind: 'loading' }
+  | { kind: 'missing' }
+  | { kind: 'unavailable' }
+  | { kind: 'session_changed' }
   | { kind: 'pending'; profile: Extract<FamilyContinuityPreview, { state: 'pending' }> }
   | { kind: 'completed'; ownership: AdultLearnerOwnership }
 

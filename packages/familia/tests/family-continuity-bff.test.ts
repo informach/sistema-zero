@@ -59,6 +59,7 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   ]) {
     const f = setup(session)
     const handlers = [
+      f.routes.preferences.GET,
       f.routes.code.POST,
       f.routes.preview.POST,
       f.routes.own.GET,
@@ -106,6 +107,40 @@ test('a leitura não confunde resposta ausente ou titular alheio com ausência d
   expect((await f.routes.own.GET(request())).status).toBe(502)
   f.respond({ status: 404, body: null })
   expect((await f.routes.own.GET(request())).status).toBe(503)
+})
+
+test('preferências exigem o perfil próprio e prazo atual; dados privados extras não atravessam o BFF', async () => {
+  const f = setup()
+  const view = {
+    ownership,
+    label: 'Meu apelido',
+    stage: 'adult_dependent',
+    dependentUntil: '2030-01-01T03:00:00Z',
+    guardians: [],
+    nextCursor: null,
+    checkedAt: new Date(now).toISOString(),
+    validUntil: new Date(now + 1500).toISOString(),
+  }
+  const req = () => request(undefined, user.regularSessionId, `?profileId=${profileId}&limit=1`)
+  f.respond({ status: 200, body: view })
+  expect(await (await f.routes.preferences.GET(req())).json()).toEqual(view)
+  expect(f.calls[0]?.path).toBe(`/auth/family-continuity/profiles/${profileId}/preferences?limit=1`)
+  for (const body of [
+    { ...view, ownership: { ...ownership, userId: randomUUID() } },
+    { ...view, ownership: { ...ownership, profileId: randomUUID() } },
+    { ...view, validUntil: new Date(now).toISOString() },
+    { ...view, birthDate: '2000-01-01' },
+  ]) {
+    f.respond({ status: 200, body })
+    expect((await f.routes.preferences.GET(req())).status).toBe(503)
+  }
+  expect(
+    (
+      await f.routes.preferences.GET(
+        request(undefined, user.regularSessionId, `?profileId=${profileId}&profileId=${profileId}`),
+      )
+    ).status,
+  ).toBe(400)
 })
 
 test('prévia não repassa contato privado nem confirmação concluída de outro usuário', async () => {

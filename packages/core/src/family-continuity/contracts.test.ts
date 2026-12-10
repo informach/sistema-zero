@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import {
   AdultLearnerDelegationCommandSchema,
+  AdultLearnerPreferencesSchema,
   FAMILY_CONTINUITY_POLICY_VERSION,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityInvitationCommandSchema,
@@ -15,6 +16,50 @@ const claim = {
   policyVersion: FAMILY_CONTINUITY_POLICY_VERSION,
   acknowledgeOwnProfile: true,
 }
+
+test('preferências não anunciam acompanhamento ativo fora da janela, do próprio vínculo ou dos25', () => {
+  const view = {
+    ownership: { profileId, userId: profileId, confirmedAt: '2026-12-10T12:00:00Z', version: 1 },
+    label: 'Meu perfil',
+    stage: 'adult_dependent',
+    dependentUntil: '2030-01-01T03:00:00Z',
+    guardians: [
+      {
+        userId: guardianUserId,
+        label: 'Responsável',
+        version: 1,
+        permissions: ['read_progress'],
+        canDelegate: true,
+        canWithdraw: true,
+        expiresAt: '2030-01-01T03:00:00Z',
+      },
+    ],
+    nextCursor: null,
+    checkedAt: '2026-12-10T12:00:00Z',
+    validUntil: '2026-12-10T12:00:01Z',
+  }
+  expect(AdultLearnerPreferencesSchema.safeParse(view).success).toBe(true)
+  for (const changed of [
+    { ...view, stage: 'independent' },
+    { ...view, dependentUntil: '2026-12-10T12:00:00.500Z' },
+    { ...view, nextCursor: profileId },
+    { ...view, guardians: [...view.guardians, ...view.guardians] },
+    { ...view, guardians: [{ ...view.guardians[0], version: 0 }] },
+    { ...view, guardians: [{ ...view.guardians[0], userId: profileId }] },
+    { ...view, guardians: [{ ...view.guardians[0], canWithdraw: false }] },
+    { ...view, guardians: [{ ...view.guardians[0], expiresAt: '2031-01-01T03:00:00Z' }] },
+    { ...view, guardians: [{ ...view.guardians[0], expiresAt: '2026-12-10T12:00:00.500Z' }] },
+  ])
+    expect(AdultLearnerPreferencesSchema.safeParse(changed).success).toBe(false)
+  expect(
+    AdultLearnerPreferencesSchema.safeParse({
+      ...view,
+      stage: 'independent',
+      dependentUntil: '2025-01-01T03:00:00Z',
+      guardians: [{ ...view.guardians[0], permissions: [], canDelegate: false }],
+    }).success,
+  ).toBe(true)
+})
 
 test('confirmação do responsável é nominal e não aceita identidade ou consentimento do titular no formulário', () => {
   const command = { requestId: profileId, profileId, recipientEmail: '  TITULAR@EXAMPLE.COM ' }

@@ -1,6 +1,8 @@
 import type {
   AdultLearnerDelegationCommand,
   AdultLearnerOwnership,
+  AdultLearnerPreferences,
+  AdultLearnerPreferencesQuery,
   FamilyContinuityClaimCommand,
   FamilyContinuityDirectoryPage,
   FamilyContinuityDirectoryQuery,
@@ -18,6 +20,10 @@ export type ContinuityClaimResult =
   | Readonly<{ kind: 'invalid_contact_code' }>
 
 export interface FamilyContinuityRepository {
+  readPreferences(
+    actor: RegularSessionActor,
+    query: AdultLearnerPreferencesQuery,
+  ): Promise<AdultLearnerPreferences>
   preview(
     actor: RegularSessionActor,
     command: FamilyContinuityTokenCommand,

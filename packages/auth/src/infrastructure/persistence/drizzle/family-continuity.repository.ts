@@ -5,6 +5,7 @@ import {
   type AdultLearnerDelegationCommand,
   AdultLearnerDelegationCommandSchema,
   AdultLearnerOwnershipSchema,
+  type AdultLearnerPreferencesQuery,
   FAMILY_CONTINUITY_ACKNOWLEDGEMENT,
   FAMILY_CONTINUITY_POLICY_VERSION,
   type FamilyContinuityClaimCommand,
@@ -40,12 +41,10 @@ import {
   continuityUnavailable as unavailable,
 } from './family-continuity-claim-state'
 import { readFamilyContinuityDirectory } from './family-continuity-directory'
+import { readAdultLearnerPreferences } from './family-continuity-preferences'
 import { readFamilyContinuityPreview } from './family-continuity-preview'
-import {
-  guardianSessionState,
-  verifyGuardianSessionRow,
-  withCurrentParentCommand,
-} from './parent-session-state'
+import { readForOwnRegularSession } from './own-regular-read'
+import { withCurrentParentCommand } from './parent-session-state'
 import { readContinuityConfirmer } from './profile-continuity-confirmer'
 import {
   auditLogs,
@@ -88,6 +87,9 @@ const invitationView = (
 
 /** Vínculo, consumo do contato e auditoria são atômicos. Não muda autor, família ou licença. */
 export class DrizzleFamilyContinuityRepository implements FamilyContinuityRepository {
+  readPreferences(actor: RegularSessionActor, query: AdultLearnerPreferencesQuery) {
+    return readAdultLearnerPreferences(this.db, this.clock, actor, query)
+  }
   preview(actor: RegularSessionActor, command: FamilyContinuityTokenCommand) {
     return readFamilyContinuityPreview(this.db, this.clock, actor, command)
   }
@@ -107,45 +109,21 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
   }
 
   /** Descoberta do próprio vínculo. Não expõe titulares a quem só foi responsável. */
-  async readOwn(actor: RegularSessionActor) {
-    const started = this.clock()
-    if (!Number.isFinite(started.getTime())) throw new FamilyAuthorityUnavailableError()
-    const carrier = guardianSessionState(this.db, started)
-    const [row] = await this.db
-      .select({
-        session: carrier.columns,
-        ownership: {
-          profileId: profileAdultOwners.profileId,
-          userId: profileAdultOwners.userId,
-          confirmedAt: profileAdultOwners.confirmedAt,
-          version: profileAdultOwners.version,
-        },
-      })
-      .from(refreshTokenFamilies)
-      .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
-      .leftJoin(
-        profileAdultOwners,
-        and(eq(profileAdultOwners.userId, users.id), lte(profileAdultOwners.confirmedAt, started)),
-      )
-      .where(
-        and(
-          eq(refreshTokenFamilies.id, actor.sessionId),
-          eq(refreshTokenFamilies.userId, actor.userId),
-          carrier.predicate,
-        ),
-      )
-      .limit(1)
-    const session = row ? verifyGuardianSessionRow(row.session) : null
-    if (!session || session.authenticatedAt > Math.floor(started.getTime() / 1000))
-      throw new UnauthorizedError('Entre novamente na sua conta.')
-    const completed = this.clock().getTime()
-    if (
-      !Number.isFinite(completed) ||
-      completed < started.getTime() ||
-      completed >= Math.min(started.getTime() + 2000, session.expiresAt.getTime())
-    )
-      throw new FamilyAuthorityUnavailableError()
-    return row?.ownership ? ownershipView(row.ownership) : null
+  readOwn(actor: RegularSessionActor) {
+    return readForOwnRegularSession(this.db, this.clock, actor, async (tx, { now, budget }) => {
+      await budget()
+      const [owner] = await tx
+        .select()
+        .from(profileAdultOwners)
+        .where(
+          and(
+            eq(profileAdultOwners.userId, actor.userId),
+            lte(profileAdultOwners.confirmedAt, now),
+          ),
+        )
+        .limit(1)
+      return owner ? ownershipView(owner) : null
+    })
   }
 
   withdraw(actor: RegularSessionActor, raw: FamilyContinuityWithdrawCommand) {
