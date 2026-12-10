@@ -37,7 +37,7 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 | Portfólio de toda a vida no perfil público | SQL por data precisa/ID; ano e faixa histórica comprovada | Somente aprovado e ainda público; legado sem faixa não recebe dado inventado |
 | Ranking em todas as faixas, pais desligam | CurrentRankingService: mensal XP, liga semanal, true/false/null | XP/histórico preservados; preferência infantil não concede participação |
 | Separação adulto/menor e aniversários | Fatos Auth atuais, prazo original, meia-noite SP, cursores/coortes | Tests HTTP/SQL/reviews; não há inferência pela faixa curricular |
-| Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–013,22achados resolvidos | Fechamento final depende dos gates do lote9 |
+| Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–014,23achados resolvidos | Fechamento final depende dos gates do lote9 |
 | Manter rapidez e trabalhos existentes | Baseline autenticado de sete rotas, SQL real e testes de acervo | Comparação publicada da candidata e conferência final pendentes |
 
 ## Condições para fechar o lote 9
