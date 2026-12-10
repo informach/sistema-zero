@@ -1,0 +1,54 @@
+{
+  "scope": "staging",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "6c5d1cb9-3756-443a-a352-06068d34ca30",
+  "warning": {
+    "eventId": "156fad10-303d-4696-bbdc-0c8d53b7698a",
+    "type": "PostgresVuln",
+    "severity": "HIGH",
+    "scheduledStart": "2026-12-12T10:00:00.000Z",
+    "scheduledEnd": "2026-12-13T18:00:00.000Z",
+    "source": "authorized Railway project events"
+  },
+  "operation": "provider_security_patch_backup_then_redeploy",
+  "deploymentId": "e78ed79a-6e20-4b5b-9b14-671224b1cb5d",
+  "deploymentStatus": "SUCCESS",
+  "completedAt": "2026-12-10T14:42:12.672Z",
+  "beforeVersion": "18.6",
+  "afterVersion": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "postmasterStartedAt": "2026-12-10T14:42:10.454436Z",
+  "after": {
+    "services": 25,
+    "servicesWithIssues": 0,
+    "recentFailures": 0,
+    "pendingWork": [],
+    "connections": 44,
+    "idleInTransaction": 0,
+    "pgStatStatementsVersion": "1.12"
+  },
+  "preservedBackupIds": [
+    "a9d0057f-1ef3-490b-9815-9f53d3721e5d",
+    "051db463-a287-4986-ab1f-582830f0f0f7"
+  ],
+  "backupSchedules": [
+    "DAILY",
+    "WEEKLY",
+    "MONTHLY"
+  ],
+  "browser": {
+    "path": "/minha-familia",
+    "status": 200,
+    "pageErrors": 0,
+    "ttfbMs": 402.8,
+    "domInteractiveMs": 570.3,
+    "childrenStats": {
+      "status": 200,
+      "ms": 335.7
+    },
+    "note": "Amostras sem throttling, diagnóstico de reconexão; não são percentis ou carga."
+  },
+  "productionChanged": false,
+  "restoreExecuted": false,
+  "note": "Atualização oficial de patch dentro do PostgreSQL 18, sem trocar imagem suportada por imagem manual. O nome da operação prevê backup antes do redeploy; a listagem confirmou os dois snapshots manuais existentes, sem evidência de um terceiro snapshot novo."
+}
