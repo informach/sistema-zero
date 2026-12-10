@@ -58,7 +58,7 @@ describe('o quadro do pacote', () => {
 })
 
 describe('as duas portas', () => {
-  test('ordem e mensagem diferentes: pais por cursos e comunidade, Kids pela Jornada', () => {
+  test('ordem e mensagem diferentes: pais por cursos e comunidade, Kids pelas faixas', () => {
     expect(PORTAS.pais.secoes.map((s) => s.id)).toEqual([
       'cursos',
       'duvidas',
@@ -66,13 +66,18 @@ describe('as duas portas', () => {
       'criar',
     ])
     expect(PORTAS.kids.secoes.map((s) => s.id)).toEqual([
-      'jornada',
+      'faixas',
       'ferramentas',
       'aparelho',
       'para-voce',
     ])
     expect(PORTAS.kids.secoes.at(-1)?.titulo).toBe('E tem mais: o pacote também é para você')
-    expect(PORTAS.kids.secoes[0]?.texto).toContain('8 postos, do Faísca à Lenda')
+    expect(PORTAS.kids.secoes[0]?.titulo).toBe('Trilhas por faixa')
+    expect(PORTAS.kids.secoes.find((section) => section.id === 'ferramentas')?.texto).toContain(
+      'Pensa ajuda a planejar a partir do Construtor',
+    )
+    for (const frase of frases(PORTAS))
+      expect(/jornada|\bpostos\b|\blenda\b/i.test(frase)).toBe(false)
     expect(PORTAS.pais.texto).toContain('mesmo sem filho cadastrado')
     expect(PORTAS.pais.botao).toBe('Ver o pacote da família')
     expect(PORTAS.kids.botao).toBe('Ver o pacote da família')

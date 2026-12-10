@@ -2,7 +2,7 @@
 // por duas portas: a dos pais e a do Kids"; "Conteúdo e ordem diferentes; o quadro do pacote e o
 // preço são idênticos nas duas"). Aqui ficam os textos das duas páginas e o QUADRO, montado uma
 // vez só a partir de `FAMILY_PACKAGE_BOARD` (Core, conferido contra a tabela do Catalog). A
-// página dos pais destaca cursos, trilhas e comunidade; a do Kids, a Jornada do Criador e as
+// página dos pais destaca cursos, trilhas e comunidade; a do Kids, as trilhas por faixa e as
 // ferramentas, com "o pacote também é para você".
 //
 // Copy para a família: dores, desejos e o que ela encontra em cada lugar. Regras e estratégia
@@ -54,31 +54,31 @@ export const PORTAS = Object.freeze({
         id: 'criar',
         titulo: 'Criação de jogos incluída',
         texto:
-          'A criação de jogos está no pacote, para você e para as crianças, quando quiserem. A Jornada de cada pessoa é individual.',
+          'A criação de jogos está no pacote, para você e para as crianças, quando quiserem. Cada pessoa segue suas próprias trilhas e mantém seu progresso.',
       }),
     ]),
   }),
   kids: Object.freeze({
     tituloDaPagina: 'Sistema Zero Família | Para o seu filho criar jogos',
     descricao:
-      'A Jornada do Criador e as ferramentas para a criança criar jogos, num pacote que também é para os pais.',
+      'Trilhas por faixa e ferramentas para a criança criar jogos, num pacote que também é para os pais.',
     sobretitulo: 'Sistema Zero Kids',
     titulo: 'Seu filho aprendendo a criar jogos.',
     texto:
-      'A Jornada do Criador leva a criança de um posto a outro, criando de verdade com as ferramentas do Sistema Zero. E o pacote também é para você.',
+      'Seu filho encontra trilhas por faixa para explorar, aprender e criar jogos com as ferramentas do Sistema Zero. E o pacote também é para você.',
     botao: 'Ver o pacote da família',
     secoes: Object.freeze([
       Object.freeze({
-        id: 'jornada',
-        titulo: 'A Jornada do Criador',
+        id: 'faixas',
+        titulo: 'Trilhas por faixa',
         texto:
-          'Um mapa de 8 postos, do Faísca à Lenda. A criança avança criando, e você acompanha a Jornada dela pela sua conta.',
+          'Trilhas organizadas por faixa, com propostas de criação e ferramentas adequadas a cada etapa. Na sua conta, você acompanha os estudos das crianças.',
       }),
       Object.freeze({
         id: 'ferramentas',
         titulo: 'As ferramentas para criar',
         texto:
-          'Estúdio para programar o jogo, Pinta para desenhar, Molda para modelar em 3D e Pensa para planejar.',
+          'Estúdio para programar o jogo, Pinta para desenhar e Molda para modelar em 3D, com recursos adequados à faixa. O Pensa ajuda a planejar a partir do Construtor.',
       }),
       Object.freeze({
         id: 'aparelho',
