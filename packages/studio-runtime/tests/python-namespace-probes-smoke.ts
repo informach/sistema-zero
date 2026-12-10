@@ -228,7 +228,8 @@ for (const { wrong, renamedFiles } of [
       contextSha256: batch.requestSha256,
       curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
       target: input.snapshot,
-      imports: ['math'],
+      // Explicit imports of this trusted fixture, never inferred provenance.
+      imports: ['math', 'turtle'],
     })
     const sdk = await runIsolatedPythonSdkCuration({
       request,
