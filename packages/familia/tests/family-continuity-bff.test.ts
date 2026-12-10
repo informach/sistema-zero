@@ -1,0 +1,171 @@
+import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import type { GatewayResponse } from '@sistemazero/member-shell/server/gateway'
+import { createFamilyContinuityRoutes } from '../src/server/family-continuity'
+
+const user: SessionUser = {
+  id: randomUUID(),
+  regularSessionId: randomUUID(),
+  email: 'titular@example.invalid',
+  firstName: 'Titular',
+  lastName: 'Sintético',
+  role: 'customer',
+  status: 'active',
+}
+const now = Date.parse('2026-12-10T12:00:00Z')
+const profileId = randomUUID()
+const ownership = {
+  profileId,
+  userId: user.id,
+  confirmedAt: new Date(now).toISOString(),
+  version: 1,
+}
+function setup(session: SessionUser | null = user) {
+  let reply: GatewayResponse<unknown> = { status: 200, body: { ownership: null } }
+  const calls: { path: string; body?: unknown; method?: string }[] = []
+  const routes = createFamilyContinuityRoutes({
+    getSession: async () => session,
+    clock: () => now,
+    gatewayFetch: async <T>(path: string, opts?: { body?: unknown; method?: string }) => {
+      calls.push({ path, ...opts })
+      return reply as GatewayResponse<T>
+    },
+  })
+  return {
+    routes,
+    calls,
+    respond: (value: GatewayResponse<unknown>) => {
+      reply = value
+    },
+  }
+}
+function request(body?: unknown, document = user.regularSessionId, query = '') {
+  return new Request(`https://familia.example.invalid/api/familia/continuidade${query}`, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: {
+      'content-type': 'application/json',
+      ...(document ? { 'x-sz-session': document } : {}),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+}
+
+test('todas as operações exigem a conta própria e o documento da mesma sessão antes do Auth', async () => {
+  for (const session of [
+    null,
+    { ...user, status: 'blocked' as const },
+    { ...user, act: { sub: randomUUID() } } as SessionUser,
+  ]) {
+    const f = setup(session)
+    const handlers = [
+      f.routes.own.GET,
+      f.routes.directory.GET,
+      f.routes.invite.POST,
+      f.routes.withdraw.POST,
+      f.routes.claim.POST,
+      f.routes.delegations.PUT,
+      f.routes.studyCode.POST,
+    ]
+    for (const handler of handlers)
+      expect((await handler(request({}))).status).toBe(session ? 403 : 401)
+    expect(f.calls).toEqual([])
+  }
+  const f = setup()
+  expect((await f.routes.own.GET(request(undefined, randomUUID()))).status).toBe(409)
+  expect(f.calls).toEqual([])
+})
+
+test('a leitura não confunde resposta ausente ou titular alheio com ausência de vínculo próprio', async () => {
+  const f = setup()
+  f.respond({ status: 200, body: { ownership } })
+  const response = await f.routes.own.GET(request())
+  expect(await response.json()).toEqual({ ownership })
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  f.respond({ status: 200, body: { ownership: { ...ownership, userId: randomUUID() } } })
+  expect((await f.routes.own.GET(request())).status).toBe(502)
+  f.respond({ status: 200, body: {} })
+  expect((await f.routes.own.GET(request())).status).toBe(502)
+  f.respond({ status: 404, body: null })
+  expect((await f.routes.own.GET(request())).status).toBe(503)
+})
+
+test('diretório conserva cursor e janela real; resposta vencida ou privada não vira lista vazia', async () => {
+  const f = setup()
+  const page = {
+    items: [],
+    nextCursor: null,
+    checkedAt: new Date(now - 100).toISOString(),
+    validUntil: new Date(now + 1000).toISOString(),
+  }
+  f.respond({ status: 200, body: page })
+  expect(
+    await (
+      await f.routes.directory.GET(request(undefined, user.regularSessionId, '?limit=1'))
+    ).json(),
+  ).toEqual(page)
+  expect(f.calls[0]?.path).toBe('/auth/family-continuity/directory?limit=1')
+  f.respond({ status: 200, body: { ...page, validUntil: new Date(now).toISOString() } })
+  expect((await f.routes.directory.GET(request())).status).toBe(503)
+  f.respond({ status: 200, body: { ...page, contact: 'private@example.invalid' } })
+  expect((await f.routes.directory.GET(request())).status).toBe(503)
+  const before = f.calls.length
+  expect(
+    (await f.routes.directory.GET(request(undefined, user.regularSessionId, '?limit=1&limit=20')))
+      .status,
+  ).toBe(400)
+  expect(
+    (await f.routes.directory.GET(request(undefined, user.regularSessionId, '?userId=alheio')))
+      .status,
+  ).toBe(400)
+  expect(f.calls.length).toBe(before)
+})
+
+test('convite mantém a operação nominal original e recusa ator no formulário ou resposta de outro perfil', async () => {
+  const f = setup()
+  const body = { requestId: randomUUID(), profileId, recipientEmail: 'pessoa@example.invalid' }
+  const view = {
+    requestId: body.requestId,
+    profileId,
+    state: 'pending',
+    expiresAt: new Date(now + 60000).toISOString(),
+    token: 'a'.repeat(64),
+  }
+  f.respond({ status: 200, body: view })
+  expect(await (await f.routes.invite.POST(request(body))).json()).toEqual(view)
+  expect(f.calls[0]).toEqual({ path: '/auth/family-continuity/invitations', method: 'POST', body })
+  expect((await f.routes.invite.POST(request({ ...body, userId: user.id }))).status).toBe(400)
+  expect(f.calls.length).toBe(1)
+  f.respond({ status: 200, body: { ...view, profileId: randomUUID() } })
+  expect((await f.routes.invite.POST(request(body))).status).toBe(502)
+})
+
+test('claim só devolve o vínculo do titular autenticado e preserva a recusa de código sem expor erro interno', async () => {
+  const f = setup()
+  const body = {
+    token: 'a'.repeat(64),
+    code: '012345',
+    policyVersion: 'family-continuity-v1',
+    acknowledgeOwnProfile: true,
+  }
+  f.respond({ status: 200, body: ownership })
+  expect(await (await f.routes.claim.POST(request(body))).json()).toEqual(ownership)
+  f.respond({
+    status: 400,
+    body: { error: { code: 'INVALID_OTP', message: 'O código não confere.' } },
+  })
+  expect(await (await f.routes.claim.POST(request(body))).json()).toEqual({
+    error: { code: 'INVALID_OTP', message: 'O código não confere.' },
+  })
+  f.respond({
+    status: 500,
+    body: { error: { code: 'INTERNAL_ERROR', message: 'SQL private failure' } },
+  })
+  const failed = await f.routes.claim.POST(request(body))
+  expect(failed.status).toBe(503)
+  expect(await failed.text()).not.toContain('SQL')
+  f.respond({ status: 429, body: null, retryAfter: '15' })
+  const limited = await f.routes.claim.POST(request(body))
+  expect(limited.status).toBe(429)
+  expect(limited.headers.get('retry-after')).toBe('15')
+})

@@ -1,0 +1,195 @@
+import {
+  AdultLearnerDelegationCommandSchema,
+  AdultLearnerOwnershipSchema,
+  FamilyContinuityClaimCommandSchema,
+  FamilyContinuityDirectoryPageSchema,
+  FamilyContinuityDirectoryQuerySchema,
+  FamilyContinuityInvitationCommandSchema,
+  FamilyContinuityInvitationViewSchema,
+  FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityWithdrawCommandSchema,
+} from '@sistemazero/core/family-continuity'
+import {
+  documentMatchesParentSession,
+  parentSessionOf,
+} from '@sistemazero/member-shell/lib/parent-session'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import type { CallOpts, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
+import { NextResponse } from 'next/server'
+import { z } from 'zod'
+
+type Deps = {
+  getSession(): Promise<SessionUser | null>
+  gatewayFetch<T = unknown>(
+    path: string,
+    opts?: Pick<CallOpts, 'method' | 'body'>,
+  ): Promise<GatewayResponse<T>>
+  clock?: () => number
+}
+const NO_STORE = { 'cache-control': 'private, no-store' }
+const PREFIX = '/auth/family-continuity'
+const PASSING_CODES = new Set([
+  'VALIDATION_ERROR',
+  'INVALID_OTP',
+  'PARENT_REAUTH_REQUIRED',
+  'UNAUTHORIZED',
+  'PROFILE_NOT_FOUND',
+  'FAMILY_AUTHORITY_UNAVAILABLE',
+  'TOO_MANY_REQUESTS',
+])
+function refuse(code: string, status: number, message?: string, retryAfter?: string | null) {
+  return NextResponse.json(
+    { error: { code, ...(message ? { message } : {}) } },
+    {
+      status,
+      headers: { ...NO_STORE, ...(retryAfter ? { 'retry-after': retryAfter } : {}) },
+    },
+  )
+}
+function upstreamRefusal(result: GatewayResponse<unknown>) {
+  const error = (result.body as { error?: { code?: unknown; message?: unknown } } | null)?.error
+  if (result.status === 429) return refuse('TOO_MANY_REQUESTS', 429, undefined, result.retryAfter)
+  if (
+    result.status >= 400 &&
+    result.status < 500 &&
+    typeof error?.code === 'string' &&
+    PASSING_CODES.has(error.code)
+  )
+    return refuse(
+      error.code,
+      result.status,
+      typeof error.message === 'string' ? error.message.slice(0, 300) : undefined,
+    )
+  if (result.status === 401) return refuse('UNAUTHENTICATED', 401)
+  if (result.status === 403) return refuse('OWN_ACCOUNT_REQUIRED', 403)
+  return refuse('SERVICE_UNAVAILABLE', 503)
+}
+
+/** Preparação do BFF: a conta própria é só o portador. Auth decide vínculo e titularidade. */
+export function createFamilyContinuityRoutes(deps: Deps) {
+  const clock = deps.clock ?? Date.now
+  async function run(req: Request, work: (user: SessionUser) => Promise<Response>) {
+    try {
+      const user = await deps.getSession()
+      if (!user) return refuse('UNAUTHENTICATED', 401)
+      const carrier = parentSessionOf(user)
+      if (!carrier) return refuse('OWN_ACCOUNT_REQUIRED', 403)
+      if (!documentMatchesParentSession(req, carrier)) return refuse('SESSION_CHANGED', 409)
+      return await work(user)
+    } catch {
+      return refuse('SERVICE_UNAVAILABLE', 503)
+    }
+  }
+  function command<B, R>(
+    path: string,
+    method: 'POST' | 'PUT',
+    input: z.ZodType<B>,
+    output: z.ZodType<R>,
+    matches: (value: R, body: B, user: SessionUser) => boolean = () => true,
+  ) {
+    return (req: Request) =>
+      run(req, async (user) => {
+        const body = input.safeParse(await req.json().catch(() => null))
+        if (!body.success) return refuse('INVALID_INPUT', 400)
+        const result = await deps.gatewayFetch(`${PREFIX}${path}`, { method, body: body.data })
+        if (result.status !== 200) return upstreamRefusal(result)
+        const parsed = output.safeParse(result.body)
+        if (!parsed.success || !matches(parsed.data, body.data, user))
+          return refuse('SERVICE_UNAVAILABLE', 502)
+        return NextResponse.json(parsed.data, { headers: NO_STORE })
+      })
+  }
+  return {
+    own: {
+      GET: (req: Request) =>
+        run(req, async (user) => {
+          const result = await deps.gatewayFetch(`${PREFIX}/own`)
+          if (result.status !== 200) return upstreamRefusal(result)
+          const parsed = z
+            .strictObject({ ownership: AdultLearnerOwnershipSchema.nullable() })
+            .safeParse(result.body)
+          if (
+            !parsed.success ||
+            (parsed.data.ownership && parsed.data.ownership.userId !== user.id)
+          )
+            return refuse('SERVICE_UNAVAILABLE', 502)
+          return NextResponse.json(parsed.data, { headers: NO_STORE })
+        }),
+    },
+    directory: {
+      GET: (req: Request) =>
+        run(req, async () => {
+          const search = new URL(req.url).searchParams
+          if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
+            return refuse('INVALID_INPUT', 400)
+          const query = FamilyContinuityDirectoryQuerySchema.safeParse(Object.fromEntries(search))
+          if (!query.success) return refuse('INVALID_INPUT', 400)
+          const params = new URLSearchParams({ limit: String(query.data.limit) })
+          if (query.data.cursor) params.set('cursor', query.data.cursor)
+          const started = clock()
+          const result = await deps.gatewayFetch(`${PREFIX}/directory?${params}`)
+          if (result.status !== 200) return upstreamRefusal(result)
+          const parsed = FamilyContinuityDirectoryPageSchema.safeParse(result.body)
+          const completed = clock()
+          if (
+            !parsed.success ||
+            !Number.isFinite(started) ||
+            !Number.isFinite(completed) ||
+            completed < started ||
+            Date.parse(parsed.data.checkedAt) > completed ||
+            Date.parse(parsed.data.validUntil) <= completed
+          )
+            return refuse('SERVICE_UNAVAILABLE', 503)
+          return NextResponse.json(parsed.data, { headers: NO_STORE })
+        }),
+    },
+    invite: {
+      POST: command(
+        '/invitations',
+        'POST',
+        FamilyContinuityInvitationCommandSchema,
+        FamilyContinuityInvitationViewSchema,
+        (value, body) => value.profileId === body.profileId && value.requestId === body.requestId,
+      ),
+    },
+    withdraw: {
+      POST: command(
+        '/invitations/withdraw',
+        'POST',
+        FamilyContinuityWithdrawCommandSchema,
+        FamilyContinuityInvitationViewSchema,
+        (value, body) =>
+          value.profileId === body.profileId && value.requestId === body.invitationId,
+      ),
+    },
+    claim: {
+      POST: command(
+        '/claim',
+        'POST',
+        FamilyContinuityClaimCommandSchema,
+        AdultLearnerOwnershipSchema,
+        (value, _body, user) => value.userId === user.id,
+      ),
+    },
+    delegations: {
+      PUT: command(
+        '/delegations',
+        'PUT',
+        AdultLearnerDelegationCommandSchema,
+        z.strictObject({ version: z.number().int().positive() }),
+      ),
+    },
+    studyCode: {
+      POST: command(
+        '/study-codes',
+        'POST',
+        FamilyContinuityStudyCodeCommandSchema,
+        z.strictObject({
+          code: z.string().regex(/^[A-Z0-9]{5}-[A-Z0-9]{5}$/),
+          codeExpiresAt: z.iso.datetime(),
+          durationDays: z.literal(30),
+        }),
+      ),
+    },
+  }
+}

@@ -13,6 +13,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import {
   FAMILY_CONTINUITY_POLICY_VERSION,
   FamilyContinuityClaimCommandSchema,
+  FamilyContinuityDirectoryPageSchema,
   familyContinuityMilestones,
 } from '@sistemazero/core/family-continuity'
 import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
@@ -923,7 +924,7 @@ describe.skipIf(!url)(
       const directory = await call('directory', parentHeaders)
       expect(directory.status).toBe(200)
       expect(directory.headers.get('cache-control')).toBe('private, no-store')
-      const directoryBody = await directory.json()
+      const directoryBody = FamilyContinuityDirectoryPageSchema.parse(await directory.json())
       expect(directoryBody).toMatchObject({
         items: [
           {
@@ -934,9 +935,11 @@ describe.skipIf(!url)(
         ],
         nextCursor: null,
       })
-      expect(directoryBody.items[0]).not.toHaveProperty('birthDate')
-      expect(directoryBody.items[0]).not.toHaveProperty('recipientEmail')
-      expect(directoryBody.items[0].invitation).not.toHaveProperty('token')
+      const directoryItem = directoryBody.items[0]
+      if (!directoryItem?.invitation) throw new Error('Convite nominal sintético ausente.')
+      expect(directoryItem).not.toHaveProperty('birthDate')
+      expect(directoryItem).not.toHaveProperty('recipientEmail')
+      expect(directoryItem.invitation).not.toHaveProperty('token')
       expect(await (await call('directory', ownHeaders)).json()).toMatchObject({ items: [] })
       expect((await call('directory?limit=101', parentHeaders)).status).toBe(400)
       expect((await call('directory', { authorization: parentHeaders.authorization })).status).toBe(
