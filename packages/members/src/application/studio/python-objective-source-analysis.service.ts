@@ -87,6 +87,7 @@ export class PythonObjectiveSourceAnalysisService {
     const identityJson = canonicalJson(references.identity)
     const identity = structuredClone(references.identity)
     const subject = studioRuntimeSubject(project)
+    const publicNamespace = input.publicNamespace === true
     const version = project.python.dependencyLock.pythonVersion
     const signal = AbortSignal.any([callerSignal, AbortSignal.timeout(60_000)])
     const candidates = () => {
@@ -100,7 +101,7 @@ export class PythonObjectiveSourceAnalysisService {
             release.manifest.python?.version === version &&
             release.manifest.python.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) &&
             release.manifest.python.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE) &&
-            (!input.publicNamespace ||
+            (!publicNamespace ||
               release.manifest.python.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
           )
         })
@@ -189,7 +190,7 @@ export class PythonObjectiveSourceAnalysisService {
         deployment.distribution.pythonVersion !== version ||
         !deployment.distribution.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) ||
         !deployment.distribution.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE) ||
-        (input.publicNamespace &&
+        (publicNamespace &&
           !deployment.distribution.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
       )
         throw new StudioPythonProjectCheckUnavailableError()
