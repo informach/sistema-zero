@@ -50,13 +50,17 @@ function facts(module?: string, member?: string) {
     },
   })
 }
-async function fixture(options: { copied?: boolean; legacy?: boolean } = {}) {
+async function fixture(options: { copied?: boolean; legacy?: boolean; sprites?: boolean } = {}) {
   const original = await currentPythonDeployment()
   const python = original.release.manifest.python
   if (!python) throw new Error('Python fixture required')
   const features = options.legacy
     ? [PYTHON_PROJECT_MISSION_FEATURE]
-    : [PYTHON_PROJECT_MISSION_FEATURE, PYTHON_PROJECT_MODULE_PROBES_FEATURE]
+    : [
+        PYTHON_PROJECT_MISSION_FEATURE,
+        PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+        ...(options.sprites ? ['python-project-sprite-probes-v1'] : []),
+      ]
   const distribution = { ...original.distribution, features }
   const release = await createStudioRuntimeRelease({
     ...original.release.manifest,
@@ -303,4 +307,31 @@ test('SDK dictionary paths, known module values and ordinary object properties a
       ],
     }),
   ).rejects.toThrow(ProjectSymbolResolutionError)
+})
+
+test('sprite recipes retain verified own-module storage and require their original runtime capability', async () => {
+  const f = await fixture({ sprites: true })
+  const probes = await prepareStudioPythonNamespaceProbes({
+    ...f,
+    requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
+  })
+  expect(probes).toMatchObject([
+    {
+      type: 'projectSprite',
+      address: {
+        path: ['alias', 'value'],
+        modules: [
+          { name: '__main__', file: 'src/main.py' },
+          { name: 'helper', file: 'src/helper.py' },
+        ],
+      },
+    },
+  ])
+  const old = await fixture()
+  await expect(
+    prepareStudioPythonNamespaceProbes({
+      ...old,
+      requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
+    }),
+  ).rejects.toThrow()
 })

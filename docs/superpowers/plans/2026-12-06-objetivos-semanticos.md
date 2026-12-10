@@ -2256,3 +2256,20 @@ star/injeções tardias, fluxo/conceitos JS/Python, composição do julgamento e
 leitores de todos os destinos, consolidação de arranques/meta pública15s, migração
 backup/CAS e confronto do catálogo vivo, integração/qualificação das stagings.
 Sem alteração de fonte/progresso/acesso/recompensa e sem deploy parcial do motor.
+
+
+#### Em execução — identidade de sprites em storage próprio (10/12)
+
+Primeiro recorte de objetos: observar identidade de sprite pelo SDK no storage
+real de módulo próprio, incluindo cópia importada, sem percorrer propriedades
+de um objeto nem trocar storage por origem. A sonda nova conserva arquivo/hash
+e instância de cada módulo, recusa erro de identidade como falha técnica e exige
+capacidade no SDK original. O reconhecimento de tipo não é prova de presença/
+movimento visual nem aprovação; a ligação ao frame autoritativo vem depois.
+
+Reusar o reconhecedor de tipos do SDK e comprovar no executor real, com nomes/
+arquivos renomeados e troca do objeto por algo que só se parece com sprite.
+Manter SDKs anteriores imutáveis: sem capacidade, indisponibilidade explícita,
+sem leitura nominal alternativa. Objetos arbitrários, sprites locais/fluxos e
+compatibilidade completa dos destinos seguem gates de integração. Testes e
+compilação somente no GitHub, sem alteração de projetos/progresso ou deploy.

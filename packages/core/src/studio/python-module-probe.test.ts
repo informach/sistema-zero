@@ -88,3 +88,22 @@ test('missing final storage is an observation with verified owners, not a fabric
     ),
   ).toThrow()
 })
+
+test('sprite handles are bound to the full own-module address and never accepted as scalar or legacy evidence', () => {
+  const probe = readStudioPythonMissionProbe({ type: 'projectSprite', address: address() })
+  const report = {
+    type: 'projectSprite',
+    address: address(),
+    instances: [1, 2],
+    observed: { found: true, objectId: 7 },
+  }
+  expect(verifyStudioPythonMissionObservation(report, probe)).toEqual(report)
+  for (const changed of [
+    { ...report, type: 'sprite' },
+    { ...report, instances: [1] },
+    { ...report, observed: { found: true } },
+    { ...report, observed: { found: false, objectId: 7 } },
+    { ...report, address: { ...address(), path: ['other', 'score'] } },
+  ])
+    expect(() => verifyStudioPythonMissionObservation(changed, probe)).toThrow()
+})

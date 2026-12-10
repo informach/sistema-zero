@@ -304,6 +304,35 @@ class ModuleRegistryTests(unittest.TestCase):
             p.execute()
             self.assertEqual(p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])['observed']['value'], 7)
 
+    def test_sprite_probe_reads_current_storage_and_retains_the_imported_object_copy(self):
+        # Controlled classifier; real SDK type recognition is a separate image gate.
+        with Project({'src/main.py': 'import helper as h\nfrom helper import sprite as copy\nh.sprite = object()',
+                      'src/helper.py': 'class Item: pass\nsprite = Item()'}) as p:
+            p.execute()
+            original = p.main.copy
+            p.observer._sprite_identity = lambda value: id(value) if value is original else None
+            address = p.address(['h', 'sprite'], [p.witness(), p.witness('helper', 'src/helper.py')])
+            changed = p.observer.observe({'type':'projectSprite','address':address})
+            copied = p.observer.observe({'type':'projectSprite','address':p.address(['copy'])})
+            self.assertEqual(changed['observed'], {'found':False})
+            self.assertEqual(copied['observed'], {'found':True,'objectId':id(original)})
+            self.assertEqual(changed['address'], address)
+            self.assertEqual(len(changed['instances']),2)
+            self.assertNotIn('passed',copied)
+
+    def test_sprite_identity_errors_stay_technical_and_require_the_original_adapter(self):
+        with Project({'src/main.py':'sprite=object()'}) as p:
+            p.execute()
+            with self.assertRaises(RuntimeError):
+                p.observer.observe({'type':'projectSprite','address':p.address(['sprite'])})
+            calls=[]
+            p.observer._sprite_identity=lambda value: calls.append(value)
+            invalid=p.address(['sprite'])
+            invalid['modules'][0]['sha256']='a'*64
+            with self.assertRaises(RuntimeError):
+                p.observer.observe({'type':'projectSprite','address':invalid})
+            self.assertEqual(calls,[])
+
     def test_file_budget_does_not_break_legacy_execution(self):
         files = {'src/main.py': 'score = 7'}
         files.update({f'src/unused{i}.py': '' for i in range(REGISTRY.MAX_FILES)})
