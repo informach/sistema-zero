@@ -8,6 +8,16 @@ on:
       - packages/studio-runtime/Dockerfile
       - packages/studio-runtime/scripts/runtime-image-files.ts
       - packages/studio-runtime/scripts/validation-profile.ts
+      # These production sources are read directly by validation-profile.ts.
+      # Keep remote generation reachable when a resolver changes its fingerprint.
+      - 'packages/studio-runtime/src/*.ts'
+      - '!packages/studio-runtime/src/*.test.ts'
+      - 'packages/core/src/studio/*.ts'
+      - '!packages/core/src/studio/*.test.ts'
+      - packages/core/src/creations/utf8.ts
+      - packages/core/src/learning/project-execution.ts
+      - packages/core/src/learning/python-project-execution.ts
+      - packages/core/src/learning/execution-observation.ts
   workflow_dispatch:
 permissions:
   contents: read
