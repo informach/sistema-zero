@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, reuso exato qualificado com ganho medido; julgamento e integração pendentes
+## Estado atual — 10/12, sondas e imports qualificados; julgamento e integração pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,16 +28,16 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python | File-local:26 cenários,13 execuções/4 veredictos; projeção multi-arquivo:53 projetos/109 relatórios,50 candidatos/13 técnicos e46 veredictos; matriz48027429595 com1060 testes e cinco pacotes tipados aprovada | Consumir o curador, matching entre módulos, fluxo/conceitos locais e julgamento |
-| Sondas Python por instância |28 testes nativos,10 observações no SDK real e controles de resultado errado/módulo não carregado; preservados na imagem48027977576 | Consumir a curadoria, caminhos de objetos/sprites, tradução dos candidatos e avaliador/destinos |
+| Resolvedor Python | Papéis file-local e projeção multi-arquivo qualificados; aliases de imports de SDK/funções próprias no Members:100 contratos focais e matriz1096 aprovados | Identidade entre arquivos renomeados, APIs implícitas/star sem binding, fluxo/conceitos locais e julgamento integrado |
+| Sondas Python por instância | Ponte qualificada na imagem48531304829:2 controles/10 observações, API do SDK e cópia de função; resultado errado no helper recusado sem invalidar a cópia correta | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
-| Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais; projeção de imports aprovada e smokes preservados na imagem47901576939 | Consumo da curadoria, matching, consumidores/destinos, coordenação da execução e julgamento |
+| Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |79 contratos focais,8 controles sobre grafos nativos e6 casos SDK reais (direto+adaptador); fonte e SDK atestados conjuntamente, com retirada de mapeamentos antigos | Consolidar arranques/identidades entre snapshots, objetos/injeções tardias, matching, fluxos e julgamento |
+| Consumidor privado Python |100 contratos focais,8 controles sobre grafos nativos e6 casos SDK reais; imports canônicos, cópias e dependências de SDK de referência seladas; matriz completa48531299205 aprovada | Arranques entre alvos compatíveis, arquivos renomeados, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
-| Integração/publicação | Não executadas para este motor | Namespace/imports, consumidores/destinos, critérios e desempenho; nova qualificação da fonte integrada |
+| Integração/publicação | Não executadas para este motor | Matching e fluxos restantes, consumidores/destinos, migração de critérios, desempenho e nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
@@ -1854,7 +1854,7 @@ migração de critérios ou dados/projetos/progresso/recompensas alterados. Pró
 identidade semântica dos imports/APIs, nomes de arquivos e demais fluxos do plano.
 
 
-#### Próximo lote em execução — imports de valores/funções (10/12)
+#### Lote qualificado — imports de valores/funções (10/12)
 
 Conectar `resolveSymbols` a imports sem exigir o alias do modelo. Usar somente a
 origem canônica do namespace curado no SDK original de cada input, ou declaração
@@ -1869,3 +1869,69 @@ como dependências. Atestar só o SDK do learner seria insuficiente: expansão o
 substituição posterior de um lease de referência deve invalidar o resultado.
 Manter contexto/digests/autoridade e limpeza; nenhum gabarito ou esperado no curador.
 Testes primeiro no GitHub, depois implementação e qualificação. Sem ativação parcial.
+
+
+Implementação do lote de imports em d857c006fa, smoke ampliado em9550fcea3d.
+Teste positivo foi publicado antes da implementação emf291987423: matriz
+48530156085 registrou exatamente1 falha esperada no alias válido,37 controles verdes.
+Jobs de tipos ainda em execução desse commit de teste foram cancelados depois de
+capturada a falha; não são aceites. Focal48530847224 APROVADO na implementação:
+20+41+21+18=100 contratos,2 wrappers workerd/SQLite e tipos Core/Members/runtime e
+runtime.test. Inclui API diferente/empate apesar do nome idêntico, alias canônico
+exportado, função própria importada, alteração de dependência sem trocar learner.
+
+A implementação indexa módulos por arquivo, símbolos de referência e candidatos
+por identidade antes de cruzar objetivos; sem scan quadrático objetivo×binding.
+Preflight do SDK de execução antes de curadoria com receita. Resultados de imports
+selam dependências de SDK inicial/solução e atestam novamente antes de emitir/usar.
+Matriz completa48531299205 e imagem48531304829 APROVADAS na fonte9550fcea3d.
+O perfil/SDK não mudaram porque só consumidor Members e smoke de QA foram alterados.
+Sem integração/deploy ou alteração de dados, projetos, progresso e recompensas.
+
+
+Escopo do lote de imports: alias de valor/função explicitamente ligado no módulo,
+com arquivo de storage correspondente entre aluno e modelos. Referências podem
+importar de módulo próprio cujo nome de declaração foi alterado pelo aluno, ou de
+API com origem canônica do SDK. Não cobre módulo/objeto como valor final, arquivos
+renomeados, star/nomes implícitos sem binding comprovado ou injeções tardias.
+Sondas preparadas são candidatos para execução, nunca aprovação por identidade.
+
+Desempenho ainda gate: indexação evita cruzamento quadrático; reuso continua apenas
+pelo pedido de SDK integralmente idêntico. Alvos com ID/revisão distintos conservam
+seus leases e podem exigir várias capturas frias. Não atribuir a este novo caminho
+a latência do benchmark anterior nem a meta15s. Reuso de curadoria entre alvos
+compatíveis precisa de prova própria de configuração/topologia/sombreamento,
+contexto de fonte e atestação multi-alvo antes de mudar essa fronteira.
+
+
+Aceite final dos imports:
+- [Matriz48531299205](https://github.com/informach/sistema-zero/actions/runs/48531299205)
+  COMPLETA APROVADA em9550fcea3da1eb00ad441ea0ff995e06eb793ac2:1096 funcionais/
+  25 grupos,5 PostgreSQL,3 inventário,10 observador/navegador/ciclo, tipos dos5
+  pacotes e runtime.test. Sem somar novamente casos internos SQL/CDP.
+- [Focal48530847224](https://github.com/informach/sistema-zero/actions/runs/48530847224)
+  APROVADO no código d857c006fa:100 contratos em4 grupos,2 wrappers workerd/SQLite,
+  tipos. A frente de referências48530847211 também passou contratos/SQL/tipos.
+- [Imagem48531304829](https://github.com/informach/sistema-zero/actions/runs/48531304829)
+  APROVADA em9550fcea3d:smokes anteriores e2 controles ampliados/10 observações.
+  Alias da API `math.sqrt` aceita os argumentos e retorna3; a função importada no
+  main conserva a soma5 mesmo depois de o helper receber a subtração. O helper
+  incorreto é recusado. Cada cenário confirma compilador/curador/observador parados
+  e destruição dos sandboxes. Nenhuma referência privada executada no observador.
+
+Imagem `studio-runtime-image-9550fcea3da1eb00ad441ea0ff995e06eb793ac2`:511035516 bytes,
+digest ZIP do GitHub(NÃO imageId ou checksum do tar)
+sha256:2208603c42539130755f5efffd106b46f49858570d69b0146a70f830ebec7682.
+SDK2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2 e perfil
+434c2445f7576a33b9be7f8908e6ae63aacad5e0df3bd4e51a163519a0a052c0 preservados.
+Recibos pequenos em `output/objectives-namespace-probes-20261210/import-receipts`;
+nenhum tar/imagem pesado baixado localmente. QA pesada toda no GitHub.
+
+**Próxima sequência:** identidade entre arquivos renomeados e imports de módulos;
+APIs implícitas/star e objetos/sprites/injeções tardias com prova própria; fluxos/
+conceitos locais JS/Python e composição com o julgamento em todos os destinos.
+Consolidar arranques com prova de contexto, medir percurso público/meta15s. Só então
+migração completa de critérios com backup/CAS/reconciliação do inventário e das
+outras frentes, integração local/remota em staging e qualificação atual para produção.
+Não ativar este lote separado nem usar o parser nominal como fallback. Sem mudanças
+em dados/cursos/projetos/progresso/recompensas ou implantação nesta execução.

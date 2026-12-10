@@ -584,3 +584,11 @@ O workflow da imagem publica recibos pequenos `namespace-probes-receipts-<sha>`;
 o tar da imagem permanece no GitHub. Esta é prova dos componentes reais, não do
 fluxo público completo, identidade remota hospedada, migração ou latência percebida.
 Resultados e pendências são registrados no plano dos objetivos semânticos.
+
+
+Ampliação do smoke de sondas (10/12): agora5 observações por cenário. Além do valor
+mutado, cópia e função no helper, observa `math.sqrt` com alias no main e uma função
+própria importada antes da substituição no helper. A cópia importada conserva a soma
+mesmo quando o helper passa a subtrair. São componentes reais/SDK/navegador; o
+mapeador de imports do serviço Members tem controles separados de transporte e
+recibos. Não representar esse smoke como fluxo público completo/S2S hospedado.

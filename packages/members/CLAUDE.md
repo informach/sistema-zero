@@ -6045,7 +6045,7 @@ antes de iniciar curadoria fria. Cache de metadata é local ao lease e por pin c
 para resolver papéis file-local e consultar o nome/storage efetivo do learner.
 Faz uma projeção e um preparo em lote, não duas travessias por objetivo. Papel,
 lookupIndex e alvo entram no mesmo digest das sondas. Ambiguidade, papel ausente,
-import ainda não resolvido ou duas instâncias do módulo não usam nome do modelo
+import sem origem comprovada ou duas instâncias do módulo não usam nome do modelo
 como fallback. O chamador continua obrigado a atestar e retirar em finally.
 
 `prepareStudioPythonNamespaceProbes` confere snapshot/deployment uma vez por lote
@@ -6053,3 +6053,26 @@ e usa trace O(path) para provar cada dono do endereço. Copiar um escalar entre
 módulos exige ler a cópia, não sua declaração de origem. Não importa módulos para
 observar. Caminhos por SDK/objetos/namespace e matching entre arquivos renomeados
 seguem pendentes. Sonda preparada não é execução nem aprovação pedagógica.
+
+
+Imports na resolução privada (10/12, isolado): `resolveSymbols` aceita papel
+`import` para valor/função explicitamente ligado no módulo. Projeta as referências
+com seus próprios SDKs; compara a origem canônica efetivamente curada (inclusive
+aliases de exportação do SDK) ou o papel da declaração própria. Observa o storage
+do learner, inclusive cópia de função importada. Não desempatar pelo nome do modelo,
+pelo mesmo valor escalar ou por importação nova. API diferente, origem opaca e
+múltiplos aliases candidatos são indisponibilidade técnica.
+
+`NamespaceResult.sdkDependencies` sela inputId+recibo de cada referência realmente
+usada. Atestação exige que esses recibos ainda sejam os atuais; expansão posterior
+da solução invalida o resultado derivado mesmo se learner/irmão conservarem seus
+leases. O digest continua sem valor de autorização; acesso/recibos atuais e finally
+retire permanecem obrigatórios. O metadata do SDK de execução é conferido antes
+de curadoria fria quando há receita. Arquivos/módulos/símbolos são indexados uma
+vez por lote; evitar matriz objetivo×binding ou scans por prefixo. Os limites de
+1024 consultas/candidatos e2 dependências privadas são explícitos.
+
+Escopo ainda file-local para o storage: importado pode vir de outro módulo próprio,
+mas o arquivo onde o alias é guardado precisa corresponder ao arquivo de referência.
+Não cobre nomes de arquivos diferentes, module como valor final, star/nomes implícitos
+sem binding comprovado, objetos/sprites ou injeções tardias. Não ativar como grader.

@@ -1067,3 +1067,48 @@ Artefato da imagem511005554 bytes, digest ZIP GitHub(NÃO imageId/tarSHA)
 sha256:8814268d3d733669355de35a5984d57b4f8e605d5a573655b2f7ce9ebb29d909.
 Nenhuma imagem/compilação/teste pesado local. Nenhuma implantação ou escrita em dados.
 O ensaio novo não mede latência pública nem o pipeline hospedado completo.
+
+
+## Imports de valores/funções,10/12
+
+Implementação d857c006fa4ecb7fbc89600be6a039d56b9dc98b, smoke ampliado
+9550fcea3da1eb00ad441ea0ff995e06eb793ac2. Teste publicado antes emf291987423:
+matriz48530156085 registrou1 falha esperada(alias válido ainda recusado) e37
+contratos Members verdes; tipos pendentes do commit de teste foram cancelados
+após registrar a falha, não são aceites. Controles negativos não foram relaxados.
+
+Focal48530847224 APROVADO na implementação:100 contratos(20+41+21+18),2 wrappers
+Bun com workerd/SQLite e tipos Core/Members/runtime/runtime.test. Matriz COMPLETA
+48531299205 APROVADA na fonte9550fcea3d:1096 funcionais/25 grupos,5 PostgreSQL
+reais,3 inventário,10 observador/navegador/ciclo e5 pacotes tipados+runtime.test.
+Inventário150/1974 intacto. Não contar novamente os casos internos SQL/CDP.
+
+Casos novos: nome de import renomeado, API diferente, aliases ambíguos apesar de um
+ter nome do modelo, alias canônico exportado pelo SDK, declaração própria renomeada
+com cópia importada, referência que expande seu SDK sem trocar o do learner.
+O resultado sela dependências de SDK das referências e deixa de ser aceito se uma
+for substituída. Essas provas do consumidor usam transporte/compilador controlados;
+a prova de SDK/navegador real passou no smoke da imagem48531304829.
+
+Sem medição nova de latência. Índices são preparados por lote: arquivos/módulos,
+raízes/declaradores e candidatos por identidade, sem scan objetivo×binding. Reuso
+de captura permanece restrito ao pedido integralmente idêntico. Uma referência
+com ID/revisão diferente mantém curadoria própria; não estender o ganho anterior
+a esse cenário. Meta15s e percurso público continuam gates antes da integração.
+Perfil434c2445… e distribuição2685ec7d… não mudaram; sem geração/contêiner pesado local.
+
+
+Imagem48531304829 APROVADA na fonte9550fcea3da1eb00ad441ea0ff995e06eb793ac2.
+SDK2685ec7d…/perfil434c2445… preservados. Smokes anteriores mantidos, mais2 controles/
+10 observações da ponte: valor7/cópia0, função correta/errada no helper, API SDK com
+alias, cópia de função no main que conserva soma5 mesmo após substituição no helper.
+Esperados ficam no host; julgamento usa o runId verificado. Referências só compiladas,
+nenhum programa protegido no observador e todos os processos/sandboxes limpos.
+
+Recibos pequenos em `output/objectives-namespace-probes-20261210/import-receipts`.
+Artefato de imagem511035516 bytes, digest ZIP GitHub(NÃO imageId ou SHA do tar)
+sha256:2208603c42539130755f5efffd106b46f49858570d69b0146a70f830ebec7682.
+Não baixada a imagem localmente. Tipos/testes/banco/observador da matriz completa
+48531299205 passaram, assim como os contratos/SQL/tipos de referências48530847211.
+Somente documentação mudou depois desse código qualificado. Sem implantação,
+migração ou alteração de dados; nova medição de latência pública continua pendente.
