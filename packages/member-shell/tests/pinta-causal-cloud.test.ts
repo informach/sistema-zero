@@ -9,6 +9,26 @@ const opId = 'd1b1d364-08d2-427b-ad93-182773629af3'
 const sha256 = 'a'.repeat(64)
 const intentHash = 'b'.repeat(64)
 
+it('preserva Retry-After de recusa transitória sem transformá-lo em identificador de item', async () => {
+  const cloud = createPintaCausalCloud({
+    ...scope,
+    signal: new AbortController().signal,
+    fetch: async () =>
+      Response.json(
+        { reason: 'rate-limit' },
+        {
+          status: 429,
+          headers: { 'retry-after': '2' },
+        },
+      ),
+  })
+  await expect(cloud.snapshot()).rejects.toMatchObject({
+    status: 429,
+    itemId: undefined,
+    retryAfterMs: 2000,
+  })
+})
+
 it('settles the exact unit when a commit races abort, and treats a missing receipt as uncertain', async () => {
   const intent: PintaCausalIntent = {
     protocol: 1,

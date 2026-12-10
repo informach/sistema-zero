@@ -1,0 +1,253 @@
+{
+  "creation": {
+    "url": "https://community-kids-staging.up.railway.app/pinta",
+    "events": [],
+    "errors": [],
+    "buttons": [
+      "",
+      "Tamanho: 16 x 16",
+      "",
+      "",
+      "",
+      "Baixar",
+      "Entendi!",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Camada 1",
+      "",
+      "Arcade",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Nova animação",
+      "parado1 quadro",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "statuses": [
+      "Salvo",
+      "Guardando…"
+    ],
+    "canvases": [
+      {
+        "w": 128,
+        "h": 128
+      },
+      {
+        "w": 16,
+        "h": 16
+      },
+      {
+        "w": 16,
+        "h": 16
+      },
+      {
+        "w": 16,
+        "h": 16
+      }
+    ]
+  },
+  "save": {
+    "events": [],
+    "errors": [],
+    "statuses": [
+      "Salvo",
+      ""
+    ],
+    "resources": [
+      {
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "durationMs": 420,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "durationMs": 433,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "durationMs": 494,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/units/90a361cb-2911-40dc-b19a-21b2312a5b18",
+        "durationMs": 425,
+        "status": 404
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/units/reserve",
+        "durationMs": 550,
+        "status": 200
+      },
+      {
+        "path": "/subject-creations/v1/learner_profile/creations/f92250c0-c06a-4293-be23-c4bddc57bfd1/pinta/0863e2df-b944-441f-b8f6-4fc1238826c5/units/8ec15527-6ace-49ab-8d4d-917d4122cd41/1.upload.gz",
+        "durationMs": 594,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/units/90a361cb-2911-40dc-b19a-21b2312a5b18/verify",
+        "durationMs": 1450,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/units/90a361cb-2911-40dc-b19a-21b2312a5b18/commit",
+        "durationMs": 1503,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "durationMs": 425,
+        "status": 200
+      },
+      {
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "durationMs": 428,
+        "status": 200
+      }
+    ]
+  },
+  "recovery": {
+    "events": [
+      {
+        "method": "GET",
+        "path": "/api/criacoes/livres/pinta/sz-pinta-palettes/baixar",
+        "status": 404,
+        "error": {
+          "paletteHead": {
+            "protocol": "palette-cas-v1",
+            "generation": null,
+            "revision": 0,
+            "exists": false,
+            "adopted": false
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/criacoes/livres/pinta/causal/units/1db85083-c6db-43d4-aa58-2f0f56974756",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/criacoes/livres/pinta/causal/units/1db85083-c6db-43d4-aa58-2f0f56974756/verify",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/criacoes/livres/pinta/causal/units/1db85083-c6db-43d4-aa58-2f0f56974756/commit",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/criacoes/livres/pinta/causal/graph",
+        "status": 200
+      }
+    ],
+    "statuses": [
+      "Guardado na sua conta"
+    ],
+    "buttons": [
+      {
+        "name": "Mostrar menu",
+        "text": ""
+      },
+      {
+        "name": null,
+        "text": "Trazer foto"
+      },
+      {
+        "name": null,
+        "text": "Criar novo"
+      },
+      {
+        "name": "Mostrar todos os estilos",
+        "text": "Todos"
+      },
+      {
+        "name": "Mostrar só pixel art",
+        "text": "Pixel art"
+      },
+      {
+        "name": "Mostrar só vetor",
+        "text": "Vetor"
+      },
+      {
+        "name": "Mostrar todos os tipos",
+        "text": "Todos"
+      },
+      {
+        "name": "Mostrar só personagens",
+        "text": "Personagem"
+      },
+      {
+        "name": "Mostrar só cenários",
+        "text": "Cenário"
+      },
+      {
+        "name": "Mostrar só peças",
+        "text": "Peças"
+      },
+      {
+        "name": "Mostrar só mapas",
+        "text": "Mapa"
+      },
+      {
+        "name": null,
+        "text": "Criar novo\nComece um desenho do zero."
+      }
+    ]
+  },
+  "note": "Somente o desenho de QA revisao-staging-20261210. O primeiro 503 não foi tratado como sucesso. Retomada pelo mesmo protocolo após recarregar; nova conferência após deploy pendente."
+}
