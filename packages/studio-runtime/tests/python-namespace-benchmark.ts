@@ -1,0 +1,431 @@
+import assert from 'node:assert/strict'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import {
+  createStudioPythonSdkReceipt,
+  StudioPythonSdkScopeSchema,
+  studioPythonSdkJobId,
+  verifyStudioPythonSdkOpen,
+  verifyStudioPythonSdkReference,
+} from '@sistemazero/core/studio/python-sdk-service'
+import { prepareStudioPythonSourceBatch } from '@sistemazero/core/studio/python-source-analysis'
+import {
+  createStudioPythonSourceReceipt,
+  studioPythonSourceJobId,
+} from '@sistemazero/core/studio/python-source-service'
+import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-python-snapshot'
+import { PythonObjectiveNamespaceService } from '../../members/src/application/studio/python-objective-namespace.service'
+import { capturePythonObjectiveReferences } from '../../members/src/application/studio/python-objective-references'
+import { authoringFixture } from '../../members/tests/fakes/studio-authoring-policy'
+import {
+  buildPythonRuntimeDistribution,
+  PYTHON_RELEASE_BUILD_OPTIONS,
+} from '../../studio/scripts/build-python-runtime'
+import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
+import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
+import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
+
+// Genuine compile-only SDK output and production curation adapters. Receipt/auth
+// authorities and HTTP are controlled QA ports: this is not a hosted-auth or SQL
+// benchmark and not a public end-to-end latency/SLO measurement.
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy benchmark runs on GitHub only')
+const root = path.resolve(import.meta.dirname, '../../..')
+const output = path.join(root, '.cache/private-namespace-benchmark')
+await mkdir(output, { recursive: true })
+const build = await buildPythonRuntimeDistribution({
+  ...PYTHON_RELEASE_BUILD_OPTIONS,
+  vendorDirectory: path.join(
+    process.env.STUDIO_PYTHON_TEST_CACHE ?? path.join(root, '.cache/studio-python-runtime'),
+    'vendor',
+  ),
+  outputDirectory: path.join(
+    process.env.STUDIO_PYTHON_TEST_CACHE ?? path.join(root, '.cache/studio-python-runtime'),
+    'distributions',
+  ),
+})
+const release = await createStudioRuntimeRelease({
+  manifestVersion: 1,
+  profileId: 'namespace-benchmark',
+  releaseId: 'verify-1',
+  programmingLanguage: 'python',
+  kinds: ['classic', 'pro'],
+  modes: ['blocks', 'bridge', 'code'],
+  capabilities: ['execute'],
+  extensions: [],
+  sourceTargets: ['browser', 'desktop'],
+  requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
+  artifacts: build.manifest.files.map(({ path, sha256 }) => ({ path, sha256 })),
+  python: {
+    version: build.manifest.pythonVersion,
+    packages: [],
+    providedModules: build.manifest.providedModules,
+    features: build.manifest.features,
+  },
+})
+const selection = {
+  profileId: release.profileId,
+  releaseId: release.releaseId,
+  manifestSha256: release.manifestSha256,
+}
+const project = (await authoringFixture('python', 'pro')).project
+assert(project.programmingLanguage === 'python' && project.kind === 'pro')
+project.id = 'namespace_benchmark_project'
+project.runtime = selection
+project.installedExtensions = []
+project.python.entrypoint = 'main.py'
+project.python.dependencyLock.runtimeManifestSha256 = selection.manifestSha256
+project.tree = {
+  'main.py': {
+    kind: 'file',
+    content:
+      'from math import sqrt as chosen\nraise RuntimeError("ORIGINAL_PROGRAM_MUST_NOT_EXECUTE")\n',
+  },
+  'requirements.txt': { kind: 'file', content: '' },
+}
+const snapshot = await preparePythonExecutionSnapshot(project)
+const metadata = {
+  ...snapshot,
+  files: snapshot.files.map(({ bytes, ...file }) => ({ ...file, byteLength: bytes.byteLength })),
+}
+const batch = await prepareStudioPythonSourceBatch({
+  version: 1,
+  contextSha256: await sha256Hex('private-namespace-benchmark-v1'),
+  compiler: {
+    manifestSha256: release.manifestSha256,
+    pythonVersion: build.manifest.pythonVersion,
+    pyodideVersion: build.manifest.pyodideVersion,
+  },
+  inputs: ['learner', 'initial', 'solution'].map((id) => ({
+    id,
+    snapshot: structuredClone(metadata),
+  })),
+})
+const readRuntime = async (file: string) => Bun.file(path.join(build.directory, file)).stream()
+const sourceSandbox = await pythonSdkDockerSandbox(
+  path.join(output, 'compile'),
+  'sistemazero-studio-runtime:verify',
+  'source-analysis',
+)
+const compileStarted = performance.now()
+const report = await runIsolatedPythonSourceAnalysis({
+  request: batch,
+  approvedDeployment: { release, distribution: build.manifest },
+  signal: new AbortController().signal,
+  assertCurrent() {},
+  createSandbox: () => sourceSandbox.sandbox,
+  readRuntime,
+  async readSource(_id, file) {
+    const item = snapshot.files.find((item) => item.path === file)
+    assert(item)
+    return new Blob([item.bytes]).stream()
+  },
+})
+assert(sourceSandbox.confirmed())
+const compileMs = performance.now() - compileStarted
+const owner = await sha256Hex(canonicalJson(['benchmark-account', 'benchmark-user']))
+const references = capturePythonObjectiveReferences({
+  userId: 'benchmark-user',
+  accountId: 'benchmark-account',
+  identity: {
+    version: 1,
+    kind: 'lesson-section',
+    id: 'benchmark/section',
+    revision: 'e'.repeat(64),
+  },
+  initial: project,
+  solution: project,
+  async assertCurrent() {},
+})
+const sourceService = {
+  async analyze(input: { signal: AbortSignal }) {
+    let retired = false
+    const check = async () => {
+      input.signal.throwIfAborted()
+      assert(!retired)
+      await references.assertCurrent(input.signal)
+    }
+    await check()
+    const issuedAt = Date.now()
+    const scope = {
+      owner,
+      requestId: crypto.randomUUID(),
+      executionId: crypto.randomUUID(),
+      issuedAt,
+      expiresAt: issuedAt + 900_000,
+      requestSha256: batch.requestSha256,
+      compilerSelection: selection,
+    }
+    const receipt = await createStudioPythonSourceReceipt({
+      version: 1,
+      kind: 'python-source-compilation',
+      reference: {
+        version: 1,
+        kind: 'python-source-analysis',
+        jobId: await studioPythonSourceJobId(scope),
+        generation: crypto.randomUUID(),
+        scope,
+      },
+      contextSha256: batch.contextSha256,
+      compiler: batch.compiler,
+      reportSha256: await sha256Hex(canonicalJson(report)),
+      learner: {
+        projectId: metadata.projectId,
+        revision: metadata.revision,
+        executionRuntimeManifestSha256: selection.manifestSha256,
+        pythonVersion: build.manifest.pythonVersion,
+      },
+    })
+    return {
+      batch: structuredClone(batch),
+      report: structuredClone(report),
+      compilerFeatures: [...build.manifest.features],
+      receipt,
+      assertCurrent: check,
+      async attest() {
+        await check()
+        return structuredClone(receipt)
+      },
+      async retire() {
+        retired = true
+      },
+    }
+  },
+}
+type SdkOpen = Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>
+type SdkReference = Awaited<ReturnType<typeof verifyStudioPythonSdkReference>>
+type SdkReceipt = Awaited<ReturnType<typeof createStudioPythonSdkReceipt>>
+const jobs = new Map<
+  string,
+  { open: SdkOpen; reference: SdkReference; receipt?: SdkReceipt; retired?: boolean }
+>()
+const captures: {
+  iteration: number
+  imports: string[]
+  totalMs: number
+  execMs: number
+  writeMs: number
+  readMs: number
+  cleanupMs: number
+  stoppedAndDestroyed: boolean
+}[] = []
+let iteration = -1
+const fetchImpl = async (
+  input: Parameters<typeof fetch>[0],
+  init?: Parameters<typeof fetch>[1],
+) => {
+  const request = new Request(input, init)
+  assert.equal(request.headers.get('Authorization'), 'Bearer controlled-benchmark-token')
+  const route = new URL(request.url).pathname
+  const body: unknown = await request.json()
+  if (route === '/v1/python/sdk-curations') {
+    const open = await verifyStudioPythonSdkOpen(body)
+    const reference = await verifyStudioPythonSdkReference({
+      version: 1,
+      kind: 'python-sdk-curation',
+      jobId: await studioPythonSdkJobId(open.scope),
+      generation: crypto.randomUUID(),
+      scope: open.scope,
+    })
+    jobs.set(reference.jobId, { open, reference })
+    return Response.json({ ok: true, input: reference })
+  }
+  if (route.endsWith('/remove')) {
+    // Adapter destruction is checked before any success receipt is minted.
+    const scope = StudioPythonSdkScopeSchema.parse(body)
+    const job = jobs.get(await studioPythonSdkJobId(scope))
+    assert(job && canonicalJson(job.open.scope) === canonicalJson(scope))
+    job.retired = true
+    return Response.json({ ok: true, retired: true, cleanupConfirmed: true })
+  }
+  if (route.endsWith('/receipt')) {
+    assert(body && typeof body === 'object' && 'reference' in body)
+    const reference = await verifyStudioPythonSdkReference(body.reference)
+    const job = jobs.get(reference.jobId)
+    assert(job?.receipt && !job.retired)
+    return Response.json({ ok: true, receipt: job.receipt })
+  }
+  assert.equal(route, '/v1/python/sdk-curations/curate')
+  const reference = await verifyStudioPythonSdkReference(body)
+  const job = jobs.get(reference.jobId)
+  assert(job && !job.retired)
+  const owned = await pythonSdkDockerSandbox(
+    path.join(output, 'captures', `${iteration}-${captures.length}`),
+    'sistemazero-studio-runtime:verify',
+  )
+  const phases = { execMs: 0, writeMs: 0, readMs: 0, cleanupMs: 0 }
+  const started = performance.now()
+  const sandbox = {
+    ...owned.sandbox,
+    async exec(...args: Parameters<typeof owned.sandbox.exec>) {
+      const before = performance.now()
+      try {
+        return await owned.sandbox.exec(...args)
+      } finally {
+        phases.execMs += performance.now() - before
+      }
+    },
+    async writeFile(...args: Parameters<typeof owned.sandbox.writeFile>) {
+      const before = performance.now()
+      try {
+        return await owned.sandbox.writeFile(...args)
+      } finally {
+        phases.writeMs += performance.now() - before
+      }
+    },
+    async readFile(...args: Parameters<typeof owned.sandbox.readFile>) {
+      const before = performance.now()
+      try {
+        return await owned.sandbox.readFile(...args)
+      } finally {
+        phases.readMs += performance.now() - before
+      }
+    },
+    async destroy() {
+      const before = performance.now()
+      try {
+        return await owned.sandbox.destroy()
+      } finally {
+        phases.cleanupMs += performance.now() - before
+      }
+    },
+  }
+  const sdk = await runIsolatedPythonSdkCuration({
+    request: job.open.request,
+    approvedDeployment: { release, distribution: build.manifest },
+    bootstrapProjectId: 'namespace_benchmark_bootstrap',
+    signal: request.signal,
+    assertCurrent() {},
+    createSandbox: () => sandbox,
+    readRuntime,
+  })
+  assert(owned.confirmed())
+  captures.push({
+    iteration,
+    imports: [...job.open.request.imports],
+    totalMs: performance.now() - started,
+    ...phases,
+    stoppedAndDestroyed: owned.confirmed(),
+  })
+  job.receipt = await createStudioPythonSdkReceipt({
+    version: 1,
+    kind: 'python-sdk-namespace',
+    reference,
+    configuration: '1'.repeat(64),
+    contextSha256: job.open.request.contextSha256,
+    curatorSha256: job.open.request.curatorSha256,
+    target: {
+      projectId: metadata.projectId,
+      revision: metadata.revision,
+      runtimeManifestSha256: selection.manifestSha256,
+    },
+    sdkSha256: await sha256Hex(canonicalJson(sdk)),
+  })
+  return Response.json({ ok: true, sdk, receipt: job.receipt })
+}
+const service = new PythonObjectiveNamespaceService({
+  sourceAnalysis: sourceService,
+  runtimeUrl: 'https://controlled-benchmark.invalid',
+  runtimeToken: 'controlled-benchmark-token',
+  fetchImpl,
+})
+let golden: string | undefined
+const samples: {
+  totalMs: number
+  captures: number
+  execMs: number
+  writeMs: number
+  cleanupMs: number
+}[] = []
+for (iteration = -3; iteration < 10; iteration++) {
+  const before = captures.length
+  const started = performance.now()
+  const lease = await service.analyze({
+    userId: 'benchmark-user',
+    accountId: 'benchmark-account',
+    project,
+    checks: [],
+    references,
+    signal: new AbortController().signal,
+    async authorize() {
+      return {}
+    },
+  })
+  try {
+    const results = []
+    for (const id of ['learner', 'initial', 'solution'] as const)
+      results.push(await lease.resolve(id, [{ module: '__main__', path: ['chosen'] }]))
+    await lease.attest(results)
+    const stable = results.map(({ inputId, modules, lookups }) => ({ inputId, modules, lookups }))
+    for (const result of results) {
+      const lookup = result.lookups[0]
+      assert(lookup?.status === 'candidate')
+      assert.deepEqual(lookup.value, { kind: 'external', module: 'math', name: 'sqrt' })
+    }
+    const digest = await sha256Hex(canonicalJson(stable))
+    if (golden === undefined) golden = digest
+    assert.equal(digest, golden, 'namespace results must be stable for every real SDK capture')
+  } finally {
+    await lease.retire()
+  }
+  const current = captures.slice(before)
+  if (iteration >= 0)
+    samples.push({
+      totalMs: performance.now() - started,
+      captures: current.length,
+      execMs: current.reduce((sum, item) => sum + item.execMs, 0),
+      writeMs: current.reduce((sum, item) => sum + item.writeMs, 0),
+      cleanupMs: current.reduce((sum, item) => sum + item.cleanupMs, 0),
+    })
+  console.log(
+    JSON.stringify({
+      namespaceBenchmarkIteration: iteration,
+      captures: current.length,
+      totalMs: performance.now() - started,
+    }),
+  )
+  jobs.clear()
+}
+const baselineFile = process.env.NAMESPACE_BASELINE_JSON
+if (baselineFile) {
+  const baseline = JSON.parse(await readFile(baselineFile, 'utf8'))
+  assert.equal(golden, baseline.goldenSha256)
+  assert.equal(metadata.revision, baseline.targetRevision)
+  assert.equal(build.hash, baseline.sdkSha256)
+}
+const percentile = (percent: number) => {
+  const sorted = samples.map((item) => item.totalMs).sort((a, b) => a - b)
+  const value = sorted[Math.ceil(sorted.length * percent) - 1]
+  assert(value !== undefined)
+  return value
+}
+const summary = {
+  version: 1,
+  sourceSha: process.env.GITHUB_SHA,
+  authority:
+    'controlled QA authorization/receipt ports; real compile-only SDK and production SDK adapters',
+  scope:
+    'three identical full snapshots, sequential resolution, no public HTTP/SQL/real-user latency claim',
+  warmups: 3,
+  runs: samples.length,
+  goldenSha256: golden,
+  targetRevision: metadata.revision,
+  sdkSha256: build.hash,
+  compileOnceMs: compileMs,
+  p50Ms: percentile(0.5),
+  p95Ms: percentile(0.95),
+  p99Ms: percentile(0.99),
+  samples,
+  captures,
+}
+await writeFile(path.join(output, 'summary.json'), JSON.stringify(summary, null, 2))
+console.log(
+  JSON.stringify({
+    namespaceBenchmark: true,
+    p50Ms: summary.p50Ms,
+    p95Ms: summary.p95Ms,
+    goldenSha256: golden,
+    capturesPerRun: samples.map((item) => item.captures),
+  }),
+)

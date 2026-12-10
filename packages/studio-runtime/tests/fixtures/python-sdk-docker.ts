@@ -6,11 +6,20 @@ import { writePrivatePythonFile } from './python-private-files'
 
 /** Remote QA port for the production adapter. A create reservation is awaited by
  * cleanup so a late Docker creation cannot escape an earlier cancellation. */
-export async function pythonSdkDockerSandbox(directory: string, image: string) {
+export async function pythonSdkDockerSandbox(
+  directory: string,
+  image: string,
+  operation: 'sdk-curation' | 'source-analysis' = 'sdk-curation',
+) {
   assert.equal(process.env.GITHUB_ACTIONS, 'true')
   await mkdir(directory, { recursive: true })
   await chmod(directory, 0o777)
   const name = `sdk-service-${crypto.randomUUID().replaceAll('-', '')}`
+  const driver =
+    operation === 'sdk-curation'
+      ? '/opt/sz-runtime/python-sdk-curation.mjs'
+      : '/opt/sz-runtime/python-source-analysis.mjs'
+  const workspace = operation === 'sdk-curation' ? 'python-inspection' : 'python-source-analysis'
   let disposed = false,
     confirmed = false
   let reservation: Promise<void> | undefined, destruction: Promise<void> | undefined
@@ -24,7 +33,7 @@ export async function pythonSdkDockerSandbox(directory: string, image: string) {
     return { exitCode, stdout, stderr }
   }
   function target(input: string) {
-    const match = /^\/workspace\/python-inspection\/[a-f0-9]{32}(?:\/(.*))?$/.exec(input)
+    const match = new RegExp(`^/workspace/${workspace}/[a-f0-9]{32}(?:/(.*))?$`).exec(input)
     if (!match) throw new Error('Unexpected private SDK workspace')
     const resolved = path.resolve(directory, match[1] ?? '')
     if (resolved !== directory && !resolved.startsWith(`${directory}${path.sep}`))
@@ -62,7 +71,7 @@ export async function pythonSdkDockerSandbox(directory: string, image: string) {
     },
     async exec(input, options) {
       check()
-      assert.equal(input, 'node /opt/sz-runtime/python-sdk-curation.mjs')
+      assert.equal(input, `node ${driver}`)
       assert.equal(target(options.cwd), directory)
       if (reservation) throw new Error('SDK producer may execute only once')
       reservation = (async () => {
@@ -93,7 +102,7 @@ export async function pythonSdkDockerSandbox(directory: string, image: string) {
           '--entrypoint',
           'node',
           image,
-          '/opt/sz-runtime/python-sdk-curation.mjs',
+          driver,
         ])
         assert.equal(created.exitCode, 0, created.stderr)
       })()

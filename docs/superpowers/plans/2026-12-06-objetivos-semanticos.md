@@ -1643,3 +1643,27 @@ sondas e julgar todos os destinos. Preservar os pins originais e a atestação c
 Continuam migração integral de critérios com backup/CAS, reconciliação dos cadastros,
 desempenho completo(meta15s), integração às duas stagings, nova qualificação da fonte
 integrada e só então produção. Sem fallback nominal e sem promover o motor incompleto.
+
+
+#### Lote em andamento — reduzir capturas SDK idênticas (10/12/2026)
+
+Primeira alavanca: reunir somente alvos COMPLETAMENTE idênticos dentro do mesmo lote
+privado. Chave inclui projectId, revisão, pin/configuração, entrypoint/extensões/lock,
+diretórios e todo o manifesto de arquivos/tamanhos/hashes. Não se compartilha só por
+pin ou por semelhança do código. Isso atende especialmente inicial/solução que são
+o mesmo snapshot de fallback, sem reatribuir comprovante a outra revisão. Casos com
+pins, IDs, revisões ou topologia diferentes continuam separados.
+
+- [ ] Baseline remoto do consumidor:3 aquecimentos/10 amostras; compilação real
+  compile-only no SDK e capturas pelo adaptador/driver de produção, p50/p95/p99,
+  contagem de arranques e tempos de execução/materialização/leitura/limpeza.
+  Autoridade/auth/HTTP/recibos do harness são portas de QA controladas; não alegar
+  latência pública, SQL hospedado ou login real. Salvar golden dos mapeamentos.
+- [ ] Confirmar gargalo e registrar a prova de equivalência/ordem/empate; só então
+  implementar o reuso exato, propagando expansão/invalidação a todos os IDs do grupo.
+- [ ] Controle de cancelamento/retirada e comprovação dos alvos diferentes separados.
+- [ ] Repetir amostras no mesmo SDK/revisão, conferir golden e qualificação final.
+
+Reuso de ambientes apenas compatíveis, com revisões diferentes, não faz parte dessa
+primeira alavanca: exigirá contrato explícito de evidência por alvo. O relatório
+atual não autoriza trocar o target ou projectRevision de um comprovante existente.

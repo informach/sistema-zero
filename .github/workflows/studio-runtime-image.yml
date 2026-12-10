@@ -18,6 +18,14 @@ on:
       - 'packages/studio-runtime/runtime/validation-profile.json'
   workflow_dispatch:
     inputs:
+      namespace_benchmark:
+        description: 'Mede o consumidor privado com SDK real: 3 aquecimentos, 10 amostras; sem implantação'
+        type: boolean
+        default: false
+      namespace_baseline_run_id:
+        description: 'Opcional: run do baseline para conferir golden/SKD/revisão sem baixar imagem localmente'
+        type: string
+        default: ''
       curation_only:
         description: 'Somente curadoria no SDK preservado; exige artefato/run e NÃO qualifica uma imagem nova'
         type: boolean
@@ -109,6 +117,25 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/download-artifact@v4
+        if: inputs.namespace_benchmark == true && inputs.namespace_baseline_run_id != ''
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.namespace_baseline_run_id }}
+          name: private-namespace-benchmark
+          path: .cache/namespace-baseline
+      - name: Medir consumidor privado com SDK exato e autoridade de QA identificada
+        if: inputs.namespace_benchmark == true
+        env:
+          NAMESPACE_BASELINE_JSON: ${{ inputs.namespace_baseline_run_id != '' && format('{0}/.cache/namespace-baseline/summary.json', github.workspace) || '' }}
+        run: bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.namespace_benchmark == true
+        with:
+          name: private-namespace-benchmark
+          path: .cache/private-namespace-benchmark/summary.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Empacotar somente a imagem qualificada e seus recibos
         run: |
           set -euo pipefail
