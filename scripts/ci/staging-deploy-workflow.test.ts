@@ -14,7 +14,7 @@ const { jobs } = Bun.YAML.parse(workflow) as {
     string,
     {
       'timeout-minutes': number
-      strategy?: { matrix?: { shard?: number[] } }
+      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[] } }
       steps: Array<{ name: string; run?: string; 'timeout-minutes'?: number }>
     }
   >
@@ -192,6 +192,19 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression, not JavaScript interpolation.
   ).toEqual(['bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4'])
   expect(deploy).toContain('studio-e2e-webkit,')
+  // Firefox conserva os 77 casos e os prazos; os dois runners são necessários para o deploy.
+  expect(jobs['studio-e2e-firefox']!.strategy).toEqual({
+    'fail-fast': false,
+    matrix: { shard: [1, 2] },
+  })
+  expect(
+    jobs['studio-e2e-firefox']!.steps.filter((step) =>
+      step.run?.includes('bunx playwright test --project=firefox'),
+    ).map((step) => step.run),
+  ).toEqual([
+    `bunx playwright test --project=firefox --grep-invert @webgl --shard=\${{ matrix.shard }}/2`,
+  ])
+  expect(deploy).toContain('studio-e2e-firefox,')
   expect(
     jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Verificar cancelamento Python por RPC no runtime real',

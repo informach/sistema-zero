@@ -1381,11 +1381,17 @@ jobs:
           include-hidden-files: true
 
   studio-e2e-firefox:
-    name: studio-e2e-firefox
+    name: studio-e2e-firefox-${{ matrix.shard }}
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # The complete suite plus 100 native room restarts exceeded one runner's 20m.
+    # Preserve every case and its deadline; distribute them across isolated runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v5
 
@@ -1410,15 +1416,15 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps firefox
 
-      - name: E2E de segurança no Firefox
+      - name: E2E de segurança no Firefox (shard ${{ matrix.shard }}/2)
         working-directory: packages/studio
-        run: bunx playwright test --project=firefox --grep-invert @webgl
+        run: bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2
 
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: studio-playwright-firefox
+          name: studio-playwright-firefox-${{ matrix.shard }}
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 

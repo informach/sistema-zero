@@ -336,3 +336,18 @@ isolado de workspace escolar. Reproduções locais nos mesmos limites passaram, 
 em 4,85 s e 8,28 s. Firefox terminou 76 testes sem falha (um skip já previsto), mas o job atingiu
 seu limite total de 20 min. Não foram relaxados limites nem alteradas as respectivas suítes.
 O conjunto com as expectativas nativas atualizadas ainda deve passar pelo CI remoto.
+
+### Capacidade do runner Firefox
+
+A rodada `48589114349` confirmou a passagem remota dos dois timeouts isolados anteriores,
+mas repetiu o prazo total do Firefox. O log separa a causa: os 100 reinícios nativos do
+Multiplayer consomem 5,8 min; com as demais provas e o preparo, um único runner não termina
+consistentemente nos 20 min. A suíte passa a usar dois shards isolados, como os demais motores,
+sem alterar nenhum caso, prazo individual, número de ciclos ou limite de job. `fail-fast: false`
+preserva a execução de ambos; o deploy espera o job matricial inteiro, e a promoção agora exige
+explicitamente os dois nomes da mesma tentativa. Os artefatos também distinguem os shards.
+
+As listas reais do Playwright conferem 77 casos: 39 + 38, união exata e nenhuma duplicação ou
+omissão. Passaram 131 testes das guardas de CI/promoção (847 asserções), incluindo a recusa de
+cada shard com falha. Biome e diff-check passaram. A alteração é de distribuição do CI;
+nenhum código de aplicação mudou. A prova remota ainda deve validar o workflow consolidado.
