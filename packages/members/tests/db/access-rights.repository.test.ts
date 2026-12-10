@@ -81,8 +81,11 @@ async function failureCode(action: () => Promise<unknown>) {
   try {
     await action()
   } catch (cause) {
-    if (cause && typeof cause === 'object' && 'code' in cause && typeof cause.code === 'string')
-      return cause.code
+    let error: unknown = cause
+    for (let depth = 0; depth < 8 && error && typeof error === 'object'; depth++) {
+      if ('code' in error && typeof error.code === 'string') return error.code
+      error = 'cause' in error ? error.cause : null
+    }
     throw cause
   }
   throw new Error('A operação deveria ter sido recusada.')
@@ -190,6 +193,93 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
       } finally {
         await admin.end({ timeout: 2 })
       }
+    }
+  })
+
+  test('o marco familiar é opcional no legado, íntegro em pares e não encerra uma alocação ativa', async () => {
+    const input = command({ kind: 'family', familyId }),
+      allocationId = randomUUID(),
+      until = new Date(now.getTime() + 60_000),
+      { db } = current()
+    await repository.applySource(input, now)
+    await repository.allocate(
+      { operationId: randomUUID(), allocationId, source: input.source, profileId: randomUUID() },
+      now,
+    )
+    const [legacy] = await db
+      .select()
+      .from(profileAllocations)
+      .where(eq(profileAllocations.id, allocationId))
+    expect(legacy).toMatchObject({ familyDependentUntil: null, familyDependencyAgeVersion: null })
+    for (const fields of [
+      { familyDependentUntil: until },
+      { familyDependencyAgeVersion: 1 },
+      { familyDependentUntil: until, familyDependencyAgeVersion: 0 },
+    ])
+      expect(
+        await failureCode(() =>
+          db.update(profileAllocations).set(fields).where(eq(profileAllocations.id, allocationId)),
+        ),
+      ).toBe('23514')
+    expect(
+      await failureCode(() =>
+        db.execute(sql`update ${profileAllocations}
+        set family_dependent_until='infinity'::timestamptz,family_dependency_age_version=1
+        where id=${allocationId}::uuid`),
+      ),
+    ).toBe('23514')
+    await db
+      .update(profileAllocations)
+      .set({ familyDependentUntil: until, familyDependencyAgeVersion: 1 })
+      .where(eq(profileAllocations.id, allocationId))
+    const [bounded] = await db
+      .select()
+      .from(profileAllocations)
+      .where(eq(profileAllocations.id, allocationId))
+    expect(bounded).toMatchObject({
+      state: 'active',
+      endsAt: null,
+      familyDependentUntil: until,
+      familyDependencyAgeVersion: 1,
+    })
+    const index = await db.execute(sql`select i.indisvalid,i.indisready from pg_index i
+      join pg_class c on c.oid=i.indexrelid join pg_namespace n on n.oid=c.relnamespace
+      where n.nspname='members' and c.relname='profile_allocations_family_dependency_due_idx'`)
+    expect([...index]).toEqual([{ indisvalid: true, indisready: true }])
+  })
+
+  test('prazo de dependente não é gravado em fonte manual ou em alocação institucional', async () => {
+    const { db } = current()
+    for (const kind of ['manual', 'institution'] as const) {
+      const input = command(
+        kind === 'institution'
+          ? { kind: 'institution', institutionId: randomUUID() }
+          : { kind: 'family', familyId },
+      )
+      const source = {
+        ...input.source,
+        kind: kind === 'manual' ? ('manual' as const) : ('purchase' as const),
+      }
+      const allocationId = randomUUID()
+      await repository.applySource(
+        { ...input, source, grants: input.grants.map((grant) => ({ ...grant, source })) },
+        now,
+      )
+      await repository.allocate(
+        { operationId: randomUUID(), allocationId, source, profileId: randomUUID() },
+        now,
+      )
+      expect(
+        await failureCode(() =>
+          db
+            .update(profileAllocations)
+            .set({
+              familyDependentUntil: new Date(now.getTime() + 60_000),
+              familyDependencyAgeVersion: 1,
+            })
+            .where(eq(profileAllocations.id, allocationId)),
+        ),
+      ).toBe('23514')
     }
   })
 

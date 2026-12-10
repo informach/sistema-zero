@@ -184,6 +184,18 @@ describe.skipIf(!url)(
       ])
       expect(after.records).toEqual(before.records)
       expect(after.checkedAt).toBe(boundary)
+      // O provisionamento precisa do marco antes de admitir. Ler o fato nunca conclui a admissão.
+      await db
+        .update(profiles)
+        .set({ admissionState: 'pending' })
+        .where(eq(profiles.id, s.profile.id))
+      expect((await readAt(new Date(boundary))).records).toEqual(before.records)
+      const [pending] = await db.select().from(profiles).where(eq(profiles.id, s.profile.id))
+      expect(pending?.admissionState).toBe('pending')
+      await db
+        .update(profiles)
+        .set({ admissionState: 'ready' })
+        .where(eq(profiles.id, s.profile.id))
       expect(profile?.accountUserId).toBe(s.profile.creator.id)
       expect(profile?.status).toBe('active')
       expect(

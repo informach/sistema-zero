@@ -12,7 +12,10 @@ import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
 import { profiles } from './schema'
 
-/** Fatos privados para Members: não concede licença, guarda ou visibilidade da aprendizagem. */
+/**
+ * Fatos privados para Members, inclusive antes de concluir a reserva do perfil.
+ * Admissão/licença continuam em suas autoridades; ler o marco não torna o cadastro pronto.
+ */
 export class DrizzleFamilyDependencyFactsRepository {
   constructor(
     private readonly db: Database,
@@ -39,7 +42,6 @@ export class DrizzleFamilyDependencyFactsRepository {
             and(
               inArray(profiles.id, [...request.profileIds]),
               eq(profiles.status, 'active'),
-              eq(profiles.admissionState, 'ready'),
               eq(profiles.custodyKind, 'family_account'),
               isNotNull(profiles.familyId),
               lte(profiles.createdAt, window.now),

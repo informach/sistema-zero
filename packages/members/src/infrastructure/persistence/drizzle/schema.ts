@@ -5922,6 +5922,10 @@ export const profileAllocations = members.table(
     state: text('state').notNull(),
     startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
     endsAt: timestamp('ends_at', { withTimezone: true }),
+    /** Marco financeiro do dependente; não preenche endsAt enquanto a alocação está ativa. */
+    familyDependentUntil: timestamp('family_dependent_until', { withTimezone: true }),
+    /** Versão do nascimento no Auth que fundamentou o marco; não é autoridade parental. */
+    familyDependencyAgeVersion: integer('family_dependency_age_version'),
   },
   (t) => [
     foreignKey({
@@ -5947,10 +5951,20 @@ export const profileAllocations = members.table(
       'profile_allocations_interval_check',
       sql`${t.endsAt} is null or ${t.endsAt} >= ${t.startsAt}`,
     ),
+    check(
+      'profile_allocations_family_dependency_ck',
+      sql`(${t.familyDependentUntil} is null and ${t.familyDependencyAgeVersion} is null)
+        or (${t.familyDependentUntil} is not null and ${t.familyDependencyAgeVersion} is not null
+          and ${t.familyDependencyAgeVersion} > 0 and isfinite(${t.familyDependentUntil})
+          and ${t.sourceKind} = 'purchase' and ${t.beneficiaryKind} = 'family')`,
+    ),
     uniqueIndex('profile_allocations_active_uq')
       .on(t.sourceKind, t.sourceId, t.profileId)
       .where(sql`${t.state} = 'active'`),
     index('profile_allocations_profile_idx').on(t.profileId, t.state),
+    index('profile_allocations_family_dependency_due_idx')
+      .on(t.familyDependentUntil, t.id)
+      .where(sql`${t.state} = 'active' and ${t.familyDependentUntil} is not null`),
   ],
 )
 
