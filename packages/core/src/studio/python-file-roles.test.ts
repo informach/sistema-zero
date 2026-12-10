@@ -245,3 +245,45 @@ test('a full valid SDK inventory plus own modules keeps the namespace module bud
   })
   expect(roles.target(0, 'helper.py')).toBe('calculo.py')
 })
+
+test('star exports do not multiply import history or reject a valid projection', () => {
+  const bindings = facts()
+  bindings.imports = Array.from({ length: 100 }, () => ({
+    kind: 'star',
+    scope: 's0',
+    module: 'sdk',
+    level: 0,
+  }))
+  if (!bindings.namespace) throw new Error('Namespace required')
+  bindings.namespace.events = bindings.imports.map((_, index) => ({ kind: 'import', index }))
+  const namespace = prepareStudioPythonNamespace({
+    revision: 'b'.repeat(64),
+    runtimeManifestSha256: 'a'.repeat(64),
+    compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+    entrypoint: 'main.py',
+    directories: [],
+    files: [{ path: 'main.py', bindings }],
+    sdk: {
+      runtimeManifestSha256: 'a'.repeat(64),
+      projectRevision: 'b'.repeat(64),
+      mainGlobals: [],
+      builtins: [],
+      modules: [
+        {
+          name: 'sdk',
+          kind: 'module',
+          preloaded: false,
+          starExports: 'public',
+          members: Array.from({ length: 256 }, (_, index) => ({
+            name: `value${index}`,
+            module: null,
+          })),
+        },
+      ],
+    },
+  })
+  expect(namespace.importGraph()).toHaveLength(100)
+  expect(namespace.lookup({ module: '__main__', path: ['value255'] })).toMatchObject({
+    value: { kind: 'external', module: 'sdk', name: 'value255' },
+  })
+})
