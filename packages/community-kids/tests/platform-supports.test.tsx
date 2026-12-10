@@ -80,10 +80,9 @@ test('somente leitura não altera preferências; participação não é autoriza
   }
 })
 test('aviso dos 25 preserva continuidade e a dispensa fica no próprio perfil', async () => {
-  globalThis.fetch = Object.assign(
-    mock(async () => new Response('{}')),
-    { preconnect: originalFetch.preconnect },
-  )
+  const acknowledgment = Promise.withResolvers<Response>()
+  const save = mock((_input: RequestInfo | URL, _init?: RequestInit) => acknowledgment.promise)
+  globalThis.fetch = Object.assign(save, { preconnect: originalFetch.preconnect })
   const view = render(
     <PlatformSupports viewerId="a" band="realizador" readOnly={false}>
       <AgeContinuationNotice adultHref="https://example.com/adultos" />
@@ -91,7 +90,14 @@ test('aviso dos 25 preserva continuidade e a dispensa fica no próprio perfil', 
   )
   expect(view.getByText(/Seu acesso e seus trabalhos neste perfil continuam/)).toBeTruthy()
   fireEvent.click(view.getByRole('button', { name: 'Continuar por aqui' }))
-  await waitFor(() => expect(view.queryByRole('complementary')).toBeNull())
+  expect(save).toHaveBeenCalledTimes(1)
+  expect(JSON.parse(String(save.mock.calls[0]?.[1]?.body))).toEqual({
+    platform: { version: 1, age25NoticeDismissed: true },
+  })
+  expect(new Headers(save.mock.calls[0]?.[1]?.headers).get('x-sz-viewer')).toBe('a')
+  expect(view.queryByRole('complementary') !== null).toBe(true)
+  acknowledgment.resolve(new Response('{}'))
+  await waitFor(() => expect(view.queryByRole('complementary') === null).toBe(true))
 })
 test('aviso só começa nos 25 do próprio perfil com data válida', () => {
   const profile = { id: 'a', birthDate: '2001-12-10' }
