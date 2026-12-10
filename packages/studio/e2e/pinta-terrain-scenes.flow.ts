@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const directory = resolve(root, '.tmp/pinta-terrain-e2e')
@@ -89,7 +90,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByLabel('Terreno', { exact: true }).selectOption({ label: 'Terra e grama' })
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   const tool = (name: string) => page.getByRole('button', { name, exact: true }).click()
@@ -235,7 +236,7 @@ test('espalhar peças conserva a semente, a densidade e um desfazer por gesto', 
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('checkbox', { name: 'Espalhar com o pincel', exact: true }).check()
   const density = page.getByRole('slider', { name: /^Densidade/ })
   await density.focus()
@@ -312,7 +313,9 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveValue('start')
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   const initial = map(await backup(page), 'bosque-iniciante')
   const land = initial.layers[0]!
   const prepared = page.getByText('Preparar as peças do terreno', { exact: true })

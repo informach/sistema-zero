@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { expect, type Locator, type Page, test } from '@playwright/test'
 import { COPY } from '../../pinta/src/core/copy'
 import { isObjectLayer, isTileLayer, type PintaAsset } from '../../pinta/src/core/project'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const directory = resolve(root, '.tmp/pinta-keyboard-e2e')
@@ -72,7 +73,7 @@ test('pintar por teclado: pixel real, linha, cancelamento, seleção, cópia e r
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Chão', exact: true }).click()
   const grid = page.getByRole('img', { name: COPY.tiles.mapGrid, exact: true })
   await page.getByRole('button', { name: 'Voltar', exact: true }).focus()
@@ -148,7 +149,7 @@ test('mapa rolado: cursor visível e deslocamento herdado aplicado uma vez', asy
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Chão', exact: true }).click()
   const grid = page.getByRole('img', { name: COPY.tiles.mapGrid, exact: true })
   await page.getByRole('button', { name: 'Voltar', exact: true }).focus()
@@ -231,7 +232,7 @@ test('terreno pronto por teclado: materiais, borracha, retângulo, balde e hist�
   expect((await readMap()).layers).not.toEqual(painted.layers)
   await page.keyboard.press('Control+z')
   expect((await readMap()).layers).toEqual(painted.layers)
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   const earth = page.getByRole('button', { name: 'Pintar Grama e terra, cor 2', exact: true })
   await earth.focus()
   await earth.press('Enter')
@@ -297,7 +298,9 @@ test('marcador sem ponteiro: Tab, Enter, campos, Esc, histórico e reabertura', 
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('start')
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   const objects = page.getByRole('button', { name: 'Objetos', exact: true })
   await objects.focus()
   await objects.press('Enter')

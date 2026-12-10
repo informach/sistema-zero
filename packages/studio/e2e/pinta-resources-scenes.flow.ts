@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 import { isObjectLayer, isTilesetKind, type TilemapAsset } from '../../pinta/src/core/project'
 import { importPintaJson } from '../../pinta/src/export/projectJson'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const fixture = resolve(root, '.tmp/pinta-resources-e2e/resources.pinta.json')
@@ -41,7 +42,7 @@ test('espalhar arte privada religa cada cópia e conserva recursos no cancelamen
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   await page.getByRole('button', { name: 'Escolher o objeto Placa QA', exact: true }).click()
   async function saved() {
@@ -157,7 +158,7 @@ test('recursos: escolher animação, fixar, desfazer/refazer e reabrir com os me
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   const picture = page.getByRole('img', { name: 'Árvore QA', exact: true })
   await expect(picture).toBeVisible()
@@ -238,7 +239,7 @@ test('mapa autocontido de 48 px abre sem originais e cola objetos na grade corre
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   await page.getByRole('button', { name: 'Escolher o objeto Árvore QA', exact: true }).click()
   await page.getByRole('button', { name: 'Copiar', exact: true }).click()
@@ -290,7 +291,7 @@ test('copiar para outro mapa após reabrir leva a versão privada e desfaz os da
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   await page.getByRole('button', { name: 'Escolher o objeto Árvore QA', exact: true }).click()
   await page.getByRole('button', { name: 'Copiar', exact: true }).click()
@@ -335,7 +336,7 @@ test('colar entre mapas religa propriedades de objetos e a cadeia de versões pr
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   await page.getByRole('button', { name: 'Escolher o objeto Placa QA', exact: true }).click()
   async function saved(name: string) {

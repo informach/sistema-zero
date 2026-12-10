@@ -13,6 +13,7 @@ import {
 import { galleryToPintaJson, importPintaJson } from '../../pinta/src/export/projectJson'
 import { exportPintaScene } from '../../pinta/src/export/scene'
 import { objectBounds } from '../../pinta/src/tiles/objectGeometry'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..'),
   directory = resolve(root, '.tmp/pinta-level-design-e2e')
@@ -66,7 +67,7 @@ test('modelo girado: guardar pela oficina, reutilizar vinculado, desfazer e reab
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   const art = page.getByRole('button', { name: 'Pôr personagem-da-vila no mapa', exact: true })
   await art.focus()
@@ -168,7 +169,7 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('advanced')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   async function field(label: string, value: string) {
     await page.getByLabel(label, { exact: true }).fill(value)

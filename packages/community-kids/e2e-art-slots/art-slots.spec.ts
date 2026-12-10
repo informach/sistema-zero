@@ -251,6 +251,7 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   await page.getByRole('button', { name: 'Caixa', exact: true }).click()
   await expect(triangulos).not.toHaveText('0 de 2000 triângulos')
   const soCaixa = await lerTriangulos()
+  await page.getByRole('button', { name: 'Mais formas', exact: true }).click()
   await page.getByRole('button', { name: 'Cone', exact: true }).click()
   await expect.poll(lerTriangulos, { timeout: 30_000 }).toBeGreaterThan(soCaixa)
   // E parou de mudar: duas leituras seguidas iguais.
