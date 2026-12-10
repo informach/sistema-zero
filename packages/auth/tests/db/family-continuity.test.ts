@@ -43,6 +43,7 @@ import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persis
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
+import { DrizzleProfileAdultNoticeRepository } from '../../src/infrastructure/persistence/drizzle/profile-adult-notice.repository'
 import {
   consentPolicies,
   familyAccounts,
@@ -288,6 +289,44 @@ describe.skipIf(!url)(
       expect((await preflight.read(preflightRequest)).facts.profiles.total).toBe(0)
       expect((await confirm(await capture())).state).toBe('confirmed')
       expect((await new DrizzleUserRepository(db).findById(s.parent.userId))?.isActive()).toBe(true)
+    })
+
+    test('o aviso usa responsável nominal e apelido público, sem fallback ao criador ou aviso após titularidade própria', async () => {
+      const s = await setup(),
+        db = fixture.connection.db,
+        notices = new DrizzleProfileAdultNoticeRepository(db)
+      const query = { birthDateFrom: s.birthDate, birthDateTo: s.birthDate, limit: 200 }
+      await db
+        .update(profiles)
+        .set({ name: 'Nome Civil Reservado', publicNickname: null })
+        .where(eq(profiles.id, s.profile.id))
+      const current = async () =>
+        (await notices.listCandidates(query)).find((row) => row.profileId === s.profile.id)
+      expect(await current()).toMatchObject({
+        accountUserId: s.parent.userId,
+        guardianEmail: s.parent.user.email,
+        profileName: 'Seu familiar',
+      })
+      await db
+        .update(profiles)
+        .set({ publicNickname: 'Apelido aprovado' })
+        .where(eq(profiles.id, s.profile.id))
+      expect((await current())?.profileName).toBe('Apelido aprovado')
+      await db
+        .update(profileGuardians)
+        .set({ state: 'revoked' })
+        .where(eq(profileGuardians.profileId, s.profile.id))
+      expect(await current()).toBeUndefined()
+      await db
+        .update(profileGuardians)
+        .set({ state: 'active' })
+        .where(eq(profileGuardians.profileId, s.profile.id))
+      await db.update(users).set({ status: 'blocked' }).where(eq(users.id, s.parent.userId))
+      expect(await current()).toBeUndefined()
+      await db.update(users).set({ status: 'active' }).where(eq(users.id, s.parent.userId))
+      expect(await current()).toBeDefined()
+      await s.repository.claim(s.owner, s.claim)
+      expect(await current()).toBeUndefined()
     })
 
     test('a exclusão parental não atravessa os 18: propósito expira no aniversário e pedidos antigos param antes dos pares', async () => {

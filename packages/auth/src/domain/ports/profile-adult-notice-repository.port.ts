@@ -1,7 +1,6 @@
 /**
- * Perfil ATIVO com data de nascimento na faixa pedida e AINDA sem aviso de 18 anos, com o
- * responsável (conta dona, `profiles.account_user_id`) ativo. Vale também para o
- * perfil-padrão legado (`id = id da conta`): o responsável sai sempre de `account_user_id`.
+ * Perfil ativo sem titularidade própria nem aviso anterior. Destinatário nominal confirmado;
+ * ponte pelo criador somente no legado sem histórico de guarda. Nome é só o apelido público.
  */
 export interface AdultNoticeCandidate {
   profileId: string

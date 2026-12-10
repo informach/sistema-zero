@@ -1633,7 +1633,7 @@ export const seeds = [
     }),
   },
   // Perfil Kids que fez 18 anos (20/10/2026), enviado pelo AUTH ao responsável. E-mail só.
-  // CONTRATO: `nome` (primeiro nome do responsável), `nome_perfil` e `link` (área adulta).
+  // CONTRATO: `nome` (responsável nominal), `nome_perfil` (apelido público) e `link` do Família.
   {
     key: 'profile-turned-18',
     channel: 'email' as const,
@@ -1641,17 +1641,19 @@ export const seeds = [
     subject: '{{nome_perfil}} fez 18 anos',
     variables: ['nome', 'nome_perfil', 'link'],
     body: emailLayout({
-      preheader:
-        'O perfil Kids continua com a sua assinatura, e agora existe também a área adulta.',
+      preheader: 'O histórico continua no mesmo perfil; agora o acesso passa ao titular.',
       title: '{{nome_perfil}} fez 18 anos',
       content: [
         p(
-          'Olá, {{nome}}. {{nome_perfil}} fez 18 anos, e o perfil Kids continua funcionando enquanto a sua assinatura estiver ativa.',
+          'Olá, {{nome}}. {{nome_perfil}} fez 18 anos. O histórico, os projetos e a autoria continuam no mesmo perfil.',
         ),
         p(
-          'Agora {{nome_perfil}} também pode ter uma conta própria na área adulta. Ela começa nova, usa o mesmo Estúdio, e os projetos continuam no perfil Kids.',
+          'Confirme o vínculo familiar para que o titular associe seu próprio contato e confirme a continuidade. A confirmação normal é automática; divergências ou recuperação podem ser tratadas com a equipe.',
         ),
-        ctaButton('Conhecer a área adulta', '{{link}}'),
+        p(
+          'A partir dos 18, o acompanhamento depende das permissões escolhidas pelo titular, que pode retirá-las. O benefício familiar pode continuar até os 24 anos completos; aos 25, o histórico fica disponível na área Família, sem nova cobrança automática.',
+        ),
+        ctaButton('Confirmar a continuidade', '{{link}}'),
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque é responsável por um perfil Kids na sua conta.',

@@ -1026,12 +1026,13 @@ export async function createApplication(env: Env): Promise<Application> {
   let purgeTimer: ReturnType<typeof setInterval> | null = null
   let purgeCycle: Promise<void> | null = null
 
-  // Aviso de 18 anos: e-mail único ao responsável; o perfil segue funcionando.
+  // Continuidade aos 18: aviso ao responsável nominal, com link do próprio ambiente.
   const notifyAdultProfiles = new NotifyAdultProfilesService(
     new DrizzleProfileAdultNoticeRepository(db),
     messaging,
     () => new Date(),
     logger,
+    env.COMMUNITY_URL,
   )
   // Sem Messaging configurado o job NÃO sobe: o cliente nulo resolveria o envio e o aviso seria
   // registrado como dado sem e-mail nenhum (o dedupe é para sempre).

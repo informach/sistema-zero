@@ -11,12 +11,10 @@ import {
 
 export const PROFILE_TURNED_18_TEMPLATE = 'profile-turned-18'
 
-/**
- * Oferta de continuidade da área adulta (página pública do funil). O auth não tem env do funil;
- * segue o padrão de constante do `links.ts` do app Kids.
- */
-export const ADULT_AREA_URL =
-  'https://sistemazero.com.br/pro/comunidade-dos-criadores/oferta/continuar?utm_source=email&utm_medium=email&utm_campaign=perfil-18'
+/** O ambiente fornece a origem: o aviso não leva a uma oferta ou a outro ambiente. */
+export function familyContinuityUrl(familiaUrl: string) {
+  return new URL('/minha-familia/continuidade', familiaUrl).toString()
+}
 
 /** Mesmo fallback dos avisos do Members para o responsável sem primeiro nome. */
 const GUARDIAN_NAME_FALLBACK = 'Responsável'
@@ -48,7 +46,7 @@ export interface NotifyAdultProfilesOptions {
  * Um ciclo do aviso de 18 anos (quem chama segura o advisory lock entre réplicas). Para cada
  * perfil ativo cujo 18º aniversário (dia civil de São Paulo) caiu nos últimos
  * `ADULT_NOTICE_LOOKBACK_DAYS` dias e ainda sem registro: envia `profile-turned-18` ao e-mail
- * da conta dona e registra DEPOIS do envio. Crash entre os dois: o retry reenvia com a MESMA
+ * do responsável nominal atual e registra DEPOIS do envio. Crash entre os dois: o retry reenvia com a MESMA
  * idempotencyKey e o Messaging deduplica. Falha de envio não registra; o próximo ciclo tenta
  * de novo enquanto o aniversário estiver na janela. O perfil NUNCA é alterado.
  */
@@ -58,6 +56,7 @@ export class NotifyAdultProfilesService {
     private readonly messaging: MessagingClient,
     private readonly clock: () => Date,
     private readonly logger: Logger,
+    private readonly familiaUrl: string,
     private readonly opts: NotifyAdultProfilesOptions = {},
   ) {}
 
@@ -87,7 +86,11 @@ export class NotifyAdultProfilesService {
         await this.messaging.sendEmail({
           templateKey: PROFILE_TURNED_18_TEMPLATE,
           recipient: { name: nome, email: candidate.guardianEmail },
-          variables: { nome, nome_perfil: candidate.profileName, link: ADULT_AREA_URL },
+          variables: {
+            nome,
+            nome_perfil: candidate.profileName,
+            link: familyContinuityUrl(this.familiaUrl),
+          },
           idempotencyKey: `${PROFILE_TURNED_18_TEMPLATE}-${candidate.profileId}`,
         })
         await this.notices.markNotified({

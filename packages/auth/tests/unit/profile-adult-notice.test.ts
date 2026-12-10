@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import type { Logger } from '@sistemazero/core/logging'
 import {
-  ADULT_AREA_URL,
   adultNoticeJobState,
+  familyContinuityUrl,
   NotifyAdultProfilesService,
   PROFILE_TURNED_18_TEMPLATE,
 } from '../../src/application/maintenance/notify-adult-profiles.service'
@@ -147,6 +147,8 @@ function candidate(overrides: Partial<AdultNoticeCandidate> = {}): AdultNoticeCa
   }
 }
 
+const FAMILIA_URL = 'https://familia.example.invalid'
+
 describe('NotifyAdultProfilesService', () => {
   const noon = (day: string) => new Date(`${day}T15:00:00Z`)
 
@@ -158,6 +160,7 @@ describe('NotifyAdultProfilesService', () => {
       messaging,
       () => noon('2026-10-20'),
       silentLogger,
+      FAMILIA_URL,
     )
 
     expect(await service.runCycle()).toEqual({ sent: 1, failed: 0 })
@@ -165,12 +168,12 @@ describe('NotifyAdultProfilesService', () => {
       {
         templateKey: PROFILE_TURNED_18_TEMPLATE,
         recipient: { name: 'Ana', email: 'mae@example.com' },
-        variables: { nome: 'Ana', nome_perfil: 'Lia', link: ADULT_AREA_URL },
+        variables: { nome: 'Ana', nome_perfil: 'Lia', link: familyContinuityUrl(FAMILIA_URL) },
         idempotencyKey: 'profile-turned-18-11111111-1111-4111-8111-111111111111',
       },
     ])
-    expect(ADULT_AREA_URL).toBe(
-      'https://sistemazero.com.br/pro/comunidade-dos-criadores/oferta/continuar?utm_source=email&utm_medium=email&utm_campaign=perfil-18',
+    expect(familyContinuityUrl(FAMILIA_URL)).toBe(
+      'https://familia.example.invalid/minha-familia/continuidade',
     )
     expect(repo.notices.get('11111111-1111-4111-8111-111111111111')).toEqual({
       accountUserId: '22222222-2222-4222-8222-222222222222',
@@ -194,6 +197,7 @@ describe('NotifyAdultProfilesService', () => {
       messaging,
       () => noon('2026-10-20'),
       silentLogger,
+      FAMILIA_URL,
     ).runCycle()
     expect(messaging.sent).toHaveLength(1)
     expect(repo.notices.get(candidate().profileId)?.turnedAdultOn).toBe('2026-10-17')
@@ -208,6 +212,7 @@ describe('NotifyAdultProfilesService', () => {
       messaging,
       () => noon(day.value),
       silentLogger,
+      FAMILIA_URL,
     )
     await service.runCycle()
     expect(messaging.sent).toHaveLength(0)
@@ -221,7 +226,13 @@ describe('NotifyAdultProfilesService', () => {
     const repo = new FakeAdultNoticeRepository([candidate({ birthDate: '2008-10-21' })])
     const messaging = new FakeMessagingClient()
     const now = { value: new Date('2026-10-21T02:59:00Z') }
-    const service = new NotifyAdultProfilesService(repo, messaging, () => now.value, silentLogger)
+    const service = new NotifyAdultProfilesService(
+      repo,
+      messaging,
+      () => now.value,
+      silentLogger,
+      FAMILIA_URL,
+    )
     await service.runCycle()
     expect(messaging.sent).toHaveLength(0)
     now.value = new Date('2026-10-21T03:00:00Z')
@@ -239,6 +250,7 @@ describe('NotifyAdultProfilesService', () => {
       messaging,
       () => noon('2026-10-20'),
       logger,
+      FAMILIA_URL,
     )
     messaging.failNext = true
     expect(await service.runCycle()).toEqual({ sent: 0, failed: 1 })
@@ -257,6 +269,7 @@ describe('NotifyAdultProfilesService', () => {
       messaging,
       () => noon('2026-10-20'),
       silentLogger,
+      FAMILIA_URL,
     ).runCycle()
     expect(messaging.sent[0]?.variables.nome).toBe('Responsável')
     expect(messaging.sent[0]?.recipient.name).toBe('Responsável')
@@ -273,6 +286,7 @@ describe('NotifyAdultProfilesService', () => {
       messaging,
       () => noon('2026-10-20'),
       silentLogger,
+      FAMILIA_URL,
     )
     await service.runCycle(() => messaging.sent.length === 0)
     expect(messaging.sent).toHaveLength(1)

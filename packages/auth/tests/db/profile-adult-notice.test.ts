@@ -5,7 +5,7 @@ import type { Logger } from '@sistemazero/core/logging'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import {
-  ADULT_AREA_URL,
+  familyContinuityUrl,
   NotifyAdultProfilesService,
 } from '../../src/application/maintenance/notify-adult-profiles.service'
 import { adultNoticeBirthDateRange } from '../../src/domain/profile/adult-notice'
@@ -26,6 +26,7 @@ import { FakeMessagingClient } from '../fakes/in-memory'
  * sempre, payload do e-mail e o advisory lock de sessão. Mesmo banco/skip do
  * `repositories.test.ts` (`TEST_DATABASE_URL` ou `sistemazero_test` na :5433), e só LOCAL.
  */
+const FAMILIA_URL = 'https://familia.example.invalid'
 const TEST_DB_NAME = 'sistemazero_test'
 const FALLBACK_URL = 'postgres://postgres:postgres@localhost:5433/sistemazero'
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
@@ -121,9 +122,9 @@ describe.skipIf(!testDatabaseUrl)('aviso de 18 anos no Postgres real', () => {
     const id = input.id ?? randomUUID()
     await conn.sql`
       insert into auth.profiles
-        (id, account_user_id, name, birth_date, status, admission_state, sort_order, created_at, updated_at)
+        (id, account_user_id, name, public_nickname, birth_date, status, admission_state, sort_order, created_at, updated_at)
       values
-        (${id}, ${input.accountUserId}, ${input.name}, ${input.birthDate},
+        (${id}, ${input.accountUserId}, ${input.name}, ${input.name}, ${input.birthDate},
          ${input.status ?? 'active'}, 'ready', 0, now(), now())`
     return id
   }
@@ -176,12 +177,13 @@ describe.skipIf(!testDatabaseUrl)('aviso de 18 anos no Postgres real', () => {
       messaging,
       () => noonSaoPaulo('2026-10-20'),
       silentLogger,
+      FAMILIA_URL,
     ).runCycle()
     expect(messaging.sent).toEqual([
       {
         templateKey: 'profile-turned-18',
         recipient: { name: 'Carla', email: conta.email },
-        variables: { nome: 'Carla', nome_perfil: 'Theo', link: ADULT_AREA_URL },
+        variables: { nome: 'Carla', nome_perfil: 'Theo', link: familyContinuityUrl(FAMILIA_URL) },
         idempotencyKey: `profile-turned-18-${accountId}`,
       },
     ])
@@ -197,6 +199,7 @@ describe.skipIf(!testDatabaseUrl)('aviso de 18 anos no Postgres real', () => {
       messaging,
       () => noonSaoPaulo(day.value),
       silentLogger,
+      FAMILIA_URL,
     )
 
     await service.runCycle()
@@ -207,7 +210,7 @@ describe.skipIf(!testDatabaseUrl)('aviso de 18 anos no Postgres real', () => {
     expect(messaging.sent[0]?.variables).toEqual({
       nome: 'Ana',
       nome_perfil: 'Lia',
-      link: ADULT_AREA_URL,
+      link: familyContinuityUrl(FAMILIA_URL),
     })
     const [row] = await conn.sql`
       select account_user_id, turned_adult_on::text as turned_adult_on
@@ -232,6 +235,7 @@ describe.skipIf(!testDatabaseUrl)('aviso de 18 anos no Postgres real', () => {
       messaging,
       () => noonSaoPaulo('2026-10-20'),
       silentLogger,
+      FAMILIA_URL,
     )
     messaging.failNext = true
     expect(await service.runCycle()).toEqual({ sent: 0, failed: 1 })

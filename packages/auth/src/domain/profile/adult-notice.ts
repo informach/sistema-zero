@@ -1,14 +1,15 @@
+import { birthdayForAge, isCalendarDay } from '@sistemazero/core/age-bands'
+import { FAMILY_AUTONOMY_AGE } from '@sistemazero/core/family-continuity'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 
 /**
- * Aviso aos responsáveis quando um perfil Kids completa 18 anos. Regra de produto: o perfil
- * NUNCA é cortado (um perfil válido não perde acesso ao completar 18 anos — ver
- * `ProfileAggregate.setBirthDate`); só o responsável recebe UM e-mail apontando a área adulta.
+ * Aviso de continuidade aos 18: o histórico permanece no perfil e o acesso passa ao titular.
+ * O aviso não concede guarda adulta nem contrata um novo plano.
  *
  * Datas são dias civis `YYYY-MM-DD`. "Hoje" é o dia civil de São Paulo, a mesma régua da
  * idade no agregado (`assertBirthDate`).
  */
-export const ADULT_AGE = 18
+export const ADULT_AGE = FAMILY_AUTONOMY_AGE
 
 /**
  * Quantos dias para trás um aniversário de 18 anos ainda gera o aviso. Cobre o job atrasado,
@@ -17,19 +18,14 @@ export const ADULT_AGE = 18
 export const ADULT_NOTICE_LOOKBACK_DAYS = 7
 
 const DAY_MS = 86_400_000
-const DAY_KEY = /^(\d{4})-(\d{2})-(\d{2})$/
-
 function parseDayKey(value: string): { year: number; month: number; day: number } | null {
-  const match = DAY_KEY.exec(value)
-  if (!match) return null
-  const year = Number(match[1])
-  const month = Number(match[2])
-  const day = Number(match[3])
-  const utc = new Date(Date.UTC(year, month - 1, day))
-  // Rejeita datas que o Date normalizaria (ex.: 2020-02-31).
-  if (utc.getUTCFullYear() !== year || utc.getUTCMonth() !== month - 1 || utc.getUTCDate() !== day)
-    return null
-  return { year, month, day }
+  return isCalendarDay(value)
+    ? {
+        year: Number(value.slice(0, 4)),
+        month: Number(value.slice(5, 7)),
+        day: Number(value.slice(8)),
+      }
+    : null
 }
 
 function toDayKey(utcMs: number): string {
@@ -46,10 +42,7 @@ function addDays(dayKey: string, days: number): string {
  * ainda não fez aniversário; em 01/03 já fez). `null` para data ilegível.
  */
 export function adultBirthday(birthDate: string): string | null {
-  const parsed = parseDayKey(birthDate)
-  if (!parsed) return null
-  // Date.UTC normaliza 29/02 inexistente para 01/03.
-  return toDayKey(Date.UTC(parsed.year + ADULT_AGE, parsed.month - 1, parsed.day))
+  return isCalendarDay(birthDate) ? birthdayForAge(birthDate, ADULT_AGE) : null
 }
 
 /** Primeiro dia (inclusive) da janela de aviso que termina em `today`. */
