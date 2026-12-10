@@ -43,7 +43,6 @@ export default async function CriarPage() {
     ageBandsReadonly().catch(() => null),
   ])
   const ordered = ORDEM.flatMap((id) => tools.filter((tool) => tool.id === id))
-  const earned = tools.filter((tool) => tool.state === 'available')
   const primeira = ordered.find(opens)
   const aviso = nextBandToolsLine(
     learner,
@@ -110,8 +109,8 @@ export default async function CriarPage() {
         </p>
       ) : null}
 
-      {earned.length ? (
-        <div className="rounded-[1.75rem] bg-card p-5 md:p-7">
+      {ordered.length ? (
+        <div id="acervo" className="rounded-[1.75rem] bg-card p-5 md:p-7">
           <Suspense
             fallback={
               <p role="status" className="font-semibold text-muted-foreground text-sm">
@@ -119,7 +118,7 @@ export default async function CriarPage() {
               </p>
             }
           >
-            <CreatorWorks available={earned.map((tool) => tool.id)} />
+            <CreatorWorks available={ordered.filter(opens).map((tool) => tool.id)} />
           </Suspense>
         </div>
       ) : null}

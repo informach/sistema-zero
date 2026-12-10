@@ -87,14 +87,15 @@ export function kidsPlatformPresentation(band: AgeBand | null): KidsPlatformPres
   }
 }
 
-export type HomeEvidence = 'empty' | 'started' | 'complete' | 'unavailable'
-export type KidsHomeState = 'start' | 'resume' | 'review' | 'unavailable'
+export type HomeEvidence = 'empty' | 'started' | 'complete' | 'history' | 'unavailable'
+export type KidsHomeState = 'start' | 'resume' | 'review' | 'return' | 'unavailable'
 
 /** Uma fonte positiva basta para retomar; fontes incompletas nunca comprovam uma estreia. */
 export function kidsHomeState(evidence: readonly HomeEvidence[]): KidsHomeState {
   if (evidence.includes('started')) return 'resume'
   if (evidence.length === 0 || evidence.includes('unavailable')) return 'unavailable'
   if (evidence.includes('complete')) return 'review'
+  if (evidence.includes('history')) return 'return'
   return 'start'
 }
 

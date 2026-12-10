@@ -45,7 +45,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
 
 - [x] Completar o contexto privado dedicado e preferências persistidas de
   plataforma, incluindo apoio de acesso e escolha de visualização.
-- [ ] Completar o carregador do Início com tentativas e criações, além dos cursos;
+- [x] Completar o carregador do Início com tentativas e criações, além dos cursos;
   ligar a máquina de estados às fontes reais. Preservar trabalhos locais.
 - [ ] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
   aulas. Não inventar pré-requisitos, progresso, conteúdo ou bloqueios.
@@ -85,3 +85,10 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
 Contexto privado dedicado com prazo de transporte de 1,5 s, independente da gamificação. Preferências de plataforma em namespace próprio no JSONB existente, sem migration, preservando cor e editores em atualizações concorrentes. Leitura não grava defaults; escrita recusa downgrade e dono/faixa no corpo.
 
 Review independente em `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-001/`: dois achados altos, resolvidos e rechecados (diretiva Client Component e prazo de transporte). SQL real: 9 testes passaram em PostgreSQL17 descartável. Core: 10 testes; Members: 19 testes unitários e 8 de integração; BFF: 19 testes. Tipos Core passaram. Tipos Members passaram após corrigir um fake sem o novo método. Controles visíveis das preferências ficam no lote 4.
+
+
+## Lote 2 Início com estados e fontes reais
+
+Cursos, tentativas e metadados de acervo próprio independentes de licença de edição. Não abrir editor nem baixar blobs no Início. Estado adicional de retorno para histórico encerrado sem alegar conclusão ou primeira visita. Trabalho conhecido continua disponível com falha parcial; páginas só de lápides com cursor continuam incompletas. Acervo sem edição tem destino de consulta no Criar. Preferência guided/explore ordena escolhas.
+
+Review independente reviews-002: 3 achados (2 altos, 1 médio), corrigidos e revalidados. Kids 23 testes (modelo, interface, leitor, fronteiras), Core10 e cliente Members4 passaram. Biome passou. Tipo Kids havia passado antes das correções finais; uma nova execução está em andamento. Navegador e integração completa continuam no lote6.

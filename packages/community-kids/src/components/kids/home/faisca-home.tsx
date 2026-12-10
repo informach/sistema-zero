@@ -1,9 +1,7 @@
-import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { CircleHelp, Palette, Route } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import type { GamificationMeView, MissionsMeView } from '@/lib/types'
 
 /** Entrada Faísca reconstruída: decisão concreta, apoio acionável e navegação direta. */
 export function FaiscaHome({
@@ -13,9 +11,6 @@ export function FaiscaHome({
 }: {
   greetName: string | null
   continueSlot: ReactNode
-  view: LearnerTracksView | null
-  gamification: GamificationMeView | null
-  missions: MissionsMeView | null
   pintaAvailable: boolean
 }) {
   const greeting = greetName ? `Olá, ${greetName}!` : 'Olá!'

@@ -1,0 +1,67 @@
+import { expect, test } from 'bun:test'
+import type { CallOpts, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
+import { readHomeLearningData } from '../src/lib/home-data-read'
+import { homeModel } from '../src/lib/home-model'
+
+async function load(
+  options: { failAttempts?: boolean; tombstones?: boolean; oldWork?: boolean } = {},
+) {
+  const calls: { path: string; opts?: CallOpts }[] = []
+  const read = async <T>(path: string, opts?: CallOpts): Promise<GatewayResponse<T>> => {
+    calls.push({ path, opts })
+    if (options.failAttempts && path === '/members/activity-attempts') throw new Error('offline')
+    let body: unknown =
+      path === '/members/courses'
+        ? { viewMode: 'study', courses: [] }
+        : path === '/members/activity-attempts'
+          ? []
+          : {}
+    if (path.startsWith('/members/creations/'))
+      body = {
+        items:
+          path.endsWith('/pinta') && options.oldWork
+            ? [
+                {
+                  itemId: 'antigo',
+                  name: 'Desenho guardado',
+                  itemUpdatedAt: '2026-12-01T12:00:00Z',
+                },
+              ]
+            : options.tombstones
+              ? [{ itemId: 'apagado', deletedAt: '2026-12-01' }]
+              : [],
+        nextCursor: options.tombstones ? 'proxima' : null,
+      }
+    return { status: 200, body: body as T }
+  }
+  const result = await readHomeLearningData({
+    read,
+    tracks: async () => null,
+    creative: async () => ({
+      learner: null,
+      gamification: null,
+      tools: [
+        { id: 'pinta', state: 'not-included', owned: false, opensAt: null },
+        { id: 'molda', state: 'available', owned: true, opensAt: null },
+      ],
+    }),
+  })
+  return { result, calls }
+}
+
+test('consulta o acervo próprio mesmo sem licença para uma nova criação', async () => {
+  const { result, calls } = await load({ oldWork: true })
+  const model = homeModel(result.sources)
+  expect(model.state).toBe('resume')
+  expect(model.primary?.title).toBe('Desenho guardado')
+  expect(model.primary?.href).toBe('/criar#acervo')
+  expect(result.sources.availableTools.map((tool) => tool.title)).toEqual(['Molda'])
+  expect(calls.filter((call) => call.path.startsWith('/members/creations/'))).toHaveLength(3)
+  expect(calls.every((call) => call.opts?.timeoutMs === 1500)).toBe(true)
+  expect(calls.some((call) => /blob|download|reserve|open/.test(call.path))).toBe(false)
+})
+test('falha parcial e índice incompleto não comprovam estreia', async () => {
+  expect(homeModel((await load({ failAttempts: true })).result.sources).state).toBe('unavailable')
+  expect(homeModel((await load({ tombstones: true })).result.sources).state).toBe('unavailable')
+  expect(homeModel((await load()).result.sources).state).toBe('start')
+})

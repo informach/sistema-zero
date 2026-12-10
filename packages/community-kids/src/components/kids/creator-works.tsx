@@ -38,10 +38,12 @@ function GaleriaCard({
   title,
   linkLabel,
   children,
+  editable = true,
 }: {
   id: CreativeToolId
   title: string
   linkLabel: string
+  editable?: boolean
   children: ReactNode
 }) {
   const oficina = TOOL_SIGNATURE[id]
@@ -61,14 +63,20 @@ function GaleriaCard({
       <div className="flex-1">{children}</div>
       {/* 32px com mouse e 44px no toque: no modelo o link encosta nas pílulas (17px de
           tinta a tinta), e a altura de toque cheia só faz sentido para o dedo. */}
-      <Link
-        prefetch={false}
-        href={oficina.href}
-        className="inline-flex min-h-8 w-fit items-center gap-1 font-extrabold text-[0.9375rem] text-primary hover:underline any-pointer-coarse:min-h-11"
-      >
-        {linkLabel}
-        <ChevronRight className="size-4" aria-hidden />
-      </Link>
+      {editable ? (
+        <Link
+          prefetch={false}
+          href={oficina.href}
+          className="inline-flex min-h-8 w-fit items-center gap-1 font-extrabold text-[0.9375rem] text-primary hover:underline any-pointer-coarse:min-h-11"
+        >
+          {linkLabel}
+          <ChevronRight className="size-4" aria-hidden />
+        </Link>
+      ) : (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Seu acervo continua guardado. A edição depende do acesso à ferramenta.
+        </p>
+      )}
     </div>
   )
 }
@@ -80,16 +88,13 @@ const PILULA =
 export async function CreatorWorks({ available }: { available: CreativeToolId[] }) {
   const [groups, plans] = await Promise.all([
     Promise.all(
-      workspaces
-        .filter((space) => available.includes(space.id))
-        .map(async (space) => {
-          const response = await shell.members.listCreationsReadonly(space.tool).catch(() => null)
-          return { ...space, response }
-        }),
+      workspaces.map(async (space) => {
+        const response = await shell.members.listCreationsReadonly(space.tool).catch(() => null)
+        return { ...space, response }
+      }),
     ),
     available.includes('pensa') ? shell.members.pensaListProjects().catch(() => null) : null,
   ])
-  if (!available.length) return null
   return (
     <section aria-labelledby="creator-works-heading">
       <KidsSectionHeader
@@ -104,7 +109,13 @@ export async function CreatorWorks({ available }: { available: CreativeToolId[] 
               ? space.response.body.items.filter((item) => 'name' in item && !item.deletedAt)
               : null
           return (
-            <GaleriaCard key={space.id} id={space.id} title={space.title} linkLabel="Abrir galeria">
+            <GaleriaCard
+              key={space.id}
+              id={space.id}
+              title={space.title}
+              linkLabel="Abrir galeria"
+              editable={available.includes(space.id)}
+            >
               {items === null ? (
                 <p
                   role="status"
@@ -117,14 +128,18 @@ export async function CreatorWorks({ available }: { available: CreativeToolId[] 
                   {items.slice(0, 4).map((item) =>
                     'name' in item ? (
                       <li key={item.itemId}>
-                        <Link
-                          prefetch={false}
-                          href={`${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`}
-                          className={PILULA}
-                        >
-                          <span className="break-words">{item.name}</span>
-                          <ArrowUpRight className="size-4 shrink-0" aria-hidden />
-                        </Link>
+                        {available.includes(space.id) ? (
+                          <Link
+                            prefetch={false}
+                            href={`${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`}
+                            className={PILULA}
+                          >
+                            <span className="break-words">{item.name}</span>
+                            <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+                          </Link>
+                        ) : (
+                          <span className={PILULA}>{item.name}</span>
+                        )}
                       </li>
                     ) : null,
                   )}

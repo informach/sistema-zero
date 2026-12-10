@@ -1,309 +1,186 @@
-import { creativeToolState } from '@sistemazero/core/creator-tools'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
-import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
-import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
-import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
-import Link from 'next/link'
+import { Suspense } from 'react'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
-import {
-  ContinueHero,
-  hasAnyCourseActivity,
-  pickContinueCourse,
-} from '@/components/kids/continue-hero'
 import { CourseCard } from '@/components/kids/course-card'
 import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { FaiscaHome } from '@/components/kids/home/faisca-home'
-import { PlatformWelcome } from '@/components/kids/home/platform-welcome'
+import { HomeEntry } from '@/components/kids/home/home-entry'
 import {
   ChallengeInviteCard,
   CurrentTrackCard,
   MyTracksList,
-  MyWeekCard,
 } from '@/components/kids/home/track-home-cards'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
-import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
-import { MissionsPanel } from '@/components/kids/missions-panel'
+import { KidsMascot } from '@/components/kids/mascot'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
-import { rankingShownFor } from '@/lib/gamification-label'
+import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
-import { getCreativeTools } from '@/server/creative-tools'
+import { getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
-  bandTracksReadonly,
   checkChallengeAccessReadonly,
-  getAvatarReadonly,
   getChallengeReadonly,
-  getGamificationReadonly,
-  getLeagueReadonly,
-  getMissionsReadonly,
-  getRankingReadonly,
-  listMyCourses,
 } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
-import { ContinueActivityCard } from './bibliotecas/libraries-entry'
 
 export const dynamic = 'force-dynamic'
 
-export default async function HomePage() {
-  const collection = await listMyCourses()
-  if (collection.status !== 200)
-    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
-  if (collection.body?.viewMode === 'content_preview')
-    return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
-  const nativeCourses = requireStudyCourses(collection.body)
-  const user = await getSession()
-  // Numa sessão de PERFIL a saudação é para a CRIANÇA (nome do perfil ativo); o
-  // token carrega o nome da CONTA, então o perfil tem prioridade.
-  const greetName = user?.activeProfile?.name ?? user?.firstName
-  // Só a criança (sessão de perfil) lê que os responsáveis acompanham; a conta e a equipe, não.
-  const familyNotice = Boolean(user?.activeProfile)
-  // Gamificação + missões são best-effort (401/gateway fora → seções somem). A
-  // gamificação pede `withRanking: true` p/ casar a chave do React.cache com a do
-  // layout (clients.ts memoiza por esse booleano) — uma ÚNICA ida ao gateway por
-  // render nesta rota, a mais acessada. Missões antes vinham de um fetch client
-  // pós-hidratação (waterfall); agora entram no Promise.all do servidor.
-  const [
-    { status },
-    gam,
-    missions,
-    avatarRes,
-    challengeAccess,
-    liveToday,
-    walls,
-    tracks,
-    bandsCatalog,
-    creative,
-    platform,
-  ] = await Promise.all([
-    Promise.resolve(collection),
-    getGamificationReadonly({ withRanking: true }),
-    getMissionsReadonly(),
-    // Foto do avatar para o guia da criança (React.cache deduplica com a busca do layout).
-    getAvatarReadonly(),
-    // Tema do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
-    checkChallengeAccessReadonly().catch(() => null),
-    // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
-    loadLiveTodayReadonly(shell.gateway),
-    // Os murais da criança (lote 17): o Tema do mês é da prateleira do Mural dos Criadores, e some
-    // para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
+/** Informações opcionais são transmitidas depois da ação principal e não atrasam seu uso. */
+async function CommunitySuggestion({ allowed }: { allowed: boolean }) {
+  if (!allowed) return null
+  const [walls, access] = await Promise.all([
     getMyWallsReadonly(),
-    // Trilhas por faixa (U1): as trilhas da criança e as faixas como as telas mostram. Melhor
-    // esforço: sem a leitura, os cartões das trilhas somem e o resto do Início segue.
-    bandTracksReadonly().catch(() => null),
-    ageBandsReadonly().catch(() => null),
-    // A posse das ferramentas (a mesma do menu, deduplicada): o "Desenhar" da Faísca só com o Pinta.
-    getCreativeTools().catch(() => null),
-    getKidsPlatformContext(),
+    checkChallengeAccessReadonly().catch(() => null),
   ])
-  if (status !== 200) throw new Error('Falha ao carregar os cursos')
-  const courses = nativeCourses
-  // Ordenação ação-primeiro: em andamento → não começados → concluídos (revisão) por último.
-  const courseRank = (c: (typeof courses)[number]) => COURSE_STATE_RANK[courseState(c)]
-  const gamification = gam.status === 200 ? (gam.body ?? null) : null
-  const pintaAvailable = creative?.tools.find((tool) => tool.id === 'pinta')?.state === 'available'
-  const missionsData = missions.status === 200 ? (missions.body ?? null) : null
+  if (
+    !showChallengeCard(walls) ||
+    access?.status !== 200 ||
+    access.body?.access?.['clube-dos-criadores'] !== true ||
+    access.body?.access?.['estudio-completo'] !== true
+  )
+    return null
+  const result = await getChallengeReadonly().catch(() => null)
+  return result?.status === 200 && result.body ? (
+    <KidsBand tone="creme">
+      <ChallengeCard data={result.body} />
+    </KidsBand>
+  ) : null
+}
 
-  // Avatar é tri-state para o guia: presente, ausente ou desconhecido. Um erro do
-  // members não pode virar "você ainda não criou", pois isso induziria uma ação
-  // baseada em informação falsa. Outras superfícies seguem degradando a foto para null.
-  const avatarState = avatarRes.status === 200 ? (avatarRes.body ?? null) : null
-  const avatarPhotoUrl = avatarState?.photoUrl ?? null
-  const challengeEligible =
-    creativeToolState({
-      tool: 'estudio-completo',
-      owned: true,
-      tools: learnerTools(gamification),
-    }).state === 'available' &&
-    challengeAccess?.status === 200 &&
-    challengeAccess.body?.access?.['clube-dos-criadores'] === true &&
-    challengeAccess.body?.access?.['estudio-completo'] === true &&
-    showChallengeCard(walls)
-  const hasCourseActivity = hasAnyCourseActivity(courses)
-  const startAvailable = pickContinueCourse(courses, tracks) !== null
-  // Tema do mês só é buscado quando o card vai aparecer (best-effort).
-  const challengeRes = challengeEligible ? await getChallengeReadonly().catch(() => null) : null
-  const challengeData = challengeRes?.status === 200 ? (challengeRes.body ?? null) : null
+async function PersonalBandChip({
+  band,
+}: {
+  band: NonNullable<Awaited<ReturnType<typeof getKidsPlatformContext>>['presentationBand']>
+}) {
+  const catalog = await ageBandsReadonly().catch(() => null)
+  return <BandChip band={band} catalog={catalog} large />
+}
 
-  // Trilhas por faixa (U1): a faixa da criança, o placar (só para quem está no ranking: a chave
-  // dos pais, com o padrão da faixa) e o fogo (que os pais podem esconder).
+export default async function HomePage() {
+  const [learning, user, platform, liveToday] = await Promise.all([
+    getHomeLearningData(),
+    getSession(),
+    getKidsPlatformContext(),
+    loadLiveTodayReadonly(shell.gateway),
+  ])
+  if (learning.collection?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={learning.collection.courses} skin="kids" />
   const band = platform.presentationBand
   const presentation = kidsPlatformPresentation(band)
-  // A mesma régua do menu, do perfil e das festas (a chave dos pais, o padrão da faixa e o acesso).
-  const rankingShown = band !== null && rankingShownFor(gamification)
-  const [league, ranking] = rankingShown
-    ? await Promise.all([
-        getLeagueReadonly().catch(() => null),
-        getRankingReadonly({ limit: 1 }).catch(() => null),
-      ])
-    : [null, null]
-  const leagueData = league?.status === 200 ? (league.body ?? null) : null
-  const monthPosition = ranking?.status === 200 ? (ranking.body?.me?.position ?? null) : null
-  const streak =
-    gamification && parentShowsStreak(gamification)
-      ? { current: gamification.streak.current, activeToday: gamification.streak.activeToday }
-      : null
-  // Os cursos que não estão em nenhuma trilha que a criança vê (um curso comprado à parte, por
-  // exemplo) seguem acessíveis no Início: as trilhas não podem esconder um curso dela.
-  const inTracks = new Set(
-    tracks
-      ? [
-          ...[...tracks.official, ...tracks.free, ...tracks.review].flatMap((track) => track.items),
-          ...tracks.allAges,
-          ...(tracks.challenges?.items ?? []),
-        ].flatMap((item) => (item.kind === 'course' && item.slug ? [item.slug] : []))
-      : [],
-  )
-  const otherCourses = tracks
-    ? courses
-        .filter((course) => !inTracks.has(course.courseSlug))
-        .sort((a, b) => courseRank(a) - courseRank(b))
-    : []
-
-  // A saudação das telas-modelo (11/09/2026): o Zappy num ladrilho amarelo, o "Olá" em
-  // Baloo e a frase. Com o guia ligado, o "Como funciona?" fica à direita dela.
-  const saudacao = (
-    <div className="flex flex-wrap items-center gap-4 md:gap-5">
-      <span
-        aria-hidden="true"
-        className="grid size-16 shrink-0 place-items-center rounded-[1.25rem] bg-(--sz-kids-amarelo) md:size-[4.5rem] md:rounded-[1.375rem]"
-      >
-        {/* ⚠️ A home é quem PAGA o runtime do Rive (~676 KB) para o resto do app:
-            toda criança passa por aqui, e a partir daqui o WASM está em cache por
-            um dia (header em `next.config.ts`), o que torna de graça animar o
-            Zappy nas outras telas. Mudo — saudação é presença, não evento. */}
-        <KidsMascotAnimated
-          expression={courses.length === 0 ? 'thinking' : 'happy'}
-          className="size-12 md:size-14"
-        />
-      </span>
-      <div className="min-w-0">
-        <h1 className="sz-display text-[clamp(2rem,3.4vw,2.8125rem)]">
-          Olá{greetName ? `, ${greetName}` : ''}!
-        </h1>
-        <p className="mt-1.5 font-medium text-[1.0625rem] text-muted-foreground">
-          {hasCourseActivity ? presentation.resumeTitle : presentation.startDescription}
-        </p>
-      </div>
-      {band ? (
-        <div className="ml-auto self-start">
-          <BandChip band={band} catalog={bandsCatalog} large />
-        </div>
-      ) : null}
-    </div>
-  )
-
-  const welcome = (
-    <PlatformWelcome
-      band={band}
-      hasCourseActivity={hasCourseActivity}
-      courses={courses}
-      tracks={tracks}
-    />
-  )
-
-  const continueCards = (
+  const model = homeModel(learning.sources, learning.preference?.goal)
+  const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
+  const courses = learning.collection?.viewMode === 'study' ? learning.collection.courses : []
+  const tracks = learning.sources.tracks
+  const tools = learning.creative?.tools ?? []
+  const pintaAvailable = tools.some((tool) => tool.id === 'pinta' && tool.state === 'available')
+  const bandBadge = band ? (
+    <Suspense fallback={<BandChip band={band} catalog={null} large />}>
+      <PersonalBandChip band={band} />
+    </Suspense>
+  ) : null
+  const primary = (
     <>
       {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-      {welcome}
-      {hasCourseActivity ? <ContinueHero courses={courses} tracks={tracks} /> : null}
-      {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
+      <HomeEntry band={band} model={model} />
     </>
   )
-  // Em todas as faixas, inclusive a Faísca: as trilhas não podem esconder um curso dela.
-  const otherCoursesSection =
-    otherCourses.length > 0 ? (
-      <section aria-labelledby="outros-cursos">
-        <KidsSectionHeader id="outros-cursos" title="Outros cursos" />
-        {/* Quatro colunas só a partir de 1280px: com o menu de 268px, a 1024 cada cartão
-            ficaria com 140px. */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {otherCourses.map((course) => (
-            <CourseCard key={course.courseSlug} course={course} />
-          ))}
-        </div>
-      </section>
-    ) : null
-
-  // A faixa Faísca (prancha Kids-Faísca e K4): pouco texto, botões grandes e o "Ouvir".
-  if (band === 'faisca')
-    return (
-      <>
-        <FocusRefresh />
-        <KidsBand tone="creme">
-          <FaiscaHome
-            greetName={greetName ?? null}
-            view={tracks}
-            gamification={gamification}
-            missions={missionsData}
-            continueSlot={continueCards}
-            pintaAvailable={pintaAvailable}
-          />
-          {otherCoursesSection ? <div className="mt-6">{otherCoursesSection}</div> : null}
-        </KidsBand>
-        {familyNotice ? (
-          <KidsBand tone="menta">
-            <FamilyWatchNotice />
-          </KidsBand>
-        ) : null}
-      </>
-    )
-
+  const inTracks = new Set(
+    tracks
+      ? [...tracks.official, ...tracks.free, ...tracks.review]
+          .flatMap((track) => track.items)
+          .concat([...tracks.allAges, ...(tracks.challenges?.items ?? [])])
+          .flatMap((item) => (item.kind === 'course' && item.slug ? [item.slug] : []))
+      : [],
+  )
+  const otherCourses = courses
+    .filter((course) => !inTracks.has(course.courseSlug))
+    .sort((a, b) => COURSE_STATE_RANK[courseState(a)] - COURSE_STATE_RANK[courseState(b)])
   return (
     <>
-      {/* Re-sincroniza ranking/nível/foguinho ao voltar pra tela (sem deslogar). */}
       <FocusRefresh />
       <KidsBand tone="creme">
-        <div className="mb-6 md:mb-7">{saudacao}</div>
-        {continueCards}
-
-        {/* Gamificação fora → os cards mostram placeholder gentil (não somem em silêncio). */}
-        {!startAvailable && courses.length > 0 ? (
-          <section className="kids-carta mt-6 p-6 md:p-7">
-            <h2 className="sz-display text-xl md:text-[1.625rem]">Espaço para sua próxima ideia</h2>
-            <p className="mt-2 font-medium text-[0.9375rem] text-muted-foreground">
-              Explore as ferramentas liberadas na sua oficina ou revisite um projeto dos cursos.
-            </p>
-            <Link href="/criar" prefetch={false} className="sz-btn-gradient mt-4 px-6">
-              Abrir minha oficina
-            </Link>
-          </section>
-        ) : null}
-      </KidsBand>
-
-      {/* Trilhas por faixa (U1, pranchas do Início): Minha semana, Sua trilha agora e o desafio,
-          Minhas trilhas, as missões, o Tema do mês e o aviso de que os responsáveis acompanham,
-          numa coluna só sobre o fundo claro, como nas pranchas. */}
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
-        {tracks && rankingShown && (leagueData || monthPosition || streak) ? (
-          <MyWeekCard
-            league={leagueData}
-            monthPosition={monthPosition}
-            streak={streak}
-            name={greetName ?? null}
-            photoUrl={avatarPhotoUrl}
+        {band === 'faisca' ? (
+          <FaiscaHome
+            greetName={greetName}
+            continueSlot={primary}
+            pintaAvailable={pintaAvailable}
           />
+        ) : (
+          <>
+            <header className="mb-6 flex flex-wrap items-center gap-4">
+              <span
+                aria-hidden
+                className="grid size-16 place-items-center rounded-2xl bg-(--sz-kids-amarelo)"
+              >
+                <KidsMascot expression="happy" className="size-12" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h1 className="sz-display text-3xl md:text-4xl">
+                  Olá{greetName ? `, ${greetName}` : ''}!
+                </h1>
+                <p className="mt-2 text-lg text-muted-foreground">
+                  {model.state === 'resume'
+                    ? presentation.resumeTitle
+                    : presentation.startDescription}
+                </p>
+              </div>
+              {bandBadge}
+            </header>
+            {primary}
+          </>
+        )}
+        {otherCourses.length ? (
+          <details className="kids-carta mt-6 p-5">
+            <summary className="min-h-11 cursor-pointer font-bold">
+              Outros cursos disponíveis
+            </summary>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {otherCourses.map((course) => (
+                <CourseCard key={course.courseSlug} course={course} />
+              ))}
+            </div>
+          </details>
         ) : null}
-        {tracks ? (
-          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
-            <CurrentTrackCard view={tracks} catalog={bandsCatalog} withReward={rankingShown} />
-            <ChallengeInviteCard view={tracks} />
-          </div>
-        ) : null}
-        {tracks ? <MyTracksList view={tracks} /> : null}
-        {courses.length > 0 ? <MissionsPanel initial={missionsData} /> : null}
-        {challengeData ? <ChallengeCard data={challengeData} /> : null}
-        {otherCoursesSection}
-        {familyNotice ? <FamilyWatchNotice /> : null}
       </KidsBand>
+      {tracks && band !== 'faisca' && model.state !== 'start' ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
+          <CurrentTrackCard view={tracks} catalog={null} withReward={false} />
+          <ChallengeInviteCard view={tracks} />
+          <details className="kids-carta p-5">
+            <summary className="min-h-11 cursor-pointer font-bold">
+              Explorar outros percursos
+            </summary>
+            <MyTracksList view={tracks} />
+          </details>
+        </KidsBand>
+      ) : null}
+      <Suspense fallback={null}>
+        <CommunitySuggestion
+          allowed={
+            band !== null &&
+            !['faisca', 'explorador'].includes(band) &&
+            tools.some(
+              (tool) =>
+                tool.id === 'estudio-completo' &&
+                tool.state === 'available' &&
+                tool.studioCurriculum === 'ready',
+            )
+          }
+        />
+      </Suspense>
+      {user?.activeProfile && band !== 'realizador' ? (
+        <KidsBand tone="menta">
+          <FamilyWatchNotice />
+        </KidsBand>
+      ) : null}
     </>
   )
 }
