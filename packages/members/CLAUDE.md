@@ -5986,3 +5986,31 @@ query/audiencekids; Pinta S2S exige sujeito learner e ticketKids, sem inferênci
 Prova Authreal3/21 e PG4/16 são separadas dos dublês de codecs; dados staging47sem
 binding continuam hold. Política V1 não é30/90adultlesson: não representar novo acesso
 com grant FREE/child fictício. Nova fonte comercial continua dependente dessa entrega.
+
+
+## Objetivos semânticos: consumidor privado de namespaces Python (10/12, isolado)
+
+`application/studio/python-objective-namespace.service.ts` compõe o serviço de fontes
+com a curadoria S2S do SDK original. Está na branch de objetivos, sem composição nas
+rotas públicas e sem ativação. Não é um avaliador: devolve candidatos de declaração.
+
+Exige compilador ativo com `python-public-namespace-v1`, captura lote/relatório e
+confere o digest contra o comprovante vivo. Cada aluno/inicial/solução conserva
+SDK/revisão próprios; o contexto conjunto vincula o lote e o comprovante de fontes.
+Imports alcançados pedem inventário incremental; arquivos próprios não são enviados
+nem executados no curador. Pastas namespace exigem prova da precedência SDK.
+
+O consumidor usa `resolve(id, paths)`, guarda o resultado completo, depois
+`attest(results)`, e SEMPRE `retire()` em finally. O digest não é autorização. A
+atestação verifica o mapeamento efetivo e as sessões atuais, sob a mesma exclusão de
+novas consultas; expansão aposenta mapeamentos anteriores do snapshot. Cancelar ou
+retirar acesso invalida uso, mas não impede limpar. Retirada aguarda a operação
+pendente; ACK de limpeza perdido pode ser repetido sem reautorizar acesso.
+
+Limites:32 imports únicos por snapshot,1024 consultas/retornos, quotas Core e RPC
+existentes. Várias capturas podem ser necessárias; não ativar nem anunciar ganho de
+desempenho antes de consolidar arranques e medir o fluxo completo. Caminhos de
+objetos/sprites, injeções tardias, matching/fluxos, julgamento/destinos e migração
+permanecem no plano `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+QA pesada só no GitHub. Testes novos no arquivo `python-objective-source-analysis`;
+as provas de semântica Python/SDK real são separadas dos dublês de transporte.

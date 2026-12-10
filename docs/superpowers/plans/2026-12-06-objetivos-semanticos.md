@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, consumidor privado de namespaces em qualificação; julgamento e integração pendentes
+## Estado atual — 10/12, consumidor privado de namespaces qualificado; julgamento e integração pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -30,9 +30,10 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
 | Resolvedor Python | File-local:26 cenários,13 execuções/4 veredictos; projeção multi-arquivo:53 projetos/109 relatórios,50 candidatos/13 técnicos e46 veredictos; matriz48027429595 com1060 testes e cinco pacotes tipados aprovada | Consumir o curador, matching entre módulos, fluxo/conceitos locais e julgamento |
 | Sondas Python por instância |28 testes nativos,10 observações no SDK real e controles de resultado errado/módulo não carregado; preservados na imagem48027977576 | Consumir a curadoria, caminhos de objetos/sprites, tradução dos candidatos e avaliador/destinos |
-| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Serviço hospedado com admissão/lease, conjunto de imports dos snapshots, injeções tardias/objetos e consumo no julgamento |
+| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais; projeção de imports aprovada e smokes preservados na imagem47901576939 | Consumo da curadoria, matching, consumidores/destinos, coordenação da execução e julgamento |
-| Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com seleção/união de imports, lease conjunto, objetos/fluxos/julgamento e aceite da fonte integrada |
+| Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
+| Consumidor privado Python |79 contratos focais,8 controles sobre grafos nativos e6 casos SDK reais (direto+adaptador); fonte e SDK atestados conjuntamente, com retirada de mapeamentos antigos | Consolidar arranques/identidades entre snapshots, objetos/injeções tardias, matching, fluxos e julgamento |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
@@ -1559,7 +1560,7 @@ curador/registro de módulos. Focal do serviço, matriz, imagem e Python nativo 
 todos concluídos com sucesso; isso qualifica o lote isolado, não a ativação do motor.
 
 
-#### Lote em andamento — consumidor privado dos namespaces (10/12/2026)
+#### Lote qualificado isoladamente — consumidor privado dos namespaces (10/12/2026)
 
 - [x] Conectar a análise privada a um coordenador Members próprio, preservando o
   snapshot/SDK original por aluno, inicial e solução; contexto conjunto ligado ao
@@ -1570,7 +1571,7 @@ todos concluídos com sucesso; isso qualifica o lote isolado, não a ativação 
   do SDK antes de assumir que somente a pasta própria participa.
 - [x] Sessões por snapshot, autorização atual, substituição com limpeza, retirada
   conjunta/cancelamento e detecção de demanda repetida; limite canônico de32 imports.
-- [ ] Qualificação remota de contratos, tipos, namespaces nativos e perfil gerado.
+- [x] Qualificação final remota de contratos, tipos, namespaces nativos, imagem e perfil gerado na fonte final.
 - [ ] Consolidação das capturas/arranques para orçamento de desempenho. A descoberta
   incremental hoje pode precisar de várias capturas SDK: não está autorizada para
   fluxo público nem constitui ganho de velocidade. Somente o mesmo snapshot e união
@@ -1580,3 +1581,65 @@ Este coordenador ainda produz candidatos de declarações, nunca vereditos. Não
 ligado às rotas públicas/julgamento e não integra o motor incompleto em staging.
 Continuam objetos/injeções tardias, fluxos/conceitos locais, tradução de sondas,
 consumidores/destinos, migração, desempenho e qualificação da fonte integrada.
+
+
+Revisão do consumidor neste lote: o retorno de cada resolução leva digest do
+mapeamento e comprovante do SDK. `attest(results)` recaptura JSON limitado, confere
+os valores efetivos e serializa a atestação com novas consultas. Uma expansão retira
+os mapeamentos anteriores daquele snapshot; não atesta silenciosamente outro SDK.
+A limpeza do cliente de fontes passou a permitir repetir ACK perdido, conservando
+as credenciais de retirada e sem renovar a autorização de uso. Há provas específicas
+para cancelamento em captura pendente e limpeza de ambas as modalidades.
+
+A primeira rodada c6979f097f passou os14 contratos Core, vínculos nativos, tipos e
+ciclo SQL/RPC, mas a prova concorrente Bun bloqueou ao executar o matcher de rejeição
+antes de liberar o latch. A rodada f84596f325 confirmou o cancelamento com observação
+normal de Promise, sem aumentar timeout. Não aceitar a rodada inicial como gate verde.
+As alterações finais de atestação/limpeza,8 controles com grafos nativos e o sexto
+cenário SDK (pasta namespace própria sem código de aluno) estão na fonte
+`e8106d5aa6ab39dfc1249c0392e905b24bd1b66b`; aceites finais concluídos com sucesso.
+
+Ponto de continuidade técnica: a descoberta é incremental e só solicita namespaces
+alcançados pela projeção/consulta. Não percorre dependências transitivas inteiras,
+não usa `providedModules` como inventário da stdlib (esse contrato descreve módulos
+fornecidos específicos), nem tenta adivinhar se `from pacote import nome` importa
+valor ou submódulo. Consolidar pedidos em um bootstrap por ambiente compatível sem
+perder topologia/preloads/revisão, e fechar a identidade comum das APIs entre
+snapshots antes do matching. Não confundir candidatos de declaração com estado
+inicializado, equivalência comportamental ou objetivo aprovado.
+
+
+Aceites finais do lote de10/12:
+- [Matriz48509581458](https://github.com/informach/sistema-zero/actions/runs/48509581458):
+ 1075 funcionais em25 grupos,5 PostgreSQL reais,3 inventário,10 observador/navegador/
+ ciclo e tipos dos5 pacotes, incluindo o projeto de testes do runtime. APROVADA.
+- [Focal48509583062](https://github.com/informach/sistema-zero/actions/runs/48509583062):
+ 79 contratos em4 grupos (14 namespace,26 Members,21 fontes/SDK,18 isolamento/ingresso),
+ 2 wrappers workerd/SQLite e tipos Core/Members/runtime/test. APROVADO. Os5 cenários
+ internos de fontes e7 de SDK não são contados como testes Bun adicionais.
+- [Nativo48509370501](https://github.com/informach/sistema-zero/actions/runs/48509370501):
+ mesmos arquivos Core/Python/QA da fonte final;53 projetos/109 relatórios e os8 novos
+ controles de demanda/projeção. APROVADO; contratos SDK desses8 vêm das fixtures.
+- [Imagem48509586337](https://github.com/informach/sistema-zero/actions/runs/48509586337):
+ todos os smokes anteriores preservados; curadoria direta e adaptador/driver de
+ produção em6 casos (stdlib, namespace próprio, Turtle, Pygame Zero, Raylib2D/3D),
+ parada/remoção confirmadas, sem executar o modelo ou o filho próprio. APROVADA.
+ O ramo opcional de SDK histórico não foi acionado nesta rodada; as provas anteriores
+ de SDKs preservados continuam identificadas separadamente, sem afirmar nova cobertura.
+
+SDK oficial candidato único/Pinta,131 arquivos, inalterado:
+`2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`.
+Perfil: `2a3d70441df8f24c923c9d0cdcc0fb844c179a082401dda2f4f9d8b7c0d53126`.
+Artefato: `studio-runtime-image-e8106d5aa6ab39dfc1249c0392e905b24bd1b66b`,511051265 bytes;
+digest ZIP GitHub, não ID Docker nem checksum do tar interno:
+`sha256:a0d7965f205cc589d167ed46c32c912368b204bef4a784a9982b87d0d0e7b77f`.
+Somente contratos/recibos pequenos baixados no D:, sem imagem pesada local.
+Detalhes e limites em `docs/qa/2026-12-06-objectives-performance-baseline.md`.
+
+**Próximo lote:** consolidar a captura SDK/arranques e a identidade de APIs entre
+snapshots comprovadamente compatíveis; depois caminhos de objetos/sprites/injeções
+SDK tardias e matching/fluxos/conceitos JS/Python, para traduzir os candidatos em
+sondas e julgar todos os destinos. Preservar os pins originais e a atestação conjunta.
+Continuam migração integral de critérios com backup/CAS, reconciliação dos cadastros,
+desempenho completo(meta15s), integração às duas stagings, nova qualificação da fonte
+integrada e só então produção. Sem fallback nominal e sem promover o motor incompleto.

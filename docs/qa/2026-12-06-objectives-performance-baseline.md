@@ -869,3 +869,76 @@ Mantidas as provas nativas de vínculos/namespace/projeção,18 casos internos d
 anteriores de execução/resultado errado. Não recontar os testes internos como casos
 Bun adicionais. Todos os quatro gates finais estão concluídos com sucesso na mesma
 fonte; rodadas anteriores com falha/cancelamento não substituem esses aceites.
+
+
+## Consumidor privado de namespaces — 10/12/2026
+
+Fonte de qualificação: `e8106d5aa6ab39dfc1249c0392e905b24bd1b66b`, branch isolada
+`feat/objectives-complete-20261206`. Sem rotas/ativação ou dados de usuário alterados.
+
+- Matriz [48509581458](https://github.com/informach/sistema-zero/actions/runs/48509581458)
+  APROVADA:1075 funcionais em25 grupos,5 PostgreSQL reais,3 inventário,
+  10 provas de observador/navegador/ciclo de vida e tipos de Core, Studio, Members,
+  Admin e studio-runtime, incluindo o projeto de testes do executor. Os7 cenários
+  internos CDP não são somados novamente. Inventário:150 manifestos/1974 objetivos;
+  zero falhas não equivale a migração dos critérios nem reconciliação do banco vivo.
+- Focal [48509583062](https://github.com/informach/sistema-zero/actions/runs/48509583062)
+  APROVADO:14 contratos Core de namespace,26 contratos Members,21 de fontes/SDK
+  e18 de isolamento/ingresso, total79 em4 grupos. Além disso,2 wrappers Bun usam
+  workerd/RPC/SQLite reais: os5 cenários de fontes e7 de SDK anteriores preservados.
+  Tipos Core/Members/runtime e runtime.test aprovados. Transporte SDK controlado
+  nessas provas não comprova semântica nativa do Python.
+- Python nativo [48509370501](https://github.com/informach/sistema-zero/actions/runs/48509370501)
+  APROVADO com os mesmos arquivos Core/Python/QA da fonte final (a fonte do run é
+  aeffd2e4b3; as alterações posteriores foram captura do requisito no Members e
+  perfil gerado). Mantém53 projetos/109 relatórios/53 execuções próprias isoladas,
+  mais8 controles do protocolo de descoberta sobre esses grafos:4 demandas explícitas
+  SDK e4 controles próprios. O contrato SDK desses8 controles é da fixture; curadoria
+  real é a prova separada da imagem. Demais controles nativos anteriores preservados.
+- Perfil gerado remotamente em48509368609 e conferido pela matriz final:
+  `2a3d70441df8f24c923c9d0cdcc0fb844c179a082401dda2f4f9d8b7c0d53126`.
+- Imagem Linux [48509586337](https://github.com/informach/sistema-zero/actions/runs/48509586337):
+  APROVADA. Todos os smokes anteriores preservados (Python, módulos próprios,
+  inspeção/compilação privada, projetos/objetivos3D, região, erros e isolamento).
+  Curadoria SDK direta +adaptador/driver de produção em6 casos:stdlib, namespace
+  próprio, Turtle, Pygame Zero e Raylib2D/3D; parada/remoção confirmadas. O sexto caso
+  usa pasta própria com filho-fonte sentinela; somente o bootstrap é materializado
+  e nenhuma fonte do aluno/modelo/filho é executada. O namespace e a função importada
+  por valor são projetados com o inventário real. O job opcional de SDK histórico
+  não foi solicitado; não se declara nova qualificação de versões históricas.
+
+A nova conexão preserva pins/revisões distintos, solicita somente namespaces
+alcançados, diferencia import de valor de import de submódulo e conserva um lease
+conjunto de fontes/SDK. Saídas incluem digest do mapeamento; atestar um objeto
+alterado ou aposentado por expansão é recusado. Cancelamento durante captura,
+revogação e repetição de ACK perdido das duas limpezas têm provas específicas.
+Não usa `providedModules` como catálogo da stdlib nem executa inicial/solução.
+
+Falha inicial registrada: a prova concorrente c6979f097f usava matcher Bun antes de
+liberar o latch e terminou por timeout; f84596f325 passou após observar a Promise
+sem matcher antecipado. Não houve aumento de prazo. Revisão adicional serializou
+atestação/expansão e corrigiu o cliente de fontes para permitir repetir limpeza
+cuja confirmação falhou; ambas estão cobertas na fonte final.
+
+**Desempenho continua pendente.** SDKs são capturados por snapshot, com união
+incremental dos imports e reaproveitamento da sessão quando o pedido não cresce.
+Pode haver vários arranques. Antes de ativar, consolidar capturas por contexto
+comprovadamente compatível, fechar identidades comuns e medir o percurso completo.
+Pin sozinho não é chave suficiente: configuração, entrypoint, extensões, lock,
+topologia e preloads também contam. Não reatribuir revisão/comprovante de um
+snapshot a outro para fabricar cache. Este lote não demonstra a meta de15s, não
+migra critérios e não completa objetos/sprites, injeções tardias ou julgamento.
+QA pesada permaneceu exclusivamente no GitHub; no computador, somente edição,
+Biome/diff exatos e leitura de contratos/recibos pequenos no D:.
+
+
+Recibo da imagem deste lote: `studio-runtime-image-e8106d5aa6ab39dfc1249c0392e905b24bd1b66b`,
+511051265 bytes; SHA do ZIP de artefato GitHub (não ID Docker/tar interno)
+`sha256:a0d7965f205cc589d167ed46c32c912368b204bef4a784a9982b87d0d0e7b77f`.
+SDK candidato oficial único,131 arquivos/Pinta, manteve
+`2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`.
+Recibos SDK(232646 bytes compactados) e SQL/RPC pequenos preservados em
+`D:/sz-jornada-hotfix-20261206/output/objectives-namespace-service-20261210/`.
+Nenhuma imagem pesada baixada localmente. Matriz, focal e imagem concluídos com
+sucesso na mesma fonte final; perfil gerado no GitHub e conferido nessa fonte.
+O lote está qualificado isoladamente, sem integração/deploy/alteração de dados.
