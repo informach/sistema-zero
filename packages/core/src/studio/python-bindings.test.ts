@@ -174,6 +174,6 @@ test('bound member evidence detaches lexical roots and separates member tokens f
   raw.symbols[0]!.definitions[0]!.tokens.push(['access', 'a0'])
   const parsed = StudioPythonBindingsSchema.parse(raw)
   raw.accesses.items[0]!.path[0] = 'changed'
-  expect(parsed.accesses?.items[0]?.path).toEqual(['value'])
+  expect(parsed).toHaveProperty('accesses.items.0.path', ['value'])
   expect(parsed.symbols[0]?.definitions[0]?.tokens).toContainEqual(['access', 'a0'])
 })
