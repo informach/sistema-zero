@@ -6,6 +6,7 @@ import {
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityTokenCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -37,6 +38,11 @@ export function familyContinuityRoutes(deps: {
     .get('/own', async ({ headers }) => ({
       ownership: await deps.service.readOwn(await claims(headers)),
     }))
+    .post(
+      '/preview',
+      async ({ headers, body }) => deps.service.preview(await claims(headers), body),
+      { body: FamilyContinuityTokenCommandSchema },
+    )
     .get(
       '/directory',
       async ({ headers, query }) => deps.service.readDirectory(await claims(headers), query),

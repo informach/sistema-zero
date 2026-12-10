@@ -6,6 +6,8 @@ import type {
   FamilyContinuityDirectoryQuery,
   FamilyContinuityInvitationCommand,
   FamilyContinuityInvitationView,
+  FamilyContinuityPreview,
+  FamilyContinuityTokenCommand,
   FamilyContinuityWithdrawCommand,
 } from '@sistemazero/core/family-continuity'
 import type { RegularSessionActor } from './regular-session-step-up-repository.port'
@@ -16,6 +18,10 @@ export type ContinuityClaimResult =
   | Readonly<{ kind: 'invalid_contact_code' }>
 
 export interface FamilyContinuityRepository {
+  preview(
+    actor: RegularSessionActor,
+    command: FamilyContinuityTokenCommand,
+  ): Promise<FamilyContinuityPreview>
   readDirectory(
     actor: RegularSessionActor,
     query: FamilyContinuityDirectoryQuery,

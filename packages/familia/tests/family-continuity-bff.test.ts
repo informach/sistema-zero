@@ -59,6 +59,7 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   ]) {
     const f = setup(session)
     const handlers = [
+      f.routes.preview.POST,
       f.routes.own.GET,
       f.routes.directory.GET,
       f.routes.invite.POST,
@@ -88,6 +89,29 @@ test('a leitura não confunde resposta ausente ou titular alheio com ausência d
   expect((await f.routes.own.GET(request())).status).toBe(502)
   f.respond({ status: 404, body: null })
   expect((await f.routes.own.GET(request())).status).toBe(503)
+})
+
+test('prévia não repassa contato privado nem confirmação concluída de outro usuário', async () => {
+  const f = setup()
+  const body = { token: 'a'.repeat(64) }
+  const pending = {
+    state: 'pending',
+    profileId,
+    label: 'Apelido',
+    confirmedBy: 'Responsável',
+    expiresAt: new Date(now + 60000).toISOString(),
+  }
+  f.respond({ status: 200, body: pending })
+  expect(await (await f.routes.preview.POST(request(body))).json()).toEqual(pending)
+  f.respond({ status: 200, body: { ...pending, expiresAt: new Date(now).toISOString() } })
+  expect((await f.routes.preview.POST(request(body))).status).toBe(502)
+  f.respond({ status: 200, body: { ...pending, recipientEmail: 'private@example.invalid' } })
+  expect((await f.routes.preview.POST(request(body))).status).toBe(502)
+  f.respond({
+    status: 200,
+    body: { state: 'completed', ownership: { ...ownership, userId: randomUUID() } },
+  })
+  expect((await f.routes.preview.POST(request(body))).status).toBe(502)
 })
 
 test('diretório conserva cursor e janela real; resposta vencida ou privada não vira lista vazia', async () => {

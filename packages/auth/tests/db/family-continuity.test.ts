@@ -950,6 +950,21 @@ describe.skipIf(!url)(
           .status,
       ).toBe(401)
       expect((await call('own', { authorization: ownHeaders.authorization })).status).toBe(401)
+      const preview = await call('preview', ownHeaders, { token: s.claim.token })
+      expect(preview.status).toBe(200)
+      expect(preview.headers.get('cache-control')).toBe('private, no-store')
+      expect(await preview.json()).toEqual({
+        state: 'pending',
+        profileId: s.profile.id,
+        label: 'Perfil de aprendizagem',
+        confirmedBy: s.parent.user.firstName,
+        expiresAt: expect.any(String),
+      })
+      expect((await call('preview', parentHeaders, { token: s.claim.token })).status).toBe(400)
+      expect(
+        (await call('preview', ownHeaders, { token: s.claim.token, userId: s.owner.userId }))
+          .status,
+      ).toBe(400)
       expect((await call('claim', ownHeaders, { ...s.claim, userId: s.owner.userId })).status).toBe(
         400,
       )
@@ -969,6 +984,12 @@ describe.skipIf(!url)(
         ownership: { profileId: s.profile.id, userId: s.owner.userId },
       })
       expect(await (await call('own', parentHeaders)).json()).toEqual({ ownership: null })
+      expect(
+        await (await call('preview', ownHeaders, { token: s.claim.token })).json(),
+      ).toMatchObject({
+        state: 'completed',
+        ownership: { profileId: s.profile.id, userId: s.owner.userId },
+      })
       expect(await (await call('directory', parentHeaders)).json()).toMatchObject({ items: [] })
       const selection = {
         profileId: s.profile.id,

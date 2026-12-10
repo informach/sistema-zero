@@ -13,6 +13,7 @@ import {
   type FamilyContinuityInvitationCommand,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityInvitationViewSchema,
+  type FamilyContinuityTokenCommand,
   type FamilyContinuityWithdrawCommand,
   FamilyContinuityWithdrawCommandSchema,
   familyContinuityMilestones,
@@ -34,7 +35,12 @@ import { lockActiveAccounts } from './account-deletion-state'
 import { readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
+import {
+  readContinuityClaimEligibility,
+  continuityUnavailable as unavailable,
+} from './family-continuity-claim-state'
 import { readFamilyContinuityDirectory } from './family-continuity-directory'
+import { readFamilyContinuityPreview } from './family-continuity-preview'
 import {
   guardianSessionState,
   verifyGuardianSessionRow,
@@ -47,7 +53,6 @@ import {
   profileAdultDelegations,
   profileAdultOwners,
   profileContinuityInvitations,
-  profileGuardians,
   profiles,
   refreshTokenFamilies,
   users,
@@ -57,10 +62,6 @@ import { persistStudyCode } from './study-code-write'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Profile = typeof profiles.$inferSelect
 const INVITATION_TTL_MS = 7 * 86_400_000
-const unavailable = () =>
-  new ValidationError(
-    'Não foi possível confirmar este vínculo. Confira o convite ou peça ajuda para recuperar seu perfil.',
-  )
 const ownershipView = (
   row: Pick<
     typeof profileAdultOwners.$inferSelect,
@@ -87,6 +88,9 @@ const invitationView = (
 
 /** Vínculo, consumo do contato e auditoria são atômicos. Não muda autor, família ou licença. */
 export class DrizzleFamilyContinuityRepository implements FamilyContinuityRepository {
+  preview(actor: RegularSessionActor, command: FamilyContinuityTokenCommand) {
+    return readFamilyContinuityPreview(this.db, this.clock, actor, command)
+  }
   readDirectory(actor: RegularSessionActor, query: FamilyContinuityDirectoryQuery) {
     return readFamilyContinuityDirectory(this.db, this.clock, actor, query)
   }
@@ -368,70 +372,16 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
           invitation.confirmerUserId !== hint.confirmer
         )
           throw unavailable()
-        const [existing] = await tx
-          .select()
-          .from(profileAdultOwners)
-          .where(eq(profileAdultOwners.profileId, profile.id))
-          .limit(1)
-        if (
-          invitation.state === 'completed' &&
-          existing?.userId === actor.userId &&
-          existing.invitationId === invitation.id
-        )
-          return { kind: 'claimed', ownership: ownershipView(existing) }
-        if (
-          existing ||
-          invitation.state !== 'pending' ||
-          invitation.expiresAt <= now ||
-          !invitation.confirmerUserId
-        )
-          throw unavailable()
-        narrow(invitation.expiresAt)
-        const [user] = await tx
-          .select({ email: users.email })
-          .from(users)
-          .where(eq(users.id, actor.userId))
-          .limit(1)
-        if (
-          !user ||
-          user.email.trim().toLowerCase() !== invitation.recipientEmail ||
-          actor.userId === invitation.confirmerUserId ||
-          actor.userId === profile.accountUserId
-        )
-          throw unavailable()
-        const [guardianHistory] = await tx
-          .select({ id: profileGuardians.userId })
-          .from(profileGuardians)
-          .where(
-            and(
-              eq(profileGuardians.profileId, profile.id),
-              eq(profileGuardians.userId, actor.userId),
-            ),
-          )
-          .limit(1)
-        if (guardianHistory) throw unavailable()
-        const stage = familyDependentStage(profile.birthDate, saoPauloDayKey(now))
-        if (
-          stage === 'unknown' ||
-          stage === 'minor' ||
-          profile.ageVersion !== invitation.profileAgeVersion
-        )
-          throw unavailable()
-        const relationship = await readContinuityConfirmer(
+        const eligibility = await readContinuityClaimEligibility(
           tx,
-          invitation.confirmerUserId,
-          profile.id,
+          actor,
+          profile,
+          invitation,
           now,
+          narrow,
         )
-        if (!relationship || relationship.guardianVersion !== invitation.confirmerGuardianVersion)
-          throw unavailable()
-        narrow(relationship.validUntil)
-        const [otherProfile] = await tx
-          .select({ id: profileAdultOwners.profileId })
-          .from(profileAdultOwners)
-          .where(eq(profileAdultOwners.userId, actor.userId))
-          .limit(1)
-        if (otherProfile) throw unavailable()
+        if (eligibility.kind === 'claimed')
+          return { kind: 'claimed', ownership: ownershipView(eligibility.owner) }
         // Mesma ordem da emissão de OTP; o consumo concorrente de step-up disputa a própria linha.
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`otp:${actor.userId}:step_up`},0))`,

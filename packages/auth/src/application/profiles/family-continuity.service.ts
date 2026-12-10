@@ -5,6 +5,7 @@ import {
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityTokenCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
 import { TooManyRequestsError } from '@sistemazero/core/http'
@@ -26,6 +27,12 @@ export class FamilyContinuityService {
 
   readOwn(claims: AccessTokenClaims) {
     return this.repository.readOwn(requireOwnRegularSession(claims))
+  }
+  preview(claims: AccessTokenClaims, command: unknown) {
+    return this.repository.preview(
+      requireOwnRegularSession(claims),
+      FamilyContinuityTokenCommandSchema.parse(command),
+    )
   }
 
   readDirectory(claims: AccessTokenClaims, query: unknown) {

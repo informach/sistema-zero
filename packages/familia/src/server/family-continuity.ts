@@ -6,7 +6,9 @@ import {
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityInvitationViewSchema,
+  FamilyContinuityPreviewSchema,
   FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityTokenCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
 import {
@@ -100,6 +102,18 @@ export function createFamilyContinuityRoutes(deps: Deps) {
       })
   }
   return {
+    preview: {
+      POST: command(
+        '/preview',
+        'POST',
+        FamilyContinuityTokenCommandSchema,
+        FamilyContinuityPreviewSchema,
+        (value, _body, user) =>
+          value.state === 'pending'
+            ? Date.parse(value.expiresAt) > clock()
+            : value.ownership.userId === user.id,
+      ),
+    },
     own: {
       GET: (req: Request) =>
         run(req, async (user) => {

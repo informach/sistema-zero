@@ -41,8 +41,11 @@ export const FamilyContinuityStudyCodeCommandSchema = z.strictObject({
   profileId: IdentityUuidSchema,
 })
 
-export const FamilyContinuityClaimCommandSchema = z.strictObject({
+export const FamilyContinuityTokenCommandSchema = z.strictObject({
   token: z.string().regex(/^[a-f0-9]{64}$/),
+})
+export type FamilyContinuityTokenCommand = z.infer<typeof FamilyContinuityTokenCommandSchema>
+export const FamilyContinuityClaimCommandSchema = FamilyContinuityTokenCommandSchema.extend({
   code: z.string().regex(/^\d{6}$/),
   policyVersion: z.literal(FAMILY_CONTINUITY_POLICY_VERSION),
   acknowledgeOwnProfile: z.literal(true),
@@ -117,3 +120,16 @@ export const AdultLearnerOwnershipSchema = z.strictObject({
   version: VersionSchema,
 })
 export type AdultLearnerOwnership = z.infer<typeof AdultLearnerOwnershipSchema>
+
+/** O destinatário autenticado vê só o apelido e quem confirmou o vínculo antes de aceitar. */
+export const FamilyContinuityPreviewSchema = z.discriminatedUnion('state', [
+  z.strictObject({
+    state: z.literal('pending'),
+    profileId: IdentityUuidSchema,
+    label: z.string().min(1).max(200),
+    confirmedBy: z.string().min(1).max(100),
+    expiresAt: InstantSchema,
+  }),
+  z.strictObject({ state: z.literal('completed'), ownership: AdultLearnerOwnershipSchema }),
+])
+export type FamilyContinuityPreview = z.infer<typeof FamilyContinuityPreviewSchema>
