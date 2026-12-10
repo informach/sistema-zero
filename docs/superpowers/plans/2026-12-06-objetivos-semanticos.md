@@ -1654,7 +1654,7 @@ pin ou por semelhança do código. Isso atende especialmente inicial/solução q
 o mesmo snapshot de fallback, sem reatribuir comprovante a outra revisão. Casos com
 pins, IDs, revisões ou topologia diferentes continuam separados.
 
-- [ ] Baseline remoto do consumidor:3 aquecimentos/10 amostras; compilação real
+- [x] Baseline remoto do consumidor:3 aquecimentos/10 amostras; compilação real
   compile-only no SDK e capturas pelo adaptador/driver de produção, p50/p95/p99,
   contagem de arranques e tempos de execução/materialização/leitura/limpeza.
   Autoridade/auth/HTTP/recibos do harness são portas de QA controladas; não alegar
@@ -1692,3 +1692,31 @@ Controles: alvos idênticos, apenas inicial/solução idênticos, IDs/revisões/
 diferentes, expansão de um ID sem invalidar irmão, limite/evicção, cancelamento,
 revogação e retirada com ACK perdido. O benchmark de3 alvos idênticos mede um cenário
 controlado de duplicação máxima; não promete igual ganho para cursos/alunos reais.
+
+
+Baseline [48514589968](https://github.com/informach/sistema-zero/actions/runs/48514589968)
+APROVADO na fonte80b1cd8d2e, SDK2685ec7d… preservado da imagem48509586337, sem rebuild:
+10 amostras após3 aquecimentos,6 capturas em TODAS as amostras; p50=26888,802ms,
+p95/p99 empíricos=28191,782ms; média27067,200ms, execução SDK26120,183ms(96,50%),
+escrita375,648ms, limpeza69,310ms. Throughput0,036945 verificações/s; RSS observado
+máximo do processo pai255545344 bytes; sandbox limitado a1GiB, não medição de pico
+interno. Compilação real feita uma vez à parte; autoridades/auth/HTTP/recibos de QA.
+Não equivale à latência pública de verificar objetivos nem à meta15s.
+
+Matriz de oportunidade: capturas SDK idênticas — impacto4×confiança5/esforço2=10,
+acima do mínimo2. A maior parcela é execução repetida, não micro-otimização de JSON.
+Alavanca única: memoizar pedido canônico idêntico dentro do lote. Isomorfismo:
+ordem/união de imports POR ID preservadas; mesmos alvos, revisões, pins, empates e
+valores das consultas; sem alteração de floats ou RNG do programa; nenhuma fonte
+executada/reescrita. Nonces/comprovantes são identidades opacas, normalizadas no
+golden; origens, storage, contexto original e valores permanecem no hash.
+Golden `afb66a31df091f513aff9dbdffaeda832c17280f709de3842052e2b1e4b840a2`,
+revisão alvo `ce43e100bbd65771acfb32d1518f86d8114e925bdbb9d18b438e3782244d2caf`.
+Rollback da alavanca é revert do commit de produção do consumidor; não afeta dados.
+
+A fonte64a36945a2 do harness falhou tipos por import de pacote ausente no workspace
+do runtime; corrigido para import de fonte do mesmo módulo de snapshot, sem casts,
+novas dependências de produção ou geração local. A rodada inicial48513485556 foi
+cancelada antes do benchmark; não serve de baseline. Focal48514868261 APROVADO no
+harness corrigido80b1cd8d2e. Testes de reuso/limites preparados emf8e70e29d2 antes
+da implementação; resultados e comparação da candidata ainda pendentes.

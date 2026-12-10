@@ -70,6 +70,11 @@ export class PythonObjectiveNamespaceService {
     })
     const sdkLeases = new Map<StudioPythonSourceInputId, SdkLease>()
     const imports = new Map<StudioPythonSourceInputId, string[]>()
+    const capturePool = new Map<
+      string,
+      { lease: SdkLease; consumers: Set<StudioPythonSourceInputId> }
+    >()
+    const captureForInput = new Map<StudioPythonSourceInputId, string>()
     const issuedResults = new Map<
       string,
       { inputId: StudioPythonSourceInputId; sdkReceiptSha256: string }
@@ -87,12 +92,14 @@ export class PythonObjectiveNamespaceService {
         // final set of owned sessions is captured. Never renew authorization here.
         if (operation) await Promise.allSettled([operation])
         const results = await Promise.allSettled([
-          ...[...sdkLeases.values()].map((lease) => lease.retire()),
+          ...[...capturePool.values()].map(({ lease }) => lease.retire()),
           source.retire(),
         ])
         if (results.some((result) => result.status === 'rejected'))
           throw new StudioPythonProjectCheckUnavailableError()
         sdkLeases.clear()
+        capturePool.clear()
+        captureForInput.clear()
         imports.clear()
         issuedResults.clear()
       })()
@@ -142,30 +149,56 @@ export class PythonObjectiveNamespaceService {
           imports: StudioPythonSdkImportsSchema.parse(names),
         })
         await check()
-        const old = sdkLeases.get(id)
-        // Keep one live SDK session per snapshot; a repeated/failed expansion
-        // never accumulates private resources or silently reuses an old pin.
-        if (old) {
+        // The verified canonical request includes the complete target, ordered
+        // imports, curator and private compilation context. Never share by pin or
+        // revision alone; the pool is private to this single authorized batch.
+        const key = request.requestSha256
+        const previousKey = captureForInput.get(id)
+        if (previousKey !== undefined) {
           for (const [digest, result] of issuedResults)
             if (result.inputId === id) issuedResults.delete(digest)
-          await old.retire()
+          capturePool.get(previousKey)?.consumers.delete(id)
+          captureForInput.delete(id)
           sdkLeases.delete(id)
         }
-        const lease = await curateStudioPythonSdk({
-          request,
-          owner,
-          requestId: randomUUID(),
-          executionId: randomUUID(),
-          issuedAt: Date.now(),
-          runtimeUrl: options.runtimeUrl,
-          runtimeToken: options.runtimeToken,
-          signal,
-          authorize: async () => {
+        let captured = capturePool.get(key)
+        if (captured) {
+          // A cached digest is not authority. Reattest the same immutable lease
+          // before attaching another input; a revoked/expired capture fails shut.
+          await captured.lease.attest()
+          await check()
+        } else {
+          // Keep the existing maximum of one capture per admitted input (<=3),
+          // including idle entries. Only an unreferenced entry can be evicted;
+          // cleanup must be confirmed before a new producer receives its slot.
+          if (capturePool.size >= batch.inputs.length) {
+            const idle = [...capturePool].find(([, item]) => item.consumers.size === 0)
+            if (!idle) throw new StudioPythonProjectCheckUnavailableError()
+            await idle[1].lease.retire()
+            capturePool.delete(idle[0])
             await check()
-          },
-          ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
-          ...(options.cleanupFailed ? { cleanupFailed: options.cleanupFailed } : {}),
-        })
+          }
+          const lease = await curateStudioPythonSdk({
+            request,
+            owner,
+            requestId: randomUUID(),
+            executionId: randomUUID(),
+            issuedAt: Date.now(),
+            runtimeUrl: options.runtimeUrl,
+            runtimeToken: options.runtimeToken,
+            signal,
+            authorize: async () => {
+              await check()
+            },
+            ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
+            ...(options.cleanupFailed ? { cleanupFailed: options.cleanupFailed } : {}),
+          })
+          captured = { lease, consumers: new Set<StudioPythonSourceInputId>() }
+          capturePool.set(key, captured)
+        }
+        captured.consumers.add(id)
+        captureForInput.set(id, key)
+        const lease = captured.lease
         sdkLeases.set(id, lease)
         imports.set(id, [...names])
         await check()
