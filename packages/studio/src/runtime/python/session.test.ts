@@ -582,3 +582,61 @@ test('an admitted Pinta world never hands a snapshot to a release without its mo
   expect(probe.transfers).toEqual([])
   expect(probe.opens()).toBe(0)
 })
+
+test('project sprite poses keep their verified module address through the authenticated session', async () => {
+  const value = await fixture(true)
+  value.complete()
+  value.hello()
+  await value.admitted()
+  const initialization = value.transfers[0]!.data as PythonFrameInitialization
+  const remote = value.transfers[0]!.ports[0] as MessagePort
+  let sequence = 2
+  const emit = (body: Record<string, unknown>) =>
+    remote.postMessage({
+      ...body,
+      protocol: 1,
+      challenge: initialization.challenge,
+      identity: initialization.identity,
+      sequence: ++sequence,
+    })
+  const address = {
+    path: ['desenho'],
+    modules: [{ name: '__main__', file: 'src/main.py', sha256: 'a'.repeat(64) }],
+  }
+  const pose = { x: 12, y: -4, frame: 3, generation: 1, errors: 0, paused: false }
+  let responsePose: typeof pose | null = pose
+  let changeAddress = false
+  remote.onmessage = (event: MessageEvent<PythonFrameCommand>) => {
+    const command = event.data
+    if (command.type === 'run') emit({ type: 'event', event: { type: 'state', state: 'running' } })
+    if (command.type === 'mission-observe')
+      emit({
+        type: 'mission-result',
+        requestId: command.requestId,
+        result: {
+          observation: {
+            type: 'projectSprite',
+            address: changeAddress ? { ...address, path: ['outro'] } : address,
+            instances: [1],
+            observed: { found: true, objectId: 7 },
+          },
+          pose: responsePose,
+        },
+      })
+    emit({ type: 'ack', commandId: command.commandId, ok: true })
+  }
+  remote.start()
+  const session = await value.prepared()
+  await session.run()
+  if (!session.observePythonMission) throw new Error('Missing mission read capability')
+  const probe = { type: 'projectSprite' as const, address }
+  expect(await session.observePythonMission(probe)).toMatchObject({
+    pose,
+    observation: { address },
+  })
+  responsePose = null
+  expect(await session.observePythonMission(probe)).toHaveProperty('pose', null)
+  changeAddress = true
+  await expect(session.observePythonMission(probe)).rejects.toThrow()
+  await session.dispose()
+})

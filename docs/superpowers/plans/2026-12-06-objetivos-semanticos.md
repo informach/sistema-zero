@@ -2351,3 +2351,14 @@ Nenhum dado/pin de aluno, catálogo ativo ou deploy alterado.
 Essas etapas não autorizam duas implementações finais do avaliador nem uma
 implantação parcial. A compatibilidade dos SDKs imutáveis permanece separada
 até a migração completa e explicitamente qualificada.
+
+
+#### Em execução — ligação do sprite ao frame aplicado (10/12)
+
+Avançar o gate acima: frame e sessão carregam somente a pose aplicada pelo
+renderer; ausência gráfica é nula, distinguível de falta do novo contrato.
+Capacidade própria no SDK original protege distribuições imutáveis anteriores.
+Contratos focais devem recusar pose escalar, sprite ausente com pose, resposta
+nova sem campo gráfico e endereço trocado. O aceite real cobre Turtle visível,
+oculto, removido e não apresentado; não aprova por identidade ou coordenadas
+lidas do Python. Sem implantação nem alterações em projetos/progresso.

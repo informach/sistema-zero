@@ -44,6 +44,7 @@ jobs:
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
+      - run: bun --no-env-file test --cwd packages/studio src/runtime/python/session.test.ts src/runtime/python/missionPose.test.ts src/runtime/python/turtle/renderer.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-access-roles.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts src/studio/python-sdk-service.test.ts src/studio/python-sdk-client.test.ts

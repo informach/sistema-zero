@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import {
+  readStudioPythonMissionFrameObservation,
   readStudioPythonMissionProbe,
   type StudioPythonMissionObservation,
   verifyStudioPythonMissionObservation,
@@ -110,4 +111,40 @@ test('sprite handles are bound to the full own-module address and never accepted
     { ...report, address: { ...address(), path: ['other', 'score'] } },
   ])
     expect(() => verifyStudioPythonMissionObservation(changed, probe)).toThrow()
+})
+
+test('project sprite frames explicitly distinguish a presented pose from no graphic evidence', () => {
+  const observation = {
+    type: 'projectSprite',
+    address: address(),
+    instances: [1, 2],
+    observed: { found: true, objectId: 7 },
+  }
+  const pose = { x: 12, y: -4, frame: 3, generation: 1, errors: 0, paused: false }
+  expect(readStudioPythonMissionFrameObservation({ observation, pose })).toMatchObject({ pose })
+  expect(readStudioPythonMissionFrameObservation({ observation, pose: null }).pose).toBeNull()
+  expect(() => readStudioPythonMissionFrameObservation({ observation })).toThrow()
+  expect(() =>
+    readStudioPythonMissionFrameObservation({
+      observation: { ...observation, observed: { found: false } },
+      pose,
+    }),
+  ).toThrow()
+})
+
+test('only sprite observations carry graphical poses, preserving legacy sprite responses', () => {
+  const pose = { x: 1, y: 2, frame: 3, generation: 1, errors: 0, paused: false }
+  const value = { type: 'value', observed: { found: true, value: 7 } }
+  for (const graphical of [pose, null])
+    expect(() =>
+      readStudioPythonMissionFrameObservation({ observation: value, pose: graphical }),
+    ).toThrow()
+  expect(readStudioPythonMissionFrameObservation({ observation: value })).toEqual({
+    observation: value,
+  })
+  expect(
+    readStudioPythonMissionFrameObservation({
+      observation: { type: 'sprite', observed: { found: true, objectId: 7 } },
+    }),
+  ).not.toHaveProperty('pose')
 })
