@@ -1347,7 +1347,7 @@ test('own-source imported functions map the declaration role but probe the learn
 })
 
 async function renamedFilesFixture(
-  options: { member?: boolean; duplicate?: boolean; decoy?: boolean } = {},
+  options: { member?: boolean; duplicate?: boolean; decoy?: boolean; alias?: boolean } = {},
 ) {
   const f = await fixture(true, 'supported')
   const model = structuredClone(f.project)
@@ -1357,7 +1357,7 @@ async function renamedFilesFixture(
       kind: 'file',
       content: options.member
         ? 'from calculo import juntar as escolhida\n'
-        : 'import calculo as ferramenta\n',
+        : `import calculo as ${options.alias ? 'caixa' : 'ferramenta'}\n`,
     },
     'calculo.py': { kind: 'file', content: 'def juntar(x,y): return x+y\n' },
     'requirements.txt': { kind: 'file', content: '' },
@@ -1400,7 +1400,9 @@ async function renamedFilesFixture(
             ? learner
               ? 'escolhida'
               : 'original'
-            : 'ferramenta'
+            : learner && options.alias
+              ? 'caixa'
+              : 'ferramenta'
           : learner
             ? 'juntar'
             : 'somar'
@@ -1654,7 +1656,7 @@ test('two same-shaped functions keep their roles through renamed module imports 
 })
 
 test('private member paths retain renamed storage, detach requests and seal the mapping and reference SDK leases', async () => {
-  const { f, input } = await renamedFilesFixture()
+  const { f, input } = await renamedFilesFixture({ alias: true })
   const lease = await f.namespaceService.analyze(input)
   try {
     const request = [
@@ -1671,11 +1673,11 @@ test('private member paths retain renamed storage, detach requests and seal the 
       {
         lookupIndex: 0,
         reference: { file: 'main.py', path: ['ferramenta', 'somar'] },
-        target: { module: '__main__', path: ['ferramenta', 'juntar'] },
+        target: { module: '__main__', path: ['caixa', 'juntar'] },
       },
     ])
     expect(result.probes?.[0]?.probe.address).toMatchObject({
-      path: ['ferramenta', 'juntar'],
+      path: ['caixa', 'juntar'],
       modules: [
         { name: '__main__', file: 'play.py' },
         { name: 'calculo', file: 'calculo.py' },
