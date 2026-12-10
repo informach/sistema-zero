@@ -109,3 +109,15 @@ Retomada agora usa a unidade durável e consulta seu estado no protocolo existen
 - CI completo `48517529948` do SHA `ee0e4a6cc76eca02bc1db11f863b5518f9e095f6`: **success**. Interfaces `48517535349`, cinco partições de tipos `48517540984` e CI focado `48517531275`: **success**. Isso não valida mudanças posteriores nem substitui o deploy.
 - Incorporado `origin/staging` `f27cbc29f6` por merge `53ab8cc617`, preservando a correção concorrente equivalente e o SQL compartilhado de F04.
 - Há alterações simultâneas não commitadas de outra frente em Pinta/ferramentas/aulas/Escola. Preservar e não incluí-las nos commits desta revisão.
+
+### F12 — leitura dos desafios transporta outra cópia integral para comparar publicações (corrigido; SQL de regressão e deploy pendentes)
+
+O diagnóstico SQL mostrou leitura frequente do catálogo do Arquipélago. `listar`/`ler` liam os cadastros e depois buscavam todo o conteúdo da publicação para comparar JSON no processo. A comparação agora é feita por igualdade estrutural de jsonb no mesmo snapshot do cadastro, trazendo só os blocos congelados e o indicador de alteração. A escrita continua enriquecendo a linha exata devolvida pelo CAS, sem reler uma revisão concorrente. A expressão dos metadados é única na publicação e na comparação.
+
+Prova somente leitura no container Members de staging, transação RR e 240 cadastros: três comparações produziram o mesmo resultado; payload das leituras caiu de 26.250.468 para 14.676.801 bytes (44%). Tempos incluindo SQL/transporte/comparação: antes 662,10/414,48/421,61 ms; depois 217,57/258,41/258,74 ms. São três amostras diagnósticas, não carga nem percentis de usuários. Recibo em `familia-full-review-2026-12-10-desafios-performance.json`. Testes de domínio e HTTP com repositório falso: 37 testes/139 verificações passaram; regressão PostgreSQL adicionada para rascunho, revisão sem mudança, ordem de propriedades JSON, conteúdo e posição alterados, preservando a publicação. Ainda precisa rodar no banco descartável do CI e ser medida após a publicação.
+
+### Cobertura e verificações complementares
+
+`familia-full-review-2026-12-10-cobertura.md` organiza as 26 decisões e as regras do guia sem declarar aceite. Focais comerciais (elegibilidade + crédito): 42 testes/153 verificações; identidade pública + continuidade: 21 testes/73 verificações, todos passaram. Aprender, Mural e Conta responderam 200 sem falhas HTTP/erros de página na sessão disponível de equipe; isso não comprova o direito de comprador nem o fluxo do professor.
+
+O CI `48525722030` encontrou a fixture antiga das páginas parentais (corrigida em `84ce9a3f76`) e uma falha de verificação da versão Node no teste nativo Windows. A execução foi substituída pela nova após o push, com SQL/E2E ainda em curso: partes canceladas não foram qualificadas. CI completo `48529073563`, candidato `97098139dbd55ae86b9aaa94967ad418724ee414`, em andamento; o job Windows passou nesta execução sem mudança no runtime. Não atribuir causa conclusiva à falha anterior nem ignorar o job na agregação.
