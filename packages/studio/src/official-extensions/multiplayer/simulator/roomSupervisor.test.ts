@@ -3,6 +3,9 @@ import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
 import {
   ROOM_CONTROL_DEADLINE_MS,
   ROOM_SETUP_DEADLINE_MS,
+  ROOM_STEP_CEILING_MS,
+  ROOM_STEP_OVERRUN_LIMIT,
+  ROOM_STEP_OVERRUN_WINDOW,
   type RoomBudgetDiagnostic,
   type RoomKernelEvent,
   type RoomWorkerFailure,
@@ -78,6 +81,7 @@ const budgetDiagnostic = (
   callId: number,
   limitMs: number,
   workMs: number | null,
+  overruns: number | null = null,
 ) => ({
   clock,
   method,
@@ -87,6 +91,7 @@ const budgetDiagnostic = (
   workMs,
   wallMs: expect.any(Number),
   requestWallMs: expect.any(Number),
+  overruns,
 })
 
 test('one bounded room operation can contain several individually supervised kernel calls', () => {
@@ -140,19 +145,88 @@ test('a hung kernel is physically stopped before notifying failure and late resu
   expect(r.sent).toHaveLength(1)
   expect(r.emitted).toHaveLength(1)
 })
-test('a slow result is rejected even if the external timer has not yet run', () => {
+test('a step above the ceiling is rejected at once, even if the external timer has not yet run', () => {
   const r = rig()
   r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
   r.begin(1)
-  r.end(1, budget + 1)
+  r.end(1, ROOM_STEP_CEILING_MS + 1)
   expect(r.emitted).toEqual([
     {
       type: 'room-worker-failed',
       reason: 'RUNTIME_BUDGET_EXCEEDED',
-      diagnostic: budgetDiagnostic('kernel-work', 'step', 'sz_step', 1, budget, budget + 1),
+      diagnostic: budgetDiagnostic(
+        'kernel-work',
+        'step',
+        'sz_step',
+        1,
+        ROOM_STEP_CEILING_MS,
+        ROOM_STEP_CEILING_MS + 1,
+        0,
+      ),
     },
   ])
   expect(r.terminations()).toBe(1)
+})
+test('one isolated 400 ms pause of the device does not end the room (QA 48363656675)', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
+  r.begin(1)
+  r.end(1, 30)
+  r.begin(2, 'sz_prediction_accept')
+  r.end(2, 400)
+  r.begin(3, 'sz_prediction_accept')
+  r.end(3, 40)
+  r.complete(1)
+  expect(r.terminations()).toBe(0)
+  expect(r.emitted).toEqual([{ id: 1, ok: true, snapshot: null }])
+  expect(r.deadlines.size).toBe(0)
+})
+test('repeated overruns of the step limit end the room, wherever the cheap calls fall', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
+  let callId = 0
+  // Heavy steps interleaved with cheap calls: the count window does not reset on a cheap call.
+  for (let overrun = 1; overrun < ROOM_STEP_OVERRUN_LIMIT; overrun++) {
+    r.begin(++callId)
+    r.end(callId, budget + 1)
+    r.begin(++callId, 'sz_prediction_accept')
+    r.end(callId, 5)
+  }
+  expect(r.terminations()).toBe(0)
+  r.begin(++callId)
+  r.end(callId, budget + 1)
+  expect(r.emitted).toEqual([
+    {
+      type: 'room-worker-failed',
+      reason: 'RUNTIME_BUDGET_EXCEEDED',
+      diagnostic: budgetDiagnostic(
+        'kernel-work',
+        'step',
+        'sz_step',
+        callId,
+        budget,
+        budget + 1,
+        ROOM_STEP_OVERRUN_LIMIT,
+      ),
+    },
+  ])
+  expect(r.terminations()).toBe(1)
+})
+test('overruns spread beyond the count window do not add up', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
+  let callId = 0
+  for (let round = 0; round < 10; round++) {
+    r.begin(++callId)
+    r.end(callId, 400)
+    // One overrun every window: never more than one inside the last measurements.
+    for (let quiet = 1; quiet < ROOM_STEP_OVERRUN_WINDOW; quiet++) {
+      r.begin(++callId)
+      r.end(callId, 20)
+    }
+  }
+  r.complete(1)
+  expect(r.terminations()).toBe(0)
 })
 test('validation and recipient projection do not spend the single-call kernel deadline', () => {
   const r = rig()
@@ -267,11 +341,19 @@ test('a browser pause is not a slow kernel: only the measured work ends a game s
   expect(r.emitted).toEqual([{ id: 1, ok: true, snapshot: null }])
   r.supervisor.submit({ id: 2, method: 'step', ticks: 1 })
   r.begin(2)
-  r.end(2, budget + 1)
+  r.end(2, ROOM_STEP_CEILING_MS + 1)
   expect(r.emitted.at(-1)).toEqual({
     type: 'room-worker-failed',
     reason: 'RUNTIME_BUDGET_EXCEEDED',
-    diagnostic: budgetDiagnostic('kernel-work', 'step', 'sz_step', 2, budget, budget + 1),
+    diagnostic: budgetDiagnostic(
+      'kernel-work',
+      'step',
+      'sz_step',
+      2,
+      ROOM_STEP_CEILING_MS,
+      ROOM_STEP_CEILING_MS + 1,
+      0,
+    ),
   })
 })
 test('setup operations of the kernel have the preparation deadline, not the game step limit', () => {
@@ -304,12 +386,20 @@ test('an unknown kernel operation is a game step; a malformed name fails closed'
   const unknown = rig()
   unknown.supervisor.submit({ id: 1, method: 'start' })
   unknown.begin(1, 'sz_future_call')
-  unknown.end(1, budget + 1)
+  unknown.end(1, ROOM_STEP_CEILING_MS + 1)
   expect(unknown.emitted).toEqual([
     {
       type: 'room-worker-failed',
       reason: 'RUNTIME_BUDGET_EXCEEDED',
-      diagnostic: budgetDiagnostic('kernel-work', 'start', 'sz_future_call', 1, budget, budget + 1),
+      diagnostic: budgetDiagnostic(
+        'kernel-work',
+        'start',
+        'sz_future_call',
+        1,
+        ROOM_STEP_CEILING_MS,
+        ROOM_STEP_CEILING_MS + 1,
+        0,
+      ),
     },
   ])
   for (const operation of ['', 'step', 'sz_INIT', `sz_${'a'.repeat(41)}`]) {

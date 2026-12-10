@@ -1,0 +1,143 @@
+# Revisão integral da proposta Família e perfis pedagógicos
+
+## Escopo e fontes
+
+- Proposta: `C:/Users/tocha/Downloads/Sistema_Zero_Familia_Proposta_Completa.pdf`, 76 páginas.
+- Guia: `C:/Users/tocha/Downloads/Guia_Perfis_Pedagogicos_Sistema_Zero (1).docx`, edição de 06/12/2026.
+- A Jornada do Criador foi substituída por faixas. Preservar os direitos e registros históricos; não restaurar travas antigas de progressão.
+- Base de revisão: `12fe1e65117c2c9e641e0799536d09bd6f5288b0`, origin/staging em 10/12/2026.
+- Revisão e correções em `qa/full-review-familia-20261210`. Arquivos não rastreados encontrados antes do trabalho: `packages/community/` e `packages/studio-runtime/.runtime-release.wrangler.jsonc`; preservar.
+
+## Plano de execução
+
+- [x] Identificar contratos de CI, topologia, documentação e fontes originais.
+- [ ] Comparar proposta integral e guia com implementação e pendências anteriores, por requisito.
+- [ ] Revisar faixas, capacidades, trilhas, identidade, guarda, fontes de acesso e histórico; reproduzir e corrigir problemas na fonte.
+- [ ] Revisar Família/Kids/Escola/Admin, BFFs, bibliotecas, autoria, comunidade, dispositivos e acessibilidade.
+- [ ] Revisar financeiro, crédito, extras, consentimento, continuidade e reversões; preservar gates comerciais explícitos da proposta.
+- [ ] Remover duplicações e caminhos substituídos comprovadamente sem consumidores, preservando compatibilidade de implantação e dados históricos.
+- [ ] Auditar Railway e Cloudflare: estado efetivo, SHAs, variáveis sem valores, migrações, rotas, buckets, CORS, cron e isolamento de ambientes.
+- [ ] Medir fluxos afetados em staging e conferir equivalência funcional, incluindo acesso e retomada.
+- [ ] Rodar CI remoto e bancos descartáveis; integrar sem perder mudanças concorrentes; publicar staging pelo fluxo oficial.
+- [ ] Conferir artefatos implantados e fluxos reais e registrar resultados e limites.
+
+## Critérios de validação
+
+Testes focais leves locais sem `.env`; suítes, builds e perfis pesados no GitHub/serviços remotos, conforme `docs/ambientes-e-fluxo.md`. SQL pulado não conta como validado. Saúde de container não substitui navegação e ações do produto. Toda correção exige reprodução, causa e evidência. Não considerar pendências de conteúdo, revisão pedagógica ou decisão comercial como aprovadas por testes técnicos.
+
+## Infraestrutura inicial
+
+Leitura Railway em 10/12/2026: projeto `415d5a1c-5f75-432c-8445-b395d0977ce3`, ambiente staging `f634cff6-aafb-4804-8b69-172fad4e946e`, 25 serviços com último deployment `SUCCESS`, sem alterações de infraestrutura pendentes. Família usa a chave legada `community`. Essa leitura ainda não qualifica versões, fluxos ou desempenho.
+
+## Achados, correções e evidências
+
+### F01 — faixa de outro dia marcada como atual (corrigido; implantação pendente)
+
+`LearnerBandService` ignorava `today` do Auth e aceitava retratos com instante futuro como frescos. Na virada de São Paulo ou com relógios divergentes, podia persistir uma idade calculada noutro dia, com efeito em ferramentas, IA e ranking. A leitura agora exige o mesmo dia na origem, no início e no fim da consulta; inconsistência conserva o retrato anterior como `stale`, sem escrita. Instante futuro exige nova leitura. Quatro regressões falharam antes da correção e passaram depois.
+
+### F02 — Admin de staging sem bucket UGC (configuração preparada; deploy pendente)
+
+Código exige `R2_UGC_BUCKET` para anexos da moderação, revisão de trabalhos e remoção de dados. A variável existia só na lista de produção e não estava configurada no Admin de staging. Nome movido para a lista comum sem mudar produção. Regressão da declaração falhou antes e passou depois. Em staging foi configurado `testes-ugc`, o mesmo dos apps e do Members, com `skipDeploys=true`; passa a valer no próximo deployment. CORS e operação ainda em conferência.
+
+Focais F01/F02: `bun --no-env-file test packages/members/tests/unit/learner-band.test.ts scripts/ci/railway-config.test.ts`, 78 testes, 425 verificações, zero falhas.
+
+CORS de `testes-ugc`: leitura real confirmou ausência do Admin. Acrescentada regra exclusiva GET/HEAD para Admin de staging e localhost:3005, conservando integralmente a regra anterior. Nova leitura confirmou a política exata. Recibo em investigação operacional, sem alterar buckets de produção.
+
+### F03 — recados canônicos publicados com fonte ainda legada (corrigido em staging)
+
+No navegador real, `GET /api/members/teacher-threads/unread-count` retorna 503 `CONVERSATION_SOURCE_UNAVAILABLE`, repetidamente pelo polling do menu. Consulta SQL somente leitura no Members implantado em `12fe1e6511` confirmou `conversation_source_controls`: `teacher-conversations-v1`, modo `legacy`, versão 0. O leitor canônico exige ativação formal. Investigar captura, classificação, backup, importação e reconciliação antes de ativar; não retirar a guarda nem inventar caixa vazia.
+
+Executado pelo Gateway com JWT próprio e autoridade atual do Auth: captura das seis conversas, revisão individual das identidades originais, freeze versão 1, seis backups com retenção de sete dias, seis importações, reconciliação integral e ativação versão 2. Preservados sete textos e quatro registros de leitura; nenhum conteúdo foi enviado a destinatários ou removido do legado. Manifesto e recibos sem textos privados em `familia-full-review-2026-12-10-conversations.json`. Após a ativação, o Admin lista as seis conversas com HTTP 200; Hoje voltou sem alertas de Recados/Dúvidas e sem erros no console.
+
+Não há aceite final de aderência, deploy ou desempenho.
+
+### F04 — gamificação recusa histórico legítimo depois da ancoragem (corrigido; SQL remoto validado; deploy pendente)
+
+O SQL da base `12fe1e6511` falhou no cenário adulto com XP zero e sem perfil (`48509363357`, job Members): 1.813 testes passaram e um falhou. A revisão histórica já distinguia saldo de marco; `DrizzleNativeOwnGamificationRepository.qualify` ainda tratava qualquer XP/medalha como saldo órfão. `hasGamificationValueSql` passa a ser compartilhado entre revisão e leitor nativo: XP não zero, moeda ou missão resgatada exigem perfil; XP zero, liga e medalha não. A revisão factual e a âncora continuam obrigatórias. A regressão SQL também confere que XP com valor inserido depois da ancoragem permanece recusado. Domínio puro: 7 testes, 17 verificações, zero falhas; isso não substitui SQL real.
+
+### F05 — acompanhamento dos filhos rejeitado no Família (corrigido; deploy pendente)
+
+Reprodução no navegador: Minha família chama `/api/familia/children-stats`, que responde 400 `O acompanhamento parental usa somente a área infantil`. O cliente compartilhado propagava o público do app (`adult` no Família) em vez do público dos dados acompanhados. Corrigido `createMembersClient.getChildrenStats` para enviar sempre `kids`, preservando seleção de alvos e autoridade por criança. Regressão com ambos os apps falhou no caso adulto antes da correção; cliente e rota: 6 testes/51 verificações, zero falhas. Com a consulta correta, o backend real devolveu os dois resumos e trilhas: HTTP 200 em 3.513 ms na primeira leitura e 278/287 ms nas duas aquecidas; falta medir o BFF publicado.
+
+SQL remoto de F04: CI focado `48512677037`, conclusão `success`, incluindo toda a suíte de banco do Members. A bateria separada `48512676390` terminou cancelada no Members após cerca de 20 min; todos os outros onze jobs passaram. Cancelamento não conta como validação dessa bateria.
+
+### F06 — cálculo duplicado de idade aceita datas inexistentes (corrigido; deploy pendente)
+
+`familia/profile-age.ts` usava conta própria sem validar o calendário. Substituída por `ageInFullYears`, do core. Quatro regressões falharam antes; sete testes e quinze verificações passaram depois, incluindo aniversário bissexto, entrada futura e limites. Removidas constantes de Instagram sem consumidores e uma constante de cabeçalhos morta na gestão de perfis.
+
+### F07 — CORS impede uploads com checksum e exclui o app Escola (corrigido no código e no R2 de staging)
+
+Preflights reais retornavam 403: UGC não admitia `x-amz-checksum-sha256`, exigido nos uploads numerados, e Escola não constava nas origens dos três buckets. Extraído merge idempotente de UGC, conservando regras de outras origens e ampliando apenas uploads dos apps selecionados. Escola incluída na lista única de leitura. Dez testes e 42 verificações passaram para merges público, privado e UGC.
+
+Aplicação nos buckets `testes`, `testes-privado` e `testes-ugc`, com releitura contra mudanças concorrentes e conferência posterior. Cinco preflights depois da mudança: 204 com a origem exata. Nenhum bucket de produção foi alterado. Recibos sanitizados em `familia-full-review-2026-12-10-r2.json`.
+
+### F08 — maioridade mantém gestão dos responsáveis (aberto)
+
+A proposta substitui a regra antiga de continuidade infantil. Decisões refinadas e aprovadas pelo usuário em 10/12/2026: vaga familiar e extras conservam preço e permitem filhos até **24 anos completos**, com saída ao fazer **25**; aos **18**, o titular confirma contato próprio a partir do perfil existente e autoriza, se quiser, o acompanhamento parental com permissões revogáveis. Os pais confirmam complementarmente o vínculo do perfil. Fluxo normal automático; equipe somente para divergências, recuperação e suspeita de fraude, sem veto parental à autonomia adulta. Pode permanecer no Kids na faixa Realizador até a mudança de interface para o Família aos 25. Preservar identidade, histórico, projetos e autoria; nenhuma cobrança ou conta duplicada automática. A aprovação manual obrigatória inicialmente discutida foi substituída por esse fluxo.
+
+Revisar autorização canônica e legada, prazos de validade, acesso próprio, sessões de aparelho, consentimento do titular, elegibilidade comercial e mudança de interface antes de encerrar este achado. Não promover apenas uma troca do número 18 por 25 nas validações existentes.
+
+### F09 — estatísticas SQL desabilitadas (corrigido em staging)
+
+Auditoria oficial do Railway: sem bloqueios, transações abandonadas, deadlocks ou índices inválidos; 39 conexões de 500. `pg_stat_statements` não estava instalado no banco, embora `shared_preload_libraries` já o carregasse. Instalada a versão 1.12 pela ferramenta oficial, sem reinício e sem alterar parâmetros do servidor; leitura posterior confirmou a extensão. Não aplicar sugestões genéricas de memória ou remover índices com base apenas em contadores de uso. Índices duplicados encontrados pertencem ao Evolution, fora da mudança Família.
+
+### Conferência comercial em staging
+
+Leitura autenticada pelo BFF do Admin: tabelas preparadas respondem 200; a fonte `proposta-2026-12-03-v8` permanece `hypothesis`. Estado comercial responde 200 com **zero ofertas familiares, zero aprovações e zero cotações**. `FAMILY_COMMERCE_ENABLED=false` conserva a barreira; verificar preparação e requisitos factuais de publicação. Não declarar checkout familiar homologado pela navegação na vitrine antiga.
+
+Preparação executada pelo BFF do Admin, operação `25f68c0a-5c5d-437b-9e1a-a0370032ea0a`: dois produtos e quatro ofertas em rascunho, com os valores exatos da fonte. Nenhuma ativação, aceite, cobrança ou aprovação jurídica inventada. Recibo em `familia-full-review-2026-12-10-catalog.json`. Prosseguir com revisões, termos, qualificação e teste de compra apropriados a staging.
+
+### Desempenho antes do deploy
+
+Observações no navegador autenticado, sem throttling: Minha família TTFB 841 ms/FCP e LCP 992 ms/CLS 0, com erro 400 de F05; Criar TTFB 334 ms/LCP 408 ms/CLS 0, sem erros. São amostras de diagnóstico, não percentis de usuários nem ensaio de carga. `familia-full-review-2026-12-10-performance.json` guarda condições, banco e medidas. DevTools não pôde abrir por perfil ocupado; usada a sessão Playwright existente com Navigation Timing e PerformanceObserver, sem encerrar outro navegador.
+
+### F10 — resumo dos aparelhos exclui segundo responsável autorizado (corrigido; deploy pendente)
+
+As duas páginas de Minha família filtravam crianças por `role=principal` e usavam essa mesma lista para fotos e aparelhos. Isso omitia o resumo do acompanhante autorizado e consultava aparelhos para o principal sem a permissão própria. Extraída seleção compartilhada: fotos pela vitrine Kids, aparelhos por `organize_activities`; papel não substitui permissão. Três regressões e testes do serviço de consultas: seis testes/14 verificações, zero falhas. A autoridade de cada consulta continua sendo revalidada no servidor.
+
+### F11 — erro transitório prende edição do Pinta até recarregar (corrigido; deploy pendente)
+
+Teste real com um desenho exclusivo de QA: criação, PUT R2, verificação e commit iniciais passaram. O gesto seguinte recebeu 503 `{reason:unavailable}` no BFF em 3.753 ms (10:16:07 UTC). O arquivo permaneceu no aparelho; recarregar retomou a MESMA unidade, verificou e confirmou, sem nova edição. A fila causal só agendava retomada para `source-migrating`; `unavailable` ficava em erro até nova ação. Não presumir uma falha permanente do R2 a partir desse único 503.
+
+Retomada agora usa a unidade durável e consulta seu estado no protocolo existente, com três intervalos (1/3/10 s), teto de cinco minutos para Retry-After e cancelamento ao trocar sessão/descartar o espelho. 401/403, conflitos e provas inválidas não entram em repetição automática. O recibo exato continua obrigatório; esgotar tentativas conserva o trabalho e mostra erro. Teste integrado com persistência local real e transporte remoto falso comprovou a retomada da mesma operação sem novas reservas; três arquivos focais passaram (nove testes externos, incluindo a fixture isolada de 36 casos). Regressão também confere Retry-After sem confundi-lo com itemId. Recibos operacionais serão conferidos de novo após publicação.
+
+### Infraestrutura e CI intermediários
+
+- Guarda oficial readonly conferiu **23** aplicações de staging: todos os toggles nativos desligados.
+- Plano Railway com Escola declarado: zero mudanças, sem operações destrutivas; árvore `.railway` `aef43867230d693944e60a37ece8a970a1884571`.
+- Bindings de runtime/language/reconciliação apontam para staging; crons conferidos: limpeza */5, reconciliação * e runtime */15. Worker compartilhado com produção não foi republicado.
+- CI completo `48517529948` do SHA `ee0e4a6cc76eca02bc1db11f863b5518f9e095f6`: **success**. Interfaces `48517535349`, cinco partições de tipos `48517540984` e CI focado `48517531275`: **success**. Isso não valida mudanças posteriores nem substitui o deploy.
+- Incorporado `origin/staging` `f27cbc29f6` por merge `53ab8cc617`, preservando a correção concorrente equivalente e o SQL compartilhado de F04.
+- Há alterações simultâneas não commitadas de outra frente em Pinta/ferramentas/aulas/Escola. Preservar e não incluí-las nos commits desta revisão.
+
+### F12 — leitura dos desafios transporta outra cópia integral para comparar publicações (corrigido; SQL de regressão e deploy pendentes)
+
+O diagnóstico SQL mostrou leitura frequente do catálogo do Arquipélago. `listar`/`ler` liam os cadastros e depois buscavam todo o conteúdo da publicação para comparar JSON no processo. A comparação agora é feita por igualdade estrutural de jsonb no mesmo snapshot do cadastro, trazendo só os blocos congelados e o indicador de alteração. A escrita continua enriquecendo a linha exata devolvida pelo CAS, sem reler uma revisão concorrente. A expressão dos metadados é única na publicação e na comparação.
+
+Prova somente leitura no container Members de staging, transação RR e 240 cadastros: três comparações produziram o mesmo resultado; payload das leituras caiu de 26.250.468 para 14.676.801 bytes (44%). Tempos incluindo SQL/transporte/comparação: antes 662,10/414,48/421,61 ms; depois 217,57/258,41/258,74 ms. São três amostras diagnósticas, não carga nem percentis de usuários. Recibo em `familia-full-review-2026-12-10-desafios-performance.json`. Testes de domínio e HTTP com repositório falso: 37 testes/139 verificações passaram; regressão PostgreSQL adicionada para rascunho, revisão sem mudança, ordem de propriedades JSON, conteúdo e posição alterados, preservando a publicação. Ainda precisa rodar no banco descartável do CI e ser medida após a publicação.
+
+### Cobertura e verificações complementares
+
+`familia-full-review-2026-12-10-cobertura.md` organiza as 26 decisões e as regras do guia sem declarar aceite. Focais comerciais (elegibilidade + crédito): 42 testes/153 verificações; identidade pública + continuidade: 21 testes/73 verificações, todos passaram. Aprender, Mural e Conta responderam 200 sem falhas HTTP/erros de página na sessão disponível de equipe; isso não comprova o direito de comprador nem o fluxo do professor.
+
+O CI `48525722030` encontrou a fixture antiga das páginas parentais (corrigida em `84ce9a3f76`) e uma falha de verificação da versão Node no teste nativo Windows. A execução foi substituída pela nova após o push, com SQL/E2E ainda em curso: partes canceladas não foram qualificadas. CI completo `48529073563`, candidato `97098139dbd55ae86b9aaa94967ad418724ee414`, em andamento; o job Windows passou nesta execução sem mudança no runtime. Não atribuir causa conclusiva à falha anterior nem ignorar o job na agregação.
+
+O job `arquipelago` do CI completo `48530718036` passou, incluindo SQL real, tipos e build do jogo, no candidato `c0074c5208`. O job de pacotes apontou outra expectativa antiga de F11: `creation-source-migrating` exigia descartar `Retry-After` do erro transitório. Corrigido em `10dd92733f`, preservando a distinção entre migração (espera própria sem consumo do teto) e falha transitória (teto de retomadas). Pausa e retomada: 11 testes/62 verificações passaram. Os demais jobs desse CI ainda estavam em curso nesta leitura.
+
+F08 está em desenvolvimento isolado em `qa/familia-continuidade-20261210`, base `66cf872d49`: política/contratos, persistência e comandos transacionais preparados, sem composição nem publicação. Sete focais/29 verificações passaram; testes SQL locais foram explicitamente pulados, e a prova PostgreSQL foi solicitada no GitHub (`48533979850`); tipos `48534038513`. O plano lista os consumidores, estudo próprio, corte financeiro, telas e remoção/recuperação ainda necessários. Não declarar autonomia ou saída aos 25 implementadas somente por essa preparação.
+
+### Publicação do conjunto validado
+
+CI completo `48534405316`, SHA `09dc51bb38f4bce287a48de792cf80fe78287116`: **success**, incluindo SQL, tipos, Windows e os três shards Chromium. Nenhum gate foi removido. A falha anterior do probe Windows não reapareceu; a causa não foi presumida. A integração `121841d3eaa1a3ec36f4fd8b2d96d3cbee0362ac` incorporou `origin/staging` e preservou exatamente a árvore validada (`68b908b90b9f83aad86e57bb8133fce57a9c9796`). Publicada na branch staging; workflow oficial `48542297949` na fila da publicação anterior. Não equivale a deploy concluído.
+
+F08 continua isolado: preparação `57d627d185` passou no Auth SQL `48536839600` e nos tipos `48536845854`. A etapa posterior acrescenta cercas etárias/delegações e leitura própria do histórico na sessão regular; permanece em validação e sem rotas públicas. Não está incluída em `121841d3ea`.
+
+### F13 — fila vazia disputa a política global de suporte (correção em validação)
+
+Auditoria atual do banco: zero bloqueios/transações abandonadas/deadlocks/índices inválidos, 46 conexões de 500. A maior consulta por tempo acumulado foi o `SELECT ... automation_policy ... FOR UPDATE`: 8.437.265 chamadas, 79.034.897,71 ms acumulados, média 9,367 ms e máximo histórico 15.436,76 ms. A fila estava vazia e a política desligada. O worker chama `claim` e `expire` a cada segundo; ambos inseriam a política por conflito e a travavam antes de descobrir que não havia trabalho.
+
+Teste PostgreSQL com outra conexão segurando a política confirmou a espera indevida: job Helpdesk `149141683686`, workflow `48543566535`, falhou exclusivamente no novo caso após 1.094 ms. A correção faz uma leitura mínima de existência de trabalho ativo antes de abrir a transação. Quando há trabalho, todas as releituras, locks, ordem política/chamado/tarefa, versões, leases e verificações de publicação permanecem no mesmo caminho. Uma tarefa criada depois da leitura vazia entra no próximo ciclo de um segundo, sem cache ou perda de fila.
+
+Impacto 3 × confiança 5 / esforço 1 = 15. Ordenação e desempates preservados pelo caminho transacional original; sem mudança de ponto flutuante ou aleatoriedade. Reversão pelo commit da correção. Prova após a correção, CI e comparação operacional posterior ainda obrigatórios; estatísticas históricas não são percentis atuais de usuários.
+
+Após `0387a9b5de`, job Helpdesk `149144046426` do workflow SQL `48544245827`: **success**. A suíte de automação passou com 38 testes/135 asserções; o novo caso concluiu em 95 ms com a política ainda travada pela outra conexão. Os demais casos mantêm a prova de claim/publicação únicos e intervenção humana concorrente. CI focado `48544247582`: **success**, incluindo lint, tipos e testes do pacote; banco Members corretamente fora do alcance desta alteração. Deploy e medida operacional continuam pendentes.

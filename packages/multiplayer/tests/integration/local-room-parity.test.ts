@@ -16,9 +16,13 @@ import cards from '../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 // nunca importa o Estúdio para executar código.
 import { createLocalRoom } from '../../../studio/src/official-extensions/multiplayer/simulator/controller'
 import {
+  createRoomStepJudge,
   ROOM_CONTROL_DEADLINE_MS,
   ROOM_KERNEL_SETUP_OPERATIONS,
   ROOM_SETUP_DEADLINE_MS,
+  ROOM_STEP_CEILING_MS,
+  ROOM_STEP_OVERRUN_LIMIT,
+  ROOM_STEP_OVERRUN_WINDOW,
 } from '../../../studio/src/official-extensions/multiplayer/simulator/roomDeadlines'
 import {
   type LocalRoomController,
@@ -28,10 +32,14 @@ import { RoomAuthority } from '../../src/application/rooms/room-authority'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
 import { KernelProcessPool } from '../../src/infrastructure/simulation/process-pool'
 import {
+  createStepJudge,
   KERNEL_CONTROL_DEADLINE_MS,
   KERNEL_SETUP_DEADLINE_MS,
   KERNEL_SETUP_OPERATIONS,
   KERNEL_WORK_DEADLINE_MS,
+  STEP_CEILING_MS,
+  STEP_OVERRUN_LIMIT,
+  STEP_OVERRUN_WINDOW,
 } from '../../src/infrastructure/simulation/watchdog'
 
 const SEED: KernelSeed = {
@@ -139,6 +147,49 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
     expect(KERNEL_CONTROL_DEADLINE_MS).toBe(ROOM_CONTROL_DEADLINE_MS)
     expect(KERNEL_WORK_DEADLINE_MS).toBe(100)
     expect([...KERNEL_SETUP_OPERATIONS].sort()).toEqual([...ROOM_KERNEL_SETUP_OPERATIONS].sort())
+    // Limite do passo de 10/12/2026: mesmos valores nas duas salas.
+    expect([STEP_OVERRUN_LIMIT, STEP_OVERRUN_WINDOW, STEP_CEILING_MS]).toEqual([
+      ROOM_STEP_OVERRUN_LIMIT,
+      ROOM_STEP_OVERRUN_WINDOW,
+      ROOM_STEP_CEILING_MS,
+    ])
+    expect([STEP_OVERRUN_LIMIT, STEP_OVERRUN_WINDOW, STEP_CEILING_MS]).toEqual([3, 20, 1_000])
+  })
+
+  test('o juiz do passo decide igual nas duas salas, medição a medição', () => {
+    const quiet = (n: number) => Array.from({ length: n }, (_, index) => 5 + (index % 40))
+    const sequences: Record<string, number[]> = {
+      // A pausa isolada do WebKit (QA 48363656675): 400 ms num passo de ≤50 ms.
+      'pausa isolada': [...quiet(30), 400, ...quiet(30)],
+      'estouros seguidos': [...quiet(5), 101, 150, 120, ...quiet(5)],
+      'estouros entremeados de chamadas baratas': [150, 5, 3, 150, 4, 2, 150, 5],
+      'estouros espalhados além da janela': Array.from({ length: 8 }, () => [
+        400,
+        ...quiet(19),
+      ]).flat(),
+      'o terceiro estouro já fora da janela do primeiro': [400, ...quiet(9), 400, ...quiet(9), 400],
+      'três estouros dentro da janela': [400, ...quiet(8), 400, ...quiet(8), 400],
+      'teto num passo só': [...quiet(10), 1_000, 1_001],
+      'no limite exato': [100, 100, 100, 1_000],
+    }
+    for (const [name, sequence] of Object.entries(sequences)) {
+      const local = createRoomStepJudge()
+      const online = createStepJudge()
+      const verdicts = sequence.map((workMs) => {
+        const verdict = online.judge(workMs)
+        expect([name, local.judge(workMs)]).toEqual([name, verdict])
+        expect(local.overruns).toBe(online.overruns)
+        return verdict
+      })
+      const end = verdicts.findIndex((verdict) => verdict === 'repeated' || verdict === 'ceiling')
+      const expected: Record<string, number> = {
+        'estouros seguidos': 7,
+        'estouros entremeados de chamadas baratas': 6,
+        'três estouros dentro da janela': 18,
+        'teto num passo só': 11,
+      }
+      expect([name, end]).toEqual([name, expected[name] ?? -1])
+    }
   })
 
   for (const [name, { rules, plan }] of Object.entries(PLANS)) {

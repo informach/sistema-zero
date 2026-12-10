@@ -24,6 +24,8 @@ const entry: ParentLearnerDirectoryEntry = { kind: 'guarded_profile', profile }
 let permitted = true
 const ownershipReads: string[] = []
 const progressReads: string[] = []
+const avatarReads: string[][] = []
+const grantReads: string[][] = []
 // A sessão PRÓPRIA do responsável no Família: o `sid` regular (`readParentSession` do member-shell).
 mock.module('@/server/session', () => ({
   getSession: async () => ({
@@ -51,6 +53,7 @@ mock.module('@/server/profiles', () => ({
 }))
 mock.module('@/server/family-access', () => ({
   listFamilyGrantsReadonly: async (ids: string[]) => {
+    grantReads.push(ids)
     if (ids.length) ownershipReads.push('financial grants')
     return {}
   },
@@ -59,8 +62,8 @@ const members = await import('../../src/server/members')
 mock.module('@/server/members', () => ({
   ...members,
   getProfileAllowanceReadonly: async () => ({ status: 503 }),
-  listChildAvatarsReadonly: async () => {
-    ownershipReads.push('financial avatars')
+  listChildAvatarsReadonly: async (ids: string[]) => {
+    avatarReads.push(ids)
     return null
   },
 }))
@@ -78,6 +81,8 @@ globalThis.fetch = Object.assign(async () => Response.json({}, { status: 503 }),
 afterEach(() => {
   ownershipReads.length = 0
   progressReads.length = 0
+  avatarReads.length = 0
+  grantReads.length = 0
   permitted = true
 })
 
@@ -101,12 +106,16 @@ test('actual FamilyPage remains available with a guardian child when financial d
   render(await familyPage({ searchParams: Promise.resolve({}) }))
   expect(screen.getByRole('link', { name: 'Ver a página de Lua' })).toBeTruthy()
   expect(ownershipReads).toEqual([])
+  expect(avatarReads).toEqual([[profile.profileId]])
+  expect(grantReads).toEqual([[]])
 })
 test('actual ParentsPage includes the guardian child without requiring a family purchase', async () => {
   render(await homePage({ searchParams: Promise.resolve({}) }))
   // Quem acompanha o progresso vê a linha do formato antigo (nome e semana, 07/12/2026).
   expect(screen.getByRole('link', { name: /Lua/ })).toBeTruthy()
   expect(ownershipReads).toEqual([])
+  expect(avatarReads).toEqual([[profile.profileId]])
+  expect(grantReads).toEqual([[]])
 })
 test('old accompaniment URL finds the guardian child through the parental directory', async () => {
   await expect(

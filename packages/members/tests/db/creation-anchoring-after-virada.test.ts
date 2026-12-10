@@ -425,13 +425,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await count('xp_events', 'user_id', ids.zeroAdult)).toBe(1)
       // Depois: a gamificação responde para os dois ancorados.
       expect(
-        'ok' in (await outcome(gamification().me(kidContext(ids.leagueKid, ids.leagueParent)))),
-      ).toBe(true)
-      expect('ok' in (await outcome(gamification().me(adultContext(ids.zeroAdult))))).toBe(true)
+        await outcome(gamification().me(kidContext(ids.leagueKid, ids.leagueParent))),
+      ).toHaveProperty('ok')
+      expect(await outcome(gamification().me(adultContext(ids.zeroAdult)))).toHaveProperty('ok')
       // O de XP com valor sem o perfil segue sem âncora, sem recibo e sem origem.
       expect(await count('creation_subject_generations', 'subject_id', ids.valueKid)).toBe(0)
       expect(await count('subject_domain_review_receipts', 'subject_id', ids.valueKid)).toBe(0)
       expect(await count('subject_domain_origins', 'subject_id', ids.valueKid)).toBe(0)
+      // Uma origem revisada não esconde um saldo sem perfil que apareça depois da ancoragem.
+      await xp(ids.leagueKid, 'kids', 'lesson_complete', 10)
+      expect(await outcome(gamification().me(kidContext(ids.leagueKid, ids.leagueParent)))).toEqual(
+        { error: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' },
+      )
     }, 180000)
 
     test('a ativação conta o ativo com histórico sem âncora e sem V1; o cercado, o da escola e o ancorado antes não; ancorado depois, sai do inventário', async () => {

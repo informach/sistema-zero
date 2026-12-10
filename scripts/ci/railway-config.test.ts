@@ -49,7 +49,7 @@ describe('dependências embarcadas no deploy', () => {
   })
 })
 
-describe('configuração operacional da IA do Estúdio', () => {
+describe('configuração operacional dos serviços', () => {
   test.each([
     ['members', 'STUDIO_AI_VAULT_KEYS'],
     ['members', 'STUDIO_AI_VAULT_ACTIVE_ID'],
@@ -57,6 +57,7 @@ describe('configuração operacional da IA do Estúdio', () => {
     ['members', 'STUDIO_AUTHORING_POLICY_SHA256'],
     ['community-kids', 'STUDIO_AI_RECONCILE_CRON_SECRET'],
     ['community-kids', 'FUNNEL_URL'],
+    ['admin', 'R2_UGC_BUCKET'],
   ])('preserva %s.%s nos dois ambientes', (service, key) => {
     const source = readFileSync(new URL('../../.railway/variables.ts', import.meta.url), 'utf8')
     const common = source.slice(0, source.indexOf('const extra:'))

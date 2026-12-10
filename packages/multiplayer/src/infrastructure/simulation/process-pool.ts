@@ -22,7 +22,13 @@ import {
   OpenResultSchema,
   StepResultSchema,
 } from './ipc-protocol'
-import { exceedsWorkBudget, KERNEL_CONTROL_DEADLINE_MS, KERNEL_SETUP_DEADLINE_MS } from './watchdog'
+import {
+  createStepJudge,
+  exceedsSetupBudget,
+  KERNEL_CONTROL_DEADLINE_MS,
+  KERNEL_SETUP_DEADLINE_MS,
+  type StepJudge,
+} from './watchdog'
 
 const DEFAULT_ENTRY = resolve(import.meta.dir, 'kernel-process.ts')
 const STDERR_TAIL_BYTES = 2048
@@ -30,7 +36,9 @@ const STDERR_TAIL_BYTES = 2048
 export type KernelPoolEvent =
   | { type: 'process-started'; process: number }
   | { type: 'process-lost'; process: number; reason: 'hung' | 'exited' | 'protocol' }
-  | { type: 'work-exceeded'; room: string; setupMs: number; stepMs: number }
+  | { type: 'work-exceeded'; room: string; setupMs: number; stepMs: number; overruns: number }
+  /** Passo acima de `kernelDeadlineMs` que ainda não acaba a sala (estouro isolado). */
+  | { type: 'work-overrun'; room: string; stepMs: number; overruns: number }
 
 export interface KernelPoolOptions {
   kernelPath: string
@@ -237,6 +245,8 @@ class PooledKernel implements RoomKernel {
     state: PublicState,
     private readonly onEvent: KernelPoolOptions['onEvent'],
     private readonly release: () => void,
+    /** Um juiz por rodada da sala: a janela de estouros começa na abertura. */
+    private readonly steps: StepJudge,
   ) {
     this.#state = state
   }
@@ -273,11 +283,24 @@ class PooledKernel implements RoomKernel {
       else await this.dispose()
       throw error instanceof RoomKernelError ? error : new RoomKernelError('SERVICE_UNAVAILABLE')
     }
-    if (exceedsWorkBudget(reply.work)) {
-      this.onEvent?.({ type: 'work-exceeded', room: this.room, ...reply.work })
+    const verdict = this.steps.judge(reply.work.stepMs)
+    if (exceedsSetupBudget(reply.work) || verdict === 'repeated' || verdict === 'ceiling') {
+      this.onEvent?.({
+        type: 'work-exceeded',
+        room: this.room,
+        ...reply.work,
+        overruns: this.steps.overruns,
+      })
       await this.dispose()
       throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
     }
+    if (verdict === 'overrun')
+      this.onEvent?.({
+        type: 'work-overrun',
+        room: this.room,
+        stepMs: reply.work.stepMs,
+        overruns: this.steps.overruns,
+      })
     if (!reply.ok) {
       // O processo ainda pode guardar a sessão (frame recusado): ela sai junto com a sala.
       await this.dispose()
@@ -424,7 +447,14 @@ export class KernelProcessPool {
         const state = parsed?.success
           ? parsePublicStateShape(JSON.parse(parsed.data.publicState))
           : null
-        if (!reply.ok || !state?.ok || exceedsWorkBudget(reply.work)) {
+        // A abertura do servidor só chama operações do arranque; uma chamada de jogo que apareça
+        // nela entra na janela do juiz, como na sala local.
+        const steps = createStepJudge()
+        const overBudget =
+          reply.ok &&
+          (exceedsSetupBudget(reply.work) ||
+            (reply.work.stepMs > 0 && steps.judge(reply.work.stepMs) === 'ceiling'))
+        if (!reply.ok || !state?.ok || overBudget) {
           if (reply.ok)
             await owner
               .request({ room, generation: input.generation, op: 'dispose', payload: {} })
@@ -433,7 +463,7 @@ export class KernelProcessPool {
           throw new RoomKernelError(
             !reply.ok
               ? knownCode(reply.code)
-              : exceedsWorkBudget(reply.work)
+              : overBudget
                 ? 'RUNTIME_BUDGET_EXCEEDED'
                 : 'PROTOCOL_MISMATCH',
           )
@@ -445,6 +475,7 @@ export class KernelProcessPool {
           state.value,
           pool.options.onEvent,
           release,
+          steps,
         )
       },
     }

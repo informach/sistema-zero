@@ -173,6 +173,35 @@ suite('Automação durável e concorrência no PostgreSQL', () => {
       category: 'studio',
       portal: 'adult',
     })
+  it('fila vazia não disputa o lock global da política nem bloqueia claim e manutenção entre si', async () => {
+    const locked = barrier(),
+      release = barrier()
+    const holding = db.sql.begin(async (tx) => {
+      await tx`select id from helpdesk.automation_policy where id='default' for update`
+      locked.release()
+      await release.promise
+    })
+    await locked.promise
+    const polls = Promise.all([other.claim(new Date()), other.expire(new Date())])
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      const result = await Promise.race([
+        polls,
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error('Fila vazia esperou pelo lock da política.')),
+            1000,
+          )
+        }),
+      ])
+      expect(result).toEqual([null, 0])
+    } finally {
+      if (timer) clearTimeout(timer)
+      release.release()
+      await holding
+      await polls
+    }
+  })
   async function claim() {
     const result = await repo.claim(new Date())
     if (!result) throw new Error('Missing automation job')

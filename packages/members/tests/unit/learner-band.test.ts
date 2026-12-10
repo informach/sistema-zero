@@ -200,7 +200,9 @@ const SEM_ESCOLA = (ids: readonly string[]): ProfileClassBandsResponse => ({
 })
 
 describe('o serviço da faixa', () => {
-  function montar(fontes: { idade?: boolean; escola?: false; lenta?: boolean } = {}) {
+  function montar(
+    fontes: { idade?: boolean; escola?: false; lenta?: boolean; diaIdade?: string } = {},
+  ) {
     const snapshots = new MemorySnapshots()
     const avisos: unknown[] = []
     const lidos: string[][] = []
@@ -214,7 +216,7 @@ describe('o serviço da faixa', () => {
             await new Promise((resolve) => signal?.addEventListener('abort', resolve))
           if (fontes.idade === false || signal?.aborted) return null
           return {
-            today: TODAY,
+            today: fontes.diaIdade ?? TODAY,
             bands: ids.map((profileId) => ({
               profileId,
               band: profileId === ANA ? ('explorador' as const) : null,
@@ -287,6 +289,70 @@ describe('o serviço da faixa', () => {
     // A leitura para as regras do servidor traz também a faixa da idade guardada no retrato.
     expect((await service.readings([ANA])).get(ANA)?.ageBand).toBe('explorador')
     expect(snapshots.saves).toEqual([])
+  })
+
+  test.each([
+    '2026-06-09',
+    '2026-06-11',
+  ])('a idade calculada em outro dia (%s) não vira um retrato fresco de hoje', async (diaIdade) => {
+    const { service, snapshots } = montar({ diaIdade })
+    const previous = nextLearnerBandSnapshot(
+      ANA,
+      null,
+      { ...nada, ageBand: 'faisca' },
+      new Date('2026-06-09T15:00:00Z'),
+      '2026-06-09',
+    )
+    snapshots.rows.set(ANA, previous)
+
+    const readings = await service.readings([ANA, BIA])
+
+    expect(readings.get(ANA)).toEqual({
+      view: { band: 'faisca', source: 'age', classEndsOn: null, stale: true },
+      ageBand: 'faisca',
+    })
+    expect(readings.get(BIA)).toEqual({
+      view: { band: null, source: 'none', classEndsOn: null, stale: true },
+      ageBand: null,
+    })
+    expect(snapshots.rows.get(ANA)).toEqual(previous)
+    expect(snapshots.saves).toEqual([])
+  })
+
+  test('uma leitura que atravessa a meia-noite de São Paulo não carimba a idade de ontem como hoje', async () => {
+    const snapshots = new MemorySnapshots()
+    let clockReads = 0
+    const service = new LearnerBandService({
+      snapshots,
+      ages: {
+        read: async () => ({ today: TODAY, bands: [{ profileId: ANA, band: 'construtor' }] }),
+      },
+      classes: { read: async (ids) => SEM_ESCOLA(ids) },
+      logger: { warn: () => {} },
+      clock: () =>
+        new Date(clockReads++ === 0 ? '2026-06-11T02:59:59.999Z' : '2026-06-11T03:00:00Z'),
+    })
+    const readings = await service.readings([ANA])
+
+    expect(readings.get(ANA)?.view.stale).toBe(true)
+    expect(snapshots.saves).toEqual([])
+  })
+
+  test('um retrato com instante futuro é relido, em vez de ficar fresco até o relógio alcançá-lo', async () => {
+    const { service, snapshots, lidos } = montar()
+    snapshots.rows.set(
+      ANA,
+      nextLearnerBandSnapshot(
+        ANA,
+        null,
+        { ...nada, ageBand: 'faisca' },
+        new Date(`${TODAY}T20:00:00Z`),
+        TODAY,
+      ),
+    )
+
+    expect((await service.readings([ANA])).get(ANA)?.ageBand).toBe('explorador')
+    expect(lidos).toEqual([[ANA]])
   })
 
   test('o prazo de quem chama acaba: o retrato guardado, sem lançar', async () => {
