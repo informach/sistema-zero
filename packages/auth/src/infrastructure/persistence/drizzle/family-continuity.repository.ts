@@ -463,13 +463,16 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
           throw new ValidationError(
             'As permissões mudaram. Confira a versão atual antes de continuar.',
           )
-        const milestones = familyContinuityMilestones(profile.birthDate)
-        if (!milestones) throw unavailable()
+        if (!previous && command.permissions.length === 0) return { version: 0 }
+        let expiresAt = previous?.expiresAt ?? now
         // Retirar continua possível depois do fim do benefício ou da guarda do destinatário.
         if (command.permissions.length) {
+          const milestones = familyContinuityMilestones(profile.birthDate)
+          if (!milestones) throw unavailable()
           if (familyDependentStage(profile.birthDate, saoPauloDayKey(now)) !== 'adult_dependent')
             throw unavailable()
-          narrow(new Date(milestones.dependentUntil))
+          expiresAt = new Date(milestones.dependentUntil)
+          narrow(expiresAt)
           const relationship = await readContinuityConfirmer(
             tx,
             command.guardianUserId,
@@ -484,7 +487,7 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
           version: (previous?.version ?? 0) + 1,
           grantedAt: command.permissions.length ? now : (previous?.grantedAt ?? null),
           revokedAt: command.permissions.length ? null : now,
-          expiresAt: new Date(milestones.dependentUntil),
+          expiresAt,
           updatedAt: now,
         }
         await tx

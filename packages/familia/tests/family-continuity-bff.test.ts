@@ -143,6 +143,23 @@ test('preferências exigem o perfil próprio e prazo atual; dados privados extra
   ).toBe(400)
 })
 
+test('retirada inexistente aceita versão zero; escolha existente exige recibo consecutivo', async () => {
+  const f = setup()
+  const body = { profileId, guardianUserId: randomUUID(), expectedVersion: 0, permissions: [] }
+  f.respond({ status: 200, body: { version: 0 } })
+  expect((await f.routes.delegations.PUT(request(body))).status).toBe(200)
+  expect(
+    (await f.routes.delegations.PUT(request({ ...body, permissions: ['read_progress'] }))).status,
+  ).toBe(502)
+  expect((await f.routes.delegations.PUT(request({ ...body, expectedVersion: 1 }))).status).toBe(
+    502,
+  )
+  f.respond({ status: 200, body: { version: 2 } })
+  expect(
+    await (await f.routes.delegations.PUT(request({ ...body, expectedVersion: 1 }))).json(),
+  ).toEqual({ version: 2 })
+})
+
 test('prévia não repassa contato privado nem confirmação concluída de outro usuário', async () => {
   const f = setup()
   const body = { token: 'a'.repeat(64) }

@@ -113,6 +113,11 @@ export const AdultLearnerDelegationCommandSchema = z.strictObject({
 })
 export type AdultLearnerDelegationCommand = z.infer<typeof AdultLearnerDelegationCommandSchema>
 
+/** Versão zero confirma retirada sem escolha anterior; nenhuma linha ou autoridade é criada. */
+export const AdultLearnerDelegationReceiptSchema = z.strictObject({
+  version: z.number().int().nonnegative(),
+})
+
 export const AdultLearnerOwnershipSchema = z.strictObject({
   profileId: IdentityUuidSchema,
   userId: IdentityUuidSchema,

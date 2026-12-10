@@ -1,5 +1,6 @@
 import {
   AdultLearnerDelegationCommandSchema,
+  AdultLearnerDelegationReceiptSchema,
   AdultLearnerOwnershipSchema,
   AdultLearnerPreferencesQuerySchema,
   AdultLearnerPreferencesSchema,
@@ -139,9 +140,7 @@ export function createFamilyContinuityRoutes(deps: Deps) {
             method: 'POST',
           })
           if (result.status !== 200 && result.status !== 201) return upstreamRefusal(result)
-          const sent = z
-            .strictObject({ ok: z.literal(true), sent: z.boolean() })
-            .safeParse(result.body)
+          const sent = SessionStepUpCodeReceiptSchema.safeParse(result.body)
           if (!sent.success) return refuse('SERVICE_UNAVAILABLE', 502)
           return NextResponse.json({ sent: sent.data.sent }, { headers: NO_STORE })
         }),
@@ -234,7 +233,10 @@ export function createFamilyContinuityRoutes(deps: Deps) {
         '/delegations',
         'PUT',
         AdultLearnerDelegationCommandSchema,
-        z.strictObject({ version: z.number().int().positive() }),
+        AdultLearnerDelegationReceiptSchema,
+        (value, body) =>
+          value.version === body.expectedVersion + 1 ||
+          (value.version === 0 && body.expectedVersion === 0 && body.permissions.length === 0),
       ),
     },
     studyCode: {
@@ -251,3 +253,5 @@ export function createFamilyContinuityRoutes(deps: Deps) {
     },
   }
 }
+
+import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'
