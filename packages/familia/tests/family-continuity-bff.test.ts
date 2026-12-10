@@ -59,6 +59,7 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   ]) {
     const f = setup(session)
     const handlers = [
+      f.routes.code.POST,
       f.routes.preview.POST,
       f.routes.own.GET,
       f.routes.directory.GET,
@@ -73,8 +74,24 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
     expect(f.calls).toEqual([])
   }
   const f = setup()
+  expect((await f.routes.code.POST(request({}, randomUUID()))).status).toBe(409)
   expect((await f.routes.own.GET(request(undefined, randomUUID()))).status).toBe(409)
   expect(f.calls).toEqual([])
+})
+
+test('código próprio só é solicitado pela sessão do documento e não é consumido no envio', async () => {
+  const f = setup()
+  f.respond({ status: 200, body: { ok: true, sent: true } })
+  const sent = await f.routes.code.POST(request({}))
+  expect(await sent.json()).toEqual({ sent: true })
+  expect(sent.headers.get('cache-control')).toBe('private, no-store')
+  expect(f.calls).toEqual([{ path: '/auth/session/step-up/request', method: 'POST' }])
+  expect((await f.routes.code.POST(request({ email: 'other@example.invalid' }))).status).toBe(400)
+  expect(f.calls.length).toBe(1)
+  f.respond({ status: 200, body: { ok: true, sent: false } })
+  expect(await (await f.routes.code.POST(request({}))).json()).toEqual({ sent: false })
+  f.respond({ status: 200, body: { ok: true, sent: true, private: 'unexpected' } })
+  expect((await f.routes.code.POST(request({}))).status).toBe(502)
 })
 
 test('a leitura não confunde resposta ausente ou titular alheio com ausência de vínculo próprio', async () => {

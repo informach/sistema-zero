@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { looksLikeEmail } from '@/components/community/auth/auth-fields'
 import { apiSend } from '@/lib/api'
+import { continuityInvitation } from '@/lib/continuity-invitation'
 import { continuityFailure } from './continuity-errors'
 
 type Item = FamilyContinuityDirectoryPage['items'][number]
@@ -68,9 +69,7 @@ export function useContinuityInvitation(item: Item, onChanged: () => void) {
       }
       setCreated(result)
       // O fragmento não é enviado ao servidor ou usado como parâmetro de login.
-      setLink(
-        result.token ? `${window.location.origin}/continuidade#convite=${result.token}` : null,
-      )
+      setLink(result.token ? continuityInvitation.link(window.location.origin, result.token) : null)
     } catch (cause) {
       if (!controller.signal.aborted) setFailure(continuityFailure(cause))
     } finally {

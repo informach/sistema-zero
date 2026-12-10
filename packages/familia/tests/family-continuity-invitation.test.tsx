@@ -10,7 +10,10 @@ const profileId = randomUUID()
 let sent: Record<string, unknown>[]
 let reply: (body: Record<string, unknown>) => Response
 let loseFirst: boolean
+const happy = (window as unknown as { happyDOM?: { setURL(url: string): void } }).happyDOM
+const previousHref = window.location.href
 beforeEach(() => {
+  happy?.setURL('https://familia.example.invalid/minha-familia/continuidade')
   resetPageSessionIdForTests()
   window.history.replaceState(null, '', '/minha-familia/continuidade')
   sent = []
@@ -37,6 +40,7 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.fetch = originalFetch
   resetPageSessionIdForTests()
+  happy?.setURL(previousHref)
 })
 function ready() {
   fireEvent.change(screen.getByLabelText('E-mail próprio do titular'), {

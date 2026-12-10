@@ -5,6 +5,9 @@
  * continua levando ao Início no resto dos casos.
  */
 const SUBSCRIBE = '/conta/assinar'
+
+/** Continuidade volta ao formulário protegido; o segredo permanece somente nesta aba. */
+export const CONTINUITY_CLAIM_PATH = '/minha-familia/continuidade/confirmar'
 /** O aceite do convite de outro responsável (#32): volta sem parâmetros, o convite fica na aba. */
 export const GUARDIAN_INVITATION_ACCEPT = '/minha-familia/responsaveis/convite'
 /**
@@ -39,6 +42,7 @@ export function safeLoginNext(raw: unknown): string | null {
     return null
   }
   if (url.origin !== BASE) return null
+  if (url.pathname === CONTINUITY_CLAIM_PATH) return CONTINUITY_CLAIM_PATH
   if (url.pathname === GUARDIAN_INVITATION_ACCEPT) return GUARDIAN_INVITATION_ACCEPT
   if (FAMILY_RETURNS.includes(url.pathname) || COURSE_RETURN.test(url.pathname)) return url.pathname
   if (url.pathname !== SUBSCRIBE) return null

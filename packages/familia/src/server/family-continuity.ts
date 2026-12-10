@@ -102,6 +102,22 @@ export function createFamilyContinuityRoutes(deps: Deps) {
       })
   }
   return {
+    code: {
+      POST: (req: Request) =>
+        run(req, async () => {
+          const body = z.strictObject({}).safeParse(await req.json().catch(() => null))
+          if (!body.success) return refuse('INVALID_INPUT', 400)
+          const result = await deps.gatewayFetch('/auth/session/step-up/request', {
+            method: 'POST',
+          })
+          if (result.status !== 200 && result.status !== 201) return upstreamRefusal(result)
+          const sent = z
+            .strictObject({ ok: z.literal(true), sent: z.boolean() })
+            .safeParse(result.body)
+          if (!sent.success) return refuse('SERVICE_UNAVAILABLE', 502)
+          return NextResponse.json({ sent: sent.data.sent }, { headers: NO_STORE })
+        }),
+    },
     preview: {
       POST: command(
         '/preview',
