@@ -6,6 +6,7 @@ import {
   familyAccounts,
   familyMembers,
   institutionLinks,
+  profileAdultOwners,
   profileGuardians,
   profiles,
   userDeletionReceipts,
@@ -50,13 +51,15 @@ export function adultRemovalInventoryDocument(target: string, view: View) {
         : sql`(select coalesce(jsonb_agg(${fact} order by ${id}),'[]'::jsonb) from ${from} where ${predicate})`,
     guardianHistory = sql`exists(select 1 from ${profileGuardians} g where g.profile_id=p.id and g.user_id=${target}::uuid)`,
     protectedProfiles = collect(
-      sql`${profiles} p`,
+      sql`${profiles} p left join ${profileAdultOwners} own on own.profile_id=p.id and own.user_id=${target}::uuid`,
       sql`p.id`,
-      sql`p.account_user_id=${target}::uuid or ${guardianHistory}`,
+      sql`p.account_user_id=${target}::uuid or ${guardianHistory} or own.profile_id is not null`,
       sql`jsonb_build_object(
       'profileId',p.id,'creatorAccountSnapshotId',p.account_user_id,'status',p.status,'admissionState',p.admission_state,
       'detailsVersion',p.details_version,'createdAt',${utc(sql`p.created_at`)},'custody',${learnerProfileCustodySql()},
-      'relations',jsonb_build_object('historicalCreator',p.account_user_id=${target}::uuid,'guardianshipHistory',${guardianHistory}))`,
+      'relations',jsonb_build_object('historicalCreator',p.account_user_id=${target}::uuid,'guardianshipHistory',${guardianHistory}))
+      || case when own.profile_id is not null then jsonb_build_object('adultOwnership',jsonb_build_object(
+        'userId',own.user_id,'version',own.version,'confirmedAt',${utc(sql`own.confirmed_at`)})) else '{}'::jsonb end`,
       'profiles',
     ),
     guardianships = collect(

@@ -24,6 +24,15 @@ export class AdultRemovalCaseReviewRequiredError extends DomainError {
     super('A remoção anterior precisa de revisão antes de preparar outro protocolo.')
   }
 }
+/** O propósito de remover o login não substitui a confirmação própria de apagar o histórico. */
+export class AdultRemovalOwnProfilePendingError extends DomainError {
+  readonly code = 'ADULT_REMOVAL_OWN_PROFILE_PENDING'
+  constructor() {
+    super(
+      'Esta conta é titular de um perfil de aprendizagem. O titular precisa concluir a exclusão desse perfil, com o prazo de sete dias para desistir, antes de remover o login. A conta continua disponível para acompanhar ou cancelar o pedido.',
+    )
+  }
+}
 /**
  * A execução da remoção V2 está desligada (`ADULT_REMOVAL_V2_ENABLED`): confirmar bloquearia a conta
  * na hora e deixaria a operação parada sem quem a execute. Nada é gravado.

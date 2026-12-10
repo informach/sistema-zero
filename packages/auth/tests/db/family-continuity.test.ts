@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { AdultRemovalPreflightRequestSchema } from '@sistemazero/core/account-removal'
 import {
   LEARNER_REMOVAL_GRACE_MS,
   LEARNER_REMOVAL_REQUIRED_PEERS,
@@ -28,6 +29,9 @@ import {
   FamilyAuthorityUnavailableError,
 } from '../../src/domain/family/family.errors'
 import { AdultRemovalSoleGuardianError } from '../../src/domain/user/adult-removal-case.errors'
+import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
+import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalSoleGuardianCheck } from '../../src/infrastructure/persistence/drizzle/adult-removal-sole-guardian'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
@@ -137,6 +141,56 @@ describe.skipIf(!url)(
         db = fixture.connection.db
       await s.repository.claim(s.owner, s.claim)
       const owner = { userId: s.owner.userId, sessionId: s.owner.sessionId }
+      const administrator = await fixture.session()
+      await db.update(users).set({ role: 'superadmin' }).where(eq(users.id, administrator.userId))
+      const actor = { userId: administrator.userId, sessionId: administrator.sessionId }
+      const preflight = new DrizzleAdultRemovalPreflightRepository(db, () => new Date())
+      const preflightRequest = AdultRemovalPreflightRequestSchema.parse({
+        purpose: 'adult_removal_preflight',
+        actor,
+        target: { kind: 'adult_account', accountId: s.owner.userId },
+      })
+      const inventory = await preflight.read(preflightRequest)
+      expect(inventory.facts.profiles.total).toBe(1)
+      expect(inventory.facts.profiles.items).toMatchObject([
+        {
+          profileId: s.profile.id,
+          relations: { historicalCreator: false, guardianshipHistory: false },
+          adultOwnership: { userId: s.owner.userId, version: 1 },
+        },
+      ])
+      const cases = new DrizzleAdultRemovalCaseRepository(db, () => new Date())
+      const operations = new DrizzleAdultRemovalOperationRepository(db, () => new Date())
+      const capture = async () => {
+        const account = (await preflight.read(preflightRequest)).facts.account
+        if (!account) throw new Error('Conta sintética ausente.')
+        return cases.capture({
+          actor,
+          command: {
+            id: randomUUID(),
+            target: preflightRequest.target,
+            expectedAccountVersion: account.version,
+            expectedAccountCreatedAt: account.createdAt,
+            reason: 'Solicitação sintética da remoção do login do titular.',
+          },
+        })
+      }
+      const confirm = (captured: Awaited<ReturnType<typeof capture>>) =>
+        operations.confirm({
+          actor,
+          command: {
+            operationId: randomUUID(),
+            caseId: captured.id,
+            target: preflightRequest.target,
+            expectedCaptureHash: captured.captureHash,
+            expectedScopeHash: captured.scopeHash,
+            reason: 'Confirmação sintética de remoção do login após o histórico próprio.',
+          },
+        })
+      expect(await rejectionOf(async () => confirm(await capture()))).toMatchObject({
+        code: 'ADULT_REMOVAL_OWN_PROFILE_PENDING',
+      })
+      expect((await new DrizzleUserRepository(db).findById(s.owner.userId))?.isActive()).toBe(true)
       const parent = VerifiedActorSchema.parse({
         actorId: s.parent.userId,
         sessionId: s.parent.sessionId,
@@ -231,6 +285,9 @@ describe.skipIf(!url)(
       expect((await repository.requestOwn(owner, s.profile.id, second.operationId)).state).toBe(
         'finalized',
       )
+      expect((await preflight.read(preflightRequest)).facts.profiles.total).toBe(0)
+      expect((await confirm(await capture())).state).toBe('confirmed')
+      expect((await new DrizzleUserRepository(db).findById(s.parent.userId))?.isActive()).toBe(true)
     })
 
     test('a exclusão parental não atravessa os 18: propósito expira no aniversário e pedidos antigos param antes dos pares', async () => {

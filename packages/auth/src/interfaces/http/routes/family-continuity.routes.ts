@@ -1,3 +1,5 @@
+import { RequestLearnerRemovalSchema } from '@sistemazero/core/account-removal/learner'
+import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero/core/consents'
 import {
   AdultLearnerDelegationCommandSchema,
   FamilyContinuityClaimCommandSchema,
@@ -102,6 +104,3 @@ export function familyContinuityRoutes(deps: {
       { body: FamilyContinuityStudyCodeCommandSchema },
     )
 }
-
-import { RequestLearnerRemovalSchema } from '@sistemazero/core/account-removal/learner'
-import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero/core/consents'

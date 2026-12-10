@@ -53,7 +53,27 @@ const ProfileSchema = z.strictObject({
   createdAt: SqlInstantSchema,
   custody: LearnerCustodySchema.nullable(),
   relations: z.strictObject({ historicalCreator: z.boolean(), guardianshipHistory: z.boolean() }),
+  /** Ausente nos recibos antigos; nunca inferir titularidade da conta criadora ou da guarda. */
+  adultOwnership: z
+    .strictObject({
+      userId: IdentityUuidSchema,
+      version: VersionSchema,
+      confirmedAt: SqlInstantSchema,
+    })
+    .optional(),
 })
+export function adultRemovalProfileBelongsToTarget(
+  profile: z.infer<typeof ProfileSchema>,
+  target: string,
+) {
+  return (
+    profile.relations.historicalCreator === (profile.creatorAccountSnapshotId === target) &&
+    (!profile.adultOwnership || profile.adultOwnership.userId === target) &&
+    (profile.relations.historicalCreator ||
+      profile.relations.guardianshipHistory ||
+      profile.adultOwnership !== undefined)
+  )
+}
 const GuardianshipSchema = z.strictObject({
   profileId: IdentityUuidSchema,
   role: z.enum(['principal', 'companion']),
@@ -178,11 +198,7 @@ export const AdultRemovalPreflightSchema = z
       cursors.adultInstitutionLinks,
     )
     if (
-      facts.profiles.items.some(
-        (p) =>
-          p.relations.historicalCreator !== (p.creatorAccountSnapshotId === target) ||
-          (!p.relations.historicalCreator && !p.relations.guardianshipHistory),
-      ) ||
+      facts.profiles.items.some((p) => !adultRemovalProfileBelongsToTarget(p, target)) ||
       facts.financialFamilies.items.some((f) => f.principalUserId !== target) ||
       facts.adultInstitutionLinks.items.some((l) => l.subject.accountId !== target)
     )

@@ -19,6 +19,7 @@ import {
   AdultRemovalCaseConflictError,
   AdultRemovalCaseNotFoundError,
   AdultRemovalCaseUnavailableError,
+  AdultRemovalOwnProfilePendingError,
 } from '../../../domain/user/adult-removal-case.errors'
 import { adultRemovalUtc6, withAdultRemovalCaseAdministrator } from './adult-removal-case-context'
 import { readAdultRemovalCase } from './adult-removal-case-record'
@@ -104,6 +105,10 @@ export class DrizzleAdultRemovalOperationRepository implements AdultRemovalOpera
           facts: document?.facts,
         })
         if (!parsed.success) throw new AdultRemovalCaseUnavailableError()
+        // Antes de bloquear o login: a remoção do seu histórico exige a confirmação própria
+        // e os quatro pares do protocolo de perfil. O caso administrativo não a substitui.
+        if (parsed.data.facts.profiles.some((profile) => profile.adultOwnership))
+          throw new AdultRemovalOwnProfilePendingError()
         if (sha256Hex(canonicalAdultRemovalScope(parsed.data)) !== row.scopeHash)
           throw new AdultRemovalCaseConflictError()
         const at = current.assertCurrent(),

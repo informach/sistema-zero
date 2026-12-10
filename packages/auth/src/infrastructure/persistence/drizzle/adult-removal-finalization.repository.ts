@@ -32,6 +32,7 @@ import {
   familyAccounts,
   adultRemovalFinalizations as finalizations,
   institutionLinks,
+  profileAdultOwners,
   profileGuardians,
   refreshTokenFamilies,
   refreshTokens,
@@ -157,6 +158,7 @@ export class DrizzleAdultRemovalFinalizationRepository {
       const [reopened] = await tx.execute<{ present: boolean }>(sql`select exists(
         select 1 from ${familyAccounts} where principal_user_id=${accountId}::uuid
         union all select 1 from ${profileGuardians} where user_id=${accountId}::uuid and state<>'revoked'
+        union all select 1 from ${profileAdultOwners} where user_id=${accountId}::uuid
       ) as present`)
       if (!reopened || reopened.present) throw new AdultAuthDetachmentReviewRequiredError()
       const count = async (rows: Promise<unknown[]>) => (await rows).length

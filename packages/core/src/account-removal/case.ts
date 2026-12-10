@@ -1,7 +1,11 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
-import { AdultRemovalPreflightFactsSchema, AdultRemovalPreflightRequestSchema } from './index'
+import {
+  AdultRemovalPreflightFactsSchema,
+  AdultRemovalPreflightRequestSchema,
+  adultRemovalProfileBelongsToTarget,
+} from './index'
 
 export const ADULT_REMOVAL_DRAFT_RETENTION_MS = 30 * 86_400_000
 
@@ -26,11 +30,7 @@ export const AdultRemovalScopeSchema = z
       facts = scope.facts
     if (
       facts.account.accountId !== target ||
-      facts.profiles.some(
-        (p) =>
-          p.relations.historicalCreator !== (p.creatorAccountSnapshotId === target) ||
-          (!p.relations.historicalCreator && !p.relations.guardianshipHistory),
-      ) ||
+      facts.profiles.some((p) => !adultRemovalProfileBelongsToTarget(p, target)) ||
       facts.financialFamilies.some((f) => f.principalUserId !== target) ||
       facts.adultInstitutionLinks.some((l) => l.subject.accountId !== target)
     )
