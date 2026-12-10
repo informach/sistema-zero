@@ -12,6 +12,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 const actualNavigation = await import('next/navigation')
 const actualPensa = await import('@sistemazero/pensa')
 let pathname = '/pensa'
+let lastEntry: 'board' | 'planner' = 'planner'
 let lastAdapter: PensaHostAdapter
 let lastChrome: PensaHostChrome | null | undefined
 
@@ -27,10 +28,13 @@ const router = {
 function ObservedPensaApp({
   adapter,
   onWorkspaceChange,
+  entry = 'planner',
 }: {
   adapter: PensaHostAdapter
+  entry?: 'board' | 'planner'
   onWorkspaceChange?: (active: boolean) => void
 }) {
+  lastEntry = entry
   lastAdapter = adapter
   const chrome = actualPensa.usePensaHostChrome()
   lastChrome = chrome
@@ -56,6 +60,9 @@ mock.module('next/navigation', () => ({
 mock.module('@sistemazero/pensa', () => ({
   ...actualPensa,
   PensaApp: ObservedPensaApp,
+  PensaBoardApp: (props: Parameters<typeof actualPensa.PensaBoardApp>[0]) => (
+    <ObservedPensaApp {...props} entry="board" />
+  ),
 }))
 
 const { PensaClient } = await import('../src/components/kids/pensa-client')
@@ -97,6 +104,7 @@ describe('pensa-client: o chrome do host chega ao Pensa', () => {
     await waitFor(() => {
       expect(screen.getByTestId('pensa-app').textContent).toBe('sem menu')
     })
+    expect(lastEntry).toBe('board')
     expect(lastChrome?.menu).toBeNull()
     expect(screen.getAllByRole('button', { name: 'Mostrar menu' })).toHaveLength(1)
     // O Pensa persiste no servidor: o host manda `status: null` (o contrato do Pensa nem o lê).
@@ -200,4 +208,14 @@ it('opens Pro missions and games through a full navigation, preserving classic r
   } finally {
     navigation.mockRestore()
   }
+})
+
+it('os links do planejador anterior continuam abrindo sua entrada própria', async () => {
+  render(
+    <FocusModeProvider viewerId="perfil-1">
+      <PensaClient initialPlanner />
+    </FocusModeProvider>,
+  )
+  await screen.findByTestId('pensa-app')
+  expect(lastEntry).toBe('planner')
 })

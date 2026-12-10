@@ -54,6 +54,9 @@ async function gateway<T>(path: string, opts: CallOpts = {}): Promise<GatewayRes
 }
 const members = {
   ...createPensaClient({ gatewayFetch: gateway, gatewayFetchHmac: gateway }),
+  async aiUsageConsume(): Promise<never> {
+    throw new Error('Board help is not used in this legacy planner scenario')
+  },
   getAiCredits: async () => ({
     status: 200,
     body: await fixture.deps.credits.execute(fixture.actor.accountId, true),

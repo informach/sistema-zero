@@ -1,11 +1,11 @@
-import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { isAgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { setOnDemandMountingForTests } from '../src/blockly/offscreenThreshold'
 
 // A lista inicial carrega antes do editor. Guarde os parâmetros de demonstração
 // aqui para a importação tardia do editor não lê-los depois do pushState.
 const initialQuery = new URLSearchParams(window.location.search)
-export const PLAYGROUND_PEDAGOGICAL_BAND =
-  AgeBandSchema.safeParse(initialQuery.get('faixa')).data ?? null
+const band = initialQuery.get('faixa')
+export const PLAYGROUND_PEDAGOGICAL_BAND = isAgeBand(band) ? band : null
 
 // `&montagem=inteira` (lote 3, comparação de dois braços do `scripts/measure-classic-opening.mjs`):
 // o projeto grande abre pelo caminho dos pequenos, sem a abertura adiada nem a montagem sob

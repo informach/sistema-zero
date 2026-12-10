@@ -23,5 +23,31 @@ for (const band of AGE_BANDS)
       pack.extensionId === 'cena-viva' ? 'sz_frame_cv_comecar' : 'sz_g2d_create_sprite',
     )
   })
+
+for (const band of AGE_BANDS)
+  test(`${band}: essenciais incluem fundamentos de programação utilizáveis no ambiente`, () => {
+    const pack = STUDIO_ESSENTIAL_PACKAGES[band]
+    if (pack.extensionId === 'cena-viva') {
+      // The younger presentation uses the visual programming vocabulary of Cena Viva.
+      // Its drawers are not the generic JavaScript Programming category.
+      for (const id of ['sz_frame_cv_comecar', 'sz_cv_repetir', 'sz_cv_se', 'sz_cv_esperar'])
+        expect(pack.blocks).toContain(id)
+      return
+    }
+    const programming = SERVER_BLOCK_CATALOG.filter(
+      (entry) => entry.palettePath[0] === 'Programação' && pack.blocks.includes(entry.type),
+    )
+    expect(programming.length).toBeGreaterThan(0)
+    for (const id of [
+      'sz_val_number',
+      'sz_val_compare',
+      'sz_js_var_create',
+      'sz_js_var_assign',
+      'sz_js_var_increment',
+      'sz_js_if_else',
+      'sz_js_repeat',
+    ])
+      expect(programming.some((entry) => entry.type === id)).toBe(true)
+  })
 test('faixa desconhecida não inventa um pacote', () =>
   expect(studioEssentialPackage(null)).toBeNull())

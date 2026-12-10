@@ -39,7 +39,7 @@ const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[]
   {
     arquivo: 'familia/src/components/community/profile/ai-credits-panel.tsx',
     trecho:
-      'O Zappy e o Pensa são assistentes virtuais, feitos com inteligência artificial. Quem responde não é uma pessoa da equipe.',
+      'O Zappy é um assistente virtual feito com inteligência artificial, disponível também na ajuda opcional do Pensa. Quem responde não é uma pessoa da equipe.',
     motivo: 'transparência: o que o Zappy e o Pensa são, e que não são uma pessoa',
   },
   {

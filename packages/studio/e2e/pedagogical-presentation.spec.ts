@@ -12,6 +12,10 @@ for (const band of AGE_BANDS) {
     await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
     await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
     await page.locator('.blocklySvg').first().waitFor()
+    if (!['faisca', 'explorador'].includes(band))
+      await expect(
+        page.locator('.blocklyToolboxCategory').filter({ hasText: 'Programação' }),
+      ).toBeVisible()
     await page
       .locator('.blocklyToolboxCategory')
       .filter({ hasText: band === 'faisca' ? 'Quando' : 'Áreas do projeto' })

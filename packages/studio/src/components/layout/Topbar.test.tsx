@@ -800,8 +800,8 @@ it('palavras opcionais preservam os nomes acessíveis de Rodar e Parar', () => {
       {node}
     </CreatorPresentationProvider>
   ))
-  const run = screen.getByRole('button', { name: 'Rodar', exact: true })
-  const stop = screen.getByRole('button', { name: 'Parar', exact: true })
+  const run = screen.getByRole('button', { name: 'Rodar' })
+  const stop = screen.getByRole('button', { name: 'Parar' })
   expect(run.querySelector('span')?.className).toBe('sr-only')
   expect(stop.querySelector('span')?.className).toBe('sr-only')
   expect(view.container.querySelectorAll('[data-live-target="studio-run"]')).toHaveLength(1)

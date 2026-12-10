@@ -88,11 +88,15 @@ test('respeita as ferramentas da faixa, o produto, a paleta e a indisponibilidad
     viewerId: 'crianca',
     studioAvailable: false,
     pintaAllowTools: [...PINTA_TOOL_PRESETS.essencialDaFaixa],
+    creatorBand: 'faisca',
   })
   learner = kidsToolsInBand('construtor')
   expect(await (await requisitar('pinta')).json()).toMatchObject({ pintaAllowTools: null })
   learner = null
-  expect(await (await requisitar('molda')).json()).toEqual({ situacao: 'bloqueada' })
+  expect(await (await requisitar('molda')).json()).toEqual({
+    situacao: 'bloqueada',
+    creatorBand: null,
+  })
   tools[1]!.state = 'available'
   expect((await requisitar('molda')).status).toBe(503)
   learner = comMoldaBasico
@@ -100,10 +104,14 @@ test('respeita as ferramentas da faixa, o produto, a paleta e a indisponibilidad
     situacao: 'disponivel',
     viewerId: 'crianca',
     toolAccess: moldaToolAccessFromTools(comMoldaBasico) ?? null,
+    creatorBand: comMoldaBasico.band,
     studioAvailable: false,
   })
   learner = null
-  expect(await (await requisitar('estudio')).json()).toEqual({ situacao: 'bloqueada' })
+  expect(await (await requisitar('estudio')).json()).toEqual({
+    situacao: 'bloqueada',
+    creatorBand: null,
+  })
   tools = [{ id: 'estudio-completo', state: 'available', studioCurriculum: 'ready' }]
   learner = comMoldaBasico
   expect(await (await requisitar('estudio')).json()).toMatchObject({

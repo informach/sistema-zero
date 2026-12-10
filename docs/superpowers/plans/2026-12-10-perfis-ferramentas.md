@@ -210,3 +210,28 @@ O menu do Família segue a autorização do serviço para o Arquipélago, sem um
 por papel de equipe. Atualizados os testes antigos que esperavam moedas virtuais ilimitadas.
 Passaram mais 35 testes do Admin, 18 Kids, 15 Família e 19 de estudo/equipe, além do caso SQL
 real de saldo adulto sem transferência do saldo infantil. CI completo será repetido no SHA final.
+
+### Segunda rodada de revisão completa
+
+Os essenciais incluem programação em todas as sete faixas: Cena Viva nas duas primeiras,
+com eventos, sequência, repetição e condição; nas demais, categoria Programação com valores,
+variáveis, condições e repetição, acrescentando funções nas faixas posteriores. Sete novos
+casos cobrem os fundamentos reais; os 15 testes de pacotes passaram (535 asserções).
+Chromium confirmou a categoria visível e selecionável nas cinco faixas do Game2D.
+
+A rodada remota `48556734990` encontrou expectativas antigas do quadro Pensa e do DTO do
+Arquipélago, um contexto de aula escolar colocado no argumento errado e dois erros de tipos
+de fixtures. Corrigidos e verificados pelos testes focados e typechecks dos respectivos apps.
+O teste integrado Molda → Estúdio agora descobre o Cone por “Mais formas”, seguindo a entrada
+simplificada de faixa desconhecida; a entrega, conversão e leitura reais continuam exigidas.
+
+O orçamento inicial do Estúdio detectou 445.640 bytes frente ao teto de 380.000: a leitura de
+faixa do playground importava o schema e suas dependências antes da abertura do editor.
+O vocabulário canônico foi extraído em entrada leve do Core, com teste de equivalência estrita
+ao schema público. Nenhum teto de desempenho foi relaxado; a prova de build será remota.
+
+Pensa passou novamente os nove E2E: inclui criar e reabrir 100 registros, cujo posicionamento
+agora respeita os limites do documento inteiro. A área da família esclarece que registrar ideias
+é livre e só a ajuda opcional consome perguntas, com oito testes de texto/créditos aprovados.
+Core passou 84 testes e typecheck; Escola, Estúdio e Pensa E2E passaram seus typechecks.
+Biome dos 22 arquivos da rodada passou sem erros. Revisão final permanece aberta até o CI.
