@@ -52,6 +52,9 @@ class RealMergeTests(unittest.TestCase):
         self.assertEqual(self.git("show", report["tree"] + ":own.ts"), "own")
         self.assertEqual(self.git("show", report["tree"] + ":incoming.ts"), "incoming")
         self.assertEqual(self.git("status", "--porcelain"), before)
+        preflight.export_delta(self.root, report, self.root / "review")
+        self.assertEqual(report["delta"], [{"path": "own.ts", "mode": "100644", "type": "blob", "sha": self.git("rev-parse", own + ":own.ts")}])
+        self.assertEqual(report["newBlobs"], [])
 
     def test_content_conflict_preserves_git_markers_and_three_versions(self):
         self.branch("candidate")
@@ -72,6 +75,12 @@ class RealMergeTests(unittest.TestCase):
         self.assertIn("<<<<<<<", text)
         self.assertIn("own", text)
         self.assertIn("incoming", text)
+        preflight.export_delta(self.root, report, self.root / "review")
+        self.assertEqual(len(report["newBlobs"]), 1)
+        blob = report["newBlobs"][0]
+        self.assertTrue(blob["exported"])
+        self.assertEqual(blob["sha"], exported["blob"])
+        self.assertEqual((self.root / "review" / blob["file"]).read_bytes(), target.read_bytes())
 
     def test_modify_delete_is_a_conflict_even_without_marker_text(self):
         self.branch("candidate")

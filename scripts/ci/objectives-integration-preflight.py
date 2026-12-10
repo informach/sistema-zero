@@ -109,6 +109,40 @@ def snapshot(root, revision, path, target):
     return {"exported": True, "blob": blob, "bytes": size}
 
 
+
+def export_delta(root, report, output):
+    """Git tree entries relative to staging; only newly merged blobs need export."""
+    known = set()
+    for revision in (report["candidate"], report["staging"]):
+        for row in git(root, "ls-tree", "-r", "-z", revision).stdout.split(b"\0"):
+            if row:
+                header, _ = row.split(b"\t", 1)
+                _, kind, oid = header.split(b" ")
+                if kind == b"blob":
+                    known.add(decode(oid))
+    raw = git(root, "diff-tree", "--raw", "--no-renames", "--no-commit-id", "-r", "-z",
+              "--abbrev=40", report["staging"], report["tree"]).stdout.split(b"\0")
+    entries, new_blobs, index = [], {}, 0
+    while index < len(raw) and raw[index]:
+        old_mode, new_mode, old_oid, new_oid, status = raw[index].split(b" ")
+        path = decode(raw[index + 1])
+        index += 2
+        if status not in (b"A", b"M", b"D", b"T"):
+            raise ValueError("Unexpected tree delta operation")
+        mode = decode(new_mode if status != b"D" else old_mode[1:])
+        oid = None if status == b"D" else decode(new_oid)
+        kind = "commit" if mode == "160000" else "blob"
+        entries.append({"path": path, "mode": mode, "type": kind, "sha": oid})
+        if oid is not None and kind == "blob" and oid not in known and oid not in new_blobs:
+            destination = f"objects/{oid}.txt"
+            exported = snapshot(root, report["tree"], path, output / destination)
+            new_blobs[oid] = {**exported, "sha": oid, "file": destination, "sourcePath": path}
+    if any(raw[index:]):
+        raise ValueError("Trailing tree delta data")
+    report.update({"deltaBase": report["staging"], "delta": entries,
+                   "newBlobs": list(new_blobs.values())})
+
+
 def main():
     root = Path.cwd()
     report = diagnose(root, os.environ["CANDIDATE_SHA"], os.environ["STAGING_SHA"])
@@ -122,6 +156,7 @@ def main():
             entry["versions"][kind] = snapshot(root, revision, path, output / entry["directory"] / (kind + ".txt"))
         exports.append(entry)
     report["snapshots"] = exports
+    export_delta(root, report, output)
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in ("candidate", "staging", "clean", "candidateChanged", "stagingChanged", "conflicts", "overlap", "qualification")}))
     raise SystemExit(0 if report["clean"] else 1)
