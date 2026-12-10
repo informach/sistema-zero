@@ -9,7 +9,6 @@ import {
 } from '@sistemazero/core/studio/python-file-roles'
 import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
 import { prepareStudioPythonMemberRoles } from '@sistemazero/core/studio/python-member-roles'
-import type { StudioPythonMissionProbe } from '@sistemazero/core/studio/python-mission-observation'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
 import {
@@ -88,7 +87,10 @@ type NamespaceResult = {
   resultSha256: string
   modules: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['modules']>
   lookups: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['lookup']>[]
-  probes?: { lookupIndex: number; probe: StudioPythonMissionProbe }[]
+  probes?: {
+    lookupIndex: number
+    probe: Awaited<ReturnType<typeof prepareStudioPythonNamespaceProbes>>[number]
+  }[]
   roles?: RoleBinding[]
   memberRoles?: MemberRoleBinding[]
   sdkDependencies?: SdkDependency[]
