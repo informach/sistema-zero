@@ -88,6 +88,7 @@ export function prepareStudioPythonFileRoles(input: {
       // single file role. A later observation must still prove its actual owner.
       if (!facts || nodes.has(module.file)) unavailable()
       const body: string[] = []
+      let opaqueAccess = false
       const symbols = new Map(facts.symbols.map((symbol) => [symbol.id, symbol]))
       for (const symbol of facts.symbols) {
         spend()
@@ -99,6 +100,10 @@ export function prepareStudioPythonFileRoles(input: {
           definition.tokens.map(([kind, value]) => {
             spend()
             if (kind === 'shape') return [kind, value]
+            if (kind === 'access') {
+              opaqueAccess = true
+              return [kind]
+            }
             if (value === symbol.id) return ['self']
             const target = symbols.get(value) ?? unavailable()
             const group = target.scope === 's0' ? roots : locals
@@ -109,7 +114,8 @@ export function prepareStudioPythonFileRoles(input: {
         body.push(JSON.stringify([symbol.kinds, definitions]))
       }
       const node: Node = { file: module.file, dependencies: new Set() }
-      if (facts.status === 'complete' && facts.namespace) node.profile = JSON.stringify(body.sort())
+      if (facts.status === 'complete' && facts.namespace && !opaqueAccess)
+        node.profile = JSON.stringify(body.sort())
       nodes.set(module.file, node)
     }
     // A loaded child implies that its package initializers have run. These

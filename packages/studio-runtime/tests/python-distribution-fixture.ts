@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
@@ -85,7 +86,11 @@ export async function pythonDistributionFixture(
       ...(options.namespaces ? [PYTHON_PUBLIC_NAMESPACE_FEATURE] : []),
       ...(options.moduleProbes ? [PYTHON_PROJECT_MODULE_PROBES_FEATURE] : []),
       ...(options.sourceAnalysis
-        ? [PYTHON_BINDING_EVIDENCE_FEATURE, PYTHON_SOURCE_ANALYSIS_FEATURE]
+        ? [
+            PYTHON_BINDING_EVIDENCE_FEATURE,
+            PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+            PYTHON_SOURCE_ANALYSIS_FEATURE,
+          ]
         : []),
     ],
     previewHostAudioVersion: 1,

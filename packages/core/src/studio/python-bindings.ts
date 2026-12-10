@@ -11,7 +11,7 @@ const count = z
   .int()
   .nonnegative()
   .max(limits.nodes * 8)
-const token = z.tuple([z.enum(['shape', 'binding']), z.string().min(1).max(256)])
+const token = z.tuple([z.enum(['shape', 'binding', 'access']), z.string().min(1).max(256)])
 const definition = z.strictObject({
   kind,
   scope: scopeId,
@@ -53,6 +53,29 @@ const bindingFacts = z
   .strictObject({
     version: z.literal(2),
     namespace: StudioPythonNamespaceFactsSchema.optional(),
+    accesses: z
+      .strictObject({
+        version: z.literal(1),
+        items: z
+          .array(
+            z.strictObject({
+              id: z.string().regex(/^a(?:0|[1-9]\d{0,4})$/),
+              scope: scopeId,
+              binding: bindingId,
+              path: z
+                .array(
+                  name.refine(
+                    (value) => value.normalize('NFKC') === value && !/[./\\\s]/u.test(value),
+                  ),
+                )
+                .min(1)
+                .max(limits.bindingDepth),
+              mode: z.enum(['read', 'write', 'update', 'delete']),
+            }),
+          )
+          .max(limits.bindingCalls),
+      })
+      .optional(),
     issues: z
       .array(
         z.enum([
@@ -180,6 +203,16 @@ const bindingFacts = z
         }
       }
     }
+    const accesses = new Map((facts.accesses?.items ?? []).map((item) => [item.id, item]))
+    for (const [index, access] of (facts.accesses?.items ?? []).entries()) {
+      if (
+        access.id !== `a${index}` ||
+        !symbols.has(access.binding) ||
+        !scopes.has(access.scope) ||
+        access.path.join('.').length > limits.callTargetChars
+      )
+        fail('O acesso Python não corresponde ao vínculo nativo.')
+    }
     if (definitions > limits.bindingDefinitions || tokens > limits.bindingTokens)
       fail('A evidência Python excede o orçamento de assinaturas.')
     for (const symbol of facts.symbols)
@@ -187,6 +220,7 @@ const bindingFacts = z
         for (const [kind, value] of item.tokens)
           if (
             (kind === 'binding' && !symbols.has(value)) ||
+            (kind === 'access' && !accesses.has(value)) ||
             (kind === 'shape' && !/^[a-f0-9]{64}$/.test(value))
           )
             fail('A assinatura Python contém uma referência inválida.')
@@ -198,6 +232,20 @@ const bindingFacts = z
       }
       return false
     }
+    for (const access of accesses.values()) {
+      const symbol = symbols.get(access.binding)
+      if (!symbol || !accessible(access.scope, symbol.scope))
+        fail('O acesso Python aponta para outro escopo.')
+    }
+    for (const symbol of facts.symbols)
+      for (const definition of symbol.definitions) {
+        for (const [kind, value] of definition.tokens)
+          if (kind === 'access') {
+            const access = accesses.get(value)
+            if (!access || !accessible(access.scope, definition.scope))
+              fail('O acesso Python não pertence à definição.')
+          }
+      }
     for (const symbol of facts.symbols)
       for (const item of symbol.definitions)
         if (!accessible(item.scope, symbol.scope))

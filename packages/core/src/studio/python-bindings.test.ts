@@ -177,3 +177,58 @@ test('bound member evidence detaches lexical roots and separates member tokens f
   expect(parsed).toHaveProperty('accesses.items.0.path', ['value'])
   expect(parsed).toHaveProperty('symbols.0.definitions.0.tokens.1', ['access', 'a0'])
 })
+
+test('member evidence rejects dangling, duplicate, oversized and cross-scope access references', () => {
+  const base = {
+    ...empty(),
+    symbols: [symbol()],
+    accesses: {
+      version: 1,
+      items: [{ id: 'a0', scope: 's0', binding: 'b0', path: ['value'], mode: 'read' }],
+    },
+  }
+  for (const change of [
+    { accesses: { version: 1, items: [{ ...base.accesses.items[0], binding: 'b9' }] } },
+    { accesses: { version: 1, items: [{ ...base.accesses.items[0], scope: 's9' }] } },
+    { accesses: { version: 1, items: [base.accesses.items[0], base.accesses.items[0]] } },
+    { accesses: { version: 1, items: [{ ...base.accesses.items[0], id: 'a1' }] } },
+    { accesses: { version: 1, items: [{ ...base.accesses.items[0], path: ['unsafe.name'] }] } },
+    {
+      accesses: {
+        version: 1,
+        items: [{ ...base.accesses.items[0], path: Array.from({ length: 129 }, () => 'x') }],
+      },
+    },
+    { accesses: { version: 1, items: [{ ...base.accesses.items[0], mode: 'execute' }] } },
+    {
+      symbols: [
+        {
+          ...symbol(),
+          definitions: [
+            { scope: 's0', kind: 'variable', category: 'boolean', tokens: [['access', 'a9']] },
+          ],
+        },
+      ],
+    },
+  ])
+    expect(StudioPythonBindingsSchema.safeParse({ ...base, ...change }).success).toBe(false)
+  const cross = {
+    ...base,
+    scopes: [
+      ...empty().scopes,
+      { id: 's1', parent: 's0', kind: 'function', name: 'one', line: 1 },
+      { id: 's2', parent: 's0', kind: 'function', name: 'two', line: 2 },
+    ],
+    symbols: [
+      {
+        ...symbol(),
+        scope: 's1',
+        definitions: [
+          { scope: 's1', kind: 'variable', category: 'boolean', tokens: [['access', 'a0']] },
+        ],
+      },
+    ],
+    accesses: { version: 1, items: [{ ...base.accesses.items[0], scope: 's2' }] },
+  }
+  expect(StudioPythonBindingsSchema.safeParse(cross).success).toBe(false)
+})

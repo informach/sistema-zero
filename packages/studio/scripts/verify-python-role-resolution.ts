@@ -6,6 +6,7 @@ import {
   ProjectSymbolResolutionError,
   type SectionExecutionRule,
 } from '@sistemazero/core/learning'
+import { prepareStudioPythonAccessIdentities } from '@sistemazero/core/studio/python-access-roles'
 import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
@@ -80,6 +81,7 @@ const fixtureResolver = (fixture: (typeof fixtures)[number]) => {
       }),
     }
   }
+  const accesses = new Map<number | null, ReturnType<typeof prepareStudioPythonAccessIdentities>>()
   const origins = new Map<number | null, ReturnType<typeof prepareStudioPythonImportIdentities>>()
   const resolve: ReturnType<typeof prepareStudioPythonRoleResolution> =
     prepareStudioPythonRoleResolution({
@@ -102,6 +104,25 @@ const fixtureResolver = (fixture: (typeof fixtures)[number]) => {
           origins.set(owner, identify)
         }
         return identify(file, binding)
+      },
+      accessIdentity: ({ owner, file, access }) => {
+        let identify = accesses.get(owner)
+        if (!identify) {
+          const input = owner === null ? fixture.current : fixture.references[owner]
+          assert(input)
+          identify = prepareStudioPythonAccessIdentities({
+            ...program(input),
+            fileRole: (path) => path,
+            declarationRole: (request) => {
+              if (owner === null) return request
+              const target = resolve(request)
+              assert(target.status === 'mapped')
+              return target
+            },
+          })
+          accesses.set(owner, identify)
+        }
+        return identify(file, access)
       },
     })
   return resolve

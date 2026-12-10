@@ -528,6 +528,7 @@ test('material readers cannot relabel the project or its original execution SDK'
 function namespaceGraph(module?: string, member?: string) {
   return StudioPythonBindingsSchema.parse({
     version: 2,
+    accesses: { version: 1, items: [] },
     status: 'complete',
     issues: [],
     calls: [],
@@ -1516,17 +1517,17 @@ test('an unimported file with the old name never displaces the real renamed depe
   }
 })
 
-test('two same-shaped functions keep their roles through renamed module imports without source-order tie breaks', async () => {
+async function sameShapedModuleScenario(accessEvidence = false) {
+  const method = accessEvidence ? 'fazer' : 'work'
   const f = await fixture(true, 'supported')
   f.project.python.entrypoint = 'play.py'
   f.project.tree = {
     'play.py': {
       kind: 'file',
-      content:
-        'import novo_a as lado_a\nimport novo_b as lado_b\ndef segunda(x): return lado_b.work(x)\ndef primeira(x): return lado_a.work(x)\n',
+      content: `import novo_a as lado_a\nimport novo_b as lado_b\ndef segunda(x): return lado_b.${method}(x)\ndef primeira(x): return lado_a.${method}(x)\n`,
     },
-    'novo_a.py': { kind: 'file', content: 'def work(x): return x+1\n' },
-    'novo_b.py': { kind: 'file', content: 'def work(x): return x+2\n' },
+    'novo_a.py': { kind: 'file', content: `def ${method}(x): return x+1\n` },
+    'novo_b.py': { kind: 'file', content: `def ${method}(x): return x+2\n` },
     'requirements.txt': { kind: 'file', content: '' },
   }
   const model = structuredClone(f.project)
@@ -1537,8 +1538,8 @@ test('two same-shaped functions keep their roles through renamed module imports 
       content:
         'import left as um\nimport right as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\n',
     },
-    'left.py': { kind: 'file', content: 'def work(x): return x+1\n' },
-    'right.py': { kind: 'file', content: 'def work(x): return x+2\n' },
+    'left.py': { kind: 'file', content: `def ${method}(x): return x+1\n` },
+    'right.py': { kind: 'file', content: `def ${method}(x): return x+2\n` },
     'requirements.txt': { kind: 'file', content: '' },
   }
   f.setReport((report) => {
@@ -1599,6 +1600,17 @@ test('two same-shaped functions keep their roles through renamed module imports 
                 },
               ],
             })
+          if (accessEvidence)
+            for (let index = 0; index < 2; index++) {
+              graph.accesses!.items.push({
+                id: `a${index}`,
+                scope: 's0',
+                binding: `b${learner ? 1 - index : index}`,
+                path: [learner ? method : 'work'],
+                mode: 'read',
+              })
+              graph.symbols[index + 2]!.definitions[0]!.tokens.push(['access', `a${index}`])
+            }
           graph.namespace.events = [
             { kind: 'import', index: 0 },
             { kind: 'import', index: 1 },
@@ -1610,7 +1622,7 @@ test('two same-shaped functions keep their roles through renamed module imports 
           const graph = namespaceGraph()
           const symbol = graph.symbols[0]
           if (!symbol) throw new Error('Facts required')
-          symbol.name = 'work'
+          symbol.name = learner ? method : 'work'
           symbol.kinds = ['function']
           symbol.definitions = [
             {
@@ -1653,7 +1665,12 @@ test('two same-shaped functions keep their roles through renamed module imports 
   } finally {
     await lease.retire()
   }
-})
+}
+
+test('two same-shaped functions keep their roles through renamed module imports without source-order tie breaks', () =>
+  sameShapedModuleScenario())
+test('same-shaped function bodies normalize renamed members with native access identities', () =>
+  sameShapedModuleScenario(true))
 
 test('private member paths retain renamed storage, detach requests and seal the mapping and reference SDK leases', async () => {
   const { f, input } = await renamedFilesFixture({ alias: true })
@@ -1711,4 +1728,17 @@ test('private member paths cannot use an old file name to break a loaded-module 
   } finally {
     await lease.retire()
   }
+})
+
+test('a compiler advertising member evidence cannot omit the native access table', async () => {
+  const f = await fixture(true, 'supported')
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) if (file.structure) delete file.structure.bindings.accesses
+    return output
+  })
+  await expect(f.namespaceService.analyze(f.input)).rejects.toThrow()
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
+  expect(f.calls.filter((path) => path === '/v1/python/sdk-curations')).toHaveLength(0)
 })

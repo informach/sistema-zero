@@ -4,6 +4,8 @@ import { z } from 'zod'
 export const PYTHON_PROJECT_MISSION_FEATURE = 'project-missions-v1' as const
 /** Native v2 structure reports with compiler/AST-owned scoped binding identities. */
 export const PYTHON_BINDING_EVIDENCE_FEATURE = 'python-scoped-evidence-v2' as const
+/** Native bound-root member paths outside opaque syntax hashes. */
+export const PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE = 'python-bound-member-evidence-v1' as const
 /** Private compile-only batches; deliberately independent of a project's execution SDK. */
 export const PYTHON_SOURCE_ANALYSIS_FEATURE = 'python-source-analysis-batch-v1' as const
 /** Ordered native module declarations used to propose public namespace targets. */
@@ -41,6 +43,7 @@ export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   'turtle-compound-shapes',
   PYTHON_PROJECT_MISSION_FEATURE,
   PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,

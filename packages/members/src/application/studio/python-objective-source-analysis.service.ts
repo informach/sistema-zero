@@ -16,6 +16,7 @@ import {
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -58,6 +59,7 @@ export class PythonObjectiveSourceAnalysisService {
     references: PythonObjectiveReferenceLease
     signal: AbortSignal
     publicNamespace?: true
+    memberEvidence?: true
     authorize(signal: AbortSignal): Promise<StudioProjectCuration>
   }) {
     const { runtimeUrl, runtimeToken, authoring, policy, cleanupFailed } = this.options
@@ -88,6 +90,7 @@ export class PythonObjectiveSourceAnalysisService {
     const identity = structuredClone(references.identity)
     const subject = studioRuntimeSubject(project)
     const publicNamespace = input.publicNamespace === true
+    const memberEvidence = input.memberEvidence === true
     const version = project.python.dependencyLock.pythonVersion
     const signal = AbortSignal.any([callerSignal, AbortSignal.timeout(60_000)])
     const candidates = () => {
@@ -101,6 +104,8 @@ export class PythonObjectiveSourceAnalysisService {
             release.manifest.python?.version === version &&
             release.manifest.python.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) &&
             release.manifest.python.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE) &&
+            (!memberEvidence ||
+              release.manifest.python.features.includes(PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE)) &&
             (!publicNamespace ||
               release.manifest.python.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
           )
@@ -191,7 +196,9 @@ export class PythonObjectiveSourceAnalysisService {
         !deployment.distribution.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) ||
         !deployment.distribution.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE) ||
         (publicNamespace &&
-          !deployment.distribution.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
+          !deployment.distribution.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE)) ||
+        (memberEvidence &&
+          !deployment.distribution.features.includes(PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE))
       )
         throw new StudioPythonProjectCheckUnavailableError()
       await authorize()
@@ -288,6 +295,15 @@ export class PythonObjectiveSourceAnalysisService {
       })
       await authorize(callerSignal)
       if (session.report.inputs.some((item) => item.id !== 'learner' && item.status !== 'passed'))
+        throw new StudioPythonProjectCheckUnavailableError()
+      if (
+        memberEvidence &&
+        session.report.inputs.some((item) =>
+          item.files.some(
+            (file) => file.status === 'passed' && file.structure?.bindings.accesses?.version !== 1,
+          ),
+        )
+      )
         throw new StudioPythonProjectCheckUnavailableError()
       return {
         batch,

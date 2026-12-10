@@ -130,6 +130,7 @@ export function pythonSourceTestReport(batch: StudioPythonSourceBatchRequest) {
     callTargets: [],
     bindings: {
       version: 2 as const,
+      accesses: { version: 1 as const, items: [] },
       status: 'complete' as const,
       issues: [],
       imports: [],

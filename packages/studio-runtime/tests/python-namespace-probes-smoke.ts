@@ -6,6 +6,7 @@ import {
   judgePythonProjectExecution,
   preparePythonProjectExecution,
 } from '@sistemazero/core/learning'
+import { prepareStudioPythonAccessIdentities } from '@sistemazero/core/studio/python-access-roles'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { prepareStudioPythonFileRoles } from '@sistemazero/core/studio/python-file-roles'
 import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
@@ -93,6 +94,7 @@ for (const { wrong, renamedFiles } of [
   const leftModule = renamedFiles ? 'novo_a' : 'left'
   const rightModule = renamedFiles ? 'novo_b' : 'right'
   const workerName = renamedFiles ? 'motor' : 'worker'
+  const methodName = renamedFiles ? 'fazer' : 'work'
   const directory = path.join(
     root,
     '.cache/studio-python-l0/namespace-probes-docker',
@@ -105,12 +107,12 @@ for (const { wrong, renamedFiles } of [
     const texts =
       id === 'learner'
         ? {
-            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.work(x)\ndef primeira(x): return lado_a.work(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}`,
             [learnerHelper]: 'moeda=0\ndef juntar(x,y): return x+y\n',
             [`src/${leftModule}/__init__.py`]: '',
-            [`src/${leftModule}/${workerName}.py`]: 'def work(x): return x+1\n',
+            [`src/${leftModule}/${workerName}.py`]: `def ${methodName}(x): return x+1\n`,
             [`src/${rightModule}/__init__.py`]: '',
-            [`src/${rightModule}/${workerName}.py`]: 'def work(x): return x+2\n',
+            [`src/${rightModule}/${workerName}.py`]: `def ${methodName}(x): return x+2\n`,
             'src/unused.py': 'raise RuntimeError("UNLOADED_SOURCE_MUST_NOT_EXECUTE")\n',
           }
         : {
@@ -270,6 +272,10 @@ for (const { wrong, renamedFiles } of [
     `src/${leftModule}/__init__.py`,
     `src/${rightModule}/__init__.py`,
   ])
+  const accessIdentities = new Map<
+    number | null,
+    ReturnType<typeof prepareStudioPythonAccessIdentities>
+  >()
   const importIdentities = new Map<
     number | null,
     ReturnType<typeof prepareStudioPythonImportIdentities>
@@ -300,6 +306,30 @@ for (const { wrong, renamedFiles } of [
           importIdentities.set(owner, identify)
         }
         return identify(original, binding)
+      },
+      accessIdentity: ({ owner, file, access }) => {
+        const source = owner === null ? program('learner') : references[owner]
+        assert(source)
+        const original = owner === null ? file : files.modelFile(owner, file)
+        assert(original)
+        let identify = accessIdentities.get(owner)
+        if (!identify) {
+          identify = prepareStudioPythonAccessIdentities({
+            files: source.files,
+            namespace: source.namespace,
+            fileRole: (path) => (owner === null ? path : files.target(owner, path)),
+            declarationRole: (request) => {
+              if (owner === null) return request
+              const role = files.target(owner, request.file)
+              assert(role)
+              const target = resolve({ ...request, file: role })
+              assert(target.status === 'mapped')
+              return target
+            },
+          })
+          accessIdentities.set(owner, identify)
+        }
+        return identify(original, access)
       },
       references: references.map((reference, index) =>
         reference.files.flatMap((file) => {
@@ -332,7 +362,10 @@ for (const { wrong, renamedFiles } of [
   const memberVariable = resolveMember({ file: 'src/main.py', path: ['ferramentas', 'saldo'] })
   const memberFunction = resolveMember({ file: 'src/main.py', path: ['ferramentas', 'somar'] })
   const packageMember = resolveMember({ file: 'src/main.py', path: ['pacote', 'worker', 'work'] })
-  assert.deepEqual(packageMember, { module: '__main__', path: ['conjunto', workerName, 'work'] })
+  assert.deepEqual(packageMember, {
+    module: '__main__',
+    path: ['conjunto', workerName, methodName],
+  })
   assert.deepEqual(memberVariable, { module: '__main__', path: ['caixa', 'moeda'] })
   assert.deepEqual(memberFunction, { module: '__main__', path: ['caixa', 'juntar'] })
   const namespace = program('learner').namespace
@@ -602,15 +635,16 @@ for (const { wrong, renamedFiles } of [
     assert.equal(verdict[0]?.passed, !wrong)
     assert.equal(verdict[1]?.passed, true)
     assert.equal(verdict[2]?.passed, true)
-    assert.equal(verdict[3]?.passed, true)
+    assert.equal(verdict[3]?.passed, !wrong)
     assert.equal(verdict[4]?.passed, true)
-    assert.equal(verdict[5]?.passed, true)
+    assert.equal(verdict[5]?.passed, !wrong)
     assert.equal(probes[4]?.address.modules.length, 1)
     const row = {
       namespaceProbeBridge: true,
       source: process.env.SOURCE_SHA,
       sdk: build.hash,
       wrongRuntimeFunction: wrong,
+      wrongRuntimeMember: wrong,
       renamedFiles,
       entrypoint: learnerEntrypoint,
       mappedFile: helperRole,

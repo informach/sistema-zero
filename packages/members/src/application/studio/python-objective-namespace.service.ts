@@ -3,6 +3,7 @@ import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { StudioPortablePathSchema } from '@sistemazero/core/studio/project-environment'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import { prepareStudioPythonAccessIdentities } from '@sistemazero/core/studio/python-access-roles'
 import {
   prepareStudioPythonFileRoles,
   StudioPythonFileNamespaceRequiredError,
@@ -35,6 +36,7 @@ import {
 } from '@sistemazero/core/studio/python-source-analysis'
 import {
   prepareStudioPythonRoleResolution,
+  StudioPythonAccessIdentityRequiredError,
   StudioPythonImportIdentityRequiredError,
   type StudioPythonRoleRequest,
   type StudioPythonRoleTarget,
@@ -121,6 +123,7 @@ export class PythonObjectiveNamespaceService {
       ...input,
       signal,
       publicNamespace: true,
+      memberEvidence: true,
     })
     const sdkLeases = new Map<StudioPythonSourceInputId, SdkLease>()
     const imports = new Map<StudioPythonSourceInputId, string[]>()
@@ -548,6 +551,10 @@ export class PythonObjectiveNamespaceService {
             })
           let fileRoles = prepareFiles()
           const resolvers = new Map<string, ReturnType<typeof prepareStudioPythonRoleResolution>>()
+          const accessIdentities = new Map<
+            StudioPythonSourceInputId,
+            ReturnType<typeof prepareStudioPythonAccessIdentities>
+          >()
           const importIdentities = new Map<
             StudioPythonSourceInputId,
             ReturnType<typeof prepareStudioPythonImportIdentities>
@@ -565,6 +572,7 @@ export class PythonObjectiveNamespaceService {
             fileRoles = prepareFiles()
             resolvers.clear()
             importIdentities.clear()
+            accessIdentities.clear()
           }
           const storageFile = (path: string) => {
             const candidates = new Set<string>()
@@ -611,6 +619,32 @@ export class PythonObjectiveNamespaceService {
                   }
                   return identify(original, binding)
                 },
+                accessIdentity: ({ owner, file, access }) => {
+                  const input = owner === null ? { id: 'learner' as const } : references[owner]
+                  if (!input) throw new StudioPythonProjectCheckUnavailableError()
+                  const original = owner === null ? file : fileRoles.modelFile(owner, file)
+                  if (!original) throw new StudioPythonProjectCheckUnavailableError()
+                  let identify = accessIdentities.get(input.id)
+                  if (!identify) {
+                    const data = project(input.id)
+                    identify = prepareStudioPythonAccessIdentities({
+                      files: data.files,
+                      namespace: data.namespace,
+                      fileRole: (path) => (owner === null ? path : fileRoles.target(owner, path)),
+                      declarationRole: (request) => {
+                        if (owner === null) return { file: request.file, binding: request.binding }
+                        const role = fileRoles.target(owner, request.file)
+                        if (!role) throw new StudioPythonProjectCheckUnavailableError()
+                        const target = resolver({ ...request, file: role })
+                        if (target.status !== 'mapped')
+                          throw new StudioPythonProjectCheckUnavailableError()
+                        return target
+                      },
+                    })
+                    accessIdentities.set(input.id, identify)
+                  }
+                  return identify(original, access)
+                },
                 references: references.map((input, index) => {
                   const path = fileRoles.modelFile(index, request.file)
                   if (!path) return []
@@ -637,7 +671,8 @@ export class PythonObjectiveNamespaceService {
             } catch (error) {
               if (
                 !(error instanceof StudioPythonFileNamespaceRequiredError) &&
-                !(error instanceof StudioPythonImportIdentityRequiredError)
+                !(error instanceof StudioPythonImportIdentityRequiredError) &&
+                !(error instanceof StudioPythonAccessIdentityRequiredError)
               )
                 throw error
               await ensureNamespaces()

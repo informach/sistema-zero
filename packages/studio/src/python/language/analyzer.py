@@ -381,6 +381,8 @@ class PythonBindingEvidence:
         self.scope_tables, self.parents, self.locals = {}, {}, {}
         self.used_tables, self.node_bindings, self.definitions = set(), {}, []
         self.name_references = {}
+        self.node_scopes, self.member_nodes, self.access_modes = {}, [], {}
+        self.accesses, self.access_ids = [], {}
         self.import_nodes = {}
         self.issues = set()
         self.visits, self.tokens = 0, 0
@@ -560,6 +562,10 @@ class PythonBindingEvidence:
             for child in node:
                 self.visit(child, scope, depth + 1)
             return
+        if isinstance(node, ast.AST): self.node_scopes[id(node)] = scope
+        if isinstance(node, ast.Attribute): self.member_nodes.append(node)
+        if isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Attribute):
+            self.access_modes[id(node.target)] = "update"
         if isinstance(node, ast.Name):
             item = self.resolve(scope, node.id, write=isinstance(node.ctx, ast.Store))
             if item is None and isinstance(node.ctx, ast.Load) and node.id in ("exec", "eval", "globals", "locals", "vars", "__import__", "compile"):
@@ -698,10 +704,34 @@ class PythonBindingEvidence:
             item = self.bind(parameter, scope, parameter.arg, "parameter")
             self.definition(item, "parameter", parameter, "parameter", scope)
 
+    def member_access(self, node):
+        identity = self.access_ids.get(id(node))
+        if identity is not None: return identity
+        root, parts = node, []
+        while isinstance(root, ast.Attribute):
+            self.spend(len(parts))
+            parts.append(root.attr)
+            if len(parts) > self.depth_limit:
+                raise AnalysisLimitError("O caminho de membro Python excede o limite.")
+            root = root.value
+        if not isinstance(root, ast.Name): return None
+        binding = self.node_bindings.get(id(root))
+        if binding is None: return None
+        path = list(reversed(parts))
+        if len(".".join(path)) > self.limits["callTargetChars"]:
+            raise AnalysisLimitError("O caminho de membro Python excede o limite.")
+        if len(self.accesses) >= self.call_limit:
+            raise AnalysisLimitError("Há acessos de membro demais na evidência Python.")
+        identity = "a" + str(len(self.accesses))
+        mode = self.access_modes.get(id(node)) or ("write" if isinstance(node.ctx, ast.Store) else "delete" if isinstance(node.ctx, ast.Del) else "read")
+        self.accesses.append({"id":identity,"scope":self.node_scopes[id(node)],"binding":binding,"path":path,"mode":mode})
+        self.access_ids[id(node)] = identity
+        return identity
+
     def syntax(self, node, depth=0):
         self.spend(depth)
         def token(kind, value):
-            if kind == "binding": return [kind, value]
+            if kind in ("binding", "access"): return [kind, value]
             text = json.dumps(value, ensure_ascii=True, separators=(",", ":"))
             if len(text) > 128:
                 return ["hash", hashlib.sha256(text.encode("utf-8")).hexdigest()]
@@ -713,6 +743,14 @@ class PythonBindingEvidence:
         if isinstance(node, ast.AST):
             yield token("syntax", type(node).__name__)
             binding = self.node_bindings.get(id(node))
+            if isinstance(node, ast.Attribute):
+                access = self.member_access(node)
+                if access is not None:
+                    root = node
+                    while isinstance(root, ast.Attribute): root = root.value
+                    yield token("binding", self.node_bindings[id(root)])
+                    yield token("access", access)
+                    return
             if isinstance(node, ast.Name):
                 yield token("binding", binding) if binding else token("external", node.id)
                 return
@@ -749,7 +787,7 @@ class PythonBindingEvidence:
                 raise AnalysisLimitError("A assinatura Python excede o limite de tokens.")
             result.append(value)
         for kind, value in self.syntax(node):
-            if kind == "binding":
+            if kind in ("binding", "access"):
                 if digest is not None:
                     append(["shape", digest.hexdigest()])
                     digest = None
@@ -914,13 +952,16 @@ class PythonBindingEvidence:
 
     def extract(self):
         self.visit(self.tree, self.root)
+        # Inventory all bound accesses, including attribute writes/deletes that
+        # do not themselves declare a new lexical binding. No code executes.
+        for node in self.member_nodes: self.member_access(node)
         for item, kind, node, category, scope in self.definitions:
             item["definitions"].append({"kind": kind, "category": category, "scope": scope, "tokens": self.signature(node)})
         for item in self.symbols: item["kinds"].sort()
         return {"version": 2, "status": "unsupported" if self.issues else "complete",
                 "issues": sorted(self.issues), "scopes": self.scopes,
                 "symbols": self.symbols, "calls": self.calls, "imports": self.imports,
-                "namespace": self.namespace_facts()}
+                "namespace": self.namespace_facts(), "accesses": {"version":1,"items":self.accesses}}
 
 
 PythonLanguageService

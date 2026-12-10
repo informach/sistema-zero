@@ -22,6 +22,13 @@ export class StudioPythonImportIdentityRequiredError extends Error {
   }
 }
 
+export class StudioPythonAccessIdentityRequiredError extends Error {
+  constructor() {
+    super('Verified member access identities are required.')
+    this.name = 'StudioPythonAccessIdentityRequiredError'
+  }
+}
+
 type Role = {
   id: string
   witnesses: { file: StudioPythonRoleFile; symbol: Symbol; owner: number }[]
@@ -36,6 +43,7 @@ export function prepareStudioPythonRoleResolution(input: {
   /** Host-owned callback backed by source/SDK namespace leases. No callback means
    * unknown import identity, never a spelling-based import signature. */
   importIdentity?(input: { owner: number | null; file: string; binding: string }): readonly string[]
+  accessIdentity?(input: { owner: number | null; file: string; access: string }): string | undefined
 }) {
   let remaining = limits.nodes * 8
   const spend = (count = 1) => {
@@ -66,6 +74,7 @@ export function prepareStudioPythonRoleResolution(input: {
   references.forEach((files, index) => {
     for (const file of files) owners.set(file, index)
   })
+  const accessSignatures = new Map<StudioPythonRoleFile, Map<string, string | undefined>>()
   const importSignatures = new Map<StudioPythonRoleFile, Map<string, string | undefined>>()
   const referencePaths = new Set(references.flatMap((files) => files.map((file) => file.path)))
   const indices = new Map<StudioPythonRoleFile, Map<string, Symbol>>()
@@ -152,6 +161,32 @@ export function prepareStudioPythonRoleResolution(input: {
         spend()
         if (kind === 'shape') {
           tokens.push([kind, value])
+          continue
+        }
+        if (kind === 'access') {
+          let cached = accessSignatures.get(file)
+          if (!cached) {
+            cached = new Map()
+            accessSignatures.set(file, cached)
+          }
+          if (!cached.has(value)) {
+            const owner = owners.get(file)
+            if (owner === undefined) throw new ProjectSymbolResolutionError()
+            const identity = input.accessIdentity?.({ owner, file: file.path, access: value })
+            cached.set(
+              value,
+              identity === undefined
+                ? undefined
+                : z
+                    .string()
+                    .min(1)
+                    .max(limits.callTargetChars * 4)
+                    .parse(identity),
+            )
+          }
+          const identity = cached.get(value)
+          if (identity === undefined) return undefined
+          tokens.push(['access', identity])
           continue
         }
         if (value === symbol.id) {

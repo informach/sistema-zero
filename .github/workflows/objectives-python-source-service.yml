@@ -5,6 +5,7 @@ on:
     paths:
       - packages/core/src/studio/python-source-*
       - packages/core/src/studio/python-sdk-*
+      - packages/core/src/studio/python-access-*
       - packages/core/src/studio/python-member-*
       - packages/core/src/studio/python-import-*
       - packages/core/src/studio/python-symbol-roles*
@@ -43,7 +44,7 @@ jobs:
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
-      - run: bun --no-env-file test --cwd packages/core src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-access-roles.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts src/studio/python-sdk-service.test.ts src/studio/python-sdk-client.test.ts
       - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts tests/python-sdk-isolation.test.ts tests/python-sdk-requests.test.ts
