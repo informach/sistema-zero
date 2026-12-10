@@ -313,8 +313,7 @@ export class PythonObjectiveNamespaceService {
       const resolveNamespace = async (
         id: StudioPythonSourceInputId,
         requested: readonly Lookup[],
-        roles?: RoleBinding[]
-  memberRoles?: { lookupIndex: number; reference: { file: string; path: string[] }; target: { module: string; path: string[] } }[],
+        roles?: RoleBinding[],
         dependencies: readonly SdkDependency[] = [],
       ) => {
         if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
