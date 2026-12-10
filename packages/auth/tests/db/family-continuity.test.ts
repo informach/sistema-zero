@@ -508,9 +508,7 @@ describe.skipIf(!url)(
         .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
         .where(eq(profiles.id, s.profile.id))
       // Aos 25 o Kids fecha, mas a seleção do mesmo perfil na sessão Família preserva o histórico.
-      expect(await study.recognizedProfiles(deviceHash, new Date())).toMatchObject([
-        { id: s.profile.id, available: false },
-      ])
+      expect(await study.recognizedProfiles(deviceHash, new Date())).toEqual([])
       expect(await storage.read(actor)).toMatchObject({ state: 'denied' })
       expect(await storage.read(regularActor)).toMatchObject(expected)
       expect(
