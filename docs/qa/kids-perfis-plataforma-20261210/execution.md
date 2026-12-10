@@ -36,3 +36,12 @@ Review009 concluído:2/2 resolvidos,0pendentes. Corrigiu TTL de fatos sociais at
 CI48616388522 em234e311a7e encontrou expectativas antigas no script de trilhas (KidsRealizador) e Auth público (agora exigeviewer), além de duas falhas de tipos em commits publicados dos editores: opção exact não suportada por TestingLibrary e creatorBand colocado nas opções de storage do Escola. Corrigidos na origem: teste confirma públicos KidsR/adultR e recusaadultF; requisição pública autenticada ainda recusa pending; nome acessível conserva correspondência exata; creatorBand fica no contexto de apresentação, sem mudar storage. Família também mantém casos18permitido/25recusado/29fevereiro.
 
 Provas dirigidas: socialcalendar4GREEN após3RED iniciais, Coretime+social/regressões/script37/115; navMobile11/34 apósRED; aulaEscola9/66; StudioTopbar1/3; Authpending1/7; tiposMembers0 apósprimeiras correções. Próxima rodada remota reexecuta o gate completo. Nenhum deploy.
+
+
+## Matriz remota, segunda rodada
+
+CI48619113706 emd905a471d8 executou todas84combinações visuais do Início e21trilhas, gerando105capturas com fonte real. Não houve overflow; menus, alvos móveis e lista/mapa passaram antes da falha posterior de navegação. Artefato16440495635 foi baixado e capturas das sete faixas foram inspecionadas, inclusive amostras375/768/1280. O ensaio como um todo NÃO passou: a navegação nativa do Next fora do Nextserver descartava o parâmetro da persona da fixture. Corrigido apenas o harness: conserva a persona visual por sessionStorage, e verifica pathname real sem exigir query. Isso não implementa autorização por navegador.
+
+A barreira de manutenção passou526testes/2556expectativas. Lint global detectou somente a formatação do CSS de apoios, corrigida com o formatter canônico. Nova execução completa será exigida; não rebaixar gate nem alegar sucesso das etapas ainda não executadas.
+
+Conferência funcional autenticada de staging depende de sessão/perfil de teste, solicitados ao usuário; os dois navegadores conectados estavam sem sessão. Enquanto isso seguem as qualificações locais/remotas. Nenhuma implantação desta entrega até aqui.

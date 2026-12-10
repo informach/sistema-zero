@@ -21,7 +21,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 Branch `feat/kids-perfis-plataforma-20261210`, worktree
 `C:/Users/tocha/projects/sistema-zero-kids-plataforma-20261210`, base staging local
-`2ccf999076`. Não há implantação nem PR desta entrega.
+`2ccf999076`. PR342 em rascunho para staging; nenhuma implantação desta entrega.
 
 Implementação em andamento. O plano completo ainda não está entregue. A admissão
 ampliada NÃO deve ser publicada antes da separação comunitária de adultos e menores.
@@ -43,23 +43,23 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
 
 ## Próximos lotes obrigatórios
 
-- [ ] Completar o contexto privado dedicado e preferências persistidas de
+- [x] Completar o contexto privado dedicado e preferências persistidas de
   plataforma, incluindo apoio de acesso e escolha de visualização.
-- [ ] Completar o carregador do Início com tentativas e criações, além dos cursos;
+- [x] Completar o carregador do Início com tentativas e criações, além dos cursos;
   ligar a máquina de estados às fontes reais. Preservar trabalhos locais.
-- [ ] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
+- [x] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
   aulas. Não inventar pré-requisitos, progresso, conteúdo ou bloqueios.
-- [ ] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
-- [ ] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
+- [x] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
+- [x] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
   preservar catálogos e namespaces adultos existentes. Gerar migration após a
   integração da frente de ferramentas para evitar colisão de journal.
-- [ ] Implementar coortes comunitárias no Hub e na autoridade: Faísca contextual,
+- [x] Implementar coortes comunitárias no Hub e na autoridade: Faísca contextual,
   Explorador com mural selecionado, Construtor em diante com participação guiada,
   adultos na própria faixa. Um único Mural e um único Clube, com licenças existentes e filtros no servidor. Validar tópicos, comentários, anexos e portfólio vitalício.
-- [ ] Preservar ranking em todas as faixas sob controle dos pais e separar adultos e menores;
+- [x] Preservar ranking em todas as faixas sob controle dos pais e separar adultos e menores;
   manter XP e histórico. Oferecer acesso em Meu espaço.
-- [ ] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
-- [ ] Integrar os contratos publicados pela frente de ferramentas, sem copiar
+- [x] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
+- [x] Integrar os contratos publicados pela frente de ferramentas, sem copiar
   alterações em andamento do outro worktree.
 - [ ] Validar em navegador real as sete faixas, primeiro acesso, retomada e
   conclusão, em desktop/tablet/celular. Conferir teclado, toque e leitura em voz alta.

@@ -153,7 +153,7 @@ await runKidsComponentBrowser(
       .filter({ visible: true })
       .getByRole('link', { name: 'Aprender', exact: true })
       .click()
-    await page.waitForURL('**/trilhas?**')
+    await page.waitForURL((url) => url.pathname === '/trilhas')
     await page.goBack()
     await page.locator('main[data-ready]').waitFor()
     await page.goto(`${origin}/perfil?band=realizador`)

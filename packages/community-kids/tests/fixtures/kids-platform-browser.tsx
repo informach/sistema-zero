@@ -17,8 +17,10 @@ import { learningTrack } from './learning-track'
 
 // Real UI and presentation models; controlled transport/Next navigation are visual boundaries only.
 // This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
+// Native anchor navigation retains the fixture persona, which production resolves from its session.
 const params = new URLSearchParams(location.search)
-const band = AgeBandSchema.parse(params.get('band'))
+const band = AgeBandSchema.parse(params.get('band') ?? sessionStorage.getItem('visual-band'))
+sessionStorage.setItem('visual-band', band)
 const state = params.get('state') ?? 'start'
 const viewerId = '11111111-1111-4111-8111-111111111111'
 const user: SessionUserWithAvatar = {

@@ -17,68 +17,31 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 - Restrições comunitárias precisam valer também nos serviços e acessos diretos.
   Não considerar uma mudança de menu como uma restrição de acesso implementada.
 
-## Workspace e estado
+## Estado atual
 
-Branch `feat/kids-perfis-plataforma-20261210`, worktree
-`C:/Users/tocha/projects/sistema-zero-kids-plataforma-20261210`, base staging local
-`2ccf999076`. Não há implantação nem PR desta entrega.
+Lotes1–8 implementados e revisados. Lote9 em validação integrada, com full review009 concluído e duas correções revalidadas. Branch `feat/kids-perfis-plataforma-20261210`, worktree próprio, PR342 em rascunho para staging. Nenhum deploy desta entrega. Resultados globais e capturas: `docs/qa/kids-perfis-plataforma-20261210/`.
 
-Implementação em andamento. O plano completo ainda não está entregue. A admissão
-ampliada NÃO deve ser publicada antes da separação comunitária de adultos e menores.
+## Regras finais
 
-## Entregas parciais presentes
+- Um único Mural e um único Clube, preservando IDs, produtos e licenças. O servidor filtra todas as publicações globais Kids pela faixa pessoal atual; instituição mantém o contrato próprio. Compra não exige conhecer a idade antecipadamente.
+- Cada publicação guarda a faixa comprovada da publicação. O perfil público reúne o portfólio histórico aprovado e ainda público, sem abrir rascunhos ou murais privados, respeitando autorização atual e opt-in.
+- Ranking mensal e liga semanal existem em todas as faixas sob a regra parental existente: false desliga sem apagar XP; true permite; null usa o padrão pessoal (Faísca/idade desconhecida desligados, demais ligadas). Sem corte11+ ou opt-in infantil adicional. Acesso secundário em Meu espaço.
+- Adultos e menores são separados nas comunidades e placares. Completar18 não converte identidade nem move trabalhos. Novos perfis18–24 são admitidos;25+ existente conserva acesso/acervo e pode dispensar aviso.
+- Faixa pessoal organiza a apresentação; faixa curricular continua orientando conteúdo da turma. Apoio, exemplos e ajuda não pressupõem habilidade pela idade. Identidade visual preservada.
 
-- Contrato puro de apresentação das sete faixas, com entrada neutra quando a
-  faixa é desconhecida. Função de estado do Início considera leituras incompletas.
-- Contexto privado `platform` na gamificação própria, usando a idade pessoal da
-  leitura canônica; a faixa curricular continua intacta.
-- Menu adaptado no desktop e no celular, com entradas diretas nas primeiras
-  faixas; sem ranking como destino principal. Menu escolar preservado.
-- Convite inicial do Início por faixa, com conteúdo real e ajuda; removido o
-  tutorial antigo da entrada. Curso iniciado conserva seu caminho de retomada.
-- Composição inicial da Faísca refeita, com Ouvir e escolhas diretas. A composição
-  visual e os fluxos completos ainda precisam de validação em navegador.
-- Admissão no Auth e validação no formulário Família aceitam novos perfis de
-  18–24. Reenvio da mesma data mantém perfis existentes após os 25.
+## Lotes
 
-## Próximos lotes obrigatórios
+- [x]1 Contexto privado e preferências persistidas.
+- [x]2 Início com fontes reais e começo/retomada/conclusão/retorno/falha distintos.
+- [x]3 Aprender, trilhas mapa/lista, cursos e bibliotecas.
+- [x]4 Páginas internas, apoios e aviso25.
+- [x]5 Integração dos contratos publicados dos quatro editores.
+- [x]6 Realizador Kids na autoria e migration0317.
+- [x]7 Mural/Clube únicos, coortes e portfólio vitalício; migration0042Hub.
+- [x]8 Ranking e liga por coorte factual atual; migration0318Members.
+- [ ]9 Navegador, CI completo, desempenho e conferência integrada final.
 
-- [x] Completar o contexto privado dedicado e preferências persistidas de
-  plataforma, incluindo apoio de acesso e escolha de visualização.
-- [x] Completar o carregador do Início com tentativas e criações, além dos cursos;
-  ligar a máquina de estados às fontes reais. Preservar trabalhos locais.
-- [x] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
-  aulas. Não inventar pré-requisitos, progresso, conteúdo ou bloqueios.
-- [x] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
-- [x] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
-  preservar catálogos e namespaces adultos existentes. Gerar migration após a
-  integração da frente de ferramentas para evitar colisão de journal.
-- [ ] Implementar coortes comunitárias no Hub e na autoridade: Faísca contextual,
-  Explorador com mural selecionado, Construtor em diante com participação guiada,
-  adultos com espaços próprios. Validar tópicos, comentários e anexos.
-- [ ] Implementar ranking opcional a partir de 11 e separar adultos e menores;
-  manter XP e histórico. Oferecer acesso em Meu espaço.
-- [x] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
-- [x] Integrar os contratos publicados pela frente de ferramentas, sem copiar
-  alterações em andamento do outro worktree.
-- [ ] Validar em navegador real as sete faixas, primeiro acesso, retomada e
-  conclusão, em desktop/tablet/celular. Conferir teclado, toque e leitura em voz alta.
-- [ ] Rodar tipos, testes, migrations em PostgreSQL, CI e medições de desempenho
-  antes de PR e integração em staging. Produção não faz parte desta entrega.
-
-## Evidências desta etapa
-
-- Core: 7 testes do contrato e checagem de tipos passaram.
-- Kids: 59 testes dirigidos de navegação, mural, tablet escolar e convite inicial passaram.
-- Auth: 11 testes de idade passaram; o caso HTTP de recusa de novo cadastro aos
-  25 passou. Incluídos fuso de São Paulo, 29/02 e continuidade após os 25.
-- Família: 7 testes do formulário passaram, incluindo cadastro de aluno de 24 anos.
-- Biome: checagem dirigida dos 22 arquivos de código alterados passou; diff sem erros de whitespace.
-- Tipos Kids: passaram com heap de 8 GB. A tentativa inicial esgotou heap padrão
-  de 4 GB; foram corrigidos os dois erros encontrados na primeira execução com 8 GB.
-- Members: 7 testes de integração da gamificação própria passaram.
-- Não executados: navegador real, build, testes completos, SQL e CI remoto.
-
+As rodadas001–009 foram resolvidas. A conclusão dos reviews de código não substitui os gates remotos do lote9. Notas abaixo registram a execução de cada lote; sua numeração de lotes futuros foi sendo ajustada. Prevalecem os nove lotes e as regras finais acima.
 
 ## Lote 1 Contexto e preferências
 
