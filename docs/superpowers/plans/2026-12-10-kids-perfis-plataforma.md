@@ -49,7 +49,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
   ligar a máquina de estados às fontes reais. Preservar trabalhos locais.
 - [x] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
   aulas. Não inventar pré-requisitos, progresso, conteúdo ou bloqueios.
-- [ ] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
+- [x] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
 - [ ] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
   preservar catálogos e namespaces adultos existentes. Gerar migration após a
   integração da frente de ferramentas para evitar colisão de journal.
@@ -99,3 +99,12 @@ Review independente reviews-002: 3 achados (2 altos, 1 médio), corrigidos e rev
 Orientações distintas nas sete faixas, com exemplos/ajuda/Ouvir também para Realizador. Faixa pessoal não altera currículo da turma. Mapa progressivo e lista nas trilhas; todas etapas recebidas continuam disponíveis. Nos cursos a lista usa buildTrail e conserva travas e baús do mapa. Preferência de visualização salva com guarda do perfil. Cursos fora das trilhas continuam acessíveis em Aprender.
 
 Review independente sem achados comportamentais novos; não criou pasta vazia. Kids25 testes, Core11 e Biome passaram. Tipos Kids passaram após corrigir import Check e tipos dos mocks de fetch. Navegador e full review ficam lote6.
+
+
+## Lote 4 Páginas internas e apoios
+
+Apresentações de Criar, Meu espaço, Comunidade, Oficinas, Recados, Ajuda, Certificados e Quarto. Apoios opcionais persistidos e aplicados à interface e animações JS; primeiro quadro respeita HTML e preferência do sistema. Troca de perfil limpa preferências visuais. Aviso25 factual e dispensável emInício/Meu espaço mantém acesso/acervo. E-mail18 esclarece18–24 e continuidade25. Acervo metadata paginado com guarda do perfil e recuperação de falha.
+
+Review reviews-003: um achado médio corrigido (aviso25 não deve depender de comunidade/produtos). Kids24 testes, Messaging6 e Biome passaram; tiposKids passaram novamente após todas as correções.
+
+A frente de editores publicou83bffdb85d e aec9c9b60c. A integração passa a ser lote5 separado, antes das regras de comunidade/autoria/ranking e migrations do lote6; lote7 será a qualificação integrada/fullreview. Não copiar alterações sujas do outro worktree.

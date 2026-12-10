@@ -14,6 +14,7 @@ import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-comple
 import { MainContainer } from '@/components/kids/main-container'
 import { MobileTabbar, MobileTopbar } from '@/components/kids/mobile-nav'
 import { navWallsOf } from '@/components/kids/nav'
+import { PlatformFrame } from '@/components/kids/platform-frame'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
@@ -296,11 +297,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               <MainContainer>
                 {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
                 <LessonCompletionRefreshProvider key={session.id}>
-                  <KidsLessonCopy>
-                    <PintaAccountSession audience="kids" session={session}>
-                      {children}
-                    </PintaAccountSession>
-                  </KidsLessonCopy>
+                  <PlatformFrame>
+                    <KidsLessonCopy>
+                      <PintaAccountSession audience="kids" session={session}>
+                        {children}
+                      </PintaAccountSession>
+                    </KidsLessonCopy>
+                  </PlatformFrame>
                 </LessonCompletionRefreshProvider>
               </MainContainer>
               {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse

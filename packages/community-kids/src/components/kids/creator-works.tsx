@@ -5,7 +5,9 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
+import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
+import { ArchiveItems } from './archive-items'
 
 const workspaces: {
   id: CreativeToolId
@@ -86,14 +88,22 @@ const PILULA =
   'flex min-h-11 items-center justify-between gap-3 rounded-[0.625rem] bg-background px-4 py-2 font-semibold text-[0.9375rem] transition-colors hover:bg-muted'
 
 export async function CreatorWorks({ available }: { available: CreativeToolId[] }) {
-  const [groups, plans] = await Promise.all([
+  const [groups, plans, session] = await Promise.all([
     Promise.all(
       workspaces.map(async (space) => {
         const response = await shell.members.listCreationsReadonly(space.tool).catch(() => null)
         return { ...space, response }
       }),
     ),
-    available.includes('pensa') ? shell.members.pensaListProjects().catch(() => null) : null,
+    available.includes('pensa')
+      ? shell.gateway
+          .gatewayFetchReadonly<import('@sistemazero/core/pensa').PensaProjectListItem[]>(
+            '/members/pensa/projects',
+            { timeoutMs: 1500, query: { status: 'active' } },
+          )
+          .catch(() => null)
+      : null,
+    getSession(),
   ])
   return (
     <section aria-labelledby="creator-works-heading">
@@ -121,36 +131,22 @@ export async function CreatorWorks({ available }: { available: CreativeToolId[] 
                   role="status"
                   className="mt-5 mb-1.5 font-semibold text-muted-foreground text-sm"
                 >
-                  Não conseguimos consultar as criações agora. Abra a galeria para tentar novamente.
+                  Não conseguimos consultar as criações agora. Abra Criar novamente para tentar de
+                  novo.
                 </p>
-              ) : items.length ? (
-                <ul className="mt-5 mb-1.5 space-y-1">
-                  {items.slice(0, 4).map((item) =>
-                    'name' in item ? (
-                      <li key={item.itemId}>
-                        {available.includes(space.id) ? (
-                          <Link
-                            prefetch={false}
-                            href={`${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`}
-                            className={PILULA}
-                          >
-                            <span className="break-words">{item.name}</span>
-                            <ArrowUpRight className="size-4 shrink-0" aria-hidden />
-                          </Link>
-                        ) : (
-                          <span className={PILULA}>{item.name}</span>
-                        )}
-                      </li>
-                    ) : null,
+              ) : session ? (
+                <ArchiveItems
+                  key={`${session.id}:${space.tool}`}
+                  viewerId={session.id}
+                  tool={space.tool}
+                  initialItems={items.flatMap((item) =>
+                    'name' in item ? [{ itemId: item.itemId, name: item.name }] : [],
                   )}
-                </ul>
-              ) : (
-                <p className="mt-5 mb-1.5 font-semibold text-muted-foreground text-sm">
-                  {space.response?.body?.nextCursor
-                    ? 'Abra a galeria para ver as outras criações.'
-                    : 'Ainda não há criações guardadas na conta nesta ferramenta.'}
-                </p>
-              )}
+                  nextCursor={space.response?.body?.nextCursor}
+                  editorHref={available.includes(space.id) ? TOOL_SIGNATURE[space.id].href : null}
+                  parameter={space.parameter}
+                />
+              ) : null}
             </GaleriaCard>
           )
         })}

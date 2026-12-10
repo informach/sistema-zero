@@ -1,4 +1,5 @@
 import type { KidsPlatformPreferences } from '@sistemazero/core/kids-platform'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 
 export async function savePlatformPreference(
   viewerId: string,

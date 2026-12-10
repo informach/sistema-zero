@@ -17,6 +17,7 @@ import {
 import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
+import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
@@ -107,6 +108,9 @@ export default async function HomePage() {
     <>
       <FocusRefresh />
       <KidsBand tone="creme">
+        <Suspense fallback={null}>
+          <OwnContinuationNotice />
+        </Suspense>
         {band === 'faisca' ? (
           <FaiscaHome
             greetName={greetName}

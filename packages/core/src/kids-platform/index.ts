@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { type AgeBand, AgeBandSchema } from '../age-bands'
 
 export * from './learning'
+export * from './pages'
 export * from './preferences'
 
 /** Apresentação privada da própria sessão. Não concede acesso nem muda a faixa curricular. */
