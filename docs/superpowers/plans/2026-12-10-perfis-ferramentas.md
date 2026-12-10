@@ -277,3 +277,12 @@ No toque, legendas longas antes cresciam a barra e tiravam espaço da criação;
 duas linhas, com nome completo na dica e no nome acessível. Os oito percursos afetados passaram
 em desktop e toque, incluindo caminhos, terrenos, espalhamento, recursos privados e histórico.
 Biome da rodada passou em 25 arquivos. A revisão continua aguardando o fechamento do CI.
+
+Fechamento dessa rodada: os 24 grupos aprovados incluem Kids E2E completo, Estúdio completo,
+todos os typechecks e todos os grupos Firefox/WebKit. O segundo shard Chromium apontou
+somente o seletor ambíguo do novo teste pedagógico (“Novo projeto” encontrava botão e cartão).
+Selecionado o botão nativo por nome exato; sete faixas passaram novamente (37,8 s).
+Pensa E2E passou typecheck depois do ensaio nativo. Oito percursos do mapa repetidos após
+o ajuste de legendas passaram em 1,1 min. Staging foi integrada até `e363186c2e`, incluindo
+as correções da ajuda escolar E-7 (`d01cbddbb9`), sem conflito e sem perder a faixa das aulas.
+A próxima rodada completa valida esse conjunto consolidado; nenhuma implantação desta frente.
