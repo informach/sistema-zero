@@ -1149,3 +1149,40 @@ curadoria extra das referências; arquivos não raiz podem exigir os3 SDKs, com
 leases/contextos distintos. Não estender o ganho de reuso exato anterior a esse
 caminho. Ainda faltam consolidação qualificada de arranques, percurso público e
 meta15s. Sem implantação, migração, mudanças de projetos/progresso/recompensas.
+
+
+## Imports canônicos e pacotes reais,10/12
+
+Fonte de imagem/matriz `41a78d5675a67216125371391508be342c74bf86`.
+Focal48547704612 APROVADO:123 contratos(38+46+21+18),2 wrappers workerd/SQLite
+e tipos Core/Members/runtime/runtime.test. Matriz48549141380 APROVADA:1119
+funcionais/25 grupos,5 PostgreSQL,3 inventário,10 observador/navegador/ciclo
+e5 pacotes tipados+runtime.test. Inventário150/1974 preservado, sem migração.
+
+Dois testes novos foram publicados antes da implementação emc6bd14d188: o Core
+falhou somente no vínculo dos inicializadores iguais (30 anteriores verdes);
+Members somente nos wrappers de mesma forma distinguidos por imports (45 verdes).
+Não recuperamos assinatura nominal para passar o corpus nativo: o harness foi
+atualizado para fornecer metadata SDK CONTROLADA explicitamente. O gate nativo
+48548239980 passou; essa metadata não substitui a prova de SDK real abaixo.
+
+Imagem48549147993 APROVADA:4 cenários/28 observações, wrappers, imports de worker
+em pacotes reais com __init__.py vazio, nomes/ordem diferentes e entrypoint
+renomeado. A sonda localiza primeira/segunda pelos imports; ambas são corretas
+nos4 cenários. Helper errado recusado nos2 controles negativos, aceito nos2
+positivos; API SDK e cópia importada conservam o resultado. Compilação dos3
+snapshots não executa programas protegidos. Somente learner no observador,
+todos os compiladores/curadores/observadores encerrados nos4 recibos. Imagem
+48548244799 foi cancelada antes do aceite para incluir os pacotes nessa prova.
+
+Perfil `8c422b15021c758d8adf54d162faad2d52e4ed1d2637bfc5c0fd6f7eade454ba`
+gerado no GitHub48547319610. SDK2685ec7d… preservado. Artefato remoto511006625
+bytes; digest ZIP GitHub (NÃO imageId/SHA do tar):
+`sha256:6d5059f46e12974027ab68ff87503d120e41bdd867fd2c044e613c76b44528a8`.
+Só4 recibos pequenos no D:, nenhuma imagem ou execução pesada local.
+
+Sem benchmark novo: resolver assinaturas com imports pode exigir curadoria
+por referência. O ganho anterior do pool de pedidos idênticos não se aplica
+automaticamente a esse caminho. Arranques compatíveis, latência pública e meta15s
+continuam pendentes; não declarar melhoria de tempo com base na correção funcional.
+Sem implantação, integração ou alterações de projetos/progresso/acessos/recompensas.

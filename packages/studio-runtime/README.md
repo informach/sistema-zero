@@ -607,3 +607,16 @@ somente no runner de QA para exigir falha pelo limite antigo do histórico star,
 recusa erro de fixture como evidência, restaura os bytes atuais em finally e exige
 sucesso no mesmo teste. A fonte restaurada passa depois pelo perfil normal. Não
 publica código antigo nem cria implementação alternativa no produto.
+
+
+Prova ampliada de imports/pacotes (10/12): o smoke passa a4 cenários/28 observações.
+Além das sondas anteriores, duas funções de mesma forma são localizadas pelos
+imports dos módulos e observadas com casos distintos. Os módulos ficam em pacotes
+com __init__.py vazio; os pacotes e o entrypoint são renomeados no segundo par de
+cenários. O mapa precisa relacionar também os inicializadores iguais pelos filhos.
+A fonte dos modelos continua sem execução e fora do observador.
+
+`verify-python-role-resolution.ts` usa agora metadata SDK controlada e explícita
+para seus contratos de import. Isso evita o uso antigo de grafia como origem; não
+é prova do SDK real. A qualificação de origem no SDK original, driver e navegador
+permanece separada na imagem. Os controles de resultados errados não são removidos.

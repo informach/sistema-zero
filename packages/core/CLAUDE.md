@@ -2057,3 +2057,25 @@ limitados. `STUDIO_PYTHON_NAMESPACE_MODULES_MAX` é o único teto conjunto de m�
 SDK/próprios/namespace, compartilhado com o mapeador. O teto do inventário só do SDK
 é separado. Empate e duas instâncias do mesmo arquivo nunca são resolvidos por
 filename. Qualificação e limites atuais no plano dos objetivos semânticos.
+
+
+## Origem de imports dos papéis Python (10/12, motor isolado)
+
+`python-symbol-roles.ts` não usa mais a grafia do import como assinatura. O callback
+privado `importIdentity` recebe owner/file/binding; sem ele a origem é desconhecida,
+nunca nominal. O componente continua produzindo candidatos, não prova de execução
+ou de uso de uma API. O host que fornece origem precisa usar fonte/SDK atestados.
+
+`python-import-roles.ts` prepara esse callback a partir do namespace verificado.
+`importGraph` agora conserva binding e índice de cada ocorrência, além da origem
+antes de alterações posteriores. Origens SDK são canônicas; módulos próprios usam
+papéis de arquivo e declarações usam o papel do binding. Múltiplas ocorrências têm
+ordem preservada. Origem opaca/mutada não recebe nome nominal de fallback. Propostas
+de declaração que entram novamente em um arquivo em preparação falham tecnicamente;
+a proteção de recursão é retirada em finally, sem contaminar a próxima tentativa.
+
+O mapa de arquivos inclui as inicializações dos pais de cada módulo filho que o
+loader realmente carregou. Pais vêm da hierarquia real e podem ser pacotes próprios,
+SDK ou namespace; só arquivos próprios viram dependências de arquivo. Não inferir
+um __init__.py inexistente pelo path. Valores de module continuam sem ser JSON;
+este suporte identifica dependências e não libera module como objetivo final.

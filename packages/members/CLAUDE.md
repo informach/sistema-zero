@@ -6105,3 +6105,19 @@ distintas, empate apesar de filename igual e arquivo antigo não alcançado. Nã
 reorganização arbitrária de funções entre arquivos, módulos/objetos como valor final,
 nomes implícitos/star sem binding, injeções tardias ou julgamento em todos os destinos.
 Continuam a atestação atual e `retire()` em finally, sem rotas públicas/ativação.
+
+
+Imports canônicos nas assinaturas (10/12): `resolveSymbols` fornece o callback de
+origens ao resolvedor de símbolos. Namespace ainda ausente gera demanda explícita;
+o consumidor prepara as projeções autorizadas, limpa os caches e tenta o mesmo
+caminho com a prova. Não há reentrada no mecanismo nominal. Quando uma assinatura
+usa imports, as referências podem exigir capturas SDK adicionais; manter o gate de
+medição/consolidação antes de ativar. O caminho sem imports conserva a raiz pela
+configuração, sem iniciar curadoria extra para essa correspondência.
+
+O cache de origens é local à resolução e por input. Preserva cada ocorrência de
+import e separa identidade da declaração do storage da cópia. As dependências de
+recibos atuais continuam seladas. Alias igual ao nome de módulo SDK não o torna SDK:
+a origem deve confirmar se ele é SDK ou arquivo próprio. SDK alterado antes de um
+import não ganha origem antiga. Conceitos/fluxos, bindings implícitos/star, objetos
+e integração do julgamento ainda pendentes; nenhuma nova rota pública ou ativação.
