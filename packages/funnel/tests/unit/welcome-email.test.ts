@@ -288,6 +288,100 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     )
   })
 
+  describe('curso para pais (a pessoa assiste, sem criança nem aparelho)', () => {
+    const KIDS_URL = 'http://localhost:3008'
+    const courseLink = `${KIDS_URL}/pais/cursos/como-ajudar-seu-filho-autista-nas-frustracoes`
+
+    for (const isNew of [true, false]) {
+      test(`comprador ${isNew ? 'NOVO' : 'RECORRENTE'} → parents-course-access com o curso, sem token de senha`, async () => {
+        const { repo } = createFakeRepo()
+        const gw = createFakeGateway()
+        const base = await registeredLead(repo, { isNew })
+        const lead = { ...base, funnel: 'kids/como-ajudar-seu-filho-autista-nas-frustracoes' }
+
+        await makeSendWelcome({
+          gateway: gw.gateway,
+          communityUrl: COMMUNITY_URL,
+          kidsCommunityUrl: KIDS_URL,
+          repo,
+        })(lead)
+
+        // A entrada é pelo código do e-mail: nenhum link de senha é emitido.
+        expect(gw.calls.passwordTokens).toHaveLength(0)
+        expect(gw.calls.messages).toHaveLength(2)
+        const [email, wa] = gw.calls.messages
+        for (const message of [email, wa]) {
+          expect(message?.input.templateKey).toBe('parents-course-access')
+          expect(message?.input.variables).toEqual({
+            nome: 'Ana',
+            curso: 'Como ajudar seu filho autista a lidar com frustrações e evitar crises',
+            link: courseLink,
+          })
+        }
+        expect(email?.input.channel).toBe('email')
+        expect(email?.idempotencyKey).toBe(`parents-course-access-${lead.id}`)
+        expect(wa?.input.channel).toBe('whatsapp')
+        expect(wa?.idempotencyKey).toBe(`parents-course-access-wa-${lead.id}`)
+      })
+    }
+
+    test('o guia do vilão em aliado também leva ao próprio curso', async () => {
+      const { repo } = createFakeRepo()
+      const gw = createFakeGateway()
+      const base = await registeredLead(repo)
+      const lead = { ...base, funnel: 'kids/vilao-em-aliado' }
+
+      await makeSendWelcome({
+        gateway: gw.gateway,
+        communityUrl: COMMUNITY_URL,
+        kidsCommunityUrl: KIDS_URL,
+        repo,
+      })(lead)
+
+      expect(gw.calls.messages[0]?.input.templateKey).toBe('parents-course-access')
+      expect(gw.calls.messages[0]?.input.variables?.curso).toBe('Transformando o vilão em aliado')
+      expect(gw.calls.messages[0]?.input.variables?.link).toBe(
+        `${KIDS_URL}/pais/cursos/transformando-o-vilao-em-aliado`,
+      )
+    })
+
+    test('Messaging sem a chave nova → kids-new-access com o mesmo link do curso', async () => {
+      const { repo } = createFakeRepo()
+      const gw = createFakeGateway()
+      const sent: Array<{ templateKey: string; link?: string; key: string }> = []
+      const gateway = {
+        ...gw.gateway,
+        sendMessage: async (input: SendMessageInput, idempotencyKey: string) => {
+          sent.push({
+            templateKey: input.templateKey,
+            link: input.variables?.link,
+            key: idempotencyKey,
+          })
+          if (input.templateKey === 'parents-course-access')
+            return { status: 404, body: { error: { code: 'TEMPLATE_NOT_FOUND', message: 'x' } } }
+          return { status: 202, body: { messageId: 'msg-1', status: 'QUEUED' } }
+        },
+      }
+      const base = await registeredLead(repo)
+      const lead = { ...base, funnel: 'kids/como-ajudar-seu-filho-autista-nas-frustracoes' }
+
+      await makeSendWelcome({
+        gateway,
+        communityUrl: COMMUNITY_URL,
+        kidsCommunityUrl: KIDS_URL,
+        repo,
+      })(lead)
+
+      expect(sent.map((s) => s.templateKey)).toEqual([
+        'parents-course-access',
+        'kids-new-access',
+        'parents-course-access',
+        'kids-new-access',
+      ])
+      expect(new Set(sent.map((s) => s.link))).toEqual(new Set([courseLink]))
+    })
+  })
+
   describe('Messaging ainda sem a chave Kids (publicação fora de ordem)', () => {
     /** Gateway cujo Messaging só conhece as chaves antigas. */
     function legacyMessaging(
