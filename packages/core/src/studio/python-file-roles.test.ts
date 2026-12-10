@@ -248,6 +248,8 @@ test('a full valid SDK inventory plus own modules keeps the namespace module bud
 
 test('star exports do not multiply import history or reject a valid projection', () => {
   const bindings = facts()
+  bindings.status = 'unsupported'
+  bindings.issues = ['star-import']
   bindings.imports = Array.from({ length: 100 }, () => ({
     kind: 'star',
     scope: 's0',
