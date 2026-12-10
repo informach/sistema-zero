@@ -245,6 +245,29 @@ const COMMERCE_ACTOR: LiveActor = {
   staff: false,
 }
 /** O encontro de cada aula da turma, na ordem (a sala do professor da escola abre por ele). */
+/** E-7: o que a ajuda das oficinas da escola precisa de uma turma (encontros e crianças). */
+export interface LiveSchoolHelpCohort {
+  cohortId: string
+  institutionId: string
+  title: string
+  occurrenceIds: string[]
+  /** O nome de cada criança da turma pelo perfil (vagas de agora e de antes). */
+  learners: Record<string, string>
+}
+
+function schoolHelpCohort(aggregate: LiveCohortAggregate): LiveSchoolHelpCohort {
+  const learners: Record<string, string> = {}
+  for (const enrollment of aggregate.enrollments)
+    if (enrollment.learnerId) learners[enrollment.learnerId] = enrollment.learnerName
+  return {
+    cohortId: aggregate.cohort.id,
+    institutionId: aggregate.cohort.owner?.institutionId ?? '',
+    title: aggregate.cohort.title,
+    occurrenceIds: aggregate.occurrences.map((occurrence) => occurrence.id),
+    learners,
+  }
+}
+
 const sessionsOf = (aggregate: LiveCohortAggregate) =>
   [...aggregate.sessions]
     .sort((a, b) => a.order - b.order)
@@ -958,6 +981,48 @@ export class LiveService {
       if (await this.schoolAllows(owner, actor.id, action)) return { ...actor, educator: true }
     }
     return actor
+  }
+
+  /**
+   * E-7, a ajuda das oficinas da escola no app Escola: as turmas da escola do vínculo em que a
+   * educadora pode conduzir ou ajudar AGORA (escopo vigente na turma e a delegação confirmada no
+   * serviço das escolas), com os encontros e os nomes das crianças. Sem trava; nada é gravado.
+   */
+  async schoolHelpCohorts(actor: LiveActor): Promise<LiveSchoolHelpCohort[]> {
+    const schools = actor.schoolStaffInstitutionIds
+    if (!schools?.length || actor.staff || actor.support) return []
+    const found = await this.repository.schoolCohortsTaughtBy(schools, actor.id)
+    const allowed: LiveSchoolHelpCohort[] = []
+    for (const aggregate of found)
+      if (await this.schoolHelpAllowed(actor, aggregate)) allowed.push(schoolHelpCohort(aggregate))
+    return allowed
+  }
+
+  /** A turma da escola deste encontro, se a educadora pode ver a ajuda dela agora; senão, null. */
+  async schoolHelpCohortOf(
+    actor: LiveActor,
+    occurrenceId: string,
+  ): Promise<LiveSchoolHelpCohort | null> {
+    if (!actor.schoolStaffInstitutionIds?.length || actor.staff || actor.support) return null
+    const aggregate = await this.repository.findByOccurrence(occurrenceId)
+    if (!aggregate || !(await this.schoolHelpAllowed(actor, aggregate))) return null
+    return schoolHelpCohort(aggregate)
+  }
+
+  private async schoolHelpAllowed(actor: LiveActor, aggregate: LiveCohortAggregate) {
+    const owner = aggregate.cohort.owner
+    if (
+      owner?.kind !== 'institution' ||
+      !actor.schoolStaffInstitutionIds?.includes(owner.institutionId) ||
+      aggregate.cohort.status === 'draft'
+    )
+      return false
+    const now = this.clock().getTime()
+    for (const action of ['conduct', 'assist'] as const) {
+      if (!liveEducatorCan(aggregate.cohort, actor.id, action, now)) continue
+      if (await this.schoolAllows(owner, actor.id, action)) return true
+    }
+    return false
   }
 
   /** A agenda cancelada: a turma fecha e as vagas saem (nada é apagado). Repetir não muda nada. */

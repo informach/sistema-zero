@@ -1102,13 +1102,20 @@ export function institutionsGateway(opts: {
       // O que quem dá aula lê do Members (P1, P3, P7, P9 e as Trilhas): as trilhas da faixa, o cartão da aula,
       // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
       // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e
-      // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura.
+      // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura, menos a
+      // resposta à ajuda das oficinas (E-7), que grava o recado da educadora na conversa da criança.
       ...(
         [
           ['members-school-band-tracks', 'GET', '/members/school/band-tracks'],
           ['members-school-lessons', 'POST', '/members/school/lessons'],
           ['members-school-library', 'GET', '/members/school/library'],
           ['members-school-formation', 'GET', '/members/school/formation'],
+          // E-7: a ajuda das oficinas da escola (ler, responder e marcar como lida). O Members só
+          // mostra as conversas das turmas em que a educadora pode conduzir ou ajudar agora.
+          ['members-school-workshop-help', 'GET', '/members/school/workshop-help'],
+          ['members-school-workshop-help-conversation', 'GET', '/members/school/workshop-help/:id'],
+          ['members-school-workshop-help-reply', 'POST', '/members/school/workshop-help/:id/reply'],
+          ['members-school-workshop-help-read', 'POST', '/members/school/workshop-help/:id/read'],
         ] as const
       ).map(
         ([id, method, pathPattern]): Route => ({
@@ -1119,7 +1126,10 @@ export function institutionsGateway(opts: {
           auth: { required: true, mode: 'any', strategies: ['jwt'] },
           authorize: { statuses: ['active'] },
           transforms: opts.membersTransforms ?? [],
-          ...(method === 'POST' ? { maxBodyBytes: 4 * 1024 } : {}),
+          // A resposta da educadora vai até 8.000 caracteres (até 32 KB em UTF-8).
+          ...(method === 'POST'
+            ? { maxBodyBytes: id === 'members-school-workshop-help-reply' ? 32 * 1024 : 4 * 1024 }
+            : {}),
           timeoutMs: 15_000,
           rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
         }),

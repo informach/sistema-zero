@@ -1,0 +1,113 @@
+import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
+import { RoomRefusal } from '../../domain/room-refusal'
+import type {
+  RoomRuntime,
+  RoomRuntimeFactory,
+} from '../../infrastructure/colyseus/room-runtime-factory'
+import { RoomArtifactUnavailable } from '../../infrastructure/origin/durable-room-artifacts'
+import type { JournalCipher } from '../../infrastructure/storage/journal-cipher'
+import type { RoomRuntimeStore } from '../rooms/room-runtime.store'
+import { RecoveryRefusal } from './checkpoint.service'
+import { loadJournal } from './replay-journal.service'
+
+/** O contrato da MP-23: a sala voltou nesta geração, ou fechou com motivo. */
+export interface RecoveryResult {
+  status: 'restored' | 'closed'
+  generation: number
+  /** Ações confirmadas da sala (o cursor durável). */
+  cursor: number
+}
+
+/**
+ * Retomada de uma sala cujo processo dono caiu (6.5, MP-23). Elege este processo com geração
+ * nova (CAS no banco; o antigo, se voltar, não grava mais nada), relê a cópia conferida das regras
+ * pela origem imutável da sala, restaura o checkpoint, repete o diário conferindo cada hash e só
+ * então reabre a sala (`lobby`/`running`) e a entrega ao Colyseus deste processo. Os jogadores
+ * voltam pela borda com admissão nova. Falhou ou passou do prazo: a sala fecha com motivo.
+ */
+export class RoomRecoveryService {
+  constructor(
+    private readonly deps: {
+      store: RoomRuntimeStore
+      factory: Pick<RoomRuntimeFactory, 'resume'>
+      /**
+       * O kernel deste processo (6.6): sala presa a outro kernel não é eleita aqui (nem convertida);
+       * fica para um nó da mesma versão, ou fecha no prazo com `recovery-expired`.
+       */
+      kernelHash: string
+      blobs: CheckpointBlobStore
+      cipher: JournalCipher
+      /** Abre a sala retomada no Colyseus deste processo. */
+      adopt(runtime: RoomRuntime): Promise<void>
+      log?: (event: string, details?: Record<string, unknown>) => void
+    },
+  ) {}
+
+  async recoverRoom(roomId: string, expectedGeneration: number): Promise<RecoveryResult> {
+    const log = this.deps.log ?? (() => {})
+    const openedAt = performance.now()
+    const owned = await this.deps.store.ownership(roomId)
+    if (owned && owned.kernelHash !== this.deps.kernelHash) {
+      if (await this.deps.store.expireRecovery(roomId, expectedGeneration)) {
+        log('room.recovery_closed', { roomId, reason: 'recovery-expired' })
+        return { status: 'closed', generation: expectedGeneration, cursor: 0 }
+      }
+      throw new RoomRefusal('PROTOCOL_MISMATCH')
+    }
+    const claim = await this.deps.store.claimRecovery(roomId, expectedGeneration)
+    if (claim.kind === 'busy') throw new RoomRefusal('STALE_GENERATION')
+    if (claim.kind === 'closed') {
+      log('room.recovery_closed', { roomId, reason: claim.reason })
+      return { status: 'closed', generation: claim.generation, cursor: claim.cursor }
+    }
+    const { opened } = claim
+    const closed = async (reason: string): Promise<RecoveryResult> => {
+      await this.deps.store.failRecovery(opened.roomId, opened.generation, reason)
+      log('room.recovery_closed', { roomId, reason })
+      return { status: 'closed', generation: opened.generation, cursor: claim.durableCursor }
+    }
+    let runtime: RoomRuntime
+    try {
+      const journal = await loadJournal({
+        roomId: opened.roomId,
+        rulesHash: opened.rulesHash,
+        kernelHash: opened.kernelHash,
+        rows: await this.deps.store.journalRows(opened.roomId),
+        blobs: this.deps.blobs,
+        cipher: this.deps.cipher,
+      })
+      runtime = await this.deps.factory.resume({
+        opened,
+        openedAt,
+        journal,
+        durableSeq: claim.durableSeq,
+      })
+    } catch (error) {
+      log('room.recovery_failed', {
+        roomId,
+        name: error instanceof Error ? error.name : 'unknown',
+        reason: (error as { reason?: unknown }).reason ?? null,
+      })
+      // Chave fora do anel: o motivo diz qual (girar a chave sem manter a anterior perde a sala).
+      const keyUnknown =
+        (error instanceof RecoveryRefusal || error instanceof RoomArtifactUnavailable) &&
+        error.reason === 'key-unknown'
+      return closed(keyUnknown ? 'recovery-key-unknown' : 'recovery-failed')
+    }
+    const status = runtime.authority.status === 'lobby' ? 'lobby' : 'running'
+    if (!(await this.deps.store.finishRecovery(opened.roomId, opened.generation, status))) {
+      await runtime.authority.dispose()
+      log('room.recovery_closed', { roomId, reason: 'recovery-expired' })
+      return { status: 'closed', generation: opened.generation, cursor: claim.durableCursor }
+    }
+    try {
+      await this.deps.adopt(runtime)
+    } catch {
+      await runtime.authority.dispose()
+      await this.deps.store.close(opened.roomId, opened.generation, 'recovery-failed')
+      return { status: 'closed', generation: opened.generation, cursor: claim.durableCursor }
+    }
+    log('room.recovered', { roomId, generation: opened.generation, seq: runtime.authority.seq })
+    return { status: 'restored', generation: opened.generation, cursor: claim.durableCursor }
+  }
+}

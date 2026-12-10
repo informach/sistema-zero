@@ -1,0 +1,37 @@
+{
+  "rows": 240,
+  "samples": 3,
+  "equivalent": true,
+  "bytesBefore": 26250468,
+  "bytesAfter": 14676801,
+  "beforeMs": [
+    662.1,
+    414.48,
+    421.61
+  ],
+  "afterMs": [
+    217.57,
+    258.41,
+    258.74
+  ],
+  "note": "Leitura em RR readonly, no container Members de staging; inclui SQL, transporte ao container e comparação. Sem carga concorrente induzida; não mede percentis de usuários.",
+  "afterDeployment": {
+    "sha": "be09bb420aa4fe57ba85e4535a7167381bbf6bee",
+    "rows": 240,
+    "samples": 3,
+    "equivalent": true,
+    "bytesBefore": 26250468,
+    "bytesAfter": 14676801,
+    "beforeMs": [
+      589.47,
+      450.76,
+      479.99
+    ],
+    "afterMs": [
+      225.76,
+      279.51,
+      405.81
+    ],
+    "note": "Leitura em RR readonly, no container Members de staging; inclui SQL, transporte ao container e comparação. Sem carga concorrente induzida; não mede percentis de usuários."
+  }
+}

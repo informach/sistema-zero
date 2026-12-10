@@ -17,6 +17,7 @@ import type {
   RoomInputMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { createRecipientSnapshot } from '@sistemazero/multiplayer-sim/recipient'
+import type { AuthoritySnapshot, JournalFrame } from '../../domain/ports/checkpoint.port'
 import {
   type RoomKernel,
   RoomKernelError,
@@ -78,7 +79,24 @@ export interface TickReport {
   joined: { slot: PlayerSlot; seatEpoch: number }[]
   left: { slot: PlayerSlot; seatEpoch: number }[]
   joinRefused: { slot: PlayerSlot; code: MultiplayerErrorCode }[]
+  /** O quadro deste tick para o diário durável (6.5); a abertura da rodada vai no checkpoint. */
+  journal: JournalFrame | null
+  /** As ações que entraram neste quadro: o ACK de cada uma sai só depois do diário durável. */
+  commands: { occupant: string; operationId: string }[]
+  /**
+   * O tick tem efeito que não pode sumir nem duplicar (ação, efeito, resultado, entrada ou saída):
+   * a sala só entrega o estado e confirma depois que o diário até ele ficou durável.
+   */
+  irreversible: boolean
 }
+
+/** Resposta à ação recebida: entrou na fila, já espera, ou já está confirmada (reenvio). */
+export type CommandReceipt = 'queued' | 'waiting' | 'confirmed'
+
+/** O perfil do ocupante (`perfil:época`); o diário deduplica a ação por perfil, como o banco. */
+export const occupantProfile = (occupant: string) => occupant.split(':')[0] ?? occupant
+const operationKey = (occupant: string, operationId: string) =>
+  `${occupantProfile(occupant)}|${operationId.toLowerCase()}`
 
 export type AuthorityRefusal =
   | 'WRONG_STATUS'
@@ -98,6 +116,16 @@ interface UplinkCommand {
   viewTick: number
 }
 type Uplink = UplinkInput | UplinkCommand
+
+export type { AuthoritySnapshot, JournalFrame }
+
+/** A retomada não reproduz a partida confirmada (checkpoint ou diário divergente). */
+export class RecoveryMismatch extends Error {
+  constructor(readonly reason: string) {
+    super(reason)
+    this.name = 'RecoveryMismatch'
+  }
+}
 
 export class AuthorityError extends Error {
   constructor(readonly code: AuthorityRefusal | 'NOT_ENOUGH_PLAYERS' | 'PLAYER_LIMIT') {
@@ -139,6 +167,14 @@ export class RoomAuthority {
   /** Dono de cada vaga que existe no kernel (muda só quando o kernel aceita entrada ou saída). */
   readonly #seatOwner = new Map<PlayerSlot, string>()
   readonly #validRules: ReturnType<typeof validateRules>
+  /** Posição do diário da sala: sobe a cada quadro e a cada troca de rodada, nunca volta. */
+  #seq = 0
+  #roundSeed: KernelSeed | null = null
+  #roundPlayers: PlayerSlot[] = []
+  #roundHost: PlayerSlot | null = null
+  /** Ações que já entraram num quadro (perfil|operação → posição), em todas as rodadas. */
+  readonly #framed = new Map<string, number>()
+  #durableSeq = 0
 
   constructor(private readonly config: AuthorityConfig) {
     this.#validRules = validateRules(config.rules)
@@ -166,6 +202,23 @@ export class RoomAuthority {
   }
   get staleInputs(): number {
     return this.#staleInputs
+  }
+  get seq(): number {
+    return this.#seq
+  }
+  get durableSeq(): number {
+    return this.#durableSeq
+  }
+
+  /** O diário ficou durável até `seq`: o reenvio de uma ação até ali é confirmado na hora. */
+  markDurable(seq: number): void {
+    this.#durableSeq = Math.max(this.#durableSeq, Math.min(seq, this.#seq))
+  }
+
+  /** Ações já confirmadas em outra geração (do diário no banco): reenvio não entra de novo. */
+  rememberConfirmed(entries: readonly { profileId: string; operationId: string }[]): void {
+    for (const entry of entries)
+      this.#framed.set(`${entry.profileId.toLowerCase()}|${entry.operationId.toLowerCase()}`, 0)
   }
   /** Comandos que chegaram e ainda não foram para um frame. */
   get queuedCommands(): number {
@@ -301,17 +354,23 @@ export class RoomAuthority {
     this.#uplink.push({ kind: 'input', input })
   }
 
-  /** `true` quando a ação entrou na fila; `false` quando é um reenvio da que já espera. */
-  receiveCommand(slot: PlayerSlot, seatEpoch: number, message: RoomCommandMessage): boolean {
+  /**
+   * `queued` quando a ação entrou na fila; `waiting` quando é um reenvio da que ainda não ficou
+   * durável (o ACK sai quando ficar); `confirmed` quando ela já está no diário durável.
+   */
+  receiveCommand(slot: PlayerSlot, seatEpoch: number, message: RoomCommandMessage): CommandReceipt {
     this.#requireSeat(slot, seatEpoch)
     if (!this.#validAction(message.action, message.values))
       throw new AuthorityError('RULES_INVALID')
+    const owner = this.#seatOwner.get(slot)
+    const framedAt = owner ? this.#framed.get(operationKey(owner, message.operationId)) : undefined
+    if (framedAt !== undefined) return framedAt <= this.#durableSeq ? 'confirmed' : 'waiting'
     const queued = (item: Uplink) =>
       item.kind === 'command' &&
       item.slot === slot &&
       item.seatEpoch === seatEpoch &&
       item.command.operationId === message.operationId
-    if (this.#uplink.some(queued) || this.#backlog.some(queued)) return false
+    if (this.#uplink.some(queued) || this.#backlog.some(queued)) return 'waiting'
     // Pausada ou não, a ação espera na fila limitada; a cheia recusa sem derrubar ninguém.
     if (this.queuedCommands >= limits.maxPendingCommandsPerRoom)
       throw new AuthorityError('RATE_LIMITED')
@@ -323,7 +382,7 @@ export class RoomAuthority {
       command: { ...command, values: [...command.values] },
       viewTick,
     })
-    return true
+    return 'queued'
   }
 
   pause(): void {
@@ -385,11 +444,12 @@ export class RoomAuthority {
         throw new AuthorityError('NOT_ENOUGH_PLAYERS')
       const players = [...this.#roster].sort()
       this.#transition = 'starting'
+      const seed = this.config.seed()
       let kernel: RoomKernel
       try {
         kernel = await this.config.kernels.open({
           rules: this.config.rules,
-          seed: this.config.seed(),
+          seed,
           simulationId: this.config.simulationId,
           players,
           hostSlot: players[0]!,
@@ -415,6 +475,12 @@ export class RoomAuthority {
         this.#kernel = kernel
         this.#state = kernel.state
         this.#round++
+        this.#roundSeed = seed
+        this.#roundPlayers = players
+        this.#roundHost = players[0]!
+        // A troca de rodada e o tick de abertura ocupam posições do diário; o checkpoint da
+        // abertura (que a sala grava antes de entregar) cobre os dois.
+        this.#seq += 2
         // Tick de abertura (vazio): dá a cada jogador o primeiro estado confirmado.
         const frame: KernelFrame = {
           version: 1,
@@ -444,7 +510,16 @@ export class RoomAuthority {
         for (const slot of this.#pendingJoins) this.#roster.delete(slot)
         this.#status = 'running'
         this.#transition = null
-        return { tick: this.#state.tick, deliveries, joined: [], left: [], joinRefused: [] }
+        return {
+          tick: this.#state.tick,
+          deliveries,
+          joined: [],
+          left: [],
+          joinRefused: [],
+          journal: null,
+          commands: [],
+          irreversible: true,
+        }
       } catch (error) {
         this.#transition = null
         return this.#fail(error)
@@ -483,6 +558,11 @@ export class RoomAuthority {
     // Teto do frame: o que passar fica para os próximos ticks, na ordem de chegada.
     for (const message of this.#backlog.splice(0, FRAME_COMMAND_LIMIT)) {
       if (!players.has(message.slot) || message.seatEpoch !== this.#epochOf(message.slot)) continue
+      const owner = this.#seatOwner.get(message.slot) ?? `slot:${message.slot}`
+      const key = operationKey(owner, message.command.operationId)
+      // A mesma ação nunca entra em dois quadros (nem depois de uma retomada).
+      if (this.#framed.has(key)) continue
+      this.#framed.set(key, this.#seq + 1)
       this.#cursor++
       commands.push({
         playerSlot: message.slot,
@@ -607,12 +687,32 @@ export class RoomAuthority {
         const result = await kernel.step(frame)
         if (this.#kernel !== kernel) return null
         this.#state = readState(result.publicState)
+        this.#seq++
+        const occupants = [...this.#occupants].sort((a, b) => a[0] - b[0])
+        const owners = [...this.#seatOwner].sort((a, b) => a[0] - b[0])
         const report: TickReport = {
           tick: this.#state.tick,
           deliveries: [],
           joined: [],
           left: [],
           joinRefused: [],
+          journal: {
+            seq: this.#seq,
+            round: this.#round,
+            frame: structuredClone(frame),
+            occupants,
+            owners,
+            publicHash: result.publicHash,
+          },
+          commands: frame.commands.map((command) => ({
+            occupant: this.#seatOwner.get(command.playerSlot) ?? `slot:${command.playerSlot}`,
+            operationId: command.operationId,
+          })),
+          irreversible:
+            frame.commands.length > 0 ||
+            frame.events.length > 0 ||
+            result.effects.length > 0 ||
+            result.outcomes.length > 0,
         }
         this.#settleEvents(result, report)
         for (const [slot, seatEpoch] of this.#seats) {
@@ -651,6 +751,8 @@ export class RoomAuthority {
         this.#rejoin.clear()
         await this.#clearRound()
         this.#status = 'lobby'
+        // A volta ao lobby é uma posição do diário: o checkpoint do lobby fica nela.
+        this.#seq++
       } finally {
         this.#transition = null
       }
@@ -669,7 +771,149 @@ export class RoomAuthority {
     this.#lastServerSeq = new Map()
     this.#lastTimeout = null
     this.#epochs = new Map(PLAYER_SLOTS.map((slot) => [slot, 1]))
+    this.#roundSeed = null
+    this.#roundPlayers = []
+    this.#roundHost = null
     await kernel?.dispose()
+  }
+
+  /**
+   * O retrato para o checkpoint (6.5), tirado na fila das operações: o estado da autoridade e o
+   * checkpoint do kernel são do MESMO ponto do diário (`seq`). Sem rodada, só a autoridade.
+   */
+  capture(): Promise<{ snapshot: AuthoritySnapshot; kernel: Uint8Array | null }> {
+    this.#alive()
+    return this.#serialized(async () => {
+      if (this.#status !== 'lobby' && this.#status !== 'running' && this.#status !== 'paused')
+        throw new AuthorityError('WRONG_STATUS')
+      const kernel = this.#kernel ? await this.#kernel.checkpoint() : null
+      return { snapshot: this.#export(), kernel }
+    })
+  }
+
+  #export(): AuthoritySnapshot {
+    const sorted = <T>(entries: Iterable<[PlayerSlot, T]>) =>
+      [...entries].sort((a, b) => a[0] - b[0])
+    return {
+      status: this.#status as AuthoritySnapshot['status'],
+      round: this.#round,
+      seq: this.#seq,
+      roster: [...this.#roster].sort(),
+      pendingJoins: [...this.#pendingJoins].sort(),
+      pendingLeaves: [...this.#pendingLeaves].sort(),
+      rejoin: [...this.#rejoin].sort(),
+      occupants: sorted(this.#occupants),
+      seats: sorted(this.#seats),
+      seatOwner: sorted(this.#seatOwner),
+      epochs: sorted(this.#epochs),
+      cursor: this.#cursor,
+      lastServerSeq: sorted(this.#lastServerSeq),
+      lastTimeout: this.#lastTimeout,
+      seed: this.#roundSeed ? structuredClone(this.#roundSeed) : null,
+      players: [...this.#roundPlayers],
+      hostSlot: this.#roundHost,
+      state: this.#state ? structuredClone(this.#state) : null,
+    }
+  }
+
+  /**
+   * A retomada (6.5) numa autoridade nova: o retrato do checkpoint, o kernel restaurado com a
+   * mesma semente e os quadros do diário depois dele, repetidos na ordem. Cada quadro tem de dar o
+   * MESMO hash público que deu na primeira vez; o estado restaurado tem de ser o do retrato.
+   * Qualquer divergência recusa a retomada inteira (`RecoveryMismatch`).
+   */
+  async restoreFrom(
+    snapshot: AuthoritySnapshot,
+    kernelCheckpoint: Uint8Array | null,
+    frames: readonly JournalFrame[],
+  ): Promise<void> {
+    if (this.#status !== 'lobby' || this.#kernel || this.#seq !== 0 || this.#round !== 0)
+      throw new AuthorityError('WRONG_STATUS')
+    const playing = snapshot.status === 'running' || snapshot.status === 'paused'
+    if (playing !== (kernelCheckpoint !== null) || (!playing && frames.length > 0))
+      throw new RecoveryMismatch('checkpoint-shape')
+    this.#round = snapshot.round
+    this.#seq = snapshot.seq
+    this.#durableSeq = snapshot.seq
+    for (const slot of snapshot.roster) this.#roster.add(slot)
+    for (const slot of snapshot.pendingJoins) this.#pendingJoins.add(slot)
+    for (const slot of snapshot.pendingLeaves) this.#pendingLeaves.add(slot)
+    for (const slot of snapshot.rejoin) this.#rejoin.add(slot)
+    for (const [slot, occupant] of snapshot.occupants) this.#occupants.set(slot, occupant)
+    for (const [slot, epoch] of snapshot.seats) this.#seats.set(slot, epoch)
+    for (const [slot, owner] of snapshot.seatOwner) this.#seatOwner.set(slot, owner)
+    this.#epochs = new Map(snapshot.epochs)
+    this.#cursor = snapshot.cursor
+    this.#lastServerSeq = new Map(snapshot.lastServerSeq)
+    this.#lastTimeout = snapshot.lastTimeout
+    if (!playing || !kernelCheckpoint) return
+    if (!snapshot.seed || !snapshot.state || snapshot.hostSlot === null)
+      throw new RecoveryMismatch('checkpoint-shape')
+    this.#roundSeed = snapshot.seed
+    this.#roundPlayers = [...snapshot.players]
+    this.#roundHost = snapshot.hostSlot
+    const kernel = await this.config.kernels.restore({
+      rules: this.config.rules,
+      seed: snapshot.seed,
+      simulationId: this.config.simulationId,
+      players: snapshot.players,
+      hostSlot: snapshot.hostSlot,
+      checkpoint: kernelCheckpoint,
+    })
+    this.#kernel = kernel
+    try {
+      // O kernel autenticou o checkpoint; o ponto dele tem de ser o do retrato. A paridade do
+      // estado é provada pelo hash de cada quadro repetido.
+      const restored = kernel.state
+      if (
+        restored.tick !== snapshot.state.tick ||
+        restored.revision !== snapshot.state.revision ||
+        restored.round !== snapshot.state.round
+      )
+        throw new RecoveryMismatch('checkpoint-state')
+      this.#state = kernel.state
+      for (const entry of frames) await this.#replay(kernel, entry)
+    } catch (error) {
+      this.#kernel = null
+      await kernel.dispose().catch(() => undefined)
+      throw error
+    }
+    this.#status = snapshot.status
+  }
+
+  async #replay(kernel: RoomKernel, entry: JournalFrame) {
+    if (entry.seq !== this.#seq + 1 || entry.round !== this.#round)
+      throw new RecoveryMismatch('journal-order')
+    if (entry.frame.tick !== this.#state!.tick + 1) throw new RecoveryMismatch('journal-order')
+    this.#occupants.clear()
+    for (const [slot, occupant] of entry.occupants) this.#occupants.set(slot, occupant)
+    this.#seatOwner.clear()
+    for (const [slot, owner] of entry.owners) this.#seatOwner.set(slot, owner)
+    for (const command of entry.frame.commands) {
+      const owner = this.#seatOwner.get(command.playerSlot) ?? `slot:${command.playerSlot}`
+      this.#framed.set(operationKey(owner, command.operationId), entry.seq)
+      this.#cursor = Math.max(this.#cursor, command.cursor)
+    }
+    for (const input of entry.frame.inputs) this.#lastServerSeq.set(input.playerSlot, input.seq)
+    for (const event of entry.frame.events)
+      if (event.kind === 'turn-timeout')
+        this.#lastTimeout = `${event.deadlineTick}:${event.expectedRevision}`
+    const result = await kernel.step(entry.frame)
+    if (result.publicHash !== entry.publicHash) throw new RecoveryMismatch('journal-hash')
+    this.#state = readState(result.publicState)
+    // Entradas e saídas repetidas mexem só na contabilidade das vagas (nada é entregue).
+    this.#settleEvents(result, {
+      tick: this.#state.tick,
+      deliveries: [],
+      joined: [],
+      left: [],
+      joinRefused: [],
+      journal: null,
+      commands: [],
+      irreversible: false,
+    })
+    this.#seq = entry.seq
+    this.#durableSeq = entry.seq
   }
 
   async dispose(): Promise<void> {

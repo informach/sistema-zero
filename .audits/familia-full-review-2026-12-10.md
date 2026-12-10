@@ -109,3 +109,93 @@ Retomada agora usa a unidade durável e consulta seu estado no protocolo existen
 - CI completo `48517529948` do SHA `ee0e4a6cc76eca02bc1db11f863b5518f9e095f6`: **success**. Interfaces `48517535349`, cinco partições de tipos `48517540984` e CI focado `48517531275`: **success**. Isso não valida mudanças posteriores nem substitui o deploy.
 - Incorporado `origin/staging` `f27cbc29f6` por merge `53ab8cc617`, preservando a correção concorrente equivalente e o SQL compartilhado de F04.
 - Há alterações simultâneas não commitadas de outra frente em Pinta/ferramentas/aulas/Escola. Preservar e não incluí-las nos commits desta revisão.
+
+### F12 — leitura dos desafios transporta outra cópia integral para comparar publicações (corrigido; SQL de regressão e deploy pendentes)
+
+O diagnóstico SQL mostrou leitura frequente do catálogo do Arquipélago. `listar`/`ler` liam os cadastros e depois buscavam todo o conteúdo da publicação para comparar JSON no processo. A comparação agora é feita por igualdade estrutural de jsonb no mesmo snapshot do cadastro, trazendo só os blocos congelados e o indicador de alteração. A escrita continua enriquecendo a linha exata devolvida pelo CAS, sem reler uma revisão concorrente. A expressão dos metadados é única na publicação e na comparação.
+
+Prova somente leitura no container Members de staging, transação RR e 240 cadastros: três comparações produziram o mesmo resultado; payload das leituras caiu de 26.250.468 para 14.676.801 bytes (44%). Tempos incluindo SQL/transporte/comparação: antes 662,10/414,48/421,61 ms; depois 217,57/258,41/258,74 ms. São três amostras diagnósticas, não carga nem percentis de usuários. Recibo em `familia-full-review-2026-12-10-desafios-performance.json`. Testes de domínio e HTTP com repositório falso: 37 testes/139 verificações passaram; regressão PostgreSQL adicionada para rascunho, revisão sem mudança, ordem de propriedades JSON, conteúdo e posição alterados, preservando a publicação. Ainda precisa rodar no banco descartável do CI e ser medida após a publicação.
+
+### Cobertura e verificações complementares
+
+`familia-full-review-2026-12-10-cobertura.md` organiza as 26 decisões e as regras do guia sem declarar aceite. Focais comerciais (elegibilidade + crédito): 42 testes/153 verificações; identidade pública + continuidade: 21 testes/73 verificações, todos passaram. Aprender, Mural e Conta responderam 200 sem falhas HTTP/erros de página na sessão disponível de equipe; isso não comprova o direito de comprador nem o fluxo do professor.
+
+O CI `48525722030` encontrou a fixture antiga das páginas parentais (corrigida em `84ce9a3f76`) e uma falha de verificação da versão Node no teste nativo Windows. A execução foi substituída pela nova após o push, com SQL/E2E ainda em curso: partes canceladas não foram qualificadas. CI completo `48529073563`, candidato `97098139dbd55ae86b9aaa94967ad418724ee414`, em andamento; o job Windows passou nesta execução sem mudança no runtime. Não atribuir causa conclusiva à falha anterior nem ignorar o job na agregação.
+
+O job `arquipelago` do CI completo `48530718036` passou, incluindo SQL real, tipos e build do jogo, no candidato `c0074c5208`. O job de pacotes apontou outra expectativa antiga de F11: `creation-source-migrating` exigia descartar `Retry-After` do erro transitório. Corrigido em `10dd92733f`, preservando a distinção entre migração (espera própria sem consumo do teto) e falha transitória (teto de retomadas). Pausa e retomada: 11 testes/62 verificações passaram. Os demais jobs desse CI ainda estavam em curso nesta leitura.
+
+F08 está em desenvolvimento isolado em `qa/familia-continuidade-20261210`, base `66cf872d49`: política/contratos, persistência e comandos transacionais preparados, sem composição nem publicação. Sete focais/29 verificações passaram; testes SQL locais foram explicitamente pulados, e a prova PostgreSQL foi solicitada no GitHub (`48533979850`); tipos `48534038513`. O plano lista os consumidores, estudo próprio, corte financeiro, telas e remoção/recuperação ainda necessários. Não declarar autonomia ou saída aos 25 implementadas somente por essa preparação.
+
+### Publicação do conjunto validado
+
+CI completo `48534405316`, SHA `09dc51bb38f4bce287a48de792cf80fe78287116`: **success**, incluindo SQL, tipos, Windows e os três shards Chromium. Nenhum gate foi removido. A falha anterior do probe Windows não reapareceu; a causa não foi presumida. A integração `121841d3eaa1a3ec36f4fd8b2d96d3cbee0362ac` incorporou `origin/staging` e preservou exatamente a árvore validada (`68b908b90b9f83aad86e57bb8133fce57a9c9796`). Publicada na branch staging; workflow oficial `48542297949` na fila da publicação anterior. Não equivale a deploy concluído.
+
+F08 continua isolado: preparação `57d627d185` passou no Auth SQL `48536839600` e nos tipos `48536845854`. A etapa posterior acrescenta cercas etárias/delegações e leitura própria do histórico na sessão regular; permanece em validação e sem rotas públicas. Não está incluída em `121841d3ea`.
+
+### F13 — fila vazia disputa a política global de suporte (correção em validação)
+
+Auditoria atual do banco: zero bloqueios/transações abandonadas/deadlocks/índices inválidos, 46 conexões de 500. A maior consulta por tempo acumulado foi o `SELECT ... automation_policy ... FOR UPDATE`: 8.437.265 chamadas, 79.034.897,71 ms acumulados, média 9,367 ms e máximo histórico 15.436,76 ms. A fila estava vazia e a política desligada. O worker chama `claim` e `expire` a cada segundo; ambos inseriam a política por conflito e a travavam antes de descobrir que não havia trabalho.
+
+Teste PostgreSQL com outra conexão segurando a política confirmou a espera indevida: job Helpdesk `149141683686`, workflow `48543566535`, falhou exclusivamente no novo caso após 1.094 ms. A correção faz uma leitura mínima de existência de trabalho ativo antes de abrir a transação. Quando há trabalho, todas as releituras, locks, ordem política/chamado/tarefa, versões, leases e verificações de publicação permanecem no mesmo caminho. Uma tarefa criada depois da leitura vazia entra no próximo ciclo de um segundo, sem cache ou perda de fila.
+
+Impacto 3 × confiança 5 / esforço 1 = 15. Ordenação e desempates preservados pelo caminho transacional original; sem mudança de ponto flutuante ou aleatoriedade. Reversão pelo commit da correção. Prova após a correção, CI e comparação operacional posterior ainda obrigatórios; estatísticas históricas não são percentis atuais de usuários.
+
+Após `0387a9b5de`, job Helpdesk `149144046426` do workflow SQL `48544245827`: **success**. A suíte de automação passou com 38 testes/135 asserções; o novo caso concluiu em 95 ms com a política ainda travada pela outra conexão. Os demais casos mantêm a prova de claim/publicação únicos e intervenção humana concorrente. CI focado `48544247582`: **success**, incluindo lint, tipos e testes do pacote; banco Members corretamente fora do alcance desta alteração. Deploy e medida operacional continuam pendentes.
+
+### F14 — PostgreSQL de staging sem backups automáticos (corrigido em staging)
+
+Inventário oficial confirmou volume de 50.000 MB, imagem PostgreSQL suportada, um backup manual de 07/12 e nenhum agendamento. Ativados DAILY/WEEKLY/MONTHLY pela ferramenta oficial, preservando o backup anterior. Criado e depois listado o snapshot `a9d0057f-1ef3-490b-9815-9f53d3721e5d`, 1.421 MB, em 10/12 às 12:37:15 UTC. Nenhum reinício ou restauração do serviço.
+
+Plano oficial de IaC após a alteração: zero mudanças, árvore `.railway` `aef43867230d693944e60a37ece8a970a1884571`; os agendamentos não são removidos pela definição atual. Nenhum apply executado. [Documentação oficial dos backups](https://docs.railway.com/volumes/backups#backup-schedules): retenção automática de 6/27/89 dias. A existência do snapshot foi conferida; restauração funcional não foi executada e não é alegada. Recibo em `familia-full-review-2026-12-10-backups.json`. Produção não foi alterada.
+
+O pipeline anterior `48532971172` terminou **success**. O candidato acumulado `be09bb420aa4fe57ba85e4535a7167381bbf6bee` substituiu apenas o candidato pendente `121841d3ea`, acrescentando F13 e evidências. Seu CI completo `48544878315` está em andamento; o cancelamento de `48542297949` não vale como qualificação.
+
+### F15 — seleção da versão anterior consulta todo o histórico em sequência (correção em validação)
+
+O deploy `149172872464` qualificou sua versão anterior entre 13:06:39 e 13:11:21 UTC: 282 segundos antes de acessar os provedores. A consulta oficial encontrou 555 pushes bem-sucedidos. O código aguardava cada consulta de jobs terminar para começar a seguinte, fazendo a latência crescer com todo o histórico. A seleção precisa conferir esse histórico completo, inclusive reruns antigos com conclusão recente; não é correto limitar à primeira página ou ao último push.
+
+As consultas independentes agora usam quatro trabalhadores. Todas as páginas, identidades, tentativas, heads, ancestralidade e conclusões continuam conferidas; a redução respeita a ordem original, inclusive a prioridade da recusa por ambiguidade. Uma falha interrompe o início de novas consultas. O transporte espaça os inícios em 100 ms, compartilhados entre páginas e retries, e cancela inícios pendentes ao receber 401/403/429. [Limites oficiais da API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) continuam sendo recusados, sem reutilizar evidência incompleta.
+
+Teste focal primeiro reproduziu a execução estritamente serial (máximo 1, esperado 4). Após a correção, 126 testes/411 asserções passaram nos quatro arquivos de baseline, transporte, backlog e workflow, incluindo execução real dos scripts Node/Bash das guardas. Não mudou o número de consultas necessárias nem os gates de deploy. A redução de tempo real ainda precisa ser medida numa publicação que contenha esta mudança. Impacto 3 × confiança 5 / esforço 2 = 7,5; reversão pelo commit da correção.
+
+O CI completo do candidato `be09bb420a` terminou a validação com sucesso e iniciou o deploy oficial. Esse candidato ainda usa a seleção serial anterior; F15 permanece na branch de integração para qualificação antes de publicar.
+
+### Observabilidade e conferência de runtime
+
+O runtime do Admin após `2ccf999076` confirmou os três buckets de staging: `testes`, `testes-privado`, `testes-ugc`. A correção F02 já está efetiva nesse serviço, além da declaração no código. Conferir novamente no candidato final.
+
+Sentry foi consultado sem emitir eventos artificiais. Ausência de eventos não prova ausência de falhas: DSN está ausente em 15 dos 16 serviços consultados de staging; Referrals está configurado e usa `APP_ENV=staging`. O diagnóstico do Pinta continua apoiado nas requisições e nos logs do Railway. Nenhum DSN ou outro segredo foi impresso ou alterado nesta conferência.
+
+### Conferência F13 após deploy
+
+Helpdesk `278c30e4-49cf-430e-ac91-01af5e844196` ficou SUCCESS em staging no SHA `be09bb420a`. Na mesma consulta histórica do PostgreSQL, com fila vazia: antes foram 12 locks em 8,970 s e 3.041,98 ms acumulados adicionais; depois o contador permaneceu em 8.446.900 chamadas e 79.509.513,61 ms durante 13,436 s. O polling vazio deixou de disputar a política global. Não houve reset, carga artificial ou envio de mensagem. A prova de trabalho/concorrência continua na suíte SQL. Recibo em `familia-full-review-2026-12-10-helpdesk-performance.json`. Os demais aplicativos ainda estão no deploy em ondas; não declarar a publicação completa.
+
+### Deploy acumulado e conferência funcional
+
+CI completo `48544878315` e deploy `149172872464` concluídos com sucesso. As 23 aplicações de staging estão SUCCESS no SHA `be09bb420a`, sem trabalho pendente no Railway. Runtime do Admin relido por SSH: mesmo SHA e buckets `testes`, `testes-privado`, `testes-ugc`. F02 está efetiva.
+
+F05: Minha família e suas quatro APIs responderam 200, sem erro de página; o resumo mostra as faixas. Primeira navegação após rollout: TTFB 2.707 ms/LCP 3.388 ms; seguintes: TTFB 362/344 ms e FCP 496/400 ms. API de estatísticas: 354/374 ms. Não omitir a primeira amostra lenta nem chamar essas amostras de p95.
+
+F11: 503 simulado no navegador, exclusivamente no desenho QA. A MESMA operação `a4e661a7-852d-46fa-91a2-446aea50bf75` fez verify 503→200 e commit 200, sem recarregar, novo gesto ou segunda reserva. Nova verificação concluiu 3.731 ms depois. Exclusão apenas do item QA confirmada pela operação `e264b9bd-5038-4ac1-879f-056c77a81c7d` committed, tombstone SQL e galeria vazia após reabrir.
+
+F12: nova comparação RR readonly após deploy manteve equivalência em 240 linhas e 44% menos payload. Antes: 589/451/480 ms; depois: 226/280/406 ms, sem carga induzida. Recibos específicos atualizados.
+
+Railway aponta 25 serviços, nenhum deploy falho na última hora nem réplica caída, e um aviso ainda não identificado no Postgres. O banco está online, 42/500 conexões, sem bloqueios/idle-in-transaction/deadlocks, CPU ~0,007 vCPU, memória ~0,38 GB, volume 1.422/50.000 MB e backups DAILY/WEEKLY/MONTHLY confirmados. Não equiparar esse aviso à falta de backup já corrigida; identificar sua causa antes de encerrar a infra.
+
+F15 permanece em qualificação no CI `48558231371`. O job Windows falhou ao atingir o teto de 10 s da verificação de ACL. Reexecução do job foi recusada enquanto o workflow ainda está rodando; preservar o limite e a checagem até ter diagnóstico/reprodução. Não promover candidato com check vermelho. F08 continua isolado e ainda exige as etapas restantes do plano.
+
+### Falhas adicionais de runtime no candidato posterior, em investigação
+
+O CI `48558231371` terminou com falhas em Windows (ACL alcançou 10 s) e Estúdio (`WebAssembly.instantiate` sem memória no teste de cem reinícios); as demais etapas passaram. Não há evidência de que F15 cause essas falhas. O candidato não foi publicado.
+
+O diagnóstico `48565858482` repetiu os dois testes em três runners independentes cada, com Bun 1.3.11 e o kernel canônico certificado da mesma fonte. Seis jobs passaram: Multiplayer 100 ciclos em ~15–17 s, crescimento RSS de -2,14/+8,60/+15,08 MiB (teto original 64 MiB), máximos ~435–456 MiB; Windows quatro testes em 8,68/9,69/22,64 s, mantendo o prazo original de cada ACL. A causa ainda não está estabelecida. O teste agora registra as últimas amostras de memória em caso de falha; executar novamente o contexto completo com esse diagnóstico antes de propor mudança no runtime. O estoque de instâncias WASM `fb50dc9f8c` já foi revertido em `c6044235b9` por ausência de ganho comprovado; não restaurá-lo por hipótese.
+
+O aviso do PostgreSQL continua sem texto na ferramenta de status. Descrição do banco confirma saúde e backups; leitura direta das entregas de notificações foi recusada com Not Authorized, e o navegador disponível não está autenticado no Railway. Isso não prova falha do banco nem autoriza descartar o aviso. Nenhuma configuração do banco foi alterada nessa investigação.
+
+### F16 — patch de segurança do PostgreSQL pendente (corrigido em staging)
+
+A leitura autorizada dos eventos do projeto identificou o aviso `PostgresVuln`, gravidade HIGH, agendado para 12–13/12. O banco executava 18.6. Apliquei a operação oficial de correção imediata do provedor, sem editar manualmente a imagem gerenciada e sem alterar a versão principal. Deploy `e78ed79a-6e20-4b5b-9b14-671224b1cb5d` SUCCESS às 14:42:12 UTC; consulta SQL pela conexão real do Members confirmou PostgreSQL 18.7, início às 14:42:10 UTC e `pg_stat_statements` 1.12 preservado.
+
+Após o reinício: 25 serviços, zero avisos/erros ativos, zero falhas recentes e nenhum trabalho pendente; 44 conexões e zero idle-in-transaction. Os dois snapshots manuais e os agendamentos DAILY/WEEKLY/MONTHLY permanecem listados. A operação oficial prevê backup antes de redeploy, mas não alego um terceiro snapshot: a listagem só mostra os dois existentes. Nenhuma restauração ou alteração em produção.
+
+Minha família respondeu 200 sem erro de página (TTFB 403 ms; DOM interativo 570 ms), e a API real de estatísticas respondeu 200 em 336 ms após a atualização. Amostras de diagnóstico de reconexão, sem carga ou percentis. Recibo `familia-full-review-2026-12-10-postgres-security.json`. O aviso anteriormente não identificado foi resolvido; F08, qualificação geral posterior e demais critérios da matriz continuam abertos.

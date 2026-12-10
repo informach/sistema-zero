@@ -14,7 +14,11 @@ import {
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { AuthorityError, type TickReport } from '../../application/rooms/room-authority'
-import type { ConsumedSeat, RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
+import {
+  type ConsumedSeat,
+  RECOVERY_WINDOW_MS,
+  type RoomRuntimeStore,
+} from '../../application/rooms/room-runtime.store'
 import { RoomKernelError } from '../../domain/ports/room-kernel.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
@@ -34,6 +38,12 @@ const DELIVERY_EVERY_TICKS = Math.max(1, Math.round(limits.authoritativeHz / lim
 const PLAYER_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 /** Entre consumir a reserva e a conexão entrar na sala: a varredura não a trata como caída. */
 const JOIN_GRACE_MS = 5_000
+/** Descarga regular do diário (contrato: lote a cada segundo). */
+const JOURNAL_FLUSH_MS = 1_000
+/** Checkpoint periódico (contrato: a cada cinco segundos e em cada troca de fase). */
+const CHECKPOINT_EVERY_MS = 5_000
+/** Prefixo durável mais atrasado que isto: a sala para de avançar até o diário alcançar. */
+const DURABLE_LAG_LIMIT_MS = 5_000
 const encoder = new TextEncoder()
 
 export interface AuthoritativeRoomDeps {
@@ -146,6 +156,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #stopLost: (() => void) | null = null
     #lease = new LeaseGuard(limits.processLeaseMs, now())
     #timers: ReturnType<typeof setInterval>[] = []
+    /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
+    #unconfirmed: TickReport | null = null
+    #confirming: Promise<boolean> | null = null
+    #flushing = false
+    #lastFlushAt = now()
+    #lastCheckpointAt = now()
+    #lastCheckpointSeq = 0
 
     override onCreate(options: CreateOptions) {
       if (typeof options?.roomId !== 'string' || !UUID.test(options.roomId))
@@ -162,6 +179,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#lease = new LeaseGuard(limits.processLeaseMs, runtime.openedAt)
       this.#lobbySince = now()
       this.#emptySince = now()
+      this.#lastCheckpointSeq = runtime.authority.seq
+      // Retomada (6.5): os lugares guardados esperam a volta pela borda; a varredura confere.
+      if (runtime.recovered) this.#waiting = true
       this.#stopLost = runtime.onKernelLost((code) => void this.#fail(code))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
       this.#timers.push(
@@ -435,8 +455,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           case ROOM_CLIENT_MESSAGES.command: {
             const seat = authority.seatOf(binding.identity)
             if (!seat) throw new AuthorityError('STALE_GENERATION')
-            authority.receiveCommand(seat.slot, seat.seatEpoch, message.value)
-            client.send(ROOM_SERVER_MESSAGES.ack, { operationId: message.value.operationId })
+            // O ACK sai quando a ação está no diário durável (6.5): reenvio de uma ação já
+            // confirmada (inclusive antes de uma retomada) recebe o ACK de novo, sem entrar outra vez.
+            const receipt = authority.receiveCommand(seat.slot, seat.seatEpoch, message.value)
+            if (receipt === 'confirmed')
+              client.send(ROOM_SERVER_MESSAGES.ack, { operationId: message.value.operationId })
             return
           }
           case ROOM_CLIENT_MESSAGES.ready: {
@@ -482,15 +505,123 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         }
         const report = await authority.start()
         this.#lobbySince = null
-        this.#deliver(report)
-      } else if (type === ROOM_CLIENT_MESSAGES.pause) authority.pause()
-      else if (type === ROOM_CLIENT_MESSAGES.resume) authority.resume()
-      else {
+        // A rodada nova só aparece depois do checkpoint dela (o ponto de partida da retomada);
+        // até lá nenhum tick avança.
+        this.#unconfirmed = report
+        await this.#phaseCheckpoint()
+        await this.#confirm()
+      } else if (type === ROOM_CLIENT_MESSAGES.pause) {
+        authority.pause()
+        void this.#phaseCheckpoint()
+      } else if (type === ROOM_CLIENT_MESSAGES.resume) {
+        authority.resume()
+        void this.#phaseCheckpoint()
+      } else {
         await authority.restart()
         this.#ready.clear()
         this.#lobbySince = now()
+        void this.#phaseCheckpoint()
       }
       this.#broadcastInfo()
+    }
+
+    /** Checkpoint de troca de fase: obrigatório (fica pendente se falhar; nada passa na frente). */
+    async #phaseCheckpoint() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return
+      try {
+        const captured = await runtime.authority.capture()
+        this.#lastCheckpointAt = now()
+        this.#lastCheckpointSeq = captured.snapshot.seq
+        await runtime.durability.checkpoint(captured, true)
+      } catch (error) {
+        log('room.checkpoint_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+    }
+
+    /** Checkpoint periódico: falhou, o último bom continua valendo. */
+    async #periodicCheckpoint() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return
+      const status = runtime.authority.status
+      if (status !== 'running' && status !== 'paused') return
+      if (runtime.authority.seq === this.#lastCheckpointSeq) return
+      this.#lastCheckpointAt = now()
+      try {
+        const captured = await runtime.authority.capture()
+        this.#lastCheckpointSeq = captured.snapshot.seq
+        await runtime.durability.checkpoint(captured)
+      } catch (error) {
+        log('room.checkpoint_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+    }
+
+    /**
+     * Confirma o tick que esperava o diário: grava (com a posse conferida no banco), e só então
+     * entrega o estado, os resultados e os ACKs. Falhou, nada sai; a próxima tentativa repete.
+     */
+    #confirm(): Promise<boolean> {
+      this.#confirming ??= (async () => {
+        const runtime = this.#runtime
+        const report = this.#unconfirmed
+        if (!runtime || !report) return true
+        try {
+          await runtime.durability.commit()
+        } catch (error) {
+          log('room.journal_failed', {
+            roomId: this.roomId,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+          return false
+        }
+        this.#lastFlushAt = now()
+        // Posse vencida no meio da gravação: não confirma (outro processo pode retomar).
+        if (this.#ending || !this.#lease.fresh(now())) return false
+        runtime.authority.markDurable(runtime.durability.durableSeq)
+        this.#unconfirmed = null
+        this.#deliver(report)
+        for (const command of report.commands)
+          this.#clientOf(command.occupant)?.client.send(ROOM_SERVER_MESSAGES.ack, {
+            operationId: command.operationId,
+          })
+        if (report.joined.length || report.left.length || report.joinRefused.length)
+          this.#broadcastInfo()
+        return true
+      })().finally(() => {
+        this.#confirming = null
+      })
+      return this.#confirming
+    }
+
+    /** Descarga regular do diário (movimento): não bloqueia o tick, uma por vez. */
+    async #flushJournal() {
+      const runtime = this.#runtime
+      if (!runtime || this.#flushing || this.#ending) return
+      this.#flushing = true
+      try {
+        await runtime.durability.commit()
+        this.#lastFlushAt = now()
+        runtime.authority.markDurable(runtime.durability.durableSeq)
+      } catch (error) {
+        log('room.journal_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      } finally {
+        this.#flushing = false
+      }
+    }
+
+    /** Há quanto tempo o diário tem coisa não durável (ms), ou 0. */
+    #durableLag(at: number): number {
+      const since = this.#runtime?.durability.pendingSince ?? null
+      return since === null ? 0 : at - since
     }
 
     async #tick() {
@@ -499,14 +630,25 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // Posse vencida (banco pendurado ou recusando): nenhuma confirmação a mais.
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
-      if (runtime.authority.status !== 'running') return
+      if (runtime.authority.status !== 'running' && !this.#unconfirmed) return
       this.#ticking = true
       try {
+        // O tick anterior espera o diário durável: nada avança antes de ele ser confirmado.
+        if (this.#unconfirmed && !(await this.#confirm())) return
+        // Prefixo durável atrasado demais (banco ou armazenamento fora): a sala não avança.
+        if (this.#durableLag(now()) > DURABLE_LAG_LIMIT_MS) return
+        if (runtime.authority.status !== 'running') return
         const report = await runtime.authority.step()
         if (report && !this.#ending) {
-          this.#deliver(report)
-          if (report.joined.length || report.left.length || report.joinRefused.length)
-            this.#broadcastInfo()
+          if (report.journal) runtime.durability.record(report.journal)
+          if (report.irreversible) {
+            this.#unconfirmed = report
+            await this.#confirm()
+          } else {
+            this.#deliver(report)
+            if (report.joined.length || report.left.length || report.joinRefused.length)
+              this.#broadcastInfo()
+          }
         }
       } catch (error) {
         // A autoridade ocupada só pula este tick; o kernel que falhou acaba a sala.
@@ -611,6 +753,14 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
       const at = now()
+      // Sem durabilidade de volta no prazo da retomada, a sala acaba com motivo.
+      if (this.#durableLag(at) > RECOVERY_WINDOW_MS)
+        return this.#end('durability-lost', ROOM_CLOSE_CODES.failed, true)
+      if (!this.#unconfirmed && at - this.#lastFlushAt >= JOURNAL_FLUSH_MS) {
+        this.#lastFlushAt = at
+        void this.#flushJournal()
+      }
+      if (at - this.#lastCheckpointAt >= CHECKPOINT_EVERY_MS) void this.#periodicCheckpoint()
       for (const write of this.#pendingWrites.splice(0)) await this.#persist(write)
       const live = new Set(
         [...this.#bindings.values()]
@@ -674,6 +824,50 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#bySession.clear()
       log('room.ended', { roomId: this.roomId, reason })
       await this.disconnect(closeCode).catch(() => undefined)
+    }
+
+    /**
+     * Drenagem (6.6, MP-24): a sala sai deste processo sem fechar. Para de avançar, grava o diário
+     * e um checkpoint, solta a posse no banco e tira os jogadores com "posse perdida" (eles voltam
+     * pela borda com admissão nova, no nó que eleger a sala). O diário é a fonte da retomada: se o
+     * checkpoint falhar, a retomada repete o diário desde o último bom. `false`: a sala não é
+     * durável ou já não era deste processo (nada solto).
+     */
+    async transfer(): Promise<boolean> {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return false
+      this.#ending = true
+      for (const timer of this.#timers) clearInterval(timer)
+      this.#timers = []
+      this.#stopLost?.()
+      let released = false
+      try {
+        await this.#confirming
+        await runtime.durability.commit()
+        try {
+          await runtime.durability.checkpoint(await runtime.authority.capture(), true)
+        } catch (error) {
+          log('room.transfer_checkpoint_failed', {
+            roomId: this.roomId,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+        }
+        released = await deps.store.release(runtime.opened.roomId, runtime.opened.generation)
+      } catch (error) {
+        log('room.transfer_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+      await runtime.authority.dispose()
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId))
+          binding.client.leave(ROOM_CLOSE_CODES.fenced)
+      this.#bindings.clear()
+      this.#bySession.clear()
+      log('room.transferred', { roomId: this.roomId, released })
+      await this.disconnect(ROOM_CLOSE_CODES.fenced).catch(() => undefined)
+      return released
     }
 
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */

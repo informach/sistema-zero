@@ -1,5 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { FreeToolAccessReadReceiptSchema } from '@sistemazero/core/creations/free-tool-access'
 import {
@@ -79,27 +80,49 @@ function ticketFor(owner: SessionUser, overrides: { summary?: Record<string, unk
 
 /** O comando que o BFF manda ao transporte canônico do Members (`/members/internal/free-creations`). */
 type CanonicalCommand = {
-  actor: { kind: string; accountId: string; sessionId: string; sessionExpiresAt: string }
+  actor:
+    | { kind: 'adult_account'; accountId: string; sessionId: string; sessionExpiresAt: string }
+    | {
+        kind: 'learner_profile'
+        actor: { userId: string; profileId: string; sessionId: string }
+        sessionExpiresAt: string
+      }
   input: { tool: string; itemId: string; catalogAudience: string; studioReader?: string }
 }
 
 /**
  * A revisão de agora no armazenamento canônico (Virada), como o Members responde à baixa do
  * transporte canônico: a cópia selada imutável (selo, recibo e partes) no endereço do sujeito, com o
- * recibo da leitura da ferramenta de quem pede.
+ * recibo da leitura da ferramenta de quem pede. O sujeito sai do ator do comando (a conta adulta ou
+ * o perfil), como no Members.
  */
 function canonicalCopy(
   owner: SessionUser,
   command: CanonicalCommand,
-  options: { keyOwner?: string; sealed?: boolean; revision?: number } = {},
+  options: {
+    keyOwner?: string
+    sealed?: boolean
+    revision?: number
+    nonce?: string
+    /** A cópia no formato antigo (chave numerada, sem selo) no endereço do sujeito. */
+    numbered?: boolean
+    formatVersion?: number
+  } = {},
 ) {
-  const nonce = randomUUID()
-  const partNonce = randomUUID()
+  const nonce = options.nonce ?? randomUUID()
+  const partNonce = options.nonce ?? randomUUID()
   const hash = 'c'.repeat(64)
   const revision = options.revision ?? 9
-  const keyOwner = options.keyOwner ?? owner.id
-  const identity = { kind: 'adult_account' as const, accountId: keyOwner }
-  const locator = { userId: keyOwner, audience: 'adult' as const, itemId: projectId }
+  const learner = command.actor.kind === 'learner_profile'
+  const subjectId = learner ? owner.id : (options.keyOwner ?? owner.id)
+  const audience = learner ? ('kids' as const) : ('adult' as const)
+  const creator = owner.activeProfile?.accountId
+  if (learner && !creator) throw new Error('A sessão do perfil precisa da conta que o criou.')
+  const identity =
+    learner && creator
+      ? { kind: 'learner_profile' as const, profileId: owner.id, creatorAccountSnapshotId: creator }
+      : { kind: 'adult_account' as const, accountId: subjectId }
+  const locator = { userId: subjectId, audience, itemId: projectId }
   const at = Date.now()
   const summary = {
     tool: 'studio',
@@ -108,46 +131,60 @@ function canonicalCopy(
     kind: 'game',
     itemUpdatedAt: new Date(at).toISOString(),
     revision,
-    formatVersion: 3,
+    formatVersion: options.formatVersion ?? 3,
     bytes: 150,
     thumb: null,
     syncedAt: new Date(at).toISOString(),
   }
+  const receiptIdentity = learner
+    ? identity
+    : { kind: 'adult_account' as const, accountId: owner.id }
   return {
-    result: {
-      storageKey: canonicalCreationObjectKey(
-        identity,
-        studioSealedBlobKey(locator, nonce, 'sealed'),
-      ),
-      revision,
-      bytes: 150,
-      summary,
-      parts: [
-        {
+    result: options.numbered
+      ? {
           storageKey: canonicalCreationObjectKey(
             identity,
-            studioSealedBlobKey(locator, partNonce, 'sealed', hash),
+            creationStorageKey(subjectId, 'studio', projectId, revision, audience),
           ),
-          hash,
-          bytes: 50,
-          protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
-          nonce: partNonce,
-          gzipSha256: 'd'.repeat(64),
-        },
-      ],
-      ...(options.sealed === false
-        ? {}
-        : {
-            studioSealReceipt: {
+          revision,
+          bytes: 150,
+          summary,
+          parts: [],
+        }
+      : {
+          storageKey: canonicalCreationObjectKey(
+            identity,
+            studioSealedBlobKey(locator, nonce, 'sealed'),
+          ),
+          revision,
+          bytes: 150,
+          summary,
+          parts: [
+            {
+              storageKey: canonicalCreationObjectKey(
+                identity,
+                studioSealedBlobKey(locator, partNonce, 'sealed', hash),
+              ),
+              hash,
+              bytes: 50,
               protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
-              nonce,
-              requirements: { envelopeVersion: 2, projectFormat: 3, materials: 'legacy' },
-              gzipSha256: '1'.repeat(64),
-              jsonSha256: '2'.repeat(64),
-              manifestBytes: 150,
+              nonce: partNonce,
+              gzipSha256: 'd'.repeat(64),
             },
-          }),
-    },
+          ],
+          ...(options.sealed === false
+            ? {}
+            : {
+                studioSealReceipt: {
+                  protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+                  nonce,
+                  requirements: { envelopeVersion: 2, projectFormat: 3, materials: 'legacy' },
+                  gzipSha256: '1'.repeat(64),
+                  jsonSha256: '2'.repeat(64),
+                  manifestBytes: 150,
+                },
+              }),
+        },
     readReceipt: FreeToolAccessReadReceiptSchema.parse({
       purpose: 'free_tool_access_read_v1',
       request: {
@@ -159,7 +196,7 @@ function canonicalCopy(
           operation: 'export_own',
         },
       },
-      identity: { kind: 'adult_account', accountId: owner.id },
+      identity: receiptIdentity,
       generationCreatedAt: '2026-01-01T00:00:00.123456Z',
       observationHash: '3'.repeat(64),
       checkedAt: new Date(at).toISOString(),
@@ -184,6 +221,7 @@ function setup(
   const calls: { kind: 'jwt' | 'dual'; path: string; opts: CallOpts }[] = []
   const canonicalCalls: { path: string; body: CanonicalCommand }[] = []
   const presigned: string[] = []
+  const ticketReads: string[] = []
   const replies = new Map<string, GatewayResponse>()
   const ticket: GatewayResponse<unknown> =
     options.ticket ??
@@ -222,14 +260,19 @@ function setup(
         )
       },
     },
-    members: { getCreationDownload: async () => ticket },
+    members: {
+      getCreationDownload: async (_tool, itemId) => {
+        ticketReads.push(itemId)
+        return ticket
+      },
+    },
     presignGet: async (key) => {
       presigned.push(key)
       return `https://r2.example/bucket/${key}?X-Amz-Signature=x`
     },
     socketUrl: () => (options.socketUrl === undefined ? SOCKET_URL : options.socketUrl),
   })
-  return { routes, calls, canonicalCalls, presigned, replies, session }
+  return { routes, calls, canonicalCalls, presigned, replies, session, ticketReads }
 }
 
 const post = (body: unknown, headers: Record<string, string> = {}) =>
@@ -240,6 +283,66 @@ const post = (body: unknown, headers: Record<string, string> = {}) =>
   })
 const ctx = { params: Promise.resolve({ roomId }) }
 const KEY = { 'idempotency-key': 'sala-online-000000000001' }
+const create = (s: ReturnType<typeof setup>, headers: Record<string, string> = KEY) =>
+  s.routes.rooms.POST(post({ origin: { kind: 'saved-project', projectId } }, headers))
+const V1_MISSING: GatewayResponse<unknown> = {
+  status: 404,
+  body: { error: { code: 'CREATION_NOT_FOUND' } },
+}
+const asCanonical = (owner: SessionUser): GatewayResponse<unknown> => ({
+  status: 200,
+  body: { ...ticketFor(owner), creationSource: 'canonical_subject' },
+})
+/** A sessão do perfil (Kids): o ator da entrega é o `learner_profile`. */
+function learner(role = 'admin'): SessionUser {
+  return {
+    ...user(role),
+    regularSessionId: undefined,
+    activeProfile: { accountId: randomUUID() },
+    kids: {
+      kind: 'student',
+      sessionId: randomUUID(),
+      deviceId: randomUUID(),
+      grantId: randomUUID(),
+    },
+  }
+}
+
+/**
+ * As sessões sem ator da entrega: suporte (leitura e escrita), crachá da escola, suporte na área da
+ * criança e a sessão sem o SID regular. Nenhuma alcança a sala online por rota nenhuma.
+ */
+function sessionsWithoutDeliveryActor(): SessionUser[] {
+  const base = user()
+  const { regularSessionId: _sid, ...withoutSid } = base
+  return [
+    // Suporte de leitura e de escrita (a borda só barra a de leitura em POST).
+    { ...base, regularSessionId: undefined, act: { sub: randomUUID(), mode: 'readonly' } },
+    { ...base, regularSessionId: undefined, act: { sub: randomUUID(), mode: 'write' } },
+    // O crachá da escola (sem conta, sem perfil da família).
+    {
+      ...base,
+      regularSessionId: undefined,
+      kids: {
+        kind: 'school',
+        sessionId: randomUUID(),
+        deviceId: randomUUID(),
+        institutionId: randomUUID(),
+        badgeId: randomUUID(),
+      },
+    },
+    // O suporte na área da criança (perfil convertido, sempre leitura).
+    {
+      ...base,
+      regularSessionId: undefined,
+      act: { sub: randomUUID(), mode: 'readonly' },
+      activeProfile: { accountId: randomUUID() },
+      kids: { kind: 'support', sessionId: randomUUID() },
+    },
+    // A sessão sem o SID regular (desktop, token antigo): sem ator da entrega.
+    withoutSid,
+  ]
+}
 
 describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', () => {
   test('quem não é da equipe não alcança nada, nem a borda', async () => {
@@ -303,16 +406,26 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
   test('cópia sem selo, de outro projeto ou com chave de outra pessoa não vira sala', async () => {
     const owner = user()
     const { studioSealReceipt: _receipt, ...unsealed } = ticketFor(owner)
-    for (const ticket of [
-      unsealed,
-      ticketFor(owner, { summary: { ...ticketFor(owner).summary, itemId: 'outro' } }),
-      ticketFor(user()),
-    ]) {
+    // A cópia no formato antigo da nuvem (chave numerada, sem selo): falta salvar de novo.
+    const numbered = {
+      ...unsealed,
+      storageKey: creationStorageKey(owner.id, 'studio', projectId, 7, 'kids'),
+      parts: [],
+    }
+    for (const [ticket, code] of [
+      // Chave selada sem o recibo: a cópia não confere (não é "formato antigo").
+      [unsealed, 'SAVED_PROJECT_UNREADABLE'],
+      [
+        ticketFor(owner, { summary: { ...ticketFor(owner).summary, itemId: 'outro' } }),
+        'SAVED_PROJECT_UNREADABLE',
+      ],
+      [ticketFor(user()), 'SAVED_PROJECT_UNREADABLE'],
+      [numbered, 'SAVED_PROJECT_UNSEALED'],
+    ] as const) {
       const s = setup({ session: owner, ticket: { status: 200, body: ticket } })
-      const response = await s.routes.rooms.POST(
-        post({ origin: { kind: 'saved-project', projectId } }, KEY),
-      )
+      const response = await create(s)
       expect(response.status).toBe(409)
+      expect((await response.json()).error.code).toBe(code)
       expect(s.calls).toEqual([])
     }
     // Projeto que não está guardado na conta: a resposta do Members segue.
@@ -400,7 +513,6 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
           details: { creationSource: 'legacy' },
         },
       },
-      { status: 503, body: { error: { code: 'CREATION_SOURCE_MIGRATING' } } },
       { status: 404, body: { error: { code: 'CREATION_NOT_FOUND' } } },
     ]) {
       const s = setup({
@@ -428,7 +540,6 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
           details: { creationSource: 'legacy' },
         },
       },
-      { status: 503, body: { error: { code: 'CREATION_SOURCE_MIGRATING' } } },
       { status: 502, body: null },
       // Resposta fora do contrato (sem o recibo da leitura).
       { status: 200, body: { result: {} } },
@@ -443,6 +554,7 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
       )
       expect(response.status).toBe(503)
       expect((await response.json()).error.code).toBe('SERVICE_UNAVAILABLE')
+      expect(response.headers.get('retry-after')).toBeNull()
       expect(s.calls).toEqual([])
       expect(s.presigned).toEqual([])
     }
@@ -459,35 +571,190 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
     expect(gone.calls).toEqual([])
   })
 
-  test('a cópia canônica de outra pessoa ou sem selo não vira sala', async () => {
+  test('a cópia canônica de outra pessoa, ilegível ou sem selo não vira sala, cada uma com o seu código', async () => {
     const owner = user()
-    for (const options of [{ keyOwner: randomUUID() }, { sealed: false }]) {
-      const s = setup({
-        session: owner,
-        ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
-        canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command, options) }),
-      })
-      const response = await s.routes.rooms.POST(
-        post({ origin: { kind: 'saved-project', projectId } }, KEY),
-      )
-      expect(response.status).toBe(409)
-      expect(s.calls).toEqual([])
+    for (const [options, code] of [
+      // Chave de outro sujeito: `NativeCreationReferenceError`.
+      [{ keyOwner: randomUUID() }, 'SAVED_PROJECT_UNREADABLE'],
+      // Chave selada sem recibo e recibo que não bate com o formato: `StudioStorageDownloadError`.
+      [{ sealed: false }, 'SAVED_PROJECT_UNREADABLE'],
+      [{ formatVersion: 4 }, 'SAVED_PROJECT_UNREADABLE'],
+      // O formato antigo da nuvem (chave numerada no endereço do sujeito): falta salvar de novo.
+      [{ numbered: true }, 'SAVED_PROJECT_UNSEALED'],
+    ] as const) {
+      for (const ticket of [asCanonical(owner), V1_MISSING]) {
+        const s = setup({
+          session: owner,
+          ticket,
+          canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command, options) }),
+        })
+        const response = await create(s)
+        expect(response.status).toBe(409)
+        expect((await response.json()).error.code).toBe(code)
+        expect(s.canonicalCalls).toHaveLength(1)
+        expect(s.calls).toEqual([])
+      }
     }
   })
 
-  test('a sessão que não fala por si (suporte) não lê a conta nova de ninguém', async () => {
-    const owner: SessionUser = { ...user(), act: { sub: randomUUID(), mode: 'readonly' } }
-    const s = setup({
+  test('a pausa da virada no canônico fecha temporária nos dois caminhos: 503 com o código da virada, nunca 404 nem a cópia V1', async () => {
+    const owner = user()
+    for (const ticket of [V1_MISSING, asCanonical(owner)]) {
+      const s = setup({
+        session: owner,
+        ticket,
+        canonical: () => ({
+          status: 503,
+          body: { error: { code: 'CREATION_SOURCE_MIGRATING' } },
+          retryAfter: '45',
+        }),
+      })
+      const response = await create(s)
+      expect(response.status).toBe(503)
+      expect((await response.json()).error.code).toBe('CREATION_SOURCE_MIGRATING')
+      expect(response.headers.get('retry-after')).toBe('45')
+      expect(s.calls).toEqual([])
+      expect(s.presigned).toEqual([])
+    }
+  })
+
+  test('404 no V1 com o canônico fora do ar ou fora do contrato: 503, não o 404 do V1', async () => {
+    const owner = user()
+    for (const canonical of [
+      { status: 502, body: null },
+      { status: 500, body: { error: { code: 'INTERNAL' } } },
+      { status: 200, body: { result: {} } },
+    ]) {
+      const s = setup({ session: owner, ticket: V1_MISSING, canonical: () => canonical })
+      const response = await create(s)
+      expect(response.status).toBe(503)
+      expect((await response.json()).error.code).toBe('SERVICE_UNAVAILABLE')
+      expect(s.calls).toEqual([])
+      expect(s.presigned).toEqual([])
+    }
+  })
+
+  test('o canônico que recusa por um motivo da pessoa segue com o código certo nos dois caminhos, sem virar "fora do ar"', async () => {
+    const owner = user()
+    for (const [canonical, status, code] of [
+      // A cópia não abre neste BFF (leitor antigo): 409, como a baixa V1 repassa.
+      [
+        { status: 409, body: { error: { code: 'STUDIO_STORAGE_PROTOCOL_REQUIRED' } } },
+        409,
+        'STUDIO_STORAGE_PROTOCOL_REQUIRED',
+      ],
+      [{ status: 429, body: { error: { code: 'TOO_MANY_REQUESTS' } } }, 429, 'TOO_MANY_REQUESTS'],
+      [{ status: 401, body: { error: { code: 'UNAUTHORIZED' } } }, 401, 'UNAUTHORIZED'],
+      [{ status: 403, body: { error: { code: 'ACCESS_DENIED' } } }, 403, 'ACCESS_DENIED'],
+      [{ status: 403, body: { error: { code: 'FORBIDDEN' } } }, 403, 'FORBIDDEN'],
+      [
+        { status: 410, body: { error: { code: 'LEARNER_PROFILE_REMOVED' } } },
+        410,
+        'LEARNER_PROFILE_REMOVED',
+      ],
+    ] as const) {
+      for (const ticket of [asCanonical(owner), V1_MISSING]) {
+        const s = setup({ session: owner, ticket, canonical: () => canonical })
+        const response = await create(s)
+        expect(response.status).toBe(status)
+        expect(await response.json()).toEqual({ error: { code } })
+        expect(response.headers.get('retry-after')).toBeNull()
+        expect(s.calls).toEqual([])
+        expect(s.presigned).toEqual([])
+      }
+    }
+  })
+
+  test('o perfil (Kids) lê pelo transporte do perfil: catálogo e espaço kids, chaves do perfil', async () => {
+    const owner = learner()
+    for (const ticket of [V1_MISSING, asCanonical(owner)]) {
+      const s = setup({
+        session: owner,
+        ticket,
+        canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command) }),
+      })
+      const response = await create(s)
+      expect(response.status).toBe(201)
+      expect(s.canonicalCalls).toHaveLength(1)
+      const [read] = s.canonicalCalls
+      expect(read?.path).toBe('/members/internal/free-creations/learner/download')
+      expect(read?.body.actor).toMatchObject({
+        kind: 'learner_profile',
+        actor: { profileId: owner.id, userId: owner.activeProfile?.accountId },
+      })
+      expect(read?.body.input).toEqual({
+        tool: 'studio',
+        itemId: projectId,
+        catalogAudience: 'kids',
+        studioReader: STUDIO_SEALED_STORAGE_READER,
+      })
+      const origin = JSON.parse(JSON.stringify(s.calls[0]?.opts.body)).origin
+      const prefix = `subject-creations/v1/learner_profile/creations/${owner.id}/studio/${projectId}/seals/`
+      expect(origin).toMatchObject({ projectId, revision: 9, audience: 'kids' })
+      expect(origin.source.storageKey.startsWith(prefix)).toBe(true)
+      expect(s.presigned).toHaveLength(2)
+      expect(s.presigned.every((key) => key.startsWith(prefix))).toBe(true)
+    }
+  })
+
+  test('no canônico, a chave da borda também é a do pedido presa à cópia (revisão e selo)', async () => {
+    const owner = user()
+    const nonce = randomUUID()
+    const keys: string[] = []
+    for (const options of [
+      { nonce },
+      { nonce },
+      { nonce, revision: 10 },
+      { nonce: randomUUID() },
+    ]) {
+      const s = setup({
+        session: owner,
+        ticket: asCanonical(owner),
+        canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command, options) }),
+      })
+      expect((await create(s)).status).toBe(201)
+      const key = s.calls[0]?.opts.headers?.['idempotency-key'] ?? ''
+      expect(key).toMatch(/^[A-Za-z0-9_-]{16,128}$/)
+      keys.push(key)
+    }
+    expect(keys[0]).toBe(keys[1] as string)
+    expect(new Set(keys).size).toBe(3)
+    expect(keys).not.toContain(KEY['idempotency-key'])
+    // Outra chave do navegador sobre a mesma cópia é outro pedido.
+    const other = setup({
       session: owner,
-      ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
-      canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command) }),
+      ticket: asCanonical(owner),
+      canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command, { nonce }) }),
     })
-    const response = await s.routes.rooms.POST(
-      post({ origin: { kind: 'saved-project', projectId } }, KEY),
+    expect((await create(other, { 'idempotency-key': 'sala-online-000000000002' })).status).toBe(
+      201,
     )
-    expect(response.status).toBe(403)
-    expect(s.canonicalCalls).toEqual([])
-    expect(s.calls).toEqual([])
+    expect(other.calls[0]?.opts.headers?.['idempotency-key']).not.toBe(keys[0] as string)
+  })
+
+  test('a sessão que não fala por si (suporte, crachá, sem ator) não abre sala por caminho nenhum', async () => {
+    const sessions = sessionsWithoutDeliveryActor()
+    for (const owner of sessions) {
+      for (const ticket of [
+        { status: 200, body: ticketFor(owner) },
+        { status: 200, body: { ...ticketFor(owner), creationSource: 'migrating' } },
+        asCanonical(owner),
+        V1_MISSING,
+      ]) {
+        const s = setup({
+          session: owner,
+          ticket,
+          canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command) }),
+        })
+        const response = await create(s)
+        expect(response.status).toBe(403)
+        expect((await response.json()).error.code).toBe('FORBIDDEN')
+        expect(s.ticketReads).toEqual([])
+        expect(s.canonicalCalls).toEqual([])
+        expect(s.presigned).toEqual([])
+        expect(s.calls).toEqual([])
+      }
+    }
   })
 
   test('a baixa sem a fonte explícita (a leitura do modo falhou no Members) não abre a cópia V1', async () => {
@@ -572,11 +839,31 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
       seat: { roomId, sessionId: 's' },
       upgradeTicket: 'bilhete',
       socketUrl: SOCKET_URL,
+      generation: 1,
     })
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(s.calls.map((call) => [call.kind, call.path, call.opts.body])).toEqual([
       ['jwt', `/multiplayer/v1/rooms/${roomId}/seats`, { generation: 1 }],
       ['jwt', `/multiplayer/v1/rooms/${roomId}/connect`, { generation: 1, reservationId: 'r-1' }],
+    ])
+  })
+
+  test('depois de uma retomada, a entrada segue na geração nova que o lugar devolveu (6.6)', async () => {
+    const s = setup()
+    s.replies.set(`/multiplayer/v1/rooms/${roomId}/seats`, {
+      status: 201,
+      body: { seat: { playerSlot: 2, reservationId: 'r-2', expiresAt: 'x', generation: 3 } },
+    })
+    s.replies.set(`/multiplayer/v1/rooms/${roomId}/connect`, {
+      status: 201,
+      body: { seat: { roomId, sessionId: 's' }, upgradeTicket: 'bilhete' },
+    })
+    const response = await s.routes.admission.POST(post({ generation: 1 }), ctx)
+    expect(response.status).toBe(201)
+    expect((await response.json()).generation).toBe(3)
+    expect(s.calls.map((call) => call.opts.body)).toEqual([
+      { generation: 1 },
+      { generation: 3, reservationId: 'r-2' },
     ])
   })
 
@@ -614,4 +901,28 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
       ['jwt', `/multiplayer/v1/rooms/${roomId}/close`, 'POST'],
     ])
   })
+
+  const roomRoutes = {
+    entrar: (s: ReturnType<typeof setup>) => s.routes.admission.POST(post({ generation: 1 }), ctx),
+    'ver o jogo': (s: ReturnType<typeof setup>) =>
+      s.routes.artifact.GET(new Request('https://kids.test/x'), ctx),
+    encerrar: (s: ReturnType<typeof setup>) => s.routes.close.POST(post({ generation: 1 }), ctx),
+  }
+  const SESSION_KINDS = [
+    'suporte de leitura',
+    'suporte de escrita',
+    'crachá da escola',
+    'suporte na área da criança',
+    'sessão sem o SID regular',
+  ]
+  for (const [routeName, call] of Object.entries(roomRoutes))
+    test.each(
+      SESSION_KINDS.map((kind, index) => [kind, index] as const),
+    )(`${routeName}: a sessão sem ator da entrega (%s) recebe 403 sem chamar a borda`, async (_kind, index) => {
+      const s = setup({ session: sessionsWithoutDeliveryActor()[index] ?? null })
+      const response = await call(s)
+      expect(response.status).toBe(403)
+      expect((await response.json()).error.code).toBe('FORBIDDEN')
+      expect(s.calls).toEqual([])
+    })
 })

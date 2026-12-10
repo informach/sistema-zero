@@ -1,0 +1,243 @@
+import { afterEach, expect } from 'bun:test'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
+import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import { RecoveryRefusal } from '../../src/application/recovery/checkpoint.service'
+import { RoomService } from '../../src/application/rooms/room.service'
+import {
+  RECOVERY_WINDOW_MS,
+  RoomRuntimeStore,
+} from '../../src/application/rooms/room-runtime.store'
+import { RoomRefusal } from '../../src/domain/room-refusal'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { dbTest } from '../helpers/db-test'
+import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
+import { key, refusalCode, teamActor } from '../helpers/room-service'
+import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
+import { sqlRejection } from '../helpers/sql-error'
+
+const rigs: MultiplayerRig[] = []
+afterEach(async () => {
+  await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
+})
+
+/** Metadados de um objeto privado (o conteúdo não importa ao banco). */
+const blob = () => ({
+  blobRef: `rooms/teste/${randomUUID()}`,
+  blobHash: randomBytes(32).toString('hex'),
+  keyId: 'k1-teste',
+  nonce: randomBytes(12).toString('hex'),
+  tag: randomBytes(16).toString('hex'),
+  plainBytes: 10,
+  storedBytes: 10,
+})
+
+/** Uma sala aberta pelo processo A (o dono), num banco compartilhado entre testes. */
+async function setup() {
+  const rig = await createMultiplayerRig()
+  rigs.push(rig)
+  const kernel = await loadCommittedKernel()
+  const publications = new ManifestPublications()
+  const owner = randomUUID()
+  const rooms = new RoomService({
+    db: rig.db.orm,
+    policy: new ConstructionTeamPolicy(),
+    origins: publications,
+    clock: rig.clock.now,
+    processId: owner,
+  })
+  const store = (processId: string) =>
+    new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
+  const a = store(owner)
+  const binding = publications.register(manifestFor(race2d, kernel.hash))
+  const host = teamActor()
+  const created = await rooms.create(host, {
+    origin: { kind: 'publication', publicationId: binding.publicationId },
+    idempotencyKey: key(),
+  })
+  const seat = await rooms.reserveSeat(host, { roomId: created.roomId, generation: 1 })
+  await a.open(created.roomId)
+  await a.consume({ roomId: created.roomId, generation: 1, reservationId: seat.reservationId })
+  return { rig, rooms, a, store, roomId: created.roomId, host }
+}
+
+const advance = (rig: MultiplayerRig, ms: number) =>
+  rig.clock.set(new Date(rig.clock.now().getTime() + ms).toISOString())
+
+async function room(rig: MultiplayerRig, roomId: string) {
+  const [row] = await rig.db.sql<
+    {
+      status: string
+      generation: number
+      process_id: string
+      close_reason: string | null
+      durable_tick: number
+    }[]
+  >`select status, generation::integer as generation, process_id, close_reason,
+           durable_tick::integer as durable_tick
+      from multiplayer.rooms where id=${roomId}`
+  return row!
+}
+
+async function reasonOf(work: Promise<unknown>): Promise<string> {
+  try {
+    await work
+  } catch (error) {
+    if (error instanceof RecoveryRefusal) return error.reason
+    throw error
+  }
+  throw new Error('aceitou o que devia recusar')
+}
+
+dbTest(
+  'diário repetido ou com buraco é recusado na gravação; checkpoint nunca volta',
+  async () => {
+    const { rig, a, roomId } = await setup()
+    const batch = (firstSeq: number, lastSeq: number) =>
+      a.appendJournal({ roomId, generation: 1, firstSeq, lastSeq, blob: blob(), commands: [] })
+    expect(await reasonOf(batch(2, 4))).toBe('journal-gap')
+    await batch(1, 3)
+    expect(await reasonOf(batch(1, 3))).toBe('journal-repeated')
+    expect(await reasonOf(batch(3, 5))).toBe('journal-repeated')
+    await batch(4, 6)
+    await a.recordCheckpoint({ roomId, generation: 1, seq: 5, blob: blob() })
+    expect(
+      await reasonOf(a.recordCheckpoint({ roomId, generation: 1, seq: 5, blob: blob() })),
+    ).toBe('journal-repeated')
+    expect((await room(rig, roomId)).durable_tick).toBe(6)
+  },
+  30_000,
+)
+
+dbTest(
+  'processo zumbi: com a posse vencida ou depois da eleição, o antigo não grava nem confirma nada',
+  async () => {
+    const { rig, a, store, roomId } = await setup()
+    const write = (seq: number) =>
+      a.appendJournal({
+        roomId,
+        generation: 1,
+        firstSeq: seq,
+        lastSeq: seq,
+        blob: blob(),
+        commands: [],
+      })
+    await write(1)
+    // Posse vencida e ninguém eleito ainda: o zumbi já não grava.
+    advance(rig, limits.processLeaseMs + 1_000)
+    expect(await refusalCode(write(2))).toBe('STALE_GENERATION')
+    const b = store(randomUUID())
+    const claim = await b.claimRecovery(roomId, 1)
+    expect(claim.kind).toBe('claimed')
+    expect(await refusalCode(write(2))).toBe('STALE_GENERATION')
+    expect(
+      await refusalCode(a.recordCheckpoint({ roomId, generation: 1, seq: 2, blob: blob() })),
+    ).toBe('STALE_GENERATION')
+    expect(await a.renew(roomId, 1)).toBe(false)
+    expect(await a.close(roomId, 1, 'zombie')).toBe(false)
+    expect(
+      await refusalCode(
+        a.consumeFor({
+          roomId,
+          generation: 1,
+          profileId: randomUUID(),
+          ticket: {
+            jtiHash: randomBytes(32).toString('hex'),
+            consumedAt: rig.clock.now(),
+            expiresAt: new Date(rig.clock.now().getTime() + 30_000),
+          },
+        }),
+      ),
+    ).toBe('STALE_GENERATION')
+    // Nem pelo banco direto: a geração velha é cercada pelo gatilho.
+    const stale = blob()
+    expect(
+      (
+        await sqlRejection(rig.db.sql`
+          insert into multiplayer.room_input_batches
+            (room_id, generation, first_tick, last_tick, first_cursor, last_cursor, blob_ref,
+             blob_hash, key_id, nonce, tag, plain_bytes, stored_bytes)
+          values (${roomId}, 1, 2, 2, 0, 0, ${stale.blobRef}, ${stale.blobHash}, ${stale.keyId},
+                  ${stale.nonce}, ${stale.tag}, 10, 10)`)
+      ).constraint,
+    ).toBe('room_write_generation_fence')
+    expect(await room(rig, roomId)).toMatchObject({ status: 'recovering', generation: 2 })
+  },
+  30_000,
+)
+
+dbTest(
+  'dois candidatos ao mesmo tempo: um só vence, uma sala só, slot e vaga seguem com ela',
+  async () => {
+    const { rig, store, roomId } = await setup()
+    advance(rig, limits.processLeaseMs + 1_000)
+    const [b, c] = [store(randomUUID()), store(randomUUID())]
+    const claims = await Promise.all([b.claimRecovery(roomId, 1), c.claimRecovery(roomId, 1)])
+    expect(claims.map((claim) => claim.kind).sort()).toEqual(['busy', 'claimed'])
+    const row = await room(rig, roomId)
+    expect(row).toMatchObject({ status: 'recovering', generation: 2 })
+    const [counts] = await rig.db.sql<
+      { rooms: number; slots: number; leases: number; reconnecting: number }[]
+    >`select (select count(*)::integer from multiplayer.rooms where id=${roomId}) as rooms,
+             (select count(*)::integer from multiplayer.author_room_slots
+               where room_id=${roomId} and generation=2) as slots,
+             (select count(*)::integer from multiplayer.host_room_leases
+               where room_id=${roomId} and generation=2) as leases,
+             (select count(*)::integer from multiplayer.room_participants
+               where room_id=${roomId} and status = 'reconnecting') as reconnecting`
+    expect(counts).toEqual({ rooms: 1, slots: 1, leases: 1, reconnecting: 1 })
+    // A geração já mudou: quem esperava a 1 não se elege de novo.
+    expect((await c.claimRecovery(roomId, 1)).kind).toBe('busy')
+  },
+  30_000,
+)
+
+dbTest(
+  'prazo da retomada vencido: a sala fecha com motivo, devolve slot e vaga e nada reabre',
+  async () => {
+    const { rig, store, roomId } = await setup()
+    advance(rig, limits.processLeaseMs + 1_000)
+    const b = store(randomUUID())
+    const claim = await b.claimRecovery(roomId, 1)
+    if (claim.kind !== 'claimed') throw new Error('a eleição devia ter vencido')
+    // A restauração passou do prazo: não reabre.
+    advance(rig, RECOVERY_WINDOW_MS)
+    expect(await b.finishRecovery(roomId, 2, 'running')).toBe(false)
+    expect(await room(rig, roomId)).toMatchObject({
+      status: 'closed',
+      close_reason: 'recovery-expired',
+    })
+    const [free] = await rig.db.sql<{ slots: number; leases: number }[]>`
+      select (select count(*)::integer from multiplayer.author_room_slots
+               where room_id=${roomId}) as slots,
+             (select count(*)::integer from multiplayer.host_room_leases
+               where room_id=${roomId}) as leases`
+    expect(free).toEqual({ slots: 0, leases: 0 })
+  },
+  30_000,
+)
+
+dbTest(
+  'sem eleição até o prazo: a varredura fecha com `recovery-expired`',
+  async () => {
+    const { rig, rooms, store, roomId } = await setup()
+    advance(rig, RECOVERY_WINDOW_MS + 1_000)
+    const b = store(randomUUID())
+    // O banco é compartilhado: a varredura vê salas de outros testes, que este não toca nem conta;
+    // a prova é sobre a sala deste teste.
+    const outcomes: string[] = []
+    await rooms.sweepAbandoned(async (id, generation) => {
+      if (id !== roomId) throw new RoomRefusal('STALE_GENERATION')
+      const claim = await b.claimRecovery(id, generation)
+      outcomes.push(claim.kind)
+      return { status: 'closed' as const }
+    })
+    expect(outcomes).toEqual(['closed'])
+    expect(await room(rig, roomId)).toMatchObject({
+      status: 'closed',
+      close_reason: 'recovery-expired',
+    })
+  },
+  30_000,
+)

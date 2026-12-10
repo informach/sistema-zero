@@ -86,8 +86,8 @@ describe('autoridade da sala online', () => {
 
   test('o servidor decide a coleta: dois jogadores na mesma moeda contam uma vez', async () => {
     const { room } = await opened([1, 2])
-    expect(room.receiveCommand(1, 1, collect(uuid(1)))).toBe(true)
-    expect(room.receiveCommand(2, 1, collect(uuid(2)))).toBe(true)
+    expect(room.receiveCommand(1, 1, collect(uuid(1)))).toBe('queued')
+    expect(room.receiveCommand(2, 1, collect(uuid(2)))).toBe('queued')
     const report = await room.step()
     const outcomes = report!.deliveries.flatMap((item) => item.snapshot.outcomes)
     expect(outcomes.filter((item) => item.accepted).map((item) => item.playerSlot)).toEqual([1])
@@ -113,8 +113,8 @@ describe('autoridade da sala online', () => {
 
   test('reenvio da mesma ação não duplica; a fila de ações tem teto', async () => {
     const { room } = await opened([1, 2])
-    expect(room.receiveCommand(1, 1, collect(uuid(10)))).toBe(true)
-    expect(room.receiveCommand(1, 1, collect(uuid(10)))).toBe(false)
+    expect(room.receiveCommand(1, 1, collect(uuid(10)))).toBe('queued')
+    expect(room.receiveCommand(1, 1, collect(uuid(10)))).toBe('waiting')
     for (let n = 11; n < 10 + limits.maxPendingCommandsPerRoom; n++)
       room.receiveCommand(1, 1, { ...collect(uuid(n)), action: 'fire', entityId: null, values: [] })
     expect(room.queuedCommands).toBe(limits.maxPendingCommandsPerRoom)
@@ -138,7 +138,7 @@ describe('autoridade da sala online', () => {
     room.pause()
     room.receiveInput(1, 1, { seq: tick + 1, tick: tick + 1, action: 'move', values: [1, 0] })
     room.receiveInput(1, 1, { seq: tick + 2, tick: tick + 1, action: 'move', values: [-1, 0] })
-    expect(room.receiveCommand(1, 1, collect(uuid(20)))).toBe(true)
+    expect(room.receiveCommand(1, 1, collect(uuid(20)))).toBe('queued')
     expect(room.queuedInputs(1)).toBe(1)
     expect(await room.step()).toBeNull()
     expect(room.tick).toBe(tick)
