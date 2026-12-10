@@ -51,7 +51,7 @@ jobs:
   image:
     if: inputs.curation_only != true
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       SOURCE_SHA: ${{ github.sha }}
       STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime

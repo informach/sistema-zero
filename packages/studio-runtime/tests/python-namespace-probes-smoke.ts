@@ -35,6 +35,10 @@ import {
 } from '../../studio/scripts/build-python-runtime'
 import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
 import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
+import {
+  namespaceSpriteFixture,
+  PYTHON_NAMESPACE_SPRITE_FAMILIES,
+} from './fixtures/python-namespace-sprites'
 import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy native proof runs on GitHub only')
@@ -54,7 +58,10 @@ const release = await createStudioRuntimeRelease({
   kinds: ['classic', 'pro'],
   modes: ['blocks', 'bridge', 'code'],
   capabilities: ['execute'],
-  extensions: [{ id: 'python-turtle', versions: ['1.0.0'] }],
+  extensions: ['python-turtle', 'python-pgzero', 'python-pygame'].map((id) => ({
+    id,
+    versions: ['1.0.0'],
+  })),
   sourceTargets: ['browser', 'desktop'],
   requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
   artifacts: build.manifest.files.map(({ path, sha256 }) => ({ path, sha256 })),
@@ -82,12 +89,16 @@ async function command(args: string[]) {
   return { exitCode, stdout, stderr }
 }
 const rows = []
-for (const { wrong, renamedFiles } of [
-  { wrong: false, renamedFiles: false },
-  { wrong: true, renamedFiles: false },
-  { wrong: false, renamedFiles: true },
-  { wrong: true, renamedFiles: true },
-]) {
+const scenarios = PYTHON_NAMESPACE_SPRITE_FAMILIES.flatMap((family) =>
+  [
+    { wrong: false, renamedFiles: false },
+    { wrong: true, renamedFiles: false },
+    { wrong: false, renamedFiles: true },
+    { wrong: true, renamedFiles: true },
+  ].map((item) => ({ family, ...item })),
+)
+for (const { family, wrong, renamedFiles } of scenarios) {
+  const spriteFixture = namespaceSpriteFixture(family)
   const learnerEntrypoint = renamedFiles ? 'src/play.py' : 'src/main.py'
   const learnerModule = renamedFiles ? 'calculo' : 'helper'
   const learnerHelper = `src/${learnerModule}.py`
@@ -101,21 +112,7 @@ for (const { wrong, renamedFiles } of [
     crypto.randomUUID(),
   )
   await mkdir(directory, { recursive: true })
-  const spriteLifecycleSource = `
-def controle_visual(etapa):
-    if etapa == 1: guardada.goto(91,33)
-    elif etapa == 2: caixa.pincel.update()
-    elif etapa == 3:
-        guardada.hideturtle()
-        caixa.pincel.update()
-    elif etapa == 4:
-        guardada.showturtle()
-        caixa.pincel.update()
-    elif etapa == 5:
-        caixa.pincel.clearscreen()
-        caixa.pincel.update()
-    return etapa
-`
+  const spriteLifecycleSource = spriteFixture.controls
   const sourceBytes = new Map<string, Uint8Array<ArrayBuffer>>()
   const inputs = []
   for (const id of ['learner', 'initial', 'solution'] as const) {
@@ -123,8 +120,7 @@ def controle_visual(etapa):
       id === 'learner'
         ? {
             [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom ${learnerModule} import desenho as guardada\nfrom math import sqrt as raiz\nimport math as numeros\ndef raiz_por_modulo(x): return numeros.sqrt(x)\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ncaixa.desenho = {"x":1,"y":2}\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}${spriteLifecycleSource}`,
-            [learnerHelper]:
-              'import turtle as pincel\npincel.tracer(0,0)\nmoeda=0\ndesenho=pincel.Turtle()\ndesenho.penup()\ndesenho.goto(12,-4)\npincel.update()\ndef juntar(x,y): return x+y\n',
+            [learnerHelper]: spriteFixture.helper,
             [`src/${leftModule}/__init__.py`]: '',
             [`src/${leftModule}/${workerName}.py`]: `def ${methodName}(x): return x+1\n`,
             [`src/${rightModule}/__init__.py`]: '',
@@ -134,8 +130,7 @@ def controle_visual(etapa):
         : {
             'src/main.py':
               'import helper as ferramentas\nfrom helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport math as mathmod\ndef raiz_modelo(x): return mathmod.sqrt(x)\nimport left.worker as um\nimport right.worker as dois\nimport left as pacote\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
-            'src/helper.py':
-              'import turtle as arte\nsaldo=0\nmodelo=arte.Turtle()\ndef somar(a,b): return a+b\n',
+            'src/helper.py': spriteFixture.model,
             'src/left/__init__.py': '',
             'src/left/worker.py': 'def work(x): return x+1\n',
             'src/right/__init__.py': '',
@@ -153,11 +148,27 @@ def controle_visual(etapa):
         sha256: await sha256Hex(text),
       })
     }
+    if (spriteFixture.asset) {
+      const asset = new Uint8Array(
+        Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',
+          'base64',
+        ),
+      )
+      const file = 'src/images/hero.png'
+      sourceBytes.set(`${id}/${file}`, asset)
+      files.push({
+        path: file,
+        kind: 'asset',
+        byteLength: asset.byteLength,
+        sha256: await sha256Hex(asset),
+      })
+    }
     const content = {
       version: 1,
       configuration: {
         runtime: selection,
-        extensions: [{ id: 'python-turtle', version: '1.0.0' }],
+        extensions: [{ id: spriteFixture.extension, version: '1.0.0' }],
         python: {
           entrypoint: id === 'learner' ? learnerEntrypoint : 'src/main.py',
           dependencyLock: {
@@ -172,10 +183,12 @@ def controle_visual(etapa):
       },
       directories: [
         ...new Set(
-          Object.keys(texts).flatMap((file) => {
-            const parts = file.split('/')
-            return parts.slice(1).map((_, index) => parts.slice(0, index + 1).join('/'))
-          }),
+          files
+            .map((file) => file.path)
+            .flatMap((file) => {
+              const parts = file.split('/')
+              return parts.slice(1).map((_, index) => parts.slice(0, index + 1).join('/'))
+            }),
         ),
       ].sort(),
       files,
@@ -184,7 +197,7 @@ def controle_visual(etapa):
       id,
       snapshot: {
         ...content,
-        projectId: `namespace_${id}_${wrong}_${renamedFiles}`,
+        projectId: `namespace_${family}_${id}_${wrong}_${renamedFiles}`,
         revision: await studioPythonExecutionRevision(content),
       },
     })
@@ -244,7 +257,7 @@ def controle_visual(etapa):
       curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
       target: input.snapshot,
       // Explicit imports of this trusted fixture, never inferred provenance.
-      imports: ['math', 'turtle'],
+      imports: spriteFixture.imports,
     })
     const sdk = await runIsolatedPythonSdkCuration({
       request,
@@ -275,7 +288,11 @@ def controle_visual(etapa):
     const snapshot = batch.inputs.find((input) => input.id === id)?.snapshot
     const namespace = namespaceByInput.get(id)
     assert(snapshot && namespace)
-    return { entrypoint: snapshot.configuration.python.entrypoint, files: roleFiles(id), namespace }
+    return {
+      entrypoint: snapshot.configuration.python.entrypoint,
+      files: roleFiles(id),
+      namespace,
+    }
   }
   const references = [program('initial'), program('solution')]
   const files = prepareStudioPythonFileRoles({ current: program('learner'), references })
@@ -522,6 +539,7 @@ def controle_visual(etapa):
       ),
       payload: { version: 1, name: '', snapshot: current.snapshot },
       probes,
+      waitCompleted: family !== 'pgzero',
     }),
   )
   await chmod(directory, 0o777)
@@ -616,8 +634,8 @@ def controle_visual(etapa):
     const frames = raw.observations.map((item) => item.result)
     const initialPose = frames[10]?.pose
     assert(initialPose)
-    assert.equal(initialPose.x, 12)
-    assert.equal(initialPose.y, -4)
+    assert.equal(initialPose.x, spriteFixture.initial[0])
+    assert.equal(initialPose.y, spriteFixture.initial[1])
     assert(initialPose.frame > 0 && initialPose.generation > 0)
     assert.equal(initialPose.errors, 0)
     assert.equal(initialPose.paused, false)
@@ -635,14 +653,14 @@ def controle_visual(etapa):
     assert.deepEqual(frames[12]?.pose, initialPose)
     const presentedPose = frames[14]?.pose
     assert(presentedPose)
-    assert.equal(presentedPose.x, 91)
-    assert.equal(presentedPose.y, 33)
+    assert.equal(presentedPose.x, spriteFixture.presented[0])
+    assert.equal(presentedPose.y, spriteFixture.presented[1])
     assert(presentedPose.frame > initialPose.frame)
     assert.equal(frames[16]?.pose, null)
     const restoredPose = frames[18]?.pose
     assert(restoredPose)
-    assert.equal(restoredPose.x, 91)
-    assert.equal(restoredPose.y, 33)
+    assert.equal(restoredPose.x, spriteFixture.presented[0])
+    assert.equal(restoredPose.y, spriteFixture.presented[1])
     assert(restoredPose.frame > presentedPose.frame)
     assert.equal(frames[20]?.pose, null)
     assert.deepEqual(value.observed, { found: true, value: 7 })
@@ -767,6 +785,7 @@ def controle_visual(etapa):
     assert.equal(probes[4]?.address.modules.length, 1)
     const row = {
       namespaceProbeBridge: true,
+      family,
       source: process.env.SOURCE_SHA,
       sdk: build.hash,
       wrongRuntimeFunction: wrong,
@@ -814,13 +833,14 @@ def controle_visual(etapa):
 }
 assert.deepEqual(
   rows.map((row) => row.passed),
-  [true, false, true, false],
+  PYTHON_NAMESPACE_SPRITE_FAMILIES.flatMap(() => [true, false, true, false]),
 )
 console.log(
   JSON.stringify({
     namespaceProbeBridge: true,
     observations: rows.reduce((total, row) => total + row.observations, 0),
-    hostVerdicts: [true, false, true, false],
+    families: [...PYTHON_NAMESPACE_SPRITE_FAMILIES],
+    hostVerdicts: rows.map((row) => row.passed),
     protectedProgramsExecuted: false,
   }),
 )
