@@ -50,8 +50,8 @@ export function guardianParentalAgePredicate(
         where ${profileAdultDelegations.profileId} = ${profiles.id}
           and ${profileAdultDelegations.guardianUserId} = ${userId}
           and ${profileAdultDelegations.revokedAt} is null
-          and ${profileAdultDelegations.expiresAt} > ${now}
-          and ${profileAdultOwners.confirmedAt} <= ${now}
+          and ${profileAdultDelegations.expiresAt} > ${now.toISOString()}::timestamptz
+          and ${profileAdultOwners.confirmedAt} <= ${now.toISOString()}::timestamptz
           and ${permission}
           and ${activeAccountPredicate()}
           and not exists (select 1 from ${userDeletionReceipts}

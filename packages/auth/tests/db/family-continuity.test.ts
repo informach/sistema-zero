@@ -257,6 +257,8 @@ describe.skipIf(!url)(
         birthDate,
         status: 'active',
         admissionState: 'ready',
+        createdAt: new Date(),
+        updatedAt: new Date(),
       })
       const legacy = new DrizzleProfileRepository(db)
       const target = { accountUserId: parent.userId, profileId }
@@ -352,7 +354,7 @@ describe.skipIf(!url)(
             requestId: randomUUID(),
             expectedGuardianVersion: 2,
             expectedDetailsVersion: 1,
-            changes: { fullName: 'Nome que o responsável não pode trocar' },
+            changes: { name: 'Nome que o responsável não pode trocar' },
           },
           sha256Hex(randomUUID()),
         ),

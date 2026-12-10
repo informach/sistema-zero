@@ -12,7 +12,7 @@ export function adultLearnerOwnerPredicate(userId: string | SQLWrapper, now: Dat
       join ${users} on ${users.id} = ${profileAdultOwners.userId}
       where ${profileAdultOwners.profileId} = ${profiles.id}
         and ${profileAdultOwners.userId} = ${userId}
-        and ${profileAdultOwners.confirmedAt} <= ${now}
+        and ${profileAdultOwners.confirmedAt} <= ${now.toISOString()}::timestamptz
         and ${activeAccountPredicate()}
         and not exists (select 1 from ${userDeletionReceipts}
           where ${userDeletionReceipts.userId} = ${profileAdultOwners.userId})
