@@ -1395,9 +1395,21 @@ describe('Instituições no gateway', () => {
       ['GET', '/members/school/library', 'members-school-library'],
       ['GET', '/members/school/formation', 'members-school-formation'],
       ['GET', '/members/school/workshop-help', 'members-school-workshop-help'],
-      ['GET', '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10', 'members-school-workshop-help-conversation'],
-      ['POST', '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10/reply', 'members-school-workshop-help-reply'],
-      ['POST', '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10/read', 'members-school-workshop-help-read'],
+      [
+        'GET',
+        '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10',
+        'members-school-workshop-help-conversation',
+      ],
+      [
+        'POST',
+        '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10/reply',
+        'members-school-workshop-help-reply',
+      ],
+      [
+        'POST',
+        '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10/read',
+        'members-school-workshop-help-read',
+      ],
     ] as const) {
       const rota = registry.resolve(metodo, caminho, 'v1')?.route
       expect(rota).toMatchObject({

@@ -40,7 +40,8 @@ export function helpStatusText(item: Pick<SchoolWorkshopHelpItem, 'workflowStatu
 
 /** Quem escreveu cada recado, do ponto de vista da educadora. */
 export function helpAuthorText(message: SchoolWorkshopHelpMessage, learnerName: string) {
-  if (message.authorRole === 'student') return message.spoken ? `${learnerName} (falou)` : learnerName
+  if (message.authorRole === 'student')
+    return message.spoken ? `${learnerName} (falou)` : learnerName
   if (message.mine) return 'Você'
   return message.authorName?.trim() || 'Equipe'
 }
@@ -49,7 +50,8 @@ export function helpAuthorText(message: SchoolWorkshopHelpMessage, learnerName: 
 export function helpSummary(items: readonly SchoolWorkshopHelpItem[]) {
   const unread = items.filter((item) => item.unread).length
   if (!items.length) return 'Nenhum pedido de ajuda das crianças nas suas oficinas.'
-  if (!unread) return `${items.length === 1 ? '1 conversa' : `${items.length} conversas`}, nenhuma esperando você.`
+  if (!unread)
+    return `${items.length === 1 ? '1 conversa' : `${items.length} conversas`}, nenhuma esperando você.`
   return unread === 1 ? '1 pedido novo de ajuda.' : `${unread} pedidos novos de ajuda.`
 }
 

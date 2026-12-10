@@ -44,7 +44,19 @@ const item = (over: Record<string, unknown> = {}) => ({
 
 describe('E-7: a ajuda das oficinas no app Escola', () => {
   test('a lista diz quantos pedidos esperam e leva à conversa', () => {
-    render(<HelpListView items={[item(), item({ id: ID.replace(/1$/, '2'), unread: false, workflowStatus: 'waiting_student', learnerName: 'Caio' })]} />)
+    render(
+      <HelpListView
+        items={[
+          item(),
+          item({
+            id: ID.replace(/1$/, '2'),
+            unread: false,
+            workflowStatus: 'waiting_student',
+            learnerName: 'Caio',
+          }),
+        ]}
+      />,
+    )
     expect(screen.getByText('1 pedido novo de ajuda.')).toBeTruthy()
     expect(screen.getByText('Pedido novo da criança')).toBeTruthy()
     expect(screen.getByText('Respondido')).toBeTruthy()

@@ -550,9 +550,13 @@ describe('E-7: a ajuda pedida na oficina da escola', () => {
       },
     ])
     // Resposta vazia ou com campo a mais: recusada antes de gravar.
-    expect(await falha(help.reply(paula, conversaDaBia, { id: randomUUID(), body: ' ' }))).not.toBeNull()
     expect(
-      await falha(help.reply(paula, conversaDaBia, { id: randomUUID(), body: 'oi', profileId: BIA })),
+      await falha(help.reply(paula, conversaDaBia, { id: randomUUID(), body: ' ' })),
+    ).not.toBeNull()
+    expect(
+      await falha(
+        help.reply(paula, conversaDaBia, { id: randomUUID(), body: 'oi', profileId: BIA }),
+      ),
     ).not.toBeNull()
     expect(conversations.replies).toHaveLength(1)
     // A criança de fora da turma não é lida, nem pelo id.
@@ -560,7 +564,9 @@ describe('E-7: a ajuda pedida na oficina da escola', () => {
     // Vínculo de outra escola, a equipe do Sistema Zero e a sessão de suporte: nada.
     const deOutra = { ...paula, schoolStaffInstitutionIds: [OUTRA_ESCOLA] }
     expect((await help.list(deOutra)).conversations).toEqual([])
-    expect(await falha(help.reply(deOutra, conversaDaBia, { id: randomUUID(), body: 'oi' }))).not.toBeNull()
+    expect(
+      await falha(help.reply(deOutra, conversaDaBia, { id: randomUUID(), body: 'oi' })),
+    ).not.toBeNull()
     expect((await help.list({ ...paula, support: true })).conversations).toEqual([])
     expect((await help.list(admin)).conversations).toEqual([])
     // Revogada a delegação no serviço das escolas: em até 5 s ela deixa de ver e de responder.

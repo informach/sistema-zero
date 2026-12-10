@@ -41,12 +41,12 @@ import {
   learningConversationMessages as teacherMessages,
   learningConversations as teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSchoolWorkshopHelpConversations } from '../../src/infrastructure/persistence/drizzle/school-workshop-help.repository'
 import { DrizzleSupportRoutingRepository } from '../../src/infrastructure/persistence/drizzle/support-routing.repository'
 import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
 import { DrizzleSystemTeamConversationTargetReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-target.reader'
 import { createHelpConversationWriter } from '../../src/infrastructure/support-routing/help-conversation-writer'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
-import { DrizzleSchoolWorkshopHelpConversations } from '../../src/infrastructure/persistence/drizzle/school-workshop-help.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const LESSON = randomUUID()
@@ -518,16 +518,25 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const opened = await school.read(result.conversationId, EDUCATOR)
       expect(opened.messages.map((message) => message.authorRole)).toEqual(['student', 'teacher'])
       expect(opened.messages[1]).toMatchObject({ authorId: EDUCATOR, authorName: 'Paula' })
-      expect(opened.conversation).toMatchObject({ workflowStatus: 'waiting_student', unread: false })
+      expect(opened.conversation).toMatchObject({
+        workflowStatus: 'waiting_student',
+        unread: false,
+      })
       // A resposta fica na conversa da criança, que o responsável lê nos Recados.
       expect(await messagesOf(kid.profileId)).toHaveLength(2)
       // Conversa que não é de oficina não é lida por este caminho.
       const general = await service.request({ ...input(other), command: generalCommand() })
       if (general.state !== 'delivered') throw new Error('não entregue')
       expect(await school.origin(general.conversationId)).toBeNull()
-      expect(await failure(school.reply(EDUCATOR, { ...reply, id: randomUUID(), conversationId: general.conversationId }))).toBe(
-        'CONTENT_NOT_FOUND',
-      )
+      expect(
+        await failure(
+          school.reply(EDUCATOR, {
+            ...reply,
+            id: randomUUID(),
+            conversationId: general.conversationId,
+          }),
+        ),
+      ).toBe('CONTENT_NOT_FOUND')
     })
 
     test('equipe precisa de autoridade própria atual e cabeçalho factual para ler rotas', async () => {

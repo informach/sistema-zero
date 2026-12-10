@@ -1,6 +1,6 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, desc, eq, inArray, sql } from 'drizzle-orm'
+import { and, desc, eq, gt, inArray, sql } from 'drizzle-orm'
 import {
   type LearningConversationCursor,
   LearningConversationCursorSchema,
@@ -41,9 +41,33 @@ const isWorkshopHelp = and(
   eq(conversations.scopeKey, SCOPE.scopeKey),
 )
 
-/** Há recado da criança depois do último que esta educadora leu. */
-const unreadBy = (educatorId: string) =>
-  sql<boolean>`exists (select 1 from ${messages} m where m.conversation_id = ${conversations.id} and m.author_role = 'student' and m.sequence > coalesce((select r.read_sequence from ${staffReads} r where r.conversation_id = ${conversations.id} and r.staff_user_id = ${educatorId}::uuid), 0))`
+/**
+ * As conversas com recado da criança depois do último que esta educadora leu. Consulta própria,
+ * com join: numa seleção de tabela única o Drizzle tira o nome da tabela das colunas dentro de
+ * `sql`, e uma subconsulta correlacionada passaria a comparar a coluna da própria mensagem.
+ */
+async function unreadIds(tx: Transaction, ids: string[], educatorId: string) {
+  if (ids.length === 0) return new Set<string>()
+  const rows = await tx
+    .selectDistinct({ id: messages.conversationId })
+    .from(messages)
+    .leftJoin(
+      staffReads,
+      and(
+        eq(staffReads.conversationId, messages.conversationId),
+        eq(staffReads.staffUserId, educatorId),
+      ),
+    )
+    .where(
+      and(
+        inArray(messages.conversationId, ids),
+        eq(messages.authorRole, 'student'),
+        gt(messages.sequence, sql`coalesce(${staffReads.readSequence}, 0)`),
+      ),
+    )
+  return new Set(rows.map((row) => row.id))
+}
+sql<boolean>`exists (select 1 from ${messages} m where m.conversation_id = ${conversations.id} and m.author_role = 'student' and m.sequence > coalesce((select r.read_sequence from ${staffReads} r where r.conversation_id = ${conversations.id} and r.staff_user_id = ${educatorId}::uuid), 0))`
 
 function record(row: Row, unread: boolean): SchoolWorkshopHelpConversationRecord {
   return {
@@ -123,12 +147,17 @@ export class DrizzleSchoolWorkshopHelpConversations implements SchoolWorkshopHel
     const educator = IdentityUuidSchema.parse(educatorId)
     return this.readOnly(async (tx) => {
       const rows = await tx
-        .select({ row: conversations, unread: unreadBy(educator) })
+        .select()
         .from(conversations)
         .where(and(isWorkshopHelp, inArray(conversations.contextRef, ids)))
         .orderBy(desc(conversations.lastMessageAt), desc(conversations.id))
         .limit(50)
-      return rows.map((item) => record(item.row, Boolean(item.unread)))
+      const unread = await unreadIds(
+        tx,
+        rows.map((row) => row.id),
+        educator,
+      )
+      return rows.map((row) => record(row, unread.has(row.id)))
     })
   }
 
@@ -149,12 +178,13 @@ export class DrizzleSchoolWorkshopHelpConversations implements SchoolWorkshopHel
       before = beforeInput ? LearningConversationCursorSchema.parse(beforeInput) : undefined
     return this.readOnly(async (tx) => {
       const [found] = await tx
-        .select({ row: conversations, unread: unreadBy(educator) })
+        .select()
         .from(conversations)
         .where(and(eq(conversations.id, id), isWorkshopHelp))
       if (!found) throw new ContentNotFoundError('Conversa não encontrada.')
+      const unread = await unreadIds(tx, [found.id], educator)
       return {
-        conversation: record(found.row, Boolean(found.unread)),
+        conversation: record(found, unread.has(found.id)),
         ...(await readLearningConversationMessagePage(tx, id, before)),
       }
     })
@@ -182,7 +212,10 @@ export class DrizzleSchoolWorkshopHelpConversations implements SchoolWorkshopHel
           .where(and(eq(conversations.id, id), isWorkshopHelp))
         if (!row) throw new ContentNotFoundError('Conversa não encontrada.')
         const accounts = [
-          ...new Set([educator, ...(row.creatorAccountSnapshotId ? [row.creatorAccountSnapshotId] : [])]),
+          ...new Set([
+            educator,
+            ...(row.creatorAccountSnapshotId ? [row.creatorAccountSnapshotId] : []),
+          ]),
         ].sort()
         for (const account of accounts)
           await tx.execute(

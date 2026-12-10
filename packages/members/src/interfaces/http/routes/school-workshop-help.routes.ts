@@ -22,7 +22,8 @@ export function schoolWorkshopHelpRoutes(deps: {
       set.headers['cache-control'] = 'private, no-store'
     })
     .onTransform(({ headers }) => {
-      if (!deps.internalToken?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
+      if (!deps.internalToken?.trim())
+        throw new UnauthorizedError('Origem interna não configurada.')
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
     })
     .get(`${BASE}`, ({ headers }) => deps.help.list(resolveLiveActor(headers)))
@@ -43,7 +44,11 @@ export function schoolWorkshopHelpRoutes(deps: {
       ({ headers, params, body }) => deps.help.reply(resolveLiveActor(headers), params.id, body),
       { params: t.Object({ id: Uuid }), body: t.Unknown() },
     )
-    .post(`${BASE}/:id/read`, ({ headers, params }) => deps.help.markRead(resolveLiveActor(headers), params.id), {
-      params: t.Object({ id: Uuid }),
-    })
+    .post(
+      `${BASE}/:id/read`,
+      ({ headers, params }) => deps.help.markRead(resolveLiveActor(headers), params.id),
+      {
+        params: t.Object({ id: Uuid }),
+      },
+    )
 }

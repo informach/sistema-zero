@@ -172,6 +172,7 @@ import {
   type SchoolWallSourceRoutesDeps,
   schoolWallSourceRoutes,
 } from './routes/school-wall-source.routes'
+import { schoolWorkshopHelpRoutes } from './routes/school-workshop-help.routes'
 import {
   type SchoolWorkshopsRoutesDeps,
   schoolWorkshopsRoutes,
@@ -182,7 +183,6 @@ import { studioBuilderRoutes } from './routes/studio-builder.routes'
 import { studioPublicRuntimeRoutes } from './routes/studio-public-runtime.routes'
 import { studioPythonAnalysisRoutes } from './routes/studio-python-analysis.routes'
 import { studioSealedWriteRoutes } from './routes/studio-sealed-writes.routes'
-import { schoolWorkshopHelpRoutes } from './routes/school-workshop-help.routes'
 import { supportRoutingRoutes } from './routes/support-routing.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 

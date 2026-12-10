@@ -65,7 +65,10 @@ export function HelpConversationView({
   if (!data)
     return (
       <>
-        <PageHead crumb={{ href: '/oficinas/ajuda', label: 'Pedidos de ajuda' }} title="Pedido de ajuda" />
+        <PageHead
+          crumb={{ href: '/oficinas/ajuda', label: 'Pedidos de ajuda' }}
+          title="Pedido de ajuda"
+        />
         <ErrorCard title="A conversa não carregou agora." />
       </>
     )
