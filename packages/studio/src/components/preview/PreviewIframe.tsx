@@ -1000,8 +1000,14 @@ export function PreviewIframe(): JSX.Element {
   }, [runIdentity])
   const testDocumentFactory = useCallback<PreviewDocumentFactory>(
     async (request) => {
-      const { transformScript, trustedScripts, parentOrigin, runtimeInspection, multiplayer, checkScope } =
-        request
+      const {
+        transformScript,
+        trustedScripts,
+        parentOrigin,
+        runtimeInspection,
+        multiplayer,
+        checkScope,
+      } = request
       const lifetime = previewFactoryLifetime.current
       if (execution.editingAccess === 'observer' || !documentResourcesReady)
         return { unavailable: 'loading' }

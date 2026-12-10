@@ -63,8 +63,9 @@ jobs:
           sparse-checkout: |
             packages
             patches
-            docs/aulas-interativas-tecnico/qa
-            scripts/ci
+            docs
+            scripts
+            experiments
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -103,3 +104,30 @@ jobs:
             python-namespace-fixtures.json
             python-namespace-project-fixtures.json
           if-no-files-found: error
+
+  reconciliation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            scripts
+            docs
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Multiplayer JS mantém regras globais, autoria e ida e volta
+        run: bun --no-env-file test --cwd packages/studio src/official-extensions/multiplayer/blocks.test.ts src/official-extensions/multiplayer/compiler/compiler.test.ts src/official-extensions/multiplayer/roundtrip.test.ts src/official-extensions/multiplayer/server/savedProjectRules.test.ts
+      - name: Multiplayer Python mantém propriedade, portas, revogação e ciclo nativo
+        run: bun --no-env-file test --cwd packages/studio src/runtime/python/multiplayer

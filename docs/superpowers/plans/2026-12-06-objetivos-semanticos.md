@@ -2814,3 +2814,23 @@ swap do SHA esperado e sem force. Não mudar staging, produção, catálogo ou d
 Após criar a candidata: regenerar contratos/perfil, conferir tipos e testes das
 duas frentes, atualizar inventário e só então considerar esta conciliação aceita.
 O aceite anterior ccb1a2b222 não qualifica a fonte conciliada.
+
+
+**Árvore conciliada criada:** commit50bac8c9d2b07309e3f2abb0b8a17c2b0a7eeb7f,
+pais f100bccf07827193ab31faac0cf59e3dde9985a4 e a395dd944bf2a063a5173c517fce477043789251.
+Atualização somente da branch de implementação, CAS sem force. Delta Git remoto de
+263 caminhos aplicado sobre a árvore inteira da staging;27 blobs novos conferidos
+por SHA. Históricos e mudanças não conflitantes preservados. Cópia local isolada
+avançada por fast-forward; nenhum cálculo de merge pesado ou teste/build local.
+
+Geração48618425947 APROVADA na fonte50bac8c9…; contratos copiados dos dois artefatos
+pequenos, sem geração local. Perfil3e421b3f7ee1262026e0563f24d32ba058dfa069dc78a3e25ff5109cfeceb15f.
+A tentativa manual duplicada48618427912 foi cancelada; não é outro aceite.
+
+Corpus48618435235: pygame-bridge passou; a etapa de tipos Core parou porque o
+checkout esparso antigo excluía scripts/missao-saber, agora importado pelos testes
+novos da staging. Os arquivos existem no commit fixado; não são ausência de código.
+O job passa a obter scripts/docs/experiments, como a matriz completa, sem excluir
+testes ou abafar tipos. Novo job de reconciliação verifica as regras globais e ida
+/volta Multiplayer JS, além do ciclo/portas/dono e revogação do Multiplayer Python.
+Ainda qualificar tipos, matriz, inventário, imagem/SDK e os fluxos conciliados.

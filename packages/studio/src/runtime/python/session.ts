@@ -14,9 +14,9 @@ import {
 } from '@sistemazero/core/studio/python-mission-observation'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   supportsPythonSpriteDrawEvidence,
-  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
   createHostBridge,

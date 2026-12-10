@@ -3,8 +3,8 @@ import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import { StudioPythonDistributionSchema } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
-  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { authoringFixture } from '../../../../multiplayer-client/tests/support/authoring-fixture'
