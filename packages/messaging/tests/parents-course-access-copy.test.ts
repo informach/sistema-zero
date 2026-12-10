@@ -26,7 +26,7 @@ describe('curso para pais liberado (parents-course-access, 10/12/2026)', () => {
       expect(part).toContain("variables: ['nome', 'curso', 'link']")
       expect(part).toContain('{{curso}}')
       expect(part).toContain('{{link}}')
-      expect(part).toContain('Cursos para pais')
+      expect(part).toContain('Aprender, na prateleira Para pais')
     }
   })
 

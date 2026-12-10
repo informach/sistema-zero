@@ -3,7 +3,7 @@
 // Vivianne Lima, da Laopa: curso pago normal, com 6 meses de acesso. A página pública
 // `/kids/como-ajudar-seu-filho-autista-nas-frustracoes` é a página de venda dele (o mesmo corpo do
 // `/oferta`); o presente sai pelos links de campanha e de embaixador, que abrem a página no modo
-// presente (`?presente=`). Quem assiste é o adulto, na área dos pais do app Kids.
+// presente (`?presente=`). Quem assiste é o adulto, no Sistema Zero Família (Aprender, prateleira Para pais).
 //
 // Oferta no catálogo: a principal do produto (marcada no Admin), a de 6 meses e R$ 67 do curso (slug `-1-ano` mantido)
 // `como-ajudar-seu-filho-autista-nas-frustracoes`. Registrado por último: a landing `/kids` segue
@@ -39,17 +39,17 @@ const LANDING: FunnelLanding = {
 const CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do curso',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o curso aparece na área dos pais, em Cursos para pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o curso aparece no Sistema Zero Família, em Aprender, na prateleira Para pais.',
   ],
 }
 
 const OBRIGADO: FunnelObrigado = {
   titulo: 'Seu curso está confirmado.',
-  intro: 'O próximo passo é abrir a primeira aula na área dos pais.',
+  intro: 'O próximo passo é abrir a primeira aula no Sistema Zero Família.',
   acesso:
-    'Entre como responsável com o e-mail da compra. Um código de acesso chega nesse e-mail, e não é preciso criar senha nem cadastrar criança. Se já tem conta no Sistema Zero Kids, pode usar o seu acesso de sempre.',
+    'Entre com o e-mail da compra. Um código de acesso chega nesse e-mail, e não é preciso criar senha nem cadastrar criança. Se você já tem conta no Sistema Zero, use o mesmo e-mail.',
   passosTitulo: 'Os primeiros passos',
-  botao: 'Entrar na área dos pais →',
+  botao: 'Entrar no Sistema Zero Família →',
   entrega: [
     `${CURSO_PAIS_AUTISMO_TITULO}: 5 aulas curtas em vídeo, com a psicóloga Vivianne Lima.`,
     'Apostila para consultar e certificado no final.',
@@ -60,11 +60,11 @@ const OBRIGADO: FunnelObrigado = {
     {
       titulo: 'Entre com o e-mail da compra',
       texto:
-        'Na entrada, use o código no e-mail: digite o e-mail da compra e toque em Enviar código. O código chega em alguns segundos. Confira também a caixa de spam.',
+        'Na entrada, escolha Com código no e-mail, digite o e-mail da compra e toque em Enviar código. O código chega em alguns segundos. Confira também a caixa de spam.',
     },
     {
-      titulo: 'Abra Cursos para pais',
-      texto: 'Na área dos pais, o curso aparece no menu Cursos para pais.',
+      titulo: 'Abra Aprender',
+      texto: 'O curso fica em Aprender, na prateleira Para pais.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -104,7 +104,7 @@ export const AUTISMO_FRUSTRACOES: FunnelDef = {
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: [CURSO_PAIS_AUTISMO_SLUG],
-  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-11-26' },
+  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-10' },
   content: {
     copy: PRODUTO,
     landing: LANDING,

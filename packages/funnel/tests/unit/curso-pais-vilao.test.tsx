@@ -79,7 +79,7 @@ describe('copy da página do curso para pais', () => {
       'Tem que pagar alguma coisa?',
       'Onde eu assisto?',
       'Quanto tempo leva?',
-      'Já tenho conta no Sistema Zero Kids. Preciso de outra?',
+      'Já tenho conta no Sistema Zero. Preciso de outra?',
       'Por quanto tempo fico com o guia?',
     ])
   })
@@ -183,7 +183,7 @@ describe('formulário do guia no modo presente', () => {
       '(mãe, pai ou responsável). Para assistir, você não precisa criar o perfil do seu filho.',
     )
     expect(html).toContain('Liberar o meu guia')
-    expect(html).toContain('O guia fica na sua conta do Sistema Zero Kids, sem prazo.')
+    expect(html).toContain('O guia fica no Sistema Zero Família, sem prazo.')
     expect(html).not.toMatch(/\bcurso\b|presente|Minicurso|Mural|Cadê|tutor/i)
   })
 
@@ -194,10 +194,11 @@ describe('formulário do guia no modo presente', () => {
       entrar: 'Abrir o guia',
       nota: 'O guia fica na sua conta sem prazo e não gera cobrança.',
     })
-    expect(guia.concluido.proximo).toContain('abra o guia em Cursos para pais')
+    expect(guia.concluido.proximo).toContain('abra o guia em Aprender, na prateleira Para pais')
     expect(guia.jaResgatado).toMatchObject({
       titulo: 'Este e-mail já tem o guia',
-      texto: 'Entre com ele e abra o guia em Cursos para pais, na área dos pais.',
+      texto:
+        'Entre com ele no Sistema Zero Família e abra o guia em Aprender, na prateleira Para pais.',
     })
     const textos = JSON.stringify([
       guia.aviso,
@@ -211,7 +212,7 @@ describe('formulário do guia no modo presente', () => {
     ])
     expect(textos).not.toMatch(/[—–!]|\bcurso\b|presente/i)
     expect(resgateCopy('kids', { ...ofertaDoGuia, accessDays: 30 }, 'guia').rodapeCampanha).toBe(
-      'O guia fica na sua conta do Sistema Zero Kids por 30 dias.',
+      'O guia fica no Sistema Zero Família por 30 dias.',
     )
     expect(resgateCopy('kids', ofertaDoGuia, 'pais').botao).toBe('Liberar o meu curso')
     expect(resgateCopy('adult', ofertaDoGuia, 'guia').botao).toBe(

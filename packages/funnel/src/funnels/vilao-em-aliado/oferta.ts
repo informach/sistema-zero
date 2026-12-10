@@ -82,11 +82,11 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
             resposta:
               'Por 6 meses, contados da aprovação do pagamento. Nesse tempo, você pode rever as aulas e consultar a apostila sempre que quiser.',
           }
-        if (item.pergunta === 'Já tenho conta no Sistema Zero Kids. Preciso de outra?')
+        if (item.pergunta === 'Já tenho conta no Sistema Zero. Preciso de outra?')
           return {
             ...item,
             resposta:
-              'Use na compra o mesmo e-mail da sua conta, e o guia aparece na área dos pais que você já usa.',
+              'Use na compra o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, na prateleira Para pais.',
           }
         return item
       }),
@@ -94,11 +94,11 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
     formato: {
       ...P.formato,
       itens: P.formato.itens.map((item) =>
-        item.titulo === 'Na área dos pais'
+        item.titulo === 'No Sistema Zero Família'
           ? {
               ...item,
               texto:
-                'O guia fica na sua conta do Sistema Zero Kids por 6 meses, no menu Cursos para pais, e termina com o certificado.',
+                'O guia fica no Sistema Zero Família por 6 meses, em Aprender, na prateleira Para pais, e termina com o certificado.',
             }
           : item,
       ),

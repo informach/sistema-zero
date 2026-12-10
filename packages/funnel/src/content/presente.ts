@@ -438,11 +438,11 @@ export function presenteKids(prazo: PrazoDoCade) {
         src: '/img/kids-aprender-criando/area-dos-pais-conversa.webp',
         width: 1092,
         height: 288,
-        alt: 'Orientações reais da área dos pais: perguntas para conversar sobre a ideia, as tentativas e a próxima versão de uma criação.',
+        alt: 'Para conversar sobre uma criação, no Progresso de um filho no Sistema Zero Família: perguntas sobre a ideia, as tentativas e a próxima versão.',
       },
       tituloLegenda: '',
       legenda:
-        'A área dos pais traz perguntas para ajudar nessa conversa. Use a forma de comunicação em que seu filho se sente mais à vontade.',
+        'O Sistema Zero Família traz perguntas para ajudar nessa conversa, no Progresso de cada filho. Use a forma de comunicação em que seu filho se sente mais à vontade.',
       nota: `As duas aulas são gravadas e podem ser divididas em momentos menores, dentro dos ${prazo.extenso} de acesso. Combinem esse tempo na rotina da família. Uma pausa pode fazer parte do caminho para retomar com mais disposição.`,
     },
   }

@@ -16,7 +16,7 @@ import { EMPRESA, type LegalDoc } from './legal'
 import { POLITICA_PRIVACIDADE_PATH } from './legal/privacidade'
 
 /** A versão aceita no mini checkout (`termsForOffer` do plano pelo código). */
-export const CODE_PLAN_TERMS_VERSION = 'plano-codigo-2026-12-15'
+export const CODE_PLAN_TERMS_VERSION = 'plano-codigo-2026-12-15-v2'
 
 /** O endereço do termo no funil. */
 export const CODE_PLAN_TERMS_PATH = '/termos/plano-pelo-codigo'
@@ -37,7 +37,7 @@ export const TERMOS_PLANO_CODIGO: LegalDoc = {
         'Aluno: a criança ou o adolescente cadastrado antes dos 18 anos que utiliza o Produto sob a supervisão do Responsável; abaixo de 9 anos, o uso acontece junto com o Responsável, que lê e conduz as sessões;',
         'Instituição: a escola, a clínica ou o projeto educativo que passou o código ao Responsável;',
         'Inscrição: o cadastro do Aluno feito pelo Responsável com o código da Instituição, com a autorização do acompanhamento lida e aceita naquele momento;',
-        `Plano ou Produto: o ${PLANO}, o acesso à plataforma educacional da Empresa (os cursos da Jornada do Criador, o Estúdio, o Pinta, o Pensa e o Molda livres para criar, os cursos para pais e a área dos pais), para até 2 (dois) perfis de Aluno na mesma conta;`,
+        `Plano ou Produto: o ${PLANO}, o acesso à plataforma educacional da Empresa (os cursos da Jornada do Criador, o Estúdio, o Pinta, o Pensa e o Molda livres para criar, os cursos para pais e o Sistema Zero Família), para até 2 (dois) perfis de Aluno na mesma conta;`,
         'Jornada do Criador: o percurso de etapas da plataforma; conforme o Aluno avança nele, cursos e ferramentas de criação são liberados;',
         'Área de membros: o ambiente on-line em que o Aluno acessa o conteúdo e cria os seus projetos, por meio da conta criada e gerida pelo Responsável.',
       ],
@@ -45,9 +45,9 @@ export const TERMOS_PLANO_CODIGO: LegalDoc = {
     {
       titulo: '2. O que é e como funciona o Plano',
       paragrafos: [
-        'O Plano é vendido somente a quem tem uma Inscrição confirmada, ou esperando o cadastro da criança, numa Instituição que oferece o código: na própria Inscrição, com o código de uma Instituição que esteja recebendo inscrições, ou depois, pela tela Planos, na Conta da área dos pais. Sem uma Inscrição assim, o Plano não é vendido, nem renovado, nem assinado de novo. O código desativado depois pela Instituição não tira esse direito de quem já tem a Inscrição.',
+        'O Plano é vendido somente a quem tem uma Inscrição confirmada, ou esperando o cadastro da criança, numa Instituição que oferece o código: na própria Inscrição, com o código de uma Instituição que esteja recebendo inscrições, ou depois, pela tela Assinar o pacote da família, na Conta do Sistema Zero Família. Sem uma Inscrição assim, o Plano não é vendido, nem renovado, nem assinado de novo. O código desativado depois pela Instituição não tira esse direito de quem já tem a Inscrição.',
         'Encerrar a Inscrição não cancela a assinatura mensal em andamento: ela continua até o Responsável cancelar. Sem outra Inscrição, só deixa de ser possível assinar de novo ou renovar o Plano.',
-        'O Plano inclui os cursos da Jornada do Criador disponíveis e os que forem publicados durante a vigência, o Estúdio, o Pinta, o Pensa e o Molda livres para criar, os cursos para pais e a área dos pais, para até 2 (dois) perfis de Aluno na mesma conta. Cursos e ferramentas são liberados de forma gradual, conforme o avanço do Aluno na Jornada do Criador, sem cobrança adicional por essa liberação. As aulas são gravadas e não incluem professor ao vivo.',
+        'O Plano inclui os cursos da Jornada do Criador disponíveis e os que forem publicados durante a vigência, o Estúdio, o Pinta, o Pensa e o Molda livres para criar, os cursos para pais e o Sistema Zero Família, para até 2 (dois) perfis de Aluno na mesma conta. Cursos e ferramentas são liberados de forma gradual, conforme o avanço do Aluno na Jornada do Criador, sem cobrança adicional por essa liberação. As aulas são gravadas e não incluem professor ao vivo.',
         'O Plano não inclui o Arquipélago, o ranking geral, o Mural dos Criadores e o Clube dos Criadores, que fazem parte da Comunidade dos Criadores. Quem já tem um plano da família ativo na conta (a Comunidade dos Criadores ou o plano pelo código de outra Instituição) faz a Inscrição sem pagar de novo.',
         'A Empresa pode atualizar o conteúdo, incluir bônus e melhorar a entrega do Produto. Essas mudanças não alteram o preço, a duração nem as demais condições congeladas no momento de cada compra ou de cada ciclo já pago.',
       ],
@@ -64,7 +64,7 @@ export const TERMOS_PLANO_CODIGO: LegalDoc = {
       paragrafos: [
         'O pagamento do Plano é feito à Empresa. A Instituição não recebe nenhum valor pela Inscrição.',
         'Na Inscrição, o Responsável autoriza o acompanhamento descrito na tela, com o texto e a versão que ficam registrados: o que a Instituição, ou o profissional escolhido, vê do uso do Aluno. A Instituição não vê pagamentos.',
-        'O Responsável pode encerrar o acompanhamento quando quiser, na área dos pais. Encerrar o acompanhamento não cancela o Plano: para cancelar o Plano, vale a cláusula 8.',
+        'O Responsável pode encerrar o acompanhamento quando quiser, em Minha família, no Sistema Zero Família. Encerrar o acompanhamento não cancela o Plano: para cancelar o Plano, vale a cláusula 8.',
       ],
     },
     {
@@ -96,7 +96,7 @@ export const TERMOS_PLANO_CODIGO: LegalDoc = {
     {
       titulo: '8. Prazo de acesso, cancelamento e projetos',
       paragrafos: [
-        'Na assinatura mensal no cartão, o Responsável pode cancelar a qualquer momento pela área dos pais (na Conta, em "Minhas compras" ou na tela Planos), sem multa, sem fidelidade e sem necessidade de justificar. O cancelamento interrompe as cobranças futuras, e o Aluno usa o Produto até o fim do mês já pago.',
+        'Na assinatura mensal no cartão, o Responsável pode cancelar a qualquer momento pela Conta do Sistema Zero Família, em Compras e assinatura, sem multa, sem fidelidade e sem necessidade de justificar. O cancelamento interrompe as cobranças futuras, e o Aluno usa o Produto até o fim do mês já pago.',
         'No pagamento à vista no Pix, o acesso vale pelos 6 (seis) meses pagos e não renova sozinho. Depois dos 7 (sete) dias de garantia da cláusula 10, não há devolução do valor, nem proporcional.',
         'Depois do término, os projetos e o progresso permanecem armazenados conforme a Política de Privacidade.',
       ],
@@ -104,7 +104,7 @@ export const TERMOS_PLANO_CODIGO: LegalDoc = {
     {
       titulo: '9. Troca de plano, pedido guardado e renovação',
       paragrafos: [
-        'O Responsável pode trocar de plano pela tela Planos, na Conta da área dos pais: do Plano para a Comunidade dos Criadores, da Comunidade dos Criadores para o Plano (com uma Inscrição como a da cláusula 2) ou de periodicidade. Nenhuma troca acontece sem o pedido do Responsável.',
+        'O Responsável pode trocar de plano pela tela Assinar o pacote da família, na Conta do Sistema Zero Família: do Plano para a Comunidade dos Criadores, da Comunidade dos Criadores para o Plano (com uma Inscrição como a da cláusula 2) ou de periodicidade. Nenhuma troca acontece sem o pedido do Responsável.',
         'A troca para um plano maior (para a Comunidade dos Criadores, ou da assinatura mensal para a anual), feita numa assinatura no cartão, acontece na hora: a primeira cobrança do plano novo desconta a parte do valor já pago que corresponde aos dias que ainda faltam do período em curso, contados em dias e arredondada a favor do Responsável. A assinatura anterior é cancelada assim que esse pagamento é confirmado, e as cobranças seguintes do plano novo vêm pelo preço cheio. Quando o desconto deixaria a primeira cobrança muito baixa, ou quando a próxima cobrança do plano atual está muito perto, a troca fica para o fim do período pago.',
         'As demais trocas (para um plano menor, para o pagamento à vista no Pix, ou a partir de um plano pago adiantado) acontecem no fim do período pago, por pedido guardado. Ao guardar o pedido, a assinatura atual deixa de renovar na hora, e o plano atual vale até o fim do período pago, sem cobrança nova. Nesse dia, a Empresa envia por e-mail o link para assinar o plano novo, que também aparece na tela Planos, pelo preço cheio. Se o Responsável não assinar, o acesso termina no fim do período pago. O pedido guardado pode ser mudado ou desfeito até a compra, mas desfazer o pedido não reativa a assinatura anterior. Sem compra, o pedido vence 30 (trinta) dias depois do dia da troca.',
         'Com a cobrança do plano atual em aberto, guardar o pedido encerra a assinatura atual, e o link para assinar o plano novo aparece em seguida.',

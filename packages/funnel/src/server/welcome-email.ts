@@ -90,7 +90,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
       let fallbackKey: string | undefined
       const parentsCourse = parentsCourseOf(lead.funnel)
       if (parentsCourse) {
-        // Curso PARA PAIS (10/12/2026): quem compra estuda na própria área dos pais, sem criança
+        // Curso PARA PAIS (10/12/2026): quem compra estuda no próprio Família (Para pais), sem criança
         // nem aparelho. Entra com o código do e-mail (a senha é opcional desde 15/11/2026), então
         // não há token de senha, novo ou recorrente. Antes saía o `kids-welcome` (Adicionar
         // criança, Autorizar aparelho), que nem citava o curso. No Família o curso para pais é
@@ -116,18 +116,19 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         templateKey = isKids ? 'kids-welcome' : 'welcome'
         link = `${baseUrl}/redefinir-senha?token=${encodeURIComponent(token)}`
         keyPrefix = 'welcome'
-        action = 'Criar senha da área dos pais'
-        // A conta nova nasce SEM perfil: primeiro "Adicionar criança", depois o aparelho.
+        action = 'Criar senha e entrar'
+        // A conta nova nasce SEM perfil: primeiro "Adicionar filho(a)" (Minha família, no Família),
+        // depois o aparelho. O Família só gera o código; a criança o digita em "Eu sou criador(a)".
         guidance =
-          'Crie sua senha e entre como responsável. Na Área dos pais, clique em Adicionar criança, preencha os dados e clique em Salvar. Na página da criança, clique em Autorizar aparelho para liberar o computador dela. Nesse computador, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e entra no próprio perfil.'
+          'Crie sua senha e entre no Sistema Zero Família. Em Minha família, clique em Adicionar filho(a), preencha os dados e clique em Criar o perfil. Na página da criança, clique em Autorizar aparelho e escolha o prazo. O Família mostra um código: no computador da criança, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ela entra pelo próprio perfil.'
         variables = { nome: firstName, link }
       } else {
         templateKey = isKids ? 'kids-new-access' : 'new-access'
         link = `${baseUrl}${isKids ? '/minha-familia' : '/cursos'}`
         keyPrefix = 'new-access'
-        action = 'Abrir a área dos pais'
+        action = 'Abrir Minha família'
         guidance =
-          'Entre como responsável com o código enviado ao seu e-mail ou com sua senha. Na Área dos pais, clique em Acesso nos aparelhos no cartão da criança (ou em Adicionar criança, se ela ainda não tem perfil) e confira se o computador dela está Liberado. No computador autorizado, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e começa o Desafio.'
+          'Entre no Sistema Zero Família com o código enviado ao seu e-mail ou com sua senha. Em Minha família, clique em Acesso nos aparelhos no cartão da criança (ou em Adicionar filho(a), se ela ainda não tem perfil) e confira se o computador dela está liberado. No computador autorizado, ela entra pelo próprio perfil e começa o Desafio.'
         variables = { nome: firstName, link }
       }
 

@@ -233,7 +233,7 @@ export interface FunnelDef {
   /**
    * Nome da cobrança da oferta PRINCIPAL (descrição do pagamento e da assinatura), quando difere do
    * nome exibido. A Comunidade adulta cobra como "Comunidade dos Criadores (adultos)", o mesmo nome
-   * da oferta irmã no catálogo: é por ele que Compras e a área dos pais separam adulto de Kids.
+   * da oferta irmã no catálogo: é por ele que Compras e Minha família separam adulto de Kids.
    */
   chargeName?: string
   productSku: string
