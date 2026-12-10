@@ -1,5 +1,5 @@
 {
-  "id": "85350e97-9d03-4de0-8c90-e275cf895c83",
+  "id": "6f78ec94-8c53-4e2c-9d91-22a315e12eb2",
   "prevId": "5242b87d-a782-4c05-ba01-da4ec44c9fd4",
   "version": "7",
   "dialect": "postgresql",
@@ -3597,7 +3597,8 @@
         },
         "published_kids_band": {
           "name": "published_kids_band",
-          "type": "text",
+          "type": "kids_publication_band",
+          "typeSchema": "hub",
           "primaryKey": false,
           "notNull": false
         },
@@ -4024,10 +4025,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "threads_published_kids_band_check": {
-          "name": "threads_published_kids_band_check",
-          "value": "\"hub\".\"threads\".\"published_kids_band\" is null or \"hub\".\"threads\".\"published_kids_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')"
-        },
         "threads_author_grade_check": {
           "name": "threads_author_grade_check",
           "value": "\"hub\".\"threads\".\"author_grade\" is null or \"hub\".\"threads\".\"author_grade\" in ('ef1', 'ef2', 'ef3', 'ef4', 'ef5', 'ef6', 'ef7', 'ef8', 'ef9', 'em1', 'em2', 'em3')"
@@ -4132,6 +4129,19 @@
         "hidden",
         "deleted",
         "rejected"
+      ]
+    },
+    "hub.kids_publication_band": {
+      "name": "kids_publication_band",
+      "schema": "hub",
+      "values": [
+        "faisca",
+        "explorador",
+        "construtor",
+        "inventor",
+        "arquiteto",
+        "visionario",
+        "realizador"
       ]
     },
     "hub.moderation_kind": {

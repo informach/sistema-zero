@@ -14,6 +14,7 @@ import {
   adminHeaders,
   type buildApp,
   jsonRequest,
+  publishApprovedStudioRequest,
   publishStudioRequest,
   studentHeaders,
   TEST_INTERNAL_API_TOKEN,
@@ -299,6 +300,29 @@ export function publishFree(
   extra: Record<string, unknown> = {},
 ) {
   return publishStudioRequest(
+    ctx.app,
+    jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+      headers,
+      body: {
+        spaceSlug,
+        title: 'Meu jogo livre',
+        description: 'Fiz no Estúdio Completo!',
+        coverImageUrl: 'https://cdn.example.com/capa.png',
+        playId: randomUUID(),
+        clientIdempotencyKey: randomUUID(),
+        ...extra,
+      },
+    }),
+  )
+}
+
+export function publishApprovedFree(
+  ctx: Ctx,
+  headers: Record<string, string>,
+  spaceSlug: string,
+  extra: Record<string, unknown> = {},
+) {
+  return publishApprovedStudioRequest(
     ctx.app,
     jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
       headers,

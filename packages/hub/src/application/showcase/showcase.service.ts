@@ -62,7 +62,7 @@ import {
   learningPublicationOriginAccountId,
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
-import { type Channel, effectiveRequiresApproval, type Space } from '../../domain/space/space'
+import type { Channel, Space } from '../../domain/space/space'
 import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
 import type {
   AccessResolutionService,
@@ -550,10 +550,7 @@ export class ShowcaseService {
         destination.space,
         cmd.targetAgeBand ?? thread.publishedKidsBand ?? undefined,
       ),
-      status:
-        !actor.privileged && effectiveRequiresApproval(destination.space, destination.channel)
-          ? 'pending'
-          : 'visible',
+      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
       authorGrade: destination.authorGrade,
       now: this.clock(),
     })
@@ -1002,8 +999,7 @@ export class ShowcaseService {
         space,
         cmd.targetAgeBand,
       ),
-      status:
-        !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible',
+      status: !actor.privileged && space.audience === 'kids' ? 'pending' : 'visible',
       authorId: actor.userId,
       authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
@@ -1261,10 +1257,7 @@ export class ShowcaseService {
         destination.space,
         cmd.targetAgeBand,
       ),
-      status:
-        !actor.privileged && effectiveRequiresApproval(destination.space, channel)
-          ? 'pending'
-          : 'visible',
+      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
       authorId: actor.userId,
       authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
@@ -1508,10 +1501,7 @@ export class ShowcaseService {
         destination.space,
         cmd.targetAgeBand,
       ),
-      status:
-        !actor.privileged && effectiveRequiresApproval(destination.space, channel)
-          ? 'pending'
-          : 'visible',
+      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
       authorId: actor.userId,
       ...(adultIdentity ? { authorAccountId: actor.accountId } : {}),
       authorDisplayName: displayName,

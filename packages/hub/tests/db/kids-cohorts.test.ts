@@ -78,8 +78,8 @@ sqlTest(
         sql.raw(`DO $$ BEGIN
         BEGIN
           UPDATE hub.threads SET published_kids_band = 'inexistente';
-          RAISE EXCEPTION 'The age band check did not reject an unknown band';
-        EXCEPTION WHEN check_violation THEN NULL;
+          RAISE EXCEPTION 'The age band enum did not reject an unknown band';
+        EXCEPTION WHEN invalid_text_representation THEN NULL;
         END;
       END $$;`),
       )
@@ -240,7 +240,7 @@ sqlTest(
       INSERT INTO hub.threads (id, channel_id, author_id, title, slug, body, status, is_showcase, published_kids_band, created_at, last_activity_at)
       SELECT gen_random_uuid(), ${channel}::uuid, ${author}::uuid, 'Projeto ' || i, 'projeto-' || i, 'Publicação',
         (CASE i WHEN 31 THEN 'pending' WHEN 32 THEN 'hidden' ELSE 'visible' END)::hub.content_status,
-        true, CASE i % 3 WHEN 1 THEN 'construtor' WHEN 2 THEN 'inventor' ELSE NULL END,
+        true, (CASE i % 3 WHEN 1 THEN 'construtor' WHEN 2 THEN 'inventor' ELSE NULL END)::hub.kids_publication_band,
         '2025-07-10T12:00:00.123400Z'::timestamptz + i * interval '1 microsecond', now()
       FROM generate_series(1,32) AS i`
       const institution = randomUUID(),

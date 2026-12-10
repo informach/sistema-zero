@@ -1,0 +1,32 @@
+name: Kids platform bundle diagnostic
+
+on:
+  push:
+    branches: [feat/kids-perfis-plataforma-20261210]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio-bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Measure existing bundle budgets
+        working-directory: packages/studio
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: bundle-profile.json
+        run: bun test src/projects/__tests__/initialBundleBudget.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kids-platform-studio-bundle-${{ github.sha }}
+          path: packages/studio/bundle-profile.json
+          if-no-files-found: error
+          retention-days: 7

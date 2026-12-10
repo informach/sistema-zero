@@ -384,7 +384,12 @@ export class ThreadService {
       if (space) spacesByChannel.set(row.channelId, space)
       allowed.set(
         row.channelId,
-        Boolean(channel && space && (await this.access.canAccessChannel(actor, space, channel))),
+        Boolean(
+          channel &&
+            space &&
+            !space.institution &&
+            (await this.access.canAccessChannel(actor, space, channel)),
+        ),
       )
     }
     rows = rows.filter((row) => allowed.get(row.channelId) === true)
