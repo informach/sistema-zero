@@ -31,7 +31,7 @@ import { authoringFixture } from '../fakes/studio-authoring-policy'
 
 // Controlled HTTP/compiler transport only. Real snapshots, policies, hashes, requests,
 // reports, receipt verification and authorization are exercised; no grading is faked.
-async function fixture(namespaces = false, probes?: 'supported' | 'legacy') {
+async function fixture(namespaces = false, probes?: 'supported' | 'legacy' | 'handles-only') {
   const original = await authoringFixture('python', 'pro')
   const project = original.project
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
@@ -53,7 +53,8 @@ async function fixture(namespaces = false, probes?: 'supported' | 'legacy') {
   const runtime = await pythonDistributionFixture({
     sourceAnalysis: true,
     namespaces,
-    moduleProbes: probes === 'supported',
+    moduleProbes: probes === 'supported' || probes === 'handles-only',
+    spriteFrames: probes !== 'handles-only',
     ...(probes ? { capabilities: ['edit', 'execute'] } : {}),
   })
   const selection = {
@@ -1808,5 +1809,32 @@ test('private sprite preparation maps renamed own-module storage without claimin
     await expect(lease.attest([forged])).rejects.toThrow()
   } finally {
     await lease.retire()
+  }
+})
+
+test('a handle-only SDK refuses visual preparation before capturing private namespaces on both entry points', async () => {
+  for (const entry of ['symbols', 'members'] as const) {
+    const f = await fixture(true, 'handles-only')
+    f.setReport((report) => namespaceReport(report))
+    const lease = await f.namespaceService.analyze(f.input)
+    try {
+      const operation =
+        entry === 'symbols'
+          ? lease.resolveSymbols([
+              {
+                symbol: { file: 'main.py', name: 'chosen', kind: 'variable' },
+                probe: { type: 'projectSprite' },
+              },
+            ])
+          : lease.resolveMemberPaths([
+              { file: 'main.py', path: ['chosen', 'drawing'], probe: { type: 'projectSprite' } },
+            ])
+      await expect(operation).rejects.toThrow()
+      expect(f.sdkRequests).toHaveLength(0)
+    } finally {
+      await lease.retire()
+    }
+    expect(f.liveSdkJobs()).toBe(0)
+    expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
   }
 })
