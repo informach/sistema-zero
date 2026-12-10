@@ -1,7 +1,4 @@
 import {
-  type ConsentDecision,
-  ConsentDecisionSchema,
-  ConsentPolicySchema,
   type ConsentSelection,
   ConsentSelectionSchema,
   CurrentConsentStateSchema,
@@ -29,62 +26,30 @@ import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
 import { isRecentParentAuth } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
+import { consentSelectionKey, readAdultConsentFacts } from './adult-consent-state'
 import { readAdultLearnerStudyScope } from './adult-learner-study-state'
+import { consentDecisionView, consentPolicyView } from './consent-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import { readCurrentParentSession, readCurrentSupportSession } from './parent-session-state'
+import { readCurrentRegularSession } from './regular-session-state'
 import {
   auditLogs,
   consentPolicies,
   guardianAuthorities,
-  profileAdultOwners,
   profileConsentDecisions,
   profileGuardians,
   profiles,
   users,
 } from './schema'
 
-type DecisionRow = typeof profileConsentDecisions.$inferSelect
 /** O responsável na própria sessão, ou o suporte em nome dele (só nega/retira). */
 type ConsentAuthor =
   | { kind: 'parent'; userId: string; sessionId: string }
   | { kind: 'owner'; userId: string; sessionId: string }
   | { kind: 'support'; userId: string; impersonatorUserId: string }
-function decisionView(row: DecisionRow): ConsentDecision {
-  let context: ConsentSelection['context']
-  if (row.contextKey === 'platform') context = { kind: 'platform' }
-  else if (row.contextKey.startsWith('workshop_session:'))
-    context = {
-      kind: 'workshop_session',
-      sessionId: row.contextKey.slice('workshop_session:'.length),
-    }
-  else if (row.contextKey.startsWith('institution:'))
-    context = { kind: 'institution', institutionId: row.contextKey.slice('institution:'.length) }
-  else throw new Error('Contexto de consentimento persistido inválido.')
-  return ConsentDecisionSchema.parse({
-    id: row.id,
-    profileId: row.profileId,
-    userId: row.userId,
-    purpose: row.purpose,
-    context,
-    decision: row.decision,
-    sequence: row.sequence,
-    guardianAuthorizationVersion: row.guardianAuthorizationVersion,
-    authorityDecisionRef: row.authorityDecisionRef,
-    ...(row.authorKind === 'adult_learner'
-      ? { ownerAuthorizationVersion: row.ownerAuthorizationVersion }
-      : {}),
-    policyId: row.policyId,
-    policyVersion: row.policyVersion,
-    textVersion: row.textVersion,
-    textSha256: row.textSha256,
-    replacesDecisionId: row.replacesDecisionId,
-    createdAt: row.createdAt.toISOString(),
-    expiresAt: row.expiresAt?.toISOString() ?? null,
-  })
-}
 
 export class DrizzleConsentRepository implements ConsentRepository {
   constructor(
@@ -127,6 +92,18 @@ export class DrizzleConsentRepository implements ConsentRepository {
       return (await readCurrentSupportSession(tx, actor.userId, actor.impersonatorUserId, at))
         ? { recent: true, authenticatedInFuture: false }
         : null
+    if (actor.kind === 'owner') {
+      const session = await readCurrentRegularSession(tx, { actor }, at)
+      if (!session || session.app === 'escola') return null
+      const authenticatedAt = session.authenticatedAt
+        ? Math.floor(session.authenticatedAt.getTime() / 1_000)
+        : 0
+      const authenticatedInFuture = authenticatedAt > Math.floor(at.getTime() / 1_000)
+      return {
+        recent: !authenticatedInFuture && isRecentParentAuth(authenticatedAt, at),
+        authenticatedInFuture,
+      }
+    }
     const session = await readCurrentParentSession(tx, actor.userId, actor.sessionId, at)
     if (!session) return null
     const authenticatedInFuture = session.authenticatedAt > Math.floor(at.getTime() / 1_000)
@@ -193,7 +170,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
       if (replay) {
         if (replay.requestHash !== requestHash)
           throw new ConsentCommandError('CONSENT_IDEMPOTENCY_CONFLICT')
-        return decisionView(replay)
+        return consentDecisionView(replay)
       }
       const [previous] = await tx
         .select()
@@ -301,7 +278,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
         requestId: command.requestId,
         createdAt: recordedAt,
       })
-      return decisionView(record)
+      return consentDecisionView(record)
     })
   }
 
@@ -448,24 +425,21 @@ export class DrizzleConsentRepository implements ConsentRepository {
       .where(eq(profiles.id, selection.profileId))
       .limit(1)
     if (profile?.status !== 'active') throw new ProfileNotFoundError()
-    const authorKind = profile.parentalContext ? 'guardian' : 'adult_learner'
-    const [owner] = profile.parentalContext
-      ? []
-      : await tx
-          .select({
-            userId: profileAdultOwners.userId,
-            authorizationVersion: profileAdultOwners.version,
-          })
-          .from(profileAdultOwners)
-          .innerJoin(users, eq(users.id, profileAdultOwners.userId))
-          .where(
-            and(
-              eq(profileAdultOwners.profileId, selection.profileId),
-              lte(profileAdultOwners.confirmedAt, now),
-              activeAccountPredicate(),
-            ),
-          )
-          .limit(1)
+    if (!profile.parentalContext) {
+      const facts = (await readAdultConsentFacts(tx, [selection], now)).get(
+        consentSelectionKey(selection),
+      )
+      const completed = this.clock().getTime()
+      if (!facts) throw new ProfileNotFoundError()
+      if (
+        !Number.isFinite(completed) ||
+        completed < now.getTime() ||
+        completed >= Date.parse(facts.state.validUntil)
+      )
+        throw new Error('A consulta de consentimento ultrapassou a validade.')
+      return facts
+    }
+    const authorKind = 'guardian'
     const [row] = await tx
       .select()
       .from(consentPolicies)
@@ -479,40 +453,26 @@ export class DrizzleConsentRepository implements ConsentRepository {
         ),
       )
       .limit(1)
-    const policy =
-      row && sha256Hex(row.textBody) === row.textSha256
-        ? ConsentPolicySchema.parse({
-            id: row.id,
-            purpose: row.purpose,
-            contextKind: row.contextKind,
-            ...(row.authorKind === 'adult_learner' ? { authorKind: row.authorKind } : {}),
-            policyVersion: row.policyVersion,
-            textVersion: row.textVersion,
-            textSha256: row.textSha256,
-            state: row.state,
-          })
-        : null
-    const records =
-      profile.parentalContext || owner
-        ? await tx
-            .selectDistinctOn([profileConsentDecisions.userId, profileConsentDecisions.contextKey])
-            .from(profileConsentDecisions)
-            .where(
-              and(
-                eq(profileConsentDecisions.profileId, selection.profileId),
-                eq(profileConsentDecisions.purpose, selection.purpose),
-                eq(profileConsentDecisions.authorKind, authorKind),
-                owner ? eq(profileConsentDecisions.userId, owner.userId) : undefined,
-                inArray(profileConsentDecisions.contextKey, [...new Set([contextKey, 'platform'])]),
-              ),
-            )
-            .orderBy(
-              profileConsentDecisions.userId,
-              profileConsentDecisions.contextKey,
-              desc(profileConsentDecisions.sequence),
-            )
-            .limit(1_001)
-        : []
+    const policy = row && sha256Hex(row.textBody) === row.textSha256 ? consentPolicyView(row) : null
+    const records = profile.parentalContext
+      ? await tx
+          .selectDistinctOn([profileConsentDecisions.userId, profileConsentDecisions.contextKey])
+          .from(profileConsentDecisions)
+          .where(
+            and(
+              eq(profileConsentDecisions.profileId, selection.profileId),
+              eq(profileConsentDecisions.purpose, selection.purpose),
+              eq(profileConsentDecisions.authorKind, authorKind),
+              inArray(profileConsentDecisions.contextKey, [...new Set([contextKey, 'platform'])]),
+            ),
+          )
+          .orderBy(
+            profileConsentDecisions.userId,
+            profileConsentDecisions.contextKey,
+            desc(profileConsentDecisions.sequence),
+          )
+          .limit(1_001)
+      : []
     if (records.length > 1_000)
       throw new Error('Revisão necessária para o histórico de consentimentos.')
     const guardians =
@@ -546,12 +506,11 @@ export class DrizzleConsentRepository implements ConsentRepository {
               ),
             )
         : []
-    const decisions = records.map(decisionView)
+    const decisions = records.map(consentDecisionView)
     const result = resolveCurrentConsent({
       selection,
       policy,
       authorKind,
-      owner,
       decisions,
       guardians: guardians.map(({ userId, authorizationVersion, authorityDecisionRef }) => ({
         userId,

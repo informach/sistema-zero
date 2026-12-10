@@ -17,6 +17,11 @@ import {
   profileDetailsState,
 } from '../../../domain/profile/profile-details'
 import { activeAccountPredicate } from './account-deletion-state'
+import {
+  type AdultConsentFacts,
+  consentSelectionKey,
+  readAdultConsentFacts,
+} from './adult-consent-state'
 import type { Database } from './db'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { profileHasGuardianHistory } from './guardian-authority-state'
@@ -93,48 +98,106 @@ export class DrizzleProfileRepository implements ProfileRepository {
     return rows.map((row) => ({ id: row.id, name: row.nickname ?? 'Criador(a)' }))
   }
 
-  async listForParent(accountUserId: string): Promise<ProfileAggregate[]> {
-    const rows = await this.db
-      .select()
-      .from(profiles)
-      .where(and(eq(profiles.accountUserId, accountUserId), eq(profiles.status, 'active')))
-      .orderBy(asc(profiles.sortOrder))
-    return rows.map(profileFromRow)
+  /** Leitura de privacidade no mesmo snapshot, sem converter indicadores parentais em escolhas adultas. */
+  private readProfiles(where: (now: Date) => SQL | undefined, ordered = false) {
+    return this.db.transaction(
+      async (tx) => {
+        const now = this.clock()
+        if (!Number.isFinite(now.getTime())) throw new Error('Relógio de perfil inválido.')
+        const rows = await tx
+          .select({ profile: profiles, parentalContext: guardianMinorAgePredicate(now) })
+          .from(profiles)
+          .leftJoin(users, eq(users.id, profiles.accountUserId))
+          .where(where(now))
+          .orderBy(...(ordered ? [asc(profiles.sortOrder), asc(profiles.id)] : []))
+        const selections = rows
+          .filter((row) => !row.parentalContext && row.profile.status === 'active')
+          .flatMap(({ profile }) =>
+            (['social_publication', 'voice_messages'] as const).map((purpose) => ({
+              profileId: profile.id,
+              purpose,
+              context: { kind: 'platform' as const },
+            })),
+          )
+        const facts = new Map<string, AdultConsentFacts>()
+        for (let start = 0; start < selections.length; start += 1_000)
+          for (const [key, value] of await readAdultConsentFacts(
+            tx,
+            selections.slice(start, start + 1_000),
+            now,
+          ))
+            facts.set(key, value)
+        let until = now.getTime() + 2_000
+        const result = rows.map(({ profile, parentalContext }) => {
+          if (parentalContext) {
+            until = Math.min(
+              until,
+              guardianParentalAgeDeadline(profile.birthDate, now, null)?.getTime() ?? Infinity,
+            )
+            return profileFromRow(profile)
+          }
+          const privacy = (purpose: 'social_publication' | 'voice_messages') => {
+            const fact = facts.get(
+              consentSelectionKey({
+                profileId: profile.id,
+                purpose,
+                context: { kind: 'platform' },
+              }),
+            )
+            const state = fact?.state
+            if (state) until = Math.min(until, Date.parse(state.validUntil))
+            const enabled = state?.state === 'allowed'
+            const receipt = fact?.decisions.find((decision) =>
+              state?.decisionRefs.includes(decision.id),
+            )
+            return { enabled, at: enabled && receipt ? new Date(receipt.createdAt) : null }
+          }
+          const voice = privacy('voice_messages')
+          return profileFromRow({
+            ...profile,
+            publicProfileEnabled: privacy('social_publication').enabled,
+            voiceInputEnabled: voice.enabled,
+            voiceInputEnabledAt: voice.at,
+          })
+        })
+        const completed = this.clock().getTime()
+        if (!Number.isFinite(completed) || completed < now.getTime() || completed >= until)
+          throw new FamilyAuthorityUnavailableError()
+        return result
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
   }
 
-  async listLegacyForSession(accountUserId: string, includePending: boolean) {
-    const rows = await this.db
-      .select({ profile: profiles })
-      .from(profiles)
-      .innerJoin(users, eq(users.id, profiles.accountUserId))
-      .where(legacyProfileReadPredicate(accountUserId, includePending, this.clock()))
-      .orderBy(asc(profiles.sortOrder), asc(profiles.id))
-    return rows.map(({ profile }) => profileFromRow(profile))
+  listForParent(accountUserId: string): Promise<ProfileAggregate[]> {
+    return this.readProfiles(
+      () => and(eq(profiles.accountUserId, accountUserId), eq(profiles.status, 'active')),
+      true,
+    )
   }
 
-  async listActiveByAccount(accountUserId: string): Promise<ProfileAggregate[]> {
-    const rows = await this.db
-      .select()
-      .from(profiles)
-      .where(
+  listLegacyForSession(accountUserId: string, includePending: boolean) {
+    return this.readProfiles(
+      (now) => legacyProfileReadPredicate(accountUserId, includePending, now),
+      true,
+    )
+  }
+
+  listActiveByAccount(accountUserId: string): Promise<ProfileAggregate[]> {
+    return this.readProfiles(
+      () =>
         and(
           eq(profiles.accountUserId, accountUserId),
           eq(profiles.status, 'active'),
           eq(profiles.admissionState, 'ready'),
         ),
-      )
-      .orderBy(asc(profiles.sortOrder))
-    return rows.map(profileFromRow)
+      true,
+    )
   }
 
   async findById(id: string): Promise<ProfileAggregate | null> {
-    // E5: o perfil provisório da escola (sem conta) não é perfil da família.
-    const [row] = await this.db
-      .select()
-      .from(profiles)
-      .where(and(eq(profiles.id, id), ownedProfilePredicate()))
-      .limit(1)
-    return row ? profileFromRow(row) : null
+    const rows = await this.readProfiles(() => and(eq(profiles.id, id), ownedProfilePredicate()))
+    return rows[0] ?? null
   }
 
   async findByCreationRequest(accountUserId: string, requestId: string) {
@@ -157,33 +220,21 @@ export class DrizzleProfileRepository implements ProfileRepository {
 
   async listByIds(ids: string[]): Promise<ProfileAggregate[]> {
     if (ids.length === 0) return []
-    const rows = await this.db
-      .select()
-      .from(profiles)
-      .where(
-        and(
-          inArray(profiles.id, ids),
-          eq(profiles.admissionState, 'ready'),
-          ownedProfilePredicate(),
-        ),
-      )
-    return rows.map(profileFromRow)
+    return this.readProfiles(() =>
+      and(inArray(profiles.id, ids), eq(profiles.admissionState, 'ready'), ownedProfilePredicate()),
+    )
   }
 
   async listActiveByIds(ids: string[]): Promise<ProfileAggregate[]> {
     if (ids.length === 0) return []
-    const rows = await this.db
-      .select()
-      .from(profiles)
-      .where(
-        and(
-          inArray(profiles.id, ids),
-          eq(profiles.status, 'active'),
-          eq(profiles.admissionState, 'ready'),
-          ownedProfilePredicate(),
-        ),
-      )
-    return rows.map(profileFromRow)
+    return this.readProfiles(() =>
+      and(
+        inArray(profiles.id, ids),
+        eq(profiles.status, 'active'),
+        eq(profiles.admissionState, 'ready'),
+        ownedProfilePredicate(),
+      ),
+    )
   }
 
   async searchWithAccount(

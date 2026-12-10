@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { ConsentPurpose } from '@sistemazero/core/consents'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   FAMILY_CONTINUITY_POLICY_VERSION,
@@ -11,6 +12,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq } from 'drizzle-orm'
 import { Elysia } from 'elysia'
+import { ConsentService } from '../../src/application/consents/consent.service'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { FamilyContinuityService } from '../../src/application/profiles/family-continuity.service'
 import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
@@ -122,10 +124,14 @@ describe.skipIf(!url)(
       const admin = await fixture.session()
       await db.update(users).set({ role: 'admin' }).where(eq(users.id, admin.userId))
       const policies = new DrizzleConsentPolicyRepository(db, () => new Date(), randomUUID)
-      async function publish(authorKind: 'guardian' | 'adult_learner', version: string) {
+      async function publish(
+        authorKind: 'guardian' | 'adult_learner',
+        version: string,
+        purpose: ConsentPurpose = 'conversational_ai',
+      ) {
         const draft = await policies.createDraft(admin.userId, {
           requestId: randomUUID(),
-          purpose: 'conversational_ai',
+          purpose,
           contextKind: 'platform',
           authorKind,
           policyVersion: version,
@@ -178,7 +184,21 @@ describe.skipIf(!url)(
         decision: 'deny',
         policyId: parental.id,
       })
-      await db.update(profiles).set({ birthDate: s.birthDate }).where(eq(profiles.id, s.profile.id))
+      await db
+        .update(profiles)
+        .set({
+          birthDate: s.birthDate,
+          publicProfileEnabled: true,
+          voiceInputEnabled: true,
+          voiceInputEnabledAt: new Date(),
+        })
+        .where(eq(profiles.id, s.profile.id))
+      const profileReader = new DrizzleProfileRepository(db)
+      expect((await profileReader.findById(s.profile.id))?.toSnapshot()).toMatchObject({
+        publicProfileEnabled: false,
+        voiceInputEnabled: false,
+        voiceInputEnabledAt: null,
+      })
       expect(await s.repository.claim(s.owner, s.claim)).toMatchObject({ kind: 'claimed' })
       expect(await consents.current(selection)).toMatchObject({
         state: 'pending',
@@ -271,6 +291,71 @@ describe.skipIf(!url)(
         ),
       ).toBeInstanceOf(Error)
       expect(withdrawn.decision).toBe('withdraw')
+      // A projeção lê o ledger próprio, mesmo quando os indicadores parentais dizem o contrário.
+      await db
+        .update(profiles)
+        .set({ publicProfileEnabled: false, voiceInputEnabled: false, voiceInputEnabledAt: null })
+        .where(eq(profiles.id, s.profile.id))
+      const socialPolicy = await publish('adult_learner', version, 'social_publication')
+      const voicePolicy = await publish('adult_learner', version, 'voice_messages')
+      await consents.recordAsOwner(owner, {
+        ...base,
+        purpose: 'social_publication',
+        policyId: socialPolicy.id,
+        requestId: randomUUID(),
+      })
+      const voice = await consents.recordAsOwner(owner, {
+        ...base,
+        purpose: 'voice_messages',
+        policyId: voicePolicy.id,
+        requestId: randomUUID(),
+      })
+      expect((await profileReader.findById(s.profile.id))?.toSnapshot()).toMatchObject({
+        publicProfileEnabled: true,
+        voiceInputEnabled: true,
+        voiceInputEnabledAt: new Date(voice.createdAt),
+      })
+      await consents.recordAsOwner(owner, {
+        ...base,
+        purpose: 'voice_messages',
+        policyId: voicePolicy.id,
+        decision: 'withdraw',
+        expectedSequence: 1,
+        replacesDecisionId: voice.id,
+        requestId: randomUUID(),
+      })
+      const minor = await fixture.guarded(s.parent.userId)
+      await db
+        .update(profiles)
+        .set({
+          birthDate: `${new Date().getUTCFullYear() - 10}-01-01`,
+          publicProfileEnabled: true,
+          voiceInputEnabled: true,
+          voiceInputEnabledAt: new Date(),
+        })
+        .where(eq(profiles.id, minor.id))
+      const bulk = new Map(
+        (await profileReader.listActiveByIds([s.profile.id, minor.id])).map((profile) => [
+          profile.id,
+          profile.toSnapshot(),
+        ]),
+      )
+      expect(bulk.get(s.profile.id)).toMatchObject({
+        publicProfileEnabled: true,
+        voiceInputEnabled: false,
+        voiceInputEnabledAt: null,
+      })
+      expect(bulk.get(minor.id)).toMatchObject({
+        publicProfileEnabled: true,
+        voiceInputEnabled: true,
+      })
+      await policies.withdraw(admin.userId, {
+        requestId: randomUUID(),
+        policyId: socialPolicy.id,
+        textSha256: socialPolicy.textSha256,
+        reason: 'text_correction',
+      })
+      expect((await profileReader.findById(s.profile.id))?.publicProfileEnabled).toBe(false)
       await db
         .update(refreshTokenFamilies)
         .set({ revokedAt: new Date() })
@@ -378,7 +463,16 @@ describe.skipIf(!url)(
           set.status = result.status
           return result.body
         })
-        .use(familyContinuityRoutes({ service, tokenIssuer: fixture.tokenIssuer, internalToken }))
+        .use(
+          familyContinuityRoutes({
+            service,
+            consents: new ConsentService(
+              new DrizzleConsentRepository(fixture.connection.db, () => new Date(), randomUUID),
+            ),
+            tokenIssuer: fixture.tokenIssuer,
+            internalToken,
+          }),
+        )
       const call = (path: string, headers: Record<string, string>, body?: unknown) =>
         app.handle(
           new Request(`http://auth.local/auth/family-continuity/${path}`, {
@@ -419,6 +513,28 @@ describe.skipIf(!url)(
         ownership: { profileId: s.profile.id, userId: s.owner.userId },
       })
       expect(await (await call('own', parentHeaders)).json()).toEqual({ ownership: null })
+      const selection = {
+        profileId: s.profile.id,
+        purpose: 'conversational_ai',
+        context: { kind: 'platform' },
+      }
+      const review = await call('consents/review', ownHeaders, selection)
+      expect(review.status).toBe(200)
+      expect(review.headers.get('cache-control')).toBe('private, no-store')
+      expect(await review.json()).toMatchObject({ selection, ownDecision: null })
+      expect(
+        (
+          await call(
+            'consents/review',
+            { ...parentHeaders, 'x-auth-user-id': s.owner.userId },
+            selection,
+          )
+        ).status,
+      ).toBe(404)
+      expect(
+        (await call('consents/review', ownHeaders, { ...selection, userId: s.parent.userId }))
+          .status,
+      ).toBe(400)
       const code = await call('study-codes', ownHeaders, { profileId: s.profile.id })
       expect(code.status).toBe(200)
       expect(await code.json()).toMatchObject({
@@ -432,6 +548,7 @@ describe.skipIf(!url)(
         .set({ revokedAt: new Date() })
         .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
       expect((await call('own', ownHeaders)).status).toBe(401)
+      expect((await call('consents/review', ownHeaders, selection)).status).toBe(401)
     })
 
     test('retirar o convite impede o link antigo; nova confirmação nominal usa outro segredo sem duplicar titular', async () => {

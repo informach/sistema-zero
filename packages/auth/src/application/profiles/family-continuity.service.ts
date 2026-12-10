@@ -6,9 +6,9 @@ import {
   FamilyContinuityStudyCodeCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
-import { TooManyRequestsError, UnauthorizedError } from '@sistemazero/core/http'
+import { TooManyRequestsError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
-import { guardianSessionFromClaims } from '../../domain/guardian-session/guardian-session-carrier'
+import { requireOwnRegularSession } from '../../domain/guardian-session/own-regular-session'
 import { InvalidOtpError } from '../../domain/otp/otp.errors'
 import type { FamilyContinuityRepository } from '../../domain/ports/family-continuity-repository.port'
 import type { StudyAccessRepository } from '../../domain/ports/study-access-repository.port'
@@ -24,18 +24,18 @@ export class FamilyContinuityService {
   ) {}
 
   readOwn(claims: AccessTokenClaims) {
-    return this.repository.readOwn(this.actor(claims))
+    return this.repository.readOwn(requireOwnRegularSession(claims))
   }
 
   withdraw(claims: AccessTokenClaims, input: unknown) {
     return this.repository.withdraw(
-      this.actor(claims),
+      requireOwnRegularSession(claims),
       FamilyContinuityWithdrawCommandSchema.parse(input),
     )
   }
 
   async createOwnStudyCode(claims: AccessTokenClaims, input: unknown) {
-    const actor = this.actor(claims)
+    const actor = requireOwnRegularSession(claims)
     const { profileId } = FamilyContinuityStudyCodeCommandSchema.parse(input)
     const now = this.clock()
     if (!(await this.studyAttempts.takeAttempt(sha256Hex(`issue:${actor.userId}`), now)))
@@ -60,14 +60,14 @@ export class FamilyContinuityService {
 
   invite(claims: AccessTokenClaims, input: unknown) {
     return this.repository.invite(
-      this.actor(claims),
+      requireOwnRegularSession(claims),
       FamilyContinuityInvitationCommandSchema.parse(input),
     )
   }
 
   async claim(claims: AccessTokenClaims, input: unknown) {
     const result = await this.repository.claim(
-      this.actor(claims),
+      requireOwnRegularSession(claims),
       FamilyContinuityClaimCommandSchema.parse(input),
     )
     // O incremento de tentativas já foi confirmado na transação. Não lançar dentro dela.
@@ -77,15 +77,8 @@ export class FamilyContinuityService {
 
   delegate(claims: AccessTokenClaims, input: unknown) {
     return this.repository.delegate(
-      this.actor(claims),
+      requireOwnRegularSession(claims),
       AdultLearnerDelegationCommandSchema.parse(input),
     )
-  }
-
-  private actor(claims: AccessTokenClaims) {
-    const carrier = guardianSessionFromClaims(claims)
-    if (carrier?.carrier !== 'regular')
-      throw new UnauthorizedError('Entre na sua própria conta para continuar.')
-    return { userId: claims.sub, sessionId: carrier.sessionId }
   }
 }

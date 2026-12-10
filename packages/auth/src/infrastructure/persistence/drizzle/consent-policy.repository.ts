@@ -22,6 +22,7 @@ import type {
   ConsentPolicyRepository,
 } from '../../../domain/ports/consent-policy-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
+import { consentPolicyView } from './consent-state'
 import type { Database } from './db'
 import {
   auditLogs,
@@ -34,16 +35,7 @@ import {
 type ReadDb = Pick<Database, 'select'>
 function document(row: typeof consentPolicies.$inferSelect) {
   return ConsentPolicyDocumentSchema.parse({
-    policy: {
-      id: row.id,
-      purpose: row.purpose,
-      contextKind: row.contextKind,
-      ...(row.authorKind === 'adult_learner' ? { authorKind: row.authorKind } : {}),
-      policyVersion: row.policyVersion,
-      textVersion: row.textVersion,
-      textSha256: row.textSha256,
-      state: row.state,
-    },
+    policy: consentPolicyView(row),
     textBody: row.textBody,
     createdBy: row.createdBy,
     createdAt: row.createdAt.toISOString(),

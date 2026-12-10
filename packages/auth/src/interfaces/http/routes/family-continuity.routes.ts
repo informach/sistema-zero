@@ -6,13 +6,16 @@ import {
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
 import { Elysia } from 'elysia'
+import type { ConsentService } from '../../../application/consents/consent.service'
 import type { FamilyContinuityService } from '../../../application/profiles/family-continuity.service'
+import { requireOwnRegularSession } from '../../../domain/guardian-session/own-regular-session'
 import type { TokenIssuer } from '../../../domain/ports/token-issuer.port'
 import { readInternalBearerClaims } from '../internal-bearer-session'
 
 /** Preparação: compor junto da UI, dos escritores e da continuidade financeira, nunca isoladamente. */
 export function familyContinuityRoutes(deps: {
   service: FamilyContinuityService
+  consents: ConsentService
   tokenIssuer: TokenIssuer
   internalToken: string | undefined
 }) {
@@ -25,6 +28,18 @@ export function familyContinuityRoutes(deps: {
     .get('/own', async ({ headers }) => ({
       ownership: await deps.service.readOwn(await claims(headers)),
     }))
+    .post(
+      '/consents/review',
+      async ({ headers, body }) =>
+        deps.consents.reviewAsOwner(requireOwnRegularSession(await claims(headers)), body),
+      { body: ConsentSelectionSchema },
+    )
+    .post(
+      '/consents',
+      async ({ headers, body }) =>
+        deps.consents.recordAsOwner(requireOwnRegularSession(await claims(headers)), body),
+      { body: RecordConsentCommandSchema },
+    )
     .post(
       '/invitations',
       async ({ headers, body }) => deps.service.invite(await claims(headers), body),
@@ -49,3 +64,5 @@ export function familyContinuityRoutes(deps: {
       { body: FamilyContinuityStudyCodeCommandSchema },
     )
 }
+
+import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero/core/consents'
