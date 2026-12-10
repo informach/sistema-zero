@@ -6,6 +6,7 @@ import {
   adultRemovalOperations,
   familyAccounts,
   familyMembers,
+  profileAdultOwners,
   profileGuardians,
   profileMergeRuns,
   profiles,
@@ -20,6 +21,13 @@ export async function assertLegacyAccountCascadeAllowed(
   db: Pick<Database, 'select'>,
   userId: string,
 ) {
+  // O histórico próprio é outro sujeito; a cascata de login não pode apagá-lo ou terminar em FK.
+  const [ownership] = await db
+    .select({ id: profileAdultOwners.profileId })
+    .from(profileAdultOwners)
+    .where(eq(profileAdultOwners.userId, userId))
+    .limit(1)
+  if (ownership) throw new AccountRemovalRequiredError()
   const [operation] = await db
     .select({ id: adultRemovalOperations.id })
     .from(adultRemovalOperations)

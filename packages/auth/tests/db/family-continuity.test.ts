@@ -15,7 +15,12 @@ import { Elysia } from 'elysia'
 import { ConsentService } from '../../src/application/consents/consent.service'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { FamilyContinuityService } from '../../src/application/profiles/family-continuity.service'
-import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
+import {
+  AccountRemovalRequiredError,
+  FamilyAuthorityUnavailableError,
+} from '../../src/domain/family/family.errors'
+import { AdultRemovalSoleGuardianError } from '../../src/domain/user/adult-removal-case.errors'
+import { DrizzleAdultRemovalSoleGuardianCheck } from '../../src/infrastructure/persistence/drizzle/adult-removal-sole-guardian'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
@@ -40,6 +45,7 @@ import {
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyContinuityRoutes } from '../../src/interfaces/http/routes/family-continuity.routes'
 import { silentLogger } from '../fakes/in-memory'
@@ -115,6 +121,32 @@ describe.skipIf(!url)(
       })
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
+
+    test('titularidade própria impede cascata legada; um filho adulto não é contado como criança sem outro responsável', async () => {
+      const s = await setup(),
+        db = fixture.connection.db
+      const safeguard = new DrizzleAdultRemovalSoleGuardianCheck(db)
+      await db
+        .update(profiles)
+        .set({ birthDate: `${new Date().getUTCFullYear() - 10}-01-01` })
+        .where(eq(profiles.id, s.profile.id))
+      expect(
+        await rejectionOf(() => safeguard.assertNotSoleGuardian(s.parent.userId)),
+      ).toBeInstanceOf(AdultRemovalSoleGuardianError)
+      await db.update(profiles).set({ birthDate: s.birthDate }).where(eq(profiles.id, s.profile.id))
+      await safeguard.assertNotSoleGuardian(s.parent.userId)
+      expect(await s.repository.claim(s.owner, s.claim)).toMatchObject({ kind: 'claimed' })
+      const usersRepository = new DrizzleUserRepository(db)
+      for (const action of [
+        () => usersRepository.readDeletionEligibility(s.owner.userId),
+        () => usersRepository.prepareDeletion(s.owner.userId),
+        () => usersRepository.deleteById(s.owner.userId),
+      ])
+        expect(await rejectionOf(action)).toBeInstanceOf(AccountRemovalRequiredError)
+      expect((await usersRepository.findById(s.owner.userId))?.isActive()).toBe(true)
+      expect(await s.repository.readOwn(s.owner)).toMatchObject({ profileId: s.profile.id })
+      await safeguard.assertNotSoleGuardian(s.parent.userId)
+    })
 
     test('o titular consente por conta própria e por texto próprio, preservando decisões históricas e a saída aos 25', async () => {
       const s = await setup(),

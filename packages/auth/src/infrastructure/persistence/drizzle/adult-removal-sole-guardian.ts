@@ -1,7 +1,10 @@
-import { sql } from 'drizzle-orm'
+import { and, eq, ne, notExists, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import type { AdultRemovalSoleGuardianCheck } from '../../../domain/ports/adult-removal-case.port'
 import { AdultRemovalSoleGuardianError } from '../../../domain/user/adult-removal-case.errors'
 import type { Database } from './db'
+import { guardianMinorAgePredicate } from './guardian-age-state'
+import { profileGuardians, profiles, users } from './schema'
 
 /**
  * Recusa a remoção do adulto que é o único responsável ativo de alguma criança ativa (07/12/2026,
@@ -11,25 +14,40 @@ import type { Database } from './db'
  * responsável sair nela, a criança fica preservada como antes desta regra (família fechada).
  */
 export class DrizzleAdultRemovalSoleGuardianCheck implements AdultRemovalSoleGuardianCheck {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async assertNotSoleGuardian(accountId: string) {
-    const [row] = await this.db.execute<{ children: number }>(sql`
-      select count(distinct g.profile_id)::int as children
-        from auth.profile_guardians g
-        join auth.profiles p on p.id = g.profile_id
-       where g.user_id = ${accountId}::uuid
-         and g.state = 'active'
-         and p.status = 'active'
-         and not exists (
-           select 1
-             from auth.profile_guardians o
-             join auth.users u on u.id = o.user_id
-            where o.profile_id = g.profile_id
-              and o.user_id <> ${accountId}::uuid
-              and o.state = 'active'
-              and u.status = 'active'
-         )`)
+    const other = alias(profileGuardians, 'other_guardian')
+    const [row] = await this.db
+      .select({ children: sql<number>`count(distinct ${profileGuardians.profileId})::int` })
+      .from(profileGuardians)
+      .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
+      .where(
+        and(
+          eq(profileGuardians.userId, accountId),
+          eq(profileGuardians.state, 'active'),
+          eq(profiles.status, 'active'),
+          guardianMinorAgePredicate(this.clock()),
+          notExists(
+            this.db
+              .select({ id: other.userId })
+              .from(other)
+              .innerJoin(users, eq(users.id, other.userId))
+              .where(
+                and(
+                  eq(other.profileId, profileGuardians.profileId),
+                  ne(other.userId, accountId),
+                  eq(other.state, 'active'),
+                  eq(users.status, 'active'),
+                ),
+              ),
+          ),
+        ),
+      )
+
     const children = row?.children ?? 0
     if (children > 0) throw new AdultRemovalSoleGuardianError(children)
   }
