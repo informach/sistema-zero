@@ -23,7 +23,7 @@ import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { ConsentService } from '../../src/application/consents/consent.service'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
@@ -38,6 +38,7 @@ import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/pers
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalSoleGuardianCheck } from '../../src/infrastructure/persistence/drizzle/adult-removal-sole-guardian'
+import { readAuthSnapshot } from '../../src/infrastructure/persistence/drizzle/auth-read-snapshot'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
@@ -105,6 +106,24 @@ describe.skipIf(!url)(
     }, 30_000)
     afterAll(async () => {
       await fixture?.close()
+    })
+
+    test('relógio civil parado não prolonga o snapshot Auth além dos2s originais', async () => {
+      const at = new Date()
+      expect(
+        await rejectionOf(() =>
+          readAuthSnapshot(
+            fixture.connection.db,
+            () => at,
+            async (tx) => {
+              await tx.execute(sql`select 1`)
+              // Espera real fora de uma instrução: statement_timeout não mede esse intervalo.
+              await new Promise((resolve) => setTimeout(resolve, 2100))
+              return 'snapshot fora da janela'
+            },
+          ),
+        ),
+      ).toBeInstanceOf(FamilyAuthorityUnavailableError)
     })
 
     async function setup() {
