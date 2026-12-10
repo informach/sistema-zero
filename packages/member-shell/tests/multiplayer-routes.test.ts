@@ -308,6 +308,42 @@ function learner(role = 'admin'): SessionUser {
   }
 }
 
+/**
+ * As sessões sem ator da entrega: suporte (leitura e escrita), crachá da escola, suporte na área da
+ * criança e a sessão sem o SID regular. Nenhuma alcança a sala online por rota nenhuma.
+ */
+function sessionsWithoutDeliveryActor(): SessionUser[] {
+  const base = user()
+  const { regularSessionId: _sid, ...withoutSid } = base
+  return [
+    // Suporte de leitura e de escrita (a borda só barra a de leitura em POST).
+    { ...base, regularSessionId: undefined, act: { sub: randomUUID(), mode: 'readonly' } },
+    { ...base, regularSessionId: undefined, act: { sub: randomUUID(), mode: 'write' } },
+    // O crachá da escola (sem conta, sem perfil da família).
+    {
+      ...base,
+      regularSessionId: undefined,
+      kids: {
+        kind: 'school',
+        sessionId: randomUUID(),
+        deviceId: randomUUID(),
+        institutionId: randomUUID(),
+        badgeId: randomUUID(),
+      },
+    },
+    // O suporte na área da criança (perfil convertido, sempre leitura).
+    {
+      ...base,
+      regularSessionId: undefined,
+      act: { sub: randomUUID(), mode: 'readonly' },
+      activeProfile: { accountId: randomUUID() },
+      kids: { kind: 'support', sessionId: randomUUID() },
+    },
+    // A sessão sem o SID regular (desktop, token antigo): sem ator da entrega.
+    withoutSid,
+  ]
+}
+
 describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', () => {
   test('quem não é da equipe não alcança nada, nem a borda', async () => {
     for (const session of [user('customer'), null]) {
@@ -697,35 +733,7 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
   })
 
   test('a sessão que não fala por si (suporte, crachá, sem ator) não abre sala por caminho nenhum', async () => {
-    const base = user()
-    const { regularSessionId: _sid, ...withoutSid } = base
-    const sessions: SessionUser[] = [
-      // Suporte de leitura e de escrita (a borda só barra a de leitura em POST).
-      { ...base, regularSessionId: undefined, act: { sub: randomUUID(), mode: 'readonly' } },
-      { ...base, regularSessionId: undefined, act: { sub: randomUUID(), mode: 'write' } },
-      // O crachá da escola (sem conta, sem perfil da família).
-      {
-        ...base,
-        regularSessionId: undefined,
-        kids: {
-          kind: 'school',
-          sessionId: randomUUID(),
-          deviceId: randomUUID(),
-          institutionId: randomUUID(),
-          badgeId: randomUUID(),
-        },
-      },
-      // O suporte na área da criança (perfil convertido, sempre leitura).
-      {
-        ...base,
-        regularSessionId: undefined,
-        act: { sub: randomUUID(), mode: 'readonly' },
-        activeProfile: { accountId: randomUUID() },
-        kids: { kind: 'support', sessionId: randomUUID() },
-      },
-      // A sessão sem o SID regular (desktop, token antigo): sem ator da entrega.
-      withoutSid,
-    ]
+    const sessions = sessionsWithoutDeliveryActor()
     for (const owner of sessions) {
       for (const ticket of [
         { status: 200, body: ticketFor(owner) },
@@ -893,4 +901,28 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
       ['jwt', `/multiplayer/v1/rooms/${roomId}/close`, 'POST'],
     ])
   })
+
+  const roomRoutes = {
+    entrar: (s: ReturnType<typeof setup>) => s.routes.admission.POST(post({ generation: 1 }), ctx),
+    'ver o jogo': (s: ReturnType<typeof setup>) =>
+      s.routes.artifact.GET(new Request('https://kids.test/x'), ctx),
+    encerrar: (s: ReturnType<typeof setup>) => s.routes.close.POST(post({ generation: 1 }), ctx),
+  }
+  const SESSION_KINDS = [
+    'suporte de leitura',
+    'suporte de escrita',
+    'crachá da escola',
+    'suporte na área da criança',
+    'sessão sem o SID regular',
+  ]
+  for (const [routeName, call] of Object.entries(roomRoutes))
+    test.each(
+      SESSION_KINDS.map((kind, index) => [kind, index] as const),
+    )(`${routeName}: a sessão sem ator da entrega (%s) recebe 403 sem chamar a borda`, async (_kind, index) => {
+      const s = setup({ session: sessionsWithoutDeliveryActor()[index] ?? null })
+      const response = await call(s)
+      expect(response.status).toBe(403)
+      expect((await response.json()).error.code).toBe('FORBIDDEN')
+      expect(s.calls).toEqual([])
+    })
 })

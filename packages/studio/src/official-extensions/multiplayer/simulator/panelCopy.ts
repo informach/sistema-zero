@@ -151,12 +151,27 @@ const ptBR = {
   'online.problem.HOST_ROOM_LIMIT': 'Você já hospeda uma sala. Encerre a outra antes.',
   'online.problem.SAVED_PROJECT_UNSEALED':
     'Este projeto ainda está no formato antigo da nuvem. Salve de novo para abrir a sala.',
-  'online.problem.SAVED_PROJECT_SOURCE_PENDING':
-    'Este projeto está guardado na conta nova, e a sala online dele ainda não abre.',
   'online.problem.SAVED_PROJECT_UNREADABLE':
     'A cópia guardada deste projeto não pôde ser lida. Salve de novo e tente outra vez.',
   'online.problem.NOT_FOUND':
     'Este projeto ainda não está guardado na sua conta. Salve e espere subir.',
+  'online.problem.CREATION_NOT_FOUND':
+    'Este projeto ainda não está guardado na sua conta. Salve e espere subir.',
+  'online.problem.CREATION_SOURCE_MIGRATING':
+    'Seus projetos estão mudando de lugar na conta. Tente de novo daqui a pouco.',
+  'online.problem.TOO_MANY_REQUESTS':
+    'Foram muitos pedidos seguidos. Espere um pouco e tente de novo.',
+  'online.problem.UNAUTHORIZED': 'Sua sessão terminou. Entre de novo na conta e tente outra vez.',
+  'online.problem.ACCESS_DENIED': 'Esta conta não pode abrir este projeto.',
+  'online.problem.LEARNER_PROFILE_REMOVED':
+    'Este perfil foi removido. Entre com outro perfil para abrir a sala.',
+  'online.problem.STUDIO_STORAGE_PROTOCOL_REQUIRED':
+    'Este editor não lê a cópia guardada do projeto. Recarregue a página e tente de novo.',
+  'online.problem.FORBIDDEN': 'Só quem entrou com a própria conta abre a sala online.',
+  'online.problem.INVALID_INPUT':
+    'A sala não entendeu o pedido desta tela. Recarregue a página e tente de novo.',
+  'online.problem.UPSTREAM_INCOMPATIBLE':
+    'A sala online está sendo atualizada. Tente de novo daqui a pouco.',
   'online.problem.other': 'A sala online recusou ({code}). Seu projeto foi preservado.',
 } as const
 
@@ -310,12 +325,26 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.HOST_ROOM_LIMIT': 'You already host a room. Close the other one first.',
   'online.problem.SAVED_PROJECT_UNSEALED':
     'This project is still in the old cloud format. Save again to open the room.',
-  'online.problem.SAVED_PROJECT_SOURCE_PENDING':
-    'This project is saved in the new account storage, and its online room does not open yet.',
   'online.problem.SAVED_PROJECT_UNREADABLE':
     'The saved copy of this project could not be read. Save again and try once more.',
   'online.problem.NOT_FOUND':
     'This project is not saved in your account yet. Save and wait for it to upload.',
+  'online.problem.CREATION_NOT_FOUND':
+    'This project is not saved in your account yet. Save and wait for it to upload.',
+  'online.problem.CREATION_SOURCE_MIGRATING':
+    'Your projects are moving to a new place in your account. Try again soon.',
+  'online.problem.TOO_MANY_REQUESTS': 'Too many requests in a row. Wait a little and try again.',
+  'online.problem.UNAUTHORIZED': 'Your session ended. Sign in again and try once more.',
+  'online.problem.ACCESS_DENIED': 'This account cannot open this project.',
+  'online.problem.LEARNER_PROFILE_REMOVED':
+    'This profile was removed. Use another profile to open the room.',
+  'online.problem.STUDIO_STORAGE_PROTOCOL_REQUIRED':
+    'This editor cannot read the saved copy of the project. Reload the page and try again.',
+  'online.problem.FORBIDDEN':
+    'Only someone signed in with their own account can open the online room.',
+  'online.problem.INVALID_INPUT':
+    'The room did not understand the request from this screen. Reload the page and try again.',
+  'online.problem.UPSTREAM_INCOMPATIBLE': 'The online room is being updated. Try again soon.',
   'online.problem.other': 'The online room refused ({code}). Your project was kept.',
 }
 
