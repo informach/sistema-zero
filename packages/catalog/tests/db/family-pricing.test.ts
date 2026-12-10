@@ -1422,11 +1422,16 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       ),
     )
     try {
-      // Esperar o estado real de contenção no servidor; não usar atraso fixo.
-      for (let attempt = 0; attempt < 100 && !waiting; attempt++) {
+      // Esperar o estado real de contenção no servidor, sem atraso fixo. O teto é de TEMPO, não de
+      // tentativas: 100 consultas seguidas acabavam antes de o claim chegar à trava num runner lento
+      // (staging 48572654640) e o teste caía sem ter observado a espera.
+      // 3 s cabem no limite de 5 s do teste; na prática a espera aparece em milissegundos.
+      const deadline = Date.now() + 3_000
+      while (!waiting && Date.now() < deadline) {
         const rows = await current()
           .sql`select exists(select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock') as waiting`
         waiting = rows[0]?.waiting === true
+        if (!waiting) await Bun.sleep(5)
       }
       at = new Date(quote.snapshot.expiresAt)
     } finally {
