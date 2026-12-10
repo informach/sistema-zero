@@ -1345,3 +1345,171 @@ test('own-source imported functions map the declaration role but probe the learn
     await lease.retire()
   }
 })
+
+async function renamedFilesFixture(
+  options: { member?: boolean; duplicate?: boolean; decoy?: boolean } = {},
+) {
+  const f = await fixture(true, 'supported')
+  const model = structuredClone(f.project)
+  f.project.python.entrypoint = 'play.py'
+  f.project.tree = {
+    'play.py': {
+      kind: 'file',
+      content: options.member
+        ? 'from calculo import juntar as escolhida\n'
+        : 'import calculo as ferramenta\n',
+    },
+    'calculo.py': { kind: 'file', content: 'def juntar(x,y): return x+y\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  model.python.entrypoint = 'main.py'
+  model.tree = {
+    'main.py': {
+      kind: 'file',
+      content: options.member
+        ? 'from helper import somar as original\n'
+        : 'import helper as ferramenta\n',
+    },
+    'helper.py': { kind: 'file', content: 'def somar(a,b): return a+b\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  if (options.decoy) f.project.tree['helper.py'] = structuredClone(model.tree['helper.py']!)
+  if (options.duplicate) {
+    f.project.tree['helper.py'] = { kind: 'file', content: 'def juntar(x,y): return x+y\n' }
+    f.project.tree['play.py'] = { kind: 'file', content: 'import calculo\nimport helper\n' }
+    model.tree['extra.py'] = { kind: 'file', content: 'def somar(a,b): return a+b\n' }
+    model.tree['main.py'] = { kind: 'file', content: 'import helper\nimport extra\n' }
+  }
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Facts required')
+        const learner = input.id === 'learner'
+        const main = file.path === (learner ? 'play.py' : 'main.py')
+        const graph = main
+          ? namespaceGraph(
+              learner ? 'calculo' : 'helper',
+              options.member ? (learner ? 'juntar' : 'somar') : undefined,
+            )
+          : namespaceGraph()
+        const symbol = graph.symbols[0]
+        if (!symbol || !graph.namespace) throw new Error('Facts required')
+        symbol.name = main
+          ? options.member
+            ? learner
+              ? 'escolhida'
+              : 'original'
+            : 'ferramenta'
+          : learner
+            ? 'juntar'
+            : 'somar'
+        if (!main) {
+          symbol.kinds = ['function']
+          symbol.definitions = [
+            {
+              kind: 'function',
+              scope: 's0',
+              category: 'function',
+              tokens: [['shape', 'c'.repeat(64)]],
+            },
+          ]
+        } else if (options.duplicate) {
+          graph.symbols.push({ ...structuredClone(symbol), id: 'b1', name: 'segunda' })
+          graph.imports.push({
+            kind: 'module',
+            scope: 's0',
+            binding: 'b1',
+            module: learner ? 'helper' : 'extra',
+            bound: 'module',
+          })
+          graph.namespace.events.push({ kind: 'import', index: 1 })
+        }
+        file.structure.bindings = graph
+      }
+    const files = output.inputs.flatMap((input) => input.files)
+    const unique = new Set(files.map((file) => file.sha256)).size
+    output.compilation = { uniqueSources: unique, cacheHits: files.length - unique }
+    return output
+  })
+  return { f, input: { ...f.input, references: f.makeReferences(model, model) } }
+}
+
+test('own module and entrypoint may be renamed without changing the private role or loading a second module instance', async () => {
+  const { f, input } = await renamedFilesFixture()
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'helper.py', name: 'somar', kind: 'function' },
+        probe: { type: 'projectFunctionReturns', id: 'sum', args: [[2, 3]] },
+      },
+    ])
+    expect(result.roles?.[0]).toMatchObject({
+      reference: { file: 'helper.py' },
+      target: { file: 'calculo.py', name: 'juntar' },
+    })
+    expect(result.probes?.[0]?.probe.address).toMatchObject({
+      path: ['juntar'],
+      modules: [{ name: 'calculo', file: 'calculo.py' }],
+    })
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})
+
+test('imported-copy storage follows the entrypoint role when both the entrypoint and origin file were renamed', async () => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'import' },
+        probe: { type: 'projectFunctionReturns', id: 'sum', args: [[2, 3]] },
+      },
+    ])
+    expect(result.roles?.[0]?.target).toMatchObject({ file: 'play.py', name: 'escolhida' })
+    expect(result.probes?.[0]?.probe.address).toMatchObject({
+      path: ['escolhida'],
+      modules: [{ name: '__main__', file: 'play.py' }],
+    })
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})
+
+test('a matching old filename cannot break an ambiguous loaded-module tie', async () => {
+  const { f, input } = await renamedFilesFixture({ duplicate: true })
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    await expect(
+      lease.resolveSymbols([
+        {
+          symbol: { file: 'helper.py', name: 'somar', kind: 'function' },
+          probe: { type: 'projectValue' },
+        },
+      ]),
+    ).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+})
+
+test('an unimported file with the old name never displaces the real renamed dependency', async () => {
+  const { f, input } = await renamedFilesFixture({ decoy: true })
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'helper.py', name: 'somar', kind: 'function' },
+        probe: { type: 'projectValue' },
+      },
+    ])
+    expect(result.roles?.[0]?.target.file).toBe('calculo.py')
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})

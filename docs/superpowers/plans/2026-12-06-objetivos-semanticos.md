@@ -1935,3 +1935,23 @@ migração completa de critérios com backup/CAS/reconciliação do inventário 
 outras frentes, integração local/remota em staging e qualificação atual para produção.
 Não ativar este lote separado nem usar o parser nominal como fallback. Sem mudanças
 em dados/cursos/projetos/progresso/recompensas ou implantação nesta execução.
+
+
+#### Em execução — identidade de arquivos pelo grafo de imports (10/12)
+
+Causa: o resolvedor de papéis ainda usa path físico como papel do arquivo. Preparar
+um papel por arquivo carregado, com entrypoint como raiz comprovada pelo snapshot.
+Expor no namespace o grafo dos imports efetivamente projetados, antes de aliases
+serem sobrescritos; não reconstruir imports por grafia nem importar para descobrir.
+
+Mapear dependências próprias a partir das raízes já correspondentes, com assinatura
+alpha de declarações/API canônica para separar vizinhos e unicidade de vizinhos como
+candidato de execução quando algoritmos mudam. Aplicar propostas por rodada com
+bijeção, orçamento e empate técnico. Não usar mesmo filename como desempate nem
+arquivos não alcançados como semente. Initial/solution conservam paths/revisões reais;
+a normalização de papéis é privada e nunca reescreve arquivos/snapshots.
+
+Ligar esse mapa à resolução atual de papéis e imports, selando também os SDKs das
+referências usadas. Falta/ambiguidade não viram aprovação. Testes primeiro no GitHub,
+Core/Members, grafos nativos e imagem com files renomeados. Observar o programa
+original com nomes/SHAs reais, sem materializar modelos privados no observador.
