@@ -134,7 +134,7 @@ test('project sprite frames explicitly distinguish a presented pose from no grap
 
 test('only sprite observations carry graphical poses, preserving legacy sprite responses', () => {
   const pose = { x: 1, y: 2, frame: 3, generation: 1, errors: 0, paused: false }
-  const value = { type: 'value', observed: { found: true, value: 7 } }
+  const value = { type: 'value' as const, observed: { found: true, value: 7 } }
   for (const graphical of [pose, null])
     expect(() =>
       readStudioPythonMissionFrameObservation({ observation: value, pose: graphical }),
