@@ -47,6 +47,7 @@ import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { currentGuardianAuthorityPredicate } from './guardian-authority-state'
+import { readForOwnRegularSession } from './own-regular-read'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
   PROFILE_MERGE_HOLDING_STATES,
@@ -109,8 +110,7 @@ async function ownerForRemoval(
   return owner ?? null
 }
 
-/** A confirmação própria não vira guarda. A operação parental conserva seu formato histórico. */
-async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Date) {
+function removalConfirmation(row: Row): LearnerRemovalConfirmationRecord | null {
   const parsed = LearnerRemovalConfirmationRecordSchema.safeParse(row.confirmationRecord)
   if (
     !parsed.success ||
@@ -121,8 +121,16 @@ async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Dat
     Date.parse(parsed.data.eraseAfter) !== row.eraseAfter.getTime() ||
     learnerRemovalPurposeHash(parsed.data) !== row.purposeHash
   )
+    return null
+  return parsed.data
+}
+
+/** A confirmação própria não vira guarda. A operação parental conserva seu formato histórico. */
+async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Date) {
+  const confirmation = removalConfirmation(row)
+  if (!confirmation)
     return { allowed: false, until: null, canRestore: false, reason: 'invalid_confirmation' }
-  if (parsed.data.author) {
+  if (confirmation.author) {
     // Depois da confirmação, bloquear o login não cancela o pedido já registrado. Recuperação
     // muda a versão do vínculo; o pedido anterior então deixa de autorizar os pares.
     const [owner] = await tx
@@ -132,7 +140,7 @@ async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Dat
         and(
           eq(profileAdultOwners.profileId, row.profileId),
           eq(profileAdultOwners.userId, row.requestedBy),
-          eq(profileAdultOwners.version, parsed.data.author.ownershipVersion),
+          eq(profileAdultOwners.version, confirmation.author.ownershipVersion),
           lte(profileAdultOwners.confirmedAt, row.requestedAt),
         ),
       )
@@ -563,35 +571,31 @@ export class DrizzleLearnerRemovalRepository {
 
   async readOwn(input: RegularSessionActor, profileId: string): Promise<LearnerRemovalView | null> {
     const actor = ownerActor(input)
-    return this.db.transaction(
-      async (tx) => {
-        const now = this.clock()
-        const regular = await readCurrentRegularSession(tx, { actor }, now)
-        if (
-          !regular ||
-          regular.app === 'escola' ||
-          (regular.authenticatedAt && regular.authenticatedAt > now)
-        )
-          throw new UnauthorizedError('Entre na sua própria conta para continuar.')
-        if (!(await ownerForRemoval(tx, actor.userId, profileId, now)))
-          throw new ProfileNotFoundError()
-        const [row] = await tx
-          .select()
-          .from(operations)
-          .where(eq(operations.profileId, profileId))
-          .orderBy(desc(operations.requestedAt), desc(operations.id))
-          .limit(1)
-        const completed = this.clock().getTime()
-        if (
-          !Number.isFinite(completed) ||
-          completed < now.getTime() ||
-          completed >= Math.min(now.getTime() + 2_000, regular.expiresAt.getTime())
-        )
-          throw new LearnerRemovalPurposeUnavailableError()
-        return row ? viewOf(row) : null
-      },
-      { isolationLevel: 'repeatable read', accessMode: 'read only' },
-    )
+    const target = IdentityUuidSchema.parse(profileId)
+    return readForOwnRegularSession(this.db, this.clock, actor, async (tx, { now, budget }) => {
+      await budget()
+      const owner = await ownerForRemoval(tx, actor.userId, target, now)
+      await budget()
+      const [row] = await tx
+        .select()
+        .from(operations)
+        .where(eq(operations.profileId, target))
+        .orderBy(desc(operations.requestedAt), desc(operations.id))
+        .limit(1)
+      // O finalizador apaga perfil e titularidade. Só a confirmação própria íntegra
+      // conserva acesso ao recibo mínimo; ela não restaura o vínculo nem o conteúdo.
+      if (
+        !owner &&
+        (row?.state !== 'finalized' ||
+          row.requestedBy !== actor.userId ||
+          !row.finalizedAt ||
+          row.finalizedAt < row.eraseAfter ||
+          row.finalizedAt > now ||
+          removalConfirmation(row)?.author?.kind !== 'adult_learner')
+      )
+        throw new ProfileNotFoundError()
+      return row ? viewOf(row) : null
+    })
   }
 
   /**
