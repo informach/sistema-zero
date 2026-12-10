@@ -1515,3 +1515,39 @@ Depois, composição do julgamento e leitores de todos os destinos, migração c
 backup/CAS e confronto do catálogo vivo, desempenho e integração/qualificação
 completa das stagings. Sem promoções parciais ou duas implementações finais do
 avaliador; SDKs imutáveis compatíveis continuam sendo um assunto separado.
+
+
+## Raízes locais Python — aceite nativo de 10/12
+
+Fonte `b8afc636d7928e1c3519b6d8707bff7e1e32ee2d`, corpus
+[48600681375](https://github.com/informach/sistema-zero/actions/runs/48600681375)
+APROVADO: 35 casos de resolução, 17 execuções reais, quatro veredictos canônicos.
+Os oito casos novos cobrem parâmetros, métodos, dois parâmetros coerentes ou
+incoerentes, sombra de closure, modo de escrita, propriedade incompatível e
+ambiguidade apesar do nome original. Nenhum callback de identidade de módulo é
+admitido para essas raízes locais. Negativo na fonte86543d3d46/run48600296362.
+A identidade alfa conserva path/mode e o vínculo léxico; não renomeia propriedades,
+não observa objeto local runtime e não aprova a solução por assinatura.
+
+A mudança exige novo fingerprint do host. O gate48600681355 recusou o perfil
+anterior como esperado; a matriz/imagem novas ainda não estão qualificadas.
+Geração remota automática48601077069, após incluir as fontes de produção diretas
+no gatilho do gerador. Dispatch manual retorna500/erro de resposta vazia. Sem
+benchmark, integração/deploy, alteração de dados/progresso ou geração local.
+
+
+Passos de geração/conferência remotos de48601077069 aprovados na fonte2506f2d27e.
+Perfil importado sem geração local:
+`e7391370a5b9b03e8d7ef1cb2219f4a3e740975c109df6e60b18c3cd1ad2d9e6`.
+Somente o JSON do perfil mudou; sete contratos runtime e dois de cena comparados
+byte a byte iguais. As fontes da ponte SDK não mudaram; a distribuição candidata anterior é37269654….
+O hash do próximo build ainda deve ser conferido nos recibos.
+O job contracts149345767120 da fonte b8afc636d7 passou os168 contratos focais
+(20+57+52+21+18); os tipos/ciclo e o resultado agregado da rodada são gates
+separados, assim como a matriz/imagem na fonte já com o perfil novo.
+
+
+Fonte com perfil importado210d6497470374246b9526f4f72621c79272dc98. Matriz automática
+48601688727 e perfil48601688704 aguardando execução. Dispatch completo e imagem
+nessa fonte retornaram HTTP500 sem criar rodada; gates continuam pendentes, sem
+reaproveitar a imagem anterior como qualificação desta mudança. Trabalho isolado.

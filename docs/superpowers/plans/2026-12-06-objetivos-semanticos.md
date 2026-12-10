@@ -21,6 +21,12 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
+**Incremento mais recente:** acessos por parâmetros/raízes locais têm aceite nativo
+(35 casos, 17 execuções). O perfil novo foi gerado remotamente; matriz/imagem dessa
+nova fonte ainda pendentes. A imagem aprovada de Turtle/Actor/pygame é da fonte
+anterior a esse incremento e não substitui sua qualificação final.
+
+
 | Entrega | Situação comprovada | O que ainda impede encerrar |
 |---|---|---|
 | Inventário |150 manifestos,1974 objetivos,64 fontes TS e zero falhas no inventário v3 | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
@@ -28,7 +34,7 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48593863040 e imagem48595161150 aprovados; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
-| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado;168 contratos focais e matriz1169 aprovados | Objetos/raízes locais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções, 168 contratos focais; matriz anterior1169 aprovada | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos, nova matriz/imagem e julgamento integrado |
 | Sondas Python por instância | Ponte/frame qualificados em48595161150:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadoria candidata48595161150 e SDK anterior no job149305759166 aprovados | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
@@ -2606,3 +2612,59 @@ nativos cobrem parâmetros, métodos, dois parâmetros, sombra de closure, modos
 propriedade incompatível, uso incoerente e ambiguidade com nome original.
 Primeiro executar o negativo no GitHub, depois a correção e corpus/matriz.
 O motor continua isolado; sem alterações de catálogo, dados ou implantação.
+
+
+Negativo comprovado na fonte `86543d3d46741a05ef87e0f37e1c900bf2df88e2`:
+[48600296362](https://github.com/informach/sistema-zero/actions/runs/48600296362),
+job native149344292692. O compilador nativo produziu as evidências, o corpus de
+namespace existente passou e o resolvedor lançou ProjectSymbolResolutionError
+na ampliação de raízes locais. A implementação `b8afc636d7` indexa os acessos
+nativos e usa a mesma numeração alfa dos bindings locais, preservando path/mode.
+O harness agora também exige zero callbacks de identidade de módulo nesses
+casos, registra o identificador de cada caso e exige35 cenários nativos.
+
+Qualificação da alteração ainda pendente. O novo fingerprint do host precisa
+ser gerado remotamente e importado antes da matriz/imagem finais. As primeiras duas tentativas
+de dispatch do gerador retornaram HTTP500 do GitHub, sem criar execução; não
+substituir a geração por um hash local. A suíte nativa da correção está em48600681375.
+
+
+**Aceite nativo deste incremento:** corpus
+[48600681375](https://github.com/informach/sistema-zero/actions/runs/48600681375)
+APROVADO na fonte `b8afc636d7928e1c3519b6d8707bff7e1e32ee2d`.
+35 casos de resolução, 17 execuções nativas reais e quatro veredictos canônicos;
+os oito casos novos passaram. O harness exige zero consultas de identidade de
+módulo para locais. Tipos Core e do harness de namespace, banco de testes do
+compilador e demais contratos nativos passaram na mesma rodada. Sem benchmark novo.
+
+O gate de perfil da rodada48600681355 recusou corretamente o fingerprint anterior;
+essa rodada não qualifica a nova matriz. A geração remota passou a observar também
+as fontes de produção diretamente lidas por validation-profile.ts, excluindo testes.
+Mudança de CI em `2506f2d27e`; geração automática48601077069 aguardando executor.
+Nenhum teste foi dispensado e nenhum hash foi produzido na máquina local.
+
+Limite mantido: a assinatura de acesso local só identifica o papel estrutural da
+função. Objetos locais observáveis, aliases gerais, campos privados renomeados,
+SDK implícito, fluxo/conceitos e julgamento integrado continuam pendentes. O
+próximo gate imediato é importar o perfil e qualificar matriz/imagem da fonte
+nova. As chamadas manuais de Actions estão retornando500/erro de resposta vazia;
+registrar resultado final quando o serviço permitir novas rodadas.
+
+
+Perfil gerado e conferido nos passos remotos de48601077069, fonte
+`2506f2d27e8c85db6daecd00d342957e7d8bd3a1`:
+`e7391370a5b9b03e8d7ef1cb2219f4a3e740975c109df6e60b18c3cd1ad2d9e6`.
+Baixados apenas os dois artefatos pequenos. Sete contratos runtime e dois de cena
+permaneceram byte a byte iguais; somente validation-profile.json mudou e foi
+copiado do artefato. Não houve geração local nem alteração da distribuição SDK.
+
+
+**Checkpoint para continuidade:** fonte com o perfil importado
+`210d6497470374246b9526f4f72621c79272dc98`. A matriz automática48601688727 e a
+conferência automática do perfil48601688704 estão na fila. Tentativas de disparar
+objectives-semantic.yml completo e studio-runtime-image.yml nessa fonte retornaram
+HTTP500, sem criar rodadas. Não dispensar tipos/observador nem reutilizar a imagem
+91218d59… como aceite desse incremento. Retomar pelos resultados automáticos,
+depois disparar matriz completa e imagem, inspecionar recibos e confrontar SDK.
+O código produtivo novo não mudou desde b8afc636d7; commits posteriores são CI,
+perfil gerado e documentação. Nenhuma integração em staging ou produção realizada.

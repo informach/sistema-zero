@@ -2180,3 +2180,13 @@ de módulo/sprite/frame. Um SDK anterior que só forneça pose derivada de rect 
 é admitido como se trouxesse a evidência nova. Turtle/pgzero não herdam essa
 exigência específica. A condição é compartilhada por Core, Members e sessão.
 Não interpretar uma pose como visibilidade pixel a pixel ou conceito aprovado.
+
+
+Assinaturas Python com raiz local (10/12, nativo qualificado; matriz/imagem pendentes):
+prepareStudioPythonRoleResolution usa o binding léxico nativo da raiz junto ao
+mesmo índice alfa dos tokens binding para path/mode de acesso. Conserva nomes
+literais de atributos/APIs e read/write/update/delete; não consulta curadoria de
+módulo para uma raiz local, mesmo homônima a import global. Isto identifica o
+papel estrutural de uma função, não objeto runtime, propriedade renomeada ou
+correção. As sondas/namespace públicos continuam restritos aos módulos próprios
+atestados, e acessos com raiz de módulo mantêm a exigência de identidade curada.
