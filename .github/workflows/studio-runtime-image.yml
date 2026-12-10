@@ -113,6 +113,13 @@ jobs:
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
+          name: namespace-probes-receipts-${{ github.sha }}
+          path: .cache/studio-python-l0/namespace-probes-docker/**/receipt.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
           name: sdk-curation-receipts-${{ github.sha }}
           path: |
             .cache/studio-python-l0/sdk-curation-docker/**/receipt.json

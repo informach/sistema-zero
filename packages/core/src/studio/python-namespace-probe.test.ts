@@ -52,13 +52,15 @@ function facts(module?: string, member?: string) {
 }
 async function fixture(options: { copied?: boolean; legacy?: boolean } = {}) {
   const original = await currentPythonDeployment()
+  const python = original.release.manifest.python
+  if (!python) throw new Error('Python fixture required')
   const features = options.legacy
     ? [PYTHON_PROJECT_MISSION_FEATURE]
     : [PYTHON_PROJECT_MISSION_FEATURE, PYTHON_PROJECT_MODULE_PROBES_FEATURE]
   const distribution = { ...original.distribution, features }
   const release = await createStudioRuntimeRelease({
     ...original.release.manifest,
-    python: { ...original.release.manifest.python, features },
+    python: { ...python, features },
   })
   const selection = {
     profileId: release.profileId,

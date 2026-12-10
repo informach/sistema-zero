@@ -26,6 +26,11 @@ import {
   type StudioPythonSourceInputId,
   verifyStudioPythonSourceBatchReport,
 } from '@sistemazero/core/studio/python-source-analysis'
+import {
+  prepareStudioPythonRoleResolution,
+  type StudioPythonRoleRequest,
+  type StudioPythonRoleTarget,
+} from '@sistemazero/core/studio/python-symbol-roles'
 import { z } from 'zod'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { PythonObjectiveSourceAnalysisService } from './python-objective-source-analysis.service'
@@ -41,11 +46,18 @@ const resultReceipt = z.strictObject({
   modules: z.array(z.unknown()),
   lookups: z.array(z.unknown()),
   probes: z.array(z.unknown()).optional(),
+  roles: z.array(z.unknown()).optional(),
 })
 
 type SourceService = Pick<PythonObjectiveSourceAnalysisService, 'analyze'>
 type SdkLease = Awaited<ReturnType<typeof curateStudioPythonSdk>>
 type Lookup = { module: string; path: readonly string[]; probe?: StudioPythonNamespaceProbeRecipe }
+type RoleBinding = {
+  lookupIndex: number
+  reference: StudioPythonRoleRequest
+  target: Extract<StudioPythonRoleTarget, { status: 'mapped' }>
+}
+
 type NamespaceResult = {
   version: 1
   inputId: StudioPythonSourceInputId
@@ -55,6 +67,7 @@ type NamespaceResult = {
   modules: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['modules']>
   lookups: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['lookup']>[]
   probes?: { lookupIndex: number; probe: StudioPythonMissionProbe }[]
+  roles?: RoleBinding[]
 }
 
 /** Server-only declaration coordinator. This is NOT an objective grader or an
@@ -98,6 +111,7 @@ export class PythonObjectiveNamespaceService {
       string,
       Awaited<ReturnType<typeof verifyStudioPythonDeployment>>
     >()
+    let symbolResolver: ReturnType<typeof prepareStudioPythonRoleResolution> | undefined
     let closed = false
     let retirement: Promise<void> | undefined
     let pending: Promise<unknown> | undefined
@@ -122,6 +136,7 @@ export class PythonObjectiveNamespaceService {
         imports.clear()
         issuedResults.clear()
         originalDeployments.clear()
+        symbolResolver = undefined
       })()
       retirement = next
       try {
@@ -267,134 +282,223 @@ export class PythonObjectiveNamespaceService {
         await check()
         return lease
       }
-      return {
-        contextSha256,
-        async resolve(id: StudioPythonSourceInputId, requested: readonly Lookup[]) {
-          if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
-          // Detach all requested paths before the first await. Fixed upper bounds
-          // prevent an unbounded host request even before namespace validation.
-          if (requested.length > 1024 || requested.some((item) => item.path.length > 64))
+      const resolveNamespace = async (
+        id: StudioPythonSourceInputId,
+        requested: readonly Lookup[],
+        roles?: RoleBinding[],
+      ) => {
+        if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
+        // Detach all requested paths before the first await. Fixed upper bounds
+        // prevent an unbounded host request even before namespace validation.
+        if (requested.length > 1024 || requested.some((item) => item.path.length > 64))
+          throw new StudioPythonProjectCheckUnavailableError()
+        const lookups = requested.map((item) => ({
+          module: item.module,
+          path: [...item.path],
+          ...(item.probe !== undefined
+            ? {
+                probe: StudioPythonNamespaceProbeRecipeSchema.parse(
+                  copyStudioProjectJson(item.probe),
+                ),
+              }
+            : {}),
+        }))
+        const run = async () => {
+          await check()
+          await source.attest()
+          const target = batch.inputs.find((item) => item.id === id)?.snapshot
+          const analysis = report.inputs.find((item) => item.id === id)
+          if (!target || analysis?.status !== 'passed')
             throw new StudioPythonProjectCheckUnavailableError()
-          const lookups = requested.map((item) => ({
-            module: item.module,
-            path: [...item.path],
-            ...(item.probe !== undefined
-              ? {
-                  probe: StudioPythonNamespaceProbeRecipeSchema.parse(
-                    copyStudioProjectJson(item.probe),
-                  ),
-                }
-              : {}),
-          }))
-          const run = async () => {
+          const recipeRequests = lookups.flatMap((item, lookupIndex) =>
+            item.probe === undefined
+              ? []
+              : [
+                  {
+                    lookupIndex,
+                    selector: { module: item.module, path: item.path },
+                    recipe: item.probe,
+                  },
+                ],
+          )
+          const deployment = recipeRequests.length ? await originalDeployment(id) : undefined
+          if (
+            deployment &&
+            !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE)
+          )
+            throw new StudioPythonProjectCheckUnavailableError()
+          const facts = new Map(analysis.files.map((file) => [file.path, file.structure?.bindings]))
+          let lease = sdkLeases.get(id) ?? (await curate(id, []))
+          for (;;) {
             await check()
-            await source.attest()
-            const target = batch.inputs.find((item) => item.id === id)?.snapshot
-            const analysis = report.inputs.find((item) => item.id === id)
-            if (!target || analysis?.status !== 'passed')
-              throw new StudioPythonProjectCheckUnavailableError()
-            const recipeRequests = lookups.flatMap((item, lookupIndex) =>
-              item.probe === undefined
-                ? []
-                : [
-                    {
-                      lookupIndex,
-                      selector: { module: item.module, path: item.path },
-                      recipe: item.probe,
+            await lease.attest()
+            try {
+              const namespace = prepareStudioPythonNamespace({
+                revision: target.revision,
+                runtimeManifestSha256: target.configuration.runtime.manifestSha256,
+                compilerFeatures: features,
+                entrypoint: target.configuration.python.entrypoint,
+                directories: target.directories,
+                files: target.files.map((file) => ({
+                  path: file.path,
+                  ...(facts.get(file.path) ? { bindings: facts.get(file.path) } : {}),
+                })),
+                sdk: lease.sdk,
+                discoverSdk: true,
+              })
+              const prepared = deployment
+                ? await prepareStudioPythonNamespaceProbes({
+                    snapshot: target,
+                    originalDeployment: {
+                      release: deployment.release,
+                      distribution: deployment.distribution,
                     },
-                  ],
-            )
-            const deployment = recipeRequests.length ? await originalDeployment(id) : undefined
-            if (
-              deployment &&
-              !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE)
-            )
-              throw new StudioPythonProjectCheckUnavailableError()
-            const facts = new Map(
-              analysis.files.map((file) => [file.path, file.structure?.bindings]),
-            )
-            let lease = sdkLeases.get(id) ?? (await curate(id, []))
-            for (;;) {
+                    namespace,
+                    requests: recipeRequests.map(({ selector, recipe }) => ({
+                      selector,
+                      recipe,
+                    })),
+                  })
+                : []
+              const probes = prepared.map((probe, index) => {
+                const selected = recipeRequests[index]
+                if (!selected) throw new StudioPythonProjectCheckUnavailableError()
+                return { lookupIndex: selected.lookupIndex, probe }
+              })
+              const content = {
+                version: 1 as const,
+                inputId: id,
+                contextSha256,
+                sdkReceiptSha256: lease.receipt.receiptSha256,
+                modules: namespace.modules(),
+                lookups: lookups.map((item) => namespace.lookup(item)),
+                ...(probes.length ? { probes } : {}),
+                ...(roles?.length ? { roles: structuredClone(roles) } : {}),
+              }
+              const resultSha256 = await sha256Hex(canonicalJson(content))
               await check()
               await lease.attest()
-              try {
-                const namespace = prepareStudioPythonNamespace({
-                  revision: target.revision,
-                  runtimeManifestSha256: target.configuration.runtime.manifestSha256,
-                  compilerFeatures: features,
-                  entrypoint: target.configuration.python.entrypoint,
-                  directories: target.directories,
-                  files: target.files.map((file) => ({
-                    path: file.path,
-                    ...(facts.get(file.path) ? { bindings: facts.get(file.path) } : {}),
-                  })),
-                  sdk: lease.sdk,
-                  discoverSdk: true,
-                })
-                const prepared = deployment
-                  ? await prepareStudioPythonNamespaceProbes({
-                      snapshot: target,
-                      originalDeployment: {
-                        release: deployment.release,
-                        distribution: deployment.distribution,
-                      },
-                      namespace,
-                      requests: recipeRequests.map(({ selector, recipe }) => ({
-                        selector,
-                        recipe,
-                      })),
-                    })
-                  : []
-                const probes = prepared.map((probe, index) => {
-                  const selected = recipeRequests[index]
-                  if (!selected) throw new StudioPythonProjectCheckUnavailableError()
-                  return { lookupIndex: selected.lookupIndex, probe }
-                })
-                const content = {
-                  version: 1 as const,
-                  inputId: id,
-                  contextSha256,
-                  sdkReceiptSha256: lease.receipt.receiptSha256,
-                  modules: namespace.modules(),
-                  lookups: lookups.map((item) => namespace.lookup(item)),
-                  ...(probes.length ? { probes } : {}),
-                }
-                const resultSha256 = await sha256Hex(canonicalJson(content))
-                await check()
-                await lease.attest()
-                await source.attest()
-                await check()
-                if (!issuedResults.has(resultSha256) && issuedResults.size >= 1024)
-                  throw new StudioPythonProjectCheckUnavailableError()
-                issuedResults.set(resultSha256, {
-                  inputId: id,
-                  sdkReceiptSha256: lease.receipt.receiptSha256,
-                })
-                return { ...content, resultSha256 }
-              } catch (error) {
-                if (!(error instanceof StudioPythonSdkNamespaceRequiredError)) throw error
-                const previous = imports.get(id) ?? []
-                if (previous.includes(error.module))
-                  throw new StudioPythonProjectCheckUnavailableError()
-                // Each retry adds a distinct, reached namespace. The canonical
-                // SDK request budget bounds convergence; unavailable inventory
-                // remains technical failure, never a child's incorrect objective.
-                const next = StudioPythonSdkImportsSchema.parse([...previous, error.module].sort())
-                lease = await curate(id, next)
-              }
+              await source.attest()
+              await check()
+              if (!issuedResults.has(resultSha256) && issuedResults.size >= 1024)
+                throw new StudioPythonProjectCheckUnavailableError()
+              issuedResults.set(resultSha256, {
+                inputId: id,
+                sdkReceiptSha256: lease.receipt.receiptSha256,
+              })
+              return { ...content, resultSha256 }
+            } catch (error) {
+              if (!(error instanceof StudioPythonSdkNamespaceRequiredError)) throw error
+              const previous = imports.get(id) ?? []
+              if (previous.includes(error.module))
+                throw new StudioPythonProjectCheckUnavailableError()
+              // Each retry adds a distinct, reached namespace. The canonical
+              // SDK request budget bounds convergence; unavailable inventory
+              // remains technical failure, never a child's incorrect objective.
+              const next = StudioPythonSdkImportsSchema.parse([...previous, error.module].sort())
+              lease = await curate(id, next)
             }
           }
-          const operation = run()
-          pending = operation
-          try {
-            return await operation
-          } catch (error) {
-            if (pending === operation) pending = undefined
-            if (!closed) await retire()
-            throw error
-          } finally {
-            if (pending === operation) pending = undefined
+        }
+        const operation = run()
+        pending = operation
+        try {
+          return await operation
+        } catch (error) {
+          if (pending === operation) pending = undefined
+          if (!closed) await retire()
+          throw error
+        } finally {
+          if (pending === operation) pending = undefined
+        }
+      }
+      return {
+        contextSha256,
+        resolve: (id: StudioPythonSourceInputId, requested: readonly Lookup[]) =>
+          resolveNamespace(id, requested),
+        async resolveSymbols(
+          requests: readonly {
+            symbol: StudioPythonRoleRequest
+            probe?: StudioPythonNamespaceProbeRecipe
+          }[],
+        ) {
+          if (pending || closed || requests.length < 1 || requests.length > 1024)
+            throw new StudioPythonProjectCheckUnavailableError()
+          if (!symbolResolver) {
+            const roleFiles = (id: StudioPythonSourceInputId) => {
+              const analysis = report.inputs.find((item) => item.id === id)
+              if (analysis?.status !== 'passed')
+                throw new StudioPythonProjectCheckUnavailableError()
+              return analysis.files.map((file) => {
+                if (!file.structure) throw new StudioPythonProjectCheckUnavailableError()
+                return { path: file.path, bindings: file.structure.bindings }
+              })
+            }
+            symbolResolver = prepareStudioPythonRoleResolution({
+              current: roleFiles('learner'),
+              references: report.inputs
+                .filter((item) => item.id !== 'learner')
+                .map((item) => roleFiles(item.id)),
+            })
           }
+          const selections = requests.map(({ symbol, probe }, lookupIndex) => {
+            const reference = { file: symbol.file, name: symbol.name, kind: symbol.kind }
+            const recipe =
+              probe === undefined
+                ? undefined
+                : StudioPythonNamespaceProbeRecipeSchema.parse(copyStudioProjectJson(probe))
+            const target = symbolResolver?.(reference)
+            // Imported bindings and absent roles need the full program resolver.
+            // Never guess their identity from a model spelling or load a module.
+            if (reference.kind === 'import' || target?.status !== 'mapped')
+              throw new StudioPythonProjectCheckUnavailableError()
+            return { reference, target, recipe, lookupIndex }
+          })
+          // One import projection plus one batched result/probe preparation for
+          // all criteria, rather than two full traversals per objective.
+          const inspected = await resolveNamespace('learner', [])
+          const modulesByFile = new Map<string, typeof inspected.modules>()
+          for (const module of inspected.modules) {
+            if (module.source !== 'project' || module.file === null) continue
+            const group = modulesByFile.get(module.file) ?? []
+            group.push(module)
+            modulesByFile.set(module.file, group)
+          }
+          const lookups = selections.map(({ target, recipe }) => {
+            const modules = modulesByFile.get(target.file)
+            if (modules?.length !== 1) throw new StudioPythonProjectCheckUnavailableError()
+            const module = modules[0]
+            if (!module) throw new StudioPythonProjectCheckUnavailableError()
+            return {
+              module: module.module,
+              path: [target.name],
+              ...(recipe ? { probe: recipe } : {}),
+            }
+          })
+          const result = await resolveNamespace(
+            'learner',
+            lookups,
+            selections.map(({ reference, target, lookupIndex }) => ({
+              reference,
+              target,
+              lookupIndex,
+            })),
+          )
+          if (
+            selections.some(({ target, lookupIndex }) => {
+              const lookup = result.lookups[lookupIndex]
+              return (
+                lookup?.status !== 'candidate' ||
+                lookup.storage.file !== target.file ||
+                lookup.storage.name !== target.name ||
+                lookup.storage.binding !== target.binding
+              )
+            })
+          ) {
+            await retire()
+            throw new StudioPythonProjectCheckUnavailableError()
+          }
+          return result
         },
         async attest(results: readonly NamespaceResult[]) {
           if (pending || closed || results.length > 1024)

@@ -994,3 +994,54 @@ test('changed original deployment and withdrawn access cannot release executable
     expect(f.sdkRequests).toHaveLength(0)
   }
 })
+
+test('private file-local symbol mapping connects a model spelling to the learner storage and seals the generated probe', async () => {
+  const f = await fixture(true, 'supported')
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Facts required')
+        const symbol = file.structure.bindings.symbols[0]
+        if (!symbol) throw new Error('Symbol required')
+        symbol.name = input.id === 'learner' ? 'renamed' : 'original'
+        symbol.definitions = [
+          {
+            kind: 'variable',
+            scope: 's0',
+            category: 'number',
+            tokens: [['shape', 'a'.repeat(64)]],
+          },
+        ]
+      }
+    return output
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'variable' },
+        probe: { type: 'projectValue' },
+      },
+    ])
+    expect(result.roles).toMatchObject([
+      {
+        reference: { name: 'original' },
+        target: { status: 'mapped', name: 'renamed', binding: 'b0' },
+      },
+    ])
+    expect(result.probes![0]).toMatchObject({
+      probe: {
+        type: 'projectValue',
+        address: { path: ['renamed'], modules: [{ name: '__main__', file: 'main.py' }] },
+      },
+    })
+    await lease.attest([result])
+    const changed = structuredClone(result)
+    changed.roles![0]!.target.name = 'other'
+    await expect(lease.attest([changed])).rejects.toThrow()
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})

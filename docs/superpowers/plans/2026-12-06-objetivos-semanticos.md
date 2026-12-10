@@ -1802,3 +1802,19 @@ Este lote prepara sondas e qualifica a ligação dos componentes. Não conclui m
 entre arquivos renomeados/APIs/SDKs diferentes, caminhos de objetos/sprites/injeções
 posteriores, conceitos/fluxos locais nem o avaliador integrado de todos os destinos.
 Critérios/migração/desempenho público/meta15s e integração das stagings continuam gates.
+
+
+Atualização do lote de sondas: `resolveSymbols` conecta o resolvedor de papéis
+file-local aos nomes/storage do learner e prepara todos os objetivos em um lote.
+Uma projeção de módulos e um preparo de sondas para o conjunto, sem duas travessias
+por objetivo. Papéis, índices, sondas e mapeamentos são selados juntos na atestação.
+Não há tentativa pelo nome do modelo quando o papel está ausente/ambíguo, quando
+o módulo não foi carregado ou quando a mesma fonte tem duas instâncias candidatas.
+Imports e identidade entre arquivos renomeados continuam explicitamente pendentes.
+
+Primeira rodada na fonte e97f0bec13: contratos focais executados sem falha de teste;
+o compilador apontou fixture de release Python opcional sem guarda. Corrigida a
+fixture, sem cast. A matriz também recusou corretamente o perfil ainda antigo.
+Contratos/perfil gerados no GitHub em48524911172 foram importados por lista exata;
+SDK/gerados de cena não mudaram. Próxima rodada precisa qualificar tipos, o novo
+consumidor batched e a prova real da imagem. Nenhuma publicação ou integração.
