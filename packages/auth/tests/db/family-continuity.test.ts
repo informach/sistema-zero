@@ -290,6 +290,40 @@ describe.skipIf(!url)(
       expect((await repository.requestOwn(owner, s.profile.id, second.operationId)).state).toBe(
         'finalized',
       )
+      expect(await worker.readOwn(owner, s.profile.id)).toMatchObject({
+        operationId: second.operationId,
+        state: 'finalized',
+      })
+      expect(
+        await rejectionOf(() =>
+          worker.readOwn({ userId: s.parent.userId, sessionId: s.parent.sessionId }, s.profile.id),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      await db
+        .update(learnerRemovalOperations)
+        .set({ purposeHash: 'f'.repeat(64) })
+        .where(eq(learnerRemovalOperations.id, second.operationId))
+      expect(await rejectionOf(() => worker.readOwn(owner, s.profile.id))).toMatchObject({
+        code: 'PROFILE_NOT_FOUND',
+      })
+      await db
+        .update(learnerRemovalOperations)
+        .set({ purposeHash: operation.purposeHash })
+        .where(eq(learnerRemovalOperations.id, second.operationId))
+      await db
+        .update(refreshTokenFamilies)
+        .set({ app: 'escola' })
+        .where(eq(refreshTokenFamilies.id, owner.sessionId))
+      expect(await rejectionOf(() => worker.readOwn(owner, s.profile.id))).toBeInstanceOf(
+        UnauthorizedError,
+      )
+      await db
+        .update(refreshTokenFamilies)
+        .set({ app: 'familia', revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, owner.sessionId))
+      expect(await rejectionOf(() => worker.readOwn(owner, s.profile.id))).toBeInstanceOf(
+        UnauthorizedError,
+      )
       expect((await preflight.read(preflightRequest)).facts.profiles.total).toBe(0)
       expect((await confirm(await capture())).state).toBe('confirmed')
       expect((await new DrizzleUserRepository(db).findById(s.parent.userId))?.isActive()).toBe(true)
