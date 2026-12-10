@@ -2038,3 +2038,22 @@ viewer, rosterHash e continuação coerente. O limite 48 é por resposta, nunca 
 O módulo continua seguro para browser: o hash é calculado no Hub, sem crypto de servidor no DTO.
 A validação de transporte aplica-se a cada página; a coleção acumulada pela interface pode
 conter mais de 48 itens e não deve ser revalidada como uma única página de transporte.
+
+
+## Papéis de arquivos Python e grafo de imports (10/12, motor isolado)
+
+`studio/python-file-roles.ts`: correspondência privada entre arquivos de snapshots
+verificados. Entry point é raiz pela configuração; demais papéis exigem namespace
+próprio do host, fonte/SDK atestados. `StudioPythonFileNamespaceRequiredError` pede
+a projeção quando ela ainda não existe; não é erro do aluno nem fallback por nome.
+`target`, `modelFile` e `reached` não importam nem executam programas. `pairs` devolve
+cópias. Nomes/paths são retornados para preparar sondas dos arquivos REAIS, nunca
+reescritos no projeto. Um candidato precisa ser observado/julgado depois.
+
+`prepareStudioPythonNamespace.importGraph()` conserva a origem de cada import no
+instante da projeção, mesmo quando o alias depois é sobrescrito. O histórico é por
+import, não por exportação de star; retorna registros copiados. Work/bytes continuam
+limitados. `STUDIO_PYTHON_NAMESPACE_MODULES_MAX` é o único teto conjunto de módulos
+SDK/próprios/namespace, compartilhado com o mapeador. O teto do inventário só do SDK
+é separado. Empate e duas instâncias do mesmo arquivo nunca são resolvidos por
+filename. Qualificação e limites atuais no plano dos objetivos semânticos.

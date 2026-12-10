@@ -592,3 +592,18 @@ própria importada antes da substituição no helper. A cópia importada conserv
 mesmo quando o helper passa a subtrair. São componentes reais/SDK/navegador; o
 mapeador de imports do serviço Members tem controles separados de transporte e
 recibos. Não representar esse smoke como fluxo público completo/S2S hospedado.
+
+
+Prova de arquivos renomeados (10/12, candidata): `python-namespace-probes-smoke.ts`
+executa os controles de função correta/errada com caminhos originais e renomeados.
+Compila três snapshots, cura o SDK original de cada input sem fontes do projeto,
+relaciona os arquivos pelo grafo e usa nomes/SHAs reais nas sondas. Os modelos
+privados ficam fora do observador. São4 cenários/20 observações; a prova não é
+aceite de interface, autorização hospedada ou medição de espera do aluno.
+
+`python-file-roles-regression.ts` roda apenas no GitHub, acionado pela entrada
+`file_roles_negative` da matriz semântica. Usa um snapshot imutável do namespace
+somente no runner de QA para exigir falha pelo limite antigo do histórico star,
+recusa erro de fixture como evidência, restaura os bytes atuais em finally e exige
+sucesso no mesmo teste. A fonte restaurada passa depois pelo perfil normal. Não
+publica código antigo nem cria implementação alternativa no produto.

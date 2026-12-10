@@ -6051,8 +6051,8 @@ como fallback. O chamador continua obrigado a atestar e retirar em finally.
 `prepareStudioPythonNamespaceProbes` confere snapshot/deployment uma vez por lote
 e usa trace O(path) para provar cada dono do endereço. Copiar um escalar entre
 módulos exige ler a cópia, não sua declaração de origem. Não importa módulos para
-observar. Caminhos por SDK/objetos/namespace e matching entre arquivos renomeados
-seguem pendentes. Sonda preparada não é execução nem aprovação pedagógica.
+observar. Caminhos por SDK/objetos/namespace seguem pendentes. Arquivos renomeados usam
+o mapeador privado descrito abaixo. Sonda preparada não é execução nem aprovação pedagógica.
 
 
 Imports na resolução privada (10/12, isolado): `resolveSymbols` aceita papel
@@ -6072,7 +6072,36 @@ de curadoria fria quando há receita. Arquivos/módulos/símbolos são indexados
 vez por lote; evitar matriz objetivo×binding ou scans por prefixo. Os limites de
 1024 consultas/candidatos e2 dependências privadas são explícitos.
 
-Escopo ainda file-local para o storage: importado pode vir de outro módulo próprio,
-mas o arquivo onde o alias é guardado precisa corresponder ao arquivo de referência.
-Não cobre nomes de arquivos diferentes, module como valor final, star/nomes implícitos
+O storage exige correspondência por papel entre arquivos, conforme o mapeador
+descrito abaixo. Importado pode vir de outro módulo próprio; caminhos físicos
+podem ser diferentes. Não cobre module como valor final, star/nomes implícitos
 sem binding comprovado, objetos/sprites ou injeções tardias. Não ativar como grader.
+
+
+## Identidade de arquivos dos objetivos Python (10/12, candidata isolada)
+
+`resolveSymbols` relaciona arquivos pelo `prepareStudioPythonFileRoles`. O entrypoint
+vem da configuração imutável de cada snapshot; sua correspondência dispensa curar
+os SDKs das referências. Para outro arquivo, a demanda explícita de namespace
+carrega projeções verificadas dos três inputs e usa os imports já alcançados.
+`namespaceProjections` é privado ao lease, vinculado ao recibo do SDK, invalidado
+na troca de captura e limpo na retirada. Não serializar funções/projeções em DTO.
+
+O mapeador propõe correspondências em rodadas com bijeção. Assinaturas independentes
+da grafia separam dependências distintas; uma única dependência pode ser candidata
+mesmo com outro algoritmo. Isso não aprova comportamento. Filename, ordem da fonte
+e arquivos não importados não desempatam a identidade. Empate/instância duplicada
+ou papel sem prova são falha técnica. Modelos e projetos conservam paths, bytes,
+revisões e configurações originais; a normalização só existe no resolvedor privado.
+
+Imports e papéis de declaração usam os mesmos arquivos lógicos. O storage final
+continua o arquivo REAL do learner: uma cópia importada é observada nela. Os SDKs
+de referência usados para identificar arquivos entram em `sdkDependencies`; expansão
+posterior invalida o resultado derivado. O SDK do learner também deve continuar o
+mesmo entre projeção e emissão. Não atualizar um digest sem refazer a identidade.
+
+Cobertura: entrypoint e dependências renomeados, cadeia/ciclo, vizinhos de assinaturas
+distintas, empate apesar de filename igual e arquivo antigo não alcançado. Não cobre
+reorganização arbitrária de funções entre arquivos, módulos/objetos como valor final,
+nomes implícitos/star sem binding, injeções tardias ou julgamento em todos os destinos.
+Continuam a atestação atual e `retire()` em finally, sem rotas públicas/ativação.

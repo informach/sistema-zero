@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, sondas e imports qualificados; julgamento e integração pendentes
+## Estado atual — 10/12, arquivos renomeados, sondas e imports qualificados; integração pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,12 +28,12 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python | Papéis file-local e projeção multi-arquivo qualificados; aliases de imports de SDK/funções próprias no Members:100 contratos focais e matriz1096 aprovados | Identidade entre arquivos renomeados, APIs implícitas/star sem binding, fluxo/conceitos locais e julgamento integrado |
-| Sondas Python por instância | Ponte qualificada na imagem48531304829:2 controles/10 observações, API do SDK e cópia de função; resultado errado no helper recusado sem invalidar a cópia correta | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
+| Resolvedor Python | Papéis de arquivos pelo grafo de imports, entrypoint/dependências renomeados e aliases comprovados;114 contratos focais e matriz1110 aprovados | Normalização geral de imports no grafo de símbolos, relações de pacotes, APIs implícitas/star sem binding, fluxo/conceitos locais e julgamento integrado |
+| Sondas Python por instância | Ponte qualificada na imagem48541702346:4 controles/20 observações, com caminhos originais e renomeados, API do SDK, valores e funções importadas; erro de comportamento recusado | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |100 contratos focais,8 controles sobre grafos nativos e6 casos SDK reais; imports canônicos, cópias e dependências de SDK de referência seladas; matriz completa48531299205 aprovada | Arranques entre alvos compatíveis, arquivos renomeados, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |114 contratos focais, namespace/file roles, cópias e dependências de SDK seladas;114 focais e matriz1110 em48541641144/48541697465 aprovados | Arranques entre alvos compatíveis, relações gerais de módulos/pacotes, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
@@ -1937,7 +1937,7 @@ Não ativar este lote separado nem usar o parser nominal como fallback. Sem muda
 em dados/cursos/projetos/progresso/recompensas ou implantação nesta execução.
 
 
-#### Em execução — identidade de arquivos pelo grafo de imports (10/12)
+#### Lote qualificado — identidade de arquivos pelo grafo de imports (10/12)
 
 Causa: o resolvedor de papéis ainda usa path físico como papel do arquivo. Preparar
 um papel por arquivo carregado, com entrypoint como raiz comprovada pelo snapshot.
@@ -1973,3 +1973,52 @@ abertos foram cancelados para a rodada seguinte; o focal parcial não é aceite 
 Outro controle registra100 imports star de256 exportações: histórico deve ter100
 entradas, sem multiplicar por exportação. A correção mantém o orçamento de trabalho
 e os valores projetados, sem baixar limite válido no percurso comum.
+
+
+Aceite final de arquivos por papel, fonte `8afd19526f8275566686219cb4798c08b6028da9`:
+
+- [Focal48541641144](https://github.com/informach/sistema-zero/actions/runs/48541641144)
+  APROVADO:30 Core(namespace/sondas/file roles),45 Members,21 protocolos e18
+  isolamento/ingress =114 contratos;2 wrappers workerd/SQLite e tipos Core,
+  Members, runtime e runtime.test.
+- [Matriz48541697465](https://github.com/informach/sistema-zero/actions/runs/48541697465)
+  COMPLETA APROVADA:1110 funcionais em25 grupos,5 PostgreSQL reais,3 inventário,
+  10 observador/navegador/ciclo, tipos Core/Studio/Members/Admin/runtime e runtime.test.
+  Inventário150 manifestos/1974 objetivos intacto; não equivale a migrar critérios.
+- [Nativo48541777130](https://github.com/informach/sistema-zero/actions/runs/48541777130)
+  APROVADO: corpus de grafos nativos preservado,53 projetos/109 relatórios/53
+  execuções isoladas, contratos novos incluídos. Nenhuma compilação local.
+- [Imagem48541702346](https://github.com/informach/sistema-zero/actions/runs/48541702346)
+  APROVADA: smokes anteriores preservados e4 controles/20 observações da ponte.
+  main/helper e play/calculo, função correta/errada;3 snapshots compilados e SDK
+  curado separadamente para cada input. Só learner no observador. Sondas usam os
+  paths/nomes/SHAs reais. A cópia importada conserva soma5 mesmo quando o helper
+  passa a subtrair; API SDK com alias retorna3, valor7 e cópia0 mantidos. Todos os
+  compiladores/curadores/observadores parados, sandboxes destruídos.
+
+Revisão do controle star: a primeira fixture faltava declarar `star-import` e
+status `unsupported` conforme o protocolo de fatos. A falha Zod de ba42/57 NÃO é
+prova do limite. Corrigida a fixture, o controle de QA em48541697465 substituiu
+apenas no runner o namespace por `ba42b193d3e21b2a7e4dba9a6ad5c510708b6d40` e
+exigiu falha em recordImport/ProjectStructureAnalysisLimitError, sem ZodError.
+Restaurou os bytes atuais em finally, conferiu a restauração e exigiu sucesso no
+mesmo teste. Depois passaram perfil e toda a matriz. O snapshot antigo não está
+na implementação final, não foi implantado e não é caminho alternativo do motor.
+
+Perfil gerado no GitHub e conferido: `d3975575fd285773250f6e3627eecbe04fd4ce85e9d9fe6dbacf0bcd3ce55cee`.
+SDK original preservado: `2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`.
+Artefato `studio-runtime-image-8afd19526f8275566686219cb4798c08b6028da9`:
+511005487 bytes; digest ZIP GitHub(NÃO imageId ou checksum do tar)
+`sha256:5824863cc6325e5dcf8530dceb683cb9844d0e310e86fcd9f6da1f244f088e01`.
+Somente4 recibos pequenos baixados em `output/objectives-file-roles-20261210/receipts`.
+Nenhum tar pesado local, testes/build/contêineres/compilação somente no GitHub.
+
+**Escopo e próximo passo:** o mapeamento é conservador e exige correspondência
+comprovada de arquivos. Ainda faltam aliases de módulos e relações implícitas de
+pacotes no grafo geral de papéis, APIs implícitas/star sem binding, objetos/sprites/
+injeções tardias e fluxo/conceitos locais JS/Python. Depois composição do julgamento
+em todos os destinos, consolidação de arranques com prova de contexto, latência
+pública/meta15s, migração com backup/CAS/reconciliação e qualificação integrada das
+stagings antes da produção. Não prometer reorganização arbitrária de funções entre
+arquivos ou equivalência universal de algoritmos. Sem integração/deploy e sem escrita
+em dados/cursos/projetos/progresso/recompensas. Root/filename não vira aprovação.

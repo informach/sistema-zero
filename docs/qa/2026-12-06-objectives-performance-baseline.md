@@ -1112,3 +1112,40 @@ Não baixada a imagem localmente. Tipos/testes/banco/observador da matriz comple
 48531299205 passaram, assim como os contratos/SQL/tipos de referências48530847211.
 Somente documentação mudou depois desse código qualificado. Sem implantação,
 migração ou alteração de dados; nova medição de latência pública continua pendente.
+
+
+## Arquivos por papel e histórico de imports,10/12
+
+Fonte qualificada `8afd19526f8275566686219cb4798c08b6028da9`. Focal48541641144
+APROVADO:114 contratos(30+45+21+18),2 wrappers workerd/SQLite e tipos. Matriz completa
+48541697465 APROVADA:1110 funcionais/25 grupos,5 PostgreSQL,3 inventário,10 provas
+observador/navegador/ciclo e tipos dos5 pacotes+runtime.test. Não duplicar contagens
+internas SQL/CDP. Inventário150/1974 preservado, sem migração de critérios.
+
+Imagem48541702346 APROVADA: smokes anteriores mais4 controles/20 observações,
+entrypoint/helper originais ou renomeados e função correta/errada. Cada cenário
+compila3 snapshots e cura o SDK original de cada input sem executar suas fontes;
+só learner materializado no observador. Valor7/cópia0, API SDK e cópia de função
+mantêm veredictos esperados. Todos os sandboxes/processos encerrados e destruídos.
+Corpus nativo48541777130 também APROVADO(53 projetos/109 relatórios/53 execuções).
+
+Perfil `d3975575fd285773250f6e3627eecbe04fd4ce85e9d9fe6dbacf0bcd3ce55cee`;
+SDK `2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2` preservado.
+Artefato da imagem511005487 bytes, digest ZIP do GitHub(NÃO imageId ou SHA do tar)
+`sha256:5824863cc6325e5dcf8530dceb683cb9844d0e310e86fcd9f6da1f244f088e01`.
+Só recibos pequenos no D:, nenhuma imagem pesada ou teste/compilação local.
+
+A revisão preservou o teto conjunto do namespace(1024), incluindo512 módulos do
+inventário SDK mais fontes próprias; teste vermelho antes do conserto em2bac.
+Histórico star agora é proporcional aos imports, não ao número de exportações:
+100 imports de256 nomes geram100 registros. O primeiro teste estava com flags
+incompletos de fatos e falhou em Zod; essa falha foi descartada como prova. A matriz
+48541697465, com fixture válida, confirmou o negativo no namespace ba42b193… pelo
+limite em recordImport e o positivo no código atual, restaurado byte a byte antes
+de conferir o perfil. Nenhuma implementação antiga fica no produto.
+
+Não é benchmark de latência. Root é relacionado pela configuração sem iniciar
+curadoria extra das referências; arquivos não raiz podem exigir os3 SDKs, com
+leases/contextos distintos. Não estender o ganho de reuso exato anterior a esse
+caminho. Ainda faltam consolidação qualificada de arranques, percurso público e
+meta15s. Sem implantação, migração, mudanças de projetos/progresso/recompensas.
