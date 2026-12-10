@@ -69,9 +69,8 @@ export function removalFailure(cause: unknown): { message: string; reauthenticat
   }
   return {
     message:
-      typeof code === 'string' && Object.hasOwn(messages, code)
-        ? messages[code]
-        : 'Não foi possível confirmar a operação. Confira o estado atual ou repita o mesmo pedido.',
+      (typeof code === 'string' && Object.hasOwn(messages, code) ? messages[code] : undefined) ??
+      'Não foi possível confirmar a operação. Confira o estado atual ou repita o mesmo pedido.',
     reauthenticate: code === 'PARENT_REAUTH_REQUIRED',
   }
 }

@@ -28,7 +28,7 @@ function serve(handler: (call: Call) => Response | Promise<Response>) {
   )
   return calls
 }
-function removal(operationId = randomUUID(), target = profileId) {
+function removal(operationId: string = randomUUID(), target: string = profileId) {
   const now = Date.now()
   return {
     operationId,
