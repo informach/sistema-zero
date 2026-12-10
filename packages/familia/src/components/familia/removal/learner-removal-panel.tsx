@@ -1,6 +1,6 @@
 'use client'
 
-import { learnerRemovalCancelable } from '@sistemazero/core/account-removal/learner'
+import { learnerRemovalCancelable } from '@sistemazero/core/account-removal/learner-view'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useId, useState } from 'react'

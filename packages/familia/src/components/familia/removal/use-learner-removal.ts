@@ -4,7 +4,7 @@ import {
   type LearnerRemovalView,
   learnerRemovalCancelable,
   type RequestLearnerRemoval,
-} from '@sistemazero/core/account-removal/learner'
+} from '@sistemazero/core/account-removal/learner-view'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { type LearnerRemovalClient, removalFailure } from './removal-client'
