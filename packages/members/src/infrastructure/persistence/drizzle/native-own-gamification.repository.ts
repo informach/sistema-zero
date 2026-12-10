@@ -98,6 +98,9 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     const owner = learningSubjectCoordinates(context.identity),
       audience = learningAudience(context.identity.kind)
     await budget()
+    // Histórico conta todo evento; órfão é só valor sem o perfil (XP com valor, moeda ou missão
+    // resgatada). O perfil nasce com o primeiro XP de valor ou a primeira moeda; o marco de XP zero
+    // e a medalha são gravados sem ele. É a mesma regra do `orphan_ledger` da revisão da Jornada.
     const [row] = await tx.execute<{
       historical: boolean
       divergent: boolean
@@ -109,6 +112,9 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         union all select 1 from members.coin_events where user_id=${owner.userId}::uuid and audience=${audience}
         union all select 1 from members.mission_claims where user_id=${owner.userId}::uuid and audience=${audience}
         union all select 1 from members.user_badges where user_id=${owner.userId}::uuid and audience=${audience}),
+      value_events as (select 1 from members.xp_events where user_id=${owner.userId}::uuid and audience=${audience} and amount<>0
+        union all select 1 from members.coin_events where user_id=${owner.userId}::uuid and audience=${audience}
+        union all select 1 from members.mission_claims where user_id=${owner.userId}::uuid and audience=${audience}),
       pedagogical as (select account_id from members.creator_journey_course_grants where user_id=${owner.userId}::uuid and audience=${audience}
         union all select account_id from members.mastery_submissions where user_id=${owner.userId}::uuid and audience=${audience}
         union all select account_id from members.mastery_awards where user_id=${owner.userId}::uuid and audience=${audience})
@@ -121,7 +127,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           or exists(select 1 from pedagogical where account_id is distinct from ${owner.accountId}::uuid)
           or (${audience}='kids' and exists(select 1 from members.kids_journey_earned where user_id=${owner.userId}::uuid and account_id is distinct from ${owner.accountId}::uuid))) as divergent,
         exists(select 1 from members.creation_subject_generations where subject_kind=${context.identity.kind} and subject_id=${owner.userId}::uuid) as anchored,
-        (exists(select 1 from own_events) and not exists(select 1 from own_profile)) as orphaned`)
+        (exists(select 1 from value_events) and not exists(select 1 from own_profile)) as orphaned`)
     if (!row || row.divergent || row.orphaned || (row.historical && !row.anchored))
       throw new LearningSubjectClassificationRequiredError()
     const reviewed = await qualifyCreationSubjectGeneration(
