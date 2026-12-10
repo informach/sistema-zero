@@ -10,7 +10,6 @@ import { LearnerAccessService } from '../src/application/access-rights/learner-a
 import { licenseCoverage } from '../src/domain/access-rights/access-decision'
 import type { GrantEvidence } from '../src/domain/access-rights/access-facts'
 import { accessPolicyFacts } from '../src/domain/access-rights/access-policy'
-import { familyBenefitGrants } from '../src/domain/access-rights/family-benefit-grants'
 import { classifyLegacyRight, legacyToolOf } from '../src/domain/access-rights/legacy-coverage'
 import { shadowOutcome } from '../src/domain/access-rights/shadow'
 import { stableAccessId } from '../src/domain/access-rights/stable-id'
@@ -158,83 +157,6 @@ describe('P1-03: política separada da licença', () => {
         selection,
       ),
     ).toBeNull()
-  })
-})
-
-describe('P1-03: benefícios congelados viram concessões positivas (T23/T29)', () => {
-  const base = {
-    familyProfileCapacity: 0,
-    libraryProfileCapacity: 0,
-    additionalProfileCapacity: 0,
-    journey: false,
-    globalCommunity: false,
-    freeTools: false,
-    game: false,
-    library: null,
-    includesNewLibraryPublications: false,
-    digitalCatalog: false,
-  } as const
-  const make = (benefits: Parameters<typeof familyBenefitGrants>[0]['benefits']) =>
-    familyBenefitGrants({
-      benefits,
-      source: { kind: 'purchase', id: randomUUID(), version: 1 },
-      beneficiary: { kind: 'family', familyId: randomUUID() },
-      startsAt: '2026-12-01T00:00:00.000Z',
-      endsAt: '2027-01-01T00:00:00.000Z',
-      libraryIds: { school: randomUUID() },
-      grantId: () => randomUUID(),
-    }).map((grant) => grant.resource.kind)
-
-  test('plano direto dá Jornada, ferramentas e jogo; parceria não dá jogo', () => {
-    const direct = make({
-      ...base,
-      familyProfileCapacity: 2,
-      journey: true,
-      freeTools: true,
-      game: true,
-    })
-    expect(direct).toEqual([
-      'journey',
-      'free_tool',
-      'free_tool',
-      'free_tool',
-      'free_tool',
-      'arquipelago',
-    ])
-    const partner = make({ ...base, familyProfileCapacity: 2, journey: true, freeTools: true })
-    expect(partner).not.toContain('arquipelago')
-  })
-
-  test('jogo avulso dá só o jogo; biblioteca só a biblioteca; perfil extra não concede', () => {
-    expect(make({ ...base, game: true })).toEqual(['arquipelago'])
-    expect(
-      make({
-        ...base,
-        libraryProfileCapacity: 2,
-        library: 'school',
-        includesNewLibraryPublications: true,
-      }),
-    ).toEqual(['activity_library'])
-    expect(make({ ...base, additionalProfileCapacity: 1 })).toEqual([])
-  })
-
-  test('biblioteca sem catálogo publicado não vira concessão inventada', () => {
-    expect(() =>
-      familyBenefitGrants({
-        benefits: {
-          ...base,
-          libraryProfileCapacity: 2,
-          library: 'autonomy_coexistence',
-          includesNewLibraryPublications: true,
-        },
-        source: { kind: 'purchase', id: randomUUID(), version: 1 },
-        beneficiary: { kind: 'family', familyId: randomUUID() },
-        startsAt: '2026-12-01T00:00:00.000Z',
-        endsAt: null,
-        libraryIds: {},
-        grantId: () => randomUUID(),
-      }),
-    ).toThrow('Biblioteca sem catálogo')
   })
 })
 

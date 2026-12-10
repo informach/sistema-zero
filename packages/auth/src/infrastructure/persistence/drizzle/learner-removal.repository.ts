@@ -1,5 +1,4 @@
 import {
-  canonicalLearnerRemovalConfirmation,
   LEARNER_REMOVAL_GRACE_MS,
   type LearnerRemovalConfirmationRecord,
   LearnerRemovalConfirmationRecordSchema,
@@ -14,12 +13,12 @@ import {
   LearnerRemovalViewSchema,
   learnerRemovalCancelable,
   learnerRemovalFinalizable,
+  learnerRemovalPeerReceiptMatches,
   learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { sha256Hex } from '@sistemazero/core/security'
 import {
   and,
   asc,
@@ -140,7 +139,13 @@ async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Dat
       .limit(1)
     return { allowed: Boolean(owner), until: null, canRestore: false, reason: 'ownership_changed' }
   }
-  const guardian = await removalGuardianAuthority(tx, row.requestedBy, row.profileId, now)
+  const guardian = await removalGuardianAuthority(
+    tx,
+    row.requestedBy,
+    row.profileId,
+    now,
+    row.requestedAt,
+  )
   return {
     allowed: guardian !== null,
     until: guardian?.until ?? null,
@@ -172,6 +177,7 @@ function parentalRemovalGuardianPredicate(
   userId: string | SQLWrapper,
   profileId: string | SQLWrapper,
   now: Date,
+  requestedAt?: Date | SQLWrapper,
 ) {
   return and(
     currentGuardianAuthorityPredicate(userId, profileId, now),
@@ -179,6 +185,12 @@ function parentalRemovalGuardianPredicate(
     sql`'manage_consents' = any(${profileGuardians.permissions})`,
     guardianMinorAgePredicate(now),
     inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
+    requestedAt === undefined
+      ? undefined
+      : and(
+          lte(profileGuardians.startsAt, requestedAt),
+          lte(guardianAuthorities.assessedAt, requestedAt),
+        ),
   )
 }
 
@@ -200,6 +212,7 @@ async function removalGuardianAuthority(
   userId: string,
   profileId: string,
   now: Date,
+  requestedAt?: Date,
 ) {
   const [row] = await tx
     .select({
@@ -214,10 +227,32 @@ async function removalGuardianAuthority(
       guardianAuthorities,
       eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
     )
-    .where(parentalRemovalGuardianPredicate(userId, profileId, now))
+    .where(parentalRemovalGuardianPredicate(userId, profileId, now, requestedAt))
     .limit(1)
   if (!row) return null
   return { until: removalGuardianDeadline(row, now) }
+}
+
+/** O JSON persistido só vira recibo após conferir formato, alvo, operação, propósito e hash. */
+function removalReceipts(row: Row): Record<string, LearnerRemovalPeerReceipt> | null {
+  const receipts: Record<string, LearnerRemovalPeerReceipt> = {}
+  for (const [namespace, value] of Object.entries(row.receipts)) {
+    const parsed = LearnerRemovalPeerReceiptSchema.safeParse(value)
+    if (
+      !parsed.success ||
+      namespace !== parsed.data.namespace ||
+      !learnerRemovalPeerReceiptMatches(parsed.data, {
+        purpose: 'learner_removal_peer_v1',
+        namespace: parsed.data.namespace,
+        operationId: row.id,
+        target: { kind: 'learner_profile', profileId: row.profileId },
+        expectedPurposeHash: row.purposeHash,
+      })
+    )
+      return null
+    receipts[namespace] = parsed.data
+  }
+  return receipts
 }
 
 /**
@@ -382,6 +417,13 @@ export class DrizzleLearnerRemovalRepository {
             if (authority.guardian.role !== 'principal')
               throw new LearnerRemovalPrincipalRequiredError()
             limitUntil(authority.validUntil)
+            if (
+              authority.validUntil &&
+              authority.validUntil.getTime() <= now.getTime() + LEARNER_REMOVAL_GRACE_MS
+            )
+              throw new LearnerRemovalConflictError(
+                'A comprovação de responsabilidade precisa cobrir os sete dias para desistir. Regularize-a antes de pedir a exclusão.',
+              )
             const ageDeadline = guardianParentalAgeDeadline(profile.birthDate, now, null)
             if (ageDeadline && now.getTime() + LEARNER_REMOVAL_GRACE_MS >= ageDeadline.getTime())
               throw new LearnerRemovalConflictError(
@@ -646,13 +688,14 @@ export class DrizzleLearnerRemovalRepository {
    */
   async purpose(input: LearnerRemovalPurposeRequest): Promise<LearnerRemovalPurpose> {
     const request = LearnerRemovalPurposeRequestSchema.parse(input),
-      started = this.clock().getTime(),
-      initialDeadline = started + 2000
-    let deadline = initialDeadline
+      started = this.clock().getTime()
+    let deadline = started + 2000,
+      lastTime = started
     const assertCurrent = () => {
       const at = this.clock().getTime()
-      if (!Number.isFinite(at) || at < started || at >= deadline)
+      if (!Number.isFinite(at) || at < lastTime || at >= deadline)
         throw new LearnerRemovalPurposeUnavailableError()
+      lastTime = at
       return at
     }
     assertCurrent()
@@ -687,12 +730,6 @@ export class DrizzleLearnerRemovalRepository {
                   purposeHash: row.purposeHash,
                 }
               : null
-          if (
-            confirmation &&
-            sha256Hex(canonicalLearnerRemovalConfirmation(confirmation.record)) !==
-              confirmation.purposeHash
-          )
-            throw new LearnerRemovalPurposeUnavailableError()
           const result = LearnerRemovalPurposeSchema.safeParse({
             source: 'auth-learner-removal-purpose-v1',
             request,
@@ -738,12 +775,10 @@ export class DrizzleLearnerRemovalRepository {
               and(
                 eq(candidates.state, 'scheduled'),
                 sql`${candidates.confirmationRecord}->'author' is null`,
-                sql`not exists (
-                  select 1 from ${profileGuardians}
-                  join ${users} on ${users.id} = ${profileGuardians.userId}
-                  join ${guardianAuthorities} on ${guardianAuthorities.id} = ${profileGuardians.authorityDecisionRef}
-                  where ${parentalRemovalGuardianPredicate(candidates.requestedBy, candidates.profileId, now)}
-                )`,
+                sql`not exists (select 1 from ${profileGuardians}
+                join ${users} on ${users.id} = ${profileGuardians.userId}
+                join ${guardianAuthorities} on ${guardianAuthorities.id} = ${profileGuardians.authorityDecisionRef}
+                where ${parentalRemovalGuardianPredicate(candidates.requestedBy, candidates.profileId, now, candidates.requestedAt)})`,
               ),
             ),
             or(isNull(candidates.leaseUntil), lte(candidates.leaseUntil, now)),
@@ -753,15 +788,17 @@ export class DrizzleLearnerRemovalRepository {
         .orderBy(asc(candidates.eraseAfter), asc(candidates.id))
         .limit(limit)
         .for('update', { of: candidates, skipLocked: true })
-      const due: Row[] = []
+      const due: { row: Row; receipts: Record<string, LearnerRemovalPeerReceipt> }[] = []
       for (const { operation: row } of rows) {
         const authority = await removalAuthority(tx, row, now)
-        if (!authority.allowed) {
-          const untouched =
+        const receipts = removalReceipts(row)
+        if (!authority.allowed || !receipts) {
+          if (
             authority.canRestore &&
+            receipts !== null &&
             row.state === 'scheduled' &&
-            Object.keys(row.receipts).length === 0
-          if (untouched) {
+            Object.keys(receipts).length === 0
+          ) {
             await tx
               .update(operations)
               .set({
@@ -777,10 +814,13 @@ export class DrizzleLearnerRemovalRepository {
               .set({ status: 'active', updatedAt: now })
               .where(and(eq(profiles.id, row.profileId), eq(profiles.status, 'archived')))
           } else {
-            // Um par pode ter apagado sem devolver recibo. Nunca restaurar dados possivelmente parciais.
             await tx
               .update(operations)
-              .set({ state: 'review', leaseUntil: null, lastError: authority.reason })
+              .set({
+                state: 'review',
+                leaseUntil: null,
+                lastError: receipts ? authority.reason : 'invalid_peer_receipt',
+              })
               .where(eq(operations.id, row.id))
           }
           continue
@@ -801,13 +841,13 @@ export class DrizzleLearnerRemovalRepository {
           .update(operations)
           .set({ state: 'erasing', leaseUntil: new Date(now.getTime() + 120_000) })
           .where(eq(operations.id, row.id))
-        due.push(row)
+        due.push({ row, receipts })
       }
-      return due.map((row) => ({
+      return due.map(({ row, receipts }) => ({
         operationId: row.id,
         profileId: row.profileId,
         purposeHash: row.purposeHash,
-        receipts: row.receipts as Record<string, LearnerRemovalPeerReceipt>,
+        receipts,
       }))
     })
   }
@@ -852,8 +892,15 @@ export class DrizzleLearnerRemovalRepository {
         .where(eq(operations.id, operationId))
         .for('update')
       if (row?.state !== 'erasing') return 'incomplete'
-      const receipts = Object.values(row.receipts as Record<string, LearnerRemovalPeerReceipt>)
-      const decision = learnerRemovalFinalizable(receipts, enabled)
+      const receipts = removalReceipts(row)
+      if (!receipts) {
+        await tx
+          .update(operations)
+          .set({ state: 'review', leaseUntil: null, lastError: 'invalid_peer_receipt' })
+          .where(eq(operations.id, row.id))
+        return 'review'
+      }
+      const decision = learnerRemovalFinalizable(Object.values(receipts), enabled)
       if (decision === 'incomplete') return 'incomplete'
       const now = this.clock()
       const profileId = row.profileId
@@ -871,7 +918,11 @@ export class DrizzleLearnerRemovalRepository {
       ) {
         await tx
           .update(operations)
-          .set({ state: 'review', leaseUntil: null })
+          .set({
+            state: 'review',
+            leaseUntil: null,
+            lastError: authority.allowed ? null : authority.reason,
+          })
           .where(eq(operations.id, operationId))
         return 'review'
       }
@@ -914,14 +965,14 @@ export class DrizzleLearnerRemovalRepository {
             profileMergeRunsOf([profileId]),
           ),
         )
+      await plain(sql`delete from ${profiles} where id=${profileId}::uuid`)
       const completed = this.clock().getTime()
       if (
         !Number.isFinite(completed) ||
         completed < now.getTime() ||
-        completed >= Math.min(now.getTime() + 2_000, authority.until?.getTime() ?? Infinity)
+        completed >= Math.min(now.getTime() + 2000, authority.until?.getTime() ?? Infinity)
       )
         throw new LearnerRemovalPurposeUnavailableError()
-      await plain(sql`delete from ${profiles} where id=${profileId}::uuid`)
       await tx
         .update(operations)
         .set({ state: 'finalized', finalizedAt: now, leaseUntil: null })

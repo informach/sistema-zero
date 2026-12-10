@@ -56,6 +56,11 @@ export interface AuthoritySnapshot {
  * privado E no banco (com a posse conferida na mesma transação). A sala só confirma (ACK, placar,
  * resultado) depois de `commit`. O checkpoint é do retrato tirado num ponto do diário.
  */
+export type CheckpointCapture = () => Promise<{
+  snapshot: AuthoritySnapshot
+  kernel: Uint8Array | null
+}>
+
 export interface RoomDurability {
   /** Há armazenamento privado: sem ele, nada é durável e o checkpoint nem é tirado. */
   readonly durable: boolean
@@ -64,14 +69,12 @@ export interface RoomDurability {
   /** Grava tudo o que foi anotado; falha deixa os quadros para a próxima tentativa. */
   commit(): Promise<void>
   /**
-   * Grava o checkpoint (depois do diário até ele). Falha preserva o último checkpoint bom; o
+   * Enfileira a captura ANTES de aguardá-la, depois grava o checkpoint e o diário até ele.
+   * Um commit posterior espera também a captura; falha preserva o último checkpoint bom; o
    * `required` (troca de rodada ou de estado da sala) fica pendente e os quadros depois dele
    * esperam por ele.
    */
-  checkpoint(
-    captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null },
-    required?: boolean,
-  ): Promise<void>
+  checkpoint(capture: CheckpointCapture, required?: boolean): Promise<void>
   /** Última posição do diário confirmada no banco. */
   readonly durableSeq: number
   /** Desde quando há quadro anotado e ainda não durável (relógio do processo); `null` se nenhum. */
