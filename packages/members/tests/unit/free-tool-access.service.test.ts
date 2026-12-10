@@ -22,6 +22,7 @@ function setup(
     kind?: 'adult_account' | 'learner_profile'
     role?: 'admin' | 'customer'
     license?: boolean
+    journey?: boolean
     time?: () => Date
   } = {},
 ) {
@@ -36,7 +37,11 @@ function setup(
     reader: {
       read: async () => {
         reads++
-        return { ...facts, licenseOwned: options.license ?? true }
+        return {
+          ...facts,
+          licenseOwned: options.license ?? true,
+          journeyAllowed: options.journey ?? true,
+        }
       },
     },
     subjects: {
@@ -107,12 +112,16 @@ test('ausência conhecida aparece no inspect e impede reserva; sombra não muda 
   })
   expect(await failure(f.service.authorize(f.request()))).toBeInstanceOf(AccessDeniedError)
 })
-test('equipe depende do papel atual e mantém namespace adulto na vitrine Kids', async () => {
-  const admin = setup({ kind: 'adult_account', role: 'admin', license: false }),
+test('equipe conserva namespace e passa pela mesma leitura de política do editor', async () => {
+  const admin = setup({ kind: 'adult_account', role: 'admin', license: true }),
     result = await admin.service.authorize(admin.request('reserve', 'kids'))
   expect(result.identity.kind).toBe('adult_account')
   expect(result.view.canReserve).toBe(true)
-  expect(admin.calls()).toEqual({ reads: 0, subjects: 1, shadow: 0 })
+  expect(admin.calls()).toEqual({ reads: 1, subjects: 0, shadow: 0 })
+  const blocked = setup({ kind: 'adult_account', role: 'admin', license: true, journey: false })
+  expect(await failure(blocked.service.authorize(blocked.request()))).toBeInstanceOf(
+    AccessDeniedError,
+  )
   const customer = setup({ kind: 'adult_account', role: 'customer', license: false })
   expect(await failure(customer.service.authorize(customer.request()))).toBeInstanceOf(
     AccessDeniedError,

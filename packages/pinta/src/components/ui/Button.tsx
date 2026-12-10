@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 /**
  * Botão base do Pinta: alvos ≥44px (público kids), variantes por token
  * `pin-*`. CTA primário usa a pill "3D" de sombra dura (.pin-btn-3d, espelho
@@ -166,6 +167,7 @@ export function AddDotButton({
  * sendo o rótulo puro, que é como o leitor de tela e os testes o encontram.
  */
 export function ToolButton({
+  instrument = false,
   icon: Icon,
   label,
   active,
@@ -173,12 +175,16 @@ export function ToolButton({
   tone,
   ...props
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label' | 'title'> & {
+  instrument?: boolean
   icon: LucideIcon
   label: string
   active?: boolean
   shortcut?: string
   tone?: IconButtonTone
 }): JSX.Element {
+  const presentation = useCreatorPresentation()
+  const words = instrument && (presentation?.supports.words ?? false)
+  const large = instrument && (presentation?.supports.largeControls ?? false)
   return (
     <IconButton
       active={active ?? false}
@@ -187,8 +193,20 @@ export function ToolButton({
       aria-pressed={active}
       title={shortcut ? `${label} (${shortcut})` : label}
       {...props}
+      style={{
+        ...props.style,
+        ...(large ? { minHeight: 56, minWidth: 56 } : {}),
+        ...(words ? { height: 'auto' } : {}),
+        ...(presentation?.supports.reducedMotion ? { transition: 'none' } : {}),
+      }}
+      className={clsx(props.className, words && 'flex-col gap-1 px-1 py-2 text-center')}
     >
-      <Icon aria-hidden="true" className="size-5" />
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
+      {words ? (
+        <span className="max-w-20 whitespace-normal break-words text-xs leading-tight">
+          {label}
+        </span>
+      ) : null}
     </IconButton>
   )
 }

@@ -90,7 +90,12 @@ const actor = (headers: Record<string, string | undefined>) => ({
   subjectKind: resolveLearnerSubjectKind(headers),
   // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
   session: resolveCourseSession(headers),
-  privileged: isPrivilegedActor(headers),
+  privileged:
+    isPrivilegedActor(headers) &&
+    headers['x-consumer-id'] === 'admin-bff' &&
+    !headers['x-auth-kids-context'],
+  contentPreview:
+    headers['x-consumer-id'] === 'admin-bff' && !headers['x-auth-kids-context'] ? true : undefined,
   regularSessionId: headers['x-auth-regular-session-id'],
 })
 

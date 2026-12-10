@@ -65,7 +65,7 @@ export class GetGamificationService {
     // `privileged` here is the team preview already admitted by the HTTP boundary
     // (`resolveKidsStaffPreviewActor`): the staff account or a profile of the staff's OWN
     // account, never a support session. XP/streak/badges still come from `userId` (the profile).
-    if (captured.privileged && accountId !== null) return this.read(userId, accountId, captured)
+    if (captured.privileged && accountId === userId) return this.read(userId, accountId, captured)
     await this.assertRegistered(userId, accountId)
     // Uma falha ao ler as chaves dos pais derruba a leitura inteira: liberar a IA sem saber se
     // os pais a desligaram seria pior do que a tela pedir para tentar de novo.

@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { TEAM_ROLES } from '@sistemazero/core/identity'
 import { BuyAvatarPartService } from '../../src/application/avatar/buy-avatar-part.service'
 import { EquipAvatarService } from '../../src/application/avatar/equip-avatar.service'
 import { GetAvatarService } from '../../src/application/avatar/get-avatar.service'
@@ -58,7 +57,7 @@ export function nativeOwnPersonaFixture(input: {
           userId: identity.accountId,
           accountId: identity.accountId,
           audience: 'adult' as const,
-          privileged: TEAM_ROLES.some((role) => role === context.currentRole),
+          privileged: false,
         }
   }
   const store: NativeOwnPersonaStore = {

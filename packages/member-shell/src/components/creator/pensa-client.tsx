@@ -1,16 +1,22 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { PrivateZappyVoice } from '@sistemazero/member-shell/components/private-zappy-voice'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { PensaApiError, type PensaHostAdapter, type PensaTransport } from '@sistemazero/pensa'
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
+import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { useHostChrome } from './use-host-chrome'
 
 type PensaModule = typeof import('@sistemazero/pensa')
@@ -23,6 +29,10 @@ export function PensaClient({
   voiceEnabled = false,
   narrationEnabled = false,
   supportReadOnly = false,
+  band,
+  aiAllowed = false,
+  initialBoardId = null,
+  initialPlanner = false,
 }: {
   audience?: 'kids' | 'adult'
   initialProjectId?: string | null
@@ -33,7 +43,20 @@ export function PensaClient({
   /** Sessão de suporte só leitura já conhecida pela página. Sem ela, o Pensa descobre pela
    * recusa `IMPERSONATION_READONLY` do BFF e liga a mesma faixa de leitura. */
   supportReadOnly?: boolean
+  band?: AgeBand | null
+  aiAllowed?: boolean
+  initialBoardId?: string | null
+  initialPlanner?: boolean
 }) {
+  const { presentation, controls: presentationControls } = useCreatorPresentationState({
+    viewerId: viewerId ?? null,
+    tool: 'pensa',
+    band: band ?? (audience === 'adult' ? 'realizador' : null),
+    readOnly: supportReadOnly,
+  })
+  const [planner, setPlanner] = useState(
+    initialPlanner || Boolean(initialProjectId) || Boolean(initialHelpMissionId),
+  )
   const [module, setModule] = useState<PensaModule | null>(null)
   const [loadError, setLoadError] = useState(false)
   const router = useRouter()
@@ -101,6 +124,7 @@ export function PensaClient({
       mode: audience,
       theme: 'light',
       readOnly: supportReadOnly,
+      aiAllowed,
       renderListen:
         narrationEnabled && viewerId
           ? (reference) => <PrivateZappyVoice viewerId={viewerId} reference={reference} />
@@ -139,21 +163,46 @@ export function PensaClient({
           (path) => router.push(path),
         ),
     }),
-    [transport, viewerId, narrationEnabled, voiceEnabled, router, audience, supportReadOnly],
+    [
+      transport,
+      viewerId,
+      narrationEnabled,
+      voiceEnabled,
+      router,
+      audience,
+      supportReadOnly,
+      aiAllowed,
+    ],
   )
   return (
     <div className={EMBEDDED_APP_FRAME}>
       {loadError ? (
         <PensaLoadError kids={audience === 'kids'} onRetry={() => void load()} />
       ) : module ? (
-        <module.PensaHostChromeProvider value={chrome}>
-          <module.PensaApp
-            adapter={adapter}
-            initialProjectId={initialProjectId}
-            initialHelpMissionId={initialHelpMissionId}
-            onWorkspaceChange={setWorkspaceActive}
-          />
-        </module.PensaHostChromeProvider>
+        <CreatorPresentationProvider value={presentation}>
+          <CreatorPresentationActionsProvider value={presentationControls ?? null}>
+            <module.PensaHostChromeProvider value={chrome}>
+              {planner ? (
+                <module.PensaApp
+                  onOpenBoards={() => setPlanner(false)}
+                  adapter={adapter}
+                  initialProjectId={initialProjectId}
+                  initialHelpMissionId={initialHelpMissionId}
+                  onWorkspaceChange={setWorkspaceActive}
+                />
+              ) : (
+                <module.PensaBoardApp
+                  adapter={adapter}
+                  presentation={presentation}
+                  aiAllowed={aiAllowed}
+                  initialBoardId={initialBoardId}
+                  onOpenPlanner={() => setPlanner(true)}
+                  onWorkspaceChange={setWorkspaceActive}
+                />
+              )}
+            </module.PensaHostChromeProvider>
+          </CreatorPresentationActionsProvider>
+        </CreatorPresentationProvider>
       ) : (
         <EmbeddedAppLoadingBody label="Carregando o Pensa…" />
       )}

@@ -1,11 +1,14 @@
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { Logger } from '@sistemazero/core/logging'
+import { studioEssentialPackage } from '@sistemazero/studio/essential-packages'
 import type { CourseAudience } from '../../domain/course/course'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type {
+  StudioBandGrantRepository,
   StudioBlockGrant,
   StudioUnlockRepository,
 } from '../../domain/ports/studio-unlock-repository.port'
+import type { LearnerBandService } from '../learner-band/learner-band.service'
 
 export interface StudioUnlocksView {
   /** Blocos que a criança pode usar no Estúdio livre. Vazio = nenhum curso liberou nada. */
@@ -39,18 +42,57 @@ export class GetStudioUnlocksService {
     private readonly gamification: GamificationRepository,
     private readonly unlocks: StudioUnlockRepository,
     private readonly logger: Logger,
+    private readonly essentials?: {
+      bands: Pick<LearnerBandService, 'readings'>
+      grants: StudioBandGrantRepository
+    },
   ) {}
+
+  private async bandRepertoire(
+    userId: string,
+    audience: CourseAudience,
+    accountId?: string,
+  ): Promise<string[]> {
+    if (!this.essentials) return []
+    if (!accountId)
+      return [
+        ...new Set(
+          (await this.essentials.grants.listBandGrants(userId, audience)).flatMap(
+            (grant) => grant.blocks,
+          ),
+        ),
+      ]
+    const [readings, frozen] = await Promise.all([
+      audience === 'adult' ? null : this.essentials.bands.readings([userId]),
+      this.essentials.grants.listBandGrants(userId, audience),
+    ])
+    // Permanent grants reuse the PERSONAL age band, never the effective class or a UI preference.
+    const band =
+      audience === 'adult' ? 'realizador' : (readings?.get(userId.toLowerCase())?.ageBand ?? null)
+    const pack = studioEssentialPackage(band)
+    const previous = pack
+      ? frozen.find((grant) => grant.band === pack.band && grant.version === pack.version)
+      : null
+    if (pack && accountId && pack.blocks.some((block) => !previous?.blocks.includes(block))) {
+      // This grant must be confirmed before it can be offered as durable repertoire.
+      await this.essentials.grants.freezeBandGrants({ userId, accountId }, audience, [
+        { band: pack.band, version: pack.version, blocks: [...pack.blocks] },
+      ])
+    }
+    return [...new Set([...frozen.flatMap((grant) => grant.blocks), ...(pack?.blocks ?? [])])]
+  }
 
   /**
    * A mesma união (congelada + atual), SÓ leitura: nunca congela nada. É a leitura S2S do jogo,
    * que não pode virar escrita no banco a cada visita de outro serviço.
    */
   async read(userId: string, audience: CourseAudience): Promise<StudioUnlocksView> {
-    const [live, frozen] = await Promise.all([
+    const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
       this.unlocks.listGrants(userId, audience),
+      this.bandRepertoire(userId, audience),
     ])
-    const blocks = new Set<string>()
+    const blocks = new Set<string>(essential)
     for (const list of [...frozen, ...live]) for (const type of list.blocks) blocks.add(type)
     return { blocks: [...blocks] }
   }
@@ -61,9 +103,10 @@ export class GetStudioUnlocksService {
     accountId: string,
   ): Promise<StudioUnlocksView> {
     const owner = { userId, accountId }
-    const [live, frozen] = await Promise.all([
+    const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
       this.unlocks.listGrants(userId, audience),
+      this.bandRepertoire(userId, audience, accountId),
     ])
 
     const frozenByCourse = new Map(frozen.map((grant) => [grant.courseId, grant.blocks]))
@@ -93,7 +136,7 @@ export class GetStudioUnlocksService {
       }
     }
 
-    const blocks = new Set<string>()
+    const blocks = new Set<string>(essential)
     for (const list of merged.values()) {
       for (const type of list) blocks.add(type)
     }

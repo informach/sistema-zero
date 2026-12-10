@@ -209,7 +209,7 @@ test('ranking ordinário tem indisponibilidade explícita; equipe real não tran
     new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', { headers }),
   )
   expect(me.status).toBe(200)
-  expect(await me.json()).toMatchObject({ coins: { unlimited: true } })
+  expect((await me.json()).coins.unlimited).toBeUndefined()
   const chest = await staff.app.handle(
     new Request(
       `http://localhost/members/courses/${sample.slug}/units/${sample.moduleId}/chest/claim`,

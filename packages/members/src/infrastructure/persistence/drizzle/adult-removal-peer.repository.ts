@@ -63,6 +63,7 @@ import {
   masterySubmissions,
   missionClaims,
   moradaHouses,
+  pensaBoards,
   pensaProjects,
   pintaCausalObjects,
   pintaCausalUnits,
@@ -214,6 +215,11 @@ const DELETE_STEPS: Step[] = [
     key: 'adult_studio_builder_project_deletions',
     table: adultStudioBuilderProjectDeletions,
     where: (a) => eq(adultStudioBuilderProjectDeletions.userId, a),
+  },
+  {
+    key: 'pensa_boards',
+    table: pensaBoards,
+    where: (a) => and(eq(pensaBoards.subjectKind, 'adult_account'), eq(pensaBoards.subjectId, a)),
   },
   {
     key: 'learning_preferences',

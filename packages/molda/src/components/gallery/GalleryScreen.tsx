@@ -1,3 +1,4 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * A galeria "Minhas criações 3D": cabeçalho com as ações, busca + filtro de
  * tipo, a grade de cards e os diálogos (criar, renomear, apagar). O import do
@@ -334,6 +335,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                   {hostChrome?.menu || hostChrome?.back ? (
                     <div className="sz-tool-header__nav">
                       {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+                      <CreatorPresentationControls />
                       {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                     </div>
                   ) : null}

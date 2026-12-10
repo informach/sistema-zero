@@ -83,7 +83,7 @@ describe('POST /members/ai-usage/consume — quota de IA por conta', () => {
     expect(body.scope).toBe('day')
   })
 
-  test('equipe (privileged) nunca é recusada, mas o uso é GRAVADO', async () => {
+  test('equipe na área de estudo usa a mesma cota da família comum', async () => {
     const { app, aiUsage } = buildApp({
       internalToken: TOKEN,
       aiLimits: { daily: 1, monthly: 1 },
@@ -98,12 +98,12 @@ describe('POST /members/ai-usage/consume — quota de IA por conta', () => {
     for (let i = 0; i < 3; i++) {
       const res = await app.handle(consume('pensa-chat', headers))
       const body = (await res.json()) as { allowed: boolean; unlimited?: boolean }
-      expect(body.allowed).toBe(true)
-      expect(body.unlimited).toBe(true)
+      expect(body.allowed).toBe(i === 0)
+      expect(body.unlimited).not.toBe(true)
     }
     const row = aiUsage.rows.find((r) => r.accountId === staff)
-    expect(row?.used).toBe(3)
-    expect(row?.privileged).toBe(true)
+    expect(row?.used).toBe(1)
+    expect(row?.privileged).toBe(false)
   })
 
   test('feature com formato inválido → 400; sem identidade → 401', async () => {
@@ -175,7 +175,7 @@ describe('GET /members/ai-usage/me — quanto ainda resta (SEM consumir)', () =>
     }
   })
 
-  test('equipe vem marcada como sem teto', async () => {
+  test('equipe vê o saldo real, sem marca de créditos ilimitados', async () => {
     const { app } = buildApp({ internalToken: TOKEN, aiLimits: { daily: 1, monthly: 1 } })
     const res = await app.handle(
       me({
@@ -185,7 +185,7 @@ describe('GET /members/ai-usage/me — quanto ainda resta (SEM consumir)', () =>
       }),
     )
     const body = (await res.json()) as { unlimited?: boolean }
-    expect(body.unlimited).toBe(true)
+    expect(body.unlimited).not.toBe(true)
   })
 
   test('sem identidade → 401', async () => {

@@ -95,6 +95,7 @@ function ResumedLessonPlayer({
       lessonDraftsEnabled && typeof window !== 'undefined'
         ? lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
             lessonId: lesson.id,
+            creatorBand: 'realizador',
             viewerId,
             audience: 'adult',
           })

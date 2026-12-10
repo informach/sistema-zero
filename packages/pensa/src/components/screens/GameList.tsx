@@ -25,6 +25,7 @@ function status(item: PensaProjectListItem): { label: string; tone: ChipTone } {
  */
 export function GameList({
   projects,
+  onOpenBoards,
   counts,
   archived,
   onArchived,
@@ -34,6 +35,7 @@ export function GameList({
   joinError,
   joining,
 }: {
+  onOpenBoards?(): void
   projects: PensaProjectListItem[]
   counts: { active: number; archived: number } | null
   archived: boolean
@@ -44,7 +46,7 @@ export function GameList({
   joinError: string | null
   joining: boolean
 }) {
-  const { readOnly, copy } = usePensaUi()
+  const { readOnly, copy, adapter } = usePensaUi()
   const [code, setCode] = useState('')
   const codeId = useId()
   const tabs = useRef<HTMLDivElement>(null)
@@ -59,7 +61,16 @@ export function GameList({
         hostBack
         kicker="Pensa · onde o jogo vira missões"
         title="Meus jogos"
-        actions={<CreditsChip />}
+        actions={
+          <>
+            {onOpenBoards ? (
+              <button type="button" className="pz-btn pz-btn--card" onClick={onOpenBoards}>
+                Meus quadros de ideias
+              </button>
+            ) : null}
+            <CreditsChip />
+          </>
+        }
       />
       <div className="pz-list__body">
         <p className="pz-lead">
@@ -106,7 +117,7 @@ export function GameList({
           aria-labelledby={archived ? 'pz-tab-archived' : 'pz-tab-active'}
           className="pz-games"
         >
-          {!archived ? (
+          {!archived && adapter.aiAllowed !== false ? (
             <article className="pz-new-card">
               <div className="pz-new-card__top">
                 <span className="pz-mark pz-mark--plus" aria-hidden="true">
@@ -238,7 +249,7 @@ export function GameList({
           ) : null}
         </form>
       </div>
-      {!archived ? (
+      {!archived && adapter.aiAllowed !== false ? (
         <div className="pz-list__sticky">
           <button
             type="button"

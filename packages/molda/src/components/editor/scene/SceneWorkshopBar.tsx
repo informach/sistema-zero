@@ -1,3 +1,4 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { clsx } from 'clsx'
 import type { ReactNode, RefObject } from 'react'
 import { useStore } from 'zustand'
@@ -109,6 +110,7 @@ export function SceneWorkshopBar({
     <header className="mld-workshop-header mld-bar">
       <div className="mld-workshop-project">
         {host?.menu && <HostMenuButton menu={host.menu} />}
+        <CreatorPresentationControls />
         {onExit && (
           <SceneExitControl
             editor={editor}

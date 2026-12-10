@@ -1,8 +1,10 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useId, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { addSceneLocator, type SceneShapeKind } from '../../../scene/commands'
 import { addScenePrimitiveNear, sceneInsertionParent } from '../../../scene/placement'
 import { useMoldaToolAccess } from '../../toolAccess'
+import { Button } from '../../ui/Button'
 import {
   Box,
   Circle,
@@ -49,6 +51,12 @@ export function SceneCreateMenu({
   selected,
 }: Pick<ReturnType<typeof useSceneWorkshop>, 'run' | 'document' | 'selected'>) {
   const { can } = useMoldaToolAccess()
+  const presentation = useCreatorPresentation()
+  const [expanded, setExpanded] = useState(false)
+  const early =
+    presentation?.band === null ||
+    presentation?.band === 'faisca' ||
+    presentation?.band === 'explorador'
   const headingId = useId()
   const [destination, setDestination] = useState('auto')
   const shapes = can('model.pieces')
@@ -101,7 +109,9 @@ export function SceneCreateMenu({
       )}
       <div className={SCENE_TILE_GRID}>
         {shapes &&
-          SHAPES.map(([kind, icon]) => (
+          SHAPES.filter(
+            ([kind]) => !early || expanded || ['box', 'sphere', 'cylinder'].includes(kind),
+          ).map(([kind, icon]) => (
             <SceneTile
               key={kind}
               icon={icon}
@@ -137,6 +147,16 @@ export function SceneCreateMenu({
           />
         )}
       </div>
+      {shapes && early && (
+        <Button
+          size="compact"
+          variant="ghost"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {expanded ? 'Recolher formas' : 'Mais formas'}
+        </Button>
+      )}
     </section>
   )
 }

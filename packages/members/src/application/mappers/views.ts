@@ -931,6 +931,7 @@ export interface EbookDownloadView {
 }
 
 export interface LessonDetailView {
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   commerceAccessSource?: import('@sistemazero/core/commerce').CommerceAccessSource | null
   requirements?: LessonRequirement[]
   sections?: (Pick<

@@ -51,6 +51,9 @@ export interface StudioHandle {
  * vive só no <StudioLesson> via {@link StudioLearningProps}).
  */
 export interface StudioCommonProps {
+  /** Presentation only; independent of repertoire and execution rights. */
+  pedagogicalPresentation?: import('@sistemazero/core/creator-tools').CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /**
    * Projeto inicial (uncontrolled: o Studio é dono do estado a partir daqui).
    * É sanitizado com as mesmas regras de projetos persistidos; um payload

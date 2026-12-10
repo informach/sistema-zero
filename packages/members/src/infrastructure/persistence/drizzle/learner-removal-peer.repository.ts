@@ -55,6 +55,7 @@ import {
   missionClaims,
   moradaHouses,
   participationEvidence,
+  pensaBoards,
   pensaProjectMembers,
   pensaProjects,
   quizAttempts,
@@ -100,6 +101,11 @@ const DELETE_STEPS: Step[] = [
     table: table as PgTable,
     where: lessonFact(table.subjectKind, table.userId),
   })),
+  {
+    key: 'pensa_boards',
+    table: pensaBoards,
+    where: subject(pensaBoards.subjectKind, pensaBoards.subjectId),
+  },
   {
     key: 'learning_preferences',
     table: learningPreferences,

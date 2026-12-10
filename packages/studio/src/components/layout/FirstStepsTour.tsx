@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type JSX, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '#ui'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
@@ -55,6 +56,7 @@ function visibleAnchor(selectors: readonly string[]): Element | null {
 }
 
 export function FirstStepsTour(): JSX.Element | null {
+  const presentation = useCreatorPresentation()
   const t = useT()
   const enabled = useStudioConfig().firstStepsTour
   const eligible = useProjectStore(
@@ -151,7 +153,9 @@ export function FirstStepsTour(): JSX.Element | null {
       <p className="sz-tour__step">
         {t('tour.title')} · {t('tour.step', { n: step + 1, total: STEPS.length })}
       </p>
-      <p className="sz-tour__text">{t(current.key)}</p>
+      <p className="sz-tour__text">
+        {step === 0 && presentation ? presentation.help : t(current.key)}
+      </p>
       <div className="sz-tour__actions">
         {!last ? (
           <Button variant="ghost" size="sm" className="sz-tour__skip" onClick={finish}>
