@@ -19,6 +19,7 @@ import {
 } from '../src/infrastructure/config/multiplayer-routes'
 import { protectedGatewayEvent } from '../src/infrastructure/observability/sentry'
 import { createInMemoryStore } from '../src/infrastructure/store/in-memory-store'
+import { trustedNodeBaseUrl } from '../src/infrastructure/ws/multiplayer-node-resolver'
 import { socketRoutes } from '../src/interfaces/ws/multiplayer.routes'
 import { recordingLogger } from './helpers'
 
@@ -81,8 +82,14 @@ function ticket(overrides: Partial<TicketClaims> = {}, secretKey = key('upgrade-
   return { claims, value: `${payload}.${signature}` }
 }
 
+/** O que o serviço responde à pergunta "onde está o dono" (6.6): status e corpo JSON. */
+type RouteAnswer = { status: number; body: unknown }
+type RouteCall = { body: Record<string, unknown>; token: string | null }
+
 interface Upstream {
   port: number
+  /** As perguntas da borda pelo dono da sala (`/internal/v1/socket-route`), fora dos upgrades. */
+  routeCalls: RouteCall[]
   upgrades: { url: string; headers: Record<string, string> }[]
   received: (string | Buffer)[]
   closes: { code: number; reason: string }[]
@@ -90,9 +97,15 @@ interface Upstream {
   stop(): void
 }
 
-/** O processo dono de mentira: aceita o upgrade, devolve o que recebe e registra tudo. */
-function upstream(): Upstream {
+/**
+ * O processo dono de mentira: aceita o upgrade, devolve o que recebe e registra tudo. Também faz o
+ * papel do serviço quando a borda pergunta pelo dono da sala: por padrão, "é aqui mesmo".
+ */
+function upstream(
+  answer: (call: RouteCall) => RouteAnswer = () => ({ status: 200, body: { self: true } }),
+): Upstream {
   const state: Omit<Upstream, 'port' | 'stop'> = {
+    routeCalls: [],
     upgrades: [],
     received: [],
     closes: [],
@@ -104,6 +117,13 @@ function upstream(): Upstream {
     fetch(request, srv) {
       const url = new URL(request.url)
       if (url.pathname === '/healthz') return new Response('ok')
+      if (url.pathname === '/internal/v1/socket-route' && request.method === 'POST')
+        return request.json().then((body: Record<string, unknown>) => {
+          const call = { body, token: request.headers.get('x-internal-token') }
+          state.routeCalls.push(call)
+          const answered = answer(call)
+          return Response.json(answered.body, { status: answered.status })
+        })
       state.upgrades.push({
         url: `${url.pathname}${url.search}`,
         headers: Object.fromEntries(request.headers),
@@ -611,11 +631,18 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
   })
 
   test('processo dono fora do ar: o cliente fecha com SERVICE_UNAVAILABLE, sem tentar de novo por conta própria', async () => {
-    const port = availablePort()
-    const gw = await gateway(configFor(port))
+    // O serviço responde que o dono é outro nó, mas esse nó já não escuta (caiu depois do anúncio).
+    const dead = availablePort()
+    const up = upstream(() => ({
+      status: 200,
+      body: { route: { node: randomUUID(), address: `http://127.0.0.1:${dead}` } },
+    }))
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
     const { claims, value } = ticket()
     const client = connect(gw.port, socketPath(claims, value))
     expect((await client.closed).code).toBe(SOCKET_CLOSE_CODES.unavailable)
+    expect(up.upgrades).toHaveLength(0)
   })
 
   test('o desligamento da borda fecha os túneis abertos dos dois lados', async () => {
@@ -757,6 +784,105 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
       request: { url: 'http://gw.local/members/x' },
     })
     expect(other.message).toBe('outra')
+  })
+})
+
+describe('6.6 (MP-24): a borda leva o socket ao processo dono da sala', () => {
+  test('o serviço é perguntado pelo dono e o túnel abre no nó do registro, não no upstream', async () => {
+    const nodeB = upstream()
+    cleanup.push(() => nodeB.stop())
+    const nodeA = upstream(() => ({
+      status: 200,
+      body: { route: { node: randomUUID(), address: `http://127.0.0.1:${nodeB.port}` } },
+    }))
+    cleanup.push(() => nodeA.stop())
+    const gw = await gateway(configFor(nodeA.port))
+    const { claims, value } = ticket({ gen: 3 })
+    const client = connect(gw.port, socketPath(claims, value))
+    expect(await client.opened).toBe(true)
+    await until(() => nodeB.sockets.length === 1, 'socket no nó dono')
+    // A pergunta leva só o que o bilhete assinado diz, com o token interno.
+    expect(nodeA.routeCalls).toEqual([
+      { body: { binding: claims.node, roomId: claims.room, generation: 3 }, token: TOKEN },
+    ])
+    expect(nodeA.upgrades).toHaveLength(0)
+    expect(nodeB.upgrades[0]?.url).toBe(`/${claims.node}/${claims.room}?sessionId=${claims.sid}`)
+    expect(nodeB.upgrades[0]?.headers['x-mp-upgrade-ticket']).toBe(value)
+  })
+
+  test('geração velha ou sala que mudou de dono: 409 antes do túnel, sem chegar a nó nenhum', async () => {
+    const up = upstream(() => ({
+      status: 409,
+      body: { error: { code: 'STALE_GENERATION', reason: 'room-moved' } },
+    }))
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    expect(await handshakeStatus(gw.port, socketPath(claims, value))).toBe(409)
+    expect(up.upgrades).toHaveLength(0)
+    expect(up.routeCalls).toHaveLength(1)
+  })
+
+  test('registro dos nós fora do ar: 503 com motivo no log, sem rota fantasma nem réplica ao acaso', async () => {
+    const up = upstream(() => ({
+      status: 503,
+      body: { error: { code: 'SERVICE_UNAVAILABLE', reason: 'registry-unavailable' } },
+    }))
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    expect(await handshakeStatus(gw.port, socketPath(claims, value))).toBe(503)
+    expect(up.upgrades).toHaveLength(0)
+    const refused = gw.logs.find((entry) => entry.message === 'gateway.socket_route_refused')
+    expect(refused?.context?.reason).toBe('registry-unavailable')
+  })
+
+  test('serviço de salas fora do ar: 503 antes do upgrade', async () => {
+    const gw = await gateway(configFor(availablePort()))
+    const { claims, value } = ticket()
+    expect(await handshakeStatus(gw.port, socketPath(claims, value))).toBe(503)
+  })
+
+  test('endereço fora da rede privada nunca vira destino do socket', async () => {
+    const bad = [
+      'http://evil.example:80',
+      'http://8.8.8.8:80',
+      'https://10.0.0.1:443',
+      'http://10.0.0.1:80/x',
+      'http://user:senha@10.0.0.1:80',
+      'http://10.0.0.1',
+      'http://[2001:db8::1]:80',
+      'ws://10.0.0.1:80',
+      42,
+    ]
+    let next = 0
+    const up = upstream(() => ({
+      status: 200,
+      body: { route: { node: randomUUID(), address: bad[next++] } },
+    }))
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    for (const address of bad) {
+      const { claims, value } = ticket()
+      expect({
+        address,
+        status: await handshakeStatus(gw.port, socketPath(claims, value)),
+      }).toEqual({ address, status: 503 })
+    }
+    expect(up.upgrades).toHaveLength(0)
+  })
+
+  test('a régua do endereço: IP privado com porta; loopback só fora da produção', () => {
+    expect(trustedNodeBaseUrl('http://10.1.2.3:3019', false)).toBe('http://10.1.2.3:3019')
+    expect(trustedNodeBaseUrl('http://[fd12:3456::7]:3019', false)).toBe(
+      'http://[fd12:3456::7]:3019',
+    )
+    expect(trustedNodeBaseUrl('http://100.64.0.9:3019', false)).toBe('http://100.64.0.9:3019')
+    expect(trustedNodeBaseUrl('http://127.0.0.1:3019', false)).toBeNull()
+    expect(trustedNodeBaseUrl('http://[::1]:3019', false)).toBeNull()
+    expect(trustedNodeBaseUrl('http://127.0.0.1:3019', true)).toBe('http://127.0.0.1:3019')
+    expect(trustedNodeBaseUrl('http://172.32.0.1:3019', false)).toBeNull()
+    expect(trustedNodeBaseUrl('http://multiplayer.railway.internal:3019', false)).toBeNull()
   })
 })
 
