@@ -18,6 +18,7 @@ import {
   JourneyHistoryReviewContext,
   JourneyHistoryReviewError,
   type JourneyReviewApplySchema,
+  type JourneyReviewDomain,
   JourneyReviewDomainSchema,
   type JourneyReviewSelectionSchema,
 } from '../../../domain/gamification/journey-history-review'
@@ -40,6 +41,7 @@ import {
   readCreationSubjectGenerationOn,
 } from './creation-subject-generation-sql'
 import type { Database } from './db'
+import { learningAudience } from './learning-subject-coordinates'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './schema'
 import { readSubjectDomainInventoryOn, SUBJECT_DOMAIN_INVENTORY } from './subject-domain-inventory'
 import {
@@ -48,6 +50,28 @@ import {
   SubjectDomainOriginIntegrityError,
 } from './subject-domain-origin-records'
 import { sqlFailureMatches } from './transient-sql-failure'
+
+/**
+ * Só no domínio `gamification` (os outros devolvem `undefined`): o sujeito tem XP com valor, moeda
+ * ou missão resgatada no próprio público, com a mesma chave do inventário (`user_id` e `audience`).
+ * Na aplicação roda depois do LOCK das tabelas do domínio, então vale o mesmo instante do snapshot.
+ */
+async function readGamificationValueOn(
+  tx: Pick<Database, 'execute'>,
+  context: JourneyHistoryReviewContext,
+  domain: JourneyReviewDomain,
+  before: () => Promise<void>,
+) {
+  if (domain !== 'gamification') return undefined
+  const user = context.subjectId,
+    audience = learningAudience(context.identity.kind)
+  await before()
+  const [row] = await tx.execute<{ value: boolean }>(sql`select
+    exists(select 1 from members.xp_events where user_id=${user}::uuid and audience=${audience} and amount<>0)
+    or exists(select 1 from members.coin_events where user_id=${user}::uuid and audience=${audience})
+    or exists(select 1 from members.mission_claims where user_id=${user}::uuid and audience=${audience}) as value`)
+  return row?.value === true
+}
 
 /**
  * Lote V3 (opt-in): dentro da transação, antes de o embrulho trocar todo erro que não é de
@@ -102,6 +126,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
           snapshots.push(
             context.checkSnapshot(
               await readSubjectDomainInventoryOn(tx, context.key(domain), before),
+              await readGamificationValueOn(tx, context, domain, before),
             ),
           )
         context.assertCurrent()
@@ -269,6 +294,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
         for (const domain of command.domains) {
           const snapshot = context.checkSnapshot(
             await readSubjectDomainInventoryOn(tx, context.key(domain), before),
+            await readGamificationValueOn(tx, context, domain, before),
           )
           if (
             sha256Hex(canonicalJson(snapshot)) !==
