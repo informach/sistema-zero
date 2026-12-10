@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { InstantSchema, Sha256Schema } from '../contracts'
+import { InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { sha256Hex } from '../security'
 
@@ -71,10 +71,14 @@ export const LearnerRemovalConfirmationRecordSchema = z
   .strictObject({
     operationId: IdentityUuidSchema,
     target: LearnerRemovalTargetSchema,
-    /** O responsável principal que pediu (a conta adulta). */
+    /** Quem confirmou: responsável principal ou o próprio titular adulto. */
     requestedBy: IdentityUuidSchema,
     requestedAt: InstantSchema,
     eraseAfter: InstantSchema,
+    /** Ausente no formato parental original; nunca inferir titularidade a partir do criador. */
+    author: z
+      .strictObject({ kind: z.literal('adult_learner'), ownershipVersion: VersionSchema })
+      .optional(),
   })
   .superRefine((record, ctx) => {
     if (Date.parse(record.eraseAfter) !== Date.parse(record.requestedAt) + LEARNER_REMOVAL_GRACE_MS)

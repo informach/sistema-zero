@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  canonicalLearnerRemovalConfirmation,
   LEARNER_REMOVAL_GRACE_MS,
   LearnerAttachmentCleanupJobSchema,
   LearnerRemovalConfirmationRecordSchema,
@@ -27,6 +28,30 @@ const record = {
 }
 
 describe('exclusão definitiva do perfil da criança (contrato)', () => {
+  test('titularidade própria fica no propósito sem alterar os bytes parentais anteriores', () => {
+    expect(canonicalLearnerRemovalConfirmation(record)).toBe(
+      JSON.stringify({ purpose: 'learner_removal_confirmation_v1', record }),
+    )
+    const own = { ...record, author: { kind: 'adult_learner', ownershipVersion: 3 } }
+    expect(LearnerRemovalConfirmationRecordSchema.parse(own)).toEqual(own)
+    expect(learnerRemovalPurposeHash(own)).not.toBe(learnerRemovalPurposeHash(record))
+    expect(
+      LearnerRemovalConfirmationRecordSchema.safeParse({
+        ...own,
+        author: { kind: 'adult_learner', ownershipVersion: 0 },
+      }).success,
+    ).toBe(false)
+    expect(
+      LearnerRemovalConfirmationRecordSchema.safeParse({
+        ...own,
+        author: { kind: 'guardian', ownershipVersion: 3 },
+      }).success,
+    ).toBe(false)
+    expect(
+      RequestLearnerRemovalSchema.safeParse({ operationId, acknowledged: true, author: own.author })
+        .success,
+    ).toBe(false)
+  })
   test('o pedido exige o "entendi"; o prazo para desistir é exatamente de 7 dias', () => {
     expect(RequestLearnerRemovalSchema.safeParse({ operationId, acknowledged: true }).success).toBe(
       true,

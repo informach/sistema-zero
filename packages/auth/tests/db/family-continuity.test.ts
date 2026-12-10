@@ -2,7 +2,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   LEARNER_REMOVAL_GRACE_MS,
+  LEARNER_REMOVAL_REQUIRED_PEERS,
   LearnerRemovalConfirmationRecordSchema,
+  learnerRemovalPeerReceiptHash,
   learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
 import type { ConsentPurpose } from '@sistemazero/core/consents'
@@ -129,6 +131,105 @@ describe.skipIf(!url)(
       })
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
+
+    test('o titular pede e cancela a própria exclusão; o mesmo trabalhador espera sete dias e preserva os demais sujeitos', async () => {
+      const s = await setup(),
+        db = fixture.connection.db
+      await s.repository.claim(s.owner, s.claim)
+      const owner = { userId: s.owner.userId, sessionId: s.owner.sessionId }
+      const parent = VerifiedActorSchema.parse({
+        actorId: s.parent.userId,
+        sessionId: s.parent.sessionId,
+        familyId: null,
+        kind: 'adult',
+        effectiveProfileId: null,
+        supportCaseId: null,
+        authorizationVersion: 1,
+      })
+      const repository = new DrizzleLearnerRemovalRepository(db)
+      const firstId = randomUUID()
+      const first = await repository.requestOwn(owner, s.profile.id, firstId)
+      expect(first.state).toBe('scheduled')
+      expect(await repository.requestOwn(owner, s.profile.id, firstId)).toEqual(first)
+      expect(await repository.readOwn(owner, s.profile.id)).toEqual(first)
+      expect(
+        await rejectionOf(() =>
+          repository.readOwn(
+            { userId: s.parent.userId, sessionId: s.parent.sessionId },
+            s.profile.id,
+          ),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      expect(
+        await rejectionOf(() => repository.cancel(parent, s.profile.id, firstId)),
+      ).toMatchObject({ code: 'LEARNER_REMOVAL_PRINCIPAL_REQUIRED' })
+      expect(await repository.claimDue(20)).toEqual([])
+      expect((await new DrizzleProfileRepository(db).findById(s.profile.id))?.status).toBe(
+        'archived',
+      )
+      expect((await repository.cancelOwn(owner, s.profile.id, firstId)).state).toBe('cancelled')
+      expect((await new DrizzleProfileRepository(db).findById(s.profile.id))?.status).toBe('active')
+      const second = await repository.requestOwn(owner, s.profile.id, randomUUID())
+      const [operation] = await db
+        .select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, second.operationId))
+      expect(operation?.confirmationRecord.author).toEqual({
+        kind: 'adult_learner',
+        ownershipVersion: 1,
+      })
+      expect(operation?.requestedBy).toBe(s.owner.userId)
+      const workerAt = new Date(Date.parse(second.eraseAfter) + 1)
+      const worker = new DrizzleLearnerRemovalRepository(db, () => workerAt)
+      expect(await worker.claimDue(20)).toMatchObject([
+        { operationId: second.operationId, profileId: s.profile.id },
+      ])
+      const purpose = await worker.purpose({
+        purpose: 'learner_removal_purpose_v1',
+        operationId: second.operationId,
+        target: second.target,
+      })
+      expect(purpose.confirmation?.record.author).toEqual({
+        kind: 'adult_learner',
+        ownershipVersion: 1,
+      })
+      // Recibos sintéticos qualificam só a finalização Auth desta fixture, sem chamar serviços reais.
+      if (!operation) throw new Error('Operação sintética ausente.')
+      for (const namespace of LEARNER_REMOVAL_REQUIRED_PEERS) {
+        const receipt = {
+          namespace,
+          operationId: second.operationId,
+          target: second.target,
+          purposeHash: operation.purposeHash,
+          completedAt: workerAt.toISOString(),
+          deleted: {},
+          queued: {},
+          retained: {},
+        }
+        await worker.recordReceipt(second.operationId, {
+          ...receipt,
+          receiptHash: learnerRemovalPeerReceiptHash(receipt),
+        })
+      }
+      expect(await worker.finalize(second.operationId, LEARNER_REMOVAL_REQUIRED_PEERS)).toBe(
+        'finalized',
+      )
+      expect(await db.select().from(profiles).where(eq(profiles.id, s.profile.id))).toHaveLength(0)
+      expect(
+        await db
+          .select()
+          .from(profileAdultOwners)
+          .where(eq(profileAdultOwners.profileId, s.profile.id)),
+      ).toHaveLength(0)
+      expect((await new DrizzleUserRepository(db).findById(s.owner.userId))?.isActive()).toBe(true)
+      expect((await new DrizzleUserRepository(db).findById(s.parent.userId))?.isActive()).toBe(true)
+      expect((await new DrizzleUserRepository(db).findById(s.profile.creator.id))?.isActive()).toBe(
+        true,
+      )
+      expect((await repository.requestOwn(owner, s.profile.id, second.operationId)).state).toBe(
+        'finalized',
+      )
+    })
 
     test('a exclusão parental não atravessa os 18: propósito expira no aniversário e pedidos antigos param antes dos pares', async () => {
       const s = await setup(),
