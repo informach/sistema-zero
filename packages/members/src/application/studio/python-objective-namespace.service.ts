@@ -1,0 +1,230 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { awaitWithSignal } from '@sistemazero/core/http'
+import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
+import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
+import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import { curateStudioPythonSdk } from '@sistemazero/core/studio/python-sdk-client'
+import { StudioPythonSdkImportsSchema } from '@sistemazero/core/studio/python-sdk-curation'
+import { STUDIO_PYTHON_SDK_CURATION_SOURCE } from '@sistemazero/core/studio/python-sdk-curation-source'
+import { createStudioPythonSdkRequest } from '@sistemazero/core/studio/python-sdk-service'
+import {
+  type StudioPythonSourceInputId,
+  verifyStudioPythonSourceBatchReport,
+} from '@sistemazero/core/studio/python-source-analysis'
+import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
+import type { PythonObjectiveSourceAnalysisService } from './python-objective-source-analysis.service'
+
+type SourceService = Pick<PythonObjectiveSourceAnalysisService, 'analyze'>
+type SdkLease = Awaited<ReturnType<typeof curateStudioPythonSdk>>
+type Lookup = { module: string; path: readonly string[] }
+
+/** Server-only declaration coordinator. This is NOT an objective grader or an
+ * execution proof. No reference source bytes or expected values enter SDK jobs.
+ * The consumer must finally retire and attest before accepting mapped evidence.
+ */
+export class PythonObjectiveNamespaceService {
+  constructor(
+    private readonly options: {
+      sourceAnalysis: SourceService
+      runtimeUrl: string
+      runtimeToken: string
+      fetchImpl?: (...args: Parameters<typeof fetch>) => ReturnType<typeof fetch>
+      cleanupFailed?(): void
+    },
+  ) {}
+
+  async analyze(input: Parameters<SourceService['analyze']>[0]) {
+    const cancellation = new AbortController()
+    const signal = AbortSignal.any([input.signal, cancellation.signal])
+    const owner = createHash('sha256')
+      .update(canonicalJson([input.accountId, input.userId]))
+      .digest('hex')
+    const source = await this.options.sourceAnalysis.analyze({
+      ...input,
+      signal,
+      publicNamespace: true,
+    })
+    const sdkLeases = new Map<StudioPythonSourceInputId, SdkLease>()
+    const imports = new Map<StudioPythonSourceInputId, string[]>()
+    let closed = false
+    let retirement: Promise<void> | undefined
+    let pending: Promise<unknown> | undefined
+    async function retire() {
+      if (retirement) return retirement
+      closed = true
+      cancellation.abort()
+      const operation = pending
+      const next = (async () => {
+        // A late SDK admission must finish its cancellation/cleanup before the
+        // final set of owned sessions is captured. Never renew authorization here.
+        if (operation) await Promise.allSettled([operation])
+        const results = await Promise.allSettled([
+          ...[...sdkLeases.values()].map((lease) => lease.retire()),
+          source.retire(),
+        ])
+        if (results.some((result) => result.status === 'rejected'))
+          throw new StudioPythonProjectCheckUnavailableError()
+        sdkLeases.clear()
+        imports.clear()
+      })()
+      retirement = next
+      try {
+        await next
+      } catch (error) {
+        if (retirement === next) retirement = undefined
+        throw error
+      }
+    }
+    async function check() {
+      signal.throwIfAborted()
+      if (closed) throw new StudioPythonProjectCheckUnavailableError()
+      await awaitWithSignal(() => source.assertCurrent(), signal)
+      signal.throwIfAborted()
+      if (closed) throw new StudioPythonProjectCheckUnavailableError()
+    }
+    try {
+      const features = [...source.compilerFeatures]
+      if (!features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
+        throw new StudioPythonProjectCheckUnavailableError()
+      // Detach and bind the public mutable service DTO to its live private receipt.
+      const batch = structuredClone(source.batch)
+      const report = await verifyStudioPythonSourceBatchReport(source.report, batch)
+      const receipt = await source.attest()
+      if (receipt.reportSha256 !== (await sha256Hex(canonicalJson(report))))
+        throw new StudioPythonProjectCheckUnavailableError()
+      const curatorSha256 = await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE)
+      const contextSha256 = await sha256Hex(
+        canonicalJson({
+          version: 1,
+          sourceRequestSha256: batch.requestSha256,
+          sourceReceiptSha256: receipt.receiptSha256,
+        }),
+      )
+      await check()
+      const options = this.options
+      const curate = async (id: StudioPythonSourceInputId, names: string[]) => {
+        const target = batch.inputs.find((item) => item.id === id)?.snapshot
+        if (!target) throw new StudioPythonProjectCheckUnavailableError()
+        const request = await createStudioPythonSdkRequest({
+          version: 1,
+          contextSha256,
+          curatorSha256,
+          target,
+          imports: StudioPythonSdkImportsSchema.parse(names),
+        })
+        await check()
+        const old = sdkLeases.get(id)
+        // Keep one live SDK session per snapshot; a repeated/failed expansion
+        // never accumulates private resources or silently reuses an old pin.
+        if (old) {
+          await old.retire()
+          sdkLeases.delete(id)
+        }
+        const lease = await curateStudioPythonSdk({
+          request,
+          owner,
+          requestId: randomUUID(),
+          executionId: randomUUID(),
+          issuedAt: Date.now(),
+          runtimeUrl: options.runtimeUrl,
+          runtimeToken: options.runtimeToken,
+          signal,
+          authorize: async () => {
+            await check()
+          },
+          ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
+          ...(options.cleanupFailed ? { cleanupFailed: options.cleanupFailed } : {}),
+        })
+        sdkLeases.set(id, lease)
+        imports.set(id, [...names])
+        await check()
+        return lease
+      }
+      return {
+        contextSha256,
+        async resolve(id: StudioPythonSourceInputId, requested: readonly Lookup[]) {
+          if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
+          // Detach all requested paths before the first await. Fixed upper bounds
+          // prevent an unbounded host request even before namespace validation.
+          if (requested.length > 1024 || requested.some((item) => item.path.length > 64))
+            throw new StudioPythonProjectCheckUnavailableError()
+          const lookups = requested.map((item) => ({ module: item.module, path: [...item.path] }))
+          const run = async () => {
+            await check()
+            await source.attest()
+            const target = batch.inputs.find((item) => item.id === id)?.snapshot
+            const analysis = report.inputs.find((item) => item.id === id)
+            if (!target || analysis?.status !== 'passed')
+              throw new StudioPythonProjectCheckUnavailableError()
+            const facts = new Map(
+              analysis.files.map((file) => [file.path, file.structure?.bindings]),
+            )
+            let lease = sdkLeases.get(id) ?? (await curate(id, []))
+            for (;;) {
+              await check()
+              await lease.attest()
+              try {
+                const namespace = prepareStudioPythonNamespace({
+                  revision: target.revision,
+                  runtimeManifestSha256: target.configuration.runtime.manifestSha256,
+                  compilerFeatures: features,
+                  entrypoint: target.configuration.python.entrypoint,
+                  directories: target.directories,
+                  files: target.files.map((file) => ({
+                    path: file.path,
+                    ...(facts.get(file.path) ? { bindings: facts.get(file.path) } : {}),
+                  })),
+                  sdk: lease.sdk,
+                  discoverSdk: true,
+                })
+                const result = {
+                  modules: namespace.modules(),
+                  lookups: lookups.map((item) => namespace.lookup(item)),
+                }
+                await check()
+                await lease.attest()
+                await source.attest()
+                await check()
+                return result
+              } catch (error) {
+                if (!(error instanceof StudioPythonSdkNamespaceRequiredError)) throw error
+                const previous = imports.get(id) ?? []
+                if (previous.includes(error.module))
+                  throw new StudioPythonProjectCheckUnavailableError()
+                // Each retry adds a distinct, reached namespace. The canonical
+                // SDK request budget bounds convergence; unavailable inventory
+                // remains technical failure, never a child's incorrect objective.
+                const next = StudioPythonSdkImportsSchema.parse([...previous, error.module].sort())
+                lease = await curate(id, next)
+              }
+            }
+          }
+          const operation = run()
+          pending = operation
+          try {
+            return await operation
+          } catch (error) {
+            if (pending === operation) pending = undefined
+            if (!closed) await retire()
+            throw error
+          } finally {
+            if (pending === operation) pending = undefined
+          }
+        },
+        async attest() {
+          if (pending) throw new StudioPythonProjectCheckUnavailableError()
+          await check()
+          await source.attest()
+          for (const lease of sdkLeases.values()) await lease.attest()
+          await check()
+          return { contextSha256 }
+        },
+        retire,
+      }
+    } catch (error) {
+      await retire()
+      throw error
+    }
+  }
+}

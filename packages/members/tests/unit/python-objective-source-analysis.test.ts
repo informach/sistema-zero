@@ -1,6 +1,14 @@
 import { expect, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
+import { StudioPythonBindingsSchema } from '@sistemazero/core/studio/python-bindings'
+import type { StudioPythonNamespaceSdk } from '@sistemazero/core/studio/python-namespace-sdk'
+import {
+  createStudioPythonSdkReceipt,
+  studioPythonSdkJobId,
+  verifyStudioPythonSdkOpen,
+  verifyStudioPythonSdkReference,
+} from '@sistemazero/core/studio/python-sdk-service'
 import type { StudioPythonSourceBatchReport } from '@sistemazero/core/studio/python-source-analysis'
 import {
   createStudioPythonSourceReceipt,
@@ -11,6 +19,7 @@ import {
 import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-python-snapshot'
 import { pythonSourceTestReport } from '../../../core/tests/fixtures/python-source'
 import { pythonDistributionFixture } from '../../../studio-runtime/tests/python-distribution-fixture'
+import { PythonObjectiveNamespaceService } from '../../src/application/studio/python-objective-namespace.service'
 import { capturePythonObjectiveReferences } from '../../src/application/studio/python-objective-references'
 import { PythonObjectiveSourceAnalysisService } from '../../src/application/studio/python-objective-source-analysis.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
@@ -21,7 +30,7 @@ import { authoringFixture } from '../fakes/studio-authoring-policy'
 
 // Controlled HTTP/compiler transport only. Real snapshots, policies, hashes, requests,
 // reports, receipt verification and authorization are exercised; no grading is faked.
-async function fixture() {
+async function fixture(namespaces = false) {
   const original = await authoringFixture('python', 'pro')
   const project = original.project
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
@@ -40,7 +49,7 @@ async function fixture() {
         'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
     },
   ]
-  const runtime = await pythonDistributionFixture({ sourceAnalysis: true })
+  const runtime = await pythonDistributionFixture({ sourceAnalysis: true, namespaces })
   const selection = {
     profileId: runtime.deployment.release.profileId,
     releaseId: runtime.deployment.release.releaseId,
@@ -118,6 +127,32 @@ async function fixture() {
       },
     })
   const references = makeReferences()
+  const sdkRequests: Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>[] = []
+  const sdkJobs = new Map<
+    string,
+    {
+      open: Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>
+      reference: Awaited<ReturnType<typeof verifyStudioPythonSdkReference>>
+      receipt?: Awaited<ReturnType<typeof createStudioPythonSdkReceipt>>
+    }
+  >()
+  let sdkCleanupFails = false
+  let sdkCapture = (
+    open: Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>,
+  ): StudioPythonNamespaceSdk => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: open.request.imports.map((name) => ({
+      name,
+      kind: 'module',
+      preloaded: false,
+      members: [{ name: 'sqrt', module: null }],
+      starExports: 'public',
+    })),
+    mainGlobals: [],
+    builtins: [],
+  })
+  let beforeSdkCurate = async () => {}
   const fetchImpl = Object.assign(
     async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const request = new Request(input, init),
@@ -128,6 +163,46 @@ async function fixture() {
         return Response.json(metadata)
       }
       expect(request.headers.get('Authorization')).toBe('Bearer server-only-token')
+      if (path.startsWith('/v1/python/sdk-curations')) {
+        if (path === '/v1/python/sdk-curations') {
+          const sdkOpen = await verifyStudioPythonSdkOpen(await request.json())
+          sdkRequests.push(sdkOpen)
+          const sdkReference = await verifyStudioPythonSdkReference({
+            version: 1,
+            kind: 'python-sdk-curation',
+            jobId: await studioPythonSdkJobId(sdkOpen.scope),
+            generation: crypto.randomUUID(),
+            scope: sdkOpen.scope,
+          })
+          sdkJobs.set(sdkReference.jobId, { open: sdkOpen, reference: sdkReference })
+          return Response.json({ ok: true, input: sdkReference })
+        }
+        const body = await request.json()
+        if (path.endsWith('/remove')) {
+          if (sdkCleanupFails) return Response.json({ error: 'cleanup pending' }, { status: 503 })
+          return Response.json({ ok: true, retired: true, cleanupConfirmed: true })
+        }
+        const sdkJob = sdkJobs.get(path.endsWith('/receipt') ? body.reference.jobId : body.jobId)
+        if (!sdkJob) throw new Error('SDK admission required')
+        if (path.endsWith('/receipt')) return Response.json({ ok: true, receipt: sdkJob.receipt })
+        await beforeSdkCurate()
+        const sdk = sdkCapture(sdkJob.open)
+        sdkJob.receipt = await createStudioPythonSdkReceipt({
+          version: 1,
+          kind: 'python-sdk-namespace',
+          reference: sdkJob.reference,
+          configuration: '1'.repeat(64),
+          contextSha256: sdkJob.open.request.contextSha256,
+          curatorSha256: sdkJob.open.request.curatorSha256,
+          target: {
+            projectId: sdkJob.open.request.target.projectId,
+            revision: sdkJob.open.request.target.revision,
+            runtimeManifestSha256: sdkJob.open.request.target.configuration.runtime.manifestSha256,
+          },
+          sdkSha256: await sha256Hex(canonicalJson(sdk)),
+        })
+        return Response.json({ ok: true, sdk, receipt: sdkJob.receipt })
+      }
       if (path.endsWith('/remove'))
         return Response.json({ ok: true, retired: true, cleanupConfirmed: true })
       if (path === '/v1/python/source-inputs') {
@@ -194,6 +269,22 @@ async function fixture() {
     input,
     service,
     serviceOptions,
+    namespaceService: new PythonObjectiveNamespaceService({
+      sourceAnalysis: service,
+      runtimeUrl: serviceOptions.runtimeUrl,
+      runtimeToken: serviceOptions.runtimeToken,
+      fetchImpl,
+    }),
+    sdkRequests,
+    setSdkCapture(next: typeof sdkCapture) {
+      sdkCapture = next
+    },
+    setBeforeSdkCurate(next: typeof beforeSdkCurate) {
+      beforeSdkCurate = next
+    },
+    setSdkCleanupFails(value: boolean) {
+      sdkCleanupFails = value
+    },
     project,
     checks,
     references,
@@ -401,4 +492,194 @@ test('material readers cannot relabel the project or its original execution SDK'
   })
   await expect(pending).rejects.toThrow('verificação Python está indisponível')
   expect(f.calls.some((path) => path === '/v1/python/source-inputs')).toBe(false)
+})
+
+// Native semantics are qualified separately by objectives-python.yml and the
+// real SDK image. These tests exercise host selection/leases with controlled facts.
+function namespaceGraph(module?: string, member?: string) {
+  return StudioPythonBindingsSchema.parse({
+    version: 2,
+    status: 'complete',
+    issues: [],
+    calls: [],
+    imports: module
+      ? [
+          member
+            ? { kind: 'member', scope: 's0', binding: 'b0', module, level: 0, imported: member }
+            : { kind: 'module', scope: 's0', binding: 'b0', module, bound: 'module' },
+        ]
+      : [],
+    scopes: [{ id: 's0', parent: null, kind: 'module', name: 'top', line: 0 }],
+    symbols: [
+      {
+        id: 'b0',
+        scope: 's0',
+        name: 'chosen',
+        kinds: [module ? 'import' : 'variable'],
+        reads: 0,
+        writes: 1,
+        definitions: [],
+      },
+    ],
+    namespace: {
+      version: 1,
+      all: null,
+      issues: [],
+      events: module ? [{ kind: 'import', index: 0 }] : [{ kind: 'binding', binding: 'b0' }],
+      reservedImports: [],
+      mutations: [],
+      unstable: [],
+    },
+  })
+}
+function namespaceReport(report: StudioPythonSourceBatchReport, module?: string, member?: string) {
+  const detached = structuredClone(report)
+  for (const item of detached.inputs)
+    for (const file of item.files) {
+      if (!file.structure) throw new Error('Facts required')
+      file.structure.bindings = namespaceGraph(module, member)
+    }
+  return detached
+}
+
+test('private namespace coordinator obtains original SDK only on demand, reuses same snapshot and retires the joint lease', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+  const lease = await f.namespaceService.analyze(f.input)
+  expect(f.sdkRequests).toHaveLength(0)
+  const result = await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
+  expect(result.lookups[0]).toMatchObject({
+    status: 'candidate',
+    value: { kind: 'external', module: 'math', name: 'sqrt' },
+  })
+  expect(f.sdkRequests.map((item) => item.request.imports)).toEqual([[], ['math']])
+  expect(
+    f.sdkRequests.every(
+      (item) =>
+        canonicalJson(item.request.target.configuration.runtime) ===
+        canonicalJson(f.project.runtime),
+    ),
+  ).toBe(true)
+  expect(
+    f.sdkRequests.every(
+      (item) =>
+        item.request.target.configuration.runtime.manifestSha256 !== f.selection.manifestSha256,
+    ),
+  ).toBe(true)
+  expect(f.sdkRequests.every((item) => !JSON.stringify(item).includes('ready=False'))).toBe(true)
+  await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
+  expect(f.sdkRequests).toHaveLength(2)
+  await lease.attest()
+  await lease.retire()
+  await expect(lease.attest()).rejects.toThrow()
+  expect(f.calls.filter((path) => path === '/v1/python/sdk-curations/remove')).toHaveLength(2)
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
+})
+
+test('each protected snapshot has its own original revision/SDK context; source authority withdrawal closes all owned sessions', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report))
+  const solution = structuredClone(f.project)
+  solution.id = 'protected_solution'
+  if (solution.programmingLanguage !== 'python') throw new Error('Python required')
+  solution.tree['main.py'] = { kind: 'file', content: 'private_answer=True\n' }
+  const references = f.makeReferences(f.project, solution)
+  const lease = await f.namespaceService.analyze({ ...f.input, references })
+  await lease.resolve('learner', [])
+  await lease.resolve('solution', [])
+  expect(f.sdkRequests).toHaveLength(2)
+  expect(f.sdkRequests[0]!.request.target.revision).not.toBe(
+    f.sdkRequests[1]!.request.target.revision,
+  )
+  expect(f.sdkRequests[1]!.request.target.projectId).toBe('protected_solution')
+  expect(f.sdkRequests[0]!.request.contextSha256).toBe(f.sdkRequests[1]!.request.contextSha256)
+  f.withdrawReferences()
+  await expect(lease.resolve('initial', [])).rejects.toThrow()
+  expect(f.sdkRequests).toHaveLength(2)
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(3)
+})
+
+test('unfulfilled/repeated SDK demands terminate technically and retire instead of looping or returning a wrong-answer verdict', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [],
+    mainGlobals: [],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  await expect(lease.resolve('learner', [])).rejects.toThrow()
+  expect(f.sdkRequests.map((item) => item.request.imports)).toEqual([[], ['math']])
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(3)
+})
+
+test('namespace setup refuses unsupported compilers and altered reports before SDK admission', async () => {
+  const unsupported = await fixture()
+  await expect(unsupported.namespaceService.analyze(unsupported.input)).rejects.toThrow()
+  expect(unsupported.sdkRequests).toHaveLength(0)
+  expect(unsupported.calls).toHaveLength(0)
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report))
+  const source = await f.service.analyze(f.input)
+  source.report.inputs[0]!.files[0]!.structure!.bindings = namespaceGraph('math')
+  const service = new PythonObjectiveNamespaceService({
+    sourceAnalysis: { analyze: async () => source },
+    runtimeUrl: f.serviceOptions.runtimeUrl,
+    runtimeToken: f.serviceOptions.runtimeToken,
+    fetchImpl: f.serviceOptions.fetchImpl,
+  })
+  await expect(service.analyze(f.input)).rejects.toThrow()
+  expect(f.sdkRequests).toHaveLength(0)
+})
+
+test('revocation during SDK capture yields no namespace and cleanup remains independent of authorization', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report))
+  f.setBeforeSdkCurate(async () => {
+    f.withdraw()
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  await expect(lease.resolve('learner', [])).rejects.toThrow()
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(2)
+})
+
+test('concurrent retirement aborts pending SDK admission without deadlock and cleans the late owned session', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report))
+  let unblock: (() => void) | undefined
+  let entered: (() => void) | undefined
+  const started = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const paused = new Promise<void>((resolve) => {
+    unblock = resolve
+  })
+  f.setBeforeSdkCurate(async () => {
+    entered?.()
+    await paused
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  const resolving = lease.resolve('learner', [])
+  const rejected = expect(resolving).rejects.toThrow()
+  await started
+  const retiring = lease.retire()
+  unblock?.()
+  await rejected
+  await retiring
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(2)
+})
+
+test('failed joint cleanup is visible and retryable without reauthorizing a withdrawn context', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report))
+  const lease = await f.namespaceService.analyze(f.input)
+  await lease.resolve('learner', [])
+  f.setSdkCleanupFails(true)
+  f.withdrawReferences()
+  await expect(lease.retire()).rejects.toThrow()
+  f.setSdkCleanupFails(false)
+  await lease.retire()
+  expect(f.calls.filter((path) => path === '/v1/python/sdk-curations/remove')).toHaveLength(2)
 })

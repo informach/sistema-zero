@@ -8,6 +8,7 @@ import {
 } from './project-environment'
 import { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
 import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
+import { StudioPythonSdkNamespaceRequiredError } from './python-namespace-demand'
 import {
   StudioPythonModuleNameSchema,
   type StudioPythonNamespaceSdk,
@@ -83,6 +84,8 @@ export function prepareStudioPythonNamespace(input: {
   files: readonly StudioPythonNamespaceFile[]
   directories: readonly string[]
   sdk: StudioPythonNamespaceSdk
+  /** Private host only: request missing SDK inventory instead of treating the supplied contract as closed. */
+  discoverSdk?: true
 }) {
   let work = limits.nodes * 8,
     chars = STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes * 2
@@ -92,6 +95,10 @@ export function prepareStudioPythonNamespace(input: {
   }
   function unresolved(): never {
     throw new ProjectSymbolResolutionError()
+  }
+  function needSdk(name: string): never {
+    if (input.discoverSdk) throw new StudioPythonSdkNamespaceRequiredError(name)
+    return unresolved()
   }
   // Closed JSON-tree preflight before per-field schema allocation. Also excludes
   // caller-owned graph cycles/aliases; emitted native wire evidence is a JSON tree.
@@ -289,7 +296,10 @@ export function prepareStudioPythonNamespace(input: {
   })
   const read = (module: Module, name: string, allowUnbound = false): Slot | undefined => {
     spend()
-    if (module.opaque) unresolved()
+    if (module.opaque) {
+      if (module.source !== 'project') needSdk(module.id)
+      unresolved()
+    }
     const slot = module.slots.get(name)
     if (slot) return slot
     if (module.state === 'initializing' && !allowUnbound) unresolved()
@@ -462,6 +472,7 @@ export function prepareStudioPythonNamespace(input: {
             policy === 'public'
               ? [...loaded.slots.keys()].filter((name) => !name.startsWith('_'))
               : policy
+          if (names === null && loaded.source !== 'project') needSdk(loaded.id)
           if (
             names === null ||
             loaded.state !== 'ready' ||
@@ -503,14 +514,14 @@ export function prepareStudioPythonNamespace(input: {
     module.state = 'ready'
     return module
   }
-  const load = (name: string): Module => {
+  const load = (name: string, requested = name): Module => {
     spend()
     if (!StudioPythonModuleNameSchema.safeParse(name).success) unresolved()
     const cached = modules.get(name) ?? cachedAliases.get(name)
     if (cached) return cached
     if (name === '__main__') return unresolved()
     const parentName = name.includes('.') ? name.slice(0, name.lastIndexOf('.')) : null
-    const parent = parentName === null ? null : load(parentName)
+    const parent = parentName === null ? null : load(parentName, requested)
     if (parent?.kind === 'module' || (parent && ambiguousNamespaces.has(parent.id))) unresolved()
     // Importing the parent may itself load this child. Never project it twice or
     // restore a package attribute overwritten by its initializer.
@@ -527,6 +538,9 @@ export function prepareStudioPythonNamespace(input: {
       else if (descriptor && externalAllowed && descriptor.kind !== 'namespace')
         loaded = loadSdk(name)
       else if (local) {
+        // A bare project directory cannot prove that no concrete SDK package
+        // would outrank its namespace portion on the original import path.
+        if (!descriptor && externalAllowed && input.discoverSdk) needSdk(name)
         loaded = project(name, null, local.path, 'namespace')
         if (descriptor && externalAllowed) {
           loaded.opaque = descriptor.members === null
@@ -544,6 +558,7 @@ export function prepareStudioPythonNamespace(input: {
             )
         }
       } else if (descriptor && externalAllowed) loaded = loadSdk(name)
+      else if (externalAllowed) needSdk(requested)
       else return unresolved()
     }
     if (parent) setSlot(parent, name.slice(name.lastIndexOf('.') + 1), moduleValue(loaded))

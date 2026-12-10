@@ -8,6 +8,7 @@ import {
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
@@ -36,6 +37,7 @@ export async function pythonDistributionFixture(
     compressed?: boolean
     missions?: boolean
     sourceAnalysis?: boolean
+    namespaces?: boolean
   } = {},
 ) {
   const contents = new Map<string, Uint8Array<ArrayBuffer>>()
@@ -76,6 +78,7 @@ export async function pythonDistributionFixture(
     providedModules: [],
     features: [
       ...(options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE]),
+      ...(options.namespaces ? [PYTHON_PUBLIC_NAMESPACE_FEATURE] : []),
       ...(options.sourceAnalysis
         ? [PYTHON_BINDING_EVIDENCE_FEATURE, PYTHON_SOURCE_ANALYSIS_FEATURE]
         : []),

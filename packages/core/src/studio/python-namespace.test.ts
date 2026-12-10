@@ -3,6 +3,7 @@ import { ProjectStructureAnalysisLimitError } from '../learning/project-analysis
 import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolution'
 import { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
 import { prepareStudioPythonNamespace } from './python-namespace'
+import { StudioPythonSdkNamespaceRequiredError } from './python-namespace-demand'
 import {
   type StudioPythonNamespaceSdk,
   StudioPythonNamespaceSdkSchema,
@@ -272,4 +273,151 @@ test('SDK cached aliases preserve canonical identity and require an explicit loa
     expect(
       StudioPythonNamespaceSdkSchema.safeParse({ ...sdk(), modules, cacheAliases }).success,
     ).toBe(false)
+})
+
+function imported(module: string, member?: string) {
+  const facts = graph('chosen')
+  facts.symbols[0]!.kinds = ['import']
+  facts.imports = [
+    member
+      ? { kind: 'member', scope: 's0', binding: 'b0', module, level: 0, imported: member }
+      : { kind: 'module', scope: 's0', binding: 'b0', module, bound: 'module' },
+  ]
+  facts.namespace!.events = [{ kind: 'import', index: 0 }]
+  return facts
+}
+function discovery(
+  facts: StudioPythonBindings,
+  sdkContract = sdk(),
+  extra: { path: string; bindings: StudioPythonBindings }[] = [],
+) {
+  return prepareStudioPythonNamespace({
+    ...input(),
+    discoverSdk: true,
+    files: [{ path: 'main.py', bindings: facts }, ...extra],
+    sdk: sdkContract,
+  })
+}
+function demand(run: () => unknown, module: string) {
+  try {
+    run()
+    throw new Error('SDK demand required')
+  } catch (error) {
+    expect(error).toBeInstanceOf(StudioPythonSdkNamespaceRequiredError)
+    if (!(error instanceof StudioPythonSdkNamespaceRequiredError)) throw error
+    expect(error.module).toBe(module)
+  }
+}
+
+test('private discovery requests the full external import, while reached own modules remain source declarations', () => {
+  demand(() => discovery(imported('external.child')), 'external.child')
+  const own = discovery(imported('helper', 'value'), sdk(), [
+    { path: 'helper.py', bindings: graph() },
+  ])
+  expect(own.lookup({ module: '__main__', path: ['chosen'] })).toMatchObject({
+    status: 'candidate',
+    value: { kind: 'declaration', file: 'helper.py', name: 'value' },
+  })
+  demand(
+    () => discovery(imported('helper'), sdk(), [{ path: 'helper.py', bindings: imported('math') }]),
+    'math',
+  )
+})
+
+test('from SDK value imports request only the provider; a missing package attribute requests the submodule', () => {
+  demand(() => discovery(imported('math', 'sqrt')), 'math')
+  const math: StudioPythonNamespaceSdk = {
+    ...sdk(),
+    modules: [
+      {
+        name: 'math',
+        kind: 'module',
+        preloaded: false,
+        members: [{ name: 'sqrt', module: null }],
+        starExports: 'public',
+      },
+    ],
+  }
+  expect(
+    discovery(imported('math', 'sqrt'), math).lookup({ module: '__main__', path: ['chosen'] }),
+  ).toMatchObject({ value: { kind: 'external', module: 'math', name: 'sqrt' } })
+  const pkg: StudioPythonNamespaceSdk = {
+    ...sdk(),
+    modules: [
+      { name: 'pkg', kind: 'package', preloaded: false, members: [], starExports: 'public' },
+    ],
+  }
+  demand(() => discovery(imported('pkg', 'child'), pkg), 'pkg.child')
+  expect(() => discovery(imported('math', 'missing'), math)).toThrow(ProjectSymbolResolutionError)
+  try {
+    discovery(imported('math', 'missing'), math)
+  } catch (error) {
+    expect(error).not.toBeInstanceOf(StudioPythonSdkNamespaceRequiredError)
+  }
+})
+
+test('opaque module shells request their own inventory when dereferenced; absent ordinary values are not guessed', () => {
+  const contract: StudioPythonNamespaceSdk = {
+    ...sdk(),
+    modules: [
+      {
+        name: 'pkg',
+        kind: 'package',
+        preloaded: false,
+        members: [{ name: 'child', module: 'pkg.child' }],
+        starExports: 'public',
+      },
+      { name: 'pkg.child', kind: 'module', preloaded: false, members: null, starExports: null },
+    ],
+  }
+  const projected = discovery(imported('pkg', 'child'), contract)
+  demand(() => projected.lookup({ module: '__main__', path: ['chosen', 'work'] }), 'pkg.child')
+})
+
+test('bare own namespace portions require original SDK discovery before a concrete SDK package can be excluded', () => {
+  demand(
+    () => discovery(imported('pkg.child'), sdk(), [{ path: 'pkg/child.py', bindings: graph() }]),
+    'pkg',
+  )
+  const contract: StudioPythonNamespaceSdk = {
+    ...sdk(),
+    modules: [
+      { name: 'pkg', kind: 'namespace', preloaded: false, members: [], starExports: 'public' },
+    ],
+  }
+  const projected = discovery(imported('pkg.child'), contract, [
+    { path: 'pkg/child.py', bindings: graph() },
+  ])
+  expect(projected.lookup({ module: '__main__', path: ['chosen', 'value'] })).toMatchObject({
+    value: { kind: 'declaration', file: 'pkg/child.py' },
+  })
+})
+
+test('already captured preloads outrank own files; dynamic import state remains a technical refusal, not another SDK request', () => {
+  const contract: StudioPythonNamespaceSdk = {
+    ...sdk(),
+    modules: [
+      {
+        name: 'helper',
+        kind: 'module',
+        preloaded: true,
+        members: [{ name: 'value', module: null }],
+        starExports: 'public',
+      },
+    ],
+  }
+  expect(
+    discovery(imported('helper', 'value'), contract, [
+      { path: 'helper.py', bindings: graph() },
+    ]).lookup({ module: '__main__', path: ['chosen'] }),
+  ).toMatchObject({ value: { kind: 'external', module: 'helper', name: 'value' } })
+  const facts = imported('math')
+  facts.namespace!.issues = ['import-state']
+  try {
+    discovery(facts)
+    throw new Error('Refusal required')
+  } catch (error) {
+    expect(error).toBeInstanceOf(ProjectSymbolResolutionError)
+    expect(error).not.toBeInstanceOf(StudioPythonSdkNamespaceRequiredError)
+  }
 })

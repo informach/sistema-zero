@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 09/12, serviço privado de curadoria qualificado; julgamento e integração pendentes
+## Estado atual — 10/12, consumidor privado de namespaces em qualificação; julgamento e integração pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -1557,3 +1557,26 @@ Reconferência Python [48372379476](https://github.com/informach/sistema-zero/ac
 aprovada na mesma fonte, preservando vínculos/namespace/projeção e as provas do
 curador/registro de módulos. Focal do serviço, matriz, imagem e Python nativo estão
 todos concluídos com sucesso; isso qualifica o lote isolado, não a ativação do motor.
+
+
+#### Lote em andamento — consumidor privado dos namespaces (10/12/2026)
+
+- [x] Conectar a análise privada a um coordenador Members próprio, preservando o
+  snapshot/SDK original por aluno, inicial e solução; contexto conjunto ligado ao
+  lote e ao comprovante vivo de compilação. Não disponibiliza fontes/esperados ao SDK.
+- [x] Descoberta guiada pela projeção dos imports alcançados: arquivos próprios não
+  viram imports SDK; `from math import sqrt` solicita math, não math.sqrt; shells
+  opacos pedem seu inventário. Diretórios namespace exigem conferir a precedência
+  do SDK antes de assumir que somente a pasta própria participa.
+- [x] Sessões por snapshot, autorização atual, substituição com limpeza, retirada
+  conjunta/cancelamento e detecção de demanda repetida; limite canônico de32 imports.
+- [ ] Qualificação remota de contratos, tipos, namespaces nativos e perfil gerado.
+- [ ] Consolidação das capturas/arranques para orçamento de desempenho. A descoberta
+  incremental hoje pode precisar de várias capturas SDK: não está autorizada para
+  fluxo público nem constitui ganho de velocidade. Somente o mesmo snapshot e união
+  acumulada de imports reutilizam sessão; não se misturam pins/revisões diferentes.
+
+Este coordenador ainda produz candidatos de declarações, nunca vereditos. Não está
+ligado às rotas públicas/julgamento e não integra o motor incompleto em staging.
+Continuam objetos/injeções tardias, fluxos/conceitos locais, tradução de sondas,
+consumidores/destinos, migração, desempenho e qualificação da fonte integrada.

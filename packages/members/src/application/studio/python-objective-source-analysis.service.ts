@@ -16,6 +16,7 @@ import {
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
@@ -56,6 +57,7 @@ export class PythonObjectiveSourceAnalysisService {
     checks: readonly SectionPythonProjectCheck[]
     references: PythonObjectiveReferenceLease
     signal: AbortSignal
+    publicNamespace?: true
     authorize(signal: AbortSignal): Promise<StudioProjectCuration>
   }) {
     const { runtimeUrl, runtimeToken, authoring, policy, cleanupFailed } = this.options
@@ -97,7 +99,9 @@ export class PythonObjectiveSourceAnalysisService {
             release?.manifest.programmingLanguage === 'python' &&
             release.manifest.python?.version === version &&
             release.manifest.python.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) &&
-            release.manifest.python.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE)
+            release.manifest.python.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE) &&
+            (!input.publicNamespace ||
+              release.manifest.python.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
           )
         })
         .map((item) => item.runtime)
@@ -184,7 +188,9 @@ export class PythonObjectiveSourceAnalysisService {
         deployment.release.releaseId !== selected.releaseId ||
         deployment.distribution.pythonVersion !== version ||
         !deployment.distribution.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) ||
-        !deployment.distribution.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE)
+        !deployment.distribution.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE) ||
+        (input.publicNamespace &&
+          !deployment.distribution.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
       )
         throw new StudioPythonProjectCheckUnavailableError()
       await authorize()
@@ -285,7 +291,9 @@ export class PythonObjectiveSourceAnalysisService {
       return {
         batch,
         report: session.report,
+        compilerFeatures: [...deployment.distribution.features],
         ...(session.receipt ? { receipt: session.receipt } : {}),
+        assertCurrent: () => authorize(callerSignal),
         attest: session.attest,
         retire: session.retire,
       }
