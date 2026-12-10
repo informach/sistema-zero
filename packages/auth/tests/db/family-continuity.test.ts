@@ -13,6 +13,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import {
   AdultLearnerPreferencesSchema,
   FAMILY_CONTINUITY_POLICY_VERSION,
+  FAMILY_DEPENDENCY_FACTS_PATH,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryPageSchema,
   familyContinuityMilestones,
@@ -39,6 +40,7 @@ import { DrizzleAdultRemovalSoleGuardianCheck } from '../../src/infrastructure/p
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
+import { DrizzleFamilyDependencyFactsRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-facts.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
@@ -67,6 +69,7 @@ import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persisten
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyContinuityRoutes } from '../../src/interfaces/http/routes/family-continuity.routes'
+import { familyDependencyFactsRoutes } from '../../src/interfaces/http/routes/family-dependency-facts.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 
@@ -140,6 +143,122 @@ describe.skipIf(!url)(
       })
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
+
+    test('o marco financeiro é factual e em lote, independente de guarda/delegação e sem apagar histórico aos25', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const db = fixture.connection.db,
+        birthDate = `${new Date().getUTCFullYear() + 1 - 25}-01-01`,
+        boundary = familyContinuityMilestones(birthDate)!.dependentUntil,
+        absent = randomUUID()
+      await db.update(profiles).set({ birthDate }).where(eq(profiles.id, s.profile.id))
+      await db
+        .update(profileGuardians)
+        .set({ permissions: [] })
+        .where(eq(profileGuardians.profileId, s.profile.id))
+      const readAt = (now: Date) => {
+        const request = {
+          purpose: 'family_dependency_facts_v1',
+          profileIds: [s.profile.id, absent],
+          window: {
+            checkedAt: now.toISOString(),
+            validUntil: new Date(now.getTime() + 1500).toISOString(),
+          },
+        }
+        return new DrizzleFamilyDependencyFactsRepository(db, () => now).read(request)
+      }
+      const before = await readAt(new Date(Date.parse(boundary) - 500)),
+        after = await readAt(new Date(boundary)),
+        [profile] = await db.select().from(profiles).where(eq(profiles.id, s.profile.id))
+      expect(profile?.familyId).not.toBeNull()
+      expect(before.records).toEqual([
+        {
+          state: 'known',
+          profileId: s.profile.id,
+          familyId: profile?.familyId,
+          profileAgeVersion: profile?.ageVersion,
+          dependentUntil: boundary,
+        },
+        { state: 'unknown', profileId: absent },
+      ])
+      expect(after.records).toEqual(before.records)
+      expect(after.checkedAt).toBe(boundary)
+      expect(profile?.accountUserId).toBe(s.profile.creator.id)
+      expect(profile?.status).toBe('active')
+      expect(
+        await db
+          .select()
+          .from(profileAdultOwners)
+          .where(eq(profileAdultOwners.profileId, s.profile.id)),
+      ).toHaveLength(1)
+      await db.update(profiles).set({ birthDate: null }).where(eq(profiles.id, s.profile.id))
+      expect((await readAt(new Date(boundary))).records).toEqual([
+        { state: 'unknown', profileId: s.profile.id },
+        { state: 'unknown', profileId: absent },
+      ])
+    })
+
+    test('a fonte financeira mantém a janela original até o commit e recusa origem humana ou outro consumidor', async () => {
+      const s = await setup(),
+        db = fixture.connection.db,
+        now = new Date(),
+        internalToken = 'qa-dependency-facts-only',
+        request = {
+          purpose: 'family_dependency_facts_v1',
+          profileIds: [s.profile.id],
+          window: {
+            checkedAt: now.toISOString(),
+            validUntil: new Date(now.getTime() + 1500).toISOString(),
+          },
+        }
+      const reader = new DrizzleFamilyDependencyFactsRepository(db, () => now)
+      const app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({ code, error, logger: silentLogger })
+          set.status = result.status
+          return result.body
+        })
+        .use(familyDependencyFactsRoutes({ reader, internalToken }))
+      const send = (headers: Record<string, string>, body: unknown = request) =>
+        app.handle(
+          new Request(`http://localhost${FAMILY_DEPENDENCY_FACTS_PATH}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(body),
+          }),
+        )
+      const trusted = { 'x-internal-token': internalToken, 'x-consumer-id': 'members' }
+      const result = await send(trusted)
+      expect(result.status).toBe(200)
+      expect(result.headers.get('cache-control')).toBe('private, no-store')
+      expect((await result.json()).records).toMatchObject([
+        { profileId: s.profile.id, state: 'known' },
+      ])
+      for (const headers of [
+        { 'x-consumer-id': 'members' },
+        { ...trusted, 'x-consumer-id': 'funnel' },
+        { ...trusted, authorization: 'Bearer synthetic' },
+        { ...trusted, 'x-auth-user-id': s.owner.userId },
+      ])
+        expect((await send(headers)).status).toBe(401)
+      expect((await send(trusted, { ...request, profileIds: [] })).status).toBe(400)
+      expect(
+        await rejectionOf(() =>
+          new DrizzleFamilyDependencyFactsRepository(db, () => new Date(now.getTime() + 1500)).read(
+            request,
+          ),
+        ),
+      ).toBeInstanceOf(FamilyAuthorityUnavailableError)
+      let calls = 0
+      expect(
+        await rejectionOf(() =>
+          new DrizzleFamilyDependencyFactsRepository(
+            db,
+            () => new Date(now.getTime() + (++calls >= 7 ? 1500 : 0)),
+          ).read(request),
+        ),
+      ).toBeInstanceOf(FamilyAuthorityUnavailableError)
+    })
 
     test('o titular pede e cancela a própria exclusão; o mesmo trabalhador espera sete dias e preserva os demais sujeitos', async () => {
       const s = await setup(),

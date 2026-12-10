@@ -3,6 +3,7 @@ import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { STUDY_CODE_TTL_MS, StudyCodeSchema } from '../study-access'
 
+export * from './dependency-facts'
 export * from './policy'
 
 export const FAMILY_CONTINUITY_POLICY_VERSION = 'family-continuity-v1'

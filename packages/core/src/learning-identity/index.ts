@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { InstantSchema, VersionSchema } from '../contracts'
+import { AuthorityWindowSchema, InstantSchema, VersionSchema } from '../contracts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 import { ResolvedSchoolLearningScopeSchema } from './school-scope'
@@ -59,18 +59,7 @@ export const LearnerStorageScopeSchema = z
 export type LearnerStorageScope = z.infer<typeof LearnerStorageScopeSchema>
 
 /** Trusted storage context from the authenticated boundary; never accepted as browser authority. */
-export const LearningExecutionWindowSchema = z
-  .strictObject({
-    checkedAt: InstantSchema,
-    validUntil: InstantSchema,
-  })
-  .superRefine((window, ctx) => {
-    const start = Date.parse(window.checkedAt),
-      end = Date.parse(window.validUntil)
-    if (end <= start || end > start + 2000)
-      ctx.addIssue({ code: 'custom', message: 'Janela de execução inconsistente.' })
-  })
-  .readonly()
+export const LearningExecutionWindowSchema = AuthorityWindowSchema
 
 /** Account-authenticated study and adult sessions. A school badge is a different principal. */
 export const AccountSessionLearningStorageContextSchema = z
