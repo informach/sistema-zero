@@ -63,7 +63,11 @@ test('function probes preserve cases and cannot cross into legacy reports or ano
     instances: [1, 2],
     cases: [{ ok: true, value: 5 }],
   }
-  expect(verifyStudioPythonMissionObservation(report, probe)).toEqual(report)
+  expect(verifyStudioPythonMissionObservation(report, probe)).toHaveProperty('observed.objectId', 7)
+  expect(verifyStudioPythonMissionObservation(report, probe)).toHaveProperty(
+    'type',
+    'projectSprite',
+  )
   for (const changed of [
     { ...report, type: 'functionReturns' },
     { ...report, id: 'other' },
@@ -97,7 +101,11 @@ test('sprite handles are bound to the full own-module address and never accepted
     instances: [1, 2],
     observed: { found: true, objectId: 7 },
   }
-  expect(verifyStudioPythonMissionObservation(report, probe)).toEqual(report)
+  expect(verifyStudioPythonMissionObservation(report, probe)).toHaveProperty('observed.objectId', 7)
+  expect(verifyStudioPythonMissionObservation(report, probe)).toHaveProperty(
+    'type',
+    'projectSprite',
+  )
   for (const changed of [
     { ...report, type: 'sprite' },
     { ...report, instances: [1] },

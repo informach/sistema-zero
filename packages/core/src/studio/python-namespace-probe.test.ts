@@ -10,6 +10,7 @@ import {
   PYTHON_PROJECT_MISSION_FEATURE,
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  StudioPythonRuntimeFeaturesSchema,
 } from './python-runtime-features'
 import { createStudioRuntimeRelease } from './runtime-catalog'
 
@@ -54,13 +55,15 @@ async function fixture(options: { copied?: boolean; legacy?: boolean; sprites?: 
   const original = await currentPythonDeployment()
   const python = original.release.manifest.python
   if (!python) throw new Error('Python fixture required')
-  const features = options.legacy
-    ? [PYTHON_PROJECT_MISSION_FEATURE]
-    : [
-        PYTHON_PROJECT_MISSION_FEATURE,
-        PYTHON_PROJECT_MODULE_PROBES_FEATURE,
-        ...(options.sprites ? ['python-project-sprite-probes-v1'] : []),
-      ]
+  const features = StudioPythonRuntimeFeaturesSchema.parse(
+    options.legacy
+      ? [PYTHON_PROJECT_MISSION_FEATURE]
+      : [
+          PYTHON_PROJECT_MISSION_FEATURE,
+          PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+          ...(options.sprites ? ['python-project-sprite-probes-v1'] : []),
+        ],
+  )
   const distribution = { ...original.distribution, features }
   const release = await createStudioRuntimeRelease({
     ...original.release.manifest,
