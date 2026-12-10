@@ -11,9 +11,21 @@ async function shutdown(signal: string, exitCode = 0) {
   if (stopping) return
   stopping = true
   logger.info('app.shutdown', { signal })
-  const watchdog = setTimeout(() => process.exit(1), 15_000)
+  // A drenagem (6.6) cabe no prazo: sem durabilidade, as salas seguem até `MP_DRAIN_GRACE_MS`; com
+  // ela, saem para outro nó pelo diário. O Railway espera `drainingSeconds` antes do SIGKILL.
+  const watchdog = setTimeout(() => process.exit(1), env.MP_DRAIN_GRACE_MS + 15_000)
   watchdog.unref()
   try {
+    // Erro fatal não drena (o processo pode estar quebrado): a varredura dos outros nós retoma.
+    if (exitCode === 0) {
+      const report = await app.drain()
+      logger.info('app.drained', {
+        transferred: report.transferred.length,
+        released: report.released.length,
+        closed: report.closed.length,
+        finished: report.finished.length,
+      })
+    }
     await app.stop()
     process.exit(exitCode)
   } catch {

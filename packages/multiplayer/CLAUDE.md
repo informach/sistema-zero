@@ -115,6 +115,33 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   ausentes), nada é durável
   (`VolatileDurability`) e a sala sem dono fecha na varredura (`owner-lost`), como antes da 6.5.
 
+- **Várias réplicas (6.6, MP-24).** Cada processo é um nó: anuncia no Redis (`MP_REDIS_URL`, porta
+  `PresenceStore`), a cada 5 s com prazo de 15 s, um registro ASSINADO (`MP_NODE_REGISTRY_KEY`) com o
+  endereço interno (`MP_NODE_ADDRESS`: `auto` = o único IP privado do contêiner, ou
+  `http://<IP privado>:<porta>`), release, kernel, formatos do diário, estado e capacidade
+  (`infrastructure/presence/`). O `nodeBinding` do socket é o `processId` do Colyseus; o
+  `process_id` da sala é o do serviço: o registro guarda os dois. O `TrustedNodeRoute` só circula
+  entre os nós e a borda (`/internal/v1/*`, token interno), nunca na resposta ao visitante.
+- **O banco e o registro precisam concordar** (`application/operations/node-routing.service.ts`):
+  o socket só vai ao nó que o registro diz E que o banco diz ser o dono, na geração do bilhete.
+  As rotas que só o dono atende (`connect`, `artifact`, o aviso de fim) chegam a qualquer réplica e
+  são repassadas ao dono (`x-mp-forwarded`; repasse não repassa de novo). Sem Redis, só o próprio
+  processo é rota (uma réplica, como até a 6.5). Redis fora: o nó não fica pronto (`readyz` 503),
+  não abre sala nem admite, e a rota de outro nó recusa com `registry-unavailable`; as salas já
+  abertas seguem (o Redis é auxiliar).
+- **Drenagem** (`drain-node.service.ts`, SIGTERM e `POST /internal/v1/drain`): primeiro para de
+  criar e admitir (anúncio `draining`); com durabilidade, cada sala sai pelo diário e checkpoint
+  (`AuthoritativeRoom.transfer` solta a posse no banco e tira os jogadores com `fenced`) e o nó
+  compatível de mais vaga a retoma (`/internal/v1/rooms/:id/recover`); sem nó compatível, a
+  varredura de um nó do mesmo kernel retoma. Sala de outro kernel nunca é eleita nem convertida
+  (`PROTOCOL_MISMATCH` na eleição; fecha com `recovery-expired` no prazo). Sem durabilidade, as
+  salas seguem até `MP_DRAIN_GRACE_MS` e as que sobram fecham com `node-drained`. Drenando, o nó
+  não varre (não pega nem fecha sala de ninguém).
+- **Geração nova pelo lugar.** Depois de uma eleição, quem tem lugar pede `seats` com a geração que
+  conhecia e recebe a reserva com `generation` nova (o BFF segue com ela no `connect`); sem lugar,
+  geração velha continua `STALE_GENERATION`. No cliente, `fenced` não é fim de sessão: o host pede
+  admissão nova (se a sala acabou, a admissão diz).
+
 ## Testes
 
 - `bun run test`: unitários, sem banco nem `.env`. Os de banco (`tests/db/`) e a qualificação usam
@@ -131,12 +158,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
   do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
   para quando precisar.
-- Várias réplicas com Redis (6.6). A origem `publication` continua sem fonte (MP-27). Até a 6.6,
-  a borda manda o socket para o único upstream do serviço (o `nodeBinding` ainda não escolhe
-  réplica), e o cliente ainda não descobre sozinho a geração nova depois da retomada (MP-24).
+- A origem `publication` continua sem fonte (MP-27). As réplicas (6.6) estão no código; a ativação
+  no Railway (serviço, Redis, bucket e variáveis) segue o recibo
+  `docs/qa/multiplayer/ETAPA-6-6-replicas-20261210.md`.
 - Retomada (6.5): o bucket privado do R2 (`MP_CHECKPOINT_R2_BUCKET` + `R2_*`) e o
-  `MP_JOURNAL_KEYS` estão declarados em `.railway/variables.ts`, mas ainda não existem no Railway
-  (6.6); o coletor de objetos órfãos e a compactação do diário depois do checkpoint também não.
+  `MP_JOURNAL_KEYS` estão declarados em `.railway/variables.ts` e são criados na ativação (recibo
+  da 6.6); o coletor de objetos órfãos e a compactação do diário depois do checkpoint também não.
   `sz_checkpoint` é operação da preparação (`KERNEL_SETUP_OPERATIONS` e o
   `ROOM_KERNEL_SETUP_OPERATIONS` do Estúdio): nunca entra no juiz do passo.
 - O prazo do bilhete ainda não é limitado pelo fim conhecido do direito (`access_end`): entra com

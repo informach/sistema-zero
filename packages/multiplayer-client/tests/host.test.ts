@@ -205,7 +205,6 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
   test('a sala que encerra, troca a conexão ou recusa o protocolo não volta sozinha', async () => {
     for (const [code, reason] of [
       [ROOM_CLOSE_CODES.ended, 'ended'],
-      [ROOM_CLOSE_CODES.fenced, 'ended'],
       [ROOM_CLOSE_CODES.replaced, 'replaced'],
       [ROOM_CLOSE_CODES.protocol, 'protocol'],
       [ROOM_CLOSE_CODES.failed, 'failed'],
@@ -216,6 +215,16 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
       expect(await session.closed).toBe(reason)
       expect(r.admissions).toEqual([1])
     }
+  })
+
+  test('posse perdida (eleição, retomada ou drenagem, 6.6) volta com admissão nova: a sala segue em outro nó', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(ROOM_CLOSE_CODES.fenced)
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(session.status).toBe('connected')
+    await session.close()
   })
 
   test('sair é consentido, avisa a sala e não reconecta', async () => {

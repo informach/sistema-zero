@@ -30,6 +30,11 @@ export class RoomRecoveryService {
     private readonly deps: {
       store: RoomRuntimeStore
       factory: Pick<RoomRuntimeFactory, 'resume'>
+      /**
+       * O kernel deste processo (6.6): sala presa a outro kernel não é eleita aqui (nem convertida);
+       * fica para um nó da mesma versão, ou fecha no prazo com `recovery-expired`.
+       */
+      kernelHash: string
       blobs: CheckpointBlobStore
       cipher: JournalCipher
       /** Abre a sala retomada no Colyseus deste processo. */
@@ -41,6 +46,14 @@ export class RoomRecoveryService {
   async recoverRoom(roomId: string, expectedGeneration: number): Promise<RecoveryResult> {
     const log = this.deps.log ?? (() => {})
     const openedAt = performance.now()
+    const owned = await this.deps.store.ownership(roomId)
+    if (owned && owned.kernelHash !== this.deps.kernelHash) {
+      if (await this.deps.store.expireRecovery(roomId, expectedGeneration)) {
+        log('room.recovery_closed', { roomId, reason: 'recovery-expired' })
+        return { status: 'closed', generation: expectedGeneration, cursor: 0 }
+      }
+      throw new RoomRefusal('PROTOCOL_MISMATCH')
+    }
     const claim = await this.deps.store.claimRecovery(roomId, expectedGeneration)
     if (claim.kind === 'busy') throw new RoomRefusal('STALE_GENERATION')
     if (claim.kind === 'closed') {

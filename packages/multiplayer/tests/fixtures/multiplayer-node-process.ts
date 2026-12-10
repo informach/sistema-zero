@@ -1,0 +1,49 @@
+import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import { createApplication } from '../../src/composition-root'
+import { loadEnv } from '../../src/infrastructure/config/env'
+import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { ManifestPublications, manifestFor, RegisteredArtifacts } from '../helpers/rooms-app'
+
+/**
+ * Um nó de verdade do serviço de salas, num processo próprio (6.6): o Colyseus é um por processo,
+ * então dois nós são dois processos, como duas réplicas no Railway. Mesmo banco, mesmo Redis, mesmo
+ * armazenamento privado (diretório) e anel de chaves, vindos do ambiente. A única coisa de teste é
+ * a fonte da origem: a publicação `MP_TEST_PUBLICATION_ID` com a corrida 2D (a fonte real das
+ * publicações chega na MP-27). SIGTERM drena e para, como o `src/index.ts`.
+ */
+const env = loadEnv(process.env)
+const publicationId = process.env.MP_TEST_PUBLICATION_ID
+if (!publicationId) throw new Error('MP_TEST_PUBLICATION_ID ausente')
+const kernel = await loadCommittedKernel()
+const publications = new ManifestPublications()
+const artifacts = new RegisteredArtifacts()
+const manifest = manifestFor(race2d, kernel.hash)
+artifacts.register(manifest.rulesHash, race2d)
+publications.register(manifest, { publicationId })
+
+const app = createApplication(env, {
+  origins: publications,
+  artifacts,
+  kernel: { maxProcesses: 2 },
+  log: (event, details) => {
+    if (/failed|refused|drain|recover|transfer/.test(event))
+      process.stderr.write(`${JSON.stringify({ event, ...details })}\n`)
+  },
+})
+
+let stopping = false
+process.on('SIGTERM', () => {
+  if (stopping) return
+  stopping = true
+  void (async () => {
+    const report = await app.drain()
+    process.stderr.write(`${JSON.stringify({ event: 'test.drained', report })}\n`)
+    await app.stop()
+    process.exit(0)
+  })().catch((error: unknown) => {
+    process.stderr.write(`${String(error)}\n`)
+    process.exit(1)
+  })
+})
+
+await app.start()
