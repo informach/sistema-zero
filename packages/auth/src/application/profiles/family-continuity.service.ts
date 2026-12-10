@@ -30,7 +30,7 @@ export class FamilyContinuityService {
       throw new TooManyRequestsError(600)
     const code = createStudyCode()
     const expiresAt = new Date(now.getTime() + STUDY_CODE_TTL_MS)
-    await this.repository.createOwnStudyCode(actor, {
+    const codeExpiresAt = await this.repository.createOwnStudyCode(actor, {
       id: randomUUID(),
       codeHash: sha256Hex(code),
       accountUserId: actor.userId,
@@ -41,7 +41,7 @@ export class FamilyContinuityService {
     })
     return {
       code: `${code.slice(0, 5)}-${code.slice(5)}`,
-      codeExpiresAt: expiresAt.toISOString(),
+      codeExpiresAt: codeExpiresAt.toISOString(),
       durationDays: 30,
     }
   }

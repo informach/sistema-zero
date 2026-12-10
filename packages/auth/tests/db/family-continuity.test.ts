@@ -27,6 +27,7 @@ import {
   profileGuardians,
   profiles,
   refreshTokenFamilies,
+  studyCodes,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
@@ -403,6 +404,73 @@ describe.skipIf(!url)(
         .from(otpCodes)
         .where(eq(otpCodes.id, s.otpId))
       expect(otp?.consumedAt).toBeNull()
+    })
+
+    test('código próprio expira aos 25 e comandos que atravessam o aniversário revertem integralmente', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const tomorrow = saoPauloDayKey(new Date(Date.now() + 86_400_000))
+      const birthDate = `${Number(tomorrow.slice(0, 4)) - 25}${tomorrow.slice(4)}`
+      const milestones = familyContinuityMilestones(birthDate)
+      if (!milestones) throw new Error('Aniversário sintético inválido.')
+      const birthday = new Date(milestones.dependentUntil)
+      const before = new Date(birthday.getTime() - 500)
+      const db = fixture.connection.db
+      await db.update(profiles).set({ birthDate }).where(eq(profiles.id, s.profile.id))
+      await db
+        .update(refreshTokenFamilies)
+        .set({ authenticatedAt: before })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      const code = {
+        id: randomUUID(),
+        codeHash: sha256Hex(randomUUID()),
+        accountUserId: s.owner.userId,
+        profileId: s.profile.id,
+        label: 'Meu acesso',
+        durationDays: 30,
+        expiresAt: new Date(before.getTime() + 600_000),
+      }
+      const repository = new DrizzleFamilyContinuityRepository(db, () => before, {
+        maxAttempts: 5,
+        matches: codeMatchesHash,
+      })
+      expect(await repository.createOwnStudyCode(s.owner, code)).toEqual(birthday)
+      const [saved] = await db.select().from(studyCodes).where(eq(studyCodes.id, code.id))
+      expect(saved?.expiresAt).toEqual(birthday)
+      const crossing = () => {
+        let reads = 0
+        return new DrizzleFamilyContinuityRepository(db, () => (++reads >= 3 ? birthday : before), {
+          maxAttempts: 5,
+          matches: codeMatchesHash,
+        })
+      }
+      const lateCode = { ...code, id: randomUUID(), codeHash: sha256Hex(randomUUID()) }
+      expect(
+        await rejectionOf(() => crossing().createOwnStudyCode(s.owner, lateCode)),
+      ).toBeInstanceOf(FamilyAuthorityUnavailableError)
+      expect(await db.select().from(studyCodes).where(eq(studyCodes.id, lateCode.id))).toEqual([])
+      const delegation = {
+        profileId: s.profile.id,
+        guardianUserId: s.parent.userId,
+        expectedVersion: 0,
+        permissions: ['read_progress' as const],
+      }
+      expect(await rejectionOf(() => crossing().delegate(s.owner, delegation))).toBeInstanceOf(
+        FamilyAuthorityUnavailableError,
+      )
+      expect(
+        await db
+          .select()
+          .from(profileAdultDelegations)
+          .where(eq(profileAdultDelegations.profileId, s.profile.id)),
+      ).toEqual([])
+      const after = new DrizzleFamilyContinuityRepository(db, () => birthday, {
+        maxAttempts: 5,
+        matches: codeMatchesHash,
+      })
+      expect(await after.delegate(s.owner, { ...delegation, permissions: [] })).toEqual({
+        version: 1,
+      })
     })
 
     test('o titular emite e resgata estudo próprio; fim da família não troca autoria nem revoga identidade', async () => {

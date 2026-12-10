@@ -190,27 +190,39 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
     )
   }
 
-  createOwnStudyCode(actor: RegularSessionActor, input: StudyCodeInput): Promise<void> {
-    return this.command(actor, input.profileId, [actor.userId], true, async (tx, profile, now) => {
-      if (
-        input.accountUserId !== actor.userId ||
-        input.durationDays !== 30 ||
-        familyDependentStage(profile.birthDate, saoPauloDayKey(now)) !== 'adult_dependent' ||
-        input.expiresAt <= now ||
-        input.expiresAt.getTime() > now.getTime() + STUDY_CODE_TTL_MS ||
-        !(await readAdultLearnerStudyScope(tx, actor.userId, profile.id, now))
-      )
-        throw unavailable()
-      await persistStudyCode(tx, input)
-      await this.audit(
-        tx,
-        actor,
-        profile.id,
-        'profile.continuity.study_code_created',
-        input.id,
-        now,
-      )
-    })
+  createOwnStudyCode(actor: RegularSessionActor, input: StudyCodeInput): Promise<Date> {
+    return this.command(
+      actor,
+      input.profileId,
+      [actor.userId],
+      true,
+      async (tx, profile, now, narrow) => {
+        if (
+          input.accountUserId !== actor.userId ||
+          input.durationDays !== 30 ||
+          familyDependentStage(profile.birthDate, saoPauloDayKey(now)) !== 'adult_dependent' ||
+          input.expiresAt <= now ||
+          input.expiresAt.getTime() > now.getTime() + STUDY_CODE_TTL_MS ||
+          !(await readAdultLearnerStudyScope(tx, actor.userId, profile.id, now))
+        )
+          throw unavailable()
+        const milestones = familyContinuityMilestones(profile.birthDate)
+        if (!milestones) throw unavailable()
+        const birthday = new Date(milestones.dependentUntil)
+        narrow(birthday)
+        const expiresAt = new Date(Math.min(input.expiresAt.getTime(), birthday.getTime()))
+        await persistStudyCode(tx, { ...input, expiresAt })
+        await this.audit(
+          tx,
+          actor,
+          profile.id,
+          'profile.continuity.study_code_created',
+          input.id,
+          now,
+        )
+        return expiresAt
+      },
+    )
   }
 
   async claim(
@@ -419,6 +431,7 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
         if (command.permissions.length) {
           if (familyDependentStage(profile.birthDate, saoPauloDayKey(now)) !== 'adult_dependent')
             throw unavailable()
+          narrow(new Date(milestones.dependentUntil))
           const relationship = await readContinuityConfirmer(
             tx,
             command.guardianUserId,

@@ -13,7 +13,7 @@ export type ContinuityClaimResult =
   | Readonly<{ kind: 'invalid_contact_code' }>
 
 export interface FamilyContinuityRepository {
-  createOwnStudyCode(actor: RegularSessionActor, code: StudyCodeInput): Promise<void>
+  createOwnStudyCode(actor: RegularSessionActor, code: StudyCodeInput): Promise<Date>
   invite(
     actor: RegularSessionActor,
     command: FamilyContinuityInvitationCommand,
