@@ -60,6 +60,7 @@ const resultReceipt = z.strictObject({
   lookups: z.array(z.unknown()),
   probes: z.array(z.unknown()).optional(),
   roles: z.array(z.unknown()).optional(),
+  memberRoles: z.array(z.unknown()).optional(),
   sdkDependencies: z.array(sdkDependency).max(2).optional(),
 })
 
@@ -82,6 +83,11 @@ type NamespaceResult = {
   lookups: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['lookup']>[]
   probes?: { lookupIndex: number; probe: StudioPythonMissionProbe }[]
   roles?: RoleBinding[]
+  memberRoles?: {
+    lookupIndex: number
+    reference: { file: string; path: string[] }
+    target: { module: string; path: string[] }
+  }[]
   sdkDependencies?: SdkDependency[]
 }
 
@@ -307,7 +313,8 @@ export class PythonObjectiveNamespaceService {
       const resolveNamespace = async (
         id: StudioPythonSourceInputId,
         requested: readonly Lookup[],
-        roles?: RoleBinding[],
+        roles?: RoleBinding[]
+  memberRoles?: { lookupIndex: number; reference: { file: string; path: string[] }; target: { module: string; path: string[] } }[],
         dependencies: readonly SdkDependency[] = [],
       ) => {
         if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
@@ -830,6 +837,15 @@ export class PythonObjectiveNamespaceService {
             throw new StudioPythonProjectCheckUnavailableError()
           }
           return result
+        },
+        async resolveMemberPaths(
+          _requests: readonly {
+            file: string
+            path: readonly string[]
+            probe?: StudioPythonNamespaceProbeRecipe
+          }[],
+        ): Promise<NamespaceResult> {
+          throw new StudioPythonProjectCheckUnavailableError()
         },
         async attest(results: readonly NamespaceResult[]) {
           if (pending || closed || results.length > 1024)

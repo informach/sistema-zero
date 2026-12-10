@@ -1652,3 +1652,61 @@ test('two same-shaped functions keep their roles through renamed module imports 
     await lease.retire()
   }
 })
+
+test('private member paths retain renamed storage, detach requests and seal the mapping and reference SDK leases', async () => {
+  const { f, input } = await renamedFilesFixture()
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const request = [
+      {
+        file: 'main.py',
+        path: ['ferramenta', 'somar'],
+        probe: { type: 'projectFunctionReturns' as const, id: 'sum', args: [[2, 3]] },
+      },
+    ]
+    const pending = lease.resolveMemberPaths(request)
+    request[0]!.path[0] = 'changed_after_request'
+    const result = await pending
+    expect(result.memberRoles).toEqual([
+      {
+        lookupIndex: 0,
+        reference: { file: 'main.py', path: ['ferramenta', 'somar'] },
+        target: { module: '__main__', path: ['ferramenta', 'juntar'] },
+      },
+    ])
+    expect(result.probes?.[0]?.probe.address).toMatchObject({
+      path: ['ferramenta', 'juntar'],
+      modules: [
+        { name: '__main__', file: 'play.py' },
+        { name: 'calculo', file: 'calculo.py' },
+      ],
+    })
+    expect(result.sdkDependencies?.map((item) => item.inputId)).toEqual(['initial', 'solution'])
+    expect(JSON.stringify(result)).not.toContain('expected')
+    await lease.attest([result])
+    const forged = structuredClone(result)
+    forged.memberRoles![0]!.target.path[1] = 'somar'
+    await expect(lease.attest([forged])).rejects.toThrow()
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})
+
+test('private member paths cannot use an old file name to break a loaded-module ambiguity', async () => {
+  const { f, input } = await renamedFilesFixture({ duplicate: true })
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    await expect(
+      lease.resolveMemberPaths([
+        {
+          file: 'main.py',
+          path: ['ferramenta', 'somar'],
+          probe: { type: 'projectFunctionReturns', id: 'sum', args: [[2, 3]] },
+        },
+      ]),
+    ).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+})
