@@ -566,7 +566,9 @@ function namespaceReport(report: StudioPythonSourceBatchReport, module?: string,
   for (const item of detached.inputs)
     for (const file of item.files) {
       if (!file.structure) throw new Error('Facts required')
-      file.structure.bindings = namespaceGraph(module, member)
+      // The transport fixture may reuse the same structure for equal bytes.
+      // Namespace scenarios customize each input independently.
+      file.structure = { ...file.structure, bindings: namespaceGraph(module, member) }
     }
   return detached
 }
@@ -1018,18 +1020,21 @@ test('private file-local symbol mapping connects a model spelling to the learner
   })
   const lease = await f.namespaceService.analyze(f.input)
   try {
-    const result = await lease.resolveSymbols([
-      {
-        symbol: { file: 'main.py', name: 'original', kind: 'variable' },
-        probe: { type: 'projectValue' },
-      },
+    const symbol = { file: 'main.py', name: 'original', kind: 'variable' as const }
+    const operation = lease.resolveSymbols([
+      { symbol, probe: { type: 'projectValue' } },
+      { symbol, probe: { type: 'projectValue' } },
     ])
-    expect(result.roles).toMatchObject([
-      {
+    symbol.name = 'changed_after_start'
+    const result = await operation
+    expect(result.roles?.map((role) => role.lookupIndex)).toEqual([0, 1])
+    expect(result.probes?.map((item) => item.lookupIndex)).toEqual([0, 1])
+    expect(result.lookups).toHaveLength(2)
+    for (const role of result.roles ?? [])
+      expect(role).toMatchObject({
         reference: { name: 'original' },
         target: { status: 'mapped', name: 'renamed', binding: 'b0' },
-      },
-    ])
+      })
     expect(result.probes![0]).toMatchObject({
       probe: {
         type: 'projectValue',
@@ -1044,4 +1049,46 @@ test('private file-local symbol mapping connects a model spelling to the learner
   } finally {
     await lease.retire()
   }
+})
+
+test('ambiguous file-local roles never fall back to the model spelling or start an SDK job', async () => {
+  const f = await fixture(true, 'supported')
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        const graph = file.structure?.bindings
+        const symbol = graph?.symbols[0]
+        if (!graph || !symbol || !graph.namespace) throw new Error('Facts required')
+        symbol.name = 'original'
+        symbol.definitions = [
+          {
+            kind: 'variable',
+            scope: 's0',
+            category: 'number',
+            tokens: [['shape', 'a'.repeat(64)]],
+          },
+        ]
+        if (input.id === 'learner') {
+          graph.symbols.push({ ...structuredClone(symbol), id: 'b1', name: 'another' })
+          graph.namespace.events.push({ kind: 'binding', binding: 'b1' })
+        }
+      }
+    return output
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    await expect(
+      lease.resolveSymbols([
+        {
+          symbol: { file: 'main.py', name: 'original', kind: 'variable' },
+          probe: { type: 'projectValue' },
+        },
+      ]),
+    ).rejects.toThrow()
+    expect(f.sdkRequests).toHaveLength(0)
+  } finally {
+    await lease.retire()
+  }
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
 })
