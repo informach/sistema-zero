@@ -21,13 +21,13 @@ jobs:
         working-directory: packages/community-kids
         run: |
           for attempt in 1 2 3; do
-            bun --no-env-file test tests/fixtures/live-workspace-review.tsx
+            bun --no-env-file test ./tests/fixtures/live-workspace-review.tsx
           done
       - name: Host do processo com o prazo original, três execuções
         working-directory: packages/community-kids
         run: |
           for attempt in 1 2 3; do
-            bun --no-env-file test tests/live-workspace-review.test.tsx
+            bun --no-env-file test ./tests/live-workspace-review.test.tsx
           done
       - name: Contexto completo do Kids com o diagnóstico ativo
         working-directory: packages/community-kids
