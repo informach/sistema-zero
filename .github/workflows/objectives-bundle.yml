@@ -50,4 +50,4 @@ jobs:
         if: always()
         with:
           name: objectives-browser-library-size
-          path: output/objectives-bundle.json
+          path: output/objectives-bundle*.json

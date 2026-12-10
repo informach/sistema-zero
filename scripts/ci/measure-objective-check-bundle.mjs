@@ -69,33 +69,51 @@ async function resolvedCore(directory) {
 }
 const referenceCore = await resolvedCore(reference)
 const candidateCore = await resolvedCore(candidate)
-async function measure(directory) {
+const outputDirectory = path.dirname(path.resolve(outputPath))
+await mkdir(outputDirectory, { recursive: true })
+async function measure(directory, label) {
   const result = await Bun.build({
     entrypoints: [path.join(directory, 'packages/studio/src/blockly/projectCheckAuthoring.ts')],
     target: 'browser',
     format: 'esm',
     minify: true,
     splitting: false,
+    metafile: true,
     throw: false,
   })
   if (!result.success || result.outputs.length !== 1)
     throw new AggregateError(result.logs, 'The browser library did not produce exactly one bundle')
   const bytes = new Uint8Array(await result.outputs[0].arrayBuffer())
+  const metadata = result.metafile
+  if (!metadata || Object.keys(metadata.outputs).length !== 1)
+    throw new Error('Expected one output with dependency metadata from the pinned Bun compiler')
+  const output = Object.values(metadata.outputs)[0]
+  const contributions = Object.fromEntries(
+    Object.entries(output.inputs).map(([input, details]) => [
+      path.relative(directory, path.resolve(input)),
+      details.bytesInOutput,
+    ]),
+  )
+  await writeFile(
+    path.join(outputDirectory, `objectives-bundle-${label}-metafile.json`),
+    `${JSON.stringify(metadata, null, 2)}\n`,
+  )
   return {
     sha256: createHash('sha256').update(bytes).digest('hex'),
     bytes: bytes.byteLength,
     gzipBytes: gzipSync(bytes, { level: 9 }).byteLength,
     brotliBytes: brotliCompressSync(bytes).byteLength,
+    contributions,
   }
 }
 // Sequential builds keep memory pressure from becoming a confounder.
-const before = await measure(reference)
-const after = await measure(candidate)
+const { contributions: referenceInputs, ...before } = await measure(reference, 'reference')
+const { contributions: candidateInputs, ...after } = await measure(candidate, 'candidate')
 if (before.sha256 === after.sha256)
   throw new Error('Identical artifacts: verify that the two source versions were actually measured')
 const fields = ['bytes', 'gzipBytes', 'brotliBytes']
 const report = {
-  version: 2,
+  version: 3,
   bun: Bun.version,
   node: process.versions.node,
   contract: {
@@ -119,12 +137,25 @@ const report = {
       },
     ]),
   ),
+  largestInputDeltas: [
+    ...new Set([...Object.keys(referenceInputs), ...Object.keys(candidateInputs)]),
+  ]
+    .map((input) => ({
+      input,
+      referenceBytes: referenceInputs[input] ?? 0,
+      candidateBytes: candidateInputs[input] ?? 0,
+      deltaBytes: (candidateInputs[input] ?? 0) - (referenceInputs[input] ?? 0),
+    }))
+    .sort(
+      (left, right) => right.deltaBytes - left.deltaBytes || left.input.localeCompare(right.input),
+    )
+    .slice(0, 40),
   limitations: [
     'This measures the complete exported checking library, not a Next page or the complete Studio app.',
     'Compression sizes do not establish startup latency, CPU cost, rendering performance or the 3D checking target.',
     'No behavioral performance improvement is inferred from this diagnostic.',
+    'Input metadata attributes uncompressed bytes only; per-file compressed contributions are not additive.',
   ],
 }
-await mkdir(path.dirname(path.resolve(outputPath)), { recursive: true })
 await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`)
 console.log(JSON.stringify(report))
