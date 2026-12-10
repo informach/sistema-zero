@@ -103,18 +103,22 @@ for (const { wrong, renamedFiles } of [
     const texts =
       id === 'learner'
         ? {
-            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport ${leftModule} as lado_a\nimport ${rightModule} as lado_b\ndef segunda(x): return lado_b.work(x)\ndef primeira(x): return lado_a.work(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport ${leftModule}.worker as lado_a\nimport ${rightModule}.worker as lado_b\ndef segunda(x): return lado_b.work(x)\ndef primeira(x): return lado_a.work(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
             [learnerHelper]: 'moeda=0\ndef juntar(x,y): return x+y\n',
-            [`src/${leftModule}.py`]: 'def work(x): return x+1\n',
-            [`src/${rightModule}.py`]: 'def work(x): return x+2\n',
+            [`src/${leftModule}/__init__.py`]: '',
+            [`src/${leftModule}/worker.py`]: 'def work(x): return x+1\n',
+            [`src/${rightModule}/__init__.py`]: '',
+            [`src/${rightModule}/worker.py`]: 'def work(x): return x+2\n',
             'src/unused.py': 'raise RuntimeError("UNLOADED_SOURCE_MUST_NOT_EXECUTE")\n',
           }
         : {
             'src/main.py':
-              'from helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport left as um\nimport right as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
+              'from helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport left.worker as um\nimport right.worker as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
             'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
-            'src/left.py': 'def work(x): return x+1\n',
-            'src/right.py': 'def work(x): return x+2\n',
+            'src/left/__init__.py': '',
+            'src/left/worker.py': 'def work(x): return x+1\n',
+            'src/right/__init__.py': '',
+            'src/right/worker.py': 'def work(x): return x+2\n',
             'src/unused.py': 'raise RuntimeError("PRIVATE_UNUSED_MUST_NOT_EXECUTE")\n',
           }
     const files = []
@@ -145,7 +149,14 @@ for (const { wrong, renamedFiles } of [
           },
         },
       },
-      directories: ['src'],
+      directories: [
+        ...new Set(
+          Object.keys(texts).flatMap((file) => {
+            const parts = file.split('/')
+            return parts.slice(1).map((_, index) => parts.slice(0, index + 1).join('/'))
+          }),
+        ),
+      ].sort(),
       files,
     }
     inputs.push({
@@ -249,6 +260,14 @@ for (const { wrong, renamedFiles } of [
   const helperRole = files.target(0, 'src/helper.py')
   assert.equal(helperRole, learnerHelper)
   assert(helperRole)
+  const packageInitializers = [
+    files.target(0, 'src/left/__init__.py'),
+    files.target(0, 'src/right/__init__.py'),
+  ]
+  assert.deepEqual(packageInitializers, [
+    `src/${leftModule}/__init__.py`,
+    `src/${rightModule}/__init__.py`,
+  ])
   const importIdentities = new Map<
     number | null,
     ReturnType<typeof prepareStudioPythonImportIdentities>
@@ -351,7 +370,9 @@ for (const { wrong, renamedFiles } of [
   for (const file of current.snapshot.files) {
     const bytes = sourceBytes.get(`learner/${file.path}`)
     assert(bytes)
-    await writeFile(path.join(directory, 'project', file.path), bytes)
+    const target = path.join(directory, 'project', file.path)
+    await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(target, bytes)
   }
   assert(
     !(await readFile(path.join(directory, 'project', learnerEntrypoint), 'utf8')).includes(
@@ -550,6 +571,7 @@ for (const { wrong, renamedFiles } of [
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
       observations: 7,
+      packageInitializers,
       wrappedFunctions: [first.name, second.name],
       wrappedFunctionsPassed: [verdict[3]?.passed, verdict[4]?.passed],
       sdkApiPassed: verdict[1]?.passed,
