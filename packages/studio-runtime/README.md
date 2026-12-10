@@ -631,3 +631,18 @@ permanece no storage escolhido e deve falhar; a cópia importada anterior contin
 correta. Valores esperados ficam no host, só learner executa e todos os processos
 precisam confirmar encerramento. O README descreve o contrato; o aceite de cada
 fonte e seus recibos está no plano. Não é prova de objetos/sprites ou de latência.
+
+
+Prova de membros dentro dos corpos (10/12): a compilação oferece o contrato
+`python-bound-member-evidence-v1`, com caminhos fora do hash. O smoke de namespace
+passa a4 cenários/36 observações: membros work→fazer em arquivos/pacotes
+renomeados, wrapper de math.sqrt com alias próprio e substituição deliberada
+da função no módulo. Nos negativos devem falhar tanto o wrapper quanto o
+membro direto alterado, preservando os alvos; API SDK e cópia anterior continuam
+corretas. Esperados ficam no host e modelos continuam somente compilados.
+A qualificação é da fonte registrada no plano, sem publicação automática.
+
+O compilador novo tem pin próprio; o projeto conserva o SDK original. Quando
+o analisador muda, conferir também curadoria real do artefato anterior no
+job original-sdk. O arquivo pesado é baixado/carregado só no runner GitHub;
+localmente baixar apenas recibos pequenos. Não declarar latência por esse smoke.

@@ -2100,5 +2100,32 @@ pelo modelo final; não há veredicto de ausência ou aprovação por esse resul
 Namespaces/objetos/sprites/SDK como intermediários ainda exigem prova própria e
 não entram neste recorte. Índices de slots por módulo são preparados uma vez,
 com orçamento global e snapshots limitados. O consumidor deve atestar os leases
-de fonte/SDK e a autorização antes/depois, além de autorizar a execução. Ainda
-não normaliza atributos dentro dos hashes dos corpos, nem liga o julgamento.
+de fonte/SDK e a autorização antes/depois, além de autorizar a execução. A normalização
+de acessos vinculados dentro dos corpos foi acrescentada no lote seguinte; o
+julgamento e os objetos/atributos locais continuam pendentes.
+
+
+## Acessos vinculados fora dos hashes Python (10/12, motor isolado)
+
+O analisador nativo emite `accesses` v1 com ID local, escopo, raiz vinculada,
+caminho e modo read/write/update/delete. A tabela inventaria também operações
+que não declaram uma variável; assinaturas usam tokens `access` e conservam o
+token do vínculo raiz. Nenhum texto é substituído no hash e nenhuma fonte é
+reescrita. IDs de acesso nunca servem como correspondência entre arquivos.
+O leitor v2 confere referências, ordem dos IDs, escopos, nomes e orçamentos;
+a tabela é opcional apenas para ler compilações antigas. O consumidor novo
+exige capacidade `python-bound-member-evidence-v1` e tabela presente.
+
+`python-access-roles.ts` associa o acesso a storage próprio ou origem SDK
+curada, usando papéis já comprovados de arquivo/declaração. Preserva o modo e
+o storage mesmo se a função atual for substituída; execução decide o resultado.
+Raiz local/sombreada, objeto ou namespace opaco não ganha assinatura nominal.
+Sem projeção há demanda explícita; sem prova o resolvedor fica sem assinatura,
+não transforma acesso em binding nem usa grafia para desempatar. Guardas de
+reentrada e atestação atual continuam obrigatórias.
+
+O perfil alfa de arquivo não interpreta IDs locais de acesso: enquanto não tem
+prova desses membros, não usa esse corpo como âncora de arquivo. O grafo de
+imports e as correspondências únicas continuam disponíveis. Isso é conservador,
+não é equivalência universal nem liberação do julgamento. Ainda faltam objetos,
+sprites, SDK implícito/star e fluxo/conceitos locais.

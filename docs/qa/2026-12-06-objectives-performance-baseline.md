@@ -1247,3 +1247,47 @@ ciclo e5 pacotes tipados+runtime.test. Inventário150/1974 intacto. Não contar
 novamente os casos internos SQL/CDP. Imagem48555234043 usa o mesmo Core/SDK/
 driver, sem alteração deles após seu aceite. Sem implantação ou benchmark novo;
 a preparação do serviço ainda depende de aceite hospedado ao integrar o motor.
+
+
+## Atributos vinculados nas assinaturas Python,10/12
+
+Fonte de qualificação d6e7b26ba3 (produção de códigoce91 +controles38698).
+O compilador emite tabela nativa de acessos e tokens separados, sem reescrever
+fonte nem texto dos hashes. IDs, raízes/escopos/modos e limites são validados.
+Origem vem do namespace/SDK e papéis; locais/objetos opacos não recebem
+assinatura nominal. Perfil de arquivo sem prova de acessos não usa esses IDs
+como âncora. Original execution pin e fonte/progresso dos alunos preservados.
+
+Negativo correto178d em48561155223:16 testes nativos verdes/2 novos recusados
+por ausência de accesses. As falhas de tipos anteriores6c/771 no matcher de
+fixture não são evidência do extrator. Leitor48560468967:66 verdes/1 falha
+no contrato novo. Corpus nativo48562859405 APROVADO após implementação, com
+função diferenciada pelo membro renomeado no helper. Modelo só compilado.
+
+Focal48562859495 APROVADO:144 contratos(55+50+21+18),2 wrappers workerd/SQLite
+e tipos. Matriz48563040952 APROVADA:1142 funcionais/25 grupos,5 PostgreSQL,
+3 inventário,10 observador/navegador/ciclo e5 pacotes tipados+runtime.test.
+Inventário150/1974 intacto; não duplicar casos SQL/CDP internos. Perfil gerado
+no GitHub48562352964:
+`886467ce575c182f426c00297672420d6646eae3dfca5722c4f56614498bf718`.
+
+A imagem48563301560 foi APROVADA com36 observações/4 cenários. A prova
+original-sdk já passou, com6 recibos no pin2685ec7d… preservado:5 ambientes
+e topologia. Tar/contêineres apenas no GitHub. Não é benchmark novo nem aceite
+público/hospedado; meta15s e consolidação de arranques continuam pendentes.
+
+
+Aceite da imagem48563301560 nos dois jobs: SDK candidato4e308c9f… e SDK anterior
+2685ec7d… preservado. Os4 recibos de namespace foram inspecionados:9 observações
+cada; work→fazer no pacote/módulo renomeado, math.sqrt por alias de módulo e
+mesmo storage depois de substituir a função. Soma, primeiro wrapper e membro
+direto errados recusados nos2 negativos; aceitos nos2 positivos. Segundo wrapper,
+SDK API, wrapper sqrt e cópia anterior corretos em todos os controles. Compilador,
+curador e observador encerrados; somente learner executado, modelos só compilados.
+
+SDK candidato `4e308c9fb1e3c658185368149f5e757e8cef4091a9b5f32bc0d718e2fd0d15d1`.
+Perfil886467ce…; artefato remoto511036349 bytes, digest ZIP GitHub (NÃO imageId/SHA
+do tar): `sha256:89175aa9f94517490f7f1cc2fc3942200887ff0e0dc3280bc88b41930ccfce48`.
+Somente recibos pequenos em output/objectives-bound-members-20261210; nenhum
+processo pesado local ou alteração de pin/dados de projetos. Sem medição nova de
+latência, implantação ou aceite público/hospedado do motor completo.

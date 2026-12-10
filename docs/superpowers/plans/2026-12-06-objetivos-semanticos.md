@@ -27,13 +27,13 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
-| Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python | Papéis de arquivos/imports e caminhos de membros próprios, com pacotes/filhos renomeados;135 contratos focais e matriz1131 aprovados | Atributos dentro dos corpos, objetos/sprites, APIs implícitas/star, fluxo/conceitos locais e julgamento integrado |
-| Sondas Python por instância | Ponte qualificada na imagem48555234043:4 controles/32 observações, caminhos de até3 donos, pacotes/filhos renomeados, wrappers, API SDK, valores e funções importadas; erro de comportamento recusado | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
+| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus nativo48562859405 e imagem48563301560 aprovados | Objetos/SDK implícito e aceites no fluxo integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado;144 contratos focais e matriz1142 aprovados | Objetos/raízes locais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Sondas Python por instância | Ponte qualificada na imagem48563301560:4 controles/36 observações, membros work→fazer, pacotes/filhos renomeados, wrappers/SDK e cópias; função e membro errados recusados | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |135 contratos focais, caminhos privados de membros/sondas, cópias e SDKs dos modelos selados; focal48557875591 e matriz48557874817 aprovados | Arranques compatíveis, atributos nos corpos, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |144 contratos focais, identidades de acessos/sondas, cópias e SDKs dos modelos selados; focal48562859495 e matriz48563040952 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Latência pública e primeira verificação3D ainda sem aceite da meta de15s |
@@ -2183,7 +2183,7 @@ Próximo recorte: evidência nativa para normalizar atributos dentro das assinat
 sem substituir grafia em hashes; depois objetos/SDK implícito e fluxos restantes.
 
 
-#### Em execução — atributos em assinaturas nativas Python (10/12)
+#### Lote qualificado — atributos em assinaturas nativas Python (10/12)
 
 Separar do hash os acessos a atributos com raiz vinculada pelo compilador.
 Tabela nativa versionada de acessos/escopos/raízes/modos, tokens por identidade
@@ -2199,3 +2199,60 @@ são migrados. Testar nomes de membros distintos em duas funções equivalentes,
 raízes sombreadas, operações read/write/update/delete e controles errados.
 Qualificar no CPython nativo, leitor destacado, serviço privado e imagem real;
 testes/compilação/geração somente no GitHub. Sem implantação parcial.
+
+
+Implementação do lote emce91df95e4, controles SDK em38698dad4d e contratos
+gerados no GitHub48562352964/importados emd6e7b26ba3. Perfil:
+`886467ce575c182f426c00297672420d6646eae3dfca5722c4f56614498bf718`.
+Primeiros testes de leitor precisaram deixar o matcher independente do tipo
+antigo; as falhas de tipos6c/771 não contam como prova do extrator. A fonte178d
+em48561155223 mostrou16 casos nativos anteriores verdes e2 controles novos
+falhando por ausência da tabela. O leitor em48560468967 mostrou66 verdes/1
+falha no contrato novo. Após implementar, corpus48562859405 APROVADO, incluindo
+a função localizada por membro renomeado em outro arquivo, sem executar modelo.
+
+Focal48562859495 APROVADO:144 contratos(55 Core+50 Members+21 protocolo+18
+isolamento),2 wrappers workerd/SQLite e tipos Core/Members/runtime/runtime.test.
+Matriz48563040952 APROVADA emd6e7b26ba3:1142 funcionais/25 grupos,5 PostgreSQL,
+3 inventário,10 observador/navegador/ciclo e tipos dos5 pacotes+runtime.test.
+Inventário150/1974 intacto, sem migração. A assinatura não se apoia em número
+de access, grafia ou igualdade de valor; cache é por arquivo/acesso no lease.
+
+Imagem48563048718 cancelada antes do aceite para acrescentar a prova do SDK
+anterior na mesma rodada. Imagem48563301560 APROVADA nos dois jobs, image e original-sdk. O job
+original-sdk dessa rodada APROVADO:6 recibos,5 ambientes(stdlib/turtle/pgzero/
+raylib2d/3d) e topologia, mantendo o SDK2685ec7d… exato. Seu tar ficou apenas
+no runner; recibos pequenos em output/objectives-bound-members-20261210/original-sdk.
+O SDK candidato foi qualificado abaixo; o motor completo continua sem integração/implantação.
+
+
+**Aceite final:** código `d6e7b26ba38238686fa99f22cba188d8efcdaeaf`, focal
+[48562859495](https://github.com/informach/sistema-zero/actions/runs/48562859495)
+APROVADO (mesmo código produtivo, fonte38698); matriz
+[48563040952](https://github.com/informach/sistema-zero/actions/runs/48563040952)
+APROVADA com1142 funcionais/25 grupos, banco, observador e todos os tipos.
+Imagem [48563301560](https://github.com/informach/sistema-zero/actions/runs/48563301560)
+APROVADA:4 cenários/36 observações. Os recibos confirmam work→fazer no módulo
+filho renomeado, o wrapper SDK e os caminhos/storage corretos. Nos2 negativos,
+a soma, o wrapper da primeira função e o membro direto do pacote são recusados;
+nos2 positivos são aceitos. O segundo wrapper, SDK API, wrapper de math.sqrt
+e cópia importada permanecem corretos nos4 controles. Todos os compiladores,
+curadores e observadores encerrados, modelos apenas compilados.
+
+SDK candidato qualificado (não publicado):
+`4e308c9fb1e3c658185368149f5e757e8cef4091a9b5f32bc0d718e2fd0d15d1`.
+SDK anterior preservado e recurado no original-sdk:
+`2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`.
+Não atualizar automaticamente o pin dos projetos nem tratar a capacidade do
+compilador como capacidade/permissão do runtime original.
+
+Artefato remoto `studio-runtime-image-d6e7b26ba38238686fa99f22cba188d8efcdaeaf`,
+511036349 bytes; digest do ZIP GitHub (NÃO imageId ou checksum do tar):
+`sha256:89175aa9f94517490f7f1cc2fc3942200887ff0e0dc3280bc88b41930ccfce48`.
+Só recibos pequenos baixados no D:, sem tar/compilação/contêiner pesado local.
+
+Não é benchmark novo. Permanecem: objetos/raízes locais e sprites, SDK implícito/
+star/injeções tardias, fluxo/conceitos JS/Python, composição do julgamento e
+leitores de todos os destinos, consolidação de arranques/meta pública15s, migração
+backup/CAS e confronto do catálogo vivo, integração/qualificação das stagings.
+Sem alteração de fonte/progresso/acesso/recompensa e sem deploy parcial do motor.

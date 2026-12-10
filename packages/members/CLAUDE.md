@@ -6140,3 +6140,18 @@ evidências raiz e o resultado derivado; erro durante composição retira os lea
 Chamador continua obrigado a `retire()` em finally. Sem rota pública/ativação
 ou julgamento novo. Fonte e índices são compartilhados com `resolveSymbols`;
 curadorias podem continuar separadas por input e não há ganho de latência declarado.
+
+
+Acessos nativos nos corpos (10/12): o coordenador exige `memberEvidence: true`
+do serviço de fontes. O serviço seleciona um compilador ativo da mesma versão
+CPython com a capacidade de membros e confere a distribuição/relatórios; uma
+capacidade anunciada sem tabela de acessos é recusada e o lease é retirado.
+Essa exigência é do compilador, não do runtime de execução do projeto.
+
+`resolveSymbols` fornece `accessIdentity` a partir da projeção autorizada, dos
+papéis de arquivos e dos bindings atuais. A demanda de namespace segue o mesmo
+percurso de imports; ao refazer projeções, também limpa o cache de acessos.
+Nenhuma literal de atributo vira origem e os recibos dos modelos continuam
+selados no resultado. Raízes locais/objetos ainda sem prova retornam ausência
+de assinatura, não aprovação. Persistem as guardas contra reentrada e a
+obrigação de `attest`/`retire`; sem rota pública nem alteração de progresso.
