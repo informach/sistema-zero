@@ -27,3 +27,12 @@ Browser: smoke Next standalone de login/player já existente (`bun run e2e:smoke
 ## Evidência preliminar
 
 L8: tiposCore/Auth/Members/Kids exit0; SQLranking10/119; Auth8/32; regressõesdireitos/preferências52/227; UI25/101; Core/gateway/budget19/105; review0083/3 resolvidos. Medida SQL201sujeitos242ms na execução independente, fonteAuthcontrolada, não p95 de rede. Full review do plano em andamento. Resultados remotos e capturas serão acrescentados após execução.
+
+
+## Full review e primeira rodada remota
+
+Review009 concluído:2/2 resolvidos,0pendentes. Corrigiu TTL de fatos sociais até a meia-noiteSP (incluindo lease já emitido, callback de perfil público e corrida entre leituras síncronas) e preservou atalho móvel do Arquipélago sob a liberação existente. Core comparte cálculo civil; nenhuma nova concessão de jogo. Testes dirigidos e rechecagem independente verdes.
+
+CI48616388522 em234e311a7e encontrou expectativas antigas no script de trilhas (KidsRealizador) e Auth público (agora exigeviewer), além de duas falhas de tipos em commits publicados dos editores: opção exact não suportada por TestingLibrary e creatorBand colocado nas opções de storage do Escola. Corrigidos na origem: teste confirma públicos KidsR/adultR e recusaadultF; requisição pública autenticada ainda recusa pending; nome acessível conserva correspondência exata; creatorBand fica no contexto de apresentação, sem mudar storage. Família também mantém casos18permitido/25recusado/29fevereiro.
+
+Provas dirigidas: socialcalendar4GREEN após3RED iniciais, Coretime+social/regressões/script37/115; navMobile11/34 apósRED; aulaEscola9/66; StudioTopbar1/3; Authpending1/7; tiposMembers0 apósprimeiras correções. Próxima rodada remota reexecuta o gate completo. Nenhum deploy.

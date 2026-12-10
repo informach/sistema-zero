@@ -135,6 +135,12 @@ await runKidsComponentBrowser(
       }
     }
     await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(`${origin}/?band=realizador&game=1`)
+    await page
+      .getByRole('navigation', { name: 'Navegação principal' })
+      .filter({ visible: true })
+      .getByRole('link', { name: 'Arquipélago' })
+      .waitFor()
     await page.goto(`${origin}/?band=construtor`)
     await page.getByRole('button', { name: 'Criar', exact: true }).click()
     await page.getByRole('dialog', { name: 'Criar', exact: true }).waitFor()

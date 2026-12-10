@@ -16,6 +16,7 @@ import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
+  NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
@@ -190,7 +191,11 @@ export function MobileTabbar({
     mq.addEventListener('change', fechar)
     return () => mq.removeEventListener('change', fechar)
   }, [])
-  const itens = visibleNavItems(platformNavItems(presentationBand), {
+  const destinations = platformNavItems(presentationBand)
+  const game = NAV_ITEMS.find((item) => item.href === '/arquipelago')
+  // Preserve the existing licensed/staff game shortcut independently of the age presentation.
+  if (arquipelagoLiberado && game) destinations.splice(2, 0, game)
+  const itens = visibleNavItems(destinations, {
     arquipelagoLiberado,
     rankingShown,
     walls,

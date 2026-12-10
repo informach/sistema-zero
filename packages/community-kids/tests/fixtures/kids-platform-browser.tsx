@@ -83,7 +83,7 @@ function Fixture() {
                     </>
                   )}
                 </main>
-                <MobileTabbar presentationBand={band} />
+                <MobileTabbar presentationBand={band} arquipelagoLiberado={params.has('game')} />
               </div>
             </div>
           </FocusModeProvider>

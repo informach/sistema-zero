@@ -2,7 +2,7 @@ import { ProfileAgeBandsResponseSchema } from '@sistemazero/core/age-bands'
 import { kidsCommunityCohort } from '@sistemazero/core/hub-access'
 import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
-import { saoPauloDayKey } from '@sistemazero/core/time'
+import { saoPauloDayKey, saoPauloNextMidnight } from '@sistemazero/core/time'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
@@ -35,7 +35,13 @@ export class KidsPeerAccessService {
     if (ids.length > 200) throw new LearningIdentityUnavailableError()
     const viewer = await this.deps.actors.resolve(actor)
     viewer.assertCurrent()
-    const result = (ids: string[]) => ({ ids, assertCurrent: () => viewer.assertCurrent() })
+    let deadline = Date.parse(viewer.validUntil)
+    const assertCurrent = () => {
+      const at = viewer.assertCurrent()
+      if (at >= deadline) throw new LearningIdentityUnavailableError()
+      return at
+    }
+    const result = (ids: string[]) => ({ ids, assertCurrent })
     if (viewer.kind === 'adult_account') return result(isTeamRole(viewer.currentRole) ? ids : [])
     const own = viewer.identity.profileId
     const peers = ids.filter((id) => id !== own)
@@ -54,7 +60,7 @@ export class KidsPeerAccessService {
           this.deps.ages.read([own, ...batch], abort.signal),
           this.deps.identities.getProfileIdentities(batch),
         ])
-        const at = viewer.assertCurrent()
+        const at = assertCurrent()
         const parsed = ProfileAgeBandsResponseSchema.safeParse(raw)
         if (
           !parsed.success ||
@@ -63,6 +69,8 @@ export class KidsPeerAccessService {
           parsed.data.bands.some((fact, i) => fact.profileId !== [own, ...batch][i])
         )
           throw new LearningIdentityUnavailableError()
+        deadline = Math.min(deadline, saoPauloNextMidnight(new Date(at)).getTime())
+        assertCurrent()
         const cohort = kidsCommunityCohort(parsed.data.bands[0]?.band ?? null)
         if (cohort !== 'minor' && cohort !== 'adult') continue
         for (const fact of parsed.data.bands.slice(1))
@@ -72,7 +80,7 @@ export class KidsPeerAccessService {
           )
             allowed.add(fact.profileId)
       }
-      viewer.assertCurrent()
+      assertCurrent()
       return result(ids.filter((id) => allowed.has(id)))
     } finally {
       clearTimeout(timer)

@@ -5,7 +5,7 @@ import {
   type HubAccessFacts,
 } from '@sistemazero/core/hub-access'
 import { isTeamRole } from '@sistemazero/core/identity'
-import { saoPauloDayKey } from '@sistemazero/core/time'
+import { saoPauloDayKey, saoPauloNextMidnight } from '@sistemazero/core/time'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
@@ -45,14 +45,17 @@ export class HubAccessCheckService {
         const result = ProfileAgeBandsResponseSchema.safeParse(
           await this.deps.ages.read([profileId], abort.signal),
         )
-        assertCurrent()
+        const acceptedAt = assertCurrent()
         if (
           result.success &&
-          result.data.today === saoPauloDayKey(new Date(assertCurrent())) &&
+          result.data.today === saoPauloDayKey(new Date(acceptedAt)) &&
           result.data.bands.length === 1 &&
           result.data.bands[0]?.profileId === profileId
-        )
+        ) {
           personalBand = result.data.bands[0].band
+          deadline = Math.min(deadline, saoPauloNextMidnight(new Date(acceptedAt)).getTime())
+          assertCurrent()
+        }
       } finally {
         clearTimeout(timer)
       }
@@ -72,7 +75,7 @@ export class HubAccessCheckService {
       }
     } else {
       access = await this.deps.reader.read(
-        { validUntil: context.validUntil, assertCurrent },
+        { validUntil: new Date(deadline).toISOString(), assertCurrent },
         async (session) => {
           const { access: accessReader, controls: controlReader } = session
           if (

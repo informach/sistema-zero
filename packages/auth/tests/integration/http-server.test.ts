@@ -2814,13 +2814,7 @@ describe('Auth — perfis (estilo Netflix)', () => {
       (await app.handle(req('POST', `/auth/profiles/${profile.id}/select`, gw()))).status,
     ).toBe(404)
     expect(
-      (
-        await app.handle(
-          req('GET', `/auth/internal/profiles/${profile.id}/public`, {
-            'x-internal-token': INTERNAL_TOKEN,
-          }),
-        )
-      ).status,
+      (await app.handle(req('GET', `/auth/internal/profiles/${profile.id}/public`, gw()))).status,
     ).toBe(404)
     const ownership = await (
       await app.handle(

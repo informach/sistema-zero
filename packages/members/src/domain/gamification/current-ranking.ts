@@ -7,7 +7,7 @@ import {
 import { DomainError } from '@sistemazero/core/errors'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { saoPauloMidnight } from '@sistemazero/core/time'
+import { saoPauloNextMidnight } from '@sistemazero/core/time'
 import { canonicalJson } from '../shared/stable-json'
 import type { CurrentCohortEvidence } from './current-cohort'
 import { localDateSaoPaulo } from './gamification'
@@ -36,7 +36,8 @@ export class CurrentRankingAges {
     evidence.assertCurrent()
     const ids = cohortProfileIds(evidence),
       rows: ProfileAgeBandsResponse['bands'][number][] = [],
-      today = localDateSaoPaulo(new Date(evidence.assertCurrent()))
+      acceptedAt = evidence.assertCurrent(),
+      today = localDateSaoPaulo(new Date(acceptedAt))
     for (const raw of frames) {
       const parsed = ProfileAgeBandsResponseSchema.safeParse(raw)
       if (!parsed.success) return evidence.window.fail()
@@ -46,9 +47,7 @@ export class CurrentRankingAges {
     }
     if (rows.length !== ids.length || rows.some((row, i) => row.profileId !== ids[i]))
       return evidence.window.fail()
-    const tomorrow = new Date(`${today}T00:00:00Z`)
-    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1)
-    evidence.window.narrow(saoPauloMidnight(tomorrow.toISOString().slice(0, 10)).toISOString())
+    evidence.window.narrow(saoPauloNextMidnight(new Date(acceptedAt)).toISOString())
     return new CurrentRankingAges(evidence, new Map(rows.map((row) => [row.profileId, row.band])))
   }
   assertFor(evidence: CurrentCohortEvidence) {
