@@ -149,3 +149,19 @@ Inventário oficial confirmou volume de 50.000 MB, imagem PostgreSQL suportada, 
 Plano oficial de IaC após a alteração: zero mudanças, árvore `.railway` `aef43867230d693944e60a37ece8a970a1884571`; os agendamentos não são removidos pela definição atual. Nenhum apply executado. [Documentação oficial dos backups](https://docs.railway.com/volumes/backups#backup-schedules): retenção automática de 6/27/89 dias. A existência do snapshot foi conferida; restauração funcional não foi executada e não é alegada. Recibo em `familia-full-review-2026-12-10-backups.json`. Produção não foi alterada.
 
 O pipeline anterior `48532971172` terminou **success**. O candidato acumulado `be09bb420aa4fe57ba85e4535a7167381bbf6bee` substituiu apenas o candidato pendente `121841d3ea`, acrescentando F13 e evidências. Seu CI completo `48544878315` está em andamento; o cancelamento de `48542297949` não vale como qualificação.
+
+### F15 — seleção da versão anterior consulta todo o histórico em sequência (correção em validação)
+
+O deploy `149172872464` qualificou sua versão anterior entre 13:06:39 e 13:11:21 UTC: 282 segundos antes de acessar os provedores. A consulta oficial encontrou 555 pushes bem-sucedidos. O código aguardava cada consulta de jobs terminar para começar a seguinte, fazendo a latência crescer com todo o histórico. A seleção precisa conferir esse histórico completo, inclusive reruns antigos com conclusão recente; não é correto limitar à primeira página ou ao último push.
+
+As consultas independentes agora usam quatro trabalhadores. Todas as páginas, identidades, tentativas, heads, ancestralidade e conclusões continuam conferidas; a redução respeita a ordem original, inclusive a prioridade da recusa por ambiguidade. Uma falha interrompe o início de novas consultas. O transporte espaça os inícios em 100 ms, compartilhados entre páginas e retries, e cancela inícios pendentes ao receber 401/403/429. [Limites oficiais da API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) continuam sendo recusados, sem reutilizar evidência incompleta.
+
+Teste focal primeiro reproduziu a execução estritamente serial (máximo 1, esperado 4). Após a correção, 126 testes/411 asserções passaram nos quatro arquivos de baseline, transporte, backlog e workflow, incluindo execução real dos scripts Node/Bash das guardas. Não mudou o número de consultas necessárias nem os gates de deploy. A redução de tempo real ainda precisa ser medida numa publicação que contenha esta mudança. Impacto 3 × confiança 5 / esforço 2 = 7,5; reversão pelo commit da correção.
+
+O CI completo do candidato `be09bb420a` terminou a validação com sucesso e iniciou o deploy oficial. Esse candidato ainda usa a seleção serial anterior; F15 permanece na branch de integração para qualificação antes de publicar.
+
+### Observabilidade e conferência de runtime
+
+O runtime do Admin após `2ccf999076` confirmou os três buckets de staging: `testes`, `testes-privado`, `testes-ugc`. A correção F02 já está efetiva nesse serviço, além da declaração no código. Conferir novamente no candidato final.
+
+Sentry foi consultado sem emitir eventos artificiais. Ausência de eventos não prova ausência de falhas: DSN está ausente em 15 dos 16 serviços consultados de staging; Referrals está configurado e usa `APP_ENV=staging`. O diagnóstico do Pinta continua apoiado nas requisições e nos logs do Railway. Nenhum DSN ou outro segredo foi impresso ou alterado nesta conferência.
