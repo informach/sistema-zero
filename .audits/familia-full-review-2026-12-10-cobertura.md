@@ -1,0 +1,49 @@
+# Cobertura da revisão integral
+
+A proposta original continua sendo a referência. As decisões D01–D26 das páginas 68–70 organizam a cobertura abaixo; não substituem as regras detalhadas dos capítulos. O guia pedagógico substitui a Jornada por faixas. A decisão posterior da usuária separa autonomia aos 18 da permanência financeira até 24 anos completos (saída aos 25).
+
+Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. O candidato `121841d3ea` tem exatamente a mesma árvore e incorpora o avanço de staging; foi publicado na branch staging. O workflow `48542297949` aguarda a publicação anterior do ambiente. Deploy concluído e verificações posteriores continuam obrigatórios.
+
+| Regra | Implementação e verificação a conferir | Situação nesta revisão |
+|---|---|---|
+| D01–D02: interesses e curso direto ou por trilha | Trilhas por faixa no Members; `learn-shelves`, páginas Aprender e do curso; testes de catálogo, acesso e trilhas | Aprender respondeu 200, sem falhas HTTP ou exceções de página. Sessão de equipe: não comprova direitos de comprador. |
+| D03: dois adultos, dois filhos e até três extras | Auth: pertença, convites e admissão; Members: capacidade e fontes; Catalog: elegibilidade | Preços e teto conferidos. Continuidade adulta F08 permanece aberta. |
+| D04: 297/3190 e 49,90/539 | Fonte `proposta-2026-12-03-v8`, revisões e termos do Catalog | Quatro ofertas preparadas em rascunho e conferidas; sem publicação comercial ou aprovação inventada. |
+| D05: catálogo digital integral, inclusive novas publicações | Benefício `digitalCatalog`, acesso por recurso e fonte no Members, qualificações de oferta | Conferir compra e entrega integradas após completar os requisitos de homologação. |
+| D06: oficinas e serviços separados | Reserva de vaga, ingresso, turma exclusiva, pagamento e entrega (`account-subscribe`, `workshop-ticket`) | O ingresso tem fluxo real próprio. `pendingWorkshopQuotes` é o caminho genérico antigo e não comprova ausência do fluxo atual. Conferir desistência e cancelamento. |
+| D07: avulsos, direitos anteriores e compra redundante | `family-quote-eligibility`, consulta de cobertura e reserva; testes SQL de biblioteca/compra | Leitura do predicado confirmou recusa de biblioteca já incluída e nova checagem no claim. Conferir execução remota do candidato. |
+| D08: construir antes de jogar | Bibliotecas, player de atividade, demonstração e motor compartilhado | Conferir publicação, retomada e continuidade; conteúdo e revisão pedagógica não são aprovados por teste técnico. |
+| D09: navegação distinta de trilha/licença | Kids Atividades; Família Aprender/Bibliotecas; trilhas por faixa | Navegação do Família respondeu 200. Conferir como estudante, além da sessão de equipe. |
+| D10: responsáveis por guarda e permissão | Diretório e autorização do Auth; acompanhamento, fotos e aparelhos no Família | F05 e F10 corrigidos; fixture agora comprova foto do acompanhante e ausência de consulta de aparelhos sem `organize_activities`. Deploy pendente. |
+| D11: nome privado e apelido público | Identidade pública única no Auth; consumidores Hub/certificados; testes `profile-public-identity`, `adult-nickname` | Conferir os leitores e respostas públicas; não derivar apelido de e-mail/nome civil. |
+| D12: Mural da comunidade e da família | Roster por guarda, publicações explícitas e seleção das abas do Hub | Mural respondeu 200 sem falhas de página. Conferir escopo dos leitores, ausência de rascunhos e identidade pública. |
+| D13: três apps, motores comuns | Workspaces Família/Kids/Escola e member-shell; contratos; Railway e R2 | Apps e bindings conferidos. F02/F07 corrigem bucket do Admin e CORS dos apps, incluindo Escola. Escola sem sessão disponível para prova funcional de professor. |
+| D14: login, código de estudo e aparelho compartilhado | Auth, emissão/resgate de código, handoff entre abas; `device-handoff-browser` | Conferir CI e protocolo real sem invalidar sessões alheias. Maioridade e acesso próprio entram em F08. |
+| D15: migração sem impor assinatura | Modelo de guarda, direitos legados, URLs antigas e separação do Kids | Nenhuma cobrança criada nesta revisão. Conferir direitos por origem e redirecionamentos, sem usar snapshot do criador como autoridade. |
+| D16: domínio e links | `.railway`, Cloudflare, inventário de domínios e URLs | Infra de staging conferida. Domínio público e produção não devem ser promovidos como efeito colateral de staging. |
+| D17: promessa e suporte | Copy, dúvidas da aula, comunidade e recados | F03 ativou fonte canônica após captura, backups, importação e reconciliação; 6 conversas e 7 mensagens preservadas, sem envio. |
+| D18–D19: capacidade e acordo de autoria | Filas/telemetria e documentos operacionais; não é uma regra de autorização no código | Não inventar contrato, alocação da equipe ou ensaio de carga. Extensão SQL de observabilidade ativada em F09; medir fluxos e consumo. |
+| D20: crédito de um avulso elegível, primeira base apenas | Crédito autorizado pelo titular, reserva/uso único, base zero, reversões e bônus sobre dinheiro | Conferir contratos Catalog/Funnel/Payments/Members e SQL real; não executar cobrança real ou criar aceite fictício. |
+| D21: anual, devolução por componente e pausa | `early-exit`, `annual-notices`, recurring riders, Payments e termos congelados | Leitura confirmou cálculo por fonte e revisão explícita quando não há prova de devolução. Conferir execução e telas de retomada. |
+| D22: edição 30/exportação 90, por fonte | Continuidade do trabalho, prazo por recurso e aposentadoria dos objetos | F11 retoma a mesma unidade causal do Pinta após erro transitório. Conferir em navegador após deploy; ausência de nova reserva é parte da prova. |
+| D23: Escola própria e módulos comuns | Institutions, Escola, roster escolar e oficinas institucionais | Serviço/origens e isolamento de R2 conferidos; CI e regras por papel ainda precisam compor o aceite. |
+| D24: inventário factual | Fontes históricas, compras e concessões; sem presumir carteira paga | Inventário operacional e migrações devem ser conferidos sem transformar ausência de pagamento em autorização. |
+| D25: bolsas não condicionam abertura | Preservação da implementação e dos direitos existentes | Não transformar expansão comercial futura em bloqueio ou nova cobrança nesta revisão. |
+| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | CI completo do conjunto passou; candidato enviado ao fluxo oficial de staging. Ainda não há aceite final ou comprovação do SHA em todos os serviços. |
+
+## Guia pedagógico
+
+| Regra | Conferência |
+|---|---|
+| Sete faixas; idade civil de São Paulo | F01 corrige retrato de outro dia e relógio futuro; F06 remove cálculo duplicado de idade que aceitava datas inexistentes. |
+| Turma pode orientar conteúdo; IA e ranking seguem idade | Conferir `effectiveCapabilities`, retenção por idade, política de ferramentas e respostas reais. Criança Explorador da sessão de QA mostrou Pinta/Molda/Estúdio e IA/Pensa bloqueados. |
+| Sem restaurar progressão da Jornada | Tabelas e direitos históricos permanecem; navegação/travas operacionais devem usar faixas. F04 distingue marco sem valor de saldo órfão ao ler gamificação. |
+| Essencial/completo e apresentação por faixa | Existem mudanças simultâneas de outra frente no workspace. Preservar os arquivos e só considerar implementado o SHA efetivamente revisado e publicado. |
+
+## Próximos critérios de encerramento
+
+1. Concluir F08 sem perder identidade/autoria e sem delegação parental implícita depois dos 18.
+2. Encerrar falhas do CI completo e conferir todas as etapas, inclusive SQL e E2E.
+3. Conferir os fluxos comercial, de continuidade, privacidade e Escola com evidências específicas.
+4. Publicar o SHA conferido pelo fluxo oficial de staging, preservando commits concorrentes.
+5. Conferir versões e migrações, bucket do Admin, acompanhamento dos filhos, retomada automática do Pinta e medidas de desempenho posteriores.

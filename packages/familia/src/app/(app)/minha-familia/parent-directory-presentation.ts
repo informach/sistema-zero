@@ -19,6 +19,25 @@ export function parentDirectoryGroups(entries: readonly ParentLearnerDirectoryEn
   return { legacy, guarded }
 }
 
+/** Fotos são da vitrine Kids; aparelhos exigem a permissão própria, independente do papel. */
+export function parentDirectoryEnrichmentTargets(
+  legacy: readonly Pick<ProfileView, 'id'>[],
+  guarded: readonly Pick<GuardedProfileSummary, 'profileId' | 'guardian'>[],
+): { photoIds: string[]; grantIds: string[] } {
+  const legacyIds = legacy.map((profile) => profile.id)
+  return {
+    photoIds: [...new Set([...legacyIds, ...guarded.map((profile) => profile.profileId)])],
+    grantIds: [
+      ...new Set([
+        ...legacyIds,
+        ...guarded
+          .filter((profile) => profile.guardian.permissions.includes('organize_activities'))
+          .map((profile) => profile.profileId),
+      ]),
+    ],
+  }
+}
+
 export function parentDirectoryMenuEntry(entry: ParentLearnerDirectoryEntry) {
   return {
     id: parentDirectoryProfileId(entry),

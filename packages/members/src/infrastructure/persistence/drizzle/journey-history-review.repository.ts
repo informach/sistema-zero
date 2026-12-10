@@ -41,6 +41,7 @@ import {
   readCreationSubjectGenerationOn,
 } from './creation-subject-generation-sql'
 import type { Database } from './db'
+import { hasGamificationValueSql } from './gamification-value'
 import { learningAudience } from './learning-subject-coordinates'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './schema'
 import { readSubjectDomainInventoryOn, SUBJECT_DOMAIN_INVENTORY } from './subject-domain-inventory'
@@ -66,10 +67,9 @@ async function readGamificationValueOn(
   const user = context.subjectId,
     audience = learningAudience(context.identity.kind)
   await before()
-  const [row] = await tx.execute<{ value: boolean }>(sql`select
-    exists(select 1 from members.xp_events where user_id=${user}::uuid and audience=${audience} and amount<>0)
-    or exists(select 1 from members.coin_events where user_id=${user}::uuid and audience=${audience})
-    or exists(select 1 from members.mission_claims where user_id=${user}::uuid and audience=${audience}) as value`)
+  const [row] = await tx.execute<{ value: boolean }>(
+    sql`select ${hasGamificationValueSql(user, audience)} as value`,
+  )
   return row?.value === true
 }
 

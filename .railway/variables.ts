@@ -445,6 +445,7 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_PUBLIC_URL',
     'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
     'STUDIO_PRO_RUNTIME_TOKEN',
     'STUDIO_PRO_RUNTIME_URL',
     'VIMEO_ACCESS_TOKEN',
@@ -703,13 +704,7 @@ const extra: Record<string, Record<string, string[]>> = {
       'VIMEO_ACCESS_TOKEN',
     ],
     'helpdesk-app': [],
-    admin: [
-      'COURSE_PUBLICATION_SOURCE_TOKEN',
-      'ADMIN_HMAC_SECRET',
-      // A moderação assina os anexos no bucket UGC (a produção já declara). Criada no painel da
-      // staging sem a declaração, ela travava o deploy automático (o plano a apagaria).
-      'R2_UGC_BUCKET',
-    ],
+    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
     'community-kids': [
       'STUDIO_CLASSIC_SHELL_ENABLED',
       'STUDIO_EXAMPLES_ORIGIN',
@@ -758,7 +753,6 @@ const extra: Record<string, Record<string, string[]>> = {
     ],
     'helpdesk-app': [],
     admin: [
-      'R2_UGC_BUCKET',
       'RELEASE_MAINTENANCE_MODE',
       'SENTRY_DSN',
       'COURSE_PUBLICATION_PEER_TOKEN',

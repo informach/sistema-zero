@@ -34,6 +34,8 @@ import type { r2PresignGetUgc } from '../server/r2'
  *   última (`legacy` ou `migrating`). Em `canonical_subject`, ou quando o V1 não tem o projeto, a
  *   cópia é a revisão selada de agora no armazenamento canônico, lida pelo transporte canônico do
  *   sujeito da sessão (o mesmo do editor) e conferida com a mesma régua (6.4b).
+ * - Só a sessão com ator da entrega (a conta adulta ou o perfil) cria sala, pelos dois caminhos;
+ *   suporte, crachá e sessão sem o SID regular recebem 403 antes de qualquer leitura.
  * - Entrar: lugar e bilhete de upgrade numa ida só, mais o endereço público da borda para o socket.
  *   O bilhete fica com o host do navegador; o jogo nunca o vê.
  * - O jogo da sala e o fim passam pela borda com a identidade de quem pede.
@@ -98,19 +100,39 @@ type RoomContext = { params: Promise<{ roomId: string }> }
 
 /** A cópia pronta para a borda: o pedido de origem e o que prende a chave de idempotência. */
 type SavedCopy = { origin: SavedProjectRoomRequest; revision: number; nonce: string }
+/** O ator da entrega da sessão: só quem fala por si (a conta adulta ou o perfil) abre sala. */
+type DeliveryActor = NonNullable<ReturnType<typeof learningDeliveryActor>>
 /**
  * A leitura canônica que não deu cópia. `settled`: o Members disse onde o projeto NÃO está (fora do
- * canônico ou ausente nele); sem isso, a fonte é incerta.
+ * canônico ou ausente nele); sem isso, a fonte é incerta. `retryAfter`: só na pausa da virada.
  */
 type CanonicalRefusal = {
   status: number
   code: string
   message?: string
+  retryAfter?: string
   settled: 'not-canonical' | 'not-found' | null
 }
+/**
+ * As recusas do canônico que falam da pessoa ou da cópia, não do serviço: seguem com o status e o
+ * código do Members, como a baixa V1 repassa as dela (`passthrough`). A sessão que caiu (401), o
+ * limite de pedidos (429), o acesso negado ou o perfil removido (403/410) e a cópia que este leitor
+ * não abre (409) não são "fora do ar": um 503 convidaria a tentar de novo à toa.
+ */
+const CANONICAL_REFUSALS_AS_GIVEN: ReadonlySet<string> = new Set([
+  'UNAUTHORIZED',
+  'FORBIDDEN',
+  'ACCESS_DENIED',
+  'LEARNER_PROFILE_REMOVED',
+  'TOO_MANY_REQUESTS',
+  'STUDIO_STORAGE_PROTOCOL_REQUIRED',
+])
 
-const json = (body: unknown, status: number) =>
-  NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
+const json = (body: unknown, status: number, headers: Record<string, string> = {}) =>
+  NextResponse.json(body, {
+    status,
+    headers: { 'Cache-Control': 'private, no-store', ...headers },
+  })
 const notFound = () => json({ error: { code: 'NOT_FOUND' } }, 404)
 const invalid = () => json({ error: { code: 'INVALID_INPUT' } }, 400)
 const conflict = (code: string, message: string) => json({ error: { code, message } }, 409)
@@ -188,12 +210,10 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
    */
   async function canonicalCopy(
     user: SessionUser,
+    actor: DeliveryActor,
     projectId: string,
     signal: AbortSignal,
   ): Promise<SavedCopy | CanonicalRefusal> {
-    // Só a sessão que fala por si (a conta adulta ou o perfil); suporte e crachá não leem a conta nova.
-    const actor = learningDeliveryActor(user)
-    if (!actor) return { status: 403, code: 'FORBIDDEN', settled: null }
     const expected: {
       tool: 'studio'
       itemId: string
@@ -260,11 +280,20 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
       if (error instanceof NativeFreeClientError) {
         if (error.code === 'CREATION_NOT_FOUND')
           return { status: 404, code: 'NOT_FOUND', settled: 'not-found' }
-        // Fora do canônico (o V1 serve) ou na pausa da virada: nada abre por aqui.
-        if (error.code === 'CREATION_REOPEN_REQUIRED' || error.code === 'CREATION_SOURCE_MIGRATING')
+        // Fora do canônico: o V1 serve, e nada abre por aqui.
+        if (error.code === 'CREATION_REOPEN_REQUIRED')
           return { ...unavailable, settled: 'not-canonical' }
-        if (error.status === 403 || error.status === 410)
-          return { status: 403, code: 'FORBIDDEN', settled: null }
+        // A pausa da virada não diz onde o projeto está (ele pode existir só na conta nova): falha
+        // fechada temporária, com o código e o `retry-after` da virada, nunca o 404 do V1.
+        if (error.code === 'CREATION_SOURCE_MIGRATING')
+          return {
+            status: 503,
+            code: error.code,
+            ...(error.details?.retryAfter ? { retryAfter: error.details.retryAfter } : {}),
+            settled: null,
+          }
+        if (CANONICAL_REFUSALS_AS_GIVEN.has(error.code))
+          return { status: error.status, code: error.code, settled: null }
         return unavailable
       }
       // A cópia que o Members indicou não confere (chaves de outro sujeito ou recibo ilegível).
@@ -281,6 +310,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     json(
       { error: { code: refused.code, ...(refused.message ? { message: refused.message } : {}) } },
       refused.status,
+      refused.retryAfter ? { 'retry-after': refused.retryAfter } : {},
     )
 
   /** A cópia selada V1 (Etapa 6.4), só quando o Members diz, explicitamente, que ela é a última. */
@@ -379,6 +409,11 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
       async POST(request: Request) {
         const user = await team()
         if (!user) return notFound()
+        // Só a sessão que fala por si (a conta adulta ou o perfil) abre sala, pelos dois caminhos:
+        // suporte (mesmo em modo de escrita, que a borda deixa passar), crachá e sessão sem o SID
+        // regular nunca leem a cópia de ninguém, nem a V1 nem a da conta nova.
+        const actor = learningDeliveryActor(user)
+        if (!actor) return json({ error: { code: 'FORBIDDEN' } }, 403)
         const parsed = CreateInput.safeParse(await readJson(request))
         const idempotencyKey = request.headers.get('idempotency-key') ?? ''
         if (!parsed.success || !IDEMPOTENCY_KEY.test(idempotencyKey)) return invalid()
@@ -392,7 +427,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         if (answer.status === 404) {
           // O V1 não tem o projeto: ele pode existir só na conta nova (criado depois da virada).
           // Fora do canônico ou ausente nele, vale o 404 do V1.
-          const canonical = await canonicalCopy(user, projectId, request.signal)
+          const canonical = await canonicalCopy(user, actor, projectId, request.signal)
           if (!('origin' in canonical))
             return canonical.settled ? passthrough(answer) : refusal(canonical)
           copy = canonical
@@ -404,7 +439,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
             // A cópia V1 está congelada atrás da conta nova: só a revisão canônica de agora serve.
             // Se o canônico recusa por estar fora dele (a virada voltou atrás no meio), a fonte é
             // incerta: 503, nunca a cópia V1.
-            const canonical = await canonicalCopy(user, projectId, request.signal)
+            const canonical = await canonicalCopy(user, actor, projectId, request.signal)
             if (!('origin' in canonical)) return refusal(canonical)
             copy = canonical
           } else {

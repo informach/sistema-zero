@@ -1,0 +1,104 @@
+{
+  "scope": "staging",
+  "candidate": "ee0e4a6cc76eca02bc1db11f863b5518f9e095f6",
+  "note": "Medições pontuais no navegador da revisão, sem throttling. Não são percentis de usuários reais nem aceite de carga.",
+  "beforeDeployment": [
+    {
+      "path": "/minha-familia",
+      "ttfbMs": 841,
+      "domReadyMs": 883,
+      "loadMs": 1070,
+      "fcpMs": 992,
+      "lcpMs": 992,
+      "cls": 0,
+      "resourceCount": 40,
+      "errors": [
+        {
+          "path": "/api/familia/children-stats",
+          "status": 400
+        }
+      ],
+      "consoleErrors": 1
+    },
+    {
+      "path": "/criar",
+      "ttfbMs": 334,
+      "domReadyMs": 353,
+      "loadMs": 547,
+      "fcpMs": 408,
+      "lcpMs": 408,
+      "cls": 0,
+      "resourceCount": 25,
+      "errors": [],
+      "consoleErrors": 0
+    }
+  ],
+  "database": {
+    "version": 180006,
+    "connections": {
+      "active": 2,
+      "current": 39,
+      "idle": 37,
+      "idle_in_transaction": 0,
+      "max": 500,
+      "reserved": 3
+    },
+    "locks": [],
+    "blockedQueries": [],
+    "invalidIndexes": [],
+    "deadlocks": 0,
+    "findings": [
+      {
+        "appliesWithRestart": false,
+        "evidence": "Without it there are no per-statement timings, so slow queries cannot be identified.",
+        "fix": "Install pg_stat_statements with install-database-extension. Railway's Postgres image preloads it, so it takes effect with no restart. Overhead is small, around 1-5%.",
+        "id": "pg-stat-statements-missing",
+        "severity": "warning",
+        "title": "pg_stat_statements is not installed"
+      },
+      {
+        "evidence": "work_mem = 4 MB. Complex sorts and hashes spill to disk past this size.",
+        "fix": "Outside Railway support scope: changing work_mem on an official Railway database by hand takes it out of support (https://docs.railway.com/databases#database-support-scope). Not applied, and no command is given for it. In scope instead: rewrite the spilling statements (those with temp_blks_written in pg_stat_statements): an index matching the ORDER BY or join key avoids the sort, and smaller result sets need less memory.",
+        "id": "work-mem-default",
+        "severity": "info",
+        "supportScope": "outside",
+        "title": "work_mem is at the default (4 MB)"
+      },
+      {
+        "evidence": "random_page_cost = 4. Railway volumes are SSDs; at 4 the planner overprices index scans and prefers sequential scans.",
+        "fix": "Outside Railway support scope: changing random_page_cost on an official Railway database by hand takes it out of support (https://docs.railway.com/databases#database-support-scope). Not applied, and no command is given for it.",
+        "id": "random-page-cost-hdd",
+        "severity": "info",
+        "supportScope": "outside",
+        "title": "random_page_cost is 4, the spinning-disk default"
+      },
+      {
+        "evidence": "Webhook_instanceId_key (16 kB), Webhook_instanceId_idx (16 kB) index the same columns the same way. Every write updates all of them.",
+        "fix": "DROP INDEX CONCURRENTLY \"evolution\".\"Webhook_instanceId_idx\";",
+        "id": "duplicate-index:evolution.Webhook.Webhook_instanceId_key",
+        "severity": "info",
+        "title": "Duplicate indexes on Webhook"
+      },
+      {
+        "evidence": "Setting_instanceId_key (16 kB), Setting_instanceId_idx (16 kB) index the same columns the same way. Every write updates all of them.",
+        "fix": "DROP INDEX CONCURRENTLY \"evolution\".\"Setting_instanceId_idx\";",
+        "id": "duplicate-index:evolution.Setting.Setting_instanceId_key",
+        "severity": "info",
+        "title": "Duplicate indexes on Setting"
+      }
+    ],
+    "observability": {
+      "action": "install",
+      "extension": {
+        "comment": "track planning and execution statistics of all SQL statements executed",
+        "defaultVersion": "1.12",
+        "installedVersion": "1.12",
+        "name": "pg_stat_statements",
+        "platformManaged": true,
+        "updateAvailable": false
+      },
+      "installedDependencies": [],
+      "rootServiceId": "6c5d1cb9-3756-443a-a352-06068d34ca30"
+    }
+  }
+}

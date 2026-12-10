@@ -192,3 +192,70 @@ congelada":
   `studio/.../simulator/panelCopy.ts` não é mais emitido. Ficou no lugar para não mexer no Estúdio
   neste lote.
 - **Prova no navegador (Playwright):** segue pendente, como na 6.4.
+
+## Revisão independente (10/12/2026)
+
+Branch `fix/multiplayer-6-4b-revisao-20261210`, worktree `D:/sz-mp-extensao-20261205`, base
+`dfc825024e` (staging local). Só o member-shell mudou. Members, Virada e Core: nada.
+
+Commit da correção e dos testes: `c75092e07d`. Testes de
+`member-shell/tests/multiplayer-routes.test.ts` escritos antes da correção: 3 reprovaram, os
+outros são cobertura do que já funcionava. Depois da correção: 21 de 21.
+
+| Achado | Teste | O que mudou |
+| --- | --- | --- |
+| 1. Toda recusa do canônico fora da lista virava 503 `SERVICE_UNAVAILABLE` | "o canônico que recusa por um motivo da pessoa segue com o código certo nos dois caminhos" (reprovou: 503 no lugar de 409) | `CANONICAL_REFUSALS_AS_GIVEN`: 401 `UNAUTHORIZED`, 403 `FORBIDDEN`/`ACCESS_DENIED`, 410 `LEARNER_PROFILE_REMOVED`, 429 `TOO_MANY_REQUESTS` e 409 `STUDIO_STORAGE_PROTOCOL_REQUIRED` saem com o status e o código do Members, sem `retry-after`. É o que a baixa V1 já faz (`passthrough`). Só o resto (fora do ar, fora do contrato, leitura expirada) continua 503. |
+| 2a. `CREATION_SOURCE_MIGRATING` depois do 404 do V1 virava 404 definitivo | "a pausa da virada no canônico fecha temporária nos dois caminhos" (reprovou: 404 no lugar de 503) | 503 `CREATION_SOURCE_MIGRATING` com o `retry-after` da virada, nos dois caminhos. Depois do aviso `canonical_subject` ele já era 503, mas com `SERVICE_UNAVAILABLE`: agora os dois caminhos usam o mesmo código. |
+| 2b. Sessão sem ator e canônico 403/410 viravam 403 depois do 404 do V1 | o mesmo teste do achado 1 (os dois caminhos) e o do achado 3 | Decisão: **o 403/410 fica, sem voltar ao 404**. Explicação abaixo. |
+| 3. Em `legacy`/`migrating`, a sessão de suporte abria a cópia V1 | "a sessão que não fala por si (suporte, crachá, sem ator) não abre sala por caminho nenhum" (reprovou: 201 no lugar de 403) | Confirmado: `legacyCopy` não chamava `learningDeliveryActor`. A borda só barra o suporte em **modo leitura** nos POST (`impersonation-write.stage.ts`). O modo escrita passava e criava a sala com a cópia V1. Agora o `rooms.POST` exige o ator da entrega logo depois da conferência da equipe e responde 403 `FORBIDDEN` antes de ler o V1 ou o canônico. O teste cobre suporte em leitura e em escrita, suporte na área da criança, crachá e sessão sem SID regular, nos quatro caminhos: `legacy`, `migrating`, `canonical_subject` e 404 no V1. O `canonicalCopy` recebe o ator e não o recalcula. |
+| 4. Testes que faltavam | ver abaixo | Só testes. |
+
+Por que o 403/410 fica depois do 404 do V1 (2b):
+
+- **Sessão sem ator:** a recusa vem antes de qualquer leitura. Ela não diz nada sobre o projeto,
+  então não vaza que ele existe. Também é a mesma resposta nos dois caminhos. Um 404 afirmaria
+  "não existe" sem ter olhado a conta nova, onde o projeto pode estar.
+- **Canônico 403/410:** a recusa é sobre o sujeito (acesso negado, perfil removido), não sobre o
+  projeto. O 404 do V1 só se mantém quando o Members diz onde o projeto não está: fora do canônico
+  (`CREATION_REOPEN_REQUIRED`) ou ausente nele (`CREATION_NOT_FOUND`). Fora disso, o 404 seria uma
+  resposta definitiva falsa. O 410 sai como 410 (`LEARNER_PROFILE_REMOVED`), e não mais como
+  403 `FORBIDDEN`.
+
+Testes novos (item 4), que passaram de primeira:
+
+- 404 no V1 com o canônico fora do ar (502, 500 desconhecido) ou fora do contrato: 503
+  `SERVICE_UNAVAILABLE`.
+- Perfil (`learner_profile`), depois do 404 do V1 e depois de `canonical_subject`:
+  - a leitura vai a `/members/internal/free-creations/learner/download` com `catalogAudience: kids`;
+  - a origem sai com `audience: kids`;
+  - as chaves assinadas ficam em `subject-creations/v1/learner_profile/creations/<perfil>/`.
+- Chave de idempotência no canônico:
+  - a mesma cópia repete a chave;
+  - outra revisão, outro selo ou outra chave do navegador dão outra chave;
+  - a chave do navegador nunca vai crua para a borda.
+- `SAVED_PROJECT_UNREADABLE` e `SAVED_PROJECT_UNSEALED` separados, nos dois caminhos:
+  - `UNSEALED` só sai para a cópia no formato antigo (chave numerada, sem selo);
+  - a chave selada sem recibo é `UNREADABLE`, tanto no V1 quanto no canônico. A conferência recusa
+    essa cópia, que não está no "formato antigo".
+- `StudioStorageDownloadError` pelo canônico: chave selada sem recibo, e recibo com formato
+  diferente do resumo (`formatVersion` 4 contra `projectFormat` 3). Os dois dão
+  `SAVED_PROJECT_UNREADABLE`. A chave de outro sujeito (`NativeCreationReferenceError`) também.
+- Sessão de suporte no caminho do 404 do V1: 403, sem ler o V1, sem o canônico e sem a borda.
+- O teste antigo "fonte canônica incerta" agora confere que o 503 `SERVICE_UNAVAILABLE` não leva
+  `retry-after`. O caso da pausa passou para o teste próprio.
+
+Efeito para o Estúdio: o painel não tem texto para `CREATION_SOURCE_MIGRATING`, `TOO_MANY_REQUESTS`,
+`UNAUTHORIZED`, `ACCESS_DENIED`, `LEARNER_PROFILE_REMOVED` nem `STUDIO_STORAGE_PROTOCOL_REQUIRED`.
+Ele mostra `online.problem.other` com o código. O texto fica para um lote do Estúdio.
+
+Biome limpo nos arquivos mexidos.
+
+CI da revisão:
+
+- CI focado `48521184737`: cancelado.
+- CI completo `48521202277`, ref `qa/multiplayer-6-4b-revisao-a`, SHA
+  `c75092e07d1cf6b0213ba93e55ee2d9b359f46fc`. Quando este recibo entrou, já estavam verdes:
+  `typecheck-1`, `multiplayer-kernel`, `ci-demais`, `virada-browser`, `arquipelago`,
+  `molda-cenarios-e2e`, `studio-e2e-firefox-webgl`, `studio-python-extensions`, `members-image`,
+  `desktop-windows` e `studio-storage-macos`. Seguiam rodando `typecheck-0`, `typecheck-2`,
+  `typecheck-3`, `ci-pacotes` (member-shell) e `ci-multiplayer`. Nenhuma falha até aí.

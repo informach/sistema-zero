@@ -118,6 +118,7 @@ import {
   readPintaCausalJson,
 } from './pinta-causal-pull'
 import { flushPintaCausalOutbox, freezePintaCausalPending } from './pinta-causal-queue'
+import { pintaCausalRetryDelay } from './pinta-causal-retry'
 import { syncPintaCausalAccount } from './pinta-causal-sync'
 
 /** O que o wrapper avisa ao pacote (espelho estrutural de `PintaPersistenceEvent`). */
@@ -479,10 +480,21 @@ export function createCloudMirroredPintaPersistence(
   let causalRetryTimer: ReturnType<typeof setTimeout> | null = null
   /** Até quando (relógio de parede) a fonte das criações pediu para esperar; 0 = sem pausa. */
   let causalPausedUntil = 0
-  /**
-   * Virada, lote V1: a fonte pausada pediu espera (`retry-after`); depois dela a fila causal tenta
-   * de novo sozinha, sem esperar uma edição nova nem a galeria (uma reconciliação em voo adia).
-   */
+  let causalRetryUnit: string | null = null
+  let causalTransientFailures = 0
+  function retryCausalTransient(error: unknown, unitId: string): boolean {
+    if (causalRetryUnit !== unitId) {
+      causalRetryUnit = unitId
+      causalTransientFailures = 0
+    }
+    const delay = pintaCausalRetryDelay(error, causalTransientFailures + 1)
+    if (delay === null) return false
+    causalTransientFailures += 1
+    causalPausedUntil = Date.now() + delay
+    scheduleCausalRetry(delay)
+    return true
+  }
+  /** Retomada da fila durável após pausa ou falha transitória, sem reconciliações concorrentes. */
   function scheduleCausalRetry(delayMs: number): void {
     if (!causalLocal || !causalCloud || causalSession.signal.aborted || causalRetryTimer) return
     causalRetryTimer = setTimeout(() => {
@@ -518,8 +530,14 @@ export function createCloudMirroredPintaPersistence(
         return
       }
     }
-    if (!ids.size) cloud.reportPintaQueue([], recovered?.size ? 'device-only' : 'saved')
-    else if (
+    if (!ids.size) {
+      causalRetryUnit = null
+      causalTransientFailures = 0
+      causalPausedUntil = 0
+      if (causalRetryTimer) clearTimeout(causalRetryTimer)
+      causalRetryTimer = null
+      cloud.reportPintaQueue([], recovered?.size ? 'device-only' : 'saved')
+    } else if (
       error instanceof PintaCausalRequestError &&
       error.reason === PINTA_CAUSAL_SOURCE_MIGRATING
     ) {
@@ -530,7 +548,15 @@ export function createCloudMirroredPintaPersistence(
       const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
       causalPausedUntil = Date.now() + wait
       scheduleCausalRetry(wait)
-    } else if (typeof navigator !== 'undefined' && !navigator.onLine)
+    } else if (
+      error &&
+      retryCausalTransient(
+        error,
+        sealed?.intent.opId ?? pending[0]?.opId ?? [...ids].sort().join(','),
+      )
+    )
+      cloud.reportPintaQueue([...ids], 'saving')
+    else if (typeof navigator !== 'undefined' && !navigator.onLine)
       cloud.reportPintaQueue([...ids], 'offline')
     else if (error)
       cloud.reportPintaQueue(
