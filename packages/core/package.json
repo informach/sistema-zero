@@ -50,6 +50,7 @@
     "./account-removal/admin": "./src/account-removal/admin.ts",
     "./account-removal/learner": "./src/account-removal/learner.ts",
     "./family-identity": "./src/family-identity/index.ts",
+    "./family-continuity": "./src/family-continuity/index.ts",
     "./family-identity/guarded-profile-discovery": "./src/family-identity/guarded-profile-discovery.ts",
     "./family-membership": "./src/family-membership/index.ts",
     "./family-membership/nickname": "./src/family-membership/nickname.ts",

@@ -63,6 +63,35 @@ export function saoPauloMidnight(dayKey: string): Date {
   throw new RangeError(`Não foi possível achar a meia-noite de São Paulo de ${dayKey}.`)
 }
 
+/** Primeiro instante do dia civil, inclusive quando o horário de verão suprimiu 00:00. */
+export function saoPauloDayStart(dayKey: string): Date {
+  // Valida também as datas que Date normalizaria. O caminho usual encontra 00:00 diretamente.
+  try {
+    return saoPauloMidnight(dayKey)
+  } catch (error) {
+    const nominal = Date.parse(`${dayKey}T00:00:00.000Z`)
+    if (
+      !(error instanceof RangeError) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(dayKey) ||
+      !Number.isFinite(nominal) ||
+      new Date(nominal).toISOString().slice(0, 10) !== dayKey
+    )
+      throw error
+    // Em São Paulo o início está nessa janela. Busca o limite civil, sem fixar o UTC-3
+    // nem inventar uma meia-noite que não existiu na base histórica de fusos.
+    let lower = nominal - 86_400_000
+    let upper = nominal + 86_400_000
+    while (lower < upper) {
+      const middle = lower + Math.floor((upper - lower) / 2)
+      if (saoPauloDayKey(new Date(middle)) < dayKey) lower = middle + 1
+      else upper = middle
+    }
+    const result = new Date(lower)
+    if (saoPauloDayKey(result) !== dayKey) throw error
+    return result
+  }
+}
+
 /** Calendar months in the contractual zone, preserving wall time and milliseconds. */
 export function addSaoPauloCalendarMonths(instant: Date, months: number): Date {
   if (!Number.isFinite(instant.getTime()) || !Number.isSafeInteger(months) || months < 0)

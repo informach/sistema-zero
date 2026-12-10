@@ -1,0 +1,27 @@
+import type {
+  AdultLearnerDelegationCommand,
+  AdultLearnerOwnership,
+  FamilyContinuityClaimCommand,
+  FamilyContinuityInvitationCommand,
+  FamilyContinuityInvitationView,
+} from '@sistemazero/core/family-continuity'
+import type { RegularSessionActor } from './regular-session-step-up-repository.port'
+
+export type ContinuityClaimResult =
+  | Readonly<{ kind: 'claimed'; ownership: AdultLearnerOwnership }>
+  | Readonly<{ kind: 'invalid_contact_code' }>
+
+export interface FamilyContinuityRepository {
+  invite(
+    actor: RegularSessionActor,
+    command: FamilyContinuityInvitationCommand,
+  ): Promise<FamilyContinuityInvitationView>
+  claim(
+    actor: RegularSessionActor,
+    command: FamilyContinuityClaimCommand,
+  ): Promise<ContinuityClaimResult>
+  delegate(
+    actor: RegularSessionActor,
+    command: AdultLearnerDelegationCommand,
+  ): Promise<{ version: number }>
+}

@@ -1,0 +1,70 @@
+import { z } from 'zod'
+import { InstantSchema, VersionSchema } from '../contracts'
+import { IdentityUuidSchema } from '../identity'
+
+export * from './policy'
+
+export const FAMILY_CONTINUITY_POLICY_VERSION = 'family-continuity-v1'
+export const FAMILY_CONTINUITY_ACKNOWLEDGEMENT =
+  'Confirmo que este perfil e seu histórico de aprendizagem são meus e quero continuar com acesso próprio. O acompanhamento dos responsáveis dependerá das permissões que eu escolher e poderei revogá-las.'
+
+/** Delegar acompanhamento não delega consentimento, titularidade ou exclusão da conta adulta. */
+export const ADULT_LEARNER_DELEGABLE_PERMISSIONS = [
+  'read_progress',
+  'communicate',
+  'organize_activities',
+] as const
+export const AdultLearnerDelegablePermissionSchema = z.enum(ADULT_LEARNER_DELEGABLE_PERMISSIONS)
+export type AdultLearnerDelegablePermission = z.infer<typeof AdultLearnerDelegablePermissionSchema>
+export const AdultLearnerDelegationPermissionsSchema = z
+  .array(AdultLearnerDelegablePermissionSchema)
+  .max(ADULT_LEARNER_DELEGABLE_PERMISSIONS.length)
+  .refine((values) => new Set(values).size === values.length, 'Permissão repetida.')
+
+/** A conta e a sessão vêm da borda autenticada; o formulário só seleciona o vínculo. */
+export const FamilyContinuityInvitationCommandSchema = z.strictObject({
+  requestId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  recipientEmail: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+})
+export type FamilyContinuityInvitationCommand = z.infer<
+  typeof FamilyContinuityInvitationCommandSchema
+>
+
+export const FamilyContinuityClaimCommandSchema = z.strictObject({
+  token: z.string().regex(/^[a-f0-9]{64}$/),
+  code: z.string().regex(/^\d{6}$/),
+  policyVersion: z.literal(FAMILY_CONTINUITY_POLICY_VERSION),
+  acknowledgeOwnProfile: z.literal(true),
+})
+export type FamilyContinuityClaimCommand = z.infer<typeof FamilyContinuityClaimCommandSchema>
+
+export const FamilyContinuityInvitationViewSchema = z.strictObject({
+  requestId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  state: z.enum(['pending', 'completed', 'withdrawn', 'expired']),
+  expiresAt: InstantSchema,
+  /** Disponível uma vez; o servidor conserva só o hash e nunca reconstrói o segredo. */
+  token: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .nullable(),
+})
+export type FamilyContinuityInvitationView = z.infer<typeof FamilyContinuityInvitationViewSchema>
+
+export const AdultLearnerDelegationCommandSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  guardianUserId: IdentityUuidSchema,
+  expectedVersion: z.number().int().min(0),
+  /** Lista vazia é retirada explícita; não restaurar as permissões da guarda infantil. */
+  permissions: AdultLearnerDelegationPermissionsSchema,
+})
+export type AdultLearnerDelegationCommand = z.infer<typeof AdultLearnerDelegationCommandSchema>
+
+export const AdultLearnerOwnershipSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  userId: IdentityUuidSchema,
+  confirmedAt: InstantSchema,
+  version: VersionSchema,
+})
+export type AdultLearnerOwnership = z.infer<typeof AdultLearnerOwnershipSchema>

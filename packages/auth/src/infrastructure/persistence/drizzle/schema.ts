@@ -11,6 +11,7 @@ import {
   CONSENT_PURPOSES,
   type ConsentPurpose,
 } from '@sistemazero/core/consents'
+import type { AdultLearnerDelegablePermission } from '@sistemazero/core/family-continuity'
 import {
   FAMILY_MEMBER_PERMISSIONS,
   type FamilyMemberPermission,
@@ -2764,7 +2765,121 @@ export const profileMergeRuns = auth.table(
   ],
 )
 
+/** Confirmação nominal do vínculo; não concede estudo, consentimento ou titularidade. */
+export const profileContinuityInvitations = auth.table(
+  'profile_continuity_invitations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    confirmerUserId: uuid('confirmer_user_id').references(() => users.id, { onDelete: 'set null' }),
+    confirmerGuardianVersion: integer('confirmer_guardian_version').notNull(),
+    profileAgeVersion: integer('profile_age_version').notNull(),
+    recipientEmail: text('recipient_email'),
+    requestHash: text('request_hash').notNull(),
+    tokenHash: text('token_hash').notNull(),
+    state: text('state', { enum: ['pending', 'completed', 'withdrawn', 'expired'] }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('profile_continuity_invitation_token_uq').on(t.tokenHash),
+    uniqueIndex('profile_continuity_invitation_pending_uq')
+      .on(t.profileId)
+      .where(sql`${t.state} = 'pending'`),
+    index('profile_continuity_invitation_confirmer_idx').on(t.confirmerUserId, t.profileId),
+    check(
+      'profile_continuity_invitation_versions_ck',
+      sql`${t.confirmerGuardianVersion} >= 1 and ${t.profileAgeVersion} >= 1`,
+    ),
+    check(
+      'profile_continuity_invitation_hashes_ck',
+      sql`${t.tokenHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check('profile_continuity_invitation_window_ck', sql`${t.expiresAt} > ${t.createdAt}`),
+    check(
+      'profile_continuity_invitation_state_ck',
+      sql`
+      (${t.state} = 'pending' and ${t.recipientEmail} is not null and ${t.completedAt} is null)
+      or (${t.state} = 'completed' and ${t.recipientEmail} is null and ${t.completedAt} is not null)
+      or (${t.state} in ('withdrawn','expired') and ${t.completedAt} is null)
+    `,
+    ),
+  ],
+)
+
+/** Titularidade explícita do perfil adulto; o snapshot histórico do criador nunca é substituído. */
+export const profileAdultOwners = auth.table(
+  'profile_adult_owners',
+  {
+    profileId: uuid('profile_id')
+      .primaryKey()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    invitationId: uuid('invitation_id')
+      .notNull()
+      .references(() => profileContinuityInvitations.id, { onDelete: 'cascade' }),
+    contactProofId: uuid('contact_proof_id').notNull(),
+    policyVersion: text('policy_version').notNull(),
+    acknowledgementSha256: text('acknowledgement_sha256').notNull(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }).notNull(),
+    version: integer('version').notNull().default(1),
+  },
+  (t) => [
+    uniqueIndex('profile_adult_owner_user_uq').on(t.userId),
+    uniqueIndex('profile_adult_owner_invitation_uq').on(t.invitationId),
+    uniqueIndex('profile_adult_owner_contact_proof_uq').on(t.contactProofId),
+    check('profile_adult_owner_version_ck', sql`${t.version} >= 1`),
+    check(
+      'profile_adult_owner_acknowledgement_ck',
+      sql`${t.acknowledgementSha256} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+/** Permissões adultas separadas da guarda infantil; retirada conserva a versão contra replay. */
+export const profileAdultDelegations = auth.table(
+  'profile_adult_delegations',
+  {
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profileAdultOwners.profileId, { onDelete: 'cascade' }),
+    guardianUserId: uuid('guardian_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    permissions: text('permissions').array().$type<AdultLearnerDelegablePermission[]>().notNull(),
+    version: integer('version').notNull(),
+    grantedAt: timestamp('granted_at', { withTimezone: true }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.profileId, t.guardianUserId] }),
+    check('profile_adult_delegation_version_ck', sql`${t.version} >= 1`),
+    check(
+      'profile_adult_delegation_permissions_ck',
+      sql`${t.permissions} <@ array['read_progress','communicate','organize_activities']::text[]`,
+    ),
+    check(
+      'profile_adult_delegation_state_ck',
+      sql`
+      (cardinality(${t.permissions}) = 0 and ${t.revokedAt} is not null)
+      or (cardinality(${t.permissions}) > 0 and ${t.grantedAt} is not null
+        and ${t.revokedAt} is null and ${t.expiresAt} > ${t.grantedAt})
+    `,
+    ),
+  ],
+)
+
 export const schema = {
+  profileContinuityInvitations,
+  profileAdultOwners,
+  profileAdultDelegations,
   closedProfileRequests,
   profileAdmissionAttempts,
   profileAdmissionChanges,
