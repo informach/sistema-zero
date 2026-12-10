@@ -2527,6 +2527,16 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'members-kids-platform-context',
+      methods: ['GET'],
+      pathPattern: '/members/kids/platform-context',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-gamification-me',
       methods: ['GET'],
       pathPattern: '/members/gamification/me',

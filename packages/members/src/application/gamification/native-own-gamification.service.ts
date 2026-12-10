@@ -1,5 +1,6 @@
 import { type BandCelebrationView, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import { isTeamRole } from '@sistemazero/core/identity'
+import type { KidsPlatformContext } from '@sistemazero/core/kids-platform'
 import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
@@ -91,6 +92,23 @@ export class NativeOwnGamificationService {
       supportView:
         source.frames.kind === 'learner_profile' &&
         source.frames.study.verifiedActor.supportCaseId !== null,
+    }
+  }
+  /** Apenas contexto de apresentação: não lê XP, não concede ferramentas nem celebra faixa. */
+  async platformContext(actor: LearningDeliveryActor): Promise<KidsPlatformContext> {
+    const { context } = await this.currentView(actor, 'kids')
+    const remaining = Math.floor(Date.parse(context.validUntil) - context.assertCurrent())
+    const deadline = new AbortController()
+    const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
+    try {
+      const reading = await this.deps.bands.readingOf(context.identity, deadline.signal)
+      context.assertCurrent()
+      return {
+        presentationBand: reading.ageBand,
+        state: reading.ageBand === null ? 'unavailable' : reading.view.stale ? 'stale' : 'ready',
+      }
+    } finally {
+      clearTimeout(timer)
     }
   }
   async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {

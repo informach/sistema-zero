@@ -1,8 +1,8 @@
-import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+'use client'
 
-;('use client')
-
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
@@ -169,6 +169,7 @@ export function AppSidebar({
   walls = null,
   parentAreaHref,
   bandLabel = null,
+  presentationBand = gamification?.platform?.presentationBand ?? null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -183,6 +184,7 @@ export function AppSidebar({
   parentAreaHref?: string
   /** O nome da faixa da criança (no cartão do menu). */
   bandLabel?: string | null
+  presentationBand?: AgeBand | null
 }) {
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
@@ -229,7 +231,7 @@ export function AppSidebar({
         aria-label="Navegação principal"
         className="mt-6 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain"
       >
-        {visibleNavItems(platformNavItems(gamification?.platform?.presentationBand ?? null), {
+        {visibleNavItems(platformNavItems(presentationBand), {
           arquipelagoLiberado,
           rankingShown: rankingShownFor(gamification),
           walls,
@@ -261,12 +263,7 @@ export function AppSidebar({
           </Link>
         ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
-        <HelpShortcut
-          variant="pill"
-          label={
-            kidsPlatformPresentation(gamification?.platform?.presentationBand ?? null).helpLabel
-          }
-        />
+        <HelpShortcut variant="pill" label={kidsPlatformPresentation(presentationBand).helpLabel} />
         <RecadosBell variant="pill" />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu

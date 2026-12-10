@@ -727,6 +727,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // usuário (sem CheckAccess: qualquer conta ativa; sem perfil → zeros).
       // É do PERFIL (userId) — não usa accountId; o XP é da criança, não da conta.
       // `?ranking=true` inclui a colocação no ranking de XP da mesma vitrine.
+      .get('/kids/platform-context', async ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return ownGamification().platformContext(gamificationActor(headers, 'kids', 'read'))
+      })
       .get(
         '/gamification/me',
         async ({ headers, query, set }) => {

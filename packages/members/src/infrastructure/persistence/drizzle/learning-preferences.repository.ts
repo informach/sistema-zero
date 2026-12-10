@@ -5,6 +5,12 @@ import {
   withCreatorToolPreference,
 } from '@sistemazero/core/creator-tools'
 import { InvalidStateTransitionError, ValidationError } from '@sistemazero/core/errors'
+import {
+  KIDS_PLATFORM_PREFERENCE_KEYS,
+  type KidsPlatformPreferencePatch,
+  KidsPlatformPreferencePatchSchema,
+  readKidsPlatformPreferences,
+} from '@sistemazero/core/kids-platform'
 import type {
   LearningStorageContext,
   LearningStorageIdentity,
@@ -28,7 +34,9 @@ const fields = {
   creatorTools: learningPreferences.creatorToolPreferences,
 }
 function view(row?: { palette: unknown; creatorTools: unknown }) {
+  const platform = readKidsPlatformPreferences(row?.creatorTools)
   return {
+    ...(platform ? { platform } : {}),
     palette: readPalette(row?.palette),
     creatorTools: readCreatorToolPreferences(row?.creatorTools),
   }
@@ -113,6 +121,47 @@ export class DrizzleLearningPreferencesRepository implements LearningPreferences
             set: { palette, updatedAt: at },
           })
           .returning(fields)
+        return view(row)
+      },
+    )
+  }
+  async setPlatformPreference(context: LearningStorageContext, input: KidsPlatformPreferencePatch) {
+    const { platform } = KidsPlatformPreferencePatchSchema.parse(input)
+    const stored = learningPreferences.creatorToolPreferences
+    const knownKeys = sql`array[${sql.join(
+      KIDS_PLATFORM_PREFERENCE_KEYS.map((key) => sql`${key}`),
+      sql`, `,
+    )}]::text[]`
+    return withLearningStorageWrite(
+      this.db,
+      context,
+      this.clock,
+      async (tx, identity, at, budget) => {
+        await budget()
+        const merged =
+          platform === null
+            ? sql`${stored} - 'platform'`
+            : sql`jsonb_set(${stored}, '{platform}',
+            (coalesce(${stored}->'platform', '{}'::jsonb) - ${knownKeys})
+            || ${JSON.stringify(platform)}::jsonb, true)`
+        const [row] = await tx
+          .insert(learningPreferences)
+          .values({
+            ...key(identity),
+            creatorToolPreferences: { version: 1, tools: {}, ...(platform ? { platform } : {}) },
+            updatedAt: at,
+          })
+          .onConflictDoUpdate({
+            target: [learningPreferences.subjectKind, learningPreferences.subjectId],
+            set: { creatorToolPreferences: merged, updatedAt: at },
+            setWhere: sql`jsonb_typeof(${stored}) = 'object' and ${stored}->'version' = '1'::jsonb
+          and (not (${stored} ? 'platform') or (jsonb_typeof(${stored}->'platform') = 'object' and ${stored}->'platform'->'version' = '1'::jsonb))`,
+          })
+          .returning(fields)
+        if (!row)
+          throw new InvalidStateTransitionError(
+            'Estas preferências usam um formato mais novo. Reabra a plataforma para continuar.',
+          )
         return view(row)
       },
     )

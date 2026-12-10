@@ -1,10 +1,18 @@
-import type { AgeBand } from '../age-bands'
+import { z } from 'zod'
+import { type AgeBand, AgeBandSchema } from '../age-bands'
+
+export * from './preferences'
 
 /** Apresentação privada da própria sessão. Não concede acesso nem muda a faixa curricular. */
 export interface KidsPlatformContext {
   readonly presentationBand: AgeBand | null
   readonly state: 'ready' | 'stale' | 'unavailable'
 }
+
+export const KidsPlatformContextSchema = z.strictObject({
+  presentationBand: AgeBandSchema.nullable(),
+  state: z.enum(['ready', 'stale', 'unavailable']),
+}) satisfies z.ZodType<KidsPlatformContext>
 
 export interface KidsPlatformPresentation {
   readonly band: AgeBand | null

@@ -1,8 +1,8 @@
-import type { AgeBand } from '@sistemazero/core/age-bands'
-import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
-;('use client')
+'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
 import { LessonMobileTopbar } from '@sistemazero/member-shell/components/lesson-ui/mobile-topbar'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
@@ -40,6 +40,7 @@ export function MobileTopbar({
   avatarPhotoUrl = null,
   parentAreaHref,
   bandLabel = null,
+  presentationBand = gamification?.platform?.presentationBand ?? null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -49,6 +50,7 @@ export function MobileTopbar({
   parentAreaHref?: string
   /** O nome da faixa da criança (no menu do avatar). */
   bandLabel?: string | null
+  presentationBand?: AgeBand | null
 }) {
   return (
     <LessonMobileTopbar
@@ -59,10 +61,7 @@ export function MobileTopbar({
       }
     >
       {gamification ? <StreakWidget gamification={gamification} compact /> : null}
-      <HelpShortcut
-        variant="icon"
-        label={kidsPlatformPresentation(gamification?.platform?.presentationBand ?? null).helpLabel}
-      />
+      <HelpShortcut variant="icon" label={kidsPlatformPresentation(presentationBand).helpLabel} />
       <RecadosBell />
       <UserMenu
         user={user}

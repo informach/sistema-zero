@@ -46,6 +46,7 @@ import {
   getRankingReadonly,
   listMyCourses,
 } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 import { ContinueActivityCard } from './bibliotecas/libraries-entry'
@@ -81,6 +82,7 @@ export default async function HomePage() {
     tracks,
     bandsCatalog,
     creative,
+    platform,
   ] = await Promise.all([
     Promise.resolve(collection),
     getGamificationReadonly({ withRanking: true }),
@@ -100,6 +102,7 @@ export default async function HomePage() {
     ageBandsReadonly().catch(() => null),
     // A posse das ferramentas (a mesma do menu, deduplicada): o "Desenhar" da Faísca só com o Pinta.
     getCreativeTools().catch(() => null),
+    getKidsPlatformContext(),
   ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = nativeCourses
@@ -132,7 +135,7 @@ export default async function HomePage() {
 
   // Trilhas por faixa (U1): a faixa da criança, o placar (só para quem está no ranking: a chave
   // dos pais, com o padrão da faixa) e o fogo (que os pais podem esconder).
-  const band = gamification?.platform?.presentationBand ?? null
+  const band = platform.presentationBand
   const presentation = kidsPlatformPresentation(band)
   // A mesma régua do menu, do perfil e das festas (a chave dos pais, o padrão da faixa e o acesso).
   const rankingShown = band !== null && rankingShownFor(gamification)

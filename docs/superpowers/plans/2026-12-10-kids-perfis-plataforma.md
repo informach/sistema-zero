@@ -43,7 +43,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
 
 ## Próximos lotes obrigatórios
 
-- [ ] Completar o contexto privado dedicado e preferências persistidas de
+- [x] Completar o contexto privado dedicado e preferências persistidas de
   plataforma, incluindo apoio de acesso e escolha de visualização.
 - [ ] Completar o carregador do Início com tentativas e criações, além dos cursos;
   ligar a máquina de estados às fontes reais. Preservar trabalhos locais.
@@ -78,3 +78,10 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
   de 4 GB; foram corrigidos os dois erros encontrados na primeira execução com 8 GB.
 - Members: 7 testes de integração da gamificação própria passaram.
 - Não executados: navegador real, build, testes completos, SQL e CI remoto.
+
+
+## Lote 1 Contexto e preferências
+
+Contexto privado dedicado com prazo de transporte de 1,5 s, independente da gamificação. Preferências de plataforma em namespace próprio no JSONB existente, sem migration, preservando cor e editores em atualizações concorrentes. Leitura não grava defaults; escrita recusa downgrade e dono/faixa no corpo.
+
+Review independente em `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-001/`: dois achados altos, resolvidos e rechecados (diretiva Client Component e prazo de transporte). SQL real: 9 testes passaram em PostgreSQL17 descartável. Core: 10 testes; Members: 19 testes unitários e 8 de integração; BFF: 19 testes. Tipos Core passaram. Tipos Members passaram após corrigir um fake sem o novo método. Controles visíveis das preferências ficam no lote 4.
