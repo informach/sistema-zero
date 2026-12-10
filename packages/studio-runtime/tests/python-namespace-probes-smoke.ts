@@ -33,6 +33,7 @@ import {
   buildPythonRuntimeDistribution,
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../studio/scripts/build-python-runtime'
+import { sha256 } from '../src/artifacts'
 import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
 import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
 import {
@@ -161,7 +162,7 @@ for (const { family, wrong, renamedFiles } of scenarios) {
         path: file,
         kind: 'asset',
         byteLength: asset.byteLength,
-        sha256: await sha256Hex(asset),
+        sha256: await sha256(asset),
       })
     }
     const content = {
