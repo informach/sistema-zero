@@ -2,7 +2,7 @@
 
 A proposta original continua sendo a referência. As decisões D01–D26 das páginas 68–70 organizam a cobertura abaixo; não substituem as regras detalhadas dos capítulos. O guia pedagógico substitui a Jornada por faixas. A decisão posterior da usuária separa autonomia aos 18 da permanência financeira até 24 anos completos (saída aos 25).
 
-Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. O candidato `121841d3ea` tem exatamente a mesma árvore e incorpora o avanço de staging; foi publicado na branch staging. O workflow `48542297949` aguarda a publicação anterior do ambiente. Deploy concluído e verificações posteriores continuam obrigatórios.
+Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. A integração `121841d3ea` manteve essa árvore. O candidato acumulado `be09bb420a` acrescenta F13, que passou no SQL e CI focado, e substituiu a publicação ainda pendente. O CI completo `48544878315` está em andamento após o término da publicação anterior. Deploy concluído e verificações posteriores continuam obrigatórios.
 
 | Regra | Implementação e verificação a conferir | Situação nesta revisão |
 |---|---|---|
@@ -20,7 +20,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D13: três apps, motores comuns | Workspaces Família/Kids/Escola e member-shell; contratos; Railway e R2 | Apps e bindings conferidos. F02/F07 corrigem bucket do Admin e CORS dos apps, incluindo Escola. Escola sem sessão disponível para prova funcional de professor. |
 | D14: login, código de estudo e aparelho compartilhado | Auth, emissão/resgate de código, handoff entre abas; `device-handoff-browser` | Conferir CI e protocolo real sem invalidar sessões alheias. Maioridade e acesso próprio entram em F08. |
 | D15: migração sem impor assinatura | Modelo de guarda, direitos legados, URLs antigas e separação do Kids | Nenhuma cobrança criada nesta revisão. Conferir direitos por origem e redirecionamentos, sem usar snapshot do criador como autoridade. |
-| D16: domínio e links | `.railway`, Cloudflare, inventário de domínios e URLs | Infra de staging conferida. Domínio público e produção não devem ser promovidos como efeito colateral de staging. |
+| D16: domínio e links | `.railway`, Cloudflare, inventário de domínios e URLs | Infra de staging conferida. F14 ativou backups automáticos do PostgreSQL e confirmou snapshot e plano sem mudanças. Domínio público e produção não devem ser promovidos como efeito colateral de staging. |
 | D17: promessa e suporte | Copy, dúvidas da aula, comunidade e recados | F03 ativou fonte canônica após captura, backups, importação e reconciliação; 6 conversas e 7 mensagens preservadas, sem envio. |
 | D18–D19: capacidade e acordo de autoria | Filas/telemetria e documentos operacionais; não é uma regra de autorização no código | Não inventar contrato, alocação da equipe ou ensaio de carga. Extensão SQL de observabilidade ativada em F09; medir fluxos e consumo. |
 | D20: crédito de um avulso elegível, primeira base apenas | Crédito autorizado pelo titular, reserva/uso único, base zero, reversões e bônus sobre dinheiro | Conferir contratos Catalog/Funnel/Payments/Members e SQL real; não executar cobrança real ou criar aceite fictício. |
