@@ -197,6 +197,8 @@ export class AttachmentService {
     const space = await this.read.findActiveSpaceById(channel.spaceId)
     if (!space) throw new AttachmentNotFoundError()
     if (!(await this.access.canAccessChannel(actor, space, channel))) throw new AccessDeniedError()
+    if (!(await this.access.threadInAudience(actor, space, thread)))
+      throw new AttachmentNotFoundError()
     // Clínica (lote 17): o anexo de quem deixou de participar some junto com o conteúdo.
     for (const authorId of [thread.authorId, commentAuthorId])
       if (authorId && !(await this.access.isAuthorVisible(actor, space, authorId)))

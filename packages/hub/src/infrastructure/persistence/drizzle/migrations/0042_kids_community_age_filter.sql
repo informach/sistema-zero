@@ -1,0 +1,4 @@
+ALTER TABLE "hub"."threads" ADD COLUMN "published_kids_band" text;--> statement-breakpoint
+CREATE INDEX "threads_mural_band_page_idx" ON "hub"."threads" USING btree ("channel_id","published_kids_band","status","last_activity_at","id");--> statement-breakpoint
+CREATE INDEX "threads_public_portfolio_idx" ON "hub"."threads" USING btree ("author_id","created_at","id") WHERE "hub"."threads"."is_showcase" = true and "hub"."threads"."status" = 'visible';--> statement-breakpoint
+ALTER TABLE "hub"."threads" ADD CONSTRAINT "threads_published_kids_band_check" CHECK ("hub"."threads"."published_kids_band" is null or "hub"."threads"."published_kids_band" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'));

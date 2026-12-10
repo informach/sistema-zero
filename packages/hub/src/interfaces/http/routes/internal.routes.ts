@@ -1,5 +1,5 @@
 import { PayloadTooLargeError } from '@sistemazero/core/http'
-import { Elysia } from 'elysia'
+import { Elysia, t } from 'elysia'
 import type { ShowcaseService } from '../../../application/showcase/showcase.service'
 import { AdultCommunityAccessBody, PlayCheckBody, ShowcaseByAuthorBody } from '../dtos'
 import { getRawBody, isOversizeBody } from '../raw-body'
@@ -36,6 +36,16 @@ export function internalRoutes(deps: InternalRoutesDeps) {
 
   return new Elysia({ prefix: '/hub/internal' })
     .onTransform(verify)
+    .post(
+      '/public-portfolio',
+      ({ body }) => deps.showcase.publicPortfolio(body.authorId, body.cursor),
+      {
+        body: t.Object({
+          authorId: t.String({ format: 'uuid' }),
+          cursor: t.Optional(t.String({ minLength: 1, maxLength: 1024 })),
+        }),
+      },
+    )
     .post(
       '/adult-community-access',
       async ({ body }) => ({

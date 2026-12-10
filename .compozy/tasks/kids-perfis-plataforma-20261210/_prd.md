@@ -55,8 +55,8 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
   integração da frente de ferramentas para evitar colisão de journal.
 - [ ] Implementar coortes comunitárias no Hub e na autoridade: Faísca contextual,
   Explorador com mural selecionado, Construtor em diante com participação guiada,
-  adultos com espaços próprios. Validar tópicos, comentários e anexos.
-- [ ] Implementar ranking opcional a partir de 11 e separar adultos e menores;
+  adultos na própria faixa. Um único Mural e um único Clube, com licenças existentes e filtros no servidor. Validar tópicos, comentários, anexos e portfólio vitalício.
+- [ ] Preservar ranking em todas as faixas sob controle dos pais e separar adultos e menores;
   manter XP e histórico. Oferecer acesso em Meu espaço.
 - [ ] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
 - [ ] Integrar os contratos publicados pela frente de ferramentas, sem copiar
@@ -78,3 +78,8 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
   de 4 GB; foram corrigidos os dois erros encontrados na primeira execução com 8 GB.
 - Members: 7 testes de integração da gamificação própria passaram.
 - Não executados: navegador real, build, testes completos, SQL e CI remoto.
+
+
+## Correção explícita do usuário sobre ranking
+
+Preservar a regra existente, confirmada no código: ranking mensal de XP por faixa, liga semanal por faixa/divisão, controle dos pais por filho. Ranking false tira dos placares mas preserva XP; true permite em qualquer faixa; null usa padrão pessoal (Faísca e idade desconhecida desligados, outras conhecidas ligadas). Não há corte aos11 e não acrescentar opt-in obrigatório da criança. O lote8 remove o corte introduzido na proposta e qualifica o fluxo atual, preservando XP, histórico e separação adulto/menor.

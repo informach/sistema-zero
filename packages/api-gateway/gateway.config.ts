@@ -2727,6 +2727,16 @@ const config: GatewayConfigInput = {
     // identidade do auth e GATEIA pela flag dos pais. `/members/profiles/*` (3 segmentos)
     // não colide com `/members/courses…` nem com o wildcard `/members/admin/*`.
     {
+      id: 'members-public-portfolio',
+      methods: ['GET'],
+      pathPattern: '/members/profiles/:profileId/public/portfolio',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-profile-public',
       methods: ['GET'],
       pathPattern: '/members/profiles/:profileId/public',

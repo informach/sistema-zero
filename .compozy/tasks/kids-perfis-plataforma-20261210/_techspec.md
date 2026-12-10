@@ -53,3 +53,22 @@ Escopo diff não commitado desdee39e2617b9. Core permite Kids+Realizador; adulto
 Trilhaseguinteagoraexigemmesmoapp explicitamente no serviço e noeditor (antesnãoeraverificadoporquenãoexistiamdoispúblicosnafaixaseguinteRealizador). AtividadesRealizador continuam noKids; áreasparapais continuamAdult. SQLrelaxasócheckeditorial_tracks_age_band_check, sematualizarlinhas, geradopeloscriptDrizzle db:generate--namekids_realizador_tracks em0317 após0316. RollbackdeappmantémDDLexpansivo; revertercheckantigoexigiriaremoverourecategorizarKidsR novos, portanto nãofazrollbackdestrutivoautomático. Drop/addcheckcurto requertravadatabela; dadosanteriores jápassavamcheckmaisrestritivo.
 
 Provas:Core8testes, Admin22, Membersunit7passaram. SQLreal6pass comtodo históricomigrationaté0317 e migradorreaplicado: KidsRnovoaceito, AdultInventorrejeitado, antigoAdultRigualmenteintacto, arraydeappsnositens. Coortes/ranking ficam lotes7/8, navegadorCI/fullreviewlote9. Nenhumdeploy.
+
+
+## Lote 7 Comunidades com filtro de servidor e portfólio
+
+Decisão final do usuário: UM Mural e UM Clube, com os mesmos espaços, IDs, produtos e licenças existentes. A compra pode ocorrer antes do cadastro da criança. Faixa não é SKU, espaço, alias nem parâmetro de autorização do navegador. Todas comunidades Kids globais filtram publicações pela faixa pessoal exata atual, atestada pelo Auth na janela original do ator. A turma curricular não substitui esse fato. Instituições conservam seus contratos próprios e não recebem acesso geral por inferência.
+
+Cada tópico novo guarda publishedKidsBand. Alunos não escolhem a faixa por corpo/query; equipe pode escolher a faixa de curadoria explicitamente (fluxo adulto existente sem seleção usa Realizador). Faísca só consulta. Pré-moderação Kids é obrigatória mesmo com override false do canal; edições visíveis voltam a pending sem ressuscitar hidden. Workers aguardam aprovação. CRUD não transfere público Kids/adulto de um espaço existente.
+
+Filtros SQL antecedem fixados, limites, cursores, MAX de atividade e notificações. Autorização dos caminhos diretos cobre tópicos, comentários, anexos, reações, relatos, edição, publicação, atualização e replay de reserva. Faixa compõe hash e expectativa da reserva. Aniversário não reclassifica posts: uma nova intenção cria publicação na faixa atual e preserva a anterior. Cursores aposentam contexto antigo; feed principal e prateleira de desafio verificam o contexto do espaço, inclusive respostas atrasadas em ambas ordens.
+
+O portfólio público é paginado por data SQL com microssegundos e ID, inclui todas as publicações aprovadas e ainda públicas de qualquer época. Agrupa por ano e faixa histórica comprovada; legado sem faixa permanece sem atribuição inventada. Rascunhos, retirados e murais institucionais ficam fora. Não reabre comentários de outra faixa. Opt-in público e autorização atual dos pares são verificados antes dos dados. Faísca/Explorador não navegam perfis alheios; menores e adultos são separados. /jogar conserva contrato público existente.
+
+Migration0042 gerada pelo Drizzle acrescenta somente faixa no tópico, CHECK e índices. Não cria espaços nem move dados. As migrations locais de variantes físicas foram descartadas antes de qualquer commit/publicação. UI conserva identidade visual, tem orientação por faixa e Ouvir, diferencia carregando/vazio/falha e oferece retry.
+
+Provas L7: SQL real3testes303asserts, integração Hub e casos de aniversário/URL direta aprovados; Members pares, Auth público e Kids UI/rotas aprovados. Tipos Hub, Auth, Members e Kids aprovados; checagem final Kids após ajuste do review aprovada. Reviews006(2) e007(1) corrigidos e revalidados. Nenhum deploy.
+
+## Lote 8 Ranking existente e autoridade atual
+
+Preservar regra confirmada no código: ranking mensal XP por faixa, liga semanal por faixa/divisão e controle dos pais por filho. false exclui dos placares e conserva XP; true permite qualquer faixa; null usa padrão pessoal (Faísca/idade desconhecida off, demais on). Remover corte11+ e opt-in obrigatório da criança introduzidos na proposta. Não usar preferência de apresentação como autorização. Preservar XP, histórico, namespace e separar adultos/menores na coorte atual.

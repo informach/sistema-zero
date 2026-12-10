@@ -2108,6 +2108,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     createThread(
       channelId: string,
       body: {
+        targetAgeBand?: import('@sistemazero/core/age-bands').AgeBand
         title: string
         body: string
         /** Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube"). */

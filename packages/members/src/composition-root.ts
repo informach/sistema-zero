@@ -131,6 +131,7 @@ import { GetProfileAllowanceService } from './application/profile-allowance/get-
 import { ProfileMergePeerService } from './application/profile-merge/profile-merge-peer.service'
 import { AdultProfileService } from './application/profiles/adult-profile.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
+import { KidsPeerAccessService } from './application/profiles/kids-peer-access.service'
 import { GetProfilesOverviewService } from './application/profiles-overview/get-profiles-overview.service'
 import { SendAccessEndedMessagesService } from './application/renewal-reminder/send-access-ended-messages.service'
 import { SendCourseRemindersService } from './application/renewal-reminder/send-course-reminders.service'
@@ -204,6 +205,7 @@ import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oau
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
+import { createProfileAgeBandsHttpGateway } from './infrastructure/gateways/profile-age-bands-http.gateway'
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
 import { R2ProfileMergeObjectCopier } from './infrastructure/gateways/r2-profile-merge-objects'
@@ -2200,6 +2202,27 @@ export async function createApplication(env: Env): Promise<Application> {
       equipAvatar,
       setAvatarPhoto,
       getAvatarsByProfiles,
+      publicPortfolio: {
+        read: (profileId, cursor) =>
+          hub.publicPortfolio?.(profileId, cursor) ?? Promise.resolve(null),
+      },
+      kidsPeerAccess: new KidsPeerAccessService({
+        actors: createCurrentLearningActorHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        ages: createProfileAgeBandsHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          timeoutMs: 1200,
+        }),
+        identities: createAuthHttpGateway({
+          baseUrl: env.AUTH_BASE_URL ?? '',
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          timeoutMs: 1200,
+        }),
+      }),
       getPublicProfile,
       getRoom,
       saveRoom,

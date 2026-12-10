@@ -199,6 +199,12 @@ export function protocolHubAccess(members: FakeMembersGateway, clock: () => Date
           fullPlan: result.fullPlan ?? null,
           familyTier: result.familyTier ?? null,
           liveMural: 'unavailable',
+          personalBand:
+            actor.kind === 'learner_profile'
+              ? members.personalBands.has(actor.actor.profileId)
+                ? (members.personalBands.get(actor.actor.profileId) ?? null)
+                : members.fixturePersonalBand
+              : null,
         },
         checkedAt: new Date(at).toISOString(),
         validUntil: new Date(

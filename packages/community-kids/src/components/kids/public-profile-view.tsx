@@ -1,4 +1,5 @@
-import { Gamepad2, Play, Sparkles, Trophy, UserRound } from 'lucide-react'
+import type { PublicPortfolioPage } from '@sistemazero/core/hub-access'
+import { Sparkles, Trophy, UserRound } from 'lucide-react'
 import type { PublicProfileDTO } from '@/lib/types'
 import { AvatarWithAura } from './avatar-with-aura'
 import { KidsBackButton } from './back-button'
@@ -7,6 +8,7 @@ import { KidsBand } from './kids-band'
 import { KidsEyebrow } from './kids-eyebrow'
 import { KidsSectionHeader } from './kids-section-header'
 import { backToSection } from './nav'
+import { PublicPortfolio } from './public-portfolio'
 import { LazyRoomCanvas } from './room/lazy-room-canvas'
 
 /** A pílula de vidro do herói azul (a mesma do "Meu perfil"): a tinta clara sobre o azul. */
@@ -22,8 +24,15 @@ const VIDRO = 'kids-marca-vidro inline-flex min-h-9 items-center gap-2 rounded-f
  * menta, os jogos do Mural no azul-claro e as conquistas fechando no lilás. Sem quarto ou sem
  * jogos, a faixa some e a ordem continua (a última é sempre a das conquistas).
  */
-export function PublicProfileView({ profile }: { profile: PublicProfileDTO }) {
-  const games = profile.games ?? []
+export function PublicProfileView({
+  profile,
+  portfolio = null,
+  viewerId = '',
+}: {
+  profile: PublicProfileDTO
+  portfolio?: PublicPortfolioPage | null
+  viewerId?: string
+}) {
   const badges = profile.badges
     .map((b) => ({ slug: b.slug, info: badgeInfo(b.slug) }))
     .filter((b): b is { slug: string; info: NonNullable<ReturnType<typeof badgeInfo>> } =>
@@ -96,64 +105,12 @@ export function PublicProfileView({ profile }: { profile: PublicProfileDTO }) {
         </KidsBand>
       ) : null}
 
-      {games.length > 0 ? (
-        <KidsBand tone="ceu">
-          <section aria-labelledby="perfil-publico-jogos">
-            <KidsSectionHeader id="perfil-publico-jogos" title="Jogos publicados no Mural" />
-            <ul className="kids-grade-centrada [--grade-colunas:2] md:[--grade-colunas:3] md:[--grade-vao:1.25rem]">
-              {games.map((game) => {
-                const inner = (
-                  <>
-                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-(--band-ceu)">
-                      {game.coverUrl ? (
-                        <img
-                          src={game.coverUrl}
-                          alt=""
-                          width={16}
-                          height={9}
-                          className="size-full object-cover"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="grid size-full place-items-center">
-                          <Gamepad2 className="size-8 text-primary/60" aria-hidden />
-                        </div>
-                      )}
-                    </div>
-                    <span className="sz-display mt-3 block truncate px-1 text-[1.0625rem]">
-                      {game.title}
-                    </span>
-                    {game.playId ? (
-                      <span className="sz-btn-gradient mt-3 h-10 w-full gap-1.5 text-sm">
-                        <Play className="size-4" aria-hidden /> Jogar
-                      </span>
-                    ) : null}
-                  </>
-                )
-                const card = 'kids-carta flex h-full flex-col p-3'
-                return (
-                  <li key={`${game.playId ?? 'sem-play'}:${game.publishedAt}`}>
-                    {game.playId ? (
-                      <a
-                        href={`/jogar/${game.playId}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`${card} transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none`}
-                      >
-                        {inner}
-                      </a>
-                    ) : (
-                      // Snapshot legado sem play: mostra a criação (capa + título) sem o
-                      // "Jogar" e SEM animação de hover, nada sugere clique.
-                      <div className={card}>{inner}</div>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        </KidsBand>
-      ) : null}
+      <PublicPortfolio
+        key={`${viewerId}:${profile.profileId}`}
+        profileId={profile.profileId}
+        viewerId={viewerId}
+        initial={portfolio}
+      />
 
       <KidsBand tone="lilas">
         <section aria-labelledby="perfil-publico-conquistas">

@@ -126,3 +126,10 @@ Para limitar a revisão de cada mudança de autorização, os próximos lotes se
 A matriz permite trilhas Kids Realizador e mantém as trilhas Família Realizador existentes. A seleção do público é explícita; a faixa não infere o aplicativo. Itens sem trilha informam seus públicos reais, incluindo jornadas compartilhadas. O encadeamento recusa destinos de outro aplicativo. A migration0317, gerada pelo Drizzle, altera somente o CHECK de editorial_tracks, sem mover cursos, atividades, progresso ou dados adultos.
 
 Review independente sem novos achados. Core8, Admin22, Members7 e PostgreSQL real6 testes passaram; o revisor também executou36 testes Admin. Journal anterior e snapshot conferidos. Tipos Core, Admin e Members passaram.
+
+
+## Lote 7 Mural e Clube únicos
+
+Decisão comercial final: os espaços e as licenças atuais são preservados; posts guardam a faixa pessoal de publicação, com consulta e interação autorizadas no servidor. Não existem sete produtos, spaces alternativos ou inferência pela turma. Portfólio público percorre todo histórico aprovado por ano/faixa comprovada; legado não recebe classificação inventada.
+
+Migration0042 gerada só altera threads e índices. SQL3testes303asserts, HTTP sete faixas, aniversário com reserva antiga e nova intenção, anexos diretos e portfólio paginado aprovados. Reviews006/007 corrigidos e revalidados, inclusive corrida entre prateleira e feed. Tipos dos quatro serviços/apps alterados aprovados; última repetição Kids aprovada. Sem deploy. Lote8 preserva ranking existente em todas as faixas sob chave dos pais, sem opt-in infantil adicional ou corte11+.

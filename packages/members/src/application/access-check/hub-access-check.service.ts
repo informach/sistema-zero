@@ -1,11 +1,14 @@
+import { type AgeBand, ProfileAgeBandsResponseSchema } from '@sistemazero/core/age-bands'
 import {
   HubAccessCheckRequestSchema,
   HubAccessCheckScopeSchema,
   type HubAccessFacts,
 } from '@sistemazero/core/hub-access'
 import { isTeamRole } from '@sistemazero/core/identity'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
+import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
 import type { HubAccessReadPort } from './hub-access-read.port'
 import { readProfileHubAccess } from './profile-hub-access'
 
@@ -15,6 +18,7 @@ export class HubAccessCheckService {
     private readonly deps: {
       actors: CurrentLearningActorAuthority
       reader: HubAccessReadPort
+      ages?: ProfileAgeBandSource
     },
   ) {}
 
@@ -33,6 +37,26 @@ export class HubAccessCheckService {
     }
     assertCurrent()
     const profileId = context.kind === 'learner_profile' ? context.identity.profileId : undefined
+    let personalBand: AgeBand | null = null
+    if (profileId && this.deps.ages) {
+      const abort = new AbortController()
+      const timer = setTimeout(() => abort.abort(), Math.max(1, deadline - assertCurrent()))
+      try {
+        const result = ProfileAgeBandsResponseSchema.safeParse(
+          await this.deps.ages.read([profileId], abort.signal),
+        )
+        assertCurrent()
+        if (
+          result.success &&
+          result.data.today === saoPauloDayKey(new Date(assertCurrent())) &&
+          result.data.bands.length === 1 &&
+          result.data.bands[0]?.profileId === profileId
+        )
+          personalBand = result.data.bands[0].band
+      } finally {
+        clearTimeout(timer)
+      }
+    }
     let access: HubAccessFacts
     if (context.kind === 'adult_account' && isTeamRole(context.currentRole)) {
       // Effective team access is not a paid family, enrollment, award or Study.
@@ -131,7 +155,7 @@ export class HubAccessCheckService {
       authorizationVersion: context.authorizationVersion,
       currentUserVersion: context.currentUserVersion,
       financialOrigin: context.financialOrigin,
-      access,
+      access: { ...access, personalBand },
       checkedAt: context.checkedAt,
       validUntil: new Date(deadline).toISOString(),
     })

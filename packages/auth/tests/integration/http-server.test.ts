@@ -3161,7 +3161,7 @@ describe('Auth — perfis (estilo Netflix)', () => {
 
     // Privado por padrão: a rota S2S também não devolve o nome.
     const privateProfile = await app.handle(
-      req('GET', `/auth/internal/profiles/${id}/public`, { 'x-internal-token': INTERNAL_TOKEN }),
+      req('GET', `/auth/internal/profiles/${id}/public`, gw()),
     )
     expect(privateProfile.status).toBe(404)
 
@@ -3189,9 +3189,7 @@ describe('Auth — perfis (estilo Netflix)', () => {
     )
     expect(bad.status).toBe(401)
     const ok = (await (
-      await app.handle(
-        req('GET', `/auth/internal/profiles/${id}/public`, { 'x-internal-token': INTERNAL_TOKEN }),
-      )
+      await app.handle(req('GET', `/auth/internal/profiles/${id}/public`, gw()))
     ).json()) as { name: string; publicProfileEnabled: boolean }
     expect(ok).toEqual({ name: 'Criador(a)', publicProfileEnabled: true })
   })

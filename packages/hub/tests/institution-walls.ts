@@ -261,8 +261,10 @@ export function kid(ctx: Ctx, links: (profileId: string) => InstitutionLinkClaim
 
 /** O Mural dos Criadores Kids (marcado `criadores`, como depois da migration `0027`). */
 export async function seedCreatorsMural(ctx: Ctx, accessConfig?: AccessConfig) {
+  ctx.members.fixturePersonalBand = 'construtor'
   const space = await ctx.repo.createSpace({
     slug: 'mural-dos-criadores',
+    wallKind: 'criadores',
     name: 'Mural dos Criadores',
     description: null,
     iconUrl: null,

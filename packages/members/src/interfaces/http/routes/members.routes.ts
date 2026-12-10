@@ -256,6 +256,13 @@ export interface MembersRoutesDeps {
   equipAvatar: EquipAvatarService
   setAvatarPhoto: SetAvatarPhotoService
   getAvatarsByProfiles: GetAvatarsByProfilesService
+  kidsPeerAccess?: import('../../../application/profiles/kids-peer-access.service').KidsPeerAccessService
+  publicPortfolio?: {
+    read(
+      profileId: string,
+      cursor?: string,
+    ): Promise<import('@sistemazero/core/hub-access').PublicPortfolioPage | null>
+  }
   getPublicProfile: GetPublicProfileService
   getRoom: GetRoomService
   saveRoom: SaveRoomService
@@ -977,6 +984,28 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // viewer). Só dado de jogo (XP/ranking/conquistas-que-tem/avatar/quarto); o nome é
       // juntado pelo BFF (auth) e a flag dos pais gateia lá (404 se off).
       .get(
+        '/profiles/:profileId/public/portfolio',
+        async ({ params, query, headers }) => {
+          if (!deps.kidsPeerAccess || !deps.publicPortfolio)
+            throw new AccessDeniedError('Perfil indisponível.')
+          return deps.kidsPeerAccess.read(
+            ownPersonaReadActor(headers),
+            [params.profileId],
+            async (ids) => {
+              if (!ids.includes(params.profileId))
+                throw new AccessDeniedError('Perfil indisponível.')
+              const result = await deps.publicPortfolio!.read(params.profileId, query.cursor)
+              if (!result) throw new LearningIdentityUnavailableError()
+              return result
+            },
+          )
+        },
+        {
+          params: PublicProfileParams,
+          query: t.Object({ cursor: t.Optional(t.String({ minLength: 1, maxLength: 1024 })) }),
+        },
+      )
+      .get(
         '/profiles/:profileId/public',
         async ({ params, query, headers }) => {
           if (
@@ -984,6 +1013,22 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             (resolveUserId(headers) !== resolveAccountId(headers) || headers['x-auth-kids-context'])
           )
             throw new AccessDeniedError('Use sua conta adulta.')
+          if ((query.audience ?? 'kids') === 'kids') {
+            if (!deps.kidsPeerAccess) throw new AccessDeniedError('Perfil indisponível.')
+            return deps.kidsPeerAccess.read(
+              ownPersonaReadActor(headers),
+              [params.profileId],
+              async (ids) => {
+                if (!ids.includes(params.profileId))
+                  throw new AccessDeniedError('Perfil indisponível.')
+                return deps.getPublicProfile.execute(
+                  params.profileId,
+                  'kids',
+                  resolveUserId(headers),
+                )
+              },
+            )
+          }
           return deps.getPublicProfile.execute(
             params.profileId,
             query.audience ?? 'kids',
@@ -1004,9 +1049,15 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           const audience = query.audience ?? 'kids'
           const ids = parseProfileIds(query.ids)
           const viewerId = resolveUserId(headers)
+          if (audience === 'kids') {
+            if (!deps.kidsPeerAccess) throw new AccessDeniedError('Perfis indisponíveis.')
+            return deps.kidsPeerAccess.read(ownPersonaReadActor(headers), ids, async (allowed) => ({
+              avatars: await deps.getAvatarsByProfiles.execute([...allowed], audience),
+            }))
+          }
           return {
             avatars: await deps.getAvatarsByProfiles.execute(
-              audience === 'adult' ? ids.filter((id) => id === viewerId) : ids,
+              ids.filter((id) => id === viewerId),
               audience,
             ),
           }

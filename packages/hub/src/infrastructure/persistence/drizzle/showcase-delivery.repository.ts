@@ -1,8 +1,8 @@
 import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
-import { and, asc, eq, isNull, lte } from 'drizzle-orm'
+import { and, asc, eq, isNull, lte, sql } from 'drizzle-orm'
 import type { ShowcaseDeliveryRepository } from '../../../domain/ports/showcase-delivery-repository.port'
 import type { Database } from './db'
-import { showcaseDeliveries } from './schema'
+import { showcaseDeliveries, threads } from './schema'
 
 export class DrizzleShowcaseDeliveryRepository implements ShowcaseDeliveryRepository {
   constructor(private readonly db: Database) {}
@@ -28,7 +28,11 @@ export class DrizzleShowcaseDeliveryRepository implements ShowcaseDeliveryReposi
         .select()
         .from(showcaseDeliveries)
         .where(
-          and(isNull(showcaseDeliveries.deliveredAt), lte(showcaseDeliveries.nextAttemptAt, now)),
+          and(
+            isNull(showcaseDeliveries.deliveredAt),
+            lte(showcaseDeliveries.nextAttemptAt, now),
+            sql`exists (select 1 from ${threads} where ${threads.id} = ${showcaseDeliveries.threadId} and ${threads.status} = 'visible')`,
+          ),
         )
         .orderBy(asc(showcaseDeliveries.nextAttemptAt))
         .limit(1)
