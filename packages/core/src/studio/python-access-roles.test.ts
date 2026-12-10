@@ -157,3 +157,44 @@ test('missing leases and nonexistent native access IDs cannot fall back to names
   expect(() => without('main.py', 'a0')).toThrow(StudioPythonAccessIdentityRequiredError)
   expect(() => identify(input)('main.py', 'a999')).toThrow(ProjectSymbolResolutionError)
 })
+
+function sdkProgram(mutated = false) {
+  const source = program()
+  const main = source.files[0]!.bindings
+  main.imports[0] = { kind: 'module', scope: 's0', binding: 'b0', module: 'math', bound: 'module' }
+  main.accesses!.items[0]!.path = ['sqrt']
+  if (mutated) main.namespace!.events.push({ kind: 'mutation', path: ['tools', 'sqrt'] })
+  const files = [source.files[0]!]
+  const namespace = prepareStudioPythonNamespace({
+    revision: 'b'.repeat(64),
+    runtimeManifestSha256: 'a'.repeat(64),
+    compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+    entrypoint: 'main.py',
+    files,
+    directories: [],
+    sdk: {
+      runtimeManifestSha256: 'a'.repeat(64),
+      projectRevision: 'b'.repeat(64),
+      modules: [
+        {
+          name: 'math',
+          kind: 'module',
+          preloaded: false,
+          starExports: 'public',
+          members: [{ name: 'sqrt', module: null }],
+        },
+      ],
+      mainGlobals: [],
+      builtins: [],
+    },
+  })
+  return { files, namespace }
+}
+test('SDK member identities come from curated exports, not project binding numbers', () => {
+  expect(identify(sdkProgram())('main.py', 'a0')).toBe(
+    JSON.stringify(['read', 'sdk-value', 'math', 'sqrt']),
+  )
+})
+test('a changed SDK member cannot keep its old canonical API identity', () => {
+  expect(identify(sdkProgram(true))('main.py', 'a0')).toBeUndefined()
+})

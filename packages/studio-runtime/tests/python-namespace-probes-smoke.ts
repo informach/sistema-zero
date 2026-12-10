@@ -107,7 +107,7 @@ for (const { wrong, renamedFiles } of [
     const texts =
       id === 'learner'
         ? {
-            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}`,
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport math as numeros\ndef raiz_por_modulo(x): return numeros.sqrt(x)\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}`,
             [learnerHelper]: 'moeda=0\ndef juntar(x,y): return x+y\n',
             [`src/${leftModule}/__init__.py`]: '',
             [`src/${leftModule}/${workerName}.py`]: `def ${methodName}(x): return x+1\n`,
@@ -117,7 +117,7 @@ for (const { wrong, renamedFiles } of [
           }
         : {
             'src/main.py':
-              'import helper as ferramentas\nfrom helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport left.worker as um\nimport right.worker as dois\nimport left as pacote\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
+              'import helper as ferramentas\nfrom helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport math as mathmod\ndef raiz_modelo(x): return mathmod.sqrt(x)\nimport left.worker as um\nimport right.worker as dois\nimport left as pacote\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
             'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
             'src/left/__init__.py': '',
             'src/left/worker.py': 'def work(x): return x+1\n',
@@ -368,6 +368,9 @@ for (const { wrong, renamedFiles } of [
   })
   assert.deepEqual(memberVariable, { module: '__main__', path: ['caixa', 'moeda'] })
   assert.deepEqual(memberFunction, { module: '__main__', path: ['caixa', 'juntar'] })
+  const sdkMember = resolve({ file: learnerEntrypoint, name: 'raiz_modelo', kind: 'function' })
+  assert(sdkMember.status === 'mapped')
+  assert.equal(sdkMember.name, 'raiz_por_modulo')
   const namespace = program('learner').namespace
   const probes = await prepareStudioPythonNamespaceProbes({
     snapshot: current.snapshot,
@@ -421,6 +424,18 @@ for (const { wrong, renamedFiles } of [
   })
   assert.equal(packageProbe[0]?.address.modules.length, 3)
   probes.push(...packageProbe)
+  const sdkMemberProbe = await prepareStudioPythonNamespaceProbes({
+    snapshot: current.snapshot,
+    originalDeployment: deployment,
+    namespace,
+    requests: [
+      {
+        selector: { module: '__main__', path: [sdkMember.name] },
+        recipe: { type: 'projectFunctionReturns', id: 'sdkMember', args: [[9], [16]] },
+      },
+    ],
+  })
+  probes.push(...sdkMemberProbe)
   const variableLookup = namespace.lookup(memberVariable)
   const functionLookup = namespace.lookup(memberFunction)
   assert(variableLookup.status === 'candidate' && functionLookup.status === 'candidate')
@@ -512,7 +527,7 @@ for (const { wrong, renamedFiles } of [
               result: StudioPythonMissionFrameObservationSchema,
             }),
           )
-          .length(8),
+          .length(9),
         report: z.unknown(),
       })
       .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
@@ -528,7 +543,8 @@ for (const { wrong, renamedFiles } of [
       copiedFunction = observations[4],
       wrappedFirst = observations[5],
       wrappedSecond = observations[6],
-      packaged = observations[7]
+      packaged = observations[7],
+      sdkMemberObservation = observations[8]
     assert(
       value?.type === 'projectValue' &&
         copied?.type === 'projectValue' &&
@@ -537,7 +553,8 @@ for (const { wrong, renamedFiles } of [
         copiedFunction?.type === 'projectFunctionReturns' &&
         wrappedFirst?.type === 'projectFunctionReturns' &&
         wrappedSecond?.type === 'projectFunctionReturns' &&
-        packaged?.type === 'projectFunctionReturns',
+        packaged?.type === 'projectFunctionReturns' &&
+        sdkMemberObservation?.type === 'projectFunctionReturns',
     )
     assert.deepEqual(value.observed, { found: true, value: 7 })
     assert.deepEqual(copied.observed, { found: true, value: 0 })
@@ -618,13 +635,32 @@ for (const { wrong, renamedFiles } of [
             ],
           },
         },
+        {
+          id: 'sdkMember',
+          rule: {
+            type: 'functionReturns',
+            name: 'raiz_modelo',
+            cases: [
+              { args: [9], expected: 3 },
+              { args: [16], expected: 4 },
+            ],
+          },
+        },
       ],
     )
     const verdict = judgePythonProjectExecution(plan, {
       version: 1,
       identity: plan.identity,
       observations: [
-        ...[func, api, copiedFunction, wrappedFirst, wrappedSecond, packaged].map((item) => ({
+        ...[
+          func,
+          api,
+          copiedFunction,
+          wrappedFirst,
+          wrappedSecond,
+          packaged,
+          sdkMemberObservation,
+        ].map((item) => ({
           type: 'functionReturns' as const,
           id: item.id,
           cases: item.cases,
@@ -638,6 +674,7 @@ for (const { wrong, renamedFiles } of [
     assert.equal(verdict[3]?.passed, !wrong)
     assert.equal(verdict[4]?.passed, true)
     assert.equal(verdict[5]?.passed, !wrong)
+    assert.equal(verdict[6]?.passed, true)
     assert.equal(probes[4]?.address.modules.length, 1)
     const row = {
       namespaceProbeBridge: true,
@@ -650,7 +687,8 @@ for (const { wrong, renamedFiles } of [
       mappedFile: helperRole,
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
-      observations: 8,
+      observations: 9,
+      sdkMemberPassed: verdict[6]?.passed,
       packageInitializers,
       mappedMemberPaths: [memberVariable, memberFunction, packageMember],
       packagedMemberPassed: verdict[5]?.passed,
