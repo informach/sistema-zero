@@ -5,6 +5,7 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
   trackView: z.enum(['path', 'list']).optional(),
   largeControls: z.boolean().optional(),
   reducedMotion: z.boolean().optional(),
+  /** Compatibilidade de dados: esta preferência antiga não autoriza participação. */
   ranking: z.boolean().optional(),
   goal: z.enum(['guided', 'explore']).optional(),
   age25NoticeDismissed: z.boolean().optional(),

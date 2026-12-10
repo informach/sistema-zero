@@ -176,6 +176,7 @@ import {
 import { ZappyHistoryService } from './application/zappy/zappy-history.service'
 import { ZappyKnowledgeService } from './application/zappy/zappy-knowledge.service'
 import { createCanonicalLessonCreations } from './canonical-lesson-creations.composition'
+import { createCurrentRanking } from './current-ranking.composition'
 import { readPublicationSource } from './domain/course-publication/jobs'
 import { NativeOwnGamificationUnavailableError } from './domain/gamification/native-own-gamification.errors'
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
@@ -1403,6 +1404,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultTools,
   )
   const setVacation = new SetVacationService(gamificationRepo, clock)
+  const currentRanking = createCurrentRanking({ db, clock, env })
   const getLeague = new GetLeagueService(
     gamificationRepo,
     clock,
@@ -2151,7 +2153,7 @@ export async function createApplication(env: Env): Promise<Application> {
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       schoolLearningRequest,
       learnerSubject,
-      // Prepared joint cut: ranking callers remain a release gate until the factual cohort is wired.
+      // Posições vêm da coorte factual atual; dados próprios conservam a autoridade independente.
       ownGamification: createNativeOwnGamification({
         db,
         clock,
@@ -2161,6 +2163,7 @@ export async function createApplication(env: Env): Promise<Application> {
         shadow: accessRights.shadow,
         bands: learnerBands.service,
         tools: toolAccess,
+        ranking: currentRanking,
       }),
       execution: learningExecution,
       courseExecution,
@@ -2190,6 +2193,7 @@ export async function createApplication(env: Env): Promise<Application> {
       recordRemix,
       recordStudioActivity,
       setVacation,
+      currentRanking,
       getLeague,
       getRankingLeaderboard,
       guardianChildrenStats,

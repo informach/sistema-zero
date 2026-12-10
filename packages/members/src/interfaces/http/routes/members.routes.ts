@@ -26,6 +26,7 @@ import type { GetGuardianChildrenStatsService } from '../../../application/child
 import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
+import type { CurrentRankingService } from '../../../application/gamification/current-ranking.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
 import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
 import type { GetLeagueService } from '../../../application/gamification/get-league.service'
@@ -167,6 +168,7 @@ export interface MembersRoutesDeps {
       slug: string,
     ): Promise<{ courseSlug: string; lessons: Record<string, string> } | null>
   }
+  currentRanking?: Pick<CurrentRankingService, 'monthly' | 'league' | 'publicPosition'>
   ownGamification?: NativeOwnGamificationService
   persona?: NativeOwnPersonaService
   /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
@@ -919,24 +921,25 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Liga semanal: tier (resolvido lazy) + board da coorte por XP da semana.
       .get(
         '/gamification/league/me',
-        async ({ headers, query }) =>
-          deps.getLeague.execute(
-            resolveUserId(headers),
-            resolveAccountId(headers),
-            query.audience ?? 'kids',
-            isPrivilegedActor(headers),
-          ),
+        async ({ headers, query }) => {
+          if (!deps.currentRanking) throw new LearningIdentityUnavailableError()
+          return deps.currentRanking.league(
+            gamificationActor(headers, query.audience),
+            query.audience,
+          )
+        },
         { query: AudienceQuery },
       )
       .get(
         '/gamification/ranking',
-        async ({ query, headers }) =>
-          deps.getRankingLeaderboard.execute(resolveUserId(headers), resolveAccountId(headers), {
-            audience: query.audience ?? 'adult',
+        async ({ query, headers }) => {
+          if (!deps.currentRanking) throw new LearningIdentityUnavailableError()
+          return deps.currentRanking.monthly(gamificationActor(headers, query.audience, 'read'), {
+            audience: query.audience,
             limit: query.limit ?? 20,
             cursor: query.cursor,
-            privileged: isPrivilegedActor(headers),
-          }),
+          })
+        },
         { query: RankingQuery },
       )
       // ── Avatar (guarda-roupa por camadas) — recurso do PRÓPRIO perfil ───────
@@ -1021,11 +1024,18 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               async (ids) => {
                 if (!ids.includes(params.profileId))
                   throw new AccessDeniedError('Perfil indisponível.')
-                return deps.getPublicProfile.execute(
+                const profile = await deps.getPublicProfile.execute(
                   params.profileId,
                   'kids',
                   resolveUserId(headers),
+                  null,
                 )
+                const ranking =
+                  (await deps.currentRanking?.publicPosition(
+                    ownPersonaReadActor(headers),
+                    params.profileId,
+                  )) ?? null
+                return { ...profile, ranking }
               },
             )
           }

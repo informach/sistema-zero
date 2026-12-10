@@ -1,12 +1,11 @@
 'use client'
 
-import { kidsRankingEligible } from '@sistemazero/core/kids-platform'
 import { useState } from 'react'
 import { usePlatformSupports } from './platform-supports'
 
 /** Apoios permanecem disponíveis independentemente da faixa, inclusive para adultos iniciantes. */
 export function PlatformPreferences() {
-  const { band, preferences, readOnly, save } = usePlatformSupports()
+  const { preferences, readOnly, save } = usePlatformSupports()
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   async function change(patch: Parameters<typeof save>[0]) {
@@ -67,24 +66,11 @@ export function PlatformPreferences() {
             <option value="explore">Retomar minhas criações livres</option>
           </select>
         </label>
-        {kidsRankingEligible(band) ? (
-          <label className="flex min-h-12 items-center gap-3">
-            <input
-              type="checkbox"
-              className="size-5"
-              checked={preferences?.ranking ?? false}
-              onChange={(event) => void change({ ranking: event.target.checked })}
-            />
-            Quero participar do ranking opcional
-          </label>
-        ) : null}
       </fieldset>
-      {kidsRankingEligible(band) ? (
-        <p className="text-sm text-muted-foreground">
-          A participação depende das permissões do perfil. Você pode desligar quando quiser; seu XP
-          e seus trabalhos ficam guardados.
-        </p>
-      ) : null}
+      <p className="text-sm text-muted-foreground">
+        O ranking mensal e a liga semanal ficam no Meu espaço. A participação segue as permissões do
+        perfil; os responsáveis podem desativá-la sem perder XP ou trabalhos.
+      </p>
       <p role="status" aria-live="polite">
         {message}
       </p>

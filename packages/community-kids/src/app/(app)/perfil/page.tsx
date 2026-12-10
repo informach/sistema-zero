@@ -1,4 +1,4 @@
-import { kidsPageCopy, kidsRankingEligible } from '@sistemazero/core/kids-platform'
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
@@ -197,13 +197,11 @@ export default async function ProfilePage() {
             title="Certificados"
             description="Veja os certificados disponíveis no seu percurso"
           />
-          {kidsRankingEligible(band) ? (
-            <CantinhoLink
-              href="/ranking"
-              title="Ranking opcional"
-              description="Escolha se quer participar e consulte as permissões"
-            />
-          ) : null}
+          <CantinhoLink
+            href="/ranking"
+            title="Ranking e liga"
+            description="Veja o ranking do mês e a liga da semana da sua faixa"
+          />
         </nav>
         <PlatformPreferences />
         <div className="grid items-start gap-6 md:grid-cols-2">

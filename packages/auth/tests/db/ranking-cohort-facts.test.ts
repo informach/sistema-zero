@@ -21,6 +21,7 @@ import {
 import { DrizzleRankingCohortFactsRepository } from '../../src/infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import {
   familyAccounts,
+  institutionLearnerProfiles,
   profiles,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -176,6 +177,44 @@ describe.skipIf(!configured)(
       }
       return false
     }
+    test('origem institucional publica alocação factual sem herdar C do responsável', async () => {
+      const f = await child(),
+        institutionId = randomUUID(),
+        registrationId = randomUUID(),
+        at = new Date()
+      await current()
+        .db.insert(institutionLearnerProfiles)
+        .values({
+          institutionId,
+          registrationId,
+          profileId: f.profileId,
+          provisionalProfileId: f.profileId,
+          requestHash: 'a'.repeat(64),
+          createdAt: at,
+          updatedAt: at,
+        })
+      const target: SubjectFinancialFactsTarget = {
+        identity: {
+          kind: 'learner_profile',
+          profileId: f.profileId,
+          creatorAccountSnapshotId: null,
+          provenance: { kind: 'institution', institutionId, registrationId },
+        },
+        generationCreatedAt: birth,
+      }
+      const answer = await repository().read(request([target]))
+      expect(answer.records[0]?.result).toMatchObject({
+        state: 'observed',
+        financialOrigin: {
+          state: 'known',
+          kind: 'profile_allocation',
+          accountId: null,
+          familyId: f.familyId,
+        },
+      })
+      expect(JSON.stringify(answer)).not.toContain(f.payer)
+      expect(JSON.stringify(answer)).not.toContain(f.creator)
+    })
     test('A/P/B/C distintos, A/C removidos, Cnull e terminal permanecem fatos sem contatos ou licença', async () => {
       const f = await child()
       await current()

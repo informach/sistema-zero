@@ -7,7 +7,7 @@
 5. Integração dos commits publicados dos editores e contratos de acervo (implementado, reviews004/005 resolvidos, SQL/Core e tiposMembers aprovados)
 6. Realizador na autoria e restrições SQL (implementado; review independente sem novos achados; testes Core/Admin/Members, SQL e tipos aprovados)
 7. Mural/Clube únicos com filtro atual por faixa, participação mediada e portfólio vitalício (implementado, reviews006/007 resolvidos, SQL e testes dirigidos aprovados)
-8. Ranking existente em todas as faixas, controles dos pais e separação adulto/menor
+8. Ranking existente em todas as faixas, controles dos pais e separação adulto/menor (implementado; review0083/3 resolvidos; SQL, UI e tipos aprovados)
 9. Navegador, SQL, desempenho, CI e full review
 
 Revisões devem ser estritamente limitadas ao lote informado. Pendências dos lotes futuros são conhecidas e não representam conclusão falsa do lote em revisão. A implantação fica bloqueada até a revisão final.

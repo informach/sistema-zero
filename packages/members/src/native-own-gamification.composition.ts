@@ -1,5 +1,6 @@
 import type { AccessShadowService } from './application/access-rights/access-shadow.service'
 import type { ToolAccessService } from './application/creator-tools/tool-access.service'
+import type { CurrentRankingService } from './application/gamification/current-ranking.service'
 import { NativeOwnGamificationService } from './application/gamification/native-own-gamification.service'
 import type { LearnerBandService } from './application/learner-band/learner-band.service'
 import type { LearningCourseAuthorization } from './application/learning/learning-course-authorization'
@@ -18,6 +19,7 @@ export function createNativeOwnGamification(input: {
   shadow: Pick<AccessShadowService, 'observeTools' | 'observeRecordedCourse'>
   bands: Pick<LearnerBandService, 'readingOf'>
   tools: Pick<ToolAccessService, 'forSession'>
+  ranking?: Pick<CurrentRankingService, 'monthly'>
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({
@@ -32,5 +34,6 @@ export function createNativeOwnGamification(input: {
     bands: input.bands,
     tools: input.tools,
     clock: input.clock,
+    ranking: input.ranking,
   })
 }

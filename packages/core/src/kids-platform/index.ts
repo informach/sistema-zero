@@ -100,9 +100,3 @@ export function kidsHomeState(evidence: readonly HomeEvidence[]): KidsHomeState 
   if (evidence.includes('history')) return 'return'
   return 'start'
 }
-
-export function kidsRankingEligible(band: AgeBand | null): boolean {
-  return (
-    band === 'inventor' || band === 'arquiteto' || band === 'visionario' || band === 'realizador'
-  )
-}

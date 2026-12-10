@@ -133,3 +133,8 @@ Review independente sem novos achados. Core8, Admin22, Members7 e PostgreSQL rea
 Decisão comercial final: os espaços e as licenças atuais são preservados; posts guardam a faixa pessoal de publicação, com consulta e interação autorizadas no servidor. Não existem sete produtos, spaces alternativos ou inferência pela turma. Portfólio público percorre todo histórico aprovado por ano/faixa comprovada; legado não recebe classificação inventada.
 
 Migration0042 gerada só altera threads e índices. SQL3testes303asserts, HTTP sete faixas, aniversário com reserva antiga e nova intenção, anexos diretos e portfólio paginado aprovados. Reviews006/007 corrigidos e revalidados, inclusive corrida entre prateleira e feed. Tipos dos quatro serviços/apps alterados aprovados; última repetição Kids aprovada. Sem deploy. Lote8 preserva ranking existente em todas as faixas sob chave dos pais, sem opt-in infantil adicional ou corte11+.
+
+
+## Lote 8 Ranking mensal e liga semanal
+
+Regras existentes preservadas nas sete faixas, com controle parental e coorte factual atual no servidor. Cursor, aniversário18, semana civil, perfis institucionais e privacidade qualificados. Dados próprios conservados quando ranking opcional falha. SQLMembers10/119, SQLAuth8/32, regressõesSQL52/227, UI25/101 e tiposCore/Auth/Members/Kids aprovados. Review0083/3 resolvidos e revalidados. Lote9 inicia navegador/CI/fullreview; ainda sem deploy.

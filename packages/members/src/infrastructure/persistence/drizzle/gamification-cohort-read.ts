@@ -5,6 +5,7 @@ import {
   SubjectFinancialFactsTargetSchema,
 } from '@sistemazero/core/subject-financial-facts'
 import { and, eq, gt, isNull, or, sql } from 'drizzle-orm'
+import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import {
   type CohortCapture,
   CohortCaptureSchema,
@@ -19,13 +20,13 @@ import { weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { QualifiedCohortRead } from '../../../domain/ports/gamification-cohort.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
+import { readProfileGrantEvidenceBatchOn } from './access-rights.repository'
 import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { readCohortLicenseSupportOn } from './gamification-cohort-license.sql'
 import { rankingXpSourceOn } from './gamification-ranking-xp.sql'
-import { shownInRanking } from './general-gamification-access.sql'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
-import { gamificationProfiles, leagueMembership } from './schema'
+import { gamificationProfiles, leagueMembership, parentControls } from './schema'
 
 export type CohortReadTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type CohortPhysicalKey = Readonly<{
@@ -100,7 +101,9 @@ export async function captureGamificationCohortOn(
             eq(gamificationProfiles.audience, scope.audience),
             eq(gamificationProfiles.privileged, false),
             gt(snapshotXp, 0),
-            shownInRanking(gamificationProfiles.userId, scope.audience),
+            scope.audience === 'kids'
+              ? sql`${gamificationProfiles.userId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking}=false)`
+              : undefined,
             after ? gt(gamificationProfiles.userId, after) : undefined,
           ),
         )
@@ -130,7 +133,9 @@ export async function captureGamificationCohortOn(
             eq(leagueMembership.weekKey, scope.weekKey),
             eq(leagueMembership.tier, scope.tier),
             scope.weekKey === currentWeek
-              ? shownInRanking(leagueMembership.userId, scope.audience)
+              ? scope.audience === 'kids'
+                ? sql`${leagueMembership.userId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking}=false)`
+                : undefined
               : undefined,
             or(isNull(gamificationProfiles.userId), eq(gamificationProfiles.privileged, false)),
             after ? gt(leagueMembership.userId, after) : undefined,
@@ -276,7 +281,16 @@ export async function withQualifiedGamificationCohortOn<T>(
         identity.kind === 'adult_account'
           ? `adult_account:${identity.accountId}`
           : `learner_profile:${identity.profileId}`
-    return !closed.has(key) && cohortRecordHasCurrentLifecycle(record)
+    return (
+      !closed.has(key) &&
+      cohortRecordHasCurrentLifecycle(record) &&
+      !(
+        record.result.state === 'observed' &&
+        record.result.financialOrigin.state === 'known' &&
+        record.result.financialOrigin.kind === 'family_legacy' &&
+        record.result.financialOrigin.familyState === 'closed'
+      )
+    )
   }
   const accounts = new Set<string>()
   if (viewer.financialOrigin.accountId !== null) accounts.add(viewer.financialOrigin.accountId)
@@ -304,6 +318,55 @@ export async function withQualifiedGamificationCohortOn<T>(
       eligible.add(row.accountId)
     }
   }
+  const allocated = new Set<string>()
+  if (original.scope.audience === 'kids') {
+    const targets = [
+      ...new Set([
+        ...evidence.records.flatMap((record) =>
+          recordIsCurrent(record) &&
+          record.result.state === 'observed' &&
+          record.result.financialOrigin.state === 'known' &&
+          record.result.financialOrigin.accountId === null &&
+          record.target.identity.kind === 'learner_profile'
+            ? [record.target.identity.profileId]
+            : [],
+        ),
+        ...(viewer.identity.kind === 'learner_profile' && viewer.financialOrigin.accountId === null
+          ? [viewer.identity.profileId]
+          : []),
+      ]),
+    ]
+    for (let start = 0; start < targets.length; start += 200) {
+      const grants = await readProfileGrantEvidenceBatchOn(
+        tx,
+        targets.slice(start, start + 200),
+        beforeSql,
+      )
+      for (const [id, inventory] of grants) {
+        // Plano geral positivo, não uma matrícula institucional, um trabalho em continuidade ou o pagador do responsável.
+        const selection = {
+          profileId: id,
+          resource: { kind: 'digital_catalog' as const, audience: 'family' as const },
+          action: 'read' as const,
+        }
+        const coverage = licenseCoverage(
+          selection,
+          inventory.filter(
+            (item) =>
+              ['purchase', 'scholarship', 'manual'].includes(item.grant.source.kind) &&
+              item.grant.beneficiary.kind !== 'institution',
+          ),
+          new Date(window.assertCurrent()),
+        )
+        if (coverage.state === 'unavailable') return window.fail()
+        if (coverage.state === 'covered') {
+          if (coverage.validUntil !== null)
+            window.narrow(new Date(coverage.validUntil).toISOString())
+          allocated.add(id)
+        }
+      }
+    }
+  }
   const participants = evidence.records.map((record) => {
     const result = record.result
     if (!recordIsCurrent(record) || result.state !== 'observed')
@@ -314,7 +377,11 @@ export async function withQualifiedGamificationCohortOn<T>(
       target: record.target,
       financialAccountId: payer,
       state:
-        payer !== null && eligible.has(payer) ? ('eligible' as const) : ('not_eligible' as const),
+        (payer !== null && eligible.has(payer)) ||
+        (record.target.identity.kind === 'learner_profile' &&
+          allocated.has(record.target.identity.profileId))
+          ? ('eligible' as const)
+          : ('not_eligible' as const),
     }
   })
   const facts = {
@@ -323,7 +390,9 @@ export async function withQualifiedGamificationCohortOn<T>(
     viewer: {
       financialAccountId: viewer.financialOrigin.accountId,
       eligible:
-        viewer.financialOrigin.accountId !== null && eligible.has(viewer.financialOrigin.accountId),
+        (viewer.financialOrigin.accountId !== null &&
+          eligible.has(viewer.financialOrigin.accountId)) ||
+        (viewer.identity.kind === 'learner_profile' && allocated.has(viewer.identity.profileId)),
     },
   }
   evidence.assertCurrent()

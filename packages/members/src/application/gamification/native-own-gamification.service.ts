@@ -8,6 +8,7 @@ import {
 import type { CourseAudience } from '../../domain/course/course'
 import { LearningCreationContext } from '../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { currentRankingSubjectKey } from '../../domain/gamification/current-ranking'
 import { NativeOwnGamificationUnavailableError } from '../../domain/gamification/native-own-gamification.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
@@ -25,6 +26,7 @@ import type {
   MissionClaimView,
   MissionsMeView,
 } from '../mappers/views'
+import type { CurrentRankingService } from './current-ranking.service'
 
 export interface NativeOwnGamificationStore {
   me(context: LearningCreationContext): Promise<GamificationMeView>
@@ -68,6 +70,7 @@ export class NativeOwnGamificationService {
       bands: Pick<LearnerBandService, 'readingOf'>
       /** Trilhas por faixa (T8): as ferramentas de quem está na sessão. */
       tools: Pick<ToolAccessService, 'forSession'>
+      ranking?: Pick<CurrentRankingService, 'monthly'>
       clock: () => Date
     },
   ) {}
@@ -154,7 +157,47 @@ export class NativeOwnGamificationService {
     }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
-    return withRanking ? { ...view, rankingUnavailable: true as const } : view
+    if (!withRanking) return view
+    if (!this.deps.ranking) return { ...view, rankingUnavailable: true as const }
+    const rankingDeadline = Date.parse(context.validUntil) - BAND_WINDOW_MARGIN_MS
+    const rankingRemainingMs = rankingDeadline - context.assertCurrent()
+    if (rankingRemainingMs <= 0) return { ...view, rankingUnavailable: true as const }
+    const abortRanking = new AbortController()
+    let rankingTimer: ReturnType<typeof setTimeout> | undefined
+    const timeout = new Promise<never>((_, reject) => {
+      rankingTimer = setTimeout(() => {
+        abortRanking.abort()
+        reject(new NativeOwnGamificationUnavailableError())
+      }, rankingRemainingMs)
+    })
+    try {
+      const ranking = await Promise.race([
+        this.deps.ranking.monthly(actor, {
+          audience: presentation,
+          limit: 1,
+          expectedSubjectKey: currentRankingSubjectKey(context.identity, context.authCreatedAtUTC6),
+          validUntil: new Date(rankingDeadline).toISOString(),
+          signal: abortRanking.signal,
+        }),
+        timeout,
+      ])
+      context.assertCurrent()
+      return {
+        ...view,
+        ...(ranking.me
+          ? { ranking: { position: ranking.me.position, totalStudents: ranking.total } }
+          : {}),
+      }
+    } catch (error) {
+      context.assertCurrent()
+      const code = (error as { code?: string }).code
+      if (code === 'RANKING_HIDDEN_BY_PARENT' || code === 'ACCESS_DENIED') return view
+      if (code === 'RANKING_NOT_IN_PLAN') return { ...view, rankingNotInPlan: true as const }
+      return { ...view, rankingUnavailable: true as const }
+    } finally {
+      clearTimeout(rankingTimer)
+      abortRanking.abort()
+    }
   }
   async vacation(
     actor: LearningDeliveryActor,

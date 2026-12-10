@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '../age-bands'
-import { kidsHomeState, kidsPlatformPresentation, kidsRankingEligible } from './index'
+import { kidsHomeState, kidsPlatformPresentation } from './index'
 
 describe('apresentação da plataforma Kids', () => {
   test('as sete faixas têm convites de começo e retomada distintos', () => {
@@ -15,7 +15,6 @@ describe('apresentação da plataforma Kids', () => {
   test('idade desconhecida não vira Faísca nem abre participação social', () => {
     expect(kidsPlatformPresentation(null).band).toBeNull()
     expect(kidsPlatformPresentation(null).showCommunity).toBe(false)
-    expect(kidsRankingEligible(null)).toBe(false)
   })
   test('entradas iniciais são diretas e Oficinas ganha entrada a partir de Inventor', () => {
     expect(kidsPlatformPresentation('faisca').showCommunity).toBe(false)
@@ -35,11 +34,5 @@ describe('apresentação da plataforma Kids', () => {
   test('começo e revisão dependem de leituras confirmadas', () => {
     expect(kidsHomeState(['empty', 'empty'])).toBe('start')
     expect(kidsHomeState(['complete', 'empty'])).toBe('review')
-  })
-  test('ranking só tem elegibilidade a partir de Inventor', () => {
-    for (const band of ['faisca', 'explorador', 'construtor'] as const)
-      expect(kidsRankingEligible(band)).toBe(false)
-    for (const band of ['inventor', 'arquiteto', 'visionario', 'realizador'] as const)
-      expect(kidsRankingEligible(band)).toBe(true)
   })
 })

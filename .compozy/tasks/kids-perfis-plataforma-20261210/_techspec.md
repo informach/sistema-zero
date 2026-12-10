@@ -72,3 +72,25 @@ Provas L7: SQL real3testes303asserts, integração Hub e casos de aniversário/U
 ## Lote 8 Ranking existente e autoridade atual
 
 Preservar regra confirmada no código: ranking mensal XP por faixa, liga semanal por faixa/divisão e controle dos pais por filho. false exclui dos placares e conserva XP; true permite qualquer faixa; null usa padrão pessoal (Faísca/idade desconhecida off, demais on). Remover corte11+ e opt-in obrigatório da criança introduzidos na proposta. Não usar preferência de apresentação como autorização. Preservar XP, histórico, namespace e separar adultos/menores na coorte atual.
+
+
+### Execução L8
+
+Primeiro retirar corte11+ e opt-in infantil da UI, preservando bytes antigos da preferência sem usá-la como autorização. Conectar ranking mensal/liga semanal à autoridade atual e ao corte preparado de coorte: capturar população completa com proveniência, colher fatos Auth dentro da janela original e calcular dados na mesma transação RR da revalidação final. Ler faixas pessoais atuais dos pares em lotes, sem usar faixa curricular/namespace como idade. Controle dos pais é consultado na mesma transação que calcula posições; fontes incompletas não produzem placar parcial.
+
+Preservar ledgers de XP, inscrições/tier e prêmios; nenhuma conversão de identidade por idade. Qualificar licenças legadas pela origem financeira atual e alocações por concessão positiva, sem inventar pagador. Reusar calendário civilSP, competitionrank e regras existentes de promoção/rebaixamento. Cursor cifrado prende sujeito+geração, mês, snapshotXP e faixa pessoal; aniversário não permite replay de coorte menor. Dados próprios continuam disponíveis quando coorte está indisponível. HTTP das sessões deve usar ator atual, não UUID solto. Validar SQL verdadeiro, controles true/false/null em sete faixas, aniversário18, cursor e concorrência; review independente antes de commit.
+
+
+### Resultado L8
+
+Implementação liga os endpoints Kids ao CurrentRankingService e repositório SQL qualificado; rotas adultas conservam a identidade adulta. A captura completa e a revalidação RR usam fatos Auth atuais, grants positivos, controles parentais e a faixa pessoal, sem inferir pagador ou herdar plano do responsável institucional. Contrato profile_allocation ficou restrito aos fatos do ranking; contratos financeiros V1 de outros serviços não foram relaxados.
+
+Ranking mensal calcula XP no mês/snapshot MVCC, competition rank e cursor cifrado ligado ao sujeito/geração/coorte. Liga conserva inscrições e a faixa histórica dos fechamentos; o board atual e a inscrição recusam semana vencida. Fatos de idade expiram na próxima meia-noite civilSP dentro da janela original. Nenhum XP, prêmio ou projeto é removido pela mudança.
+
+A leitura opcional de ranking respeita o prazo original da leitura própria, com margem, cancelamento e descarte de resultados tardios. Falha de coorte não derruba XP/streak/moedas. UI remonta estado paginado com a moldura SSR; 409 de coorte/401/403 retira placar e liga antigos antes de recarregar. Preferência infantil ranking armazenada é preservada apenas por compatibilidade, sem efeito de autorização.
+
+Migration0318 foi gerada por Drizzle: account_id da league_membership aceita null somente com a FK/CHECK de proveniência institucional comprovada; prefixo do journal preservado, sem backfill ou mudança de dados históricos. Rollback de aplicativo conserva expansão do schema; nenhuma reversão destrutiva automática.
+
+Provas atuais: PostgreSQL Members 10 testes/119 expectativas, incluindo população201 completa e virada de segunda; PostgreSQL Auth 8/32. Testes dirigidos de regras históricas 45/235; UI Kids 25/101; Core e gateway/budget 19/105. População201 teve operação242ms na execução independente, com Auth sintético e SQL real; isso não representa p95 de produção. Review008 identificou três achados, com correções de link público Kids, orçamento opcional e virada semanal. Tipos e rechecagem final estão registrados no fechamento do lote. Navegador, CI global, integração de staging e full review pertencem ao lote9; nenhum deploy foi realizado.
+
+FechamentoL8: review0083/3 resolvidos e rechecados independentemente. Tipos Auth, Members, Kids e Core passaram; regressões SQL de direitos e preferências52/227 passaram. Biome39 e git diff --check aprovados.

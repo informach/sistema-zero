@@ -57,8 +57,16 @@ test('salva escolha por perfil e não altera a preferência confirmada se houver
   ).toBeNull()
   expect(document.documentElement.dataset.szLargeControls).toBe('false')
 })
-test('somente leitura não altera preferências; ranking não é oferecido às três primeiras faixas', () => {
-  for (const band of ['faisca', 'explorador', 'construtor'] as const) {
+test('somente leitura não altera preferências; participação não é autorizada por um checkbox infantil', () => {
+  for (const band of [
+    'faisca',
+    'explorador',
+    'construtor',
+    'inventor',
+    'arquiteto',
+    'visionario',
+    'realizador',
+  ] as const) {
     const view = render(
       <PlatformSupports viewerId="a" band={band} readOnly>
         <PlatformPreferences />
