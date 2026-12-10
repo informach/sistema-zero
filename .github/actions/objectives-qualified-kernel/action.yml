@@ -1,0 +1,28 @@
+name: Qualified Multiplayer kernel for objective regression checks
+description: Uses the canonical reproducible kernel and validates source, lock, bytes and ABI.
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/restore@v4
+      id: kernel-cache
+      with:
+        path: |
+          .cache/multiplayer-sim/multiplayer_sim.wasm
+          .cache/multiplayer-sim/build-report.json
+        key: multiplayer-kernel-v1-${{ runner.os }}-${{ hashFiles('packages/multiplayer-sim/native/src/**', 'packages/multiplayer-sim/native/Cargo.toml', 'packages/multiplayer-sim/native/Cargo.lock', 'packages/multiplayer-sim/rust-toolchain.toml', 'packages/multiplayer-sim/Dockerfile.toolchain', 'packages/multiplayer-sim/scripts/build.ts', 'packages/multiplayer-sim/scripts/build-container.ts', 'packages/multiplayer/compatibility.lock.json') }}
+    - name: Build twice in the pinned Linux toolchain on a cache miss
+      if: steps.kernel-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: bun --no-env-file run --cwd packages/multiplayer-sim verify:reproducibility
+    - name: Validate source, reproducibility, committed hash and ABI on every use
+      shell: bash
+      run: |
+        bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+        bun --no-env-file scripts/multiplayer/committed-kernel.ts
+    - uses: actions/cache/save@v4
+      if: steps.kernel-cache.outputs.cache-hit != 'true'
+      with:
+        path: |
+          .cache/multiplayer-sim/multiplayer_sim.wasm
+          .cache/multiplayer-sim/build-report.json
+        key: ${{ steps.kernel-cache.outputs.cache-primary-key }}

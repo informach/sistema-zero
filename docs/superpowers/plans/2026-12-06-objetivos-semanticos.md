@@ -2834,3 +2834,17 @@ O job passa a obter scripts/docs/experiments, como a matriz completa, sem exclui
 testes ou abafar tipos. Novo job de reconciliação verifica as regras globais e ida
 /volta Multiplayer JS, além do ciclo/portas/dono e revogação do Multiplayer Python.
 Ainda qualificar tipos, matriz, inventário, imagem/SDK e os fluxos conciliados.
+
+
+Qualificação da fonte add6605827: perfil48619872119 passou e o gate de perfil da
+matriz48619871693 confirmou os contratos importados. Banco/inventário passaram;
+a suite parou no import de scripts/multiplayer/qualified-kernel fora do checkout
+esparso antigo. O contrato de checkout foi alinhado nos jobs afetados das suites
+semântica e de serviço privado, mantendo todos os testes.
+
+Job reconciliation149414902360:94 testes Multiplayer JS passaram; o95º parou por
+.cache/multiplayer-sim/multiplayer_sim.wasm ausente. Não é justificativa para usar
+um kernel falso ou dispensar a checagem. Os jobs que executam os fixtures novos
+passam a preparar o kernel com o mesmo comando, cache e chave de fonte do CI
+principal, verificando fonte/reprodutibilidade/lock/hash/ABI em cada uso. Build
+frio roda em Docker só no GitHub, com prazo explícito para essa preparação.

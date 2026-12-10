@@ -3,6 +3,7 @@ on:
   push:
     branches: [feat/objectives-complete-20261206]
     paths:
+      - .github/actions/objectives-qualified-kernel/**
       - .github/workflows/objectives-python.yml
       - packages/studio/src/runtime/python/pygame/py/_szpygame/__init__.py
       - packages/studio/scripts/python/test-pygame-bridge.py
@@ -56,11 +57,12 @@ jobs:
       - run: python -I -B packages/studio/scripts/python/test-pygame-bridge.py
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
             packages
             patches
             docs
@@ -77,6 +79,7 @@ jobs:
           node-version: '24'
       - run: node scripts/ci/verify-inspection-bind-mount.mjs
       - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/objectives-qualified-kernel
       - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/core/tsconfig.json
       - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio/scripts/python-namespace-typecheck.tsconfig.json
       - run: bun --no-env-file test --cwd packages/studio src/runtime/python/sdkCuration.test.ts
@@ -107,11 +110,12 @@ jobs:
 
   reconciliation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
             packages
             patches
             scripts
@@ -127,6 +131,7 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/objectives-qualified-kernel
       - name: Multiplayer JS mantém regras globais, autoria e ida e volta
         run: bun --no-env-file test --cwd packages/studio src/official-extensions/multiplayer/blocks.test.ts src/official-extensions/multiplayer/compiler/compiler.test.ts src/official-extensions/multiplayer/roundtrip.test.ts src/official-extensions/multiplayer/server/savedProjectRules.test.ts
       - name: Multiplayer Python mantém propriedade, portas, revogação e ciclo nativo

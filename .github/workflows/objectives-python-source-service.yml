@@ -3,6 +3,7 @@ on:
   push:
     branches: [feat/objectives-complete-20261206]
     paths:
+      - .github/actions/objectives-qualified-kernel/**
       - packages/core/src/studio/python-source-*
       - packages/core/src/studio/python-sdk-*
       - packages/core/src/studio/python-access-*
@@ -33,17 +34,22 @@ concurrency:
 jobs:
   contracts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
             packages
             patches
+            docs
+            scripts
+            experiments
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/objectives-qualified-kernel
       - run: bun --no-env-file test --cwd packages/studio src/runtime/python/session.test.ts src/runtime/python/missionPose.test.ts src/runtime/python/turtle/renderer.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-access-roles.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
@@ -56,8 +62,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
             packages
             patches
+            docs
+            scripts
+            experiments
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -87,6 +97,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
             packages
             patches
             docs
