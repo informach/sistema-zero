@@ -25,7 +25,7 @@ describe.skipIf(!url)('exclusão parental com prova nominal atual no PostgreSQL 
   afterAll(async () => {
     await fixture?.close()
   })
-  async function setup() {
+  async function prepare() {
     const db = fixture.connection.db,
       parent = await fixture.session(),
       child = await fixture.guarded(parent.userId)
@@ -42,7 +42,18 @@ describe.skipIf(!url)('exclusão parental com prova nominal atual no PostgreSQL 
       supportCaseId: null,
       authorizationVersion: 1,
     })
-    const repository = new DrizzleLearnerRemovalRepository(db),
+    return { db, child, actor, repository: new DrizzleLearnerRemovalRepository(db) }
+  }
+  async function rejectionOf(work: () => Promise<unknown>) {
+    try {
+      await work()
+      return null
+    } catch (error) {
+      return error
+    }
+  }
+  async function setup() {
+    const { db, child, actor, repository } = await prepare(),
       operationId = randomUUID()
     await repository.request(actor, child.id, operationId)
     const [operation] = await db
@@ -78,23 +89,20 @@ describe.skipIf(!url)('exclusão parental com prova nominal atual no PostgreSQL 
       .set({ state: 'revoked' })
       .where(eq(guardianAuthorities.id, s.child.proof))
     expect((await s.worker.purpose(s.selection)).confirmation).toBeNull()
-    expect(
-      await s.repository.read(s.actor, s.child.id).then(
-        () => false,
-        () => true,
-      ),
-    ).toBe(true)
+    expect(await rejectionOf(() => s.repository.read(s.actor, s.child.id))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
     expect(
       (await s.repository.listMine(s.actor)).some(
         (row) => row.removal.operationId === s.operationId,
       ),
     ).toBe(false)
     expect(
-      await s.repository.cancel(s.actor, s.child.id, s.operationId).then(
-        () => false,
-        () => true,
-      ),
-    ).toBe(true)
+      await rejectionOf(() => s.repository.cancel(s.actor, s.child.id, s.operationId)),
+    ).toMatchObject({ code: 'LEARNER_REMOVAL_PRINCIPAL_REQUIRED' })
+    expect(
+      await rejectionOf(() => s.repository.request(s.actor, s.child.id, s.operationId)),
+    ).toMatchObject({ code: 'LEARNER_REMOVAL_PRINCIPAL_REQUIRED' })
     const claimant = state === 'scheduled' ? s.repository : s.worker
     expect((await claimant.claimDue(100)).some((row) => row.operationId === s.operationId)).toBe(
       false,
@@ -106,6 +114,76 @@ describe.skipIf(!url)('exclusão parental com prova nominal atual no PostgreSQL 
     expect(stopped?.state).toBe(state === 'scheduled' ? 'cancelled' : 'review')
     const [profile] = await s.db.select().from(profiles).where(eq(profiles.id, s.child.id))
     expect(profile?.status).toBe(state === 'scheduled' ? 'active' : 'archived')
+  })
+
+  test('prova nova posterior ao pedido não ratifica o consentimento antigo', async () => {
+    const s = await setup(),
+      proof = randomUUID(),
+      assessedAt = new Date(s.due.getTime() - 1000)
+    await s.db.insert(guardianAuthorities).values({
+      id: proof,
+      profileId: s.child.id,
+      userId: s.actor.actorId,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'synthetic-removal-replacement-v1',
+      evidenceRef: randomUUID(),
+      verifiedBy: s.actor.actorId,
+      assessedAt,
+    })
+    await s.db
+      .update(profileGuardians)
+      .set({ authorityDecisionRef: proof, authorizationVersion: 2, startsAt: assessedAt })
+      .where(eq(profileGuardians.profileId, s.child.id))
+    expect((await s.worker.purpose(s.selection)).confirmation).toBeNull()
+    expect((await s.worker.claimDue(100)).some((row) => row.operationId === s.operationId)).toBe(
+      false,
+    )
+  })
+
+  test('pedido novo recusa prova que acaba antes dos sete dias, sem arquivar o perfil', async () => {
+    const s = await prepare(),
+      operationId = randomUUID()
+    await s.db
+      .update(guardianAuthorities)
+      .set({ expiresAt: new Date(Date.now() + 6 * 86_400_000) })
+      .where(eq(guardianAuthorities.id, s.child.proof))
+    expect(
+      await rejectionOf(() => s.repository.request(s.actor, s.child.id, operationId)),
+    ).toMatchObject({ code: 'LEARNER_REMOVAL_CONFLICT' })
+    expect(
+      await s.db
+        .select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId)),
+    ).toHaveLength(0)
+    const [profile] = await s.db.select().from(profiles).where(eq(profiles.id, s.child.id))
+    expect(profile?.status).toBe('active')
+  })
+
+  test('recibo persistido de outro perfil não permite finalizar a exclusão', async () => {
+    const s = await setup()
+    await s.worker.claimDue(100)
+    const receipt = {
+      namespace: 'members' as const,
+      operationId: s.operationId,
+      target: { kind: 'learner_profile' as const, profileId: randomUUID() },
+      state: 'peer_purged' as const,
+      purposeHash: s.operation.purposeHash,
+      policy: 'synthetic-foreign-profile-v1',
+      completedAt: s.due.toISOString(),
+      deleted: {},
+      queued: {},
+      retained: {},
+    }
+    await s.worker.recordReceipt(s.operationId, {
+      ...receipt,
+      receiptHash: learnerRemovalPeerReceiptHash(receipt),
+    })
+    expect(await s.worker.finalize(s.operationId, ['members'])).toBe('review')
+    const [profile] = await s.db.select().from(profiles).where(eq(profiles.id, s.child.id))
+    expect(profile?.status).toBe('archived')
   })
 
   test('a conferência do propósito termina junto da prova, antes da janela geral de dois segundos', async () => {
