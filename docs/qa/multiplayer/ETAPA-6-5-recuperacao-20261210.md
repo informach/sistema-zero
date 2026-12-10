@@ -197,4 +197,7 @@ CI: ver "Execução" abaixo.
 
 ## Execução
 
-(preenchido no fechamento)
+- CI completo no SHA `c69191d16a` (ref `qa/multiplayer-etapa6-5-final-20261210`): run 48521271989, **success** em todos os jobs, sem rerun.
+- Rodada anterior (antes do merge com o limite do passo), SHA `64d74e2d19`: run 48517234174, tipos e `ci-multiplayer` verdes, inclusive a retomada de ponta a ponta (processo A cai antes do ACK; processo B, sem Redis e com a chave girada, retoma em menos de 60 s; placar preservado; reenvio sem duplicar).
+- Primeira rodada, SHA `dd5078dfdb`: run 48511873564, 3 falhas do lote corrigidas em `b0486dbd52` (teto do IPC no passo, testes que contavam salas de outros, espera da geração 2).
+- Variáveis: o serviço só entra na IaC com o portão `RAILWAY_MULTIPLAYER_SERVICE_ID`; com ele fechado, as variáveis novas não mudam o plano do deploy. Elas são criadas no painel na ativação (6.6), junto com o bucket privado.
