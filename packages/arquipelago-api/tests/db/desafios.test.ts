@@ -109,6 +109,57 @@ describe.skipIf(!url)('DrizzleRepositorioDeDesafios (Postgres real)', () => {
   const criar = (id: string, m = meta()) =>
     repo.criar({ id, metadados: m, conteudo, por: ADMIN, agora: AGORA })
 
+  test('lista e detalhe comparam a publicação no mesmo snapshot sem confundir revisão com conteúdo', async () => {
+    const conferir = async (alterado: boolean, blocos: string[] | null) => {
+      const detalhe = await repo.ler(ID1)
+      if (!detalhe) throw new Error('Desafio de teste ausente')
+      expect(await repo.listar({ publico: 'kids' })).toEqual([detalhe])
+      expect(detalhe.alteradoDepoisDePublicar).toBe(alterado)
+      expect(detalhe.blocosPublicados).toEqual(blocos)
+    }
+    await criar(ID1)
+    await conferir(false, null)
+    await repo.publicar({ id: ID1, revisaoBase: 1, publicacao, por: ADMIN, agora: AGORA })
+    await conferir(false, ['a', 'b'])
+    // JSON com as mesmas propriedades em outra ordem não é uma alteração editorial.
+    await repo.gravar({
+      id: ID1,
+      revisaoBase: 1,
+      metadados: meta(),
+      conteudo: {
+        ...conteudo,
+        projetoInicial: { files: { 'script.js': '', 'style.css': '', 'index.html': '' } },
+      },
+      por: ADMIN,
+      agora: AGORA,
+    })
+    await conferir(false, ['a', 'b'])
+    await repo.gravar({
+      id: ID1,
+      revisaoBase: 2,
+      metadados: meta(),
+      conteudo: { ...conteudo, dicas: ['Primeira dica', 'Segunda dica'] },
+      por: ADMIN,
+      agora: AGORA,
+    })
+    await conferir(true, ['a', 'b'])
+    // Só a posição também conta, sem transportar/serializar a cópia publicada no app.
+    await repo.gravar({
+      id: ID1,
+      revisaoBase: 3,
+      metadados: meta({ ordem: 10 }),
+      conteudo,
+      por: ADMIN,
+      agora: AGORA,
+    })
+    await conferir(true, ['a', 'b'])
+    expect(await repo.lerPublicacaoParaAnalise(ID1, 1)).toEqual({
+      conteudo,
+      metadados: meta(),
+      blocosExigidos: ['a', 'b'],
+    })
+  })
+
   test('cria, lê e grava por revisão; dois gravando juntos, só um vence', async () => {
     const r = await criar(ID1)
     expect(r.ok && r.desafio.revisao).toBe(1)

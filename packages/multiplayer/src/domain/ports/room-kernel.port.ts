@@ -21,10 +21,20 @@ export interface RoomKernelOpen {
   readonly hostSlot: PlayerSlot
 }
 
+/** A retomada (6.5): a mesma abertura da rodada, mais o checkpoint autenticado do kernel. */
+export interface RoomKernelRestore extends RoomKernelOpen {
+  readonly checkpoint: Uint8Array
+}
+
 /** Uma rodada no kernel autoritativo. Uma chamada por vez; nunca reentrante. */
 export interface RoomKernel {
   readonly state: PublicState
   step(frame: KernelFrame): Promise<RoomKernelStep>
+  /**
+   * O checkpoint completo do kernel (`sz_checkpoint`): privado, autenticado pelo próprio kernel
+   * com a semente privada, a sala, as regras e o kernel. Nunca sai para um cliente.
+   */
+  checkpoint(): Promise<Uint8Array>
   dispose(): Promise<void>
 }
 
@@ -32,6 +42,8 @@ export interface RoomKernelFactory {
   /** O hash do kernel que esta fábrica executa (o qualificado, versionado no repositório). */
   readonly kernelHash: string
   open(input: RoomKernelOpen): Promise<RoomKernel>
+  /** Abre a rodada e restaura o checkpoint; recusado (truncado, de outra sala ou kernel), falha. */
+  restore(input: RoomKernelRestore): Promise<RoomKernel>
 }
 
 /** Falha tipada do kernel: a sala acaba com o código, sem detalhe técnico para o cliente. */

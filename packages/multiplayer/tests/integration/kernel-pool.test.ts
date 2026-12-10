@@ -198,6 +198,22 @@ describe('pool de processos do kernel', () => {
     await room.dispose()
   }, 30_000)
 
+  test('checkpoint lento é preparação: não vira estouro do passo nem acaba a sala', async () => {
+    const events: KernelPoolEvent[] = []
+    const kernels = await pool({ entry: fixture('slow-checkpoint'), events })
+    const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    // Três checkpoints de 1 500 ms (acima do teto do passo) entre passos normais.
+    for (let round = 0; round < 3; round++) {
+      await room.step(empty(room.state.tick + 1))
+      expect((await room.checkpoint()).byteLength).toBeGreaterThan(0)
+    }
+    await room.step(empty(room.state.tick + 1))
+    expect(events.filter((event) => event.type === 'work-exceeded')).toEqual([])
+    expect(events.filter((event) => event.type === 'work-overrun')).toEqual([])
+    expect(kernels.stats().rooms).toBe(1)
+    await room.dispose()
+  }, 30_000)
+
   test('um passo só acima do teto acaba a sala na hora', async () => {
     const events: KernelPoolEvent[] = []
     const kernels = await pool({ entry: fixture('ceiling'), events })

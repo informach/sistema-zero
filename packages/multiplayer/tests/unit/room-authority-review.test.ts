@@ -16,6 +16,7 @@ import {
   RoomKernelError,
   type RoomKernelFactory,
   type RoomKernelOpen,
+  type RoomKernelRestore,
 } from '../../src/domain/ports/room-kernel.port'
 import { inProcessKernels } from '../helpers/in-process-kernel'
 
@@ -68,9 +69,11 @@ function gated(base: RoomKernelFactory) {
           if (stepHeld) await wait()
           return kernel.step(frame)
         },
+        checkpoint: () => kernel.checkpoint(),
         dispose: () => kernel.dispose(),
       }
     },
+    restore: (input: RoomKernelRestore) => base.restore(input),
   }
   return factory
 }

@@ -18,6 +18,7 @@ import { signUpgradeProof } from '../../../api-gateway/src/application/multiplay
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
 import type {
   RoomOriginResolution,
@@ -25,6 +26,7 @@ import type {
 } from '../../src/domain/ports/room-origin-resolver.port'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
 import { UPGRADE_PROOF_HEADERS } from '../../src/infrastructure/socket/socket-admission'
+import { journalRing } from './journal-keys'
 import { createMultiplayerRig, type MultiplayerRig } from './rig'
 import { publicationBinding, teamActor } from './room-service'
 
@@ -166,9 +168,19 @@ export async function startRooms(
     savedProjectStorageBaseUrl?: string
     wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
     kernel?: { maxProcesses?: number; maxRoomsPerProcess?: number }
+    /**
+     * O banco de outro harness (retomada, 6.5: dois processos do serviço no mesmo banco). Quem
+     * criou o rig é quem o descarta.
+     */
+    rig?: MultiplayerRig
+    /** O armazenamento privado da retomada (o mesmo para os dois processos). */
+    checkpoints?: CheckpointBlobStore
+    /** O anel de chaves do diário (`MP_JOURNAL_KEYS`); o padrão é uma chave de teste. */
+    journalKeys?: string
   } = {},
 ): Promise<RoomsHarness> {
-  const rig = await createMultiplayerRig({ isolatedDatabase: true })
+  const shared = options.rig
+  const rig = shared ?? (await createMultiplayerRig({ isolatedDatabase: true }))
   const kernel = await loadCommittedKernel()
   const publications = new ManifestPublications()
   const artifacts = new RegisteredArtifacts()
@@ -181,6 +193,7 @@ export async function startRooms(
       MP_DATABASE_URL: rig.db.databaseUrl,
       DATABASE_POOL_MAX: 4,
       INTERNAL_API_TOKEN: INTERNAL_TOKEN,
+      MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
       ...(options.savedProjectStorageBaseUrl
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),
@@ -195,12 +208,13 @@ export async function startRooms(
       clock: rig.clock.now,
       wrapRuntimeStore: options.wrapRuntimeStore,
       kernel: options.kernel,
+      checkpoints: options.checkpoints,
     },
   )
   try {
     await app.start()
   } catch (error) {
-    await rig.dispose()
+    if (!shared) await rig.dispose()
     throw error
   }
   return {
@@ -214,7 +228,7 @@ export async function startRooms(
       try {
         await app.stop()
       } finally {
-        await rig.dispose()
+        if (!shared) await rig.dispose()
       }
     },
   }
@@ -249,7 +263,6 @@ export async function post<T = Record<string, unknown>>(
 
 /** Um jogador de verdade: identidade da borda, reserva, socket do SDK e o que a sala mandou. */
 export class Player {
-  readonly actor = teamActor()
   room: SdkRoom | null = null
   info: RoomInfoMessage | null = null
   snapshots: ConfirmedSnapshot[] = []
@@ -260,7 +273,11 @@ export class Player {
   closedWith: number | null = null
   slot: number | null = null
 
-  constructor(private readonly harness: RoomsHarness) {}
+  /** O mesmo `actor` em outro harness é a mesma pessoa voltando (retomada, 6.5). */
+  constructor(
+    private readonly harness: RoomsHarness,
+    readonly actor: MultiplayerActor = teamActor(),
+  ) {}
 
   async reserve(roomId: string, generation: number) {
     const seat = await post<{ seat: { playerSlot: number; reservationId: string } }>(
