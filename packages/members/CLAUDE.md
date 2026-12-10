@@ -6155,3 +6155,16 @@ Nenhuma literal de atributo vira origem e os recibos dos modelos continuam
 selados no resultado. Raízes locais/objetos ainda sem prova retornam ausência
 de assinatura, não aprovação. Persistem as guardas contra reentrada e a
 obrigação de `attest`/`retire`; sem rota pública nem alteração de progresso.
+
+
+Handles de sprites (10/12): `resolveSymbols`/`resolveMemberPaths` podem preparar
+receitas projectSprite, mantendo o storage próprio mapeado, a prova do módulo
+e os recibos de fonte/SDK. O preparo não devolve objectId nem passed. O resultado
+de execução deve ser verificado pela sonda e ainda ligado ao frame antes de
+julgar; reconhecer o tipo via adaptador não aprova objetivo ou conceito.
+
+A admissão verifica a capacidade de sprite no runtime original do snapshot,
+independentemente do compilador. SDK sem a capacidade falha explicitamente;
+não reescrever pin nem usar a leitura legacy como alternativa. Atuação continua
+privada, sem rota pública, dado de aluno ou ativação do motor. A prova real com
+Turtle é separada dos contratos de transporte controlado deste serviço.

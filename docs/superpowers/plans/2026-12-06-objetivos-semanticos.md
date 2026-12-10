@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, arquivos, imports e caminhos de membros qualificados; integração pendente
+## Estado atual — 10/12, handles de sprites qualificados; integração pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -27,13 +27,13 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
-| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus nativo48562859405 e imagem48563301560 aprovados | Objetos/SDK implícito e aceites no fluxo integrado |
-| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado;144 contratos focais e matriz1142 aprovados | Objetos/raízes locais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
-| Sondas Python por instância | Ponte qualificada na imagem48563301560:4 controles/36 observações, membros work→fazer, pacotes/filhos renomeados, wrappers/SDK e cópias; função e membro errados recusados | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
-| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
+| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus nativo48570771462 aprovado, incluindo31 testes de módulos | Objetos/SDK implícito e aceites no fluxo integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado;146 contratos focais e matriz1145 aprovados | Objetos/raízes locais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Sondas Python por instância | Ponte qualificada em48573781196:4 cenários/44 observações; Turtle real, cópia preservada e dicionário recusado, também com arquivos/membros renomeados | Ligação sprite/frame, objetos locais/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
+| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadorias recentes48570971550/48573781196 aprovadas | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |144 contratos focais, identidades de acessos/sondas, cópias e SDKs dos modelos selados; focal48562859495 e matriz48563040952 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |146 contratos focais, identidades de acessos/sondas, cópias e SDKs dos modelos selados; focal48570094783 e matriz48570965746 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Latência pública e primeira verificação3D ainda sem aceite da meta de15s |
@@ -2258,7 +2258,7 @@ backup/CAS e confronto do catálogo vivo, integração/qualificação das stagin
 Sem alteração de fonte/progresso/acesso/recompensa e sem deploy parcial do motor.
 
 
-#### Em execução — identidade de sprites em storage próprio (10/12)
+#### Lote qualificado — identidade de sprites em storage próprio (10/12)
 
 Primeiro recorte de objetos: observar identidade de sprite pelo SDK no storage
 real de módulo próprio, incluindo cópia importada, sem percorrer propriedades
@@ -2273,3 +2273,81 @@ Manter SDKs anteriores imutáveis: sem capacidade, indisponibilidade explícita,
 sem leitura nominal alternativa. Objetos arbitrários, sprites locais/fluxos e
 compatibilidade completa dos destinos seguem gates de integração. Testes e
 compilação somente no GitHub, sem alteração de projetos/progresso ou deploy.
+
+
+Contrato/negativo: ae2b12b409 introduziu as fixtures; após deixar o matcher
+independente dos tipos antigos em 1497b670c6, o nativo 48569029966 confirmou
+28 casos anteriores verdes e 2 novos recusados pelo DTO não suportado. As
+falhas de tipos da primeira fixture não contam como prova do observador.
+Implementação e36f0fa3ce passou os 31 testes de módulos (incluindo retenção,
+cota e colisão), mas uma edição abrangente da fixture havia trocado uma
+asserção antiga de função por sprite. Restaurada em 34a40898e9; o corpus
+48570771462 passou inteiro, sem alterar essa cobertura anterior.
+
+Perfil gerado remotamente em 48570090814/importado em 836a1bfb08:
+`90fdf354b5e179cb75efc6a0ad6e645199fc8a7c6fb9f36a58da7a4ed961cee6`.
+Focal 48570094783 APROVADO: 146 contratos (56+51+21+18), 2 wrappers workerd/SQLite
+e tipos Core/Members/runtime/runtime.test. Estrutura 48570965746: 1145 funcionais/
+25 grupos, banco/inventário/observador e tipos finais APROVADOS.
+A imagem 48570971550 falhou antes de executar os sprites: a fixture passou só
+math para a curadoria, embora o cenário novo importe turtle. A recusa por SDK
+não comprovado foi correta. O pedido explícito da fixture agora inclui math e
+turtle em dc30549f5c; imagem 48573781196 APROVADA com 44 observações/4 cenários.
+O job original-sdk 149238596665 da rodada anterior passou com o SDK 4e308c9f…
+preservado. Os 6 recibos locais pequenos confirmam stdlib, Turtle, Pygame Zero,
+Raylib2D/3D e topologia. O rerun não repete essa curadoria inalterada; isso não
+comprova sondas novas em um SDK antigo sem a capacidade.
+
+**Aceite final deste lote:** imagem
+[48573781196](https://github.com/informach/sistema-zero/actions/runs/48573781196)
+APROVADA na fonte `dc30549f5c4f2b207311ca613bf629e8c4586eb6`. Comparada à matriz
+836a1bfb08, só muda a lista explícita de imports da fixture; o motor e os
+contratos gerados são os mesmos já qualificados. Os quatro recibos foram
+inspecionados: 11 observações cada, 44 no total. Nos dois positivos, sprite
+atual e cópia importada têm o mesmo handle. Nos dois negativos, o dicionário
+no storage original não é reconhecido e a cópia real continua reconhecida.
+Os controles anteriores de funções/membros/SDK mantêm os mesmos resultados.
+Modelos só compilados; compiladores, curadores e observadores encerrados.
+
+SDK candidato qualificado, ainda sem publicação:
+`077bcbfc75b0162fb6e4e30874953fa28c478328fa5055c5e0b52c43399ebd7a`.
+SDK anterior preservado e recurado:
+`4e308c9fb1e3c658185368149f5e757e8cef4091a9b5f32bc0d718e2fd0d15d1`.
+A curadoria candidata também passou nos cinco ambientes e na topologia, com
+seis recibos. Isso é distinto do aceite de sprites: o ensaio real do handle
+neste lote é Turtle; a curadoria Actor não comprova sua renderização/sonda.
+
+Artefato remoto `studio-runtime-image-dc30549f5c4f2b207311ca613bf629e8c4586eb6`,
+511013800 bytes; digest do ZIP GitHub, não imageId nem SHA do tar:
+`sha256:7be5ac456e79e0acf1341e88fec93f44f7c55b4a3aa1d33e9e679c922b7df5e4`.
+Somente recibos pequenos em `output/objectives-sprite-handles-20261210`;
+imagem, compilação e contêineres ficaram no GitHub. Biome leve nos dez arquivos
+de código aprovado, sem ajustes. Não há benchmark novo nem ganho geral de
+latência comprovado neste lote.
+
+Limites deste recorte: a sonda emite handle reconhecido pelo adaptador, não prova
+formal de classe ou estado visual. Ligar ao frame e ampliar a qualificação para
+Actor/pygame antes de oferecer o avaliador. Objetos genéricos, propriedades de
+instância/locais, SDK implícito/star e fluxo/conceitos continuam pendentes; também
+consumidores/julgamento, desempenho, migração e qualificação das stagings.
+Nenhum dado/pin de aluno, catálogo ativo ou deploy alterado.
+
+
+**Próximo gate técnico — ligar ao renderer, sem liberar julgamento:**
+
+1. Em `frame.ts`, obter a pose de projectSprite pelo mesmo renderer aplicado que
+   atende sprite; não ler x/y do objeto Python. Ausente, escondido, não desenhado
+   ou renderer encerrado deve produzir pose nula, preservando o endereço da sonda.
+2. Em `session.ts`, admitir essa pose somente para as duas sondas de sprite e
+   manter geração/canal/ordem e verificação completa do endereço/instâncias.
+   Sonda escalar, de função ou endereço trocado nunca admite pose visual.
+3. Qualificar no executor real o sprite desenhado e a cópia importada, inclusive
+   após substituir o storage original por um dicionário. Conferir os controles
+   de sprite real sem desenho e de remoção/ocultação, sem aprovação por tipo.
+4. Antes de ampliar a família gráfica, qualificar Actor e pygame em provas
+   próprias. O estado visual só poderá entrar no julgamento após a ligação
+   privada dos critérios, cenários/comportamento e contexto de execução.
+
+Essas etapas não autorizam duas implementações finais do avaliador nem uma
+implantação parcial. A compatibilidade dos SDKs imutáveis permanece separada
+até a migração completa e explicitamente qualificada.

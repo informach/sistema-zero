@@ -1291,3 +1291,51 @@ do tar): `sha256:89175aa9f94517490f7f1cc2fc3942200887ff0e0dc3280bc88b41930ccfce4
 Somente recibos pequenos em output/objectives-bound-members-20261210; nenhum
 processo pesado local ou alteração de pin/dados de projetos. Sem medição nova de
 latência, implantação ou aceite público/hospedado do motor completo.
+
+
+## Handles de sprites em storage próprio, 10/12
+
+Código produtivo e36f0fa3ce, fixture de funções restaurada em 34a40898e9 e
+contratos remotos importados em 836a1bfb08. Perfil:
+`90fdf354b5e179cb75efc6a0ad6e645199fc8a7c6fb9f36a58da7a4ed961cee6`.
+A receita projectSprite conserva endereço/hash/instância de módulo, requer
+capacidade no SDK original e não percorre propriedades de objetos. Um handle
+de tipo não comprova renderer/posição/movimento nem aprovação pedagógica.
+
+Negativo correto 1497/48569029966: 28 testes nativos de módulo verdes e 2 novos
+recusados por tipo de sonda não suportado; a falha de tipos anterior ae2 é de
+fixture, não comprova o caso. Após implementar, 31 testes nativos passaram. O
+ensaio e36 também expôs uma asserção antiga trocada indevidamente; restaurada
+em 34a, corpus 48570771462 aprovado. Novos testes conferem storage mutado,
+cópia, erro de endereço, adaptador ausente, retenção/GC, 512 objetos e colisão.
+
+Focal 48570094783 APROVADO: 146 contratos (56+51+21+18), 2 wrappers workerd/SQLite
+e tipos. Estrutura 48570965746: 1145 funcionais/25 grupos e gates de banco/
+inventário/observador e tipos finais APROVADOS. Imagem 48570971550 falhou antes
+da execução dos sprites: o pedido de curadoria da fixture listava só math,
+embora o cenário importe turtle. A guarda recusou corretamente o módulo sem
+prova; dc30549f5c inclui turtle na lista explícita, sem mudar o motor.
+Imagem 48573781196 APROVADA para 44 observações/4 cenários com Turtle real.
+O job original-sdk 149238596665 passou no artefato 4e308c9f… preservado,
+baixado/carregado só no GitHub; esse aceite independe da correção da fixture.
+
+Aceite final: [48573781196](https://github.com/informach/sistema-zero/actions/runs/48573781196),
+fonte `dc30549f5c4f2b207311ca613bf629e8c4586eb6`. A diferença para 836a1bfb08 é
+apenas a lista de imports da fixture. Quatro recibos/11 observações cada:
+sprite atual/cópia com o mesmo handle nos dois positivos; dicionário recusado
+e cópia real preservada nos dois negativos. Nomes de arquivos, pacotes e membros
+renomeados permanecem cobertos. Os nove controles anteriores por cenário
+conservaram seus resultados. Modelos apenas compilados; compilador, curador e
+observador encerrados. Sem medição nova de latência ou aceite hospedado.
+
+SDK candidato: `077bcbfc75b0162fb6e4e30874953fa28c478328fa5055c5e0b52c43399ebd7a`.
+Curadoria candidata também aprovada: seis recibos, cinco ambientes e topologia.
+O SDK anterior 4e308c9f… ficou intacto e sua curadoria passou na rodada 48570971550.
+Recibos pequenos em `output/objectives-sprite-handles-20261210`.
+Artefato remoto da imagem: 511013800 bytes; digest ZIP GitHub (não imageId/SHA tar)
+`sha256:7be5ac456e79e0acf1341e88fec93f44f7c55b4a3aa1d33e9e679c922b7df5e4`.
+O tar e a distribuição pesada nunca foram baixados na máquina local.
+
+A sonda requer ligação posterior ao frame e aceites de Actor/pygame ao ampliar
+o uso. Objetos/locais, conceitos/fluxos, julgador/destinos e migração permanecem
+gates. Não há benchmark novo, melhora de latência declarada ou implantação.

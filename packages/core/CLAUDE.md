@@ -2129,3 +2129,25 @@ prova desses membros, não usa esse corpo como âncora de arquivo. O grafo de
 imports e as correspondências únicas continuam disponíveis. Isso é conservador,
 não é equivalência universal nem liberação do julgamento. Ainda faltam objetos,
 sprites, SDK implícito/star e fluxo/conceitos locais.
+
+
+## Handles de sprites em módulos próprios (10/12, motor isolado)
+
+`projectSprite` usa o mesmo endereço com arquivo/hash e instância de cada módulo
+das sondas de valor/função; não aceita resposta scalar/legacy nem objetos/SDK
+como intermediários. O SDK ORIGINAL precisa anunciar a capacidade
+`python-project-sprite-probes-v1`, além de module-probes-v1; um compilador mais
+novo não supre essa capacidade. Nunca fazer fallback de leitura nominal.
+
+A receita só prepara o alvo e o observador devolve a identidade reconhecida
+pelo adaptador de tipos do SDK. Isso não comprova origem de classe imutável,
+presença, renderização, posição, movimento nem objetivo pedagógico: antes de
+julgar, ligar o handle ao frame autoritativo e aos critérios. O reconhecedor
+existente cobre RawTurtle, Actor e pygame.Sprite; o aceite real deste lote usa
+Turtle. As outras famílias exigem qualificação específica ao ampliar o uso.
+
+O observador retém até 512 objetos emitidos por execução descartável, impedindo
+reutilização de ID entre observações. Colisão, falta do adaptador, erro de dono
+e esgotamento da cota são técnicos; objeto ausente/não reconhecido é observação
+found:false. Não trocar o storage atual pelo objeto de origem de uma cópia.
+Nenhum getter de objeto é percorrido por essa sonda.

@@ -646,3 +646,17 @@ O compilador novo tem pin próprio; o projeto conserva o SDK original. Quando
 o analisador muda, conferir também curadoria real do artefato anterior no
 job original-sdk. O arquivo pesado é baixado/carregado só no runner GitHub;
 localmente baixar apenas recibos pequenos. Não declarar latência por esse smoke.
+
+
+Sprite no storage próprio (10/12): projectSprite resolve os módulos já carregados
+com os testemunhos de origem antes de usar o reconhecedor de tipos. O observador
+conserva até 512 objetos emitidos por execução descartável, recusa IDs reutilizados
+por outro objeto e trata falhas de adaptador/origem/cota como técnicas. Fonte
+e gabarito continuam fora da sonda; reconhecer objeto não comprova estado visual.
+
+O smoke de namespace acrescenta 2 observações por cenário (4 cenários/44 no total):
+Turtle em helper/entrypoint renomeados, cópia importada preservada e substituição
+do storage original por um dicionário com x/y. O reconhecedor precisa encontrar
+a cópia real e recusar o objeto que só se parece com sprite. A origem/instância
+dos módulos é atestada nos dois percursos. O SDK novo tem capacidade explícita;
+o artefato anterior permanece imutável. Sem fallback nominal ou ativação pública.
