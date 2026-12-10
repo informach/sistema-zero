@@ -47,7 +47,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
   plataforma, incluindo apoio de acesso e escolha de visualização.
 - [x] Completar o carregador do Início com tentativas e criações, além dos cursos;
   ligar a máquina de estados às fontes reais. Preservar trabalhos locais.
-- [ ] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
+- [x] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
   aulas. Não inventar pré-requisitos, progresso, conteúdo ou bloqueios.
 - [ ] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
 - [ ] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
@@ -91,4 +91,11 @@ Review independente em `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-0
 
 Cursos, tentativas e metadados de acervo próprio independentes de licença de edição. Não abrir editor nem baixar blobs no Início. Estado adicional de retorno para histórico encerrado sem alegar conclusão ou primeira visita. Trabalho conhecido continua disponível com falha parcial; páginas só de lápides com cursor continuam incompletas. Acervo sem edição tem destino de consulta no Criar. Preferência guided/explore ordena escolhas.
 
-Review independente reviews-002: 3 achados (2 altos, 1 médio), corrigidos e revalidados. Kids 23 testes (modelo, interface, leitor, fronteiras), Core10 e cliente Members4 passaram. Biome passou. Tipo Kids havia passado antes das correções finais; uma nova execução está em andamento. Navegador e integração completa continuam no lote6.
+Review independente reviews-002: 3 achados (2 altos, 1 médio), corrigidos e revalidados. Kids 23 testes (modelo, interface, leitor, fronteiras), Core10 e cliente Members4 passaram. Biome passou. Tipos Kids passaram novamente após as correções finais. Navegador e integração completa continuam no lote6.
+
+
+## Lote 3 Aprender e trilhas
+
+Orientações distintas nas sete faixas, com exemplos/ajuda/Ouvir também para Realizador. Faixa pessoal não altera currículo da turma. Mapa progressivo e lista nas trilhas; todas etapas recebidas continuam disponíveis. Nos cursos a lista usa buildTrail e conserva travas e baús do mapa. Preferência de visualização salva com guarda do perfil. Cursos fora das trilhas continuam acessíveis em Aprender.
+
+Review independente sem achados comportamentais novos; não criou pasta vazia. Kids25 testes, Core11 e Biome passaram. Tipos Kids passaram após corrigir import Check e tipos dos mocks de fetch. Navegador e full review ficam lote6.

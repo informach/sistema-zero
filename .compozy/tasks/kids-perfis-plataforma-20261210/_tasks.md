@@ -2,7 +2,7 @@
 
 1. Contexto privado e preferências persistidas (implementado e revisado; Core/Members tipos e SQL aprovados)
 2. Início com fontes completas e estados reais (implementado, review3/3 resolvidos; testes dirigidos aprovados)
-3. Aprender e trilhas com mapa/lista
+3. Aprender e trilhas com mapa/lista (implementado, review independente sem novos achados; testes dirigidos aprovados)
 4. Páginas internas, apoios e avisos por faixa
 5. Realizador na autoria, coortes comunitárias e ranking
 6. Integração, navegador, SQL, desempenho, CI e full review
