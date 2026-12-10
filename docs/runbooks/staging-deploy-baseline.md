@@ -17,6 +17,11 @@ esperas250/1000ms. Autenticação, rate limit, certificado, redirecionamento e J
 malformado não autorizam repetição ou uso de evidência parcial. Os diagnósticos
 registram apenas categorias fechadas e identificadores públicos da leitura.
 
+A comparação readonly de10/12/2026 (`48630976439`) reproduziu40,198s de atraso
+máximo do event loop com Git síncrono e falha na leitura116. A execução assíncrona
+concluiu o mesmo histórico em64,336s, atraso máximo30ms e baseline e363 verificado.
+Não alterou bootstrap, época, paginação ou as exigências de ancestralidade.
+
 ## Ativação e bootstrap
 
 O commit que introduz `.github/staging-deploy-epoch-v1.json` deve também ativar o
