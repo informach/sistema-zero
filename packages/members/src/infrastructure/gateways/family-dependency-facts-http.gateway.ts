@@ -1,3 +1,4 @@
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   FAMILY_DEPENDENCY_FACTS_PATH,
   FamilyDependencyFactsRequestSchema,
@@ -18,22 +19,15 @@ export function createFamilyDependencyFactsHttpGateway(options: {
   return {
     async read(input, callerSignal) {
       try {
-        const start = options.clock().getTime(),
-          request = FamilyDependencyFactsRequestSchema.parse(input)
-        let last = start,
-          deadline = Math.min(start + 2000, Date.parse(request.window.validUntil))
+        const request = FamilyDependencyFactsRequestSchema.parse(input)
+        const window = createAuthorityWindow({
+          clock: options.clock,
+          parent: request.window,
+          unavailable: () => new FamilyDependencyUnavailableError(),
+        })
         const current = () => {
           callerSignal?.throwIfAborted()
-          const now = options.clock().getTime()
-          if (
-            ![start, now, deadline].every(Number.isFinite) ||
-            Date.parse(request.window.checkedAt) > start ||
-            now < last ||
-            now >= deadline
-          )
-            throw new FamilyDependencyUnavailableError()
-          last = now
-          return now
+          return window.current().getTime()
         }
         current()
         if (!options.baseUrl?.trim() || !options.internalToken?.trim())
@@ -41,7 +35,7 @@ export function createFamilyDependencyFactsHttpGateway(options: {
         const url = new URL(FAMILY_DEPENDENCY_FACTS_PATH, options.baseUrl)
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password)
           throw new FamilyDependencyUnavailableError()
-        const timeout = AbortSignal.timeout(Math.max(1, Math.floor(deadline - current())))
+        const timeout = AbortSignal.timeout(window.remainingMs())
         const signal = callerSignal ? AbortSignal.any([callerSignal, timeout]) : timeout
         const response = await (options.fetchImpl ?? fetch)(url, {
           method: 'POST',
@@ -62,7 +56,7 @@ export function createFamilyDependencyFactsHttpGateway(options: {
         )
         if (canonicalJson(frame.request) !== canonicalJson(request))
           throw new FamilyDependencyUnavailableError()
-        deadline = Math.min(deadline, Date.parse(frame.validUntil))
+        window.narrow(frame.validUntil)
         current()
         return frame
       } catch {

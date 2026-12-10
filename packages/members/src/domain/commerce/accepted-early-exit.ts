@@ -7,6 +7,7 @@ import {
   EarlyExitIntentReadRequestSchema,
   EarlyExitIntentSourceSchema,
 } from '@sistemazero/core/commerce/family-order'
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { DomainError } from '@sistemazero/core/errors'
 import { sha256Hex } from '@sistemazero/core/security'
 import { EntitlementConflictError } from '../entitlement/entitlement.errors'
@@ -21,79 +22,36 @@ export interface EarlyExitIntentReader {
 }
 /** Janela da leitura atual da intenção durável; não estende nem restaura a sessão do operador. */
 export class AcceptedEarlyExit {
-  private last: number
-  private lastMonotonic: number
-  private closed = false
   private constructor(
     readonly record: EarlyExitAcceptanceRecord,
-    private readonly deadline: number,
-    private readonly started: number,
-    private readonly startedMonotonic: number,
-    private readonly clock: () => Date,
-  ) {
-    this.last = started
-    this.lastMonotonic = startedMonotonic
-  }
+    private readonly window: AuthorityWindowClock,
+  ) {}
   static async capture(input: unknown, reader: EarlyExitIntentReader, clock: () => Date) {
-    const startedMonotonic = performance.now(),
-      delivery = AuthorizedLicenseEarlyEndV2Schema.parse(input),
-      started = clock().getTime(),
-      deadline = started + 2000
-    let last = started,
-      lastMonotonic = startedMonotonic,
-      closed = false
-    const observe = () => {
-      const at = clock().getTime(),
-        monotonic = performance.now()
-      if (
-        closed ||
-        !Number.isFinite(startedMonotonic) ||
-        !Number.isFinite(at) ||
-        !Number.isFinite(monotonic) ||
-        at < last ||
-        at >= deadline ||
-        monotonic < lastMonotonic ||
-        monotonic - startedMonotonic >= deadline - started
-      ) {
-        closed = true
-        throw new EarlyExitIntentUnavailableError()
-      }
-      last = at
-      lastMonotonic = monotonic
-      return at
-    }
-    observe()
+    const window = createAuthorityWindow({
+      clock,
+      unavailable: () => new EarlyExitIntentUnavailableError(),
+    })
+    const delivery = AuthorizedLicenseEarlyEndV2Schema.parse(input)
+    window.current()
     const request = EarlyExitIntentReadRequestSchema.parse({
       purpose: 'family_early_exit_intent_v2',
       nonce: crypto.randomUUID(),
       delivery,
-      window: {
-        checkedAt: new Date(started).toISOString(),
-        validUntil: new Date(deadline).toISOString(),
-      },
+      window: window.snapshot(),
     })
     let raw: unknown
     try {
-      const at = observe()
-      raw = await reader.read(
-        request,
-        Math.max(
-          1,
-          Math.floor(
-            Math.min(deadline - at, deadline - started - (lastMonotonic - startedMonotonic)),
-          ),
-        ),
-      )
+      raw = await reader.read(request, window.remainingMs())
     } catch {
       throw new EarlyExitIntentUnavailableError()
     }
-    observe()
+    const at = window.current().getTime()
     const parsed = EarlyExitIntentSourceSchema.safeParse(raw)
     if (
       !parsed.success ||
       JSON.stringify(parsed.data.request) !== JSON.stringify(request) ||
       parsed.data.snapshotHash !== sha256Hex(canonicalEarlyExitIntentSource(parsed.data)) ||
-      Date.parse(parsed.data.checkedAt) > last
+      Date.parse(parsed.data.checkedAt) > at
     )
       throw new EarlyExitIntentUnavailableError()
     if (parsed.data.decision.state !== 'accepted')
@@ -103,48 +61,14 @@ export class AcceptedEarlyExit {
     const record = parsed.data.decision.record
     if (record.recordHash !== sha256Hex(canonicalEarlyExitAcceptance(record)))
       throw new EarlyExitIntentUnavailableError()
-    const current = new AcceptedEarlyExit(
-      record,
-      Math.min(deadline, Date.parse(parsed.data.validUntil)),
-      started,
-      startedMonotonic,
-      clock,
-    )
-    current.last = last
-    current.lastMonotonic = lastMonotonic
-    current.assertCurrent()
-    return current
+    window.narrow(parsed.data.validUntil)
+    return new AcceptedEarlyExit(record, window)
   }
   assertCurrent() {
-    const at = this.clock().getTime(),
-      monotonic = performance.now()
-    if (
-      this.closed ||
-      !Number.isFinite(at) ||
-      !Number.isFinite(monotonic) ||
-      at < this.last ||
-      at < this.started ||
-      at >= this.deadline ||
-      monotonic < this.lastMonotonic ||
-      monotonic - this.startedMonotonic >= this.deadline - this.started
-    ) {
-      this.closed = true
-      throw new EarlyExitIntentUnavailableError()
-    }
-    this.last = at
-    this.lastMonotonic = monotonic
+    this.window.current()
   }
   remainingMs() {
-    this.assertCurrent()
-    return Math.max(
-      1,
-      Math.floor(
-        Math.min(
-          this.deadline - this.last,
-          this.deadline - this.started - (this.lastMonotonic - this.startedMonotonic),
-        ),
-      ),
-    )
+    return this.window.remainingMs()
   }
   assertCommand(command: {
     operationId: string
