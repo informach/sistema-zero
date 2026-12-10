@@ -74,7 +74,8 @@ def install(mission=False):
                   sprite.RenderUpdates, sprite.OrderedUpdates, sprite.LayeredUpdates,
                   sprite.RenderPlain, sprite.RenderClear)
         for owner in (sprite.AbstractGroup, sprite.RenderUpdates, sprite.LayeredUpdates):
-            owner.draw = _observe_group_draw(owner.draw, members, groups)
+            owner.draw = _observe_group_draw(owner.draw, members, groups,
+                                             pygame.display.get_surface, pygame.Rect)
     display, event, key, mouse, time = (pygame.display, pygame.event, pygame.key, pygame.mouse,
                                         pygame.time)
     for owner, names in ((pygame, ('init', 'quit')),
@@ -129,7 +130,7 @@ def install(mission=False):
     mixer.install(pygame)
 
 
-def _observe_group_draw(draw, member_methods, group_types):
+def _observe_group_draw(draw, member_methods, group_types, display_surface, rect_type):
     @wraps(draw)
     def observed(group, surface, *args, **kwargs):
         group_type = type(group)
@@ -137,19 +138,25 @@ def _observe_group_draw(draw, member_methods, group_types):
                  and 'sprites' not in vars(group)
                  and group_type.sprites in member_methods
                  and type(group.spritedict) is dict
-                 and surface is pygame.display.get_surface())
+                 and surface is display_surface())
         members = group_type.sprites(group) if track else ()
         if len(members) > MAX_TRACKED_SPRITES:
             raise RuntimeError('Muitos sprites gráficos para observar.')
         result = draw(group, surface, *args, **kwargs)
         if track:
-            for sprite in members:
-                rect = group.spritedict.get(sprite)
+            if len(group.spritedict) > MAX_TRACKED_SPRITES:
+                raise RuntimeError('Muitos sprites gráficos para observar.')
+            identities = {id(sprite) for sprite in members}
+            # Iterating the native dict does not call Sprite.__hash__/__eq__
+            # again, unlike a second lookup by the learner's sprite object.
+            for sprite, rect in group.spritedict.items():
+                identity = id(sprite)
+                if identity not in identities:
+                    continue
                 # This is the clipped rectangle returned by SDL's real blit,
                 # not another read of sprite.rect (which could have a getter).
-                if not isinstance(rect, pygame.Rect) or rect.width <= 0 or rect.height <= 0:
+                if type(rect) is not rect_type or rect.width <= 0 or rect.height <= 0:
                     continue
-                identity = id(sprite)
                 if identity not in _pending_draws and len(_pending_draws) >= MAX_TRACKED_SPRITES:
                     raise RuntimeError('Muitos sprites gráficos para observar.')
                 center = tuple(float(value) for value in rect.center)

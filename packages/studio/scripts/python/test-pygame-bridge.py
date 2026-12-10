@@ -267,6 +267,24 @@ pygame.display.flip()
 assert id(player) not in pose_ids()
 custom_group.empty()
 
+hash_calls = []
+class HashedPlayer(Jogador):
+    def __hash__(self):
+        hash_calls.append(1)
+        return id(self)
+hashed_player = HashedPlayer()
+hashed_group = pygame.sprite.Group(hashed_player)
+hash_calls.clear()
+pygame.sprite.Group.draw.__wrapped__(hashed_group, screen)
+native_hash_count = len(hash_calls)
+pygame.display.flip()
+hash_calls.clear()
+hashed_group.draw(screen)
+assert len(hash_calls) == native_hash_count, 'observation must not call Sprite.__hash__ again'
+pygame.display.flip()
+assert id(hashed_player) in pose_ids()
+hashed_group.empty()
+
 # A fully clipped draw is absent; repeated draws at different positions are ambiguous.
 player.rect.center = (-100, -100)
 group.draw(screen)
