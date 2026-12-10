@@ -63,11 +63,7 @@ test('function probes preserve cases and cannot cross into legacy reports or ano
     instances: [1, 2],
     cases: [{ ok: true, value: 5 }],
   }
-  expect(verifyStudioPythonMissionObservation(report, probe)).toHaveProperty('observed.objectId', 7)
-  expect(verifyStudioPythonMissionObservation(report, probe)).toHaveProperty(
-    'type',
-    'projectSprite',
-  )
+  expect(verifyStudioPythonMissionObservation(report, probe)).toEqual(report)
   for (const changed of [
     { ...report, type: 'functionReturns' },
     { ...report, id: 'other' },
