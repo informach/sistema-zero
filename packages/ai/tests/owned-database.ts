@@ -5,11 +5,17 @@ import postgres from 'postgres'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 
 export const aiTestDatabaseUrl = process.env.AI_TEST_DATABASE_URL
-export function aiBootstrapUrl(raw: string) {
+export function aiBootstrapUrl(raw: string, allocatedPort?: string) {
   const url = new URL(raw)
+  const servicePort =
+    allocatedPort !== undefined &&
+    /^\d{1,5}$/.test(allocatedPort) &&
+    Number(allocatedPort) >= 1 &&
+    Number(allocatedPort) <= 65535 &&
+    url.port === allocatedPort
   const target =
     (url.port === '15480' && url.pathname === '/fase1_auth') ||
-    (url.port === '55432' && url.pathname === '/sistemazero')
+    ((url.port === '55432' || servicePort) && url.pathname === '/sistemazero')
   if (
     !['postgres:', 'postgresql:'].includes(url.protocol) ||
     !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) ||
@@ -21,7 +27,7 @@ export function aiBootstrapUrl(raw: string) {
 /** Bootstrap connection is used only to create/drop this GUID. Never migrate the named base. */
 export async function openAiDatabase() {
   if (!aiTestDatabaseUrl) throw new Error('AI_TEST_DATABASE_URL required')
-  const url = aiBootstrapUrl(aiTestDatabaseUrl)
+  const url = aiBootstrapUrl(aiTestDatabaseUrl, process.env.AI_TEST_BOOTSTRAP_PORT)
   const name = `ai_review_${randomUUID().replaceAll('-', '')}`
   if (!/^ai_review_[a-f0-9]{32}$/.test(name)) throw new Error('Invalid owned database name')
   url.pathname = '/postgres'

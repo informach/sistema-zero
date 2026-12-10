@@ -48,6 +48,15 @@ test('não aponta a suíte para banco remoto nem aceita porta, flags ou arquivo 
   ).toThrow()
 })
 
+test('AI recebe a porta explícita para o bootstrap que só cria seu banco GUID', () => {
+  const bound = bindPostgresServiceEnvironment(
+    { AI_TEST_DATABASE_URL: 'postgres://qa:qa@127.0.0.1:55432/sistemazero' },
+    '32791',
+    '55432',
+  )
+  expect(bound.AI_TEST_BOOTSTRAP_PORT).toBe('32791')
+})
+
 test('CLI real grava as variáveis do passo seguinte sem imprimir endereços ou credenciais', () => {
   const folder = mkdtempSync(join(tmpdir(), 'sz-postgres-env-'))
   const envFile = join(folder, 'github-env')
@@ -92,7 +101,10 @@ test('todos os contratos do workflow passam a usar o serviço alocado sem perder
   expect(entries.length).toBeGreaterThan(0)
   for (const entry of entries) {
     const bound = bindPostgresServiceEnvironment(entry.database_env, '32791', entry.port)
-    expect(Object.keys(bound)).toEqual(Object.keys(entry.database_env))
+    expect(Object.keys(bound)).toEqual([
+      ...Object.keys(entry.database_env),
+      ...(entry.database_env.AI_TEST_DATABASE_URL ? ['AI_TEST_BOOTSTRAP_PORT'] : []),
+    ])
     for (const [name, value] of Object.entries(entry.database_env)) {
       if (!name.endsWith('DATABASE_URL')) expect(bound[name]).toBe(value)
       else {

@@ -44,6 +44,7 @@ export function bindPostgresServiceEnvironment(input, allocatedPort, declaredPor
     }
   }
   if (databases === 0) throw new Error('Nenhum banco SQL declarado.')
+  if (result.AI_TEST_DATABASE_URL) result.AI_TEST_BOOTSTRAP_PORT = String(allocatedPort)
   return result
 }
 
