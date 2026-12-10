@@ -18,7 +18,7 @@ pelos cursos. Concessão, instalação e evidência de aprendizagem são decisõ
 - [x] Molda: adaptação de apresentação e revisão do lote.
 - [x] Estúdio: apresentação, essenciais duráveis e revisão do lote.
 - [x] Pensa livre persistido, assistência opcional e revisão do lote.
-- [ ] Integração completa e revisão final.
+- [x] Integração completa e revisão final.
 
 Não iniciar o lote seguinte antes de encerrar o anterior. Não interpretar a cobertura das
 configurações do Core como entrega dos quatro editores. Nada foi implantado por este trabalho.
@@ -351,3 +351,34 @@ As listas reais do Playwright conferem 77 casos: 39 + 38, união exata e nenhuma
 omissão. Passaram 131 testes das guardas de CI/promoção (847 asserções), incluindo a recusa de
 cada shard com falha. Biome e diff-check passaram. A alteração é de distribuição do CI;
 nenhum código de aplicação mudou. A prova remota ainda deve validar o workflow consolidado.
+
+## Fechamento da integração e revisão final
+
+Código qualificado: `7b90a17e8c178bf814fdb24abcd8b9dc59a4f7f5`, com staging integrada até
+`d233ea0099`. A integração das correções concorrentes ocorreu sem conflitos; passaram 211
+testes das guardas de CI/promoção e 26 testes do cadastro e da área parental. O fetch final
+não encontrou correções novas pendentes. Os seis lotes estão concluídos.
+
+[CI completo 48598179879](https://github.com/informach/sistema-zero/actions/runs/48598179879):
+resultado final aprovado, 30 grupos com sucesso. Inclui todos os tipos, suites de serviços,
+Estúdio e seu orçamento inicial, Chromium completo, Firefox nos dois shards e com WebGL,
+WebKit, persistência macOS, Windows, Kids, sandbox e PostgreSQL real. Os 13 checks automáticos
+do PR também passaram, incluindo dez mil blocos, contratos de política e palcos 2D/3D.
+
+A primeira tentativa desse CI teve dois timeouts de 60 s na preparação de bancos descartáveis
+de Members. Repetidos somente banco e agregador, no mesmo SHA, sem mudar código ou limites;
+Members, Pensa com API/SQL reais e Auth terminaram com sucesso. A reprodução local dos dois
+arquivos passou sete testes (43 asserções, 11,85 s). A conexão local precisou de `TimeZone=UTC`,
+conforme o contrato da leitura histórica; o cluster Windows usava `America/Sao_Paulo`.
+O diagnóstico temporário foi removido antes do fechamento, sem alterações nos arquivos de teste.
+
+A revisão final conferiu as 28 apresentações e suas capturas desktop/tablet, preservação de
+tokens e componentes, compatibilidade de presets/documentos, troca e isolamento de perfis,
+apoios opcionais, criação livre e curadoria de aula. Conferiu também os essenciais de
+programação, união curso/faixa, instalação explícita, exclusividade existente, retenção,
+ausência de celebração por faixa e aprendizagem baseada em fatos. O estudo da equipe usa as
+mesmas regras pedagógicas e parentais; apenas dispensa comercial e perfis ilimitados diferem.
+Pensa mantém quadro privado persistido, histórico anterior e assistência opcional autorizada.
+
+Este registro de fechamento é a única alteração posterior ao SHA qualificado. Nenhuma
+implantação em staging ou produção foi realizada por esta frente. Entrega no PR #340.
