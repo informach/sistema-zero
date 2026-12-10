@@ -329,6 +329,47 @@ export const seeds = [
       'Nesse computador, se aparecer Quem vai entrar?, a criança clica em Eu sou criador(a) e escolhe o próprio perfil. Os perfis, as criações e o progresso continuam guardados.',
     ].join('\n\n'),
   },
+  // Compra de curso PARA PAIS (10/12/2026): quem compra assiste na própria área dos pais, sem
+  // criança nem aparelho, e entra com o código do e-mail. Novo ou recorrente, sem link de senha.
+  // `link` = `<familia>/login?next=/cursos/<slug>` (com sessão, abre direto o curso). A entrada do
+  // Família abre na senha: o texto manda escolher "Com código no e-mail" (rótulo real da tela).
+  {
+    key: 'parents-course-access',
+    channel: 'email' as const,
+    name: 'Curso para pais liberado (e-mail)',
+    subject: '{{nome}}, seu curso já está liberado',
+    variables: ['nome', 'curso', 'link'],
+    body: emailLayout({
+      preheader: 'Entre com o código que chega no seu e-mail e assista à primeira aula.',
+      title: 'Compra confirmada! Seu curso está liberado',
+      content: [
+        p(
+          'Olá, {{nome}}! Sua compra foi confirmada e o curso <strong>{{curso}}</strong> já está na sua conta, em Cursos para pais.',
+        ),
+        p(
+          'Para assistir, toque no botão abaixo e escolha <strong>Com código no e-mail</strong>. Digite o e-mail desta compra e toque em <strong>Enviar código</strong>: um código de 6 números chega neste e-mail em alguns segundos. Digite o código e toque em <strong>Entrar</strong>. O curso abre logo em seguida.',
+        ),
+        p('Você não precisa criar senha nem cadastrar criança para assistir.'),
+        ctaButton('Assistir ao curso', '{{link}}'),
+        divider,
+        small('Não achou o código? Confira também as pastas Spam e Promoções.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque uma compra foi realizada com este endereço.',
+    }),
+  },
+  {
+    key: 'parents-course-access',
+    channel: 'whatsapp' as const,
+    name: 'Curso para pais liberado (WhatsApp)',
+    variables: ['nome', 'curso', 'link'],
+    body: [
+      'Olá, {{nome}}! Sua compra foi confirmada e o curso {{curso}} já está liberado na sua conta, em Cursos para pais.',
+      'Para assistir, abra o link abaixo e escolha Com código no e-mail. Digite o e-mail da compra, toque em Enviar código, digite o código de 6 números que chega no seu e-mail e toque em Entrar.',
+      '{{link}}',
+      'Você não precisa criar senha nem cadastrar criança para assistir.',
+    ].join('\n\n'),
+  },
   {
     key: 'welcome',
     channel: 'email' as const,

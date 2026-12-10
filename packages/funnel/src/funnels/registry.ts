@@ -268,6 +268,13 @@ export interface FunnelDef {
    */
   giftCourses?: readonly string[]
   /**
+   * Slug do curso PARA PAIS que a compra libera (10/12/2026), visto pelo próprio comprador em
+   * `<kids>/pais/cursos/<slug>`. Com ele, as boas-vindas saem no `parents-course-access` (nome
+   * do curso, entrada com código, link direto ao curso) e não no `kids-welcome`, que manda
+   * adicionar criança e autorizar aparelho.
+   */
+  parentsCourseSlug?: string
+  /**
    * Apelido do curso no link curto do embaixador (25/11/2026): `/i/<código>/<apelido>` (página de
    * venda), `/i/<código>/<apelido>/pagamento` (checkout) e `/i/<código>/<apelido>/presente`
    * (presente). Único por público; o mesmo apelido nos dois públicos (o público vem do código).
@@ -369,6 +376,16 @@ export function getFunnelByKey(key: string | null | undefined): FunnelDef | null
  */
 export function isDesafioFunnel(key: string | null | undefined): boolean {
   return key === DESAFIO_PRIMEIRO_JOGO.key || key === DESAFIO_ADULTO.key
+}
+
+/** O curso para pais que o funil vende (slug e nome), ou `null` quando o funil não é de pais. */
+export function parentsCourseOf(
+  key: string | null | undefined,
+): { slug: string; title: string } | null {
+  if (!key || !Object.hasOwn(FUNNELS, key)) return null
+  const funnel = FUNNELS[key]
+  if (!funnel?.parentsCourseSlug) return null
+  return { slug: funnel.parentsCourseSlug, title: funnel.productName }
 }
 
 /** True se `value` é uma chave de funil conhecida (validação de entrada do cliente). */
