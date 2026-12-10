@@ -25,6 +25,13 @@ export interface SendWorkerConfig {
   emailBatchSize: number
   /** Máximo de envios de WhatsApp por tick. */
   whatsappBatchSize: number
+  /**
+   * Quanto uma mensagem de WhatsApp pode esperar na fila, contado da hora em que ficou devida.
+   * Passou disso, ela vira FAILED (`STALE_QUEUE`) sem chamar a Evolution: com o número fora do ar
+   * por dias (13/10 a 10/12/2026), a reconexão mandaria de uma vez boas-vindas velhas, com link de
+   * senha vencido ou já usado. O e-mail da mesma mensagem já saiu na hora.
+   */
+  whatsappMaxQueueAgeMs: number
   /** Reserva (lease) da lane entre o claim e a confirmação do envio (ms). */
   laneLeaseMs: number
   /** Lease do claim de MENSAGEM (reaper de SENDING preso — ver repositório). */
@@ -285,6 +292,20 @@ export class SendWorker {
     // Claim zumbi re-reivindicado além do teto: falha em vez de re-enviar p/ sempre.
     if (message.state.attempts >= message.state.maxAttempts) {
       message.markFailed({ reason: 'Tentativas esgotadas (lease de claim vencido)', now })
+      await this.deps.messages.update(message)
+      await this.deps.instances.delayLane(lane.id, this.deps.clock.now())
+      return
+    }
+    // Fila parada (número desconectado): mensagem velha demais não sai atrasada.
+    if (
+      now.getTime() - message.state.scheduledAt.getTime() >
+      this.deps.config.whatsappMaxQueueAgeMs
+    ) {
+      message.markFailed({
+        reason: 'Ficou na fila além do prazo (WhatsApp fora do ar) e não foi enviada',
+        code: 'STALE_QUEUE',
+        now,
+      })
       await this.deps.messages.update(message)
       await this.deps.instances.delayLane(lane.id, this.deps.clock.now())
       return

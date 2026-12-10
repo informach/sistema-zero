@@ -1,5 +1,5 @@
 import type { FunnelRepo, Lead } from '../db/repo'
-import { isDesafioFunnel } from '../funnels/registry'
+import { isDesafioFunnel, parentsCourseOf } from '../funnels/registry'
 import {
   computeFixedAccessExpiry,
   fixedAccessFromSnapshot,
@@ -77,14 +77,29 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         })
       }
 
-      // Resolve o conteúdo por tipo de comprador. No NOVO, emite o token de senha
-      // (e libera o claim se falhar — nada saiu). No RECORRENTE, não há token.
       let templateKey: string
       let link: string
       let keyPrefix: string
-      let action: string
-      let guidance: string
-      if (lead.buyerIsNew) {
+      let action = ''
+      let guidance = ''
+      let variables: Record<string, string>
+      let fallbackKey: string | undefined
+      const parentsCourse = parentsCourseOf(lead.funnel)
+      if (parentsCourse) {
+        // Curso PARA PAIS (10/12/2026): quem compra estuda na própria área dos pais, sem criança
+        // nem aparelho. Entra com o código do e-mail (a senha é opcional desde 15/11/2026), então
+        // não há token de senha, novo ou recorrente. O link abre o curso; sem sessão, o proxy leva
+        // à entrada dos responsáveis com `next` e o código devolve a pessoa ao curso. Antes saía o
+        // `kids-welcome` (Adicionar criança, Autorizar aparelho), que nem citava o curso.
+        templateKey = 'parents-course-access'
+        keyPrefix = 'parents-course-access'
+        link = `${baseUrl}/pais/cursos/${encodeURIComponent(parentsCourse.slug)}`
+        variables = { nome: firstName, curso: parentsCourse.title, link }
+        // Messaging ainda sem a chave nova (deploys fora de ordem): o aviso de acesso sem token.
+        fallbackKey = 'kids-new-access'
+      } else if (lead.buyerIsNew) {
+        // Resolve o conteúdo por tipo de comprador. No NOVO, emite o token de senha
+        // (e libera o claim se falhar — nada saiu). No RECORRENTE, não há token.
         const tokenRes = await deps.gateway.createPasswordToken(lead.email)
         const token = readToken(tokenRes.body)
         if (tokenRes.status !== 201 || !token) {
@@ -100,6 +115,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         // A conta nova nasce SEM perfil: primeiro "Adicionar criança", depois o aparelho.
         guidance =
           'Crie sua senha e entre como responsável. Na Área dos pais, clique em Adicionar criança, preencha os dados e clique em Salvar. Na página da criança, clique em Autorizar aparelho para liberar o computador dela. Nesse computador, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e entra no próprio perfil.'
+        variables = { nome: firstName, link }
       } else {
         templateKey = isKids ? 'kids-new-access' : 'new-access'
         link = `${baseUrl}${isKids ? '/login/responsavel' : '/cursos'}`
@@ -107,12 +123,11 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         action = 'Abrir a área dos pais'
         guidance =
           'Entre como responsável com o código enviado ao seu e-mail ou com sua senha. Na Área dos pais, clique em Acesso nos aparelhos no cartão da criança (ou em Adicionar criança, se ela ainda não tem perfil) e confira se o computador dela está Liberado. No computador autorizado, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e começa o Desafio.'
+        variables = { nome: firstName, link }
       }
 
-      const variables: Record<string, string> = { nome: firstName, link }
       // Reserva do Desafio adulto: a chave genérica do mesmo comprador (`welcome` com o link de
       // senha, `new-access` com `/cursos`), se o Messaging ainda não tiver a chave nova.
-      let fallbackKey: string | undefined
       if (challengeAccess && isKids) {
         templateKey = 'challenge-access-approved'
         keyPrefix = 'challenge-access-approved'

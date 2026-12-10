@@ -47,7 +47,7 @@ const OBRIGADO: FunnelObrigado = {
   titulo: 'Seu curso está confirmado.',
   intro: 'O próximo passo é abrir a primeira aula na área dos pais.',
   acesso:
-    'Se já tem conta no Sistema Zero Kids, entre como responsável com seu acesso habitual. No primeiro acesso, siga as instruções enviadas ao e-mail da compra para criar a senha.',
+    'Entre como responsável com o e-mail da compra. Um código de acesso chega nesse e-mail, e não é preciso criar senha nem cadastrar criança. Se já tem conta no Sistema Zero Kids, pode usar o seu acesso de sempre.',
   passosTitulo: 'Os primeiros passos',
   botao: 'Entrar na área dos pais →',
   entrega: [
@@ -60,7 +60,7 @@ const OBRIGADO: FunnelObrigado = {
     {
       titulo: 'Entre com o e-mail da compra',
       texto:
-        'No primeiro acesso, siga as instruções para criar sua senha. Confira também a caixa de spam.',
+        'Na entrada dos responsáveis, digite o e-mail e toque em Enviar código. O código chega em alguns segundos. Confira também a caixa de spam.',
     },
     {
       titulo: 'Abra Cursos para pais',
@@ -81,6 +81,7 @@ export const AUTISMO_FRUSTRACOES: FunnelDef = {
   basePath: '/kids/como-ajudar-seu-filho-autista-nas-frustracoes',
   productName: CURSO_PAIS_AUTISMO_TITULO,
   productSku: CURSO_PAIS_AUTISMO_SLUG,
+  parentsCourseSlug: CURSO_PAIS_AUTISMO_SLUG,
   apelido: 'frustracoes',
   imagesBase: '/img/como-ajudar-seu-filho-autista',
   checkoutImage: 'checkout-capa.webp',

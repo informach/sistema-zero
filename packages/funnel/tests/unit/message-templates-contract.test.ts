@@ -13,7 +13,7 @@ const SRC = fileURLToPath(new URL('../../src/', import.meta.url))
 
 /** Chaves com forma de template nos arquivos que chamam o Messaging. */
 const TEMPLATE_LITERAL =
-  /'((?:kids|referrals|challenge|subscription)-[a-z0-9-]+|welcome|new-access)'/g
+  /'((?:kids|referrals|challenge|subscription|parents)-[a-z0-9-]+|welcome|new-access)'/g
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -62,6 +62,7 @@ describe('templates do Messaging usados pelo Funil', () => {
       'kids-welcome',
       'kids-new-access',
       'challenge-access-approved',
+      'parents-course-access',
     ])
       expect(used).toContain(key)
     expect(used).not.toContain('subscription-charge-failed')
