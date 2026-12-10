@@ -161,3 +161,19 @@ test('native issue reasons, import origins and definition scopes cannot be omitt
   ])
     expect(StudioPythonBindingsSchema.safeParse(raw).success).toBe(false)
 })
+
+test('bound member evidence detaches lexical roots and separates member tokens from literal shapes', () => {
+  const raw = {
+    ...empty(),
+    symbols: [symbol()],
+    accesses: {
+      version: 1,
+      items: [{ id: 'a0', scope: 's0', binding: 'b0', path: ['value'], mode: 'read' }],
+    },
+  }
+  raw.symbols[0]!.definitions[0]!.tokens.push(['access', 'a0'])
+  const parsed = StudioPythonBindingsSchema.parse(raw)
+  raw.accesses.items[0]!.path[0] = 'changed'
+  expect(parsed.accesses?.items[0]?.path).toEqual(['value'])
+  expect(parsed.symbols[0]?.definitions[0]?.tokens).toContainEqual(['access', 'a0'])
+})

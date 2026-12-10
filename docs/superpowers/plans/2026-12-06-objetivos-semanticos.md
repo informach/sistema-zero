@@ -2181,3 +2181,21 @@ Core/SDK é nativa. Isso não substitui o aceite público do serviço integrado.
 Plano, QA e contratos locais atualizados; nenhum deploy parcial do motor.
 Próximo recorte: evidência nativa para normalizar atributos dentro das assinaturas
 sem substituir grafia em hashes; depois objetos/SDK implícito e fluxos restantes.
+
+
+#### Em execução — atributos em assinaturas nativas Python (10/12)
+
+Separar do hash os acessos a atributos com raiz vinculada pelo compilador.
+Tabela nativa versionada de acessos/escopos/raízes/modos, tokens por identidade
+local e limites compartilhados; não substituir strings dentro dos hashes.
+O leitor confere referências e escopos antes de usar o grafo. O resolvedor
+normaliza apenas a origem comprovada pelo namespace/SDK e pelos papéis; acessos
+locais/objetos sem prova ficam sem assinatura, sem fallback nominal ou aprovação.
+
+O compilador precisa anunciar o novo contrato e entregar a tabela em todos os
+relatórios usados pelo consumidor. A seleção do compilador é independente do
+SDK original do projeto: fontes, runtime, revisões e progresso dos alunos não
+são migrados. Testar nomes de membros distintos em duas funções equivalentes,
+raízes sombreadas, operações read/write/update/delete e controles errados.
+Qualificar no CPython nativo, leitor destacado, serviço privado e imagem real;
+testes/compilação/geração somente no GitHub. Sem implantação parcial.

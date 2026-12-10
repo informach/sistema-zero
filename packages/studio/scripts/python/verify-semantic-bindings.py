@@ -133,12 +133,35 @@ class BindingEvidence(unittest.TestCase):
         self.assertEqual(memory["scope"],"s0")
         self.assertNotEqual(memory["definitions"][0]["scope"],"s0")
 
+    def test_bound_member_paths_are_separate_native_tokens_not_literal_hashes(self):
+        one=self.evidence("import helper as box\ndef run(x): return box.left(x)\n")
+        two=self.evidence("import helper as box\ndef run(x): return box.right(x)\n")
+        self.assertIn("accesses",one)
+        self.assertEqual(one["accesses"]["version"],1)
+        self.assertEqual([a["path"] for a in one["accesses"]["items"]],[["left"]])
+        self.assertEqual([a["path"] for a in two["accesses"]["items"]],[["right"]])
+        first=next(b for b in one["symbols"] if b["name"]=="run")
+        second=next(b for b in two["symbols"] if b["name"]=="run")
+        self.assertEqual(first["definitions"],second["definitions"])
+        self.assertTrue(any(kind=="access" for kind,_ in first["definitions"][0]["tokens"]))
+
+    def test_member_accesses_keep_shadowed_roots_and_native_read_write_modes(self):
+        facts=self.evidence("import helper as box\ndef run(box): return box.value\nbox.value=1\nbox.value+=1\ndel box.value\n")
+        accesses=facts["accesses"]["items"]
+        # Assignment/deletion without a declared binding is not a role definition;
+        # the module access inventory still retains these native operations.
+        self.assertEqual({item["mode"] for item in accesses},{"read","write","update","delete"})
+        symbols={s["id"]:s for s in facts["symbols"]}
+        roots=[symbols[item["binding"]] for item in accesses]
+        self.assertEqual({s["scope"]=="s0" for s in roots},{True,False})
+        self.assertTrue(all(item["scope"] in {s["id"] for s in facts["scopes"]} for item in accesses))
+
     def test_role_resolver_native_fixtures(self):
-        def case(identity, models, source, name, kind="variable", target=None, status="mapped", observed=None, args=None, path="main.py", extra=None):
+        def case(identity, models, source, name, kind="variable", target=None, status="mapped", observed=None, args=None, path="main.py", extra=None, model_extra=None):
             current=[{"path":path,"bindings":self.evidence(source,path)}]
             if extra:
                 current.extend({"path":p,"bindings":self.evidence(code,p)} for p,code in extra.items())
-            ROLE_CASES.append({"id":identity,"current":current,"references":[[{"path":path,"bindings":self.evidence(model,path)}] for model in models],"source":source,"request":{"file":path,"name":name,"kind":kind},"expected":{"status":status,"name":target,"observed":observed,"args":args}})
+            ROLE_CASES.append({"id":identity,"current":current,"references":[[{"path":path,"bindings":self.evidence(model,path)}, *[{"path":p,"bindings":self.evidence(code,p)} for p,code in (model_extra or {}).items()]] for model in models],"source":source,"request":{"file":path,"name":name,"kind":kind},"expected":{"status":status,"name":target,"observed":observed,"args":args}})
         case("renamed-memory",["hasKey=False\n"],"canOpen=False\n","hasKey",target="canOpen",observed=False)
         case("incorrect-value-is-still-only-a-target",["hasKey=False\n"],"canOpen=True\n","hasKey",target="canOpen",observed=True)
         case("different-correct-algorithm",["def double(n): return n*2\n"],"def twice(x): return x+x\n","double","function","twice",observed=8,args=[4])
@@ -167,6 +190,8 @@ class BindingEvidence(unittest.TestCase):
         child="".join("b"+str(i)+"=False\n" for i in range(700))
         case("ambiguous-unrelated-memories-stay-linear",[private+"def calculate(n): return n*2\n"],child+"def twice(x): return x*2\n","calculate","function","twice",observed=8,args=[4])
         case("recursive-private-function",["def count(n): return 0 if n==0 else count(n-1)+1\n"],"def steps(value): return 0 if value==0 else steps(value-1)+1\n","count","function","steps",observed=4,args=[4])
+        case("renamed-member-in-function-body",["import helper as tools\ndef first(x): return tools.double(x)\ndef other(x): return tools.triple(x)\n"],"import helper as box\ndef three(x): return box.triplo(x)\ndef two(x): return box.dobrar(x)\n","first","function","two",extra={"helper.py":"def triplo(x): return x*3\ndef dobrar(x): return x*2\n"},model_extra={"helper.py":"def double(n): return n*2\ndef triple(n): return n*3\n"})
+
 
     def test_no_import_or_learner_code_executes(self):
         facts=self.evidence("import absent_student_package\nraise RuntimeError('never execute')\nwhile True: pass\n")
