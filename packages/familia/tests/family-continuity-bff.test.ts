@@ -24,17 +24,24 @@ const ownership = {
 function setup(session: SessionUser | null = user) {
   let reply: GatewayResponse<unknown> = { status: 200, body: { ownership: null } }
   const calls: { path: string; body?: unknown; method?: string }[] = []
+  const signals: (AbortSignal | undefined)[] = []
   const routes = createFamilyContinuityRoutes({
     getSession: async () => session,
     clock: () => now,
-    gatewayFetch: async <T>(path: string, opts?: { body?: unknown; method?: string }) => {
-      calls.push({ path, ...opts })
+    gatewayFetch: async <T>(
+      path: string,
+      opts?: { body?: unknown; method?: string; signal?: AbortSignal },
+    ) => {
+      const { signal, ...command } = opts ?? {}
+      signals.push(signal)
+      calls.push({ path, ...command })
       return reply as GatewayResponse<T>
     },
   })
   return {
     routes,
     calls,
+    signals,
     respond: (value: GatewayResponse<unknown>) => {
       reply = value
     },
@@ -59,6 +66,9 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   ]) {
     const f = setup(session)
     const handlers = [
+      f.routes.removal.GET,
+      f.routes.removal.POST,
+      f.routes.cancelRemoval.POST,
       f.routes.consentReview.POST,
       f.routes.consents.POST,
       f.routes.studyGrants.GET,
@@ -84,6 +94,91 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   expect((await f.routes.studyGrants.GET(request(undefined, randomUUID()))).status).toBe(409)
   expect((await f.routes.studyGrants.DELETE(request({}, randomUUID()))).status).toBe(409)
   expect(f.calls).toEqual([])
+})
+
+test('exclusão própria não transforma indisponibilidade em ausência e correlaciona pedido e desistência', async () => {
+  const f = setup(),
+    operationId = randomUUID(),
+    query = `?profileId=${profileId}`
+  f.respond({ status: 200, body: { removal: null } })
+  expect(
+    await (await f.routes.removal.GET(request(undefined, user.regularSessionId, query))).json(),
+  ).toEqual({ removal: null })
+  f.respond({ status: 500, body: { removal: null } })
+  expect(
+    (await f.routes.removal.GET(request(undefined, user.regularSessionId, query))).status,
+  ).toBe(503)
+  const command = { profileId, operationId, acknowledged: true }
+  const removal = {
+    operationId,
+    target: { kind: 'learner_profile', profileId },
+    state: 'scheduled',
+    requestedAt: new Date(now).toISOString(),
+    eraseAfter: new Date(now + 7 * 86_400_000).toISOString(),
+    cancelledAt: null,
+    finalizedAt: null,
+  }
+  f.respond({ status: 200, body: { removal } })
+  expect(await (await f.routes.removal.POST(request(command))).json()).toEqual({ removal })
+  expect(f.calls.at(-1)).toEqual({
+    path: `/auth/family-continuity/profiles/${profileId}/removal`,
+    method: 'POST',
+    body: { operationId, acknowledged: true },
+  })
+  for (const changed of [
+    { ...removal, operationId: randomUUID() },
+    { ...removal, target: { ...removal.target, profileId: randomUUID() } },
+    null,
+  ]) {
+    f.respond({ status: 200, body: { removal: changed } })
+    expect((await f.routes.removal.POST(request(command))).status).toBe(502)
+  }
+  const count = f.calls.length
+  expect((await f.routes.removal.POST(request({ ...command, acknowledged: false }))).status).toBe(
+    400,
+  )
+  expect((await f.routes.removal.POST(request({ ...command, requestedBy: user.id }))).status).toBe(
+    400,
+  )
+  expect(f.calls).toHaveLength(count)
+  const cancelled = {
+    ...removal,
+    state: 'cancelled',
+    cancelledAt: new Date(now + 1000).toISOString(),
+  }
+  f.respond({ status: 200, body: { removal: cancelled } })
+  expect(
+    await (await f.routes.cancelRemoval.POST(request({ profileId, operationId }))).json(),
+  ).toEqual({ removal: cancelled })
+  expect(f.calls.at(-1)).toEqual({
+    path: `/auth/family-continuity/profiles/${profileId}/removal/${operationId}/cancel`,
+    method: 'POST',
+  })
+  f.respond({ status: 200, body: { removal } })
+  expect((await f.routes.cancelRemoval.POST(request({ profileId, operationId }))).status).toBe(502)
+})
+
+test('transporte próprio limita o corpo e acompanha o cancelamento do documento até o gateway', async () => {
+  const f = setup()
+  expect((await f.routes.preview.POST(request({ token: 'a'.repeat(3000) }))).status).toBe(413)
+  const malformed = new Request('https://familia.example.invalid/api/familia/continuidade', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-sz-session': String(user.regularSessionId) },
+    body: '{',
+  })
+  expect((await f.routes.preview.POST(malformed)).status).toBe(400)
+  expect(f.calls).toHaveLength(0)
+  const controller = new AbortController()
+  const own = new Request('https://familia.example.invalid/api/familia/continuidade', {
+    headers: { 'x-sz-session': String(user.regularSessionId) },
+    signal: controller.signal,
+  })
+  expect((await f.routes.own.GET(own)).status).toBe(200)
+  expect(f.signals[0]).toBe(own.signal)
+  controller.abort()
+  expect(f.signals[0]?.aborted).toBe(true)
+  expect((await f.routes.own.GET(own)).status).toBe(503)
+  expect(f.calls).toHaveLength(1)
 })
 
 test('consentimento próprio aceita somente a decisão do titular e a finalidade, texto e sequência solicitados', async () => {
