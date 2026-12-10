@@ -11,6 +11,7 @@ import {
   FamilyContinuityInvitationViewSchema,
   FamilyContinuityPreviewSchema,
   FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityStudyCodeReceiptSchema,
   FamilyContinuityTokenCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
@@ -244,11 +245,11 @@ export function createFamilyContinuityRoutes(deps: Deps) {
         '/study-codes',
         'POST',
         FamilyContinuityStudyCodeCommandSchema,
-        z.strictObject({
-          code: z.string().regex(/^[A-Z0-9]{5}-[A-Z0-9]{5}$/),
-          codeExpiresAt: z.iso.datetime(),
-          durationDays: z.literal(30),
-        }),
+        FamilyContinuityStudyCodeReceiptSchema,
+        (value, body) =>
+          value.profileId === body.profileId &&
+          Date.parse(value.issuedAt) <= clock() &&
+          Date.parse(value.codeExpiresAt) > clock(),
       ),
     },
   }

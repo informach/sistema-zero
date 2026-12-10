@@ -6,6 +6,7 @@ import {
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityStudyCodeReceiptSchema,
   FamilyContinuityTokenCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
@@ -73,11 +74,13 @@ export class FamilyContinuityService {
       durationDays: 30,
       expiresAt,
     })
-    return {
+    return FamilyContinuityStudyCodeReceiptSchema.parse({
+      profileId,
       code: `${code.slice(0, 5)}-${code.slice(5)}`,
+      issuedAt: now.toISOString(),
       codeExpiresAt: codeExpiresAt.toISOString(),
       durationDays: 30,
-    }
+    })
   }
 
   invite(claims: AccessTokenClaims, input: unknown) {

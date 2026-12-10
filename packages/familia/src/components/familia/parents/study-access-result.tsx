@@ -2,24 +2,13 @@
 
 import { CheckCircle2, Copy } from 'lucide-react'
 import { useState } from 'react'
-import { useKidsOrigin } from './kids-origin'
+import { publicKidsOrigin, useKidsOrigin } from './kids-origin'
 
 /** Os botões dentro do cartão azul do código: o branco cheio e o de vidro, em pílula de 44px. */
 const INVERSE =
   'bg-white text-(--acao-texto) inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-bold text-sm'
 const GLASS =
   'bg-white/15 text-primary-foreground inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full px-5 font-bold text-sm disabled:opacity-60'
-
-/** Só uma origem http(s) de verdade vira endereço para mostrar e copiar. */
-function kidsAddress(origin: string | null): string {
-  if (!origin) return ''
-  try {
-    const url = new URL(origin)
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : ''
-  } catch {
-    return ''
-  }
-}
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -53,7 +42,7 @@ export function AccessCodeResult({
   onCheck: () => void
   onCopyFailed: () => void
 }) {
-  const origin = kidsAddress(useKidsOrigin())
+  const origin = publicKidsOrigin(useKidsOrigin()) ?? ''
   const [copied, setCopied] = useState<'code' | 'address' | null>(null)
   // O que aparece na caixa: sem o "https://", que a criança não precisa digitar.
   const address = origin.replace(/^https?:\/\//, '')

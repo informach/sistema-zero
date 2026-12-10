@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { STUDY_CODE_TTL_MS, StudyCodeSchema } from '../study-access'
 
 export * from './policy'
 
@@ -40,6 +41,23 @@ export type FamilyContinuityWithdrawCommand = z.infer<typeof FamilyContinuityWit
 export const FamilyContinuityStudyCodeCommandSchema = z.strictObject({
   profileId: IdentityUuidSchema,
 })
+
+export const FamilyContinuityStudyCodeReceiptSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    code: StudyCodeSchema,
+    issuedAt: InstantSchema,
+    codeExpiresAt: InstantSchema,
+    durationDays: z.literal(30),
+  })
+  .refine((value) => {
+    const issued = Date.parse(value.issuedAt),
+      end = Date.parse(value.codeExpiresAt)
+    return end > issued && end <= issued + STUDY_CODE_TTL_MS
+  }, 'Vigência do código inválida.')
+export type FamilyContinuityStudyCodeReceipt = z.infer<
+  typeof FamilyContinuityStudyCodeReceiptSchema
+>
 
 export const FamilyContinuityTokenCommandSchema = z.strictObject({
   token: z.string().regex(/^[a-f0-9]{64}$/),

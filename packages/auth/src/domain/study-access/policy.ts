@@ -1,8 +1,9 @@
 import { randomInt } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS } from '@sistemazero/core/security'
+import { STUDY_CODE_ALPHABET } from '@sistemazero/core/study-access'
 
-export const STUDY_CODE_TTL_MS = 10 * 60 * 1000
+export { normalizeStudyCode, STUDY_CODE_TTL_MS } from '@sistemazero/core/study-access'
 export const STUDY_DEVICE_TTL_MS = 365 * 24 * 60 * 60 * 1000
 /** A janela do login recente do responsável mora no Core (régua única com os serviços). */
 export const PARENT_AUTH_MAX_AGE_SECONDS = GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS
@@ -17,15 +18,12 @@ export const STUDY_ATTEMPT_LIMIT = 10
 export const STUDY_ATTEMPT_WINDOW_MS = 10 * 60 * 1000
 export const STUDY_DURATIONS = [0, 7, 30, 90] as const
 export type StudyDuration = (typeof STUDY_DURATIONS)[number]
-const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-
-export function normalizeStudyCode(value: string): string | null {
-  const normalized = value.replace(/[\s-]/g, '').toUpperCase()
-  return /^[A-HJ-NP-Z2-9]{10}$/.test(normalized) ? normalized : null
-}
 
 export function createStudyCode(): string {
-  return Array.from({ length: 10 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('')
+  return Array.from(
+    { length: 10 },
+    () => STUDY_CODE_ALPHABET[randomInt(STUDY_CODE_ALPHABET.length)],
+  ).join('')
 }
 
 export function studyAccessExpiresAt(days: number, now = new Date()): Date {

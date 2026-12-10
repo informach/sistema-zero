@@ -95,6 +95,38 @@ test('código próprio só é solicitado pela sessão do documento e não é con
   expect((await f.routes.code.POST(request({}))).status).toBe(502)
 })
 
+test('código de estudo mantém o perfil e o prazo reais, sem aceitar resposta de outro sujeito', async () => {
+  const f = setup()
+  const body = {
+    profileId,
+    code: 'ABCDE-FGHJK',
+    issuedAt: new Date(now).toISOString(),
+    codeExpiresAt: new Date(now + 60_000).toISOString(),
+    durationDays: 30,
+  }
+  f.respond({ status: 200, body })
+  const response = await f.routes.studyCode.POST(request({ profileId }))
+  expect(response.status).toBe(200)
+  expect(await response.json()).toEqual(body)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(f.calls).toEqual([
+    { path: '/auth/family-continuity/study-codes', method: 'POST', body: { profileId } },
+  ])
+  for (const changes of [
+    { profileId: randomUUID() },
+    { code: 'ABCDE-FG0JK' },
+    {
+      issuedAt: new Date(now - 120_000).toISOString(),
+      codeExpiresAt: new Date(now - 60_000).toISOString(),
+    },
+    { issuedAt: new Date(now + 1000).toISOString() },
+    { codeExpiresAt: new Date(now + 600_001).toISOString() },
+  ]) {
+    f.respond({ status: 200, body: { ...body, ...changes } })
+    expect((await f.routes.studyCode.POST(request({ profileId }))).status).toBe(502)
+  }
+})
+
 test('a leitura não confunde resposta ausente ou titular alheio com ausência de vínculo próprio', async () => {
   const f = setup()
   f.respond({ status: 200, body: { ownership } })

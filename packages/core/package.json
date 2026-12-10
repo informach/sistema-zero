@@ -132,6 +132,7 @@
     "./creations/studio-sealed-writer": "./src/creations/studio-sealed-writer.ts",
     "./school-pricing": "./src/school-pricing/index.ts",
     "./security": "./src/security/index.ts",
+    "./study-access": "./src/study-access/index.ts",
     "./logging": "./src/logging/index.ts",
     "./business-metrics": "./src/business-metrics/index.ts",
     "./course-health": "./src/course-health/index.ts",

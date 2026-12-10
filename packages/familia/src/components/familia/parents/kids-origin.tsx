@@ -23,6 +23,19 @@ export function useKidsOrigin(): string | null {
   return useContext(KidsOriginContext)
 }
 
+/** Somente a origem pública HTTP(S), sem caminho, credenciais ou segredo. */
+export function publicKidsOrigin(origin: string | null): string | null {
+  if (!origin) return null
+  try {
+    const url = new URL(origin)
+    return (url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password
+      ? url.origin
+      : null
+  } catch {
+    return null
+  }
+}
+
 /** O endereço absoluto do jogo publicado da criança no Kids, ou `null` sem a origem. */
 export function kidsPlayUrl(origin: string | null, playId: string): string | null {
   return origin ? new URL(`/jogar/${encodeURIComponent(playId)}`, origin).toString() : null
