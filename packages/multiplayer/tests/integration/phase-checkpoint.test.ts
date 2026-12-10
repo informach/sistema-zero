@@ -56,7 +56,7 @@ dbTest(
     select count(*)::integer as count from multiplayer.room_checkpoints where room_id=${roomId}`
     expect(persisted?.count).toBeGreaterThan(0)
     // O primeiro estado recebido cobre uma rodada recuperável, mesmo com a captura atrasada.
-    expect(host.latest?.round).toBe(1)
+    expect(host.latest?.publicState.round).toBe(1)
   },
   30_000,
 )

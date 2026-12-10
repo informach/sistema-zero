@@ -14,7 +14,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D07: avulsos, direitos anteriores e compra redundante | `family-quote-eligibility`, consulta de cobertura e reserva; testes SQL de biblioteca/compra | Leitura do predicado confirmou recusa de biblioteca já incluída e nova checagem no claim. Conferir execução remota do candidato. |
 | D08: construir antes de jogar | Bibliotecas, player de atividade, demonstração e motor compartilhado | Conferir publicação, retomada e continuidade; conteúdo e revisão pedagógica não são aprovados por teste técnico. |
 | D09: navegação distinta de trilha/licença | Kids Atividades; Família Aprender/Bibliotecas; trilhas por faixa | Navegação do Família respondeu 200. Conferir como estudante, além da sessão de equipe. |
-| D10: responsáveis por guarda e permissão | Diretório e autorização do Auth; acompanhamento, fotos e aparelhos no Família | F05 e F10 publicados; resumo/API 200 em staging. Fixture comprova foto do acompanhante e ausência de consulta de aparelhos sem `organize_activities`. |
+| D10: responsáveis por guarda e permissão | Diretório e autorização do Auth; acompanhamento, fotos e aparelhos no Família | F05/F10 publicados. F17 permanece aberto: cadastro e declaração por permissão passaram no CI d233, mas gestão de vínculos, remoção e conflito protegido ainda estão em revisão. |
 | D11: nome privado e apelido público | Identidade pública única no Auth; consumidores Hub/certificados; testes `profile-public-identity`, `adult-nickname` | Conferir os leitores e respostas públicas; não derivar apelido de e-mail/nome civil. |
 | D12: Mural da comunidade e da família | Roster por guarda, publicações explícitas e seleção das abas do Hub | Mural respondeu 200 sem falhas de página. Conferir escopo dos leitores, ausência de rascunhos e identidade pública. |
 | D13: três apps, motores comuns | Workspaces Família/Kids/Escola e member-shell; contratos; Railway e R2 | Apps e bindings conferidos. F02/F07 corrigem bucket do Admin e CORS dos apps, incluindo Escola. Escola sem sessão disponível para prova funcional de professor. |
@@ -29,7 +29,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D23: Escola própria e módulos comuns | Institutions, Escola, roster escolar e oficinas institucionais | Serviço/origens e isolamento de R2 conferidos; CI e regras por papel ainda precisam compor o aceite. |
 | D24: inventário factual | Fontes históricas, compras e concessões; sem presumir carteira paga | Inventário operacional e migrações devem ser conferidos sem transformar ausência de pagamento em autorização. |
 | D25: bolsas não condicionam abertura | Preservação da implementação e dos direitos existentes | Não transformar expansão comercial futura em bloqueio ou nova cobrança nesta revisão. |
-| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | CI completo e deploy do conjunto passaram; SHA conferido nas 23 aplicações, além do runtime do Admin. F08 e CI posterior de F15 impedem aceite final. |
+| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | be09 foi conferido nas23 aplicações. d233 passou no CI de revisão e SQL dos12 serviços; a onda oficial posterior encontrou F21 no Multiplayer e não comprova novo deploy. F08/F17/F20/F21 e medições posteriores continuam impedindo aceite final. |
 
 ## Guia pedagógico
 
