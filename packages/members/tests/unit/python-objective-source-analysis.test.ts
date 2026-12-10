@@ -1092,3 +1092,82 @@ test('ambiguous file-local roles never fall back to the model spelling or start 
   }
   expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
 })
+
+async function importedRoleFixture(options: { differentApi?: boolean; duplicate?: boolean } = {}) {
+  const f = await fixture(true, 'supported')
+  f.setReport((report) => {
+    const output = namespaceReport(report, 'math', 'sqrt')
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        const graph = file.structure?.bindings
+        const symbol = graph?.symbols[0]
+        if (!graph || !symbol || !graph.namespace) throw new Error('Facts required')
+        symbol.name = input.id === 'learner' ? 'raiz' : 'original'
+        if (input.id === 'learner' && options.differentApi) {
+          const entry = graph.imports[0]
+          if (entry?.kind !== 'member') throw new Error('Import required')
+          entry.module = 'cmath'
+        }
+        if (input.id === 'learner' && options.duplicate) {
+          graph.symbols.push({ ...structuredClone(symbol), id: 'b1', name: 'original' })
+          const entry = graph.imports[0]
+          if (entry?.kind !== 'member') throw new Error('Import required')
+          graph.imports.push({ ...entry, binding: 'b1' })
+          graph.namespace.events.push({ kind: 'import', index: 1 })
+        }
+      }
+    return output
+  })
+  return f
+}
+
+test('imported SDK function roles follow the canonical API, observe the learner alias and seal reference SDK dependencies', async () => {
+  const f = await importedRoleFixture()
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'import' },
+        probe: { type: 'projectFunctionReturns', id: 'root', args: [[9]] },
+      },
+    ])
+    expect(result.roles?.[0]?.target.name).toBe('raiz')
+    expect(result.probes?.[0]?.probe).toMatchObject({
+      type: 'projectFunctionReturns',
+      address: { path: ['raiz'], modules: [{ name: '__main__', file: 'main.py' }] },
+    })
+    expect(result.sdkDependencies?.map((item) => item.inputId).sort()).toEqual([
+      'initial',
+      'solution',
+    ])
+    await lease.attest([result])
+    const changed = structuredClone(result)
+    if (!changed.sdkDependencies?.[0]) throw new Error('Reference dependency required')
+    changed.sdkDependencies[0].sdkReceiptSha256 = 'f'.repeat(64)
+    await expect(lease.attest([changed])).rejects.toThrow()
+    expect(JSON.stringify(f.sdkRequests)).not.toContain('"expected"')
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('import roles refuse a different API or ambiguous aliases even when one alias spells the model name', async () => {
+  for (const options of [{ differentApi: true }, { duplicate: true }]) {
+    const f = await importedRoleFixture(options)
+    const lease = await f.namespaceService.analyze(f.input)
+    try {
+      await expect(
+        lease.resolveSymbols([
+          {
+            symbol: { file: 'main.py', name: 'original', kind: 'import' },
+            probe: { type: 'projectValue' },
+          },
+        ]),
+      ).rejects.toThrow()
+    } finally {
+      await lease.retire()
+    }
+    expect(f.liveSdkJobs()).toBe(0)
+  }
+})

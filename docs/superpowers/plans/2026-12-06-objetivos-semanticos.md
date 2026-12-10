@@ -1852,3 +1852,20 @@ Este é aceite dos componentes e transporte controlado, não das rotas públicas
 integradas/hospedadas ou desempenho percebido. Sem deploy, integração das stagings,
 migração de critérios ou dados/projetos/progresso/recompensas alterados. Próximo:
 identidade semântica dos imports/APIs, nomes de arquivos e demais fluxos do plano.
+
+
+#### Próximo lote em execução — imports de valores/funções (10/12)
+
+Conectar `resolveSymbols` a imports sem exigir o alias do modelo. Usar somente a
+origem canônica do namespace curado no SDK original de cada input, ou declaração
+própria mapeada por papel. Não comparar os valores escalares para inventar aliases.
+Projetar todos os candidatos do arquivo em lote e indexar identidades; empate/
+origem desconhecida permanecem falha técnica, sem nome nominal de desempate.
+Uma cópia importada será observada no storage do learner. Modules/objetos como
+valor final e arquivos renomeados ainda precisam da etapa correspondente.
+
+O resultado derivado de imports precisa selar também os SDKs de referência usados
+como dependências. Atestar só o SDK do learner seria insuficiente: expansão ou
+substituição posterior de um lease de referência deve invalidar o resultado.
+Manter contexto/digests/autoridade e limpeza; nenhum gabarito ou esperado no curador.
+Testes primeiro no GitHub, depois implementação e qualificação. Sem ativação parcial.
