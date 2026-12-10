@@ -713,13 +713,7 @@ const extra: Record<string, Record<string, string[]>> = {
       'VIMEO_ACCESS_TOKEN',
     ],
     'helpdesk-app': [],
-    admin: [
-      'COURSE_PUBLICATION_SOURCE_TOKEN',
-      'ADMIN_HMAC_SECRET',
-      // A moderação assina os anexos no bucket UGC (a produção já declara). Criada no painel da
-      // staging sem a declaração, ela travava o deploy automático (o plano a apagaria).
-      'R2_UGC_BUCKET',
-    ],
+    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
     'community-kids': [
       'STUDIO_CLASSIC_SHELL_ENABLED',
       'STUDIO_EXAMPLES_ORIGIN',

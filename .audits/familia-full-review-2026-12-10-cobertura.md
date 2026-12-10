@@ -2,7 +2,7 @@
 
 A proposta original continua sendo a referência. As decisões D01–D26 das páginas 68–70 organizam a cobertura abaixo; não substituem as regras detalhadas dos capítulos. O guia pedagógico substitui a Jornada por faixas. A decisão posterior da usuária separa autonomia aos 18 da permanência financeira até 24 anos completos (saída aos 25).
 
-Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo de `ee0e4a6cc7` passou; o de `b1932bf716` encontrou uma expectativa antiga na fixture das páginas parentais e uma falha no teste nativo de Windows. A fixture foi corrigida em `84ce9a3f76`; a falha nativa continua em diagnóstico. A publicação e as verificações posteriores continuam obrigatórias.
+Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. O candidato `121841d3ea` tem exatamente a mesma árvore e incorpora o avanço de staging; foi publicado na branch staging. O workflow `48542297949` aguarda a publicação anterior do ambiente. Deploy concluído e verificações posteriores continuam obrigatórios.
 
 | Regra | Implementação e verificação a conferir | Situação nesta revisão |
 |---|---|---|
@@ -29,7 +29,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D23: Escola própria e módulos comuns | Institutions, Escola, roster escolar e oficinas institucionais | Serviço/origens e isolamento de R2 conferidos; CI e regras por papel ainda precisam compor o aceite. |
 | D24: inventário factual | Fontes históricas, compras e concessões; sem presumir carteira paga | Inventário operacional e migrações devem ser conferidos sem transformar ausência de pagamento em autorização. |
 | D25: bolsas não condicionam abertura | Preservação da implementação e dos direitos existentes | Não transformar expansão comercial futura em bloqueio ou nova cobrança nesta revisão. |
-| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | Não há aceite final nem deploy das correções desta revisão até este registro. |
+| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | CI completo do conjunto passou; candidato enviado ao fluxo oficial de staging. Ainda não há aceite final ou comprovação do SHA em todos os serviços. |
 
 ## Guia pedagógico
 
