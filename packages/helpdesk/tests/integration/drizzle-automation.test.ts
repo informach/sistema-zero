@@ -174,7 +174,8 @@ suite('Automação durável e concorrência no PostgreSQL', () => {
       portal: 'adult',
     })
   it('fila vazia não disputa o lock global da política nem bloqueia claim e manutenção entre si', async () => {
-    const locked = barrier(), release = barrier()
+    const locked = barrier(),
+      release = barrier()
     const holding = db.sql.begin(async (tx) => {
       await tx`select id from helpdesk.automation_policy where id='default' for update`
       locked.release()
@@ -187,7 +188,10 @@ suite('Automação durável e concorrência no PostgreSQL', () => {
       const result = await Promise.race([
         polls,
         new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new Error('Fila vazia esperou pelo lock da política.')), 1000)
+          timer = setTimeout(
+            () => reject(new Error('Fila vazia esperou pelo lock da política.')),
+            1000,
+          )
         }),
       ])
       expect(result).toEqual([null, 0])
