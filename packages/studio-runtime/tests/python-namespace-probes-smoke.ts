@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/learning'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { prepareStudioPythonFileRoles } from '@sistemazero/core/studio/python-file-roles'
+import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
 import {
   StudioPythonMissionFrameObservationSchema,
   verifyStudioPythonMissionObservation,
@@ -88,6 +89,8 @@ for (const { wrong, renamedFiles } of [
   const learnerEntrypoint = renamedFiles ? 'src/play.py' : 'src/main.py'
   const learnerModule = renamedFiles ? 'calculo' : 'helper'
   const learnerHelper = `src/${learnerModule}.py`
+  const leftModule = renamedFiles ? 'novo_a' : 'left'
+  const rightModule = renamedFiles ? 'novo_b' : 'right'
   const directory = path.join(
     root,
     '.cache/studio-python-l0/namespace-probes-docker',
@@ -100,14 +103,18 @@ for (const { wrong, renamedFiles } of [
     const texts =
       id === 'learner'
         ? {
-            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport ${leftModule} as lado_a\nimport ${rightModule} as lado_b\ndef segunda(x): return lado_b.work(x)\ndef primeira(x): return lado_a.work(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
             [learnerHelper]: 'moeda=0\ndef juntar(x,y): return x+y\n',
+            [`src/${leftModule}.py`]: 'def work(x): return x+1\n',
+            [`src/${rightModule}.py`]: 'def work(x): return x+2\n',
             'src/unused.py': 'raise RuntimeError("UNLOADED_SOURCE_MUST_NOT_EXECUTE")\n',
           }
         : {
             'src/main.py':
-              'from helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
+              'from helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport left as um\nimport right as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
             'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
+            'src/left.py': 'def work(x): return x+1\n',
+            'src/right.py': 'def work(x): return x+2\n',
             'src/unused.py': 'raise RuntimeError("PRIVATE_UNUSED_MUST_NOT_EXECUTE")\n',
           }
     const files = []
@@ -242,21 +249,55 @@ for (const { wrong, renamedFiles } of [
   const helperRole = files.target(0, 'src/helper.py')
   assert.equal(helperRole, learnerHelper)
   assert(helperRole)
-  const resolve = prepareStudioPythonRoleResolution({
-    current: roleFiles('learner'),
-    references: references.map((reference, index) =>
-      reference.files.flatMap((file) => {
-        const path = files.target(index, file.path)
-        return path ? [{ path, bindings: file.bindings }] : []
-      }),
-    ),
-  })
+  const importIdentities = new Map<
+    number | null,
+    ReturnType<typeof prepareStudioPythonImportIdentities>
+  >()
+  const resolve: ReturnType<typeof prepareStudioPythonRoleResolution> =
+    prepareStudioPythonRoleResolution({
+      current: roleFiles('learner'),
+      importIdentity: ({ owner, file, binding }) => {
+        const source = owner === null ? program('learner') : references[owner]
+        assert(source)
+        const original = owner === null ? file : files.modelFile(owner, file)
+        assert(original)
+        let identify = importIdentities.get(owner)
+        if (!identify) {
+          identify = prepareStudioPythonImportIdentities({
+            files: source.files,
+            namespace: source.namespace,
+            fileRole: (path) => (owner === null ? path : files.target(owner, path)),
+            declarationRole: (request) => {
+              if (owner === null) return request
+              const role = files.target(owner, request.file)
+              assert(role)
+              const target = resolve({ ...request, file: role })
+              assert(target.status === 'mapped')
+              return target
+            },
+          })
+          importIdentities.set(owner, identify)
+        }
+        return identify(original, binding)
+      },
+      references: references.map((reference, index) =>
+        reference.files.flatMap((file) => {
+          const path = files.target(index, file.path)
+          return path ? [{ path, bindings: file.bindings }] : []
+        }),
+      ),
+    })
   const mapped = resolve({ file: helperRole, name: 'somar', kind: 'function' })
   assert(mapped.status === 'mapped')
   assert.equal(mapped.name, 'juntar')
   const variable = resolve({ file: helperRole, name: 'saldo', kind: 'variable' })
   assert(variable.status === 'mapped')
   assert.equal(variable.name, 'moeda')
+  const first = resolve({ file: learnerEntrypoint, name: 'original', kind: 'function' })
+  const second = resolve({ file: learnerEntrypoint, name: 'outra', kind: 'function' })
+  assert(first.status === 'mapped' && second.status === 'mapped')
+  assert.equal(first.name, 'primeira')
+  assert.equal(second.name, 'segunda')
   const namespace = program('learner').namespace
   const probes = await prepareStudioPythonNamespaceProbes({
     snapshot: current.snapshot,
@@ -286,6 +327,14 @@ for (const { wrong, renamedFiles } of [
       {
         selector: { module: '__main__', path: ['chamada'] },
         recipe: { type: 'projectFunctionReturns', id: 'copySum', args: [[2, 3]] },
+      },
+      {
+        selector: { module: '__main__', path: [first.name] },
+        recipe: { type: 'projectFunctionReturns', id: 'wrappedFirst', args: [[1], [4]] },
+      },
+      {
+        selector: { module: '__main__', path: [second.name] },
+        recipe: { type: 'projectFunctionReturns', id: 'wrappedSecond', args: [[1], [4]] },
       },
     ],
   })
@@ -377,7 +426,7 @@ for (const { wrong, renamedFiles } of [
               result: StudioPythonMissionFrameObservationSchema,
             }),
           )
-          .length(5),
+          .length(7),
         report: z.unknown(),
       })
       .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
@@ -390,13 +439,17 @@ for (const { wrong, renamedFiles } of [
       copied = observations[1],
       func = observations[2],
       api = observations[3],
-      copiedFunction = observations[4]
+      copiedFunction = observations[4],
+      wrappedFirst = observations[5],
+      wrappedSecond = observations[6]
     assert(
       value?.type === 'projectValue' &&
         copied?.type === 'projectValue' &&
         func?.type === 'projectFunctionReturns' &&
         api?.type === 'projectFunctionReturns' &&
-        copiedFunction?.type === 'projectFunctionReturns',
+        copiedFunction?.type === 'projectFunctionReturns' &&
+        wrappedFirst?.type === 'projectFunctionReturns' &&
+        wrappedSecond?.type === 'projectFunctionReturns',
     )
     assert.deepEqual(value.observed, { found: true, value: 7 })
     assert.deepEqual(copied.observed, { found: true, value: 0 })
@@ -444,13 +497,35 @@ for (const { wrong, renamedFiles } of [
             cases: [{ args: [2, 3], expected: 5 }],
           },
         },
+        {
+          id: 'wrappedFirst',
+          rule: {
+            type: 'functionReturns',
+            name: 'original',
+            cases: [
+              { args: [1], expected: 2 },
+              { args: [4], expected: 5 },
+            ],
+          },
+        },
+        {
+          id: 'wrappedSecond',
+          rule: {
+            type: 'functionReturns',
+            name: 'outra',
+            cases: [
+              { args: [1], expected: 3 },
+              { args: [4], expected: 6 },
+            ],
+          },
+        },
       ],
     )
     const verdict = judgePythonProjectExecution(plan, {
       version: 1,
       identity: plan.identity,
       observations: [
-        ...[func, api, copiedFunction].map((item) => ({
+        ...[func, api, copiedFunction, wrappedFirst, wrappedSecond].map((item) => ({
           type: 'functionReturns' as const,
           id: item.id,
           cases: item.cases,
@@ -461,6 +536,8 @@ for (const { wrong, renamedFiles } of [
     assert.equal(verdict[0]?.passed, !wrong)
     assert.equal(verdict[1]?.passed, true)
     assert.equal(verdict[2]?.passed, true)
+    assert.equal(verdict[3]?.passed, true)
+    assert.equal(verdict[4]?.passed, true)
     assert.equal(probes[4]?.address.modules.length, 1)
     const row = {
       namespaceProbeBridge: true,
@@ -472,7 +549,9 @@ for (const { wrong, renamedFiles } of [
       mappedFile: helperRole,
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
-      observations: 5,
+      observations: 7,
+      wrappedFunctions: [first.name, second.name],
+      wrappedFunctionsPassed: [verdict[3]?.passed, verdict[4]?.passed],
       sdkApiPassed: verdict[1]?.passed,
       importedFunctionCopyPassed: verdict[2]?.passed,
       passed: verdict[0]?.passed,
@@ -495,7 +574,7 @@ assert.deepEqual(
 console.log(
   JSON.stringify({
     namespaceProbeBridge: true,
-    observations: 20,
+    observations: 28,
     hostVerdicts: [true, false, true, false],
     protectedProgramsExecuted: false,
   }),

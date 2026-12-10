@@ -565,7 +565,7 @@ export class PythonObjectiveNamespaceService {
               throw new StudioPythonProjectCheckUnavailableError()
             return target
           }
-          const resolver = (request: StudioPythonRoleRequest) => {
+          const resolver = (request: StudioPythonRoleRequest): StudioPythonRoleTarget => {
             let resolve = resolvers.get(request.file)
             if (!resolve) {
               const current = roleFiles('learner').find((file) => file.path === request.file)
