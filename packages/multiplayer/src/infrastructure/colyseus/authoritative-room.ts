@@ -826,6 +826,50 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       await this.disconnect(closeCode).catch(() => undefined)
     }
 
+    /**
+     * Drenagem (6.6, MP-24): a sala sai deste processo sem fechar. Para de avançar, grava o diário
+     * e um checkpoint, solta a posse no banco e tira os jogadores com "posse perdida" (eles voltam
+     * pela borda com admissão nova, no nó que eleger a sala). O diário é a fonte da retomada: se o
+     * checkpoint falhar, a retomada repete o diário desde o último bom. `false`: a sala não é
+     * durável ou já não era deste processo (nada solto).
+     */
+    async transfer(): Promise<boolean> {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return false
+      this.#ending = true
+      for (const timer of this.#timers) clearInterval(timer)
+      this.#timers = []
+      this.#stopLost?.()
+      let released = false
+      try {
+        await this.#confirming
+        await runtime.durability.commit()
+        try {
+          await runtime.durability.checkpoint(await runtime.authority.capture(), true)
+        } catch (error) {
+          log('room.transfer_checkpoint_failed', {
+            roomId: this.roomId,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+        }
+        released = await deps.store.release(runtime.opened.roomId, runtime.opened.generation)
+      } catch (error) {
+        log('room.transfer_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+      await runtime.authority.dispose()
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId))
+          binding.client.leave(ROOM_CLOSE_CODES.fenced)
+      this.#bindings.clear()
+      this.#bySession.clear()
+      log('room.transferred', { roomId: this.roomId, released })
+      await this.disconnect(ROOM_CLOSE_CODES.fenced).catch(() => undefined)
+      return released
+    }
+
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */
     async shutdown(reason: string) {
       await this.#end(reason, ROOM_CLOSE_CODES.ended, true)

@@ -115,6 +115,23 @@ export class RoomGateway {
     await matchMaker.remoteRoomCall(room.roomId, 'shutdown', [reason]).catch(() => undefined)
   }
 
+  /** As salas abertas no Colyseus deste processo (o matchmaker é local: um por processo). */
+  async localRooms(): Promise<string[]> {
+    const rooms = await matchMaker.query({ name: AUTHORITATIVE_ROOM_NAME })
+    return rooms.map((room) => room.roomId)
+  }
+
+  /**
+   * Drenagem (6.6): a sala sai deste processo pelo diário e checkpoint, com a posse solta no
+   * banco (`AuthoritativeRoom.transfer`). `false` quando não havia o que soltar.
+   */
+  async transfer(roomId: string): Promise<boolean> {
+    const room = await this.#find(roomId.toLowerCase())
+    if (!room) return false
+    const released: unknown = await matchMaker.remoteRoomCall(room.roomId, 'transfer', [])
+    return released === true
+  }
+
   /**
    * Quem pede é quem recebeu a reserva (identidade da borda); a reserva do Colyseus que sai daqui
    * vale para um socket. O lugar só passa a `connected` quando o socket consome a reserva.
@@ -163,6 +180,12 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/v1/rooms/:roomId/close', 'POST'],
   ['/v1/rooms/:roomId/connect', 'POST'],
   ['/v1/rooms/:roomId/artifact', 'GET'],
+  // Entre os nós do serviço e da borda (6.6), só com o token interno.
+  ['/internal/v1/socket-route', 'POST'],
+  ['/internal/v1/node', 'GET'],
+  ['/internal/v1/drain', 'POST'],
+  ['/internal/v1/rooms/:roomId/recover', 'POST'],
+  ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
 ] as const)
 
 /**
@@ -210,6 +233,8 @@ export async function createRoomsServer(deps: {
   )
   return {
     gateway,
+    /** O `nodeBinding` deste processo: o `processId` do Colyseus (caminho do socket e bilhete). */
+    binding: () => matchMaker.processId,
     async listen(port: number, hostname: string) {
       await server.listen(port, hostname)
     },

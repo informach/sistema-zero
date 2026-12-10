@@ -418,6 +418,11 @@ export class KernelProcessPool {
     this.#maxProcesses = options.maxProcesses ?? 4
   }
 
+  /** Quantas salas cabem neste processo do serviço (o registro anuncia a capacidade livre). */
+  get capacity(): number {
+    return this.#maxRooms * this.#maxProcesses
+  }
+
   #pick(): KernelProcess {
     const open = this.#processes.filter((item) => !item.lost)
     const candidate = open

@@ -46,6 +46,8 @@ export interface SeatGrant {
   playerSlot: number
   reservationId: string
   expiresAt: string
+  /** A geração da sala agora: depois de uma retomada, a pessoa com lugar segue com esta. */
+  generation: number
 }
 
 const uuid = z.uuid()
@@ -297,7 +299,18 @@ export class RoomService {
         const now = this.deps.clock()
         const room = await context.lockRoom(input.roomId)
         if (!room) return refuse('INVITE_INVALID')
-        if (room.generation !== input.generation) return refuse('STALE_GENERATION')
+        const seats = new SeatRepository(context)
+        if (room.generation !== input.generation) {
+          // Depois de uma eleição (6.5/6.6), quem já tem lugar descobre a geração nova aqui: o
+          // lugar e a época atravessam a retomada. Quem chega com geração velha sem lugar, não.
+          await seats.expireLapsed(room.id, now)
+          const held = (await seats.participants(room.id)).some(
+            (p) => p.profileId === profileId && p.status !== 'left',
+          )
+          if (input.generation > room.generation || !held) return refuse('STALE_GENERATION')
+          // A sala ainda está voltando em outro processo: passageiro, a pessoa tenta de novo.
+          if (room.status === 'recovering') return refuse('SERVICE_UNAVAILABLE')
+        }
         if (
           !OPEN_FOR_SEATS.has(room.status) ||
           (room.status === 'reserved' && room.leaseUntil <= now)
@@ -309,7 +322,6 @@ export class RoomService {
           now,
         })
         if (!decision.allowed) return refuse(decision.reason)
-        const seats = new SeatRepository(context)
         await seats.expireLapsed(room.id, now)
         const active = (await seats.participants(room.id)).filter((p) => p.status !== 'left')
         const reservationId = randomUUID()
@@ -325,7 +337,7 @@ export class RoomService {
             reservationId,
             reservationUntil,
           })
-          return grantView(row.slot, reservationId, reservationUntil)
+          return grantView(row.slot, reservationId, reservationUntil, room.generation)
         }
         if (active.length >= MULTIPLAYER_LIMITS_V1.playersPerRoom) return refuse('PLAYER_LIMIT')
         const taken = new Set(active.map((p) => p.slot))
@@ -339,7 +351,7 @@ export class RoomService {
           reservationUntil,
           now,
         })
-        return grantView(slot, reservationId, reservationUntil)
+        return grantView(slot, reservationId, reservationUntil, room.generation)
       },
     )
   }
@@ -466,8 +478,13 @@ export class RoomService {
           else closed++
         } else if (await this.closeIfAbandoned(candidate)) closed++
       } catch (error) {
-        // Outro candidato venceu a eleição (ou a sala voltou a ter dono): não é falha.
-        if (error instanceof RoomRefusal && error.code === 'STALE_GENERATION') continue
+        // Outro candidato venceu a eleição (ou a sala voltou a ter dono): não é falha. Sala de
+        // outro kernel (6.6) fica para um nó da mesma versão.
+        if (
+          error instanceof RoomRefusal &&
+          (error.code === 'STALE_GENERATION' || error.code === 'PROTOCOL_MISMATCH')
+        )
+          continue
         failed++
       }
     }
@@ -579,6 +596,11 @@ function createdView(room: Room): CreatedRoom {
   }
 }
 
-function grantView(playerSlot: number, reservationId: string, expiresAt: Date): SeatGrant {
-  return { playerSlot, reservationId, expiresAt: expiresAt.toISOString() }
+function grantView(
+  playerSlot: number,
+  reservationId: string,
+  expiresAt: Date,
+  generation: number,
+): SeatGrant {
+  return { playerSlot, reservationId, expiresAt: expiresAt.toISOString(), generation }
 }

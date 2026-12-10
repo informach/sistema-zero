@@ -62,6 +62,31 @@ const EnvSchema = z
         { message: 'use id:base64 de 32 bytes, separados por vírgula, sem id repetido' },
       ),
     ),
+    /**
+     * Várias réplicas (6.6, MP-24): o Redis da presença dos nós (o do Railway, por referência) e o
+     * prefixo das chaves. Sem ele, o serviço roda como réplica única (nenhum outro nó é rota).
+     */
+    MP_REDIS_URL: pendingAsAbsent(z.string().regex(/^rediss?:\/\/\S+$/, 'use redis://…')),
+    MP_REDIS_NAMESPACE: z
+      .string()
+      .regex(/^[a-z0-9_-]{1,64}$/)
+      .default('mp'),
+    /** O segredo da assinatura dos anúncios dos nós (32+ caracteres, só deste uso). */
+    MP_NODE_REGISTRY_KEY: pendingAsAbsent(z.string().min(32)),
+    /**
+     * O endereço interno que este nó anuncia: `auto` (o único IP privado do contêiner, o da rede
+     * privada do Railway) ou `http://<IP privado>:<porta>`.
+     */
+    MP_NODE_ADDRESS: pendingAsAbsent(z.string().min(1).max(128)),
+    /** A release que este nó roda (padrão: o deploy do Railway). */
+    MP_RELEASE: pendingAsAbsent(z.string().min(1).max(128)),
+    RAILWAY_DEPLOYMENT_ID: z.string().trim().min(1).max(128).optional(),
+    /** Quanto as salas sem durabilidade seguem na drenagem antes de fechar (ms). */
+    MP_DRAIN_GRACE_MS: z.coerce.number().int().min(0).max(600_000).default(20_000),
+  })
+  .refine((env) => !env.MP_REDIS_URL || Boolean(env.MP_NODE_REGISTRY_KEY && env.MP_NODE_ADDRESS), {
+    message: 'O Redis dos nós exige MP_NODE_REGISTRY_KEY e MP_NODE_ADDRESS',
+    path: ['MP_REDIS_URL'],
   })
   .refine((env) => !env.MP_CHECKPOINT_R2_BUCKET || Boolean(env.MP_JOURNAL_KEYS), {
     message: 'O bucket dos checkpoints exige MP_JOURNAL_KEYS',
