@@ -6168,3 +6168,18 @@ independentemente do compilador. SDK sem a capacidade falha explicitamente;
 não reescrever pin nem usar a leitura legacy como alternativa. Atuação continua
 privada, sem rota pública, dado de aluno ou ativação do motor. A prova real com
 Turtle é separada dos contratos de transporte controlado deste serviço.
+
+
+Pose por módulo (10/12): as duas entradas privadas, resolveSymbols e
+resolveMemberPaths, exigem também `python-project-sprite-frame-v1` no SDK original
+antes de preparar projectSprite. A prova do compilador continua separada.
+O SDK anterior pode continuar servindo aos recursos que suporta; não atualizar
+seu pin, substituir seus bytes ou cair na sonda nominal para fornecer uma pose.
+O serviço continua preparando alvos privados, sem coordenadas/modelos esperados
+na sonda e sem publicar veredito. O consumidor deve verificar o endereço e o
+frame aplicado, além das cercas já existentes de contexto, lease e revisão.
+
+A admissão comum probeDeployment também ocorre no início de resolveMemberPaths,
+antes de capturar namespaces dos três snapshots. SDK sem a capacidade deve
+falhar sem criar uma sessão de curadoria. A guarda final no preparo continua
+como verificação de contexto, usando metadata verificada e o cache do lease.

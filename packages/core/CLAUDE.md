@@ -2151,3 +2151,23 @@ reutilização de ID entre observações. Colisão, falta do adaptador, erro de 
 e esgotamento da cota são técnicos; objeto ausente/não reconhecido é observação
 found:false. Não trocar o storage atual pelo objeto de origem de uma cópia.
 Nenhum getter de objeto é percorrido por essa sonda.
+
+
+## Pose de projectSprite no frame aplicado (10/12, motor isolado)
+
+A nova capacidade `python-project-sprite-frame-v1` é independente da identificação
+do objeto. O preparo de projectSprite exige ambas no SDK ORIGINAL, junto da
+capacidade de módulos; não reclassificar um SDK anterior ou usar o compilador
+como substituto. Sem contrato visual, a indisponibilidade é explícita.
+
+O envelope de frame de projectSprite exige pose explícita: amostra aplicada
+pelo renderer ou null. Campo ausente é falha técnica, não ausência de desenho.
+Pose em valor/função é inválida, mesmo null; sprite não encontrado não pode
+carregar pose não nula. A sonda antiga sprite conserva a pose opcional para
+compatibilidade com distribuições imutáveis. Endereço/hash/instâncias continuam
+validados contra a sonda original no canal da execução.
+
+Posição do objeto Python não é posição apresentada. Os limites dos adaptadores
+continuam relevantes: Turtle é o aceite real deste lote; Actor/pygame e outros
+objetos exigem suas provas. A amostra não aprova um objetivo nem comprova todos
+os conceitos/fluxos. Compor julgamento e migrar critérios ainda são gates.

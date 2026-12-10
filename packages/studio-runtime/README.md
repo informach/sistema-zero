@@ -660,3 +660,18 @@ do storage original por um dicionário com x/y. O reconhecedor precisa encontrar
 a cópia real e recusar o objeto que só se parece com sprite. A origem/instância
 dos módulos é atestada nos dois percursos. O SDK novo tem capacidade explícita;
 o artefato anterior permanece imutável. Sem fallback nominal ou ativação pública.
+
+
+Pose de sprite por módulo (10/12): frame.ts consulta missionPose para sprite e
+projectSprite no renderer da execução, sem ler x/y do objeto Python. A sessão
+admite a sonda nova só após metadata verificada com a capacidade
+`python-project-sprite-frame-v1`; sem ela, recusa antes do envio e conserva as
+leituras antigas suportadas. Os envelopes mantêm identidade/geração/ordem e a
+verificação de endereço/hash/instâncias; ausência gráfica é explicitamente null.
+
+O smoke de namespace passa a 21 observações por cenário, 84 no total. Além dos
+controles anteriores, chama uma função do próprio learner para mover Turtle sem
+update, apresentar, ocultar, reapresentar e limpar a tela. A pose deve permanecer
+na posição apresentada até update, desaparecer quando oculto/removido e retornar
+só após a nova apresentação. Nenhum modelo privado é executado e essa prova
+não substitui o aceite de Actor/pygame, o julgamento ou a medição de latência.
