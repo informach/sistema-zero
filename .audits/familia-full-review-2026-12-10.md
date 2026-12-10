@@ -165,3 +165,21 @@ O CI completo do candidato `be09bb420a` terminou a validação com sucesso e ini
 O runtime do Admin após `2ccf999076` confirmou os três buckets de staging: `testes`, `testes-privado`, `testes-ugc`. A correção F02 já está efetiva nesse serviço, além da declaração no código. Conferir novamente no candidato final.
 
 Sentry foi consultado sem emitir eventos artificiais. Ausência de eventos não prova ausência de falhas: DSN está ausente em 15 dos 16 serviços consultados de staging; Referrals está configurado e usa `APP_ENV=staging`. O diagnóstico do Pinta continua apoiado nas requisições e nos logs do Railway. Nenhum DSN ou outro segredo foi impresso ou alterado nesta conferência.
+
+### Conferência F13 após deploy
+
+Helpdesk `278c30e4-49cf-430e-ac91-01af5e844196` ficou SUCCESS em staging no SHA `be09bb420a`. Na mesma consulta histórica do PostgreSQL, com fila vazia: antes foram 12 locks em 8,970 s e 3.041,98 ms acumulados adicionais; depois o contador permaneceu em 8.446.900 chamadas e 79.509.513,61 ms durante 13,436 s. O polling vazio deixou de disputar a política global. Não houve reset, carga artificial ou envio de mensagem. A prova de trabalho/concorrência continua na suíte SQL. Recibo em `familia-full-review-2026-12-10-helpdesk-performance.json`. Os demais aplicativos ainda estão no deploy em ondas; não declarar a publicação completa.
+
+### Deploy acumulado e conferência funcional
+
+CI completo `48544878315` e deploy `149172872464` concluídos com sucesso. As 23 aplicações de staging estão SUCCESS no SHA `be09bb420a`, sem trabalho pendente no Railway. Runtime do Admin relido por SSH: mesmo SHA e buckets `testes`, `testes-privado`, `testes-ugc`. F02 está efetiva.
+
+F05: Minha família e suas quatro APIs responderam 200, sem erro de página; o resumo mostra as faixas. Primeira navegação após rollout: TTFB 2.707 ms/LCP 3.388 ms; seguintes: TTFB 362/344 ms e FCP 496/400 ms. API de estatísticas: 354/374 ms. Não omitir a primeira amostra lenta nem chamar essas amostras de p95.
+
+F11: 503 simulado no navegador, exclusivamente no desenho QA. A MESMA operação `a4e661a7-852d-46fa-91a2-446aea50bf75` fez verify 503→200 e commit 200, sem recarregar, novo gesto ou segunda reserva. Nova verificação concluiu 3.731 ms depois. Exclusão apenas do item QA confirmada pela operação `e264b9bd-5038-4ac1-879f-056c77a81c7d` committed, tombstone SQL e galeria vazia após reabrir.
+
+F12: nova comparação RR readonly após deploy manteve equivalência em 240 linhas e 44% menos payload. Antes: 589/451/480 ms; depois: 226/280/406 ms, sem carga induzida. Recibos específicos atualizados.
+
+Railway aponta 25 serviços, nenhum deploy falho na última hora nem réplica caída, e um aviso ainda não identificado no Postgres. O banco está online, 42/500 conexões, sem bloqueios/idle-in-transaction/deadlocks, CPU ~0,007 vCPU, memória ~0,38 GB, volume 1.422/50.000 MB e backups DAILY/WEEKLY/MONTHLY confirmados. Não equiparar esse aviso à falta de backup já corrigida; identificar sua causa antes de encerrar a infra.
+
+F15 permanece em qualificação no CI `48558231371`. O job Windows falhou ao atingir o teto de 10 s da verificação de ACL. Reexecução do job foi recusada enquanto o workflow ainda está rodando; preservar o limite e a checagem até ter diagnóstico/reprodução. Não promover candidato com check vermelho. F08 continua isolado e ainda exige as etapas restantes do plano.

@@ -2,7 +2,7 @@
 
 A proposta original continua sendo a referência. As decisões D01–D26 das páginas 68–70 organizam a cobertura abaixo; não substituem as regras detalhadas dos capítulos. O guia pedagógico substitui a Jornada por faixas. A decisão posterior da usuária separa autonomia aos 18 da permanência financeira até 24 anos completos (saída aos 25).
 
-Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. A integração `121841d3ea` manteve essa árvore. O candidato acumulado `be09bb420a` acrescenta F13, que passou no SQL e CI focado, e substituiu a publicação ainda pendente. O CI completo `48544878315` está em andamento após o término da publicação anterior. Deploy concluído e verificações posteriores continuam obrigatórios.
+Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. A integração `121841d3ea` manteve essa árvore. O candidato acumulado `be09bb420a` acrescenta F13, que passou no SQL e CI focado, e substituiu a publicação ainda pendente. O CI completo `48544878315` e seu deploy `149172872464` passaram para `be09bb420a`. As 23 aplicações de staging ficaram SUCCESS; F02/F05/F11/F12/F13 foram conferidos no ambiente. F08 e a qualificação posterior de F15 continuam abertos.
 
 | Regra | Implementação e verificação a conferir | Situação nesta revisão |
 |---|---|---|
@@ -14,7 +14,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D07: avulsos, direitos anteriores e compra redundante | `family-quote-eligibility`, consulta de cobertura e reserva; testes SQL de biblioteca/compra | Leitura do predicado confirmou recusa de biblioteca já incluída e nova checagem no claim. Conferir execução remota do candidato. |
 | D08: construir antes de jogar | Bibliotecas, player de atividade, demonstração e motor compartilhado | Conferir publicação, retomada e continuidade; conteúdo e revisão pedagógica não são aprovados por teste técnico. |
 | D09: navegação distinta de trilha/licença | Kids Atividades; Família Aprender/Bibliotecas; trilhas por faixa | Navegação do Família respondeu 200. Conferir como estudante, além da sessão de equipe. |
-| D10: responsáveis por guarda e permissão | Diretório e autorização do Auth; acompanhamento, fotos e aparelhos no Família | F05 e F10 corrigidos; fixture agora comprova foto do acompanhante e ausência de consulta de aparelhos sem `organize_activities`. Deploy pendente. |
+| D10: responsáveis por guarda e permissão | Diretório e autorização do Auth; acompanhamento, fotos e aparelhos no Família | F05 e F10 publicados; resumo/API 200 em staging. Fixture comprova foto do acompanhante e ausência de consulta de aparelhos sem `organize_activities`. |
 | D11: nome privado e apelido público | Identidade pública única no Auth; consumidores Hub/certificados; testes `profile-public-identity`, `adult-nickname` | Conferir os leitores e respostas públicas; não derivar apelido de e-mail/nome civil. |
 | D12: Mural da comunidade e da família | Roster por guarda, publicações explícitas e seleção das abas do Hub | Mural respondeu 200 sem falhas de página. Conferir escopo dos leitores, ausência de rascunhos e identidade pública. |
 | D13: três apps, motores comuns | Workspaces Família/Kids/Escola e member-shell; contratos; Railway e R2 | Apps e bindings conferidos. F02/F07 corrigem bucket do Admin e CORS dos apps, incluindo Escola. Escola sem sessão disponível para prova funcional de professor. |
@@ -25,11 +25,11 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D18–D19: capacidade e acordo de autoria | Filas/telemetria e documentos operacionais; não é uma regra de autorização no código | Não inventar contrato, alocação da equipe ou ensaio de carga. Extensão SQL de observabilidade ativada em F09; medir fluxos e consumo. |
 | D20: crédito de um avulso elegível, primeira base apenas | Crédito autorizado pelo titular, reserva/uso único, base zero, reversões e bônus sobre dinheiro | Conferir contratos Catalog/Funnel/Payments/Members e SQL real; não executar cobrança real ou criar aceite fictício. |
 | D21: anual, devolução por componente e pausa | `early-exit`, `annual-notices`, recurring riders, Payments e termos congelados | Leitura confirmou cálculo por fonte e revisão explícita quando não há prova de devolução. Conferir execução e telas de retomada. |
-| D22: edição 30/exportação 90, por fonte | Continuidade do trabalho, prazo por recurso e aposentadoria dos objetos | F11 retoma a mesma unidade causal do Pinta após erro transitório. Conferir em navegador após deploy; ausência de nova reserva é parte da prova. |
+| D22: edição 30/exportação 90, por fonte | Continuidade do trabalho, prazo por recurso e aposentadoria dos objetos | F11 retoma a mesma unidade causal do Pinta após erro transitório. Conferido em navegador: verify 503→200 e commit da mesma unidade, uma reserva, sem recarregar. Artefato QA excluído e tombstone conferido. |
 | D23: Escola própria e módulos comuns | Institutions, Escola, roster escolar e oficinas institucionais | Serviço/origens e isolamento de R2 conferidos; CI e regras por papel ainda precisam compor o aceite. |
 | D24: inventário factual | Fontes históricas, compras e concessões; sem presumir carteira paga | Inventário operacional e migrações devem ser conferidos sem transformar ausência de pagamento em autorização. |
 | D25: bolsas não condicionam abertura | Preservação da implementação e dos direitos existentes | Não transformar expansão comercial futura em bloqueio ou nova cobrança nesta revisão. |
-| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | CI completo do conjunto passou; candidato enviado ao fluxo oficial de staging. Ainda não há aceite final ou comprovação do SHA em todos os serviços. |
+| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | CI completo e deploy do conjunto passaram; SHA conferido nas 23 aplicações, além do runtime do Admin. F08 e CI posterior de F15 impedem aceite final. |
 
 ## Guia pedagógico
 
