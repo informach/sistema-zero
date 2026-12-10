@@ -67,7 +67,6 @@ async function unreadIds(tx: Transaction, ids: string[], educatorId: string) {
     )
   return new Set(rows.map((row) => row.id))
 }
-sql<boolean>`exists (select 1 from ${messages} m where m.conversation_id = ${conversations.id} and m.author_role = 'student' and m.sequence > coalesce((select r.read_sequence from ${staffReads} r where r.conversation_id = ${conversations.id} and r.staff_user_id = ${educatorId}::uuid), 0))`
 
 function record(row: Row, unread: boolean): SchoolWorkshopHelpConversationRecord {
   return {
