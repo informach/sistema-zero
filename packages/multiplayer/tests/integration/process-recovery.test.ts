@@ -112,6 +112,10 @@ async function scenario() {
   await until(() => host.info?.ready.length === 2, 'prontos')
   host.send(ROOM_CLIENT_MESSAGES.start)
   await until(() => host.snapshots.length > 0 && two.snapshots.length > 0, 'partida')
+  // O primeiro retrato da rodada só sai depois do checkpoint dela (o ponto de partida da retomada).
+  const [startPoint] = await rig.db.sql<{ tick: number }[]>`
+    select tick from multiplayer.room_checkpoints where room_id=${roomId} limit 1`
+  if (!startPoint) throw new Error('o primeiro retrato saiu antes do checkpoint da rodada')
   const crash = async () => {
     fault.state.dead = true
     aStopped = true

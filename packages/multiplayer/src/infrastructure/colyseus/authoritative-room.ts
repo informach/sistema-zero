@@ -150,6 +150,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #sweeping = false
     #output = new RoomOutputBudget(now())
     #ticking = false
+    /** A rodada está começando: nenhum tick confirma nem avança antes do checkpoint dela. */
+    #roundStarting = false
     #ending = false
     #emptySince: number | null = null
     #lobbySince: number | null = null
@@ -503,12 +505,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           if (error instanceof RoomRefusal) throw error
           throw new RoomRefusal('SERVICE_UNAVAILABLE')
         }
-        const report = await authority.start()
-        this.#lobbySince = null
         // A rodada nova só aparece depois do checkpoint dela (o ponto de partida da retomada);
-        // até lá nenhum tick avança.
-        this.#unconfirmed = report
-        await this.#phaseCheckpoint()
+        // até lá nenhum tick avança. Sem a trava, o tick do intervalo confirmava e entregava o
+        // primeiro retrato enquanto a captura do kernel ainda corria (antes do checkpoint).
+        this.#roundStarting = true
+        try {
+          const report = await authority.start()
+          this.#lobbySince = null
+          this.#unconfirmed = report
+          await this.#phaseCheckpoint()
+        } finally {
+          this.#roundStarting = false
+        }
         await this.#confirm()
       } else if (type === ROOM_CLIENT_MESSAGES.pause) {
         authority.pause()
@@ -626,7 +634,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
 
     async #tick() {
       const runtime = this.#runtime
-      if (!runtime || this.#ending || this.#ticking) return
+      if (!runtime || this.#ending || this.#ticking || this.#roundStarting) return
       // Posse vencida (banco pendurado ou recusando): nenhuma confirmação a mais.
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
