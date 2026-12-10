@@ -1,0 +1,31 @@
+name: Diagnóstico temporário do workspace ao vivo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Fixture real isolada, três execuções com saída imediata
+        working-directory: packages/community-kids
+        run: |
+          for attempt in 1 2 3; do
+            bun --no-env-file test tests/fixtures/live-workspace-review.tsx
+          done
+      - name: Host do processo com o prazo original, três execuções
+        working-directory: packages/community-kids
+        run: |
+          for attempt in 1 2 3; do
+            bun --no-env-file test tests/live-workspace-review.test.tsx
+          done
+      - name: Contexto completo do Kids com o diagnóstico ativo
+        working-directory: packages/community-kids
+        run: bun --no-env-file run test

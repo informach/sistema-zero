@@ -279,3 +279,11 @@ Qualificação SQL do SHA `6a5fa9fa7f0a988a1a52860177e526fa01cf2817`: workflow `
 Busca global confirmou ausência de referências residuais. Conferência focal após remoção: 27 testes/107 asserções aprovados nos contratos de acesso do Members e pedidos Core, sem falha. Sem alegação de ganho de latência: o módulo não era carregado em produção. O candidato acumulado seguirá para CI completo.
 
 O pipeline oficial anterior `48572654640`, SHA `e363186c2e6b09956a72875aef67c56b7f70d41b`, concluiu com sucesso, incluindo deploy `149382849365`. O pipeline de a395 `48613572920` iniciou sua própria validação; ainda não é prova de implantação de a395.
+
+Leitura direta posterior do Railway confirmou23 aplicações SUCCESS no SHA e363, mais Postgres e Redis saudáveis:25 serviços, zero problemas/falhas recentes e nenhum trabalho pendente. O resolver F15 ainda não está nesse SHA (ancestralidade conferida); os292,56s da etapa antiga neste deploy não medem a implementação paralela. Medir F15 somente numa implantação que o contenha. Tipos F22 `48618887079` concluídos com sucesso nos cinco grupos.
+
+### F24 — teste de ajuda ao vivo perde diagnóstico quando o processo filho trava (em investigação)
+
+No CI completo `48621449578` do candidato384349, `ci-pacotes`/`149420542779`: Kids1.731 testes aprovados e exclusivamente `live workspace handoff and durable drafts through the real UI` excedeu15s. O wrapper aguardava EOF dos dois pipes antes de mostrar qualquer saída, escondendo o último caso executado; não terminava o filho ao esgotar seu prazo. Ainda não há evidência da causa do travamento da fixture; não atribuir às mudanças F22/F23 nem tratar o candidato como aprovado.
+
+Preparado diagnóstico por saída imediata e término nativo do filho aos14s, dentro dos15s originais; usa o mesmo executável Bun e oculta a janela Windows. Workflow temporário executa a fixture isolada, o wrapper e o contexto completo Kids, somente no GitHub, sem deploy. Remover o workflow após colher as evidências; manter a investigação até comprovar a causa. Nenhuma ampliação do prazo ou alteração especulativa do runtime do produto.
