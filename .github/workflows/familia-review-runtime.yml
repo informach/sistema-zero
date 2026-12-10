@@ -1,5 +1,10 @@
 name: Revisão Família — diagnóstico de runtime
 on:
+  push:
+    branches: [qa/familia-staging-integracao-20261210]
+    paths:
+      - .github/workflows/familia-review-runtime.yml
+      - packages/studio/tests/multiplayer/adapter-cycles.test.ts
   workflow_dispatch:
     inputs:
       kernel_run_id:
@@ -32,8 +37,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.kernel_run_id }}
-          name: multiplayer-kernel-${{ inputs.kernel_sha }}
+          run-id: ${{ inputs.kernel_run_id || '48558231371' }}
+          name: multiplayer-kernel-${{ inputs.kernel_sha || 'fe682e6c17d2410df140028172fc1c0f9341e919' }}
           path: .cache/multiplayer-sim
       - name: Conferir fonte, build, lock e ABI
         run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
