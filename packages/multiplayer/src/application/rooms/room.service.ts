@@ -428,16 +428,21 @@ export class RoomService {
 
   /**
    * Varredura das salas sem dono: a reservada cujo processo nunca chegou e a aberta cuja posse
-   * venceu sem renovação (processo caído ou cercado). Até a recuperação (6.5), a sala sem dono
-   * fecha e devolve slot e vaga. Uma sala que falha não para as outras.
+   * venceu sem renovação (processo caído ou cercado). Com a retomada (6.5) ligada, a aberta volta
+   * em outro processo ou fecha com motivo; sem ela, fecha e devolve slot e vaga. Uma sala que
+   * falha não para as outras.
    */
-  async sweepAbandoned(): Promise<{ closed: number; failed: number }> {
+  async sweepAbandoned(
+    recover?: (roomId: string, generation: number) => Promise<{ status: 'restored' | 'closed' }>,
+  ): Promise<{ closed: number; failed: number; recovered?: number }> {
     const now = this.deps.clock()
     const candidates = await this.deps.db
       .select({
         id: rooms.id,
         authorProfileId: rooms.authorProfileId,
         hostProfileId: rooms.hostProfileId,
+        status: rooms.status,
+        generation: rooms.generation,
       })
       .from(rooms)
       .where(
@@ -450,14 +455,23 @@ export class RoomService {
       .limit(100)
     let closed = 0
     let failed = 0
+    let recovered = 0
     for (const candidate of candidates) {
       try {
-        if (await this.closeIfAbandoned(candidate)) closed++
-      } catch {
+        // Com a retomada (6.5), a sala aberta sem dono volta em outro processo ou fecha com
+        // motivo no prazo; a reservada que nunca abriu fecha como antes.
+        if (recover && candidate.status !== 'reserved') {
+          const result = await recover(candidate.id, candidate.generation)
+          if (result.status === 'restored') recovered++
+          else closed++
+        } else if (await this.closeIfAbandoned(candidate)) closed++
+      } catch (error) {
+        // Outro candidato venceu a eleição (ou a sala voltou a ter dono): não é falha.
+        if (error instanceof RoomRefusal && error.code === 'STALE_GENERATION') continue
         failed++
       }
     }
-    return { closed, failed }
+    return recover ? { closed, failed, recovered } : { closed, failed }
   }
 
   private closeIfAbandoned(candidate: {

@@ -6,9 +6,11 @@ import {
   RoomKernelError,
   type RoomKernelFactory,
   type RoomKernelOpen,
+  type RoomKernelRestore,
   type RoomKernelStep,
 } from '../../domain/ports/room-kernel.port'
 import {
+  CheckpointResultSchema,
   chunks,
   encodeFrame,
   FrameReader,
@@ -16,6 +18,7 @@ import {
   type KernelReply,
   KernelReplySchema,
   type KernelRequest,
+  MAX_CHECKPOINT_BYTES,
   MAX_REPLY_FRAME_BYTES,
   MAX_REQUEST_FRAME_BYTES,
   MAX_ROOMS_PER_PROCESS,
@@ -245,7 +248,7 @@ class PooledKernel implements RoomKernel {
     return structuredClone(this.#state)
   }
 
-  async #call(op: 'step' | 'dispose', payload: object): Promise<KernelReply> {
+  async #call(op: 'step' | 'checkpoint' | 'dispose', payload: object): Promise<KernelReply> {
     if (this.#closed) throw new RoomKernelError('STALE_GENERATION')
     if (this.#inFlight) throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
     const call = this.owner.request({
@@ -307,6 +310,29 @@ class PooledKernel implements RoomKernel {
       diagnostics: wire.diagnostics as RoomKernelStep['diagnostics'],
       publicHash: wire.publicHash,
     }
+  }
+
+  /**
+   * O checkpoint da rodada. Falha do pedido não derruba a rodada (o último checkpoint bom continua
+   * valendo); só o processo perdido ou o estouro de orçamento acabam com ela, como no passo.
+   */
+  async checkpoint(): Promise<Uint8Array> {
+    let reply: KernelReply
+    try {
+      reply = await this.#call('checkpoint', {})
+    } catch (error) {
+      if (this.owner.lost) this.#retire()
+      throw error instanceof RoomKernelError ? error : new RoomKernelError('SERVICE_UNAVAILABLE')
+    }
+    if (exceedsWorkBudget(reply.work)) {
+      this.onEvent?.({ type: 'work-exceeded', room: this.room, ...reply.work })
+      await this.dispose()
+      throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
+    }
+    if (!reply.ok) throw new RoomKernelError(knownCode(reply.code))
+    const result = CheckpointResultSchema.safeParse(reply.result)
+    if (!result.success) throw new RoomKernelError('PROTOCOL_MISMATCH')
+    return new Uint8Array(Buffer.from(result.data.checkpoint, 'base64'))
   }
 
   #retire() {
@@ -388,65 +414,78 @@ export class KernelProcessPool {
         lostListeners.add(listener)
         return () => lostListeners.delete(listener)
       },
-      async open(open: RoomKernelOpen): Promise<RoomKernel> {
-        if (pool.#disposed) throw new RoomKernelError('SERVICE_UNAVAILABLE')
-        round++
-        const room = `${input.roomId.toLowerCase()}:${round}`
-        const owner = pool.#pick()
-        owner.rooms.add(room)
-        const stopListening = owner.onRoomLost((code) => {
-          for (const listener of [...lostListeners]) listener(code)
-        })
-        const release = () => {
-          owner.rooms.delete(room)
-          stopListening()
-        }
-        let reply: KernelReply
-        try {
-          reply = await owner.request({
-            room,
-            generation: input.generation,
-            op: 'open',
-            payload: {
-              rules: open.rules,
-              kernelHash: pool.kernelHash,
-              seed: open.seed,
-              simulationId: open.simulationId,
-              players: [...open.players],
-              hostSlot: open.hostSlot,
-            },
-          })
-        } catch (error) {
-          release()
-          throw error
-        }
-        const parsed = reply.ok ? OpenResultSchema.safeParse(reply.result) : null
-        const state = parsed?.success
-          ? parsePublicStateShape(JSON.parse(parsed.data.publicState))
-          : null
-        if (!reply.ok || !state?.ok || exceedsWorkBudget(reply.work)) {
-          if (reply.ok)
-            await owner
-              .request({ room, generation: input.generation, op: 'dispose', payload: {} })
-              .catch(() => undefined)
-          release()
-          throw new RoomKernelError(
-            !reply.ok
-              ? knownCode(reply.code)
-              : exceedsWorkBudget(reply.work)
-                ? 'RUNTIME_BUDGET_EXCEEDED'
-                : 'PROTOCOL_MISMATCH',
-          )
-        }
-        return new PooledKernel(
-          owner,
-          room,
-          input.generation,
-          state.value,
-          pool.options.onEvent,
-          release,
-        )
+      open(open: RoomKernelOpen): Promise<RoomKernel> {
+        return start(open, null)
       },
+      restore(input: RoomKernelRestore): Promise<RoomKernel> {
+        if (input.checkpoint.byteLength < 1 || input.checkpoint.byteLength > MAX_CHECKPOINT_BYTES)
+          return Promise.reject(new RoomKernelError('RULES_BUDGET_EXCEEDED'))
+        return start(input, input.checkpoint)
+      },
+    }
+    async function start(open: RoomKernelOpen, checkpoint: Uint8Array | null): Promise<RoomKernel> {
+      if (pool.#disposed) throw new RoomKernelError('SERVICE_UNAVAILABLE')
+      round++
+      const room = `${input.roomId.toLowerCase()}:${round}`
+      const owner = pool.#pick()
+      owner.rooms.add(room)
+      const stopListening = owner.onRoomLost((code) => {
+        for (const listener of [...lostListeners]) listener(code)
+      })
+      const release = () => {
+        owner.rooms.delete(room)
+        stopListening()
+      }
+      let reply: KernelReply
+      try {
+        const payload = {
+          rules: open.rules,
+          kernelHash: pool.kernelHash,
+          seed: open.seed,
+          simulationId: open.simulationId,
+          players: [...open.players],
+          hostSlot: open.hostSlot,
+        }
+        reply = await owner.request(
+          checkpoint
+            ? {
+                room,
+                generation: input.generation,
+                op: 'restore',
+                payload: { ...payload, checkpoint: Buffer.from(checkpoint).toString('base64') },
+              }
+            : { room, generation: input.generation, op: 'open', payload },
+        )
+      } catch (error) {
+        release()
+        throw error
+      }
+      const parsed = reply.ok ? OpenResultSchema.safeParse(reply.result) : null
+      const state = parsed?.success
+        ? parsePublicStateShape(JSON.parse(parsed.data.publicState))
+        : null
+      if (!reply.ok || !state?.ok || exceedsWorkBudget(reply.work)) {
+        if (reply.ok)
+          await owner
+            .request({ room, generation: input.generation, op: 'dispose', payload: {} })
+            .catch(() => undefined)
+        release()
+        throw new RoomKernelError(
+          !reply.ok
+            ? knownCode(reply.code)
+            : exceedsWorkBudget(reply.work)
+              ? 'RUNTIME_BUDGET_EXCEEDED'
+              : 'PROTOCOL_MISMATCH',
+        )
+      }
+      return new PooledKernel(
+        owner,
+        room,
+        input.generation,
+        state.value,
+        pool.options.onEvent,
+        release,
+      )
     }
   }
 

@@ -8,8 +8,13 @@ import { z } from 'zod'
  * variáveis do serviço e lê só o kernel pelo caminho e o hash que recebe na linha de comando.
  */
 export const IPC_VERSION = 1
-/** Regras (até 256 KiB) mais o envelope; o maior pedido é a abertura. */
-export const MAX_REQUEST_FRAME_BYTES = 512 * 1024
+/**
+ * O maior pedido é a retomada (6.5): regras (até 256 KiB) mais o checkpoint (até 2 MiB, em
+ * base64) e o envelope. O contrato admite até 4 MiB por quadro na abertura, retomada e checkpoint.
+ */
+export const MAX_REQUEST_FRAME_BYTES = 4 * 1024 * 1024
+/** O checkpoint completo do kernel (estado interno do solver incluído) tem até 2 MiB. */
+export const MAX_CHECKPOINT_BYTES = 2 * 1024 * 1024
 /** O passo devolve o estado público e o privado das quatro vagas (o kernel limita a 2 MiB). */
 export const MAX_REPLY_FRAME_BYTES = 4 * 1024 * 1024
 /** Uma sala por pedido; o processo atende até oito salas. */
@@ -17,6 +22,18 @@ export const MAX_ROOMS_PER_PROCESS = 8
 
 const roomKey = z.string().regex(/^[a-z0-9:-]{1,96}$/)
 const uint32 = z.number().int().min(0).max(4294967295)
+const base64 = z
+  .string()
+  .max(Math.ceil(MAX_CHECKPOINT_BYTES / 3) * 4)
+  .regex(/^[A-Za-z0-9+/]*={0,2}$/)
+const openPayload = {
+  rules: z.unknown(),
+  kernelHash: z.string().regex(/^[a-f0-9]{64}$/),
+  seed: z.unknown(),
+  simulationId: z.string().min(1).max(64),
+  players: z.array(z.number().int().min(1).max(4)).min(1).max(4),
+  hostSlot: z.number().int().min(1).max(4),
+}
 
 export const KernelRequestSchema = z.discriminatedUnion('op', [
   z.strictObject({
@@ -25,14 +42,24 @@ export const KernelRequestSchema = z.discriminatedUnion('op', [
     room: roomKey,
     generation: uint32,
     op: z.literal('open'),
-    payload: z.strictObject({
-      rules: z.unknown(),
-      kernelHash: z.string().regex(/^[a-f0-9]{64}$/),
-      seed: z.unknown(),
-      simulationId: z.string().min(1).max(64),
-      players: z.array(z.number().int().min(1).max(4)).min(1).max(4),
-      hostSlot: z.number().int().min(1).max(4),
-    }),
+    payload: z.strictObject(openPayload),
+  }),
+  // A retomada (6.5): abre com as mesmas regras e semente e restaura o checkpoint autenticado.
+  z.strictObject({
+    v: z.literal(IPC_VERSION),
+    seq: uint32,
+    room: roomKey,
+    generation: uint32,
+    op: z.literal('restore'),
+    payload: z.strictObject({ ...openPayload, checkpoint: base64 }),
+  }),
+  z.strictObject({
+    v: z.literal(IPC_VERSION),
+    seq: uint32,
+    room: roomKey,
+    generation: uint32,
+    op: z.literal('checkpoint'),
+    payload: z.strictObject({}),
   }),
   z.strictObject({
     v: z.literal(IPC_VERSION),
@@ -94,6 +121,7 @@ export const StepResultSchema = z.strictObject({
 export type StepResultWire = z.infer<typeof StepResultSchema>
 
 export const OpenResultSchema = z.strictObject({ publicState: z.string() })
+export const CheckpointResultSchema = z.strictObject({ checkpoint: base64.min(1) })
 
 export class FrameError extends Error {
   constructor(message: string) {

@@ -69,6 +69,12 @@ export const rooms = multiplayer.table(
     durableTick: bigint('durable_tick', { mode: 'number' }).notNull().default(0),
     durableCursor: bigint('durable_cursor', { mode: 'number' }).notNull().default(0),
     checkpointCursor: bigint('checkpoint_cursor', { mode: 'number' }).notNull().default(0),
+    /**
+     * Retomada (6.5, MP-23): até quando a sala pode voltar depois da perda do processo dono. Nasce
+     * na primeira eleição (60 s desde a última posse confirmada) e não muda nas eleições seguintes
+     * da mesma queda; some quando a sala volta. Vencido, a sala fecha com `recovery-expired`.
+     */
+    recoveryDeadline: instant('recovery_deadline'),
     createdAt: instant('created_at').notNull().defaultNow(),
     updatedAt: instant('updated_at').notNull().defaultNow(),
     closedAt: instant('closed_at'),
@@ -479,7 +485,9 @@ export const roomCheckpoints = multiplayer.table(
     createdAt: instant('created_at').notNull().defaultNow(),
   },
   (t) => [
-    primaryKey({ columns: [t.roomId, t.generation, t.cursor] }),
+    // `tick` é a posição do diário da sala (um por quadro e por troca de rodada), que só cresce;
+    // o `cursor` (comandos confirmados) pode ficar igual entre dois checkpoints.
+    primaryKey({ columns: [t.roomId, t.generation, t.tick] }),
     unique('room_checkpoint_blob_uq').on(t.blobRef),
     foreignKey({
       name: 'room_checkpoint_artifact_fk',

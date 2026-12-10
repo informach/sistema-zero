@@ -1,10 +1,13 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
-import { and, eq, gt, inArray } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
+  roomCheckpoints,
+  roomCommands,
+  roomInputBatches,
   roomParticipants,
   rooms,
   upgradeTicketUses,
@@ -14,7 +17,53 @@ import {
   type MultiplayerDatabase,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import type { JournalCommandRow, JournalStore, SealedBlobRow } from '../recovery/checkpoint.service'
+import { RecoveryRefusal } from '../recovery/checkpoint.service'
 import { closeLockedRoom } from './close-room'
+
+/**
+ * Prazo da retomada (6.5): sessenta segundos desde a última posse confirmada do processo que caiu
+ * (o contrato: "reconexão tem prazo de sessenta segundos desde a interrupção"). Passou, a sala
+ * fecha com `recovery-expired`; recuperação não fabrica tempo.
+ */
+export const RECOVERY_WINDOW_MS = 60_000
+
+/** O que a eleição devolve: a sala é deste processo na geração nova, ou fechou, ou não é a vez. */
+export type RecoveryClaim =
+  | {
+      kind: 'claimed'
+      opened: OpenedRoom
+      durableSeq: number
+      durableCursor: number
+      deadline: Date
+    }
+  | { kind: 'closed'; generation: number; cursor: number; reason: string }
+  | { kind: 'busy' }
+
+/** As linhas do diário de uma sala, para a retomada (todas as gerações). */
+export interface JournalRows {
+  checkpoint: (SealedBlobRow & { generation: number; seq: number }) | null
+  batches: (SealedBlobRow & { generation: number; firstSeq: number; lastSeq: number })[]
+  operations: { profileId: string; operationId: string }[]
+}
+
+const blobColumns = (row: {
+  blobRef: string
+  blobHash: string
+  keyId: string
+  nonce: string
+  tag: string
+  plainBytes: number
+  storedBytes: number
+}): SealedBlobRow => ({
+  blobRef: row.blobRef,
+  blobHash: row.blobHash,
+  keyId: row.keyId,
+  nonce: row.nonce,
+  tag: row.tag,
+  plainBytes: row.plainBytes,
+  storedBytes: row.storedBytes,
+})
 
 type Room = typeof rooms.$inferSelect
 
@@ -44,7 +93,7 @@ const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
  * partida, quem entra, cai, volta e sai, e o fim. Cada escrita confere a geração e o processo:
  * sala que mudou de dono não aceita mais nada deste processo.
  */
-export class RoomRuntimeStore {
+export class RoomRuntimeStore implements JournalStore {
   constructor(
     private readonly deps: {
       db: MultiplayerDatabase
@@ -296,6 +345,285 @@ export class RoomRuntimeStore {
           // Tem uma reserva válida: está voltando (ou trocando de conexão) agora.
           returning: row.reservationUntil !== null && row.reservationUntil > now,
         }))
+    })
+  }
+
+  /**
+   * A sala é deste processo AGORA: mesma geração, mesmo processo, aberta e com a posse no prazo,
+   * conferido com a linha travada. A eleição de outro processo trava a mesma linha e só vale com a
+   * posse vencida: as duas coisas nunca valem juntas. Processo zumbi (posse vencida ou geração
+   * velha) não grava nada.
+   */
+  #owned(room: Room, generation: number, now: Date): boolean {
+    return (
+      room.generation === generation &&
+      room.processId === this.deps.processId &&
+      (room.status === 'lobby' || room.status === 'running') &&
+      room.leaseUntil > now
+    )
+  }
+
+  /**
+   * Um lote do diário (6.5) com as ações confirmadas, na posse conferida. O lote começa logo depois
+   * do último durável: repetido ou com buraco, é recusado (o diário nunca tem a mesma posição duas
+   * vezes). As posições duráveis da sala sobem na mesma transação.
+   */
+  appendJournal(input: {
+    roomId: string
+    generation: number
+    firstSeq: number
+    lastSeq: number
+    blob: SealedBlobRow
+    commands: JournalCommandRow[]
+  }): Promise<void> {
+    return this.inRoom(input.roomId, async (context, room) => {
+      const now = this.deps.clock()
+      if (!this.#owned(room, input.generation, now)) return refuse('STALE_GENERATION')
+      if (input.firstSeq <= room.durableTick) throw new RecoveryRefusal('journal-repeated')
+      if (input.firstSeq !== room.durableTick + 1 || input.lastSeq < input.firstSeq)
+        throw new RecoveryRefusal('journal-gap')
+      const cursor = room.durableCursor
+      await context.db.insert(roomInputBatches).values({
+        roomId: room.id,
+        generation: room.generation,
+        firstTick: input.firstSeq,
+        lastTick: input.lastSeq,
+        firstCursor: cursor,
+        lastCursor: cursor + input.commands.length,
+        ...input.blob,
+      })
+      if (input.commands.length)
+        await context.db.insert(roomCommands).values(
+          input.commands.map((command, index) => ({
+            roomId: room.id,
+            generation: room.generation,
+            cursor: cursor + index + 1,
+            profileId: command.profileId.toLowerCase(),
+            playerSlot: command.playerSlot,
+            seatEpoch: command.seatEpoch,
+            operationId: command.operationId.toLowerCase(),
+            tick: command.tick,
+            payloadHash: command.payloadHash,
+            privateJournalRef: input.blob.blobRef,
+          })),
+        )
+      const [moved] = await context.db
+        .update(rooms)
+        .set({
+          durableTick: input.lastSeq,
+          durableCursor: cursor + input.commands.length,
+          updatedAt: now,
+        })
+        .where(and(eq(rooms.id, room.id), eq(rooms.generation, room.generation)))
+        .returning({ id: rooms.id })
+      if (!moved) return refuse('STALE_GENERATION')
+    })
+  }
+
+  /**
+   * O checkpoint (6.5): o objeto já foi gravado e relido; aqui o ponteiro avança, na posse
+   * conferida. Fica depois do diário durável (nunca atrás do último checkpoint).
+   */
+  recordCheckpoint(input: {
+    roomId: string
+    generation: number
+    seq: number
+    blob: SealedBlobRow
+  }): Promise<void> {
+    return this.inRoom(input.roomId, async (context, room) => {
+      const now = this.deps.clock()
+      if (!this.#owned(room, input.generation, now)) return refuse('STALE_GENERATION')
+      const [latest] = await context.db
+        .select({ tick: roomCheckpoints.tick })
+        .from(roomCheckpoints)
+        .where(eq(roomCheckpoints.roomId, room.id))
+        .orderBy(desc(roomCheckpoints.tick))
+        .limit(1)
+      if (latest && input.seq <= latest.tick) throw new RecoveryRefusal('journal-repeated')
+      await context.db.insert(roomCheckpoints).values({
+        roomId: room.id,
+        generation: room.generation,
+        cursor: room.durableCursor,
+        tick: input.seq,
+        rulesHash: room.rulesHash,
+        kernelHash: room.kernelHash,
+        ...input.blob,
+      })
+      const [moved] = await context.db
+        .update(rooms)
+        .set({
+          checkpointCursor: room.durableCursor,
+          durableTick: Math.max(room.durableTick, input.seq),
+          updatedAt: now,
+        })
+        .where(and(eq(rooms.id, room.id), eq(rooms.generation, room.generation)))
+        .returning({ id: rooms.id })
+      if (!moved) return refuse('STALE_GENERATION')
+    })
+  }
+
+  /**
+   * A eleição da retomada (6.5, MP-23): só com a posse vencida, a geração esperada e outro
+   * processo. Na mesma transação: geração nova (o gatilho exige +1 e processo novo), o prazo da
+   * retomada (o da primeira eleição desta queda vale até o fim) e quem jogava passa a "voltando"
+   * até o prazo. Dois candidatos travam a mesma linha: o segundo encontra a geração nova e sai.
+   * Prazo vencido: a sala fecha com motivo.
+   */
+  claimRecovery(roomId: string, expectedGeneration: number): Promise<RecoveryClaim> {
+    return this.inRoom(roomId, async (context, room): Promise<RecoveryClaim> => {
+      const now = this.deps.clock()
+      if (
+        room.generation !== expectedGeneration ||
+        !['lobby', 'running', 'recovering'].includes(room.status) ||
+        room.leaseUntil > now
+      )
+        return { kind: 'busy' }
+      const deadline =
+        room.recoveryDeadline ??
+        new Date(
+          room.leaseUntil.getTime() - MULTIPLAYER_LIMITS_V1.processLeaseMs + RECOVERY_WINDOW_MS,
+        )
+      if (deadline <= now) {
+        await closeLockedRoom(context, room, 'recovery-expired', now)
+        return {
+          kind: 'closed',
+          generation: room.generation,
+          cursor: room.durableCursor,
+          reason: 'recovery-expired',
+        }
+      }
+      // A geração nova exige outro processo (gatilho `room_process_fence`): o próprio processo que
+      // perdeu a posse não se elege; outro processo retoma, ou o prazo fecha a sala.
+      if (room.processId === this.deps.processId) return { kind: 'busy' }
+      const [claimed] = await context.db
+        .update(rooms)
+        .set({
+          status: 'recovering',
+          generation: room.generation + 1,
+          processId: this.deps.processId,
+          leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
+          recoveryDeadline: deadline,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(rooms.id, room.id),
+            eq(rooms.generation, room.generation),
+            eq(rooms.processId, room.processId),
+          ),
+        )
+        .returning()
+      if (!claimed) return { kind: 'busy' }
+      const seats = new SeatRepository(context)
+      await seats.expireLapsed(room.id, now)
+      for (const row of await seats.participants(room.id))
+        if (row.status === 'connected')
+          await seats.markReconnecting({
+            roomId: room.id,
+            profileId: row.profileId,
+            reconnectUntil: deadline,
+          })
+      return {
+        kind: 'claimed',
+        opened: {
+          roomId: claimed.id,
+          generation: claimed.generation,
+          authorProfileId: claimed.authorProfileId,
+          hostProfileId: claimed.hostProfileId,
+          origin: roomOriginOf(claimed),
+          manifest: claimed.manifest,
+          rulesHash: claimed.rulesHash,
+          kernelHash: claimed.kernelHash,
+        },
+        durableSeq: claimed.durableTick,
+        durableCursor: claimed.durableCursor,
+        deadline,
+      }
+    })
+  }
+
+  /** O diário da sala para a retomada: o último checkpoint e os lotes depois dele. */
+  async journalRows(roomId: string): Promise<JournalRows> {
+    const id = roomId.toLowerCase()
+    const [checkpoint] = await this.deps.db
+      .select()
+      .from(roomCheckpoints)
+      .where(eq(roomCheckpoints.roomId, id))
+      .orderBy(desc(roomCheckpoints.tick), desc(roomCheckpoints.generation))
+      .limit(1)
+    const after = checkpoint?.tick ?? 0
+    const batches = await this.deps.db
+      .select()
+      .from(roomInputBatches)
+      .where(and(eq(roomInputBatches.roomId, id), gt(roomInputBatches.lastTick, after)))
+      .orderBy(asc(roomInputBatches.firstTick), asc(roomInputBatches.generation))
+    const operations = await this.deps.db
+      .select({ profileId: roomCommands.profileId, operationId: roomCommands.operationId })
+      .from(roomCommands)
+      .where(eq(roomCommands.roomId, id))
+    return {
+      checkpoint: checkpoint
+        ? { ...blobColumns(checkpoint), generation: checkpoint.generation, seq: checkpoint.tick }
+        : null,
+      batches: batches.map((batch) => ({
+        ...blobColumns(batch),
+        generation: batch.generation,
+        firstSeq: batch.firstTick,
+        lastSeq: batch.lastTick,
+      })),
+      operations,
+    }
+  }
+
+  /**
+   * A retomada terminou (estado conferido): `recovering` → `lobby`/`running` com a posse renovada.
+   * Depois do prazo, a sala fecha com motivo e nada reabre (`false`).
+   */
+  finishRecovery(roomId: string, generation: number, to: 'lobby' | 'running'): Promise<boolean> {
+    return this.inRoom(roomId, async (context, room) => {
+      const now = this.deps.clock()
+      if (
+        room.generation !== generation ||
+        room.processId !== this.deps.processId ||
+        room.status !== 'recovering'
+      )
+        return false
+      if (room.recoveryDeadline && room.recoveryDeadline <= now) {
+        await closeLockedRoom(context, room, 'recovery-expired', now)
+        return false
+      }
+      const [moved] = await context.db
+        .update(rooms)
+        .set({
+          status: to,
+          leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
+          recoveryDeadline: null,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(rooms.id, room.id),
+            eq(rooms.generation, generation),
+            eq(rooms.processId, this.deps.processId),
+            eq(rooms.status, 'recovering'),
+          ),
+        )
+        .returning({ id: rooms.id })
+      return moved !== undefined
+    })
+  }
+
+  /** A retomada não reproduziu a partida: a sala fecha com o motivo (terminal). */
+  failRecovery(roomId: string, generation: number, reason: string): Promise<boolean> {
+    return this.inRoom(roomId, async (context, room) => {
+      if (
+        room.status === 'closed' ||
+        room.generation !== generation ||
+        room.processId !== this.deps.processId
+      )
+        return false
+      await closeLockedRoom(context, room, reason, this.deps.clock())
+      return true
     })
   }
 

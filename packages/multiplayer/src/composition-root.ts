@@ -3,15 +3,21 @@ import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-ke
 import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
+import { RoomRecoveryService } from './application/recovery/recover-room.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
+import type { CheckpointBlobStore } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
 import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
 import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
 import { RoomRefusal } from './domain/room-refusal'
-import { RoomRuntimeFactory } from './infrastructure/colyseus/room-runtime-factory'
+import {
+  type RoomRecoveryStorage,
+  RoomRuntimeFactory,
+} from './infrastructure/colyseus/room-runtime-factory'
 import { createRoomsServer, type RoomGateway } from './infrastructure/colyseus/server'
 import type { Env } from './infrastructure/config/env'
+import { DurableRoomArtifacts } from './infrastructure/origin/durable-room-artifacts'
 import { RoomOriginRouter } from './infrastructure/origin/room-origin.router'
 import { SavedProjectResolver } from './infrastructure/origin/saved-project.resolver'
 import { SavedProjectArtifacts } from './infrastructure/origin/saved-project-artifacts'
@@ -21,6 +27,9 @@ import { ConstructionTeamPolicy } from './infrastructure/policy/construction-tea
 import { loadCommittedKernel } from './infrastructure/simulation/committed-kernel'
 import { type KernelPoolOptions, KernelProcessPool } from './infrastructure/simulation/process-pool'
 import { SocketAdmission } from './infrastructure/socket/socket-admission'
+import { FileCheckpointStore } from './infrastructure/storage/file-checkpoint-store'
+import { JournalCipher } from './infrastructure/storage/journal-cipher'
+import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
 import { createHttpApi } from './interfaces/http/api'
 
 /** A varredura devolve slots de salas reservadas cujo processo dono nunca chegou. */
@@ -35,6 +44,8 @@ export interface MultiplayerApplication {
   /** A sala do Colyseus e a troca de reservas; existe depois de `start()`. */
   readonly gateway: RoomGateway | undefined
   readonly pool: KernelProcessPool | undefined
+  /** A retomada (6.5); `undefined` sem armazenamento privado (nada durável). */
+  readonly recovery: RoomRecoveryService | undefined
   start(): Promise<void>
   stop(): Promise<void>
 }
@@ -49,6 +60,28 @@ export interface MultiplayerOverrides {
   wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
   clock?: () => Date
   log?: (event: string, details?: Record<string, unknown>) => void
+  /** Só testes: o armazenamento privado da retomada (o de produção é o bucket do R2). */
+  checkpoints?: CheckpointBlobStore
+}
+
+/** O armazenamento dos objetos da retomada: R2 privado, diretório local fora da produção, ou nada. */
+function checkpointStore(env: Env, override?: CheckpointBlobStore): CheckpointBlobStore | null {
+  if (override) return override
+  if (
+    env.MP_CHECKPOINT_R2_BUCKET &&
+    env.R2_ACCOUNT_ID &&
+    env.R2_ACCESS_KEY_ID &&
+    env.R2_SECRET_ACCESS_KEY
+  )
+    return new R2CheckpointStore({
+      bucket: env.MP_CHECKPOINT_R2_BUCKET,
+      accountId: env.R2_ACCOUNT_ID,
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+    })
+  if (env.MP_CHECKPOINT_DIR && env.NODE_ENV !== 'production')
+    return new FileCheckpointStore(env.MP_CHECKPOINT_DIR)
+  return null
 }
 
 export function createApplication(
@@ -97,6 +130,19 @@ export function createApplication(
     processId,
   })
   const runtime = overrides.wrapRuntimeStore?.(baseRuntime) ?? baseRuntime
+  // A retomada (6.5): objetos cifrados com a chave derivada do segredo interno (HKDF, rótulo
+  // próprio). Sem armazenamento ou sem segredo, nada é durável e a sala sem dono fecha.
+  const blobs = checkpointStore(env, overrides.checkpoints)
+  const cipher = env.INTERNAL_API_TOKEN ? new JournalCipher(env.INTERNAL_API_TOKEN) : null
+  const recoveryStorage: RoomRecoveryStorage | undefined =
+    blobs && cipher
+      ? {
+          blobs,
+          cipher,
+          artifacts: new DurableRoomArtifacts({ blobs, cipher, saved: savedArtifacts }),
+        }
+      : undefined
+  let recovery: RoomRecoveryService | undefined
   let gateway: RoomGateway | undefined
   let pool: KernelProcessPool | undefined
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
@@ -156,6 +202,9 @@ export function createApplication(
     get pool() {
       return pool
     },
+    get recovery() {
+      return recovery
+    },
     async start() {
       const kernel = await loadCommittedKernel()
       pool = new KernelProcessPool({
@@ -164,25 +213,42 @@ export function createApplication(
         ...overrides.kernel,
         onEvent: (event) => log(`kernel.${event.type}`, { ...event }),
       })
+      const factory = new RoomRuntimeFactory({
+        store: runtime,
+        artifacts: overrides.artifacts ?? savedArtifacts,
+        pool,
+        recovery: recoveryStorage,
+        clock: overrides.clock,
+      })
       roomsServer = await createRoomsServer({
         store: runtime,
-        factory: new RoomRuntimeFactory({
-          store: runtime,
-          artifacts: overrides.artifacts ?? savedArtifacts,
-          pool,
-        }),
+        factory,
         http: handle,
         admission,
         log,
       })
       gateway = roomsServer.gateway
+      const opened = roomsServer.gateway
+      if (recoveryStorage)
+        recovery = new RoomRecoveryService({
+          store: runtime,
+          factory,
+          blobs: recoveryStorage.blobs,
+          cipher: recoveryStorage.cipher,
+          adopt: (recovered) => opened.adopt(recovered),
+          log,
+        })
       await roomsServer.listen(env.PORT, env.HOST)
       sweep = setInterval(() => {
         if (sweeping) return
+        const recover = recovery
         sweeping = rooms
-          .sweepAbandoned()
-          .then(({ closed, failed }) => {
+          .sweepAbandoned(
+            recover ? (roomId, generation) => recover.recoverRoom(roomId, generation) : undefined,
+          )
+          .then(({ closed, failed, recovered }) => {
             if (closed) log('rooms.reservations_expired', { closed })
+            if (recovered) log('rooms.recovered', { recovered })
             if (failed) log('rooms.sweep_room_failed', { failed })
           })
           .catch((error) =>

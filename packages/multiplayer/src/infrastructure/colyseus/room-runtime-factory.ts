@@ -5,18 +5,38 @@ import {
   type MultiplayerErrorCode,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import {
+  RoomJournalWriter,
+  VolatileDurability,
+} from '../../application/recovery/checkpoint.service'
+import type { LoadedJournal } from '../../application/recovery/replay-journal.service'
 import { RoomAuthority } from '../../application/rooms/room-authority'
 import type { OpenedRoom, RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
+import type { RoomDurability } from '../../domain/ports/checkpoint.port'
+import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
 import type { RoomArtifactSource } from '../../domain/ports/room-artifact-source.port'
 import { RoomRefusal } from '../../domain/room-refusal'
+import type { DurableRoomArtifacts } from '../origin/durable-room-artifacts'
 import type { KernelProcessPool } from '../simulation/process-pool'
+import type { JournalCipher } from '../storage/journal-cipher'
 
 export interface RoomRuntime {
   opened: OpenedRoom
   /** Instante de antes da abertura no banco: a posse conta daqui (relógio do processo). */
   openedAt: number
   authority: RoomAuthority
+  /** O diário durável desta sala nesta geração (6.5); sem armazenamento privado, volátil. */
+  durability: RoomDurability
+  /** A sala voltou por retomada (6.5): os jogadores reconectam com admissão nova. */
+  recovered: boolean
   onKernelLost(listener: (code: MultiplayerErrorCode) => void): () => void
+}
+
+/** O armazenamento privado da retomada (6.5). Sem ele, nada é durável e a sala não volta. */
+export interface RoomRecoveryStorage {
+  blobs: CheckpointBlobStore
+  cipher: JournalCipher
+  artifacts: DurableRoomArtifacts
 }
 
 /** Semente de cada rodada, só do servidor (o SDK nunca escolhe semente, regra ou motor). */
@@ -47,7 +67,9 @@ export class RoomRuntimeFactory {
     private readonly deps: {
       store: RoomRuntimeStore
       artifacts: RoomArtifactSource
-      pool: KernelProcessPool
+      pool: Pick<KernelProcessPool, 'kernelHash' | 'forRoom'>
+      recovery?: RoomRecoveryStorage
+      clock?: () => Date
     },
   ) {}
 
@@ -77,13 +99,85 @@ export class RoomRuntimeFactory {
       rulesHash: opened.rulesHash,
     })
     if (!artifact.ok) return refuse('OWNERSHIP_UNRESOLVED', 'rules-unavailable')
-    const rules = validateRules(artifact.rules)
-    if (!rules.ok) return refuse('RULES_INVALID', 'rules-invalid')
-    const hash = createHash('sha256').update(canonicalRulesBytes(rules.value)).digest('hex')
-    if (hash !== opened.rulesHash) return refuse('RULES_INVALID', 'rules-mismatch')
+    const verdict = rulesVerdict(artifact.rules, opened.rulesHash)
+    if (verdict !== 'ok') return refuse('RULES_INVALID', `rules-${verdict}`)
+    // A cópia conferida do jogo fica no armazenamento privado ANTES de a sala abrir: a retomada
+    // em outro processo não depende da memória deste.
+    try {
+      await this.deps.recovery?.artifacts.persist({
+        roomId: opened.roomId,
+        origin: opened.origin,
+        rulesHash: opened.rulesHash,
+        rules: artifact.rules,
+      })
+    } catch {
+      return refuse('SERVICE_UNAVAILABLE', 'artifact-unavailable')
+    }
+    return this.#build(opened, openedAt, artifact.rules, 0, false)
+  }
+
+  /**
+   * A retomada (6.5) desta sala neste processo, na geração nova já eleita: as regras relidas da
+   * cópia conferida (pela origem imutável da sala), o kernel restaurado do checkpoint e o diário
+   * repetido com os hashes conferidos. Qualquer divergência é erro: quem chamou fecha a sala.
+   */
+  async resume(input: {
+    opened: OpenedRoom
+    openedAt: number
+    journal: LoadedJournal
+    durableSeq: number
+  }): Promise<RoomRuntime> {
+    const { opened } = input
+    const recovery = this.deps.recovery
+    if (!recovery) throw new RoomRefusal('RECOVERY_FAILED')
+    if (opened.kernelHash !== this.deps.pool.kernelHash) throw new RoomRefusal('PROTOCOL_MISMATCH')
+    const rules = await recovery.artifacts.load({
+      roomId: opened.roomId,
+      origin: opened.origin,
+      rulesHash: opened.rulesHash,
+      now: (this.deps.clock ?? (() => new Date()))(),
+    })
+    if (rulesVerdict(rules, opened.rulesHash) !== 'ok') throw new RoomRefusal('RULES_INVALID')
+    const runtime = this.#build(opened, input.openedAt, rules, input.durableSeq, true)
+    try {
+      runtime.authority.rememberConfirmed(input.journal.operations)
+      if (input.journal.snapshot)
+        await runtime.authority.restoreFrom(
+          input.journal.snapshot,
+          input.journal.kernel,
+          input.journal.frames,
+        )
+    } catch (error) {
+      await runtime.authority.dispose()
+      throw error
+    }
+    return runtime
+  }
+
+  #build(
+    opened: OpenedRoom,
+    openedAt: number,
+    rules: unknown,
+    durableSeq: number,
+    recovered: boolean,
+  ): RoomRuntime {
     const kernels = this.deps.pool.forRoom({ roomId: opened.roomId, generation: opened.generation })
+    const recovery = this.deps.recovery
+    const durability: RoomDurability = recovery
+      ? new RoomJournalWriter({
+          roomId: opened.roomId,
+          generation: opened.generation,
+          rulesHash: opened.rulesHash,
+          kernelHash: opened.kernelHash,
+          store: this.deps.store,
+          blobs: recovery.blobs,
+          cipher: recovery.cipher,
+          durableSeq,
+          now: () => performance.now(),
+        })
+      : new VolatileDurability()
     const authority = new RoomAuthority({
-      rules: artifact.rules,
+      rules,
       rulesHash: opened.rulesHash,
       kernelHash: opened.kernelHash,
       simulationId: opened.roomId,
@@ -92,6 +186,22 @@ export class RoomRuntimeFactory {
       kernels,
       seed: serverSeed,
     })
-    return { opened, openedAt, authority, onKernelLost: (listener) => kernels.onLost(listener) }
+    return {
+      opened,
+      openedAt,
+      authority,
+      durability,
+      recovered,
+      onKernelLost: (listener) => kernels.onLost(listener),
+    }
   }
+}
+
+/** As regras validam e o hash canônico delas é o gravado na sala. */
+function rulesVerdict(rules: unknown, rulesHash: string): 'ok' | 'invalid' | 'mismatch' {
+  const parsed = validateRules(rules)
+  if (!parsed.ok) return 'invalid'
+  return createHash('sha256').update(canonicalRulesBytes(parsed.value)).digest('hex') === rulesHash
+    ? 'ok'
+    : 'mismatch'
 }
