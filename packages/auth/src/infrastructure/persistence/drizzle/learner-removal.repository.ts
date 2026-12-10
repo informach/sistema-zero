@@ -19,6 +19,7 @@ import {
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import {
   LearnerRemovalConflictError,
   LearnerRemovalPrincipalRequiredError,
@@ -486,27 +487,28 @@ export class DrizzleLearnerRemovalRepository {
   > {
     const now = this.clock()
     return this.db.transaction(async (tx) => {
+      const candidates = alias(operations, 'removal_candidate')
       const rows = await tx
-        .select({ operation: operations })
-        .from(operations)
-        .leftJoin(profiles, eq(profiles.id, operations.profileId))
+        .select({ operation: candidates })
+        .from(candidates)
+        .leftJoin(profiles, eq(profiles.id, candidates.profileId))
         .where(
           and(
-            inArray(operations.state, ['scheduled', 'erasing']),
+            inArray(candidates.state, ['scheduled', 'erasing']),
             or(
-              lte(operations.eraseAfter, now),
+              lte(candidates.eraseAfter, now),
               and(
-                eq(operations.state, 'scheduled'),
+                eq(candidates.state, 'scheduled'),
                 or(isNull(profiles.id), sql`not (${guardianMinorAgePredicate(now)})`),
               ),
             ),
-            or(isNull(operations.leaseUntil), lte(operations.leaseUntil, now)),
-            or(isNull(operations.nextAttemptAt), lte(operations.nextAttemptAt, now)),
+            or(isNull(candidates.leaseUntil), lte(candidates.leaseUntil, now)),
+            or(isNull(candidates.nextAttemptAt), lte(candidates.nextAttemptAt, now)),
           ),
         )
-        .orderBy(asc(operations.eraseAfter), asc(operations.id))
+        .orderBy(asc(candidates.eraseAfter), asc(candidates.id))
         .limit(limit)
-        .for('update', { of: operations, skipLocked: true })
+        .for('update', { of: candidates, skipLocked: true })
       const due: Row[] = []
       for (const { operation: row } of rows) {
         const age = await parentalRemovalAge(tx, row.profileId, now)
