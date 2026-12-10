@@ -300,3 +300,21 @@ Passaram 49 testes de concessão/retenção/rotas e 12 do watcher/BFF, incluindo
 nova leitura e recusa de origem inválida. Biome dos oito arquivos passou. A rodada remota
 `48573670501` será substituída para incluir esta correção; o resultado final deve apontar o novo
 SHA, e não extrapolar os grupos aprovados da rodada anterior. Typecheck local Members em curso.
+
+### Gravação contínua e contrato do CSS compartilhado
+
+Members e member-shell passaram novamente typecheck. A rodada `48576396187` apontou dois
+problemas remanescentes: a confirmação de gravação do teste de 100 registros e a estrutura
+da folha de chrome compartilhada. O temporizador do quadro dependia só do booleano `dirty`;
+edições sucessivas não rearmavam a pausa e podiam ficar sem confirmação sob a corrida com
+uma resposta rápida. Teste de edição contínua reproduziu antes da correção; o temporizador
+agora acompanha o documento, mantendo serialização, requestId e escolha explícita de conflito.
+Passaram 52 testes Pensa, nove E2E completos e o ensaio de 100 registros/reabertura com CPU
+reduzida em 4× e 6×. Pensa passou typecheck.
+
+O menu de apoios foi reunido na única camada `components` já existente, depois dos tokens
+e da regra original de alvos por ponteiro. Nenhum valor de token, receita ou dimensão mudou.
+Os 45 testes da folha passaram; a primeira execução local teve três timeouts de varredura de
+arquivos no Windows, e a repetição aquecida passou em 3,77 s (somente flag local de timeout,
+sem alterar limites dos testes no repositório). Biome e diff-check passaram. Fetch repetido:
+nenhum commit pendente de staging ou da frente de QA antes da nova rodada consolidada.
