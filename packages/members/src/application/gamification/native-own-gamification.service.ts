@@ -119,6 +119,10 @@ export class NativeOwnGamificationService {
       ...(celebration.coinsGranted > 0
         ? { coins: { ...stored.coins, balance: stored.coins.balance + celebration.coinsGranted } }
         : {}),
+      platform: {
+        presentationBand: reading.ageBand,
+        state: reading.ageBand === null ? 'unavailable' : reading.view.stale ? 'stale' : 'ready',
+      },
       ageBand: reading.view,
       tools,
       ...(context.identity.kind === 'learner_profile'

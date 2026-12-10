@@ -1128,6 +1128,7 @@ export interface HubMyThreadView {
 /** `GET /members/gamification/me` — widgets (sidebar/home) e vitrine do perfil. */
 export interface GamificationMeView {
   /** Trilhas por faixa (T4): a faixa efetiva de quem está na sessão. */
+  platform?: import('@sistemazero/core/kids-platform').KidsPlatformContext
   ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
   /**
    * Trilhas por faixa (T8): as ferramentas de criação de quem está na sessão (a faixa somada ao que

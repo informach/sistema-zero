@@ -70,7 +70,7 @@ async function loadChrome(session: Session) {
     lastName: profileName ? '' : session.lastName,
     avatarUrl: profileName ? null : avatarUrl,
   }
-  const band = gamification?.ageBand?.band ?? null
+  const band = gamification?.platform?.presentationBand ?? null
   const bandLabel = isProfile && band ? bandName(band, catalog) : null
   return { user, gamification, avatarPhotoUrl, bandLabel }
 }
@@ -143,6 +143,7 @@ async function TabbarChrome() {
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
       rankingShown={rankingShownFor(gamification)}
+      presentationBand={gamification?.platform?.presentationBand ?? null}
       walls={navWallsOf(walls)}
     />
   )

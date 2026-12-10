@@ -1,4 +1,6 @@
-'use client'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+
+;('use client')
 
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
@@ -14,12 +16,12 @@ import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
-  NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
   navMatch,
   openGroupFor,
+  platformNavItems,
   visibleChildren,
   visibleNavItems,
 } from './nav'
@@ -227,9 +229,10 @@ export function AppSidebar({
         aria-label="Navegação principal"
         className="mt-6 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain"
       >
-        {visibleNavItems(NAV_ITEMS, {
+        {visibleNavItems(platformNavItems(gamification?.platform?.presentationBand ?? null), {
           arquipelagoLiberado,
           rankingShown: rankingShownFor(gamification),
+          walls,
         }).map((item) => {
           const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
@@ -248,8 +251,22 @@ export function AppSidebar({
       </nav>
 
       <div className={cn('flex flex-col gap-3.5 pt-4 pb-7', 'shrink-0')}>
+        {arquipelagoLiberado ? (
+          <Link
+            href="/arquipelago"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center px-3 font-semibold"
+          >
+            Arquipélago
+          </Link>
+        ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
-        <HelpShortcut variant="pill" />
+        <HelpShortcut
+          variant="pill"
+          label={
+            kidsPlatformPresentation(gamification?.platform?.presentationBand ?? null).helpLabel
+          }
+        />
         <RecadosBell variant="pill" />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu

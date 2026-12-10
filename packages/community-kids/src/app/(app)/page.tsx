@@ -1,4 +1,5 @@
 import { creativeToolState } from '@sistemazero/core/creator-tools'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
@@ -7,7 +8,6 @@ import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-tod
 import Link from 'next/link'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
-import { ChildGuide } from '@/components/kids/child-guide'
 import {
   ContinueHero,
   hasAnyCourseActivity,
@@ -17,6 +17,7 @@ import { CourseCard } from '@/components/kids/course-card'
 import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { FaiscaHome } from '@/components/kids/home/faisca-home'
+import { PlatformWelcome } from '@/components/kids/home/platform-welcome'
 import {
   ChallengeInviteCard,
   CurrentTrackCard,
@@ -125,14 +126,14 @@ export default async function HomePage() {
     showChallengeCard(walls)
   const hasCourseActivity = hasAnyCourseActivity(courses)
   const startAvailable = pickContinueCourse(courses, tracks) !== null
-  const childGuideEnabled = Boolean(user?.activeProfile && user.id)
   // Tema do mês só é buscado quando o card vai aparecer (best-effort).
   const challengeRes = challengeEligible ? await getChallengeReadonly().catch(() => null) : null
   const challengeData = challengeRes?.status === 200 ? (challengeRes.body ?? null) : null
 
   // Trilhas por faixa (U1): a faixa da criança, o placar (só para quem está no ranking: a chave
   // dos pais, com o padrão da faixa) e o fogo (que os pais podem esconder).
-  const band = gamification?.ageBand?.band ?? tracks?.band.band ?? null
+  const band = gamification?.platform?.presentationBand ?? null
+  const presentation = kidsPlatformPresentation(band)
   // A mesma régua do menu, do perfil e das festas (a chave dos pais, o padrão da faixa e o acesso).
   const rankingShown = band !== null && rankingShownFor(gamification)
   const [league, ranking] = rankingShown
@@ -186,7 +187,7 @@ export default async function HomePage() {
           Olá{greetName ? `, ${greetName}` : ''}!
         </h1>
         <p className="mt-1.5 font-medium text-[1.0625rem] text-muted-foreground">
-          Vamos dar o próximo passo na sua criação?
+          {hasCourseActivity ? presentation.resumeTitle : presentation.startDescription}
         </p>
       </div>
       {band ? (
@@ -197,10 +198,20 @@ export default async function HomePage() {
     </div>
   )
 
+  const welcome = (
+    <PlatformWelcome
+      band={band}
+      hasCourseActivity={hasCourseActivity}
+      courses={courses}
+      tracks={tracks}
+    />
+  )
+
   const continueCards = (
     <>
       {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-      <ContinueHero courses={courses} tracks={tracks} />
+      {welcome}
+      {hasCourseActivity ? <ContinueHero courses={courses} tracks={tracks} /> : null}
       {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
     </>
   )
@@ -230,23 +241,7 @@ export default async function HomePage() {
             view={tracks}
             gamification={gamification}
             missions={missionsData}
-            continueSlot={
-              // O tutorial de boas-vindas vale em todas as faixas (na Faísca, sem o cabeçalho: a
-              // saudação é a da própria tela).
-              childGuideEnabled && user?.id ? (
-                <ChildGuide
-                  profileKey={user.id}
-                  childName={greetName ?? null}
-                  hasAvatar={avatarState === null ? null : avatarPhotoUrl !== null}
-                  hasCourseActivity={hasCourseActivity}
-                  startAvailable={startAvailable}
-                >
-                  {continueCards}
-                </ChildGuide>
-              ) : (
-                continueCards
-              )
-            }
+            continueSlot={continueCards}
             pintaAvailable={pintaAvailable}
           />
           {otherCoursesSection ? <div className="mt-6">{otherCoursesSection}</div> : null}
@@ -256,9 +251,6 @@ export default async function HomePage() {
             <FamilyWatchNotice />
           </KidsBand>
         ) : null}
-        <KidsBand tone="ceu">
-          <MissionsPanel initial={missionsData} />
-        </KidsBand>
       </>
     )
 
@@ -267,31 +259,8 @@ export default async function HomePage() {
       {/* Re-sincroniza ranking/nível/foguinho ao voltar pra tela (sem deslogar). */}
       <FocusRefresh />
       <KidsBand tone="creme">
-        {/* Tutorial guiado da CRIANÇA (fase 2): boas-vindas 1×, convite ao avatar e o
-          aponte do "Começar" logo abaixo — tudo derivado do estado que a página já
-          buscou (zero fetch novo). A home roda sempre em sessão de perfil (o proxy
-          manda conta sem `pfl` p/ /perfis), então `user.id` é o PERFIL. */}
-        {childGuideEnabled && user?.id ? (
-          <ChildGuide
-            profileKey={user.id}
-            childName={greetName ?? null}
-            hasAvatar={avatarState === null ? null : avatarPhotoUrl !== null}
-            hasCourseActivity={hasCourseActivity}
-            startAvailable={startAvailable}
-            header={saudacao}
-          >
-            {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-            <ContinueHero courses={courses} tracks={tracks} />
-            {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
-          </ChildGuide>
-        ) : (
-          <>
-            <div className="mb-6 md:mb-7">{saudacao}</div>
-            {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-            <ContinueHero courses={courses} tracks={tracks} />
-            {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
-          </>
-        )}
+        <div className="mb-6 md:mb-7">{saudacao}</div>
+        {continueCards}
 
         {/* Gamificação fora → os cards mostram placeholder gentil (não somem em silêncio). */}
         {!startAvailable && courses.length > 0 ? (

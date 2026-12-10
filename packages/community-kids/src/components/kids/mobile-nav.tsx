@@ -1,4 +1,6 @@
-'use client'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+;('use client')
 
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
@@ -14,11 +16,11 @@ import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
-  MOBILE_NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
   navMatch,
+  platformNavItems,
   visibleChildren,
   visibleNavItems,
 } from './nav'
@@ -57,7 +59,10 @@ export function MobileTopbar({
       }
     >
       {gamification ? <StreakWidget gamification={gamification} compact /> : null}
-      <HelpShortcut variant="icon" />
+      <HelpShortcut
+        variant="icon"
+        label={kidsPlatformPresentation(gamification?.platform?.presentationBand ?? null).helpLabel}
+      />
       <RecadosBell />
       <UserMenu
         user={user}
@@ -152,12 +157,14 @@ export function MobileTabbar({
   tools = null,
   arquipelagoLiberado = false,
   rankingShown = true,
+  presentationBand = null,
   walls = null,
 }: {
   tools?: CreativeToolId[] | null
   arquipelagoLiberado?: boolean
   /** O ranking está ligado para a criança (`rankingShownFor`); desligado, a aba some. */
   rankingShown?: boolean
+  presentationBand?: AgeBand | null
   /** Os murais da criança (lote 17); `null` (leitura falha ou sem perfil) = o menu de hoje. */
   walls?: NavWalls | null
 }) {
@@ -184,7 +191,11 @@ export function MobileTabbar({
     mq.addEventListener('change', fechar)
     return () => mq.removeEventListener('change', fechar)
   }, [])
-  const itens = visibleNavItems(MOBILE_NAV_ITEMS, { arquipelagoLiberado, rankingShown })
+  const itens = visibleNavItems(platformNavItems(presentationBand), {
+    arquipelagoLiberado,
+    rankingShown,
+    walls,
+  })
   const aberta = itens.find((item) => item.href === gaveta) ?? null
   const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
 
