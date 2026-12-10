@@ -18,7 +18,7 @@ pelos cursos. Concessão, instalação e evidência de aprendizagem são decisõ
 - [x] Molda: adaptação de apresentação e revisão do lote.
 - [x] Estúdio: apresentação, essenciais duráveis e revisão do lote.
 - [x] Pensa livre persistido, assistência opcional e revisão do lote.
-- [x] Integração completa e revisão final.
+- [ ] Integração completa e revisão final (requalificação da atualização posterior de staging).
 
 Não iniciar o lote seguinte antes de encerrar o anterior. Não interpretar a cobertura das
 configurações do Core como entrega dos quatro editores. Nada foi implantado por este trabalho.
@@ -352,7 +352,7 @@ omissão. Passaram 131 testes das guardas de CI/promoção (847 asserções), in
 cada shard com falha. Biome e diff-check passaram. A alteração é de distribuição do CI;
 nenhum código de aplicação mudou. A prova remota ainda deve validar o workflow consolidado.
 
-## Fechamento da integração e revisão final
+## Checkpoint de integração qualificado (7b90a17e8c)
 
 Código qualificado: `7b90a17e8c178bf814fdb24abcd8b9dc59a4f7f5`, com staging integrada até
 `d233ea0099`. A integração das correções concorrentes ocorreu sem conflitos; passaram 211
@@ -382,3 +382,15 @@ Pensa mantém quadro privado persistido, histórico anterior e assistência opci
 
 Este registro de fechamento é a única alteração posterior ao SHA qualificado. Nenhuma
 implantação em staging ou produção foi realizada por esta frente. Entrega no PR #340.
+
+## Atualização posterior de staging
+
+A conferência final encontrou quatro commits novos, até `a395dd944b`: confirmação da sessão
+do documento no Família, distinção entre pedido e envio efetivo do código e captura incluída
+na barreira durável do checkpoint Multiplayer. Integrados sem conflitos pelo merge `01a960b241`.
+O checkpoint aprovado acima continua sendo evidência de seu SHA, não dessa composição nova.
+
+Passaram 26 testes focados (143 asserções) de formulário/rotas de confirmação, retorno do login,
+captura de checkpoint e diário. A requalificação remota deste conjunto permanece pendente;
+o lote de integração voltou a ficar aberto até seu resultado. O PR está em rascunho enquanto
+essa verificação termina. Não houve implantação.
