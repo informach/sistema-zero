@@ -438,7 +438,7 @@ iguais aos do responsável. BFF/UI Kids seguem recusando suporte. Guia consentim
 ## Declaração etária parental de perfil existente (02/12/2026, aceite pendente)
 
 ParentAgeDeclarationService/repository/rotas/DI próprios, GET+POST privado por
-principal+organize_activities/SID atual/login recente para gravar, incluindo
+guarda nominal atual+organize_activities/SID atual/login recente para gravar, incluindo
 perfil pendente. Não depende de comprador/criador; sem admissão/licença/social
 automáticos. Ledger existente, sem DDL. Hash de comando normalizado sem SID/hora,
 replay histórico sob autoridade atual antes de CAS/política; humano/revogado não
