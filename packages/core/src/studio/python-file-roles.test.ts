@@ -289,3 +289,27 @@ test('star exports do not multiply import history or reject a valid projection',
     value: { kind: 'external', module: 'sdk', name: 'value255' },
   })
 })
+
+test('package initializers follow their renamed children even when initializer bodies are identical', () => {
+  const roles = prepareStudioPythonFileRoles({
+    current: program('play.py', {
+      'play.py': facts(['dos.work', 'uno.work']),
+      'dos/__init__.py': facts(),
+      'dos/work.py': facts([], 'b'),
+      'uno/__init__.py': facts(),
+      'uno/work.py': facts([], 'a'),
+    }),
+    references: [
+      program('main.py', {
+        'main.py': facts(['one.work', 'two.work']),
+        'one/__init__.py': facts(),
+        'one/work.py': facts([], 'a'),
+        'two/__init__.py': facts(),
+        'two/work.py': facts([], 'b'),
+      }),
+    ],
+  })
+  expect(roles.target(0, 'one/__init__.py')).toBe('uno/__init__.py')
+  expect(roles.target(0, 'two/__init__.py')).toBe('dos/__init__.py')
+  expect(roles.target(0, 'one/work.py')).toBe('uno/work.py')
+})

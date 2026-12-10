@@ -2022,3 +2022,20 @@ pública/meta15s, migração com backup/CAS/reconciliação e qualificação int
 stagings antes da produção. Não prometer reorganização arbitrária de funções entre
 arquivos ou equivalência universal de algoritmos. Sem integração/deploy e sem escrita
 em dados/cursos/projetos/progresso/recompensas. Root/filename não vira aprovação.
+
+
+#### Em execução — origens dos imports e inicialização de pacotes (10/12)
+
+Conectar as assinaturas de imports aos registros verificados do namespace por
+arquivo/binding/ocorrência. O nome escrito do módulo deixa de ser identidade;
+valores SDK usam origem canônica e arquivos próprios usam o papel já comprovado.
+Assinatura sem prova fica desconhecida, sem fallback nominal. Conservar a ordem
+quando o mesmo binding é importado várias vezes, impedir recursão entre resoluções
+e amarrar dependências aos recibos atuais.
+
+Incluir as dependências implícitas de pacotes que o loader já alcançou: um módulo
+filho depende da inicialização dos seus pacotes pais. Usar apenas pais reais do
+namespace, nunca inferir arquivo por basename. Testes antes da implementação:
+inicializadores iguais em pacotes renomeados e funções de mesma forma distinguidas
+pelos imports, com ordem/nome diferentes no learner. Execução continua a decidir
+correção; nenhuma fonte/projeto/modelo é reescrito.

@@ -1513,3 +1513,142 @@ test('an unimported file with the old name never displaces the real renamed depe
     await lease.retire()
   }
 })
+
+test('two same-shaped functions keep their roles through renamed module imports without source-order tie breaks', async () => {
+  const f = await fixture(true, 'supported')
+  f.project.python.entrypoint = 'play.py'
+  f.project.tree = {
+    'play.py': {
+      kind: 'file',
+      content:
+        'import novo_a as lado_a\nimport novo_b as lado_b\ndef segunda(x): return lado_b.work(x)\ndef primeira(x): return lado_a.work(x)\n',
+    },
+    'novo_a.py': { kind: 'file', content: 'def work(x): return x+1\n' },
+    'novo_b.py': { kind: 'file', content: 'def work(x): return x+2\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  const model = structuredClone(f.project)
+  model.python.entrypoint = 'main.py'
+  model.tree = {
+    'main.py': {
+      kind: 'file',
+      content:
+        'import left as um\nimport right as dois\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\n',
+    },
+    'left.py': { kind: 'file', content: 'def work(x): return x+1\n' },
+    'right.py': { kind: 'file', content: 'def work(x): return x+2\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Facts required')
+        const learner = input.id === 'learner'
+        const main = file.path === (learner ? 'play.py' : 'main.py')
+        if (main) {
+          const graph = namespaceGraph(learner ? 'novo_a' : 'left')
+          const first = graph.symbols[0]
+          if (!first || !graph.namespace) throw new Error('Facts required')
+          first.name = learner ? 'lado_a' : 'um'
+          first.definitions = [
+            {
+              kind: 'import',
+              scope: 's0',
+              category: 'import',
+              tokens: [['shape', 'e'.repeat(64)]],
+            },
+          ]
+          graph.symbols.push({
+            ...structuredClone(first),
+            id: 'b1',
+            name: learner ? 'lado_b' : 'dois',
+          })
+          graph.imports.push({
+            kind: 'module',
+            scope: 's0',
+            binding: 'b1',
+            module: learner ? 'novo_b' : 'right',
+            bound: 'module',
+          })
+          for (let index = 0; index < 2; index++)
+            graph.symbols.push({
+              id: `b${index + 2}`,
+              scope: 's0',
+              name: learner
+                ? index === 0
+                  ? 'segunda'
+                  : 'primeira'
+                : index === 0
+                  ? 'original'
+                  : 'outra',
+              kinds: ['function'],
+              reads: 0,
+              writes: 1,
+              definitions: [
+                {
+                  kind: 'function',
+                  scope: 's0',
+                  category: 'function',
+                  tokens: [
+                    ['shape', 'f'.repeat(64)],
+                    ['binding', `b${learner ? 1 - index : index}`],
+                  ],
+                },
+              ],
+            })
+          graph.namespace.events = [
+            { kind: 'import', index: 0 },
+            { kind: 'import', index: 1 },
+            { kind: 'binding', binding: 'b2' },
+            { kind: 'binding', binding: 'b3' },
+          ]
+          file.structure.bindings = graph
+        } else {
+          const graph = namespaceGraph()
+          const symbol = graph.symbols[0]
+          if (!symbol) throw new Error('Facts required')
+          symbol.name = 'work'
+          symbol.kinds = ['function']
+          symbol.definitions = [
+            {
+              kind: 'function',
+              scope: 's0',
+              category: 'function',
+              tokens: [
+                [
+                  'shape',
+                  (file.path === (learner ? 'novo_a.py' : 'left.py') ? 'a' : 'b').repeat(64),
+                ],
+              ],
+            },
+          ]
+          file.structure.bindings = graph
+        }
+      }
+    const files = output.inputs.flatMap((input) => input.files)
+    const unique = new Set(files.map((file) => file.sha256)).size
+    output.compilation = { uniqueSources: unique, cacheHits: files.length - unique }
+    return output
+  })
+  const lease = await f.namespaceService.analyze({
+    ...f.input,
+    references: f.makeReferences(model, model),
+  })
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'function' },
+        probe: { type: 'projectFunctionReturns', id: 'first', args: [[1]] },
+      },
+      {
+        symbol: { file: 'main.py', name: 'outra', kind: 'function' },
+        probe: { type: 'projectFunctionReturns', id: 'second', args: [[1]] },
+      },
+    ])
+    expect(result.roles?.map((role) => role.target.name)).toEqual(['primeira', 'segunda'])
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})
