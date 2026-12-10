@@ -474,19 +474,26 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         })
         if (seat.status !== 201) return passthrough(seat)
         const reservationId = z
-          .object({ seat: z.object({ reservationId: z.string() }) })
+          .object({
+            seat: z.object({
+              reservationId: z.string(),
+              // Depois de uma retomada (6.6), quem tem lugar segue na geração nova da sala.
+              generation: z.number().int().min(1).max(4294967295).optional(),
+            }),
+          })
           .safeParse(seat.body)
         if (!reservationId.success) return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
+        const current = reservationId.data.seat.generation ?? generation
         const connected = await deps.gateway.gatewayFetch(room(roomId, 'connect'), {
           method: 'POST',
-          body: { generation, reservationId: reservationId.data.seat.reservationId },
+          body: { generation: current, reservationId: reservationId.data.seat.reservationId },
         })
         if (connected.status !== 201) return passthrough(connected)
         const admission = z
           .object({ seat: z.record(z.string(), z.unknown()), upgradeTicket: z.string() })
           .safeParse(connected.body)
         if (!admission.success) return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
-        return json({ ...admission.data, socketUrl }, 201)
+        return json({ ...admission.data, socketUrl, generation: current }, 201)
       },
     },
     artifact: {

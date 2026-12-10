@@ -831,11 +831,31 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
       seat: { roomId, sessionId: 's' },
       upgradeTicket: 'bilhete',
       socketUrl: SOCKET_URL,
+      generation: 1,
     })
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(s.calls.map((call) => [call.kind, call.path, call.opts.body])).toEqual([
       ['jwt', `/multiplayer/v1/rooms/${roomId}/seats`, { generation: 1 }],
       ['jwt', `/multiplayer/v1/rooms/${roomId}/connect`, { generation: 1, reservationId: 'r-1' }],
+    ])
+  })
+
+  test('depois de uma retomada, a entrada segue na geração nova que o lugar devolveu (6.6)', async () => {
+    const s = setup()
+    s.replies.set(`/multiplayer/v1/rooms/${roomId}/seats`, {
+      status: 201,
+      body: { seat: { playerSlot: 2, reservationId: 'r-2', expiresAt: 'x', generation: 3 } },
+    })
+    s.replies.set(`/multiplayer/v1/rooms/${roomId}/connect`, {
+      status: 201,
+      body: { seat: { roomId, sessionId: 's' }, upgradeTicket: 'bilhete' },
+    })
+    const response = await s.routes.admission.POST(post({ generation: 1 }), ctx)
+    expect(response.status).toBe(201)
+    expect((await response.json()).generation).toBe(3)
+    expect(s.calls.map((call) => call.opts.body)).toEqual([
+      { generation: 1 },
+      { generation: 3, reservationId: 'r-2' },
     ])
   })
 
