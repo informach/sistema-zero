@@ -9,8 +9,9 @@ import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
  *   o limite do Core, que não mudou) é um estouro. A sala acaba com `STEP_OVERRUN_LIMIT` estouros
  *   entre as últimas `STEP_OVERRUN_WINDOW` medições, ou com um passo só acima de
  *   `STEP_CEILING_MS`. Uma pausa isolada da máquina não derruba sala correta;
- * - arranque (`sz_abi_check`, `sz_init`, `sz_prediction_init`, `sz_restore`, `sz_dispose`): o prazo
- *   é o da preparação;
+ * - arranque (`sz_abi_check`, `sz_init`, `sz_prediction_init`, `sz_checkpoint`, `sz_restore`,
+ *   `sz_dispose`): o prazo é o da preparação. O checkpoint (6.5) é o estado inteiro do solver e
+ *   não entra no juiz do passo;
  * - relógio de parede: só pega a chamada que nunca volta (2 s no passo, o da preparação na
  *   abertura). Uma pausa da máquina não derruba sala correta.
  */
@@ -25,6 +26,7 @@ export const KERNEL_SETUP_OPERATIONS: ReadonlySet<string> = new Set([
   'sz_abi_check',
   'sz_init',
   'sz_prediction_init',
+  'sz_checkpoint',
   'sz_restore',
   'sz_dispose',
 ])

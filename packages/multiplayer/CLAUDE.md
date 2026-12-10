@@ -137,6 +137,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - Retomada (6.5): o bucket privado do R2 (`MP_CHECKPOINT_R2_BUCKET` + `R2_*`) e o
   `MP_JOURNAL_KEYS` estão declarados em `.railway/variables.ts`, mas ainda não existem no Railway
   (6.6); o coletor de objetos órfãos e a compactação do diário depois do checkpoint também não.
-  `sz_checkpoint` conta no orçamento do passo (100 ms) até entrar em `KERNEL_SETUP_OPERATIONS`.
+  `sz_checkpoint` é operação da preparação (`KERNEL_SETUP_OPERATIONS` e o
+  `ROOM_KERNEL_SETUP_OPERATIONS` do Estúdio): nunca entra no juiz do passo.
 - O prazo do bilhete ainda não é limitado pelo fim conhecido do direito (`access_end`): entra com
   os direitos pela `HostingPolicy`.

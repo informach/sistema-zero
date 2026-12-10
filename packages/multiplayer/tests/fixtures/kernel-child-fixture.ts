@@ -8,6 +8,7 @@ import {
   MAX_REPLY_FRAME_BYTES,
   MAX_REQUEST_FRAME_BYTES,
 } from '../../src/infrastructure/simulation/ipc-protocol'
+import { KERNEL_SETUP_OPERATIONS } from '../../src/infrastructure/simulation/watchdog'
 
 /**
  * Processo de kernel DE TESTE para os prazos do pool: abre a sala com o kernel real e, no passo,
@@ -16,7 +17,9 @@ import {
  * WebKit em 09/12) e 2 ms nos outros; `ceiling` diz 1 500 ms no primeiro passo.
  * Só o teste do pool o usa; a produção roda `kernel-process.ts`.
  */
-export async function runFixtureChild(mode: 'hang' | 'slow' | 'pause' | 'ceiling' | 'garbage') {
+export async function runFixtureChild(
+  mode: 'hang' | 'slow' | 'pause' | 'ceiling' | 'garbage' | 'slow-checkpoint',
+) {
   let steps = 0
   const [kernelPath, kernelHash] = process.argv.slice(2)
   const kernelBytes = new Uint8Array(await Bun.file(kernelPath as string).arrayBuffer())
@@ -61,7 +64,14 @@ export async function runFixtureChild(mode: 'hang' | 'slow' | 'pause' | 'ceiling
         }
         const result = sims.get(request.room)!.stepFrame(request.payload.frame)
         steps++
-        const stepMs = mode === 'slow' ? 150 : steps > 1 ? 2 : mode === 'pause' ? 400 : 1_500
+        const stepMs =
+          mode === 'slow'
+            ? 150
+            : steps > 1 || mode === 'slow-checkpoint'
+              ? 2
+              : mode === 'pause'
+                ? 400
+                : 1_500
         writer.write(
           encodeFrame(
             {
@@ -81,6 +91,23 @@ export async function runFixtureChild(mode: 'hang' | 'slow' | 'pause' | 'ceiling
                 diagnostics: result.diagnostics,
                 publicHash: result.publicHash,
               },
+            },
+            MAX_REPLY_FRAME_BYTES,
+          ),
+        )
+      } else if (request.op === 'checkpoint') {
+        // `slow-checkpoint`: o checkpoint de verdade, medido em 1 500 ms (acima do teto do passo),
+        // na categoria que o processo de produção usaria (`KERNEL_SETUP_OPERATIONS`).
+        const checkpoint = sims.get(request.room)!.checkpoint()
+        const measured = mode === 'slow-checkpoint' ? 1_500 : 1
+        const setup = KERNEL_SETUP_OPERATIONS.has('sz_checkpoint')
+        writer.write(
+          encodeFrame(
+            {
+              ...base,
+              ok: true,
+              work: { setupMs: setup ? measured : 0, stepMs: setup ? 0 : measured },
+              result: { checkpoint: Buffer.from(checkpoint).toString('base64') },
             },
             MAX_REPLY_FRAME_BYTES,
           ),
