@@ -199,3 +199,9 @@ A leitura autorizada dos eventos do projeto identificou o aviso `PostgresVuln`, 
 Após o reinício: 25 serviços, zero avisos/erros ativos, zero falhas recentes e nenhum trabalho pendente; 44 conexões e zero idle-in-transaction. Os dois snapshots manuais e os agendamentos DAILY/WEEKLY/MONTHLY permanecem listados. A operação oficial prevê backup antes de redeploy, mas não alego um terceiro snapshot: a listagem só mostra os dois existentes. Nenhuma restauração ou alteração em produção.
 
 Minha família respondeu 200 sem erro de página (TTFB 403 ms; DOM interativo 570 ms), e a API real de estatísticas respondeu 200 em 336 ms após a atualização. Amostras de diagnóstico de reconexão, sem carga ou percentis. Recibo `familia-full-review-2026-12-10-postgres-security.json`. O aviso anteriormente não identificado foi resolvido; F08, qualificação geral posterior e demais critérios da matriz continuam abertos.
+
+### Requalificação e preservação de mudanças concorrentes
+
+O CI completo `48568791853` do candidato `becc179b37` passou nos jobs Windows e Estúdio. O teste isolado de cem ciclos no próprio job canônico `149234632076` terminou em 16,30 s, com RSS aquecido 329.964.748,8 bytes, final 335.339.929,6 e crescimento 5,13 MiB, mantendo o teto original de 64 MiB. Não há correção especulativa no runtime nem prova da causa da falha anterior. Na consulta, só Chromium 1 ainda estava em andamento.
+
+A staging remota avançou para `e363186c2e`, incluindo Multiplayer 6.5–6.6 e ajuda das oficinas da escola E-7. Essas mudanças foram incorporadas sem conflito ao worktree de revisão geral, merge `c105817c4a`, e depois à preparação isolada F08. Nenhuma substituição do HEAD remoto ou deploy direto desses merges foi executado. A qualificação de becc não é alegada como qualificação da árvore posterior: revalidar o candidato final acumulado e conferir o SHA implantado.

@@ -50,5 +50,21 @@
       "seconds": 8.68
     }
   ],
-  "note": "Seis jobs passaram sem alterar limite ACL, critério de memória, número de ciclos ou código do runtime. Não comprova causa nem correção das falhas no contexto do CI completo. O teste registra amostras finais de memória quando falha para permitir diagnóstico na suíte inteira."
+  "note": "Seis jobs passaram sem alterar limite ACL, critério de memória, número de ciclos ou código do runtime. Não comprova causa nem correção das falhas no contexto do CI completo. O teste registra amostras finais de memória quando falha para permitir diagnóstico na suíte inteira.",
+  "canonicalContextRecheck": {
+    "run": 48568791853,
+    "sourceSha": "becc179b37",
+    "studioJob": 149234632076,
+    "studioConclusion": "success",
+    "adapterCycles": {
+      "conclusion": "success",
+      "durationMs": 16295.84,
+      "rssWarmBytes": 329964748.8,
+      "rssFinalBytes": 335339929.6,
+      "growthMiB": 5.126171875000011,
+      "originalLimitMiB": 64
+    },
+    "allChecksComplete": false,
+    "note": "Windows e Estúdio passaram no contexto canônico; último Chromium ainda em andamento. Reexecução não prova causa das falhas anteriores nem uma correção de runtime."
+  }
 }
