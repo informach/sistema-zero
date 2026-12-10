@@ -7,11 +7,12 @@ import {
   image,
   postgres,
   project,
+  redis,
   service,
   volume,
 } from 'railway/iac'
 import { productionSource } from './production-sources.ts'
-import { declaredStagingServices } from './staging-gates.mjs'
+import { declaredStagingServices, stagingGateState } from './staging-gates.mjs'
 import { qualifiedStagingSource } from './staging-sources.ts'
 import { preservedVariables } from './variables.ts'
 
@@ -82,6 +83,8 @@ export default defineRailway((ctx) => {
       const config = JSON.parse(readFileSync(new URL(`${name}.json`, directory), 'utf8')) as {
         build: BuildConfig
         deploy: DeployConfig
+        /** Réplicas na região (padrão 1). O Multiplayer (6.6) roda duas, com drenagem. */
+        replicas?: number
       }
       return service(name, {
         // Native off can remove branch; preserve the qualified literal source.
@@ -94,7 +97,7 @@ export default defineRailway((ctx) => {
             })),
         build: config.build,
         deploy: config.deploy,
-        replicas: { 'us-west2': 1 },
+        replicas: { 'us-west2': config.replicas ?? 1 },
         domains: production ? productionDomains[name] : undefined,
         // As variáveis dos portões abertos entram junto (`staging-gates.mjs`): a `ESCOLA_URL` do
         // institutions só existe no painel depois da ativação do `escola`.
@@ -123,7 +126,23 @@ export default defineRailway((ctx) => {
     env: preservedVariables(environment, 'evolution-api'),
   })
 
+  // Etapa 6.6 (MP-24): o Redis da presença dos nós do Multiplayer, só no staging e só com o portão
+  // do serviço aberto (criado no painel na ativação, antes da variável de repositório). É auxiliar:
+  // perdido, os nós se anunciam de novo; nada de posse, slot ou resultado mora nele.
+  const multiplayerRedis =
+    !production && stagingGateState('multiplayer', process.env) === 'ativo'
+      ? [redis('redis-multiplayer', { region: 'us-west2' })]
+      : []
+
   return project('sistema-zero', {
-    resources: [...apps, database, evolution, postgresVolume, evolutionVolume, recorderVolume],
+    resources: [
+      ...apps,
+      database,
+      evolution,
+      postgresVolume,
+      evolutionVolume,
+      recorderVolume,
+      ...multiplayerRedis,
+    ],
   })
 })
