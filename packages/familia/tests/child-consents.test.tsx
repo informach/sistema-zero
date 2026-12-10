@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { ChildConsents } from '../src/app/(app)/minha-familia/_components/child-consents'
 import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
+import { ChildConsents } from '../src/components/familia/consents/consent-choices'
 
 // Autorizações por finalidade na aba Limites (P1-02 A7): o cartão só lê o Auth quando a linha abre,
 // grava pelo BFF de consentimentos e não mostra botão numa sessão recusada (suporte).

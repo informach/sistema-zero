@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ParentConsentCard } from '../../src/app/(app)/minha-familia/_components/consent-card'
 import {
   ParentPageTitle,
   SECONDARY_ACTION,
 } from '../../src/app/(app)/minha-familia/_components/parent-ui'
+import { ParentConsentCard } from '../../src/components/familia/consents/consent-card'
 
 const first = '44444444-aaaa-4444-8444-444444444444'
 function Fixture() {

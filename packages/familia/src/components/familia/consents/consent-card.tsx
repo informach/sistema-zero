@@ -14,7 +14,11 @@ import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learni
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { AlertCircle, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { PRIMARY_ACTION, SECONDARY_ACTION, StatusChip } from './parent-ui'
+import {
+  PRIMARY_ACTION,
+  SECONDARY_ACTION,
+  StatusChip,
+} from '@/app/(app)/minha-familia/_components/parent-ui'
 
 export const PURPOSE_LABELS: Record<ConsentPurpose, string> = {
   learning_followup: 'Acompanhamento da aprendizagem',
@@ -61,6 +65,8 @@ function errorMessage(cause: unknown) {
         return 'Entre novamente na sua conta para confirmar a decisão.'
       case 'PARENT_SESSION_REQUIRED':
         return 'Use a própria sessão do responsável para ver e decidir as autorizações.'
+      case 'OWN_ACCOUNT_REQUIRED':
+        return 'Use sua própria conta para conferir e decidir suas autorizações.'
       case 'PROFILE_NOT_FOUND':
       case 'FORBIDDEN':
         return 'Estas autorizações não estão disponíveis para sua conta agora.'
@@ -77,6 +83,8 @@ function errorMessage(cause: unknown) {
   return 'Não conseguimos confirmar a operação. Você pode conferir o estado atual ou repetir o mesmo pedido.'
 }
 type Props = { profileId: string; purpose: ConsentPurpose; context: ConsentContext }
+type Author = { kind: 'guardian' } | { kind: 'owner'; userId: string }
+const GUARDIAN: Author = { kind: 'guardian' }
 
 /** A changed child, purpose or context retires all drafts and pending responses. */
 export function ParentConsentCard(props: Props) {
@@ -84,10 +92,21 @@ export function ParentConsentCard(props: Props) {
     <ConsentContextCard
       key={`${props.profileId}:${props.purpose}:${consentContextKey(props.context)}`}
       {...props}
+      author={GUARDIAN}
     />
   )
 }
-function ConsentContextCard(props: Props) {
+export function OwnConsentCard({ userId, ...props }: Props & { userId: string }) {
+  return (
+    <ConsentContextCard
+      key={`${userId}:${props.profileId}:${props.purpose}:${consentContextKey(props.context)}`}
+      {...props}
+      author={{ kind: 'owner', userId }}
+    />
+  )
+}
+
+function ConsentContextCard(props: Props & { author: Author }) {
   const [context, setContext] = useState(props.context)
   return (
     <ConsentCard
@@ -111,7 +130,9 @@ function ConsentCard({
   context,
   onGeneralReview,
   onReturn,
-}: Props & { onGeneralReview?: () => void; onReturn?: () => void }) {
+  author,
+}: Props & { author: Author; onGeneralReview?: () => void; onReturn?: () => void }) {
+  const ownerUserId = author.kind === 'owner' ? author.userId : null
   const [selection] = useState(() => ConsentSelectionSchema.parse({ profileId, purpose, context }))
   const [review, setReview] = useState<ParentConsentReview | null>(null)
   const [loading, setLoading] = useState(true)
@@ -127,7 +148,7 @@ function ConsentCard({
     writing = useRef(false)
   const operation = useRef<{ fingerprint: string; command: RecordConsentCommand } | null>(null)
   useLearningRequestInstance(
-    `consent:${profileId}:${purpose}:${consentContextKey(context)}`,
+    `consent:${ownerUserId ?? 'guardian'}:${profileId}:${purpose}:${consentContextKey(context)}`,
     () => {
       reading.current++
       lifetime.current?.abort()
@@ -142,7 +163,9 @@ function ConsentCard({
       setSessionChanged(true)
     },
   )
-  const path = `/api/familia/children/${selection.profileId}/consents`
+  const path = ownerUserId
+    ? '/api/familia/continuidade/consentimentos'
+    : `/api/familia/children/${selection.profileId}/consents`
   const load = useCallback(
     async (signal: AbortSignal) => {
       const version = ++reading.current
@@ -159,7 +182,23 @@ function ConsentCard({
         query.set('contextId', selection.context.institutionId)
       try {
         const result = ParentConsentReviewSchema.parse(
-          await readResponse(await sessionFetch(`${path}?${query}`, { cache: 'no-store', signal })),
+          await readResponse(
+            await sessionFetch(
+              ownerUserId ? `${path}/revisao` : `${path}?${query}`,
+              ownerUserId
+                ? {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify(selection),
+                    cache: 'no-store',
+                    signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+                  }
+                : {
+                    cache: 'no-store',
+                    signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+                  },
+            ),
+          ),
         )
         signal.throwIfAborted()
         if (
@@ -185,7 +224,7 @@ function ConsentCard({
         if (!signal.aborted && version === reading.current) setLoading(false)
       }
     },
-    [path, selection],
+    [path, selection, ownerUserId],
   )
   useEffect(() => {
     const controller = new AbortController()
@@ -230,7 +269,7 @@ function ConsentCard({
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify(pending),
-            signal,
+            signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
           }),
         ),
       )
@@ -242,7 +281,10 @@ function ConsentCard({
         receipt.decision !== pending.decision ||
         receipt.policyId !== pending.policyId ||
         receipt.sequence !== pending.expectedSequence + 1 ||
-        receipt.replacesDecisionId !== pending.replacesDecisionId
+        receipt.replacesDecisionId !== pending.replacesDecisionId ||
+        (ownerUserId === null && receipt.guardianAuthorizationVersion === null) ||
+        (ownerUserId !== null &&
+          (receipt.userId !== ownerUserId || !('ownerAuthorizationVersion' in receipt)))
       )
         throw new Error('Recibo fora da decisão solicitada.')
       operation.current = null
@@ -295,7 +337,9 @@ function ConsentCard({
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="min-w-0">
           <h3 id={`${id}-title`} className="sz-display text-xl font-extrabold">
-            {PURPOSE_LABELS[selection.purpose]}
+            {ownerUserId && selection.purpose === 'support_access'
+              ? 'Ajuda do suporte no meu perfil'
+              : PURPOSE_LABELS[selection.purpose]}
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {context.kind === 'platform'
@@ -371,7 +415,8 @@ function ConsentCard({
               .
             </p>
           </div>
-          {review.effective.state === 'denied' &&
+          {!ownerUserId &&
+          review.effective.state === 'denied' &&
           own?.decision !== 'deny' &&
           !review.blockedByGeneralDecision ? (
             <p className="rounded-xl bg-(--aviso-tint) p-4 text-sm">
@@ -486,7 +531,7 @@ function ConsentCard({
               ) : null}
             </div>
           )}
-          {own && own.decision !== 'withdraw' ? (
+          {!ownerUserId && own && own.decision !== 'withdraw' ? (
             <p className="text-xs text-muted-foreground">
               Retirar muda somente sua decisão. Outras decisões válidas podem continuar valendo. Uma
               negativa de outro responsável não é retirada por você.

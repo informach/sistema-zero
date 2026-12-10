@@ -1,5 +1,12 @@
 import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'
 import {
+  AdultLearnerConsentDecisionSchema,
+  ConsentSelectionSchema,
+  consentContextKey,
+  ParentConsentReviewSchema,
+  RecordConsentCommandSchema,
+} from '@sistemazero/core/consents'
+import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerDelegationReceiptSchema,
   AdultLearnerOwnershipSchema,
@@ -47,6 +54,10 @@ const PASSING_CODES = new Set([
   'PROFILE_NOT_FOUND',
   'FAMILY_AUTHORITY_UNAVAILABLE',
   'TOO_MANY_REQUESTS',
+  'CONSENT_VERSION_CONFLICT',
+  'CONSENT_POLICY_UNAVAILABLE',
+  'CONSENT_WITHDRAW_REQUIRED',
+  'CONSENT_IDEMPOTENCY_CONFLICT',
 ])
 function refuse(code: string, status: number, message?: string, retryAfter?: string | null) {
   return NextResponse.json(
@@ -118,6 +129,35 @@ export function createFamilyContinuityRoutes(deps: Deps) {
       })
   }
   return {
+    consentReview: {
+      POST: command(
+        '/consents/review',
+        'POST',
+        ConsentSelectionSchema,
+        ParentConsentReviewSchema,
+        (value, body) =>
+          value.selection.profileId === body.profileId &&
+          value.selection.purpose === body.purpose &&
+          consentContextKey(value.selection.context) === consentContextKey(body.context),
+      ),
+    },
+    consents: {
+      POST: command(
+        '/consents',
+        'POST',
+        RecordConsentCommandSchema,
+        AdultLearnerConsentDecisionSchema,
+        (value, body, user) =>
+          value.userId === user.id &&
+          value.profileId === body.profileId &&
+          value.purpose === body.purpose &&
+          consentContextKey(value.context) === consentContextKey(body.context) &&
+          value.policyId === body.policyId &&
+          value.decision === body.decision &&
+          value.sequence === body.expectedSequence + 1 &&
+          value.replacesDecisionId === body.replacesDecisionId,
+      ),
+    },
     studyGrants: {
       GET: (req: Request) =>
         run(req, async () => {

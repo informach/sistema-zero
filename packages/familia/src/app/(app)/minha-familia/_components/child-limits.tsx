@@ -18,9 +18,9 @@ import {
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useBandNames } from '@/components/familia/band-names-provider'
+import { ChildConsents } from '@/components/familia/consents/consent-choices'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
-import { ChildConsents } from './child-consents'
 
 /**
  * A aba Limites da página do filho (tela B12 da proposta Famílias e Escolas). As chaves valem só

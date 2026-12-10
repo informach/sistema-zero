@@ -59,6 +59,8 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   ]) {
     const f = setup(session)
     const handlers = [
+      f.routes.consentReview.POST,
+      f.routes.consents.POST,
       f.routes.studyGrants.GET,
       f.routes.studyGrants.DELETE,
       f.routes.preferences.GET,
@@ -82,6 +84,99 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   expect((await f.routes.studyGrants.GET(request(undefined, randomUUID()))).status).toBe(409)
   expect((await f.routes.studyGrants.DELETE(request({}, randomUUID()))).status).toBe(409)
   expect(f.calls).toEqual([])
+})
+
+test('consentimento próprio aceita somente a decisão do titular e a finalidade, texto e sequência solicitados', async () => {
+  const f = setup(),
+    policyId = randomUUID(),
+    selection = { profileId, purpose: 'voice_messages', context: { kind: 'platform' } },
+    command = {
+      ...selection,
+      requestId: randomUUID(),
+      policyId,
+      decision: 'allow',
+      expectedSequence: 0,
+      replacesDecisionId: null,
+    }
+  const view = {
+    selection,
+    policy: {
+      id: policyId,
+      purpose: selection.purpose,
+      contextKind: 'platform',
+      policyVersion: 'own-v1',
+      textVersion: 'own-v1',
+      textSha256: 'a'.repeat(64),
+      textBody: 'Escolho usar voz nos meus recados.',
+    },
+    ownDecision: null,
+    effective: { state: 'pending', reason: 'missing_consent' },
+    custody: 'family_account',
+    blockedByGeneralDecision: false,
+    reauthenticationRequired: false,
+    canAllow: true,
+  }
+  f.respond({ status: 200, body: view })
+  expect(await (await f.routes.consentReview.POST(request(selection))).json()).toEqual(view)
+  expect(f.calls.at(-1)).toEqual({
+    path: '/auth/family-continuity/consents/review',
+    method: 'POST',
+    body: selection,
+  })
+  f.respond({
+    status: 200,
+    body: { ...view, selection: { ...selection, profileId: randomUUID() } },
+  })
+  expect((await f.routes.consentReview.POST(request(selection))).status).toBe(502)
+  const receipt = {
+    id: randomUUID(),
+    profileId,
+    userId: user.id,
+    purpose: selection.purpose,
+    context: selection.context,
+    decision: 'allow',
+    sequence: 1,
+    policyId,
+    policyVersion: 'own-v1',
+    textVersion: 'own-v1',
+    textSha256: 'a'.repeat(64),
+    replacesDecisionId: null,
+    createdAt: new Date(now).toISOString(),
+    expiresAt: null,
+    guardianAuthorizationVersion: null,
+    authorityDecisionRef: null,
+    ownerAuthorizationVersion: 1,
+  }
+  f.respond({ status: 200, body: receipt })
+  expect(await (await f.routes.consents.POST(request(command))).json()).toEqual(receipt)
+  for (const changes of [
+    { userId: randomUUID() },
+    { profileId: randomUUID() },
+    { policyId: randomUUID() },
+    { purpose: 'social_publication' },
+    { sequence: 2 },
+    { decision: 'deny' },
+    {
+      guardianAuthorizationVersion: 1,
+      authorityDecisionRef: randomUUID(),
+      ownerAuthorizationVersion: undefined,
+    },
+  ]) {
+    f.respond({ status: 200, body: { ...receipt, ...changes } })
+    expect((await f.routes.consents.POST(request(command))).status).toBe(502)
+  }
+  const count = f.calls.length
+  expect((await f.routes.consents.POST(request({ ...command, userId: user.id }))).status).toBe(400)
+  expect(f.calls).toHaveLength(count)
+  f.respond({
+    status: 409,
+    body: { error: { code: 'CONSENT_VERSION_CONFLICT', message: 'A decisão mudou.' } },
+  })
+  const conflict = await f.routes.consents.POST(request(command))
+  expect(conflict.status).toBe(409)
+  expect(await conflict.json()).toEqual({
+    error: { code: 'CONSENT_VERSION_CONFLICT', message: 'A decisão mudou.' },
+  })
 })
 
 test('acessos próprios conferem perfil, página e janela antes de mostrar aparelhos ou aceitar encerramento', async () => {
