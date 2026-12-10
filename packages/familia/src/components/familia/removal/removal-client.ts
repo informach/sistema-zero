@@ -2,7 +2,7 @@ import {
   LearnerRemovalReplySchema,
   type LearnerRemovalView,
   type RequestLearnerRemoval,
-} from '@sistemazero/core/account-removal/learner'
+} from '@sistemazero/core/account-removal/learner-view'
 import { apiGet, apiSend } from '@/lib/api'
 
 export interface LearnerRemovalClient {

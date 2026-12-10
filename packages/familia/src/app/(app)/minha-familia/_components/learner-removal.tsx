@@ -4,7 +4,7 @@ import {
   type LearnerRemovalList,
   LearnerRemovalListSchema,
   learnerRemovalCancelable,
-} from '@sistemazero/core/account-removal/learner'
+} from '@sistemazero/core/account-removal/learner-view'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Button } from '@sistemazero/ui/button'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
