@@ -20,7 +20,20 @@ import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/famil
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  lte,
+  ne,
+  or,
+  type SQL,
+  type SQLWrapper,
+  sql,
+} from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { RegularSessionActor } from '../../../domain/ports/regular-session-step-up-repository.port'
 import {
@@ -34,6 +47,7 @@ import { adultLearnerOwnerPredicate } from './adult-learner-study-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
+import { currentGuardianAuthorityPredicate } from './guardian-authority-state'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
   PROFILE_MERGE_HOLDING_STATES,
@@ -42,6 +56,7 @@ import {
 } from './profile-merge.repository'
 import { readCurrentRegularSession } from './regular-session-state'
 import {
+  guardianAuthorities,
   guardianCreationDeclarations,
   guardianInvitations,
   institutionAccessTickets,
@@ -57,6 +72,7 @@ import {
   profiles,
   studyCodes,
   studyGrants,
+  users,
 } from './schema'
 import { isSqlWindowFailure } from './sql-window-failure'
 
@@ -124,10 +140,10 @@ async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Dat
       .limit(1)
     return { allowed: Boolean(owner), until: null, canRestore: false, reason: 'ownership_changed' }
   }
-  const age = await parentalRemovalAge(tx, row.profileId, now)
+  const guardian = await removalGuardianAuthority(tx, row.requestedBy, row.profileId, now)
   return {
-    allowed: age.minor,
-    until: age.until,
+    allowed: guardian !== null,
+    until: guardian?.until ?? null,
     canRestore: true,
     reason: 'parental_authority_ended',
   }
@@ -152,35 +168,56 @@ function parentActor(input: VerifiedActor) {
   return actor
 }
 
-/** A guarda principal ativa, lida sem exigir o perfil ativo (o perfil em exclusão está arquivado). */
-async function parentalRemovalAge(tx: Pick<Database, 'select'>, profileId: string, now: Date) {
-  const [profile] = await tx
-    .select({ minor: guardianMinorAgePredicate(now), birthDate: profiles.birthDate })
-    .from(profiles)
-    .where(eq(profiles.id, profileId))
-    .limit(1)
-  return {
-    minor: profile?.minor === true,
-    until: profile ? guardianParentalAgeDeadline(profile.birthDate, now, null) : null,
-  }
+function parentalRemovalGuardianPredicate(
+  userId: string | SQLWrapper,
+  profileId: string | SQLWrapper,
+  now: Date,
+) {
+  return and(
+    currentGuardianAuthorityPredicate(userId, profileId, now),
+    eq(profileGuardians.role, 'principal'),
+    sql`'manage_consents' = any(${profileGuardians.permissions})`,
+    guardianMinorAgePredicate(now),
+    inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
+  )
 }
 
-async function principalOf(tx: Tx, userId: string, profileId: string, now: Date) {
+function removalGuardianDeadline(
+  row: { birthDate: string | null; guardianUntil: Date | null; proofUntil: Date | null },
+  now: Date,
+) {
+  const deadlines = [
+    row.guardianUntil,
+    row.proofUntil,
+    guardianParentalAgeDeadline(row.birthDate, now, null),
+  ].filter((date): date is Date => date !== null)
+  return deadlines.length ? new Date(Math.min(...deadlines.map((date) => date.getTime()))) : null
+}
+
+/** Perfil arquivado por pedido de exclusão continua sujeito à MESMA prova nominal corrente. */
+async function removalGuardianAuthority(
+  tx: Pick<Database, 'select'>,
+  userId: string,
+  profileId: string,
+  now: Date,
+) {
   const [row] = await tx
-    .select({ userId: profileGuardians.userId })
+    .select({
+      birthDate: profiles.birthDate,
+      guardianUntil: profileGuardians.endsAt,
+      proofUntil: guardianAuthorities.expiresAt,
+    })
     .from(profileGuardians)
     .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
-    .where(
-      and(
-        eq(profileGuardians.profileId, profileId),
-        eq(profileGuardians.userId, userId),
-        eq(profileGuardians.role, 'principal'),
-        eq(profileGuardians.state, 'active'),
-        guardianMinorAgePredicate(now),
-      ),
+    .innerJoin(users, eq(users.id, profileGuardians.userId))
+    .innerJoin(
+      guardianAuthorities,
+      eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
     )
+    .where(parentalRemovalGuardianPredicate(userId, profileId, now))
     .limit(1)
-  return Boolean(row)
+  if (!row) return null
+  return { until: removalGuardianDeadline(row, now) }
 }
 
 /**
@@ -303,9 +340,9 @@ export class DrizzleLearnerRemovalRepository {
             if (actor.kind === 'owner')
               await this.ownerCommand(tx, actor, profileId, now, limitUntil)
             else {
-              if (!(await principalOf(tx, actor.userId, profileId, now)))
-                throw new LearnerRemovalPrincipalRequiredError()
-              limitUntil((await parentalRemovalAge(tx, profileId, now)).until)
+              const guardian = await removalGuardianAuthority(tx, actor.userId, profileId, now)
+              if (!guardian) throw new LearnerRemovalPrincipalRequiredError()
+              limitUntil(guardian.until)
             }
             return viewOf(replay)
           },
@@ -456,12 +493,10 @@ export class DrizzleLearnerRemovalRepository {
         async ({ now, limitUntil }) => {
           if (actor.kind === 'owner') await this.ownerCommand(tx, actor, profileId, now, limitUntil)
           else {
-            if (
-              row.confirmationRecord.author ||
-              !(await principalOf(tx, actor.userId, profileId, now))
-            )
+            const guardian = await removalGuardianAuthority(tx, actor.userId, profileId, now)
+            if (row.confirmationRecord.author || !guardian)
               throw new LearnerRemovalPrincipalRequiredError()
-            limitUntil((await parentalRemovalAge(tx, profileId, now)).until)
+            limitUntil(guardian.until)
           }
           if (row.state === 'cancelled') return viewOf(row)
           if (!learnerRemovalCancelable(viewOf(row), now))
@@ -526,27 +561,41 @@ export class DrizzleLearnerRemovalRepository {
       now = this.clock()
     return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
       const rows = await tx
-        .select({ operation: operations, name: profiles.name, birthDate: profiles.birthDate })
+        .select({
+          operation: operations,
+          name: profiles.name,
+          birthDate: profiles.birthDate,
+          guardianUntil: profileGuardians.endsAt,
+          proofUntil: guardianAuthorities.expiresAt,
+        })
         .from(operations)
         .innerJoin(
           profileGuardians,
           and(
             eq(profileGuardians.profileId, operations.profileId),
             eq(profileGuardians.userId, userId),
-            eq(profileGuardians.state, 'active'),
           ),
         )
         .innerJoin(profiles, eq(profiles.id, operations.profileId))
-        .where(and(inArray(operations.state, [...LIVE]), guardianMinorAgePredicate(now)))
+        .innerJoin(users, eq(users.id, profileGuardians.userId))
+        .innerJoin(
+          guardianAuthorities,
+          eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
+        )
+        .where(
+          and(
+            inArray(operations.state, [...LIVE]),
+            currentGuardianAuthorityPredicate(userId, operations.profileId, now),
+            guardianMinorAgePredicate(now),
+          ),
+        )
         .orderBy(asc(operations.eraseAfter))
         .limit(20)
       return {
         value: rows.map((row) => ({ removal: viewOf(row.operation), name: row.name })),
         validUntil: Math.min(
           Infinity,
-          ...rows.map(
-            (row) => guardianParentalAgeDeadline(row.birthDate, now, null)?.getTime() ?? Infinity,
-          ),
+          ...rows.map((row) => removalGuardianDeadline(row, now)?.getTime() ?? Infinity),
         ),
       }
     })
@@ -558,14 +607,21 @@ export class DrizzleLearnerRemovalRepository {
       now = this.clock()
     return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
       const [guardian] = await tx
-        .select({ userId: profileGuardians.userId, birthDate: profiles.birthDate })
+        .select({
+          birthDate: profiles.birthDate,
+          guardianUntil: profileGuardians.endsAt,
+          proofUntil: guardianAuthorities.expiresAt,
+        })
         .from(profileGuardians)
         .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
+        .innerJoin(users, eq(users.id, profileGuardians.userId))
+        .innerJoin(
+          guardianAuthorities,
+          eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
+        )
         .where(
           and(
-            eq(profileGuardians.profileId, profileId),
-            eq(profileGuardians.userId, userId),
-            eq(profileGuardians.state, 'active'),
+            currentGuardianAuthorityPredicate(userId, profileId, now),
             guardianMinorAgePredicate(now),
           ),
         )
@@ -579,8 +635,7 @@ export class DrizzleLearnerRemovalRepository {
         .limit(1)
       return {
         value: row ? viewOf(row) : null,
-        validUntil:
-          guardianParentalAgeDeadline(guardian.birthDate, now, null)?.getTime() ?? Infinity,
+        validUntil: removalGuardianDeadline(guardian, now)?.getTime() ?? Infinity,
       }
     })
   }
@@ -683,7 +738,12 @@ export class DrizzleLearnerRemovalRepository {
               and(
                 eq(candidates.state, 'scheduled'),
                 sql`${candidates.confirmationRecord}->'author' is null`,
-                or(isNull(profiles.id), sql`not (${guardianMinorAgePredicate(now)})`),
+                sql`not exists (
+                  select 1 from ${profileGuardians}
+                  join ${users} on ${users.id} = ${profileGuardians.userId}
+                  join ${guardianAuthorities} on ${guardianAuthorities.id} = ${profileGuardians.authorityDecisionRef}
+                  where ${parentalRemovalGuardianPredicate(candidates.requestedBy, candidates.profileId, now)}
+                )`,
               ),
             ),
             or(isNull(candidates.leaseUntil), lte(candidates.leaseUntil, now)),

@@ -37,7 +37,10 @@ import {
   guardianParentalAgePredicate,
   guardianParentalPermissions,
 } from './guardian-age-state'
-import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
+import {
+  currentGuardianAuthorityPredicate,
+  guardianAuthorityMatchesActivation,
+} from './guardian-authority-state'
 import {
   readCurrentParentSession,
   readForCurrentParent,
@@ -154,18 +157,9 @@ export async function readGuardianAuthority(
     )
     .where(
       and(
-        eq(profileGuardians.profileId, profileId),
-        eq(profileGuardians.userId, userId),
-        eq(profileGuardians.state, 'active'),
-        activeAccountPredicate(),
+        currentGuardianAuthorityPredicate(userId, profileId, now),
         eq(profiles.status, 'active'),
         requireReady ? eq(profiles.admissionState, 'ready') : undefined,
-        lte(profileGuardians.startsAt, now),
-        or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-        guardianAuthorityMatchesActivation(),
-        eq(guardianAuthorities.state, 'confirmed'),
-        lte(guardianAuthorities.assessedAt, now),
-        or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
         sql`${permission} = any(${profileGuardians.permissions})`,
         guardianParentalAgePredicate(userId, now, { permission }),
       ),

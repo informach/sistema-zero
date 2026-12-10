@@ -433,21 +433,40 @@ describe.skipIf(!url)(
           .set({ state })
           .where(eq(learnerRemovalOperations.id, operationId))
       const due = new Date(operation.eraseAfter.getTime() + 1000)
+      const proofUntil = new Date(due.getTime() + 500)
+      await db
+        .update(guardianAuthorities)
+        .set({ expiresAt: proofUntil })
+        .where(eq(guardianAuthorities.id, child.proof))
       const worker = new DrizzleLearnerRemovalRepository(db, () => due)
       const selection = {
         purpose: 'learner_removal_purpose_v1' as const,
         operationId,
         target: { kind: 'learner_profile' as const, profileId: child.id },
       }
-      expect((await worker.purpose(selection)).confirmation?.record.operationId).toBe(operationId)
+      const before = await worker.purpose(selection)
+      expect(before.confirmation?.record.operationId).toBe(operationId)
+      expect(before.validUntil).toBe(proofUntil.toISOString())
       await db
         .update(guardianAuthorities)
         .set({ state: 'revoked' })
         .where(eq(guardianAuthorities.id, child.proof))
       expect((await worker.purpose(selection)).confirmation).toBeNull()
-      expect((await worker.claimDue(100)).some((item) => item.operationId === operationId)).toBe(
-        false,
-      )
+      const current = new DrizzleLearnerRemovalRepository(db)
+      expect(await rejectionOf(() => current.read(actor, child.id))).toMatchObject({
+        code: 'PROFILE_NOT_FOUND',
+      })
+      expect(
+        (await current.listMine(actor)).some((item) => item.removal.operationId === operationId),
+      ).toBe(false)
+      expect(await rejectionOf(() => current.cancel(actor, child.id, operationId))).toMatchObject({
+        code: 'LEARNER_REMOVAL_PRINCIPAL_REQUIRED',
+      })
+      expect(
+        (await (state === 'scheduled' ? current : worker).claimDue(100)).some(
+          (item) => item.operationId === operationId,
+        ),
+      ).toBe(false)
       const [stopped] = await db
         .select()
         .from(learnerRemovalOperations)
