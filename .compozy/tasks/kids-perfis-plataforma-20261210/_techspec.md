@@ -65,7 +65,7 @@ Filtros SQL antecedem fixados, limites, cursores, MAX de atividade e notificaç�
 
 O portfólio público é paginado por data SQL com microssegundos e ID, inclui todas as publicações aprovadas e ainda públicas de qualquer época. Agrupa por ano e faixa histórica comprovada; legado sem faixa permanece sem atribuição inventada. Rascunhos, retirados e murais institucionais ficam fora. Não reabre comentários de outra faixa. Opt-in público e autorização atual dos pares são verificados antes dos dados. Faísca/Explorador não navegam perfis alheios; menores e adultos são separados. /jogar conserva contrato público existente.
 
-Migration0042 gerada pelo Drizzle acrescenta somente faixa no tópico, CHECK e índices. Não cria espaços nem move dados. As migrations locais de variantes físicas foram descartadas antes de qualquer commit/publicação. UI conserva identidade visual, tem orientação por faixa e Ouvir, diferencia carregando/vazio/falha e oferece retry.
+Migration0042 regenerada pelo Drizzle antes da publicação acrescenta enum nativo de sete faixas, coluna nullable no tópico e dois índices; não acrescenta CHECK de varredura. Não cria espaços nem move dados. As migrations locais de variantes físicas foram descartadas antes de qualquer commit/publicação. UI conserva identidade visual, tem orientação por faixa e Ouvir, diferencia carregando/vazio/falha e oferece retry.
 
 Provas L7: SQL real3testes303asserts, integração Hub e casos de aniversário/URL direta aprovados; Members pares, Auth público e Kids UI/rotas aprovados. Tipos Hub, Auth, Members e Kids aprovados; checagem final Kids após ajuste do review aprovada. Reviews006(2) e007(1) corrigidos e revalidados. Nenhum deploy.
 
