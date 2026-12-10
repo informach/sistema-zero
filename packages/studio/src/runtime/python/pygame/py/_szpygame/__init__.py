@@ -133,7 +133,7 @@ def _observe_group_draw(draw, member_methods, group_types):
     @wraps(draw)
     def observed(group, surface, *args, **kwargs):
         group_type = type(group)
-        track = (group_type in group_types
+        track = (any(group_type is known for known in group_types)
                  and 'sprites' not in vars(group)
                  and group_type.sprites in member_methods
                  and type(group.spritedict) is dict

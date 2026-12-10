@@ -250,6 +250,23 @@ del group.sprites
 assert pygame.sprite.Group.draw.__name__ == 'draw'
 assert inspect.signature(pygame.sprite.Group.draw) == native_draw_signature
 
+meta_calls = []
+class GroupMeta(type):
+    def __eq__(cls, other):
+        meta_calls.append(1)
+        return cls is other
+    __hash__ = type.__hash__
+class CustomGroup(pygame.sprite.Group, metaclass=GroupMeta):
+    pass
+custom_group = CustomGroup(player)
+screen.fill('black')
+custom_group.draw(screen)
+assert meta_calls == [], 'group admission must compare class identity without user equality'
+assert screen.get_at((50, 60))[:3] == (255, 0, 0)
+pygame.display.flip()
+assert id(player) not in pose_ids()
+custom_group.empty()
+
 # A fully clipped draw is absent; repeated draws at different positions are ambiguous.
 player.rect.center = (-100, -100)
 group.draw(screen)
