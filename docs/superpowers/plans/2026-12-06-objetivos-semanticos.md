@@ -2848,3 +2848,20 @@ um kernel falso ou dispensar a checagem. Os jobs que executam os fixtures novos
 passam a preparar o kernel com o mesmo comando, cache e chave de fonte do CI
 principal, verificando fonte/reprodutibilidade/lock/hash/ABI em cada uso. Build
 frio roda em Docker só no GitHub, com prazo explícito para essa preparação.
+
+
+Fonte e4b7b3fd22: corpus/reconciliação48621452665 e serviço privado48621452677
+APROVADOS. Foram95 contratos Multiplayer JS e66 Python, além do corpus35/17 e
+175 contratos privados (27+57+52+21+18). A matriz48621650620 passou1181 funcionais,
+banco/inventário/observador e tipos Core/Members/runtime; tipos Studio/Admin
+apontaram checkScope obrigatório em prévias comuns do Multiplayer.
+
+Causa: PreviewDocumentRequest é compartilhado pelo laboratório/sala online, que
+não pedem observador de objetivos. O nonce não pertence a esses pedidos comuns.
+O contrato passa a ser opcional nessa fábrica geral; prepareClassicCheckDocument
+continua exigindo e validando seu escopo, e runStudentTest continua criando e
+enviando o nonce privado. Teste negativo novo cobre omissão/escopo vazio no
+verificador; os testes reais de gravação, laboratório, sala e revogação são incluídos
+na reconciliação. Sem criar nonce fictício, cast de tipo ou fallback de observação.
+A mudança no contrato da fábrica é apenas de tipos; não altera o código executável
+da imagem em qualificação48621650359. Revalidar os consumidores Studio/Admin.

@@ -39,8 +39,9 @@ export interface PreviewDocumentRequest {
    * grupo lê o grupo pelo inspetor oficial do Jogo 2D.
    */
   runtimeInspection?: boolean
-  /** Private observer bootstrap nonce for the transformed source. */
-  checkScope: string
+  /** Host-owned nonce for objective observation; ordinary online/lab previews omit it.
+   * Objective-checking entry points validate and supply their required scope. */
+  checkScope?: string
 }
 
 /**

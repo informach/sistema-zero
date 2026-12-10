@@ -134,5 +134,7 @@ jobs:
       - uses: ./.github/actions/objectives-qualified-kernel
       - name: Multiplayer JS mantém regras globais, autoria e ida e volta
         run: bun --no-env-file test --cwd packages/studio src/official-extensions/multiplayer/blocks.test.ts src/official-extensions/multiplayer/compiler/compiler.test.ts src/official-extensions/multiplayer/roundtrip.test.ts src/official-extensions/multiplayer/server/savedProjectRules.test.ts
+      - name: Prévias comuns mantêm gravação, laboratório, sala online e revogação
+        run: bun --no-env-file test --cwd packages/studio src/components/preview/PreviewIframe.save.test.tsx src/runtime/javascript/multiplayerDocument.test.ts src/official-extensions/multiplayer/editorHost/labSession.test.ts src/official-extensions/multiplayer/editorHost/OnlineRoomSection.test.tsx
       - name: Multiplayer Python mantém propriedade, portas, revogação e ciclo nativo
         run: bun --no-env-file test --cwd packages/studio src/runtime/python/multiplayer
