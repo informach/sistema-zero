@@ -6121,3 +6121,22 @@ recibos atuais continuam seladas. Alias igual ao nome de módulo SDK não o torn
 a origem deve confirmar se ele é SDK ou arquivo próprio. SDK alterado antes de um
 import não ganha origem antiga. Conceitos/fluxos, bindings implícitos/star, objetos
 e integração do julgamento ainda pendentes; nenhuma nova rota pública ou ativação.
+
+
+Caminhos privados de membros (10/12): `resolveMemberPaths` recebe de1 a1024
+caminhos de2 a32 segmentos e receitas sem respostas esperadas. Copia os dados
+antes de aguardar, prepara namespaces autorizados, deduplica declarações finais
+e usa `resolveSymbols` em lotes de até1024 (máximo2048 referências distintas).
+Revalida os recibos depois de eventual descoberta SDK, prepara os papéis de
+arquivos e usa o resolvedor puro de membros. Nenhum nome do modelo entra como
+atalho para desempate de aliases/instâncias. Só módulos próprios concretos
+podem ser intermediários; objetos/sprites e SDK/namespace exigem prova própria.
+
+O resultado sela `memberRoles` com os caminhos original/atual, os lookups/sondas,
+o contexto e os SDKs atuais das referências. `attest()` rejeita caminho editado
+mesmo se lookups/sondas permanecerem iguais. A receita observa o storage original
+do learner, inclusive após substituir a função nesse storage. Reatestar as
+evidências raiz e o resultado derivado; erro durante composição retira os leases.
+Chamador continua obrigado a `retire()` em finally. Sem rota pública/ativação
+ou julgamento novo. Fonte e índices são compartilhados com `resolveSymbols`;
+curadorias podem continuar separadas por input e não há ganho de latência declarado.

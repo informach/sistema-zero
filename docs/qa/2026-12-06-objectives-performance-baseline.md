@@ -1186,3 +1186,64 @@ por referência. O ganho anterior do pool de pedidos idênticos não se aplica
 automaticamente a esse caminho. Arranques compatíveis, latência pública e meta15s
 continuam pendentes; não declarar melhoria de tempo com base na correção funcional.
 Sem implantação, integração ou alterações de projetos/progresso/acessos/recompensas.
+
+
+## Caminhos de membros próprios e preparação privada,10/12
+
+Core de9758ac39cc com perfil gerado no GitHub48554948018:
+`f07cfc2623f4b5f4f4b33c44a372445739970fbb38bd37974a539df1111c718c`.
+SDK original2685ec7d… intacto. O resolvedor indexa slots uma vez por módulo,
+separa storage de valor e não carrega módulos/objetos para adivinhar caminhos.
+Alias/membro, entrypoint, arquivo helper e módulo filho podem ser renomeados
+quando os papéis comprovam uma correspondência única. Não normaliza ainda os
+atributos dentro do shape de funções; objetos/SDK/namespace como intermediários
+e ambiguidades permanecem indisponibilidade técnica, nunca erro do aluno.
+
+TDD Core emdce270c0b5/48553308693:2 falhas esperadas nos caminhos novos e42
+verdes. Após implementação,3 controles adicionais cobrem modelos conflitantes,
+caminho ausente no modelo inicial e duas instâncias do mesmo arquivo; snapshot
+de membros é destacado. D406 detectou perda de narrowing nos tipos, corrigida
+sem casts em9758. Corpus nativo48554949329 aprovado nessa fonte.
+
+Preparação Members em9451c7706e: receitas copiadas antes de await, declarações
+raiz deduplicadas, mapping/sondas e SDKs dos modelos selados, comprovante adulterado
+recusado. A primeira edição67c tinha erro de parse e foi descartada como prova.
+O negativo correto83d4630b75 em48555796091 mostrou48 Core verdes/47 Members
+verdes e1 falha esperada no percurso novo. Candidata9451: focal48556435810
+registra135 contratos verdes (48+48+21+18) e2 wrappers SQLite/workerd. Estrutura
+48556433755:1131 funcionais/25 grupos;5 PostgreSQL,3 inventário e10 observador/
+navegador/ciclo aprovados. A imagem48555234043 foi aprovada. Os tipos detectaram retorno demasiado amplo
+para as sondas no Members; emdd2eb1ee93 ele deriva do tipo real da fábrica,
+sem mudar testes nem usar casts. Focal48557875591 e matriz48557874817
+APROVADAS emdd2eb1ee93, incluindo todos os tipos finais.
+
+A imagem usa o Core de b93d65665f, idêntico ao de9451; o novo método Members
+não muda o SDK/driver. Comprovou4 cenários/32 observações, incluindo módulo filho
+renomeado worker→motor, percurso de3 donos e função errada no storage original.
+Só learner executa; modelos são apenas compilados e esperados ficam no host.
+O transporte Members desses contratos é controlado; a prova nativa do Core
+na imagem é separada, não é aceite público/hospedado do serviço integrado.
+
+Não é benchmark. Curadorias das referências podem continuar adicionais; o reuso
+exato anterior não prova latência deste percurso. Meta15s, consolidação de
+arranques e medição pública continuam obrigatórios antes da ativação completa.
+Sem testes/compilação/contêineres pesados locais, migração ou implantação.
+
+
+Os4 recibos nativos de48555234043 foram inspecionados:8 observações cada,
+caixa.moeda/juntar e conjunto.worker/motor.work; membro do pacote, wrappers,
+API SDK e cópia importada corretos em todos os cenários. Função errada no mesmo
+storage recusada nos2 negativos, aceita nos2 positivos. Todos os processos/
+sandboxes confirmaram encerramento. Apenas recibos pequenos no D:, sem tar.
+Artefato remoto511024572 bytes; digest ZIP GitHub(NÃO imageId/SHA do tar):
+`sha256:2339319380d474b38f3549744e519de01173ca9e92c2f66ea19ad32afcadb9fc`.
+
+
+Aceite final da preparação privada: `dd2eb1ee933b3ec09af7a43196c8059273a112a0`.
+Focal48557875591 APROVADO:135 contratos(48+48+21+18),2 wrappers workerd/SQLite
+e tipos Core/Members/runtime/runtime.test. Matriz48557874817 APROVADA:
+1131 funcionais/25 grupos,5 PostgreSQL,3 inventário,10 observador/navegador/
+ciclo e5 pacotes tipados+runtime.test. Inventário150/1974 intacto. Não contar
+novamente os casos internos SQL/CDP. Imagem48555234043 usa o mesmo Core/SDK/
+driver, sem alteração deles após seu aceite. Sem implantação ou benchmark novo;
+a preparação do serviço ainda depende de aceite hospedado ao integrar o motor.

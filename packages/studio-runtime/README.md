@@ -620,3 +620,14 @@ A fonte dos modelos continua sem execução e fora do observador.
 para seus contratos de import. Isso evita o uso antigo de grafia como origem; não
 é prova do SDK real. A qualificação de origem no SDK original, driver e navegador
 permanece separada na imagem. Os controles de resultados errados não são removidos.
+
+
+Prova de caminhos de membros (10/12): o ensaio nativo passa a4 cenários/32
+observações. O host resolve ferramentas.saldo/somar para caixa.moeda/juntar e
+pacote.worker.work para conjunto.motor.work nos arquivos renomeados. O pacote
+intermediário usa seu slot real de módulo filho; o observador confere os3 donos
+do caminho antes de chamar a função. Função substituída por subtração no helper
+permanece no storage escolhido e deve falhar; a cópia importada anterior continua
+correta. Valores esperados ficam no host, só learner executa e todos os processos
+precisam confirmar encerramento. O README descreve o contrato; o aceite de cada
+fonte e seus recibos está no plano. Não é prova de objetos/sprites ou de latência.

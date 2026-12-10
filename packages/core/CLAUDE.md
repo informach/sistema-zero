@@ -2079,3 +2079,26 @@ loader realmente carregou. Pais vêm da hierarquia real e podem ser pacotes pró
 SDK ou namespace; só arquivos próprios viram dependências de arquivo. Não inferir
 um __init__.py inexistente pelo path. Valores de module continuam sem ser JSON;
 este suporte identifica dependências e não libera module como objetivo final.
+
+
+## Caminhos de membros em módulos próprios (10/12, motor isolado)
+
+`python-member-roles.ts` resolve caminhos explícitos de2 a32 segmentos a partir
+do namespace alcançado e dos papéis de arquivos/bindings já comprovados pelo host.
+`namespace.members()` fornece cópias dos slots projetados, com storage e origem;
+não importa módulos nem executa getattr ou código para enumerar membros.
+
+Cada intermediário exige módulo próprio concreto e correspondência única. O
+segmento final exige binding de storage no arquivo atual, não igualdade de valor
+nem grafia. Alterar uma função no mesmo storage não pode fazer o resolvedor
+observá-la em outro lugar: a sonda precisa recusar o comportamento errado ali.
+Um arquivo com duas instâncias carregadas, aliases indistinguíveis, propostas
+conflitantes entre modelos e callback que aponta a binding inexistente falham
+tecnicamente. Modelo inicial legitimamente sem o caminho pode ser complementado
+pelo modelo final; não há veredicto de ausência ou aprovação por esse resultado.
+
+Namespaces/objetos/sprites/SDK como intermediários ainda exigem prova própria e
+não entram neste recorte. Índices de slots por módulo são preparados uma vez,
+com orçamento global e snapshots limitados. O consumidor deve atestar os leases
+de fonte/SDK e a autorização antes/depois, além de autorizar a execução. Ainda
+não normaliza atributos dentro dos hashes dos corpos, nem liga o julgamento.

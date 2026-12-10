@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, arquivos renomeados, sondas e imports qualificados; integração pendente
+## Estado atual — 10/12, arquivos, imports e caminhos de membros qualificados; integração pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,16 +28,16 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python | Papéis de arquivos/imports canônicos, entrypoint/dependências e inicializadores de pacotes renomeados;123 contratos focais e matriz1119 aprovados | Acessos/aliases gerais de membros, APIs implícitas/star sem binding, fluxo/conceitos locais e julgamento integrado |
-| Sondas Python por instância | Ponte qualificada na imagem48549147993:4 controles/28 observações, com caminhos/pacotes originais ou renomeados, wrappers, API do SDK, valores e funções importadas; erro de comportamento recusado | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
+| Resolvedor Python | Papéis de arquivos/imports e caminhos de membros próprios, com pacotes/filhos renomeados;135 contratos focais e matriz1131 aprovados | Atributos dentro dos corpos, objetos/sprites, APIs implícitas/star, fluxo/conceitos locais e julgamento integrado |
+| Sondas Python por instância | Ponte qualificada na imagem48555234043:4 controles/32 observações, caminhos de até3 donos, pacotes/filhos renomeados, wrappers, API SDK, valores e funções importadas; erro de comportamento recusado | Objetos/sprites/injeções tardias e avaliador/destinos; observar candidato não é aprovação por identidade |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |123 contratos focais, namespace/file roles, imports canônicos, cópias e dependências de SDK seladas; focal48547704612 e matriz48549141380 aprovados | Arranques entre alvos compatíveis, acessos gerais de membros, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |135 contratos focais, caminhos privados de membros/sondas, cópias e SDKs dos modelos selados; focal48557875591 e matriz48557874817 aprovados | Arranques compatíveis, atributos nos corpos, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
-| Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
-| Integração/publicação | Não executadas para este motor | Matching e fluxos restantes, consumidores/destinos, migração de critérios, desempenho e nova qualificação da fonte integrada |
+| Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Latência pública e primeira verificação3D ainda sem aceite da meta de15s |
+| Integração/publicação | Motor completo ainda não integrado às stagings nem publicado | Matching e fluxos restantes, consumidores/destinos, migração de critérios, desempenho e nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
@@ -2084,7 +2084,7 @@ do catálogo vivo; integração das outras frentes nas stagings e qualificação
 Nenhuma edição de fonte de aluno, progresso, acesso ou recompensa neste lote.
 
 
-#### Em execução — caminhos de propriedades em módulos próprios (10/12)
+#### Lote qualificado — caminhos de propriedades em módulos próprios (10/12)
 
 Próximo recorte: resolver caminhos privados como ferramenta.somar para
 caixa.juntar a partir das instâncias e bindings já comprovados, não da grafia.
@@ -2099,4 +2099,85 @@ sprites sem prova própria continuam indisponibilidade técnica. Dois modelos
 que propõem caminhos diferentes não são resolvidos por nome ou ordem.
 Caches por módulo/caminho e orçamento global evitam objetivo×todos os slots.
 Contrato puro primeiro, prova nativa no SDK original em seguida; integração
-Members e normalização de atributos dentro dos corpos são gates separados.
+Members e normalização de atributos dentro dos corpos são gates separados. A preparação
+privada no Members foi implementada adiante neste lote; o julgamento continua pendente.
+
+
+Prova negativa publicada emdce270c0b5: focal48553308693 registrou as2 falhas
+esperadas de caminhos renomeados/storage final desconhecido,42 casos verdes.
+Implementação d40697446d: contratos passaram, mas os tipos detectaram perda de
+narrowing na variável de módulo do laço. Corrigida em9758ac39cc com invariantes
+de tipo explícitas, sem casts nem alteração do algoritmo. Novos controles em
+6914d2012c cobrem modelos conflitantes, caminho ausente no modelo inicial e duas
+instâncias do mesmo arquivo; a prova nativa foi ampliada para32 observações.
+Imagem/matriz6914 canceladas antes do aceite para qualificar a fonte com a
+correção de tipos. Sem implantação ou alteração de fontes/progresso dos alunos.
+
+
+Integração privada no Members em9451c7706e: `resolveMemberPaths` prepara as
+sondas e sela os caminhos e as dependências dos SDKs de modelos no resultado.
+A edição inicial do contrato67c740497e tinha erro de sintaxe, corrigido em
+83d4630b75 antes do ensaio negativo; esse erro NÃO conta como regressão comprovada.
+Focal48555796091 na fonte83d4630b75: Core48 verdes, Members47 verdes/1 falha
+esperada no percurso novo; o controle de ambiguidade já recusava. A candidata
+9451c7706e qualifica também entrada mutada durante await, alias renomeado,
+sonda com2 donos, comprovante adulterado e dependências dos2 modelos.
+
+Core/matriz anterior b93d65665f APROVADA em48555228027 com1129 funcionais;
+não substitui a matriz de9451c7706e após integrar a preparação privada.
+A imagem48555234043 prova o mesmo Core da candidata9451 (Members não altera o
+SDK/driver da imagem). Perfil final gerado no GitHub48554948018, fingerprint
+`f07cfc2623f4b5f4f4b33c44a372445739970fbb38bd37974a539df1111c718c`.
+SDK2685ec7d… preservado; nenhum código/SDK gerado ou teste pesado na máquina local.
+
+
+Contratos da candidata9451c7706e em48556435810:135 verdes (48 Core +48 Members
++21 protocolo +18 isolamento), sem falhas. A estrutura da matriz48556433755
+registrou1131 funcionais/25 grupos, sem falhas;5 PostgreSQL reais,3 inventário
+e10 observador/navegador/ciclo aprovados. A imagem48555234043 foi APROVADA;
+o Members detectou que a anotação nova de retorno ampliava sondas de projeto
+para a união de sondas antigas. Emdd2eb1ee93 o retorno passou a derivar do tipo
+real de prepareStudioPythonNamespaceProbes; nenhum cast ou enfraquecimento dos
+testes. Focal48557875591 e matriz48557874817 APROVADAS nessa fonte, incluindo
+os tipos finais; o lote de preparação privada está qualificado. O corpus nativo48554949329
+passou na fonte9758ac39cc, com o mesmo Core e sem depender do novo método Members.
+
+Continua pendente: normalizar atributos dentro dos corpos (o shape ainda contém
+a grafia), SDK implícito/star, objetos/sprites/injeções tardias, fluxo/conceitos
+locais JS/Python, composição do julgamento e consumidores de todos os destinos,
+consolidação de arranques/meta15s, migração com backup/CAS/reconciliação e integração
+/qualificação das stagings. A preparação privada não aprova objetivos nem altera
+fontes, progresso, direitos de acesso ou recompensas. Nenhum deploy neste lote.
+
+
+Imagem48555234043 APROVADA na fonte b93d65665f08f4faab8dc31a1e4ded451bbbe9a4:
+4 cenários/32 observações. Os recibos confirmam caixa.moeda/juntar e o caminho
+conjunto.worker.work ou conjunto.motor.work, com3 donos reais. Pacotes, módulos
+filhos, entrypoint e helper renomeados; função substituída recusada nos2 negativos
+e aceita nos2 positivos. Wrappers, SDK API, cópia importada e membro empacotado
+aprovados nos4 cenários. Compilador, curador SDK e observador encerrados; só
+learner executado, fontes dos modelos só compiladas.
+
+Artefato remoto `studio-runtime-image-b93d65665f08f4faab8dc31a1e4ded451bbbe9a4`,
+511024572 bytes; digest do ZIP GitHub (NÃO imageId ou SHA do tar):
+`sha256:2339319380d474b38f3549744e519de01173ca9e92c2f66ea19ad32afcadb9fc`.
+Só4 recibos pequenos em `output/objectives-member-paths-20261210/receipts`.
+Sem imagem pesada local, mudança de SDK/distribuição ativa ou dados de alunos.
+
+
+**Aceite final deste lote:** fonte `dd2eb1ee933b3ec09af7a43196c8059273a112a0`.
+Focal [48557875591](https://github.com/informach/sistema-zero/actions/runs/48557875591)
+APROVADO:135 contratos(48+48+21+18),2 wrappers workerd/SQLite e tipos
+Core/Members/runtime/runtime.test. Matriz completa
+[48557874817](https://github.com/informach/sistema-zero/actions/runs/48557874817)
+APROVADA:1131 funcionais/25 grupos,5 PostgreSQL reais,3 inventário,10 provas
+observador/navegador/ciclo e os5 pacotes tipados, incluindo runtime.test.
+Inventário150 manifestos/1974 objetivos intacto; sem migração de critérios.
+
+A imagem [48555234043](https://github.com/informach/sistema-zero/actions/runs/48555234043)
+qualifica o mesmo Core/SDK/driver; só Members e documentação mudaram depois.
+Os contratos Members têm transporte controlado e a prova de32 observações do
+Core/SDK é nativa. Isso não substitui o aceite público do serviço integrado.
+Plano, QA e contratos locais atualizados; nenhum deploy parcial do motor.
+Próximo recorte: evidência nativa para normalizar atributos dentro das assinaturas
+sem substituir grafia em hashes; depois objetos/SDK implícito e fluxos restantes.
