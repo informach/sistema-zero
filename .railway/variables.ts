@@ -445,6 +445,7 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_PUBLIC_URL',
     'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
     'STUDIO_PRO_RUNTIME_TOKEN',
     'STUDIO_PRO_RUNTIME_URL',
     'VIMEO_ACCESS_TOKEN',
@@ -761,7 +762,6 @@ const extra: Record<string, Record<string, string[]>> = {
     ],
     'helpdesk-app': [],
     admin: [
-      'R2_UGC_BUCKET',
       'RELEASE_MAINTENANCE_MODE',
       'SENTRY_DSN',
       'COURSE_PUBLICATION_PEER_TOKEN',

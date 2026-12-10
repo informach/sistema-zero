@@ -85,7 +85,7 @@ export const CREATION_ANCHORING_REVIEW_REASONS = {
   operator_role: 'o operador não tem papel administrativo',
   snapshot_key: 'o inventário não corresponde à chave do sujeito',
   foreign_rows: 'linhas de outro dono, de outra geração ou sem dono',
-  orphan_ledger: 'eventos de gamificação sem o perfil de gamificação',
+  orphan_ledger: 'XP com valor, moeda ou missão resgatada sem o perfil de gamificação',
   anchor_mismatch: 'âncora existente com outro dono ou outro nascimento',
   profile_conflict: 'linha canônica ou Jornada do perfil com outro dono, ou perfil removido',
   adult_closed: 'conta adulta encerrada',

@@ -101,11 +101,13 @@ export class LearnerBandService {
     const pending: string[] = []
     for (const id of ids) {
       const snapshot = previous.get(id)
+      const ageMs = snapshot ? now.getTime() - Date.parse(snapshot.computedAt) : NaN
       if (
         options.mode !== 'update-only' &&
         snapshot &&
         snapshot.computedOn === today &&
-        now.getTime() - Date.parse(snapshot.computedAt) < freshMs
+        ageMs >= 0 &&
+        ageMs < freshMs
       )
         views.set(id, learnerBandReading(snapshot, false))
       else pending.push(id)
@@ -115,11 +117,16 @@ export class LearnerBandService {
       this.deps.ages.read(pending, options.signal).catch(() => null),
       this.deps.classes.read(pending, options.signal).catch(() => null),
     ])
-    if (!ages || !classes || options.signal?.aborted) {
+    const at = this.clock()
+    // Idade e turma precisam ter sido consultadas no mesmo dia de São Paulo. Uma resposta da
+    // véspera (ou uma consulta que atravessou a meia-noite) não pode virar cache fresco de hoje.
+    const sameDay = ages?.today === today && saoPauloDayKey(at) === today
+    if (!ages || !classes || !sameDay || options.signal?.aborted) {
       this.deps.logger.warn('members.learner_band.sources_unavailable', {
         profiles: pending.length,
         auth: Boolean(ages),
         institutions: Boolean(classes),
+        sameDay,
       })
       for (const id of pending) {
         const snapshot = previous.get(id)
@@ -127,7 +134,6 @@ export class LearnerBandService {
       }
       return views
     }
-    const at = this.clock()
     const ageBy = new Map(ages.bands.map((fact) => [fact.profileId, fact.band]))
     const classBy = new Map(classes.bands.map((fact) => [fact.profileId, fact]))
     const next = pending.map((id) =>

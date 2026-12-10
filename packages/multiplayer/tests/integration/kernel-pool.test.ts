@@ -9,7 +9,10 @@ import {
   KernelProcessPool,
   kernelProcessEnvironment,
 } from '../../src/infrastructure/simulation/process-pool'
-import { KERNEL_CONTROL_DEADLINE_MS } from '../../src/infrastructure/simulation/watchdog'
+import {
+  KERNEL_CONTROL_DEADLINE_MS,
+  STEP_OVERRUN_LIMIT,
+} from '../../src/infrastructure/simulation/watchdog'
 
 const SEED: KernelSeed = { public: [1, 2, 3, 4], private: [5, 6, 7, 8, 9, 10, 11, 12] }
 const fixture = (name: string) => resolve(import.meta.dir, `../fixtures/kernel-${name}-process.ts`)
@@ -166,12 +169,44 @@ describe('pool de processos do kernel', () => {
     await after.dispose()
   }, 60_000)
 
-  test('trabalho medido acima de 100 ms acaba a sala pelo orçamento', async () => {
+  test('trabalho acima de 100 ms repetido acaba a sala pelo orçamento; o primeiro estouro não', async () => {
     const events: KernelPoolEvent[] = []
     const kernels = await pool({ entry: fixture('slow'), events })
     const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    for (let overrun = 1; overrun < STEP_OVERRUN_LIMIT; overrun++)
+      await room.step(empty(room.state.tick + 1))
+    expect(events.filter((event) => event.type === 'work-overrun')).toHaveLength(
+      STEP_OVERRUN_LIMIT - 1,
+    )
+    expect(kernels.stats().rooms).toBe(1)
     expect(await codeOf(room.step(empty(room.state.tick + 1)))).toBe('RUNTIME_BUDGET_EXCEEDED')
-    expect(events.some((event) => event.type === 'work-exceeded')).toBe(true)
+    expect(events.find((event) => event.type === 'work-exceeded')).toMatchObject({
+      stepMs: 150,
+      overruns: STEP_OVERRUN_LIMIT,
+    })
+    expect(kernels.stats().rooms).toBe(0)
+  }, 30_000)
+
+  test('uma pausa isolada de 400 ms num passo não acaba a sala (QA 48363656675)', async () => {
+    const events: KernelPoolEvent[] = []
+    const kernels = await pool({ entry: fixture('pause'), events })
+    const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    for (let step = 0; step < 10; step++) await room.step(empty(room.state.tick + 1))
+    expect(events.filter((event) => event.type === 'work-exceeded')).toEqual([])
+    expect(events.filter((event) => event.type === 'work-overrun')).toHaveLength(1)
+    expect(kernels.stats().rooms).toBe(1)
+    await room.dispose()
+  }, 30_000)
+
+  test('um passo só acima do teto acaba a sala na hora', async () => {
+    const events: KernelPoolEvent[] = []
+    const kernels = await pool({ entry: fixture('ceiling'), events })
+    const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    expect(await codeOf(room.step(empty(room.state.tick + 1)))).toBe('RUNTIME_BUDGET_EXCEEDED')
+    expect(events.find((event) => event.type === 'work-exceeded')).toMatchObject({
+      stepMs: 1_500,
+      overruns: 0,
+    })
     expect(kernels.stats().rooms).toBe(0)
   }, 30_000)
 

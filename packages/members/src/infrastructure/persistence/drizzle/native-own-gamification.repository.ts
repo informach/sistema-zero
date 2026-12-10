@@ -42,6 +42,7 @@ import {
   grantBandGiftOn,
   setVacationOn,
 } from './gamification.repository'
+import { hasGamificationValueSql } from './gamification-value'
 import { readKidsRegistryOwners } from './kids-journey.repository'
 import { learnerBandSnapshots } from './learner-band.schema'
 import { awardLearningEvents } from './learning-award'
@@ -121,7 +122,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           or exists(select 1 from pedagogical where account_id is distinct from ${owner.accountId}::uuid)
           or (${audience}='kids' and exists(select 1 from members.kids_journey_earned where user_id=${owner.userId}::uuid and account_id is distinct from ${owner.accountId}::uuid))) as divergent,
         exists(select 1 from members.creation_subject_generations where subject_kind=${context.identity.kind} and subject_id=${owner.userId}::uuid) as anchored,
-        (exists(select 1 from own_events) and not exists(select 1 from own_profile)) as orphaned`)
+        (${hasGamificationValueSql(owner.userId, audience)} and not exists(select 1 from own_profile)) as orphaned`)
     if (!row || row.divergent || row.orphaned || (row.historical && !row.anchored))
       throw new LearningSubjectClassificationRequiredError()
     const reviewed = await qualifyCreationSubjectGeneration(
