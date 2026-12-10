@@ -4,7 +4,6 @@ import path from 'node:path'
 import {
   type LearnerRemovalPeerRequest,
   learnerRemovalPeerReceiptHash,
-  learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
 import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
 import type { FamilyMemberPermission, VerifiedActor } from '@sistemazero/core/family-identity'
@@ -72,7 +71,6 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianCreationDeclarations,
-  learnerRemovalOperations,
   profileAdmissionAttempts,
   profileAdmissions,
   profileCreationIntents,
@@ -174,7 +172,12 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       })
     return id
   }
-  async function published(regularize = false, invite = false, restrictedEducation = true) {
+  async function published(
+    regularize = false,
+    invite = false,
+    restrictedEducation = true,
+    { validitySeconds = 3600 }: { validitySeconds?: number } = {},
+  ) {
     const actor = await user('admin'),
       repository = new DrizzleGuardianshipPolicyRepository(db().db, () => now, randomUUID)
     const draft: CreateGuardianshipPolicyCommand = {
@@ -190,7 +193,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
           : invite
             ? ['read_progress', 'organize_activities', 'manage_consents']
             : ['read_progress', 'organize_activities'],
-        validitySeconds: 3600,
+        validitySeconds,
       },
     }
     const doc = await repository.createDraft(actor, draft)
@@ -306,8 +309,12 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         .where(eq(profileCreationIntents.profileId, profileId))
     )[0]
 
-  async function admission(regularize = false, invite = false) {
-    const p = await published(regularize, invite),
+  async function admission(
+    regularize = false,
+    invite = false,
+    policyOptions: { validitySeconds?: number } = {},
+  ) {
+    const p = await published(regularize, invite, true, policyOptions),
       h = await home(p.document),
       prepared = await h.repository.prepare(h.actor, h.command)
     let time = now.getTime(),
@@ -914,30 +921,13 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
   })
 
   test('exclusão definitiva: o perfil criado pelo fluxo da família sai, com a admissão e as tentativas', async () => {
-    const h = await admission()
+    const h = await admission(false, true, { validitySeconds: 30 * 86_400 })
     await h.next()
     const profileId = h.prepared.profileId
-    const operationId = randomUUID(),
-      requestedAt = new Date(now.getTime() - 8 * 86_400_000)
-    const record = {
-      operationId,
-      target: { kind: 'learner_profile' as const, profileId },
-      requestedBy: h.actor.actorId,
-      requestedAt: requestedAt.toISOString(),
-      eraseAfter: new Date(requestedAt.getTime() + 7 * 86_400_000).toISOString(),
-    }
-    await db()
-      .db.insert(learnerRemovalOperations)
-      .values({
-        id: operationId,
-        profileId,
-        requestedBy: h.actor.actorId,
-        state: 'scheduled',
-        requestedAt,
-        eraseAfter: new Date(record.eraseAfter),
-        purposeHash: learnerRemovalPurposeHash(record),
-        confirmationRecord: record,
-      })
+    const operationId = randomUUID()
+    const removal = new DrizzleLearnerRemovalRepository(db().db, h.clock)
+    await removal.request(h.actor, profileId, operationId)
+    h.advance(8 * 86_400_000)
     const peer = {
       namespace: 'members' as const,
       async purge(request: LearnerRemovalPeerRequest) {
@@ -948,7 +938,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
           state: 'peer_purged' as const,
           purposeHash: request.expectedPurposeHash,
           policy: 'members-learner-v2',
-          completedAt: now.toISOString(),
+          completedAt: h.clock().toISOString(),
           deleted: {},
           queued: {},
           retained: {},
@@ -956,11 +946,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         return { ...base, receiptHash: learnerRemovalPeerReceiptHash(base) }
       },
     }
-    const worker = new LearnerRemovalWorker(
-      new DrizzleLearnerRemovalRepository(db().db, () => now),
-      [peer],
-      createLogger({ level: 'error' }),
-    )
+    const worker = new LearnerRemovalWorker(removal, [peer], createLogger({ level: 'error' }))
     expect((await worker.runCycle(50))[operationId]).toBe('finalized')
     expect(await db().db.select().from(profiles).where(eq(profiles.id, profileId))).toEqual([])
     expect(
