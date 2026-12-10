@@ -8021,7 +8021,7 @@ export const editorialTracks = members.table(
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
     check(
       'editorial_tracks_age_band_check',
-      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} = 'adult') = (${t.ageBand} = 'realizador'))`,
+      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} <> 'adult' or ${t.ageBand} = 'realizador'))`,
     ),
     check('editorial_tracks_status_check', sql`${t.status} in ('draft','published')`),
     check(

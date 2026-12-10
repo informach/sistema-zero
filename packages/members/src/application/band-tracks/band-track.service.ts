@@ -235,7 +235,7 @@ export class BandTrackService {
       record.items.length === 0
     )
       throw bandTrackInvalid('Ponha pelo menos um item antes de publicar.')
-    if (changed.next || changed.band || changed.area) await this.assertNext(id, record)
+    if (changed.next || changed.band || changed.area) await this.assertNext(id, audience, record)
   }
 
   private async assertItems(
@@ -267,11 +267,17 @@ export class BandTrackService {
     }
   }
 
-  private async assertNext(id: string | null, record: BandTrackRecord): Promise<void> {
+  private async assertNext(
+    id: string | null,
+    audience: BandTrackAudience,
+    record: BandTrackRecord,
+  ): Promise<void> {
     if (!record.nextTrackId) return
     if (record.nextTrackId === id) throw bandTrackInvalid('A trilha seguinte é outra trilha.')
     const next = await this.deps.tracks.brief(record.nextTrackId)
     if (next?.archived) throw bandTrackInvalid('A trilha seguinte está arquivada.')
+    if (next && next.audience !== audience)
+      throw bandTrackInvalid('A trilha seguinte é do mesmo aplicativo.')
     const expected = record.ageBand ? nextAgeBand(record.ageBand) : null
     if (!next || !expected || next.ageBand !== expected || next.areaSlug !== record.areaSlug)
       throw bandTrackInvalid('A trilha seguinte é da mesma área, na faixa seguinte.')

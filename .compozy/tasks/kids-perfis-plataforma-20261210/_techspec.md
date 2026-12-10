@@ -44,3 +44,12 @@ TiposCore passaram,46 testesCore(presentation28combinações+Pensa+Kids) e Kids2
 ### AdendoL5: fonte nativa e Pinta causal
 
 Helpers deacervo usam indicação dafonte. NativeFree.list viafactoryHMACvalidarecibo/ator e não renova cookies. Pinta409protocol-required consulta provaNativeFreeatual; conflitoPintacanonical indica portacanônica; CREATION_REOPEN_REQUIRED comfontelegacy explícita indicaV1causal. Factoriescausaispublicadasconferem token/sessão/provaSSR; transporte1500ms comsignal e adaptadorrefreshSSRsempreunavailable, semgravaçãocookie. SóGallerymetadata éprojetada. Cursoropacofazpin deepoca e fonte; querysóepoch/cursor. EstadohadCursorcomum separado permite reset ao adotarcausal. Pausasnãofazemfallback. MetadataBFFvalidaviewer eSIDdodocumento, depoisconsomeomesmoleitor. Reviews004e005 rechecadosresolvidos. ExportdebytesnãofoiprometidonaUI.
+
+
+## Lote6 — Realizador na autoria eSQL
+
+Escopo diff não commitado desdee39e2617b9. Core permite Kids+Realizador; adulto mantém somenteRealizador/livre. Adminnãoinferemaisaplicativopelaidade: novaTrilhaRealizador emárealearnerscomeçaKids epermiteescolha explícitaFamília; trilhasexistentes não mudam público. MatrizRealizador incluiambos comrótulos; formulárioKidsinclui7faixas. Itenssemtrilha vêmcomaudiências reais, incluindoambos paraorigemshared_journey eapenasKidsparaatividade. Campoaudiencesaditivoopcionalpara compatibilidade; Realizadorsemfatonãopresumeadulto.
+
+Trilhaseguinteagoraexigemmesmoapp explicitamente no serviço e noeditor (antesnãoeraverificadoporquenãoexistiamdoispúblicosnafaixaseguinteRealizador). AtividadesRealizador continuam noKids; áreasparapais continuamAdult. SQLrelaxasócheckeditorial_tracks_age_band_check, sematualizarlinhas, geradopeloscriptDrizzle db:generate--namekids_realizador_tracks em0317 após0316. RollbackdeappmantémDDLexpansivo; revertercheckantigoexigiriaremoverourecategorizarKidsR novos, portanto nãofazrollbackdestrutivoautomático. Drop/addcheckcurto requertravadatabela; dadosanteriores jápassavamcheckmaisrestritivo.
+
+Provas:Core8testes, Admin22, Membersunit7passaram. SQLreal6pass comtodo históricomigrationaté0317 e migradorreaplicado: KidsRnovoaceito, AdultInventorrejeitado, antigoAdultRigualmenteintacto, arraydeappsnositens. Coortes/ranking ficam lotes7/8, navegadorCI/fullreviewlote9. Nenhumdeploy.

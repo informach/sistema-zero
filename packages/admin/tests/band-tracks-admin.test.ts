@@ -100,7 +100,12 @@ const jogosRealizador = summary({ ageBand: 'realizador', audience: 'adult', item
 const cienciasExplorador = summary({ areaSlug: 'ciencias', ageBand: 'explorador', items: 3 })
 const arquivada = summary({ areaSlug: 'ciencias', ageBand: 'construtor', archived: true })
 const guardada = summary({ areaSlug: 'guardada', ageBand: 'inventor', items: 2 })
-const pais = summary({ areaSlug: 'para-pais', ageBand: 'realizador', audience: 'adult', items: 5 })
+const pais = summary({
+  areaSlug: 'para-pais',
+  ageBand: 'realizador',
+  audience: 'adult',
+  items: 5,
+})
 const livre = summary({ areaSlug: null, ageBand: null, audience: 'adult', items: 4 })
 const TRACKS = [
   jogosExploradorRascunho,
@@ -407,7 +412,7 @@ describe('editar a trilha', () => {
     expect(trackFormIssue({ ...ok, areaSlug: 'ciencias', ageBand: 'faisca' }, AREAS)).toBe(
       'Esta área não tem trilha nesta faixa.',
     )
-    expect(trackFormIssue({ ...ok, ageBand: 'realizador' }, AREAS)).toContain('Realizador')
+    expect(trackFormIssue({ ...ok, ageBand: 'realizador' }, AREAS)).toBeNull()
     expect(trackFormIssue({ ...ok, areaSlug: 'para-pais' }, AREAS)).toBe(
       'A área para pais é só das trilhas dos adultos.',
     )
@@ -548,4 +553,41 @@ describe('quem já começou a trilha (lote FE)', () => {
       'Começaram: não exibido por privacidade · Seguiram para outro curso da trilha: não exibido por privacidade',
     )
   })
+})
+
+test('Realizador mantém públicos explícitos na matriz, autoria e colocação de itens', () => {
+  const kids = summary({ ageBand: 'realizador', audience: 'kids', name: 'Realizador no Kids' })
+  const all = [...TRACKS, kids]
+  const row = buildTrackMatrix(AREAS, all).rows.find(
+    (item) => item.area.slug === 'criacao-de-jogos',
+  )
+  const cell = row?.cells.find((item) => item.band === 'realizador')
+  if (cell?.kind !== 'track') throw new Error('Célula Realizador ausente')
+  expect([cell.track, ...cell.others].map((item) => item.id)).toContain(jogosRealizador.id)
+  expect([cell.track, ...cell.others].map((item) => item.id)).toContain(kids.id)
+  expect(
+    newTrackForm({ area: 'criacao-de-jogos', faixa: 'realizador' }, AREAS, bands).audience,
+  ).toBe('kids')
+  expect(newTrackForm({ area: 'para-pais', faixa: 'realizador' }, AREAS, bands).audience).toBe(
+    'adult',
+  )
+  expect(
+    tracksForItem(all, { kind: 'activity', ageBand: 'realizador' }).map((item) => item.id),
+  ).toEqual([kids.id])
+  expect(
+    tracksForItem(all, { kind: 'course', ageBand: 'realizador', audiences: ['kids'] }).map(
+      (item) => item.id,
+    ),
+  ).toEqual([kids.id])
+  expect(
+    tracksForItem(all, { kind: 'course', ageBand: 'realizador', audiences: ['adult'] }).map(
+      (item) => item.id,
+    ),
+  ).toContain(jogosRealizador.id)
+  expect(tracksForItem(all, { kind: 'course', ageBand: 'realizador' })).toEqual([])
+  expect(
+    tracksForItem(all, { kind: 'course', ageBand: 'realizador', audiences: ['kids', 'adult'] }).map(
+      (item) => item.id,
+    ),
+  ).toEqual(expect.arrayContaining([kids.id, jogosRealizador.id]))
 })

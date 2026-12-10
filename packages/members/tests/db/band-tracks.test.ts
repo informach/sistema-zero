@@ -427,4 +427,39 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
     )
     expect(failure).toMatchObject({ code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' })
   })
+  test('SQL aceita Realizador Kids sem converter as trilhas adultas existentes', async () => {
+    const before = await tracks.get(legacy.adult)
+    const record = {
+      name: 'Realizador no Kids',
+      objective: 'Criar uma versão com os fundamentos necessários.',
+      areaSlug: 'criacao-de-jogos',
+      ageBand: 'realizador' as const,
+      nextTrackId: null,
+      goals: [],
+      items: [],
+      status: 'draft' as const,
+      featured: false,
+      archived: false,
+    }
+    const created = await tracks.create('kids', record, randomUUID(), new Date())
+    expect(created).toMatchObject({ audience: 'kids', ageBand: 'realizador' })
+    expect(await tracks.get(legacy.adult)).toEqual(before)
+    await expect(
+      tracks.create(
+        'adult',
+        { ...record, name: 'Não pode Adulto Inventor', ageBand: 'inventor' },
+        randomUUID(),
+        new Date(),
+      ),
+    ).rejects.toThrow()
+    const loose = await tracks.itemsWithoutTrack(100)
+    expect(
+      loose.every(
+        (item) =>
+          item.audiences &&
+          item.audiences.length > 0 &&
+          item.audiences.every((audience) => audience === 'kids' || audience === 'adult'),
+      ),
+    ).toBe(true)
+  })
 })

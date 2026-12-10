@@ -50,7 +50,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
 - [x] Adaptar Aprender, mapa/lista de trilhas, cursos, bibliotecas e orientação de
   aulas. Não inventar pré-requisitos, progresso, conteúdo ou bloqueios.
 - [x] Adaptar Criar, Meu espaço, Oficinas, Recados e Ajuda nas sete apresentações.
-- [ ] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
+- [x] Autorizar Realizador no público Kids na autoria, leitura e restrições SQL;
   preservar catálogos e namespaces adultos existentes. Gerar migration após a
   integração da frente de ferramentas para evitar colisão de journal.
 - [ ] Implementar coortes comunitárias no Hub e na autoridade: Faísca contextual,
@@ -58,7 +58,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
   adultos com espaços próprios. Validar tópicos, comentários e anexos.
 - [ ] Implementar ranking opcional a partir de 11 e separar adultos e menores;
   manter XP e histórico. Oferecer acesso em Meu espaço.
-- [ ] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
+- [x] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
 - [x] Integrar os contratos publicados pela frente de ferramentas, sem copiar
   alterações em andamento do outro worktree.
 - [ ] Validar em navegador real as sete faixas, primeiro acesso, retomada e
@@ -119,3 +119,10 @@ Corrigido bug descoberto na integração: updatesparciais deplatform agora mescl
 Acervo seguefonteprivadadoMembers: índicelegado, NativeFreecanônico ou Pinta causal. Usa protocolospúblicos existentes e recibosatuais; não mistura gerações, não baixa blobs, não renova cookiesSSR. Página causal prende cursoràépoca; mudança deepocaou adoção doprotocolo reiniciaalistagem. Pausae falha nunca viram primeira visita. Reviews004 (rodapéPlanos) e005 (Pintacausal) resolvidos/revalidados. Kids16testesdirigidospassaram; revisor também30contratoscausais e18NativeFree, BFF23.
 
 Para limitar a revisão de cada mudança de autorização, os próximos lotes separam:6Realizadornaautoria/SQL,7coortescomunitárias,8rankingopcional,9qualificaçãointegrada/navegador/CI/fullreview. Tudo continua bloqueado para publicaçãoaté a revisãofinal.
+
+
+## Lote 6 Realizador na autoria
+
+A matriz permite trilhas Kids Realizador e mantém as trilhas Família Realizador existentes. A seleção do público é explícita; a faixa não infere o aplicativo. Itens sem trilha informam seus públicos reais, incluindo jornadas compartilhadas. O encadeamento recusa destinos de outro aplicativo. A migration0317, gerada pelo Drizzle, altera somente o CHECK de editorial_tracks, sem mover cursos, atividades, progresso ou dados adultos.
+
+Review independente sem novos achados. Core8, Admin22, Members7 e PostgreSQL real6 testes passaram; o revisor também executou36 testes Admin. Journal anterior e snapshot conferidos. Tipos Core, Admin e Members passaram.
