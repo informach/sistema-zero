@@ -318,3 +318,21 @@ Os 45 testes da folha passaram; a primeira execução local teve três timeouts 
 arquivos no Windows, e a repetição aquecida passou em 3,77 s (somente flag local de timeout,
 sem alterar limites dos testes no repositório). Biome e diff-check passaram. Fetch repetido:
 nenhum commit pendente de staging ou da frente de QA antes da nova rodada consolidada.
+
+### Contratos nativos do Auth no fechamento
+
+A rodada `48581483283` aprovou 24 grupos, incluindo Estúdio completo e seu orçamento inicial,
+os três shards Chromium, todos os WebKit, Kids E2E completo e os quatro typechecks. O banco
+passou Members e Pensa integrado; o passo final do Auth encontrou três expectativas antigas
+de equipe: moedas ilimitadas e prévia editorial implícita na área de estudo. Os testes agora
+exigem saldo real, Realizador no estudo adulto e prévia explicitamente pedida por `admin-bff`.
+O percurso SQL também verifica curso adulto publicado liberado sem matrícula virtual, fatos
+de progresso reais e recusa do catálogo infantil fora da prévia. Nenhum código de produção foi
+alterado nesta correção. Os 12 testes desses três arquivos passaram com Auth, Members, Hub e
+PostgreSQL reais (68,41 s, 122 asserções); typecheck Auth com 8 GB, Biome e diff-check passaram.
+
+Essa rodada teve ainda dois timeouts isolados: transferência de arquivo no Windows e processo
+isolado de workspace escolar. Reproduções locais nos mesmos limites passaram, respectivamente,
+em 4,85 s e 8,28 s. Firefox terminou 76 testes sem falha (um skip já previsto), mas o job atingiu
+seu limite total de 20 min. Não foram relaxados limites nem alteradas as respectivas suítes.
+O conjunto com as expectativas nativas atualizadas ainda deve passar pelo CI remoto.
