@@ -12656,6 +12656,50 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       expect(JSON.stringify(after)).not.toContain(`"${key}"`)
     expect(ParentConsentReviewSchema.safeParse(after).success).toBe(true)
   })
+  test('consentimento parental termina aos 18; negativa histórica também não veta a autonomia adulta', async () => {
+    const fixture = await consentFixture()
+    await current()
+      .db.update(profiles)
+      .set({ birthDate: '2008-11-30' })
+      .where(eq(profiles.id, fixture.home.profileId))
+    const allowed = await fixture.repository.record(fixture.actor, fixture.command)
+    const before = new DrizzleConsentRepository(
+      current().db,
+      () => new Date('2026-11-30T02:59:59.500Z'),
+      randomUUID,
+    )
+    const after = new DrizzleConsentRepository(
+      current().db,
+      () => new Date('2026-11-30T03:00:00Z'),
+      randomUUID,
+    )
+    expect(await before.current(fixture.selection)).toMatchObject({
+      state: 'allowed',
+      validUntil: '2026-11-30T03:00:00.000Z',
+    })
+    expect(await after.current(fixture.selection)).toMatchObject({
+      state: 'pending',
+      decisionRefs: [],
+    })
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'deny',
+      expectedSequence: 1,
+      replacesDecisionId: allowed.id,
+    })
+    expect(await before.current(fixture.selection)).toMatchObject({ state: 'denied' })
+    expect(await after.current(fixture.selection)).toMatchObject({
+      state: 'pending',
+      decisionRefs: [],
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.profileId, fixture.home.profileId)),
+    ).toHaveLength(2)
+  })
   test('revisão parental de acompanhante não herda financeiro e não expõe autor da negativa alheia', async () => {
     const fixture = await consentFixture(),
       guest = await companion(fixture.home.profileId, ['manage_consents']),

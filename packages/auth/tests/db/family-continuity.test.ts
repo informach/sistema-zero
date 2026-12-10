@@ -250,7 +250,9 @@ describe.skipIf(!url)(
       expect(await (await call('own', parentHeaders)).json()).toEqual({ ownership: null })
       const code = await call('study-codes', ownHeaders, { profileId: s.profile.id })
       expect(code.status).toBe(200)
-      expect((await code.json()).code).toMatch(/^[A-Z0-9]{5}-[A-Z0-9]{5}$/)
+      expect(await code.json()).toMatchObject({
+        code: expect.stringMatching(/^[A-Z0-9]{5}-[A-Z0-9]{5}$/),
+      })
       expect((await call('study-codes', parentHeaders, { profileId: s.profile.id })).status).toBe(
         400,
       )

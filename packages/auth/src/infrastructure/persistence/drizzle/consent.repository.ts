@@ -31,6 +31,7 @@ import { isRecentParentAuth } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
+import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import { readCurrentParentSession, readCurrentSupportSession } from './parent-session-state'
 import {
@@ -408,7 +409,12 @@ export class DrizzleConsentRepository implements ConsentRepository {
     const now = this.clock()
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio de consentimento inválido.')
     const [profile] = await tx
-      .select({ status: profiles.status, custodyKind: profiles.custodyKind })
+      .select({
+        status: profiles.status,
+        custodyKind: profiles.custodyKind,
+        birthDate: profiles.birthDate,
+        parentalContext: guardianMinorAgePredicate(now),
+      })
       .from(profiles)
       .where(eq(profiles.id, selection.profileId))
       .limit(1)
@@ -437,26 +443,28 @@ export class DrizzleConsentRepository implements ConsentRepository {
             state: row.state,
           })
         : null
-    const records = await tx
-      .selectDistinctOn([profileConsentDecisions.userId, profileConsentDecisions.contextKey])
-      .from(profileConsentDecisions)
-      .where(
-        and(
-          eq(profileConsentDecisions.profileId, selection.profileId),
-          eq(profileConsentDecisions.purpose, selection.purpose),
-          inArray(profileConsentDecisions.contextKey, [...new Set([contextKey, 'platform'])]),
-        ),
-      )
-      .orderBy(
-        profileConsentDecisions.userId,
-        profileConsentDecisions.contextKey,
-        desc(profileConsentDecisions.sequence),
-      )
-      .limit(1_001)
+    const records = profile.parentalContext
+      ? await tx
+          .selectDistinctOn([profileConsentDecisions.userId, profileConsentDecisions.contextKey])
+          .from(profileConsentDecisions)
+          .where(
+            and(
+              eq(profileConsentDecisions.profileId, selection.profileId),
+              eq(profileConsentDecisions.purpose, selection.purpose),
+              inArray(profileConsentDecisions.contextKey, [...new Set([contextKey, 'platform'])]),
+            ),
+          )
+          .orderBy(
+            profileConsentDecisions.userId,
+            profileConsentDecisions.contextKey,
+            desc(profileConsentDecisions.sequence),
+          )
+          .limit(1_001)
+      : []
     if (records.length > 1_000)
       throw new Error('Revisão necessária para o histórico de consentimentos.')
     const guardians =
-      profile.custodyKind === 'family_account'
+      profile.parentalContext && profile.custodyKind === 'family_account'
         ? await tx
             .select({
               userId: profileGuardians.userId,
@@ -498,7 +506,12 @@ export class DrizzleConsentRepository implements ConsentRepository {
       })),
       now,
     })
-    let until = now.getTime() + 2_000
+    let until = Math.min(
+      now.getTime() + 2_000,
+      profile.parentalContext
+        ? (guardianParentalAgeDeadline(profile.birthDate, now, null)?.getTime() ?? Infinity)
+        : Infinity,
+    )
     if (result.state === 'allowed')
       for (const decision of decisions.filter((record) =>
         result.decisionRefs.includes(record.id),
@@ -508,7 +521,8 @@ export class DrizzleConsentRepository implements ConsentRepository {
         if (author?.endsAt) until = Math.min(until, author.endsAt.getTime())
         if (author?.proofEnd) until = Math.min(until, author.proofEnd.getTime())
       }
-    if (this.clock().getTime() >= until)
+    const completed = this.clock().getTime()
+    if (!Number.isFinite(completed) || completed < now.getTime() || completed >= until)
       throw new Error('A consulta de consentimento ultrapassou a validade.')
     const state = CurrentConsentStateSchema.parse({
       ...result,
