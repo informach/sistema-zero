@@ -1372,7 +1372,16 @@ volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo g
   borda), com `qualifySchoolEducator(['assist'])` a cada pedido; sem a delegação ou sem o encontro,
   nada chega ao serviço. O serviço do workspace segue o mesmo (escopo `assist` da turma). A ajuda que
   a criança pede vai a quem está na turma (`teacherIds`), como nas oficinas oficiais.
-- ⚠️ Ainda não: a ajuda visível ao responsável na turma da escola.
+- *O "Preciso de ajuda" da criança na turma da escola* (conferido em 10/12/2026): a origem
+  `workshop_occurrence` vale para a turma com dono `institution` como para a oficial
+  (`workshopHelpOrigin`: vaga ativa e acesso do encontro; o educador é quem conduz). A conversa é
+  do perfil, e o responsável a lê nos Recados do Família. Prova: o caso E-7 de
+  `tests/unit/live-school-workshop.test.ts`.
+- ⚠️ Ainda não: a professora da escola não recebe essa conversa. O mediador é
+  `platform_educator` (dono `platform`): ela cai na Caixa da equipe do Sistema Zero, e o app Escola
+  só mostra o chamado do tablet (serviço das escolas). O Core já tem o mediador `institution`
+  (dono `institution`), mas ninguém lê essa fila no app Escola: é a F2 da P1-14 (destinatário
+  institucional). Com o crachá, o pedido é recusado (a sessão de estudo exige a conta da família).
 
 **E-10, a carga de 40 (06/12/2026):** `tests/unit/live-school-classroom-load.test.ts` prova no serviço
 a sala de aula online com 40 alunos: entram juntos, a professora vê os 40, cada aluno só a si, a
