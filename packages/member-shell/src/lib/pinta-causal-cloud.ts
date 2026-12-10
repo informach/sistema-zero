@@ -185,7 +185,13 @@ export function createPintaCausalCloud(options: {
               1000,
               retryAfterMs(response.headers.get('retry-after'), SOURCE_MIGRATING_RETRY),
             )
-          : undefined
+          : [429, 500, 502, 503, 504].includes(response.status) &&
+              response.headers.has('retry-after')
+            ? retryAfterMs(response.headers.get('retry-after'), {
+                defaultMs: 1000,
+                capMs: 5 * 60_000,
+              })
+            : undefined
       throw new PintaCausalRequestError(response.status, reason, itemId, wait)
     }
     return value
