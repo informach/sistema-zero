@@ -106,6 +106,7 @@ const fixtureResolver = (fixture: (typeof fixtures)[number]) => {
         return identify(file, binding)
       },
       accessIdentity: ({ owner, file, access }) => {
+        assert(!fixture.id.startsWith('local-'), 'Local roots must not request module identities.')
         let identify = accesses.get(owner)
         if (!identify) {
           const input = owner === null ? fixture.current : fixture.references[owner]
@@ -130,6 +131,7 @@ const fixtureResolver = (fixture: (typeof fixtures)[number]) => {
 let executions = 0,
   canonicalVerdicts = 0
 for (const fixture of fixtures) {
+  console.log(JSON.stringify({ nativeRoleCase: fixture.id, expected: fixture.expected.status }))
   if (fixture.expected.status === 'unresolved') {
     assert.throws(
       () => fixtureResolver(fixture)(fixture.request),

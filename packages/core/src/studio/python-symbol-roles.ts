@@ -78,9 +78,17 @@ export function prepareStudioPythonRoleResolution(input: {
   const importSignatures = new Map<StudioPythonRoleFile, Map<string, string | undefined>>()
   const referencePaths = new Set(references.flatMap((files) => files.map((file) => file.path)))
   const indices = new Map<StudioPythonRoleFile, Map<string, Symbol>>()
+  const accessIndices = new Map<
+    StudioPythonRoleFile,
+    Map<string, NonNullable<StudioPythonBindings['accesses']>['items'][number]>
+  >()
   const importIndices = new Map<StudioPythonRoleFile, Map<string, Import[]>>()
   for (const file of [...current, ...references.flat()]) {
     indices.set(file, new Map(file.bindings.symbols.map((symbol) => [symbol.id, symbol])))
+    accessIndices.set(
+      file,
+      new Map((file.bindings.accesses?.items ?? []).map((access) => [access.id, access])),
+    )
     const imports = new Map<string, Import[]>()
     for (const item of file.bindings.imports)
       if (item.kind !== 'star') {
@@ -156,6 +164,10 @@ export function prepareStudioPythonRoleResolution(input: {
     const result: unknown[] = []
     for (const definition of symbol.definitions) {
       const locals = new Map<string, number>()
+      const localIdentity = (binding: string) => {
+        if (!locals.has(binding)) locals.set(binding, locals.size)
+        return locals.get(binding)!
+      }
       const tokens: unknown[] = []
       for (const [kind, value] of definition.tokens) {
         spend()
@@ -164,6 +176,16 @@ export function prepareStudioPythonRoleResolution(input: {
           continue
         }
         if (kind === 'access') {
+          const access = accessIndices.get(file)!.get(value)!
+          const root = symbols.get(access.binding)!
+          if (root.scope !== 's0') {
+            // Structural alpha identity only: preserve the literal property/API
+            // path and native operation. A local must never borrow a same-named
+            // module's curated identity. This does not prove a runtime object,
+            // a property rename or correctness; mapped functions still execute.
+            tokens.push(['local-access', localIdentity(root.id), access.mode, access.path])
+            continue
+          }
           let cached = accessSignatures.get(file)
           if (!cached) {
             cached = new Map()
@@ -199,8 +221,7 @@ export function prepareStudioPythonRoleResolution(input: {
           if (role === undefined) return undefined
           tokens.push(['role', role])
         } else {
-          if (!locals.has(value)) locals.set(value, locals.size)
-          tokens.push(['local', locals.get(value)])
+          tokens.push(['local', localIdentity(value)])
         }
       }
       result.push([definition.kind, tokens])
