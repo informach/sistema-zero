@@ -1,11 +1,7 @@
 'use client'
 
-import {
-  type FamilyContinuityDirectoryPage,
-  type FamilyContinuityInvitationView,
-  FamilyContinuityInvitationViewSchema,
-} from '@sistemazero/core/family-continuity'
-import { useEffect, useId, useRef, useState } from 'react'
+import type { FamilyContinuityDirectoryPage } from '@sistemazero/core/family-continuity'
+import { useId } from 'react'
 import {
   PRIMARY_ACTION,
   SECONDARY_ACTION,
@@ -18,112 +14,30 @@ import {
   LiveMessage,
   looksLikeEmail,
 } from '@/components/community/auth/auth-fields'
-import { apiSend } from '@/lib/api'
-import { continuityFailure } from './continuity-errors'
+import { useContinuityInvitation } from './use-continuity-invitation'
 
 type Item = FamilyContinuityDirectoryPage['items'][number]
-const BASE = '/api/familia/continuidade'
 
-/** Convite nominal com segredo só em memória; refazer um pedido perdido conserva seu id. */
+/** A confirmação nominal e o link destinado ao titular, sem controle da vida adulta. */
 export function ContinuityInvitation({ item, onChanged }: { item: Item; onChanged(): void }) {
   const id = useId()
-  const [email, setEmail] = useState('')
-  const [acknowledged, setAcknowledged] = useState(false)
-  const [created, setCreated] = useState<FamilyContinuityInvitationView | null>(null)
-  const [link, setLink] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [failure, setFailure] = useState<ReturnType<typeof continuityFailure> | null>(null)
-  const [copied, setCopied] = useState(false)
-  const [closedId, setClosedId] = useState<string | null>(null)
-  const [confirmed, setConfirmed] = useState(false)
-  const operation = useRef<{ email: string; requestId: string } | null>(null)
-  const pending = useRef<AbortController | null>(null)
-  useEffect(() => () => pending.current?.abort(), [])
-  const invitationId =
-    created?.requestId ??
-    (item.invitation?.requestId !== closedId ? item.invitation?.requestId : undefined)
-  const canWithdraw = created !== null || item.invitation?.canWithdraw === true
-
-  async function invite() {
-    const recipientEmail = email.trim().toLowerCase()
-    if (pending.current || busy || !acknowledged || !looksLikeEmail(recipientEmail)) return
-    const request =
-      operation.current?.email === recipientEmail
-        ? operation.current
-        : { email: recipientEmail, requestId: crypto.randomUUID() }
-    operation.current = request
-    const controller = new AbortController()
-    pending.current = controller
-    setBusy(true)
-    setFailure(null)
-    try {
-      const result = FamilyContinuityInvitationViewSchema.parse(
-        await apiSend<unknown>(
-          `${BASE}/convites`,
-          'POST',
-          {
-            requestId: request.requestId,
-            profileId: item.profileId,
-            recipientEmail,
-          },
-          undefined,
-          { signal: controller.signal },
-        ),
-      )
-      if (controller.signal.aborted) return
-      if (result.state !== 'pending') {
-        setClosedId(result.requestId)
-        setConfirmed(result.state === 'completed')
-        operation.current = null
-        onChanged()
-        return
-      }
-      setCreated(result)
-      // O fragmento não é enviado ao servidor ou usado como parâmetro de login.
-      setLink(
-        result.token ? `${window.location.origin}/continuidade#convite=${result.token}` : null,
-      )
-    } catch (cause) {
-      if (!controller.signal.aborted) setFailure(continuityFailure(cause))
-    } finally {
-      if (pending.current === controller) pending.current = null
-      if (!controller.signal.aborted) setBusy(false)
-    }
-  }
-  async function withdraw() {
-    if (!invitationId || !canWithdraw || pending.current || busy) return
-    const controller = new AbortController()
-    pending.current = controller
-    setBusy(true)
-    setFailure(null)
-    try {
-      const result = FamilyContinuityInvitationViewSchema.parse(
-        await apiSend<unknown>(
-          `${BASE}/convites/retirar`,
-          'POST',
-          {
-            profileId: item.profileId,
-            invitationId,
-          },
-          undefined,
-          { signal: controller.signal },
-        ),
-      )
-      if (controller.signal.aborted) return
-      setCreated(null)
-      setClosedId(invitationId)
-      setConfirmed(result.state === 'completed')
-      setLink(null)
-      setCopied(false)
-      operation.current = null
-      onChanged()
-    } catch (cause) {
-      if (!controller.signal.aborted) setFailure(continuityFailure(cause))
-    } finally {
-      if (pending.current === controller) pending.current = null
-      if (!controller.signal.aborted) setBusy(false)
-    }
-  }
+  const {
+    email,
+    setEmail,
+    acknowledged,
+    setAcknowledged,
+    link,
+    busy,
+    failure,
+    copied,
+    confirmed,
+    invitationId,
+    canWithdraw,
+    invite,
+    withdraw,
+    copy,
+    reauthenticate,
+  } = useContinuityInvitation(item, onChanged)
   return (
     <article
       className="space-y-4 rounded-xl border bg-card p-5"
@@ -141,13 +55,7 @@ export function ContinuityInvitation({ item, onChanged }: { item: Item; onChange
       ) : null}
       {failure ? <AuthAlert>{failure.message}</AuthAlert> : null}
       {failure?.reauthenticate ? (
-        <ConfirmIdentityForm
-          next="/minha-familia/continuidade"
-          onConfirmed={() => {
-            setFailure(null)
-            void (invitationId ? withdraw() : invite())
-          }}
-        />
+        <ConfirmIdentityForm next="/minha-familia/continuidade" onConfirmed={reauthenticate} />
       ) : null}
       {confirmed ? null : invitationId ? (
         <div className="space-y-3">
@@ -173,21 +81,7 @@ export function ContinuityInvitation({ item, onChanged }: { item: Item; onChange
                   onFocus={(event) => event.currentTarget.select()}
                 />
               </Field>
-              <button
-                type="button"
-                className={SECONDARY_ACTION}
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(link)
-                    setCopied(true)
-                  } catch {
-                    setFailure({
-                      message: 'Selecione e copie o link no campo acima.',
-                      reauthenticate: false,
-                    })
-                  }
-                }}
-              >
+              <button type="button" className={SECONDARY_ACTION} onClick={() => void copy()}>
                 Copiar link
               </button>
               <LiveMessage>{copied ? 'Link copiado.' : ''}</LiveMessage>
