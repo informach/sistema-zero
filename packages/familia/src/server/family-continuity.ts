@@ -1,5 +1,5 @@
 import {
-  LearnerRemovalViewSchema,
+  LearnerRemovalReplySchema,
   RequestLearnerRemovalSchema,
 } from '@sistemazero/core/account-removal/learner'
 import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'
@@ -165,9 +165,7 @@ export function createFamilyContinuityRoutes(deps: Deps) {
     expectedState?: 'cancelled',
   ) {
     if (result.status !== 200) return upstreamRefusal(result)
-    const parsed = z
-      .strictObject({ removal: LearnerRemovalViewSchema.nullable() })
-      .safeParse(result.body)
+    const parsed = LearnerRemovalReplySchema.safeParse(result.body)
     if (
       !parsed.success ||
       (parsed.data.removal && parsed.data.removal.target.profileId !== profileId) ||

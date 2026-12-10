@@ -4,6 +4,8 @@ A proposta original continua sendo a referência. As decisões D01–D26 das pá
 
 Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. A integração `121841d3ea` manteve essa árvore. O candidato acumulado `be09bb420a` acrescenta F13, que passou no SQL e CI focado, e substituiu a publicação ainda pendente. O CI completo `48544878315` e seu deploy `149172872464` passaram para `be09bb420a`. As 23 aplicações de staging ficaram SUCCESS; F02/F05/F11/F12/F13 foram conferidos no ambiente. F08 e a qualificação posterior de F15 continuam abertos.
 
+Atualização: último deploy confirmado nas23 aplicações é e363, CI48572654640/tentativa2/deploy149382849365;25 serviços sem problemas na leitura Railway. Os gates de a395 passaram, mas seu deploy recusou antes de acessar provedores. F26 reproduziu bloqueio do event loop de40,198s no seletor; a versão assíncrona concluiu o mesmo histórico em64,336s, atraso máximo30ms, selecionando e363 corretamente. O candidato3adf1b está no CI completo48632162984; F27 acrescenta a correção da interface de exclusão e exige qualificação posterior. F08 continua isolado e F17 aberto.
+
 | Regra | Implementação e verificação a conferir | Situação nesta revisão |
 |---|---|---|
 | D01–D02: interesses e curso direto ou por trilha | Trilhas por faixa no Members; `learn-shelves`, páginas Aprender e do curso; testes de catálogo, acesso e trilhas | Aprender respondeu 200, sem falhas HTTP ou exceções de página. Sessão de equipe: não comprova direitos de comprador. |
@@ -20,7 +22,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D13: três apps, motores comuns | Workspaces Família/Kids/Escola e member-shell; contratos; Railway e R2 | Apps e bindings conferidos. F02/F07 corrigem bucket do Admin e CORS dos apps, incluindo Escola. Escola sem sessão disponível para prova funcional de professor. |
 | D14: login, código de estudo e aparelho compartilhado | Auth, emissão/resgate de código, handoff entre abas; `device-handoff-browser` | Conferir CI e protocolo real sem invalidar sessões alheias. Maioridade e acesso próprio entram em F08. |
 | D15: migração sem impor assinatura | Modelo de guarda, direitos legados, URLs antigas e separação do Kids | Nenhuma cobrança criada nesta revisão. Conferir direitos por origem e redirecionamentos, sem usar snapshot do criador como autoridade. |
-| D16: domínio e links | `.railway`, Cloudflare, inventário de domínios e URLs | Infra de staging conferida. F14 ativou backups automáticos do PostgreSQL e confirmou snapshot e plano sem mudanças. Domínio público e produção não devem ser promovidos como efeito colateral de staging. |
+| D16: domínio e links | `.railway`, Cloudflare, inventário de domínios e URLs | Infra de staging conferida. F14/F16: backups e PostgreSQL18.7 confirmados. Painel Cloudflare autenticado auditado: nenhum domínio de staging na zona compartilhada; cinco hosts reais Railway validaram TLS/certificado. Produção somente lida. |
 | D17: promessa e suporte | Copy, dúvidas da aula, comunidade e recados | F03 ativou fonte canônica após captura, backups, importação e reconciliação; 6 conversas e 7 mensagens preservadas, sem envio. |
 | D18–D19: capacidade e acordo de autoria | Filas/telemetria e documentos operacionais; não é uma regra de autorização no código | Não inventar contrato, alocação da equipe ou ensaio de carga. Extensão SQL de observabilidade ativada em F09; medir fluxos e consumo. |
 | D20: crédito de um avulso elegível, primeira base apenas | Crédito autorizado pelo titular, reserva/uso único, base zero, reversões e bônus sobre dinheiro | Conferir contratos Catalog/Funnel/Payments/Members e SQL real; não executar cobrança real ou criar aceite fictício. |
@@ -29,7 +31,7 @@ Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova 
 | D23: Escola própria e módulos comuns | Institutions, Escola, roster escolar e oficinas institucionais | Serviço/origens e isolamento de R2 conferidos; CI e regras por papel ainda precisam compor o aceite. |
 | D24: inventário factual | Fontes históricas, compras e concessões; sem presumir carteira paga | Inventário operacional e migrações devem ser conferidos sem transformar ausência de pagamento em autorização. |
 | D25: bolsas não condicionam abertura | Preservação da implementação e dos direitos existentes | Não transformar expansão comercial futura em bloqueio ou nova cobrança nesta revisão. |
-| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | be09 foi conferido nas23 aplicações. d233 passou no CI de revisão e SQL dos12 serviços; a onda oficial posterior encontrou F21 no Multiplayer e não comprova novo deploy. F08/F17/F20/F21 e medições posteriores continuam impedindo aceite final. |
+| D26: prontidão depende de evidência | CI completo, migrações, SHA implantado, navegação, desempenho e gates comerciais | e363 confirmado nas23 aplicações. F20/F21 passaram no CI a395, mas o deploy parou no seletor F26 antes dos provedores. Correção comprovada readonly; nova publicação depende do candidato acumulado. F08/F17/F27, fluxos comerciais/Escola e medições posteriores ainda impedem aceite final. |
 
 ## Guia pedagógico
 

@@ -108,7 +108,9 @@ describe('exclusão do perfil da criança: BFF do Família', () => {
   })
 
   test('cancelar vai à operação certa; resposta de outra criança é recusada', async () => {
-    const f = fixture()
+    const f = fixture(200, {
+      removal: { ...view, state: 'cancelled', cancelledAt: '2026-12-07T12:00:00.000Z' },
+    })
     const cancelled = await f.routes.cancel.POST(request('POST'), {
       params: Promise.resolve({ id: profileId, operationId }),
     })
@@ -120,5 +122,23 @@ describe('exclusão do perfil da criança: BFF do Família', () => {
       removal: { ...view, target: { kind: 'learner_profile', profileId: operationId } },
     })
     expect((await other.routes.removal.GET(request('GET'), context)).status).toBe(503)
+  })
+
+  test('outro pedido, resposta ausente ou desistência ainda agendada nunca confirmam uma escrita', async () => {
+    for (const removal of [null, { ...view, operationId: parentId }]) {
+      const f = fixture(200, { removal })
+      expect(
+        (await f.routes.removal.POST(request('POST', { operationId, acknowledged: true }), context))
+          .status,
+      ).toBe(503)
+    }
+    const f = fixture()
+    expect(
+      (
+        await f.routes.cancel.POST(request('POST'), {
+          params: Promise.resolve({ id: profileId, operationId }),
+        })
+      ).status,
+    ).toBe(503)
   })
 })

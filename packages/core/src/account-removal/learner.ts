@@ -61,6 +61,26 @@ export const LearnerRemovalViewSchema = z.strictObject({
 })
 export type LearnerRemovalView = z.infer<typeof LearnerRemovalViewSchema>
 
+export const LearnerRemovalReplySchema = z.strictObject({
+  removal: LearnerRemovalViewSchema.nullable(),
+})
+export const LearnerRemovalListSchema = z
+  .strictObject({
+    removals: z
+      .array(z.strictObject({ removal: LearnerRemovalViewSchema, name: z.string().max(200) }))
+      .max(20),
+  })
+  .superRefine((page, ctx) => {
+    if (
+      new Set(page.removals.map((row) => row.removal.operationId)).size !== page.removals.length ||
+      new Set(page.removals.map((row) => row.removal.target.profileId)).size !==
+        page.removals.length ||
+      page.removals.some((row) => !['scheduled', 'erasing', 'review'].includes(row.removal.state))
+    )
+      ctx.addIssue({ code: 'custom', message: 'Lista de exclusões em andamento inconsistente.' })
+  })
+export type LearnerRemovalList = z.infer<typeof LearnerRemovalListSchema>
+
 /** Cancelar só dentro do prazo e só no estado agendado. */
 export function learnerRemovalCancelable(view: LearnerRemovalView, now: Date): boolean {
   return view.state === 'scheduled' && now.getTime() < Date.parse(view.eraseAfter)
