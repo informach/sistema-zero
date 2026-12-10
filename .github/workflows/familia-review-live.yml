@@ -1,5 +1,8 @@
 name: Diagnóstico temporário do workspace ao vivo
 on:
+  push:
+    branches: [qa/familia-staging-integracao-20261210]
+    paths: [.github/workflows/familia-review-live.yml]
   workflow_dispatch:
 permissions:
   contents: read
