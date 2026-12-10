@@ -2,7 +2,7 @@ name: QA temporário — carregamento do shell
 on:
   push:
     branches: ['qa/familia-staging-integracao-20261210']
-    paths: ['.github/workflows/qa-shell-cold-20261210.yml']
+    paths: ['.github/workflows/qa-shell-cold-20261210.yml', 'scripts/qa/next-cold-start.cjs']
   workflow_dispatch: {}
 permissions:
   contents: read

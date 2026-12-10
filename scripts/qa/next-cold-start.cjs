@@ -1,7 +1,8 @@
 // Executa apenas um servidor Next standalone descartável, sem cookies ou credenciais de ambiente.
 const assert = require('node:assert/strict')
-const { createHash } = require('node:crypto')
+const { createHash, randomBytes } = require('node:crypto')
 const { writeFileSync } = require('node:fs')
+const http = require('node:http')
 const inspector = require('node:inspector')
 const net = require('node:net')
 const path = require('node:path')
@@ -19,6 +20,20 @@ const post = (method, params = {}) =>
   )
 
 async function run() {
+  let unexpectedGatewayRequests = 0
+  const gateway = http.createServer((_request, response) => {
+    unexpectedGatewayRequests++
+    response.writeHead(503).end()
+  })
+  await new Promise((resolve) => gateway.listen(0, '127.0.0.1', resolve))
+  const gatewayOrigin = `http://127.0.0.1:${gateway.address().port}`
+  process.env.GATEWAY_URL = gatewayOrigin
+  process.env.JWT_JWKS_URL = `${gatewayOrigin}/.well-known/jwks.json`
+  process.env.JWT_ISSUER = 'isolated-qa-issuer'
+  process.env.JWT_AUDIENCE = 'isolated-qa-audience'
+  process.env.MEMBER_SHELL_HMAC_SECRET = randomBytes(32).toString('hex')
+  process.env.CREATION_CLEANUP_CRON_SECRET = randomBytes(32).toString('hex')
+  delete process.env.JWT_HS256_SECRET
   const reservation = net.createServer()
   await new Promise((resolve) => reservation.listen(0, '127.0.0.1', resolve))
   const port = reservation.address().port
@@ -70,6 +85,8 @@ async function run() {
     })
   }
   const { profile } = await post('Profiler.stop')
+  assert.equal(unexpectedGatewayRequests, 0, 'A entrada anônima não deve consultar o Gateway/JWKS.')
+  await new Promise((resolve) => gateway.close(resolve))
   const nodes = new Map(profile.nodes.map((node) => [node.id, node]))
   const counts = new Map()
   for (let i = 0; i < profile.samples.length; i++) {
