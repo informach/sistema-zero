@@ -43,11 +43,15 @@ export function consentContextKey(context: ConsentContext): string {
       return `institution:${value.institutionId}`
   }
 }
+export const ConsentAuthorKindSchema = z.enum(['guardian', 'adult_learner'])
+export type ConsentAuthorKind = z.infer<typeof ConsentAuthorKindSchema>
 export const ConsentPolicySchema = z
   .strictObject({
     id: IdentityUuidSchema,
     purpose: ConsentPurposeSchema,
     contextKind: ConsentContextKindSchema,
+    /** Ausente nas versões anteriores: texto dirigido ao responsável. */
+    authorKind: ConsentAuthorKindSchema.optional(),
     policyVersion: PolicyVersionSchema,
     textVersion: PolicyVersionSchema,
     textSha256: Sha256Schema,
@@ -55,25 +59,35 @@ export const ConsentPolicySchema = z
   })
   .readonly()
 export type ConsentPolicy = z.infer<typeof ConsentPolicySchema>
+const ConsentDecisionBodySchema = z.strictObject({
+  id: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  userId: IdentityUuidSchema,
+  purpose: ConsentPurposeSchema,
+  context: ConsentContextSchema,
+  decision: z.enum(['allow', 'deny', 'withdraw']),
+  sequence: VersionSchema,
+  policyId: IdentityUuidSchema,
+  policyVersion: PolicyVersionSchema,
+  textVersion: PolicyVersionSchema,
+  textSha256: Sha256Schema,
+  replacesDecisionId: IdentityUuidSchema.nullable(),
+  createdAt: InstantSchema,
+  expiresAt: InstantSchema.nullable(),
+})
+export const GuardianConsentDecisionSchema = ConsentDecisionBodySchema.extend({
+  guardianAuthorizationVersion: VersionSchema,
+  authorityDecisionRef: IdentityUuidSchema,
+})
+export type GuardianConsentDecision = z.infer<typeof GuardianConsentDecisionSchema>
+export const AdultLearnerConsentDecisionSchema = ConsentDecisionBodySchema.extend({
+  guardianAuthorizationVersion: z.null(),
+  authorityDecisionRef: z.null(),
+  ownerAuthorizationVersion: VersionSchema,
+})
+export type AdultLearnerConsentDecision = z.infer<typeof AdultLearnerConsentDecisionSchema>
 export const ConsentDecisionSchema = z
-  .strictObject({
-    id: IdentityUuidSchema,
-    profileId: IdentityUuidSchema,
-    userId: IdentityUuidSchema,
-    purpose: ConsentPurposeSchema,
-    context: ConsentContextSchema,
-    decision: z.enum(['allow', 'deny', 'withdraw']),
-    sequence: VersionSchema,
-    guardianAuthorizationVersion: VersionSchema,
-    authorityDecisionRef: IdentityUuidSchema,
-    policyId: IdentityUuidSchema,
-    policyVersion: PolicyVersionSchema,
-    textVersion: PolicyVersionSchema,
-    textSha256: Sha256Schema,
-    replacesDecisionId: IdentityUuidSchema.nullable(),
-    createdAt: InstantSchema,
-    expiresAt: InstantSchema.nullable(),
-  })
+  .union([GuardianConsentDecisionSchema, AdultLearnerConsentDecisionSchema])
   .superRefine((value, ctx) => {
     if (
       value.replacesDecisionId === value.id ||
@@ -127,6 +141,11 @@ export const CurrentConsentGuardianSchema = z
   })
   .readonly()
 export type CurrentConsentGuardian = z.infer<typeof CurrentConsentGuardianSchema>
+export const CurrentConsentOwnerSchema = z.strictObject({
+  userId: IdentityUuidSchema,
+  authorizationVersion: VersionSchema,
+})
+export type CurrentConsentOwner = z.infer<typeof CurrentConsentOwnerSchema>
 export const ConsentSelectionSchema = z
   .strictObject({
     profileId: IdentityUuidSchema,
@@ -178,9 +197,15 @@ export function resolveCurrentConsent(input: {
   policy: ConsentPolicy | null
   decisions: readonly ConsentDecision[]
   guardians: readonly CurrentConsentGuardian[]
+  authorKind?: ConsentAuthorKind
+  owner?: CurrentConsentOwner
   now: Date
 }): ConsentResolution {
   const selection = ConsentSelectionSchema.parse(input.selection)
+  const owner = input.owner ? CurrentConsentOwnerSchema.parse(input.owner) : null
+  const authorKind = input.authorKind ?? (owner ? 'adult_learner' : 'guardian')
+  if (owner && authorKind !== 'adult_learner')
+    throw new Error('Autoridade de consentimento incompatível.')
   if (!Number.isFinite(input.now.getTime())) throw new Error('Relógio de consentimento inválido.')
   const key = consentContextKey(selection.context),
     now = input.now.getTime()
@@ -194,12 +219,19 @@ export function resolveCurrentConsent(input: {
       (recordKey !== key && recordKey !== 'platform')
     )
       throw new Error('Decisão fora do escopo de consentimento.')
+    const ownDecision = 'ownerAuthorizationVersion' in record
+    // A negativa do responsável continua protegendo a criança. Depois da autonomia, somente
+    // decisões do titular atual se aplicam; histórico parental nunca vira aceite ou veto adulto.
+    if (
+      authorKind === 'adult_learner' ? !ownDecision || record.userId !== owner?.userId : ownDecision
+    )
+      continue
     if (Date.parse(record.createdAt) > now) throw new Error('Decisão de consentimento no futuro.')
-    const owner = `${record.userId}:${recordKey}`,
-      previous = latest.get(owner)
+    const decisionKey = `${record.userId}:${recordKey}`,
+      previous = latest.get(decisionKey)
     if (previous?.sequence === record.sequence && previous.id !== record.id)
       throw new Error('Sequência de consentimento conflitante.')
-    if (!previous || record.sequence > previous.sequence) latest.set(owner, record)
+    if (!previous || record.sequence > previous.sequence) latest.set(decisionKey, record)
   }
   const negative = [...latest.values()].filter((record) => record.decision === 'deny')
   // Negativa não depende de o autor continuar ativo; não sumir durante disputa ou atualização do texto.
@@ -213,7 +245,8 @@ export function resolveCurrentConsent(input: {
   if (
     policy?.state !== 'published' ||
     policy.purpose !== selection.purpose ||
-    policy.contextKind !== selection.context.kind
+    policy.contextKind !== selection.context.kind ||
+    (policy.authorKind ?? 'guardian') !== authorKind
   )
     return { state: 'temporarily_unavailable', reason: 'policy_unavailable', decisionRefs: [] }
   const guardians = new Map(
@@ -224,12 +257,19 @@ export function resolveCurrentConsent(input: {
   )
   const accepted = [...latest.values()].filter((record) => {
     const guardian = guardians.get(record.userId)
+    const currentAuthority =
+      'ownerAuthorizationVersion' in record
+        ? owner !== null &&
+          record.userId === owner.userId &&
+          record.ownerAuthorizationVersion === owner.authorizationVersion
+        : guardian !== undefined &&
+          guardian.authorizationVersion === record.guardianAuthorizationVersion &&
+          guardian.authorityDecisionRef === record.authorityDecisionRef
     return (
       record.decision === 'allow' &&
       consentContextKey(record.context) === key &&
       (record.expiresAt === null || Date.parse(record.expiresAt) > now) &&
-      guardian?.authorizationVersion === record.guardianAuthorizationVersion &&
-      guardian.authorityDecisionRef === record.authorityDecisionRef &&
+      currentAuthority &&
       record.policyId === policy.id &&
       record.policyVersion === policy.policyVersion &&
       record.textVersion === policy.textVersion &&
@@ -254,6 +294,7 @@ export const CreateConsentPolicyCommandSchema = z
     requestId: IdentityUuidSchema,
     purpose: ConsentPurposeSchema,
     contextKind: ConsentContextKindSchema,
+    authorKind: ConsentAuthorKindSchema.optional(),
     policyVersion: PolicyVersionSchema,
     textVersion: PolicyVersionSchema,
     textBody: ConsentTextBodySchema,

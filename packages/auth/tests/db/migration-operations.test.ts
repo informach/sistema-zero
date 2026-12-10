@@ -151,6 +151,67 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
     })
   }, 45_000)
 
+  test('expande consentimentos com histórico parental sem converter seu autor ou perder a referência', async () => {
+    const prefix = await mkdtemp(join(tmpdir(), 'auth-migration-consents-'))
+    try {
+      await cp(migrationsFolder, prefix, { recursive: true })
+      const source = z
+        .object({ entries: z.array(z.object({ idx: z.number() }).passthrough()) })
+        .passthrough()
+        .parse(JSON.parse(await readFile(join(prefix, 'meta/_journal.json'), 'utf8')))
+      await writeFile(
+        join(prefix, 'meta/_journal.json'),
+        JSON.stringify({
+          ...source,
+          entries: source.entries.filter((entry) => entry.idx <= 61),
+        }),
+      )
+      await withDatabase(async (sql, url) => {
+        await migrate(drizzle(sql), {
+          migrationsFolder: prefix,
+          migrationsTable: 'auth_migrations',
+          migrationsSchema: 'drizzle',
+        })
+        const profile = randomUUID(),
+          parent = randomUUID(),
+          policy = randomUUID(),
+          authority = randomUUID(),
+          decision = randomUUID()
+        const digest = 'a'.repeat(64)
+        await sql`insert into auth.profiles(id,account_user_id,name,created_at,updated_at)
+          values(${profile},${parent},'Perfil sintético de migração',now(),now())`
+        await sql`insert into auth.guardian_authorities(id,profile_id,user_id,method,purpose,state,policy_version,evidence_ref,assessed_at)
+          values(${authority},${profile},${parent},'legacy_owner_record','guardian','confirmed','fixture-v1',${randomUUID()},now())`
+        await sql`insert into auth.consent_policies(id,purpose,context_kind,policy_version,text_version,text_sha256,text_body,created_by,created_at)
+          values(${policy},'conversational_ai','platform','fixture-v1','fixture-v1',${digest},'Texto sintético sem publicação',${parent},now())`
+        await sql`insert into auth.profile_consent_decisions(id,profile_id,policy_id,purpose,context_key,user_id,decision,sequence,guardian_authorization_version,authority_decision_ref,policy_version,text_version,text_sha256,request_id,request_hash,created_at)
+          values(${decision},${profile},${policy},'conversational_ai','platform',${parent},'deny',1,1,${authority},'fixture-v1','fixture-v1',${digest},${randomUUID()},${digest},now())`
+        await migrateAuthDatabase(url)
+        expect(
+          await sql`select id,author_kind,guardian_authorization_version,authority_decision_ref,owner_authorization_version
+          from auth.profile_consent_decisions where id=${decision}`,
+        ).toEqual([
+          {
+            id: decision,
+            author_kind: 'guardian',
+            guardian_authorization_version: 1,
+            authority_decision_ref: authority,
+            owner_authorization_version: null,
+          },
+        ])
+        expect(
+          await sql`select id,author_kind,publication_slot from auth.consent_policies where id=${policy}`,
+        ).toEqual([{ id: policy, author_kind: 'guardian', publication_slot: null }])
+        const before = await journal(sql)
+        await migrateAuthDatabase(url)
+        expect(await journal(sql)).toEqual(before)
+        expect(before).toHaveLength(currentMigrationCount)
+      })
+    } finally {
+      await removeTemporaryFixture(prefix, 'auth-migration-consents-')
+    }
+  }, 45_000)
+
   test('limita espera por ALTER TABLE, reverte o DDL e permite nova tentativa após liberar a tabela', async () => {
     const prefix = await mkdtemp(join(tmpdir(), 'auth-migration-prefix-'))
     try {

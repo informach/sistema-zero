@@ -18,6 +18,24 @@ import {
 /** O autor vem da sessão verificada. Texto, finalidade, contexto e sequência ficam no recibo. */
 export class ConsentService {
   constructor(private readonly repository: ConsentRepository) {}
+  reviewAsOwner(actor: ParentProfileActor, selection: ConsentSelection) {
+    return this.repository.reviewAsOwner(
+      ParentProfileActorSchema.parse(actor),
+      ConsentSelectionSchema.parse(selection),
+    )
+  }
+  recordAsOwner(actor: ParentProfileActor, command: RecordConsentCommand) {
+    return this.repository.recordAsOwner(
+      ParentProfileActorSchema.parse(actor),
+      this.parseCommand(command),
+    )
+  }
+  private parseCommand(command: RecordConsentCommand) {
+    const parsed = RecordConsentCommandSchema.safeParse(command)
+    if (!parsed.success)
+      throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
+    return parsed.data
+  }
   review(actor: ParentProfileActor, selection: ConsentSelection) {
     return this.repository.review(
       ParentProfileActorSchema.parse(actor),
@@ -25,10 +43,7 @@ export class ConsentService {
     )
   }
   record(actor: ParentProfileActor, command: RecordConsentCommand) {
-    const parsed = RecordConsentCommandSchema.safeParse(command)
-    if (!parsed.success)
-      throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
-    return this.repository.record(ParentProfileActorSchema.parse(actor), parsed.data)
+    return this.repository.record(ParentProfileActorSchema.parse(actor), this.parseCommand(command))
   }
   reviewAsSupport(actor: SupportProfileActor, selection: ConsentSelection) {
     return this.repository.reviewAsSupport(
@@ -38,10 +53,10 @@ export class ConsentService {
   }
   /** Suporte só recusa ou retira; o repositório repete a recusa de `allow`. */
   recordAsSupport(actor: SupportProfileActor, command: RecordConsentCommand) {
-    const parsed = RecordConsentCommandSchema.safeParse(command)
-    if (!parsed.success)
-      throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
-    return this.repository.recordAsSupport(SupportProfileActorSchema.parse(actor), parsed.data)
+    return this.repository.recordAsSupport(
+      SupportProfileActorSchema.parse(actor),
+      this.parseCommand(command),
+    )
   }
   current(input: ConsentSelection) {
     return this.repository.current(ConsentSelectionSchema.parse(input))

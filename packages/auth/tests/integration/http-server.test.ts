@@ -4510,6 +4510,8 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
     { app } = buildApp({
       familyManagement: familyHttpManagement(),
       consents: new ConsentService({
+        reviewAsOwner: unexpectedFamilyHttpCall,
+        recordAsOwner: unexpectedFamilyHttpCall,
         review: async (actor, selection) => {
           seen.push(actor)
           return ParentConsentReviewSchema.parse({
@@ -4666,6 +4668,8 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
       terms: { current: unexpectedFamilyHttpCall },
     },
     consents: new ConsentService({
+      reviewAsOwner: unexpectedFamilyHttpCall,
+      recordAsOwner: unexpectedFamilyHttpCall,
       review: unexpectedFamilyHttpCall,
       reviewAsSupport: unexpectedFamilyHttpCall,
       recordAsSupport: unexpectedFamilyHttpCall,

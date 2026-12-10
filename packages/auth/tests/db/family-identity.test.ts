@@ -12678,7 +12678,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       validUntil: '2026-11-30T03:00:00.000Z',
     })
     expect(await after.current(fixture.selection)).toMatchObject({
-      state: 'pending',
+      state: 'temporarily_unavailable',
       decisionRefs: [],
     })
     await fixture.repository.record(fixture.actor, {
@@ -12690,7 +12690,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     expect(await before.current(fixture.selection)).toMatchObject({ state: 'denied' })
     expect(await after.current(fixture.selection)).toMatchObject({
-      state: 'pending',
+      state: 'temporarily_unavailable',
       decisionRefs: [],
     })
     expect(
@@ -12717,7 +12717,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       effective: { state: 'denied' },
       canAllow: true,
     })
-    for (const secret of [fixture.actor.userId, denied.id, denied.authorityDecisionRef])
+    for (const secret of [fixture.actor.userId, denied.id, denied.authorityDecisionRef].filter(
+      (value) => value !== null,
+    ))
       expect(JSON.stringify(review)).not.toContain(secret)
     const own = await fixture.repository.review(fixture.actor, fixture.selection)
     expect(own).toMatchObject({ ownDecision: { id: denied.id, decision: 'deny' }, canAllow: false })

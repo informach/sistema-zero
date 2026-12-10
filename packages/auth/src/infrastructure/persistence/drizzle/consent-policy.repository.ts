@@ -38,6 +38,7 @@ function document(row: typeof consentPolicies.$inferSelect) {
       id: row.id,
       purpose: row.purpose,
       contextKind: row.contextKind,
+      ...(row.authorKind === 'adult_learner' ? { authorKind: row.authorKind } : {}),
       policyVersion: row.policyVersion,
       textVersion: row.textVersion,
       textSha256: row.textSha256,
@@ -118,7 +119,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
         sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy-create:${command.requestId}`}, 0))`,
       )
       await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy:${command.purpose}:${command.contextKind}`}, 0))`,
+        sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy:${command.purpose}:${command.contextKind}:${command.authorKind ?? 'guardian'}`}, 0))`,
       )
       const [existing] = await tx
         .select()
@@ -130,6 +131,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
           existing.createdBy !== actor ||
           existing.purpose !== command.purpose ||
           existing.contextKind !== command.contextKind ||
+          existing.authorKind !== (command.authorKind ?? 'guardian') ||
           existing.policyVersion !== command.policyVersion ||
           existing.textVersion !== command.textVersion ||
           existing.textBody !== command.textBody
@@ -144,6 +146,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
           and(
             eq(consentPolicies.purpose, command.purpose),
             eq(consentPolicies.contextKind, command.contextKind),
+            eq(consentPolicies.authorKind, command.authorKind ?? 'guardian'),
             eq(consentPolicies.policyVersion, command.policyVersion),
           ),
         )
@@ -157,6 +160,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
           id: command.requestId,
           purpose: command.purpose,
           contextKind: command.contextKind,
+          authorKind: command.authorKind ?? 'guardian',
           policyVersion: command.policyVersion,
           textVersion: command.textVersion,
           textBody: command.textBody,
@@ -197,13 +201,17 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
         .for('update')
       await requireCurrentAdmin(tx, actor)
       const [hint] = await tx
-        .select({ purpose: consentPolicies.purpose, contextKind: consentPolicies.contextKind })
+        .select({
+          purpose: consentPolicies.purpose,
+          contextKind: consentPolicies.contextKind,
+          authorKind: consentPolicies.authorKind,
+        })
         .from(consentPolicies)
         .where(eq(consentPolicies.id, command.policyId))
         .limit(1)
       if (!hint) throw new ConsentPolicyCommandError('CONSENT_POLICY_NOT_FOUND')
       await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy:${hint.purpose}:${hint.contextKind}`}, 0))`,
+        sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy:${hint.purpose}:${hint.contextKind}:${hint.authorKind}`}, 0))`,
       )
       const [replay] = await tx
         .select()
@@ -240,6 +248,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
           and(
             eq(consentPolicies.purpose, hint.purpose),
             eq(consentPolicies.contextKind, hint.contextKind),
+            eq(consentPolicies.authorKind, hint.authorKind),
             eq(consentPolicies.state, 'published'),
           ),
         )
@@ -319,13 +328,17 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
         .for('update')
       await requireCurrentAdmin(tx, actor)
       const [hint] = await tx
-        .select({ purpose: consentPolicies.purpose, contextKind: consentPolicies.contextKind })
+        .select({
+          purpose: consentPolicies.purpose,
+          contextKind: consentPolicies.contextKind,
+          authorKind: consentPolicies.authorKind,
+        })
         .from(consentPolicies)
         .where(eq(consentPolicies.id, command.policyId))
         .limit(1)
       if (!hint) throw new ConsentPolicyCommandError('CONSENT_POLICY_NOT_FOUND')
       await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy:${hint.purpose}:${hint.contextKind}`}, 0))`,
+        sql`select pg_advisory_xact_lock(hashtextextended(${`consent-policy:${hint.purpose}:${hint.contextKind}:${hint.authorKind}`}, 0))`,
       )
       const [replay] = await tx
         .select()
@@ -404,6 +417,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
             and(
               eq(consentPolicies.purpose, row.purpose),
               eq(consentPolicies.contextKind, row.contextKind),
+              eq(consentPolicies.authorKind, row.authorKind),
               eq(consentPolicies.state, 'published'),
             ),
           )

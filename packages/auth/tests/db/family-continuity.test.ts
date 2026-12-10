@@ -14,6 +14,8 @@ import { Elysia } from 'elysia'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { FamilyContinuityService } from '../../src/application/profiles/family-continuity.service'
 import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
+import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
+import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
@@ -22,15 +24,18 @@ import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persis
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import {
+  consentPolicies,
   familyAccounts,
   otpCodes,
   profileAdultDelegations,
   profileAdultOwners,
+  profileConsentDecisions,
   profileContinuityInvitations,
   profileGuardians,
   profiles,
   refreshTokenFamilies,
   studyCodes,
+  users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -108,6 +113,172 @@ describe.skipIf(!url)(
       })
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
+
+    test('o titular consente por conta própria e por texto próprio, preservando decisões históricas e a saída aos 25', async () => {
+      const s = await setup(),
+        db = fixture.connection.db
+      const admin = await fixture.session()
+      await db.update(users).set({ role: 'admin' }).where(eq(users.id, admin.userId))
+      const policies = new DrizzleConsentPolicyRepository(db, () => new Date(), randomUUID)
+      async function publish(authorKind: 'guardian' | 'adult_learner', version: string) {
+        const draft = await policies.createDraft(admin.userId, {
+          requestId: randomUUID(),
+          purpose: 'conversational_ai',
+          contextKind: 'platform',
+          authorKind,
+          policyVersion: version,
+          textVersion: version,
+          textBody: `Texto sintético exclusivo de ${authorKind}, ${version}. Não é aprovação comercial.`,
+        })
+        const inspection = await policies.inspect(admin.userId, draft.policy.id)
+        await policies.publish(admin.userId, {
+          requestId: randomUUID(),
+          policyId: draft.policy.id,
+          textSha256: draft.policy.textSha256,
+          expectedCurrentPolicyId: inspection.currentPolicyId,
+          reviewed: true,
+        })
+        return draft.policy
+      }
+      const version = `fixture-${randomUUID()}`
+      const parental = await publish('guardian', version)
+      const own = await publish('adult_learner', version)
+      const consents = new DrizzleConsentRepository(db, () => new Date(), randomUUID)
+      const selection = {
+        profileId: s.profile.id,
+        purpose: 'conversational_ai' as const,
+        context: { kind: 'platform' as const },
+      }
+      const base = {
+        ...selection,
+        requestId: randomUUID(),
+        decision: 'allow' as const,
+        expectedSequence: 0,
+        replacesDecisionId: null,
+        policyId: own.id,
+      }
+      // Uma negativa efetiva na infância não pode virar um veto parental na vida adulta.
+      await db
+        .update(profileGuardians)
+        .set({ permissions: ['read_progress', 'manage_consents'] })
+        .where(
+          and(
+            eq(profileGuardians.profileId, s.profile.id),
+            eq(profileGuardians.userId, s.parent.userId),
+          ),
+        )
+      await db
+        .update(profiles)
+        .set({ birthDate: `${new Date().getUTCFullYear() - 10}-01-01` })
+        .where(eq(profiles.id, s.profile.id))
+      const old = await consents.record(s.parent, {
+        ...base,
+        decision: 'deny',
+        policyId: parental.id,
+      })
+      await db.update(profiles).set({ birthDate: s.birthDate }).where(eq(profiles.id, s.profile.id))
+      expect(await s.repository.claim(s.owner, s.claim)).toMatchObject({ kind: 'claimed' })
+      expect(await consents.current(selection)).toMatchObject({
+        state: 'pending',
+        decisionRefs: [],
+      })
+      expect(await rejectionOf(() => consents.record(s.parent, base))).toBeInstanceOf(Error)
+      expect(await rejectionOf(() => consents.recordAsOwner(s.parent, base))).toBeInstanceOf(Error)
+      expect(
+        await rejectionOf(() =>
+          consents.recordAsOwner(s.owner, { ...base, policyId: parental.id }),
+        ),
+      ).toBeInstanceOf(Error)
+      const allowed = await consents.recordAsOwner(s.owner, base)
+      expect(allowed).toMatchObject({
+        userId: s.owner.userId,
+        guardianAuthorizationVersion: null,
+        authorityDecisionRef: null,
+        ownerAuthorizationVersion: 1,
+      })
+      expect(await consents.recordAsOwner(s.owner, base)).toEqual(allowed)
+      expect(await consents.current(selection)).toMatchObject({
+        state: 'allowed',
+        decisionRefs: [allowed.id],
+      })
+      expect(await consents.reviewAsOwner(s.owner, selection)).toMatchObject({
+        ownDecision: { id: allowed.id },
+        effective: { state: 'allowed' },
+        canAllow: true,
+      })
+      const [parentPolicy] = await db
+        .select()
+        .from(consentPolicies)
+        .where(eq(consentPolicies.id, parental.id))
+      expect(parentPolicy?.state).toBe('published')
+      await db
+        .update(profileAdultOwners)
+        .set({ version: 2 })
+        .where(eq(profileAdultOwners.profileId, s.profile.id))
+      expect(await consents.current(selection)).toMatchObject({ state: 'pending' })
+      const next = await publish('adult_learner', `${version}-2`)
+      expect(await consents.current(selection)).toMatchObject({ state: 'pending' })
+      expect((await policies.inspect(admin.userId, parental.id)).currentPolicyId).toBe(parental.id)
+      const denied = await consents.recordAsOwner(s.owner, {
+        ...base,
+        requestId: randomUUID(),
+        policyId: next.id,
+        decision: 'deny',
+        expectedSequence: 1,
+        replacesDecisionId: allowed.id,
+      })
+      expect(await consents.current(selection)).toMatchObject({
+        state: 'denied',
+        decisionRefs: [denied.id],
+      })
+      // O próprio histórico continua no Família: o aniversário de 25 não retira a autonomia.
+      await db
+        .update(profiles)
+        .set({ birthDate: `${new Date().getUTCFullYear() - 25}-01-01` })
+        .where(eq(profiles.id, s.profile.id))
+      const withdrawn = await consents.recordAsOwner(s.owner, {
+        ...base,
+        requestId: randomUUID(),
+        policyId: next.id,
+        decision: 'withdraw',
+        expectedSequence: 2,
+        replacesDecisionId: denied.id,
+      })
+      expect(await consents.current(selection)).toMatchObject({ state: 'pending' })
+      expect(
+        await db
+          .select({ id: profileConsentDecisions.id })
+          .from(profileConsentDecisions)
+          .where(eq(profileConsentDecisions.profileId, s.profile.id)),
+      ).toHaveLength(4)
+      const [history] = await db
+        .select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.id, old.id))
+      expect(history?.authorKind).toBe('guardian')
+      expect(history?.decision).toBe('deny')
+      if (!history) throw new Error('Histórico parental sintético ausente.')
+      expect(
+        await rejectionOf(() =>
+          db.insert(profileConsentDecisions).values({
+            ...history,
+            id: randomUUID(),
+            requestId: randomUUID(),
+            sequence: 50,
+            authorKind: 'adult_learner',
+            ownerAuthorizationVersion: 1,
+          }),
+        ),
+      ).toBeInstanceOf(Error)
+      expect(withdrawn.decision).toBe('withdraw')
+      await db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect(await rejectionOf(() => consents.reviewAsOwner(s.owner, selection))).toBeInstanceOf(
+        UnauthorizedError,
+      )
+    })
 
     test('somente o titular nominal com código próprio assume; replay não duplica nem recria o segredo', async () => {
       const s = await setup()

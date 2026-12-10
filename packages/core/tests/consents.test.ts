@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  type AdultLearnerConsentDecision,
+  AdultLearnerConsentDecisionSchema,
   type ConsentDecision,
   ConsentDecisionSchema,
   type ConsentPolicy,
@@ -8,6 +10,7 @@ import {
   type ConsentSelection,
   type CurrentConsentGuardian,
   consentContextKey,
+  type GuardianConsentDecision,
   ParentConsentReviewSchema,
   RecordConsentCommandSchema,
   resolveCurrentConsent,
@@ -36,7 +39,7 @@ const guardian: CurrentConsentGuardian = {
   authorizationVersion: 2,
   authorityDecisionRef: proof,
 }
-function record(change: Partial<ConsentDecision> = {}): ConsentDecision {
+function record(change: Partial<GuardianConsentDecision> = {}): GuardianConsentDecision {
   return {
     id: randomUUID(),
     profileId,
@@ -57,6 +60,70 @@ function record(change: Partial<ConsentDecision> = {}): ConsentDecision {
     ...change,
   }
 }
+
+describe('consentimento próprio do titular adulto, sem prova de guarda inventada', () => {
+  const owner = { userId: randomUUID(), authorizationVersion: 3 }
+  const ownPolicy: ConsentPolicy = {
+    ...policy,
+    id: randomUUID(),
+    authorKind: 'adult_learner',
+    policyVersion: 'ai-self-v1',
+    textVersion: 'ai-self-text-v1',
+    textSha256: 'b'.repeat(64),
+  }
+  const own = (change: Partial<AdultLearnerConsentDecision> = {}) =>
+    AdultLearnerConsentDecisionSchema.parse({
+      ...record(),
+      userId: owner.userId,
+      guardianAuthorizationVersion: null,
+      authorityDecisionRef: null,
+      ownerAuthorizationVersion: owner.authorizationVersion,
+      policyId: ownPolicy.id,
+      policyVersion: ownPolicy.policyVersion,
+      textVersion: ownPolicy.textVersion,
+      textSha256: ownPolicy.textSha256,
+      ...change,
+    })
+  const current = (
+    decisions: ConsentDecision[],
+    change: Partial<Parameters<typeof resolveCurrentConsent>[0]> = {},
+  ) => resolve(decisions, { owner, authorKind: 'adult_learner', policy: ownPolicy, ...change })
+
+  test('o aceite do titular atual não herda guarda e uma negativa parental antiga não o veta', () => {
+    const accepted = own()
+    expect(current([record({ decision: 'deny' }), accepted])).toEqual({
+      state: 'allowed',
+      reason: 'current_consent',
+      decisionRefs: [accepted.id],
+    })
+    expect(accepted.guardianAuthorizationVersion).toBeNull()
+    expect(accepted.authorityDecisionRef).toBeNull()
+    expect(
+      ConsentDecisionSchema.safeParse({ ...record(), ownerAuthorizationVersion: 3 }).success,
+    ).toBe(false)
+  })
+  test('sem vínculo próprio atual, versão correspondente e texto do titular não existe aceite adulto', () => {
+    const accepted = own()
+    expect(current([accepted], { owner: undefined }).state).toBe('pending')
+    expect(current([accepted], { owner: { ...owner, authorizationVersion: 4 } }).state).toBe(
+      'pending',
+    )
+    expect(current([accepted], { policy }).state).toBe('temporarily_unavailable')
+  })
+  test('a negativa própria persiste e a decisão de outra pessoa não interfere', () => {
+    const denied = own({ decision: 'deny' })
+    expect(current([denied], { policy: { ...ownPolicy, policyVersion: 'nova' } })).toMatchObject({
+      state: 'denied',
+      decisionRefs: [denied.id],
+    })
+    const accepted = own()
+    expect(current([own({ decision: 'deny', userId: randomUUID() }), accepted])).toMatchObject({
+      state: 'allowed',
+      decisionRefs: [accepted.id],
+    })
+    expect(current([record()])).toMatchObject({ state: 'pending', decisionRefs: [] })
+  })
+})
 function resolve(
   decisions: ConsentDecision[],
   change: Partial<Parameters<typeof resolveCurrentConsent>[0]> = {},

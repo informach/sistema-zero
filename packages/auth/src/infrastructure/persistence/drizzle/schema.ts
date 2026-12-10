@@ -9,6 +9,7 @@ import {
 import {
   CONSENT_POLICY_WITHDRAW_REASONS,
   CONSENT_PURPOSES,
+  type ConsentAuthorKind,
   type ConsentPurpose,
 } from '@sistemazero/core/consents'
 import type { AdultLearnerDelegablePermission } from '@sistemazero/core/family-continuity'
@@ -1441,6 +1442,7 @@ export const consentPolicies = auth.table(
   {
     id: uuid('id').primaryKey(),
     purpose: text('purpose', { enum: CONSENT_PURPOSES }).notNull(),
+    authorKind: text('author_kind').$type<ConsentAuthorKind>().notNull().default('guardian'),
     contextKind: text('context_kind', {
       enum: ['platform', 'workshop_session', 'institution'],
     }).notNull(),
@@ -1451,6 +1453,10 @@ export const consentPolicies = auth.table(
     state: text('state', { enum: ['draft', 'published', 'withdrawn'] })
       .notNull()
       .default('draft'),
+    /** NULL nas versões inativas: a unicidade só restringe a publicação corrente de cada público. */
+    publicationSlot: text('publication_slot').generatedAlwaysAs(
+      sql`case when state = 'published' then 'current' else null end`,
+    ),
     createdBy: uuid('created_by').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     publicationRef: uuid('publication_ref'),
@@ -1469,7 +1475,12 @@ export const consentPolicies = auth.table(
         consentPolicyReviews.reviewedAt,
       ],
     }).onDelete('restrict'),
-    unique('consent_policies_revision_uq').on(t.purpose, t.contextKind, t.policyVersion),
+    unique('consent_policies_revision_uq').on(
+      t.purpose,
+      t.contextKind,
+      t.authorKind,
+      t.policyVersion,
+    ),
     unique('consent_policies_snapshot_uq').on(
       t.id,
       t.purpose,
@@ -1477,10 +1488,22 @@ export const consentPolicies = auth.table(
       t.textVersion,
       t.textSha256,
     ),
-    uniqueIndex('consent_policies_current_uq')
-      .on(t.purpose, t.contextKind)
-      .where(sql`${t.state} = 'published'`),
+    unique('consent_policies_author_snapshot_uq').on(
+      t.id,
+      t.purpose,
+      t.policyVersion,
+      t.textVersion,
+      t.textSha256,
+      t.authorKind,
+    ),
+    unique('consent_policies_current_author_uq').on(
+      t.purpose,
+      t.contextKind,
+      t.authorKind,
+      t.publicationSlot,
+    ),
     check('consent_policies_purpose_ck', sql`${t.purpose} in (${sqlList(CONSENT_PURPOSES)})`),
+    check('consent_policies_author_ck', sql`${t.authorKind} in ('guardian','adult_learner')`),
     check(
       'consent_policies_context_ck',
       sql`${t.contextKind} in ('platform','workshop_session','institution')`,
@@ -1584,10 +1607,12 @@ export const profileConsentDecisions = auth.table(
     purpose: text('purpose').$type<ConsentPurpose>().notNull(),
     contextKey: text('context_key').notNull(),
     userId: uuid('user_id').notNull(),
+    authorKind: text('author_kind').$type<ConsentAuthorKind>().notNull().default('guardian'),
     decision: text('decision', { enum: ['allow', 'deny', 'withdraw'] }).notNull(),
     sequence: integer('sequence').notNull(),
-    guardianAuthorizationVersion: integer('guardian_authorization_version').notNull(),
-    authorityDecisionRef: uuid('authority_decision_ref').notNull(),
+    guardianAuthorizationVersion: integer('guardian_authorization_version'),
+    authorityDecisionRef: uuid('authority_decision_ref'),
+    ownerAuthorizationVersion: integer('owner_authorization_version'),
     policyVersion: text('policy_version').notNull(),
     textVersion: text('text_version').notNull(),
     textSha256: text('text_sha256').notNull(),
@@ -1606,13 +1631,14 @@ export const profileConsentDecisions = auth.table(
     ),
     foreignKey({
       name: 'profile_consent_decisions_policy_snapshot_fk',
-      columns: [t.policyId, t.purpose, t.policyVersion, t.textVersion, t.textSha256],
+      columns: [t.policyId, t.purpose, t.policyVersion, t.textVersion, t.textSha256, t.authorKind],
       foreignColumns: [
         consentPolicies.id,
         consentPolicies.purpose,
         consentPolicies.policyVersion,
         consentPolicies.textVersion,
         consentPolicies.textSha256,
+        consentPolicies.authorKind,
       ],
     }).onDelete('restrict'),
     check(
@@ -1656,7 +1682,7 @@ export const profileConsentDecisions = auth.table(
     check('profile_consent_decisions_kind_ck', sql`${t.decision} in ('allow','deny','withdraw')`),
     check(
       'profile_consent_decisions_version_ck',
-      sql`${t.sequence} > 0 and ${t.guardianAuthorizationVersion} > 0`,
+      sql`${t.sequence} > 0 and ((${t.authorKind} = 'guardian' and ${t.guardianAuthorizationVersion} is not null and ${t.guardianAuthorizationVersion} > 0 and ${t.authorityDecisionRef} is not null and ${t.ownerAuthorizationVersion} is null) or (${t.authorKind} = 'adult_learner' and ${t.ownerAuthorizationVersion} is not null and ${t.ownerAuthorizationVersion} > 0 and ${t.guardianAuthorizationVersion} is null and ${t.authorityDecisionRef} is null and ${t.supportActorUserId} is null))`,
     ),
     check(
       'profile_consent_decisions_hash_ck',
