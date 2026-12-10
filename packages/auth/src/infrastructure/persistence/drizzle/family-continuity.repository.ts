@@ -195,6 +195,7 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
       if (
         input.accountUserId !== actor.userId ||
         input.durationDays !== 30 ||
+        familyDependentStage(profile.birthDate, saoPauloDayKey(now)) !== 'adult_dependent' ||
         input.expiresAt <= now ||
         input.expiresAt.getTime() > now.getTime() + STUDY_CODE_TTL_MS ||
         !(await readAdultLearnerStudyScope(tx, actor.userId, profile.id, now))

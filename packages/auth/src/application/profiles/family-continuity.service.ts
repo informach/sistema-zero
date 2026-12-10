@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import {
   AdultLearnerDelegationCommandSchema,
   FamilyContinuityClaimCommandSchema,
@@ -76,5 +77,3 @@ export class FamilyContinuityService {
     return { userId: claims.sub, sessionId: carrier.sessionId }
   }
 }
-
-import { randomUUID } from 'node:crypto'

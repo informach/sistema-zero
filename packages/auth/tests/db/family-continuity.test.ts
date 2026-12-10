@@ -14,6 +14,7 @@ import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
+import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
@@ -478,9 +479,49 @@ describe.skipIf(!url)(
         ...expected,
         financialOrigin: { kind: 'family_legacy', familyId: profile.familyId },
       })
+      const ownProfile = new DrizzleLearnerProfileRepository(fixture.connection.db, randomUUID)
+      expect(await ownProfile.read(regularActor)).toMatchObject({
+        profileId: s.profile.id,
+        authorizationVersion: 1,
+      })
+      expect(
+        await ownProfile.edit(
+          regularActor,
+          {
+            requestId: randomUUID(),
+            expectedDetailsVersion: profile.detailsVersion,
+            expectedAuthorizationVersion: 1,
+            changes: { publicNickname: 'Apelido do titular' },
+          },
+          sha256Hex(randomUUID()),
+        ),
+      ).toMatchObject({ profileId: s.profile.id, detailsVersion: profile.detailsVersion + 1 })
+      expect(await ownProfile.read(regularActor)).toMatchObject({
+        publicNickname: 'Apelido do titular',
+      })
       expect(await study.recognizedProfiles(deviceHash, new Date())).toMatchObject([
         { id: s.profile.id, available: true },
       ])
+      const today = saoPauloDayKey(new Date())
+      await fixture.connection.db
+        .update(profiles)
+        .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
+        .where(eq(profiles.id, s.profile.id))
+      // Aos 25 o Kids fecha, mas a seleção do mesmo perfil na sessão Família preserva o histórico.
+      expect(await study.recognizedProfiles(deviceHash, new Date())).toMatchObject([
+        { id: s.profile.id, available: false },
+      ])
+      expect(await storage.read(actor)).toMatchObject({ state: 'denied' })
+      expect(await storage.read(regularActor)).toMatchObject(expected)
+      expect(
+        await rejectionOf(() =>
+          s.repository.createOwnStudyCode(s.owner, {
+            ...code,
+            id: randomUUID(),
+            codeHash: sha256Hex(randomUUID()),
+          }),
+        ),
+      ).toBeInstanceOf(ValidationError)
     })
   },
 )

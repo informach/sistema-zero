@@ -26,7 +26,11 @@ import {
   studyGrants,
   users,
 } from './schema'
-import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
+import {
+  readCurrentLearnerAuthorization,
+  readCurrentStudentSession,
+  readCurrentStudyAuthorization,
+} from './study-session-state'
 
 function assertWindow(start: Date, end: Date, validUntil: Date) {
   if (
@@ -49,14 +53,12 @@ export class DrizzleLearnerProfileRepository implements LearnerProfileRepository
   async read(actor: LearnerProfileActor) {
     return this.db.transaction(
       async (tx) => {
-        const now = this.clock(),
-          session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, now)
-        if (!session) throw new StudyAccessRequiredError()
-        const scope = await readCurrentStudyAuthorization(
+        const now = this.clock()
+        const scope = await readCurrentLearnerAuthorization(
           tx,
           actor.userId,
           actor.profileId,
-          session,
+          actor.sessionId,
           now,
         )
         if (!scope) throw new StudyAccessRequiredError()
@@ -93,12 +95,12 @@ export class DrizzleLearnerProfileRepository implements LearnerProfileRepository
         .where(eq(profiles.id, actor.profileId))
         .for('update')
       const hint = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, this.clock())
-      if (!hint) throw new StudyAccessRequiredError()
-      await tx
-        .select({ id: studyDevices.id })
-        .from(studyDevices)
-        .where(eq(studyDevices.id, hint.claim.deviceId))
-        .for('update')
+      if (hint)
+        await tx
+          .select({ id: studyDevices.id })
+          .from(studyDevices)
+          .where(eq(studyDevices.id, hint.claim.deviceId))
+          .for('update')
       // Suspensão e troca anônimas travam aparelho antes do SID infantil.
       await tx
         .select({ id: refreshTokenFamilies.id })
@@ -110,27 +112,33 @@ export class DrizzleLearnerProfileRepository implements LearnerProfileRepository
           ),
         )
         .for('update')
-      await tx
-        .select({ id: studyGrants.id })
-        .from(studyGrants)
-        .where(eq(studyGrants.id, hint.claim.grantId))
-        .for('update')
+      if (hint)
+        await tx
+          .select({ id: studyGrants.id })
+          .from(studyGrants)
+          .where(eq(studyGrants.id, hint.claim.grantId))
+          .for('update')
       const now = this.clock(),
-        session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, now)
+        session = hint
+          ? await readCurrentStudentSession(tx, actor.userId, actor.sessionId, now)
+          : null
       if (
-        !session ||
-        session.claim.deviceId !== hint.claim.deviceId ||
-        session.claim.grantId !== hint.claim.grantId
+        hint &&
+        (!session ||
+          session.claim.deviceId !== hint.claim.deviceId ||
+          session.claim.grantId !== hint.claim.grantId)
       )
         throw new StudyAccessRequiredError()
-      const scope = await readCurrentStudyAuthorization(
-        tx,
-        actor.userId,
-        actor.profileId,
-        session,
-        now,
-      )
-      if (!scope) throw new StudyAccessRequiredError()
+      const scope = session
+        ? await readCurrentStudyAuthorization(tx, actor.userId, actor.profileId, session, now)
+        : await readCurrentLearnerAuthorization(
+            tx,
+            actor.userId,
+            actor.profileId,
+            actor.sessionId,
+            now,
+          )
+      if (!scope || (!hint && scope.authorityKind !== 'owner')) throw new StudyAccessRequiredError()
       if (scope.authorizationVersion !== command.expectedAuthorizationVersion)
         throw new GuardianVersionConflictError()
       const [replay] = await tx

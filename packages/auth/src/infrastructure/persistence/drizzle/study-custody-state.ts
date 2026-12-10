@@ -1,3 +1,8 @@
+import {
+  familyContinuityMilestones,
+  familyDependentStage,
+} from '@sistemazero/core/family-continuity'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq, isNotNull, isNull, or, type SQLWrapper, sql } from 'drizzle-orm'
 import { adultLearnerOwnerPredicate, readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
@@ -33,7 +38,17 @@ export async function profileDelegationScope(
 } | null> {
   await beforeRead?.()
   const own = await readAdultLearnerStudyScope(db, accountUserId, profileId, now)
-  if (own) return { kind: 'own', authorizationVersion: own.authorizationVersion, validUntil: null }
+  if (own) {
+    const milestones = familyContinuityMilestones(own.profile.birthDate)
+    return familyDependentStage(own.profile.birthDate, saoPauloDayKey(now)) === 'adult_dependent' &&
+      milestones
+      ? {
+          kind: 'own',
+          authorizationVersion: own.authorizationVersion,
+          validUntil: new Date(milestones.dependentUntil),
+        }
+      : null
+  }
   if (profile.custodyKind === null) {
     if (profile.hasGuardianHistory || profile.accountUserId !== accountUserId) return null
     await beforeRead?.()

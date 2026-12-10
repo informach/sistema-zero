@@ -17,12 +17,12 @@
 
 ## Entrega 1: limite factual de autoridade
 
-- [ ] Criar `domain/profile/guardian-age.ts`: `guardianAgeDeadline(birthDate)` retorna o instante do aniversário de 18 anos em São Paulo ou `Infinity` quando a data legada não existe. Reutilizar `adultBirthday` e `saoPauloMidnight`.
-- [ ] Criar `drizzle/guardian-age-state.ts`: `guardianMinorPredicate(now)` aplica `birth_date IS NULL OR birth_date > (diaCivil - interval '18 years')::date`. Campo sem função para conservar possibilidade de uso de índice.
+- [x] Centralizar os marcos em `core/family-continuity/policy.ts` e seus prazos em `drizzle/guardian-age-state.ts`, reutilizando o calendário e o primeiro instante civil real de São Paulo, inclusive horário de verão.
+- [x] Criar `guardianMinorAgePredicate` e `guardianParentalAgePredicate`: nenhuma guarda automática depois dos 18; delegação adulta atual somente até 25. Data ausente não inventa maioridade, data futura não concede autoridade e titularidade já confirmada não regride à guarda por correção de cadastro.
 - [ ] Aplicar o predicado e limitar os prazos nos leitores de autorização, diretório e cadastro parental, roster do Mural e contexto de consentimentos. Não aplicar a leitores históricos próprios do aprendiz.
 - [ ] Bloquear edição e arquivamento pelo antigo dono no caminho legado depois da maioridade, lendo a data sob lock; preservar edição própria do aprendiz onde já permitida.
 - [ ] Provar o limite em São Paulo, 29/02, instante anterior e exato da expiração, ponte legada e guarda canônica. SQL deve conferir que o perfil permanece ativo, com o mesmo criador e registros.
-- [ ] Retirar a mensagem que promete continuidade da gestão infantil. Mostrar o procedimento assistido sem promessa de transferência ou cobrança.
+- [ ] Retirar a mensagem que promete continuidade da gestão infantil. Mostrar o procedimento automático aprovado; equipe somente para divergências, recuperação ou fraude, sem cobrança ou transferência de autoria automática.
 - [ ] Rodar testes focais e CI remoto; registrar evidências na auditoria.
 
 ## Entrega 2: continuidade automática e exceções assistidas
@@ -37,7 +37,7 @@ Worktree `sistema-zero-review-continuity-20261210`, branch `qa/familia-continuid
 - [x] Contratos estritos: convite nominal, código próprio, confirmação expressa, permissões opcionais e retirada por versão. Não delegar `manage_consents`, exclusão ou titularidade.
 - [x] Preparar persistência de convite, titular e delegações, sem alterar `profiles.account_user_id`. Migration Auth `0061_absurd_celestials` gerada pelo comando oficial, sem backfill nem aceite inferido.
 - [x] Preparar comando transacional com sessão própria atual, locks de conta/perfil, código de contato de uso único, tentativas confirmadas e auditoria. Confirmação do vínculo pelos pais é um fato de finalidade específica, não autorização para atividade privada adulta.
-- [ ] Qualificar SQL real: titular nominal, errado/ausente, OTP, replay, retirada e janela vencida; nenhum resultado pulado vale como prova.
+- [x] Qualificar SQL real: titular nominal, errado/ausente, OTP, replay, retirada e janela vencida; oito casos passaram no Auth do workflow `48544030396`, candidato `302d9aaa05`, sem depender de testes pulados.
 - [ ] Compor serviço/rotas no Auth e Gateway, incluindo observação própria, diretório mínimo de continuidade e retirada de convite. Dados privados não entram no diretório parental depois dos 18.
 - [ ] Aplicar limite etário/delegação a TODOS os leitores e escritores parentais, canônicos e legados. Limitar prazos factuais ao aniversário/retirada. Um titular já confirmado não volta à guarda automática por correção posterior do nascimento.
 - [ ] Criar fonte factual de estudo próprio e emissão pelo próprio titular. Não fabricar `GuardianAuthorizationDecision` para quem é titular; compartilhar só a persistência mecânica de código/aparelho. Revogar delegação dos pais não revoga o estudo próprio.
@@ -52,3 +52,5 @@ Worktree `sistema-zero-review-continuity-20261210`, branch `qa/familia-continuid
 - A preparação `57d627d185` passou no job Auth do workflow SQL `48536839600` e no workflow de tipos `48536845854`. A prova inclui emissão/resgate/ativação do estudo próprio e manutenção da autoria quando a família financeira fecha.
 - A etapa seguinte aplica limites etários e delegações nas leituras parentais e no estudo legado. A identidade privada não entra em `organize_activities`, mesmo com delegação adulta. A sessão regular do titular pode resolver o mesmo histórico, sem se passar por sessão infantil.
 - Dez testes focais de política, contratos e projeção parental passaram (37 asserções). Os casos SQL novos ainda precisam executar remotamente: limite exato dos 18, retirada, 25, identidade privada, correção do nascimento e conversão do legado. Esta etapa continua isolada, sem rotas públicas ou deploy.
+- O job Auth `149143284543`, workflow `48544030396`, passou para `302d9aaa05`. Inclui os oito casos de continuidade: limite civil exato dos 18, guarda canônica, conversão legada, bloqueio de cadastro privado adulto, retirada/CAS, 25 e correção do nascimento sem restaurar guarda, sessão regular própria e preservação da origem financeira histórica quando a família fecha. O primeiro ensaio identificou serialização de `Date` no SQL bruto; corrigida com instante ISO tipado, sem relaxar prazos ou predicates.
+- A etapa seguinte permite ler/editar o próprio apelido na sessão regular, reutilizando a persistência existente, e encerra o estudo Kids aos 25 enquanto a mesma identidade continua no Família. Seus casos novos de PostgreSQL precisam executar; a preparação permanece sem composição nem publicação.
