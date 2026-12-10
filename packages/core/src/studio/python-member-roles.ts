@@ -176,8 +176,9 @@ export function prepareStudioPythonMemberRoles(input: {
     const proposals = new Map<string, StudioPythonMemberRoleTarget>()
     for (const [owner, reference] of references.entries()) {
       spend()
-      let modelModule = reference.moduleForFile(request.file)
-      if (!modelModule) continue
+      const modelRoot = reference.moduleForFile(request.file)
+      if (!modelRoot) continue
+      let modelModule: Module = modelRoot
       // Legitimately absent declarations in an initial model do not create a
       // nominal candidate. A complete path in at least one model is required.
       const witness = reference.lookup({ module: modelModule.module, path: request.path })
@@ -189,12 +190,12 @@ export function prepareStudioPythonMemberRoles(input: {
         spend()
         if (logicalFile(owner, modelModule.file ?? unavailable()) !== childModule.file)
           unavailable()
-        const slot = reference.members(modelModule).byName.get(name) ?? unavailable()
+        const slot: Member = reference.members(modelModule).byName.get(name) ?? unavailable()
         const child = current.members(childModule)
         let selected: Member | undefined
         if (position < request.path.length - 1) {
           if (slot.value.kind !== 'module') unavailable()
-          const nextModel = reference.modules.get(slot.value.module) ?? unavailable()
+          const nextModel: Module = reference.modules.get(slot.value.module) ?? unavailable()
           if (
             nextModel.source !== 'project' ||
             nextModel.kind === 'namespace' ||
