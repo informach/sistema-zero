@@ -12,8 +12,6 @@ import { useState } from 'react'
 import { isProfileAgeRestricted, profileAgeMessage } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 
-const _JSON_HEADERS = { 'content-type': 'application/json' }
-
 /** O que o formulário do perfil devolve ao salvar. */
 export interface ProfileFormValues {
   name: string

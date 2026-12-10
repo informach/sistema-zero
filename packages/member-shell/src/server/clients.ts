@@ -1379,7 +1379,8 @@ export function createMembersClient(
       profileIds: string[],
     ): Promise<GatewayResponse<{ children: ParentDashboard[] }>> {
       return gw.gatewayFetch('/members/parents/children-stats', {
-        query: { audience, profileIds: profileIds.join(',') },
+        // A experiência dos pais é adulta; os dados acompanhados são sempre das crianças.
+        query: { audience: 'kids', profileIds: profileIds.join(',') },
       })
     },
 
