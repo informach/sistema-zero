@@ -15,16 +15,18 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, Turtle/Actor/grupos pygame qualificados; integração pendente
+## Estado atual — 10/12, frame e acessos locais qualificados; integração pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Incremento mais recente:** acessos por parâmetros/raízes locais têm aceite nativo
-(35 casos, 17 execuções). O perfil novo foi gerado remotamente; matriz/imagem dessa
-nova fonte ainda pendentes. A imagem aprovada de Turtle/Actor/pygame é da fonte
-anterior a esse incremento e não substitui sua qualificação final.
+**Incremento mais recente qualificado:** acessos estruturais por parâmetros/raízes
+locais (35 casos nativos, 17 execuções), matriz completa 48601946676 (1169 funcionais)
+e imagem 48601946238 (12 cenários/252 observações). Recibos conferidos; SDK candidato
+37269654… preservado. Isso não encerra objetos runtime, julgamento, migração ou
+desempenho público. Próximo passo: conciliar a base com a staging e atualizar o
+inventário antes de ampliar capacidades ou integrar o motor completo.
 
 
 | Entrega | Situação comprovada | O que ainda impede encerrar |
@@ -33,13 +35,13 @@ anterior a esse incremento e não substitui sua qualificação final.
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
-| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48593863040 e imagem48595161150 aprovados; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
-| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções, 168 contratos focais; matriz anterior1169 aprovada | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos, nova matriz/imagem e julgamento integrado |
-| Sondas Python por instância | Ponte/frame qualificados em48595161150:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
-| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadoria candidata48595161150 e SDK anterior no job149305759166 aprovados | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
+| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48600681375 e imagem48601946238 aprovados; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções, 168 contratos focais; matriz48601946676 com1169 funcionais aprovada | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Sondas Python por instância | Ponte/frame qualificados em48601946238:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
+| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadoria candidata48601946238 e SDK anterior no job149305759166 aprovados | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |168 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48588486175 e matriz48595167627 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |168 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48600681918 e matriz48601946676 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Latência pública e primeira verificação3D ainda sem aceite da meta de15s |
@@ -2596,7 +2598,7 @@ completa das stagings. Sem promoções parciais ou duas implementações finais 
 avaliador; SDKs imutáveis compatíveis continuam sendo um assunto separado.
 
 
-#### Em execução — assinaturas de acessos por raízes locais (10/12)
+#### Lote qualificado — assinaturas de acessos por raízes locais (10/12)
 
 Escopo deste lote: reconhecer o papel de funções com parâmetros/variáveis locais
 renomeados e caminhos de atributo literais coerentes. A assinatura nativa já
@@ -2668,3 +2670,106 @@ HTTP500, sem criar rodadas. Não dispensar tipos/observador nem reutilizar a ima
 depois disparar matriz completa e imagem, inspecionar recibos e confrontar SDK.
 O código produtivo novo não mudou desde b8afc636d7; commits posteriores são CI,
 perfil gerado e documentação. Nenhuma integração em staging ou produção realizada.
+
+
+#### Retomada da qualificação e confronto da base — 10/12
+
+O dispatch voltou a funcionar. Fonte `ccb1a2b222f8224a7d232f696088ccef23094456`:
+matriz completa48601946676 e imagem48601946238 iniciadas no GitHub, sem executar
+carga pesada local. O SDK original não foi requalificado nesse rerun: a prova
+anterior continua separada; comparar a distribuição candidata nos novos recibos.
+
+Consulta somente de metadados, sem integrar código: staging remota
+`d233ea009974beda54ff4864413f88fe10d6460e`; merge-base com a branch de objetivos
+`a8490ce08d3ef88d74b0393137e98eb101440cd8`. GitHub compara 268 commits próprios
+e 1180 commits exclusivos da staging. Esses números incluem história e não
+medem quantidade de mudanças funcionais. O inventário150/1974 qualifica a fonte
+isolada; não o tratar como inventário atualizado de toda a staging viva.
+
+Antes da integração de saída, atualizar a base da implementação em ambiente
+isolado, revisar conflitos/contratos com as outras frentes, repetir inventário e
+qualificar a fonte conciliada. Não sobrescrever staging, trocar regras novas
+pelas antigas ou usar a qualificação isolada como aceite da futura integração.
+
+
+**Matriz completa da fonte ccb1a2b222 APROVADA:**
+[48601946676](https://github.com/informach/sistema-zero/actions/runs/48601946676).
+Nove jobs aprovados: 1169 testes funcionais/26 grupos, cinco casos PostgreSQL,
+três testes de inventário e relatório150 manifestos/1974 objetivos sem falhas,
+observação nativa/navegador/ciclo e tipos Core, Studio, Members, Admin e runtime,
+incluindo runtime.test. Perfil e contratos gerados conferidos. Não somar casos
+internos de wrappers novamente à contagem funcional. Imagem48601946238 ainda
+executando Python/Three reais; o aceite deste produtor continua pendente.
+
+Após esse aceite, priorizar a conciliação da base e o inventário atualizado antes
+de ampliar capacidades. O catálogo vivo determinará os caminhos necessários;
+limites explícitos de análise não são autorização para aprovar um caso sem prova.
+A composição do julgamento, destinos, migração e desempenho público seguem como
+critérios de conclusão do motor completo, sem publicação parcial.
+
+
+**Pré-revisão da conciliação, sem mudar a candidata:** quatro arquivos da staging
+fixada em d233ea0099 foram conferidos por metadados e dois diffs de texto leves.
+Não é revisão completa dos1180 commits nem prova de compatibilidade integrada.
+
+- Core project-execution.ts e section-progression.ts ainda têm os mesmos blobs
+  da merge-base (146cc68d… e8268f054…), enquanto a branch contém as ampliações
+  semânticas. Confirmar novamente no SHA escolhido para a integração.
+- Studio projectCheckAuthoring.ts mudou de f32adb0f… para c4983d33…: preservar
+  áreas/chapéus `sz_frame_*`, alcance por encaixe e sequência, e a restrição de
+  multiplayer-rule. Juntar os testes de autoria das extensões com os contratos
+  semânticos, sem retornar à validação anterior que ignora essas áreas.
+- Members section-progression.service.ts mudou de2220c463… para39f85b1a…:
+  conservar lessonProjectViewerId para o ID de projeto Python salvo pela sessão
+  do crachá escolar, com owner.userId como padrão quando não informado. Conservar
+  também a recusa de contexto live sem accountId. Conferir o vínculo com leases,
+  autorização atual e perfil correto antes de compor o julgamento semântico.
+
+Snapshots pequenos dos blobs consultados em output/objectives-local-roots-20261210;
+base e staging obtidas por bytes Git, sem editar fontes da aplicação. Não usar
+esses snapshots de revisão como substitutos de merge e testes da fonte conciliada.
+
+
+**Aceite final deste incremento:** fonte
+`ccb1a2b222f8224a7d232f696088ccef23094456`.
+Matriz completa [48601946676](https://github.com/informach/sistema-zero/actions/runs/48601946676)
+APROVADA, nove jobs, 1169 funcionais/26 grupos, banco, inventário, observador/
+navegador/ciclo e tipos dos cinco pacotes+runtime.test. Focal 48600681918 APROVADA
+(168 contratos e ciclo/tipos); corpus 48600681375 APROVADO no mesmo código produtivo
+b8afc636d7, com 35 cenários, 17 execuções e quatro veredictos canônicos. Commits
+posteriores ao fix são CI, perfil gerado e documentação.
+
+Imagem [48601946238](https://github.com/informach/sistema-zero/actions/runs/48601946238)
+APROVADA, job 149350703618. Os 12 recibos/252 observações foram conferidos após o
+job: quatro variantes por família Turtle/Actor/Pygame Group, todas as combinações
+de nomes renomeados e controles errados. Função/primeiro wrapper/membro errado
+são recusados; cópia importada real, segundo wrapper e APIs SDK permanecem válidos.
+Posição pendente, apresentação, ocultação, retorno e remoção conferidos em cada
+caso. Todos os compiladores, curadores e observadores encerrados. Não interpretar
+esse aceite como prova de visibilidade de todos os pixels ou de objetos locais
+runtime; a ampliação deste lote é estrutural e não uma aprovação pedagógica.
+
+SDK candidato permanece exatamente
+`37269654cb36e5cc5d4e09aacaed68d232fbe6cd0e0ecc9edd4e725baa911905`.
+Os seis recibos de curadoria têm os mesmos resultados de módulos/páginas/bytes/
+valor da candidata anterior, nos cinco ambientes e topologia. O SDK anterior
+`d4db58ba3300876c04c8953b4b4b11989e5dacaf06ed828153098d9a86c309ac`
+não foi reconstruído nem requalificado neste rerun: sua prova é o job 149305759166
+já registrado. A ponte e o protocolo curador não mudaram neste incremento.
+
+Artefatos pequenos conferidos em output/objectives-local-roots-20261210:
+- namespace-probes-receipts-ccb1a2b222f8224a7d232f696088ccef23094456,
+  8548 bytes, ZIP GitHub sha256:e1ef8bd4a27db76ced02a45a2ba4026ac013fec20f50d4ba91ad6bc9a24166e2;
+- sdk-curation-receipts-ccb1a2b222f8224a7d232f696088ccef23094456,
+  232641 bytes, ZIP GitHub sha256:65f00361246089622cb1000a5af3460c34c08cf02a32e6c3f128ead4b08af965.
+
+Artefato pesado mantido somente no GitHub:
+`studio-runtime-image-ccb1a2b222f8224a7d232f696088ccef23094456`, 511040234 bytes,
+ZIP GitHub sha256:f9b15d590f1ddf267ec8e0f7f9e41758826a1d56a5608949a274feda27eef59e.
+Esse digest não é imageId nem SHA do tar. Perfil host qualificado:
+`e7391370a5b9b03e8d7ef1cb2219f4a3e740975c109df6e60b18c3cd1ad2d9e6`.
+Nada pesado foi executado/baixado localmente; leitura de recibos e quatro snapshots
+pequenos de revisão apenas. Seus quatro blob IDs foram conferidos localmente.
+Sem benchmark novo, alteração de fonte/progresso do aluno, migração, integração
+ou implantação. Prosseguir pela base conciliada/inventário vivo e pelos gates
+restantes de julgamento, destinos, migração e desempenho público.

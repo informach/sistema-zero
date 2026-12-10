@@ -1551,3 +1551,37 @@ Fonte com perfil importado210d6497470374246b9526f4f72621c79272dc98. Matriz autom
 48601688727 e perfil48601688704 aguardando execução. Dispatch completo e imagem
 nessa fonte retornaram HTTP500 sem criar rodada; gates continuam pendentes, sem
 reaproveitar a imagem anterior como qualificação desta mudança. Trabalho isolado.
+
+
+## Qualificação completa do incremento local — 10/12
+
+Matriz [48601946676](https://github.com/informach/sistema-zero/actions/runs/48601946676)
+APROVADA na fonte `ccb1a2b222f8224a7d232f696088ccef23094456`: nove jobs aprovados,
+1169 funcionais/26 grupos, cinco casos PostgreSQL, três testes de inventário,
+relatório150/1974 sem falhas, observador/navegador/ciclo e tipos dos cinco pacotes
+mais runtime.test. Logs de structure149351183013 conferidos: zero falhas e
+perfil e7391370… válido. Focal48600681918 e corpus48600681375 também aprovados
+no mesmo código produtivo b8afc636d7; commits posteriores são perfil/CI/documentação.
+Imagem48601946238 ainda em execução; SDK/distribuição e recibos a conferir.
+Sem benchmark novo e sem integração ou implantação.
+
+
+**Imagem e recibos APROVADOS:**
+[48601946238](https://github.com/informach/sistema-zero/actions/runs/48601946238),
+fonte `ccb1a2b222f8224a7d232f696088ccef23094456`, job149350703618.
+12 cenários/252 observações conferidos, quatro por Turtle/Actor/Pygame Group.
+Posições iniciais/apresentadas/retornadas, pendência de apresentação, ocultação,
+remoção, cópias e nomes alternativos corretos. Controles negativos recusados;
+todos os compiladores/curadores/observadores encerrados. Os seis recibos de SDK
+conservam módulos/páginas/bytes/valor da candidata anterior. Distribuição exata:
+`37269654cb36e5cc5d4e09aacaed68d232fbe6cd0e0ecc9edd4e725baa911905`.
+O original-sdk foi dispensado nesse rerun; sua prova anterior continua separada.
+
+Perfil e7391370… qualificado. Artefato remoto pesado
+studio-runtime-image-ccb1a2b222f8224a7d232f696088ccef23094456:511040234 bytes;
+digest ZIP GitHub (não imageId/tar SHA):
+sha256:f9b15d590f1ddf267ec8e0f7f9e41758826a1d56a5608949a274feda27eef59e.
+Somente recibos pequenos baixados; imagem, build, compilação e testes no GitHub.
+Aceite do incremento isolado, sem prova nova de desempenho e sem integração/deploy.
+A conciliação com a staging e o novo inventário são o próximo gate; as diferenças
+de autoria de extensões e do dono de projeto no crachá escolar estão no plano.
