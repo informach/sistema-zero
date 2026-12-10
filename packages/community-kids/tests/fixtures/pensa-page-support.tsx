@@ -26,13 +26,11 @@ mock.module('../../src/server/shell', () => shellMock)
 const { kidsTools } = await import('../learner-tools-fixtures')
 const { default: PensaPage } = await import('../../src/app/(app)/pensa/page')
 const { PensaClient } = await import('../../src/components/kids/pensa-client')
-const { KidsPensaAiOff } = await import('../../src/components/kids/kids-pensa-ai-off')
-const { ToolRouteRecado } = await import('../../src/components/kids/tool-route-recado')
 
 async function clientProps() {
   const element = (await PensaPage({ searchParams: Promise.resolve({}) })) as {
     type: unknown
-    props: { supportReadOnly?: boolean; voiceEnabled?: boolean }
+    props: { supportReadOnly?: boolean; voiceEnabled?: boolean; aiAllowed?: boolean }
   }
   expect(element.type).toBe(PensaClient)
   return element.props
@@ -72,19 +70,8 @@ describe('o /pensa e a sessão de suporte', () => {
   })
 })
 
-describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () => {
-  /** A tela do recado que a página devolveu (o componente e as props dele). */
-  async function recado() {
-    const element = (await PensaPage({ searchParams: Promise.resolve({}) })) as {
-      type: unknown
-      props: { screen: { type?: unknown; props?: { schoolReason?: string } } | unknown }
-    }
-    // Comparar o tipo, nunca o elemento inteiro (a falha formataria a árvore toda).
-    expect(element.type === ToolRouteRecado).toBe(true)
-    return element.props.screen as { type?: unknown; props?: { schoolReason?: string } }
-  }
-
-  test('a escola desligou: o recado da escola, com o motivo', async () => {
+describe('o /pensa manual com a conversa com o Zappy desligada', () => {
+  test('a escola desligou: conserva quadros manuais sem autorização de IA', async () => {
     getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     getGamificationReadonly.mockResolvedValue({
       status: 200,
@@ -94,12 +81,9 @@ describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () =>
         schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
       },
     })
-    const screen = await recado()
-    expect(screen.type === KidsPensaAiOff).toBe(true)
-    expect(screen.props?.schoolReason).toBe('faixa')
+    expect((await clientProps()).aiAllowed).toBe(false)
   })
-
-  test('os pais desligaram: o recado da família (vence a escola)', async () => {
+  test('os pais desligaram: conserva quadros manuais sem autorização de IA', async () => {
     getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     getGamificationReadonly.mockResolvedValue({
       status: 200,
@@ -109,7 +93,6 @@ describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () =>
         schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
       },
     })
-    const screen = await recado()
-    expect(screen === KidsPensaAiOff).toBe(true)
+    expect((await clientProps()).aiAllowed).toBe(false)
   })
 })

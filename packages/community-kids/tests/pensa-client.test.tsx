@@ -27,7 +27,9 @@ const router = {
 function ObservedPensaApp({
   adapter,
   onWorkspaceChange,
+  surface = 'planner',
 }: {
+  surface?: 'boards' | 'planner'
   adapter: PensaHostAdapter
   onWorkspaceChange?: (active: boolean) => void
 }) {
@@ -36,7 +38,9 @@ function ObservedPensaApp({
   lastChrome = chrome
   return (
     <>
-      <output data-testid="pensa-app">{chrome?.menu ? chrome.menu.label : 'sem menu'}</output>
+      <output data-testid="pensa-app" data-surface={surface}>
+        {chrome?.menu ? chrome.menu.label : 'sem menu'}
+      </output>
       <button type="button" onClick={() => onWorkspaceChange?.(true)}>
         Abrir plano de teste
       </button>
@@ -56,6 +60,9 @@ mock.module('next/navigation', () => ({
 mock.module('@sistemazero/pensa', () => ({
   ...actualPensa,
   PensaApp: ObservedPensaApp,
+  PensaBoardApp: (props: Parameters<typeof ObservedPensaApp>[0]) => (
+    <ObservedPensaApp {...props} surface="boards" />
+  ),
 }))
 
 const { PensaClient } = await import('../src/components/kids/pensa-client')
@@ -200,4 +207,20 @@ it('opens Pro missions and games through a full navigation, preserving classic r
   } finally {
     navigation.mockRestore()
   }
+})
+
+it('abre quadros manuais por padrão e conserva acesso explícito ao planejador legado', async () => {
+  const view = render(
+    <FocusModeProvider viewerId="perfil-1">
+      <PensaClient />
+    </FocusModeProvider>,
+  )
+  expect((await screen.findByTestId('pensa-app')).getAttribute('data-surface')).toBe('boards')
+  view.unmount()
+  render(
+    <FocusModeProvider viewerId="perfil-1">
+      <PensaClient initialPlanner aiAllowed />
+    </FocusModeProvider>,
+  )
+  expect((await screen.findByTestId('pensa-app')).getAttribute('data-surface')).toBe('planner')
 })

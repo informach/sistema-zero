@@ -87,3 +87,54 @@ test('o quadro livre do Pensa entra no histórico sem depender do planejador com
   expect(model.primary?.title).toBe('Minha ideia livre')
   expect(calls.some((call) => call.path === '/members/pensa/projects')).toBe(false)
 })
+
+test('prévia confirma o modo antes de consultar qualquer fonte pessoal', async () => {
+  const calls: string[] = []
+  const read = async <T>(path: string): Promise<GatewayResponse<T>> => {
+    calls.push(path)
+    if (path !== '/members/courses') throw Error('Leitura pessoal inesperada')
+    return { status: 200, body: { viewMode: 'content_preview', courses: [] } as T }
+  }
+  await readHomeLearningData({
+    read,
+    tracks: async () => {
+      calls.push('tracks')
+      return null
+    },
+    creative: async () => {
+      calls.push('creative')
+      throw Error('Leitura pessoal inesperada')
+    },
+  })
+  expect(calls).toEqual(['/members/courses'])
+})
+
+test('200 sem discriminante válido não vira uma coleção pessoal vazia', async () => {
+  for (const body of [
+    null,
+    {},
+    { courses: [] },
+    { viewMode: 'study' },
+    { viewMode: 'future', courses: [] },
+  ]) {
+    const calls: string[] = []
+    const read = async <T>(path: string): Promise<GatewayResponse<T>> => {
+      calls.push(path)
+      return { status: 200, body: body as T }
+    }
+    await expect(
+      readHomeLearningData({
+        read,
+        tracks: async () => {
+          calls.push('tracks')
+          return null
+        },
+        creative: async () => {
+          calls.push('creative')
+          throw Error('Leitura pessoal inesperada')
+        },
+      }),
+    ).rejects.toThrow()
+    expect(calls).toEqual(['/members/courses'])
+  }
+})

@@ -21,7 +21,7 @@ import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
-import { getHomeLearningData } from '@/server/home-data'
+import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
@@ -66,14 +66,23 @@ async function PersonalBandChip({
 }
 
 export default async function HomePage() {
+  const collection = await getHomeCourseCollection()
+  if (collection?.status === 200 && collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
+  if (collection?.status !== 200) {
+    const learning = await getHomeLearningData(collection)
+    return (
+      <KidsBand tone="creme">
+        <HomeEntry band={null} model={homeModel(learning.sources)} />
+      </KidsBand>
+    )
+  }
   const [learning, user, platform, liveToday] = await Promise.all([
-    getHomeLearningData(),
+    getHomeLearningData(collection),
     getSession(),
     getKidsPlatformContext(),
     loadLiveTodayReadonly(shell.gateway),
   ])
-  if (learning.collection?.viewMode === 'content_preview')
-    return <CourseCollectionPreview courses={learning.collection.courses} skin="kids" />
   const band = platform.presentationBand
   const presentation = kidsPlatformPresentation(band)
   const model = homeModel(learning.sources, learning.preference?.goal)

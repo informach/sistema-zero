@@ -6,15 +6,17 @@ import { PensaBoardListSchema, PensaProjectListItemSchema } from '@sistemazero/c
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { hasTool } from '@sistemazero/member-shell/lib/learner-tools'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
-import type { GatewayModule } from '@sistemazero/member-shell/server/gateway'
+import type { GatewayModule, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import { z } from 'zod'
 import type { HomeAction, HomeCreation, HomeCreationRead, HomeSources } from '@/lib/home-model'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import type { getCreativeTools } from '../server/creative-tools'
 
 type Read = GatewayModule['gatewayFetchReadonly']
+export type HomeCourseRead = GatewayResponse<NativeCourseCollectionView> | null
 interface HomeReaders {
   read: Read
+  initialCollection?: HomeCourseRead
   tracks: () => Promise<LearnerTracksView | null>
   creative: typeof getCreativeTools
   cloudIndex?: (
@@ -127,20 +129,58 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
   }
 }
 
-/** Metadados apenas: nenhum editor, blob, instalação, tentativa ou projeto é criado no Início. */
-export async function readHomeLearningData({
-  read,
-  tracks: readTracks,
-  creative: readCreative,
-  cloudIndex,
-}: HomeReaders) {
-  const [collection, tracks, creative, attemptResponse, preferenceResponse] = await Promise.all([
-    safe(() =>
+/** The discriminant selects preview or study before any personal reader is opened. */
+function validateCollection(result: HomeCourseRead): HomeCourseRead {
+  if (result?.status === 200) {
+    const body = result.body
+    if (
+      !body ||
+      !['study', 'content_preview'].includes(body.viewMode) ||
+      !Array.isArray(body.courses)
+    )
+      throw Error('Não foi possível conferir o modo dos seus cursos. Tente novamente.')
+  }
+  return result
+}
+export async function readHomeCourseCollection(read: Read): Promise<HomeCourseRead> {
+  return validateCollection(
+    await safe(() =>
       read<NativeCourseCollectionView>('/members/courses', {
         ...options,
         query: { audience: 'kids' },
       }),
     ),
+  )
+}
+
+/** Metadados apenas: nenhum editor, blob, instalação, tentativa ou projeto é criado no Início. */
+export async function readHomeLearningData({
+  read,
+  initialCollection,
+  tracks: readTracks,
+  creative: readCreative,
+  cloudIndex,
+}: HomeReaders) {
+  const collection =
+    initialCollection === undefined
+      ? await readHomeCourseCollection(read)
+      : validateCollection(initialCollection)
+  if (collection?.status !== 200 || collection.body?.viewMode === 'content_preview') {
+    const sources: HomeSources = {
+      courses: null,
+      tracks: null,
+      attempts: null,
+      creations: [],
+      availableTools: [],
+    }
+    return {
+      sources,
+      collection: collection?.status === 200 ? collection.body : null,
+      creative: null,
+      preference: undefined,
+    }
+  }
+  const [tracks, creative, attemptResponse, preferenceResponse] = await Promise.all([
     safe(readTracks),
     safe(readCreative),
     safe(() => read('/members/activity-attempts', options)),

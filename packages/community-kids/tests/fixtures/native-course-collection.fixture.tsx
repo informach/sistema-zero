@@ -56,7 +56,10 @@ mock.module('@/server/shell', () => ({
     members,
     auth: new Proxy({}, { get: () => noPrivate }),
     hub: new Proxy({}, { get: () => noPrivate }),
-    gateway: new Proxy({}, { get: () => noPrivate }),
+    gateway: {
+      gatewayFetchReadonly: async (path: string) =>
+        path === '/members/courses' ? list() : noPrivate(),
+    },
   },
 }))
 const user: SessionUser = {
