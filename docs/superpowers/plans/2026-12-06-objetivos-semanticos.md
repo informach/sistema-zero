@@ -2588,3 +2588,21 @@ Depois, composição do julgamento e leitores de todos os destinos, migração c
 backup/CAS e confronto do catálogo vivo, desempenho e integração/qualificação
 completa das stagings. Sem promoções parciais ou duas implementações finais do
 avaliador; SDKs imutáveis compatíveis continuam sendo um assunto separado.
+
+
+#### Em execução — assinaturas de acessos por raízes locais (10/12)
+
+Escopo deste lote: reconhecer o papel de funções com parâmetros/variáveis locais
+renomeados e caminhos de atributo literais coerentes. A assinatura nativa já
+emite o vínculo léxico da raiz e o modo read/write/update/delete; o resolvedor
+atual descarta esses acessos por exigir uma identidade de módulo. O conserto
+será no resolvedor compartilhado: usar a mesma identidade alfa local empregada
+pelos tokens binding, conservando caminho e modo. Acessos com raiz de módulo
+continuam exigindo o namespace/SDK curado, sem emprestar sua identidade a locais.
+
+Não inferir identidade runtime, renomeação de propriedades, equivalência de
+algoritmos ou conceito aprovado a partir dessa assinatura. Oito novos casos
+nativos cobrem parâmetros, métodos, dois parâmetros, sombra de closure, modos,
+propriedade incompatível, uso incoerente e ambiguidade com nome original.
+Primeiro executar o negativo no GitHub, depois a correção e corpus/matriz.
+O motor continua isolado; sem alterações de catálogo, dados ou implantação.

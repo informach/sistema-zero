@@ -193,6 +193,19 @@ class BindingEvidence(unittest.TestCase):
         case("renamed-member-in-function-body",["import helper as tools\ndef first(x): return tools.double(x)\ndef other(x): return tools.triple(x)\n"],"import helper as box\ndef three(x): return box.triplo(x)\ndef two(x): return box.dobrar(x)\n","first","function","two",extra={"helper.py":"def triplo(x): return x*3\ndef dobrar(x): return x*2\n"},model_extra={"helper.py":"def double(n): return n*2\ndef triple(n): return n*3\n"})
 
 
+        # Local attribute paths preserve their literal API/property contract, but
+        # the lexical root is alpha-bound to the native parameter/local binding.
+        # Multiple functions force structural disambiguation, not sole-target fallback.
+        case("local-attribute-root-renamed",["def horizontal(actor): return actor.real\ndef vertical(actor): return actor.imag\n"],"def second(sprite): return sprite.imag\ndef first(sprite): return sprite.real\n","horizontal","function","first",observed=9,args=[9])
+        case("local-method-root-renamed",["def trim(text): return text.strip()\ndef fold(text): return text.lower()\n"],"def small(words): return words.lower()\ndef clean(words): return words.strip()\n","trim","function","clean",observed="AbC",args=[" AbC "])
+        case("local-two-parameters-coherent",["def gap(left,right): return left.real-right.real\ndef total(left,right): return left.real+right.real\n"],"def add(one,two): return one.real+two.real\ndef distance(one,two): return one.real-two.real\n","gap","function","distance",observed=5,args=[9,4])
+        case("local-two-parameters-incoherent",["def gap(left,right): return left.real-right.real\ndef total(left,right): return left.real+right.real\n"],"def gap(one,two): return one.real-one.real\ndef total(one,two): return one.real+one.real\n","gap","function",status="unresolved")
+        case("local-property-contract-not-renamed",["def horizontal(actor): return actor.real\ndef vertical(actor): return actor.imag\n"],"def horizontal(sprite): return sprite.numerator\ndef vertical(sprite): return sprite.denominator\n","horizontal","function",status="unresolved")
+        case("local-shadowed-root-distinct",["def outer(first,second):\n    def read(first): return first.real\n    return read(second)+first.imag\ndef other(first,second):\n    def read(first): return first.imag\n    return read(second)+first.real\n"],"def decoy(one,two):\n    def inner(one): return one.imag\n    return inner(two)+one.real\ndef correct(one,two):\n    def inner(one): return one.real\n    return inner(two)+one.imag\n","outer","function","correct",observed=4,args=[9,4])
+        case("local-mutation-mode-preserved",["def replace(actor): actor.value=1\ndef increment(actor): actor.value+=1\n"],"def grow(sprite): sprite.value+=1\ndef reset(sprite): sprite.value=1\n","replace","function","reset")
+        case("local-duplicate-access-remains-ambiguous",["def horizontal(actor): return actor.real\ndef vertical(actor): return actor.imag\n"],"def horizontal(sprite): return sprite.real\ndef duplicate(sprite): return sprite.real\n","horizontal","function",status="unresolved")
+
+
     def test_no_import_or_learner_code_executes(self):
         facts=self.evidence("import absent_student_package\nraise RuntimeError('never execute')\nwhile True: pass\n")
         self.assertEqual(facts["status"], "complete")
