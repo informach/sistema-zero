@@ -12,7 +12,7 @@ import { z } from 'zod'
 export const PERMISSION_LABELS: Record<ProfileGuardianPermission, string> = {
   read_progress: 'Acompanhar a aprendizagem',
   communicate: 'Conversar sobre as atividades',
-  organize_activities: 'Organizar atividades e aparelhos',
+  organize_activities: 'Organizar atividades, cadastro e aparelhos',
   manage_consents: 'Gerenciar autorizações da criança',
 }
 const ErrorCode = z.object({ code: z.string() })

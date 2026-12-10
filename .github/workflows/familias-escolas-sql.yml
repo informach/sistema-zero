@@ -194,7 +194,7 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: sistemazero
         ports:
-        - ${{ matrix.port }}:5432
+        - 5432/tcp
         options: --health-cmd "pg_isready -U postgres -d sistemazero" --health-interval 10s --health-timeout 5s --health-retries 5
     steps:
     - uses: actions/checkout@v5
@@ -210,14 +210,19 @@ jobs:
     - name: Criar bancos descartáveis dos contratos canônicos
       env:
         PGPASSWORD: postgres
-        SQL_PORT: ${{ matrix.port }}
+        SQL_PORT: ${{ job.services.postgres.ports[5432] }}
         SQL_DATABASES: ${{ matrix.databases }}
       run: |-
         for database_name in $SQL_DATABASES; do
           psql -h 127.0.0.1 -p "$SQL_PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 \
             -c "CREATE DATABASE \"$database_name\""
         done
+    - name: Vincular contratos à porta livre do PostgreSQL
+      env:
+        SQL_PORT: ${{ job.services.postgres.ports[5432] }}
+        SQL_DECLARED_PORT: ${{ matrix.port }}
+        SQL_DATABASE_ENV: ${{ toJSON(matrix.database_env) }}
+      run: node scripts/ci/postgres-service-environment.mjs
     - name: Executar uma suíte SQL no PostgreSQL real
       working-directory: ${{ matrix.package }}
-      env: ${{ matrix.database_env }}
       run: ${{ matrix.command }}
