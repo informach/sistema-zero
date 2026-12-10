@@ -65,6 +65,13 @@ const internal = (extra: Record<string, string> = {}) => ({
   ...extra,
 })
 
+/** O `nodeBinding` de um nó de pé (o `processId` do Colyseus). */
+async function bindingOf(node: NodeProcess): Promise<string> {
+  const { binding } = await status(node)
+  if (!binding) throw new Error(`o nó ${node.name} ainda não tem binding`)
+  return binding
+}
+
 async function status(node: NodeProcess): Promise<NodeStatus> {
   const response = await fetch(`${node.url}/internal/v1/node`, { headers: internal() })
   if (!response.ok) throw new Error(`situação do nó ${node.name}: ${response.status}`)
@@ -238,7 +245,8 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
 
   async function row(roomId: string) {
     const [room] = await rig.db.sql<{ generation: number; process_id: string; status: string }[]>`
-      select generation, process_id, status from multiplayer.rooms where id=${roomId}`
+      select generation::int as generation, process_id, status from multiplayer.rooms
+      where id=${roomId}`
     return room
   }
 
@@ -300,7 +308,7 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     const player = new Player()
     const joined = await player.join(gatewayA, room.roomId, room.generation)
     // O bilhete aponta o nó B (o dono) na geração da sala; o socket chegou nele.
-    expect(joined.claims.node).toBe((await status(b)).binding)
+    expect(joined.claims.node).toBe(await bindingOf(b))
     expect(joined.claims.gen).toBe(room.generation)
     expect((await row(room.roomId))?.generation).toBe(room.generation)
     expect(await openCopies(room.roomId)).toBe(1)
@@ -340,11 +348,13 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
       if (!b) throw new Error('nó b fora')
       const host = new Player()
       const room = await host.create(gatewayB, publicationId)
+      // A sala aberta no nó B (com socket), para a pergunta chegar ao registro.
+      await host.join(gatewayB, room.roomId, room.generation)
       const route = await fetch(`${c.url}/internal/v1/socket-route`, {
         method: 'POST',
         headers: internal({ 'content-type': 'application/json' }),
         body: JSON.stringify({
-          binding: (await status(b)).binding,
+          binding: await bindingOf(b),
           roomId: room.roomId,
           generation: room.generation,
         }),
@@ -353,6 +363,7 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
       expect(await route.json()).toEqual({
         error: { code: 'SERVICE_UNAVAILABLE', reason: 'registry-unavailable' },
       })
+      await host.room?.leave(true)
       await host.post(gatewayB, `/multiplayer/v1/rooms/${room.roomId}/close`, {
         generation: room.generation,
       })
@@ -369,7 +380,7 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     const room = await host.create(gatewayB, publicationId)
     const first = await host.join(gatewayA, room.roomId, room.generation)
     const oldBinding = first.claims.node
-    expect(oldBinding).toBe((await status(b)).binding)
+    expect(oldBinding).toBe(await bindingOf(b))
     expect(await slots(room.roomId)).toBe(1)
     // Release: o nó B (N-1) recebe SIGTERM e drena.
     await stopNode('b', 'SIGTERM')
@@ -400,7 +411,7 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     // O jogador pede admissão com a geração que conhecia e descobre a nova; o socket vai ao nó A.
     const back = await host.join(gatewayA, room.roomId, room.generation)
     expect(back.generation).toBe(room.generation + 1)
-    expect(back.claims.node).toBe((await status(a)).binding)
+    expect(back.claims.node).toBe(await bindingOf(a))
     expect(await openCopies(room.roomId)).toBe(1)
     expect(await slots(room.roomId)).toBe(1)
     // O nó B volta (processo novo, binding novo) e se anuncia do zero: capacidade livre do que

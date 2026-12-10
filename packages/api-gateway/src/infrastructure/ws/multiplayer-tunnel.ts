@@ -278,9 +278,12 @@ export function createMultiplayerSocketTransport(
         return { kind: 'refused', ...decision }
       }
       const destination = await deps.resolveNode(route, decision.claims, context.requestId)
-      if (closing || !destination.ok) {
+      if (closing) {
         decision.release()
-        if (closing) return unavailable
+        return unavailable
+      }
+      if (!destination.ok) {
+        decision.release()
         return {
           kind: 'refused',
           status: destination.status,

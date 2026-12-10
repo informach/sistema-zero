@@ -84,7 +84,7 @@ function ticket(overrides: Partial<TicketClaims> = {}, secretKey = key('upgrade-
 
 /** O que o serviço responde à pergunta "onde está o dono" (6.6): status e corpo JSON. */
 type RouteAnswer = { status: number; body: unknown }
-type RouteCall = { body: Record<string, unknown>; token: string | null }
+type RouteCall = { body: unknown; token: string | null }
 
 interface Upstream {
   port: number
@@ -118,7 +118,7 @@ function upstream(
       const url = new URL(request.url)
       if (url.pathname === '/healthz') return new Response('ok')
       if (url.pathname === '/internal/v1/socket-route' && request.method === 'POST')
-        return request.json().then((body: Record<string, unknown>) => {
+        return request.json().then((body: unknown) => {
           const call = { body, token: request.headers.get('x-internal-token') }
           state.routeCalls.push(call)
           const answered = answer(call)
