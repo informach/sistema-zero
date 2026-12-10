@@ -197,3 +197,16 @@ Studio/Pinta e validation-profile conferidos. Falta acompanhar o CI completo rem
 
 Base atual: staging `be09bb420a` e frente de QA até `4ad6b356fc`, integradas por merge.
 Fetch repetido no fechamento da integração: nenhum commit novo pendente. Nenhuma implantação feita.
+
+
+### Fechamento do review entre apps
+
+A primeira rodada de CI remoto identificou duas expectativas antigas do Admin sobre o nome da
+capacidade histórica de IA. Atualizadas para “Planejador com Zappy”, distinguindo-a do quadro
+manual. Revisão cruzada também corrigiu a régua duplicada do cartão do Pensa no Família:
+licença abre o quadro sem depender de IA. A prévia de produto fechado e os cartões Kids/Família
+agora descrevem registro livre de ideias, conservando os componentes atuais.
+O menu do Família segue a autorização do serviço para o Arquipélago, sem uma aparência extra
+por papel de equipe. Atualizados os testes antigos que esperavam moedas virtuais ilimitadas.
+Passaram mais 35 testes do Admin, 18 Kids, 15 Família e 19 de estudo/equipe, além do caso SQL
+real de saldo adulto sem transferência do saldo infantil. CI completo será repetido no SHA final.

@@ -471,7 +471,7 @@ describe('recursos das ferramentas', () => {
 
   test('aponta o que o servidor recusaria', () => {
     expect(toolPolicyIssues(['studio', 'pensa'])).toEqual([
-      'Pensa precisa de Zappy no Estúdio e no Pensa.',
+      'Planejador com Zappy precisa de Zappy no Estúdio e no Pensa.',
     ])
     expect(toolPolicyIssues(['studio', 'ai', 'pensa'])).toEqual([])
   })

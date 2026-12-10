@@ -1,14 +1,11 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { KidsLockedProduct } from './kids-locked-product'
 
-/**
- * O que a criança faz no Pensa, na ordem (Canvas "Estados", 20/10/2026). A prévia antiga
- * prometia "desenhar as telas e o fluxo do jogo", que o Pensa de hoje não faz.
- */
+/** A entrada manual do Pensa, independente da disponibilidade de IA no perfil. */
 const PREVIEW = [
-  { emoji: '1', text: 'Conte a ideia do jogo, escrevendo ou falando' },
-  { emoji: '2', text: 'Confira o plano que o Zappy monta com você' },
-  { emoji: '3', text: 'Construa uma missão de cada vez no Estúdio, no Pinta e no Molda' },
+  { emoji: '1', text: 'Registre ideias com palavras, desenhos e imagens' },
+  { emoji: '2', text: 'Ligue e organize as ideias no seu quadro' },
+  { emoji: '3', text: 'Retome o quadro e experimente outras possibilidades' },
 ] as const
 
 /**
@@ -32,8 +29,8 @@ export function KidsLockedPensa({
       title="Pensa"
       intro={
         earned
-          ? 'O Pensa já faz parte das suas ferramentas. Nada do que você planejou aqui se perde: tudo volta a abrir junto com o acesso à Comunidade.'
-          : 'No Pensa você conta a ideia de um jogo e o Zappy ajuda a dividir em missões. Depois, cada missão vira uma parte do jogo.'
+          ? 'O Pensa já faz parte das suas ferramentas. Suas ideias guardadas continuam aqui: tudo volta a abrir junto com o acesso à Comunidade.'
+          : 'No Pensa você tem um lugar para pensar, desenhar e organizar suas ideias. Pode mudar de ideia e retomar o quadro depois.'
       }
       preview={PREVIEW}
       numbered

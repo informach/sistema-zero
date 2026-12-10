@@ -412,7 +412,7 @@ describe('Recursos das ferramentas', () => {
     )
     expect(button('Salvar')?.disabled).toBe(true)
     await click(document.querySelector('#recurso-pensa-faisca'))
-    expect(text()).toContain('Faísca: Pensa precisa de Zappy no Estúdio e no Pensa.')
+    expect(text()).toContain('Faísca: Planejador com Zappy precisa de Zappy no Estúdio e no Pensa.')
     expect(button('Salvar')?.disabled).toBe(true)
     await click(document.querySelector('#recurso-ai-faisca'))
     expect(button('Salvar')?.disabled).toBe(false)

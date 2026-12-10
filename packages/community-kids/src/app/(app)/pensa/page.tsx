@@ -14,15 +14,8 @@ import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 
-/**
- * Pensa — produto vendável (igual ao Estúdio Completo): quem tem o produto planeja
- * seus jogos aqui; quem não, vê o recado gentil. O gate é resolvido no SERVIDOR
- * (sem acesso → o app nem é carregado). `pensa` = ref do produto (ver
- * `PENSA_ACCESS_REF` no member-shell). Acesso resolve pela CONTA (o responsável compra).
- *
- * São 4 estados: indisponível, sem o produto, produto comprado mas jornada abaixo
- * de Inventor(a), e acesso completo. O gate também é reaplicado no BFF.
- */
+/** A licença abre os quadros manuais em todas as faixas. O planejador antigo e a ajuda
+ * opcional conservam sua autorização de IA, idade e controles parentais próprios. */
 export default async function PensaPage({
   searchParams,
 }: {
