@@ -187,10 +187,10 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
         await sql`insert into auth.profile_consent_decisions(id,profile_id,policy_id,purpose,context_key,user_id,decision,sequence,guardian_authorization_version,authority_decision_ref,policy_version,text_version,text_sha256,request_id,request_hash,created_at)
           values(${decision},${profile},${policy},'conversational_ai','platform',${parent},'deny',1,1,${authority},'fixture-v1','fixture-v1',${digest},${randomUUID()},${digest},now())`
         await migrateAuthDatabase(url)
-        expect(
-          await sql`select id,author_kind,guardian_authorization_version,authority_decision_ref,owner_authorization_version
-          from auth.profile_consent_decisions where id=${decision}`,
-        ).toEqual([
+        expect([
+          ...(await sql`select id,author_kind,guardian_authorization_version,authority_decision_ref,owner_authorization_version
+          from auth.profile_consent_decisions where id=${decision}`),
+        ]).toEqual([
           {
             id: decision,
             author_kind: 'guardian',
@@ -199,9 +199,9 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
             owner_authorization_version: null,
           },
         ])
-        expect(
-          await sql`select id,author_kind,publication_slot from auth.consent_policies where id=${policy}`,
-        ).toEqual([{ id: policy, author_kind: 'guardian', publication_slot: null }])
+        expect([
+          ...(await sql`select id,author_kind,publication_slot from auth.consent_policies where id=${policy}`),
+        ]).toEqual([{ id: policy, author_kind: 'guardian', publication_slot: null }])
         const before = await journal(sql)
         await migrateAuthDatabase(url)
         expect(await journal(sql)).toEqual(before)

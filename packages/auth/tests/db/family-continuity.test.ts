@@ -117,6 +117,8 @@ describe.skipIf(!url)(
     test('o titular consente por conta própria e por texto próprio, preservando decisões históricas e a saída aos 25', async () => {
       const s = await setup(),
         db = fixture.connection.db
+      const parent = { userId: s.parent.userId, sessionId: s.parent.sessionId }
+      const owner = { userId: s.owner.userId, sessionId: s.owner.sessionId }
       const admin = await fixture.session()
       await db.update(users).set({ role: 'admin' }).where(eq(users.id, admin.userId))
       const policies = new DrizzleConsentPolicyRepository(db, () => new Date(), randomUUID)
@@ -171,7 +173,7 @@ describe.skipIf(!url)(
         .update(profiles)
         .set({ birthDate: `${new Date().getUTCFullYear() - 10}-01-01` })
         .where(eq(profiles.id, s.profile.id))
-      const old = await consents.record(s.parent, {
+      const old = await consents.record(parent, {
         ...base,
         decision: 'deny',
         policyId: parental.id,
@@ -182,26 +184,24 @@ describe.skipIf(!url)(
         state: 'pending',
         decisionRefs: [],
       })
-      expect(await rejectionOf(() => consents.record(s.parent, base))).toBeInstanceOf(Error)
-      expect(await rejectionOf(() => consents.recordAsOwner(s.parent, base))).toBeInstanceOf(Error)
+      expect(await rejectionOf(() => consents.record(parent, base))).toBeInstanceOf(Error)
+      expect(await rejectionOf(() => consents.recordAsOwner(parent, base))).toBeInstanceOf(Error)
       expect(
-        await rejectionOf(() =>
-          consents.recordAsOwner(s.owner, { ...base, policyId: parental.id }),
-        ),
+        await rejectionOf(() => consents.recordAsOwner(owner, { ...base, policyId: parental.id })),
       ).toBeInstanceOf(Error)
-      const allowed = await consents.recordAsOwner(s.owner, base)
+      const allowed = await consents.recordAsOwner(owner, base)
       expect(allowed).toMatchObject({
         userId: s.owner.userId,
         guardianAuthorizationVersion: null,
         authorityDecisionRef: null,
         ownerAuthorizationVersion: 1,
       })
-      expect(await consents.recordAsOwner(s.owner, base)).toEqual(allowed)
+      expect(await consents.recordAsOwner(owner, base)).toEqual(allowed)
       expect(await consents.current(selection)).toMatchObject({
         state: 'allowed',
         decisionRefs: [allowed.id],
       })
-      expect(await consents.reviewAsOwner(s.owner, selection)).toMatchObject({
+      expect(await consents.reviewAsOwner(owner, selection)).toMatchObject({
         ownDecision: { id: allowed.id },
         effective: { state: 'allowed' },
         canAllow: true,
@@ -219,7 +219,7 @@ describe.skipIf(!url)(
       const next = await publish('adult_learner', `${version}-2`)
       expect(await consents.current(selection)).toMatchObject({ state: 'pending' })
       expect((await policies.inspect(admin.userId, parental.id)).currentPolicyId).toBe(parental.id)
-      const denied = await consents.recordAsOwner(s.owner, {
+      const denied = await consents.recordAsOwner(owner, {
         ...base,
         requestId: randomUUID(),
         policyId: next.id,
@@ -236,7 +236,7 @@ describe.skipIf(!url)(
         .update(profiles)
         .set({ birthDate: `${new Date().getUTCFullYear() - 25}-01-01` })
         .where(eq(profiles.id, s.profile.id))
-      const withdrawn = await consents.recordAsOwner(s.owner, {
+      const withdrawn = await consents.recordAsOwner(owner, {
         ...base,
         requestId: randomUUID(),
         policyId: next.id,
@@ -275,7 +275,7 @@ describe.skipIf(!url)(
         .update(refreshTokenFamilies)
         .set({ revokedAt: new Date() })
         .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
-      expect(await rejectionOf(() => consents.reviewAsOwner(s.owner, selection))).toBeInstanceOf(
+      expect(await rejectionOf(() => consents.reviewAsOwner(owner, selection))).toBeInstanceOf(
         UnauthorizedError,
       )
     })
