@@ -10,6 +10,7 @@ import {
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -42,6 +43,7 @@ export async function pythonDistributionFixture(
     sourceAnalysis?: boolean
     namespaces?: boolean
     moduleProbes?: boolean
+    spriteProbes?: boolean
     capabilities?: readonly StudioProjectCapability[]
   } = {},
 ) {
@@ -84,7 +86,12 @@ export async function pythonDistributionFixture(
     features: [
       ...(options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE]),
       ...(options.namespaces ? [PYTHON_PUBLIC_NAMESPACE_FEATURE] : []),
-      ...(options.moduleProbes ? [PYTHON_PROJECT_MODULE_PROBES_FEATURE] : []),
+      ...(options.moduleProbes
+        ? [
+            PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+            ...(options.spriteProbes === false ? [] : [PYTHON_PROJECT_SPRITE_PROBES_FEATURE]),
+          ]
+        : []),
       ...(options.sourceAnalysis
         ? [
             PYTHON_BINDING_EVIDENCE_FEATURE,

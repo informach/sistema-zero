@@ -54,7 +54,7 @@ const release = await createStudioRuntimeRelease({
   kinds: ['classic', 'pro'],
   modes: ['blocks', 'bridge', 'code'],
   capabilities: ['execute'],
-  extensions: [],
+  extensions: [{ id: 'python-turtle', versions: ['1.0.0'] }],
   sourceTargets: ['browser', 'desktop'],
   requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
   artifacts: build.manifest.files.map(({ path, sha256 }) => ({ path, sha256 })),
@@ -107,8 +107,9 @@ for (const { wrong, renamedFiles } of [
     const texts =
       id === 'learner'
         ? {
-            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\nimport math as numeros\ndef raiz_por_modulo(x): return numeros.sqrt(x)\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}`,
-            [learnerHelper]: 'moeda=0\ndef juntar(x,y): return x+y\n',
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom ${learnerModule} import desenho as guardada\nfrom math import sqrt as raiz\nimport math as numeros\ndef raiz_por_modulo(x): return numeros.sqrt(x)\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ncaixa.desenho = {"x":1,"y":2}\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}`,
+            [learnerHelper]:
+              'import turtle as pincel\npincel.tracer(0,0)\nmoeda=0\ndesenho=pincel.Turtle()\ndef juntar(x,y): return x+y\n',
             [`src/${leftModule}/__init__.py`]: '',
             [`src/${leftModule}/${workerName}.py`]: `def ${methodName}(x): return x+1\n`,
             [`src/${rightModule}/__init__.py`]: '',
@@ -118,7 +119,8 @@ for (const { wrong, renamedFiles } of [
         : {
             'src/main.py':
               'import helper as ferramentas\nfrom helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nimport math as mathmod\ndef raiz_modelo(x): return mathmod.sqrt(x)\nimport left.worker as um\nimport right.worker as dois\nimport left as pacote\ndef original(x): return um.work(x)\ndef outra(x): return dois.work(x)\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
-            'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
+            'src/helper.py':
+              'import turtle as arte\nsaldo=0\nmodelo=arte.Turtle()\ndef somar(a,b): return a+b\n',
             'src/left/__init__.py': '',
             'src/left/worker.py': 'def work(x): return x+1\n',
             'src/right/__init__.py': '',
@@ -140,7 +142,7 @@ for (const { wrong, renamedFiles } of [
       version: 1,
       configuration: {
         runtime: selection,
-        extensions: [],
+        extensions: [{ id: 'python-turtle', version: '1.0.0' }],
         python: {
           entrypoint: id === 'learner' ? learnerEntrypoint : 'src/main.py',
           dependencyLock: {
@@ -371,6 +373,9 @@ for (const { wrong, renamedFiles } of [
   const sdkMember = resolve({ file: learnerEntrypoint, name: 'raiz_modelo', kind: 'function' })
   assert(sdkMember.status === 'mapped')
   assert.equal(sdkMember.name, 'raiz_por_modulo')
+  const sprite = resolve({ file: helperRole, name: 'modelo', kind: 'variable' })
+  assert(sprite.status === 'mapped')
+  assert.equal(sprite.name, 'desenho')
   const namespace = program('learner').namespace
   const probes = await prepareStudioPythonNamespaceProbes({
     snapshot: current.snapshot,
@@ -436,6 +441,19 @@ for (const { wrong, renamedFiles } of [
     ],
   })
   probes.push(...sdkMemberProbe)
+  const spriteProbes = await prepareStudioPythonNamespaceProbes({
+    snapshot: current.snapshot,
+    originalDeployment: deployment,
+    namespace,
+    requests: [
+      {
+        selector: { module: '__main__', path: ['caixa', sprite.name] },
+        recipe: { type: 'projectSprite' },
+      },
+      { selector: { module: '__main__', path: ['guardada'] }, recipe: { type: 'projectSprite' } },
+    ],
+  })
+  probes.push(...spriteProbes)
   const variableLookup = namespace.lookup(memberVariable)
   const functionLookup = namespace.lookup(memberFunction)
   assert(variableLookup.status === 'candidate' && functionLookup.status === 'candidate')
@@ -527,7 +545,7 @@ for (const { wrong, renamedFiles } of [
               result: StudioPythonMissionFrameObservationSchema,
             }),
           )
-          .length(9),
+          .length(11),
         report: z.unknown(),
       })
       .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
@@ -544,7 +562,9 @@ for (const { wrong, renamedFiles } of [
       wrappedFirst = observations[5],
       wrappedSecond = observations[6],
       packaged = observations[7],
-      sdkMemberObservation = observations[8]
+      sdkMemberObservation = observations[8],
+      currentSprite = observations[9],
+      copiedSprite = observations[10]
     assert(
       value?.type === 'projectValue' &&
         copied?.type === 'projectValue' &&
@@ -554,8 +574,17 @@ for (const { wrong, renamedFiles } of [
         wrappedFirst?.type === 'projectFunctionReturns' &&
         wrappedSecond?.type === 'projectFunctionReturns' &&
         packaged?.type === 'projectFunctionReturns' &&
-        sdkMemberObservation?.type === 'projectFunctionReturns',
+        sdkMemberObservation?.type === 'projectFunctionReturns' &&
+        currentSprite?.type === 'projectSprite' &&
+        copiedSprite?.type === 'projectSprite',
     )
+    assert.equal(currentSprite.observed.found, !wrong)
+    assert.equal(copiedSprite.observed.found, true)
+    assert(copiedSprite.observed.objectId && copiedSprite.observed.objectId > 0)
+    if (!wrong) assert.equal(currentSprite.observed.objectId, copiedSprite.observed.objectId)
+    else assert.equal(currentSprite.observed.objectId, undefined)
+    assert.equal(currentSprite.instances.length, 2)
+    assert.equal(copiedSprite.instances.length, 1)
     assert.deepEqual(value.observed, { found: true, value: 7 })
     assert.deepEqual(copied.observed, { found: true, value: 0 })
     const recipe = StudioPythonPlaytestRecipeSchema.parse({
@@ -687,7 +716,12 @@ for (const { wrong, renamedFiles } of [
       mappedFile: helperRole,
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
-      observations: 9,
+      observations: 11,
+      spriteFound: currentSprite.observed.found,
+      copiedSpriteFound: copiedSprite.observed.found,
+      sameSpriteHandle: !wrong
+        ? currentSprite.observed.objectId === copiedSprite.observed.objectId
+        : null,
       sdkMemberPassed: verdict[6]?.passed,
       packageInitializers,
       mappedMemberPaths: [memberVariable, memberFunction, packageMember],

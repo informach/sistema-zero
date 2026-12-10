@@ -63,6 +63,7 @@ export const StudioPythonMissionProbeSchema = z.discriminatedUnion('type', [
       .min(1)
       .max(EXECUTION_LIMITS.maxCases),
   }),
+  z.strictObject({ type: z.literal('projectSprite'), address: StudioPythonModuleAddressSchema }),
 ])
 export type StudioPythonMissionProbe = z.infer<typeof StudioPythonMissionProbeSchema>
 const sprite = z
@@ -90,6 +91,12 @@ export const StudioPythonMissionObservationSchema = z.discriminatedUnion('type',
     type: z.literal('projectFunctionReturns'),
     address: StudioPythonModuleAddressSchema,
     instances: StudioPythonModuleInstancesSchema,
+  }),
+  z.strictObject({
+    type: z.literal('projectSprite'),
+    address: StudioPythonModuleAddressSchema,
+    instances: StudioPythonModuleInstancesSchema,
+    observed: sprite,
   }),
 ])
 export type StudioPythonMissionObservation = z.infer<typeof StudioPythonMissionObservationSchema>
@@ -126,8 +133,12 @@ export function verifyStudioPythonMissionObservation(
   )
     throw new Error('A observação omitiu ou trocou os casos da função Python.')
   if (
-    (result.type === 'projectValue' || result.type === 'projectFunctionReturns') &&
-    (probe.type === 'projectValue' || probe.type === 'projectFunctionReturns') &&
+    (result.type === 'projectValue' ||
+      result.type === 'projectFunctionReturns' ||
+      result.type === 'projectSprite') &&
+    (probe.type === 'projectValue' ||
+      probe.type === 'projectFunctionReturns' ||
+      probe.type === 'projectSprite') &&
     (!sameStudioPythonModuleAddress(result.address, probe.address) ||
       result.instances.length !== probe.address.modules.length)
   )

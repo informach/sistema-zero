@@ -333,6 +333,32 @@ class ModuleRegistryTests(unittest.TestCase):
                 p.observer.observe({'type':'projectSprite','address':invalid})
             self.assertEqual(calls,[])
 
+    def test_issued_sprite_handles_prevent_reuse_and_have_a_bounded_lifetime(self):
+        import gc, weakref
+        with Project({'src/main.py':'class Item: pass\nsprite=Item()'}) as p:
+            p.execute()
+            p.observer._sprite_identity=lambda value: id(value)
+            reference=weakref.ref(p.main.sprite)
+            address=p.address(['sprite'])
+            p.observer.observe({'type':'projectSprite','address':address})
+            del p.main.sprite
+            gc.collect()
+            self.assertIsNotNone(reference())
+            for _ in range(511):
+                p.main.sprite=object()
+                p.observer.observe({'type':'projectSprite','address':address})
+            p.main.sprite=object()
+            with self.assertRaises(RuntimeError):
+                p.observer.observe({'type':'projectSprite','address':address})
+        with Project({'src/main.py':'sprite=object()'}) as p:
+            p.execute()
+            p.observer._sprite_identity=lambda value: 7
+            address=p.address(['sprite'])
+            p.observer.observe({'type':'projectSprite','address':address})
+            p.main.sprite=object()
+            with self.assertRaises(RuntimeError):
+                p.observer.observe({'type':'projectSprite','address':address})
+
     def test_file_budget_does_not_break_legacy_execution(self):
         files = {'src/main.py': 'score = 7'}
         files.update({f'src/unused{i}.py': '' for i in range(REGISTRY.MAX_FILES)})

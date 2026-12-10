@@ -1742,3 +1742,71 @@ test('a compiler advertising member evidence cannot omit the native access table
   expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
   expect(f.calls.filter((path) => path === '/v1/python/sdk-curations')).toHaveLength(0)
 })
+
+test('private sprite preparation maps renamed own-module storage without claiming that the object is rendered', async () => {
+  const f = await fixture(true, 'supported')
+  const model = structuredClone(f.project)
+  f.project.python.entrypoint = 'play.py'
+  f.project.tree = {
+    'play.py': { kind: 'file', content: 'import calculo as caixa\n' },
+    'calculo.py': { kind: 'file', content: 'desenho=object()\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  model.python.entrypoint = 'main.py'
+  model.tree = {
+    'main.py': { kind: 'file', content: 'import helper as ferramentas\n' },
+    'helper.py': { kind: 'file', content: 'modelo=object()\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Facts required')
+        const learner = input.id === 'learner'
+        const main = file.path === (learner ? 'play.py' : 'main.py')
+        const graph = namespaceGraph(main ? (learner ? 'calculo' : 'helper') : undefined)
+        graph.symbols[0]!.name = main
+          ? learner
+            ? 'caixa'
+            : 'ferramentas'
+          : learner
+            ? 'desenho'
+            : 'modelo'
+        file.structure.bindings = graph
+      }
+    const sources = output.inputs.flatMap((input) => input.files)
+    const unique = new Set(sources.map((file) => file.sha256)).size
+    output.compilation = { uniqueSources: unique, cacheHits: sources.length - unique }
+    return output
+  })
+  const lease = await f.namespaceService.analyze({
+    ...f.input,
+    references: f.makeReferences(model, model),
+  })
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'helper.py', name: 'modelo', kind: 'variable' },
+        probe: { type: 'projectSprite' },
+      },
+    ])
+    expect(result.probes).toMatchObject([
+      {
+        lookupIndex: 0,
+        probe: {
+          type: 'projectSprite',
+          address: { path: ['desenho'], modules: [{ name: 'calculo', file: 'calculo.py' }] },
+        },
+      },
+    ])
+    expect(result).not.toHaveProperty('passed')
+    expect(result).not.toHaveProperty('objectId')
+    await lease.attest([result])
+    const forged = structuredClone(result)
+    forged.probes![0]!.probe.address.path[0] = 'modelo'
+    await expect(lease.attest([forged])).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+})

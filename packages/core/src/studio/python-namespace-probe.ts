@@ -7,13 +7,18 @@ import { StudioPythonModuleAddressSchema } from './python-module-probe'
 import type { prepareStudioPythonNamespace } from './python-namespace'
 import { StudioPythonModuleNameSchema } from './python-namespace-sdk'
 import { verifyStudioPythonDeployment } from './python-runtime-distribution'
-import { PYTHON_PROJECT_MODULE_PROBES_FEATURE } from './python-runtime-features'
+import {
+  PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+} from './python-runtime-features'
 
 const valueProbe = StudioPythonMissionProbeSchema.options[3]
 const functionProbe = StudioPythonMissionProbeSchema.options[4]
+const spriteProbe = StudioPythonMissionProbeSchema.options[5]
 /** Private host recipe. Expected answers and caller-supplied addresses are forbidden. */
 export const StudioPythonNamespaceProbeRecipeSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('projectValue') }),
+  z.strictObject({ type: z.literal('projectSprite') }),
   z.strictObject({
     type: z.literal('projectFunctionReturns'),
     id: functionProbe.shape.id,
@@ -78,6 +83,11 @@ export async function prepareStudioPythonNamespaceProbes(input: {
     !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE)
   )
     unavailable()
+  if (
+    requests.some((item) => item.recipe.type === 'projectSprite') &&
+    !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE)
+  )
+    unavailable()
   const files = new Map(snapshot.files.map((file) => [file.path, file]))
   return requests.map(({ selector: request, recipe }) => {
     const { lookup, owners } = trace(request)
@@ -116,6 +126,7 @@ export async function prepareStudioPythonNamespaceProbes(input: {
       path: request.path,
       modules: witnesses,
     })
+    if (recipe.type === 'projectSprite') return spriteProbe.parse({ ...recipe, address })
     return recipe.type === 'projectValue'
       ? valueProbe.parse({ ...recipe, address })
       : functionProbe.parse({ ...recipe, address })
