@@ -180,7 +180,7 @@ export const CURSO_PAIS_AUTISMO_PRESENTE: GuiaPaisCopy = {
       {
         pergunta: 'Onde eu assisto?',
         resposta:
-          'Na área dos pais da sua conta do Sistema Zero Kids, no menu Cursos para pais. Você entra com o e-mail da compra e um código que chega nesse e-mail, sem precisar criar senha. Dá para assistir no computador ou no celular.',
+          'Na área dos pais da sua conta do Sistema Zero Kids, no menu Cursos para pais. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
       },
       {
         pergunta: 'Já tenho conta no Sistema Zero Kids. Preciso de outra?',
