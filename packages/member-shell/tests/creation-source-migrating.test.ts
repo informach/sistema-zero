@@ -211,7 +211,7 @@ describe('fila das criações com a fonte pausada', () => {
 })
 
 describe('fila causal do Pinta com a fonte pausada', () => {
-  test('o erro leva o motivo e a espera pedida; outros 503 não', async () => {
+  test('preserva motivo e Retry-After sem tratar outros 503 como migração', async () => {
     const answer = (reason: string, headers: Record<string, string> = {}) =>
       createPintaCausalCloud({
         viewerId: 'perfil-1',
@@ -242,7 +242,12 @@ describe('fila causal do Pinta com a fonte pausada', () => {
       await refusal(answer(PINTA_CAUSAL_SOURCE_MIGRATING, { 'retry-after': '0' })),
     ).toMatchObject({ retryAfterMs: 1000 })
     const other = await refusal(answer('unavailable', { 'retry-after': '12' }))
-    expect(other).toMatchObject({ status: 503, reason: 'unavailable' })
-    expect((other as PintaCausalRequestError).retryAfterMs).toBeUndefined()
+    expect(other).toMatchObject({ status: 503, reason: 'unavailable', retryAfterMs: 12_000 })
+    // A migração tem espera padrão própria; erro transitório sem cabeçalho usa a fila limitada.
+    expect(await refusal(answer('unavailable'))).toMatchObject({
+      status: 503,
+      reason: 'unavailable',
+      retryAfterMs: undefined,
+    })
   })
 })
