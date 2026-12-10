@@ -286,3 +286,17 @@ Pensa E2E passou typecheck depois do ensaio nativo. Oito percursos do mapa repet
 o ajuste de legendas passaram em 1,1 min. Staging foi integrada até `e363186c2e`, incluindo
 as correções da ajuda escolar E-7 (`d01cbddbb9`), sem conflito e sem perder a faixa das aulas.
 A próxima rodada completa valida esse conjunto consolidado; nenhuma implantação desta frente.
+
+### Revisão da celebração dos blocos (AC-04)
+
+A conferência do chrome global encontrou um caminho em que essenciais silenciosos poderiam
+entrar no anúncio da próxima conquista de curso: o watcher usa revisão de curso, mas lia a união
+completa para montar o ganho. Reproduzido com teste falhando; a leitura de celebração agora pede
+explicitamente a origem `course`, por query validada na rota existente. É leitura pura, sem
+conceder nem instalar; as consultas de paleta/instalação continuam usando curso + faixa.
+Nenhuma nova regra de exclusividade ou de compatibilidade foi criada.
+
+Passaram 49 testes de concessão/retenção/rotas e 12 do watcher/BFF, incluindo isolamento da
+nova leitura e recusa de origem inválida. Biome dos oito arquivos passou. A rodada remota
+`48573670501` será substituída para incluir esta correção; o resultado final deve apontar o novo
+SHA, e não extrapolar os grupos aprovados da rodada anterior. Typecheck local Members em curso.

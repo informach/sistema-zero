@@ -112,3 +112,13 @@ test('conta adulta recebe Realizador sem histórico infantil', async () => {
   await f.service.execute('adult', 'adult', 'adult')
   expect(f.frozen.map((grant) => grant.band)).toEqual(['realizador'])
 })
+
+test('celebração de curso não inclui essenciais, mesmo depois de confirmados no acervo', async () => {
+  const f = fixture('construtor')
+  await f.service.execute('child', 'kids', 'account')
+  const celebration = await f.service.read('child', 'kids', { source: 'course' })
+  expect(celebration.blocks).toEqual(f.course[0]!.blocks)
+  expect(celebration.blocks).not.toContain('sz_g2d_setup_stage')
+  expect((await f.service.read('child', 'kids')).blocks).toContain('sz_g2d_setup_stage')
+  expect(f.writes()).toBe(1)
+})

@@ -17,7 +17,7 @@ export async function GET() {
     return Response.json({ error: { code: 'FORBIDDEN' } }, { status: 403 })
   }
 
-  const unlocks = await getStudioUnlocksReadonly().catch(() => null)
+  const unlocks = await getStudioUnlocksReadonly({ source: 'course' }).catch(() => null)
   if (!unlocks) {
     return Response.json({ error: { code: 'UPSTREAM_UNAVAILABLE' } }, { status: 503 })
   }
