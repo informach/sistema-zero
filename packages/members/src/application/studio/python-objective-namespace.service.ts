@@ -253,6 +253,21 @@ export class PythonObjectiveNamespaceService {
         originalDeployments.set(selection.manifestSha256, deployment)
         return deployment
       }
+      const probeDeployment = async (
+        id: StudioPythonSourceInputId,
+        recipes: readonly StudioPythonNamespaceProbeRecipe[],
+      ) => {
+        if (!recipes.length) return undefined
+        const deployment = await originalDeployment(id)
+        if (
+          !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE) ||
+          (recipes.some((recipe) => recipe.type === 'projectSprite') &&
+            (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
+              !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE)))
+        )
+          throw new StudioPythonProjectCheckUnavailableError()
+        return deployment
+      }
       const curate = async (id: StudioPythonSourceInputId, names: string[]) => {
         const target = batch.inputs.find((item) => item.id === id)?.snapshot
         if (!target) throw new StudioPythonProjectCheckUnavailableError()
@@ -362,15 +377,10 @@ export class PythonObjectiveNamespaceService {
                   },
                 ],
           )
-          const deployment = recipeRequests.length ? await originalDeployment(id) : undefined
-          if (
-            deployment &&
-            (!deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE) ||
-              (recipeRequests.some((item) => item.recipe.type === 'projectSprite') &&
-                (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
-                  !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE))))
+          const deployment = await probeDeployment(
+            id,
+            recipeRequests.map((item) => item.recipe),
           )
-            throw new StudioPythonProjectCheckUnavailableError()
           const facts = new Map(analysis.files.map((file) => [file.path, file.structure?.bindings]))
           let lease = sdkLeases.get(id) ?? (await curate(id, []))
           for (;;) {
@@ -519,16 +529,10 @@ export class PythonObjectiveNamespaceService {
                 : StudioPythonNamespaceProbeRecipeSchema.parse(copyStudioProjectJson(probe))
             return { reference, target: undefined, recipe, lookupIndex, storageFile: undefined }
           })
-          if (selections.some((item) => item.recipe)) {
-            const deployment = await originalDeployment('learner')
-            if (
-              !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE) ||
-              (selections.some((item) => item.recipe?.type === 'projectSprite') &&
-                (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
-                  !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE)))
-            )
-              throw new StudioPythonProjectCheckUnavailableError()
-          }
+          await probeDeployment(
+            'learner',
+            selections.flatMap((item) => (item.recipe ? [item.recipe] : [])),
+          )
           const references = report.inputs.flatMap((item) =>
             item.id === 'learner' ? [] : [{ id: item.id }],
           )
@@ -917,6 +921,11 @@ export class PythonObjectiveNamespaceService {
               }),
             )
           try {
+            // Refuse unsupported probes before capturing any private SDK namespace.
+            await probeDeployment(
+              'learner',
+              requests.flatMap((item) => (item.probe ? [item.probe] : [])),
+            )
             for (const item of report.inputs) await resolveNamespace(item.id, [])
             const projects = () =>
               report.inputs.map((item) => {
