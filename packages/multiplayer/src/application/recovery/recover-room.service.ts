@@ -4,8 +4,10 @@ import type {
   RoomRuntime,
   RoomRuntimeFactory,
 } from '../../infrastructure/colyseus/room-runtime-factory'
+import { RoomArtifactUnavailable } from '../../infrastructure/origin/durable-room-artifacts'
 import type { JournalCipher } from '../../infrastructure/storage/journal-cipher'
 import type { RoomRuntimeStore } from '../rooms/room-runtime.store'
+import { RecoveryRefusal } from './checkpoint.service'
 import { loadJournal } from './replay-journal.service'
 
 /** O contrato da MP-23: a sala voltou nesta geração, ou fechou com motivo. */
@@ -73,7 +75,11 @@ export class RoomRecoveryService {
         name: error instanceof Error ? error.name : 'unknown',
         reason: (error as { reason?: unknown }).reason ?? null,
       })
-      return closed('recovery-failed')
+      // Chave fora do anel: o motivo diz qual (girar a chave sem manter a anterior perde a sala).
+      const keyUnknown =
+        (error instanceof RecoveryRefusal || error instanceof RoomArtifactUnavailable) &&
+        error.reason === 'key-unknown'
+      return closed(keyUnknown ? 'recovery-key-unknown' : 'recovery-failed')
     }
     const status = runtime.authority.status === 'lobby' ? 'lobby' : 'running'
     if (!(await this.deps.store.finishRecovery(opened.roomId, opened.generation, status))) {

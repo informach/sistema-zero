@@ -823,4 +823,27 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
         'MULTIPLAYER_SOCKET_URL',
       ])
   })
+
+  // Etapa 6.5: o bucket privado dos checkpoints, a credencial e o anel de chaves do diário, só no
+  // serviço do staging (atrás do portão) e nunca em produção.
+  test('6.5: as variáveis da retomada só no serviço Multiplayer do staging', async () => {
+    const retomada = [
+      'MP_CHECKPOINT_R2_BUCKET',
+      'MP_JOURNAL_KEYS',
+      'R2_ACCESS_KEY_ID',
+      'R2_ACCOUNT_ID',
+      'R2_SECRET_ACCESS_KEY',
+    ]
+    const multiplayer = (await servicesOf('staging', multiplayerId)).find(
+      (item) => item.name === 'multiplayer',
+    )
+    for (const name of retomada) expect(Object.keys(multiplayer?.env ?? {})).toContain(name)
+    for (const id of [undefined, ''])
+      expect((await servicesOf('staging', id)).some((item) => item.name === 'multiplayer')).toBe(
+        false,
+      )
+    expect(
+      (await servicesOf('production', multiplayerId)).some((item) => item.name === 'multiplayer'),
+    ).toBe(false)
+  })
 })

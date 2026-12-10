@@ -34,7 +34,8 @@ export class RecoveryRefusal extends Error {
       | 'journal-version'
       | 'journal-mismatch'
       | 'journal-repeated'
-      | 'journal-gap',
+      | 'journal-gap'
+      | 'key-unknown',
   ) {
     super(reason)
     this.name = 'RecoveryRefusal'

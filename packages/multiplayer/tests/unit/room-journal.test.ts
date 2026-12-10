@@ -17,7 +17,7 @@ import {
   RecoveryRefusal,
   RoomJournalWriter,
 } from '../../src/application/recovery/checkpoint.service'
-import { planReplay } from '../../src/application/recovery/replay-journal.service'
+import { loadJournal, planReplay } from '../../src/application/recovery/replay-journal.service'
 import {
   type JournalFrame,
   RecoveryMismatch,
@@ -25,8 +25,14 @@ import {
 } from '../../src/application/rooms/room-authority'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import { RoomKernelError } from '../../src/domain/ports/room-kernel.port'
-import { JournalCipher, SealedBlobRefused } from '../../src/infrastructure/storage/journal-cipher'
+import { loadEnv } from '../../src/infrastructure/config/env'
+import {
+  JournalCipher,
+  parseJournalKeys,
+  SealedBlobRefused,
+} from '../../src/infrastructure/storage/journal-cipher'
 import { inProcessKernels } from '../helpers/in-process-kernel'
+import { journalRing } from '../helpers/journal-keys'
 
 const SEED: KernelSeed = {
   public: [11, 22, 55, 66],
@@ -101,13 +107,13 @@ async function played(ticks: number, checkpointAt: number) {
 
 describe('diário e checkpoint da retomada (6.5)', () => {
   test('objeto truncado, de outra chave ou de outro lugar é recusado antes de decifrar', () => {
-    const cipher = new JournalCipher('segredo-de-teste-da-retomada-0001')
+    const cipher = new JournalCipher(parseJournalKeys(journalRing('k-a')))
     const sealed = cipher.seal(new Uint8Array([1, 2, 3, 4, 5]), 'rooms/a/g1/journal/1-1-x')
     const truncated = sealed.stored.slice(0, 3)
     expect(refusalOf(() => cipher.open(truncated, sealed, 'rooms/a/g1/journal/1-1-x'))).toBe(
       'blob-hash',
     )
-    const other = new JournalCipher('outro-segredo-de-teste-da-retomada')
+    const other = new JournalCipher(parseJournalKeys(journalRing('k-b')))
     expect(refusalOf(() => other.open(sealed.stored, sealed, 'rooms/a/g1/journal/1-1-x'))).toBe(
       'blob-key',
     )
@@ -118,6 +124,78 @@ describe('diário e checkpoint da retomada (6.5)', () => {
     expect(cipher.open(sealed.stored, sealed, 'rooms/a/g1/journal/1-1-x')).toEqual(
       new Uint8Array([1, 2, 3, 4, 5]),
     )
+  })
+
+  test('rotação: a chave atual cifra, a anterior ainda decifra; chave fora do anel é recusa', async () => {
+    expect(() => parseJournalKeys('sem-separador')).toThrow()
+    expect(() => parseJournalKeys(`k-a:${Buffer.alloc(16).toString('base64')}`)).toThrow()
+    expect(() => parseJournalKeys(`${journalRing('k-a')},${journalRing('k-a')}`)).toThrow()
+    const key = 'rooms/a/g1/checkpoint/5-x'
+    const old = new JournalCipher(parseJournalKeys(journalRing('k-old')))
+    const sealed = old.seal(new Uint8Array([9, 8, 7]), key)
+    expect(sealed.keyId).toBe('k-old')
+    // Girou: a nova cifra o que vem depois, a antiga continua no anel para as salas abertas.
+    const rotated = new JournalCipher(
+      parseJournalKeys(`${journalRing('k-new')},${journalRing('k-old')}`),
+    )
+    expect(rotated.open(sealed.stored, sealed, key)).toEqual(new Uint8Array([9, 8, 7]))
+    expect(rotated.seal(new Uint8Array([1]), key).keyId).toBe('k-new')
+    // A antiga saiu do anel: o lote dela não abre, e a retomada fecha com o motivo.
+    const dropped = new JournalCipher(parseJournalKeys(journalRing('k-new')))
+    expect(refusalOf(() => dropped.open(sealed.stored, sealed, key))).toBe('blob-key')
+    const objects = new Map([[key, sealed.stored]])
+    const blobs: CheckpointBlobStore = {
+      put: async () => {},
+      get: async (name) => objects.get(name) ?? null,
+      delete: async () => {},
+    }
+    const { blobRef: _ref, stored: _stored, ...meta } = { ...sealed, blobRef: key }
+    expect(
+      await loadJournal({
+        roomId: ROOM,
+        rulesHash: RULES_HASH,
+        kernelHash: 'b'.repeat(64),
+        rows: {
+          checkpoint: { ...meta, blobRef: key, generation: 1, seq: 5 },
+          batches: [],
+          operations: [],
+        },
+        blobs,
+        cipher: dropped,
+      }).then(
+        () => 'aceitou',
+        (error) => (error instanceof RecoveryRefusal ? error.reason : String(error)),
+      ),
+    ).toBe('key-unknown')
+  })
+
+  test('configuração: o bucket exige o anel próprio; `pendente` conta como ausente', () => {
+    const base = { MP_DATABASE_URL: 'postgres://teste', NODE_ENV: 'test' }
+    const r2 = {
+      MP_CHECKPOINT_R2_BUCKET: 'mp-checkpoints',
+      R2_ACCOUNT_ID: 'conta',
+      R2_ACCESS_KEY_ID: 'id',
+      R2_SECRET_ACCESS_KEY: 'segredo',
+    }
+    expect(() => loadEnv({ ...base, ...r2 })).toThrow('MP_JOURNAL_KEYS')
+    expect(() => loadEnv({ ...base, ...r2, MP_JOURNAL_KEYS: 'k-a:curta' })).toThrow(
+      'MP_JOURNAL_KEYS',
+    )
+    expect(loadEnv({ ...base, ...r2, MP_JOURNAL_KEYS: journalRing('k-a') }).MP_JOURNAL_KEYS).toBe(
+      journalRing('k-a'),
+    )
+    const pending = loadEnv({
+      ...base,
+      MP_CHECKPOINT_R2_BUCKET: 'pendente',
+      R2_ACCOUNT_ID: 'pendente',
+      R2_ACCESS_KEY_ID: '',
+      R2_SECRET_ACCESS_KEY: 'pendente',
+      MP_JOURNAL_KEYS: 'pendente',
+    })
+    expect([pending.MP_CHECKPOINT_R2_BUCKET, pending.MP_JOURNAL_KEYS]).toEqual([
+      undefined,
+      undefined,
+    ])
   })
 
   test('checkpoint truncado, de versão incompatível ou de outra sala é recusado', async () => {
@@ -266,7 +344,7 @@ describe('diário e checkpoint da retomada (6.5)', () => {
       kernelHash: (await inProcessKernels()).kernelHash,
       store,
       blobs,
-      cipher: new JournalCipher('segredo-de-teste-da-retomada-0001'),
+      cipher: new JournalCipher(parseJournalKeys(journalRing('k-a'))),
       durableSeq: 0,
       now: () => clock,
     })

@@ -11,6 +11,7 @@ import {
 } from '../../src/application/rooms/room-runtime.store'
 import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
+import { journalRing } from '../helpers/journal-keys'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import { key } from '../helpers/room-service'
 import {
@@ -82,7 +83,12 @@ async function scenario() {
   cleanups.push(() => rm(dir, { recursive: true, force: true }))
   const checkpoints = new FileCheckpointStore(dir)
   const fault = mortal()
-  const a = await startRooms({ rig, checkpoints, wrapRuntimeStore: fault.wrap })
+  const a = await startRooms({
+    rig,
+    checkpoints,
+    wrapRuntimeStore: fault.wrap,
+    journalKeys: journalRing('k-old'),
+  })
   let aStopped = false
   cleanups.push(async () => {
     if (!aStopped) await a.dispose()
@@ -112,9 +118,15 @@ async function scenario() {
     await a.dispose()
     return performance.now()
   }
-  const startB = async () => {
+  // Por padrão, B já girou a chave (a nova cifra; a de A continua no anel e decifra).
+  const startB = async (journalKeys = `${journalRing('k-new')},${journalRing('k-old')}`) => {
     // B não tem as regras na memória: só a cópia conferida no armazenamento privado.
-    const b = await startRooms({ rig, checkpoints, artifacts: new RegisteredArtifacts() })
+    const b = await startRooms({
+      rig,
+      checkpoints,
+      artifacts: new RegisteredArtifacts(),
+      journalKeys,
+    })
     cleanups.push(() => b.dispose())
     return b
   }
@@ -216,6 +228,27 @@ dbTest(
       select count(*)::integer as slots from multiplayer.author_room_slots
        where room_id=${roomId}`
     expect(free).toEqual({ slots: 0 })
+  },
+  120_000,
+)
+
+dbTest(
+  'chave do diário fora do anel do processo novo: recusa terminal com motivo, sem adivinhar',
+  async () => {
+    const { rig, roomId, crash, startB } = await scenario()
+    await crash()
+    rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
+    // A chave de A saiu do anel antes de as salas abertas terminarem.
+    await startB(journalRing('k-new'))
+    await untilAsync(
+      async () => (await roomRow(rig, roomId)).status === 'closed',
+      'sala encerrada',
+      RECOVERY_WINDOW_MS,
+    )
+    expect(await roomRow(rig, roomId)).toMatchObject({
+      generation: 2,
+      close_reason: 'recovery-key-unknown',
+    })
   },
   120_000,
 )

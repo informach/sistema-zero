@@ -28,7 +28,7 @@ import { loadCommittedKernel } from './infrastructure/simulation/committed-kerne
 import { type KernelPoolOptions, KernelProcessPool } from './infrastructure/simulation/process-pool'
 import { SocketAdmission } from './infrastructure/socket/socket-admission'
 import { FileCheckpointStore } from './infrastructure/storage/file-checkpoint-store'
-import { JournalCipher } from './infrastructure/storage/journal-cipher'
+import { JournalCipher, parseJournalKeys } from './infrastructure/storage/journal-cipher'
 import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
 import { createHttpApi } from './interfaces/http/api'
 
@@ -130,10 +130,12 @@ export function createApplication(
     processId,
   })
   const runtime = overrides.wrapRuntimeStore?.(baseRuntime) ?? baseRuntime
-  // A retomada (6.5): objetos cifrados com a chave derivada do segredo interno (HKDF, rótulo
-  // próprio). Sem armazenamento ou sem segredo, nada é durável e a sala sem dono fecha.
+  // A retomada (6.5): objetos cifrados com o anel de chaves próprio do diário (a primeira cifra, as
+  // anteriores decifram). Sem armazenamento ou sem chaves, nada é durável e a sala sem dono fecha.
   const blobs = checkpointStore(env, overrides.checkpoints)
-  const cipher = env.INTERNAL_API_TOKEN ? new JournalCipher(env.INTERNAL_API_TOKEN) : null
+  const cipher = env.MP_JOURNAL_KEYS
+    ? new JournalCipher(parseJournalKeys(env.MP_JOURNAL_KEYS))
+    : null
   const recoveryStorage: RoomRecoveryStorage | undefined =
     blobs && cipher
       ? {

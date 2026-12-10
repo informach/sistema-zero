@@ -26,6 +26,7 @@ import type {
 } from '../../src/domain/ports/room-origin-resolver.port'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
 import { UPGRADE_PROOF_HEADERS } from '../../src/infrastructure/socket/socket-admission'
+import { journalRing } from './journal-keys'
 import { createMultiplayerRig, type MultiplayerRig } from './rig'
 import { publicationBinding, teamActor } from './room-service'
 
@@ -174,6 +175,8 @@ export async function startRooms(
     rig?: MultiplayerRig
     /** O armazenamento privado da retomada (o mesmo para os dois processos). */
     checkpoints?: CheckpointBlobStore
+    /** O anel de chaves do diário (`MP_JOURNAL_KEYS`); o padrão é uma chave de teste. */
+    journalKeys?: string
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -190,6 +193,7 @@ export async function startRooms(
       MP_DATABASE_URL: rig.db.databaseUrl,
       DATABASE_POOL_MAX: 4,
       INTERNAL_API_TOKEN: INTERNAL_TOKEN,
+      MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
       ...(options.savedProjectStorageBaseUrl
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),

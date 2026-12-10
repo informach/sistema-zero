@@ -609,8 +609,17 @@ const common: Record<string, string[]> = {
     // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
     // não abre.
     'MP_SAVED_PROJECT_STORAGE_BASE_URL',
+    // Etapa 6.5 (retomada): o bucket PRIVADO do R2 dos checkpoints e do diário, a credencial do
+    // serviço e o anel de chaves próprio do diário (`id:base64`, a primeira cifra). Criar no painel
+    // (com `pendente` até o valor real, que conta como ausente) antes de esta lista chegar à
+    // origin; sem os valores reais, a retomada fica desligada.
+    'MP_CHECKPOINT_R2_BUCKET',
+    'MP_JOURNAL_KEYS',
     'NODE_ENV',
     'PORT',
+    'R2_ACCESS_KEY_ID',
+    'R2_ACCOUNT_ID',
+    'R2_SECRET_ACCESS_KEY',
   ],
 }
 

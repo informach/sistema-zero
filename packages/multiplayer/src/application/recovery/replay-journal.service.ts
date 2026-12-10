@@ -44,7 +44,10 @@ async function read(
   try {
     return cipher.open(stored, row, row.blobRef)
   } catch (error) {
-    // Objeto truncado, trocado ou de outra chave: nada dele é usado.
+    // Cifrado com uma chave que o anel não tem mais (ou nunca teve): recusa terminal com motivo.
+    if (error instanceof SealedBlobRefused && error.reason === 'blob-key')
+      throw new RecoveryRefusal('key-unknown')
+    // Objeto truncado, trocado ou de outro lugar: nada dele é usado.
     if (error instanceof SealedBlobRefused) throw new RecoveryRefusal(truncated)
     throw error
   }

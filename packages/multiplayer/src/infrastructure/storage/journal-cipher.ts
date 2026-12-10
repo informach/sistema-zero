@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto'
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 
 export interface SealedBlob {
   readonly stored: Uint8Array
@@ -19,28 +19,60 @@ export class SealedBlobRefused extends Error {
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
 
+export interface JournalKey {
+  readonly id: string
+  readonly key: Buffer
+}
+
+const KEY_ID = /^[a-z0-9][a-z0-9-]{0,31}$/
+
+/**
+ * O anel de chaves do diário (`MP_JOURNAL_KEYS`): `id:chave-base64` separados por vírgula, a
+ * PRIMEIRA cifra e as outras ainda decifram (rotação sem perder as salas abertas). Cada chave tem
+ * 32 bytes aleatórios e um id único; nada é derivado de outro segredo do serviço.
+ */
+export function parseJournalKeys(value: string): JournalKey[] {
+  const keys = value
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((item) => {
+      const separator = item.indexOf(':')
+      const id = item.slice(0, separator)
+      const key = Buffer.from(item.slice(separator + 1), 'base64')
+      if (separator < 1 || !KEY_ID.test(id) || key.byteLength !== 32)
+        throw new Error('Chave do diário inválida: use id:base64 de 32 bytes.')
+      return { id, key }
+    })
+  if (!keys.length) throw new Error('O anel de chaves do diário está vazio.')
+  if (new Set(keys.map((item) => item.id)).size !== keys.length)
+    throw new Error('Id de chave do diário repetido.')
+  return keys
+}
+
 /**
  * Cifra dos objetos privados da retomada: AES-256-GCM com nonce aleatório de 96 bits por objeto e
- * a chave do objeto como dado associado (um objeto não vale em outra chave). A chave vem do segredo
- * interno do serviço por HKDF com rótulo próprio (nunca a mesma chave do bilhete de upgrade); o
- * `keyId` identifica a derivação sem revelá-la. O SHA-256 é dos bytes guardados: confere objeto
+ * a chave do objeto como dado associado (um objeto não vale em outra chave). A chave atual do anel
+ * cifra; o id dela vai em cada lote e checkpoint (`key_id`), e as anteriores continuam decifrando.
+ * Id desconhecido é recusa terminal (`blob-key`). O SHA-256 é dos bytes guardados: confere objeto
  * truncado ou trocado antes de decifrar.
  */
 export class JournalCipher {
   readonly keyId: string
-  readonly #key: Buffer
+  readonly #current: Buffer
+  readonly #keys: ReadonlyMap<string, Buffer>
 
-  constructor(secret: string) {
-    if (secret.trim().length < 16) throw new Error('Segredo curto para a cifra do diário.')
-    this.#key = Buffer.from(
-      hkdfSync('sha256', secret, 'sistemazero-multiplayer', 'room-journal-aes-256-gcm-v1', 32),
-    )
-    this.keyId = `k1-${sha256(this.#key).slice(0, 16)}`
+  constructor(keys: readonly JournalKey[]) {
+    const current = keys[0]
+    if (!current) throw new Error('O anel de chaves do diário está vazio.')
+    this.keyId = current.id
+    this.#current = current.key
+    this.#keys = new Map(keys.map((item) => [item.id, item.key]))
   }
 
   seal(plain: Uint8Array, key: string): SealedBlob {
     const nonce = randomBytes(12)
-    const cipher = createCipheriv('aes-256-gcm', this.#key, nonce)
+    const cipher = createCipheriv('aes-256-gcm', this.#current, nonce)
     cipher.setAAD(Buffer.from(key, 'utf8'))
     const stored = new Uint8Array(Buffer.concat([cipher.update(plain), cipher.final()]))
     return {
@@ -61,9 +93,10 @@ export class JournalCipher {
   ): Uint8Array {
     if (stored.byteLength !== meta.storedBytes || sha256(stored) !== meta.blobHash)
       throw new SealedBlobRefused('blob-hash')
-    if (meta.keyId !== this.keyId) throw new SealedBlobRefused('blob-key')
+    const secret = this.#keys.get(meta.keyId)
+    if (!secret) throw new SealedBlobRefused('blob-key')
     try {
-      const decipher = createDecipheriv('aes-256-gcm', this.#key, Buffer.from(meta.nonce, 'hex'))
+      const decipher = createDecipheriv('aes-256-gcm', secret, Buffer.from(meta.nonce, 'hex'))
       decipher.setAAD(Buffer.from(key, 'utf8'))
       decipher.setAuthTag(Buffer.from(meta.tag, 'hex'))
       return new Uint8Array(Buffer.concat([decipher.update(stored), decipher.final()]))

@@ -4,14 +4,14 @@ import { canonicalRulesBytes, validateRules } from '@sistemazero/core/multiplaye
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
 import { roomOriginKey } from '../persistence/drizzle/room-origin'
-import type { JournalCipher } from '../storage/journal-cipher'
+import { type JournalCipher, SealedBlobRefused } from '../storage/journal-cipher'
 import type { SavedProjectArtifact, SavedProjectArtifacts } from './saved-project-artifacts'
 
 /** O projeto salvo inteiro cabe (o Estúdio admite até ~32 MiB de materiais); com folga. */
 const MAX_INFLATED_BYTES = 160 * 1024 * 1024
 
 export class RoomArtifactUnavailable extends Error {
-  constructor(readonly reason: 'missing' | 'mismatch') {
+  constructor(readonly reason: 'missing' | 'mismatch' | 'key-unknown') {
     super(reason)
     this.name = 'RoomArtifactUnavailable'
   }
@@ -87,7 +87,9 @@ export class DurableRoomArtifacts {
       const plain = this.deps.cipher.openStandalone(stored, key)
       const inflated = gunzipSync(plain, { maxOutputLength: MAX_INFLATED_BYTES })
       content = JSON.parse(inflated.toString('utf8'))
-    } catch {
+    } catch (error) {
+      if (error instanceof SealedBlobRefused && error.reason === 'blob-key')
+        throw new RoomArtifactUnavailable('key-unknown')
       throw new RoomArtifactUnavailable('mismatch')
     }
     const rules = validateRules(content?.rules)

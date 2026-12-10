@@ -224,14 +224,16 @@ dbTest(
     const { rig, rooms, store, roomId } = await setup()
     advance(rig, RECOVERY_WINDOW_MS + 1_000)
     const b = store(randomUUID())
-    // O banco é compartilhado: a varredura vê salas de outros testes, que este não toca.
-    const swept = await rooms.sweepAbandoned(async (id, generation) => {
+    // O banco é compartilhado: a varredura vê salas de outros testes, que este não toca nem conta;
+    // a prova é sobre a sala deste teste.
+    const outcomes: string[] = []
+    await rooms.sweepAbandoned(async (id, generation) => {
       if (id !== roomId) throw new RoomRefusal('STALE_GENERATION')
       const claim = await b.claimRecovery(id, generation)
-      if (claim.kind === 'claimed') throw new Error('não devia eleger depois do prazo')
+      outcomes.push(claim.kind)
       return { status: 'closed' as const }
     })
-    expect(swept.failed).toBe(0)
+    expect(outcomes).toEqual(['closed'])
     expect(await room(rig, roomId)).toMatchObject({
       status: 'closed',
       close_reason: 'recovery-expired',
