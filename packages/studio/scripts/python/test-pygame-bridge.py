@@ -231,6 +231,21 @@ screen.blit(player.image, player.rect)
 pygame.display.flip()
 assert id(player) not in pose_ids()
 
+# Custom instance methods run only as often as pygame itself calls them.
+# An observer must not consume this list before the native draw does.
+custom_calls = []
+def consume_sprites():
+    custom_calls.append(1)
+    return [player] if len(custom_calls) == 1 else []
+group.sprites = consume_sprites
+screen.fill('black')
+group.draw(screen)
+assert len(custom_calls) == 1, 'observing must not call a custom sprites() twice'
+assert screen.get_at((50, 60))[:3] == (255, 0, 0)
+pygame.display.flip()
+assert id(player) not in pose_ids(), 'custom enumeration has no SDK draw-identity promise'
+del group.sprites
+
 # A fully clipped draw is absent; repeated draws at different positions are ambiguous.
 player.rect.center = (-100, -100)
 group.draw(screen)
