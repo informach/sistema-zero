@@ -4,6 +4,28 @@ import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 mock.module('server-only', () => ({}))
 const { createMembersClient } = await import('../src/server/clients')
 
+test.each([
+  'adult',
+  'kids',
+] as const)('acompanhamento dos filhos usa o público kids também na experiência %s', async (audience) => {
+  const ids = [crypto.randomUUID(), crypto.randomUUID()]
+  const calls: unknown[] = []
+  const stopped = new Error('Transporte observado, sem resposta fictícia.')
+  const read = async <T>(path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+    calls.push([path, options])
+    throw stopped
+  }
+  const members = createMembersClient(
+    { gatewayFetch: read, gatewayFetchReadonly: read, gatewayFetchHmac: read },
+    { audience },
+  )
+
+  await expect(members.getChildrenStats(ids)).rejects.toBe(stopped)
+  expect(calls).toEqual([
+    ['/members/parents/children-stats', { query: { audience: 'kids', profileIds: ids.join(',') } }],
+  ])
+})
+
 test('clientes de curso preservam consulta/readonly e não mandam proprietário ou estado comercial', async () => {
   const calls: unknown[] = [],
     stopped = new Error('Transporte observado, sem resposta fictícia.'),
