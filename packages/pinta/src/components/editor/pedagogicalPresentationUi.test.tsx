@@ -1,0 +1,113 @@
+import { beforeEach, expect, test } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { useState } from 'react'
+import { COPY } from '../../core/copy'
+import { createPixelSpriteAsset, createVectorSpriteAsset } from '../../core/project'
+import { createMemoryPersistence } from '../../state/memoryPersistence'
+import { clearIdbMock } from '../../testing/idbMock'
+import { PintaApp } from '../PintaApp'
+import type { MapLevel } from './mapTools/mapLevels'
+import { MapLevelSelect } from './TilemapPanels'
+
+beforeEach(clearIdbMock)
+
+test('mapa adapta a faixa automaticamente e conserva a expansão durante a edição', () => {
+  function MapOptions({ band }: { band: 'faisca' | 'inventor' }) {
+    const [level, setLevel] = useState<MapLevel>('advanced')
+    return (
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('pinta', band)}>
+        <MapLevelSelect level={level} onChange={(next) => setLevel(next)} />
+        <output aria-label="Opções do mapa">{level}</output>
+      </CreatorPresentationProvider>
+    )
+  }
+  const view = render(<MapOptions band="faisca" />)
+  expect(screen.getByLabelText('Opções do mapa').textContent).toBe('start')
+  fireEvent.click(screen.getByRole('button', { name: 'Mais opções do mapa' }))
+  expect(screen.getByLabelText('Opções do mapa').textContent).toBe('advanced')
+  view.rerender(<MapOptions band="faisca" />)
+  expect(screen.getByLabelText('Opções do mapa').textContent).toBe('advanced')
+  view.rerender(<MapOptions band="inventor" />)
+  expect(screen.queryByRole('combobox') === null).toBe(true)
+  expect(screen.getByLabelText('Opções do mapa').textContent).toBe('advanced')
+})
+
+for (const kind of ['pixel', 'vector'] as const) {
+  test(`${kind}: descobrir e recolher preserva o instrumento escolhido e o documento`, async () => {
+    const asset =
+      kind === 'pixel'
+        ? createPixelSpriteAsset({ name: 'minha-obra', frameSize: 32 })
+        : createVectorSpriteAsset({ name: 'minha-obra', frameSize: 32 })
+    const persistence = createMemoryPersistence([asset])
+    render(
+      <PintaApp
+        persistence={persistence}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('pinta', 'faisca'),
+          initialAssetId: asset.id,
+        }}
+      />,
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+    )
+    const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
+    const lineName = COPY.tools.line
+    expect(toolbar.queryByRole('button', { name: lineName }) === null).toBe(true)
+    fireEvent.click(toolbar.getByRole('button', { name: 'Mais ferramentas' }))
+    fireEvent.click(toolbar.getByRole('button', { name: lineName }))
+    fireEvent.click(toolbar.getByRole('button', { name: 'Recolher ferramentas' }))
+    expect(toolbar.getByRole('button', { name: lineName }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+    expect(toolbar.getByRole('button', { name: lineName }).textContent?.includes(lineName)).toBe(
+      true,
+    )
+    expect((await persistence.listAllAssets()).find((item) => item.id === asset.id)).toEqual(asset)
+  })
+}
+
+test('Mais ferramentas não revela instrumento negado pela aula', async () => {
+  const asset = createPixelSpriteAsset({ name: 'aula', frameSize: 32 })
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence([asset])}
+      adapter={{
+        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+        initialAssetId: asset.id,
+        allowTools: ['pencil', 'eraser'],
+      }}
+    />,
+  )
+  await waitFor(() =>
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+  )
+  const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
+  fireEvent.click(toolbar.getByRole('button', { name: 'Mais ferramentas' }))
+  expect(toolbar.queryByRole('button', { name: COPY.tools.line }) === null).toBe(true)
+  expect(toolbar.getByRole('button', { name: COPY.tools.pencil }).style.minHeight).toBe('56px')
+})
+
+test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica', async () => {
+  const persistence = createMemoryPersistence()
+  render(
+    <PintaApp
+      persistence={persistence}
+      adapter={{ presentation: creatorPedagogicalPresentation('pinta', 'faisca') }}
+    />,
+  )
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+  )
+  const saved = await persistence.listAllAssets()
+  expect(saved.length).toBe(1)
+  expect(saved[0]?.name).toBe('meu-desenho')
+  expect(saved[0]?.kind).toBe('vector-background')
+  if (saved[0]?.kind === 'vector-background') expect(saved[0].shapes).toEqual([])
+})

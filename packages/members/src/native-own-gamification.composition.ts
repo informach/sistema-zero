@@ -21,6 +21,7 @@ export function createNativeOwnGamification(input: {
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({
+      includeTeamAccess: true,
       baseUrl: input.env.AUTH_BASE_URL,
       internalToken: input.env.AUTH_INTERNAL_TOKEN,
       clock: input.clock,

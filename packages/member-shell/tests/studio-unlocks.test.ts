@@ -24,7 +24,7 @@ test('JavaScript creation requires known JavaScript achievements, independently 
   for (const blocks of [['sz_js_array_push'], ['sz_py_pass', 'sz_html_ul']])
     expect(canShowJavaScriptCreation('member', blocks)).toBe(true)
   for (const role of ['staff', 'admin', 'superadmin'])
-    expect(canShowJavaScriptCreation(role, [])).toBe(true)
+    expect(canShowJavaScriptCreation(role, [])).toBe(false)
 })
 
 describe('Python creation offer follows earned language', () => {
@@ -43,9 +43,9 @@ describe('Python creation offer follows earned language', () => {
       expect(canShowPythonCreation('member', blocks)).toBe(true)
   })
 
-  test('retains the existing privileged preview without granting a learner by role name', () => {
+  test('staff needs the same earned language as an ordinary paid learner', () => {
     for (const role of ['admin', 'superadmin', 'staff'])
-      expect(canShowPythonCreation(role, [])).toBe(true)
+      expect(canShowPythonCreation(role, [])).toBe(false)
     for (const role of [undefined, '', 'member', 'god', 'ADMIN'])
       expect(canShowPythonCreation(role, [])).toBe(false)
   })

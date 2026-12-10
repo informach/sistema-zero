@@ -24,7 +24,7 @@ const FERRAMENTAS: Record<CreativeToolId, { descricao: string; cor: string }> = 
   'estudio-completo': { descricao: 'Monte jogos com blocos.', cor: '#1b5cf3' },
   pinta: { descricao: 'Desenhe personagens e cenários.', cor: '#6b3fd1' },
   molda: { descricao: 'Monte peças em 3D.', cor: '#0e7c86' },
-  pensa: { descricao: 'Planeje a ideia do seu jogo.', cor: '#d97a00' },
+  pensa: { descricao: 'Registre e organize suas ideias.', cor: '#d97a00' },
 }
 
 /** A ordem da prancha: Estúdio, Pinta, Molda e Pensa. */

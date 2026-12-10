@@ -1,3 +1,7 @@
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 /**
  * Componente raiz do Pinta — uncontrolled, navegação por ESTADO (sem router):
  * galeria ⇄ editor. O host só passa o `adapter` (tema/capabilities) e chama
@@ -518,50 +522,59 @@ export function PintaApp({
   return (
     <div
       data-pinta-theme={theme}
+      data-creator-reduced-motion={
+        resolvedAdapter.presentation?.supports.reducedMotion || undefined
+      }
       className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-pin-bg text-pin-text"
     >
-      <PintaAppProvider value={context}>
-        <ToastProvider>
-          <OpenFailureToast failure={openFailure} />
-          <InitialCanvasOpener canvas={initialCanvas} onOpen={openFitted} />
-          <InitialAssetOpener
-            onMissing={(id) => {
-              if (resolvedAdapter.taskSession?.progress.deliveries[0]?.creation.creationId === id) {
-                setMissingAssetId(id)
-              }
-            }}
-          />
-          {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
-              estreita): nunca cobre a paleta, as camadas nem a linha de animações. */}
-          <PensaMissionLayout
-            panel={
-              resolvedAdapter.taskSession ? (
-                <TaskBriefPanel
-                  session={sessaoDoGuia ?? resolvedAdapter.taskSession}
-                  outputMissing={taskOutputMissing}
-                  currentCreationId={view.screen === 'editor' ? view.assetId : null}
-                  onRecreate={recreateTaskAsset}
-                  onRelink={closeEditor}
-                  onReturn={returnToPlan}
-                />
-              ) : null
-            }
-          >
-            {view.screen === 'gallery' ? (
-              <GalleryScreen />
-            ) : view.focal ? (
-              <FocalEditorScreen
-                key={view.assetId}
-                focal={view.focal}
-                openComplete={() => openComplete(view.focal!)}
+      <CreatorPresentationProvider value={resolvedAdapter.presentation ?? null}>
+        <CreatorPresentationActionsProvider value={resolvedAdapter.presentationControls ?? null}>
+          <PintaAppProvider value={context}>
+            <ToastProvider>
+              <OpenFailureToast failure={openFailure} />
+              <InitialCanvasOpener canvas={initialCanvas} onOpen={openFitted} />
+              <InitialAssetOpener
+                onMissing={(id) => {
+                  if (
+                    resolvedAdapter.taskSession?.progress.deliveries[0]?.creation.creationId === id
+                  ) {
+                    setMissingAssetId(id)
+                  }
+                }}
               />
-            ) : (
-              // key por asset: trocar de desenho recria o editor (stores novas).
-              <EditorScreen key={view.assetId} assetId={view.assetId} fit={view.fit === true} />
-            )}
-          </PensaMissionLayout>
-        </ToastProvider>
-      </PintaAppProvider>
+              {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
+              estreita): nunca cobre a paleta, as camadas nem a linha de animações. */}
+              <PensaMissionLayout
+                panel={
+                  resolvedAdapter.taskSession ? (
+                    <TaskBriefPanel
+                      session={sessaoDoGuia ?? resolvedAdapter.taskSession}
+                      outputMissing={taskOutputMissing}
+                      currentCreationId={view.screen === 'editor' ? view.assetId : null}
+                      onRecreate={recreateTaskAsset}
+                      onRelink={closeEditor}
+                      onReturn={returnToPlan}
+                    />
+                  ) : null
+                }
+              >
+                {view.screen === 'gallery' ? (
+                  <GalleryScreen />
+                ) : view.focal ? (
+                  <FocalEditorScreen
+                    key={view.assetId}
+                    focal={view.focal}
+                    openComplete={() => openComplete(view.focal!)}
+                  />
+                ) : (
+                  // key por asset: trocar de desenho recria o editor (stores novas).
+                  <EditorScreen key={view.assetId} assetId={view.assetId} fit={view.fit === true} />
+                )}
+              </PensaMissionLayout>
+            </ToastProvider>
+          </PintaAppProvider>
+        </CreatorPresentationActionsProvider>
+      </CreatorPresentationProvider>
     </div>
   )
 }

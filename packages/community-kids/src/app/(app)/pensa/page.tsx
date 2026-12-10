@@ -1,10 +1,8 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { aiChatAllowed, parentAllowsAiChat } from '@sistemazero/member-shell/lib/ai-chat-controls'
+import { aiChatAllowed } from '@sistemazero/member-shell/lib/ai-chat-controls'
 import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
-import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
-import { KidsPensaAiOff } from '@/components/kids/kids-pensa-ai-off'
 import { KidsPensaUnavailable } from '@/components/kids/kids-pensa-unavailable'
 import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
@@ -16,21 +14,14 @@ import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 
-/**
- * Pensa — produto vendável (igual ao Estúdio Completo): quem tem o produto planeja
- * seus jogos aqui; quem não, vê o recado gentil. O gate é resolvido no SERVIDOR
- * (sem acesso → o app nem é carregado). `pensa` = ref do produto (ver
- * `PENSA_ACCESS_REF` no member-shell). Acesso resolve pela CONTA (o responsável compra).
- *
- * São 4 estados: indisponível, sem o produto, produto comprado mas jornada abaixo
- * de Inventor(a), e acesso completo. O gate também é reaplicado no BFF.
- */
+/** A licença abre os quadros manuais em todas as faixas. O planejador antigo e a ajuda
+ * opcional conservam sua autorização de IA, idade e controles parentais próprios. */
 export default async function PensaPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plano?: string; ajuda?: string }>
+  searchParams: Promise<{ plano?: string; ajuda?: string; quadro?: string; modo?: string }>
 }) {
-  const { plano, ajuda } = await searchParams
+  const { plano, ajuda, quadro, modo } = await searchParams
   // `session.id` = o PERFIL ativo (kids) → o Modo Missão semeia/abre o projeto do
   // Estúdio no MESMO namespace do IndexedDB que o /estudio usa (fase R do Pensa).
   // A posse do PINTA (produto à parte) só liga o "Desenhar no Pinta" das missões:
@@ -53,29 +44,7 @@ export default async function PensaPage({
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
   const tools = learnerTools(gam.body)
   if (!tools) return <ToolRouteRecado screen={KidsPensaUnavailable} />
-  const pensaInBand = hasTool(tools, 'pensa') && hasTool(tools, 'ai')
-  // Conversa com o Zappy desligada pelos pais ou pela regra do Zappy da escola (revisão da E6: a
-  // mesma régua `aiChatAllowed` do servidor). O motivo é da família ou da escola, não uma faixa que
-  // falta; os pais vêm primeiro, como na recusa do Members.
-  if (!aiChatAllowed(gam.body) && pensaInBand)
-    return (
-      <ToolRouteRecado
-        screen={
-          parentAllowsAiChat(gam.body) ? (
-            <KidsPensaAiOff schoolReason={gam.body?.schoolControls?.reason ?? 'indisponivel'} />
-          ) : (
-            KidsPensaAiOff
-          )
-        }
-      />
-    )
-  if (!pensaInBand) {
-    return (
-      <ToolRouteRecado
-        screen={<KidsBandLockedTool tool="pensa" opensAt={toolOpensAtBand('pensa', tools)} />}
-      />
-    )
-  }
+  const aiAllowed = hasTool(tools, 'pensa') && hasTool(tools, 'ai') && aiChatAllowed(gam.body)
   // Contar a ideia falando (14/10/2026): a MESMA régua da aula e dos Recados (criança, sem sessão
   // de suporte, fala ligada no servidor, escolha dos pais relida no PRÓPRIO perfil). Decisão dela:
   // sem interruptor à parte para o texto que vai ao Zappy — é a dúvida da criança sobre o jogo
@@ -87,6 +56,11 @@ export default async function PensaPage({
   const perfilDaFala = profile?.status === 200 ? profile.body?.profile : null
   return (
     <PensaClient
+      key={session?.id}
+      band={tools.band}
+      aiAllowed={aiAllowed}
+      initialBoardId={quadro ?? null}
+      initialPlanner={modo === 'planos'}
       viewerId={session?.id}
       voiceEnabled={perfilDaFala?.id === session?.id && perfilDaFala?.voiceInputEnabled === true}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}

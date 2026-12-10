@@ -5,6 +5,8 @@
  * "Caixa" pelo papel e pelo nome, então virar ladrilho não muda nenhuma consulta. `ink` pinta só
  * o ícone (a cor da forma); ligado (`pressed`), o ladrilho inteiro fica azul com a tinta clara.
  */
+
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { clsx } from 'clsx'
 import type { ButtonHTMLAttributes, CSSProperties, JSX, Ref } from 'react'
 import type { LucideIcon } from '../../ui/icons'
@@ -39,6 +41,13 @@ export function SceneTile({
   pressed?: boolean
   ref?: Ref<HTMLButtonElement>
 }): JSX.Element {
+  const presentation = useCreatorPresentation()
+  const resolvedStyle = {
+    ...style,
+    ...(ink ? { '--mld-tile-ink': ink } : {}),
+    ...(presentation?.supports.largeControls ? { minHeight: 56, minWidth: 56 } : {}),
+    ...(presentation?.supports.reducedMotion ? { transition: 'none' } : {}),
+  } as CSSProperties
   return (
     <button
       type={type ?? 'button'}
@@ -46,11 +55,16 @@ export function SceneTile({
       aria-pressed={pressed}
       data-tint={tint && ink ? '' : undefined}
       className={clsx('mld-tile', className)}
-      style={ink ? ({ ...style, '--mld-tile-ink': ink } as CSSProperties) : style}
+      style={resolvedStyle}
       {...props}
     >
       <Icon aria-hidden="true" />
-      <span className="mld-tile-label">{label}</span>
+      <span
+        className="mld-tile-label"
+        style={presentation?.supports.words === false ? { display: 'none' } : undefined}
+      >
+        {label}
+      </span>
       {dot && <span aria-hidden="true" className="mld-tile-dot" style={{ background: dot }} />}
     </button>
   )

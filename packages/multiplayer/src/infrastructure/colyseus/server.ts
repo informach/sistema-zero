@@ -87,6 +87,27 @@ export class RoomGateway {
     return created
   }
 
+  /**
+   * Abre no Colyseus deste processo a sala que a retomada (6.5) reconstruiu, com o mesmo segredo
+   * de uso único da criação. A conexão que chegar no meio espera a abertura.
+   */
+  async adopt(runtime: RoomRuntime): Promise<void> {
+    const roomId = runtime.opened.roomId.toLowerCase()
+    if (this.#creating.has(roomId) || (await this.#find(roomId)))
+      throw new RoomRefusal('STALE_GENERATION')
+    const creating = (async () => {
+      const token = randomUUID()
+      this.#pending.set(roomId, { token, runtime })
+      try {
+        await matchMaker.createRoom(AUTHORITATIVE_ROOM_NAME, { roomId, token })
+      } finally {
+        this.#pending.delete(roomId)
+      }
+    })().finally(() => this.#creating.delete(roomId))
+    this.#creating.set(roomId, creating)
+    await creating
+  }
+
   /** Encerra a sala aberta neste processo (o banco já fechou ou está fechando). */
   async shutdown(roomId: string, reason: string): Promise<void> {
     const room = await this.#find(roomId.toLowerCase())

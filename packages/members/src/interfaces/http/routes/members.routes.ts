@@ -392,10 +392,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   const usageActor = (headers: Record<string, string | undefined>) => ({
     userId: resolveUserId(headers),
     accountId: resolveAccountId(headers),
-    counted:
-      headers['x-auth-kids-context'] === 'student' &&
-      !headers['x-auth-impersonator-id'] &&
-      !isPrivilegedActor(headers),
+    counted: headers['x-auth-kids-context'] === 'student' && !headers['x-auth-impersonator-id'],
   })
   const zappyActorAccess = async (actor: {
     userId: string
@@ -561,7 +558,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // irmãos da mesma conta kids dividem o teto (o custo é por cliente, não por
       // perfil). Recusa é DOMÍNIO (200 + `allowed:false` + `scope`), não erro —
       // o BFF decide a UX (recado gentil do Zappy / fallback manual). Equipe
-      // (`isPrivilegedActor`) nunca é recusada, mas o uso é gravado (custo visível).
+      // usa a mesma cota da família paga; a dispensa comercial não cria créditos virtuais.
       .post(
         '/ai-usage/consume',
         async ({ headers, body, query }) => {
@@ -599,11 +596,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               credits,
             }
           }
-          return deps.consumeAiUsage.execute(
-            resolveAccountId(headers),
-            body.feature,
-            isPrivilegedActor(headers),
-          )
+          return deps.consumeAiUsage.execute(resolveAccountId(headers), body.feature, false)
         },
         { body: AiUsageConsumeBody, query: AudienceQuery },
       )
@@ -623,7 +616,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               throw new AccessDeniedError('Use sua conta adulta.')
             await deps.adultTools.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
           }
-          return deps.aiCredits.execute(resolveAccountId(headers), isPrivilegedActor(headers))
+          return deps.aiCredits.execute(resolveAccountId(headers), false)
         },
         { query: AudienceQuery },
       )

@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import * as Blockly from 'blockly/core'
 import type { JSX } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -118,6 +119,7 @@ function blocklyWorkspaceConfiguration(
   horizontalLayout: boolean,
   /** Container do canvas: de onde as cores do tema vigente são LIDAS. */
   root: Element | null,
+  largeControls = false,
 ): Blockly.BlocklyOptions {
   return {
     media: BLOCKLY_MEDIA_PATH,
@@ -129,7 +131,7 @@ function blocklyWorkspaceConfiguration(
     zoom: {
       controls: true,
       wheel: true,
-      startScale: horizontalLayout ? 0.8 : 1,
+      startScale: largeControls ? (horizontalLayout ? 1 : 1.15) : horizontalLayout ? 0.8 : 1,
       minScale: 0.4,
       maxScale: 1.8,
     },
@@ -361,6 +363,9 @@ export interface BlocklyPanelProps {
 const WorkspaceSearch = lazy(() => import('./WorkspaceSearch'))
 
 export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps): JSX.Element {
+  const presentation = useCreatorPresentation()
+  const largeControlsRef = useRef(presentation?.supports.largeControls ?? false)
+  largeControlsRef.current = presentation?.supports.largeControls ?? false
   const { blocksState, installedExtensions, projectMode, blocksHydration, projectToolsKey } =
     useProjectStore(
       useShallow((s) => ({
@@ -424,6 +429,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const onWorkspaceReadyRef = useRef(onWorkspaceReady)
   onWorkspaceReadyRef.current = onWorkspaceReady
   const [workspace, setWorkspace] = useState<Blockly.WorkspaceSvg | null>(null)
+  // Preference reads can finish after injection. Resize the same workspace; keep its blocks,
+  // undo history and the learner's voluntary zoom. Never reinject for a support change.
+  useEffect(() => {
+    if (!workspace || !presentation?.supports.largeControls) return
+    const horizontal = blocklyRef.current?.dataset.szToolboxLayout === 'horizontal'
+    const minimum = horizontal ? 1 : 1.15
+    if (workspace.scale < minimum) workspace.setScale(minimum)
+  }, [workspace, presentation?.supports.largeControls])
   // São dois invariantes diferentes. Um snapshot pode já estar aplicado/salvo
   // no workspace sem que a IR correspondente tenha sido reconstruída ainda.
   // Misturar os dois estados fazia um BLOCK_MOVE só-de-layout, entregue antes
@@ -1567,7 +1580,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     const horizontalToolbox = container.clientWidth < STUDIO_COMPACT_MAX_PX
     container.dataset.szToolboxLayout = horizontalToolbox ? 'horizontal' : 'vertical'
     const injected = Blockly.inject(container, {
-      ...blocklyWorkspaceConfiguration(studioThemeRef.current, horizontalToolbox, container),
+      ...blocklyWorkspaceConfiguration(
+        studioThemeRef.current,
+        horizontalToolbox,
+        container,
+        largeControlsRef.current,
+      ),
       toolbox: initialToolbox,
     })
     appliedToolboxRef.current = initialToolbox

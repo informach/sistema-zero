@@ -38,6 +38,8 @@ export interface PensaHostAdapter {
    * switches to read-only when the BFF answers `IMPERSONATION_READONLY`.
    */
   readOnly?: boolean
+  /** Optional AI only; existing projects and manual boards remain usable. */
+  aiAllowed?: boolean
   renderListen?: (reference: PensaNarratableRef) => ReactNode
   renderVoiceInput?: (input: {
     value: string

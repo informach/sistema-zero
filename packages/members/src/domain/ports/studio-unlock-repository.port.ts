@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseAudience } from '../course/course'
 import type { LearningOwner } from './learning-repository.port'
 
@@ -5,6 +6,21 @@ import type { LearningOwner } from './learning-repository.port'
 export interface StudioBlockGrant {
   courseId: string
   blocks: string[]
+}
+
+export interface StudioBandGrant {
+  band: AgeBand
+  version: number
+  blocks: string[]
+}
+
+export interface StudioBandGrantRepository {
+  listBandGrants(userId: string, audience: CourseAudience): Promise<StudioBandGrant[]>
+  freezeBandGrants(
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
+    audience: CourseAudience,
+    grants: readonly StudioBandGrant[],
+  ): Promise<void>
 }
 
 /**

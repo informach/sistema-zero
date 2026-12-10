@@ -124,10 +124,10 @@ describe('as ferramentas de quem aprende (T8)', () => {
       state: 'available',
       opensAt: null,
     })
-    // O Pensa pede o Pensa e o Zappy: os dois chegam no Construtor.
+    // O quadro livre abre em todas as faixas; a ajuda de IA conserva suas capacidades.
     expect(creativeToolState({ tool: 'pensa', owned: true, tools: faisca })).toEqual({
-      state: 'band-locked',
-      opensAt: 'construtor',
+      state: 'available',
+      opensAt: null,
     })
     expect(capabilityOpensAt(faisca, 'pro')).toBe('arquiteto')
     expect(capabilityOpensAt(faisca, 'studio')).toBeNull()
@@ -138,7 +138,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
       'unavailable',
     )
     expect(creativeToolState({ tool: 'molda', owned: true, tools: null }).state).toBe('unavailable')
-    // Uma política que nenhuma faixa à frente cumpre: travada, sem prometer faixa.
+    // A política do planejador não bloqueia o quadro manual.
     const semPensa = learnerToolsView({
       band: 'faisca',
       ageBand: 'faisca',
@@ -151,7 +151,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
       legacyJourney: [],
     })
     expect(creativeToolState({ tool: 'pensa', owned: true, tools: semPensa })).toEqual({
-      state: 'band-locked',
+      state: 'available',
       opensAt: null,
     })
     // O contrato confere a vista que o servidor manda.
@@ -179,7 +179,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
     // E não promete o Zappy para a faixa seguinte: ele chega com a idade.
     expect(faiscaNoConstrutor.upcoming.flatMap((step) => step.adds)).not.toContain('ai')
     expect(creativeToolState({ tool: 'pensa', owned: true, tools: faiscaNoConstrutor })).toEqual({
-      state: 'band-locked',
+      state: 'available',
       opensAt: null,
     })
     // Faísca de 5 anos numa turma Explorador: a turma seguinte (Construtor) não traz o Zappy, que

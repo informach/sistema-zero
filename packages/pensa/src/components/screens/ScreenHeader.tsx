@@ -1,3 +1,4 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import type { ReactNode } from 'react'
 import { HostBackLink, HostMenuButton, usePensaHostChrome } from '../hostChrome'
 import { ArrowLeftIcon } from '../icons'
@@ -31,6 +32,7 @@ export function ScreenHeader({
     <header className={`pz-head pz-head--${size}`}>
       <div className="pz-head__lead">
         {chrome?.menu ? <HostMenuButton menu={chrome.menu} /> : null}
+        <CreatorPresentationControls />
         {back ? (
           <button
             type="button"

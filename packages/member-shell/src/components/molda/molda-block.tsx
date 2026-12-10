@@ -1,5 +1,7 @@
 'use client'
 
+import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
+
 /**
  * Bloco de aula do MOLDA (29/11/2026): a oficina 3D embarcada, com UM modelo por bloco + perfil.
  * Espelha o `pinta-block` (rascunho local e na conta, "Outra versão", enviar com recado, expandir,
@@ -163,6 +165,13 @@ function MoldaBlockSession({
   fillHeight = false,
 }: MoldaBlockProps) {
   const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'molda',
+    band: player?.creatorBand ?? null,
+    viewerId: player?.viewerId ?? null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const pendingDelivery = useRef(new PendingLearningOperation())
   const { molda, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
@@ -721,6 +730,8 @@ function MoldaBlockSession({
           </div>
         ) : ready && MoldaLesson ? (
           <MoldaLesson
+            presentation={creatorPresentation.presentation}
+            presentationControls={creatorPresentation.controls}
             key={geracao}
             handleRef={handleRef}
             initialDocument={initialDocument}

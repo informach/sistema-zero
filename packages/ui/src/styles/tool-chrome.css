@@ -28,6 +28,82 @@
  * `--sz-kids-acao`.
  */
 
+@layer components {
+  .sz-tool-supports {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .sz-tool-supports summary {
+    list-style: none;
+  }
+  .sz-tool-supports summary::-webkit-details-marker {
+    display: none;
+  }
+  .sz-tool-supports__panel {
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 80;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: var(--sz-tool-border) solid var(--sz-tool-line);
+    border-radius: var(--sz-tool-radius-card);
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    font: 400 1rem / 1.5 var(--sz-tool-font-sans);
+    white-space: normal;
+    box-shadow: 0 4px 0 var(--sz-tool-degrau);
+  }
+  .sz-tool-supports__panel fieldset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .sz-tool-supports__panel legend {
+    font-family: var(--sz-tool-font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .sz-tool-supports__panel label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+  .sz-tool-supports__panel input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    accent-color: var(--sz-tool-accent);
+    margin: 0;
+  }
+  .sz-tool-supports__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .sz-tool-supports__audio-error {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 100%;
+    z-index: 80;
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    padding: 0.75rem;
+    border: var(--sz-tool-border) solid var(--sz-tool-line);
+    border-radius: var(--sz-tool-radius-card);
+    width: 18rem;
+    white-space: normal;
+  }
+}
+
 /* == geometria e constantes == (não mudam com o tema) */
 :root {
   /* O alvo das receitas NOVAS: 40px no mouse (a medida das telas-modelo) e 44px quando algum
@@ -1732,4 +1808,15 @@
   .sz-tool-mission-content__check h3 {
     color: color-mix(in oklab, var(--sz-tool-ok) 80%, var(--sz-tool-ink));
   }
+}
+
+/* A voluntary access support, scoped to this editor rather than the host page. */
+[data-creator-reduced-motion="true"],
+[data-creator-reduced-motion="true"] *,
+[data-creator-reduced-motion="true"] *::before,
+[data-creator-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms;
+  animation-iteration-count: 1;
+  transition-duration: 0.01ms;
+  scroll-behavior: auto;
 }

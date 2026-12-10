@@ -247,7 +247,12 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       content: { kind: 'coming_soon' },
     })
     const headers = staff
-      ? { ...authHeaders, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+      ? {
+          ...authHeaders,
+          'x-auth-user-role': 'staff',
+          'x-auth-user-status': 'active',
+          'x-consumer-id': 'admin-bff',
+        }
       : authHeaders
     if (staff) {
       const preview = await getState(app, lessonId, blockId, headers).then(readJson)
@@ -634,7 +639,12 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
         },
       ],
     })
-    const staff = { ...authHeaders, 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' }
+    const staff = {
+      ...authHeaders,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      'x-consumer-id': 'admin-bff',
+    }
     const certificateRequirements = async () => {
       const detail = await app
         .handle(
@@ -983,4 +993,22 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     } as never)
     expect(formativeQuiz.status).toBe(200)
   })
+})
+
+test('equipe no Família emite certificado pelo próprio estudo e sem modo de prévia', async () => {
+  const { app, courses, entitlements } = buildApp()
+  const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+  grantLifetime(entitlements, { userId: USER, courseRef: slug })
+  const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId)
+  for (const id of lessonIds) expect((await complete(app, id)).status).toBe(200)
+  const headers = {
+    ...authHeaders,
+    'x-auth-user-role': 'admin',
+    'x-auth-user-status': 'active',
+    'x-consumer-id': 'familia-bff',
+  }
+  const state = await getState(app, lessonId, blockId, headers).then(readJson)
+  expect(state.viewMode).toBe('study')
+  expect(state.eligible).toBe(true)
+  expect((await issue(app, lessonId, blockId, headers)).status).toBe(200)
 })

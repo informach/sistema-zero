@@ -1,10 +1,24 @@
 import { z } from 'zod'
+import { parseJournalKeys } from '../storage/journal-cipher'
 
 /**
  * Env do serviço Multiplayer. Fail-fast no boot. Em produção (e na staging, que também roda com
  * NODE_ENV=production) o token interno da borda é obrigatório. O banco é só `MP_DATABASE_URL`:
  * não há fallback para o banco de outro serviço.
  */
+/**
+ * Variável vazia, ou com o valor `pendente`, conta como ausente (a convenção do `ai`): a variável já
+ * pode existir no Railway, declarada em `.railway/variables.ts`, antes do valor real (a retomada
+ * fica desligada até lá).
+ */
+const pendingAsAbsent = <T extends z.ZodType<string>>(schema: T) =>
+  z.preprocess((value) => {
+    const trimmed = typeof value === 'string' ? value.trim() : value
+    return trimmed === '' || (typeof trimmed === 'string' && trimmed.toLowerCase() === 'pendente')
+      ? undefined
+      : trimmed
+  }, schema.optional())
+
 const EnvSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -20,6 +34,52 @@ const EnvSchema = z
      * origem "projeto salvo" fica recusada. https; http só em loopback fora da produção.
      */
     MP_SAVED_PROJECT_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
+    /**
+     * Retomada (6.5, MP-23): o bucket PRIVADO do R2 dos checkpoints e do diário (separado dos
+     * artefatos públicos), com a conta e a credencial do serviço. Os quatro juntos, ou nenhum: sem
+     * eles, nada é durável e a sala sem dono fecha. Fora da produção, `MP_CHECKPOINT_DIR` usa um
+     * diretório local.
+     */
+    MP_CHECKPOINT_R2_BUCKET: pendingAsAbsent(z.string().min(3).max(63)),
+    R2_ACCOUNT_ID: pendingAsAbsent(z.string().min(1)),
+    R2_ACCESS_KEY_ID: pendingAsAbsent(z.string().min(1)),
+    R2_SECRET_ACCESS_KEY: pendingAsAbsent(z.string().min(1)),
+    MP_CHECKPOINT_DIR: z.string().trim().min(1).optional(),
+    /**
+     * O anel de chaves do diário e dos checkpoints: `id:base64` (32 bytes) separados por vírgula;
+     * a primeira cifra e as outras ainda decifram. Só do diário: nada derivado de outro segredo.
+     */
+    MP_JOURNAL_KEYS: pendingAsAbsent(
+      z.string().refine(
+        (value) => {
+          try {
+            parseJournalKeys(value)
+            return true
+          } catch {
+            return false
+          }
+        },
+        { message: 'use id:base64 de 32 bytes, separados por vírgula, sem id repetido' },
+      ),
+    ),
+  })
+  .refine((env) => !env.MP_CHECKPOINT_R2_BUCKET || Boolean(env.MP_JOURNAL_KEYS), {
+    message: 'O bucket dos checkpoints exige MP_JOURNAL_KEYS',
+    path: ['MP_JOURNAL_KEYS'],
+  })
+  .refine(
+    (env) =>
+      !env.MP_CHECKPOINT_R2_BUCKET ||
+      Boolean(env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY),
+    {
+      message:
+        'O bucket dos checkpoints exige R2_ACCOUNT_ID, R2_ACCESS_KEY_ID e R2_SECRET_ACCESS_KEY',
+      path: ['MP_CHECKPOINT_R2_BUCKET'],
+    },
+  )
+  .refine((env) => env.NODE_ENV !== 'production' || !env.MP_CHECKPOINT_DIR, {
+    message: 'Em produção os checkpoints ficam no R2, nunca em diretório local',
+    path: ['MP_CHECKPOINT_DIR'],
   })
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.INTERNAL_API_TOKEN), {
     message: 'Em produção é obrigatório: INTERNAL_API_TOKEN',

@@ -154,7 +154,7 @@ export class NativeOwnGamificationService {
     }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
-    return withRanking && !staff ? { ...view, rankingUnavailable: true as const } : view
+    return withRanking ? { ...view, rankingUnavailable: true as const } : view
   }
   async vacation(
     actor: LearningDeliveryActor,

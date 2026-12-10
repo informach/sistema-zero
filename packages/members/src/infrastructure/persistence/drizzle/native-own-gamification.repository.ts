@@ -3,7 +3,6 @@ import {
   TRACK_REWARD_CELEBRATION_DAYS,
 } from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
-import { isTeamRole } from '@sistemazero/core/identity'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { eq, sql } from 'drizzle-orm'
 import type { AccessShadowService } from '../../../application/access-rights/access-shadow.service'
@@ -218,7 +217,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
       return {
         ...(await reader.execute(owner.userId, owner.accountId, {
           audience,
-          privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
+          privileged: false,
         })),
         trackRewards: await recentRewards(),
       }
@@ -326,7 +325,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
   ) {
     const owner = learningSubjectCoordinates(context.identity),
       audience = learningAudience(context.identity.kind),
-      privileged = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
+      privileged = context.commercialExempt,
       facts = await readNativeOwnMissionFacts(tx, context, write, budget, privileged),
       repo = new DrizzleGamificationRepository(tx, this.clock, budget),
       today = localDateSaoPaulo(new Date(context.assertCurrent())),

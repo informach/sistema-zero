@@ -33,6 +33,7 @@ import type { LearnerLegacyRecordedAccessService } from './learner-legacy-record
 import type { LearningExecutionActor } from './learning-lesson-authorization'
 import { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
+import { isStaffLearningPreviewActor } from './staff-learning-preview'
 
 export interface LearningCourseRequest {
   actor: LearningExecutionActor & { sessionExpiresAt?: string }
@@ -112,7 +113,7 @@ export class LearningCourseAuthorization {
     assertCurrent()
     // Study tokens deliberately retain the team's role. Only a regular SID requests
     // content preview; a Study must keep its profile and prove current access below.
-    if (actor.privileged && actor.regularSessionId !== undefined) {
+    if (isStaffLearningPreviewActor(actor)) {
       if (actor.userId !== actor.accountId) throw new AccessDeniedError()
       const sessionId = IdentityUuidSchema.parse(actor.regularSessionId),
         proof = await this.deps.preview.read({
@@ -182,8 +183,6 @@ export class LearningCourseAuthorization {
         course.modality === 'live'
       )
         throw new AccessDeniedError()
-      if (own.role && isTeamRole(own.role))
-        throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
       // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
       if (
         course.audience === 'kids' &&
@@ -191,40 +190,46 @@ export class LearningCourseAuthorization {
         course.origin !== 'shared_journey'
       )
         throw new AccessDeniedError()
-      const legacy = await this.deps.legacy.requireById(
-          actor.accountId,
-          course.id,
-          false,
-          actor.userId,
-          'course',
-          actor.session,
-        ),
-        state = legacy.entitlement.toSnapshot()
-      if (legacy.course.id !== course.id || legacy.course.version !== course.version)
-        throw new LearningIdentityUnavailableError()
-      if (
-        state.userId !== actor.userId ||
-        state.status !== 'active' ||
-        state.revokedAt ||
-        !legacy.entitlement.isActiveAt(new Date(assertCurrent()))
-      )
-        throw new AccessDeniedError()
-      period =
-        state.expiresAt || state.snapshot.accessPolicy?.mode === 'lifetime'
-          ? {
-              startsAt: state.snapshot.accessStartsAt ?? state.grantedAt.toISOString(),
-              endsAt: state.expiresAt?.toISOString() ?? null,
-            }
-          : null
-      if (state.expiresAt) deadline = Math.min(deadline, state.expiresAt.getTime())
-      access = { accessType: state.accessType, expiresAt: state.expiresAt?.toISOString() ?? null }
-      commerceAccessSource = {
-        entitlementId: state.id,
-        sourceKind: state.sourceKind,
-        sourceId: state.sourceId,
-        subscriptionId: state.subscriptionId,
+      if (own.role && isTeamRole(own.role)) {
+        access = { accessType: 'course', expiresAt: null }
+        period = null
+        accessReason = 'staff'
+      } else {
+        const legacy = await this.deps.legacy.requireById(
+            actor.accountId,
+            course.id,
+            false,
+            actor.userId,
+            'course',
+            actor.session,
+          ),
+          state = legacy.entitlement.toSnapshot()
+        if (legacy.course.id !== course.id || legacy.course.version !== course.version)
+          throw new LearningIdentityUnavailableError()
+        if (
+          state.userId !== actor.userId ||
+          state.status !== 'active' ||
+          state.revokedAt ||
+          !legacy.entitlement.isActiveAt(new Date(assertCurrent()))
+        )
+          throw new AccessDeniedError()
+        period =
+          state.expiresAt || state.snapshot.accessPolicy?.mode === 'lifetime'
+            ? {
+                startsAt: state.snapshot.accessStartsAt ?? state.grantedAt.toISOString(),
+                endsAt: state.expiresAt?.toISOString() ?? null,
+              }
+            : null
+        if (state.expiresAt) deadline = Math.min(deadline, state.expiresAt.getTime())
+        access = { accessType: state.accessType, expiresAt: state.expiresAt?.toISOString() ?? null }
+        commerceAccessSource = {
+          entitlementId: state.id,
+          sourceKind: state.sourceKind,
+          sourceId: state.sourceId,
+          subscriptionId: state.subscriptionId,
+        }
+        accessReason = legacy.accessReason
       }
-      accessReason = legacy.accessReason
     } else {
       if (
         actor.userId !== context.scope.identity.profileId ||

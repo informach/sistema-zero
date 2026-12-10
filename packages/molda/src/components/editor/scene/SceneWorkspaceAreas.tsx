@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useLayoutEffect, useRef } from 'react'
 import { COPY } from '../../../core/copy'
 import { SCENE_PAINT_COPY } from '../../../core/scenePaintCopy'
@@ -14,6 +15,11 @@ export function SceneWorkspaceAreas({
   workshop: ReturnType<typeof useSceneWorkshop>
 }) {
   const { can } = useMoldaToolAccess()
+  const presentation = useCreatorPresentation()
+  const simple =
+    presentation?.band === null ||
+    presentation?.band === 'faisca' ||
+    presentation?.band === 'explorador'
   const navigation = useRef<HTMLElement>(null)
   const previous = useRef(workshop.area)
   useLayoutEffect(() => {
@@ -100,6 +106,13 @@ export function SceneWorkspaceAreas({
           {areas.includes('materials') && (
             <SceneToolbarMenu>{buttons(['materials'])}</SceneToolbarMenu>
           )}
+        </>
+      ) : simple ? (
+        <>
+          {buttons(areas.filter((area) => area === workshop.area))}
+          <SceneToolbarMenu label="Mais opções">
+            {buttons(areas.filter((area) => area !== workshop.area))}
+          </SceneToolbarMenu>
         </>
       ) : (
         buttons(areas)

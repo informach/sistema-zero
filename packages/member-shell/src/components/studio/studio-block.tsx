@@ -18,6 +18,7 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
+import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
@@ -405,6 +406,13 @@ function LessonStudioBlockView({
   onAdmissionRetry?: () => void
 }) {
   const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'studio',
+    band: player?.creatorBand ?? null,
+    viewerId: player?.viewerId ?? null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const { estudio, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
   // Id estável por bloco E por PERFIL (`viewerId`): irmãos no mesmo navegador não misturam o
@@ -1488,6 +1496,8 @@ function LessonStudioBlockView({
           // StudioLesson já desliga terminal/IA/profissional/export; aqui o
           // aluno corta também as extensões (editor enxuto na aula).
           <StudioLesson
+            pedagogicalPresentation={creatorPresentation.presentation}
+            presentationControls={creatorPresentation.controls}
             key={studioVersion}
             ref={handleRef}
             initialProject={seed as Project}
@@ -1503,7 +1513,7 @@ function LessonStudioBlockView({
               professional: isProLesson,
               terminal: false,
               faisca: cena.faisca,
-              blockWords: cena.blockWords,
+              blockWords: true,
             }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}

@@ -63,7 +63,7 @@ function reply(
 async function handle(request: KernelRequest) {
   work = { setupMs: 0, stepMs: 0 }
   try {
-    if (request.op === 'open') {
+    if (request.op === 'open' || request.op === 'restore') {
       if (sims.has(request.room)) return reply(request, { ok: false, code: 'PROTOCOL_MISMATCH' })
       if (sims.size >= MAX_ROOMS_PER_PROCESS)
         return reply(request, { ok: false, code: 'CAPACITY_REACHED' })
@@ -82,6 +82,16 @@ async function handle(request: KernelRequest) {
         },
         observer,
       )
+      if (request.op === 'restore') {
+        // O kernel autentica o checkpoint (sala, regras, kernel e semente privada) antes de
+        // substituir o mundo; recusado, a sessão nem chega a existir.
+        try {
+          sim.restore(new Uint8Array(Buffer.from(request.payload.checkpoint, 'base64')))
+        } catch (error) {
+          sim.dispose()
+          throw error
+        }
+      }
       sims.set(request.room, sim)
       return reply(request, { ok: true, result: { publicState: JSON.stringify(sim.state) } })
     }
@@ -92,6 +102,13 @@ async function handle(request: KernelRequest) {
       return reply(request, { ok: true, result: null })
     }
     if (!sim) return reply(request, { ok: false, code: 'STALE_GENERATION' })
+    if (request.op === 'checkpoint') {
+      const bytes = sim.checkpoint()
+      return reply(request, {
+        ok: true,
+        result: { checkpoint: Buffer.from(bytes).toString('base64') },
+      })
+    }
     const result = sim.stepFrame(request.payload.frame)
     return reply(request, {
       ok: true,

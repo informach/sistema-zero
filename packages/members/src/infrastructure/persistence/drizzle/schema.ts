@@ -273,6 +273,51 @@ export function institutionalSubjectConstraints(
 }
 
 /** Profile and adult account IDs may coincide; their settings must remain independent. */
+export const pensaBoards = members.table(
+  'pensa_boards',
+  {
+    id: uuid('id').primaryKey(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectGeneration: text('subject_generation').notNull(),
+    title: varchar('title', { length: 120 }).notNull(),
+    revision: integer('revision').notNull(),
+    requestId: uuid('request_id').notNull(),
+    document: jsonb('document')
+      .$type<import('@sistemazero/core/pensa').PensaBoardDocument>()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('pensa_boards_subject_idx').on(t.subjectKind, t.subjectId, t.subjectGeneration),
+    check(
+      'pensa_boards_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and ${t.revision} > 0`,
+    ),
+  ],
+)
+export const pensaBoardVersions = members.table(
+  'pensa_board_versions',
+  {
+    boardId: uuid('board_id')
+      .notNull()
+      .references(() => pensaBoards.id, { onDelete: 'cascade' }),
+    revision: integer('revision').notNull(),
+    baseRevision: integer('base_revision').notNull(),
+    requestId: uuid('request_id').notNull(),
+    document: jsonb('document')
+      .$type<import('@sistemazero/core/pensa').PensaBoardDocument>()
+      .notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.boardId, t.revision] }),
+    unique('pensa_board_versions_request_uq').on(t.boardId, t.requestId),
+    check('pensa_board_versions_revision_ck', sql`${t.revision} > 0 and ${t.baseRevision} >= 0`),
+  ],
+)
+
 export const learningPreferences = members.table(
   'learning_preferences',
   {
@@ -2032,12 +2077,25 @@ export const studioBlockGrants = members.table(
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
-    courseId: uuid('course_id').notNull(),
+    courseId: uuid('course_id'),
+    sourceBand: text('source_band').$type<AgeBand>(),
+    sourceVersion: integer('source_version').notNull().default(1),
     blocks: jsonb('blocks').$type<string[]>().notNull(),
     grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('studio_block_grants_user_course_uq').on(t.userId, t.audience, t.courseId),
+    uniqueIndex('studio_block_grants_user_band_version_uq').on(
+      t.userId,
+      t.audience,
+      t.sourceBand,
+      t.sourceVersion,
+    ),
+    check(
+      'studio_block_grants_origin_check',
+      sql`(${t.courseId} is not null and ${t.sourceBand} is null) or (${t.courseId} is null and ${t.sourceBand} is not null and ${t.sourceBand} in (${sqlList(AGE_BANDS)}))`,
+    ),
+    check('studio_block_grants_source_version_check', sql`${t.sourceVersion} > 0`),
     index('studio_block_grants_user_idx').on(t.userId, t.audience),
   ],
 )
@@ -7580,6 +7638,8 @@ export const schema = {
   learningLessonCreationObjects,
   learningMoldaObjects,
   ...pensaSubjectTables,
+  pensaBoards,
+  pensaBoardVersions,
   learningPreferences,
   learningLessonSubjects,
   learnerMaterializationOperations,

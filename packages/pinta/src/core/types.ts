@@ -1,3 +1,4 @@
+import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 /**
  * Contrato público entre o <PintaApp> e o HOST (community-kids). O Pinta não
  * conhece o Estúdio nem faz rede: capabilities entram por callbacks opcionais
@@ -165,6 +166,8 @@ export interface PintaInitialCanvas {
 export type PintaTaskSession = import('@sistemazero/ui/pensa-mission-session').PensaMissionSession
 
 export interface PintaHostAdapter {
+  presentation?: CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /** Tema fixado pelo host; ausente = claro (default kids). */
   theme?: 'light' | 'dark'
   /**

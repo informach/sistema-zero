@@ -40,10 +40,14 @@ export function learnerTools(
  */
 export function learnerToolsForSession(
   body: { readonly tools?: unknown } | null | undefined,
-  session: { role: string; status: string; act?: unknown } | null | undefined,
+  session:
+    | { role: string; status: string; act?: unknown; kids?: { kind: string } }
+    | null
+    | undefined,
 ): LearnerToolsView | null {
   const tools = learnerTools(body)
   if (tools?.catalog !== 'all') return tools
+  if (session?.kids?.kind === 'student') return null
   return session?.status === 'active' && !session.act && isPrivilegedRole(session.role)
     ? tools
     : null

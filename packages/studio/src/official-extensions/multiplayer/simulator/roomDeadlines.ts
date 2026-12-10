@@ -74,8 +74,9 @@ export interface RoomWorkerStopped {
 }
 
 /**
- * Operações do kernel que preparam a sala (carregar as regras, abrir a previsão, restaurar e
- * descartar). Ficam sob o prazo da preparação; todas as outras, inclusive um nome desconhecido,
+ * Operações do kernel que preparam a sala (carregar as regras, abrir a previsão, tirar o checkpoint,
+ * restaurar e descartar). O checkpoint (Etapa 6.5) é estado inteiro do solver, não passo de jogo:
+ * não entra no juiz do passo. Ficam sob o prazo da preparação; todas as outras, inclusive um nome desconhecido,
  * são passos de jogo sob o juiz do passo (medição de 06/12/2026: os passos de jogo nunca
  * passaram de 35 ms em ~60 mil chamadas; o arranque custa 35 a 55 ms e chegou a 103 ms numa
  * máquina lenta). Documentado em docs/qa/multiplayer/RELOGIO-DA-SALA-LOCAL-20261206.md.
@@ -84,6 +85,7 @@ export const ROOM_KERNEL_SETUP_OPERATIONS: ReadonlySet<string> = new Set([
   'sz_abi_check',
   'sz_init',
   'sz_prediction_init',
+  'sz_checkpoint',
   'sz_restore',
   'sz_dispose',
 ])

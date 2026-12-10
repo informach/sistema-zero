@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 /**
  * Caixa de ferramentas do editor VETORIAL, com a MESMA anatomia da caixa do
  * pixel (a criança não estranha ao trocar de estilo): ferramentas em DUAS
@@ -18,6 +19,8 @@ import { isVectorGradient } from '../../../vector/model'
 import { IconButton, ToolButton } from '../../ui/Button'
 import {
   BrushCleaning,
+  ChevronDown,
+  ChevronUp,
   Crosshair,
   Grid3x3,
   Image,
@@ -41,6 +44,20 @@ export function VectorToolbox({
   orientation?: 'vertical' | 'horizontal'
 }): JSX.Element {
   const vertical = orientation === 'vertical'
+  const presentation = useCreatorPresentation()
+  const [expansion, setExpanded] = useState<boolean | null>(null)
+  const expanded = expansion ?? presentation?.detail === 'expanded'
+  const primary = presentation ? new Set([...presentation.primaryActions, 'brush']) : null
+  const disclosure = presentation ? (
+    <ToolButton
+      instrument
+      tone="quiet"
+      icon={expanded ? ChevronUp : ChevronDown}
+      label={expanded ? 'Recolher ferramentas' : 'Mais ferramentas'}
+      aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}
+    />
+  ) : null
   const { session } = useEditorStores()
   const showGrid = useSession((state) => state.showGrid)
   const showRulers = useSession((state) => state.showRulers)
@@ -67,17 +84,20 @@ export function VectorToolbox({
     <span aria-hidden="true" className="mx-1 h-8 w-0.5 shrink-0 rounded bg-pin-border" />
   )
 
-  const drawNodes = filterTools(TOOLS, allowTools).map((entry) => (
-    <ToolButton
-      key={entry.id}
-      tone="quiet"
-      icon={entry.icon}
-      label={entry.label}
-      shortcut={entry.shortcut}
-      active={tool === entry.id}
-      onClick={() => setTool(entry.id)}
-    />
-  ))
+  const drawNodes = filterTools(TOOLS, allowTools)
+    .filter((entry) => !primary || expanded || primary.has(entry.id) || entry.id === tool)
+    .map((entry) => (
+      <ToolButton
+        instrument
+        key={entry.id}
+        tone="quiet"
+        icon={entry.icon}
+        label={entry.label}
+        shortcut={entry.shortcut}
+        active={tool === entry.id}
+        onClick={() => setTool(entry.id)}
+      />
+    ))
 
   const extraNodes = filterTools(
     [
@@ -85,6 +105,7 @@ export function VectorToolbox({
         id: 'grid',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Grid3x3}
             label={COPY.tools.grid}
@@ -97,6 +118,7 @@ export function VectorToolbox({
         id: 'rulers',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Ruler}
             label={COPY.tools.rulers}
@@ -112,6 +134,7 @@ export function VectorToolbox({
         node: (
           <>
             <ToolButton
+              instrument
               tone="quiet"
               icon={Crosshair}
               label={COPY.tools.guides}
@@ -121,6 +144,7 @@ export function VectorToolbox({
             {/* Rótulo FIXO + `aria-pressed` (como o "Régua"): alternar o rótulo E o pressed
                 lia "Destravar as guias, pressionado", sinal duplo para o leitor de tela. */}
             <ToolButton
+              instrument
               tone="quiet"
               icon={guidesLocked ? Lock : LockOpen}
               label={COPY.tools.guidesLock}
@@ -128,6 +152,7 @@ export function VectorToolbox({
               onClick={() => session.getState().toggleGuidesLock()}
             />
             <ToolButton
+              instrument
               tone="quiet"
               icon={BrushCleaning}
               label={COPY.tools.guidesClear}
@@ -144,6 +169,7 @@ export function VectorToolbox({
         id: 'fit',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Maximize}
             label={COPY.editor.zoomFit}
@@ -156,6 +182,7 @@ export function VectorToolbox({
         id: 'insertAsset',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Image}
             label={COPY.vector.insertAsset}
@@ -170,7 +197,7 @@ export function VectorToolbox({
   // Grupo vazio SOME junto com o divisor dele — senão a caixa curada fica com traços separando nada.
   const groups: Array<{ name: string; nodes: JSX.Element[] }> = [
     { name: 'draw', nodes: drawNodes },
-    { name: 'extra', nodes: extraNodes },
+    ...(!presentation || expanded ? [{ name: 'extra', nodes: extraNodes }] : []),
   ].filter((group) => group.nodes.length > 0)
 
   // O diálogo não é botão: fica fora dos grupos para nenhuma curadoria o desmontar.
@@ -197,6 +224,7 @@ export function VectorToolbox({
             {group.nodes}
           </Fragment>
         ))}
+        {disclosure}
         {insertDialog}
       </div>
     )
@@ -216,6 +244,7 @@ export function VectorToolbox({
       aria-orientation={orientation}
       className="flex max-h-full min-h-0 shrink-0 flex-col gap-2 px-1 py-2"
     >
+      {disclosure}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={middleRef}
@@ -224,7 +253,15 @@ export function VectorToolbox({
           {groups.map((group, index) => (
             <Fragment key={group.name}>
               {index > 0 ? divider : null}
-              <div className={TOOL_GRID}>{group.nodes}</div>
+              <div
+                className={
+                  presentation?.supports.largeControls || presentation?.supports.words
+                    ? 'grid grid-cols-1 justify-items-center gap-2'
+                    : TOOL_GRID
+                }
+              >
+                {group.nodes}
+              </div>
             </Fragment>
           ))}
           {insertDialog}

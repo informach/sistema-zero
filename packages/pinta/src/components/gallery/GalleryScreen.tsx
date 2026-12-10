@@ -1,3 +1,5 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * Tela inicial: a galeria de desenhos do perfil. CRUD completo (criar em 3
  * passos, renomear, duplicar, apagar com confirmação) + estados de
@@ -161,6 +163,7 @@ function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
 }
 
 export function GalleryScreen(): JSX.Element {
+  const presentation = useCreatorPresentation()
   const { gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } = usePintaApp()
   const hostChrome = usePintaHostChrome()
   const { showToast } = useToast()
@@ -534,6 +537,26 @@ export function GalleryScreen(): JSX.Element {
     setCreateOpen(true)
   }
 
+  const startDrawing = async () => {
+    if (creating) return
+    setCreating(true)
+    if (selectionMode) exitSelection()
+    const names = new Set(assets.map((asset) => asset.name))
+    let name = 'meu-desenho'
+    for (let number = 2; names.has(name); number += 1) name = `meu-desenho-${number}`
+    try {
+      const asset = await gallery
+        .getState()
+        .create({ kind: 'vector-background', name, width: 480, height: 360 })
+      if (asset) openAsset(asset.id)
+      else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
+    } catch {
+      showToast(COPY.editor.saveError)
+    } finally {
+      setCreating(false)
+    }
+  }
+
   // O cartão "Criar novo" que abre a grade (a imagem-modelo): creme com o fio amarelo e o "+"
   // num círculo amarelo. É um BOTÃO de verdade, com nome próprio (título + dica), diferente do
   // "Criar novo" do cabeçalho, que os testes acham pelo nome exato. Some com busca ou filtro (no
@@ -581,6 +604,7 @@ export function GalleryScreen(): JSX.Element {
                   {hostChrome?.menu || hostChrome?.back ? (
                     <div className="sz-tool-header__nav">
                       {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+                      <CreatorPresentationControls />
                       {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                     </div>
                   ) : null}
@@ -620,7 +644,17 @@ export function GalleryScreen(): JSX.Element {
                     <ImageIcon aria-hidden="true" />
                     {COPY.gallery.importImage}
                   </Button>
-                  <Button variant="pillPrimary" onClick={openCreate}>
+                  {presentation ? (
+                    <Button
+                      variant="pillPrimary"
+                      disabled={creating}
+                      onClick={() => void startDrawing()}
+                    >
+                      <Plus aria-hidden="true" />
+                      Desenhar
+                    </Button>
+                  ) : null}
+                  <Button variant={presentation ? 'pill' : 'pillPrimary'} onClick={openCreate}>
                     <Plus aria-hidden="true" />
                     {COPY.gallery.create}
                   </Button>

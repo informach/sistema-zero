@@ -75,6 +75,7 @@ export default async function MoldaPage() {
   const toolAccess = moldaToolAccessFromTools(tools)
   return (
     <MoldaClient
+      band={tools.band}
       key={session?.id ?? 'local'}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}

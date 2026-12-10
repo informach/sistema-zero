@@ -21,7 +21,7 @@ const { createPensaRoutes } = await import('../src/routes/pensa')
 const { createPensaClient } = await import('../src/server/pensa-client')
 const { inspectPensaGame } = await import('../src/server/pensa/inspection')
 
-function fixture(user: SessionUser | null = PENSA_USER) {
+function fixture(user: SessionUser | null = PENSA_USER, audience: 'kids' | 'adult' = 'kids') {
   const context = pensaContext()
   const unexpected = async (): Promise<never> => {
     throw new Error('Unexpected upstream request')
@@ -31,9 +31,11 @@ function fixture(user: SessionUser | null = PENSA_USER) {
     ...pensaContextMembers(context),
     getGamification: unexpected,
     getAiCredits: unexpected,
+    aiUsageConsume: unexpected,
   }
   const scheduled: Array<() => Promise<void>> = []
   const route = createPensaRoutes({
+    audience,
     members,
     session: { getSession: async () => user },
     loadContext: async () => context,
@@ -336,4 +338,18 @@ test('the source pause on copy and restore forwards its code and retry-after (vi
   const refused = await f.request('POST', ['projects', pensaId(1), 'checkpoints'], input)
   expect(refused.status).toBe(409)
   expect(refused.headers.get('retry-after')).toBeNull()
+})
+
+test('adulto consulta planos anteriores mesmo quando a IA deixou de estar disponível', async () => {
+  const user: SessionUser = { ...PENSA_USER, activeProfile: undefined, kids: undefined }
+  const f = fixture(user, 'adult')
+  let calls = 0
+  f.members.pensaListProjects = async () => {
+    calls++
+    return { status: 200, body: [] }
+  }
+  const response = await f.request('GET', ['projects'])
+  expect(response.status).toBe(200)
+  expect(calls).toBe(1)
+  expect(f.scheduled).toHaveLength(0)
 })

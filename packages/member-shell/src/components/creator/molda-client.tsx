@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
 // O CSS do Molda (tokens + @theme que GERA as utilitárias mld-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — mesmo gotcha do
@@ -34,6 +35,7 @@ import { useFocusMode } from './focus-mode'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
+import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -63,6 +65,7 @@ const MOLDA_CLOUD_IDLE_MS = 5_000
 export function MoldaClient({
   viewerId,
   audience = 'kids',
+  band,
   creationSource,
   studioAvailable,
   cenariosAvailable = false,
@@ -75,6 +78,7 @@ export function MoldaClient({
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  band?: AgeBand | null
   studioAvailable: boolean
   /** A oficina de cenários abre para esta pessoa (o members decide): a galeria ganha o atalho. */
   cenariosAvailable?: boolean
@@ -86,6 +90,11 @@ export function MoldaClient({
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
 }) {
   const paletteAccount = usePintaAccount(viewerId, audience)
+  const { presentation, controls: presentationControls } = useCreatorPresentationState({
+    viewerId: viewerId ?? null,
+    tool: 'molda',
+    band: band ?? (audience === 'adult' ? 'realizador' : null),
+  })
   const localNamespace = creatorStorageNamespace(viewerId, audience)
   const [mod, setMod] = useState<MoldaModule | null>(null)
   const [loadError, setLoadError] = useState(false)
@@ -317,6 +326,8 @@ export function MoldaClient({
   const adapter = useMemo<MoldaHostAdapter>(
     () => ({
       theme,
+      presentation,
+      presentationControls,
       ...(paletteLibrary ? { paletteLibrary } : {}),
       studioOwned: studioAvailable,
       onOpenStudio: () => router.push('/estudio'),
@@ -368,6 +379,8 @@ export function MoldaClient({
     // nesta plataforma (o hook que o calculava era código morto).
     [
       studioAvailable,
+      presentation,
+      presentationControls,
       cenariosAvailable,
       router,
       initialAssetId,
