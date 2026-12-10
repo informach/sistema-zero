@@ -527,6 +527,25 @@ describe.skipIf(!url)(
           requestedAt: requestedAt.toISOString(),
           eraseAfter: new Date(requestedAt.getTime() + LEARNER_REMOVAL_GRACE_MS).toISOString(),
         })
+        // A prova sintética já existia quando o pedido histórico foi confirmado.
+        await db
+          .update(guardianAuthorities)
+          .set({ assessedAt: requestedAt })
+          .where(
+            and(
+              eq(guardianAuthorities.profileId, profileId),
+              eq(guardianAuthorities.userId, s.parent.userId),
+            ),
+          )
+        await db
+          .update(profileGuardians)
+          .set({ startsAt: requestedAt })
+          .where(
+            and(
+              eq(profileGuardians.profileId, profileId),
+              eq(profileGuardians.userId, s.parent.userId),
+            ),
+          )
         await db.insert(learnerRemovalOperations).values({
           id: record.operationId,
           profileId,
