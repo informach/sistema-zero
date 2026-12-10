@@ -2450,3 +2450,22 @@ na mesma fronteira de identidade/frame, antes de ampliar o suporte anunciado.
 Continuam os gates de objetos/locais e fluxo/conceitos JS/Python, julgamento e
 leitores de todos os destinos, desempenho público, migração dos critérios e
 qualificação da fonte final integrada. O motor permanece na branch isolada.
+
+
+#### Em execução — Actor e pygame, desenho comprovado (10/12)
+
+Qualificar Actor/Pygame Zero e pygame na fronteira de namespace/instância/frame.
+A revisão encontrou pygame deduzindo pose de rect e participação em grupos,
+sem provar desenho. O controle novo exige ausência de pose para sprite criado
+mas não desenhado. Corrigir pela evidência produzida pelas chamadas nativas de
+Group.draw e seus retornos de blit; não executar getters extras de Sprite.rect,
+reescrever fonte do aluno ou inferir desenho pela aparência de coordenadas.
+
+A capacidade específica do SDK pygame deve distinguir o novo contrato dos
+artefatos anteriores imutáveis. Os caminhos suportados precisam de prova real
+com nomes/arquivos diferentes, cópia importada, substituição indevida, mudança
+sem apresentação, ocultação e remoção. Desenho direto por Surface.blit, grupos
+customizados e LayeredDirty não ganham uma promessa de identidade por este
+recorte: só anunciar o que tiver evidência. O motor continua sem integração ou
+deploy; nenhuma mudança de pin, fonte, progresso, acesso ou recompensa de aluno.
+Testes nativos, compilação, imagem e geração de contratos apenas no GitHub.

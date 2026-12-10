@@ -168,6 +168,16 @@ assert sent[-1]['cursor'] is False
 assert screen.get_at((40, 50))[:3] == (0, 0, 0), 'the game keeps its own pixels'
 pygame.mouse.set_visible(True)
 
+# A new display frame cannot claim sprites that were never drawn to it.
+undrawn = pygame.sprite.Sprite(pygame.sprite.Group())
+undrawn.image = pygame.Surface((8, 8))
+undrawn.image.fill('red')
+undrawn.rect = undrawn.image.get_rect(center=(20, 20))
+pygame.display.flip()
+assert id(undrawn) not in {entry[0] for entry in _szpygame._sprite_poses()}, \
+    'group membership is not evidence of a draw'
+undrawn.kill()
+
 # Objectives see live sprites --------------------------------------------------------------------
 hero = pygame.sprite.Sprite(pygame.sprite.Group())
 hero.rect = pygame.Rect(10, 10, 20, 20)

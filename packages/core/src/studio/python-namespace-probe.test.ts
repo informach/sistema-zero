@@ -52,7 +52,13 @@ function facts(module?: string, member?: string) {
   })
 }
 async function fixture(
-  options: { copied?: boolean; legacy?: boolean; sprites?: boolean; spriteFrames?: boolean } = {},
+  options: {
+    copied?: boolean
+    legacy?: boolean
+    sprites?: boolean
+    spriteFrames?: boolean
+    pygame?: boolean
+  } = {},
 ) {
   const original = await currentPythonDeployment()
   const python = original.release.manifest.python
@@ -74,6 +80,7 @@ async function fixture(
   const distribution = { ...original.distribution, features }
   const release = await createStudioRuntimeRelease({
     ...original.release.manifest,
+    ...(options.pygame ? { extensions: [{ id: 'python-pygame', versions: ['1.0.0'] }] } : {}),
     python: { ...python, features },
   })
   const selection = {
@@ -85,7 +92,7 @@ async function fixture(
     version: 1,
     configuration: {
       runtime: selection,
-      extensions: [],
+      extensions: options.pygame ? [{ id: 'python-pygame', version: '1.0.0' }] : [],
       python: {
         entrypoint: 'src/main.py',
         dependencyLock: {
@@ -344,4 +351,14 @@ test('sprite recipes retain verified own-module storage and require their origin
         requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
       }),
     ).rejects.toThrow()
+})
+
+test('pygame sprite probes reject a frame-capable SDK that cannot attest group draw provenance', async () => {
+  const old = await fixture({ sprites: true, pygame: true })
+  await expect(
+    prepareStudioPythonNamespaceProbes({
+      ...old,
+      requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
+    }),
+  ).rejects.toThrow()
 })
