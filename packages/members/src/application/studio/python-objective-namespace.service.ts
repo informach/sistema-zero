@@ -254,9 +254,11 @@ export class PythonObjectiveNamespaceService {
           }
         },
         async attest(results: readonly NamespaceResult[]) {
-          if (results.length > 1024) throw new StudioPythonProjectCheckUnavailableError()
-          // Bind the actual detached mappings, not merely a caller's claimed
-          // digest. Expansion retires all earlier mappings of that snapshot.
+          if (pending || closed || results.length > 1024)
+            throw new StudioPythonProjectCheckUnavailableError()
+          // Capture bounded JSON before any await. The same operation lock used
+          // by resolve prevents replacement between checking a mapping and its
+          // final live receipt. Retirement may cancel either operation.
           const copies = z
             .array(resultReceipt)
             .max(1024)
@@ -267,25 +269,32 @@ export class PythonObjectiveNamespaceService {
                 depth: 64,
               }),
             )
-          for (const result of copies) {
-            const { resultSha256, ...content } = result
-            const issued = issuedResults.get(resultSha256)
-            if (
-              !issued ||
-              issued.inputId !== result.inputId ||
-              issued.sdkReceiptSha256 !== result.sdkReceiptSha256 ||
-              sdkLeases.get(result.inputId)?.receipt.receiptSha256 !== result.sdkReceiptSha256 ||
-              result.contextSha256 !== contextSha256 ||
-              resultSha256 !== (await sha256Hex(canonicalJson(content)))
-            )
-              throw new StudioPythonProjectCheckUnavailableError()
+          const operation = (async () => {
+            for (const result of copies) {
+              const { resultSha256, ...content } = result
+              const issued = issuedResults.get(resultSha256)
+              if (
+                !issued ||
+                issued.inputId !== result.inputId ||
+                issued.sdkReceiptSha256 !== result.sdkReceiptSha256 ||
+                sdkLeases.get(result.inputId)?.receipt.receiptSha256 !== result.sdkReceiptSha256 ||
+                result.contextSha256 !== contextSha256 ||
+                resultSha256 !== (await sha256Hex(canonicalJson(content)))
+              )
+                throw new StudioPythonProjectCheckUnavailableError()
+            }
+            await check()
+            await source.attest()
+            for (const lease of sdkLeases.values()) await lease.attest()
+            await check()
+            return { contextSha256 }
+          })()
+          pending = operation
+          try {
+            return await operation
+          } finally {
+            if (pending === operation) pending = undefined
           }
-          if (pending) throw new StudioPythonProjectCheckUnavailableError()
-          await check()
-          await source.attest()
-          for (const lease of sdkLeases.values()) await lease.attest()
-          await check()
-          return { contextSha256 }
         },
         retire,
       }

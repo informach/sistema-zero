@@ -190,3 +190,15 @@ test('authorization withdrawal blocks receipt attestation while allowing indepen
   await result.retire()
   expect(f.calls.at(-1)).toEndWith('/remove')
 })
+
+test('a lost cleanup acknowledgment can be retried without renewing withdrawn authorization', async () => {
+  const f = await fixture()
+  const lease = await analyzeStudioPythonSourceBatch(f.options)
+  f.withdraw()
+  f.setHandle(async () => ({ ok: true, retired: true, cleanupConfirmed: false }))
+  await expect(lease.retire()).rejects.toThrow('encerramento')
+  f.setHandle(async () => ({ ok: true, retired: true, cleanupConfirmed: true }))
+  await lease.retire()
+  await lease.retire()
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(2)
+})

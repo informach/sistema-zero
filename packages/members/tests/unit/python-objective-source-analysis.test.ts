@@ -137,6 +137,7 @@ async function fixture(namespaces = false) {
     }
   >()
   let sdkCleanupFails = false
+  let sourceCleanupFails = false
   let sdkCapture = (
     open: Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>,
   ): StudioPythonNamespaceSdk => ({
@@ -204,7 +205,7 @@ async function fixture(namespaces = false) {
         return Response.json({ ok: true, sdk, receipt: sdkJob.receipt })
       }
       if (path.endsWith('/remove'))
-        return Response.json({ ok: true, retired: true, cleanupConfirmed: true })
+        return Response.json({ ok: true, retired: true, cleanupConfirmed: !sourceCleanupFails })
       if (path === '/v1/python/source-inputs') {
         open = await verifyStudioPythonSourceOpen(await request.json())
         reference = await verifyStudioPythonSourceReferenceForFixture(open)
@@ -281,6 +282,9 @@ async function fixture(namespaces = false) {
     },
     setBeforeSdkCurate(next: typeof beforeSdkCurate) {
       beforeSdkCurate = next
+    },
+    setSourceCleanupFails(value: boolean) {
+      sourceCleanupFails = value
     },
     setSdkCleanupFails(value: boolean) {
       sdkCleanupFails = value
@@ -723,4 +727,17 @@ test('attestation binds the detached mapping and retires earlier results after S
   await expect(lease.attest([changed])).rejects.toThrow()
   await lease.attest([latest])
   await lease.retire()
+})
+
+test('joint retirement can retry a lost source-cleanup acknowledgment after permission withdrawal', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report))
+  const lease = await f.namespaceService.analyze(f.input)
+  await lease.resolve('learner', [])
+  f.setSourceCleanupFails(true)
+  f.withdraw()
+  await expect(lease.retire()).rejects.toThrow()
+  f.setSourceCleanupFails(false)
+  await lease.retire()
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(2)
 })

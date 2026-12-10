@@ -118,6 +118,14 @@ const cases = [
     member: 'sqrt',
   },
   {
+    name: 'namespace-topology',
+    imports: ['empty', 'math'],
+    extension: undefined,
+    source: 'import empty as local\nfrom math import sqrt as proof\n',
+    api: 'math',
+    member: 'sqrt',
+  },
+  {
     name: 'turtle',
     imports: ['turtle'],
     extension: 'python-turtle',
@@ -146,6 +154,8 @@ const summaries = []
 for (const item of cases) {
   const originalSource = `${item.source}raise RuntimeError("PRIVATE_MODEL_MUST_NOT_EXECUTE")\n`
   const sourcePath = 'lesson/main.py'
+  const ownNamespace = item.name === 'namespace-topology'
+  const ownChild = 'raise RuntimeError("PRIVATE_CHILD_MUST_NOT_EXECUTE")\n'
   const content = {
     version: 1,
     configuration: {
@@ -167,7 +177,7 @@ for (const item of cases) {
         },
       },
     },
-    directories: ['lesson'],
+    directories: ownNamespace ? ['lesson', 'lesson/empty'] : ['lesson'],
     files: [
       {
         path: sourcePath,
@@ -175,6 +185,16 @@ for (const item of cases) {
         byteLength: new TextEncoder().encode(originalSource).byteLength,
         sha256: await sha256Hex(originalSource),
       },
+      ...(ownNamespace
+        ? [
+            {
+              path: 'lesson/empty/child.py',
+              kind: 'source',
+              byteLength: new TextEncoder().encode(ownChild).byteLength,
+              sha256: await sha256Hex(ownChild),
+            },
+          ]
+        : []),
     ],
   }
   const target = {
@@ -200,7 +220,8 @@ for (const item of cases) {
     '.cache/studio-python-l0/sdk-curation-docker',
     crypto.randomUUID(),
   )
-  await mkdir(path.join(directory, 'project/lesson'), { recursive: true })
+  for (const folder of prepared.snapshot.directories)
+    await mkdir(path.join(directory, 'project', folder), { recursive: true })
   await mkdir(path.join(directory, 'runtime'))
   const bootstrapFile = prepared.snapshot.files[0]
   assert(bootstrapFile)
@@ -323,8 +344,12 @@ for (const item of cases) {
       runtimeManifestSha256: sdk.runtimeManifestSha256,
       compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
       entrypoint: sourcePath,
-      directories: ['lesson'],
-      files: [{ path: sourcePath, bindings }],
+      directories: target.directories,
+      files: target.files.map((file) => ({
+        path: file.path,
+        ...(file.path === sourcePath ? { bindings } : {}),
+      })),
+      discoverSdk: true,
       sdk,
     })
     const lookup = projected.lookup({
@@ -334,6 +359,16 @@ for (const item of cases) {
     assert.equal(lookup.status, 'candidate')
     if (lookup.status !== 'candidate') throw new Error('SDK declaration candidate required')
     assert.equal(lookup.value.kind, 'external')
+    if (ownNamespace) {
+      assert.equal(sdk.modules.find((module) => module.name === 'empty')?.kind, 'namespace')
+      assert.equal(
+        sdk.modules.some((module) => module.name === 'empty.child'),
+        false,
+      )
+      const local = projected.lookup({ module: '__main__', path: ['local'] })
+      assert(local.status === 'candidate')
+      assert.deepEqual(local.value, { kind: 'module', module: 'empty' })
+    }
     if (item.name === 'pgzero') {
       const copied = projected.lookup({ module: '__main__', path: ['same'] })
       assert(copied.status === 'candidate')

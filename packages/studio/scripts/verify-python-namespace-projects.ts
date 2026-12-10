@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/learning'
 import { StudioPythonBindingsSchema } from '@sistemazero/core/studio/python-bindings'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
+import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
 import { StudioPythonNamespaceSdkSchema } from '@sistemazero/core/studio/python-namespace-sdk'
 import { z } from 'zod'
 
@@ -213,5 +214,51 @@ console.log(
     technicalCases: unresolved,
     canonicalHostVerdicts: verdicts,
     rejectedWrongResults: rejected,
+  }),
+)
+
+// Same compiler-produced graphs and native observations above; only the closed
+// fixture SDK inventory is withheld here to qualify the host demand protocol.
+// This is not a substitute for the real SDK curator image proof.
+const demands = [
+  ['later-sdk-regular-package-wins-own-namespace-portion', 'atlas'],
+  ['namespace-portions-merge', 'atlas'],
+  ['sdk-star-explicit-contract', 'atlas'],
+  ['explicit-empty-directory-is-namespace', 'empty'],
+]
+for (const [id, module] of demands) {
+  const fixture = cases.find((item) => item.id === id)
+  assert(fixture, id)
+  const withheld = {
+    ...fixture.input.sdk,
+    modules: [],
+    mainGlobals: [],
+    builtins: [],
+    cacheAliases: [],
+  }
+  assert.throws(
+    () => prepareStudioPythonNamespace({ ...fixture.input, sdk: withheld, discoverSdk: true }),
+    (error: unknown) =>
+      error instanceof StudioPythonSdkNamespaceRequiredError && error.module === module,
+    id,
+  )
+}
+const ownOnly = [
+  'sdk-path-module-loses-to-own-module',
+  'public-child-binding-prevents-extra-import',
+  'unused-old-evidence-does-not-veto',
+  'same-file-main-and-imported-instance',
+]
+for (const id of ownOnly) {
+  const fixture = cases.find((item) => item.id === id)
+  assert(fixture, id)
+  const project = prepareStudioPythonNamespace({ ...fixture.input, discoverSdk: true })
+  for (const probe of fixture.probes) assert.equal(project.lookup(probe).status, probe.status, id)
+}
+console.log(
+  JSON.stringify({
+    nativeGraphSdkDiscoveryProtocol: true,
+    explicitSdkDemands: demands.length,
+    ownModuleControls: ownOnly.length,
   }),
 )

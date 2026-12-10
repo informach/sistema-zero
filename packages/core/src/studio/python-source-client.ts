@@ -92,8 +92,9 @@ export async function analyzeStudioPythonSourceBatch(options: {
     signal.throwIfAborted()
   }
   let retiring: Promise<void> | undefined
-  const retire = () =>
-    (retiring ??= (async () => {
+  const retire = () => {
+    if (retiring) return retiring
+    const pending = (async () => {
       // Cleanup deliberately outlives caller cancellation/permission withdrawal.
       const cleanupSignal = AbortSignal.timeout(10_000)
       try {
@@ -136,7 +137,13 @@ export async function analyzeStudioPythonSourceBatch(options: {
           'PYTHON_CLEANUP_PENDING',
         )
       }
-    })())
+    })().catch((error: unknown) => {
+      if (retiring === pending) retiring = undefined
+      throw error
+    })
+    retiring = pending
+    return pending
+  }
   async function send(
     path: string,
     body: string | Uint8Array<ArrayBuffer>,
