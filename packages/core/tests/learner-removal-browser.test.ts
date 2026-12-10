@@ -13,7 +13,6 @@ test('o contrato de interface é o mesmo do servidor e compila sem criptografia 
   const build = await Bun.build({
     entrypoints: [resolve(import.meta.dir, '../src/account-removal/learner-view.ts')],
     target: 'browser',
-    write: false,
   })
   expect(build.success).toBe(true)
   expect(build.logs).toEqual([])
