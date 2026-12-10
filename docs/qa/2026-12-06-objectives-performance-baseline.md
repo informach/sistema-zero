@@ -1585,3 +1585,87 @@ Somente recibos pequenos baixados; imagem, build, compilação e testes no GitHu
 Aceite do incremento isolado, sem prova nova de desempenho e sem integração/deploy.
 A conciliação com a staging e o novo inventário são o próximo gate; as diferenças
 de autoria de extensões e do dono de projeto no crachá escolar estão no plano.
+
+## Base conciliada e peso da biblioteca — 10/12
+
+Staging `a395dd944bf2a063a5173c517fce477043789251` incorporada somente à branch
+isolada de implementação. Matriz completa
+[48625471107](https://github.com/informach/sistema-zero/actions/runs/48625471107),
+fonte `fa757f87f5`:1182 funcionais/26 grupos, cinco PostgreSQL, dez testes externos
+de observador/navegador/ciclo, tipos dos cinco pacotes+runtime.test e inventário
+157 manifestos/1995 objetivos. Os sete casos internos CDP não são somados novamente.
+Reconciliação48624964465:95 Multiplayer JS,49 consumidores e66 Multiplayer Python.
+Esse aceite funcional não demonstra desempenho ou encerramento do motor integrado.
+
+Imagem48621650359 APROVADA na fonte executável `e4b7b3fd22`;12 cenários/252 observações
+e seis curadorias por SDK atual/anterior. Distribuição candidata:
+`57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4`.
+SDK anterior d4db58ba… reutilizado pelo artefato remoto original, requalificado.
+Perfil `3e421b3f7ee1262026e0563f24d32ba058dfa069dc78a3e25ff5109cfeceb15f`.
+O ajuste posterior de checkScope altera somente tipos; não foi construída outra
+imagem do HEAD. Detalhes dos recibos/digests no último aceite do plano.
+
+A rodada48624964514 do diagnóstico de peso falhou antes da compilação: base antiga,
+compartilhamento de node_modules e uma comparação integral de Core produziram
+diff enorme/ENOBUFS. Não há medida de tamanho válida nessa tentativa.
+
+Correção qualificada em
+[48627178072](https://github.com/informach/sistema-zero/actions/runs/48627178072),
+fonte `7e4dc6ec906cbf86df0df1808a7f369fbffb2422`. Referência:staging a395dd944b.
+Mesmo Bun1.3.11, build browser/ESM/minificado, sem splitting; gzip nível9 e Brotli.
+Duas instalações frozen independentes, sem scripts de instalação. Root package/lock
+e pins Core/Studio idênticos; cada árvore resolve o Core dentro de si. Core fonte/
+exports podem variar porque fazem parte da funcionalidade medida. Builds sequenciais
+e recusa de artefatos idênticos mantidos. Nenhuma compilação ou instalação local.
+
+| Biblioteca completa exportada | Staging conciliada | Candidata | Acréscimo |
+|---|---:|---:|---:|
+| Minificada, bytes |2332541|2929311|596770 (+25,58%)|
+| gzip, bytes |578354|710548|132194 (+22,86%)|
+| Brotli, bytes |425484|526862|101378 (+23,83%)|
+
+Hashes dos bundles: referência450d4181b4143570f44838156cc1b1f993c1fa8caa8b6f60f6c74254b48f27ac;
+candidata b5454221f3597346bb8b3a4d2e09796fe0c854a9bda8c5e401fab5e21a19c96b.
+Artefato do relatório917 bytes; digest ZIP GitHub
+`sha256:36bea57b036e92c846d7f893cd4450d9889556ca70dd28f3f978556d4c59b282`.
+
+**Achado aberto:** custo adicional da biblioteca. Não há orçamento automático nesse
+job; seu sucesso atesta o experimento, não aceita o crescimento. Inspeção estática
+identificou projectCheckAuthoring→initialProjectSymbols→projectSymbolSyntax→
+gerador JS/schema IR como caminho a medir. Isso ainda não atribui os bytes extras.
+Localizar as contribuições e medir os chunks reais dos consumidores no GitHub antes
+de decidir a separação de carregamento. Conservar validação, compilador e provas.
+
+**Limites:** biblioteca exportada não é a página Next nem o Estúdio completo; bytes
+comprimidos não medem CPU, abertura, renderização ou espera total da criança. Não
+há ganho temporal demonstrado e a meta de primeira verificação3D de15s continua
+pendente. Tratar esse custo antes da promoção, junto ao julgamento, destinos e
+migração segura dos critérios. Não houve benchmark integral novo, integração do
+motor na staging/produção nem alteração de dados, progresso ou catálogo.
+
+### Atribuição por dependência confirmada
+
+[48628484602](https://github.com/informach/sistema-zero/actions/runs/48628484602),
+fonte `985b119af376d86aadc969cec11a694f748fe786`, APROVADO. Acrescentar metafile
+nativo do Bun1.3.11 manteve exatamente os dois hashes/tamanhos da medição acima.
+449 entradas na referência e545 na candidata. Maiores contribuições novas:
+
+| Arquivo | Bytes não comprimidos atribuídos pelo compilador |
+|---|---:|
+|generators/js.ts|210719|
+|ir/schema.ts|135783|
+|three/physicsLiteRuntime.ts|33410|
+|generators/expr.ts|19789|
+|codecs/programming/irToCode.ts|18621|
+
+O conjunto completo de entradas atribui2331548 de2332541 bytes na referência e
+2928279 de2929311 na candidata; o restante é overhead da saída. Compressão por
+arquivo não é aditiva. Nenhum desses valores é tempo de execução ou chunk real
+de uma página. Isso confirma a cadeia estática a investigar, sem dispensar a
+validação IR ou o gerador usado pelos projetos legados sem fonte capturada.
+
+Relatório e dois metafiles remotos:43193 bytes ZIP;
+`sha256:102666d7c1439ded52de48bf433569490f1a45c324e4e4dfa88161b79cecf8b5`.
+Próxima prova: imports reais das telas/consumidores e fronteira de carregamento,
+seguida do aceite funcional e de latência. Não substituir o verificador por uma
+variante simplificada para reduzir o diagnóstico.
