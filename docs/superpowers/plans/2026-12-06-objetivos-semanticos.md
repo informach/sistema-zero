@@ -1660,10 +1660,35 @@ pins, IDs, revisões ou topologia diferentes continuam separados.
   Autoridade/auth/HTTP/recibos do harness são portas de QA controladas; não alegar
   latência pública, SQL hospedado ou login real. Salvar golden dos mapeamentos.
 - [ ] Confirmar gargalo e registrar a prova de equivalência/ordem/empate; só então
-  implementar o reuso exato, propagando expansão/invalidação a todos os IDs do grupo.
+  implementar o reuso exato do pedido, mantendo a expansão/invalidação por ID.
 - [ ] Controle de cancelamento/retirada e comprovação dos alvos diferentes separados.
 - [ ] Repetir amostras no mesmo SDK/revisão, conferir golden e qualificação final.
 
 Reuso de ambientes apenas compatíveis, com revisões diferentes, não faz parte dessa
 primeira alavanca: exigirá contrato explícito de evidência por alvo. O relatório
 atual não autoriza trocar o target ou projectRevision de um comprovante existente.
+
+
+Refinamento da alavanca (antes da implementação): memoizar o PEDIDO SDK canônico
+inteiro, incluindo imports ordenados, contexto e fonte do curador, além do alvo
+completo. Usar o requestSha256 verificado como chave dentro de `analyze`, nunca cache
+global/entre contas. Manter imports e mapeamentos por ID como antes; uma expansão
+invalida apenas os resultados daquele ID. IDs irmãos podem continuar atestando sua
+captura imutável anterior, sem mudança de pin, alvo ou comprovante.
+
+Reter no máximo tantas capturas quantos inputs do lote (até3), incluindo entradas
+sem consumidor atual. Evicção somente de entrada sem consumidores, mais antiga,
+com retirada confirmada antes de reutilizar a vaga. SDKs de capturas bem-sucedidas
+já têm sandbox destruído; o cache retém inventário/lease de comprovante, não kernels.
+Atestar na reutilização, reconferir autorização atual e retirar TODAS as capturas
+(inclusive as ociosas) no finally. Limpeza falha continua visível/repetível.
+
+Prova de equivalência prevista: mesma sequência de imports de cada ID; mesmos
+mapeamentos/ordem/empates e revisões; sem números aleatórios de programa ou floats
+alterados. Somente nonces/digests opacos dos comprovantes podem ser compartilhados
+quando o pedido completo é idêntico. Golden normaliza apenas essas identidades
+privadas e conserva contexto de execução, origem, storage e valores das consultas.
+Controles: alvos idênticos, apenas inicial/solução idênticos, IDs/revisões/pins/pastas
+diferentes, expansão de um ID sem invalidar irmão, limite/evicção, cancelamento,
+revogação e retirada com ACK perdido. O benchmark de3 alvos idênticos mede um cenário
+controlado de duplicação máxima; não promete igual ganho para cursos/alunos reais.

@@ -5,6 +5,7 @@ import { StudioPythonBindingsSchema } from '@sistemazero/core/studio/python-bind
 import type { StudioPythonNamespaceSdk } from '@sistemazero/core/studio/python-namespace-sdk'
 import {
   createStudioPythonSdkReceipt,
+  StudioPythonSdkScopeSchema,
   studioPythonSdkJobId,
   verifyStudioPythonSdkOpen,
   verifyStudioPythonSdkReference,
@@ -134,8 +135,10 @@ async function fixture(namespaces = false) {
       open: Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>
       reference: Awaited<ReturnType<typeof verifyStudioPythonSdkReference>>
       receipt?: Awaited<ReturnType<typeof createStudioPythonSdkReceipt>>
+      retired?: boolean
     }
   >()
+  let peakLiveSdkJobs = 0
   let sdkCleanupFails = false
   let sourceCleanupFails = false
   let sdkCapture = (
@@ -176,17 +179,28 @@ async function fixture(namespaces = false) {
             scope: sdkOpen.scope,
           })
           sdkJobs.set(sdkReference.jobId, { open: sdkOpen, reference: sdkReference })
+          peakLiveSdkJobs = Math.max(
+            peakLiveSdkJobs,
+            [...sdkJobs.values()].filter((job) => !job.retired).length,
+          )
           return Response.json({ ok: true, input: sdkReference })
         }
         const body = await request.json()
         if (path.endsWith('/remove')) {
           if (sdkCleanupFails) return Response.json({ error: 'cleanup pending' }, { status: 503 })
+          const scope = StudioPythonSdkScopeSchema.parse(body)
+          const sdkJob = sdkJobs.get(await studioPythonSdkJobId(scope))
+          if (sdkJob) sdkJob.retired = true
           return Response.json({ ok: true, retired: true, cleanupConfirmed: true })
         }
         const sdkJob = sdkJobs.get(path.endsWith('/receipt') ? body.reference.jobId : body.jobId)
         if (!sdkJob) throw new Error('SDK admission required')
-        if (path.endsWith('/receipt')) return Response.json({ ok: true, receipt: sdkJob.receipt })
+        if (path.endsWith('/receipt'))
+          return sdkJob.retired
+            ? Response.json({ error: 'retired' }, { status: 410 })
+            : Response.json({ ok: true, receipt: sdkJob.receipt })
         await beforeSdkCurate()
+        if (sdkJob.retired) return Response.json({ error: 'retired' }, { status: 410 })
         const sdk = sdkCapture(sdkJob.open)
         sdkJob.receipt = await createStudioPythonSdkReceipt({
           version: 1,
@@ -277,6 +291,8 @@ async function fixture(namespaces = false) {
       fetchImpl,
     }),
     sdkRequests,
+    liveSdkJobs: () => [...sdkJobs.values()].filter((job) => !job.retired).length,
+    peakSdkJobs: () => peakLiveSdkJobs,
     setSdkCapture(next: typeof sdkCapture) {
       sdkCapture = next
     },
@@ -740,4 +756,164 @@ test('joint retirement can retry a lost source-cleanup acknowledgment after perm
   f.setSourceCleanupFails(false)
   await lease.retire()
   expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(2)
+})
+
+test('identical full targets and imports reuse captures within one authorized batch while outputs retain their input identity', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const results = []
+    for (const id of ['learner', 'initial', 'solution'] as const)
+      results.push(await lease.resolve(id, [{ module: '__main__', path: ['chosen'] }]))
+    expect(f.sdkRequests.map((item) => item.request.imports)).toEqual([[], ['math']])
+    expect(new Set(results.map((result) => result.sdkReceiptSha256)).size).toBe(1)
+    expect(new Set(results.map((result) => result.resultSha256)).size).toBe(3)
+    await lease.attest(results)
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+  expect(f.calls.filter((path) => path === '/v1/python/sdk-curations/remove')).toHaveLength(2)
+})
+
+test('identical initial/solution references reuse their capture while a different learner ID remains separate', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+  const learner = structuredClone(f.project)
+  learner.id = 'another_learner_project'
+  const lease = await f.namespaceService.analyze({ ...f.input, project: learner })
+  try {
+    const results = []
+    for (const id of ['learner', 'initial', 'solution'] as const)
+      results.push(await lease.resolve(id, [{ module: '__main__', path: ['chosen'] }]))
+    expect(f.sdkRequests).toHaveLength(4)
+    expect(results[0]!.sdkReceiptSha256).not.toBe(results[1]!.sdkReceiptSha256)
+    expect(results[1]!.sdkReceiptSha256).toBe(results[2]!.sdkReceiptSha256)
+    expect(f.peakSdkJobs()).toBeLessThanOrEqual(3)
+    await lease.attest(results)
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('a different original ID, source revision, execution pin or empty directory cannot reuse another full target', async () => {
+  for (const change of ['id', 'revision', 'pin', 'directory'] as const) {
+    const f = await fixture(true)
+    f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+    const model = structuredClone(f.project)
+    if (model.programmingLanguage !== 'python' || model.kind !== 'pro')
+      throw new Error('Python Pro required')
+    if (change === 'id') model.id = 'other_protected_project'
+    if (change === 'revision')
+      model.tree['main.py'] = { kind: 'file', content: 'ready=False\n# another source revision\n' }
+    if (change === 'pin') {
+      model.runtime = {
+        ...model.runtime,
+        releaseId: 'other-original',
+        manifestSha256: '4'.repeat(64),
+      }
+      model.python.dependencyLock.runtimeManifestSha256 = model.runtime.manifestSha256
+    }
+    if (change === 'directory') model.tree.other = { kind: 'dir' }
+    const references = f.makeReferences(f.project, model)
+    const lease = await f.namespaceService.analyze({ ...f.input, references })
+    try {
+      const results = []
+      for (const id of ['learner', 'initial', 'solution'] as const)
+        results.push(await lease.resolve(id, [{ module: '__main__', path: ['chosen'] }]))
+      expect(f.sdkRequests).toHaveLength(4)
+      expect(results[0]!.sdkReceiptSha256).toBe(results[1]!.sdkReceiptSha256)
+      expect(results[2]!.sdkReceiptSha256).not.toBe(results[0]!.sdkReceiptSha256)
+      await lease.attest(results)
+    } finally {
+      await lease.retire()
+    }
+    expect(f.liveSdkJobs()).toBe(0)
+  }
+})
+
+test('expansion retires only the current input mapping and preserves a sibling still using the immutable earlier capture', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'math'))
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [
+      {
+        name: 'math',
+        kind: 'module',
+        preloaded: true,
+        members: open.request.imports.includes('math') ? [{ name: 'sqrt', module: null }] : null,
+        starExports: open.request.imports.includes('math') ? 'public' : null,
+      },
+    ],
+    mainGlobals: [],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const original = await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
+    const sibling = await lease.resolve('initial', [{ module: '__main__', path: ['chosen'] }])
+    const expanded = await lease.resolve('learner', [
+      { module: '__main__', path: ['chosen', 'sqrt'] },
+    ])
+    expect(f.sdkRequests.map((item) => item.request.imports)).toEqual([[], ['math']])
+    await expect(lease.attest([original])).rejects.toThrow()
+    await lease.attest([sibling, expanded])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('bounded capture eviction preserves every sibling receipt and releases all idle captures at retirement', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'pkg'))
+  const children = ['a', 'b', 'c', 'd']
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [
+      {
+        name: 'pkg',
+        kind: 'package',
+        preloaded: true,
+        members: children.map((name) => ({ name, module: `pkg.${name}` })),
+        starExports: 'public',
+      },
+      ...children.map((name) => ({
+        name: `pkg.${name}`,
+        kind: 'module' as const,
+        preloaded: false,
+        members: open.request.imports.includes(`pkg.${name}`)
+          ? [{ name: 'work', module: null }]
+          : null,
+        starExports: null,
+      })),
+    ],
+    mainGlobals: [],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    await lease.resolve('learner', [{ module: '__main__', path: ['chosen', 'a', 'work'] }])
+    const b = await lease.resolve('initial', [
+      { module: '__main__', path: ['chosen', 'b', 'work'] },
+    ])
+    const c = await lease.resolve('solution', [
+      { module: '__main__', path: ['chosen', 'c', 'work'] },
+    ])
+    const d = await lease.resolve('learner', [
+      { module: '__main__', path: ['chosen', 'd', 'work'] },
+    ])
+    expect(f.sdkRequests).toHaveLength(5)
+    expect(f.peakSdkJobs()).toBeLessThanOrEqual(3)
+    expect(f.liveSdkJobs()).toBe(3)
+    await lease.attest([b, c, d])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
 })
