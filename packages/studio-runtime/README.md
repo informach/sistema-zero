@@ -568,3 +568,19 @@ Os testes locais `bun test ./packages/studio-runtime/tests/python-promotion.test
 Em 19/10/2026, `.cache/studio-python-l0/staging-python-distribution-upload-r2-receipt.json` registrou upload real **sem ativação** do plano `9dba63e7123b8592466689f7ed7051c9e69faf036516e0280d29828caf43e62f`: distribuição J-CI `996e6097…`, release permanente `562047803…` e catálogo `40ce822a…` de 12.857 bytes. Os hashes completos estão no [plano de promoção](../../docs/superpowers/plans/2026-10-19-studio-python-runtime-promotion.md). O recibo confirma a gravação; leitura independente/replay e entrega pelo Worker implantado continuam gates próprios.
 
 A prova local SDK `inspection-sdk/3e962322-4064-4935-8d36-c589bf8f5c23` passou com R2, ingress e InspectionJob reais, Turtle, preview e retirada persistente após reset. Usou release/catálogo de QA e fingerprint anterior `85b1ed90…`, por isso permanece preliminar para a imagem atual: repetir nominal/cancelamento após regenerar o perfil e reconstruir a imagem. O upload e a prova local não ativam Python nem substituem implantação Worker/serviços, CSP dos aplicativos e catálogo Members por último.
+
+
+### Prova remota da ligação namespace → sondas (candidata, 10/12)
+
+`tests/python-namespace-probes-smoke.ts` é exclusivo do GitHub. Compila os três
+snapshots com o adaptador real sem executar fontes, cura somente o SDK e liga
+papéis renomeados a endereços de instâncias próprias já carregadas. Observa o
+learner original no navegador isolado e julga a função pelo runId verificado.
+Modelos privados contêm sentinelas e nunca são materializados no observador.
+
+São dois controles: soma correta e troca em runtime por subtração. O teste também
+confere valor mutado no helper versus cópia escalar no main e limpeza dos processos.
+O workflow da imagem publica recibos pequenos `namespace-probes-receipts-<sha>`;
+o tar da imagem permanece no GitHub. Esta é prova dos componentes reais, não do
+fluxo público completo, identidade remota hospedada, migração ou latência percebida.
+Resultados e pendências são registrados no plano dos objetivos semânticos.

@@ -1791,8 +1791,8 @@ do namespace, sem alterar lookup comum nem multiplicar consultas por prefixo.
 - [x] Members: receita opcional nas consultas, metadata original verificada/cercada,
   um preparo por lote, sondas incluídas no digest do mapeamento e na atestação atual.
   Fluxo sem receita preservado; nenhuma rota de execução/avaliação ativada.
-- [ ] QA remota de contratos/tipos, grafos nativos, perfil gerado e imagem exata.
-- [ ] Prova real: compilar3 snapshots, curar só SDK, mapear somar→juntar e saldo→moeda,
+- [x] QA remota de contratos/tipos, grafos nativos, perfil gerado e imagem exata.
+- [x] Prova real: compilar3 snapshots, curar só SDK, mapear somar→juntar e saldo→moeda,
   gerar endereços e observar programa original. Conferir valor mutado7 vs cópia0;
   aceitar soma correta e recusar comportamento errado após troca da função em runtime.
   Somente o learner pode ser materializado/executado no observador; referências têm
@@ -1818,3 +1818,37 @@ fixture, sem cast. A matriz também recusou corretamente o perfil ainda antigo.
 Contratos/perfil gerados no GitHub em48524911172 foram importados por lista exata;
 SDK/gerados de cena não mudaram. Próxima rodada precisa qualificar tipos, o novo
 consumidor batched e a prova real da imagem. Nenhuma publicação ou integração.
+
+
+Aceite do lote de sondas,10/12:
+- Focal48527650471 APROVADO na fonte fde528fdcc:20 Core+36 Members+21 protocolo+
+  18 isolamento/ingress=95 contratos,2 wrappers workerd/SQLite e tipos Core/Members/
+  runtime/runtime.test. Não contar casos internos SQL novamente.
+- Matriz COMPLETA48527972886 APROVADA na mesma fonte:1091 funcionais/25 grupos,
+  5 PostgreSQL reais,3 inventário,10 observador/navegador/ciclo, tipos Core/Studio/
+  Members/Admin/runtime e runtime.test. Inventário150 manifestos/1974 objetivos intacto.
+- Nativo48526910062 APROVADO na fonte c6906c9a18:53 projetos/109 relatórios/53
+  execuções isoladas, testes de nomes/grafos/namespace e controle de SDK.
+- Imagem48526909424 APROVADA na fonte c6906c9a18: smokes anteriores Python/Three/
+  regionais/fontes/módulos/SDK mantidos, mais2 controles novos da ponte. Cada um
+  observa3 sondas: valor7 no helper, cópia0 no main, função renomeada. A soma passa,
+  a subtração substituída em runtime é recusada. Fontes privadas apenas compiladas;
+  sentinelas e fonte learner conferidos, todos os processos encerrados/destruídos.
+
+O código funcional de fde528fdcc é o mesmo de c6906c9a18; só muda a fixture Members
+(desfaz alias de estrutura entre inputs) e seus controles de lote/mutação/ambiguidade.
+A falha foi investigada: o último nome do modelo sobrescrevia o learner no objeto
+compartilhado da fixture. Não foi removida asserção nem relaxada regra de resolução.
+
+Perfil434c2445f7576a33b9be7f8908e6ae63aacad5e0df3bd4e51a163519a0a052c0, SDK
+2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2.
+Artefato da imagem `studio-runtime-image-c6906c9a18df495438451f8e4b5fba19682495e1`:
+511005554 bytes; digest ZIP do GitHub(NÃO imageId/SHA do tar)
+sha256:8814268d3d733669355de35a5984d57b4f8e605d5a573655b2f7ce9ebb29d909.
+Recibos pequenos `namespace-probes-receipts-c6906c9a18df495438451f8e4b5fba19682495e1`
+foram baixados no D:/output da frente; imagem grande permanece só no GitHub.
+
+Este é aceite dos componentes e transporte controlado, não das rotas públicas
+integradas/hospedadas ou desempenho percebido. Sem deploy, integração das stagings,
+migração de critérios ou dados/projetos/progresso/recompensas alterados. Próximo:
+identidade semântica dos imports/APIs, nomes de arquivos e demais fluxos do plano.

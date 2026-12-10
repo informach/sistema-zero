@@ -6032,3 +6032,24 @@ repetir ACK perdido; não remover cercas para viabilizar cache.
 Baseline/benchmark de SDK real e limites da medição estão no plano e QA. Continua
 sem rotas/ativação; ganho no cenário de3 alvos idênticos não é o tempo público de
 verificar um projeto nem prova da meta15s. Amostras e golden rodam só no GitHub.
+
+
+Sondas privadas do namespace (10/12, candidata isolada): `resolve` aceita receita
+opcional `projectValue`/`projectFunctionReturns` por consulta. Receitas têm só ID/
+argumentos, nunca respostas esperadas ou endereços fornecidos. O metadata conferido
+DO SDK ORIGINAL precisa declarar `python-project-module-probes-v1`; a capacidade do
+compilador não supre o projeto legado. Falta dessa prova é erro técnico e acontece
+antes de iniciar curadoria fria. Cache de metadata é local ao lease e por pin completo.
+
+`resolveSymbols([{symbol,probe?}])` usa os grafos já verificados dos modelos privados
+para resolver papéis file-local e consultar o nome/storage efetivo do learner.
+Faz uma projeção e um preparo em lote, não duas travessias por objetivo. Papel,
+lookupIndex e alvo entram no mesmo digest das sondas. Ambiguidade, papel ausente,
+import ainda não resolvido ou duas instâncias do módulo não usam nome do modelo
+como fallback. O chamador continua obrigado a atestar e retirar em finally.
+
+`prepareStudioPythonNamespaceProbes` confere snapshot/deployment uma vez por lote
+e usa trace O(path) para provar cada dono do endereço. Copiar um escalar entre
+módulos exige ler a cópia, não sua declaração de origem. Não importa módulos para
+observar. Caminhos por SDK/objetos/namespace e matching entre arquivos renomeados
+seguem pendentes. Sonda preparada não é execução nem aprovação pedagógica.

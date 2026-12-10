@@ -1021,3 +1021,49 @@ projetos, progresso ou recompensas alterados. Rollback: revert5a99125c31. O cons
 tem uma única implementação, sem flag/caminho antigo de fallback. Identidades entre
 módulos/APIs, objetos/injeções tardias, fluxo/conceitos, julgamento/destinos e migração
 continuam pendentes. A meta15s e o ganho público integral NÃO estão qualificados.
+
+
+## Ligação de papéis a sondas, candidata de10/12
+
+Fonte funcional fde528fdccf732a91edef9a5160803c6b274cb76. A checagem estrutural
+48527650603 passou1091 testes em25 grupos, mais inventário e PostgreSQL. O run de
+push não executa os tipos globais/observador: esses dois jobs foram explicitamente
+pulados pelo contrato do workflow. Matriz COMPLETA solicitada em48527972886;
+aguardando concluir antes de registrar aceite.
+
+Fonte do novo lote de produção c6906c9a18df495438451f8e4b5fba19682495e1. fde528fdcc
+altera apenas o teste de transporte: desfaz alias da estrutura controlada entre
+inputs e acrescenta lote, mutação após início e ambiguidade. A primeira falha de
+contrato não foi ignorada: mesmo objeto de fixture fazia a edição da referência
+sobrescrever o nome do learner. Guarda de release opcional na fixture Core corrigiu
+a falha inicial de tipos. Nenhuma regra de resolução foi relaxada para esses testes.
+
+Novo perfil gerado remotamente em48524911172 e reconferido em48526909939:
+434c2445f7576a33b9be7f8908e6ae63aacad5e0df3bd4e51a163519a0a052c0.
+Gerados da cena e bundles não mudaram; o fingerprint mudou pelas fontes novas do
+Core. O ensaio nativo48526910062 passou:53 projetos/109 relatórios/53 execuções
+isoladas, com os contratos novos. Imagem c6906c9a18 em48526909424 ainda em ensaio.
+
+Não é uma medição nova de desempenho. O ganho p50/p95 acima é da alavanca anterior,
+em alvos integralmente idênticos e sem estas sondas novas. O preparo agora percorre
+cada endereço com trace O(path), confere snapshot/SDK uma vez por lote e evita
+repetir o percurso por prefixo/objetivo. Isso é estrutura do algoritmo; latência
+pública e meta15s ainda exigem medições próprias no fluxo final.
+
+
+Aceites finais deste lote: focal48527650471 e matriz completa48527972886 APROVADOS
+na fonte fde528fdcc. Focal95 contratos(20+36+21+18),2 wrappers workerd/SQLite e tipos;
+matriz1091 funcionais/25 grupos,5 PostgreSQL,3 inventário,10 observador/navegador/
+ciclo,5 pacotes tipados e runtime.test. Contagens internas não duplicadas.
+Inventário150 manifestos/1974 objetivos mantido, não equivale a migrar critérios.
+
+Imagem48526909424 APROVADA na fonte funcional c6906c9a18, SDK2685ec7d… preservado.
+Ponte real com3 snapshots compilados sem executar, curadoria só SDK e programa
+learner original:2 controles/6 observações, soma correta aceita, substituição por
+subtração recusada; valor7 e cópia0 conferidos por asserções. RunId verificado antes
+do julgamento; referências protegidas nunca materializadas no observador. Limpeza
+de compilador/curador/observador confirmada nos2 recibos pequenos baixados no D:.
+Artefato da imagem511005554 bytes, digest ZIP GitHub(NÃO imageId/tarSHA)
+sha256:8814268d3d733669355de35a5984d57b4f8e605d5a573655b2f7ce9ebb29d909.
+Nenhuma imagem/compilação/teste pesado local. Nenhuma implantação ou escrita em dados.
+O ensaio novo não mede latência pública nem o pipeline hospedado completo.
