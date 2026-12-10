@@ -156,8 +156,11 @@ dbTest(
     rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
     const b = await startB()
     await untilAsync(
-      async () => (await roomRow(rig, roomId)).status === 'running',
-      'sala retomada',
+      async () => {
+        const row = await roomRow(rig, roomId)
+        return row.generation === 2 && row.status === 'running'
+      },
+      'sala retomada na geração nova',
       RECOVERY_WINDOW_MS,
     )
     expect(performance.now() - crashedAt).toBeLessThan(RECOVERY_WINDOW_MS)

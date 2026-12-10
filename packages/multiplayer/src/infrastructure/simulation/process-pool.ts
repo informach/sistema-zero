@@ -22,6 +22,7 @@ import {
   MAX_REPLY_FRAME_BYTES,
   MAX_REQUEST_FRAME_BYTES,
   MAX_ROOMS_PER_PROCESS,
+  MAX_STEP_REQUEST_FRAME_BYTES,
   OpenResultSchema,
   StepResultSchema,
 } from './ipc-protocol'
@@ -134,7 +135,10 @@ class KernelProcess {
     if (!next) return
     let frame: Uint8Array
     try {
-      frame = encodeFrame(next.request, MAX_REQUEST_FRAME_BYTES)
+      frame = encodeFrame(
+        next.request,
+        next.request.op === 'step' ? MAX_STEP_REQUEST_FRAME_BYTES : MAX_REQUEST_FRAME_BYTES,
+      )
     } catch {
       next.reject(new RoomKernelError('RULES_BUDGET_EXCEEDED'))
       this.#dispatch()

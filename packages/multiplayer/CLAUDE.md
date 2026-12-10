@@ -90,6 +90,28 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
   6.4 (ponto em aberto).
 
+- **Retomada (6.5, MP-23).** A sala anota cada quadro do kernel no diário (`RoomJournalWriter`):
+  lotes cifrados (AES-256-GCM, chave do `INTERNAL_API_TOKEN` por HKDF com rótulo próprio) no
+  armazenamento privado (`CheckpointBlobStore`: R2 privado em produção, diretório só fora dela),
+  relidos e conferidos ANTES do registro no banco (`appendJournal`/`recordCheckpoint`, com a posse
+  conferida na linha travada: mesma geração, mesmo processo, posse no prazo). `seq` é a posição do
+  diário da sala (um por quadro e por troca de rodada, nunca volta; é o `durable_tick` e o `tick`
+  de `room_input_batches`/`room_checkpoints`); o `durable_cursor` conta as ações confirmadas.
+  ACK, placar e resultado só saem depois do `commit` (tick com ação, efeito, resultado, entrada ou
+  saída espera o diário; movimento vai na hora e desce em lote a cada 1 s). Prefixo durável 5 s
+  atrasado: a sala para de avançar; 60 s sem durabilidade: fecha com `durability-lost`.
+  Checkpoint a cada 5 s e em cada troca de fase (início, pausa, volta, recomeço); o de troca de
+  fase é obrigatório: falhou, fica pendente e nenhum quadro passa na frente dele.
+- **Eleição.** `claimRecovery` só com a posse vencida, geração esperada e OUTRO processo (o gatilho
+  exige processo novo para subir a geração): o próprio processo que perdeu a posse não se elege.
+  O prazo (`recovery_deadline`) nasce na primeira eleição da queda (60 s desde a última posse) e
+  vale até o fim. A sala volta com as regras da cópia conferida (`DurableRoomArtifacts`, gravada
+  antes de a sala abrir), o checkpoint e o diário repetido conferindo o hash público de cada
+  quadro; divergência, objeto truncado ou versão desconhecida fecham com `recovery-failed`. Quem
+  jogava fica `reconnecting` até o prazo e volta pela borda com admissão nova (geração nova).
+- **Sem armazenamento privado** (nem R2 nem `MP_CHECKPOINT_DIR`), nada é durável
+  (`VolatileDurability`) e a sala sem dono fecha na varredura (`owner-lost`), como antes da 6.5.
+
 ## Testes
 
 - `bun run test`: unitários, sem banco nem `.env`. Os de banco (`tests/db/`) e a qualificação usam
@@ -106,9 +128,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
   do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
   para quando precisar.
-- Journal e checkpoint duráveis (6.5) e várias réplicas com Redis (6.6). A origem `publication`
-  continua sem fonte (MP-27). As regras do projeto salvo moram na memória do processo que criou a
-  sala: perder o processo perde a sala (a recuperação é a 6.5). Até a 6.6, a sala roda no processo que criou a reserva, e a borda manda o socket
-  para o único upstream do serviço (o `nodeBinding` ainda não escolhe réplica).
+- Várias réplicas com Redis (6.6). A origem `publication` continua sem fonte (MP-27). Até a 6.6,
+  a borda manda o socket para o único upstream do serviço (o `nodeBinding` ainda não escolhe
+  réplica), e o cliente ainda não descobre sozinho a geração nova depois da retomada (MP-24).
+- Retomada (6.5): o bucket privado do R2 (`MP_CHECKPOINT_R2_BUCKET` + `R2_*`) ainda não existe no
+  Railway; o coletor de objetos órfãos e a compactação do diário depois do checkpoint também não.
+  `sz_checkpoint` conta no orçamento do passo (100 ms) até entrar em `KERNEL_SETUP_OPERATIONS`.
 - O prazo do bilhete ainda não é limitado pelo fim conhecido do direito (`access_end`): entra com
   os direitos pela `HostingPolicy`.

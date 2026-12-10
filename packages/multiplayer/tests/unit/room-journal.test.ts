@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { gzipSync } from 'node:zlib'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import {
   canonicalRulesBytes,
   type KernelSeed,
@@ -139,7 +139,7 @@ describe('diário e checkpoint da retomada (6.5)', () => {
       'checkpoint-truncated',
     )
     // Um contêiner inteiro, mas com o checkpoint do kernel cortado.
-    const raw = Buffer.from(Bun.gunzipSync(bytes))
+    const raw = Buffer.from(gunzipSync(bytes))
     const cut = new Uint8Array(gzipSync(raw.subarray(0, raw.length - 5)))
     expect(refusalOf(() => decodeCheckpoint(cut, expected))).toBe('checkpoint-truncated')
     const length = raw.readUInt32BE(0)
@@ -172,7 +172,7 @@ describe('diário e checkpoint da retomada (6.5)', () => {
     const batch = encodeJournalBatch(ROOM, b)
     const range = { roomId: ROOM, firstSeq: b[0]!.seq, lastSeq: b.at(-1)!.seq }
     expect(decodeJournalBatch(batch, range)).toEqual(b)
-    const body = JSON.parse(Buffer.from(Bun.gunzipSync(batch)).toString('utf8'))
+    const body = JSON.parse(Buffer.from(gunzipSync(batch)).toString('utf8'))
     const newer = new Uint8Array(gzipSync(Buffer.from(JSON.stringify({ ...body, version: 9 }))))
     expect(refusalOf(() => decodeJournalBatch(newer, range))).toBe('journal-version')
     expect(refusalOf(() => decodeJournalBatch(batch.slice(0, 20), range))).toBe('journal-truncated')

@@ -8,6 +8,7 @@ import {
   RECOVERY_WINDOW_MS,
   RoomRuntimeStore,
 } from '../../src/application/rooms/room-runtime.store'
+import { RoomRefusal } from '../../src/domain/room-refusal'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
 import { dbTest } from '../helpers/db-test'
@@ -223,12 +224,13 @@ dbTest(
     const { rig, rooms, store, roomId } = await setup()
     advance(rig, RECOVERY_WINDOW_MS + 1_000)
     const b = store(randomUUID())
-    const swept = await rooms.sweepAbandoned((id, generation) =>
-      b.claimRecovery(id, generation).then((claim) => {
-        if (claim.kind === 'claimed') throw new Error('não devia eleger depois do prazo')
-        return { status: 'closed' as const }
-      }),
-    )
+    // O banco é compartilhado: a varredura vê salas de outros testes, que este não toca.
+    const swept = await rooms.sweepAbandoned(async (id, generation) => {
+      if (id !== roomId) throw new RoomRefusal('STALE_GENERATION')
+      const claim = await b.claimRecovery(id, generation)
+      if (claim.kind === 'claimed') throw new Error('não devia eleger depois do prazo')
+      return { status: 'closed' as const }
+    })
     expect(swept.failed).toBe(0)
     expect(await room(rig, roomId)).toMatchObject({
       status: 'closed',

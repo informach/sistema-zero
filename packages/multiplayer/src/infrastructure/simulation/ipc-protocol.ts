@@ -13,6 +13,11 @@ export const IPC_VERSION = 1
  * base64) e o envelope. O contrato admite até 4 MiB por quadro na abertura, retomada e checkpoint.
  */
 export const MAX_REQUEST_FRAME_BYTES = 4 * 1024 * 1024
+/**
+ * O passo é bem menor: o frame do kernel tem até 64 KiB (`maxKernelStepBytes`) e o envelope cabe
+ * no mesmo teto do contrato ("até 64 KiB para step"); o maior não sai do serviço.
+ */
+export const MAX_STEP_REQUEST_FRAME_BYTES = 64 * 1024 + 1024
 /** O checkpoint completo do kernel (estado interno do solver incluído) tem até 2 MiB. */
 export const MAX_CHECKPOINT_BYTES = 2 * 1024 * 1024
 /** O passo devolve o estado público e o privado das quatro vagas (o kernel limita a 2 MiB). */
