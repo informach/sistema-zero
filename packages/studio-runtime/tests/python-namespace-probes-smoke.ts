@@ -91,12 +91,13 @@ for (const wrong of [false, true]) {
     const texts =
       id === 'learner'
         ? {
-            'src/main.py': `import helper as caixa\nfrom helper import moeda as copiada\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
+            'src/main.py': `import helper as caixa\nfrom helper import moeda as copiada\nfrom helper import juntar as chamada\nfrom math import sqrt as raiz\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
             'src/helper.py': 'moeda=0\ndef juntar(x,y): return x+y\n',
             'src/unused.py': 'raise RuntimeError("UNLOADED_SOURCE_MUST_NOT_EXECUTE")\n',
           }
         : {
-            'src/main.py': 'raise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
+            'src/main.py':
+              'from helper import somar as funcao_autora\nfrom math import sqrt as raiz_autora\nraise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
             'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
             'src/unused.py': 'raise RuntimeError("PRIVATE_UNUSED_MUST_NOT_EXECUTE")\n',
           }
@@ -180,7 +181,7 @@ for (const wrong of [false, true]) {
     contextSha256: batch.requestSha256,
     curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
     target: current.snapshot,
-    imports: [],
+    imports: ['math'],
   })
   const sdk = await runIsolatedPythonSdkCuration({
     request,
@@ -241,6 +242,14 @@ for (const wrong of [false, true]) {
             [-1, 1],
           ],
         },
+      },
+      {
+        selector: { module: '__main__', path: ['raiz'] },
+        recipe: { type: 'projectFunctionReturns', id: 'root', args: [[9]] },
+      },
+      {
+        selector: { module: '__main__', path: ['chamada'] },
+        recipe: { type: 'projectFunctionReturns', id: 'copySum', args: [[2, 3]] },
       },
     ],
   })
@@ -332,7 +341,7 @@ for (const wrong of [false, true]) {
               result: StudioPythonMissionFrameObservationSchema,
             }),
           )
-          .length(3),
+          .length(5),
         report: z.unknown(),
       })
       .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
@@ -343,11 +352,15 @@ for (const wrong of [false, true]) {
     })
     const value = observations[0],
       copied = observations[1],
-      func = observations[2]
+      func = observations[2],
+      api = observations[3],
+      copiedFunction = observations[4]
     assert(
       value?.type === 'projectValue' &&
         copied?.type === 'projectValue' &&
-        func?.type === 'projectFunctionReturns',
+        func?.type === 'projectFunctionReturns' &&
+        api?.type === 'projectFunctionReturns' &&
+        copiedFunction?.type === 'projectFunctionReturns',
     )
     assert.deepEqual(value.observed, { found: true, value: 7 })
     assert.deepEqual(copied.observed, { found: true, value: 0 })
@@ -379,16 +392,40 @@ for (const wrong of [false, true]) {
             ],
           },
         },
+        {
+          id: 'root',
+          rule: {
+            type: 'functionReturns',
+            name: 'raiz_autora',
+            cases: [{ args: [9], expected: 3 }],
+          },
+        },
+        {
+          id: 'copySum',
+          rule: {
+            type: 'functionReturns',
+            name: 'funcao_autora',
+            cases: [{ args: [2, 3], expected: 5 }],
+          },
+        },
       ],
     )
     const verdict = judgePythonProjectExecution(plan, {
       version: 1,
       identity: plan.identity,
       observations: [
-        { type: 'functionReturns', id: func.id, cases: func.cases, missing: func.missing },
+        ...[func, api, copiedFunction].map((item) => ({
+          type: 'functionReturns' as const,
+          id: item.id,
+          cases: item.cases,
+          missing: item.missing,
+        })),
       ],
     })
     assert.equal(verdict[0]?.passed, !wrong)
+    assert.equal(verdict[1]?.passed, true)
+    assert.equal(verdict[2]?.passed, true)
+    assert.equal(probes[4]?.address.modules.length, 1)
     const row = {
       namespaceProbeBridge: true,
       source: process.env.SOURCE_SHA,
@@ -396,7 +433,9 @@ for (const wrong of [false, true]) {
       wrongRuntimeFunction: wrong,
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
-      observations: 3,
+      observations: 5,
+      sdkApiPassed: verdict[1]?.passed,
+      importedFunctionCopyPassed: verdict[2]?.passed,
       passed: verdict[0]?.passed,
       sourceCompilerStopped: compiled.confirmed(),
       sdkCuratorStopped: own.confirmed(),
@@ -417,7 +456,7 @@ assert.deepEqual(
 console.log(
   JSON.stringify({
     namespaceProbeBridge: true,
-    observations: 6,
+    observations: 10,
     hostVerdicts: [true, false],
     protectedProgramsExecuted: false,
   }),
