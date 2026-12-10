@@ -110,6 +110,7 @@ function dados(over: Record<string, unknown> = {}) {
         },
       },
     ],
+    help: [],
     ...over,
   }
 }

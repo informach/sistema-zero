@@ -9,6 +9,7 @@ import {
   readWorkshopOfferings,
   readWorkshopSchedules,
 } from '@/server/school-reads'
+import { readWorkshopHelp } from '@/server/teaching-reads'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Oficinas' }
@@ -24,13 +25,14 @@ export default async function OficinasPage() {
   const id = access.link.institutionId
   const organizes = access.link.role !== 'professor'
   const unit = await readUnit(id)
-  const [classes, people, delegations, offerings, courses, schedules] = await Promise.all([
+  const [classes, people, delegations, offerings, courses, schedules, help] = await Promise.all([
     readClasses(id, unit.ok ? unit.data.school.activeYear?.id : undefined),
     organizes ? readPeople(id) : Promise.resolve(null),
     organizes ? readDelegations(id) : Promise.resolve(null),
     readWorkshopOfferings(id),
     readWorkshopCourses(id),
     readWorkshopSchedules(id),
+    readWorkshopHelp(),
   ])
   return (
     <OficinasView
@@ -44,6 +46,7 @@ export default async function OficinasPage() {
         offerings: offerings.ok ? offerings.data.offerings : null,
         courses: courses.ok ? courses.data.courses : null,
         schedules: schedules.ok ? schedules.data.schedules : null,
+        help: help.ok ? help.data.conversations : null,
       }}
     />
   )

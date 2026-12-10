@@ -1394,6 +1394,10 @@ describe('Instituições no gateway', () => {
       ['POST', '/members/school/lessons', 'members-school-lessons'],
       ['GET', '/members/school/library', 'members-school-library'],
       ['GET', '/members/school/formation', 'members-school-formation'],
+      ['GET', '/members/school/workshop-help', 'members-school-workshop-help'],
+      ['GET', '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10', 'members-school-workshop-help-conversation'],
+      ['POST', '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10/reply', 'members-school-workshop-help-reply'],
+      ['POST', '/members/school/workshop-help/0b8f3a52-6d1e-4c3b-9a77-2f1d5e8c4a10/read', 'members-school-workshop-help-read'],
     ] as const) {
       const rota = registry.resolve(metodo, caminho, 'v1')?.route
       expect(rota).toMatchObject({
@@ -1406,8 +1410,15 @@ describe('Instituições no gateway', () => {
         rateLimit: { max: 60, by: 'principal' },
       })
       expect(rota?.audit).toBeUndefined()
-      expect(rota?.maxBodyBytes).toBe(metodo === 'POST' ? 4096 : undefined)
+      expect(rota?.maxBodyBytes).toBe(
+        metodo === 'POST'
+          ? id === 'members-school-workshop-help-reply'
+            ? 32 * 1024
+            : 4096
+          : undefined,
+      )
     }
+    expect(registry.resolve('DELETE', '/members/school/workshop-help', 'v1')).toBeUndefined()
     expect(registry.resolve('GET', '/members/school/lessons', 'v1')).toBeUndefined()
     expect(registry.resolve('POST', '/members/school/band-tracks', 'v1')).toBeUndefined()
     // A Jornada da escola saiu (trilhas por faixa, U3): a rota não existe mais na borda.

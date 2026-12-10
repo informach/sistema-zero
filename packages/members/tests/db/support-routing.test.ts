@@ -46,6 +46,7 @@ import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructu
 import { DrizzleSystemTeamConversationTargetReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-target.reader'
 import { createHelpConversationWriter } from '../../src/infrastructure/support-routing/help-conversation-writer'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
+import { DrizzleSchoolWorkshopHelpConversations } from '../../src/infrastructure/persistence/drizzle/school-workshop-help.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const LESSON = randomUUID()
@@ -490,6 +491,43 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'HELP_ORIGIN_INVALID',
       )
       expect(await requestsOf(other.profileId)).toHaveLength(0)
+      // E-7: a educadora da escola lê, responde e marca como lida a conversa do encontro.
+      const school = new DrizzleSchoolWorkshopHelpConversations(database.connection.db, clock)
+      const [listed] = await school.list([OCCURRENCE, randomUUID()], EDUCATOR)
+      expect(listed).toMatchObject({
+        id: result.conversationId,
+        profileId: kid.profileId,
+        occurrenceId: OCCURRENCE,
+        unread: true,
+      })
+      expect(await school.list([randomUUID()], EDUCATOR)).toEqual([])
+      expect(await school.origin(result.conversationId)).toEqual({
+        occurrenceId: OCCURRENCE,
+        profileId: kid.profileId,
+      })
+      const replyId = randomUUID()
+      const reply = {
+        id: replyId,
+        conversationId: result.conversationId,
+        body: 'Oi! Já vou te ajudar.',
+        authorName: 'Paula',
+      }
+      expect((await school.reply(EDUCATOR, reply)).state).toBe('recorded')
+      // Repetir o mesmo recado não duplica.
+      expect((await school.reply(EDUCATOR, reply)).state).toBe('replayed')
+      const opened = await school.read(result.conversationId, EDUCATOR)
+      expect(opened.messages.map((message) => message.authorRole)).toEqual(['student', 'teacher'])
+      expect(opened.messages[1]).toMatchObject({ authorId: EDUCATOR, authorName: 'Paula' })
+      expect(opened.conversation).toMatchObject({ workflowStatus: 'waiting_student', unread: false })
+      // A resposta fica na conversa da criança, que o responsável lê nos Recados.
+      expect(await messagesOf(kid.profileId)).toHaveLength(2)
+      // Conversa que não é de oficina não é lida por este caminho.
+      const general = await service.request({ ...input(other), command: generalCommand() })
+      if (general.state !== 'delivered') throw new Error('não entregue')
+      expect(await school.origin(general.conversationId)).toBeNull()
+      expect(await failure(school.reply(EDUCATOR, { ...reply, id: randomUUID(), conversationId: general.conversationId }))).toBe(
+        'CONTENT_NOT_FOUND',
+      )
     })
 
     test('equipe precisa de autoridade própria atual e cabeçalho factual para ler rotas', async () => {

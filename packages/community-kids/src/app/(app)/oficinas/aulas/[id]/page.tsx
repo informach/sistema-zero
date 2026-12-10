@@ -32,6 +32,7 @@ export default async function LiveLessonPage({ params }: { params: Promise<{ id:
       lessonDraftsEnabled={
         getEnv().LESSON_DRAFTS_ENABLED && session?.act?.mode !== 'readonly' && Boolean(session?.id)
       }
+      helpRequests={session?.kids?.kind === 'student'}
       voiceInput={
         activeProfile?.voiceInputEnabled === true &&
         session?.kids?.kind === 'student' &&

@@ -526,6 +526,24 @@ export class DrizzleLiveRepository implements LiveRepository {
     return found.flatMap((item) => (item ? [item] : []))
   }
 
+  async schoolCohortsTaughtBy(institutionIds: readonly string[], userId: string) {
+    if (!institutionIds.length) return []
+    const schools = sql.join(
+      institutionIds.map((id) => sql`${id}`),
+      sql`, `,
+    )
+    const rows = await this.db
+      .select({ id: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->'owner'->>'kind' = 'institution' and ${liveCohorts.document}->'owner'->>'institutionId' in (${schools}) and ${liveCohorts.document}->'teacherIds' @> ${JSON.stringify([userId])}::jsonb and ${liveCohorts.document}->>'status' <> 'draft'`,
+      )
+      .orderBy(liveCohorts.id)
+      .limit(50)
+    const found = await Promise.all(rows.map((row) => this.findCohort(row.id)))
+    return found.flatMap((item) => (item ? [item] : []))
+  }
+
   async teacherBusy(
     userIds: readonly string[],
     ranges: readonly { startsAt: string; endsAt: string }[],
