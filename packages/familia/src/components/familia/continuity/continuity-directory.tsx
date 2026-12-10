@@ -41,7 +41,7 @@ export function ContinuityDirectory({
       >
         {busy ? 'Atualizando…' : 'Atualizar perfis'}
       </button>
-      {error ? <AuthAlert>{error}</AuthAlert> : null}
+      {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
       {loaded && items.length === 0 ? (
         <p>Não há perfis aguardando confirmação do vínculo nesta conta.</p>
       ) : null}

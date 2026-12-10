@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resetPageSessionIdForTests } from '@sistemazero/member-shell/lib/session-fetch'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -94,6 +94,26 @@ test('replay sem segredo explica a retirada; encerrar o convite permite gerar ou
   fireEvent.click(screen.getByRole('button', { name: 'Retirar confirmação e invalidar o link' }))
   await screen.findByRole('button', { name: 'Confirmar vínculo e gerar link' })
   expect(changed).toBe(1)
+})
+
+test('copiar o link confirma a ação na região anunciada', async () => {
+  const clipboard = spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined)
+  try {
+    render(
+      <ContinuityInvitation
+        item={{ profileId, label: 'Apelido', invitation: null }}
+        onChanged={() => {}}
+      />,
+    )
+    ready()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar vínculo e gerar link' }))
+    await screen.findByLabelText('Link para o titular')
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar link' }))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Link copiado.'))
+    expect(clipboard).toHaveBeenCalledTimes(1)
+  } finally {
+    clipboard.mockRestore()
+  }
 })
 
 test('retirada concorrente com claim concluído não promete desfazer a titularidade', async () => {

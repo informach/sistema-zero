@@ -53,7 +53,7 @@ export function ContinuityInvitation({ item, onChanged }: { item: Item; onChange
           próprio dele; o acompanhamento depende das permissões que ele escolher.
         </p>
       ) : null}
-      {failure ? <AuthAlert>{failure.message}</AuthAlert> : null}
+      {failure ? <AuthAlert tone="error">{failure.message}</AuthAlert> : null}
       {failure?.reauthenticate ? (
         <ConfirmIdentityForm next="/minha-familia/continuidade" onConfirmed={reauthenticate} />
       ) : null}
@@ -84,7 +84,7 @@ export function ContinuityInvitation({ item, onChanged }: { item: Item; onChange
               <button type="button" className={SECONDARY_ACTION} onClick={() => void copy()}>
                 Copiar link
               </button>
-              <LiveMessage>{copied ? 'Link copiado.' : ''}</LiveMessage>
+              <LiveMessage message={copied ? 'Link copiado.' : ''} />
             </>
           ) : canWithdraw ? (
             <p className="text-muted-foreground text-sm">
