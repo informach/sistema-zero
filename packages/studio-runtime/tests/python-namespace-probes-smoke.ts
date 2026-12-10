@@ -640,8 +640,15 @@ for (const { family, wrong, renamedFiles } of scenarios) {
     assert(initialPose.frame > 0 && initialPose.generation > 0)
     assert.equal(initialPose.errors, 0)
     assert.equal(initialPose.paused, false)
-    if (!wrong) assert.deepEqual(frames[9]?.pose, initialPose)
-    else assert.equal(frames[9]?.pose, null)
+    if (!wrong) {
+      const currentPose = frames[9]?.pose
+      assert(currentPose)
+      // A cooperative game may present another frame between these two reads.
+      assert.deepEqual(
+        [currentPose.x, currentPose.y, currentPose.generation],
+        [initialPose.x, initialPose.y, initialPose.generation],
+      )
+    } else assert.equal(frames[9]?.pose, null)
     for (const [index, phase] of [1, 2, 3, 4, 5].entries()) {
       const action = observations[11 + index * 2]
       const sprite = observations[12 + index * 2]
@@ -651,12 +658,18 @@ for (const { family, wrong, renamedFiles } of scenarios) {
       assert.equal(sprite.observed.objectId, copiedSprite.observed.objectId)
     }
     // The Python position changed without update(): only the previously painted pose counts.
-    assert.deepEqual(frames[12]?.pose, initialPose)
+    const pendingPose = frames[12]?.pose
+    assert(pendingPose)
+    assert.deepEqual(
+      [pendingPose.x, pendingPose.y, pendingPose.generation],
+      [initialPose.x, initialPose.y, initialPose.generation],
+    )
+    assert(pendingPose.frame >= initialPose.frame)
     const presentedPose = frames[14]?.pose
     assert(presentedPose)
     assert.equal(presentedPose.x, spriteFixture.presented[0])
     assert.equal(presentedPose.y, spriteFixture.presented[1])
-    assert(presentedPose.frame > initialPose.frame)
+    assert(presentedPose.frame > pendingPose.frame)
     assert.equal(frames[16]?.pose, null)
     const restoredPose = frames[18]?.pose
     assert(restoredPose)
