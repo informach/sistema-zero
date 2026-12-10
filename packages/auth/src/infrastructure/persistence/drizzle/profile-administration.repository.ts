@@ -58,7 +58,7 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
           now,
           false,
         )
-        if (authority?.guardian.role !== 'principal') return { value: null, validUntil: Infinity }
+        if (!authority) return { value: null, validUntil: Infinity }
         if (!['family_account', 'recovery_pending'].includes(row.custodyKind ?? ''))
           return { value: null, validUntil: Infinity }
         return {
@@ -111,7 +111,7 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
             now,
             false,
           )
-          if (authority?.guardian.role !== 'principal') return null
+          if (!authority) return null
           limitUntil(authority.validUntil)
           if (authority.guardian.authorizationVersion !== command.expectedGuardianVersion)
             throw new GuardianVersionConflictError()

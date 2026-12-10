@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import { GuardedChildProgress } from '../src/app/(app)/minha-familia/_components/guarded-child-progress'
 import { GuardedChildClient } from '../src/app/(app)/minha-familia/crianca/[id]/guarded-child-client'
@@ -39,6 +39,24 @@ afterEach(() => {
 })
 
 describe('percurso parental por guarda', () => {
+  test('responsável acompanhante com organização abre o mesmo cadastro canônico', async () => {
+    install()
+    render(
+      <GuardedChildClient
+        accountId={guardianId}
+        profile={{
+          ...profile,
+          guardian: { ...profile.guardian, permissions: ['organize_activities'] },
+        }}
+        initialTab="perfil"
+        dashboard={null}
+      />,
+    )
+    await waitFor(() => expect(paths.includes(`/api/familia/children/${id}/cadastro`)).toBe(true))
+    expect(screen.queryByText('Seu acompanhamento') === null).toBe(true)
+    expect(paths.some((path) => path.startsWith('/api/profiles/'))).toBe(false)
+  })
+
   test('B acompanha progresso sem compra, cadastro privado, controles ou acesso a aparelhos', () => {
     install()
     const dashboard = ParentDashboardSchema.parse({

@@ -530,16 +530,20 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const runtime = this.#runtime
       if (!runtime || this.#ending || !runtime.durability.durable) return
       try {
-        const captured = await runtime.authority.capture()
-        this.#lastCheckpointAt = now()
-        this.#lastCheckpointSeq = captured.snapshot.seq
-        await runtime.durability.checkpoint(captured, true)
+        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime), true)
       } catch (error) {
         log('room.checkpoint_failed', {
           roomId: this.roomId,
           name: error instanceof Error ? error.name : 'unknown',
         })
       }
+    }
+
+    async #captureCheckpoint(runtime: RoomRuntime) {
+      const captured = await runtime.authority.capture()
+      this.#lastCheckpointAt = now()
+      this.#lastCheckpointSeq = captured.snapshot.seq
+      return captured
     }
 
     /** Checkpoint periódico: falhou, o último bom continua valendo. */
@@ -551,9 +555,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (runtime.authority.seq === this.#lastCheckpointSeq) return
       this.#lastCheckpointAt = now()
       try {
-        const captured = await runtime.authority.capture()
-        this.#lastCheckpointSeq = captured.snapshot.seq
-        await runtime.durability.checkpoint(captured)
+        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime))
       } catch (error) {
         log('room.checkpoint_failed', {
           roomId: this.roomId,
@@ -824,6 +826,50 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#bySession.clear()
       log('room.ended', { roomId: this.roomId, reason })
       await this.disconnect(closeCode).catch(() => undefined)
+    }
+
+    /**
+     * Drenagem (6.6, MP-24): a sala sai deste processo sem fechar. Para de avançar, grava o diário
+     * e um checkpoint, solta a posse no banco e tira os jogadores com "posse perdida" (eles voltam
+     * pela borda com admissão nova, no nó que eleger a sala). O diário é a fonte da retomada: se o
+     * checkpoint falhar, a retomada repete o diário desde o último bom. `false`: a sala não é
+     * durável ou já não era deste processo (nada solto).
+     */
+    async transfer(): Promise<boolean> {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return false
+      this.#ending = true
+      for (const timer of this.#timers) clearInterval(timer)
+      this.#timers = []
+      this.#stopLost?.()
+      let released = false
+      try {
+        await this.#confirming
+        await runtime.durability.commit()
+        try {
+          await runtime.durability.checkpoint(() => runtime.authority.capture(), true)
+        } catch (error) {
+          log('room.transfer_checkpoint_failed', {
+            roomId: this.roomId,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+        }
+        released = await deps.store.release(runtime.opened.roomId, runtime.opened.generation)
+      } catch (error) {
+        log('room.transfer_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+      await runtime.authority.dispose()
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId))
+          binding.client.leave(ROOM_CLOSE_CODES.fenced)
+      this.#bindings.clear()
+      this.#bySession.clear()
+      log('room.transferred', { roomId: this.roomId, released })
+      await this.disconnect(ROOM_CLOSE_CODES.fenced).catch(() => undefined)
+      return released
     }
 
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */

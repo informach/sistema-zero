@@ -100,6 +100,15 @@ export interface LiveRepository {
   /** As turmas exclusivas compradas por esta conta (poucas; o comprador vê os lugares). */
   cohortsWithGroupOf(accountId: string): Promise<LiveCohortAggregate[]>
   /**
+   * E-7, a ajuda das oficinas da escola no app Escola: as turmas destas escolas (dono
+   * `institution`), fora do rascunho, em que a pessoa está entre quem conduz (até 50). Quem pode
+   * ver de fato é conferido depois, pelo escopo e pela delegação de agora.
+   */
+  schoolCohortsTaughtBy(
+    institutionIds: readonly string[],
+    userId: string,
+  ): Promise<LiveCohortAggregate[]>
+  /**
    * Oficinas da escola E-5: alguma destas pessoas já conduz um encontro que cruza um destes
    * horários, em outra turma em rascunho ou aberta (de qualquer dono)? Só sim ou não: quem pergunta
    * nunca sabe qual turma ocupa o horário.

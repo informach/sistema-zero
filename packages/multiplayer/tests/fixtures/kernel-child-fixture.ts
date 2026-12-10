@@ -18,7 +18,7 @@ import { KERNEL_SETUP_OPERATIONS } from '../../src/infrastructure/simulation/wat
  * Só o teste do pool o usa; a produção roda `kernel-process.ts`.
  */
 export async function runFixtureChild(
-  mode: 'hang' | 'slow' | 'pause' | 'ceiling' | 'garbage' | 'slow-checkpoint',
+  mode: 'hang' | 'slow' | 'pause' | 'ceiling' | 'garbage' | 'slow-checkpoint' | 'checkpoint-wait',
 ) {
   let steps = 0
   const [kernelPath, kernelHash] = process.argv.slice(2)
@@ -67,7 +67,7 @@ export async function runFixtureChild(
         const stepMs =
           mode === 'slow'
             ? 150
-            : steps > 1 || mode === 'slow-checkpoint'
+            : steps > 1 || mode === 'slow-checkpoint' || mode === 'checkpoint-wait'
               ? 2
               : mode === 'pause'
                 ? 400
@@ -96,6 +96,8 @@ export async function runFixtureChild(
           ),
         )
       } else if (request.op === 'checkpoint') {
+        // Falha controlada: a captura real demora, antes de entrar na fila de persistência.
+        if (mode === 'checkpoint-wait') await Bun.sleep(500)
         // `slow-checkpoint`: o checkpoint de verdade, medido em 1 500 ms (acima do teto do passo),
         // na categoria que o processo de produção usaria (`KERNEL_SETUP_OPERATIONS`).
         const checkpoint = sims.get(request.room)!.checkpoint()

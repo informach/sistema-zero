@@ -28,6 +28,24 @@ import { closeLockedRoom } from './close-room'
  */
 export const RECOVERY_WINDOW_MS = 60_000
 
+/** O prazo da retomada: o da primeira eleição da queda, ou 60 s desde a última posse. */
+function recoveryDeadlineOf(room: { recoveryDeadline: Date | null; leaseUntil: Date }): Date {
+  return (
+    room.recoveryDeadline ??
+    new Date(room.leaseUntil.getTime() - MULTIPLAYER_LIMITS_V1.processLeaseMs + RECOVERY_WINDOW_MS)
+  )
+}
+
+/** O dono de uma sala no banco, como o roteamento (6.6) precisa. */
+export interface RoomOwnership {
+  roomId: string
+  processId: string
+  generation: number
+  status: Room['status']
+  leaseUntil: Date
+  kernelHash: string
+}
+
 /** O que a eleição devolve: a sala é deste processo na geração nova, ou fechou, ou não é a vez. */
 export type RecoveryClaim =
   | {
@@ -478,11 +496,7 @@ export class RoomRuntimeStore implements JournalStore {
         room.leaseUntil > now
       )
         return { kind: 'busy' }
-      const deadline =
-        room.recoveryDeadline ??
-        new Date(
-          room.leaseUntil.getTime() - MULTIPLAYER_LIMITS_V1.processLeaseMs + RECOVERY_WINDOW_MS,
-        )
+      const deadline = recoveryDeadlineOf(room)
       if (deadline <= now) {
         await closeLockedRoom(context, room, 'recovery-expired', now)
         return {
@@ -623,6 +637,69 @@ export class RoomRuntimeStore implements JournalStore {
       )
         return false
       await closeLockedRoom(context, room, reason, this.deps.clock())
+      return true
+    })
+  }
+
+  /**
+   * Quem é o dono da sala agora (6.6, MP-24): leitura sem trava, para rotear o socket e as rotas
+   * que só o processo dono atende. A decisão de escrita continua nas transações com a linha travada.
+   */
+  async ownership(roomId: string): Promise<RoomOwnership | null> {
+    const [room] = await this.deps.db
+      .select({
+        roomId: rooms.id,
+        processId: rooms.processId,
+        generation: rooms.generation,
+        status: rooms.status,
+        leaseUntil: rooms.leaseUntil,
+        kernelHash: rooms.kernelHash,
+      })
+      .from(rooms)
+      .where(eq(rooms.id, roomId.toLowerCase()))
+    return room ?? null
+  }
+
+  /**
+   * A drenagem (6.6) solta a posse deste processo na hora, depois do diário e do checkpoint: a
+   * sala continua aberta (nada é fechado nem devolvido) e outro processo compatível a elege com
+   * geração nova, como numa queda, só que sem esperar a posse vencer.
+   */
+  release(roomId: string, generation: number): Promise<boolean> {
+    return this.inRoom(roomId, async (context, room) => {
+      const now = this.deps.clock()
+      if (
+        room.generation !== generation ||
+        room.processId !== this.deps.processId ||
+        (room.status !== 'lobby' && room.status !== 'running')
+      )
+        return false
+      const released = await new RoomRepository(context).renewLease({
+        roomId: room.id,
+        generation,
+        processId: this.deps.processId,
+        now,
+        leaseUntil: now,
+      })
+      return released !== null
+    })
+  }
+
+  /**
+   * A sala sem dono que nenhum nó desta versão pode retomar (outro kernel, 6.6) fecha quando o
+   * prazo da retomada passa: nunca é convertida. `true` se fechou agora.
+   */
+  expireRecovery(roomId: string, generation: number): Promise<boolean> {
+    return this.inRoom(roomId, async (context, room) => {
+      const now = this.deps.clock()
+      if (
+        room.generation !== generation ||
+        !['lobby', 'running', 'recovering'].includes(room.status) ||
+        room.leaseUntil > now ||
+        recoveryDeadlineOf(room) > now
+      )
+        return false
+      await closeLockedRoom(context, room, 'recovery-expired', now)
       return true
     })
   }

@@ -103,9 +103,7 @@ function ProfileEditorForTarget({
   const profileId = guardedProfile?.profileId ?? profile?.id
   const profileLabel = guardedProfile?.label ?? profile?.name
   const canEditDetails =
-    !guardedProfile ||
-    (guardedProfile.guardian.role === 'principal' &&
-      guardedProfile.guardian.permissions.includes('organize_activities'))
+    !guardedProfile || guardedProfile.guardian.permissions.includes('organize_activities')
 
   useEffect(() => {
     // `reading` sobe para reler (tentar de novo, versão vencida).
@@ -291,7 +289,8 @@ function ProfileEditorForTarget({
       : { mode: 'create' as const }
   const form = !canEditDetails ? (
     <p className="sz-card p-6 text-muted-foreground text-sm">
-      A edição do cadastro é feita pelo responsável principal autorizado.
+      A edição do cadastro exige autorização para organizar as atividades e o cadastro desta
+      criança.
     </p>
   ) : canonicalError !== null ? (
     <section className="sz-card mx-auto flex w-full max-w-xl flex-col items-start gap-4 px-6 py-8">

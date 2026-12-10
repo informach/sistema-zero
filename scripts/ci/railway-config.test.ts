@@ -398,6 +398,7 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
       github: (repo: string, options: object) => ({ type: 'github', repo, ...options }),
       image: (reference: string) => ({ type: 'image', reference }),
       postgres: (name: string, config: object) => ({ type: 'postgres', name, ...config }),
+      redis: (name: string, config: object) => ({ type: 'redis', name, ...config }),
       project: (name: string, config: object) => ({ name, ...config }),
       volume: (name: string, config: object) => ({ type: 'volume', name, ...config }),
       preserve: () => ({ preserve: true }),
@@ -692,8 +693,19 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     environmentId: railwayEnvironments.staging,
   })
   const multiplayerId = '5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f'
-  type Resource = { type?: string; name: string; build?: unknown; deploy?: unknown }
+  type Resource = {
+    type?: string
+    name: string
+    build?: unknown
+    deploy?: unknown
+    replicas?: unknown
+    env?: Record<string, unknown>
+    region?: string
+  }
   async function servicesOf(environment: 'staging' | 'production', id: string | undefined) {
+    return (await resourcesOf(environment, id)).filter((resource) => resource.type === 'service')
+  }
+  async function resourcesOf(environment: 'staging' | 'production', id: string | undefined) {
     // Só a fronteira do SDK é trocada: a definição real lê as pastas e as listas reais.
     mock.module('railway/iac', () => ({
       defineRailway: (factory: unknown) => factory,
@@ -701,6 +713,7 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
       github: (repo: string, options: object) => ({ type: 'github', repo, ...options }),
       image: (reference: string) => ({ type: 'image', reference }),
       postgres: (name: string, config: object) => ({ type: 'postgres', name, ...config }),
+      redis: (name: string, config: object) => ({ type: 'redis', name, ...config }),
       project: (name: string, config: object) => ({ name, ...config }),
       volume: (name: string, config: object) => ({ type: 'volume', name, ...config }),
       preserve: () => ({ preserve: true }),
@@ -716,7 +729,7 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
         projectId: '415d5a1c-5f75-432c-8445-b395d0977ce3',
         environment,
         environmentId: railwayEnvironments[environment],
-      }).resources.filter((resource) => resource.type === 'service')
+      }).resources
     } finally {
       if (previous === undefined) delete process.env.MULTIPLAYER_SERVICE_ID
       else process.env.MULTIPLAYER_SERVICE_ID = previous
@@ -845,6 +858,37 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
       )
     expect(
       (await servicesOf('production', multiplayerId)).some((item) => item.name === 'multiplayer'),
+    ).toBe(false)
+  })
+
+  // Etapa 6.6 (MP-24): duas réplicas com drenagem, o Redis da presença e as variáveis dos nós, tudo
+  // só no staging e só com o portão aberto.
+  test('6.6: réplicas, drenagem, Redis e variáveis dos nós só com o portão, nunca em produção', async () => {
+    const opened = await resourcesOf('staging', multiplayerId)
+    const multiplayer = opened.find((item) => item.name === 'multiplayer')
+    expect(multiplayer?.replicas).toEqual({ 'us-west2': 2 })
+    const deploy = multiplayer?.deploy as {
+      healthcheckPath: string
+      drainingSeconds: number
+      overlapSeconds: number
+    }
+    expect(deploy.healthcheckPath).toBe('/readyz')
+    // A drenagem (MP_DRAIN_GRACE_MS, 20 s por padrão) cabe antes do SIGKILL do Railway.
+    expect(deploy.drainingSeconds).toBeGreaterThanOrEqual(45)
+    expect(deploy.overlapSeconds).toBeGreaterThan(0)
+    for (const name of ['MP_NODE_ADDRESS', 'MP_NODE_REGISTRY_KEY', 'MP_REDIS_URL'])
+      expect(Object.keys(multiplayer?.env ?? {})).toContain(name)
+    expect(opened.filter((item) => item.type === 'redis')).toEqual([
+      { type: 'redis', name: 'redis-multiplayer', region: 'us-west2' },
+    ])
+    // Os outros serviços continuam com uma réplica.
+    expect(opened.find((item) => item.name === 'api-gateway')?.replicas).toEqual({
+      'us-west2': 1,
+    })
+    for (const id of [undefined, ''])
+      expect((await resourcesOf('staging', id)).some((item) => item.type === 'redis')).toBe(false)
+    expect(
+      (await resourcesOf('production', multiplayerId)).some((item) => item.type === 'redis'),
     ).toBe(false)
   })
 })

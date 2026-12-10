@@ -5,6 +5,7 @@ import { runResetCycles } from './harness-core'
 
 // Arquivo próprio: a memória medida é a do processo inteiro.
 test('cem recomeços e dez encerramentos: réplicas, listeners, kernel e memória estáveis', async () => {
+  const measurements: ReturnType<typeof process.memoryUsage>[] = []
   const { samples, checks } = await runResetCycles(
     {
       engineId: 'game-2d',
@@ -20,10 +21,19 @@ test('cem recomeços e dez encerramentos: réplicas, listeners, kernel e memóri
       // que o coletor solta as instâncias descartadas.
       memory: () => {
         Bun.gc(true)
-        return process.memoryUsage().rss
+        const measured = process.memoryUsage()
+        measurements.push(measured)
+        return measured.rss
       },
     },
-  )
+  ).catch((error: unknown) => {
+    console.error('Falha no ciclo real do Multiplayer', {
+      completedMeasurements: measurements.length,
+      recentMemory: measurements.slice(-3),
+      failedMemory: process.memoryUsage(),
+    })
+    throw error
+  })
   expect(
     checks
       .filter((check) => !check.passed)

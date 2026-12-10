@@ -185,6 +185,8 @@ Fixture usa processos separados, journal SQL real e fault points controlados som
 
 **Depende de:** MP-20, MP-23. **Produz:** `NodeRegistry.resolve(binding):Promise<TrustedNodeRoute>`, `drainNode(nodeId):Promise<DrainReport>`; TrustedNodeRoute só existe dentro da infraestrutura.
 
+**Estado em 10/12/2026 (Etapa 6.6):** registro assinado dos nós no Redis, roteamento da borda ao processo dono (banco e registro conferidos juntos), repasse das rotas do dono entre réplicas, drenagem com transferência pelo diário, geração nova descoberta pelo lugar e Railway com duas réplicas atrás do portão. Ver o [recibo da 6.6](../../../qa/multiplayer/ETAPA-6-6-replicas-20261210.md). O Colyseus continua com presença e driver locais (um matchmaker por processo): o roteamento é do registro próprio, não do `RedisPresence`/`RedisDriver` (decisão registrada no recibo). Falta a ativação no Railway.
+
 **Arquivos:** criar `packages/multiplayer/src/infrastructure/presence/{redis,node-registry}.ts`, `application/operations/drain-node.service.ts`, `tests/integration/multi-node.test.ts`; modificar transporte gateway e configuração Colyseus RedisPresence/RedisDriver.
 
 - [ ] Testar que uma sala reservada no nó B chega a B por outro gateway:

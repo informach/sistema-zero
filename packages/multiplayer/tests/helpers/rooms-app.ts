@@ -167,7 +167,7 @@ export async function startRooms(
      */
     savedProjectStorageBaseUrl?: string
     wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
-    kernel?: { maxProcesses?: number; maxRoomsPerProcess?: number }
+    kernel?: { entry?: string; maxProcesses?: number; maxRoomsPerProcess?: number }
     /**
      * O banco de outro harness (retomada, 6.5: dois processos do serviço no mesmo banco). Quem
      * criou o rig é quem o descarta.
@@ -194,6 +194,9 @@ export async function startRooms(
       DATABASE_POOL_MAX: 4,
       INTERNAL_API_TOKEN: INTERNAL_TOKEN,
       MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
+      // Réplica única (sem Redis): só os padrões do env das réplicas (6.6).
+      MP_REDIS_NAMESPACE: 'mp',
+      MP_DRAIN_GRACE_MS: 20_000,
       ...(options.savedProjectStorageBaseUrl
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),

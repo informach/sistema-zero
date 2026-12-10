@@ -1852,6 +1852,8 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     // Ajuda de oficina ao vivo: vaga e acesso atuais, para a equipe do encontro (Etapa 4).
     workshops: liveService,
+    // E-7: a educadora da escola lê e responde a ajuda das oficinas dela no app Escola.
+    schoolWorkshops: liveService,
     activities: activityLibrary.learner,
     guardianAuthority,
     learnerSubject,

@@ -34,6 +34,8 @@ export const STAGING_GATED_SERVICES = Object.freeze({
   // por referência no painel) e as origens https exatas que podem abrir o socket. Criar as três
   // no painel do api-gateway na ativação, antes da variável de repositório. Etapa 6.4: o
   // `MULTIPLAYER_SOCKET_URL` (a URL pública do api-gateway) no community-kids e no community.
+  // Etapa 6.6: com o portão aberto, o `railway.ts` também declara o Redis `redis-multiplayer` (a
+  // presença dos nós) e o serviço passa a duas réplicas com drenagem.
   multiplayer: Object.freeze({
     env: 'MULTIPLAYER_SERVICE_ID',
     repositoryVariable: 'RAILWAY_MULTIPLAYER_SERVICE_ID',

@@ -51,6 +51,7 @@ import { RouteRegistry } from './infrastructure/routing/route-registry'
 import { createInMemoryStore } from './infrastructure/store/in-memory-store'
 import { createRedisStore } from './infrastructure/store/redis-store'
 import { createResigner, type Resigner } from './infrastructure/upstream/resign.transformer'
+import { createMultiplayerNodeResolver } from './infrastructure/ws/multiplayer-node-resolver'
 import { createMultiplayerSocketTransport } from './infrastructure/ws/multiplayer-tunnel'
 import { createGatewayApp } from './interfaces/http/gateway-plugin'
 
@@ -278,7 +279,11 @@ export async function createApplication(
   const socketSlots = createSocketSlots()
   const socketTransport = createMultiplayerSocketTransport({
     authorize: createUpgradeAuthorizer({ rateLimiter, reserveSocket: socketSlots.reserve }),
-    getTargets,
+    resolveNode: createMultiplayerNodeResolver({
+      getTargets,
+      allowLoopback: env.NODE_ENV !== 'production',
+      logger,
+    }),
     logger,
   })
 

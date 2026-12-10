@@ -180,6 +180,20 @@ export class InMemoryLiveRepository implements LiveRepository {
       .map((item) => structuredClone(item))
   }
 
+  async schoolCohortsTaughtBy(institutionIds: readonly string[], userId: string) {
+    return [...this.cohorts.values()]
+      .filter(
+        (item) =>
+          item.cohort.owner?.kind === 'institution' &&
+          institutionIds.includes(item.cohort.owner.institutionId) &&
+          item.cohort.teacherIds.includes(userId) &&
+          item.cohort.status !== 'draft',
+      )
+      .sort((a, b) => a.cohort.id.localeCompare(b.cohort.id))
+      .slice(0, 50)
+      .map((item) => structuredClone(item))
+  }
+
   async teacherBusy(
     userIds: readonly string[],
     ranges: readonly { startsAt: string; endsAt: string }[],

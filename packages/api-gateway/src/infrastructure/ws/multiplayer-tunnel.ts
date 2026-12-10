@@ -1,6 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
 import type { UpgradeAuthorization } from '../../application/multiplayer/authorize-upgrade'
-import type { UpstreamTarget } from '../../domain/load-balancing/load-balancer.port'
 import {
   type ClientSocket,
   type ClientSocketHandlers,
@@ -9,6 +8,7 @@ import {
   UPSTREAM_CLOSE_PASSTHROUGH,
 } from '../../domain/ws/socket-transport.port'
 import type { SocketRouteConfig } from '../config/gateway-config.schema'
+import type { MultiplayerNodeResolver } from './multiplayer-node-resolver'
 
 /** Fechamento do processo dono como o cliente recebe: só os códigos conhecidos, nunca o motivo. */
 export function sanitizeUpstreamClose(code: number): number {
@@ -61,7 +61,11 @@ export interface MultiplayerSocketTransportDeps {
     route: SocketRouteConfig,
     input: { url: URL; headers: Headers; clientIp: string },
   ): Promise<UpgradeAuthorization>
-  getTargets(service: string, group: string): readonly UpstreamTarget[]
+  /**
+   * O processo dono da sala do bilhete (6.6, MP-24): o serviço responde pelo banco e pelo registro
+   * dos nós. Nunca uma réplica ao acaso.
+   */
+  resolveNode: MultiplayerNodeResolver
   logger: Logger
   now?: () => number
 }
@@ -273,19 +277,23 @@ export function createMultiplayerSocketTransport(
         })
         return { kind: 'refused', ...decision }
       }
-      const target = deps.getTargets(route.service, route.upstreamGroup)[0]
-      if (!target) {
+      const destination = await deps.resolveNode(route, decision.claims, context.requestId)
+      if (closing) {
+        decision.release()
+        return unavailable
+      }
+      if (!destination.ok) {
         decision.release()
         return {
           kind: 'refused',
-          status: 503,
-          code: 'SERVICE_UNAVAILABLE',
-          message: 'Serviço indisponível',
+          status: destination.status,
+          code: destination.code,
+          message: destination.message,
         }
       }
       const tunnel = new Tunnel(
         route,
-        `${toSocketUrl(target.baseUrl)}${decision.upstreamPath}`,
+        `${toSocketUrl(destination.baseUrl)}${decision.upstreamPath}`,
         decision.upstreamHeaders,
         { requestId: context.requestId, subject: decision.subject },
         {

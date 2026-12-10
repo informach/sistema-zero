@@ -616,6 +616,12 @@ const common: Record<string, string[]> = {
     // origin; sem os valores reais, a retomada fica desligada.
     'MP_CHECKPOINT_R2_BUCKET',
     'MP_JOURNAL_KEYS',
+    // Etapa 6.6 (várias réplicas): o Redis da presença dos nós (`${{redis-multiplayer.REDIS_URL}}`),
+    // o segredo da assinatura dos anúncios e o endereço interno anunciado (`auto`: o IP privado da
+    // réplica). Criar no painel na ativação, antes da variável de repositório.
+    'MP_NODE_ADDRESS',
+    'MP_NODE_REGISTRY_KEY',
+    'MP_REDIS_URL',
     'NODE_ENV',
     'PORT',
     'R2_ACCESS_KEY_ID',

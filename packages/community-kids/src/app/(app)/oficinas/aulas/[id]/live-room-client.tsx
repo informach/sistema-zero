@@ -42,6 +42,12 @@ interface Viewer {
   viewerWatermark: string | null
   lessonDraftsEnabled: boolean
   voiceInput: boolean
+  /**
+   * E-7: o "Preciso de ajuda" só na sessão de estudo da criança (em casa, com a conta da família).
+   * No tablet da escola (crachá) o pedido não tem caminho, e no encontro presencial a educadora
+   * está na sala: o botão não aparece.
+   */
+  helpRequests: boolean
   /** A aula lida pela página no servidor (o primeiro quadro já com a aula). */
   initialLesson?: LessonDetailView | null
 }
@@ -54,6 +60,7 @@ export function LiveRoomClient({
   viewerWatermark,
   lessonDraftsEnabled,
   voiceInput,
+  helpRequests,
   initialLesson,
 }: { sessionId: string; initialRoom?: LiveRoomView | null } & Viewer) {
   // Estável: a sala memoriza a aula pelo slot, e um `renderLesson` novo a refaria inteira.
@@ -61,10 +68,17 @@ export function LiveRoomClient({
     (slot: LiveLessonSlotProps) => (
       <KidsLiveLesson
         slot={slot}
-        viewer={{ viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, initialLesson }}
+        viewer={{
+          viewerId,
+          viewerWatermark,
+          lessonDraftsEnabled,
+          voiceInput,
+          helpRequests,
+          initialLesson,
+        }}
       />
     ),
-    [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, initialLesson],
+    [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, helpRequests, initialLesson],
   )
   return (
     <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />
@@ -114,7 +128,7 @@ function KidsLiveLessonPlayer({
   reload(): void
   onSectionChange(posicao: { sectionId: string }): void
 }) {
-  const { viewerId, viewerWatermark, voiceInput, lessonDraftsEnabled } = viewer
+  const { viewerId, viewerWatermark, voiceInput, lessonDraftsEnabled, helpRequests } = viewer
   // Junta os pedidos e espera a atividade ampliada fechar; aqui atualizar é RELER a aula.
   const refreshLesson = useLessonRefresh(reload)
   const learning = useLessonLearning(lesson, viewerId)
@@ -195,7 +209,7 @@ function KidsLiveLessonPlayer({
       // ⭐ O bloco Estúdio é o projeto AO VIVO (com a ajuda da professora) e publica no Mural.
       liveWorkspace: slot.liveWorkspace ? { ...slot.liveWorkspace, publishToMural: true } : null,
       // A dúvida da criança vai à equipe do encontro (o servidor confere a vaga atual).
-      ...(slot.occurrenceId && !slot.teacher
+      ...(slot.occurrenceId && !slot.teacher && helpRequests
         ? {
             helpRouting: true,
             helpOrigin: { kind: 'workshop_occurrence' as const, occurrenceId: slot.occurrenceId },
@@ -225,6 +239,7 @@ function KidsLiveLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      helpRequests,
       refreshLesson,
       lessonDrafts,
       draftSource,

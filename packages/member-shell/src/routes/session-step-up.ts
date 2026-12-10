@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import type { GatewayModule } from '../server/gateway'
 import type { AuthSessionAccessToken, SessionModule } from '../server/session'
 
@@ -49,7 +50,7 @@ export function createSessionStepUpRoutes(deps: {
   session: Pick<SessionModule, 'getSession' | 'setAccessCookie'>
   gateway: Pick<GatewayModule, 'gatewayFetch' | 'gatewayFetchOnce'>
 }) {
-  async function guard(): Promise<NextResponse | null> {
+  async function guard(req: Request): Promise<NextResponse | null> {
     const user = await deps.session.getSession()
     if (!user) return json({ error: { code: 'UNAUTHENTICATED' } }, 401)
     if (user.act)
@@ -64,6 +65,10 @@ export function createSessionStepUpRoutes(deps: {
       )
     if (!user.regularSessionId || user.activeProfile || user.kids)
       return json({ error: { code: 'OWN_ACCOUNT_REQUIRED' } }, 403)
+    const carrier = parentSessionOf(user)
+    if (!carrier) return json({ error: { code: 'OWN_ACCOUNT_REQUIRED' } }, 403)
+    if (!documentMatchesParentSession(req, carrier))
+      return json({ error: { code: 'SESSION_CHANGED' } }, 409)
     return null
   }
 
@@ -75,7 +80,7 @@ export function createSessionStepUpRoutes(deps: {
 
   const confirm = {
     POST: async (req: Request) => {
-      const refused = await guard()
+      const refused = await guard(req)
       if (refused) return refused
       const parsed = StepUpBody.safeParse(await req.json().catch(() => null))
       if (!parsed.success)
@@ -108,8 +113,8 @@ export function createSessionStepUpRoutes(deps: {
   }
 
   const requestCode = {
-    POST: async () => {
-      const refused = await guard()
+    POST: async (req: Request) => {
+      const refused = await guard(req)
       if (refused) return refused
       let res: Awaited<ReturnType<typeof deps.gateway.gatewayFetch>>
       try {
@@ -118,10 +123,13 @@ export function createSessionStepUpRoutes(deps: {
         return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
       }
       if (res.status !== 200 && res.status !== 201) return upstreamFailure(res.status, res.body)
-      const sent = (res.body as { sent?: unknown } | null)?.sent === true
-      return json({ ok: true, sent }, 200)
+      const receipt = SessionStepUpCodeReceiptSchema.safeParse(res.body)
+      if (!receipt.success) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      return json(receipt.data, 200)
     },
   }
 
   return { sessionStepUp: confirm, sessionStepUpRequest: requestCode }
 }
+
+import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'
