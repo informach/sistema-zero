@@ -62,7 +62,7 @@ test('pintar por teclado: pixel real, linha, cancelamento, seleção, cópia e r
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-paint-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=keyboard-paint-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -72,7 +72,10 @@ test('pintar por teclado: pixel real, linha, cancelamento, seleção, cópia e r
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('create')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   await page.getByRole('button', { name: 'Chão', exact: true }).click()
   const grid = page.getByRole('img', { name: COPY.tiles.mapGrid, exact: true })
   await page.getByRole('button', { name: 'Voltar', exact: true }).focus()
@@ -137,7 +140,7 @@ test('mapa rolado: cursor visível e deslocamento herdado aplicado uma vez', asy
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -148,7 +151,7 @@ test('mapa rolado: cursor visível e deslocamento herdado aplicado uma vez', asy
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('advanced')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Chão', exact: true }).click()
   const grid = page.getByRole('img', { name: COPY.tiles.mapGrid, exact: true })
   await page.getByRole('button', { name: 'Voltar', exact: true }).focus()
@@ -193,7 +196,9 @@ test('terreno pronto por teclado: materiais, borracha, retângulo, balde e hist�
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(
+    `/?faixa=construtor&namespace=keyboard-terrain-${info.project.name}-${Date.now()}`,
+  )
   await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
@@ -231,7 +236,10 @@ test('terreno pronto por teclado: materiais, borracha, retângulo, balde e hist�
   expect((await readMap()).layers).not.toEqual(painted.layers)
   await page.keyboard.press('Control+z')
   expect((await readMap()).layers).toEqual(painted.layers)
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('create')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   const earth = page.getByRole('button', { name: 'Pintar Grama e terra, cor 2', exact: true })
   await earth.focus()
   await earth.press('Enter')
@@ -287,7 +295,7 @@ test('marcador sem ponteiro: Tab, Enter, campos, Esc, histórico e reabertura', 
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=faisca&namespace=keyboard-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -297,7 +305,10 @@ test('marcador sem ponteiro: Tab, Enter, campos, Esc, histórico e reabertura', 
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('start')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   const objects = page.getByRole('button', { name: 'Objetos', exact: true })
   await objects.focus()
   await objects.press('Enter')

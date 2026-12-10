@@ -45,7 +45,7 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   const cdp = await page.context().newCDPSession(page),
     cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=scatter-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=scatter-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -54,7 +54,10 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   async function source(name: string) {
     const card = page.getByRole('button', { name: `Pôr ${name} no mapa`, exact: true })

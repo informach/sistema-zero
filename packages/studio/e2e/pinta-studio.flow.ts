@@ -103,7 +103,7 @@ test('Jogar meu mapa cria e executa a plataforma de um conjunto com a física pr
   await edit.goto(`/pinta?desenho=${encodeURIComponent(asset.libId.slice('personal:'.length))}`)
   const editTip = edit.getByRole('button', { name: 'Entendi!', exact: true })
   if (await editTip.isVisible()) await editTip.click()
-  await edit.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await edit.getByRole('button', { name: 'Mais opções do mapa', exact: true }).click()
   await edit.getByRole('button', { name: 'Objetos', exact: true }).click()
   await edit.getByText('Deslocamento e distância', { exact: true }).click()
   await edit.getByLabel('Deslocar Y', { exact: true }).fill('8.25')
@@ -432,7 +432,7 @@ test('uma porta configurada depois acrescenta seu mapa ao jogo existente sem mud
   await edit.goto(`/pinta?desenho=${encodeURIComponent(map.libId!.slice('personal:'.length))}`)
   const editTip = edit.getByRole('button', { name: 'Entendi!', exact: true })
   if (await editTip.isVisible()) await editTip.click()
-  await edit.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await edit.getByRole('button', { name: 'Mais opções do mapa', exact: true }).click()
   await edit
     .getByRole('button')
     .filter({ has: edit.getByText('Lugares', { exact: true }) })

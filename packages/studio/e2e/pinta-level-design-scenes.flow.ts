@@ -56,7 +56,7 @@ test('modelo girado: guardar pela oficina, reutilizar vinculado, desfazer e reab
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=level-design-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=level-design-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -66,7 +66,10 @@ test('modelo girado: guardar pela oficina, reutilizar vinculado, desfazer e reab
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   const art = page.getByRole('button', { name: 'Pôr personagem-da-vila no mapa', exact: true })
   await art.focus()
@@ -158,7 +161,7 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=professional-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=professional-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -168,7 +171,7 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('advanced')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   async function field(label: string, value: string) {
     await page.getByLabel(label, { exact: true }).fill(value)

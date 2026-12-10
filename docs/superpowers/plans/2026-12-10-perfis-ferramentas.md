@@ -235,3 +235,10 @@ agora respeita os limites do documento inteiro. A área da família esclarece qu
 é livre e só a ajuda opcional consome perguntas, com oito testes de texto/créditos aprovados.
 Core passou 84 testes e typecheck; Escola, Estúdio e Pensa E2E passaram seus typechecks.
 Biome dos 22 arquivos da rodada passou sem erros. Revisão final permanece aberta até o CI.
+
+A frente de QA avançou até `9e7af2ab36`; integrada por merge sem conflito. O último shard
+Chromium da rodada anterior ainda usava o seletor antigo de nível nos cenários do Pinta.
+Os percursos agora recebem faixa explícita no playground (Faísca, Construtor ou Inventor),
+exigem ausência do seletor e continuam verificando os mesmos pixels, documentos e histórico.
+A edição integrada via member-shell descobre “Mais opções do mapa”. Quatro percursos focados
+de teclado/terreno passaram em desktop e toque (24,9 s). Os oito arquivos passaram Biome.

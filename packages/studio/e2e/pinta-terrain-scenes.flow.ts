@@ -76,7 +76,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   const cdp = await page.context().newCDPSession(page)
   const cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=terrain-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -89,7 +89,10 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   await page.getByLabel('Terreno', { exact: true }).selectOption({ label: 'Terra e grama' })
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   const tool = (name: string) => page.getByRole('button', { name, exact: true }).click()
@@ -224,7 +227,7 @@ test('espalhar peças conserva a semente, a densidade e um desfazer por gesto', 
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=scatter-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=scatter-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -235,7 +238,7 @@ test('espalhar peças conserva a semente, a densidade e um desfazer por gesto', 
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('advanced')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
   await page.getByRole('checkbox', { name: 'Espalhar com o pincel', exact: true }).check()
   const density = page.getByRole('slider', { name: /^Densidade/ })
   await density.focus()
@@ -301,7 +304,7 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
   await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
@@ -312,7 +315,10 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveValue('start')
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   const initial = map(await backup(page), 'bosque-iniciante')
   const land = initial.layers[0]!
   const prepared = page.getByText('Preparar as peças do terreno', { exact: true })
