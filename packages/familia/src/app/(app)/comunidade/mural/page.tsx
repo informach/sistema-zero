@@ -22,7 +22,7 @@ import { muralVisitor } from '@/lib/mural-visitor'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { kidsBaseUrl } from '@/server/kids-url'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

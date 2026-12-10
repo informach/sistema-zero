@@ -5,7 +5,7 @@ import { ToolNotice } from '@/components/community/tool-notice'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getAdultCreatorServices } from '@/server/creator-services'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 export const dynamic = 'force-dynamic'
 
 export default async function StudioPage({

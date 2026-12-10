@@ -39,8 +39,8 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 const { buildPrintPdf, printable, ticketQrContent, ticketAddress, ticketValidityLine } =
   await import('../src/server/print-pdf')
 const { handlePrint, parsePrintRequest, PRINT_ISSUE_BUDGET_MS } = await import(

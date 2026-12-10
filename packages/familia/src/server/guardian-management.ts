@@ -10,7 +10,7 @@ import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent
 import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
 import { createParentLearnerRemovalRoutes } from '@sistemazero/member-shell/routes/parent-learner-removal'
 import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const logger = createLogger({ level: 'error' })
 export const guardianManagement = createGuardianManagementRoutes({

@@ -36,8 +36,8 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 const { GET } = await import('../src/app/api/escola/relatorios/route')
 
 const pedido = () =>

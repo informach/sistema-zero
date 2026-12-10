@@ -32,7 +32,7 @@ import {
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { ProfileClient, type RankingOff } from './profile-client'
 
 export const dynamic = 'force-dynamic'

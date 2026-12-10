@@ -54,7 +54,7 @@ mock.module('@/server/session', () => ({
     ...(support ? { act: { sub: 'equipe', mode: 'write' } } : {}),
   }),
 }))
-mock.module('@/server/shell', () => ({
+mock.module('@/server/shell-context', () => ({
   shell: { auth: { getMyProfileReadonly: async () => ({ status: 200, body: { profile: null } }) } },
 }))
 mock.module('@/lib/env', () => ({

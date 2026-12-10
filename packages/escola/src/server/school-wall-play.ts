@@ -29,7 +29,7 @@ import {
   schoolWallPythonRun,
   withSchoolWallDeadline,
 } from '@sistemazero/member-shell/server/school-wall-runtime'
-import { shell } from './shell'
+import { shell } from './shell-context'
 import {
   type EscolaCaller,
   errorResponse,

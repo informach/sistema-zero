@@ -1,5 +1,5 @@
 import { createLessonProRuntimeBuild } from '@sistemazero/member-shell/routes/lesson-pro-runtime'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 // A4: o Pro da aula, como no Família (a matrícula e a leitura da aula autorizam; no Escola, pela
 // licença do professor). O Estúdio livre (dependências e build livre) não existe no Escola.

@@ -58,7 +58,7 @@ mock.module('@/server/creative-tools', () => ({
 mock.module('@/server/family-course-credits-routes', () => ({
   readOwnCourseCredits: async () => null,
 }))
-mock.module('@/server/shell', () => ({
+mock.module('@/server/shell-context', () => ({
   shell: {
     hub: { getSpaceReadonly: async () => null },
     // Trilhas por faixa (U2): as trilhas e as faixas de Aprender; sem leitura, só elas somem.

@@ -1,6 +1,6 @@
 import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-initial'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { LiveRoomClient } from './live-room-client'
 
 export const dynamic = 'force-dynamic'

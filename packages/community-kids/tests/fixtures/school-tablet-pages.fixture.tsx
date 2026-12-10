@@ -80,7 +80,7 @@ const lesson = (extra: Partial<LessonDetailView>): LessonDetailView => ({
 
 let lessonReply: { status: number; body: unknown } = { status: 200, body: lesson({}) }
 const asked: string[] = []
-mock.module('@/server/shell', () => ({
+mock.module('@/server/shell-context', () => ({
   shell: {
     schoolTablet: {
       readSession: async () => ({ sessionId: SESSAO, expiresAt: '2027-03-09T15:10:00Z' }),

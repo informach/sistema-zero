@@ -1,4 +1,4 @@
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { createWelcomeRoute } from '@/server/welcome'
 
 /** As boas-vindas do adulto: o nome do certificado, o apelido e o "para quem é" (`server/welcome.ts`). */

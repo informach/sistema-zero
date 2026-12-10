@@ -46,8 +46,8 @@ const escolaMock = {
   readSchoolUnit: async () => null,
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 mock.module('@/server/escola', () => escolaMock)
 mock.module('../src/server/escola', () => escolaMock)
 mock.module('next/headers', () => ({

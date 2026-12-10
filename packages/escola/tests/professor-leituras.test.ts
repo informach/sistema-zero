@@ -27,8 +27,8 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 const reads = await import('../src/server/school-reads')
 const teaching = await import('../src/server/teaching-reads')
 const { readTeachingClass, readTeachingClasses } = await import('../src/server/teaching-classes')

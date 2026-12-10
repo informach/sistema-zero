@@ -3,7 +3,7 @@ import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-
 import { ToolNotice } from '@/components/community/tool-notice'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 export const dynamic = 'force-dynamic'
 export default async function MoldaPage() {
   const [state, cenarios] = await Promise.all([

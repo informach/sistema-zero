@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { HelpCollectionGrid, HelpTutorialRows } from '@/components/community/help/help-presentation'
 import { PageBand, PageBody, SectionHeader } from '@/components/community/page'
 import { gatewayFetchReadonly } from '@/server/gateway'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

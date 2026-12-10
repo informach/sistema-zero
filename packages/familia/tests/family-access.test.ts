@@ -21,8 +21,8 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 const { listFamilyGrantsReadonly } = await import('../src/server/family-access')
 
 const ANDRE = '11111111-1111-4111-8111-111111111111'

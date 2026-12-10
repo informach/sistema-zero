@@ -3,7 +3,7 @@ import {
   type AdultPublicIdentityView,
   AdultPublicIdentityViewSchema,
 } from '@sistemazero/core/family-membership'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 /**
  * O apelido público e a resposta das boas-vindas da conta logada (Auth, `GET

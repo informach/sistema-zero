@@ -9,7 +9,7 @@ import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-upd
 import { Play } from 'lucide-react'
 import Link from 'next/link'
 import type { HubPage, HubThreadView } from '@/lib/types'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { CourseCover } from '../courses/course-cover'
 import { SectionHeader } from '../page'
 

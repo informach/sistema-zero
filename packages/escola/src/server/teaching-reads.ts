@@ -15,7 +15,7 @@ import {
   type SchoolWorkshopHelpItem,
 } from '@/lib/school-workshop-help'
 import type { SchoolRead } from './school-reads'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * O que as telas do professor (A3) leem do Members, de Server Component (`gatewayFetchReadonly`, sem

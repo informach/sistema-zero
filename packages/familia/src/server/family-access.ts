@@ -1,7 +1,7 @@
 import 'server-only'
 import { type StudyGrantView, studyGrantSchema } from '@sistemazero/member-shell/lib/study-access'
 import { z } from 'zod'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const grantsView = z.object({ grants: z.array(studyGrantSchema) })
 
