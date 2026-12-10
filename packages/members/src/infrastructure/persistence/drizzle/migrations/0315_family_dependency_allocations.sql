@@ -1,7 +1,0 @@
-ALTER TABLE "members"."profile_allocations" ADD COLUMN "family_dependent_until" timestamp with time zone;--> statement-breakpoint
-ALTER TABLE "members"."profile_allocations" ADD COLUMN "family_dependency_age_version" integer;--> statement-breakpoint
-CREATE INDEX "profile_allocations_family_dependency_due_idx" ON "members"."profile_allocations" USING btree ("family_dependent_until","id") WHERE "members"."profile_allocations"."state" = 'active' and "members"."profile_allocations"."family_dependent_until" is not null;--> statement-breakpoint
-ALTER TABLE "members"."profile_allocations" ADD CONSTRAINT "profile_allocations_family_dependency_ck" CHECK (("members"."profile_allocations"."family_dependent_until" is null and "members"."profile_allocations"."family_dependency_age_version" is null)
-        or ("members"."profile_allocations"."family_dependent_until" is not null and "members"."profile_allocations"."family_dependency_age_version" is not null
-          and "members"."profile_allocations"."family_dependency_age_version" > 0 and isfinite("members"."profile_allocations"."family_dependent_until")
-          and "members"."profile_allocations"."source_kind" = 'purchase' and "members"."profile_allocations"."beneficiary_kind" = 'family'));
