@@ -18,7 +18,7 @@ pelos cursos. Concessão, instalação e evidência de aprendizagem são decisõ
 - [x] Molda: adaptação de apresentação e revisão do lote.
 - [x] Estúdio: apresentação, essenciais duráveis e revisão do lote.
 - [x] Pensa livre persistido, assistência opcional e revisão do lote.
-- [ ] Integração completa e revisão final (requalificação da atualização posterior de staging).
+- [x] Integração completa e revisão final.
 
 Não iniciar o lote seguinte antes de encerrar o anterior. Não interpretar a cobertura das
 configurações do Core como entrega dos quatro editores. Nada foi implantado por este trabalho.
@@ -380,8 +380,8 @@ ausência de celebração por faixa e aprendizagem baseada em fatos. O estudo da
 mesmas regras pedagógicas e parentais; apenas dispensa comercial e perfis ilimitados diferem.
 Pensa mantém quadro privado persistido, histórico anterior e assistência opcional autorizada.
 
-Este registro de fechamento é a única alteração posterior ao SHA qualificado. Nenhuma
-implantação em staging ou produção foi realizada por esta frente. Entrega no PR #340.
+O commit `87d60b405e` registrou esse checkpoint alterando apenas este relatório. As atualizações
+posteriores de staging e sua qualificação estão registradas abaixo. Nenhuma implantação por esta frente.
 
 ## Atualização posterior de staging
 
@@ -391,6 +391,23 @@ na barreira durável do checkpoint Multiplayer. Integrados sem conflitos pelo me
 O checkpoint aprovado acima continua sendo evidência de seu SHA, não dessa composição nova.
 
 Passaram 26 testes focados (143 asserções) de formulário/rotas de confirmação, retorno do login,
-captura de checkpoint e diário. A requalificação remota deste conjunto permanece pendente;
-o lote de integração voltou a ficar aberto até seu resultado. O PR está em rascunho enquanto
-essa verificação termina. Não houve implantação.
+captura de checkpoint e diário. O lote de integração permaneceu aberto durante a requalificação
+remota desse conjunto, concluída no registro seguinte. Não houve implantação.
+
+## Fechamento final qualificado (d262895e93)
+
+Código: `d262895e93555af5977497b90345bc2525e78263`, com staging até `a395dd944b`.
+[CI completo 48614176654](https://github.com/informach/sistema-zero/actions/runs/48614176654):
+30 grupos aprovados na primeira tentativa, sem falhas ou cancelamentos; apenas o deploy foi
+pulado pela condição da branch. Os 13 checks automáticos do PR também passaram nesse SHA.
+Passaram novamente banco completo (incluindo Members, Pensa com API/SQL reais e Auth), tipos,
+serviços, orçamento do Estúdio, cenários do Molda, Kids e todos os grupos Chromium/Firefox/WebKit.
+Inclui a composição com as correções mais recentes de sessão e checkpoint da outra frente.
+
+Conferência final: nenhuma correção nova de staging pendente, diff-check aprovado e árvore
+limpa antes deste registro. O escopo das quatro ferramentas e das exceções comerciais da
+equipe foi preservado; os seis lotes e suas revisões estão concluídos. As evidências do review
+das 28 apresentações, isolamento, retenção, instalação e identidade visual permanecem acima.
+
+O commit posterior a esse SHA altera somente este relatório de fechamento, sem mudança de
+código ou testes. Entrega no PR #340 para staging; nenhuma implantação nesta frente.
