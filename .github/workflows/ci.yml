@@ -562,6 +562,7 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          HUB_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
 
       - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
@@ -1197,6 +1198,19 @@ jobs:
 
       - name: Cartões de divulgação com QR legível no PNG
         run: node packages/ui/tests/share-card-browser.mjs
+
+      - name: Plataforma Kids por faixa, estados e larguras
+        run: node packages/community-kids/tests/kids-platform-browser.mjs
+
+      - name: Preservar matriz visual da plataforma Kids
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-platform-browser-${{ github.sha }}
+          path: .cache/fase1-familias/kids-platform/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Calendário, cupom e cartões no Admin Kids e Adultos
         run: node packages/admin/tests/campaign-browser.mjs
