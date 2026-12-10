@@ -1,0 +1,36 @@
+name: Revisão Família — checkpoint Multiplayer (temporário)
+on:
+  push:
+    branches: [qa/familia-staging-integracao-20261210]
+    paths:
+      - 'packages/multiplayer/**'
+      - '.github/workflows/familia-review-multiplayer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: familia-review-checkpoint-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      # Mesma fonte/lock/ABI do candidato geral; o consumidor confere todos os hashes.
+      # Somente o kernel já reproduzido, nunca artefato criado pela fixture.
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48597761973
+          name: multiplayer-kernel-793d692b73f4781d6761a54a9d17c86ad7ea7359
+          path: .cache/multiplayer-sim
+      - name: Recuperação com PostgreSQL, Redis, processo de kernel e sockets reais
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/test-foundation.ts

@@ -167,7 +167,7 @@ export async function startRooms(
      */
     savedProjectStorageBaseUrl?: string
     wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
-    kernel?: { maxProcesses?: number; maxRoomsPerProcess?: number }
+    kernel?: { entry?: string; maxProcesses?: number; maxRoomsPerProcess?: number }
     /**
      * O banco de outro harness (retomada, 6.5: dois processos do serviço no mesmo banco). Quem
      * criou o rig é quem o descarta.
