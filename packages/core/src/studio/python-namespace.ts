@@ -18,6 +18,8 @@ import {
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from './python-runtime-features'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
+export const STUDIO_PYTHON_NAMESPACE_MODULES_MAX = limits.bindingScopes * 2
+
 export type StudioPythonNamespaceFile = { path: string; bindings?: StudioPythonBindings }
 export type StudioPythonNamespaceValue =
   | {
@@ -213,7 +215,7 @@ export function prepareStudioPythonNamespace(input: {
       )
       .map((module) => module.name),
   )
-  const maxModules = limits.bindingScopes * 2
+  const maxModules = STUDIO_PYTHON_NAMESPACE_MODULES_MAX
   const setSlot = (
     module: Module,
     name: string,

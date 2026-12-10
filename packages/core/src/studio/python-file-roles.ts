@@ -5,7 +5,10 @@ import { StudioPortablePathSchema, StudioPythonEntrypointSchema } from './projec
 import { copyStudioProjectJson } from './project-json'
 import { StudioPythonBindingsSchema } from './python-bindings'
 import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
-import type { prepareStudioPythonNamespace } from './python-namespace'
+import {
+  type prepareStudioPythonNamespace,
+  STUDIO_PYTHON_NAMESPACE_MODULES_MAX,
+} from './python-namespace'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 import type { StudioPythonRoleFile } from './python-symbol-roles'
 
@@ -72,7 +75,8 @@ export function prepareStudioPythonFileRoles(input: {
     if (!namespace) throw new StudioPythonFileNamespaceRequiredError()
     const modules = namespace.modules()
     const byModule = new Map(modules.map((module) => [module.module, module]))
-    if (byModule.size !== modules.length || modules.length > limits.bindingScopes) unavailable()
+    if (byModule.size !== modules.length || modules.length > STUDIO_PYTHON_NAMESPACE_MODULES_MAX)
+      unavailable()
     const root = byModule.get('__main__')
     if (root?.source !== 'project' || root.file !== entrypoint) unavailable()
     const nodes = new Map<string, Node>()
