@@ -7,6 +7,7 @@ import {
   preparePythonProjectExecution,
 } from '@sistemazero/core/learning'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import { prepareStudioPythonFileRoles } from '@sistemazero/core/studio/python-file-roles'
 import {
   StudioPythonMissionFrameObservationSchema,
   verifyStudioPythonMissionObservation,
@@ -78,7 +79,15 @@ async function command(args: string[]) {
   return { exitCode, stdout, stderr }
 }
 const rows = []
-for (const wrong of [false, true]) {
+for (const { wrong, renamedFiles } of [
+  { wrong: false, renamedFiles: false },
+  { wrong: true, renamedFiles: false },
+  { wrong: false, renamedFiles: true },
+  { wrong: true, renamedFiles: true },
+]) {
+  const learnerEntrypoint = renamedFiles ? 'src/play.py' : 'src/main.py'
+  const learnerModule = renamedFiles ? 'calculo' : 'helper'
+  const learnerHelper = `src/${learnerModule}.py`
   const directory = path.join(
     root,
     '.cache/studio-python-l0/namespace-probes-docker',
@@ -91,8 +100,8 @@ for (const wrong of [false, true]) {
     const texts =
       id === 'learner'
         ? {
-            'src/main.py': `import helper as caixa\nfrom helper import moeda as copiada\nfrom helper import juntar as chamada\nfrom math import sqrt as raiz\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
-            'src/helper.py': 'moeda=0\ndef juntar(x,y): return x+y\n',
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom math import sqrt as raiz\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
+            [learnerHelper]: 'moeda=0\ndef juntar(x,y): return x+y\n',
             'src/unused.py': 'raise RuntimeError("UNLOADED_SOURCE_MUST_NOT_EXECUTE")\n',
           }
         : {
@@ -118,7 +127,7 @@ for (const wrong of [false, true]) {
         runtime: selection,
         extensions: [],
         python: {
-          entrypoint: 'src/main.py',
+          entrypoint: id === 'learner' ? learnerEntrypoint : 'src/main.py',
           dependencyLock: {
             lockVersion: 1,
             target: 'browser',
@@ -136,7 +145,7 @@ for (const wrong of [false, true]) {
       id,
       snapshot: {
         ...content,
-        projectId: `namespace_${id}_${wrong}`,
+        projectId: `namespace_${id}_${wrong}_${renamedFiles}`,
         revision: await studioPythonExecutionRevision(content),
       },
     })
@@ -172,27 +181,6 @@ for (const wrong of [false, true]) {
   assert(compiled.confirmed())
   const current = batch.inputs[0]
   assert(current?.id === 'learner')
-  const own = await pythonSdkDockerSandbox(
-    path.join(directory, 'sdk'),
-    'sistemazero-studio-runtime:verify',
-  )
-  const request = await createStudioPythonSdkRequest({
-    version: 1,
-    contextSha256: batch.requestSha256,
-    curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
-    target: current.snapshot,
-    imports: ['math'],
-  })
-  const sdk = await runIsolatedPythonSdkCuration({
-    request,
-    approvedDeployment: deployment,
-    bootstrapProjectId: 'namespace_bridge_bootstrap',
-    signal: new AbortController().signal,
-    assertCurrent() {},
-    createSandbox: () => own.sandbox,
-    readRuntime,
-  })
-  assert(own.confirmed())
   const roleFiles = (id: 'learner' | 'initial' | 'solution') => {
     const result = report.inputs.find((item) => item.id === id)
     assert(result?.status === 'passed')
@@ -201,27 +189,75 @@ for (const wrong of [false, true]) {
       return { path: file.path, bindings: file.structure.bindings }
     })
   }
-  const currentFiles = roleFiles('learner')
+  const namespaceByInput = new Map<
+    'learner' | 'initial' | 'solution',
+    ReturnType<typeof prepareStudioPythonNamespace>
+  >()
+  const sdkStopped: boolean[] = []
+  for (const input of batch.inputs) {
+    const own = await pythonSdkDockerSandbox(
+      path.join(directory, `sdk-${input.id}`),
+      'sistemazero-studio-runtime:verify',
+    )
+    const request = await createStudioPythonSdkRequest({
+      version: 1,
+      contextSha256: batch.requestSha256,
+      curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
+      target: input.snapshot,
+      imports: ['math'],
+    })
+    const sdk = await runIsolatedPythonSdkCuration({
+      request,
+      approvedDeployment: deployment,
+      bootstrapProjectId: 'namespace_bridge_bootstrap',
+      signal: new AbortController().signal,
+      assertCurrent() {},
+      createSandbox: () => own.sandbox,
+      readRuntime,
+    })
+    assert(own.confirmed())
+    sdkStopped.push(own.confirmed())
+    namespaceByInput.set(
+      input.id,
+      prepareStudioPythonNamespace({
+        revision: input.snapshot.revision,
+        runtimeManifestSha256: selection.manifestSha256,
+        compilerFeatures: build.manifest.features,
+        entrypoint: input.snapshot.configuration.python.entrypoint,
+        directories: input.snapshot.directories,
+        files: roleFiles(input.id),
+        sdk,
+        discoverSdk: true,
+      }),
+    )
+  }
+  const program = (id: 'learner' | 'initial' | 'solution') => {
+    const snapshot = batch.inputs.find((input) => input.id === id)?.snapshot
+    const namespace = namespaceByInput.get(id)
+    assert(snapshot && namespace)
+    return { entrypoint: snapshot.configuration.python.entrypoint, files: roleFiles(id), namespace }
+  }
+  const references = [program('initial'), program('solution')]
+  const files = prepareStudioPythonFileRoles({ current: program('learner'), references })
+  const helperRole = files.target(0, 'src/helper.py')
+  assert.equal(helperRole, learnerHelper)
+  assert(helperRole)
   const resolve = prepareStudioPythonRoleResolution({
-    current: currentFiles,
-    references: [roleFiles('initial'), roleFiles('solution')],
+    current: roleFiles('learner'),
+    references: references.map((reference, index) =>
+      reference.files.flatMap((file) => {
+        const path = files.target(index, file.path)
+        return path ? [{ path, bindings: file.bindings }] : []
+      }),
+    ),
   })
-  const mapped = resolve({ file: 'src/helper.py', name: 'somar', kind: 'function' })
+  const mapped = resolve({ file: helperRole, name: 'somar', kind: 'function' })
   assert(mapped.status === 'mapped')
   assert.equal(mapped.name, 'juntar')
-  const variable = resolve({ file: 'src/helper.py', name: 'saldo', kind: 'variable' })
+  const variable = resolve({ file: helperRole, name: 'saldo', kind: 'variable' })
   assert(variable.status === 'mapped')
   assert.equal(variable.name, 'moeda')
-  const namespace = prepareStudioPythonNamespace({
-    revision: current.snapshot.revision,
-    runtimeManifestSha256: selection.manifestSha256,
-    compilerFeatures: build.manifest.features,
-    entrypoint: 'src/main.py',
-    directories: current.snapshot.directories,
-    files: currentFiles,
-    sdk,
-    discoverSdk: true,
-  })
+  const namespace = program('learner').namespace
   const probes = await prepareStudioPythonNamespaceProbes({
     snapshot: current.snapshot,
     originalDeployment: deployment,
@@ -233,7 +269,7 @@ for (const wrong of [false, true]) {
       },
       { selector: { module: '__main__', path: ['copiada'] }, recipe: { type: 'projectValue' } },
       {
-        selector: { module: 'helper', path: [mapped.name] },
+        selector: { module: learnerModule, path: [mapped.name] },
         recipe: {
           type: 'projectFunctionReturns',
           id: 'sum',
@@ -254,7 +290,7 @@ for (const wrong of [false, true]) {
     ],
   })
   const variableLookup = namespace.lookup({ module: '__main__', path: ['caixa', variable.name] })
-  const functionLookup = namespace.lookup({ module: 'helper', path: [mapped.name] })
+  const functionLookup = namespace.lookup({ module: learnerModule, path: [mapped.name] })
   assert(variableLookup.status === 'candidate' && functionLookup.status === 'candidate')
   assert.equal(variableLookup.storage.binding, variable.binding)
   assert.equal(functionLookup.storage.binding, mapped.binding)
@@ -269,7 +305,7 @@ for (const wrong of [false, true]) {
     await writeFile(path.join(directory, 'project', file.path), bytes)
   }
   assert(
-    !(await readFile(path.join(directory, 'project/src/main.py'), 'utf8')).includes(
+    !(await readFile(path.join(directory, 'project', learnerEntrypoint), 'utf8')).includes(
       'PRIVATE_REFERENCE_MUST_NOT_EXECUTE',
     ),
   )
@@ -431,6 +467,9 @@ for (const wrong of [false, true]) {
       source: process.env.SOURCE_SHA,
       sdk: build.hash,
       wrongRuntimeFunction: wrong,
+      renamedFiles,
+      entrypoint: learnerEntrypoint,
+      mappedFile: helperRole,
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
       observations: 5,
@@ -438,7 +477,7 @@ for (const wrong of [false, true]) {
       importedFunctionCopyPassed: verdict[2]?.passed,
       passed: verdict[0]?.passed,
       sourceCompilerStopped: compiled.confirmed(),
-      sdkCuratorStopped: own.confirmed(),
+      sdkCuratorStopped: sdkStopped.length === 3 && sdkStopped.every(Boolean),
       stopped: execution.stopped,
     }
     rows.push(row)
@@ -451,13 +490,13 @@ for (const wrong of [false, true]) {
 }
 assert.deepEqual(
   rows.map((row) => row.passed),
-  [true, false],
+  [true, false, true, false],
 )
 console.log(
   JSON.stringify({
     namespaceProbeBridge: true,
-    observations: 10,
-    hostVerdicts: [true, false],
+    observations: 20,
+    hostVerdicts: [true, false, true, false],
     protectedProgramsExecuted: false,
   }),
 )
