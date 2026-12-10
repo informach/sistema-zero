@@ -45,3 +45,27 @@ com Node22.24.0/Bun1.3.11, três requisições sem login por processo novo e per
 Confere conteúdo principal por SHA256, status e política de cache. Não possui credenciais dos
 serviços, não faz deploy, não prova LCP, p95 ou fluxo autenticado. Remover o workflow ao colher os
 resultados e manter a ferramenta reutilizável de medição se ela ficar qualificada.
+
+## Comparação completa no GitHub
+
+Workflow48663126829, fd5357d, concluído com sucesso nos três jobs. Mesmo Node22.24.0,
+Bun1.3.11 e runner para cada par; baseline3ad e candidata têm builds e processos separados.
+Cada linha abaixo é uma primeira abertura e duas leituras aquecidas, sem cookies. Os aplicativos
+usaram configuração efêmera de QA, mantendo as validações de produção, e não consultaram o
+Gateway/JWKS local. Não foram usadas credenciais de serviços reais.
+
+| App | Baseline, ms | Candidata, ms | RSS baseline → candidata, B | HTML, B |
+|---|---|---|---|---|
+| Família | 5998 / 28 / 21 | 1665 / 28 / 22 | 715120640 → 308461568 | 25942 |
+| Escola | 3028 / 17 / 13 | 698 / 16 / 17 | 902635520 → 235675648 | 13331 |
+| Kids | 3833 / 23 / 15 | 1028 / 21 / 18 | 628838400 → 293408768 | 21151 |
+
+Nas18 respostas, status200 e cache privado/no-store. Cada par preservou o mesmo SHA256 do
+conteúdo principal e o mesmo número de bytes. É uma amostra controlada de startup, não p95,
+LCP ou fluxo autenticado. A prova de grafo protege a causa da redução; os contratos de sessão
+protegem as verificações de acesso. Conferência depois do deploy continua obrigatória.
+
+O diagnóstico anterior32fce4 passou apenas no Escola; Família/Kids recusaram no boot por faltar
+configuração de QA e não produziram comparação. Corrigido o ambiente do diagnóstico, mantendo
+as validações. Workflow temporário removido após a qualificação completa; permanece o comando
+reutilizável scripts/qa/next-cold-start.cjs para servidores standalone descartáveis no CI.
