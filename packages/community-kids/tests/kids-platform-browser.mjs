@@ -157,11 +157,12 @@ await runKidsComponentBrowser(
     await page.goBack()
     await page.locator('main[data-ready]').waitFor()
     await page.goto(`${origin}/perfil?band=realizador`)
-    await page.getByRole('checkbox', { name: 'Controles maiores' }).check()
+    await page.getByRole('checkbox', { name: 'Controles maiores' }).click()
     await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
+    assert.equal(await page.getByRole('checkbox', { name: 'Controles maiores' }).isChecked(), true)
     assert.equal(await page.locator('html').getAttribute('data-sz-large-controls'), 'true')
     failPreference = true
-    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).check()
+    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
     await page
       .getByRole('status')
       .filter({ hasText: 'Sua preferência anterior foi mantida' })
@@ -171,11 +172,14 @@ await runKidsComponentBrowser(
       false,
     )
     failPreference = false
-    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).check()
+    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
     await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
     assert.equal(await page.locator('html').getAttribute('data-sz-reduced-motion'), 'true')
     await page.screenshot({ path: join(artifacts, 'realizador-apoios-mobile.png'), fullPage: true })
     await page.goto(`${origin}/?band=faisca`)
+    await page.locator('main[data-ready]').waitFor()
+    await assertFonts()
+    await page.waitForFunction(() => document.documentElement.dataset.szLargeControls === 'false')
     assert.equal(await page.locator('html').getAttribute('data-sz-large-controls'), 'false')
     // Chromium speech availability depends on host voices; verify actual control when offered.
     const ouvir = page.getByRole('button', { name: 'Ouvir', exact: true }).first()

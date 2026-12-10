@@ -45,3 +45,6 @@ CI48619113706 emd905a471d8 executou todas84combinações visuais do Início e21t
 A barreira de manutenção passou526testes/2556expectativas. Lint global detectou somente a formatação do CSS de apoios, corrigida com o formatter canônico. Nova execução completa será exigida; não rebaixar gate nem alegar sucesso das etapas ainda não executadas.
 
 Conferência funcional autenticada de staging depende de sessão/perfil de teste, solicitados ao usuário; os dois navegadores conectados estavam sem sessão. Enquanto isso seguem as qualificações locais/remotas. Nenhuma implantação desta entrega até aqui.
+
+
+A terceira rodada48620632130 completou também a navegação e Escape/teclado da fixture. O ensaio posterior de preferências usava Playwright.check(), que exige marcação imediata, enquanto o contrato do produto só confirma a escolha após resposta do servidor. Corrigido o gesto do ensaio para click()+confirmação da resposta+assert do estado final, preservando teste de erro/rollback; nenhum comportamento produtivo foi alterado para fazer teste passar. A última troca de persona também aguarda montagem e apoios antes da conferência. Nova rodada completa exige o ensaio inteiro verde.
