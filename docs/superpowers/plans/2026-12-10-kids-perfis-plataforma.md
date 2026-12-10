@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes1–8 implementados e revisados. Lote9 em validação integrada; reviews001–011 com20achados resolvidos. Branch `feat/kids-perfis-plataforma-20261210`, worktree próprio, PR342 em rascunho para staging. Nenhum deploy desta entrega. Resultados globais e capturas: `docs/qa/kids-perfis-plataforma-20261210/`. MigrationHub0042 foi regenerada antes de publicação: enum nativo, coluna nullable e dois índices; substitui o CHECK descrito nas notas históricas abaixo.
+Lotes1–8 implementados e revisados. Lote9 em validação integrada; reviews001–012 com21achados resolvidos. Branch `feat/kids-perfis-plataforma-20261210`, worktree próprio, PR342 em rascunho para staging. Nenhum deploy desta entrega. Resultados globais e capturas: `docs/qa/kids-perfis-plataforma-20261210/`. MigrationHub0042 foi regenerada antes de publicação: enum nativo, coluna nullable e dois índices; substitui o CHECK descrito nas notas históricas abaixo.
 
 ## Regras finais
 
@@ -41,7 +41,7 @@ Lotes1–8 implementados e revisados. Lote9 em validação integrada; reviews001
 - [x]8 Ranking e liga por coorte factual atual; migration0318Members.
 - [ ]9 Navegador, CI completo, desempenho e conferência integrada final.
 
-As rodadas001–011 foram resolvidas. A conclusão dos reviews de código não substitui os gates remotos do lote9. Notas abaixo registram a execução de cada lote; sua numeração de lotes futuros foi sendo ajustada. Prevalecem os nove lotes e as regras finais acima.
+As rodadas001–012 foram resolvidas. A conclusão dos reviews de código não substitui os gates remotos do lote9. Notas abaixo registram a execução de cada lote; sua numeração de lotes futuros foi sendo ajustada. Prevalecem os nove lotes e as regras finais acima.
 
 ## Lote 1 Contexto e preferências
 

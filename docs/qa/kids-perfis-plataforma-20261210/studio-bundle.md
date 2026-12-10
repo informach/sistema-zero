@@ -19,4 +19,15 @@ Prova de equivalência dirigida:1018entradas comparadas com o schema anterior;0d
 
 ## Verificação posterior
 
-Pendente de perfil remoto na árvore corrigida. O teste também confere as cargas do editor e dos três modos, preservando os mesmos limites. Não executar build pesado localmente. Rollback é reverter somente a alteração deinitialQuery; isso restaura a regressão de bytes, sem tocar documentos ou trabalhos salvos.
+Execução remota48639330008, árvorea95587cc7392e082bcf9c8958a97e6ca5a1bf8c7, teste canônicoPASS. Artefato `kids-platform-studio-bundle-a95587cc7392e082bcf9c8958a97e6ca5a1bf8c7`.
+
+| Carga | Cru | Gzip | Arquivos |
+| --- | --- | --- | --- |
+| Inicial depois |372498|117247|2|
+| Diferença inicial |−73142|−20088|0|
+| Rota do editor |4536625|1388962|6|
+| Modo Blocos |4609566|1234347|20|
+| Modo Ponte |4614108|1236195|20|
+| Modo Código |3038573|859180|18|
+
+Todos os limites existentes passaram, incluindo as cargas do editor e dos três modos. O grafo inicial posterior tem zero módulosZod e zero módulosCoreage-bands. As medições são bytes de build nas mesmas condições, não latência nem p95 de usuário. Não houve build pesado local. Rollback é reverter somente a alteração deinitialQuery; isso restaura a regressão de bytes, sem tocar documentos ou trabalhos salvos.

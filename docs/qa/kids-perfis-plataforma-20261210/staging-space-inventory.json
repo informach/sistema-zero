@@ -1,0 +1,28 @@
+{
+  "capturedOn": "2026-12-10",
+  "source": "Authenticated staging Admin GET /api/hub/admin/spaces?audience=kids&limit=100",
+  "scope": "Global Kids spaces returned by the Admin Hub contract. This endpoint excludes contained institutional spaces; this is not an inventory of institutions.",
+  "result": {
+    "status": 200,
+    "total": 2,
+    "spaces": [
+      {
+        "slug": "clube-dos-criadores",
+        "audience": "kids",
+        "status": "active",
+        "visibility": "community_gated",
+        "requiresApproval": true,
+        "wallKind": null
+      },
+      {
+        "slug": "mural-dos-criadores",
+        "audience": "kids",
+        "status": "active",
+        "visibility": "community_gated",
+        "requiresApproval": true,
+        "wallKind": "criadores"
+      }
+    ],
+    "institutionalCount": 0
+  }
+}
