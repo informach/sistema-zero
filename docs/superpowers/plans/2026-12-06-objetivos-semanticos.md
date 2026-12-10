@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, consumidor privado de namespaces qualificado; julgamento e integração pendentes
+## Estado atual — 10/12, reuso exato qualificado com ganho medido; julgamento e integração pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -36,7 +36,7 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Consumidor privado Python |79 contratos focais,8 controles sobre grafos nativos e6 casos SDK reais (direto+adaptador); fonte e SDK atestados conjuntamente, com retirada de mapeamentos antigos | Consolidar arranques/identidades entre snapshots, objetos/injeções tardias, matching, fluxos e julgamento |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
-| Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
+| Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
 | Integração/publicação | Não executadas para este motor | Namespace/imports, consumidores/destinos, critérios e desempenho; nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
@@ -1645,7 +1645,7 @@ desempenho completo(meta15s), integração às duas stagings, nova qualificaçã
 integrada e só então produção. Sem fallback nominal e sem promover o motor incompleto.
 
 
-#### Lote em andamento — reduzir capturas SDK idênticas (10/12/2026)
+#### Lote qualificado isoladamente — reduzir capturas SDK idênticas (10/12/2026)
 
 Primeira alavanca: reunir somente alvos COMPLETAMENTE idênticos dentro do mesmo lote
 privado. Chave inclui projectId, revisão, pin/configuração, entrypoint/extensões/lock,
@@ -1659,10 +1659,10 @@ pins, IDs, revisões ou topologia diferentes continuam separados.
   contagem de arranques e tempos de execução/materialização/leitura/limpeza.
   Autoridade/auth/HTTP/recibos do harness são portas de QA controladas; não alegar
   latência pública, SQL hospedado ou login real. Salvar golden dos mapeamentos.
-- [ ] Confirmar gargalo e registrar a prova de equivalência/ordem/empate; só então
+- [x] Confirmar gargalo e registrar a prova de equivalência/ordem/empate; só então
   implementar o reuso exato do pedido, mantendo a expansão/invalidação por ID.
-- [ ] Controle de cancelamento/retirada e comprovação dos alvos diferentes separados.
-- [ ] Repetir amostras no mesmo SDK/revisão, conferir golden e qualificação final.
+- [x] Controle de cancelamento/retirada e comprovação dos alvos diferentes separados.
+- [x] Repetir amostras no mesmo SDK/revisão, conferir golden e qualificação final.
 
 Reuso de ambientes apenas compatíveis, com revisões diferentes, não faz parte dessa
 primeira alavanca: exigirá contrato explícito de evidência por alvo. O relatório
@@ -1720,3 +1720,57 @@ novas dependências de produção ou geração local. A rodada inicial4851348555
 cancelada antes do benchmark; não serve de baseline. Focal48514868261 APROVADO no
 harness corrigido80b1cd8d2e. Testes de reuso/limites preparados emf8e70e29d2 antes
 da implementação; resultados e comparação da candidata ainda pendentes.
+
+
+Comparação SDK [48516587839](https://github.com/informach/sistema-zero/actions/runs/48516587839)
+APROVADA na fonte `5a99125c317b7094ecd356a363104eb68cc1fe53`, alavanca no mesmo commit:
+3 aquecimentos+10 amostras,2 capturas em cada amostra(antes6), p50=9392,727ms(−65,07%),
+p95/p99 empíricos=9577,250ms(−66,03%), média9417,739ms. Throughput0,106183/s(antes
+0,036945/s). Execução média9004,280ms, escrita128,612ms, limpeza25,062ms. Golden,
+revisão do alvo e SDK conferidos pelo script contra o artefato do baseline, todos
+idênticos. Todas as capturas confirmaram parada/destruição. Não houve rebuild do SDK:
+o job usou a imagem previamente qualificada e verificou SHA do tar antes do load,
+mais SHA da distribuição antes dos ensaios. Isso não qualifica uma imagem nova.
+
+RSS máximo OBSERVADO do pai:264531968 bytes, antes255545344(↑8986624 bytes, cerca de
+3,52%). Não afirmar redução de memória. Cache limitado ao mesmo orçamento lógico de
+até3 capturas, sandbox1GiB; RSS de runner/Bun não mede pico interno do sandbox.
+O ganho é desse cenário controlado, não do percurso público de todas as aulas.
+
+Os5 testes novos foram enviados ANTES da implementação(f8e70e29d2); focal48515906814
+registrou exatamente os5 vermelhos esperados por falta de reuso(6 vs2/4 capturas e7
+vs5 no controle de evicção), mantendo26 contratos Members anteriores verdes. Após
+alavanca, focal48516589511:14+31+21+18=84 contratos verdes, lifecycle nativo e tipos
+APROVADOS. Matriz48516592349 COMPLETA APROVADA:1080 funcionais/25 grupos,5 PostgreSQL
+reais,3 inventário,10 observador/navegador/ciclo e tipos dos5 pacotes+runtime.test.
+
+
+Aceites finais desta alavanca, todos na fonte5a99125c317b7094ecd356a363104eb68cc1fe53:
+- [Focal48516589511](https://github.com/informach/sistema-zero/actions/runs/48516589511)
+ APROVADO:84 contratos em4 grupos,2 wrappers Bun com workerd/SQLite e tipos.
+- [Matriz48516592349](https://github.com/informach/sistema-zero/actions/runs/48516592349)
+ APROVADA:1080 funcionais em25 grupos,5 PostgreSQL reais,3 inventário,10 provas de
+ observador/navegador/ciclo,5 pacotes tipados e runtime.test. Contagens internas de
+ SQL/CDP não são novamente somadas. Inventário150 manifestos/1974 objetivos intacto.
+- [Comparação48516587839](https://github.com/informach/sistema-zero/actions/runs/48516587839)
+ APROVADA:mesmo SDK2685ec7d…, mesma revisão e golden, mesmos arquivos do harness
+ (blob7226859415e060273e4c5aca1b4cc36ea299fa99) e adaptador Docker de QA
+ (blob915f30f1c7b56438d9e88064a3aad9499f1674e4),3 aquecimentos/10 amostras por lado.
+ O ramo image foi intencionalmente não acionado em curation_only; a imagem/SDK são
+ os bytes previamente qualificados em48509586337, carregados só no GitHub.
+
+SDK e perfil não mudaram; sem geração de artefatos, testes/contêineres/build/compilação
+pesada locais. Somente edição/Biome/diff e download de resumos pequenos no D:.
+Recibos em `output/objectives-sdk-pooling-20261210/{baseline,candidate}/summary.json`.
+Sem integração/deploy, migração de critérios ou dados/projetos/progresso alterados.
+Rollback da alavanca: reverter5a99125c31. A versão anterior não fica como caminho
+alternativo nem flag: existe uma única lógica de consumidor no código da candidata.
+
+**Próximo lote:** fechar identidades/papéis entre módulos e APIs dos snapshots,
+com proteção das referências privadas, para traduzir candidatos em sondas do programa
+original e julgamento. Continuam caminhos de objetos/sprites e injeções tardias do
+SDK, fluxo/conceitos locais JS/Python e todos os destinos. Reuso entre alvos apenas
+compatíveis e união de imports em menos arranques exigem evidência própria; não
+extrapolar esta otimização exata. Depois: critérios de todos os cursos, backup/CAS,
+reconciliação, desempenho público/meta15s, integração e QA da fonte atual das duas
+stagings; só então promover o motor completo. Sem fallback nominal.

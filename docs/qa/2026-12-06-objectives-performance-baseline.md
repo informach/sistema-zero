@@ -942,3 +942,82 @@ Recibos SDK(232646 bytes compactados) e SQL/RPC pequenos preservados em
 Nenhuma imagem pesada baixada localmente. Matriz, focal e imagem concluídos com
 sucesso na mesma fonte final; perfil gerado no GitHub e conferido nessa fonte.
 O lote está qualificado isoladamente, sem integração/deploy/alteração de dados.
+
+
+## Reuso exato de capturas SDK — alavanca1,10/12/2026
+
+Implementação isolada em5a99125c317b7094ecd356a363104eb68cc1fe53. Antes de alterar o
+consumidor, mediu-se o SDK real: exec=26120,183ms de27067,200ms médios(96,50%).
+Impacto4×confiança5/esforço2=10. Alavanca única: memoizar requestSha256 canônico dentro
+da análise privada, incluindo contexto/curador, alvo INTEIRO e imports ordenados.
+Não há cache global entre contas, nem reuso só por SDK/revisão, nem cache de nota.
+
+O pool retém até o número de inputs(até3), incluindo ociosos. Evicção só sem consumidor,
+com retirada confirmada antes de nova admissão. SDKs já foram destruídos no sucesso;
+retenção é só inventário/lease de comprovante. Atestar e autorizar novamente no hit.
+Imports/mapeamentos são por ID; uma expansão não aposenta o irmão que ainda depende
+da captura imutável anterior. A retirada conjunta inclui também entradas ociosas.
+
+Escopo do ensaio:3 snapshots COMPLETAMENTE idênticos, resolução sequencial, compilação
+compile-only REAL no SDK feita uma vez à parte, transporte/auth/autoridade dos recibos
+em portas de QA controladas. Capturas pelo adaptador/driver de produção, sandbox
+Linux CPU1/memória1GiB/rede externa bloqueada e parada/destruição confirmadas.
+Não mede JWT/Gateway/SQL hospedados, login, rede do aluno ou o tempo público de
+“Verificar projeto”. É cenário de duplicação máxima, não distribuição dos cursos reais.
+
+| Medida(10 amostras após3 aquecimentos) | Baseline | Candidata |
+|---|---:|---:|
+| Capturas por amostra |6 em todas |2 em todas |
+| p50 empírico |26888,802ms |9392,727ms |
+| p95/p99 empíricos(nearest-rank,10 amostras) |28191,782ms |9577,250ms |
+| Média total |27067,200ms |9417,739ms |
+| Média de execução SDK |26120,183ms |9004,280ms |
+| Média de escrita |375,648ms |128,612ms |
+| Média de limpeza |69,310ms |25,062ms |
+| Throughput |0,036945/s |0,106183/s |
+| RSS máximo observado do processo pai |255545344 bytes |264531968 bytes |
+
+Redução de65,07% no p50 e66,03% no p95 deste cenário. RSS observado aumentou8986624
+bytes(aprox.3,52%); não alegar ganho de memória. Não é pico interno do sandbox e não
+é SLO de produção. Limite lógico de capturas continua no orçamento anterior deaté3.
+Sem inferência de estabilidade estatística/população a partir dos10 dados de CI.
+
+[Baseline48514589968](https://github.com/informach/sistema-zero/actions/runs/48514589968)
+APROVADO, fonte80b1cd8d2e45ee407c135b3a625bee866623966c.
+[Comparação48516587839](https://github.com/informach/sistema-zero/actions/runs/48516587839)
+APROVADA, fonte5a99125c317b7094ecd356a363104eb68cc1fe53. Harness e adaptador de QA são
+os mesmos blobs dos dois lados, respectivamente7226859415e060273e4c5aca1b4cc36ea299fa99
+ e915f30f1c7b56438d9e88064a3aad9499f1674e4. O próprio script conferiu:
+- SDK `2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`;
+- revisão `ce43e100bbd65771acfb32d1518f86d8114e925bdbb9d18b438e3782244d2caf`;
+- golden `afb66a31df091f513aff9dbdffaeda832c17280f709de3842052e2b1e4b840a2`.
+
+Golden conserva cada input, módulos, consultas, contexto de execução original,
+origens, storage e valores. Só exclui nonces/digests opacos dos recibos. Ordem de
+imports/união por ID e empates preservados; nenhum float/RNG de programa alterado,
+nenhuma fonte executada/reescrita. Todos os SDKs de todas as amostras limpos.
+A imagem original/evidências são48509586337(e8106d5aa6); checksum do tar conferido
+no runner antes do load e SHA da distribuição conferido antes do benchmark. O job
+image não foi solicitado nesses dois runs(curation_only); NÃO são builds/imagens novas.
+
+[Focal48516589511](https://github.com/informach/sistema-zero/actions/runs/48516589511)
+APROVADO:14+31+21+18=84 contratos em4 grupos,2 wrappers workerd/SQLite e tipos
+Core/Members/runtime/runtime.test. [Matriz48516592349](https://github.com/informach/sistema-zero/actions/runs/48516592349)
+APROVADA:1080 funcionais/25 grupos,5 PostgreSQL reais,3 inventário,10 provas de
+observador/navegador/ciclo, tipos dos5 pacotes e runtime.test. Não somar de novo
+os casos internos SQL/CDP. Inventário150/1974 intacto, não equivale a migrar os critérios.
+
+Os5 testes de reuso/limite foram rodados vermelhos antes da mudança(f8e70e29d2,
+focal48515906814), com26 contratos Members anteriores verdes. A candidata passou
+os5, incluindo4 variantes de separação(ID/revisão/pin/pasta), reuso de apenas inicial/
+solução, preservação do irmão em expansão e evicção limitada/limpeza. Demais controles
+de revogação, cancelamento e ACK perdido mantidos. Falha inicial do harness64a36945a2
+foi um import não resolvido no pacote runtime, corrigido em80b1cd8d2e sem casts ou
+dependência nova de produção; run48513485556 cancelado antes de medir, não aceito.
+
+Resumos pequenos no D:/sz-jornada-hotfix-20261206/output/objectives-sdk-pooling-20261210/.
+QA pesada toda no GitHub. Sem imagem pesada baixada localmente, sem deploy, dados,
+projetos, progresso ou recompensas alterados. Rollback: revert5a99125c31. O consumidor
+tem uma única implementação, sem flag/caminho antigo de fallback. Identidades entre
+módulos/APIs, objetos/injeções tardias, fluxo/conceitos, julgamento/destinos e migração
+continuam pendentes. A meta15s e o ganho público integral NÃO estão qualificados.

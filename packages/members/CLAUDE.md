@@ -6014,3 +6014,21 @@ objetos/sprites, injeções tardias, matching/fluxos, julgamento/destinos e migr
 permanecem no plano `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
 QA pesada só no GitHub. Testes novos no arquivo `python-objective-source-analysis`;
 as provas de semântica Python/SDK real são separadas dos dublês de transporte.
+
+
+Reuso exato no mesmo consumidor (10/12, alavanca isolada): `capturePool` é local a
+`analyze` e usa o requestSha256 verificado do pedido SDK inteiro, incluindo contexto,
+curador, alvo completo e imports ordenados. Não compartilhar por pin/revisão só,
+nem entre análises/contas. Na reutilização, atestar novamente e reconferir acesso.
+
+Imports e mapeamentos continuam POR ID. A expansão invalida resultados só do ID
+que avançou; irmãos podem conservar a captura anterior imutável. Não retirar esse
+lease enquanto outro ID o usa. O pool guarda no máximo `batch.inputs.length` capturas
+(até3), incluindo ociosas; evictar a mais antiga SEM consumidores, confirmar retirada
+e só então admitir outra. Toda captura bem-sucedida já destruiu o sandbox: cache é
+inventário/comprovante, nunca kernel aquecido. `retire` inclui também ociosas e pode
+repetir ACK perdido; não remover cercas para viabilizar cache.
+
+Baseline/benchmark de SDK real e limites da medição estão no plano e QA. Continua
+sem rotas/ativação; ganho no cenário de3 alvos idênticos não é o tempo público de
+verificar um projeto nem prova da meta15s. Amostras e golden rodam só no GitHub.
