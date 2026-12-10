@@ -12,17 +12,17 @@ Preparação do Auth para a área dos responsáveis. Desde a A7 (02/12/2026) a f
 
 ## Quem administra
 
-O cadastro é administrado pelo principal atual do perfil com `organize_activities`. Comprar, administrar pagamentos ou ter sido dono da conta não concede essa permissão. O acompanhante não recebe nome completo/nascimento por esta API nem altera o cadastro, mesmo que tenha outras permissões delegadas. A pergunta opcional de delegar essa edição permaneceu sem resposta; adotou-se o padrão de cadastro exclusivo do principal, anunciado durante a execução. A decisão pode ser revista antes da integração da interface, sem presumir aceite da preseleção.
+Na revisão integral de 10/12/2026, a proposta Família (páginas 14–15 e 19) prevalece sobre a restrição anterior por papel: ambos os responsáveis com prova nominal atual e `organize_activities` podem ler e editar o cadastro. Comprar, administrar pagamentos ou ter sido dono da conta não concede essa permissão. O vínculo com escopo restrito continua restrito; sem organização autorizada, nome completo e nascimento não são devolvidos por esta API. A permissão é apresentada como “Organizar atividades, cadastro e aparelhos” no convite e no acompanhamento. As referências históricas ao principal não mudam.
 
 O diretório mínimo de crianças continua separado: acompanhantes usam suas permissões de progresso, comunicação, atividades e consentimentos. Não precisam ganhar acesso ao cadastro privado para exercer essas permissões. Suporte não vira responsável por entrar com a identidade da família.
 
 ## Leitura e alteração
 
-`GET /auth/parents/profiles/:id/details` lê o cadastro privado do principal, as versões do cadastro e da relação de guarda. Exige sessão parental atual; conserva o menor prazo de sessão, guarda, prova e janela de dois segundos até devolver os dados. Em recuperação, o responsável pode corrigir o cadastro para regularizar; isso não libera estudo. Nomes legados são conservados na leitura, sem truncar para atender à régua das novas edições.
+`GET /auth/parents/profiles/:id/details` lê o cadastro privado autorizado, as versões do cadastro e da própria relação de guarda. Exige sessão parental atual; conserva o menor prazo de sessão, guarda, prova e janela de dois segundos até devolver os dados. Em recuperação, o responsável pode corrigir o cadastro para regularizar; isso não libera estudo. Nomes legados são conservados na leitura, sem truncar para atender à régua das novas edições.
 
 `PATCH` usa o schema Core diretamente na borda e aceita apenas nome completo, apelido público, nascimento, avatar e telefone do perfil. Edição vazia, campos extras, nome em branco ou data impossível recebem400. Voz, visibilidade pública, licenças e consentimentos seguem seus próprios fluxos; este comando não os liga. A validação real do agregado continua responsável por data futura, regras de idade, URL e efeitos da confirmação de identidade.
 
-O pedido contém `requestId`, `expectedDetailsVersion` e `expectedGuardianVersion`. Conta → usuário → perfil → sessão são travados nessa ordem. A sessão real, login com menos de quinze minutos e principal/guarda/prova atuais são conferidos dentro da transação. O cadastro é salvo por patch seletivo, com incremento de versão e auditoria do ator real. Expiração até o fim do SQL desfaz cadastro, versão, recibo e auditoria.
+O pedido contém `requestId`, `expectedDetailsVersion` e `expectedGuardianVersion`. Conta → usuário → perfil → sessão são travados nessa ordem. A sessão real, login com menos de quinze minutos e guarda/prova/permissão atuais são conferidos dentro da transação. O cadastro é salvo por patch seletivo, com incremento de versão e auditoria do ator real. Expiração até o fim do SQL desfaz cadastro, versão, recibo e auditoria.
 
 Duas edições partindo da mesma versão não se sobrescrevem: uma confirma e a outra recebe409. Repetir o mesmo pedido devolve seu recibo, sem gravar novamente; usar a chave com outro conteúdo conflita. Replay também exige autoridade e sessão atuais. Reautenticar não muda o hash do pedido. O recibo contém apenas pedido, perfil e versão confirmada; depois dele a interface deve reler o cadastro atual, pois outra edição pode ter ocorrido.
 
@@ -59,7 +59,7 @@ conflitos 409 com frase própria; resposta fora do contrato vira 503. No Kids, `
 o cadastro antes de abrir o formulário. O editor temporário antigo exige200 com prova positiva
 `{kind:'legacy_profile',profileId}`. O Auth só a emite para perfil próprio ativo, custódia nula e
 ausência de qualquer histórico de guarda, sob sessão parental atual. Um404, inclusive de quem não
-é principal, nunca abre esse editor;404 de rota/infraestrutura desconhecida vira503 no BFF.
+tem permissão, nunca abre esse editor;404 de rota/infraestrutura desconhecida vira503 no BFF.
 Falhas mostram "Tentar de novo", sem oferecer PATCH legado para perfil canônico.
 O formulário canônico envia só o que mudou (nome, apelido público, nascimento), com
 `expectedDetailsVersion`, `expectedGuardianVersion` e um `requestId` estável por conteúdo e versões:

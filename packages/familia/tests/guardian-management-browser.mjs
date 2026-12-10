@@ -130,7 +130,7 @@ await runFamiliaComponentBrowser(
     }
     await page.setViewportSize({ width: 1024, height: 1000 })
     await page.getByLabel('Email da pessoa convidada', { exact: true }).fill('carlos@example.test')
-    await page.getByLabel('Organizar atividades e aparelhos', { exact: true }).check()
+    await page.getByLabel('Organizar atividades, cadastro e aparelhos', { exact: true }).check()
     await page.getByRole('button', { name: 'Criar convite', exact: true }).click()
     await page.getByRole('button', { name: 'Tentar a mesma solicitação', exact: true }).click()
     await page.getByText('O convite já foi criado.', { exact: false }).waitFor()

@@ -50,5 +50,23 @@
       "seconds": 8.68
     }
   ],
-  "note": "Seis jobs passaram sem alterar limite ACL, critério de memória, número de ciclos ou código do runtime. Não comprova causa nem correção das falhas no contexto do CI completo. O teste registra amostras finais de memória quando falha para permitir diagnóstico na suíte inteira."
+  "note": "Seis jobs passaram sem alterar limite ACL, critério de memória, número de ciclos ou código do runtime. Não comprova causa nem correção das falhas no contexto do CI completo. O teste registra amostras finais de memória quando falha para permitir diagnóstico na suíte inteira.",
+  "canonicalContextRecheck": {
+    "run": 48568791853,
+    "sourceSha": "becc179b37902a8a7fe65dbb13485e87aaf38a41",
+    "studioJob": 149234632076,
+    "studioConclusion": "success",
+    "adapterCycles": {
+      "conclusion": "success",
+      "durationMs": 16295.84,
+      "rssWarmBytes": 329964748.8,
+      "rssFinalBytes": 335339929.6,
+      "growthMiB": 5.126171875000011,
+      "originalLimitMiB": 64
+    },
+    "allChecksComplete": true,
+    "note": "CI completo passou, incluindo Windows, SQL e navegadores. Deploy pulado conforme o contrato da branch QA. Isso não estabelece a causa das falhas anteriores nem prova uma correção de runtime.",
+    "runConclusion": "success"
+  },
+  "temporaryWorkflowRemoved": true
 }

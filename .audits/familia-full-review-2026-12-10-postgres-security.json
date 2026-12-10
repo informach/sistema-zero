@@ -50,5 +50,11 @@
   },
   "productionChanged": false,
   "restoreExecuted": false,
-  "note": "Atualização oficial de patch dentro do PostgreSQL 18, sem trocar imagem suportada por imagem manual. O nome da operação prevê backup antes do redeploy; a listagem confirmou os dois snapshots manuais existentes, sem evidência de um terceiro snapshot novo."
+  "note": "Atualização oficial de patch dentro do PostgreSQL 18, sem trocar imagem suportada por imagem manual. O nome da operação prevê backup antes do redeploy; a listagem confirmou os dois snapshots manuais existentes, sem evidência de um terceiro snapshot novo.",
+  "iacAfterMergedConfiguration": {
+    "sourceTree": "57426801c6f57b67c25f67ae2f1b808923736592",
+    "changeCount": 0,
+    "applied": false,
+    "multiplayerGateOpen": false
+  }
 }
