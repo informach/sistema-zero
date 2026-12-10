@@ -399,6 +399,65 @@ describe.skipIf(!url)(
       ).toBeInstanceOf(UnauthorizedError)
     })
 
+    test.each([
+      'scheduled',
+      'erasing',
+    ] as const)('retirar a prova nominal encerra o propósito de exclusão parental em %s', async (state) => {
+      const db = fixture.connection.db,
+        parent = await fixture.session(),
+        child = await fixture.guarded(parent.userId)
+      await db.update(profiles).set({ birthDate: '2016-01-01' }).where(eq(profiles.id, child.id))
+      await db
+        .update(profileGuardians)
+        .set({ permissions: ['read_progress', 'manage_consents'] })
+        .where(eq(profileGuardians.profileId, child.id))
+      const actor = VerifiedActorSchema.parse({
+        actorId: parent.userId,
+        sessionId: parent.sessionId,
+        familyId: null,
+        kind: 'adult',
+        effectiveProfileId: null,
+        supportCaseId: null,
+        authorizationVersion: 1,
+      })
+      const operationId = randomUUID()
+      await new DrizzleLearnerRemovalRepository(db).request(actor, child.id, operationId)
+      const [operation] = await db
+        .select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      if (!operation) throw new Error('Pedido sintético não foi registrado.')
+      if (state === 'erasing')
+        await db
+          .update(learnerRemovalOperations)
+          .set({ state })
+          .where(eq(learnerRemovalOperations.id, operationId))
+      const due = new Date(operation.eraseAfter.getTime() + 1000)
+      const worker = new DrizzleLearnerRemovalRepository(db, () => due)
+      const selection = {
+        purpose: 'learner_removal_purpose_v1' as const,
+        operationId,
+        target: { kind: 'learner_profile' as const, profileId: child.id },
+      }
+      expect((await worker.purpose(selection)).confirmation?.record.operationId).toBe(operationId)
+      await db
+        .update(guardianAuthorities)
+        .set({ state: 'revoked' })
+        .where(eq(guardianAuthorities.id, child.proof))
+      expect((await worker.purpose(selection)).confirmation).toBeNull()
+      expect((await worker.claimDue(100)).some((item) => item.operationId === operationId)).toBe(
+        false,
+      )
+      const [stopped] = await db
+        .select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(stopped?.state).toBe(state === 'scheduled' ? 'cancelled' : 'review')
+      expect((await new DrizzleProfileRepository(db).findById(child.id))?.status).toBe(
+        state === 'scheduled' ? 'active' : 'archived',
+      )
+    })
+
     test('a exclusão parental não atravessa os 18: propósito expira no aniversário e pedidos antigos param antes dos pares', async () => {
       const s = await setup(),
         db = fixture.connection.db,
