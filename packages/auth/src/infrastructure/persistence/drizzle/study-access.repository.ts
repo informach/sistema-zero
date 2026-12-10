@@ -28,6 +28,7 @@ import {
   studyAccessExpiresAt,
 } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
+import { readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from './guardian-authorization.repository'
@@ -45,6 +46,7 @@ import {
   studyGrants,
   users,
 } from './schema'
+import { persistStudyCode } from './study-code-write'
 import {
   deviceBindingPredicate,
   deviceStudyCustodyPredicate,
@@ -514,7 +516,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
         }
         for (const candidate of latestByProfile.values()) {
           const authorizer = candidate.grant?.accountUserId ?? device.accountUserId
-          if (!authorizer || !deviceMatchesProfile(device, candidate.profile, authorizer)) continue
+          if (!authorizer) continue
           const authority = await profileDelegationScope(
             tx,
             authorizer,
@@ -522,7 +524,12 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
             candidate.profile,
             this.clock(),
           )
-          if (authority) checked.push({ candidate, validUntil: authority.validUntil })
+          const matches =
+            deviceMatchesProfile(device, candidate.profile, authorizer) ||
+            (authority?.kind === 'own' &&
+              device.familyId === null &&
+              device.accountUserId === authorizer)
+          if (authority && matches) checked.push({ candidate, validUntil: authority.validUntil })
         }
         const completedAt = this.clock()
         if (
@@ -926,7 +933,7 @@ async function activeProfile(
         eq(profiles.id, profileId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        profileStudyCustodyPredicate(),
+        profileStudyCustodyPredicate(accountUserId),
         activeAccountPredicate(),
       ),
     )
@@ -1152,7 +1159,7 @@ async function revokeFamily(tx: Transaction, familyId: string, now: Date): Promi
 async function insertCode(tx: Transaction, input: StudyCodeInput, now: Date) {
   if (!(await activeProfile(tx, input.accountUserId, input.profileId, now)))
     throw new StudyAccessRequiredError()
-  await tx.insert(studyCodes).values(input)
+  await persistStudyCode(tx, input)
 }
 
 async function createCurrentGrant(
@@ -1233,7 +1240,13 @@ async function deviceAllowsProfile(
   authorizer: string,
 ) {
   const [profile] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
-  return Boolean(profile && deviceMatchesProfile(device, profile, authorizer))
+  if (!profile) return false
+  if (deviceMatchesProfile(device, profile, authorizer)) return true
+  return (
+    device.familyId === null &&
+    device.accountUserId === authorizer &&
+    (await readAdultLearnerStudyScope(tx, authorizer, profileId)) !== null
+  )
 }
 
 async function readDeviceScope(
@@ -1243,6 +1256,7 @@ async function readDeviceScope(
 ): Promise<DeviceScope | null> {
   const [profile] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
   if (!profile) return null
+  if (await readAdultLearnerStudyScope(tx, userId, profileId)) return { familyId: null }
   if (profile.custodyKind === 'family_account' && profile.familyId) {
     const [family] = await tx
       .select({ id: familyAccounts.id })

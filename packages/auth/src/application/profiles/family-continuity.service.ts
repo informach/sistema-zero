@@ -3,15 +3,47 @@ import {
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityInvitationCommandSchema,
 } from '@sistemazero/core/family-continuity'
-import { UnauthorizedError } from '@sistemazero/core/http'
+import { TooManyRequestsError, UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { sha256Hex } from '@sistemazero/core/security'
 import { guardianSessionFromClaims } from '../../domain/guardian-session/guardian-session-carrier'
 import { InvalidOtpError } from '../../domain/otp/otp.errors'
 import type { FamilyContinuityRepository } from '../../domain/ports/family-continuity-repository.port'
+import type { StudyAccessRepository } from '../../domain/ports/study-access-repository.port'
 import type { AccessTokenClaims } from '../../domain/ports/token-issuer.port'
+import { createStudyCode, STUDY_CODE_TTL_MS } from '../../domain/study-access/policy'
 
 /** A confirmação parental só seleciona o perfil; o contato e a continuidade são do titular. */
 export class FamilyContinuityService {
-  constructor(private readonly repository: FamilyContinuityRepository) {}
+  constructor(
+    private readonly repository: FamilyContinuityRepository,
+    private readonly studyAttempts: Pick<StudyAccessRepository, 'takeAttempt'>,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  async createOwnStudyCode(claims: AccessTokenClaims, profileId: unknown) {
+    const actor = this.actor(claims)
+    const id = IdentityUuidSchema.parse(profileId)
+    const now = this.clock()
+    if (!(await this.studyAttempts.takeAttempt(sha256Hex(`issue:${actor.userId}`), now)))
+      throw new TooManyRequestsError(600)
+    const code = createStudyCode()
+    const expiresAt = new Date(now.getTime() + STUDY_CODE_TTL_MS)
+    await this.repository.createOwnStudyCode(actor, {
+      id: randomUUID(),
+      codeHash: sha256Hex(code),
+      accountUserId: actor.userId,
+      profileId: id,
+      label: 'Meu acesso',
+      durationDays: 30,
+      expiresAt,
+    })
+    return {
+      code: `${code.slice(0, 5)}-${code.slice(5)}`,
+      codeExpiresAt: expiresAt.toISOString(),
+      durationDays: 30,
+    }
+  }
 
   invite(claims: AccessTokenClaims, input: unknown) {
     return this.repository.invite(
@@ -44,3 +76,5 @@ export class FamilyContinuityService {
     return { userId: claims.sub, sessionId: carrier.sessionId }
   }
 }
+
+import { randomUUID } from 'node:crypto'

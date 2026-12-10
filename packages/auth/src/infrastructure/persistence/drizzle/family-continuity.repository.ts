@@ -25,7 +25,10 @@ import type {
   FamilyContinuityRepository,
 } from '../../../domain/ports/family-continuity-repository.port'
 import type { RegularSessionActor } from '../../../domain/ports/regular-session-step-up-repository.port'
+import type { StudyCodeInput } from '../../../domain/ports/study-access-repository.port'
+import { STUDY_CODE_TTL_MS } from '../../../domain/study-access/policy'
 import { lockActiveAccounts } from './account-deletion-state'
+import { readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { withCurrentParentCommand } from './parent-session-state'
 import { readContinuityConfirmer } from './profile-continuity-confirmer'
@@ -40,6 +43,7 @@ import {
   refreshTokenFamilies,
   users,
 } from './schema'
+import { persistStudyCode } from './study-code-write'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Profile = typeof profiles.$inferSelect
@@ -174,6 +178,28 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
         return invitationView(created, token)
       },
     )
+  }
+
+  createOwnStudyCode(actor: RegularSessionActor, input: StudyCodeInput): Promise<void> {
+    return this.command(actor, input.profileId, [actor.userId], true, async (tx, profile, now) => {
+      if (
+        input.accountUserId !== actor.userId ||
+        input.durationDays !== 30 ||
+        input.expiresAt <= now ||
+        input.expiresAt.getTime() > now.getTime() + STUDY_CODE_TTL_MS ||
+        !(await readAdultLearnerStudyScope(tx, actor.userId, profile.id))
+      )
+        throw unavailable()
+      await persistStudyCode(tx, input)
+      await this.audit(
+        tx,
+        actor,
+        profile.id,
+        'profile.continuity.study_code_created',
+        input.id,
+        now,
+      )
+    })
   }
 
   async claim(

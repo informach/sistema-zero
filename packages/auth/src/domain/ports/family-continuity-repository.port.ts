@@ -6,12 +6,14 @@ import type {
   FamilyContinuityInvitationView,
 } from '@sistemazero/core/family-continuity'
 import type { RegularSessionActor } from './regular-session-step-up-repository.port'
+import type { StudyCodeInput } from './study-access-repository.port'
 
 export type ContinuityClaimResult =
   | Readonly<{ kind: 'claimed'; ownership: AdultLearnerOwnership }>
   | Readonly<{ kind: 'invalid_contact_code' }>
 
 export interface FamilyContinuityRepository {
+  createOwnStudyCode(actor: RegularSessionActor, code: StudyCodeInput): Promise<void>
   invite(
     actor: RegularSessionActor,
     command: FamilyContinuityInvitationCommand,

@@ -75,7 +75,7 @@ export async function readCurrentStudyAuthorization(
         eq(profiles.admissionState, 'ready'),
         // E5: o estudo é da família; o perfil provisório da escola (sem conta) nunca entra aqui.
         ownedProfilePredicate(),
-        profileStudyCustodyPredicate(),
+        profileStudyCustodyPredicate(userId),
         eq(studyDevices.id, claim.deviceId),
         deviceBindingPredicate(),
         deviceStudyCustodyPredicate(),

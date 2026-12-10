@@ -1,4 +1,5 @@
-import { and, eq, isNotNull, isNull, or, sql } from 'drizzle-orm'
+import { and, eq, isNotNull, isNull, or, type SQLWrapper, sql } from 'drizzle-orm'
+import { adultLearnerOwnerPredicate, readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { familyAccounts, profiles, studyDevices, studyGrants } from './schema'
@@ -24,10 +25,17 @@ export async function profileDelegationScope(
   },
   now: Date,
   beforeRead?: (validUntil?: Date) => Promise<void>,
-): Promise<{ validUntil: Date | null; authorizationVersion: number } | null> {
+): Promise<{
+  kind: 'own' | 'guardian' | 'legacy'
+  validUntil: Date | null
+  authorizationVersion: number
+} | null> {
+  await beforeRead?.()
+  const own = await readAdultLearnerStudyScope(db, accountUserId, profileId)
+  if (own) return { kind: 'own', ...own }
   if (profile.custodyKind === null)
     return !profile.hasGuardianHistory && profile.accountUserId === accountUserId
-      ? { validUntil: null, authorizationVersion: 1 }
+      ? { kind: 'legacy', validUntil: null, authorizationVersion: 1 }
       : null
   if (profile.custodyKind !== 'family_account') return null
   await beforeRead?.()
@@ -41,6 +49,7 @@ export async function profileDelegationScope(
   )
   return authority
     ? {
+        kind: 'guardian',
         validUntil: authority.validUntil,
         authorizationVersion: authority.guardian.authorizationVersion,
       }
@@ -65,8 +74,9 @@ export function deviceStudyCustodyPredicate() {
   )
 }
 
-export function profileStudyCustodyPredicate() {
+export function profileStudyCustodyPredicate(authorizer?: string | SQLWrapper) {
   return or(
+    authorizer === undefined ? undefined : adultLearnerOwnerPredicate(authorizer),
     isNull(profiles.custodyKind),
     and(
       eq(profiles.custodyKind, 'family_account'),
@@ -80,6 +90,11 @@ export function profileStudyCustodyPredicate() {
 
 export function deviceBindingPredicate() {
   return or(
+    and(
+      isNull(studyDevices.familyId),
+      eq(studyDevices.accountUserId, studyGrants.accountUserId),
+      adultLearnerOwnerPredicate(studyGrants.accountUserId),
+    ),
     and(
       isNotNull(studyDevices.familyId),
       eq(profiles.custodyKind, 'family_account'),

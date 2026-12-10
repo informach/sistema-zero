@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   FAMILY_CONTINUITY_POLICY_VERSION,
+  FamilyContinuityClaimCommandSchema,
   familyContinuityMilestones,
 } from '@sistemazero/core/family-continuity'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -10,13 +11,17 @@ import { and, eq } from 'drizzle-orm'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
+import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import {
+  familyAccounts,
   otpCodes,
   profileAdultDelegations,
   profileAdultOwners,
   profileContinuityInvitations,
   profiles,
+  refreshTokenFamilies,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 
 const url = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -73,12 +78,12 @@ describe.skipIf(!url)(
       }
       const invitation = await repository.invite(parent, command)
       if (!invitation.token) throw new Error('Convite sintético sem segredo inicial.')
-      const claim = {
+      const claim = FamilyContinuityClaimCommandSchema.parse({
         token: invitation.token,
         code: '012345',
         policyVersion: FAMILY_CONTINUITY_POLICY_VERSION,
-        acknowledgeOwnProfile: true as const,
-      }
+        acknowledgeOwnProfile: true,
+      })
       const otpId = randomUUID()
       await fixture.connection.db.insert(otpCodes).values({
         id: otpId,
@@ -228,6 +233,65 @@ describe.skipIf(!url)(
         .from(otpCodes)
         .where(eq(otpCodes.id, s.otpId))
       expect(otp?.consumedAt).toBeNull()
+    })
+
+    test('o titular emite e resgata estudo próprio; fim da família não troca autoria nem revoga identidade', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const now = new Date()
+      const code = {
+        id: randomUUID(),
+        codeHash: sha256Hex('ABCDEFGHJK'),
+        accountUserId: s.owner.userId,
+        profileId: s.profile.id,
+        label: 'Meu acesso',
+        durationDays: 30,
+        expiresAt: new Date(now.getTime() + 600_000),
+      }
+      await s.repository.createOwnStudyCode(s.owner, code)
+      const study = new DrizzleStudyAccessRepository(fixture.connection.db, {
+        clock: () => new Date(),
+      })
+      const deviceHash = sha256Hex(randomUUID())
+      const grant = await study.redeemCode({ codeHash: code.codeHash, deviceHash, now: new Date() })
+      if (!grant) throw new Error('Código próprio não gerou autorização de estudo.')
+      expect(grant.accountUserId).toBe(s.owner.userId)
+      expect(grant.profileId).toBe(s.profile.id)
+      const sessionId = randomUUID()
+      expect(await study.activate(deviceHash, s.profile.id, sessionId, new Date())).toMatchObject({
+        id: grant.id,
+      })
+      await fixture.connection.db.insert(refreshTokenFamilies).values({
+        id: sessionId,
+        userId: s.owner.userId,
+        kidsContext: { kind: 'student', sessionId, deviceId: grant.deviceId, grantId: grant.id },
+        expiresAt: grant.expiresAt,
+      })
+      const storage = new DrizzleLearnerStorageRepository(fixture.connection.db, () => new Date())
+      const actor = { userId: s.owner.userId, profileId: s.profile.id, sessionId }
+      const expected = {
+        state: 'resolved',
+        identity: {
+          kind: 'learner_profile',
+          profileId: s.profile.id,
+          creatorAccountSnapshotId: s.profile.creator.id,
+        },
+      }
+      expect(await storage.read(actor)).toMatchObject(expected)
+      const [profile] = await fixture.connection.db
+        .select()
+        .from(profiles)
+        .where(eq(profiles.id, s.profile.id))
+      if (!profile?.familyId) throw new Error('Família sintética ausente.')
+      await fixture.connection.db
+        .update(familyAccounts)
+        .set({ state: 'closed', principalUserId: null })
+        .where(eq(familyAccounts.id, profile.familyId))
+      // A identidade continua; este recibo não concede nem renova a fonte financeira no Members.
+      expect(await storage.read(actor)).toMatchObject(expected)
+      expect(await study.recognizedProfiles(deviceHash, new Date())).toMatchObject([
+        { id: s.profile.id, available: true },
+      ])
     })
   },
 )
