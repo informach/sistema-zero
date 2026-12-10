@@ -22,8 +22,13 @@ const authHeaders = {
   'x-auth-user-name': 'Maria Aluna',
   'content-type': 'application/json',
 }
-// Equipe interna: vê a aula inteira (é o "Ver como aluno" da autoria).
-const staffHeaders = { ...authHeaders, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+// Prévia editorial no Admin: vê a aula inteira pelo consumidor privado.
+const staffHeaders = {
+  ...authHeaders,
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
+}
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -82,7 +87,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
     expect(payload).not.toContain('<canvas>')
   })
 
-  test('equipe interna vê a aula inteira (blocos + anexos)', async () => {
+  test('prévia editorial do Admin vê a aula inteira (blocos + anexos)', async () => {
     const { app, slug, lessonId } = seedComingSoon()
 
     const lesson = await getLesson(app, slug, lessonId, staffHeaders).then(readJson)

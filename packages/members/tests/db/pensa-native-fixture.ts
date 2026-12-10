@@ -65,7 +65,7 @@ export async function nativePensa(
   })
   const kidsJourneyRepository = new DrizzleKidsJourneyRepository(conn.db)
   // As ferramentas de cada pessoa (a criança do teste é do Construtor; o adulto, Realizador; a
-  // equipe, o catálogo inteiro): o time do Pensa e a gamificação da sessão leem a mesma fonte.
+  // equipe segue essas mesmas faixas): o time do Pensa e a sessão leem a mesma fonte.
   const learnerTools = {
     ofProfile: async () =>
       learnerToolsView({
@@ -90,11 +90,8 @@ export async function nativePensa(
       catalog: 'all' as const,
     }),
   }
-  const sessionTools = privileged
-    ? learnerTools.ofStaff()
-    : audience === 'adult'
-      ? await learnerTools.ofAdult()
-      : await learnerTools.ofProfile()
+  const sessionTools =
+    audience === 'adult' ? await learnerTools.ofAdult() : await learnerTools.ofProfile()
   const accessCheck = new AccessCheckService(new DrizzleEntitlementRepository(conn.db), () => now)
   const creationRepo = new DrizzleCreationsRepository(conn.db)
   const team = new PensaTeamService(

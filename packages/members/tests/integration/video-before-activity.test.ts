@@ -103,7 +103,7 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
     expect((await readJson(res)).videoBeforeActivity).toBe(true)
   })
 
-  test('a equipe nunca vê a trava', async () => {
+  test('a equipe em estudo respeita a mesma trava do vídeo', async () => {
     const {
       app,
       slug,
@@ -111,7 +111,7 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
     } = lessonWithFlag(true)
     const res = await get(app, `/members/courses/${slug}/lessons/${lesson1}`, staff)
     expect(res.status).toBe(200)
-    expect((await readJson(res)).videoBeforeActivity).toBe(false)
+    expect((await readJson(res)).videoBeforeActivity).toBe(true)
   })
 
   test('curso com a opção desligada entrega false', async () => {

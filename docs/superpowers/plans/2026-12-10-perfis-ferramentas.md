@@ -242,3 +242,38 @@ Os percursos agora recebem faixa explícita no playground (Faísca, Construtor o
 exigem ausência do seletor e continuam verificando os mesmos pixels, documentos e histórico.
 A edição integrada via member-shell descobre “Mais opções do mapa”. Quatro percursos focados
 de teclado/terreno passaram em desktop e toque (24,9 s). Os oito arquivos passaram Biome.
+
+### Repertório e instalação: esclarecimento da usuária
+
+Faixa e curso alimentam a mesma união de blocos conquistados. A lista de extensões instaláveis
+continua derivada de `SERVER_BLOCK_CATALOG.extension`: ter qualquer bloco conhecido de uma
+extensão permite oferecê-la, respeitadas as permissões atuais. Blocos comuns de Programação
+não criam extensão. Uma extensão só oferece no projeto os blocos conquistados dela depois da
+instalação explícita. As regras existentes de exclusividade das principais e da exceção Multiplayer
+foram reutilizadas, sem criar outra política ou conceder o complemento ainda em desenvolvimento.
+
+Provas: 16 testes de pacotes/paleta (545 asserções), incluindo acervo com Jogo 2D e avançado,
+projeto sem extensão, cada motor isolado e conflito nos dois sentidos; 31 testes de repertório
+do host e rascunhos Molda. Sem instalação ou alteração de projeto ao receber essenciais.
+
+### Terceira rodada: integração ampliada
+
+O CI `48565785212` aprovou o orçamento inicial do Estúdio e a suíte completa do pacote,
+sem relaxamento de limite. Todos os quatro typechecks remotos passaram; Members voltou a
+passar localmente depois dos ajustes abaixo. As falhas de fixtures de prévia editorial foram
+atualizadas para usar explicitamente o consumidor privado `admin-bff`; o estudo da equipe
+continua normal. Tempo de uso e trava de vídeo agora são exigidos também nos seus perfis.
+Passaram 226 testes focados de autoria/prévia/aulas/classificação/tempo/junção, e mais 12 de
+Realizador/leitura histórica do Pensa. A leitura legada permanece independente da geração de
+IA e conserva a recusa de identidade infantil na rota adulta, verificada antes da persistência.
+
+A cobertura da junção escolar apontou a nova tabela `pensa_boards`: classificada junto aos
+demais registros privados do Pensa, conservando sujeito e geração de origem, sem transferência.
+O ensaio nativo do planejador agora declara o bloco de curso que utiliza, em vez de depender
+do antigo catálogo irrestrito da equipe. API + PostgreSQL + navegador passaram esse percurso.
+
+Os cenários antigos do mapa do Pinta descobrem os instrumentos adicionais por “Mais ferramentas”.
+No toque, legendas longas antes cresciam a barra e tiravam espaço da criação; agora ficam em
+duas linhas, com nome completo na dica e no nome acessível. Os oito percursos afetados passaram
+em desktop e toque, incluindo caminhos, terrenos, espalhamento, recursos privados e histórico.
+Biome da rodada passou em 25 arquivos. A revisão continua aguardando o fechamento do CI.

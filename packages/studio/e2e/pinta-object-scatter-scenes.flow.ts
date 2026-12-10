@@ -59,6 +59,7 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
     page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
   ).toHaveAttribute('aria-expanded', 'false')
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
+  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
   async function source(name: string) {
     const card = page.getByRole('button', { name: `Pôr ${name} no mapa`, exact: true })
     await card.focus()

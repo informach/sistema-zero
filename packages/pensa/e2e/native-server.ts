@@ -11,6 +11,7 @@ import {
 import type { completePensaJson } from '../../member-shell/src/server/pensa-llm'
 import { GetCreationDownloadService } from '../../members/src/application/creations/creations.service'
 import { DrizzleCreationsRepository } from '../../members/src/infrastructure/persistence/drizzle/creations.repository'
+import { DrizzleStudioUnlockRepository } from '../../members/src/infrastructure/persistence/drizzle/studio-unlock.repository'
 import { nativePensa } from '../../members/tests/db/pensa-native-fixture'
 import { createEmptyProject } from '../../studio/src/core/project'
 
@@ -21,6 +22,13 @@ const { loadPensaContext } = await import('../../member-shell/src/server/pensa/c
 const { workPensa } = await import('../../member-shell/src/server/pensa/planning')
 
 const fixture = await nativePensa('pensa_browser', true, true)
+// The planner scenario explicitly starts with this earned course block. The staff role
+// does not provide a whole extension catalog, and the game installs its engine later.
+await new DrizzleStudioUnlockRepository(fixture.conn.db).freezeGrants(
+  { userId: fixture.actor.profileId, accountId: fixture.actor.accountId },
+  'kids',
+  [{ courseId: crypto.randomUUID(), blocks: ['sz_gk_setup'] }],
+)
 const downloads = new GetCreationDownloadService(new DrizzleCreationsRepository(fixture.conn.db))
 const user: SessionUser = {
   id: fixture.actor.profileId,

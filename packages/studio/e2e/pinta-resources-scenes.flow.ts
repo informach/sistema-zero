@@ -51,6 +51,7 @@ test('espalhar arte privada religa cada cópia e conserva recursos no cancelamen
     if (map?.kind !== 'tilemap') throw Error('Mapa esperado')
     return map
   }
+  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
   const original = await saved()
   await page.getByRole('button', { name: 'Espalhar desenhos', exact: true }).click()
   await page.getByLabel('Tamanho do pincel (casas)', { exact: true }).selectOption('1')

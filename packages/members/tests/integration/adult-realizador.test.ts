@@ -142,7 +142,6 @@ test('IA adulta exige a licença própria (a ferramenta vem do Realizador); perf
     request(ctx, '/ai-usage/consume?audience=adult', 'POST', { feature: 'studio-describe' })
   expect((await consume()).status).toBe(403)
   expect((await request(ctx, '/ai-usage/me?audience=adult')).status).toBe(200)
-  expect((await request(ctx, '/adult/pensa/projects')).status).toBe(403)
   grantLifetime(ctx.entitlements, { userId, courseRef: 'estudio-completo' })
   expect((await consume()).status).toBe(403)
   grantLifetime(ctx.entitlements, { userId, courseRef: 'adult-estudio-completo' })

@@ -87,18 +87,29 @@ describe('tempo de uso: o batimento', () => {
     expect((await (await beat(ctx, headers, 'beat', 'aba-b')).json()).todaySeconds).toBe(20)
   })
 
-  test('a equipe e o suporte não contam nem são fechados', async () => {
+  test('o perfil da equipe conta normalmente; a sessão de suporte não conta', async () => {
     const ctx = buildApp({ internalToken: TOKEN, now: NOW })
     const { accountId, profileId } = ids()
-    const contexts: Record<string, string>[] = [
-      { 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' },
-      { 'x-auth-impersonator-id': randomUUID() },
-    ]
-    for (const extra of contexts) {
-      const res = await beat(ctx, childHeaders(profileId, accountId, extra))
-      expect(await res.json()).toMatchObject({ counted: false, blocked: false, limitMinutes: null })
-    }
-    expect(ctx.usageTimeRepo.clocks.size).toBe(0)
+    const staff = await beat(
+      ctx,
+      childHeaders(profileId, accountId, {
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+      }),
+    )
+    expect(await staff.json()).toMatchObject({ counted: true, blocked: false, limitMinutes: null })
+    const support = await beat(
+      ctx,
+      childHeaders(profileId, accountId, {
+        'x-auth-impersonator-id': randomUUID(),
+      }),
+    )
+    expect(await support.json()).toMatchObject({
+      counted: false,
+      blocked: false,
+      limitMinutes: null,
+    })
+    expect(ctx.usageTimeRepo.clocks.size).toBe(1)
   })
 
   test('sessão da conta (responsável) não conta', async () => {

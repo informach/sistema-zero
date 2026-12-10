@@ -254,6 +254,8 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'live_learning_progress', owner: 'learner', count: 'live_workshops' },
   { table: 'live_learning_attempts', owner: 'learner', count: 'live_workshops' },
   // O Pensa, o antigo e o canônico, e as narrações dele.
+  // Quadros privados conservam o sujeito e a geração de origem, como os demais dados do Pensa.
+  { table: 'pensa_boards', owner: 'subject', count: 'pensa' },
   { table: 'pensa_projects', owner: 'user_audience', count: 'pensa' },
   { table: 'pensa_project_members', owner: 'profile', count: 'pensa' },
   { table: 'pensa_project_roles', owner: 'profile', count: 'pensa' },

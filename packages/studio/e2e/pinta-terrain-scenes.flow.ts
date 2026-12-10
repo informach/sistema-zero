@@ -93,6 +93,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   await expect(
     page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
   ).toHaveAttribute('aria-expanded', 'false')
+  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
   await page.getByLabel('Terreno', { exact: true }).selectOption({ label: 'Terra e grama' })
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   const tool = (name: string) => page.getByRole('button', { name, exact: true }).click()
