@@ -4,8 +4,7 @@ import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 /*
  * Lote FK (07/12/2026): as leituras em lote sem o posto da Jornada. A aura dos avatares é a divisão
- * da liga (G1b); a visão geral do Admin traz a faixa do retrato guardado; o perfil público só exige
- * o registro do perfil (a linha da admissão).
+ * da liga (G1b); a visão geral do Admin traz a faixa do retrato guardado; o perfil público exige sessão atual e guarda de pares, além do registro do perfil.
  */
 
 test('avatares e visão geral do Admin numa ida: a divisão e a faixa do retrato, sem posto', async () => {
@@ -18,13 +17,13 @@ test('avatares e visão geral do Admin numa ida: a divisão e a faixa do retrato
   const ids = [first, second, unknown].join(',')
   const avatars = await ctx.app.handle(
     new Request(`http://localhost/members/avatars?ids=${ids}&audience=kids`, {
-      headers: { 'x-auth-user-id': first },
+      headers: { 'x-auth-user-id': first, 'x-auth-account-id': randomUUID() },
     }),
   )
   expect(avatars.status).toBe(200)
   const batch = await avatars.json()
-  for (const id of [first, second, unknown])
-    expect(batch.avatars[id]).toEqual({ photoUrl: null, division: null })
+  expect(batch.avatars[first]).toEqual({ photoUrl: null, division: null })
+  for (const id of [second, unknown]) expect(batch.avatars[id]).toBeUndefined()
   const overview = await ctx.app.handle(
     new Request(`http://localhost/members/admin/profiles-overview?profileIds=${ids}`),
   )
@@ -43,22 +42,27 @@ test('avatares e visão geral do Admin numa ida: a divisão e a faixa do retrato
   }
 })
 
-test('o perfil público do perfil registrado abre sem posto; o desconhecido é indisponível', async () => {
+test('o perfil registrado abre na própria sessão sem posto; o desconhecido é indisponível', async () => {
   const ctx = buildApp(),
     userId = randomUUID(),
     accountId = randomUUID()
   ctx.kidsJourneySnapshots.owners.set(userId, accountId)
   const response = await ctx.app.handle(
-    new Request(`http://localhost/members/profiles/${userId}/public?audience=kids`),
+    new Request(`http://localhost/members/profiles/${userId}/public?audience=kids`, {
+      headers: { 'x-auth-user-id': userId, 'x-auth-account-id': accountId },
+    }),
   )
   expect(response.status).toBe(200)
   const body = await response.json()
   expect(body.xp).toBe(0)
   expect(body).not.toHaveProperty('level')
+  const unknownId = randomUUID()
   const missing = await ctx.app.handle(
-    new Request(`http://localhost/members/profiles/${randomUUID()}/public?audience=kids`),
+    new Request(`http://localhost/members/profiles/${unknownId}/public?audience=kids`, {
+      headers: { 'x-auth-user-id': userId, 'x-auth-account-id': accountId },
+    }),
   )
-  expect(missing.status).toBe(503)
+  expect(missing.status).toBe(403)
 })
 
 test('o ranking traz o XP e a divisão, sem posto nem marca de Jornada indisponível', async () => {

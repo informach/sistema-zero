@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
-import { expandPintaMapOptions } from './pinta-map-options'
+import { expandPintaMapOptions, setPintaMapPanelsOpen } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const directory = resolve(root, '.tmp/pinta-terrain-e2e')
@@ -95,12 +95,14 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   const tool = (name: string) => page.getByRole('button', { name, exact: true }).click()
   const chooseColor = async (color: string) => {
+    if (isMobile) await setPintaMapPanelsOpen(page, true)
     const input = page.getByLabel('Cor para pintar o terreno', { exact: true })
     if (!(await input.isVisible()))
       await page.getByText('Preparar as peças do terreno', { exact: true }).click()
     await input.selectOption(color)
   }
   const point = async (col: number, row: number) => {
+    if (isMobile) await setPintaMapPanelsOpen(page, false)
     await canvas.scrollIntoViewIfNeeded()
     const bounds = await canvas.boundingBox()
     if (!bounds) throw new Error('Grade visível esperada')
@@ -148,16 +150,19 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   await tool('Refazer')
   expect(map(await backup(page)).layers).toEqual(map(line).layers)
   await tool('Desfazer')
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await page.getByLabel('Variação', { exact: true }).fill('37')
   await tool('Retângulo')
   await drag([1, 1], [6, 5])
   const rectangle = await backup(page)
   assertSeams(rectangle, 0)
   await tool('Desfazer')
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await page.getByLabel('Variação', { exact: true }).fill('38')
   await drag([1, 1], [6, 5])
   expect(map(await backup(page)).layers).not.toEqual(map(rectangle).layers)
   await tool('Desfazer')
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await page.getByLabel('Variação', { exact: true }).fill('37')
   await drag([1, 1], [6, 5])
   expect(map(await backup(page)).layers).toEqual(map(rectangle).layers)
@@ -190,6 +195,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   assertSeams(filled, 0)
   expect(map(filled).layers[0]!.cells.every((cell) => cell >= 0)).toBe(true)
   const land = map(filled).layers[0]
+  if (isMobile) await setPintaMapPanelsOpen(page, true)
   await tool('Lago')
   await page.getByLabel('Terreno', { exact: true }).selectOption({ label: 'Areia e água' })
   await chooseColor('2')

@@ -300,6 +300,7 @@ test('copiar para outro mapa após reabrir leva a versão privada e desfaz os da
   await page.reload()
   await page.getByRole('button', { name: 'Abrir destino-qa (Mapa)', exact: true }).click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   await page.getByRole('button', { name: 'Colar', exact: true }).click()
   await expect(page.getByRole('img', { name: 'Árvore QA', exact: true })).toHaveAttribute(
@@ -362,6 +363,7 @@ test('colar entre mapas religa propriedades de objetos e a cadeia de versões pr
   await page.reload()
   await page.getByRole('button', { name: 'Abrir destino-vinculos-qa (Mapa)', exact: true }).click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: /^Objetos/ }).click()
   await page.getByRole('button', { name: 'Colar', exact: true }).click()
   const pasted = await saved('destino-vinculos-qa'),

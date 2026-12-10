@@ -18,3 +18,13 @@ export async function expandPintaMapOptions(page: Page) {
   if ((await tools.getAttribute('aria-expanded')) !== 'true') await tools.click()
   await expect(tools).toHaveAttribute('aria-expanded', 'true')
 }
+
+/** O painel móvel pode ser recolhido para liberar o papel e reaberto para editar os detalhes. */
+export async function setPintaMapPanelsOpen(page: Page, open: boolean) {
+  const summary = page.getByText(COPY.scene.mapPanels, { exact: true })
+  if (!(await summary.isVisible())) return
+  const details = summary.locator('..')
+  const current = await details.evaluate((element) => (element as HTMLDetailsElement).open)
+  if (current !== open) await summary.click()
+  await expect(details).toHaveJSProperty('open', open)
+}

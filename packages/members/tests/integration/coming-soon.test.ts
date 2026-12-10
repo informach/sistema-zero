@@ -23,7 +23,12 @@ const authHeaders = {
   'content-type': 'application/json',
 }
 // Equipe interna: vê a aula inteira (é o "Ver como aluno" da autoria).
-const staffHeaders = { ...authHeaders, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+const staffHeaders = {
+  ...authHeaders,
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
+}
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()

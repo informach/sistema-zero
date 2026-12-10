@@ -13,7 +13,7 @@ import {
 import { galleryToPintaJson, importPintaJson } from '../../pinta/src/export/projectJson'
 import { exportPintaScene } from '../../pinta/src/export/scene'
 import { objectBounds } from '../../pinta/src/tiles/objectGeometry'
-import { expandPintaMapOptions } from './pinta-map-options'
+import { expandPintaMapOptions, setPintaMapPanelsOpen } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..'),
   directory = resolve(root, '.tmp/pinta-level-design-e2e')
@@ -172,10 +172,12 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
   await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   async function field(label: string, value: string) {
+    if (isMobile) await setPintaMapPanelsOpen(page, true)
     await page.getByLabel(label, { exact: true }).fill(value)
     await page.getByLabel(label, { exact: true }).press('Tab')
   }
   async function tap(x: number, y: number) {
+    if (isMobile) await setPintaMapPanelsOpen(page, false)
     const paper = await page.locator('.pin-paper').boundingBox()
     if (!paper) throw new Error('Papel esperado')
     const at = { x: paper.x + (paper.width * x) / 128, y: paper.y + (paper.height * y) / 96 }
