@@ -1,8 +1,9 @@
-import { spawnSync } from 'node:child_process'
+import { execFile, spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
 
 const SHA = /^[a-f0-9]{40}$/
 const HASH = /^[a-f0-9]{64}$/
@@ -40,7 +41,7 @@ function safeDiagnostic(value) {
   )
     return null
   const result = { endpoint: value.endpoint }
-  for (const key of ['requestCount', 'runId', 'attempt', 'page'])
+  for (const key of ['requestCount', 'runId', 'attempt', 'page', 'readAttempt'])
     if (Number.isSafeInteger(value[key]) && value[key] > 0) result[key] = value[key]
   if (Number.isInteger(value.status) && value.status >= 100 && value.status <= 599)
     result.status = value.status
@@ -69,6 +70,8 @@ function safeDiagnostic(value) {
     /^[a-f\d]{1,16}(?::[a-f\d]{1,16}){2,7}$/i.test(value.requestId)
   )
     result.requestId = value.requestId
+  if (['timeout', 'connection', 'dns', 'other'].includes(value.transport))
+    result.transport = value.transport
   return Object.freeze(result)
 }
 export function baselineFailureDiagnostic(error) {
@@ -84,6 +87,38 @@ const fail = (message, code = 'validation', diagnostic) => {
 }
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const positive = (value) => Number.isSafeInteger(value) && value > 0
+
+// Node fetch wraps Undici/socket faults in TypeError.cause. These GETs read immutable
+// evidence; bounded recovery never covers TLS, redirects, cancellation or unknown errors.
+// https://github.com/nodejs/undici/blob/main/docs/docs/api/RetryHandler.md
+const retryableTransport = new Map([
+  ...[
+    'ETIMEDOUT',
+    'UND_ERR_CONNECT_TIMEOUT',
+    'UND_ERR_HEADERS_TIMEOUT',
+    'UND_ERR_BODY_TIMEOUT',
+  ].map((code) => [code, 'timeout']),
+  ...[
+    'ECONNRESET',
+    'ECONNREFUSED',
+    'EPIPE',
+    'UND_ERR_SOCKET',
+    'ENETDOWN',
+    'ENETUNREACH',
+    'EHOSTDOWN',
+    'EHOSTUNREACH',
+  ].map((code) => [code, 'connection']),
+  ...['EAI_AGAIN', 'ENOTFOUND'].map((code) => [code, 'dns']),
+])
+function transportKind(error) {
+  for (let depth = 0; depth < 3 && error !== null && typeof error === 'object'; depth++) {
+    if (error.name === 'TimeoutError') return 'timeout'
+    const kind = retryableTransport.get(error.code)
+    if (kind) return kind
+    error = error.cause
+  }
+  return null
+}
 
 export function configuredServiceIds(workflowText, env = {}) {
   const map = /declare -A SVC_ID=\(([\s\S]*?)\n\s*\)/.exec(workflowText)?.[1]
@@ -470,8 +505,18 @@ export function createGitHubApi(
           redirect: 'error',
           signal: AbortSignal.timeout(15_000),
         })
-      } catch {
-        fail('GitHub request unavailable', 'github-unavailable', { ...context, requestCount })
+      } catch (cause) {
+        const transport = transportKind(cause)
+        if (transport && attempt < 2) {
+          await sleep(delays[attempt])
+          continue
+        }
+        fail('GitHub request unavailable', 'github-unavailable', {
+          ...context,
+          requestCount,
+          readAttempt: attempt + 1,
+          transport: transport ?? 'other',
+        })
       }
       if ([500, 502, 503, 504].includes(response.status) && attempt < 2) {
         try {
@@ -498,7 +543,18 @@ export function createGitHubApi(
       let data
       try {
         data = await response.json()
-      } catch {
+      } catch (cause) {
+        const transport = cause instanceof SyntaxError ? null : transportKind(cause)
+        if (transport && attempt < 2) {
+          await sleep(delays[attempt])
+          continue
+        }
+        if (transport)
+          fail('GitHub response interrupted', 'github-unavailable', {
+            ...diagnostic(response, context),
+            readAttempt: attempt + 1,
+            transport,
+          })
         fail('GitHub response is not JSON', 'github-json', diagnostic(response, context))
       }
       return { data, response }
@@ -608,6 +664,23 @@ function gitRead(args) {
   return child.stdout
 }
 
+const executeFile = promisify(execFile)
+export async function readGitAncestry(older, newer, cwd = process.cwd()) {
+  if (!SHA.test(older) || !SHA.test(newer)) fail('Git ancestry read failed')
+  try {
+    // These reads overlap HTTP; a synchronous child would prevent socket/timer progress.
+    await executeFile('git', ['merge-base', '--is-ancestor', older, newer], {
+      cwd,
+      timeout: 15_000,
+      windowsHide: true,
+    })
+    return true
+  } catch (cause) {
+    if (cause?.code === 1 && cause.signal === null && !cause.killed) return false
+    fail('Git ancestry read failed')
+  }
+}
+
 export async function runCli(env = process.env) {
   const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'))
   const context = {
@@ -646,14 +719,7 @@ export async function runCli(env = process.env) {
     const api = createGitHubApi(env.GITHUB_REPOSITORY, env.GH_TOKEN ?? env.GITHUB_TOKEN)
     dependencies = {
       ...api,
-      isAncestor: (older, newer) => {
-        const child = spawnSync('git', ['merge-base', '--is-ancestor', older, newer], {
-          timeout: 15_000,
-          windowsHide: true,
-        })
-        if (child.error || ![0, 1].includes(child.status)) fail('Git ancestry read failed')
-        return child.status === 0
-      },
+      isAncestor: readGitAncestry,
     }
   }
   const result = await resolveBefore(context, dependencies)

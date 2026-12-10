@@ -8,6 +8,15 @@ O resolvedor roda logo após o checkout completo, antes da instalação e de qua
 acesso a provedores. Falta de bootstrap, erro de Git/GitHub, metadados inconsistentes
 ou paginação incompleta recusam o deploy sem produzir um seletor alternativo.
 
+Leituras de histórico têm até quatro trabalhadores, com inícios de GET espaçados em
+100ms. A ancestralidade usa subprocesso Git assíncrono: bloqueá-la no event loop
+interrompe o progresso dos pedidos HTTP que estão em andamento. Mantêm-se15s por
+comando Git e por pedido HTTP. Somente GETs idempotentes podem repetir falhas
+conhecidas de conexão/DNS/timeout ou502/503/504, com três tentativas no total e
+esperas250/1000ms. Autenticação, rate limit, certificado, redirecionamento e JSON
+malformado não autorizam repetição ou uso de evidência parcial. Os diagnósticos
+registram apenas categorias fechadas e identificadores públicos da leitura.
+
 ## Ativação e bootstrap
 
 O commit que introduz `.github/staging-deploy-epoch-v1.json` deve também ativar o
