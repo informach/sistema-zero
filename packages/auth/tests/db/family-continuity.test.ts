@@ -200,7 +200,9 @@ describe.skipIf(!url)(
           namespace,
           operationId: second.operationId,
           target: second.target,
+          state: 'peer_purged' as const,
           purposeHash: operation.purposeHash,
+          policy: 'synthetic-auth-fixture-v1',
           completedAt: workerAt.toISOString(),
           deleted: {},
           queued: {},
@@ -735,6 +737,7 @@ describe.skipIf(!url)(
             consents: new ConsentService(
               new DrizzleConsentRepository(fixture.connection.db, () => new Date(), randomUUID),
             ),
+            removal: new DrizzleLearnerRemovalRepository(fixture.connection.db),
             tokenIssuer: fixture.tokenIssuer,
             internalToken,
           }),
@@ -801,6 +804,26 @@ describe.skipIf(!url)(
         (await call('consents/review', ownHeaders, { ...selection, userId: s.parent.userId }))
           .status,
       ).toBe(400)
+      const removalPath = `profiles/${s.profile.id}/removal`
+      const removalCommand = { operationId: randomUUID(), acknowledged: true }
+      expect(
+        (
+          await call(removalPath, ownHeaders, {
+            ...removalCommand,
+            author: { kind: 'adult_learner', ownershipVersion: 9 },
+          })
+        ).status,
+      ).toBe(400)
+      expect((await call(removalPath, ownHeaders, removalCommand)).status).toBe(200)
+      expect(await (await call(removalPath, ownHeaders)).json()).toMatchObject({
+        removal: { state: 'scheduled' },
+      })
+      expect((await call(removalPath, parentHeaders)).status).toBe(404)
+      const cancellation = `${removalPath}/${removalCommand.operationId}/cancel`
+      expect((await call(cancellation, parentHeaders, {})).status).toBe(404)
+      expect(await (await call(cancellation, ownHeaders, {})).json()).toMatchObject({
+        removal: { state: 'cancelled' },
+      })
       const code = await call('study-codes', ownHeaders, { profileId: s.profile.id })
       expect(code.status).toBe(200)
       expect(await code.json()).toMatchObject({

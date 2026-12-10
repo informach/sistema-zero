@@ -32,7 +32,7 @@ describe('exclusão definitiva do perfil da criança (contrato)', () => {
     expect(canonicalLearnerRemovalConfirmation(record)).toBe(
       JSON.stringify({ purpose: 'learner_removal_confirmation_v1', record }),
     )
-    const own = { ...record, author: { kind: 'adult_learner', ownershipVersion: 3 } }
+    const own = { ...record, author: { kind: 'adult_learner' as const, ownershipVersion: 3 } }
     expect(LearnerRemovalConfirmationRecordSchema.parse(own)).toEqual(own)
     expect(learnerRemovalPurposeHash(own)).not.toBe(learnerRemovalPurposeHash(record))
     expect(

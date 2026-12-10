@@ -1,6 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import {
+  LearnerRemovalConfirmationRecordSchema,
+  learnerRemovalPeerReceiptHash,
+  learnerRemovalPurposeHash,
+} from '@sistemazero/core/account-removal/learner'
 import { profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -681,6 +686,25 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     const operation = async (profileId: string) => {
       const id = randomUUID()
       const requestedAt = new Date(Date.now() - 8 * 24 * 60 * 60_000)
+      const record = LearnerRemovalConfirmationRecordSchema.parse({
+        operationId: id,
+        target: { kind: 'learner_profile', profileId },
+        requestedBy: adult.id,
+        requestedAt: requestedAt.toISOString(),
+        eraseAfter: new Date(requestedAt.getTime() + 7 * 24 * 60 * 60_000).toISOString(),
+      })
+      const receipt = {
+        namespace: 'members' as const,
+        operationId: id,
+        target: record.target,
+        state: 'peer_purged' as const,
+        purposeHash: learnerRemovalPurposeHash(record),
+        policy: 'synthetic-auth-fixture-v1',
+        completedAt: new Date().toISOString(),
+        deleted: {},
+        queued: {},
+        retained: {},
+      }
       await conn.db.insert(learnerRemovalOperations).values({
         id,
         profileId,
@@ -688,9 +712,9 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         state: 'erasing',
         requestedAt,
         eraseAfter: new Date(requestedAt.getTime() + 7 * 24 * 60 * 60_000),
-        purposeHash: 'c'.repeat(64),
-        confirmationRecord: {} as never,
-        receipts: { members: { namespace: 'members', retained: {} } },
+        purposeHash: receipt.purposeHash,
+        confirmationRecord: record,
+        receipts: { members: { ...receipt, receiptHash: learnerRemovalPeerReceiptHash(receipt) } },
       })
       return id
     }

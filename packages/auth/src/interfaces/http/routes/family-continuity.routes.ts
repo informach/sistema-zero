@@ -5,22 +5,28 @@ import {
   FamilyContinuityStudyCodeCommandSchema,
   FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { Elysia } from 'elysia'
+import { z } from 'zod'
 import type { ConsentService } from '../../../application/consents/consent.service'
 import type { FamilyContinuityService } from '../../../application/profiles/family-continuity.service'
 import { requireOwnRegularSession } from '../../../domain/guardian-session/own-regular-session'
 import type { TokenIssuer } from '../../../domain/ports/token-issuer.port'
+import type { DrizzleLearnerRemovalRepository } from '../../../infrastructure/persistence/drizzle/learner-removal.repository'
 import { readInternalBearerClaims } from '../internal-bearer-session'
 
 /** Preparação: compor junto da UI, dos escritores e da continuidade financeira, nunca isoladamente. */
 export function familyContinuityRoutes(deps: {
   service: FamilyContinuityService
   consents: ConsentService
+  removal: Pick<DrizzleLearnerRemovalRepository, 'requestOwn' | 'cancelOwn' | 'readOwn'>
   tokenIssuer: TokenIssuer
   internalToken: string | undefined
 }) {
   const claims = (headers: Record<string, string | undefined>) =>
     readInternalBearerClaims(headers, deps.tokenIssuer, deps.internalToken)
+  const profileParams = z.strictObject({ profileId: IdentityUuidSchema })
+  const cancelParams = profileParams.extend({ operationId: IdentityUuidSchema })
   return new Elysia({ prefix: '/auth/family-continuity' })
     .onRequest(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
@@ -28,6 +34,38 @@ export function familyContinuityRoutes(deps: {
     .get('/own', async ({ headers }) => ({
       ownership: await deps.service.readOwn(await claims(headers)),
     }))
+    .get(
+      '/profiles/:profileId/removal',
+      async ({ headers, params }) => ({
+        removal: await deps.removal.readOwn(
+          requireOwnRegularSession(await claims(headers)),
+          params.profileId,
+        ),
+      }),
+      { params: profileParams },
+    )
+    .post(
+      '/profiles/:profileId/removal',
+      async ({ headers, params, body }) => ({
+        removal: await deps.removal.requestOwn(
+          requireOwnRegularSession(await claims(headers)),
+          params.profileId,
+          body.operationId,
+        ),
+      }),
+      { params: profileParams, body: RequestLearnerRemovalSchema },
+    )
+    .post(
+      '/profiles/:profileId/removal/:operationId/cancel',
+      async ({ headers, params }) => ({
+        removal: await deps.removal.cancelOwn(
+          requireOwnRegularSession(await claims(headers)),
+          params.profileId,
+          params.operationId,
+        ),
+      }),
+      { params: cancelParams },
+    )
     .post(
       '/consents/review',
       async ({ headers, body }) =>
@@ -65,4 +103,5 @@ export function familyContinuityRoutes(deps: {
     )
 }
 
+import { RequestLearnerRemovalSchema } from '@sistemazero/core/account-removal/learner'
 import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero/core/consents'
