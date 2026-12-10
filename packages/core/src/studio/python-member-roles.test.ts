@@ -155,3 +155,97 @@ test('only bounded explicit member paths are admitted', () => {
   for (const path of [[], ['ferramenta'], Array.from({ length: 33 }, () => 'x')])
     expect(() => resolve({ file: 'main.py', path })).toThrow()
 })
+
+function withFiles(source: ReturnType<typeof program>) {
+  return {
+    files: source.files,
+    namespace: prepareStudioPythonNamespace({
+      revision: 'b'.repeat(64),
+      runtimeManifestSha256: 'a'.repeat(64),
+      compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+      entrypoint: source.files[0]!.path,
+      files: source.files,
+      directories: [],
+      sdk: {
+        runtimeManifestSha256: 'a'.repeat(64),
+        projectRevision: 'b'.repeat(64),
+        modules: [],
+        mainGlobals: [],
+        builtins: [],
+      },
+    }),
+  }
+}
+
+test('conflicting valid reference paths remain technical ambiguity instead of preferring the first model', () => {
+  const source = program(true)
+  const helper = source.files[1]!.bindings
+  helper.symbols.push({ ...structuredClone(helper.symbols[0]!), id: 'b1', name: 'diferente' })
+  helper.namespace!.events.push({ kind: 'binding', binding: 'b1' })
+  const resolve = prepareStudioPythonMemberRoles({
+    current: withFiles(source),
+    references: [program(), program()],
+    fileRole: (_owner, file) => (file === 'main.py' ? 'play.py' : 'calculo.py'),
+    declarationRole: (owner) => ({
+      status: 'mapped',
+      file: 'calculo.py',
+      name: owner === 0 ? 'juntar' : 'diferente',
+      binding: owner === 0 ? 'b0' : 'b1',
+    }),
+  })
+  expect(() => resolve({ file: 'main.py', path: ['ferramenta', 'somar'] })).toThrow(
+    ProjectSymbolResolutionError,
+  )
+})
+
+test('a complete solution may witness a path legitimately absent from the initial snapshot', () => {
+  const initial = program()
+  initial.files[1]!.bindings.symbols[0]!.name = 'antes'
+  const resolve = prepareStudioPythonMemberRoles({
+    current: program(true),
+    references: [withFiles(initial), program()],
+    fileRole: (_owner, file) => (file === 'main.py' ? 'play.py' : 'calculo.py'),
+    declarationRole: () => ({
+      status: 'mapped',
+      file: 'calculo.py',
+      name: 'juntar',
+      binding: 'b0',
+    }),
+  })
+  expect(resolve({ file: 'main.py', path: ['ferramenta', 'somar'] })).toEqual({
+    module: '__main__',
+    path: ['caixa', 'juntar'],
+  })
+})
+
+test('two loaded instances of the current root file cannot be chosen by module spelling', () => {
+  const source = program(true)
+  const helper = source.files[1]!.bindings
+  helper.symbols.push({
+    ...structuredClone(source.files[0]!.bindings.symbols[0]!),
+    id: 'b1',
+    name: 'segunda_instancia',
+  })
+  helper.imports.push({
+    kind: 'module',
+    scope: 's0',
+    binding: 'b1',
+    module: 'play',
+    bound: 'module',
+  })
+  helper.namespace!.events.push({ kind: 'import', index: 0 })
+  const resolve = prepareStudioPythonMemberRoles({
+    current: withFiles(source),
+    references: [program()],
+    fileRole: (_owner, file) => (file === 'main.py' ? 'play.py' : 'calculo.py'),
+    declarationRole: () => ({
+      status: 'mapped',
+      file: 'calculo.py',
+      name: 'juntar',
+      binding: 'b0',
+    }),
+  })
+  expect(() => resolve({ file: 'main.py', path: ['ferramenta', 'somar'] })).toThrow(
+    ProjectSymbolResolutionError,
+  )
+})
