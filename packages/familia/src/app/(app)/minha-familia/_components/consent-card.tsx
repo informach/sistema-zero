@@ -10,6 +10,7 @@ import {
   ParentConsentReviewSchema,
   type RecordConsentCommand,
 } from '@sistemazero/core/consents'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { AlertCircle, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
@@ -119,11 +120,28 @@ function ConsentCard({
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [needsLogin, setNeedsLogin] = useState(false)
+  const [sessionChanged, setSessionChanged] = useState(false)
   const id = useId(),
     lifetime = useRef<AbortController | null>(null),
     reading = useRef(0),
     writing = useRef(false)
   const operation = useRef<{ fingerprint: string; command: RecordConsentCommand } | null>(null)
+  useLearningRequestInstance(
+    `consent:${profileId}:${purpose}:${consentContextKey(context)}`,
+    () => {
+      reading.current++
+      lifetime.current?.abort()
+      operation.current = null
+      writing.current = false
+      setReview(null)
+      setReviewed(false)
+      setError(null)
+      setNotice(null)
+      setLoading(false)
+      setSaving(false)
+      setSessionChanged(true)
+    },
+  )
   const path = `/api/familia/children/${selection.profileId}/consents`
   const load = useCallback(
     async (signal: AbortSignal) => {
@@ -266,6 +284,12 @@ function ConsentCard({
       : `${window.location.pathname}${window.location.search}`
   const loginHref = `/minha-familia/confirmar?next=${encodeURIComponent(query)}`
   const own = review?.ownDecision
+  if (sessionChanged)
+    return (
+      <p role="alert">
+        A sessão mudou. Reabra esta página na sua própria conta para conferir as autorizações.
+      </p>
+    )
   return (
     <section aria-labelledby={`${id}-title`} className="sz-card flex flex-col gap-4 p-5 sm:p-6">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
