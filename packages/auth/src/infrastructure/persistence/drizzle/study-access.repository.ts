@@ -240,34 +240,13 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     input: Parameters<StudyAccessRepository['updateAsParent']>[2],
   ): Promise<boolean> {
     return this.withParentAuthority(authority, async (tx) => {
-      const [target] = await tx
-        .select()
-        .from(studyGrants)
-        .where(and(eq(studyGrants.id, grantId), eq(studyGrants.profileId, authority.profileId)))
-        .limit(1)
-      if (!target) {
-        const [archived] = await tx
-          .select({ id: studyGrantHistory.id })
-          .from(studyGrantHistory)
-          .where(
-            and(
-              eq(studyGrantHistory.id, grantId),
-              eq(studyGrantHistory.profileId, authority.profileId),
-            ),
-          )
-          .limit(1)
-        if (!archived) return false
-        if (input.action === 'revoke') return true
-        throw new StudyGrantClosedError()
-      }
-      if (target.revokedAt && input.action !== 'revoke') throw new StudyGrantClosedError()
-      await lockDevice(tx, target.deviceId)
-      if (
-        input.action === 'renew' &&
-        !(await activeProfile(tx, target.accountUserId, target.profileId, this.clock()))
+      const changed = await updateProfileStudyGrant(
+        tx,
+        authority.profileId,
+        grantId,
+        input,
+        this.clock(),
       )
-        throw new StudyAccessRequiredError()
-      const changed = await updateGrant(tx, target.accountUserId, grantId, input, this.clock())
       if (changed) await recordParentStudyAction(tx, authority, input.action, grantId, this.clock())
       return changed
     })
@@ -1176,6 +1155,52 @@ async function createCurrentGrant(
   )
   if (!device) return null
   return saveGrant(tx, { ...input, deviceId: device.id })
+}
+
+/** A autorização do ator já foi relida sob trava do perfil; o aparelho vem antes do grant. */
+export async function updateProfileStudyGrant(
+  tx: Transaction,
+  profileId: string,
+  grantId: string,
+  input: Parameters<StudyAccessRepository['updateAsParent']>[2],
+  now: Date,
+  authorizerId?: string,
+): Promise<boolean> {
+  const [target] = await tx
+    .select()
+    .from(studyGrants)
+    .where(
+      and(
+        eq(studyGrants.id, grantId),
+        eq(studyGrants.profileId, profileId),
+        authorizerId ? eq(studyGrants.accountUserId, authorizerId) : undefined,
+      ),
+    )
+    .limit(1)
+  if (!target) {
+    const [archived] = await tx
+      .select({ id: studyGrantHistory.id })
+      .from(studyGrantHistory)
+      .where(
+        and(
+          eq(studyGrantHistory.id, grantId),
+          eq(studyGrantHistory.profileId, profileId),
+          authorizerId ? eq(studyGrantHistory.accountUserId, authorizerId) : undefined,
+        ),
+      )
+      .limit(1)
+    if (!archived) return false
+    if (input.action === 'revoke') return true
+    throw new StudyGrantClosedError()
+  }
+  if (target.revokedAt && input.action !== 'revoke') throw new StudyGrantClosedError()
+  await lockDevice(tx, target.deviceId)
+  if (
+    input.action === 'renew' &&
+    !(await activeProfile(tx, target.accountUserId, target.profileId, now))
+  )
+    throw new StudyAccessRequiredError()
+  return updateGrant(tx, target.accountUserId, grantId, input, now)
 }
 
 async function updateGrant(

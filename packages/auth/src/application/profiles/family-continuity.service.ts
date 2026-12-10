@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto'
 import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerPreferencesQuerySchema,
+  AdultLearnerRevokeStudyGrantCommandSchema,
+  AdultLearnerStudyGrantsQuerySchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
@@ -21,6 +23,18 @@ import { createStudyCode, STUDY_CODE_TTL_MS } from '../../domain/study-access/po
 
 /** A confirmação parental só seleciona o perfil; o contato e a continuidade são do titular. */
 export class FamilyContinuityService {
+  readOwnStudyGrants(claims: AccessTokenClaims, input: unknown) {
+    return this.repository.readOwnStudyGrants(
+      requireOwnRegularSession(claims),
+      AdultLearnerStudyGrantsQuerySchema.parse(input),
+    )
+  }
+  revokeOwnStudyGrant(claims: AccessTokenClaims, input: unknown) {
+    return this.repository.revokeOwnStudyGrant(
+      requireOwnRegularSession(claims),
+      AdultLearnerRevokeStudyGrantCommandSchema.parse(input),
+    )
+  }
   readPreferences(claims: AccessTokenClaims, input: unknown) {
     return this.repository.readPreferences(
       requireOwnRegularSession(claims),

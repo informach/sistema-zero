@@ -6,6 +6,12 @@ import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerOwnershipSchema,
   type AdultLearnerPreferencesQuery,
+  type AdultLearnerRevokeStudyGrantCommand,
+  AdultLearnerRevokeStudyGrantCommandSchema,
+  AdultLearnerRevokeStudyGrantReceiptSchema,
+  AdultLearnerStudyGrantsPageSchema,
+  type AdultLearnerStudyGrantsQuery,
+  AdultLearnerStudyGrantsQuerySchema,
   FAMILY_CONTINUITY_ACKNOWLEDGEMENT,
   FAMILY_CONTINUITY_POLICY_VERSION,
   type FamilyContinuityClaimCommand,
@@ -23,7 +29,7 @@ import {
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import { and, desc, eq, gt, isNull, lte, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, isNull, lte, sql } from 'drizzle-orm'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type {
   ContinuityClaimResult,
@@ -46,6 +52,7 @@ import { readFamilyContinuityPreview } from './family-continuity-preview'
 import { readForOwnRegularSession } from './own-regular-read'
 import { withCurrentParentCommand } from './parent-session-state'
 import { readContinuityConfirmer } from './profile-continuity-confirmer'
+import { readCurrentRegularSession } from './regular-session-state'
 import {
   auditLogs,
   otpCodes,
@@ -54,8 +61,10 @@ import {
   profileContinuityInvitations,
   profiles,
   refreshTokenFamilies,
+  studyGrants,
   users,
 } from './schema'
+import { updateProfileStudyGrant } from './study-access.repository'
 import { persistStudyCode } from './study-code-write'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -87,6 +96,82 @@ const invitationView = (
 
 /** Vínculo, consumo do contato e auditoria são atômicos. Não muda autor, família ou licença. */
 export class DrizzleFamilyContinuityRepository implements FamilyContinuityRepository {
+  readOwnStudyGrants(actor: RegularSessionActor, raw: AdultLearnerStudyGrantsQuery) {
+    const query = AdultLearnerStudyGrantsQuerySchema.parse(raw)
+    return readForOwnRegularSession(this.db, this.clock, actor, async (tx, window) => {
+      await window.budget()
+      if (!(await readAdultLearnerStudyScope(tx, actor.userId, query.profileId, window.now)))
+        throw unavailable()
+      await window.budget()
+      const rows = await tx
+        .select({
+          id: studyGrants.id,
+          label: studyGrants.label,
+          createdAt: studyGrants.createdAt,
+          expiresAt: studyGrants.expiresAt,
+          lastUsedAt: studyGrants.lastUsedAt,
+        })
+        .from(studyGrants)
+        .where(
+          and(
+            eq(studyGrants.accountUserId, actor.userId),
+            eq(studyGrants.profileId, query.profileId),
+            isNull(studyGrants.revokedAt),
+            gt(studyGrants.expiresAt, window.now),
+            query.cursor ? gt(studyGrants.id, query.cursor) : undefined,
+          ),
+        )
+        .orderBy(asc(studyGrants.id))
+        .limit(query.limit + 1)
+      for (const row of rows) window.narrow(row.expiresAt)
+      const visible = rows.slice(0, query.limit)
+      return AdultLearnerStudyGrantsPageSchema.parse({
+        profileId: query.profileId,
+        grants: visible.map((row) => ({
+          ...row,
+          createdAt: row.createdAt.toISOString(),
+          expiresAt: row.expiresAt.toISOString(),
+          lastUsedAt: row.lastUsedAt?.toISOString() ?? null,
+        })),
+        nextCursor: rows.length > query.limit ? visible.at(-1)?.id : null,
+        checkedAt: window.now.toISOString(),
+        validUntil: window.validUntil(),
+      })
+    })
+  }
+  revokeOwnStudyGrant(actor: RegularSessionActor, raw: AdultLearnerRevokeStudyGrantCommand) {
+    const command = AdultLearnerRevokeStudyGrantCommandSchema.parse(raw)
+    return this.command(
+      actor,
+      command.profileId,
+      [actor.userId],
+      true,
+      async (tx, profile, now) => {
+        if (!(await readAdultLearnerStudyScope(tx, actor.userId, profile.id, now)))
+          throw unavailable()
+        if (
+          !(await updateProfileStudyGrant(
+            tx,
+            profile.id,
+            command.grantId,
+            { action: 'revoke' },
+            now,
+            actor.userId,
+          ))
+        )
+          throw unavailable()
+        await this.audit(
+          tx,
+          actor,
+          profile.id,
+          'profile.continuity.study_grant_revoked',
+          command.grantId,
+          now,
+        )
+        return AdultLearnerRevokeStudyGrantReceiptSchema.parse({ ...command, revoked: true })
+      },
+    )
+  }
   readPreferences(actor: RegularSessionActor, query: AdultLearnerPreferencesQuery) {
     return readAdultLearnerPreferences(this.db, this.clock, actor, query)
   }
@@ -542,7 +627,13 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
         actor.sessionId,
         this.clock,
         recent,
-        ({ now, limitUntil }) => execute(tx, profile, now, limitUntil),
+        async ({ now, limitUntil }) => {
+          const session = await readCurrentRegularSession(tx, { actor }, now)
+          if (!session || session.app === 'escola')
+            throw new UnauthorizedError('Entre novamente na sua conta.')
+          limitUntil(session.expiresAt)
+          return execute(tx, profile, now, limitUntil)
+        },
       )
       const completed = this.clock().getTime()
       if (!Number.isFinite(completed) || completed < started || completed >= started + 2000)

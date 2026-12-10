@@ -2,6 +2,9 @@ import { expect, test } from 'bun:test'
 import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerPreferencesSchema,
+  AdultLearnerRevokeStudyGrantCommandSchema,
+  AdultLearnerStudyGrantsPageSchema,
+  AdultLearnerStudyGrantsQuerySchema,
   FAMILY_CONTINUITY_POLICY_VERSION,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityInvitationCommandSchema,
@@ -16,6 +19,42 @@ const claim = {
   policyVersion: FAMILY_CONTINUITY_POLICY_VERSION,
   acknowledgeOwnProfile: true,
 }
+
+test('acessos próprios têm página limitada, prazo factual e nenhum ator informado pelo formulário', () => {
+  const page = {
+    profileId,
+    grants: [
+      {
+        id: guardianUserId,
+        label: 'Meu computador',
+        createdAt: '2026-12-10T11:00:00Z',
+        expiresAt: '2026-12-11T12:00:00Z',
+        lastUsedAt: null,
+      },
+    ],
+    nextCursor: null,
+    checkedAt: '2026-12-10T12:00:00Z',
+    validUntil: '2026-12-10T12:00:02Z',
+  }
+  expect(AdultLearnerStudyGrantsPageSchema.safeParse(page).success).toBe(true)
+  for (const invalid of [
+    { ...page, grants: [...page.grants, ...page.grants] },
+    { ...page, nextCursor: profileId },
+    { ...page, validUntil: '2026-12-10T12:00:03Z' },
+    { ...page, grants: [{ ...page.grants[0], expiresAt: '2026-12-10T12:00:01Z' }] },
+    { ...page, grants: [{ ...page.grants[0], createdAt: '2026-12-11T12:00:00Z' }] },
+    { ...page, grants: [{ ...page.grants[0], deviceId: profileId }] },
+  ])
+    expect(AdultLearnerStudyGrantsPageSchema.safeParse(invalid).success).toBe(false)
+  expect(AdultLearnerStudyGrantsQuerySchema.safeParse({ profileId, limit: 26 }).success).toBe(false)
+  expect(
+    AdultLearnerRevokeStudyGrantCommandSchema.safeParse({
+      profileId,
+      grantId: guardianUserId,
+      accountUserId: profileId,
+    }).success,
+  ).toBe(false)
+})
 
 test('preferências não anunciam acompanhamento ativo fora da janela, do próprio vínculo ou dos25', () => {
   const view = {

@@ -59,6 +59,63 @@ export type FamilyContinuityStudyCodeReceipt = z.infer<
   typeof FamilyContinuityStudyCodeReceiptSchema
 >
 
+export const AdultLearnerStudyGrantsQuerySchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  cursor: IdentityUuidSchema.nullable().default(null),
+  limit: z.coerce.number().int().min(1).max(25).default(20),
+})
+export type AdultLearnerStudyGrantsQuery = z.infer<typeof AdultLearnerStudyGrantsQuerySchema>
+
+/** Somente acessos próprios ainda abertos; sem identidade do aparelho ou do autorizador. */
+export const AdultLearnerStudyGrantsPageSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    grants: z
+      .array(
+        z.strictObject({
+          id: IdentityUuidSchema,
+          label: z.string().min(1).max(60),
+          createdAt: InstantSchema,
+          expiresAt: InstantSchema,
+          lastUsedAt: InstantSchema.nullable(),
+        }),
+      )
+      .max(25),
+    nextCursor: IdentityUuidSchema.nullable(),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((page, ctx) => {
+    const checked = Date.parse(page.checkedAt),
+      until = Date.parse(page.validUntil)
+    if (
+      until <= checked ||
+      until > checked + 2000 ||
+      new Set(page.grants.map((grant) => grant.id)).size !== page.grants.length ||
+      (page.nextCursor !== null && page.nextCursor !== page.grants.at(-1)?.id) ||
+      page.grants.some(
+        (grant) =>
+          Date.parse(grant.createdAt) > checked ||
+          Date.parse(grant.expiresAt) < until ||
+          (grant.lastUsedAt !== null && Date.parse(grant.lastUsedAt) > checked),
+      )
+    )
+      ctx.addIssue({ code: 'custom', message: 'Página de acessos próprios inconsistente.' })
+  })
+export type AdultLearnerStudyGrantsPage = z.infer<typeof AdultLearnerStudyGrantsPageSchema>
+
+export const AdultLearnerRevokeStudyGrantCommandSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  grantId: IdentityUuidSchema,
+})
+export type AdultLearnerRevokeStudyGrantCommand = z.infer<
+  typeof AdultLearnerRevokeStudyGrantCommandSchema
+>
+export const AdultLearnerRevokeStudyGrantReceiptSchema =
+  AdultLearnerRevokeStudyGrantCommandSchema.extend({
+    revoked: z.literal(true),
+  })
+
 export const FamilyContinuityTokenCommandSchema = z.strictObject({
   token: z.string().regex(/^[a-f0-9]{64}$/),
 })

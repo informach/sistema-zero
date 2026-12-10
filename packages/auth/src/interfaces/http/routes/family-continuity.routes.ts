@@ -2,6 +2,7 @@ import { RequestLearnerRemovalSchema } from '@sistemazero/core/account-removal/l
 import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero/core/consents'
 import {
   AdultLearnerDelegationCommandSchema,
+  AdultLearnerStudyGrantsQuerySchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryQuerySchema,
   FamilyContinuityInvitationCommandSchema,
@@ -38,6 +39,24 @@ export function familyContinuityRoutes(deps: {
     .get('/own', async ({ headers }) => ({
       ownership: await deps.service.readOwn(await claims(headers)),
     }))
+    .get(
+      '/profiles/:profileId/study-grants',
+      async ({ headers, params, query }) =>
+        deps.service.readOwnStudyGrants(await claims(headers), {
+          ...query,
+          profileId: params.profileId,
+        }),
+      {
+        params: profileParams,
+        query: AdultLearnerStudyGrantsQuerySchema.omit({ profileId: true }),
+      },
+    )
+    .delete(
+      '/profiles/:profileId/study-grants/:grantId',
+      async ({ headers, params }) =>
+        deps.service.revokeOwnStudyGrant(await claims(headers), params),
+      { params: profileParams.extend({ grantId: IdentityUuidSchema }) },
+    )
     .post(
       '/preview',
       async ({ headers, body }) => deps.service.preview(await claims(headers), body),

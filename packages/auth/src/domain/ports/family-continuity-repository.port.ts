@@ -3,6 +3,9 @@ import type {
   AdultLearnerOwnership,
   AdultLearnerPreferences,
   AdultLearnerPreferencesQuery,
+  AdultLearnerRevokeStudyGrantCommand,
+  AdultLearnerStudyGrantsPage,
+  AdultLearnerStudyGrantsQuery,
   FamilyContinuityClaimCommand,
   FamilyContinuityDirectoryPage,
   FamilyContinuityDirectoryQuery,
@@ -20,6 +23,14 @@ export type ContinuityClaimResult =
   | Readonly<{ kind: 'invalid_contact_code' }>
 
 export interface FamilyContinuityRepository {
+  readOwnStudyGrants(
+    actor: RegularSessionActor,
+    query: AdultLearnerStudyGrantsQuery,
+  ): Promise<AdultLearnerStudyGrantsPage>
+  revokeOwnStudyGrant(
+    actor: RegularSessionActor,
+    command: AdultLearnerRevokeStudyGrantCommand,
+  ): Promise<{ profileId: string; grantId: string; revoked: true }>
   readPreferences(
     actor: RegularSessionActor,
     query: AdultLearnerPreferencesQuery,

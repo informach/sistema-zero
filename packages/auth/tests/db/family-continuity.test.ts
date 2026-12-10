@@ -1723,6 +1723,118 @@ describe.skipIf(!url)(
       expect(await access.scope(request, new Date())).toMatchObject({ actorAllowed: false })
     })
 
+    test('o titular pagina seus acessos e revoga a sessão real mesmo após25; responsável e SID encerrado são recusados', async () => {
+      const s = await setup(),
+        db = fixture.connection.db
+      await s.repository.claim(s.owner, s.claim)
+      const study = new DrizzleStudyAccessRepository(db)
+      const grants = []
+      for (let i = 0; i < 2; i++) {
+        const codeHash = sha256Hex(randomUUID()),
+          deviceHash = sha256Hex(randomUUID())
+        await s.repository.createOwnStudyCode(s.owner, {
+          id: randomUUID(),
+          codeHash,
+          accountUserId: s.owner.userId,
+          profileId: s.profile.id,
+          label: `Meu aparelho ${i + 1}`,
+          durationDays: 30,
+          expiresAt: new Date(Date.now() + 600_000),
+        })
+        const grant = await study.redeemCode({ codeHash, deviceHash, now: new Date() })
+        if (!grant) throw new Error('Autorização própria sintética ausente.')
+        grants.push({ grant, deviceHash })
+      }
+      const query = { profileId: s.profile.id, limit: 1, cursor: null }
+      const first = await s.repository.readOwnStudyGrants(s.owner, query)
+      expect(first.grants).toHaveLength(1)
+      expect(first.nextCursor).toBe(first.grants[0]?.id ?? null)
+      const next = await s.repository.readOwnStudyGrants(s.owner, {
+        ...query,
+        cursor: first.nextCursor,
+      })
+      expect(next.grants).toHaveLength(1)
+      expect(next.nextCursor).toBeNull()
+      expect(new Set([...first.grants, ...next.grants].map((grant) => grant.id)).size).toBe(2)
+      expect(
+        await rejectionOf(() => s.repository.readOwnStudyGrants(s.parent, query)),
+      ).toBeInstanceOf(ValidationError)
+      expect(
+        await rejectionOf(() =>
+          s.repository.readOwnStudyGrants(s.owner, { ...query, profileId: randomUUID() }),
+        ),
+      ).toBeInstanceOf(ValidationError)
+      const active = grants[0]
+      if (!active) throw new Error('Aparelho sintético ausente.')
+      const sessionId = randomUUID()
+      await study.activate(active.deviceHash, s.profile.id, sessionId, new Date())
+      await db.insert(refreshTokenFamilies).values({
+        id: sessionId,
+        userId: s.owner.userId,
+        kidsContext: {
+          kind: 'student',
+          sessionId,
+          deviceId: active.grant.deviceId,
+          grantId: active.grant.id,
+        },
+        expiresAt: active.grant.expiresAt,
+      })
+      const command = { profileId: s.profile.id, grantId: active.grant.id }
+      expect(
+        await rejectionOf(() => s.repository.revokeOwnStudyGrant(s.parent, command)),
+      ).toBeInstanceOf(ValidationError)
+      expect(
+        await rejectionOf(() =>
+          s.repository.revokeOwnStudyGrant(s.owner, { ...command, grantId: randomUUID() }),
+        ),
+      ).toBeInstanceOf(ValidationError)
+      const today = saoPauloDayKey(new Date())
+      await db
+        .update(profiles)
+        .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
+        .where(eq(profiles.id, s.profile.id))
+      expect(await s.repository.revokeOwnStudyGrant(s.owner, command)).toEqual({
+        ...command,
+        revoked: true,
+      })
+      expect(await s.repository.revokeOwnStudyGrant(s.owner, command)).toEqual({
+        ...command,
+        revoked: true,
+      })
+      const [closed] = await db
+        .select()
+        .from(refreshTokenFamilies)
+        .where(eq(refreshTokenFamilies.id, sessionId))
+      expect(Boolean(closed?.revokedAt)).toBe(true)
+      const remaining = await s.repository.readOwnStudyGrants(s.owner, query)
+      expect(remaining.grants).toHaveLength(1)
+      expect(remaining.grants.some((grant) => grant.id === command.grantId)).toBe(false)
+      await db
+        .update(refreshTokenFamilies)
+        .set({ app: 'escola' })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect(
+        await rejectionOf(() => s.repository.readOwnStudyGrants(s.owner, query)),
+      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      expect(
+        await rejectionOf(() => s.repository.revokeOwnStudyGrant(s.owner, command)),
+      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      await db
+        .update(refreshTokenFamilies)
+        .set({ app: 'familia' })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      await db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect(
+        await rejectionOf(() => s.repository.readOwnStudyGrants(s.owner, query)),
+      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      expect(
+        await rejectionOf(() => s.repository.revokeOwnStudyGrant(s.owner, command)),
+      ).toMatchObject({ code: 'UNAUTHORIZED' })
+    })
+
     test('o titular emite e resgata estudo próprio; fim da família não troca autoria nem revoga identidade', async () => {
       const s = await setup()
       await s.repository.claim(s.owner, s.claim)
