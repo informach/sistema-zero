@@ -28,6 +28,7 @@ import {
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
+import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
   PROFILE_MERGE_HOLDING_STATES,
@@ -76,16 +77,30 @@ function parentActor(input: VerifiedActor) {
 }
 
 /** A guarda principal ativa, lida sem exigir o perfil ativo (o perfil em exclusão está arquivado). */
-async function principalOf(tx: Tx, userId: string, profileId: string) {
+async function parentalRemovalAge(tx: Pick<Database, 'select'>, profileId: string, now: Date) {
+  const [profile] = await tx
+    .select({ minor: guardianMinorAgePredicate(now), birthDate: profiles.birthDate })
+    .from(profiles)
+    .where(eq(profiles.id, profileId))
+    .limit(1)
+  return {
+    minor: profile?.minor === true,
+    until: profile ? guardianParentalAgeDeadline(profile.birthDate, now, null) : null,
+  }
+}
+
+async function principalOf(tx: Tx, userId: string, profileId: string, now: Date) {
   const [row] = await tx
     .select({ userId: profileGuardians.userId })
     .from(profileGuardians)
+    .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
     .where(
       and(
         eq(profileGuardians.profileId, profileId),
         eq(profileGuardians.userId, userId),
         eq(profileGuardians.role, 'principal'),
         eq(profileGuardians.state, 'active'),
+        guardianMinorAgePredicate(now),
       ),
     )
     .limit(1)
@@ -190,6 +205,11 @@ export class DrizzleLearnerRemovalRepository {
           if (!authority) throw new ProfileNotFoundError()
           if (authority.guardian.role !== 'principal')
             throw new LearnerRemovalPrincipalRequiredError()
+          const ageDeadline = guardianParentalAgeDeadline(profile.birthDate, now, null)
+          if (ageDeadline && now.getTime() + LEARNER_REMOVAL_GRACE_MS >= ageDeadline.getTime())
+            throw new LearnerRemovalConflictError(
+              'O prazo de exclusão ultrapassa os 18 anos. A partir dessa idade, o próprio titular precisa confirmar a exclusão.',
+            )
           const [live] = await tx
             .select({ id: operations.id })
             .from(operations)
@@ -243,6 +263,14 @@ export class DrizzleLearnerRemovalRepository {
             .update(studyCodes)
             .set({ revokedAt: now })
             .where(and(eq(studyCodes.profileId, profileId), isNull(studyCodes.revokedAt)))
+          const completed = this.clock().getTime()
+          if (
+            !Number.isFinite(completed) ||
+            completed < now.getTime() ||
+            completed >=
+              Math.min(now.getTime() + 2_000, authority.validUntil?.getTime() ?? Infinity)
+          )
+            throw new LearnerRemovalPurposeUnavailableError()
           return viewOf(row)
         },
       )
@@ -272,8 +300,9 @@ export class DrizzleLearnerRemovalRepository {
         this.clock,
         true,
         async ({ now }) => {
-          if (!(await principalOf(tx, actor.actorId, profileId)))
+          if (!(await principalOf(tx, actor.actorId, profileId, now)))
             throw new LearnerRemovalPrincipalRequiredError()
+          const age = await parentalRemovalAge(tx, profileId, now)
           if (row.state === 'cancelled') return viewOf(row)
           if (!learnerRemovalCancelable(viewOf(row), now))
             throw new LearnerRemovalConflictError(
@@ -289,6 +318,14 @@ export class DrizzleLearnerRemovalRepository {
             .update(profiles)
             .set({ status: 'active', updatedAt: now })
             .where(and(eq(profiles.id, profileId), eq(profiles.status, 'archived')))
+          const completed = this.clock().getTime()
+          if (
+            !age.minor ||
+            !Number.isFinite(completed) ||
+            completed < now.getTime() ||
+            completed >= Math.min(now.getTime() + 2_000, age.until?.getTime() ?? Infinity)
+          )
+            throw new LearnerRemovalPurposeUnavailableError()
           return viewOf(cancelled)
         },
       )
@@ -300,10 +337,11 @@ export class DrizzleLearnerRemovalRepository {
    * perfil está arquivado e some da lista da família; é daqui que a família desiste.
    */
   async listMine(input: VerifiedActor): Promise<{ removal: LearnerRemovalView; name: string }[]> {
-    const actor = parentActor(input)
-    return readForCurrentParent(this.db, this.clock, actor, this.clock(), async (tx, userId) => {
+    const actor = parentActor(input),
+      now = this.clock()
+    return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
       const rows = await tx
-        .select({ operation: operations, name: profiles.name })
+        .select({ operation: operations, name: profiles.name, birthDate: profiles.birthDate })
         .from(operations)
         .innerJoin(
           profileGuardians,
@@ -314,28 +352,36 @@ export class DrizzleLearnerRemovalRepository {
           ),
         )
         .innerJoin(profiles, eq(profiles.id, operations.profileId))
-        .where(inArray(operations.state, [...LIVE]))
+        .where(and(inArray(operations.state, [...LIVE]), guardianMinorAgePredicate(now)))
         .orderBy(asc(operations.eraseAfter))
         .limit(20)
       return {
         value: rows.map((row) => ({ removal: viewOf(row.operation), name: row.name })),
-        validUntil: Number.POSITIVE_INFINITY,
+        validUntil: Math.min(
+          Infinity,
+          ...rows.map(
+            (row) => guardianParentalAgeDeadline(row.birthDate, now, null)?.getTime() ?? Infinity,
+          ),
+        ),
       }
     })
   }
 
   /** A exclusão mais recente do perfil, para quem tem a guarda (qualquer papel). */
   async read(input: VerifiedActor, profileId: string): Promise<LearnerRemovalView | null> {
-    const actor = parentActor(input)
-    return readForCurrentParent(this.db, this.clock, actor, this.clock(), async (tx, userId) => {
+    const actor = parentActor(input),
+      now = this.clock()
+    return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
       const [guardian] = await tx
-        .select({ userId: profileGuardians.userId })
+        .select({ userId: profileGuardians.userId, birthDate: profiles.birthDate })
         .from(profileGuardians)
+        .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
         .where(
           and(
             eq(profileGuardians.profileId, profileId),
             eq(profileGuardians.userId, userId),
             eq(profileGuardians.state, 'active'),
+            guardianMinorAgePredicate(now),
           ),
         )
         .limit(1)
@@ -346,7 +392,11 @@ export class DrizzleLearnerRemovalRepository {
         .where(eq(operations.profileId, profileId))
         .orderBy(desc(operations.requestedAt))
         .limit(1)
-      return { value: row ? viewOf(row) : null, validUntil: Number.POSITIVE_INFINITY }
+      return {
+        value: row ? viewOf(row) : null,
+        validUntil:
+          guardianParentalAgeDeadline(guardian.birthDate, now, null)?.getTime() ?? Infinity,
+      }
     })
   }
 
@@ -357,13 +407,14 @@ export class DrizzleLearnerRemovalRepository {
   async purpose(input: LearnerRemovalPurposeRequest): Promise<LearnerRemovalPurpose> {
     const request = LearnerRemovalPurposeRequestSchema.parse(input),
       started = this.clock().getTime(),
-      deadline = started + 2000,
-      assertCurrent = () => {
-        const at = this.clock().getTime()
-        if (!Number.isFinite(at) || at < started || at >= deadline)
-          throw new LearnerRemovalPurposeUnavailableError()
-        return at
-      }
+      initialDeadline = started + 2000
+    let deadline = initialDeadline
+    const assertCurrent = () => {
+      const at = this.clock().getTime()
+      if (!Number.isFinite(at) || at < started || at >= deadline)
+        throw new LearnerRemovalPurposeUnavailableError()
+      return at
+    }
     assertCurrent()
     try {
       return await this.db.transaction(
@@ -380,9 +431,16 @@ export class DrizzleLearnerRemovalRepository {
                 eq(operations.profileId, request.target.profileId),
               ),
             )
+          const age = await parentalRemovalAge(
+            tx,
+            request.target.profileId,
+            new Date(assertCurrent()),
+          )
+          if (age.minor && age.until) deadline = Math.min(deadline, age.until.getTime())
           const checkedAt = assertCurrent()
           const confirmation =
             row &&
+            age.minor &&
             (row.state === 'scheduled' || row.state === 'erasing') &&
             row.eraseAfter.getTime() <= checkedAt
               ? {
@@ -429,21 +487,55 @@ export class DrizzleLearnerRemovalRepository {
     const now = this.clock()
     return this.db.transaction(async (tx) => {
       const rows = await tx
-        .select()
+        .select({ operation: operations })
         .from(operations)
+        .leftJoin(profiles, eq(profiles.id, operations.profileId))
         .where(
           and(
             inArray(operations.state, ['scheduled', 'erasing']),
-            lte(operations.eraseAfter, now),
+            or(
+              lte(operations.eraseAfter, now),
+              and(
+                eq(operations.state, 'scheduled'),
+                or(isNull(profiles.id), sql`not (${guardianMinorAgePredicate(now)})`),
+              ),
+            ),
             or(isNull(operations.leaseUntil), lte(operations.leaseUntil, now)),
             or(isNull(operations.nextAttemptAt), lte(operations.nextAttemptAt, now)),
           ),
         )
         .orderBy(asc(operations.eraseAfter), asc(operations.id))
         .limit(limit)
-        .for('update', { skipLocked: true })
-      const due: typeof rows = []
-      for (const row of rows) {
+        .for('update', { of: operations, skipLocked: true })
+      const due: Row[] = []
+      for (const { operation: row } of rows) {
+        const age = await parentalRemovalAge(tx, row.profileId, now)
+        if (!age.minor) {
+          const untouched = row.state === 'scheduled' && Object.keys(row.receipts).length === 0
+          if (untouched) {
+            await tx
+              .update(operations)
+              .set({
+                state: 'cancelled',
+                cancelledAt: now,
+                cancelledBy: null,
+                leaseUntil: null,
+                lastError: 'parental_authority_ended',
+              })
+              .where(eq(operations.id, row.id))
+            await tx
+              .update(profiles)
+              .set({ status: 'active', updatedAt: now })
+              .where(and(eq(profiles.id, row.profileId), eq(profiles.status, 'archived')))
+          } else {
+            // Um par pode ter apagado sem devolver recibo. Nunca restaurar dados possivelmente parciais.
+            await tx
+              .update(operations)
+              .set({ state: 'review', leaseUntil: null, lastError: 'parental_authority_ended' })
+              .where(eq(operations.id, row.id))
+          }
+          continue
+        }
         // Com histórico escolar ou com o UUID de uma conta, nada é apagado: revisão antes dos pares.
         if (
           (await schoolHistory(tx, row.profileId)) > 0 ||
@@ -516,7 +608,14 @@ export class DrizzleLearnerRemovalRepository {
       if (decision === 'incomplete') return 'incomplete'
       const now = this.clock()
       const profileId = row.profileId
+      await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, profileId))
+        .for('update')
+      const age = await parentalRemovalAge(tx, profileId, now)
       if (
+        !age.minor ||
         decision === 'review' ||
         (await schoolHistory(tx, profileId)) > 0 ||
         (await holdingMerges(tx, profileId)) > 0
@@ -566,6 +665,13 @@ export class DrizzleLearnerRemovalRepository {
             profileMergeRunsOf([profileId]),
           ),
         )
+      const completed = this.clock().getTime()
+      if (
+        !Number.isFinite(completed) ||
+        completed < now.getTime() ||
+        completed >= Math.min(now.getTime() + 2_000, age.until?.getTime() ?? Infinity)
+      )
+        throw new LearnerRemovalPurposeUnavailableError()
       await plain(sql`delete from ${profiles} where id=${profileId}::uuid`)
       await tx
         .update(operations)

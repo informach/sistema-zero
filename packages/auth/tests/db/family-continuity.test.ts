@@ -1,5 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import {
+  LEARNER_REMOVAL_GRACE_MS,
+  LearnerRemovalConfirmationRecordSchema,
+  learnerRemovalPurposeHash,
+} from '@sistemazero/core/account-removal/learner'
 import type { ConsentPurpose } from '@sistemazero/core/consents'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
@@ -7,6 +12,7 @@ import {
   FamilyContinuityClaimCommandSchema,
   familyContinuityMilestones,
 } from '@sistemazero/core/family-continuity'
+import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -27,12 +33,14 @@ import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/pers
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import {
   consentPolicies,
   familyAccounts,
+  learnerRemovalOperations,
   otpCodes,
   profileAdultDelegations,
   profileAdultOwners,
@@ -121,6 +129,131 @@ describe.skipIf(!url)(
       })
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
+
+    test('a exclusão parental não atravessa os 18: propósito expira no aniversário e pedidos antigos param antes dos pares', async () => {
+      const s = await setup(),
+        db = fixture.connection.db,
+        now = new Date()
+      const today = saoPauloDayKey(now)
+      const tomorrow = new Date(Date.parse(`${today}T12:00:00Z`) + 86_400_000)
+        .toISOString()
+        .slice(0, 10)
+      const birthday = (day: string) => `${Number(day.slice(0, 4)) - 18}${day.slice(4)}`
+      const actor = VerifiedActorSchema.parse({
+        actorId: s.parent.userId,
+        sessionId: s.parent.sessionId,
+        familyId: null,
+        kind: 'adult',
+        effectiveProfileId: null,
+        supportCaseId: null,
+        authorizationVersion: 1,
+      })
+      await db
+        .update(profileGuardians)
+        .set({ permissions: ['read_progress', 'manage_consents'] })
+        .where(eq(profileGuardians.profileId, s.profile.id))
+      await db
+        .update(profiles)
+        .set({ birthDate: birthday(tomorrow) })
+        .where(eq(profiles.id, s.profile.id))
+      const repository = new DrizzleLearnerRemovalRepository(db)
+      const deniedRequest = await rejectionOf(() =>
+        repository.request(actor, s.profile.id, randomUUID()),
+      )
+      expect(deniedRequest).toMatchObject({ code: 'LEARNER_REMOVAL_CONFLICT' })
+      expect(
+        await db
+          .select()
+          .from(learnerRemovalOperations)
+          .where(eq(learnerRemovalOperations.profileId, s.profile.id)),
+      ).toHaveLength(0)
+      // Registros sintéticos do formato anterior, em banco descartável: nunca enviados aos pares.
+      async function historical(
+        profileId: string,
+        state: 'scheduled' | 'erasing',
+        requestedAt: Date,
+      ) {
+        const record = LearnerRemovalConfirmationRecordSchema.parse({
+          operationId: randomUUID(),
+          target: { kind: 'learner_profile', profileId },
+          requestedBy: s.parent.userId,
+          requestedAt: requestedAt.toISOString(),
+          eraseAfter: new Date(requestedAt.getTime() + LEARNER_REMOVAL_GRACE_MS).toISOString(),
+        })
+        await db.insert(learnerRemovalOperations).values({
+          id: record.operationId,
+          profileId,
+          requestedBy: s.parent.userId,
+          state,
+          requestedAt,
+          eraseAfter: new Date(record.eraseAfter),
+          confirmationRecord: record,
+          purposeHash: learnerRemovalPurposeHash(record),
+        })
+        await db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, profileId))
+        return record
+      }
+      const record = await historical(
+        s.profile.id,
+        'erasing',
+        new Date(now.getTime() - 8 * 86_400_000),
+      )
+      const boundary = Date.parse(familyContinuityMilestones(birthday(tomorrow))!.autonomyAt)
+      const selection = {
+        purpose: 'learner_removal_purpose_v1' as const,
+        operationId: record.operationId,
+        target: record.target,
+      }
+      const before = await new DrizzleLearnerRemovalRepository(
+        db,
+        () => new Date(boundary - 500),
+      ).purpose(selection)
+      expect(before.confirmation?.record.operationId).toBe(record.operationId)
+      expect(before.validUntil).toBe(new Date(boundary).toISOString())
+      const after = new DrizzleLearnerRemovalRepository(db, () => new Date(boundary))
+      expect((await after.purpose(selection)).confirmation).toBeNull()
+      expect(await after.claimDue(20)).toEqual([])
+      const [partial] = await db
+        .select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, record.operationId))
+      expect(partial?.state).toBe('review')
+      expect((await new DrizzleProfileRepository(db).findById(s.profile.id))?.status).toBe(
+        'archived',
+      )
+      const pending = await fixture.guarded(s.parent.userId)
+      await db
+        .update(profiles)
+        .set({ birthDate: birthday(today) })
+        .where(eq(profiles.id, pending.id))
+      const unopened = await historical(
+        pending.id,
+        'scheduled',
+        new Date(now.getTime() - 6 * 86_400_000),
+      )
+      expect(
+        (await repository.listMine(actor)).some(
+          (entry) => entry.removal.target.profileId === pending.id,
+        ),
+      ).toBe(false)
+      expect(await rejectionOf(() => repository.read(actor, pending.id))).toMatchObject({
+        code: 'PROFILE_NOT_FOUND',
+      })
+      expect(
+        await rejectionOf(() => repository.cancel(actor, pending.id, unopened.operationId)),
+      ).toMatchObject({ code: 'LEARNER_REMOVAL_PRINCIPAL_REQUIRED' })
+      expect(await repository.claimDue(20)).toEqual([])
+      const [cancelled] = await db
+        .select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, unopened.operationId))
+      expect(cancelled).toMatchObject({
+        state: 'cancelled',
+        cancelledBy: null,
+        lastError: 'parental_authority_ended',
+      })
+      expect((await new DrizzleProfileRepository(db).findById(pending.id))?.status).toBe('active')
+    })
 
     test('titularidade própria impede cascata legada; um filho adulto não é contado como criança sem outro responsável', async () => {
       const s = await setup(),
