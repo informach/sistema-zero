@@ -67,7 +67,11 @@ function facts(imports: string[] = [], shape?: string) {
     },
   })
 }
-function program(entrypoint: string, sources: Record<string, ReturnType<typeof facts>>) {
+function program(
+  entrypoint: string,
+  sources: Record<string, ReturnType<typeof facts>>,
+  sdkModules = 0,
+) {
   const files = Object.entries(sources).map(([path, bindings]) => ({
     path,
     bindings: structuredClone(bindings),
@@ -82,7 +86,13 @@ function program(entrypoint: string, sources: Record<string, ReturnType<typeof f
     sdk: {
       runtimeManifestSha256: 'a'.repeat(64),
       projectRevision: 'b'.repeat(64),
-      modules: [],
+      modules: Array.from({ length: sdkModules }, (_, index) => ({
+        name: `sdk_${index}`,
+        kind: 'module' as const,
+        preloaded: true,
+        members: [],
+        starExports: 'public' as const,
+      })),
       mainGlobals: [],
       builtins: [],
     },
@@ -220,4 +230,18 @@ test('invalid references, missing roots and duplicated live file instances are r
   ).toThrow()
   const duplicate = program('play.py', { 'play.py': facts(['play']), 'calculo.py': facts([], 'a') })
   expect(() => prepareStudioPythonFileRoles({ ...raw, current: duplicate }).pairs(0)).toThrow()
+})
+
+test('a full valid SDK inventory plus own modules keeps the namespace module budget', () => {
+  const roles = prepareStudioPythonFileRoles({
+    current: program(
+      'play.py',
+      { 'play.py': facts(['calculo']), 'calculo.py': facts([], 'a') },
+      512,
+    ),
+    references: [
+      program('main.py', { 'main.py': facts(['helper']), 'helper.py': facts([], 'a') }, 512),
+    ],
+  })
+  expect(roles.target(0, 'helper.py')).toBe('calculo.py')
 })
