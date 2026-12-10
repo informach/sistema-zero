@@ -2469,3 +2469,21 @@ customizados e LayeredDirty não ganham uma promessa de identidade por este
 recorte: só anunciar o que tiver evidência. O motor continua sem integração ou
 deploy; nenhuma mudança de pin, fonte, progresso, acesso ou recompensa de aluno.
 Testes nativos, compilação, imagem e geração de contratos apenas no GitHub.
+
+
+Controle funcional: 880137ef77/48587157197, job149296753891, reproduziu o sprite
+em grupo nunca desenhado aparecendo na lista de poses. O SDK nativo real2.5.7
+foi instalado e o teste falhou na asserção esperada. A primeira tentativa de
+workflow0bbd606937/48586930869 teve YAML inválido na opção de pip e não comprova
+comportamento; corrigida antes da prova. No Core, job149295945988/48586935462
+passou56 contratos anteriores e falhou no novo controle de SDK sem evidência.
+
+Implementação usa os Rects devolvidos pelos blits dos métodos nativos de grupos,
+conserva o retorno original e retém objetos até substituir o frame apresentado.
+Não lê Sprite.rect novamente, não associa por imagem/nome/posição parecida e
+não publica uma pose única se o mesmo objeto foi desenhado em posições distintas.
+Group/GroupSingle, RenderUpdates e LayeredUpdates são os alvos desta curadoria;
+LayeredDirty e desenho direto permanecem sem promessa de associação de identidade.
+Capacidade python-pygame-group-draw-evidence-v1 no SDK original distingue a nova
+ponte. Core, Members e sessão verificam a mesma guarda de família gráfica.
+Provas positivas desktop/SDK hermético e tipos ainda pendentes.

@@ -11,6 +11,7 @@ import {
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+  supportsPythonSpriteDrawEvidence,
 } from './python-runtime-features'
 
 const valueProbe = StudioPythonMissionProbeSchema.options[3]
@@ -87,7 +88,11 @@ export async function prepareStudioPythonNamespaceProbes(input: {
   if (
     requests.some((item) => item.recipe.type === 'projectSprite') &&
     (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
-      !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE))
+      !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE) ||
+      !supportsPythonSpriteDrawEvidence(
+        deployment.distribution.features,
+        snapshot.configuration.extensions,
+      ))
   )
     unavailable()
   const files = new Map(snapshot.files.map((file) => [file.path, file]))

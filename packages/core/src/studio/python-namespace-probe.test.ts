@@ -58,6 +58,7 @@ async function fixture(
     sprites?: boolean
     spriteFrames?: boolean
     pygame?: boolean
+    pygameDraws?: boolean
   } = {},
 ) {
   const original = await currentPythonDeployment()
@@ -69,6 +70,7 @@ async function fixture(
       : [
           PYTHON_PROJECT_MISSION_FEATURE,
           PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+          ...(options.pygameDraws ? ['python-pygame-group-draw-evidence-v1'] : []),
           ...(options.sprites
             ? [
                 'python-project-sprite-probes-v1',
@@ -354,6 +356,13 @@ test('sprite recipes retain verified own-module storage and require their origin
 })
 
 test('pygame sprite probes reject a frame-capable SDK that cannot attest group draw provenance', async () => {
+  const current = await fixture({ sprites: true, pygame: true, pygameDraws: true })
+  expect(
+    await prepareStudioPythonNamespaceProbes({
+      ...current,
+      requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
+    }),
+  ).toHaveLength(1)
   const old = await fixture({ sprites: true, pygame: true })
   await expect(
     prepareStudioPythonNamespaceProbes({

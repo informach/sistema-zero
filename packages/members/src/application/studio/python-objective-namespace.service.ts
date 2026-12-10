@@ -27,6 +27,7 @@ import {
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  supportsPythonSpriteDrawEvidence,
 } from '@sistemazero/core/studio/python-runtime-features'
 import { curateStudioPythonSdk } from '@sistemazero/core/studio/python-sdk-client'
 import { StudioPythonSdkImportsSchema } from '@sistemazero/core/studio/python-sdk-curation'
@@ -259,11 +260,17 @@ export class PythonObjectiveNamespaceService {
       ) => {
         if (!recipes.length) return undefined
         const deployment = await originalDeployment(id)
+        const target = batch.inputs.find((item) => item.id === id)?.snapshot
+        if (!target) throw new StudioPythonProjectCheckUnavailableError()
         if (
           !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE) ||
           (recipes.some((recipe) => recipe.type === 'projectSprite') &&
             (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
-              !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE)))
+              !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE) ||
+              !supportsPythonSpriteDrawEvidence(
+                deployment.distribution.features,
+                target.configuration.extensions,
+              )))
         )
           throw new StudioPythonProjectCheckUnavailableError()
         return deployment

@@ -15,6 +15,7 @@ import {
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+  supportsPythonSpriteDrawEvidence,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
   type StudioExecutionIdentity,
@@ -438,7 +439,9 @@ export function preparePythonFrameSession(options: {
         const result = await bootPreparation
         if (!result.ok) throw result.error
         const host = result.host
-        projectSpriteFrames = host.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE)
+        projectSpriteFrames =
+          host.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE) &&
+          supportsPythonSpriteDrawEvidence(host.features, options.snapshot.configuration.extensions)
         if (background && !host.features.includes(PYTHON_BACKGROUND_FOCUS_FEATURE))
           throw new StudioRuntimeUnavailableError(
             'background-focus-unsupported',

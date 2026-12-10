@@ -16,6 +16,8 @@ export const PYTHON_PROJECT_MODULE_PROBES_FEATURE = 'python-project-module-probe
 export const PYTHON_PROJECT_SPRITE_PROBES_FEATURE = 'python-project-sprite-probes-v1' as const
 /** Project sprite observations explicitly carry renderer-applied pose or null. */
 export const PYTHON_PROJECT_SPRITE_FRAME_FEATURE = 'python-project-sprite-frame-v1' as const
+/** Pygame poses come from SDK display-group draws, never live rect/group inference. */
+export const PYTHON_PYGAME_GROUP_DRAW_FEATURE = 'python-pygame-group-draw-evidence-v1' as const
 export const PYTHON_PINTA_WORLD_FEATURE = 'pinta-map-world-v1' as const
 /** Complete PNG-4 reader, including the earlier map/world formats and scene-3 physics. */
 export const PYTHON_PINTA_PHYSICS_FEATURE = 'pinta-scene-physics-v1' as const
@@ -53,6 +55,7 @@ export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+  PYTHON_PYGAME_GROUP_DRAW_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PINTA_PHYSICS_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
@@ -67,3 +70,14 @@ export const StudioPythonRuntimeFeaturesSchema = z
   .array(StudioPythonRuntimeFeatureSchema)
   .max(STUDIO_PYTHON_RUNTIME_FEATURES.length)
   .refine((features) => new Set(features).size === features.length, 'Há recursos Python repetidos.')
+
+/** Original execution SDK admission, independent of the newer compiler's capabilities. */
+export function supportsPythonSpriteDrawEvidence(
+  features: readonly string[],
+  extensions: readonly { id: string }[],
+) {
+  return (
+    !extensions.some((entry) => entry.id === 'python-pygame') ||
+    features.includes(PYTHON_PYGAME_GROUP_DRAW_FEATURE)
+  )
+}

@@ -40,7 +40,7 @@ def transport(header, payload):
 
 
 root = Path(__file__).resolve().parent
-_sz.configure(transport, None, str(root))
+_sz.configure(transport, None, str(root), checkpoint=lambda: None)
 _szpygame.install(mission=True)
 
 # Initialization and the window --------------------------------------------------------------
@@ -178,36 +178,86 @@ assert id(undrawn) not in {entry[0] for entry in _szpygame._sprite_poses()}, \
     'group membership is not evidence of a draw'
 undrawn.kill()
 
-# Objectives see live sprites --------------------------------------------------------------------
-hero = pygame.sprite.Sprite(pygame.sprite.Group())
-hero.rect = pygame.Rect(10, 10, 20, 20)
-pygame.display.flip()
-assert sent[-1]['actors'] == [] or [id(hero), 20.0, 20.0] in sent[-1]['actors']
-
-
-def pose_ids():
-    return {pose[0] for pose in _szpygame._sprite_poses()}
-
-
+# Only native display draws produce pose evidence; model changes do not.
 class Jogador(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
         self.image = pygame.Surface((8, 8))
+        self.image.fill('red')
         self.rect = self.image.get_rect(center=(50, 60))
 
 
-# A player drawn with blit and no Group is in play; a killed or removed sprite is not.
+def pose_ids():
+    return {pose[0] for pose in sent[-1]['actors']}
+
+
+for group_class in (pygame.sprite.Group, pygame.sprite.GroupSingle,
+                    pygame.sprite.RenderUpdates, pygame.sprite.LayeredUpdates):
+    player = Jogador()
+    group = group_class(player)
+    screen.fill('black')
+    result = group.draw(screen)
+    assert isinstance(result, list), 'native draw return is preserved'
+    assert screen.get_at((50, 60))[:3] == (255, 0, 0)
+    player.rect.center = (100, 110)  # Changed after the draw, before flip.
+    pygame.display.flip()
+    assert (id(player), 50.0, 60.0) in [tuple(item) for item in sent[-1]['actors']]
+    screen.fill('black')
+    group.draw(screen)
+    pygame.display.flip()
+    assert (id(player), 100.0, 110.0) in [tuple(item) for item in sent[-1]['actors']]
+    group.remove(player)
+    screen.fill('black')
+    group.draw(screen)
+    pygame.display.flip()
+    assert id(player) not in pose_ids()
+    group.add(player)
+    group.draw(screen)
+    pygame.display.flip()
+    assert id(player) in pose_ids()
+    player.kill()
+    screen.fill('black')
+    group.draw(screen)
+    pygame.display.flip()
+    assert id(player) not in pose_ids()
+
+# Offscreen draws and direct blits have no proved object association.
 player = Jogador()
-assert (id(player), 50.0, 60.0) in _szpygame._sprite_poses()
-group = pygame.sprite.Group()
-enemy = Jogador()
-group.add(enemy)
-fallen = Jogador()
-group.add(fallen)
-assert {id(player), id(enemy), id(fallen), id(hero)} <= pose_ids()
-fallen.kill()
-group.remove(enemy)
-assert id(player) in pose_ids() and id(fallen) not in pose_ids() and id(enemy) not in pose_ids()
+group = pygame.sprite.Group(player)
+group.draw(pygame.Surface((320, 200)))
+pygame.display.flip()
+assert id(player) not in pose_ids()
+screen.blit(player.image, player.rect)
+pygame.display.flip()
+assert id(player) not in pose_ids()
+
+# A fully clipped draw is absent; repeated draws at different positions are ambiguous.
+player.rect.center = (-100, -100)
+group.draw(screen)
+pygame.display.flip()
+assert id(player) not in pose_ids()
+player.rect.center = (50, 60)
+group.draw(screen)
+player.rect.center = (100, 110)
+group.draw(screen)
+pygame.display.flip()
+assert id(player) not in pose_ids()
+
+# Retain the actual displayed sprite until a fresh frame replaces it.
+import gc
+import weakref
+player.rect.center = (50, 60)
+group.draw(screen)
+pygame.display.flip()
+reference = weakref.ref(player)
+group.empty()
+del player
+gc.collect()
+assert reference() is not None
+pygame.display.flip()
+gc.collect()
+assert reference() is None
+print('pygame draw provenance: native groups, pending rect, offscreen, ambiguity, removal and retention passed')
 
 # "Just pressed" survives frames that only wait (Clock.tick): read after event.get, a key that
 # arrived with flip and one that arrived while tick(30) waited at 60 Hz are both there -------
