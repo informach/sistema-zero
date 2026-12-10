@@ -22,6 +22,7 @@ import {
   learningConversationMessages as messages,
   learningConversationStaffReads as reads,
 } from './schema'
+import { isSchoolOwnedHelpConversation } from './school-owned-help-conversation'
 import { transientSqlFailure } from './transient-sql-failure'
 
 /** One atomic bounded batch; no synthetic learner authority or materialization. */
@@ -66,6 +67,10 @@ export class DrizzleSystemTeamConversationReadRepository
         if (initial.length !== ids.length)
           throw new ContentNotFoundError('Conversa não encontrada.')
         for (const row of initial) assertTarget(row)
+        // A ajuda da oficina da escola é da escola (F2 da P1-14): a equipe do Sistema Zero não a marca.
+        for (const row of initial)
+          if (await isSchoolOwnedHelpConversation(tx, row.id))
+            throw new ContentNotFoundError('Conversa não encontrada.')
         for (const id of [
           ...new Set([
             staffId,

@@ -454,6 +454,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             seats.get(learnerId) === occurrenceId
               ? {
                   educatorId: EDUCATOR,
+                  // Oficina oficial: sem escola dona, a conversa é do Sistema Zero.
+                  institutionId: null,
                   courseId: COURSE,
                   lessonId: LESSON,
                   title: 'Oficina · Sábado',
@@ -468,6 +470,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const result = await workshops.request({ ...input(kid), command })
       expect(result.state).toBe('delivered')
       if (result.state !== 'delivered') throw new Error('não entregue')
+      // Oficina oficial: a Caixa da equipe do Sistema Zero vê a conversa.
+      expect((await inboxOf(kid.profileId)).map((row) => row.id)).toEqual([result.conversationId])
       const [thread] = await threadsOf(kid.profileId)
       expect(thread).toMatchObject({
         contextType: 'workshop_occurrence',
@@ -537,6 +541,80 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           }),
         ),
       ).toBe('CONTENT_NOT_FOUND')
+    })
+
+    test('F2 da P1-14: a oficina da turma da escola é da escola; a Caixa da equipe não a vê', async () => {
+      const OCCURRENCE = randomUUID(),
+        EDUCATOR = randomUUID(),
+        kid = child()
+      const workshops = new HelpRequestService({
+        ...(service as unknown as { deps: ConstructorParameters<typeof HelpRequestService>[0] })
+          .deps,
+        workshops: {
+          workshopHelpOrigin: async (learnerId, occurrenceId) =>
+            learnerId === kid.profileId && occurrenceId === OCCURRENCE
+              ? {
+                  educatorId: EDUCATOR,
+                  institutionId: SCHOOL,
+                  courseId: COURSE,
+                  lessonId: LESSON,
+                  title: 'Oficina · Jogos do 5º ano',
+                }
+              : null,
+        },
+      })
+      const before = await staff.summary(staffActor)
+      const result = await workshops.request({
+        ...input(kid),
+        command: {
+          ...lessonCommand(),
+          origin: { kind: 'workshop_occurrence' as const, occurrenceId: OCCURRENCE },
+        },
+      })
+      // Entregue de verdade (não fica guardado com a família): a escola tem quem receba.
+      expect(result.state).toBe('delivered')
+      if (result.state !== 'delivered') throw new Error('não entregue')
+      const routes = await database.connection.db
+        .select({
+          ownerKind: helpRoutes.ownerKind,
+          ownerInstitutionId: helpRoutes.ownerInstitutionId,
+          responsibleAdultId: helpRoutes.responsibleAdultId,
+          state: helpRoutes.state,
+          reason: helpRoutes.reason,
+        })
+        .from(helpRoutes)
+        .where(eq(helpRoutes.firstRequestId, result.requestId))
+      expect(routes).toEqual([
+        {
+          ownerKind: 'institution',
+          ownerInstitutionId: SCHOOL,
+          responsibleAdultId: EDUCATOR,
+          state: 'assigned',
+          reason: 'origin_owner',
+        },
+      ])
+      // Decisão da dona (10/12/2026): só a escola atende. A Caixa da equipe não lista, não abre
+      // pelo id e não conta a conversa como "aguardando a equipe".
+      expect(await inboxOf(kid.profileId)).toHaveLength(0)
+      expect(await failure(staff.route(staffActor, result.conversationId))).toBe(
+        'CONTENT_NOT_FOUND',
+      )
+      expect((await staff.summary(staffActor)).awaitingTeam.count).toBe(before.awaitingTeam.count)
+      // A educadora da escola lê e responde; a família lê a conversa nos Recados.
+      const school = new DrizzleSchoolWorkshopHelpConversations(database.connection.db, clock)
+      const [listed] = await school.list([OCCURRENCE], EDUCATOR)
+      expect(listed).toMatchObject({ id: result.conversationId, profileId: kid.profileId })
+      expect(
+        (
+          await school.reply(EDUCATOR, {
+            id: randomUUID(),
+            conversationId: result.conversationId,
+            body: 'Oi! Já vou te ajudar.',
+            authorName: 'Paula',
+          })
+        ).state,
+      ).toBe('recorded')
+      expect(await messagesOf(kid.profileId)).toHaveLength(2)
     })
 
     test('equipe precisa de autoridade própria atual e cabeçalho factual para ler rotas', async () => {
