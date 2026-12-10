@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes1–8 implementados e revisados. Lote9 em validação integrada; reviews001–015 com24achados:23resolvidos e1pendente de validação remota. Branch `feat/kids-perfis-plataforma-20261210`, worktree próprio, PR342 em rascunho para staging. Nenhum deploy desta entrega. Resultados globais e capturas: `docs/qa/kids-perfis-plataforma-20261210/`. MigrationHub0042 foi regenerada antes de publicação: enum nativo, coluna nullable e dois índices; substitui o CHECK descrito nas notas históricas abaixo.
+Lotes1–8 implementados e revisados. Lote9 em validação integrada; reviews001–016 com25achados:24resolvidos e1pendente de validação remota. Branch `feat/kids-perfis-plataforma-20261210`, worktree próprio, PR342 em rascunho para staging. Nenhum deploy desta entrega. Resultados globais e capturas: `docs/qa/kids-perfis-plataforma-20261210/`. MigrationHub0042 foi regenerada antes de publicação: enum nativo, coluna nullable e dois índices; substitui o CHECK descrito nas notas históricas abaixo.
 
 ## Regras finais
 
