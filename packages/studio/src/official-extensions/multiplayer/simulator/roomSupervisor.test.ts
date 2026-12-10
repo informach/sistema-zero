@@ -429,3 +429,18 @@ test('a kernel call that never returns names its own wall clock, not the request
     },
   ])
 })
+
+test('a slow checkpoint is preparation, not a game step: it never counts as an overrun', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'start' })
+  // Three checkpoints above the step ceiling: as game steps, the first would end the room at once.
+  for (let call = 1; call <= 3; call++) {
+    r.begin(call, 'sz_checkpoint')
+    expect(r.durations()).toContain(ROOM_SETUP_DEADLINE_MS)
+    r.end(call, ROOM_STEP_CEILING_MS + 500)
+  }
+  expect(r.terminations()).toBe(0)
+  expect(r.emitted.some((event) => 'type' in event && event.type === 'room-worker-failed')).toBe(
+    false,
+  )
+})

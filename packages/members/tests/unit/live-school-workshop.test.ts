@@ -6,6 +6,7 @@ import {
   liveRecordingConsentValid,
 } from '@sistemazero/core/live'
 import { LiveService } from '../../src/application/live/live.service'
+import { SchoolWorkshopHelpService } from '../../src/application/support-routing/school-workshop-help.service'
 import {
   LiveAccessError,
   LiveNotFoundError,
@@ -13,6 +14,10 @@ import {
 } from '../../src/domain/live/live.errors'
 import { schoolWorkshopCohortId } from '../../src/domain/live/school-workshop-cohort-id'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
+import type {
+  SchoolWorkshopHelpConversationRecord,
+  SchoolWorkshopHelpConversations,
+} from '../../src/domain/ports/school-workshop-help.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
 import { liveParentActor, liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 
@@ -503,4 +508,116 @@ describe('E-7: a ajuda pedida na oficina da escola', () => {
     // Quem ficou sem a vaga da escola não pede ajuda pela oficina.
     expect(await f.live.workshopHelpOrigin(CAIO, encontro.occurrenceId)).toBeNull()
   })
+
+  test('a educadora da escola lê e responde só a ajuda das turmas que pode conduzir ou ajudar agora', async () => {
+    const autoridade = new Map<string, boolean>([[`${ESCOLA}:${PAULA}:assist`, true]])
+    const f = setup({ authority: autoridade })
+    const result = await f.live.materializeSchoolWorkshop(f.command({ format: 'classroom' }))
+    if (result.kind !== 'materialized') throw new Error('materializar')
+    const turma = (await f.repository.findCohort(result.cohortId))!
+    const encontro = turma.occurrences[0]!.id
+    const conversations = new FakeSchoolHelpConversations()
+    const conversaDaBia = conversations.add({ occurrenceId: encontro, profileId: BIA })
+    // Conversa de oficina de outra turma (ou de criança fora desta turma): nunca aparece.
+    conversations.add({ occurrenceId: randomUUID(), profileId: BIA })
+    const deOutraCrianca = conversations.add({ occurrenceId: encontro, profileId: randomUUID() })
+    const help = new SchoolWorkshopHelpService({ live: f.live, conversations })
+    const paula: LiveActor = {
+      id: PAULA,
+      accountId: PAULA,
+      name: 'Paula',
+      staff: false,
+      schoolStaffInstitutionIds: [ESCOLA],
+    }
+    const lista = await help.list(paula)
+    expect(lista.conversations.map((item) => item.id)).toEqual([conversaDaBia])
+    expect(lista.conversations[0]).toMatchObject({
+      learnerName: 'Bia',
+      workshopTitle: 'Jogos do 5º ano',
+      unread: true,
+    })
+    const aberta = await help.conversation(paula, conversaDaBia)
+    expect(aberta.conversation.learnerName).toBe('Bia')
+    const id = randomUUID()
+    await help.reply(paula, conversaDaBia, { id, body: 'Oi, Bia! Vou te ajudar agora.' })
+    expect(conversations.replies).toEqual([
+      {
+        educatorId: PAULA,
+        conversationId: conversaDaBia,
+        id,
+        body: 'Oi, Bia! Vou te ajudar agora.',
+        authorName: 'Paula',
+      },
+    ])
+    // Resposta vazia ou com campo a mais: recusada antes de gravar.
+    expect(
+      await falha(help.reply(paula, conversaDaBia, { id: randomUUID(), body: ' ' })),
+    ).not.toBeNull()
+    expect(
+      await falha(
+        help.reply(paula, conversaDaBia, { id: randomUUID(), body: 'oi', profileId: BIA }),
+      ),
+    ).not.toBeNull()
+    expect(conversations.replies).toHaveLength(1)
+    // A criança de fora da turma não é lida, nem pelo id.
+    expect(await falha(help.conversation(paula, deOutraCrianca))).toBeInstanceOf(Error)
+    // Vínculo de outra escola, a equipe do Sistema Zero e a sessão de suporte: nada.
+    const deOutra = { ...paula, schoolStaffInstitutionIds: [OUTRA_ESCOLA] }
+    expect((await help.list(deOutra)).conversations).toEqual([])
+    expect(
+      await falha(help.reply(deOutra, conversaDaBia, { id: randomUUID(), body: 'oi' })),
+    ).not.toBeNull()
+    expect((await help.list({ ...paula, support: true })).conversations).toEqual([])
+    expect((await help.list(admin)).conversations).toEqual([])
+    // Revogada a delegação no serviço das escolas: em até 5 s ela deixa de ver e de responder.
+    autoridade.set(`${ESCOLA}:${PAULA}:assist`, false)
+    f.setTime('2027-03-01T12:00:06.000Z')
+    expect((await help.list(paula)).conversations).toEqual([])
+    expect(await falha(help.conversation(paula, conversaDaBia))).not.toBeNull()
+    expect(conversations.replies).toHaveLength(1)
+  })
 })
+
+/** As conversas de oficina em memória (a porta só guarda e lê; quem vê é decidido no serviço). */
+class FakeSchoolHelpConversations implements SchoolWorkshopHelpConversations {
+  readonly rows = new Map<string, SchoolWorkshopHelpConversationRecord>()
+  readonly replies: Array<Record<string, unknown>> = []
+  add(input: { occurrenceId: string; profileId: string }) {
+    const id = randomUUID()
+    this.rows.set(id, {
+      id,
+      ...input,
+      title: 'Oficina · Jogos do 5º ano',
+      workflowStatus: 'waiting_teacher',
+      lastMessageAt: new Date('2027-03-10T16:20:00.000Z'),
+      createdAt: new Date('2027-03-10T16:20:00.000Z'),
+      unread: true,
+    })
+    return id
+  }
+  async list(occurrenceIds: readonly string[]) {
+    return [...this.rows.values()].filter((row) => occurrenceIds.includes(row.occurrenceId))
+  }
+  async origin(conversationId: string) {
+    const row = this.rows.get(conversationId)
+    return row ? { occurrenceId: row.occurrenceId, profileId: row.profileId } : null
+  }
+  async read(conversationId: string) {
+    const row = this.rows.get(conversationId)
+    if (!row) throw new Error('não achou')
+    return { conversation: row, messages: [], nextCursor: null }
+  }
+  async reply(
+    educatorId: string,
+    command: { id: string; conversationId: string; body: string; authorName: string | null },
+  ) {
+    this.replies.push({ educatorId, ...command })
+    return {
+      conversationId: command.conversationId,
+      messageId: command.id,
+      createdAt: '2027-03-10T16:21:00.000Z',
+      state: 'recorded',
+    }
+  }
+  async markRead() {}
+}

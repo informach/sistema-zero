@@ -185,12 +185,17 @@ function codeOf(error: unknown): string {
   return 'SERVICE_UNAVAILABLE'
 }
 
-/** O fechamento da sala que acaba a sessão; `null` quando vale tentar voltar. */
+/**
+ * O fechamento da sala que acaba a sessão; `null` quando vale tentar voltar. A posse perdida
+ * (`fenced`) não é fim: o processo saiu (eleição, retomada, drenagem de release) e a sala segue em
+ * outro nó, com geração nova; a volta pede admissão nova e descobre a geração (6.6, MP-24). Se a
+ * sala tiver acabado de fato, a admissão nova diz.
+ */
 function terminalClose(code: number): HostCloseReason | null {
   if (code === CONSENTED) return 'left'
   if (code === ROOM_CLOSE_CODES.replaced) return 'replaced'
   if (code === ROOM_CLOSE_CODES.protocol) return 'protocol'
-  if (code === ROOM_CLOSE_CODES.ended || code === ROOM_CLOSE_CODES.fenced) return 'ended'
+  if (code === ROOM_CLOSE_CODES.ended) return 'ended'
   if (code === ROOM_CLOSE_CODES.failed) return 'failed'
   return null
 }

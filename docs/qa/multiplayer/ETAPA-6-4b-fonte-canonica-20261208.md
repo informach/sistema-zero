@@ -259,3 +259,25 @@ CI da revisão:
   `molda-cenarios-e2e`, `studio-e2e-firefox-webgl`, `studio-python-extensions`, `members-image`,
   `desktop-windows` e `studio-storage-macos`. Seguiam rodando `typecheck-0`, `typecheck-2`,
   `typecheck-3`, `ci-pacotes` (member-shell) e `ci-multiplayer`. Nenhuma falha até aí.
+
+## Barreiras nas outras rotas e texto do painel (10/12/2026)
+
+Branch `fix/multiplayer-sala-online-barreiras-20261210`, a partir da staging local `075fadf9bd`.
+
+- BFF: entrar, ver o jogo (`/jogo`) e encerrar (`/fim`) passam pelo mesmo ponto de decisão do criar,
+  `deliverySession()`. Quem não é da equipe recebe 404. Suporte (leitura ou escrita), suporte na área
+  da criança, crachá e sessão sem o SID regular recebem 403 `FORBIDDEN` antes de ler o corpo ou
+  chamar a borda. Os 15 testes novos (3 rotas × 5 sessões) reprovaram antes da correção (201) e
+  passam depois. O teste do criar usa a mesma lista de sessões.
+- Estúdio: `panelCopy.ts` ganhou texto para os seis códigos da revisão e para mais quatro que o teste
+  novo achou no BFF: `FORBIDDEN`, `INVALID_INPUT`, `UPSTREAM_INCOMPATIBLE` e `CREATION_NOT_FOUND`
+  (repassado do 404 do V1). Saiu `SAVED_PROJECT_SOURCE_PENDING`, que ninguém emite.
+  `panelCopy.test.ts` lê o BFF pelo caminho e exige texto nas duas línguas para todo código que ele
+  escreve. Só `CREATION_REOPEN_REQUIRED` fica de fora, porque o BFF só o lê. Antes do texto, o teste
+  reprovou com os 10 códigos.
+- Testes de um arquivo verdes: `multiplayer-routes.test.ts` (36), `panelCopy.test.ts` (2),
+  `panel.test.tsx` (6) e `OnlineRoomSection.test.tsx` (3). Biome limpo nos quatro arquivos.
+- CI focado `48537404198`: cancelado. CI completo `48537415971`, ref `qa/multiplayer-barreiras-a`,
+  SHA `060c8f07ad522fe73590f2ddd9072e086f87f7b2`: verde por inteiro (`typecheck-0` a `-3`,
+  `ci-estudio`, `ci-pacotes` com o member-shell, `ci-multiplayer` e os e2e). Só `deploy-staging`
+  ficou de fora, como em toda ref `qa/**`.

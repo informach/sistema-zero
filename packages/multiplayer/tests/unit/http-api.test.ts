@@ -307,8 +307,118 @@ describe('HTTP das salas', () => {
       ['/v1/rooms/:roomId/close', 'POST'],
       ['/v1/rooms/:roomId/connect', 'POST'],
       ['/v1/rooms/:roomId/artifact', 'GET'],
+      ['/internal/v1/socket-route', 'POST'],
+      ['/internal/v1/node', 'GET'],
+      ['/internal/v1/drain', 'POST'],
+      ['/internal/v1/rooms/:roomId/recover', 'POST'],
+      ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
     ]
     expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
+  })
+
+  test('6.6: rotas entre os nós só com o token interno; sem token configurado, nada', async () => {
+    const internal = {
+      recover: async () => ({ status: 'restored', generation: 2, cursor: 0 }),
+      shutdown: async () => {},
+      drain: async () => ({ nodeId: 'n' }),
+      status: async () => ({ node: 'n' }),
+    }
+    const handle = api({}, { internal })
+    const room = '3b2e8f2a-5d6c-4e7f-9a8b-1c2d3e4f5a6b'
+    const post = (
+      path: string,
+      body: unknown,
+      headers = new Headers({ 'x-internal-token': TOKEN }),
+    ) =>
+      handle(
+        new Request(`http://mp${path}`, { method: 'POST', headers, body: JSON.stringify(body) }),
+      )
+    for (const path of [
+      '/internal/v1/socket-route',
+      '/internal/v1/drain',
+      `/internal/v1/rooms/${room}/recover`,
+      `/internal/v1/rooms/${room}/shutdown`,
+    ]) {
+      expect((await post(path, {}, new Headers())).status).toBe(401)
+      expect((await post(path, {}, new Headers({ 'x-internal-token': 'errado' }))).status).toBe(401)
+    }
+    expect((await handle(new Request('http://mp/internal/v1/node'))).status).toBe(401)
+    const unset = createHttpApi({
+      rooms: {} as RoomService,
+      internalToken: undefined,
+      ready: async () => true,
+      internal,
+    })
+    expect(
+      (await unset(new Request('http://mp/internal/v1/node', { headers: new Headers() }))).status,
+    ).toBe(503)
+    // Réplica única (sem roteamento): o socket é sempre deste processo.
+    const routed = await post('/internal/v1/socket-route', {
+      binding: 'proc_a',
+      roomId: room,
+      generation: 1,
+    })
+    expect(await routed.json()).toEqual({ self: true })
+    expect(
+      await (await post(`/internal/v1/rooms/${room}/recover`, { generation: 1 })).json(),
+    ).toEqual({ status: 'restored', generation: 2, cursor: 0 })
+  })
+
+  test('6.6: drenando, o nó não abre sala nem troca reserva por bilhete; repasse não repassa de novo', async () => {
+    let created = 0
+    const handle = api(
+      {
+        create: async () => {
+          created++
+          return {} as Awaited<ReturnType<RoomService['create']>>
+        },
+      },
+      {
+        accepting: () => false,
+        connect: async () => ({ seat: {}, upgradeTicket: 't' }),
+        routing: {
+          owner: async () => ({
+            ok: true,
+            owner: {
+              node: 'b',
+              binding: 'proc_b',
+              address: 'http://10.0.0.2:3019',
+              release: 'r',
+              kernelHash: 'a'.repeat(64),
+              formats: { checkpoint: 1, journal: 1 },
+              state: 'ready',
+              rooms: 0,
+              capacity: 1,
+              expiresAt: 1,
+            },
+          }),
+          forward: async () => new Response('{"repassado":true}', { status: 201 }),
+          socketRoute: async () => ({ ok: true, route: 'self' }),
+        },
+      },
+    )
+    const create = await handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway({ 'idempotency-key': 'chave-de-idempotencia-0001' }),
+        body: JSON.stringify({ origin: { kind: 'saved-project' } }),
+      }),
+    )
+    expect(create.status).toBe(503)
+    expect(created).toBe(0)
+    const room = '3b2e8f2a-5d6c-4e7f-9a8b-1c2d3e4f5a6b'
+    const connect = (headers: Headers) =>
+      handle(
+        new Request(`http://mp/v1/rooms/${room}/connect`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ generation: 1, reservationId: room }),
+        }),
+      )
+    // O dono é outro nó: o pedido segue para ele (a drenagem deste não importa).
+    expect(await (await connect(gateway())).json()).toEqual({ repassado: true })
+    // Um pedido que já veio repassado nunca dá segundo salto.
+    expect((await connect(gateway({ 'x-mp-forwarded': '1' }))).status).toBe(503)
   })
 
   test('corpo que para no meio, abaixo do teto, é recusado no prazo da leitura', async () => {

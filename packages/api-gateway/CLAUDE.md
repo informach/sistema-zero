@@ -48,7 +48,7 @@ a borda inteira do Multiplayer fica desligada com aviso.
   (`interfaces/ws/multiplayer.routes.ts`, registrado ANTES do catch-all HTTP; sem upgrade → 426).
   Config em `sockets[]` (`socketRouteConfigSchema`, estrito). Ordem da autorização
   (`application/multiplayer/authorize-upgrade.ts`): caminho (`nodeBinding` opaco
-  `[A-Za-z0-9_-]{1,64}`, sala UUID; o destino é SEMPRE o upstream do serviço) → origem exata (403) →
+  `[A-Za-z0-9_-]{1,64}`, sala UUID; nunca vira endereço) → origem exata (403) →
   limite por IP → bilhete (401) → limite por pessoa → sockets simultâneos por pessoa (429). O
   limitador fora do ar, ou sem resposta em `limiterTimeoutMs` (2 s), RECUSA (503, falha fechada),
   ao contrário das rotas HTTP. Em dreno, a rota recusa (503); depois do `closeAll`, nem o upgrade
@@ -61,6 +61,14 @@ a borda inteira do Multiplayer fica desligada com aviso.
   `x-mp-upgrade-{ticket,origin,at,proof}` (prova HMAC ligada a `jti` + origem + instante); cookie,
   `authorization`, `x-auth-*`, `x-internal-token` e a query do cliente nunca passam. O `sessionId`
   do caminho do Colyseus vem só do bilhete.
+- **Destino (6.6, MP-24):** com o upgrade autorizado, a borda pergunta ao serviço (qualquer réplica,
+  pelo upstream; `POST /internal/v1/socket-route` com o token interno e só `binding`/sala/geração do
+  bilhete) onde está o processo dono (`infrastructure/ws/multiplayer-node-resolver.ts`). O serviço
+  confere o banco (dono e geração) e o registro assinado dos nós. `{ self: true }` = o próprio
+  upstream; `{ route: { address } }` só vale como `http://<IP privado>:<porta>` (loopback só fora
+  da produção; nome de host nunca). 409 (geração velha, sala mudou de dono) e 503 (registro fora,
+  nó desconhecido, resposta fora da régua) recusam ANTES do túnel, com o motivo só no log
+  `gateway.socket_route_refused`. Nada é guardado entre upgrades (nenhuma rota fantasma), prazo 2 s.
 - **Túnel** (`infrastructure/ws/multiplayer-tunnel.ts`): bytes sem mudar, quadro ≤ `maxFrameBytes`
   (1009; o `maxPayloadLength` do Bun é 2× o teto, para o túnel fechar tipado), balde de mensagens
   (4429), fila de envio > 256 KiB (4103), processo dono fora/lento/fechou com código desconhecido

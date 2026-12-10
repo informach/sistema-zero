@@ -34,8 +34,8 @@ import type { r2PresignGetUgc } from '../server/r2'
  *   última (`legacy` ou `migrating`). Em `canonical_subject`, ou quando o V1 não tem o projeto, a
  *   cópia é a revisão selada de agora no armazenamento canônico, lida pelo transporte canônico do
  *   sujeito da sessão (o mesmo do editor) e conferida com a mesma régua (6.4b).
- * - Só a sessão com ator da entrega (a conta adulta ou o perfil) cria sala, pelos dois caminhos;
- *   suporte, crachá e sessão sem o SID regular recebem 403 antes de qualquer leitura.
+ * - Só a sessão com ator da entrega (a conta adulta ou o perfil) cria, entra, vê o jogo e encerra
+ *   a sala; suporte, crachá e sessão sem o SID regular recebem 403 antes de qualquer leitura.
  * - Entrar: lugar e bilhete de upgrade numa ida só, mais o endereço público da borda para o socket.
  *   O bilhete fica com o host do navegador; o jogo nunca o vê.
  * - O jogo da sala e o fim passam pela borda com a identidade de quem pede.
@@ -390,9 +390,20 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     }
   }
 
-  async function team(): Promise<SessionUser | null> {
+  /**
+   * O ponto único de decisão de toda rota da sala: quem não é da equipe vê 404; da equipe, só a
+   * sessão que fala por si (a conta adulta ou o perfil) segue. Suporte (mesmo em modo de escrita,
+   * que a borda deixa passar), crachá e sessão sem o SID regular recebem 403 antes de qualquer
+   * leitura: nem a cópia de ninguém, nem o corpo, nem a borda.
+   */
+  async function deliverySession(): Promise<
+    { user: SessionUser; actor: DeliveryActor } | Response
+  > {
     const user = await deps.session.getSession()
-    return user && isPrivilegedRole(user.role) ? user : null
+    if (!user || !isPrivilegedRole(user.role)) return notFound()
+    const actor = learningDeliveryActor(user)
+    if (!actor) return json({ error: { code: 'FORBIDDEN' } }, 403)
+    return { user, actor }
   }
   async function roomOf(context: RoomContext): Promise<string | null> {
     const { roomId } = await context.params
@@ -407,13 +418,9 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
   return {
     rooms: {
       async POST(request: Request) {
-        const user = await team()
-        if (!user) return notFound()
-        // Só a sessão que fala por si (a conta adulta ou o perfil) abre sala, pelos dois caminhos:
-        // suporte (mesmo em modo de escrita, que a borda deixa passar), crachá e sessão sem o SID
-        // regular nunca leem a cópia de ninguém, nem a V1 nem a da conta nova.
-        const actor = learningDeliveryActor(user)
-        if (!actor) return json({ error: { code: 'FORBIDDEN' } }, 403)
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const { user, actor } = session
         const parsed = CreateInput.safeParse(await readJson(request))
         const idempotencyKey = request.headers.get('idempotency-key') ?? ''
         if (!parsed.success || !IDEMPOTENCY_KEY.test(idempotencyKey)) return invalid()
@@ -461,7 +468,8 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     },
     admission: {
       async POST(request: Request, context: RoomContext) {
-        if (!(await team())) return notFound()
+        const session = await deliverySession()
+        if (session instanceof Response) return session
         const roomId = await roomOf(context)
         const parsed = GenerationInput.safeParse(await readJson(request))
         if (!roomId || !parsed.success) return invalid()
@@ -474,24 +482,32 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         })
         if (seat.status !== 201) return passthrough(seat)
         const reservationId = z
-          .object({ seat: z.object({ reservationId: z.string() }) })
+          .object({
+            seat: z.object({
+              reservationId: z.string(),
+              // Depois de uma retomada (6.6), quem tem lugar segue na geração nova da sala.
+              generation: z.number().int().min(1).max(4294967295).optional(),
+            }),
+          })
           .safeParse(seat.body)
         if (!reservationId.success) return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
+        const current = reservationId.data.seat.generation ?? generation
         const connected = await deps.gateway.gatewayFetch(room(roomId, 'connect'), {
           method: 'POST',
-          body: { generation, reservationId: reservationId.data.seat.reservationId },
+          body: { generation: current, reservationId: reservationId.data.seat.reservationId },
         })
         if (connected.status !== 201) return passthrough(connected)
         const admission = z
           .object({ seat: z.record(z.string(), z.unknown()), upgradeTicket: z.string() })
           .safeParse(connected.body)
         if (!admission.success) return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
-        return json({ ...admission.data, socketUrl }, 201)
+        return json({ ...admission.data, socketUrl, generation: current }, 201)
       },
     },
     artifact: {
       async GET(_request: Request, context: RoomContext) {
-        if (!(await team())) return notFound()
+        const session = await deliverySession()
+        if (session instanceof Response) return session
         const roomId = await roomOf(context)
         if (!roomId) return invalid()
         return passthrough(
@@ -501,7 +517,8 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     },
     close: {
       async POST(request: Request, context: RoomContext) {
-        if (!(await team())) return notFound()
+        const session = await deliverySession()
+        if (session instanceof Response) return session
         const roomId = await roomOf(context)
         const parsed = GenerationInput.safeParse(await readJson(request))
         if (!roomId || !parsed.success) return invalid()

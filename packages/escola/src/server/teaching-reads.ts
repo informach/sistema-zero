@@ -9,6 +9,11 @@ import {
 } from '@sistemazero/core/institutions'
 import type { CertificateView } from '@sistemazero/member-shell/lib/types'
 import { cache } from 'react'
+import {
+  isHelpItem,
+  type SchoolWorkshopHelpConversationView,
+  type SchoolWorkshopHelpItem,
+} from '@/lib/school-workshop-help'
 import type { SchoolRead } from './school-reads'
 import { shell } from './shell'
 
@@ -122,3 +127,22 @@ export const readOwnCertificates = cache(
     return { ok: true, data: { certificates } }
   },
 )
+
+/**
+ * E-7: os pedidos de ajuda das crianças nas oficinas que a pessoa pode conduzir ou ajudar agora
+ * (o Members decide pela delegação de agora). Até 50, os mais recentes primeiro.
+ */
+export const readWorkshopHelp = cache(() =>
+  readMembers<{ conversations: SchoolWorkshopHelpItem[] }>(
+    '/members/school/workshop-help',
+    (body) => Array.isArray(body.conversations) && body.conversations.every(isHelpItem),
+  ),
+)
+
+/** Uma conversa de ajuda com os recados (o Members recusa a que a pessoa não pode ver: 404). */
+export function readWorkshopHelpConversation(id: string) {
+  return readMembers<SchoolWorkshopHelpConversationView>(
+    `/members/school/workshop-help/${encodeURIComponent(id)}`,
+    (body) => isHelpItem(body.conversation) && Array.isArray(body.messages),
+  )
+}

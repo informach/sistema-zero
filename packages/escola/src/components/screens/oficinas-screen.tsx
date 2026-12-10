@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/institutions'
 import Link from 'next/link'
 import { formatMeeting, formatShortDay, joinNames, plural } from '@/lib/escola-format'
+import { helpSummary, type SchoolWorkshopHelpItem } from '@/lib/school-workshop-help'
 import {
   delegationChip,
   delegationSummary,
@@ -43,6 +44,23 @@ export interface OficinasData {
   offerings: SchoolWorkshopOfferingView[] | null
   courses: SchoolWorkshopCourseView[] | null
   schedules: SchoolWorkshopScheduleView[] | null
+  /** E-7: os pedidos de ajuda das crianças nas oficinas da pessoa. */
+  help: SchoolWorkshopHelpItem[] | null
+}
+
+/** E-7: o resumo dos pedidos de ajuda e o caminho para a lista. */
+function HelpCard({ help }: { help: SchoolWorkshopHelpItem[] | null }) {
+  return (
+    <section className="escola-card" aria-labelledby="oficinas-ajuda">
+      <h2 id="oficinas-ajuda">Pedidos de ajuda</h2>
+      <p className="escola-sub">
+        {help ? helpSummary(help) : 'Os pedidos de ajuda não carregaram agora.'}
+      </p>
+      <Link className="escola-link" href="/oficinas/ajuda">
+        Ver os pedidos de ajuda
+      </Link>
+    </section>
+  )
 }
 
 function nameOf(userId: string, data: OficinasData): string {
@@ -268,6 +286,7 @@ export function OficinasView({ data }: { data: OficinasData }) {
       />
       <div className="escola-cols">
         <div className="escola-wide">
+          <HelpCard help={data.help} />
           {data.organizes ? <DelegationsCard data={data} /> : null}
           <OfferingsCard data={data} />
           <SchedulesCard data={data} />
