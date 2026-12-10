@@ -6,6 +6,9 @@ import {
   ProjectSymbolResolutionError,
   type SectionExecutionRule,
 } from '@sistemazero/core/learning'
+import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
+import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
+import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
 import {
   prepareStudioPythonRoleResolution,
   type StudioPythonRoleFile,
@@ -37,18 +40,84 @@ const hostControls = new Map<string, { answer: number | boolean; passed: boolean
   ['different-correct-algorithm', { answer: 8, passed: true }],
   ['different-wrong-algorithm', { answer: 8, passed: false }],
 ])
+// Import-role contracts use explicit controlled SDK metadata, not import spellings
+// as provenance. Real SDK curation is independently required by the image smoke.
+const fixtureResolver = (fixture: (typeof fixtures)[number]) => {
+  const program = (files: StudioPythonRoleFile[]) => {
+    const entrypoint = files[0]?.path
+    assert(entrypoint)
+    return {
+      files,
+      namespace: prepareStudioPythonNamespace({
+        revision: 'b'.repeat(64),
+        runtimeManifestSha256: 'a'.repeat(64),
+        compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+        entrypoint,
+        files,
+        directories: [],
+        sdk: {
+          runtimeManifestSha256: 'a'.repeat(64),
+          projectRevision: 'b'.repeat(64),
+          mainGlobals: [],
+          builtins: [],
+          modules: [
+            {
+              name: 'turtle',
+              kind: 'module',
+              preloaded: false,
+              members: [{ name: 'forward', module: null }],
+              starExports: 'public',
+            },
+            {
+              name: 'math',
+              kind: 'module',
+              preloaded: false,
+              members: [{ name: 'sqrt', module: null }],
+              starExports: 'public',
+            },
+          ],
+        },
+      }),
+    }
+  }
+  const origins = new Map<number | null, ReturnType<typeof prepareStudioPythonImportIdentities>>()
+  const resolve: ReturnType<typeof prepareStudioPythonRoleResolution> =
+    prepareStudioPythonRoleResolution({
+      ...fixture,
+      importIdentity: ({ owner, file, binding }) => {
+        let identify = origins.get(owner)
+        if (!identify) {
+          const input = owner === null ? fixture.current : fixture.references[owner]
+          assert(input)
+          identify = prepareStudioPythonImportIdentities({
+            ...program(input),
+            fileRole: (path) => path,
+            declarationRole: (request) => {
+              if (owner === null) return request
+              const target = resolve(request)
+              assert(target.status === 'mapped')
+              return target
+            },
+          })
+          origins.set(owner, identify)
+        }
+        return identify(file, binding)
+      },
+    })
+  return resolve
+}
 let executions = 0,
   canonicalVerdicts = 0
 for (const fixture of fixtures) {
   if (fixture.expected.status === 'unresolved') {
     assert.throws(
-      () => prepareStudioPythonRoleResolution(fixture)(fixture.request),
+      () => fixtureResolver(fixture)(fixture.request),
       ProjectSymbolResolutionError,
       fixture.id,
     )
     continue
   }
-  const resolve = prepareStudioPythonRoleResolution(fixture)
+  const resolve = fixtureResolver(fixture)
   const target = resolve(fixture.request)
   assert.equal(target.status, fixture.expected.status, fixture.id)
   if (target.status !== 'mapped') continue
