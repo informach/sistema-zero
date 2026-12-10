@@ -269,3 +269,13 @@ Preparada revalidação pelo MESMO predicado nominal corrente do leitor geral, s
 O JSON de recibos persistidos também passa por formato, namespace, operação, alvo, propósito e hash antes de liberar retomada/finalização; retirados casts que o tratavam como prova pronta. Sete casos SQL preparados incluem substituição de prova, prazo inicial insuficiente e recibo de outro perfil; precisam executar. As fixtures antigas foram corrigidas para usar prova/consentimento válidos; a de admissão passa pelo pedido real e avança o relógio, em lugar de fabricar pedido sem a permissão. Quatro testes focais/16 asserções e Biome passaram; ainda faltam SQL/tipos/CI do candidato acumulado.
 
 Consulta operacional simplificada em staging encontrou três pedidos agendados, primeiro prazo em15/12, e nenhum sem prova atualmente válida. Não substitui o novo predicado completo. Nenhum pedido foi alterado manualmente. A autonomia aos18, titularidade própria e delegações continuam no F08 isolado; F22 não ativa essas partes nem encerra a governança F17.
+
+Qualificação SQL do SHA `6a5fa9fa7f0a988a1a52860177e526fa01cf2817`: workflow `48618881167`, job Auth `149411385122`, 684 testes de banco aprovados/4.039 asserções, mais61 testes da proposta/587 asserções e um teste nativo/18 asserções, zero falhas. Inclui os sete novos casos. Tipos `48618887079`: quatro grupos concluídos com sucesso e interfaces ainda em andamento na consulta; CI completo acumulado ainda necessário.
+
+### F23 — produtor duplicado de benefícios sem consumidores (removido)
+
+`members/domain/access-rights/family-benefit-grants.ts` só era importado pelos próprios três testes, sem ligação ao runtime, DI ou export público do pacote privado. Removidos módulo e testes exclusivos dessa cópia (156 linhas). O produtor efetivo é `benefitDelivery` em Core, consumido pelo construtor de pedidos do Funnel e pelas bolsas; os testes de pedido já cobrem benefícios congelados, bibliotecas, extras e catálogo digital. A política efetiva de fulfillment é `family-purchase-fulfillment-v1`; o identificador da cópia retirada não identifica compras reais para a futura transição financeira F08.
+
+Busca global confirmou ausência de referências residuais. Conferência focal após remoção: 27 testes/107 asserções aprovados nos contratos de acesso do Members e pedidos Core, sem falha. Sem alegação de ganho de latência: o módulo não era carregado em produção. O candidato acumulado seguirá para CI completo.
+
+O pipeline oficial anterior `48572654640`, SHA `e363186c2e6b09956a72875aef67c56b7f70d41b`, concluiu com sucesso, incluindo deploy `149382849365`. O pipeline de a395 `48613572920` iniciou sua própria validação; ainda não é prova de implantação de a395.
