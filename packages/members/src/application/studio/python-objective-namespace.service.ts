@@ -3,6 +3,10 @@ import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { StudioPortablePathSchema } from '@sistemazero/core/studio/project-environment'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  prepareStudioPythonFileRoles,
+  StudioPythonFileNamespaceRequiredError,
+} from '@sistemazero/core/studio/python-file-roles'
 import type { StudioPythonMissionProbe } from '@sistemazero/core/studio/python-mission-observation'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
@@ -120,7 +124,13 @@ export class PythonObjectiveNamespaceService {
       string,
       Awaited<ReturnType<typeof verifyStudioPythonDeployment>>
     >()
-    let symbolResolver: ReturnType<typeof prepareStudioPythonRoleResolution> | undefined
+    const namespaceProjections = new Map<
+      StudioPythonSourceInputId,
+      {
+        namespace: ReturnType<typeof prepareStudioPythonNamespace>
+        receiptSha256: string
+      }
+    >()
     let closed = false
     let retirement: Promise<void> | undefined
     let pending: Promise<unknown> | undefined
@@ -145,7 +155,7 @@ export class PythonObjectiveNamespaceService {
         imports.clear()
         issuedResults.clear()
         originalDeployments.clear()
-        symbolResolver = undefined
+        namespaceProjections.clear()
       })()
       retirement = next
       try {
@@ -246,6 +256,7 @@ export class PythonObjectiveNamespaceService {
             if (result.inputId === id) issuedResults.delete(digest)
           capturePool.get(previousKey)?.consumers.delete(id)
           captureForInput.delete(id)
+          namespaceProjections.delete(id)
           sdkLeases.delete(id)
         }
         let captured = capturePool.get(key)
@@ -401,6 +412,10 @@ export class PythonObjectiveNamespaceService {
               await check()
               if (!issuedResults.has(resultSha256) && issuedResults.size >= 1024)
                 throw new StudioPythonProjectCheckUnavailableError()
+              namespaceProjections.set(id, {
+                namespace,
+                receiptSha256: lease.receipt.receiptSha256,
+              })
               issuedResults.set(resultSha256, {
                 inputId: id,
                 sdkReceiptSha256: lease.receipt.receiptSha256,
@@ -462,16 +477,13 @@ export class PythonObjectiveNamespaceService {
             cachedFiles.set(id, files)
             return files
           }
-          if (!symbolResolver) {
-            symbolResolver = prepareStudioPythonRoleResolution({
-              current: roleFiles('learner'),
-              references: report.inputs
-                .filter((item) => item.id !== 'learner')
-                .map((item) => roleFiles(item.id)),
-            })
-          }
-          const resolver = symbolResolver
-          const selections = requests.map(({ symbol, probe }, lookupIndex) => {
+          const selections: {
+            reference: StudioPythonRoleRequest
+            target: RoleBinding['target'] | undefined
+            recipe: StudioPythonNamespaceProbeRecipe | undefined
+            lookupIndex: number
+            storageFile: string | undefined
+          }[] = requests.map(({ symbol, probe }, lookupIndex) => {
             const reference = {
               file: StudioPortablePathSchema.parse(symbol.file),
               name: StudioPythonPublicNameSchema.parse(symbol.name),
@@ -481,20 +493,110 @@ export class PythonObjectiveNamespaceService {
               probe === undefined
                 ? undefined
                 : StudioPythonNamespaceProbeRecipeSchema.parse(copyStudioProjectJson(probe))
-            let target: RoleBinding['target'] | undefined
-            if (reference.kind !== 'import') {
-              const mapped = resolver(reference)
-              if (mapped.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
-              target = mapped
-            }
-            return { reference, target, recipe, lookupIndex }
+            return { reference, target: undefined, recipe, lookupIndex, storageFile: undefined }
           })
           if (selections.some((item) => item.recipe)) {
             const deployment = await originalDeployment('learner')
             if (!deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE))
               throw new StudioPythonProjectCheckUnavailableError()
           }
-          const inspected = await resolveNamespace('learner', [])
+          const references = report.inputs.flatMap((item) =>
+            item.id === 'learner' ? [] : [{ id: item.id }],
+          )
+          const referenceIndices = new Map<StudioPythonSourceInputId, number>(
+            references.map((item, index) => [item.id, index]),
+          )
+          const projections = new Map<StudioPythonSourceInputId, NamespaceResult>()
+          const project = (id: StudioPythonSourceInputId) => {
+            const snapshot = batch.inputs.find((item) => item.id === id)?.snapshot
+            if (!snapshot) throw new StudioPythonProjectCheckUnavailableError()
+            const result = projections.get(id)
+            const projected = result ? namespaceProjections.get(id) : undefined
+            if (
+              result &&
+              (!projected ||
+                projected.receiptSha256 !== result.sdkReceiptSha256 ||
+                sdkLeases.get(id)?.receipt.receiptSha256 !== result.sdkReceiptSha256)
+            )
+              throw new StudioPythonProjectCheckUnavailableError()
+            return {
+              entrypoint: snapshot.configuration.python.entrypoint,
+              files: roleFiles(id),
+              ...(projected ? { namespace: projected.namespace } : {}),
+            }
+          }
+          const prepareFiles = () =>
+            prepareStudioPythonFileRoles({
+              current: project('learner'),
+              references: references.map((item) => project(item.id)),
+            })
+          let fileRoles = prepareFiles()
+          const resolvers = new Map<string, ReturnType<typeof prepareStudioPythonRoleResolution>>()
+          const projection = async (id: StudioPythonSourceInputId) => {
+            let result = projections.get(id)
+            if (!result) {
+              result = await resolveNamespace(id, [])
+              projections.set(id, result)
+            }
+            return result
+          }
+          const ensureNamespaces = async () => {
+            for (const input of report.inputs) await projection(input.id)
+            fileRoles = prepareFiles()
+            resolvers.clear()
+          }
+          const storageFile = (path: string) => {
+            const candidates = new Set<string>()
+            for (const [index] of references.entries()) {
+              if (!fileRoles.reached(index, path)) continue
+              const target = fileRoles.target(index, path)
+              if (!target) throw new StudioPythonProjectCheckUnavailableError()
+              candidates.add(target)
+            }
+            const [target] = candidates
+            if (candidates.size !== 1 || !target)
+              throw new StudioPythonProjectCheckUnavailableError()
+            return target
+          }
+          const resolver = (request: StudioPythonRoleRequest) => {
+            let resolve = resolvers.get(request.file)
+            if (!resolve) {
+              const current = roleFiles('learner').find((file) => file.path === request.file)
+              resolve = prepareStudioPythonRoleResolution({
+                current: current ? [current] : [],
+                references: references.map((input, index) => {
+                  const path = fileRoles.modelFile(index, request.file)
+                  if (!path) return []
+                  const source = roleFiles(input.id).find((file) => file.path === path)
+                  if (!source) throw new StudioPythonProjectCheckUnavailableError()
+                  return [{ path: request.file, bindings: source.bindings }]
+                }),
+              })
+              resolvers.set(request.file, resolve)
+            }
+            return resolve(request)
+          }
+          for (const item of selections) {
+            try {
+              item.storageFile = storageFile(item.reference.file)
+            } catch (error) {
+              if (!(error instanceof StudioPythonFileNamespaceRequiredError)) throw error
+              await ensureNamespaces()
+              item.storageFile = storageFile(item.reference.file)
+            }
+            if (item.reference.kind !== 'import') {
+              const target = resolver({ ...item.reference, file: item.storageFile })
+              if (target.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
+              item.target = target
+            }
+          }
+          const imports = selections.filter((item) => item.reference.kind === 'import')
+          if (imports.length) await ensureNamespaces()
+          const inspected = await projection('learner')
+          const dependencies: SdkDependency[] = references.flatMap((input) => {
+            const result = projections.get(input.id)
+            return result ? [{ inputId: input.id, sdkReceiptSha256: result.sdkReceiptSha256 }] : []
+          })
           const moduleIndices = new WeakMap<NamespaceResult, Map<string, string | undefined>>()
           const moduleForFile = (result: NamespaceResult, file: string) => {
             let index = moduleIndices.get(result)
@@ -510,12 +612,10 @@ export class PythonObjectiveNamespaceService {
             if (!module) throw new StudioPythonProjectCheckUnavailableError()
             return module
           }
-          const imports = selections.filter((item) => item.reference.kind === 'import')
-          const dependencies: SdkDependency[] = []
           if (imports.length) {
             // Index all reached candidates once. Do not compare every objective
             // against every binding or use matching names to break an API tie.
-            const files = new Set(imports.map((item) => item.reference.file))
+            const files = new Set(imports.map((item) => item.storageFile))
             const candidates = roleFiles('learner').flatMap((file) =>
               files.has(file.path)
                 ? file.bindings.symbols
@@ -533,17 +633,25 @@ export class PythonObjectiveNamespaceService {
               })),
             )
             type Symbol = RoleFile['bindings']['symbols'][number]
-            const referenceRoots = new Map<StudioPythonSourceInputId, Map<string, Symbol>>()
+            const referenceRoots = new Map<
+              StudioPythonSourceInputId,
+              Map<string, { symbol: Symbol; file: string }>
+            >()
             const referenceDeclarations = new Map<StudioPythonSourceInputId, Map<string, Symbol>>()
             for (const input of report.inputs) {
               if (input.id === 'learner') continue
-              const roots = new Map<string, Symbol>()
+              const roots = new Map<string, { symbol: Symbol; file: string }>()
               const declarations = new Map<string, Symbol>()
               for (const file of roleFiles(input.id))
                 for (const symbol of file.bindings.symbols) {
                   declarations.set(canonicalJson([file.path, symbol.id, symbol.name]), symbol)
-                  if (symbol.scope === 's0')
-                    roots.set(canonicalJson([file.path, symbol.name]), symbol)
+                  if (symbol.scope === 's0') {
+                    const index = referenceIndices.get(input.id)
+                    if (index === undefined) throw new StudioPythonProjectCheckUnavailableError()
+                    const role = fileRoles.target(index, file.path)
+                    if (role)
+                      roots.set(canonicalJson([role, symbol.name]), { symbol, file: file.path })
+                  }
                 }
               referenceRoots.set(input.id, roots)
               referenceDeclarations.set(input.id, declarations)
@@ -570,7 +678,10 @@ export class PythonObjectiveNamespaceService {
                     ? 'variable'
                     : undefined
               if (!kind) throw new StudioPythonProjectCheckUnavailableError()
-              const mapped = resolver({ file: value.file, name: value.name, kind })
+              const index = referenceIndices.get(reference)
+              const role = index === undefined ? undefined : fileRoles.target(index, value.file)
+              if (!role) throw new StudioPythonProjectCheckUnavailableError()
+              const mapped = resolver({ file: role, name: value.name, kind })
               if (mapped.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
               return canonicalJson(['project', mapped.file, mapped.binding])
             }
@@ -601,28 +712,29 @@ export class PythonObjectiveNamespaceService {
             for (const input of report.inputs) {
               if (input.id === 'learner') continue
               const selected = imports.flatMap((item) => {
-                const symbol = referenceRoots
+                const witness = referenceRoots
                   .get(input.id)
-                  ?.get(canonicalJson([item.reference.file, item.reference.name]))
-                if (!symbol) return []
-                if (symbol.kinds.includes('import')) validImports.add(item.lookupIndex)
-                return [{ item, symbol }]
+                  ?.get(canonicalJson([item.storageFile, item.reference.name]))
+                if (!witness) return []
+                if (witness.symbol.kinds.includes('import')) validImports.add(item.lookupIndex)
+                return [{ item, ...witness }]
               })
               if (!selected.length) continue
-              const projection = await resolveNamespace(input.id, [])
+              const projected = await projection(input.id)
               const evidence = await resolveNamespace(
                 input.id,
-                selected.map(({ item }) => ({
-                  module: moduleForFile(projection, item.reference.file),
+                selected.map(({ item, file }) => ({
+                  module: moduleForFile(projected, file),
                   path: [item.reference.name],
                 })),
               )
-              dependencies.push({ inputId: input.id, sdkReceiptSha256: evidence.sdkReceiptSha256 })
-              for (const [index, { item, symbol }] of selected.entries()) {
+              if (evidence.sdkReceiptSha256 !== projected.sdkReceiptSha256)
+                throw new StudioPythonProjectCheckUnavailableError()
+              for (const [index, { item, symbol, file }] of selected.entries()) {
                 const lookup = evidence.lookups[index]
                 if (
                   lookup?.status !== 'candidate' ||
-                  lookup.storage.file !== item.reference.file ||
+                  lookup.storage.file !== file ||
                   lookup.storage.name !== symbol.name ||
                   lookup.storage.binding !== symbol.id
                 )
@@ -639,7 +751,7 @@ export class PythonObjectiveNamespaceService {
               if (!validImports.has(item.lookupIndex) || identitiesForRole?.size !== 1)
                 throw new StudioPythonProjectCheckUnavailableError()
               const [identity] = identitiesForRole
-              const candidates = indexed.get(canonicalJson([item.reference.file, identity]))
+              const candidates = indexed.get(canonicalJson([item.storageFile, identity]))
               if (candidates?.length !== 1 || !candidates[0])
                 throw new StudioPythonProjectCheckUnavailableError()
               item.target = candidates[0]
@@ -663,6 +775,7 @@ export class PythonObjectiveNamespaceService {
             dependencies,
           )
           if (
+            result.sdkReceiptSha256 !== inspected.sdkReceiptSha256 ||
             roles.some(({ target, lookupIndex }) => {
               const lookup = result.lookups[lookupIndex]
               return (

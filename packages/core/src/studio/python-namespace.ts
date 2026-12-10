@@ -51,6 +51,13 @@ export type StudioPythonNamespaceLookup =
       context: { revision: string; runtimeManifestSha256: string }
       access: { module: string; path: string[] }
     }
+export type StudioPythonNamespaceImport = {
+  from: { module: string; file: string }
+  loaded: { module: string; file: string | null; source: 'project' | 'sdk' | 'namespace' }
+  kind: 'module' | 'member' | 'star'
+  value?: StudioPythonNamespaceValue
+}
+
 type Slot = { storage: StudioPythonNamespaceStorage; value: StudioPythonNamespaceValue }
 type Source = 'project' | 'sdk' | 'namespace'
 type Module = {
@@ -176,6 +183,23 @@ export function prepareStudioPythonNamespace(input: {
   const builtinNames = new Map(sdk.builtins.map((entry) => [entry.name, entry]))
   const modules = new Map<string, Module>()
   const sourceModules: Module[] = []
+  const importGraph: StudioPythonNamespaceImport[] = []
+  const recordImport = (
+    from: Module,
+    loaded: Module,
+    kind: StudioPythonNamespaceImport['kind'],
+    value?: StudioPythonNamespaceValue,
+  ) => {
+    spend()
+    if (!from.file) unresolved()
+    if (importGraph.length >= limits.bindingTokens) throw new ProjectStructureAnalysisLimitError()
+    importGraph.push({
+      from: { module: from.id, file: from.file },
+      loaded: { module: loaded.id, file: loaded.file, source: loaded.source },
+      kind,
+      ...(value ? { value: cloneValue(value) } : {}),
+    })
+  }
   const cachedAliases = new Map<string, Module>()
   // A preloaded namespace's existing __path__ is runtime state. Without a
   // project-scoped portion contract, an overlapping folder cannot be guessed.
@@ -470,6 +494,7 @@ export function prepareStudioPythonNamespace(input: {
         const item = bindings.imports[step.index] ?? unresolved()
         const loaded = load(baseName(module, item))
         if (item.kind === 'star') {
+          recordImport(module, loaded, 'star')
           if (loaded.facts?.namespace?.issues.includes('dynamic-exports')) unresolved()
           const descriptor = loaded.source !== 'project' ? sdkModules.get(loaded.id) : undefined
           const policy = descriptor
@@ -486,8 +511,11 @@ export function prepareStudioPythonNamespace(input: {
             (loaded.opaque && !(descriptor && Array.isArray(policy) && policy.length === 0))
           )
             unresolved()
-          for (const name of names)
-            setSlot(module, name, cloneValue(member(loaded, name)), null, event)
+          for (const name of names) {
+            const value = cloneValue(member(loaded, name))
+            recordImport(module, loaded, 'star', value)
+            setSlot(module, name, value, null, event)
+          }
         } else {
           const symbol = symbols.get(item.binding) ?? unresolved()
           let value: StudioPythonNamespaceValue
@@ -509,6 +537,7 @@ export function prepareStudioPythonNamespace(input: {
             }
             value = moduleValue(loaded)
           }
+          recordImport(module, loaded, item.kind, value)
           setSlot(module, symbol.name, value, symbol.id, event)
         }
       }
@@ -665,6 +694,15 @@ export function prepareStudioPythonNamespace(input: {
   }
   return {
     modules: () => [...modules.values()].map(describe),
+    // Import-time edges survive later rebinding. This does not import or infer
+    // modules from spellings, and exposes no mutable internal records.
+    importGraph: () =>
+      importGraph.map((edge) => ({
+        from: { ...edge.from },
+        loaded: { ...edge.loaded },
+        kind: edge.kind,
+        ...(edge.value ? { value: cloneValue(edge.value) } : {}),
+      })),
     lookup: (request: { module: string; path: readonly string[] }) => access(request),
     trace: (request: { module: string; path: readonly string[] }) => {
       const owners: Module[] = []
