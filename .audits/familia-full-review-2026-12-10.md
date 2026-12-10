@@ -183,3 +183,11 @@ F12: nova comparação RR readonly após deploy manteve equivalência em 240 lin
 Railway aponta 25 serviços, nenhum deploy falho na última hora nem réplica caída, e um aviso ainda não identificado no Postgres. O banco está online, 42/500 conexões, sem bloqueios/idle-in-transaction/deadlocks, CPU ~0,007 vCPU, memória ~0,38 GB, volume 1.422/50.000 MB e backups DAILY/WEEKLY/MONTHLY confirmados. Não equiparar esse aviso à falta de backup já corrigida; identificar sua causa antes de encerrar a infra.
 
 F15 permanece em qualificação no CI `48558231371`. O job Windows falhou ao atingir o teto de 10 s da verificação de ACL. Reexecução do job foi recusada enquanto o workflow ainda está rodando; preservar o limite e a checagem até ter diagnóstico/reprodução. Não promover candidato com check vermelho. F08 continua isolado e ainda exige as etapas restantes do plano.
+
+### Falhas adicionais de runtime no candidato posterior, em investigação
+
+O CI `48558231371` terminou com falhas em Windows (ACL alcançou 10 s) e Estúdio (`WebAssembly.instantiate` sem memória no teste de cem reinícios); as demais etapas passaram. Não há evidência de que F15 cause essas falhas. O candidato não foi publicado.
+
+O diagnóstico `48565858482` repetiu os dois testes em três runners independentes cada, com Bun 1.3.11 e o kernel canônico certificado da mesma fonte. Seis jobs passaram: Multiplayer 100 ciclos em ~15–17 s, crescimento RSS de -2,14/+8,60/+15,08 MiB (teto original 64 MiB), máximos ~435–456 MiB; Windows quatro testes em 8,68/9,69/22,64 s, mantendo o prazo original de cada ACL. A causa ainda não está estabelecida. O teste agora registra as últimas amostras de memória em caso de falha; executar novamente o contexto completo com esse diagnóstico antes de propor mudança no runtime. O estoque de instâncias WASM `fb50dc9f8c` já foi revertido em `c6044235b9` por ausência de ganho comprovado; não restaurá-lo por hipótese.
+
+O aviso do PostgreSQL continua sem texto na ferramenta de status. Descrição do banco confirma saúde e backups; leitura direta das entregas de notificações foi recusada com Not Authorized, e o navegador disponível não está autenticado no Railway. Isso não prova falha do banco nem autoriza descartar o aviso. Nenhuma configuração do banco foi alterada nessa investigação.
