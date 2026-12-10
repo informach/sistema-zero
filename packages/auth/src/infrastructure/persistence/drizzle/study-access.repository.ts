@@ -639,7 +639,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
       if (
         !device ||
         !(await activeProfile(tx, hint.accountUserId, profileId, now)) ||
-        !(await deviceAllowsProfile(tx, device, profileId, hint.accountUserId))
+        !(await deviceAllowsProfile(tx, device, profileId, hint.accountUserId, now))
       )
         return null
       const [grant] = await tx
@@ -933,7 +933,7 @@ async function activeProfile(
         eq(profiles.id, profileId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        profileStudyCustodyPredicate(accountUserId),
+        profileStudyCustodyPredicate(accountUserId, now),
         activeAccountPredicate(),
       ),
     )
@@ -962,7 +962,7 @@ async function familyHasLiveGrant(tx: Transaction, deviceId: string, now: Date):
     .where(
       and(
         eq(studyGrants.deviceId, deviceId),
-        deviceBindingPredicate(),
+        deviceBindingPredicate(now),
         deviceStudyCustodyPredicate(),
         isNull(studyGrants.revokedAt),
         gt(studyGrants.expiresAt, now),
@@ -984,7 +984,7 @@ async function prepareDevice(
   profileId: string,
   now: Date,
 ) {
-  const scope = await readDeviceScope(tx, accountUserId, profileId)
+  const scope = await readDeviceScope(tx, accountUserId, profileId, now)
   if (!scope) return null
   await tx
     .insert(studyDevices)
@@ -1238,6 +1238,7 @@ async function deviceAllowsProfile(
   device: BoundDevice,
   profileId: string,
   authorizer: string,
+  now: Date,
 ) {
   const [profile] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
   if (!profile) return false
@@ -1245,7 +1246,7 @@ async function deviceAllowsProfile(
   return (
     device.familyId === null &&
     device.accountUserId === authorizer &&
-    (await readAdultLearnerStudyScope(tx, authorizer, profileId)) !== null
+    (await readAdultLearnerStudyScope(tx, authorizer, profileId, now)) !== null
   )
 }
 
@@ -1253,10 +1254,11 @@ async function readDeviceScope(
   tx: Pick<Database, 'select'>,
   userId: string,
   profileId: string,
+  now: Date,
 ): Promise<DeviceScope | null> {
   const [profile] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
   if (!profile) return null
-  if (await readAdultLearnerStudyScope(tx, userId, profileId)) return { familyId: null }
+  if (await readAdultLearnerStudyScope(tx, userId, profileId, now)) return { familyId: null }
   if (profile.custodyKind === 'family_account' && profile.familyId) {
     const [family] = await tx
       .select({ id: familyAccounts.id })

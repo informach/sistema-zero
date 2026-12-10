@@ -30,6 +30,7 @@ import { STUDY_CODE_TTL_MS } from '../../../domain/study-access/policy'
 import { lockActiveAccounts } from './account-deletion-state'
 import { readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
+import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { withCurrentParentCommand } from './parent-session-state'
 import { readContinuityConfirmer } from './profile-continuity-confirmer'
 import {
@@ -93,11 +94,20 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
       [actor.userId],
       true,
       async (tx, profile, now, narrow) => {
-        const relationship = await readContinuityConfirmer(tx, actor.userId, profile.id, now)
+        let relationship = await readContinuityConfirmer(tx, actor.userId, profile.id, now)
         if (!relationship) throw unavailable()
         narrow(relationship.validUntil)
         const stage = familyDependentStage(profile.birthDate, saoPauloDayKey(now))
         if (stage === 'minor' || stage === 'unknown') throw unavailable()
+        if (profile.custodyKind === null) {
+          // Preserva o vínculo legado real antes da continuidade. A autoridade sobre o adulto
+          // ainda dependerá da escolha dele; não cria aceite, licença ou novo autor.
+          const familyId = await ensureLegacyOwnerFamily(tx, actor.userId, now, randomUUID)
+          await attachLegacyProfileGuardian(tx, profile.id, actor.userId, familyId, now, randomUUID)
+          relationship = await readContinuityConfirmer(tx, actor.userId, profile.id, now)
+          if (!relationship) throw unavailable()
+          narrow(relationship.validUntil)
+        }
         const hash = sha256Hex(canonicalJson({ actor: actor.userId, ...command }))
         const [existing] = await tx
           .select()
@@ -187,7 +197,7 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
         input.durationDays !== 30 ||
         input.expiresAt <= now ||
         input.expiresAt.getTime() > now.getTime() + STUDY_CODE_TTL_MS ||
-        !(await readAdultLearnerStudyScope(tx, actor.userId, profile.id))
+        !(await readAdultLearnerStudyScope(tx, actor.userId, profile.id, now))
       )
         throw unavailable()
       await persistStudyCode(tx, input)

@@ -12,11 +12,12 @@ import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import type { GuardianSubjectContextRepository } from '../../../domain/ports/guardian-subject-context.port'
 import { GuardianSubjectContextUnavailableError } from '../../../domain/profile/guardian-subject-context.errors'
 import type { Database } from './db'
+import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import { readLearnerProfileLifecycleFacts } from './learner-profile-lifecycle'
 import { readLearnerProfileRegistrationFacts } from './learning-event-lifecycle-facts'
 import { readCurrentParentSession } from './parent-session-state'
-import { guardianAuthorities, profileGuardians } from './schema'
+import { guardianAuthorities, profileGuardians, profiles } from './schema'
 
 /** Guarda e geração no mesmo RR; não exige Study/admissão para configurar segurança. */
 export class DrizzleGuardianSubjectContextRepository implements GuardianSubjectContextRepository {
@@ -95,6 +96,19 @@ export class DrizzleGuardianSubjectContextRepository implements GuardianSubjectC
           const [registration] = await readLearnerProfileRegistrationFacts(tx, [request.profileId])
           current()
           if (!registration) throw new GuardianSubjectContextUnavailableError()
+          await beforeSql()
+          const ageAt = new Date(current())
+          const [ageProfile] = await tx
+            .select({ birthDate: profiles.birthDate })
+            .from(profiles)
+            .where(and(eq(profiles.id, request.profileId), guardianMinorAgePredicate(ageAt)))
+            .limit(1)
+          if (!ageProfile) return build({ state: 'denied' })
+          deadline = Math.min(
+            deadline,
+            guardianParentalAgeDeadline(ageProfile.birthDate, ageAt, null)?.getTime() ?? Infinity,
+          )
+          current()
           if (
             registration.kind === 'legacy_private' &&
             profile.creatorAccountSnapshotId === request.actor.userId

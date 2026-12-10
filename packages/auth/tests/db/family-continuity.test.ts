@@ -7,17 +7,23 @@ import {
   familyContinuityMilestones,
 } from '@sistemazero/core/family-continuity'
 import { sha256Hex } from '@sistemazero/core/security'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq } from 'drizzle-orm'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
+import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import {
   familyAccounts,
   otpCodes,
   profileAdultDelegations,
   profileAdultOwners,
   profileContinuityInvitations,
+  profileGuardians,
   profiles,
   refreshTokenFamilies,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -210,6 +216,167 @@ describe.skipIf(!url)(
       expect(revoked?.revokedAt instanceof Date).toBe(true)
     })
 
+    test('guarda termina no aniversário civil de 18, antes de qualquer confirmação do titular', async () => {
+      const parent = await fixture.session()
+      const profile = await fixture.guarded(parent.userId)
+      const tomorrow = saoPauloDayKey(new Date(Date.now() + 86_400_000))
+      const birthDate = `${Number(tomorrow.slice(0, 4)) - 18}${tomorrow.slice(4)}`
+      await fixture.connection.db
+        .update(profiles)
+        .set({ birthDate })
+        .where(eq(profiles.id, profile.id))
+      const milestones = familyContinuityMilestones(birthDate)
+      if (!milestones) throw new Error('Aniversário sintético inválido.')
+      const boundary = Date.parse(milestones.autonomyAt)
+      const repository = new DrizzleGuardianAuthorizationRepository(fixture.connection.db)
+      const request = {
+        actor: { userId: parent.userId, sessionId: parent.sessionId },
+        profileId: profile.id,
+        permission: 'read_progress' as const,
+      }
+      expect(await repository.authorize(request, new Date(boundary - 400))).toMatchObject({
+        allowed: true,
+        validUntil: milestones.autonomyAt,
+      })
+      expect(await repository.authorize(request, new Date(boundary))).toMatchObject({
+        allowed: false,
+        authorizationVersion: null,
+      })
+    })
+
+    test('o legado adulto não pode ser editado ou arquivado pelo criador; convite preserva o mesmo perfil', async () => {
+      const parent = await fixture.session()
+      const owner = await fixture.session()
+      const profileId = randomUUID()
+      const birthDate = `${new Date().getUTCFullYear() - 20}-01-01`
+      const db = fixture.connection.db
+      await db.insert(profiles).values({
+        id: profileId,
+        accountUserId: parent.userId,
+        name: 'Histórico do titular',
+        birthDate,
+        status: 'active',
+        admissionState: 'ready',
+      })
+      const legacy = new DrizzleProfileRepository(db)
+      const target = { accountUserId: parent.userId, profileId }
+      expect(
+        await legacy.editDetails(target, () => {
+          throw new Error('Não deve alcançar decisão privada.')
+        }),
+      ).toBeNull()
+      expect(await legacy.archiveOwned(target, new Date())).toBe(false)
+      const repository = new DrizzleFamilyContinuityRepository(db, () => new Date(), {
+        maxAttempts: 5,
+        matches: codeMatchesHash,
+      })
+      const invitation = await repository.invite(parent, {
+        requestId: randomUUID(),
+        profileId,
+        recipientEmail: owner.user.email,
+      })
+      expect(invitation.token).not.toBeNull()
+      const [preserved] = await db.select().from(profiles).where(eq(profiles.id, profileId))
+      expect(preserved).toMatchObject({
+        id: profileId,
+        accountUserId: parent.userId,
+        name: 'Histórico do titular',
+        status: 'active',
+        custodyKind: 'family_account',
+        birthDate,
+      })
+      expect(preserved?.familyId).not.toBeNull()
+      expect(
+        (
+          await new DrizzleGuardianAuthorizationRepository(db).authorize(
+            {
+              actor: { userId: parent.userId, sessionId: parent.sessionId },
+              profileId,
+              permission: 'read_progress',
+            },
+            new Date(),
+          )
+        ).allowed,
+      ).toBe(false)
+    })
+
+    test('acompanhamento adulto depende da escolha atual; organizar nunca dá acesso à identidade privada', async () => {
+      const s = await setup()
+      const db = fixture.connection.db
+      await db
+        .update(profileGuardians)
+        .set({ permissions: ['read_progress', 'organize_activities'] })
+        .where(
+          and(
+            eq(profileGuardians.profileId, s.profile.id),
+            eq(profileGuardians.userId, s.parent.userId),
+          ),
+        )
+      const authority = new DrizzleGuardianAuthorizationRepository(db)
+      const request = {
+        actor: { userId: s.parent.userId, sessionId: s.parent.sessionId },
+        profileId: s.profile.id,
+        permission: 'read_progress' as const,
+      }
+      expect((await authority.authorize(request, new Date())).allowed).toBe(false)
+      await s.repository.claim(s.owner, s.claim)
+      expect((await authority.authorize(request, new Date())).allowed).toBe(false)
+      const delegation = {
+        profileId: s.profile.id,
+        guardianUserId: s.parent.userId,
+        expectedVersion: 0,
+        permissions: ['read_progress' as const, 'organize_activities' as const],
+      }
+      await s.repository.delegate(s.owner, delegation)
+      expect((await authority.authorize(request, new Date())).allowed).toBe(true)
+      expect(
+        (await authority.authorize({ ...request, permission: 'manage_consents' }, new Date()))
+          .allowed,
+      ).toBe(false)
+      const parentActor = {
+        kind: 'adult' as const,
+        actorId: s.parent.userId,
+        sessionId: s.parent.sessionId,
+        familyId: null,
+        effectiveProfileId: null,
+        supportCaseId: null,
+        authorizationVersion: 1,
+      }
+      const privateDetails = new DrizzleProfileAdministrationRepository(db, randomUUID)
+      expect(await privateDetails.read(parentActor, s.profile.id)).toBeNull()
+      expect(
+        await privateDetails.edit(
+          parentActor,
+          s.profile.id,
+          {
+            requestId: randomUUID(),
+            expectedGuardianVersion: 2,
+            expectedDetailsVersion: 1,
+            changes: { fullName: 'Nome que o responsável não pode trocar' },
+          },
+          sha256Hex(randomUUID()),
+        ),
+      ).toBeNull()
+      await s.repository.delegate(s.owner, { ...delegation, expectedVersion: 1, permissions: [] })
+      expect((await authority.authorize(request, new Date())).allowed).toBe(false)
+      await s.repository.delegate(s.owner, { ...delegation, expectedVersion: 2 })
+      // A autorização ainda tem prazo futuro: aqui é o nascimento, não a expiração da sessão,
+      // que encerra o acompanhamento aos 25.
+      const today = saoPauloDayKey(new Date())
+      await db
+        .update(profiles)
+        .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
+        .where(eq(profiles.id, s.profile.id))
+      expect((await authority.authorize(request, new Date())).allowed).toBe(false)
+      // Corrigir um cadastro para idade infantil nunca desfaz uma titularidade já confirmada.
+      await db
+        .update(profiles)
+        .set({ birthDate: `${Number(today.slice(0, 4)) - 10}${today.slice(4)}` })
+        .where(eq(profiles.id, s.profile.id))
+      expect((await authority.authorize(request, new Date())).allowed).toBe(false)
+      expect(await privateDetails.read(parentActor, s.profile.id)).toBeNull()
+    })
+
     test('estourar a janela desfaz também o consumo OTP e o vínculo', async () => {
       const s = await setup()
       const start = Date.now()
@@ -269,6 +436,7 @@ describe.skipIf(!url)(
       })
       const storage = new DrizzleLearnerStorageRepository(fixture.connection.db, () => new Date())
       const actor = { userId: s.owner.userId, profileId: s.profile.id, sessionId }
+      const regularActor = { ...actor, sessionId: s.owner.sessionId }
       const expected = {
         state: 'resolved',
         identity: {
@@ -278,6 +446,14 @@ describe.skipIf(!url)(
         },
       }
       expect(await storage.read(actor)).toMatchObject(expected)
+      expect(await storage.read(regularActor)).toMatchObject(expected)
+      expect(
+        await storage.read({
+          ...regularActor,
+          userId: s.parent.userId,
+          sessionId: s.parent.sessionId,
+        }),
+      ).toMatchObject({ state: 'denied' })
       const [profile] = await fixture.connection.db
         .select()
         .from(profiles)
@@ -289,6 +465,17 @@ describe.skipIf(!url)(
         .where(eq(familyAccounts.id, profile.familyId))
       // A identidade continua; este recibo não concede nem renova a fonte financeira no Members.
       expect(await storage.read(actor)).toMatchObject(expected)
+      expect(await storage.read(regularActor)).toMatchObject(expected)
+      const origins = new DrizzleLearnerLegacyAccessOriginV2Repository(
+        fixture.connection.db,
+        () => new Date(),
+      )
+      expect(
+        await origins.read({ purpose: 'learner_legacy_access_origin_v2', actor: regularActor }),
+      ).toMatchObject({
+        ...expected,
+        financialOrigin: { kind: 'family_legacy', familyId: profile.familyId },
+      })
       expect(await study.recognizedProfiles(deviceHash, new Date())).toMatchObject([
         { id: s.profile.id, available: true },
       ])

@@ -80,6 +80,7 @@ export async function readCurrentRegularSession(
   const [row] = await db
     .select({
       role: users.role,
+      app: refreshTokenFamilies.app,
       passwordSetAt: users.passwordSetAt,
       version: users.version,
       expiresAt: regular.expiresAt.mapWith(refreshTokenFamilies.expiresAt),

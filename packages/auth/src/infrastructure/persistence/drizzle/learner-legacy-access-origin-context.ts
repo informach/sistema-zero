@@ -3,7 +3,7 @@ import { StudyAuthorityUnavailableError } from '../../../domain/study-access/err
 import type { Database } from './db'
 import { readLearnerCreationIntent, readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
 import { readLearnerStorageProvenance } from './learner-storage-provenance'
-import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
+import { readCurrentLearnerAuthorization } from './study-session-state'
 import { readSupportStudyScope, type SupportSessionValidator } from './support-study-scope'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -20,17 +20,15 @@ export async function readLearnerLegacyOriginContext(
   support?: SupportSessionValidator,
 ) {
   await beforeRead()
-  const session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, at)
-  const scope = session
-    ? await readCurrentStudyAuthorization(
-        tx,
-        actor.userId,
-        actor.profileId,
-        session,
-        at,
-        beforeRead,
-      )
-    : await readSupportStudyScope(tx, support, actor, at)
+  const learner = await readCurrentLearnerAuthorization(
+    tx,
+    actor.userId,
+    actor.profileId,
+    actor.sessionId,
+    at,
+    beforeRead,
+  )
+  const scope = learner ?? (await readSupportStudyScope(tx, support, actor, at))
   if (!scope) return null
   const intent = await readLearnerCreationIntent(tx, actor.profileId, () =>
     beforeRead(scope.validUntil),
@@ -38,7 +36,14 @@ export async function readLearnerLegacyOriginContext(
   if (intent && intent.creator !== scope.profile.accountUserId)
     throw new StudyAuthorityUnavailableError()
   const family = await readLearnerFamilyOrigin(tx, scope.profile.familyId, beforeRead)
-  if (scope.profile.familyId && (!family || !['active', 'recovery_pending'].includes(family.state)))
+  // Titularidade própria não desaparece com a família financeira. O namespace antigo só
+  // localiza fontes históricas; o Members continua conferindo licença, período e alocação.
+  if (
+    scope.profile.familyId &&
+    (!family ||
+      (!['active', 'recovery_pending'].includes(family.state) &&
+        learner?.authorityKind !== 'owner'))
+  )
     throw new StudyAuthorityUnavailableError()
   await beforeRead(scope.validUntil)
   const provenance = await readLearnerStorageProvenance(

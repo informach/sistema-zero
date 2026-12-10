@@ -32,6 +32,11 @@ import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
 import { readGuardedProfileDirectoryRows } from './guarded-profile-directory'
+import {
+  guardianParentalAgeDeadline,
+  guardianParentalAgePredicate,
+  guardianParentalPermissions,
+} from './guardian-age-state'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import {
   readCurrentParentSession,
@@ -45,6 +50,7 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianInvitations,
+  profileAdultDelegations,
   profileGuardians,
   profiles,
   users,
@@ -126,10 +132,22 @@ export async function readGuardianAuthority(
   requireReady: boolean,
 ): Promise<{ guardian: ProfileGuardian; validUntil: Date | null } | null> {
   const [row] = await db
-    .select({ guardian: profileGuardians, authorityExpiresAt: guardianAuthorities.expiresAt })
+    .select({
+      guardian: profileGuardians,
+      authorityExpiresAt: guardianAuthorities.expiresAt,
+      birthDate: profiles.birthDate,
+      delegation: profileAdultDelegations,
+    })
     .from(profileGuardians)
     .innerJoin(users, eq(users.id, profileGuardians.userId))
     .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
+    .leftJoin(
+      profileAdultDelegations,
+      and(
+        eq(profileAdultDelegations.profileId, profiles.id),
+        eq(profileAdultDelegations.guardianUserId, userId),
+      ),
+    )
     .innerJoin(
       guardianAuthorities,
       eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
@@ -149,15 +167,27 @@ export async function readGuardianAuthority(
         lte(guardianAuthorities.assessedAt, now),
         or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
         sql`${permission} = any(${profileGuardians.permissions})`,
+        guardianParentalAgePredicate(userId, now, { permission }),
       ),
     )
     .limit(1)
   if (!row) return null
-  const deadlines = [row.guardian.endsAt, row.authorityExpiresAt].filter(
-    (date): date is Date => date !== null,
-  )
+  const deadlines = [
+    row.guardian.endsAt,
+    row.authorityExpiresAt,
+    guardianParentalAgeDeadline(row.birthDate, now, row.delegation?.expiresAt ?? null),
+  ].filter((date): date is Date => date !== null)
   return {
-    guardian: guardianView(row.guardian),
+    guardian: guardianView({
+      ...row.guardian,
+      permissions: guardianParentalPermissions(
+        row.guardian.permissions,
+        row.birthDate,
+        now,
+        row.delegation?.permissions ?? null,
+      ),
+      authorizationVersion: row.guardian.authorizationVersion + (row.delegation?.version ?? 0),
+    }),
     validUntil: deadlines.length
       ? new Date(Math.min(...deadlines.map((date) => date.getTime())))
       : null,

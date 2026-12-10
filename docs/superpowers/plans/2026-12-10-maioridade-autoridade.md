@@ -46,3 +46,9 @@ Worktree `sistema-zero-review-continuity-20261210`, branch `qa/familia-continuid
 - [ ] Tratar remoção e recuperação do titular: inventário próprio, revogação, exportação e purga dos dados ligados; excluir o antigo responsável não exclui a continuidade adulta. Não deixar nova FK bloquear a remoção sem tratamento.
 - [ ] Tratar exceções pela equipe com prova atual e decisão auditável; recusa/ausência dos pais não é veto à autonomia do titular.
 - [ ] Executar CI remoto, SQL e E2E; integrar com a revisão geral; implantar pelo fluxo oficial e conferir os fluxos e limites em staging.
+
+## Evidências intermediárias
+
+- A preparação `57d627d185` passou no job Auth do workflow SQL `48536839600` e no workflow de tipos `48536845854`. A prova inclui emissão/resgate/ativação do estudo próprio e manutenção da autoria quando a família financeira fecha.
+- A etapa seguinte aplica limites etários e delegações nas leituras parentais e no estudo legado. A identidade privada não entra em `organize_activities`, mesmo com delegação adulta. A sessão regular do titular pode resolver o mesmo histórico, sem se passar por sessão infantil.
+- Dez testes focais de política, contratos e projeção parental passaram (37 asserções). Os casos SQL novos ainda precisam executar remotamente: limite exato dos 18, retirada, 25, identidade privada, correção do nascimento e conversão do legado. Esta etapa continua isolada, sem rotas públicas ou deploy.

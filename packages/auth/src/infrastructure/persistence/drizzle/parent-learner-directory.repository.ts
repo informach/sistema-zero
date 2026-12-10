@@ -9,6 +9,7 @@ import { toProfileView } from '../../../application/mappers/profile-view'
 import type { ParentLearnerDirectoryRepository } from '../../../domain/ports/parent-learner-directory.port'
 import type { Database } from './db'
 import { readGuardedProfileDirectoryRows } from './guarded-profile-directory'
+import { guardianParentalAgeDeadline } from './guardian-age-state'
 import { legacyProfileReadPredicate } from './legacy-profile-read'
 import { readForCurrentParent } from './parent-session-state'
 import { profileFromRow } from './profile-details-state'
@@ -41,7 +42,7 @@ export class DrizzleParentLearnerDirectoryRepository implements ParentLearnerDir
           .innerJoin(users, eq(users.id, profiles.accountUserId))
           .where(
             and(
-              legacyProfileReadPredicate(userId, true),
+              legacyProfileReadPredicate(userId, true, now),
               page.after ? gt(profiles.id, page.after) : undefined,
               profileId ? eq(profiles.id, profileId) : undefined,
             ),
@@ -59,7 +60,8 @@ export class DrizzleParentLearnerDirectoryRepository implements ParentLearnerDir
             kind: 'legacy_profile' as const,
             profile: toProfileView(profileFromRow(profile)),
           },
-          validUntil: Infinity,
+          validUntil:
+            guardianParentalAgeDeadline(profile.birthDate, now, null)?.getTime() ?? Infinity,
         })),
       ]
       merged.sort((a, b) => {

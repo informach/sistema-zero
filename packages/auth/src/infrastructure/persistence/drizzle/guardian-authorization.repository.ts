@@ -6,6 +6,7 @@ import {
 import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import type { GuardianAuthorizationRepository } from '../../../domain/ports/guardian-authorization-repository.port'
 import type { Database } from './db'
+import { guardianParentalAgeDeadline, guardianParentalAgePredicate } from './guardian-age-state'
 import {
   guardianAuthorityMatchesActivation,
   profileHasGuardianHistory,
@@ -13,6 +14,7 @@ import {
 import { guardianSessionState, verifyGuardianSessionRow } from './parent-session-state'
 import {
   guardianAuthorities,
+  profileAdultDelegations,
   profileGuardians,
   profiles,
   refreshTokenFamilies,
@@ -34,7 +36,15 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
         session: carrier.columns,
         userVersion: users.version,
         hasGuardianHistory: profileHasGuardianHistory(),
-        profile: { custodyKind: profiles.custodyKind, accountUserId: profiles.accountUserId },
+        profile: {
+          custodyKind: profiles.custodyKind,
+          accountUserId: profiles.accountUserId,
+          birthDate: profiles.birthDate,
+        },
+        delegation: {
+          version: profileAdultDelegations.version,
+          expiresAt: profileAdultDelegations.expiresAt,
+        },
         guardian: {
           authorizationVersion: profileGuardians.authorizationVersion,
           endsAt: profileGuardians.endsAt,
@@ -44,6 +54,13 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
       .from(refreshTokenFamilies)
       .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
       .innerJoin(profiles, and(eq(profiles.id, request.profileId), eq(profiles.status, 'active')))
+      .leftJoin(
+        profileAdultDelegations,
+        and(
+          eq(profileAdultDelegations.profileId, profiles.id),
+          eq(profileAdultDelegations.guardianUserId, request.actor.userId),
+        ),
+      )
       .leftJoin(
         profileGuardians,
         and(
@@ -72,6 +89,9 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
           eq(refreshTokenFamilies.id, request.actor.sessionId),
           eq(refreshTokenFamilies.userId, request.actor.userId),
           carrier.predicate,
+          guardianParentalAgePredicate(request.actor.userId, now, {
+            permission: request.permission,
+          }),
         ),
       )
       .limit(1)
@@ -83,12 +103,18 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
         session.authenticatedAt <= Math.floor(now.getTime() / 1_000)
       ) {
         until = Math.min(until, session.expiresAt.getTime())
+        const ageUntil = guardianParentalAgeDeadline(
+          row.profile.birthDate,
+          now,
+          row.delegation?.expiresAt ?? null,
+        )
+        if (ageUntil) until = Math.min(until, ageUntil.getTime())
         if (
           ['family_account', 'recovery_pending'].includes(row.profile.custodyKind ?? '') &&
           row.guardian &&
           row.authority
         ) {
-          version = row.guardian.authorizationVersion
+          version = row.guardian.authorizationVersion + (row.delegation?.version ?? 0)
           if (row.guardian.endsAt) until = Math.min(until, row.guardian.endsAt.getTime())
           if (row.authority.expiresAt) until = Math.min(until, row.authority.expiresAt.getTime())
         } else if (
@@ -97,7 +123,7 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
           row.profile.accountUserId === request.actor.userId
         ) {
           // Ponte somente para perfis ainda não migrados. Custódia explícita nunca volta ao antigo dono.
-          version = row.userVersion + 1
+          version = row.userVersion + 1 + (row.delegation?.version ?? 0)
         }
       }
     }

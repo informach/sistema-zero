@@ -4,7 +4,7 @@ import type { Database } from './db'
 import { profileAdultOwners, profiles, userDeletionReceipts, users } from './schema'
 
 /** Vínculo próprio confirmado. Não usa coincidência com o snapshot histórico do criador. */
-export function adultLearnerOwnerPredicate(userId: string | SQLWrapper) {
+export function adultLearnerOwnerPredicate(userId: string | SQLWrapper, now: Date) {
   return and(
     or(isNull(profiles.custodyKind), eq(profiles.custodyKind, 'family_account')),
     sql`exists (
@@ -12,6 +12,7 @@ export function adultLearnerOwnerPredicate(userId: string | SQLWrapper) {
       join ${users} on ${users.id} = ${profileAdultOwners.userId}
       where ${profileAdultOwners.profileId} = ${profiles.id}
         and ${profileAdultOwners.userId} = ${userId}
+        and ${profileAdultOwners.confirmedAt} <= ${now}
         and ${activeAccountPredicate()}
         and not exists (select 1 from ${userDeletionReceipts}
           where ${userDeletionReceipts.userId} = ${profileAdultOwners.userId})
@@ -23,9 +24,10 @@ export async function readAdultLearnerStudyScope(
   db: Pick<Database, 'select'>,
   userId: string,
   profileId: string,
+  now: Date,
 ) {
   const [row] = await db
-    .select({ authorizationVersion: profileAdultOwners.version })
+    .select({ profile: profiles, authorizationVersion: profileAdultOwners.version })
     .from(profiles)
     .innerJoin(profileAdultOwners, eq(profileAdultOwners.profileId, profiles.id))
     .where(
@@ -34,9 +36,11 @@ export async function readAdultLearnerStudyScope(
         eq(profileAdultOwners.userId, userId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        adultLearnerOwnerPredicate(userId),
+        adultLearnerOwnerPredicate(userId, now),
       ),
     )
     .limit(1)
-  return row ? { authorizationVersion: row.authorizationVersion, validUntil: null } : null
+  return row
+    ? { profile: row.profile, authorizationVersion: row.authorizationVersion, validUntil: null }
+    : null
 }

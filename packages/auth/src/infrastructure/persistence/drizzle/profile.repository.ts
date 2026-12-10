@@ -1,6 +1,7 @@
 import { and, asc, eq, ilike, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { z } from 'zod'
+import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type {
   CreateProfileOutcome,
   ProfileCreationRequest,
@@ -17,6 +18,7 @@ import {
 } from '../../../domain/profile/profile-details'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
+import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { legacyProfileReadPredicate } from './legacy-profile-read'
 import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
@@ -39,7 +41,10 @@ const CreationRequestSchema = z.strictObject({
 
 /** Repositório de perfis (Drizzle/Postgres). */
 export class DrizzleProfileRepository implements ProfileRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async canUseLegacySession(input: ProfileOwner): Promise<boolean> {
     const owner = OwnerSchema.parse(input)
@@ -102,7 +107,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
       .select({ profile: profiles })
       .from(profiles)
       .innerJoin(users, eq(users.id, profiles.accountUserId))
-      .where(legacyProfileReadPredicate(accountUserId, includePending))
+      .where(legacyProfileReadPredicate(accountUserId, includePending, this.clock()))
       .orderBy(asc(profiles.sortOrder), asc(profiles.id))
     return rows.map(({ profile }) => profileFromRow(profile))
   }
@@ -339,11 +344,16 @@ export class DrizzleProfileRepository implements ProfileRepository {
         .where(and(eq(users.id, owner.accountUserId), activeAccountPredicate()))
         .for('update')
       if (account?.status !== 'active') return null
+      const checkedAt = this.clock()
       const [row] = await tx
         .select()
         .from(profiles)
         .where(
-          and(eq(profiles.id, owner.profileId), eq(profiles.accountUserId, owner.accountUserId)),
+          and(
+            eq(profiles.id, owner.profileId),
+            eq(profiles.accountUserId, owner.accountUserId),
+            guardianMinorAgePredicate(checkedAt),
+          ),
         )
         .for('update')
       if (row?.status !== 'active') return null
@@ -354,9 +364,14 @@ export class DrizzleProfileRepository implements ProfileRepository {
         .where(eq(profileGuardians.profileId, row.id))
         .limit(1)
       if (row.custodyKind !== null || guardian) return null
+      const until =
+        guardianParentalAgeDeadline(row.birthDate, checkedAt, null)?.getTime() ?? Infinity
       const profile = profileFromRow(row)
       const decision = structuredClone(decide(profileDetailsState(profile)))
       const saved = await persistProfileDetails(tx, row, decision)
+      const completed = this.clock().getTime()
+      if (!Number.isFinite(completed) || completed < checkedAt.getTime() || completed >= until)
+        throw new FamilyAuthorityUnavailableError()
       return saved ? profileFromRow(saved) : null
     })
   }
@@ -374,11 +389,16 @@ export class DrizzleProfileRepository implements ProfileRepository {
         .where(and(eq(users.id, owner.accountUserId), activeAccountPredicate()))
         .for('update')
       if (account?.status !== 'active') return false
+      const checkedAt = this.clock()
       const [profile] = await tx
         .select()
         .from(profiles)
         .where(
-          and(eq(profiles.id, owner.profileId), eq(profiles.accountUserId, owner.accountUserId)),
+          and(
+            eq(profiles.id, owner.profileId),
+            eq(profiles.accountUserId, owner.accountUserId),
+            guardianMinorAgePredicate(checkedAt),
+          ),
         )
         .for('update')
       if (!profile) return false
@@ -388,6 +408,8 @@ export class DrizzleProfileRepository implements ProfileRepository {
         .where(eq(profileGuardians.profileId, profile.id))
         .limit(1)
       if (profile.custodyKind !== null || guardian) return false
+      const until =
+        guardianParentalAgeDeadline(profile.birthDate, checkedAt, null)?.getTime() ?? Infinity
       if (profile.status === 'archived') return true
       await tx
         .update(profiles)
@@ -419,6 +441,9 @@ export class DrizzleProfileRepository implements ProfileRepository {
             ne(institutionLinks.status, 'ended'),
           ),
         )
+      const completed = this.clock().getTime()
+      if (!Number.isFinite(completed) || completed < checkedAt.getTime() || completed >= until)
+        throw new FamilyAuthorityUnavailableError()
       return true
     })
   }

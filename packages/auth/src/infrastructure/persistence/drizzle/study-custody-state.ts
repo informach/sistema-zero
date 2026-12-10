@@ -2,6 +2,7 @@ import { and, eq, isNotNull, isNull, or, type SQLWrapper, sql } from 'drizzle-or
 import { adultLearnerOwnerPredicate, readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
+import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { familyAccounts, profiles, studyDevices, studyGrants } from './schema'
 /** Legado só antes da custódia explícita. Depois dela, propriedade antiga nunca substitui guarda. */
 export async function profileDelegationValid(
@@ -31,12 +32,24 @@ export async function profileDelegationScope(
   authorizationVersion: number
 } | null> {
   await beforeRead?.()
-  const own = await readAdultLearnerStudyScope(db, accountUserId, profileId)
-  if (own) return { kind: 'own', ...own }
-  if (profile.custodyKind === null)
-    return !profile.hasGuardianHistory && profile.accountUserId === accountUserId
-      ? { kind: 'legacy', validUntil: null, authorizationVersion: 1 }
+  const own = await readAdultLearnerStudyScope(db, accountUserId, profileId, now)
+  if (own) return { kind: 'own', authorizationVersion: own.authorizationVersion, validUntil: null }
+  if (profile.custodyKind === null) {
+    if (profile.hasGuardianHistory || profile.accountUserId !== accountUserId) return null
+    await beforeRead?.()
+    const [minor] = await db
+      .select({ birthDate: profiles.birthDate })
+      .from(profiles)
+      .where(and(eq(profiles.id, profileId), guardianMinorAgePredicate(now)))
+      .limit(1)
+    return minor
+      ? {
+          kind: 'legacy',
+          validUntil: guardianParentalAgeDeadline(minor.birthDate, now, null),
+          authorizationVersion: 1,
+        }
       : null
+  }
   if (profile.custodyKind !== 'family_account') return null
   await beforeRead?.()
   const authority = await readGuardianAuthority(
@@ -74,9 +87,9 @@ export function deviceStudyCustodyPredicate() {
   )
 }
 
-export function profileStudyCustodyPredicate(authorizer?: string | SQLWrapper) {
+export function profileStudyCustodyPredicate(authorizer: string | SQLWrapper, now: Date) {
   return or(
-    authorizer === undefined ? undefined : adultLearnerOwnerPredicate(authorizer),
+    adultLearnerOwnerPredicate(authorizer, now),
     isNull(profiles.custodyKind),
     and(
       eq(profiles.custodyKind, 'family_account'),
@@ -88,12 +101,12 @@ export function profileStudyCustodyPredicate(authorizer?: string | SQLWrapper) {
   )
 }
 
-export function deviceBindingPredicate() {
+export function deviceBindingPredicate(now: Date) {
   return or(
     and(
       isNull(studyDevices.familyId),
       eq(studyDevices.accountUserId, studyGrants.accountUserId),
-      adultLearnerOwnerPredicate(studyGrants.accountUserId),
+      adultLearnerOwnerPredicate(studyGrants.accountUserId, now),
     ),
     and(
       isNotNull(studyDevices.familyId),

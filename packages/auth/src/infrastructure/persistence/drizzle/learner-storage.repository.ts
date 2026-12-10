@@ -9,7 +9,7 @@ import { StudyAuthorityUnavailableError } from '../../../domain/study-access/err
 import type { Database } from './db'
 import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { profileCreationIntents } from './schema'
-import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
+import { readCurrentLearnerAuthorization } from './study-session-state'
 import { readSupportStudyScope, type SupportSessionValidator } from './support-study-scope'
 
 /** Reuses the owning current study predicates; no second authority or legacy owner fallback. */
@@ -47,24 +47,20 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
           }
           const at = new Date(started)
           await budget()
-          const session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, at)
-          // Sem a sessão de estudo da criança, a sessão de suporte (só leitura) pela régua dela.
-          const support = session ? null : await readSupportStudyScope(tx, this.support, actor, at)
-          const scope = support
-            ? support
-            : session
-              ? await readCurrentStudyAuthorization(
-                  tx,
-                  actor.userId,
-                  actor.profileId,
-                  session,
-                  at,
-                  async (validUntil) => {
-                    if (validUntil) deadline = Math.min(deadline, validUntil.getTime())
-                    await budget()
-                  },
-                )
-              : null
+          const learner = await readCurrentLearnerAuthorization(
+            tx,
+            actor.userId,
+            actor.profileId,
+            actor.sessionId,
+            at,
+            async (validUntil) => {
+              if (validUntil) deadline = Math.min(deadline, validUntil.getTime())
+              await budget()
+            },
+          )
+          // O suporte continua em fonte própria, somente leitura e com consentimento atual.
+          const support = learner ? null : await readSupportStudyScope(tx, this.support, actor, at)
+          const scope = learner ?? support
           let result = LearnerStorageScopeSchema.parse({ state: 'denied', actor })
           if (scope) {
             await budget()

@@ -16,6 +16,7 @@ import type { FamilyShowcaseRosterV2Repository } from '../../../domain/ports/fam
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { guardedProfileDirectoryPredicate } from './guarded-profile-directory'
+import { guardianParentalAgeDeadline } from './guardian-age-state'
 import { legacyProfileReadPredicate } from './legacy-profile-read'
 import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import { readCurrentRegularSession } from './regular-session-state'
@@ -23,6 +24,7 @@ import {
   familyAccounts,
   familyMembers,
   guardianAuthorities,
+  profileAdultDelegations,
   profileGuardians,
   profiles,
   users,
@@ -140,6 +142,7 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
             }
             const profileColumns = {
               id: profiles.id,
+              birthDate: profiles.birthDate,
               creator: profiles.accountUserId,
               createdAt: sql<string>`to_char(${profiles.createdAt} AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
             }
@@ -149,10 +152,18 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
                 ...profileColumns,
                 endsAt: profileGuardians.endsAt,
                 authorityEndsAt: guardianAuthorities.expiresAt,
+                delegationEndsAt: profileAdultDelegations.expiresAt,
               })
               .from(profileGuardians)
               .innerJoin(users, eq(users.id, profileGuardians.userId))
               .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
+              .leftJoin(
+                profileAdultDelegations,
+                and(
+                  eq(profileAdultDelegations.profileId, profiles.id),
+                  eq(profileAdultDelegations.guardianUserId, request.actor.userId),
+                ),
+              )
               .innerJoin(
                 guardianAuthorities,
                 eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
@@ -177,7 +188,7 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
               .innerJoin(users, eq(users.id, profiles.accountUserId))
               .where(
                 and(
-                  legacyProfileReadPredicate(request.actor.userId, true),
+                  legacyProfileReadPredicate(request.actor.userId, true, at),
                   ownedProfilePredicate(),
                 ),
               )
@@ -192,7 +203,9 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
             for (const row of guarded) {
               narrow(row.endsAt)
               narrow(row.authorityEndsAt)
+              narrow(guardianParentalAgeDeadline(row.birthDate, at, row.delegationEndsAt))
             }
+            for (const row of legacy) narrow(guardianParentalAgeDeadline(row.birthDate, at, null))
             for (const row of [...guarded, ...legacy])
               subjects.set(`learner_profile:${row.id}`, {
                 subjectKind: 'learner_profile',

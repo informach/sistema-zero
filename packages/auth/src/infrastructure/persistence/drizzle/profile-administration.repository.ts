@@ -16,6 +16,7 @@ import {
 } from '../../../domain/profile/profile.errors'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
+import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import { persistProfileDetails } from './profile-details-state'
 import { auditLogs, profileDetailsOperations, profileGuardians, profiles, users } from './schema'
@@ -36,7 +37,11 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
       actor,
       now,
       async (tx) => {
-        const [row] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
+        const [row] = await tx
+          .select()
+          .from(profiles)
+          .where(and(eq(profiles.id, profileId), guardianMinorAgePredicate(now)))
+          .limit(1)
         if (row?.status !== 'active') return { value: null, validUntil: Infinity }
         if (row.custodyKind === null && row.accountUserId === actor.actorId) {
           const [guardian] = await tx
@@ -47,7 +52,8 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
           if (!guardian)
             return {
               value: LegacyParentProfileDetailsSchema.parse({ kind: 'legacy_profile', profileId }),
-              validUntil: Infinity,
+              validUntil:
+                guardianParentalAgeDeadline(row.birthDate, now, null)?.getTime() ?? Infinity,
             }
         }
         const authority = await readGuardianAuthority(
@@ -90,7 +96,12 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
         sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${actor.actorId}`}, 0))`,
       )
       await tx.select({ id: users.id }).from(users).where(eq(users.id, actor.actorId)).for('update')
-      const [row] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).for('update')
+      const ageAt = this.clock()
+      const [row] = await tx
+        .select()
+        .from(profiles)
+        .where(and(eq(profiles.id, profileId), guardianMinorAgePredicate(ageAt)))
+        .for('update')
       if (
         row?.status !== 'active' ||
         !['family_account', 'recovery_pending'].includes(row.custodyKind ?? '')
@@ -103,6 +114,7 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
         this.clock,
         true,
         async ({ now, limitUntil }) => {
+          limitUntil(guardianParentalAgeDeadline(row.birthDate, ageAt, null))
           const authority = await readGuardianAuthority(
             tx,
             actor.actorId,

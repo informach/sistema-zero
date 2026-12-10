@@ -10,7 +10,7 @@ import { StudyAuthorityUnavailableError } from '../../../domain/study-access/err
 import type { Database } from './db'
 import { profileCreationIntents } from './schema'
 import { isSqlWindowFailure } from './sql-window-failure'
-import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
+import { readCurrentLearnerAuthorization } from './study-session-state'
 
 /** Estudo, proveniência e nome confirmado no mesmo snapshot; a conta do criador não autoriza a emissão. */
 export class DrizzleLearnerCertificateIdentityRepository
@@ -39,10 +39,13 @@ export class DrizzleLearnerCertificateIdentityRepository
           )
           const at = new Date(start),
             actor = request.actor,
-            session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, at),
-            scope = session
-              ? await readCurrentStudyAuthorization(tx, actor.userId, actor.profileId, session, at)
-              : null
+            scope = await readCurrentLearnerAuthorization(
+              tx,
+              actor.userId,
+              actor.profileId,
+              actor.sessionId,
+              at,
+            )
           let output: LearnerCertificateIdentityScope
           if (scope) {
             const [intent] = await tx
