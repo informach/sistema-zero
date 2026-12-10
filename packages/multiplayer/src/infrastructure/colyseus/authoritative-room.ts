@@ -530,16 +530,20 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const runtime = this.#runtime
       if (!runtime || this.#ending || !runtime.durability.durable) return
       try {
-        const captured = await runtime.authority.capture()
-        this.#lastCheckpointAt = now()
-        this.#lastCheckpointSeq = captured.snapshot.seq
-        await runtime.durability.checkpoint(captured, true)
+        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime), true)
       } catch (error) {
         log('room.checkpoint_failed', {
           roomId: this.roomId,
           name: error instanceof Error ? error.name : 'unknown',
         })
       }
+    }
+
+    async #captureCheckpoint(runtime: RoomRuntime) {
+      const captured = await runtime.authority.capture()
+      this.#lastCheckpointAt = now()
+      this.#lastCheckpointSeq = captured.snapshot.seq
+      return captured
     }
 
     /** Checkpoint periódico: falhou, o último bom continua valendo. */
@@ -551,9 +555,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (runtime.authority.seq === this.#lastCheckpointSeq) return
       this.#lastCheckpointAt = now()
       try {
-        const captured = await runtime.authority.capture()
-        this.#lastCheckpointSeq = captured.snapshot.seq
-        await runtime.durability.checkpoint(captured)
+        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime))
       } catch (error) {
         log('room.checkpoint_failed', {
           roomId: this.roomId,
@@ -845,7 +847,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         await this.#confirming
         await runtime.durability.commit()
         try {
-          await runtime.durability.checkpoint(await runtime.authority.capture(), true)
+          await runtime.durability.checkpoint(() => runtime.authority.capture(), true)
         } catch (error) {
           log('room.transfer_checkpoint_failed', {
             roomId: this.roomId,
