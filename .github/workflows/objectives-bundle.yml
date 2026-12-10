@@ -26,28 +26,24 @@ jobs:
             packages
             patches
             scripts
+            docs
+            experiments
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: bun install --frozen-lockfile
-      - name: Preparar a fonte anterior, preservando as dependências idênticas
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Preparar a staging conciliada com instalação independente
         shell: bash
         run: |
           set -euo pipefail
           baseline_dir="$RUNNER_TEMP/sz-objectives-bundle-reference"
-          git -c gc.auto=0 -c maintenance.auto=false worktree add --no-checkout --detach "$baseline_dir" 58af7ce9b5
-          git -C "$baseline_dir" sparse-checkout set packages patches
+          git -c gc.auto=0 -c maintenance.auto=false worktree add --no-checkout --detach "$baseline_dir" a395dd944bf2a063a5173c517fce477043789251
+          git -C "$baseline_dir" sparse-checkout set packages patches docs scripts experiments
           git -C "$baseline_dir" checkout
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$baseline_dir/node_modules"
-          for package_dir in "$GITHUB_WORKSPACE"/packages/*; do
-            package_name="$(basename "$package_dir")"
-            if [ -d "$package_dir/node_modules" ] && [ -d "$baseline_dir/packages/$package_name" ]; then
-              ln -s "$package_dir/node_modules" "$baseline_dir/packages/$package_name/node_modules"
-            fi
-          done
+          (cd "$baseline_dir" && bun install --frozen-lockfile --ignore-scripts)
       - name: Medir os dois bundles com o mesmo compilador e compressão
         run: bun --no-env-file scripts/ci/measure-objective-check-bundle.mjs "$RUNNER_TEMP/sz-objectives-bundle-reference" "$GITHUB_WORKSPACE" output/objectives-bundle.json
       - uses: actions/upload-artifact@v4

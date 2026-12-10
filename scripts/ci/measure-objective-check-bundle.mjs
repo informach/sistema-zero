@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdir, realpath, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
 
@@ -17,20 +17,58 @@ const git = (directory, ...args) =>
   execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim()
 const referenceCommit = git(reference, 'rev-parse', 'HEAD')
 const candidateCommit = git(candidate, 'rev-parse', 'HEAD')
-// Dependencies and shared Core resolve through the same immutable installation.
-// Refuse a comparison if these inputs changed instead of silently mixing versions.
+// Compare the reconciled source trees with independent frozen installations.
+// Core source/exports are part of the feature being measured, not a dependency pin.
 git(
   candidate,
   'diff',
-  '--exit-code',
+  '--quiet',
   referenceCommit,
   candidateCommit,
   '--',
   'package.json',
   'bun.lock',
-  'packages/core',
-  'packages/studio/package.json',
 )
+const dependencyFields = [
+  'dependencies',
+  'devDependencies',
+  'peerDependencies',
+  'optionalDependencies',
+]
+async function dependencyPins(directory, packageName) {
+  const manifest = JSON.parse(
+    await readFile(path.join(directory, 'packages', packageName, 'package.json'), 'utf8'),
+  )
+  return Object.fromEntries(
+    dependencyFields.map((field) => [
+      field,
+      Object.fromEntries(
+        Object.entries(manifest[field] ?? {}).sort(([left], [right]) => left.localeCompare(right)),
+      ),
+    ]),
+  )
+}
+for (const packageName of ['core', 'studio']) {
+  const before = await dependencyPins(reference, packageName)
+  const after = await dependencyPins(candidate, packageName)
+  if (JSON.stringify(before) !== JSON.stringify(after))
+    throw new Error(`Dependency pins differ for ${packageName}; the comparison is not controlled`)
+}
+async function resolvedCore(directory) {
+  const resolved = await realpath(
+    Bun.resolveSync(
+      '@sistemazero/core/learning',
+      path.join(directory, 'packages/studio/src/blockly'),
+    ),
+  )
+  const core = await realpath(path.join(directory, 'packages/core'))
+  const relative = path.relative(core, resolved)
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative))
+    throw new Error('Studio must resolve Core inside its own worktree')
+  return path.relative(directory, resolved)
+}
+const referenceCore = await resolvedCore(reference)
+const candidateCore = await resolvedCore(candidate)
 async function measure(directory) {
   const result = await Bun.build({
     entrypoints: [path.join(directory, 'packages/studio/src/blockly/projectCheckAuthoring.ts')],
@@ -57,7 +95,7 @@ if (before.sha256 === after.sha256)
   throw new Error('Identical artifacts: verify that the two source versions were actually measured')
 const fields = ['bytes', 'gzipBytes', 'brotliBytes']
 const report = {
-  version: 1,
+  version: 2,
   bun: Bun.version,
   node: process.versions.node,
   contract: {
@@ -66,9 +104,12 @@ const report = {
     minify: true,
     splitting: false,
     exportedLibrary: true,
+    independentFrozenInstallations: true,
+    identicalDependencyPins: ['package.json', 'bun.lock', 'core', 'studio'],
+    coreSourceMayDiffer: true,
   },
-  reference: { commit: referenceCommit, ...before },
-  candidate: { commit: candidateCommit, ...after },
+  reference: { commit: referenceCommit, resolvedCore: referenceCore, ...before },
+  candidate: { commit: candidateCommit, resolvedCore: candidateCore, ...after },
   delta: Object.fromEntries(
     fields.map((field) => [
       field,
