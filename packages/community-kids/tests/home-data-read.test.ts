@@ -4,7 +4,12 @@ import { readHomeLearningData } from '../src/lib/home-data-read'
 import { homeModel } from '../src/lib/home-model'
 
 async function load(
-  options: { failAttempts?: boolean; tombstones?: boolean; oldWork?: boolean } = {},
+  options: {
+    failAttempts?: boolean
+    tombstones?: boolean
+    oldWork?: boolean
+    board?: boolean
+  } = {},
 ) {
   const calls: { path: string; opts?: CallOpts }[] = []
   const read = async <T>(path: string, opts?: CallOpts): Promise<GatewayResponse<T>> => {
@@ -13,9 +18,18 @@ async function load(
     let body: unknown =
       path === '/members/courses'
         ? { viewMode: 'study', courses: [] }
-        : path === '/members/activity-attempts'
+        : path === '/members/activity-attempts' || path === '/members/pensa/boards'
           ? []
           : {}
+    if (path === '/members/pensa/boards' && options.board)
+      body = [
+        {
+          id: '11111111-1111-4111-8111-111111111111',
+          title: 'Minha ideia livre',
+          revision: 1,
+          updatedAt: '2026-12-10T12:00:00Z',
+        },
+      ]
     if (path.startsWith('/members/creations/'))
       body = {
         items:
@@ -64,4 +78,12 @@ test('falha parcial e índice incompleto não comprovam estreia', async () => {
   expect(homeModel((await load({ failAttempts: true })).result.sources).state).toBe('unavailable')
   expect(homeModel((await load({ tombstones: true })).result.sources).state).toBe('unavailable')
   expect(homeModel((await load()).result.sources).state).toBe('start')
+})
+
+test('o quadro livre do Pensa entra no histórico sem depender do planejador com IA', async () => {
+  const { result, calls } = await load({ board: true })
+  const model = homeModel(result.sources)
+  expect(model.state).toBe('resume')
+  expect(model.primary?.title).toBe('Minha ideia livre')
+  expect(calls.some((call) => call.path === '/members/pensa/projects')).toBe(false)
 })

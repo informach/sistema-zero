@@ -17,6 +17,7 @@ const Page = z.object({
     ]),
   ),
   nextCursor: z.string().nullable().optional(),
+  restarted: z.boolean().optional(),
 })
 type Item = { itemId: string; name: string }
 
@@ -58,7 +59,7 @@ export function ArchiveItems({
       setItems((previous) => [
         ...new Map(
           [
-            ...previous,
+            ...(page.restarted ? [] : previous),
             ...page.items.flatMap((item) =>
               'name' in item && !item.deletedAt ? [{ itemId: item.itemId, name: item.name }] : [],
             ),

@@ -1,17 +1,19 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
-import type { CreationToolView } from '@sistemazero/member-shell/lib/types'
-import { ArrowUpRight, ChevronRight, Gamepad2, type LucideIcon } from 'lucide-react'
+import { PensaBoardListSchema } from '@sistemazero/core/pensa'
+import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { z } from 'zod'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
+import { listOwnCreationIndex } from '@/server/own-creation-index'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 import { ArchiveItems } from './archive-items'
+import { CreatorGalleryCard as GaleriaCard } from './creator-gallery-card'
 
 const workspaces: {
   id: CreativeToolId
-  tool: CreationToolView
+  tool: 'studio' | 'pinta' | 'molda'
   title: string
   parameter: string
 }[] = [
@@ -20,82 +22,41 @@ const workspaces: {
   { id: 'molda', tool: 'molda', title: 'Criações do Molda', parameter: 'criacao' },
 ]
 
-/**
- * O ícone do cartão é o da oficina (`TOOL_SIGNATURE`), salvo onde a tela-modelo mostra
- * o que ESTÁ dentro dela: os jogos do Estúdio levam o controle, e não o ladrilho da
- * oficina, que continua no cartão "Prontas para criar".
- */
-const ICONE_DOS_TRABALHOS: Partial<Record<CreativeToolId, LucideIcon>> = {
-  'estudio-completo': Gamepad2,
-}
-
-/**
- * Uma galeria da criança, vestindo a COR da oficina — a mesma do card no Criar. No
- * desenho das telas-modelo (11/09/2026) a cor é um ladrilho SÓLIDO ao lado do título
- * (ícone na tinta da oficina, escura no âmbar do Pensa), os trabalhos são pílulas
- * cinza-claras com a seta, e o link do rodapé é o azul dos links.
- */
-function GaleriaCard({
-  id,
-  title,
-  linkLabel,
-  children,
-  editable = true,
-}: {
-  id: CreativeToolId
-  title: string
-  linkLabel: string
-  editable?: boolean
-  children: ReactNode
-}) {
-  const oficina = TOOL_SIGNATURE[id]
-  const Icone = ICONE_DOS_TRABALHOS[id] ?? oficina.icone
-  return (
-    <div className="kids-carta flex flex-col p-6">
-      <h3 className="sz-display flex items-center gap-3 text-[1.375rem]">
-        <span
-          aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-[0.625rem]"
-          style={{ backgroundColor: oficina.fundo, color: oficina.fg }}
-        >
-          <Icone className="size-5" />
-        </span>
-        {title}
-      </h3>
-      <div className="flex-1">{children}</div>
-      {/* 32px com mouse e 44px no toque: no modelo o link encosta nas pílulas (17px de
-          tinta a tinta), e a altura de toque cheia só faz sentido para o dedo. */}
-      {editable ? (
-        <Link
-          prefetch={false}
-          href={oficina.href}
-          className="inline-flex min-h-8 w-fit items-center gap-1 font-extrabold text-[0.9375rem] text-primary hover:underline any-pointer-coarse:min-h-11"
-        >
-          {linkLabel}
-          <ChevronRight className="size-4" aria-hidden />
-        </Link>
-      ) : (
-        <p className="mt-3 text-sm text-muted-foreground">
-          Seu acervo continua guardado. A edição depende do acesso à ferramenta.
-        </p>
-      )}
-    </div>
-  )
-}
-
 /** A pílula de um trabalho: cinza-clara, o nome à esquerda e a seta à direita. */
 const PILULA =
   'flex min-h-11 items-center justify-between gap-3 rounded-[0.625rem] bg-background px-4 py-2 font-semibold text-[0.9375rem] transition-colors hover:bg-muted'
 
-export async function CreatorWorks({ available }: { available: CreativeToolId[] }) {
-  const [groups, plans, session] = await Promise.all([
+export async function CreatorWorks({
+  available,
+  plannerAvailable = false,
+}: {
+  available: CreativeToolId[]
+  plannerAvailable?: boolean
+}) {
+  const [groups, plans, session, boardResponse] = await Promise.all([
     Promise.all(
       workspaces.map(async (space) => {
-        const response = await shell.members.listCreationsReadonly(space.tool).catch(() => null)
+        const result = await listOwnCreationIndex(space.tool, 24).catch(() => null)
+        const parsed = z
+          .object({
+            items: z.array(
+              z.union([
+                z.object({
+                  itemId: z.string(),
+                  name: z.string(),
+                  deletedAt: z.string().nullable().optional(),
+                }),
+                z.object({ itemId: z.string(), deletedAt: z.string() }),
+              ]),
+            ),
+            nextCursor: z.string().nullable().optional(),
+          })
+          .safeParse(result?.status === 200 ? result.body : null)
+        const response = parsed.success ? { status: 200, body: parsed.data } : null
         return { ...space, response }
       }),
     ),
-    available.includes('pensa')
+    plannerAvailable
       ? shell.gateway
           .gatewayFetchReadonly<import('@sistemazero/core/pensa').PensaProjectListItem[]>(
             '/members/pensa/projects',
@@ -104,7 +65,13 @@ export async function CreatorWorks({ available }: { available: CreativeToolId[] 
           .catch(() => null)
       : null,
     getSession(),
+    shell.gateway
+      .gatewayFetchReadonly('/members/pensa/boards', { timeoutMs: 1500 })
+      .catch(() => null),
   ])
+  const boards = PensaBoardListSchema.safeParse(
+    boardResponse?.status === 200 ? boardResponse.body : null,
+  )
   return (
     <section aria-labelledby="creator-works-heading">
       <KidsSectionHeader
@@ -150,8 +117,34 @@ export async function CreatorWorks({ available }: { available: CreativeToolId[] 
             </GaleriaCard>
           )
         })}
-        {available.includes('pensa') ? (
-          <GaleriaCard id="pensa" title="Planos do Pensa" linkLabel="Abrir meus planos">
+        <GaleriaCard
+          id="pensa"
+          title="Ideias do Pensa"
+          linkLabel="Abrir minhas ideias"
+          editable={available.includes('pensa')}
+        >
+          {boards.success && session ? (
+            <ArchiveItems
+              key={`${session.id}:boards`}
+              viewerId={session.id}
+              tool="pensa"
+              initialItems={boards.data.map((board) => ({ itemId: board.id, name: board.title }))}
+              editorHref={available.includes('pensa') ? '/pensa' : null}
+              parameter="quadro"
+            />
+          ) : (
+            <p role="status">
+              Não conseguimos consultar suas ideias agora. Abra Criar novamente para tentar de novo.
+            </p>
+          )}
+        </GaleriaCard>
+        {plannerAvailable ? (
+          <GaleriaCard
+            id="pensa"
+            title="Planos do Pensa"
+            linkLabel="Abrir meus planos"
+            href="/pensa?modo=planos"
+          >
             {plans?.status !== 200 || !plans.body ? (
               <p role="status" className="mt-5 mb-1.5 font-semibold text-muted-foreground text-sm">
                 Não conseguimos consultar seus planos agora.

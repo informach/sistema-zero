@@ -59,7 +59,7 @@ ampliada NÃO deve ser publicada antes da separação comunitária de adultos e 
 - [ ] Implementar ranking opcional a partir de 11 e separar adultos e menores;
   manter XP e histórico. Oferecer acesso em Meu espaço.
 - [ ] Corrigir avisos de idade, incluir aviso dispensável aos 25 e manter acesso.
-- [ ] Integrar os contratos publicados pela frente de ferramentas, sem copiar
+- [x] Integrar os contratos publicados pela frente de ferramentas, sem copiar
   alterações em andamento do outro worktree.
 - [ ] Validar em navegador real as sete faixas, primeiro acesso, retomada e
   conclusão, em desktop/tablet/celular. Conferir teclado, toque e leitura em voz alta.
@@ -108,3 +108,14 @@ Apresentações de Criar, Meu espaço, Comunidade, Oficinas, Recados, Ajuda, Cer
 Review reviews-003: um achado médio corrigido (aviso25 não deve depender de comunidade/produtos). Kids24 testes, Messaging6 e Biome passaram; tiposKids passaram novamente após todas as correções.
 
 A frente de editores publicou83bffdb85d e aec9c9b60c. A integração passa a ser lote5 separado, antes das regras de comunidade/autoria/ranking e migrations do lote6; lote7 será a qualificação integrada/fullreview. Não copiar alterações sujas do outro worktree.
+
+
+## Lote 5 Integração dos editores
+
+Commits publicados integrados por mergebd281908d5, preservando contexto/preferências/menu. Inclui0315/0316, Pensaquadro independente de IA, apoios nativos e qualificações de estudo da equipe; nenhum arquivo sujo copiado. Início eCriar agora consultam metadados de quadros Pensa e conservam planejador separado.
+
+Corrigido bug descoberto na integração: updatesparciais deplatform agora mesclam apenas campos enviados emSQLatômico, em vez de apagar outros apoios. Novo testeSQLconcorrente falhou antesepassou apósfix, inclusive false explícito. PostgreSQLreal:10preferências+6Pensa+1migrationessencialsemSkip. Coretipos+46testespassaram. Membros tipos passaram. Kids tipos passaram após atualizar linksworkspace com buninstall--frozen-lockfile; tiposKids passaram novamente após o último ajuste de cursor.
+
+Acervo seguefonteprivadadoMembers: índicelegado, NativeFreecanônico ou Pinta causal. Usa protocolospúblicos existentes e recibosatuais; não mistura gerações, não baixa blobs, não renova cookiesSSR. Página causal prende cursoràépoca; mudança deepocaou adoção doprotocolo reiniciaalistagem. Pausae falha nunca viram primeira visita. Reviews004 (rodapéPlanos) e005 (Pintacausal) resolvidos/revalidados. Kids16testesdirigidospassaram; revisor também30contratoscausais e18NativeFree, BFF23.
+
+Para limitar a revisão de cada mudança de autorização, os próximos lotes separam:6Realizadornaautoria/SQL,7coortescomunitárias,8rankingopcional,9qualificaçãointegrada/navegador/CI/fullreview. Tudo continua bloqueado para publicaçãoaté a revisãofinal.

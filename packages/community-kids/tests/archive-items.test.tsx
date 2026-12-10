@@ -56,3 +56,29 @@ test('uma falha ao carregar a próxima página conserva o que já foi encontrado
     '/pinta?desenho=a',
   )
 })
+
+test('reinício de época substitui os itens da página antiga', async () => {
+  globalThis.fetch = Object.assign(
+    mock(async () =>
+      Response.json({
+        items: [{ itemId: 'novo', name: 'Nova época' }],
+        nextCursor: null,
+        restarted: true,
+      }),
+    ),
+    { preconnect: originalFetch.preconnect },
+  )
+  const view = render(
+    <ArchiveItems
+      initialItems={[{ itemId: 'antigo', name: 'Época anterior' }]}
+      nextCursor="pinta-causal.cursor"
+      tool="pinta"
+      viewerId="perfil"
+      editorHref="/pinta"
+      parameter="desenho"
+    />,
+  )
+  fireEvent.click(view.getByRole('button', { name: 'Ver mais trabalhos' }))
+  await waitFor(() => expect(view.getByText('Nova época')).toBeTruthy())
+  expect(view.queryByText('Época anterior')).toBeNull()
+})

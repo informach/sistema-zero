@@ -2,8 +2,9 @@ import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { readKidsPlatformPreferences } from '@sistemazero/core/kids-platform'
-import { PensaProjectListItemSchema } from '@sistemazero/core/pensa'
+import { PensaBoardListSchema, PensaProjectListItemSchema } from '@sistemazero/core/pensa'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
+import { hasTool } from '@sistemazero/member-shell/lib/learner-tools'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import type { GatewayModule } from '@sistemazero/member-shell/server/gateway'
 import { z } from 'zod'
@@ -16,6 +17,10 @@ interface HomeReaders {
   read: Read
   tracks: () => Promise<LearnerTracksView | null>
   creative: typeof getCreativeTools
+  cloudIndex?: (
+    tool: 'studio' | 'pinta' | 'molda',
+    limit: number,
+  ) => Promise<{ status: number; body: unknown }>
 }
 
 const safe = async <T>(read: () => Promise<T>): Promise<T | null> => {
@@ -50,12 +55,15 @@ async function cloudRead(
   read: Read,
   space: (typeof CLOUD)[number],
   editable: boolean,
+  cloudIndex?: HomeReaders['cloudIndex'],
 ): Promise<HomeCreationRead> {
   const result = await safe(() =>
-    read(`/members/creations/${space.tool}`, {
-      ...options,
-      query: { limit: 4 },
-    }),
+    cloudIndex
+      ? cloudIndex(space.tool, 4)
+      : read(`/members/creations/${space.tool}`, {
+          ...options,
+          query: { limit: 4 },
+        }),
   )
   const page = creationPage.safeParse(result?.status === 200 ? result.body : null)
   if (!page.success) return { items: [], complete: false }
@@ -102,11 +110,29 @@ async function pensaRead(read: Read): Promise<HomeCreationRead> {
   }
 }
 
+async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRead> {
+  const result = await safe(() => read('/members/pensa/boards', options))
+  const boards = PensaBoardListSchema.safeParse(result?.status === 200 ? result.body : null)
+  if (!boards.success) return { items: [], complete: false }
+  return {
+    complete: true,
+    items: boards.data.map((board) => ({
+      kind: 'creation',
+      title: board.title,
+      updatedAt: board.updatedAt,
+      href: editable ? `/pensa?quadro=${encodeURIComponent(board.id)}` : '/criar#acervo',
+      description: 'Sua ideia guardada no Pensa.',
+      coverImageUrl: null,
+    })),
+  }
+}
+
 /** Metadados apenas: nenhum editor, blob, instalação, tentativa ou projeto é criado no Início. */
 export async function readHomeLearningData({
   read,
   tracks: readTracks,
   creative: readCreative,
+  cloudIndex,
 }: HomeReaders) {
   const [collection, tracks, creative, attemptResponse, preferenceResponse] = await Promise.all([
     safe(() =>
@@ -136,8 +162,9 @@ export async function readHomeLearningData({
     tools.filter((tool) => tool.state === 'available').map((tool) => tool.id),
   )
   const reads = await Promise.all([
-    ...CLOUD.map((space) => cloudRead(read, space, availableIds.has(space.id))),
-    ...(availableIds.has('pensa') ? [pensaRead(read)] : []),
+    ...CLOUD.map((space) => cloudRead(read, space, availableIds.has(space.id), cloudIndex)),
+    boardRead(read, availableIds.has('pensa')),
+    ...(creative?.learner && hasTool(creative.learner, 'pensa') ? [pensaRead(read)] : []),
   ])
   if (
     !creative ||

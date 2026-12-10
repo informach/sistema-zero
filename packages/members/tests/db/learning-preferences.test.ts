@@ -277,6 +277,31 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await repo.getPreferences(context)).platform).toBeUndefined()
       expect((await repo.getPreferences(context)).creatorTools.tools.studio).toEqual(studio)
     })
+    test('duas preferências da plataforma não apagam uma à outra ao salvar em paralelo', async () => {
+      const context = adult(),
+        repo = repository()
+      await repo.setPlatformPreference(context, {
+        platform: { version: 1, largeControls: true, goal: 'explore' },
+      })
+      await Promise.all([
+        repo.setPlatformPreference(context, { platform: { version: 1, trackView: 'list' } }),
+        repo.setPlatformPreference(context, { platform: { version: 1, reducedMotion: true } }),
+        repo.setPlatformPreference(context, {
+          platform: { version: 1, age25NoticeDismissed: true },
+        }),
+      ])
+      expect((await repo.getPreferences(context)).platform).toEqual({
+        version: 1,
+        largeControls: true,
+        goal: 'explore',
+        trackView: 'list',
+        reducedMotion: true,
+        age25NoticeDismissed: true,
+      })
+      await repo.setPlatformPreference(context, { platform: { version: 1, largeControls: false } })
+      expect((await repo.getPreferences(context)).platform?.largeControls).toBe(false)
+      expect((await repo.getPreferences(context)).platform?.reducedMotion).toBe(true)
+    })
     test('patch da plataforma conserva campos futuros e recusa downgrade', async () => {
       const context = adult(),
         repo = repository()
@@ -291,7 +316,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         version: 1,
         tools: {},
         keep: 'root',
-        platform: { version: 1, reducedMotion: true, future: 'keep' },
+        platform: { version: 1, trackView: 'path', reducedMotion: true, future: 'keep' },
       })
       await seedJson(context, { version: 1, tools: {}, platform: { version: 2, future: 'keep' } })
       await expect(

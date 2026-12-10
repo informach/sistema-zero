@@ -43,7 +43,8 @@ export class InMemoryLearningPreferencesRepository implements LearningPreference
   async setPlatformPreference(context: LearningStorageContext, input: KidsPlatformPreferencePatch) {
     const { platform } = KidsPlatformPreferencePatchSchema.parse(input)
     if (platform === null) this.platform.delete(this.key(context))
-    else this.platform.set(this.key(context), platform)
+    else
+      this.platform.set(this.key(context), { ...this.platform.get(this.key(context)), ...platform })
     return this.getPreferences(context)
   }
   async setCreatorToolPreference(

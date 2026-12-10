@@ -11,7 +11,7 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>
 
-/** Nenhum corpo escolhe identidade, idade ou permissões. PUT substitui só os campos conhecidos. */
+/** Nenhum corpo escolhe identidade, idade ou permissões. PUT atualiza somente os campos enviados; null remove o namespace. */
 export const KidsPlatformPreferencePatchSchema = z.strictObject({
   platform: KidsPlatformPreferencesSchema.nullable(),
 })
@@ -32,13 +32,3 @@ export function readKidsPlatformPreferences(
   const parsed = KidsPlatformPreferencesSchema.strip().safeParse(value)
   return parsed.success ? parsed.data : undefined
 }
-
-export const KIDS_PLATFORM_PREFERENCE_KEYS = [
-  'version',
-  'trackView',
-  'largeControls',
-  'reducedMotion',
-  'ranking',
-  'goal',
-  'age25NoticeDismissed',
-] as const

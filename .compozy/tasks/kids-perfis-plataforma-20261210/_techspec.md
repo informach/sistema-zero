@@ -28,3 +28,19 @@ Diff não commitado desdea1d7ae0ba0. Core pages.ts tem linguagem porfaixa para C
 PlatformFrame no conteúdo usa provider comdisplaycontents para preservar altura dos editores. Apoios largeControls/reducedMotion persistidos porperfil, só alteram tela após confirmação; rootattrs restaurados na troca deperfil/desmontagem. CSS reduz movimento e hook compartilhado de avatar/quarto observa preferência além do sistema. Ajuda e Ouvir em todas idades. Preferência ranking é sóescolha, permissões/coortes terão execução backend no lote5. Lote4 não deve serpublicado isolado.
 
 Aviso dispensável no Início/Meu espaço começa aos25 reais do próprio perfilautenticado (/auth/me readonly, corpo com nascimento nunca passa a clientcomponent). Usa dias civisSãoPaulo. Não corta/migra acesso ou dados. E-mailopcional que jáexiste aos18 ganha informação18–24/continuidade25, mantém template/jobcontrato anterior (não envia nada duranteimplementação). Comunidade Faísca contém apenas orientação contextual, Explorador direciona Mural, demais linguagem porfaixa; autorização de conteúdo e coortes ficam lote5. Oficinas/Recados/Ajuda/Certificados/Quarto possuem mensagens adequadas; Recadosfalho não vira caixavazia.
+
+
+## Lote 5 — Integração publicada dos editores
+
+Merge bd281908d5 de aec9c9b60c (inclui83bffdb85d e QA4ad6b356fc), sem conflitos. Não copiou alteraçõesdirty. A frente de editores já possui qualificação e plano próprios emdocs/superpowers/plans/2026-12-10-perfis-ferramentas.md. Review deste lote prioriza pontos de integração: preservação de contexto/menu/preferências/plataforma, home-data-read e CreatorWorks com quadro Pensa livre independente de IA, autoria/namespace de acervo, shared types/rotas/composição e journal0315/0316. Não refazer superficialmente auditoria de265arquivos de outra frente; conferir contratos centrais publicados relevantes e nossos deltas desdec2cb5db014.
+
+Home lê PensaBoardListSchema em /members/pensa/boards, somente metadados, mesmo sem licença paraeditar. Planejador legado é consultado somente com a capacidade correspondente; continua separado de quadro livre. Criar recebe galeria de ideias e planos preservados.
+
+Achado da integração: lotes anteriores interpretavam a preferência platform como PATCH no cliente, mas SQL substituía todos campos conhecidos. Reproduzido em teste PostgreSQL: gravar visualização/movimento/dispensa25 emparalelo apagava largeControls/goal e outras escolhas. Corrigido contrato explícito de atualização somente dos campos enviados (null ainda limpa platform), JSONB merge atômico, fake alinhado, campos desconhecidos preservados e versões futuras ainda recusadas. Novo teste falhou antes e passou após fix;10 testes SQL reais de preferências passaram com todojournal0316 reaplicado.
+
+TiposCore passaram,46 testesCore(presentation28combinações+Pensa+Kids) e Kids26testesdirigidos passaram. SQLPensa6pass; testeisolado migrationessenciais requerTEST_DATABASE_URL e será reexecutado semskip. TiposKids/members emqualificação. Coortes/ranking/Realizadorautoria permanecem lote6, fullbrowser/CI lote7.
+
+
+### AdendoL5: fonte nativa e Pinta causal
+
+Helpers deacervo usam indicação dafonte. NativeFree.list viafactoryHMACvalidarecibo/ator e não renova cookies. Pinta409protocol-required consulta provaNativeFreeatual; conflitoPintacanonical indica portacanônica; CREATION_REOPEN_REQUIRED comfontelegacy explícita indicaV1causal. Factoriescausaispublicadasconferem token/sessão/provaSSR; transporte1500ms comsignal e adaptadorrefreshSSRsempreunavailable, semgravaçãocookie. SóGallerymetadata éprojetada. Cursoropacofazpin deepoca e fonte; querysóepoch/cursor. EstadohadCursorcomum separado permite reset ao adotarcausal. Pausasnãofazemfallback. MetadataBFFvalidaviewer eSIDdodocumento, depoisconsomeomesmoleitor. Reviews004e005 rechecadosresolvidos. ExportdebytesnãofoiprometidonaUI.

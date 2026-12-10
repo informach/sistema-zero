@@ -6,7 +6,6 @@ import {
 } from '@sistemazero/core/creator-tools'
 import { InvalidStateTransitionError, ValidationError } from '@sistemazero/core/errors'
 import {
-  KIDS_PLATFORM_PREFERENCE_KEYS,
   type KidsPlatformPreferencePatch,
   KidsPlatformPreferencePatchSchema,
   readKidsPlatformPreferences,
@@ -128,10 +127,6 @@ export class DrizzleLearningPreferencesRepository implements LearningPreferences
   async setPlatformPreference(context: LearningStorageContext, input: KidsPlatformPreferencePatch) {
     const { platform } = KidsPlatformPreferencePatchSchema.parse(input)
     const stored = learningPreferences.creatorToolPreferences
-    const knownKeys = sql`array[${sql.join(
-      KIDS_PLATFORM_PREFERENCE_KEYS.map((key) => sql`${key}`),
-      sql`, `,
-    )}]::text[]`
     return withLearningStorageWrite(
       this.db,
       context,
@@ -142,7 +137,7 @@ export class DrizzleLearningPreferencesRepository implements LearningPreferences
           platform === null
             ? sql`${stored} - 'platform'`
             : sql`jsonb_set(${stored}, '{platform}',
-            (coalesce(${stored}->'platform', '{}'::jsonb) - ${knownKeys})
+            coalesce(${stored}->'platform', '{}'::jsonb)
             || ${JSON.stringify(platform)}::jsonb, true)`
         const [row] = await tx
           .insert(learningPreferences)

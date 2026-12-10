@@ -128,7 +128,10 @@ export default async function CriarPage() {
               </p>
             }
           >
-            <CreatorWorks available={ordered.filter(opens).map((tool) => tool.id)} />
+            <CreatorWorks
+              available={ordered.filter(opens).map((tool) => tool.id)}
+              plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
+            />
           </Suspense>
         </div>
       ) : null}
