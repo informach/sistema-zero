@@ -5,6 +5,7 @@ and image cursors — keeping pygame-ce's own behaviour everywhere else.
 
     python -I packages/studio/scripts/python/test-pygame-bridge.py
 """
+import inspect
 import json
 import os
 import sys
@@ -41,6 +42,7 @@ def transport(header, payload):
 
 root = Path(__file__).resolve().parent
 _sz.configure(transport, None, str(root), checkpoint=lambda: None)
+native_draw_signature = inspect.signature(pygame.sprite.Group.draw)
 _szpygame.install(mission=True)
 
 # Initialization and the window --------------------------------------------------------------
@@ -245,6 +247,8 @@ assert screen.get_at((50, 60))[:3] == (255, 0, 0)
 pygame.display.flip()
 assert id(player) not in pose_ids(), 'custom enumeration has no SDK draw-identity promise'
 del group.sprites
+assert pygame.sprite.Group.draw.__name__ == 'draw'
+assert inspect.signature(pygame.sprite.Group.draw) == native_draw_signature
 
 # A fully clipped draw is absent; repeated draws at different positions are ambiguous.
 player.rect.center = (-100, -100)

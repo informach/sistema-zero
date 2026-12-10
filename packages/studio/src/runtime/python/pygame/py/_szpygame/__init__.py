@@ -13,6 +13,7 @@ run exactly as in the desktop library. Only the edges that touch the browser are
 A project with its own ``pygame.py`` (or ``pygame/``) keeps it: nothing here is installed then.
 """
 from collections import deque
+from functools import wraps
 
 from pgzero import _sz
 
@@ -69,8 +70,11 @@ def install(mission=False):
         # do not inherit an observation promise from a similarly shaped dict.
         members = (sprite.AbstractGroup.sprites, sprite.GroupSingle.sprites,
                    sprite.LayeredUpdates.sprites)
+        groups = (sprite.AbstractGroup, sprite.Group, sprite.GroupSingle,
+                  sprite.RenderUpdates, sprite.OrderedUpdates, sprite.LayeredUpdates,
+                  sprite.RenderPlain, sprite.RenderClear)
         for owner in (sprite.AbstractGroup, sprite.RenderUpdates, sprite.LayeredUpdates):
-            owner.draw = _observe_group_draw(owner.draw, members)
+            owner.draw = _observe_group_draw(owner.draw, members, groups)
     display, event, key, mouse, time = (pygame.display, pygame.event, pygame.key, pygame.mouse,
                                         pygame.time)
     for owner, names in ((pygame, ('init', 'quit')),
@@ -125,12 +129,16 @@ def install(mission=False):
     mixer.install(pygame)
 
 
-def _observe_group_draw(draw, member_methods):
+def _observe_group_draw(draw, member_methods, group_types):
+    @wraps(draw)
     def observed(group, surface, *args, **kwargs):
-        track = (surface is pygame.display.get_surface()
-                 and type(group).sprites in member_methods
-                 and type(group.spritedict) is dict)
-        members = group.sprites() if track else ()
+        group_type = type(group)
+        track = (group_type in group_types
+                 and 'sprites' not in vars(group)
+                 and group_type.sprites in member_methods
+                 and type(group.spritedict) is dict
+                 and surface is pygame.display.get_surface())
+        members = group_type.sprites(group) if track else ()
         if len(members) > MAX_TRACKED_SPRITES:
             raise RuntimeError('Muitos sprites gráficos para observar.')
         result = draw(group, surface, *args, **kwargs)

@@ -2487,3 +2487,28 @@ LayeredDirty e desenho direto permanecem sem promessa de associação de identid
 Capacidade python-pygame-group-draw-evidence-v1 no SDK original distingue a nova
 ponte. Core, Members e sessão verificam a mesma guarda de família gráfica.
 Provas positivas desktop/SDK hermético e tipos ainda pendentes.
+
+
+Prova positiva desktop e corpus48588486190 APROVADOS em9ee0be3282; o job
+pygame-bridge149301491154 confirmou os retornos/draws e as cercas de retenção.
+Focal48588486175 APROVADA:168 contratos (20+57+52+21+18), dois wrappers SQLite e
+tipos. Contratos gerados remotamente em48588484552/importados em8cacda863e:
+`12e995c172ffaf6f51daa6a76c6bb91395e231667cf86911380220ec6875f266`.
+Matriz48589661173 e imagem48589669283 em qualificação. A prova no navegador
+cresceu para12 cenários/252 observações (três famílias, quatro variantes), com
+modelos só compilados. Actor usa o loop real e apresentação explícita nas fases;
+nenhuma simulação de término. Ainda não é aceite final nem benchmark de latência.
+
+
+Revisão de não interferência: cd821fed2c/48592419142, job149315695068, reproduziu
+uma chamada extra a sprites() customizado pela observação. O controle falhou
+na contagem exata de chamadas; esse resultado não é erro do aluno. Restringir
+instrumentação aos tipos SDK conhecidos, sem override de instância, e preservar
+metadados/assinatura do método por wraps. Grupos customizados continuam rodando
+normalmente, sem inferência de identidade. Nova prova nativa/perfil em seguida.
+
+A fixture PNG do Actor usava por engano o hash de texto: bdc0d5551f corrige para
+hash binário. A imagem48589669283 foi cancelada sem aceite (o original-sdk já
+havia passado). A rodada48591622964 também foi cancelada antes do aceite para
+incluir a cerca de não interferência acima. Nenhuma delas qualifica o produtor
+final. O teste de tipos de8cac apontou a fixture, não a lógica do produto.
