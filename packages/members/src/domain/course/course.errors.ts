@@ -36,7 +36,7 @@ export class CourseMovedError extends DomainError {
     readonly courseSlug: string,
     readonly lessonId?: string,
   ) {
-    super('Este curso agora fica na Jornada do Criador, no endereço novo.')
+    super('Este curso mudou para um novo endereço.')
   }
 }
 
