@@ -113,6 +113,67 @@ describe('download protegido de materiais', () => {
     expect(refused.status).toBe(503)
     expect(refused.headers.get('location')).toBeNull()
   })
+  // Revisão da A4: o registro é S2S (sem os cabeçalhos da sessão). O BFF leva o app e os vínculos do
+  // token que ele verificou, para o Members decidir onde o curso vale (a trilha do Escola, o canônico
+  // da Jornada no Família). O 403 do Members segue cancelando o arquivo.
+  test('o registro leva o app e os vínculos da sessão verificada; a recusa ainda bloqueia o arquivo', async () => {
+    const link = { i: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', k: 'escola', r: 'professor' }
+    const ids = {
+      blockId: '11111111-1111-4111-8111-111111111111',
+      itemId: '22222222-2222-4222-8222-222222222222',
+      viewerId: user.id,
+      blockRevision: 'b'.repeat(32),
+    }
+    const tracked = new Request(`${request.url}?${new URLSearchParams(ids)}`)
+    const viewer = (extra: Record<string, unknown>) => ({ ...user, ...extra })
+    const call = (
+      who: Record<string, unknown>,
+      record: (input: unknown) => Promise<{ status: number; body: unknown }>,
+    ) =>
+      createShellRoutes({
+        session: { audience: 'adult', getSession: async () => who },
+        media: { requireUploadSession: async () => who },
+        members: {
+          resolveAttachment: async () => ({
+            status: 200,
+            body: {
+              label: 'Arquivo',
+              storageRef: 'https://files.example/projeto.zip',
+              fileType: 'application/zip',
+              sizeBytes: null,
+              readReceipt: readReceipt(),
+            },
+          }),
+          recordMaterialDownload: record,
+        },
+      } as never).attachmentDownload.GET(tracked, attachmentParams)
+    const sent: unknown[] = []
+    const ok = await call(viewer({ app: 'escola', institutions: [link] }), async (input) => {
+      sent.push(input)
+      return { status: 200, body: { required: true } }
+    })
+    expect(ok.status).toBe(302)
+    expect(sent).toHaveLength(1)
+    expect((sent[0] as { session?: unknown }).session).toEqual({
+      app: 'escola',
+      institutions: [link],
+    })
+    // Sessão sem app (o desktop de marketing): nada de sessão inventada, vale a régua de antes.
+    const old: unknown[] = []
+    await call(viewer({}), async (input) => {
+      old.push(input)
+      return { status: 200, body: { required: true } }
+    })
+    expect(old).toHaveLength(1)
+    expect('session' in (old[0] as object)).toBe(false)
+    const refused = await call(viewer({ app: 'familia', institutions: [] }), async () => ({
+      status: 403,
+      body: { error: { code: 'FORBIDDEN', message: 'Sem acesso.' } },
+    }))
+    expect(refused.status).toBe(403)
+    expect(refused.headers.get('location')).toBeNull()
+  })
+
   test('PDF externo não contorna a marca d’água pelo redirect do anexo', async () => {
     const res = await routes(
       'https://files.example/caderno.pdf?token=abc',

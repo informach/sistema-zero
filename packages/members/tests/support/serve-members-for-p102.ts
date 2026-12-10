@@ -9,7 +9,6 @@ import postgres from 'postgres'
 import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { openAccessRightsDatabase } from '../db/access-rights-database'
-import { publishKidsSeedForTest } from '../db/kids-journey-seed-fixture'
 
 function required(name: string) {
   const value = process.env[name]
@@ -35,8 +34,6 @@ const authInternalToken = required('P102_AUTH_INTERNAL_TOKEN')
 const database = await openAccessRightsDatabase(base.toString())
 let app: Awaited<ReturnType<typeof createApplication>> | undefined
 try {
-  // Sem a política Kids publicada, a materialização responde `not_ready` e a admissão não fecha.
-  await publishKidsSeedForTest(database.connection.db)
   // A porta livre é escolhida antes do app subir; se outro processo a pegar nesse intervalo
   // (Members e Hub sobem juntos), tenta outra.
   let port = 0

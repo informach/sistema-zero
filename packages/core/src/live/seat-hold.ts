@@ -127,6 +127,17 @@ export const LiveSeatHoldViewSchema = z.object({
   timeZone: z.string(),
   deliveryMode: z.string(),
   occurrencePriceCents: z.number().int().positive().nullable(),
+  /**
+   * A turma vendida com mínimo (`workshop-formation.ts`): quantas crianças pagas e o prazo de
+   * decisão, que entram no texto do ingresso. Ausente = a turma não depende de formação.
+   */
+  formation: z
+    .object({
+      minimumPaidSeats: z.number().int().min(1).max(40),
+      decisionAt: z.iso.datetime({ offset: true }),
+    })
+    .nullable()
+    .optional(),
   occurrences: z
     .array(
       z.object({

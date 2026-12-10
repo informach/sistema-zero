@@ -11,7 +11,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId: sid, authenticatedAt: 1800000000 },
+  regularSessionId: sid,
 }
 const body = {
   profileId: id,

@@ -42,7 +42,8 @@ mock.module('@/server/members', () => ({
     },
   }),
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
-  listPublishedTracksReadonly: async () => [],
+  // Trilhas por faixa (U2): Aprender lê os filhos (as faixas e os guias); sem rosto, o padrão.
+  listChildAvatarsReadonly: async () => null,
   // A venda avulsa do curso para pais (sem `salesOfferRef` nestes cenários).
   getSaleOfferReadonly: async () => null,
 }))
@@ -57,7 +58,15 @@ mock.module('@/server/creative-tools', () => ({
 mock.module('@/server/family-course-credits-routes', () => ({
   readOwnCourseCredits: async () => null,
 }))
-mock.module('@/server/shell', () => ({ shell: { hub: { getSpaceReadonly: async () => null } } }))
+mock.module('@/server/shell', () => ({
+  shell: {
+    hub: { getSpaceReadonly: async () => null },
+    // Trilhas por faixa (U2): as trilhas e as faixas de Aprender; sem leitura, só elas somem.
+    members: { bandTracksReadonly: async () => null, ageBandsReadonly: async () => null },
+  },
+}))
+// Sem sessão neste cenário: os guias das faixas dos filhos não aparecem.
+mock.module('@/server/session', () => ({ getSession: async () => null }))
 const aprender = (await import('../../src/app/(app)/aprender/page')).default
 const pacote = (await import('../../src/app/(app)/pacote/page')).default
 

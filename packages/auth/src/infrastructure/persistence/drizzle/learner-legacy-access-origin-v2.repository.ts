@@ -13,6 +13,7 @@ import type { Database } from './db'
 import { readLearnerLegacyOriginContext } from './learner-legacy-access-origin-context'
 import { readLegacyPrivateRegistration } from './learner-legacy-origin-facts'
 import { users } from './schema'
+import type { SupportSessionValidator } from './support-study-scope'
 
 /** Financial provenance only. Global Auth account fences apply to the private current actor; not to a family's historical payer. */
 export class DrizzleLearnerLegacyAccessOriginV2Repository
@@ -21,6 +22,8 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
+    /** Suporte na área da criança (08/12/2026): a régua da sessão `kids.support`. */
+    private readonly support?: SupportSessionValidator,
   ) {}
   async read(input: LearnerLegacyAccessOriginV2Request): Promise<LearnerLegacyAccessOriginV2Scope> {
     const request = LearnerLegacyAccessOriginV2RequestSchema.parse(input),
@@ -52,11 +55,18 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
             request.actor,
             new Date(started),
             beforeRead,
+            this.support,
           )
           let financialOrigin:
             | Extract<LearnerLegacyAccessOriginV2Scope, { state: 'resolved' }>['financialOrigin']
             | null = null
-          if (facts?.family)
+          if (facts?.requiresProfileAllocation)
+            financialOrigin = {
+              kind: 'profile_allocation',
+              accountId: null,
+              familyId: facts.family?.familyId ?? null,
+            }
+          else if (facts?.family)
             financialOrigin = {
               kind: 'family_legacy',
               accountId: facts.family.legacyAccountId,

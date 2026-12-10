@@ -29,3 +29,19 @@ export async function assertAdultNamespaceOpen(db: Pick<Database, 'execute'>, ac
   if (await isAdultNamespaceClosed(db, accountId))
     throw new ForbiddenError('Este acesso adulto foi encerrado.')
 }
+
+/**
+ * Cerca de um escritor adulto que não passa pela trava do dono (Reviews046, 002, 07/12/2026): a
+ * trava da conta, a primeira da purga adulta, e o namespace aberto. O escritor que esperou a purga
+ * e chega depois do recibo é recusado. Use só para o sujeito adulto; a criança de UUID igual é
+ * outro sujeito.
+ */
+export async function fenceAdultAccountWrite(
+  tx: Pick<Database, 'execute'>,
+  accountId: string,
+): Promise<void> {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
+  )
+  await assertAdultNamespaceOpen(tx, accountId)
+}

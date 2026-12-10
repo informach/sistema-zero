@@ -1,11 +1,13 @@
 'use client'
 
+import type { CreatorPresentationResolution } from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
   StudioMoldaLibraryAdapter,
+  StudioMultiplayerOnline,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
   StudioTaskSession,
@@ -14,6 +16,7 @@ import type {
 } from '@sistemazero/studio'
 import { useStudioRuntimeAuthority } from '@sistemazero/studio/runtime-authority'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import {
   assertPensaJavaScriptProject,
@@ -44,7 +47,11 @@ export function StudioFullEditor({
   tutor,
   theme,
   tier,
+  extensionPresentation,
   showExamples,
+  multiplayerLab,
+  multiplayerOnline,
+  recordedSpeechAllowed = false,
   professional,
   taskSession,
   pintaLibrary,
@@ -63,7 +70,16 @@ export function StudioFullEditor({
   tutor: StudioTutorConfig | undefined
   theme: 'light' | 'dark'
   tier: StudioTier
+  extensionPresentation?: Pick<
+    CreatorPresentationResolution,
+    'offeredIds' | 'initialIds' | 'detail'
+  >
   showExamples: boolean
+  multiplayerLab?: boolean
+  /** A sala online do laboratório (só com `multiplayerLab`): as rotas do BFF deste app. */
+  multiplayerOnline?: StudioMultiplayerOnline
+  /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
+  recordedSpeechAllowed?: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
   pintaLibrary: StudioPintaLibraryAdapter | undefined
@@ -251,6 +267,10 @@ export function StudioFullEditor({
     )
   }
 
+  // A Cena Viva da faixa (C7b-a): o jeito da Faísca (só Blocos) num projeto da Cena Viva, as
+  // palavras do Explorador. O Estúdio fixa isso na montagem; o editor remonta a cada projeto.
+  const cena = cenaVivaEditorSetup(tier.cenaViva, state.project)
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       {pythonUnavailable && (
@@ -290,12 +310,21 @@ export function StudioFullEditor({
                 ? pythonAllowedExtensions
                 : tier.allowedExtensions
             }
+            extensionPresentation={
+              state.project.programmingLanguage === 'python' ? undefined : extensionPresentation
+            }
             editingAccess={pythonUnavailable ? 'observer' : undefined}
             runtimeEnvironment={pythonUnavailable ? undefined : runtime.environment}
-            allowedModes={tier.allowedModes}
+            allowedModes={cena.blocksOnly ? ['blocks'] : tier.allowedModes}
             allowLevelReveal={tier.allowLevelReveal}
-            // O passeio de primeiros passos (D6) é só daqui, do Estúdio livre: aula e oficina não.
-            features={{ professional, firstStepsTour: true }}
+            // O passeio de primeiros passos (D6) é só daqui, do Estúdio livre: aula e oficina não
+            // (o jeito da Faísca o desliga sozinho, ele é todo em texto).
+            features={{
+              professional,
+              firstStepsTour: true,
+              faisca: cena.faisca,
+              blockWords: cena.blockWords,
+            }}
             onPromoteToPro={handlePromoteToPro}
             // Só com posse do Pinta e do Molda (produtos vendidos à parte): sem o adapter, sem botão.
             // Antes o "Editar o desenho" ia sempre e levava quem não tem o Pinta a uma tela bloqueada.
@@ -305,6 +334,9 @@ export function StudioFullEditor({
             moldaLibrary={moldaLibrary}
             teamLibrary={teamLibrary}
             showExamples={showExamples}
+            multiplayerLab={multiplayerLab}
+            multiplayerOnline={multiplayerOnline}
+            recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
           />
         )}

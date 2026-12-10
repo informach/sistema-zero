@@ -73,6 +73,9 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
               ...(query.after === undefined ? {} : { after: query.after }),
               ...(query.limit === undefined ? {} : { limit: query.limit }),
               ...(query.libraryId === undefined ? {} : { libraryId: query.libraryId }),
+              // O filtro pela faixa (U2): o serviço confere a faixa, o modo e a biblioteca.
+              ...(query.band === undefined ? {} : { band: query.band }),
+              ...(query.bandMode === undefined ? {} : { bandMode: query.bandMode }),
             },
             expires(headers),
           ),
@@ -83,6 +86,8 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
               after: t.Optional(t.String({ maxLength: 600 })),
               limit: t.Optional(t.String()),
               libraryId: t.Optional(Uuid),
+              band: t.Optional(t.String({ maxLength: 20 })),
+              bandMode: t.Optional(t.String({ maxLength: 20 })),
             },
             { additionalProperties: false },
           ),

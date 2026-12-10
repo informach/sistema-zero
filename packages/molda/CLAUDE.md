@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/molda
 
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
 ## Bloco de aula: `./scene-document` e `./lesson` (29/11/2026)
 
 O bloco `molda` da aula (core `molda-block.ts`, members `molda-submission`). Sem documento no

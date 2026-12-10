@@ -1,5 +1,277 @@
 # CLAUDE.md — @sistemazero/core
 
+## Classificação completa de dificuldade e BNCC (09/12/2026)
+
+- `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades
+  versionadas, incluindo 28 bancos e suas 336 questões. `pedagogical-review.ts` valida o catálogo;
+  consultas exigem namespace + key e devolvem cópias. Não reexportar no barrel público/infantil.
+- `pedagogical-review-catalog.ts` compartilha as regras sem importar dados. O Admin usa
+  `pilot-pedagogical-review.ts`, recortado da mesma fonte `piloto-pecas.json`, para classificar os
+  nove modelos. Nunca puxar o catálogo completo ou os bancos reservados pelo módulo do piloto.
+  `missao-saber-pilot-review.test.ts` confere paridade e a separação dos bundles de autoria/aluno.
+- Cada vínculo BNCC tem código válido, evidência e chaves de etapas reais. São vínculos parciais;
+  `bncc: []` com justificativa expressa ausência de correspondência direta, nunca pendência oculta.
+  Não atribuir códigos pelo título, pelo ano, pelo motor ou por uma operação auxiliar isolada.
+- `reviewedContentSha256` congela o conteúdo examinado, incluindo variantes, soluções e faixa.
+  `scripts/missao-saber/review-content.ts` exclui só os metadados BNCC/classificações acrescentados
+  pela própria revisão. Os geradores nunca renovam os hashes: mudança exige nova leitura editorial.
+- O inventário e as quatro tabelas em `expansao-missao-saber/` são determinísticos; gerar e conferir
+  com `generate-review-queue.ts` e `generate-classification-tables.ts`. O inventário falha diante
+  de item sem revisão, revisão órfã, conteúdo alterado ou evidência/código/questão inconsistente.
+- `MISSAO_SABER_CLASSIFICATION_REVISION = 2`; acervo usa fonte×100 + adaptação1 + editorial2,
+  e piloto/laboratórios/peças usam versão3. Preservar snapshots, identidades, políticas e soluções.
+  Atualizar manifestos não importa, não publica e não executa consolidação de banco da plataforma.
+
+## Dificuldade relativa à faixa e ao tema (09/12/2026)
+
+- Subpath `learning-difficulty`: básico/intermediário/avançado, intervalo ordenado e marcação
+  `pedagogicalClassifications` por `ageBand + topic`. `rubricVersion: 1`; `proposed` é proposta,
+  `reviewed` é revisão editorial, nunca validação com estudantes, domínio ou publicação.
+- Campo opcional em `ActivityRecord`/rascunho e `CourseBandMarkings`. Ausente/vazio é pendente;
+  não derivar do `record.levels` (referência curricular 0–12), de `courses.level` (legado global),
+  da idade, da duração, da interface ou dos apoios. Não materializar defaults em revisões antigas.
+- A projeção pública usa `toLearnerPedagogicalClassifications`: apenas `reviewed` da faixa explícita,
+  sem a justificativa privada da curadoria. Faixa nula não escolhe outra. Sem marcação aplicável,
+  omite o campo novo no DTO. No catálogo/player, a faixa é a referência do conteúdo; nas trilhas,
+  é a faixa efetiva da sessão. Exibir a faixa junto à dificuldade evita apresentar nível da pessoa.
+- A dificuldade não modifica `challenge` das trilhas (que continua referência à faixa seguinte),
+  autorização, repertório, apoios ou conclusão. Testes: `tests/learning-difficulty.test.ts`.
+
+## Catálogo autoral completo em manifestos (08/12/2026, lote 3)
+
+- `src/missao-saber/` é conteúdo editorial privado, sem export no entrypoint público.
+  Snapshot de 59 partes com hashes, origem e ledger fixos. O conversor não tem I/O e recebe a captura.
+- `scripts/missao-saber/generate.ts` gera 18 manifestos, índice e referências das trilhas em
+  `docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
+  `--check` confere bytes; `--activity=<id-fonte>` gera uma atividade avulsa.
+- 493 atividades (435 unidades do catálogo, 58 investigações), 3.308 itens preservados e
+  174 passos abertos; cinco bibliotecas de prática e cinco de avaliação reservada. Partes da mesma
+  biblioteca mantêm origem/chave; o importador acrescenta sem apagar o restante. Cada parte respeita
+  50 atividades e 2 MiB. Variantes doméstica/profissional conservam todos os dados da fonte.
+- `capture.ts --source=<checkout> --check` recaptura somente módulos puros da revisão fixada.
+  Conteúdo original alterado, identidade duplicada ou família reservada em treino impedem gerar.
+- A classificação inicial por faixa/área é explícita e editável; não inventa BNCC nem aprovação.
+  Testes percorrem todos os itens e soluções em `tests/missao-saber-converter.test.ts`.
+
+
+## Ampliação do acervo Missão Saber (08/12/2026, lotes 1–2)
+
+- Interações também aceitam `choice`, `numeric` e `justification`, com figuras declarativas
+  `graph`/`nets`. Soluções, aliases numéricos privados e rubricas não entram na projeção inicial.
+  O parser aceita notação brasileira, frações e unidades explícitas, sem executar expressões.
+- Justificativa enviada é `recorded`, nunca `passed`. `review` contém rubrica e, quando existe,
+  uma resposta de referência. Comprimento do texto é limite de entrada, não nota.
+- `variant.interactionPolicy?: {mode: mastery|practice|assessment}` aciona a política v3.
+  Ausência conserva as políticas antigas; justificativas também derivam v3. Prática e avaliação
+  exigem envio sintaticamente válido (`isActivityInteractionAnswered`), sem exigir acerto.
+  `saved` nunca conclui. A política v3 fixa aceitação por etapa; justificativas exigem `recorded`.
+- Avaliações têm dicas ocultas por padrão em `toLearnerActivityContent`; o serviço só solicita
+  `revealAssessmentHints` após concluir. Ocultar visualmente não substitui a projeção no servidor.
+- `learning?` conserva identidade editorial, habilidade, família de problema, propósito,
+  referência escolar, etapa e trilhas no conteúdo/manifesto. Não é identidade de família de usuários
+  e não vai no DTO infantil. Níveis 10–12 correspondem aos três anos do Ensino Médio; idade segue
+  sugestiva. Sem defaults novos nos documentos já publicados.
+- Provas: `activity-question-interactions.test.ts`, `activity-response-modes.test.ts` e regressões
+  de interações, biblioteca e manifestos. O snapshot editorial fica separado do entrypoint público.
+
+
+## Manifestos portáteis de bibliotecas e atividades (08/12/2026)
+
+- Subpath `@sistemazero/core/activity-manifests`, sem framework ou I/O. V1 admite biblioteca
+  completa e atividade individual. A biblioteca tem `sourceNamespace`, `key`, `contentVersion`,
+  metadados em `library` e `activities[]`; cada entrada mantém sua própria origem/chave/versão,
+  permitindo exportar acervos de fontes diferentes. Nenhum UUID de destino vai no cabeçalho.
+- `PortableActivityContentSchema` mantém conteúdo editorial interativo, solução privada,
+  proveniência e guias inline. IDs de objetivos/critérios/variantes/etapas viram `key`; referências
+  viram `criterionKeys`. Chave de etapa é local à variante. Projetos, anexos, documentos e
+  configuração do Estúdio são recusados explicitamente, nunca descartados para exportar.
+- `materializeActivityManifestContent(content, resolveId)` e
+  `exportActivityManifestContent(rawDraft, resolveKey)` usam resolvedores estáveis do serviço.
+  UUIDs/chaves repetidos no mesmo escopo e referências inexistentes são recusados. Exportação
+  não portátil lança `ActivityManifestPortabilityError` com código e problemas por caminho.
+- Limites distintos: manifesto de 2 MiB UTF-8 e até 50 atividades; comando de importação aceita
+  mais 64 KiB para decisões/metadados. Cada conteúdo materializado reserva 4 KiB no teto de 1 MiB
+  do salvamento normal. A medição troca as chaves por UUIDs antes de conferir o tamanho.
+- Comandos `PreviewActivityManifestCommandSchema`/`ApplyActivityManifestCommandSchema` e visões
+  `ActivityManifestPreviewViewSchema`/`ActivityManifestApplyViewSchema` são estritos. Decisões
+  identificam `kind + sourceNamespace + key`; o servidor decide conflitos, autoridade e quais
+  ações podem ser tomadas. `canonicalActivityManifestValue` só serializa dados para o hash do
+  serviço; a função não cria aprovação, licença, publicação ou identidade de destino.
+- `/activity-manifests/pilot` é autoria privada. Os 3 arquivos de biblioteca e 9 individuais em
+  `docs/aulas-interativas/manifestos-bibliotecas/` são gerados dos modelos curados do Missão Saber.
+  `bun run gen:activity-manifests` regenera; `bun run check:activity-manifests` confere os bytes
+  formatados pelo Biome. Testes: `activity-manifests{,-generated}.test.ts`.
+
+## Biblioteca: desafios interativos com o mesmo histórico (08/12/2026)
+
+- `activity-library`: `variant.modality?: 'project' | 'interactive'`; ausência mantém projeto.
+  Nunca materialize um default em revisões legadas: seus bytes/hash e regras devem continuar iguais.
+  Interativa usa `format: 'solve'`, `baseline: null`, `solution: null`, `requiredChanges: []` e
+  etapas `interactive` ou `reflection`. O caminho de projeto conserva construção, alteração autoral,
+  documentos e experimentação obrigatórios. Não usar projetos fictícios para publicar um puzzle.
+- Workspace editorial `{kind:'interactive', interaction: ActivityInteractionDefinition}` contém
+  solução privada. `toLearnerActivityContent` projeta por allowlist com `toLearnerActivityInteraction`.
+  O schema público também recusa a solução; nunca espalhar o workspace editorial no DTO infantil.
+  A etapa interativa tem um critério `interactive_check`, `scope: creator_action`, sem mudança autoral,
+  com `ruleRef = INTERACTIVE_CRITERION_RULE_REF` (`interactive-response-v1`). O `native_check` continua
+  exclusivo do Estúdio. Guias inline `homeGuidance?`/`professionalGuidance?` substituem arquivos só
+  para interativas; `learnerDocument: null` usa as instruções inline da modalidade.
+- `/activity-interactions` é framework-free e seguro para o navegador: schemas, estados parciais,
+  projeção pública e helpers visuais. `/activity-interactions/evaluate` avalia no servidor a definição
+  fixada; `/activity-interactions/pilot` contém conteúdo com soluções e só entra na autoria da equipe.
+  Motores iniciais: `ordering`, `grid_path`, `pattern`. Não executar código editorial arbitrário.
+- `activity-attempts`: `RecordActivityInteractionCommandSchema` recebe `save|submit`, estado,
+  `operationId`, `expectedVersion`, etapa e apoio. Não aceita resultado declarado. O serviço confere
+  o estado contra a configuração da revisão. `view.interactions?` traz a última resposta própria de
+  cada etapa; `facts.interactions?` alimenta o requisito `interactive_response`. Salvar ou responder
+  errado depois de um acerto invalida aquele acerto para conclusão; apoio não reduz mérito.
+- Política v1 continua lendo/concluindo projetos antigos. V2 aceita uma etapa e exige resposta
+  conferida de cada desafio; reflexão continua declaração separada. Telemetria agregada não é usada
+  como evidência de conclusão. Testes: `tests/activity-interactive-contracts.test.ts` e os testes
+  anteriores de biblioteca, autoria, Estúdio, reflexão e tentativas.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+Subpath novo `@sistemazero/core/profile-merge` (não reexportado no barrel). Os pares
+(`members`, `hub`, `institutions`), os passos na ordem (`auth_fence`, `members`, `hub`,
+`auth_link`, `institutions`; a volta na ordem inversa), as origens das três coortes, a máquina de
+estados, a prévia por serviço (`moves`, `kept`, os itens que colidem e o `inventoryHash`) e o hash
+da prévia, as escolhas item por item (`profileMergeChoicesCover`, `profileMergeChoicesOf`), o
+registro e o hash do consentimento, o pedido aos pares, o propósito relido no Auth (janela de 2 s,
+com os fatos de F: a conta criadora, a família e o nascimento em UTC6) e o recibo com hash. ⚠️ O
+módulo usa o `sha256Hex` do Node: a tela do Família só importa tipos dele (`import type`). Prova:
+`tests/profile-merge.test.ts`. Desenho: `docs/implantacao/escola/README.md`, "Lote M".
+
+## A Cena Viva saiu das extensões em construção (C7b-a, 07/12/2026)
+
+- `studio/unreleased-extensions.ts`: só o Multiplayer na lista. Com a trava da voz gravada
+  (`studio/recorded-voice.ts`) no lugar, o projeto da Cena Viva vai ao Mural e ao mural da escola,
+  é remixado e vira modelo de aula. A paridade com o `catalogVisibility: 'unlisted'` do Estúdio
+  (`unreleasedParity.test.ts`) tirou o `unlisted` dela junto.
+- `studio/creation-refusal.ts`: `StudioCreationRefusedError` (código `STUDIO_CREATION_REFUSED`) e
+  `isStudioCreationRefusal` (pela classe ou pelo código, porque host e Estúdio podem ter cópias do
+  módulo): a recusa de criar um projeto, separada da falha de rede. O member-shell lança ao
+  autorizar a criação JavaScript; a escolha do palco da Cena Viva diz a frase certa.
+- Mexer em `studio/` muda o `validation-profile.json` do studio-runtime (regenerado com o Bun 1.3.11).
+
+
+## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
+
+- `studio/recorded-voice.ts` (função pura, molde de `unreleased-extensions`):
+  `studioProjectHasRecordedVoice(project)` é verdadeiro quando algum som (`kind: 'audio'`) tem a
+  marca do gravador do Estúdio (`capture: 'microphone'`). **Só a marca conta** (revisão de 07/12):
+  o nome `fala-<n>` dava falso positivo num som enviado do computador, e nenhuma tela ligava o
+  gravador antes da marca, então não há gravação sem ela fora do desenvolvimento.
+- Código `STUDIO_RECORDED_VOICE` e três frases: `STUDIO_RECORDED_VOICE_REFUSAL` para quem publica
+  ("Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas
+  antes."), `STUDIO_RECORDED_VOICE_VIEWER_REFUSAL` para quem só vê ("Este jogo não pode ser aberto
+  aqui.": visitante do `/jogar`, remix, colega e professora no mural) e
+  `STUDIO_RECORDED_VOICE_TEAM_REFUSAL` para a equipe (modelo e exemplos da aula, desafios do jogo).
+- Quem recusa: o BFF do member-shell (publicar, reativar versão, jogar/remix), o mural da escola
+  (`SCHOOL_WALL_RECORDED_VOICE`) e o members (conteúdo da equipe). Entrega à professora e galeria
+  da aula não conferem.
+- `parent-controls`: `parentAllowsRecordedVoices(body)` liga o gravador só com
+  `recordedVoices === true` (ao contrário das outras chaves, sem o campo fica desligado).
+- O arquivo novo em `studio/` mudou o `validation-profile.json` do studio-runtime (regenerado com
+  Bun 1.3.11); a imagem do Worker só muda no próximo deploy dele.
+- Testes: `src/studio/recorded-voice.test.ts`, `tests/parent-controls.test.ts`.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- `journey/state.ts` ficou só com os limiares antigos das ferramentas (`CREATIVE_TOOL_LEVELS`,
+  `CreativeToolId`, `MoldaToolBand`). Saíram `JourneyCourse`, `JourneyCourseMilestones`,
+  `CourseJourneyState`, `courseJourneyState`, `nextJourneyCourse` e `journeyCourseQualified`: o
+  "Continuar" do Kids e do Família segue a ordem das trilhas (cada app tem a sua régua).
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- `journey/mastery-records.ts` ficou só com o formato da revisão gravada (`MasteryReviewInput`,
+  histórico lido pelo members); saíram os schemas e as vistas do envio, da fila e da revisão.
+- `studio/runtime-authorization.ts` sem o contexto `mastery-review` (schemas e a decisão). O
+  `validation-profile.json` do studio-runtime foi regenerado (Bun 1.3.11); a imagem do Worker só
+  muda no próximo deploy dele.
+- Saíram `journey/kids-tools.ts` (`kidsCreativeToolAvailability`), `ParentJourneyView`,
+  `creativeToolAvailability` e `ToolAvailability` de `journey/state.ts` (fica o `CreativeToolId`).
+
+## Faixas etárias, capacidades, socioemocionais e BNCC (trilhas por faixa, 07/12/2026)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
+
+- `age-bands`: `AGE_BANDS` (faisca, explorador, construtor, inventor, arquiteto, visionario,
+  realizador), `AGE_BAND_DEFINITIONS` (idades, nome e cor padrão, anos escolares sugeridos),
+  `ageInFullYears` (29/02 faz aniversário em 01/03 nos anos comuns), `ageBandForBirthDate`,
+  `nextAgeBandChangeOn`, `suggestedAgeBandForGrade`, `effectiveAgeBand` e `rankingVisibleByDefault`.
+  O `today` é SEMPRE `saoPauloDayKey()`, nunca o dia em UTC (entre 21h e 0h o aniversário erraria).
+  **Qual faixa vale** é `effectiveAgeBand`: turma vigente > a maior entre o piso da última turma
+  encerrada e a idade > nada. O Auth guarda a data, o institutions a faixa da turma; o members compõe.
+  `AGE_BAND_DEFAULT_CAPABILITIES` é o valor inicial da política (cada faixa contém a anterior; Pensa e
+  Zappy juntos no Construtor, porque `pensa` depende de `ai`).
+  Contrato S2S do Auth: `ProfileAgeBandsRequestSchema` (1 a 100 uuids, estrito) e
+  `ProfileAgeBandsResponseSchema` `{ today, bands: [{ profileId, band }] }` via `profileAgeBandFact`.
+  ⚠️ Sem o dia da próxima mudança: com a faixa, ele revelaria a data de nascimento.
+  `band-authoring` (T5): áreas (`DEFAULT_LEARNING_AREAS`, slug permanente em `area-slug.ts`, módulo
+  leve que a ficha da atividade usa sem carregar a BNCC), configurações das faixas (o banco guarda só
+  o que mudou; `ageBandSettingsView` junta com `AGE_BAND_DEFINITIONS`, que ganhou `defaultPhrase`) e
+  as marcações do curso (`CourseBandMarkingsSchema`, só códigos do catálogo da BNCC;
+  `effectiveCourseBncc`).
+  A faixa da TURMA mora em `institutions`: `SCHOOL_CLASS_AGE_BANDS` (sem `realizador`),
+  `isSchoolClassAgeBand`, `suggestedSchoolClassAgeBand(grade)` e o contrato S2S
+  `ProfileClassBandsRequestSchema/ResponseSchema` (`school-age-bands.ts`: a turma vigente e o piso).
+  **Proteção do menor (07/12/2026):** `allowedSchoolClassAgeBands(grade)` (a sugerida, qualquer uma
+  abaixo ou a logo acima; nunca duas acima) e `isAllowedSchoolClassAgeBand` são a régua ÚNICA do
+  serviço das escolas (400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`, constante aqui) e do seletor do Escola.
+  Teste: `tests/institution-school-age-bands.test.ts`.
+  **Em casa, a idade decide o Zappy e o ranking (07/12/2026):** `learnerToolsView` recebe `ageBand`
+  e tira o que `AGE_GATED_CAPABILITIES` (`ai`) a faixa da idade não libera, com o que depende dele
+  (`ageBlockedCapabilities`: o `pensa`); sem idade, sem Zappy pela faixa. A política da faixa da
+  idade vale sempre (a criança de 9 anos numa turma Explorador tem o Zappy já na primeira leitura).
+  O `legacyJourney` (a Jornada antiga congelada) passa pela mesma régua nessas capacidades
+  (revisão de segurança de 07/12, consequência da decisão "em casa, a IA segue a faixa da idade"):
+  `ai`/`pensa` do legado só valem se a faixa da idade os libera; o resto do legado continua. Quem é
+  Realizador pela idade (o adulto, com a Jornada adulta) fica fora dessa régua (nunca retirado).
+  Em `upcoming`, o que a idade segura só é prometido quando a faixa que vale é a própria faixa da
+  idade (aí a próxima faixa só vem com a idade); com a turma ou o piso acima, nunca. `rankingVisibleByDefault`/`parentRankingShown` recebem a faixa pela
+  IDADE, nunca a efetiva.
+- `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
+  `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
+  recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members
+  guardou (nada liberado é retirado); `legacyJourney` = o que a Jornada concedeu. Só o `pinta` da
+  Jornada implica `pinta-complete` (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o da faixa é o essencial. O vocabulário antigo de
+  `journey/kids-policy.ts` segue só enquanto a Jornada não sai do código.
+- `socioemotional`: seis competências em cinco domínios do guia; prática registrada, nunca nota.
+- `bncc`: `catalog.generated.ts` (1.660 habilidades) é GERADO de `docs/referencias/bncc-habilidades.json`
+  por `bun run --cwd packages/core gen:bncc`; o CI roda `--check`. Não edite o gerado. `bnccYears`
+  lê os anos do código (EF15 = 1º ao 5º, EI03 = crianças pequenas, EM13 = Ensino Médio) e
+  `AGE_BAND_BNCC_YEARS` liga cada faixa aos anos de referência do guia.
+
+## D3 do Sistema Zero Escola (06/12/2026)
+
+- `institutions/school-teaching.ts`: `schoolLessonGalleryWorks(blocks, tool)` (os editores da aula da
+  ferramenta da galeria, fora da galeria; o Molda nunca) e `schoolTabletCompletion`, em que a galeria
+  obrigatória só fecha sem trabalhos da aula para o mínimo dela ou com `lessonDrafts: 'closed'`.
+- `learning/gallery-delivery.ts`: `SchoolLessonGalleryDeliveryInputSchema` (cada `itemId` é o id de um
+  bloco da aula), `SchoolLessonGalleryVerifiedSchema` e `galleryCopyItemPrefix` (a mesma pasta da
+  galeria da conta). Nada em `core/src/studio`: o perfil de validação do studio-runtime não muda.
+  Teste: `tests/institution-school-tablet-completion.test.ts`.
+- Revisão do D3: `learning/gallery-config.ts` (sem zod) guarda `GalleryDeliveryConfig`,
+  `isGalleryDeliveryConfig` e `isGalleryBlock`; `gallery-delivery.ts` reexporta, e
+  `schoolTabletCompletion` só conta a galeria que o Members aceita. `GallerySubmissionItem` ganhou
+  `contentFingerprint` opcional (a impressão conferida, só na galeria da aula da escola).
+  `materializeStudioGallerySnapshot` lê também o manifesto selado v2 (`StudioSealedManifestSchema`,
+  partes pelo hash, materiais conferidos depois da leitura); a v1 segue igual. Testes:
+  `src/learning/gallery-studio-source.test.ts` e `tests/institution-school-tablet-completion.test.ts`.
+
+## C2b do Sistema Zero Escola (05/12/2026)
+
+- `studio/runtime-authorization.ts`: terceiro ator da decisão da aula, `school_tablet_session_v1`
+  (só a sessão do crachá, `userId` igual à sessão). É o que a PÁGINA do tablet recebe: o BFF confere
+  o ator escolar completo antes de trocar. O Members nunca emite. Mexer aqui muda o perfil de
+  validação do studio-runtime (`bun run gen:validation-profile` no pacote).
+- `institutions/school-teaching.ts` `schoolTabletCompletion`: o Python e o Pinta da aula concluem no
+  tablet; só fecham o certificado, o "em breve", a galeria obrigatória (não experimento e no critério
+  de uma parte; sem como saber, fecha), a ação na plataforma e o material. Teste:
+  `tests/institution-school-tablet-completion.test.ts`.
 ## Janelas factuais e descoberta parental (revisão117/119,05/12/2026)
 
 `learning-identity/current-actor.ts` prende UTC e relógio monotônico ANTES do RPC.
@@ -373,7 +645,9 @@ headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGateway
 Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
 Auth. Login recente: `GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS` (15 min) e `isRecentGuardianAuth`
 (hora `0` ou no futuro nunca conta), régua do Auth (`PARENT_AUTH_MAX_AGE_SECONDS`) e do funil.
-Teste: `src/security/guardian-session-carrier.test.ts`.
+Teste: `src/security/guardian-session-carrier.test.ts`. ⚠️ `gatewayKidsContextFromHeaders`
+também devolve `{kind:'school', institutionId}` (a sessão do crachá, E5): quem recusa um contexto
+Kids recusa o `school` também, nunca o trata como a sessão de um adulto.
 
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 
@@ -618,9 +892,9 @@ adulta e o Kids programam contra eles).
   teste compara com `JOURNEY_LEVEL_SLUGS`): mudou a Jornada, mude aqui.
 - As vistas (`InstitutionSpaceSummaryView`, `…OverviewView`, `…ChildrenView` nas duas formas,
   `…ChildFileView`, `…ProfessionalsView`, `ChildPlanCardView`, `EnrollmentFollowUpView`) e as
-  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response`,
-  `parseJourneyLevelsRequest/Response`: 1 a 60 uuids; perfil a mais, repetido ou faltando = `null`;
-  posto fora da lista recusa) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
+  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response` e
+  `parseJourneyLevelsRequest/Response` saíram junto com as rotas no E1a/E1b; a faixa etária agora é
+  `ProfileAgeBandsRequestSchema/ResponseSchema` de `age-bands`) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
   ganhou `endedBy?` (opcional: o serviço antigo não manda).
 - Evidências (`@sistemazero/core/lesson-sets`): `parseLessonEvidenceRequest` devolve
   `ParsedLessonEvidenceRequest` (era `Required<LessonEvidenceRequest>`), com `timelineSince` e

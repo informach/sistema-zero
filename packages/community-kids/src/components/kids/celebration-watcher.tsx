@@ -1,14 +1,10 @@
 'use client'
 
-import {
-  KIDS_CREATOR_CAPABILITIES,
-  type KidsCreatorCapability,
-  type KidsJourneyView,
-} from '@sistemazero/core/journey'
+import type { BandCelebrationView, TrackRewardView } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useEffect, useState } from 'react'
-import { isLevelUp, LEVEL_ORDER } from '@/lib/level-info'
-import { moldaCapabilitiesGain } from '@/lib/molda-level-gain'
+import { useEffect, useRef, useState } from 'react'
 import {
   diffDrawerSnapshots,
   isDrawerSnapshotList,
@@ -17,10 +13,21 @@ import {
   type ToolsGain,
   toolsSnapshot,
 } from '@/lib/tools-gain'
-import type { StudentLevelSlug } from '@/lib/types'
-import { LevelUpCelebration, type LevelUpTrail } from './level-up-celebration'
+import {
+  type PendingCelebration,
+  parseSeen,
+  pendingCelebrations,
+  seenStorageKey,
+  serializeSeen,
+} from '@/lib/track-celebrations'
+import type { GamificationMeView } from '@/lib/types'
 import { useChildOverlayState } from './platform-renovation-notice'
 import { ToolsCelebration } from './tools-celebration'
+import {
+  BandNewCelebration,
+  TrackCompleteCelebration,
+  WentBeyondCelebration,
+} from './track-celebrations'
 
 interface DrawerSnapshotResponse {
   drawers: unknown
@@ -59,196 +66,145 @@ async function detectToolsGain(
   try {
     localStorage.setItem(key, JSON.stringify(toolsSnapshot(revision, drawers)))
   } catch {
-    // A detecção de nível é independente; quota/privacidade aqui não pode engoli-la.
+    // As festas das trilhas são independentes; quota/privacidade aqui não pode engoli-las.
   }
   return gain
 }
 
-function detectLevelUp(profileKey: string, levelSlug: string | undefined): StudentLevelSlug | null {
-  if (!levelSlug) return null
+/** Os vazios estáveis dos padrões (um `[]` novo a cada render dispararia o efeito sem fim). */
+const NO_REWARDS: readonly TrackRewardView[] = []
+const NO_BADGES: GamificationMeView['badges'] = []
+
+function readSeen(profileKey: string): Set<string> {
   try {
-    const key = `sz:kids:level:${profileKey}`
-    const seen = localStorage.getItem(key)
-    if (
-      seen &&
-      LEVEL_ORDER.indexOf(seen as StudentLevelSlug) >
-        LEVEL_ORDER.indexOf(levelSlug as StudentLevelSlug)
-    )
-      return null
-    const result = isLevelUp(seen, levelSlug) ? (levelSlug as StudentLevelSlug) : null
-    try {
-      localStorage.setItem(key, levelSlug)
-    } catch {
-      // O resultado já foi detectado; falhar ao persistir não deve apagá-lo.
-    }
-    return result
+    return parseSeen(localStorage.getItem(seenStorageKey(profileKey)))
   } catch {
-    return null
+    return new Set()
   }
 }
 
-/** UI-only observation; it never grants resources or treats an unknown snapshot as empty. */
-function detectMoldaGain(
-  profileKey: string,
-  capabilities: readonly KidsCreatorCapability[],
-  ownsMolda: boolean | null,
-): string | null {
+function markSeen(profileKey: string, keys: readonly string[]) {
   try {
-    const key = `sz:kids:capabilities:${profileKey}`
-    const raw = localStorage.getItem(key)
-    let before: readonly KidsCreatorCapability[] | null = null
-    if (raw) {
-      try {
-        const parsed: unknown = JSON.parse(raw)
-        if (
-          parsed &&
-          typeof parsed === 'object' &&
-          'version' in parsed &&
-          parsed.version === 1 &&
-          'capabilities' in parsed &&
-          Array.isArray(parsed.capabilities) &&
-          parsed.capabilities.length <= KIDS_CREATOR_CAPABILITIES.length &&
-          parsed.capabilities.every((capability) =>
-            KIDS_CREATOR_CAPABILITIES.includes(capability),
-          ) &&
-          new Set(parsed.capabilities).size === parsed.capabilities.length
-        )
-          before = parsed.capabilities
-      } catch {
-        /* Unknown storage version/data is a first observation, never a grant. */
-      }
-    }
-    const current = KIDS_CREATOR_CAPABILITIES.filter(
-      (capability) => before?.includes(capability) || capabilities.includes(capability),
-    )
-    const gain = before && ownsMolda === true ? moldaCapabilitiesGain(before, current) : null
-    // These are pedagogical rights observed in a valid view, independent of the purchased product.
-    try {
-      localStorage.setItem(key, JSON.stringify({ version: 1, capabilities: current }))
-    } catch {
-      /* Privacy/quota cannot create a fake gain. */
-    }
-    return gain
+    const key = seenStorageKey(profileKey)
+    localStorage.setItem(key, serializeSeen(parseSeen(localStorage.getItem(key)), keys))
   } catch {
-    return null
+    // Privacidade/quota: a festa pode voltar na próxima visita, nunca some sem aparecer.
   }
 }
 
 /**
- * Funde as conquistas do nível e das ferramentas em um único overlay. A revisão curta
- * chega no chrome; os ids só são buscados quando ela muda.
+ * As festas que chegam pelo servidor, uma por vez (trilhas por faixa, U1):
+ * - a faixa nova, a trilha completa e o desafio feito (`bandCelebration` e `trackRewards` do
+ *   `/gamification/me`), cada uma uma vez por aparelho (`track-celebrations.ts`);
+ * - as ferramentas novas do Estúdio (as gavetas que os cursos liberam). A revisão curta chega no
+ *   chrome; os ids só são buscados quando ela muda.
+ * A subida de nível da Jornada saiu com ela.
  */
 export function CelebrationWatcher({
-  journey,
   toolsRevision,
   ownsStudio,
-  ownsMolda = null,
   profileKey,
+  name = null,
+  bandCelebration = null,
+  trackRewards = NO_REWARDS,
+  badges = NO_BADGES,
+  view = null,
+  catalog = null,
+  rankingShown = true,
 }: {
-  journey: KidsJourneyView | null
   toolsRevision: string | null
   /** `null` = consulta desconhecida; `false` = produto não adquirido. */
   ownsStudio: boolean | null
-  /** Product ownership is distinct from pedagogical capability acquisition. */
-  ownsMolda?: boolean | null
   profileKey: string
+  /** O nome da criança (o "Feliz aniversário, X!"). */
+  name?: string | null
+  bandCelebration?: BandCelebrationView | null
+  trackRewards?: readonly TrackRewardView[]
+  /** As medalhas, para dizer a que nasceu junto do prêmio (o troféu, o Foi além). */
+  badges?: GamificationMeView['badges']
+  /** As trilhas da criança: os nomes da trilha e do desafio. */
+  view?: LearnerTracksView | null
+  catalog?: AgeBandsCatalog | null
+  rankingShown?: boolean
 }) {
-  const [levelUp, setLevelUp] = useState<StudentLevelSlug | null>(null)
+  const [queue, setQueue] = useState<PendingCelebration[]>([])
+  // O que já foi celebrado nesta aba: com o armazenamento do aparelho bloqueado, a festa fechada
+  // não volta a cada leitura nova do servidor.
+  const seenHere = useRef<Set<string>>(new Set())
   const [toolsGain, setToolsGain] = useState<ToolsGain | null>(null)
-  const [moldaGain, setMoldaGain] = useState<string | null>(null)
   const { noticePending, guideOpen } = useChildOverlayState()
-  const levelSlug = journey?.earned?.level
-  const capabilitiesRevision = journey?.earned?.capabilities.join(',') ?? null
+  // Recalcular é idempotente (o que já foi visto fica de fora): a leitura nova do servidor (o
+  // FocusRefresh) só acrescenta o que chegou.
+  useEffect(() => {
+    if (noticePending) return
+    setQueue(
+      pendingCelebrations({
+        bandCelebration,
+        trackRewards,
+        seen: new Set([...readSeen(profileKey), ...seenHere.current]),
+        now: Date.now(),
+      }),
+    )
+  }, [profileKey, bandCelebration, trackRewards, noticePending])
 
   useEffect(() => {
-    if (noticePending || !levelSlug || capabilitiesRevision === null) return
+    if (noticePending) return
     let cancelled = false
     const controller = new AbortController()
-
     void (async () => {
-      const nextLevel = detectLevelUp(profileKey, levelSlug)
-      const nextMolda = detectMoldaGain(
-        profileKey,
-        capabilitiesRevision ? (capabilitiesRevision.split(',') as KidsCreatorCapability[]) : [],
-        ownsMolda,
-      )
-      let gain: ToolsGain | null = null
       try {
-        gain = await detectToolsGain(profileKey, toolsRevision, ownsStudio, controller.signal)
+        const gain = await detectToolsGain(profileKey, toolsRevision, ownsStudio, controller.signal)
+        if (!cancelled && gain) setToolsGain(gain)
       } catch {
-        // Rede/JSON indisponível não interfere na comemoração de nível.
-      }
-      if (cancelled) return
-
-      if (nextLevel) {
-        setLevelUp(nextLevel)
-        setMoldaGain(nextMolda)
-        setToolsGain(gain)
-      } else if (gain) {
-        setToolsGain(gain)
+        // Rede/JSON indisponível: sem festa das ferramentas desta vez.
       }
     })()
-
     return () => {
       cancelled = true
       controller.abort()
     }
-  }, [
-    levelSlug,
-    capabilitiesRevision,
-    ownsStudio,
-    ownsMolda,
-    profileKey,
-    toolsRevision,
-    noticePending,
-  ])
+  }, [ownsStudio, profileKey, toolsRevision, noticePending])
 
   if (noticePending || guideOpen) return null
 
-  if (levelUp) {
+  const current = queue[0]
+  if (current) {
+    const close = () => {
+      for (const key of current.keys) seenHere.current.add(key)
+      markSeen(profileKey, current.keys)
+      setQueue((items) => items.slice(1))
+    }
+    if (current.kind === 'band')
+      return (
+        <BandNewCelebration
+          band={current.band}
+          name={name}
+          view={view}
+          catalog={catalog}
+          rankingShown={rankingShown}
+          onClose={close}
+        />
+      )
+    if (current.kind === 'track')
+      return (
+        <TrackCompleteCelebration
+          reward={current.reward}
+          view={view}
+          catalog={catalog}
+          badges={badges}
+          onClose={close}
+        />
+      )
     return (
-      <LevelUpCelebration
-        level={levelUp}
-        tools={toolsGain}
-        molda={moldaGain}
-        trail={levelUpTrail(journey, levelUp)}
-        onClose={() => {
-          setLevelUp(null)
-          setMoldaGain(null)
-          setToolsGain(null)
-        }}
+      <WentBeyondCelebration
+        reward={current.reward}
+        view={view}
+        catalog={catalog}
+        badges={badges}
+        onClose={close}
       />
     )
   }
   if (toolsGain) return <ToolsCelebration gain={toolsGain} onClose={() => setToolsGain(null)} />
   return null
-}
-
-/** No currículo, o que a trilha recém-aberta tem; fora dele, nada (a festa de sempre). */
-function levelUpTrail(
-  journey: KidsJourneyView | null,
-  level: StudentLevelSlug,
-): LevelUpTrail | null {
-  const stages = journey?.curriculum?.stages
-  if (!stages?.length) return null
-  if (level === 'god')
-    return {
-      title: 'Lenda',
-      previous: stages.at(-1)?.title ?? null,
-      courses: [],
-      mission: null,
-      powers: 0,
-      legend: true,
-    }
-  const index = stages.findIndex((stage) => stage.level === level)
-  const stage = stages[index]
-  if (!stage) return null
-  return {
-    title: stage.title,
-    previous: stages[index - 1]?.title ?? null,
-    courses: [stage.base2d.title, stage.base3d.title].filter((title): title is string => !!title),
-    mission: stage.mission.title ?? null,
-    powers: stage.powers.length,
-    legend: false,
-  }
 }

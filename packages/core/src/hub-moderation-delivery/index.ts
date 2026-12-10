@@ -1,9 +1,14 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { InstitutionalLearningProvenanceSchema } from '../learning-identity/institutional-provenance'
+import {
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
+} from '../learning-identity/storage-identity'
 
 /** Identidade histórica aceita, nunca autorização de sessão ou seleção por conta pagadora. */
-export const HubSubjectSnapshotSchema = z
+const AccountHubSubjectSnapshotSchema = z
   .strictObject({
     subjectKind: z.enum(['adult_account', 'learner_profile']),
     subjectId: IdentityUuidSchema,
@@ -19,6 +24,49 @@ export const HubSubjectSnapshotSchema = z
       ctx.addIssue({ code: 'custom', message: 'Origem adulta divergente.' })
   })
   .readonly()
+export const HubSubjectSnapshotSchema = z
+  .union([
+    AccountHubSubjectSnapshotSchema,
+    z
+      .strictObject({
+        subjectKind: z.literal('learner_profile'),
+        subjectId: IdentityUuidSchema,
+        creatorAccountSnapshotId: z.null(),
+        subjectCreatedAt: z.iso.datetime({ precision: 6 }),
+        provenance: InstitutionalLearningProvenanceSchema,
+      })
+      .readonly(),
+  ])
+  .readonly()
+export function hubSubjectSnapshotForIdentity(
+  identityInput: LearningStorageIdentity,
+  birth: string | null,
+) {
+  const identity = LearningStorageIdentitySchema.parse(identityInput)
+  return HubSubjectSnapshotSchema.parse({
+    subjectKind: identity.kind,
+    subjectId: identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+    creatorAccountSnapshotId:
+      identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId,
+    subjectCreatedAt: birth,
+    ...(identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null
+      ? { provenance: identity.provenance }
+      : {}),
+  })
+}
+export function hubSubjectStorageIdentity(input: HubSubjectSnapshot): LearningStorageIdentity {
+  const subject = HubSubjectSnapshotSchema.parse(input)
+  return LearningStorageIdentitySchema.parse(
+    subject.subjectKind === 'adult_account'
+      ? { kind: 'adult_account', accountId: subject.subjectId }
+      : {
+          kind: 'learner_profile',
+          profileId: subject.subjectId,
+          creatorAccountSnapshotId: subject.creatorAccountSnapshotId,
+          ...(subject.creatorAccountSnapshotId === null ? { provenance: subject.provenance } : {}),
+        },
+  )
+}
 export type HubSubjectSnapshot = z.infer<typeof HubSubjectSnapshotSchema>
 
 const common = {

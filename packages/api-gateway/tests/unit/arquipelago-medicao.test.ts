@@ -25,14 +25,6 @@ test('contexto Kids não acessa medição mesmo com papel de equipe na conta', (
   for (const path of ['/arquipelago/equipe/medicao', '/arquipelago/EQUIPE/medicao']) {
     expect(
       kidsMayAccess(
-        { kind: 'parent', sessionId, authenticatedAt: 1 },
-        path,
-        'GET',
-        crypto.randomUUID(),
-      ),
-    ).toBe(false)
-    expect(
-      kidsMayAccess(
         { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },
         path,
         'GET',

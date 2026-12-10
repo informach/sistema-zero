@@ -1,5 +1,6 @@
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import { DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import type { BusinessStats } from '@sistemazero/core/business-metrics'
-import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
 import type { LearningIndicators } from '@sistemazero/core/learning-indicators'
 import { microUsdToBrl } from '@sistemazero/core/team-operations'
 import type { CaixaItem, CaixaQueueSummary } from './caixa'
@@ -116,19 +117,15 @@ export function activationState(
   return activation.rate >= PARENT_ACTIVATION_REFERENCE ? 'na_referencia' : 'abaixo'
 }
 
-/** Os níveis da Jornada na ordem dela (do primeiro ao último), com o nome por extenso. */
-export function orderedJourneyLevels(
-  levels: LearningIndicators['journeyLevels'],
-): { level: string; label: string; children: number | null }[] {
-  const order = (level: string) => {
-    const index = (JOURNEY_LEVEL_SLUGS as readonly string[]).indexOf(level)
-    return index === -1 ? JOURNEY_LEVEL_SLUGS.length : index
-  }
-  return [...levels]
-    .sort((a, b) => order(a.level) - order(b.level))
+/** As faixas na ordem das idades (da Faísca ao Realizador), com o nome e as idades. */
+export function orderedBandCounts(
+  counts: LearningIndicators['bandCounts'],
+): { band: AgeBand; label: string; children: number | null }[] {
+  return [...counts]
+    .sort((a, b) => AGE_BANDS.indexOf(a.band) - AGE_BANDS.indexOf(b.band))
     .map((row) => ({
-      level: row.level,
-      label: row.level.charAt(0).toUpperCase() + row.level.slice(1),
+      band: row.band,
+      label: `${DEFAULT_BAND_NAMES.label(row.band)} (${DEFAULT_BAND_NAMES.ageLabel(row.band)})`,
       children: row.children,
     }))
 }

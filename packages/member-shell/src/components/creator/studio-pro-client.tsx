@@ -8,6 +8,10 @@ import { StudioProEditor } from '@sistemazero/member-shell/components/studio/stu
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { avisarOJogo } from '../../lib/arquipelago-pro-mensagem'
+import {
+  creationSourceFromServer,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
@@ -75,9 +79,12 @@ function StudioProClientSession({
   narrationEnabled = false,
   voiceInputEnabled = false,
   incorporadoNoArquipelago = false,
+  creationSource,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   projectId: string
   taskId?: string | null
   /** Capacidade de oferta derivada no servidor; o BFF mantém o gate autoritativo. */
@@ -218,6 +225,7 @@ function StudioProClientSession({
     const created = createStudioCloudTransport({
       viewerId,
       idleMs: 10_000,
+      source: creationSourceFromServer(creationSource),
     })
     const sync = createStudioCloudSync({
       studio: mod,
@@ -258,7 +266,7 @@ function StudioProClientSession({
       setCloud(null)
       setPreparation(null)
     }
-  }, [viewerId, projectId, mod, localNamespace])
+  }, [viewerId, projectId, mod, localNamespace, creationSource])
 
   const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
 

@@ -1,20 +1,9 @@
-import { z } from 'zod'
-import { InstantSchema } from '../contracts'
-import { IdentityUuidSchema } from '../identity'
+import type { z } from 'zod'
 import { LearningDeliveryActorSchema } from './delivery-actor'
 
-/** Origem HMAC da confirmação de material. A sessão parental é própria e não vira Study infantil. */
-export const LearningCourseDeliveryActorSchema = z
-  .union([
-    LearningDeliveryActorSchema,
-    z
-      .strictObject({
-        kind: z.literal('parent_account'),
-        accountId: IdentityUuidSchema,
-        parentSessionId: IdentityUuidSchema,
-        sessionExpiresAt: InstantSchema,
-      })
-      .readonly(),
-  ])
-  .readonly()
+/**
+ * Origem HMAC da confirmação de material: o perfil (Study) ou a conta regular. A sessão parental
+ * do Kids saiu na camada 3 do corte (06/12/2026); o responsável baixa pela conta, no Família.
+ */
+export const LearningCourseDeliveryActorSchema = LearningDeliveryActorSchema
 export type LearningCourseDeliveryActor = z.infer<typeof LearningCourseDeliveryActorSchema>

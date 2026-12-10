@@ -1,0 +1,1215 @@
+[
+  {
+    "id": "contagem-1",
+    "version": 1,
+    "title": "Organizar para não repetir",
+    "skillId": "contagem",
+    "objective": "Liste possibilidades por etapas, sem esquecer ou contar duas vezes.",
+    "introduction": "Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contagem-1-1",
+        "skillId": "contagem",
+        "familyId": "contagem:produto",
+        "prompt": "Há 3 cores de capa e 2 tipos de fecho para um caderno. Quantas combinações de uma capa e um fecho existem?",
+        "explanation": "Para cada uma das 3 capas há 2 fechos: 3 × 2 = 6 combinações.",
+        "hints": [
+          "Lembre a ideia: Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+          "Aplicando a esta questão: Liste os dois fechos para cada cor.",
+          "Resolução guiada: Para cada uma das 3 capas há 2 fechos: 3 × 2 = 6 combinações."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "6", "5"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Somar cores e fechos não forma as combinações de uma escolha de cada tipo. Para cada uma das 3 capas há 2 fechos: 3 × 2 = 6 combinações.",
+          "9": "Não há três fechos para cada cor; existem apenas dois. Para cada uma das 3 capas há 2 fechos: 3 × 2 = 6 combinações."
+        }
+      },
+      {
+        "id": "contagem-1-2",
+        "skillId": "contagem",
+        "familyId": "contagem:soma",
+        "prompt": "Uma pessoa escolhe exatamente uma bebida: 4 sucos ou 3 chás. Quantas escolhas há?",
+        "explanation": "Suco e chá são alternativas, não etapas combinadas. São 4 + 3 = 7 escolhas.",
+        "hints": [
+          "Lembre a ideia: Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+          "Aplicando a esta questão: A pessoa não escolhe um suco e um chá juntos.",
+          "Resolução guiada: Suco e chá são alternativas, não etapas combinadas. São 4 + 3 = 7 escolhas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "7", "12"],
+        "answer": "7",
+        "misconceptions": {
+          "4": "4 conta os sucos e deixa de fora os chás. Suco e chá são alternativas, não etapas combinadas. São 4 + 3 = 7 escolhas.",
+          "12": "Multiplicar corresponderia a escolher uma bebida de cada tipo, mas é só uma bebida. Suco e chá são alternativas, não etapas combinadas. São 4 + 3 = 7 escolhas."
+        }
+      },
+      {
+        "id": "contagem-1-3",
+        "skillId": "contagem",
+        "familyId": "contagem:produto",
+        "prompt": "De A até B existem 2 caminhos, e de B até C existem 4. Quantos percursos de A a C passando por B são possíveis?",
+        "explanation": "Cada caminho inicial pode ser seguido por qualquer um dos 4 finais: 2 × 4 = 8.",
+        "hints": [
+          "Lembre a ideia: Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+          "Aplicando a esta questão: Cada percurso contém duas etapas.",
+          "Resolução guiada: Cada caminho inicial pode ser seguido por qualquer um dos 4 finais: 2 × 4 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "6", "4"],
+        "answer": "8",
+        "misconceptions": {
+          "4": "4 conta apenas a última etapa, sem distinguir o caminho inicial. Cada caminho inicial pode ser seguido por qualquer um dos 4 finais: 2 × 4 = 8.",
+          "6": "Somar caminhos não combina a primeira etapa com a segunda. Cada caminho inicial pode ser seguido por qualquer um dos 4 finais: 2 × 4 = 8."
+        }
+      },
+      {
+        "id": "contagem-1-4",
+        "skillId": "contagem",
+        "familyId": "contagem:sem-repeticao",
+        "prompt": "Com os algarismos 1, 2 e 3, quantos números de dois algarismos diferentes podem ser escritos?",
+        "explanation": "Há 3 escolhas para a dezena e 2 restantes para a unidade: 3 × 2 = 6.",
+        "hints": [
+          "Lembre a ideia: Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+          "Aplicando a esta questão: Depois de escolher o primeiro, ele não pode aparecer de novo.",
+          "Resolução guiada: Há 3 escolhas para a dezena e 2 restantes para a unidade: 3 × 2 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "6", "3"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 conta apenas a primeira posição e esquece as opções para a segunda. Há 3 escolhas para a dezena e 2 restantes para a unidade: 3 × 2 = 6.",
+          "9": "9 permite repetir o algarismo, contrariando a regra. Há 3 escolhas para a dezena e 2 restantes para a unidade: 3 × 2 = 6."
+        }
+      },
+      {
+        "id": "contagem-1-5",
+        "skillId": "contagem",
+        "familyId": "contagem:pares",
+        "prompt": "Quatro pessoas se cumprimentam uma vez por par. Quantos cumprimentos acontecem?",
+        "explanation": "As contagens 3 + 2 + 1 = 6 incluem cada par uma vez. Contar 4 × 3 contaria cada cumprimento duas vezes.",
+        "hints": [
+          "Lembre a ideia: Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+          "Aplicando a esta questão: O cumprimento de A com B é o mesmo de B com A.",
+          "Resolução guiada: As contagens 3 + 2 + 1 = 6 incluem cada par uma vez. Contar 4 × 3 contaria cada cumprimento duas vezes."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "4", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "4": "4 conta pessoas; cumprimentos correspondem a pares de pessoas. As contagens 3 + 2 + 1 = 6 incluem cada par uma vez. Contar 4 × 3 contaria cada cumprimento duas vezes.",
+          "12": "12 conta o mesmo cumprimento nos dois sentidos. As contagens 3 + 2 + 1 = 6 incluem cada par uma vez. Contar 4 × 3 contaria cada cumprimento duas vezes."
+        }
+      },
+      {
+        "id": "contagem-1-6",
+        "skillId": "contagem",
+        "familyId": "contagem:produto",
+        "prompt": "Uma senha tem uma letra entre A e B seguida de um algarismo entre 0, 1 e 2. Quantas senhas existem?",
+        "explanation": "São 2 letras e 3 algarismos possíveis: 2 × 3 = 6 senhas.",
+        "hints": [
+          "Lembre a ideia: Quando cada escolha da primeira etapa permite todas as escolhas da segunda, multiplique. Quando os casos são alternativas separadas, some. Um diagrama ou tabela ajuda a verificar.",
+          "Aplicando a esta questão: Desenhe um ramo para cada algarismo após cada letra.",
+          "Resolução guiada: São 2 letras e 3 algarismos possíveis: 2 × 3 = 6 senhas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5", "8", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "5 soma as opções, mas cada senha combina uma letra e um algarismo. São 2 letras e 3 algarismos possíveis: 2 × 3 = 6 senhas.",
+          "8": "Existem três algarismos permitidos, não quatro. São 2 letras e 3 algarismos possíveis: 2 × 3 = 6 senhas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contagem-2",
+    "version": 1,
+    "title": "Contar pelo que falta",
+    "skillId": "contagem",
+    "objective": "Escolha casos disjuntos ou conte o total e retire os proibidos.",
+    "introduction": "O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contagem-2-1",
+        "skillId": "contagem",
+        "familyId": "contagem:complemento",
+        "prompt": "Com A, B e C, formamos códigos de duas letras, permitindo repetição. Quantos têm letras diferentes?",
+        "explanation": "Há 9 códigos no total. Retirando AA, BB e CC, ficam 6 com letras diferentes.",
+        "hints": [
+          "Lembre a ideia: O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+          "Aplicando a esta questão: Quais são exatamente os códigos com repetição?",
+          "Resolução guiada: Há 9 códigos no total. Retirando AA, BB e CC, ficam 6 com letras diferentes."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "3", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 conta os códigos com repetição; a pergunta pede os diferentes. Há 9 códigos no total. Retirando AA, BB e CC, ficam 6 com letras diferentes.",
+          "9": "9 inclui os três códigos com letras iguais, que são proibidos aqui. Há 9 códigos no total. Retirando AA, BB e CC, ficam 6 com letras diferentes."
+        }
+      },
+      {
+        "id": "contagem-2-2",
+        "skillId": "contagem",
+        "familyId": "contagem:pares",
+        "prompt": "Uma pizzaria oferece 5 sabores. Escolhendo 2 sabores diferentes, sem importar a ordem, quantas duplas existem?",
+        "explanation": "5 × 4 conta cada dupla duas vezes. Dividindo por 2, há 10 duplas.",
+        "hints": [
+          "Lembre a ideia: O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+          "Aplicando a esta questão: Chocolate com banana é a mesma dupla que banana com chocolate.",
+          "Resolução guiada: 5 × 4 conta cada dupla duas vezes. Dividindo por 2, há 10 duplas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["25", "20", "10"],
+        "answer": "10",
+        "misconceptions": {
+          "20": "20 distingue as duas ordens de uma mesma dupla, mas a ordem não importa. 5 × 4 conta cada dupla duas vezes. Dividindo por 2, há 10 duplas.",
+          "25": "25 permite repetir sabor e também conta as ordens separadamente. 5 × 4 conta cada dupla duas vezes. Dividindo por 2, há 10 duplas."
+        }
+      },
+      {
+        "id": "contagem-2-3",
+        "skillId": "contagem",
+        "familyId": "contagem:ordem",
+        "prompt": "Três livros diferentes ocupam três posições de uma prateleira. De quantas maneiras podem ser ordenados?",
+        "explanation": "Há 3 escolhas para a primeira posição, 2 para a segunda e 1 para a última: 6.",
+        "hints": [
+          "Lembre a ideia: O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+          "Aplicando a esta questão: Cada livro escolhido deixa de estar disponível.",
+          "Resolução guiada: Há 3 escolhas para a primeira posição, 2 para a segunda e 1 para a última: 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "3", "9"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 decide apenas qual livro vem primeiro, sem ordenar os dois restantes. Há 3 escolhas para a primeira posição, 2 para a segunda e 1 para a última: 6.",
+          "9": "9 não retira da escolha os livros que já foram colocados. Há 3 escolhas para a primeira posição, 2 para a segunda e 1 para a última: 6."
+        }
+      },
+      {
+        "id": "contagem-2-4",
+        "skillId": "contagem",
+        "familyId": "contagem:sobreposicao",
+        "prompt": "Entre os números de 1 a 20, quantos são múltiplos de 2 ou de 5?",
+        "explanation": "Há 10 múltiplos de 2 e 4 de 5. Os números 10 e 20 foram contados duas vezes: 10 + 4 − 2 = 12.",
+        "hints": [
+          "Lembre a ideia: O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+          "Aplicando a esta questão: Identifique os números que entram nas duas listas.",
+          "Resolução guiada: Há 10 múltiplos de 2 e 4 de 5. Os números 10 e 20 foram contados duas vezes: 10 + 4 − 2 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["14", "12", "10"],
+        "answer": "12",
+        "misconceptions": {
+          "10": "10 conta só os múltiplos de dois; ainda existem múltiplos ímpares de cinco. Há 10 múltiplos de 2 e 4 de 5. Os números 10 e 20 foram contados duas vezes: 10 + 4 − 2 = 12.",
+          "14": "14 conta duas vezes os números divisíveis por dois e por cinco. Há 10 múltiplos de 2 e 4 de 5. Os números 10 e 20 foram contados duas vezes: 10 + 4 − 2 = 12."
+        }
+      },
+      {
+        "id": "contagem-2-5",
+        "skillId": "contagem",
+        "familyId": "contagem:ordem-repetida",
+        "prompt": "Em uma malha, um percurso mínimo exige dois passos para a direita e um para cima. Quantas ordens de passos são possíveis?",
+        "explanation": "O passo para cima pode ocupar a primeira, segunda ou terceira posição: CDD, DCD ou DDC.",
+        "hints": [
+          "Lembre a ideia: O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+          "Aplicando a esta questão: Os dois passos para a direita não têm identidade diferente.",
+          "Resolução guiada: O passo para cima pode ocupar a primeira, segunda ou terceira posição: CDD, DCD ou DDC."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "6", "2"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "2 não contempla todas as posições possíveis do passo para cima. O passo para cima pode ocupar a primeira, segunda ou terceira posição: CDD, DCD ou DDC.",
+          "6": "6 trata os dois passos para a direita como se fossem diferentes. O passo para cima pode ocupar a primeira, segunda ou terceira posição: CDD, DCD ou DDC."
+        }
+      },
+      {
+        "id": "contagem-2-6",
+        "skillId": "contagem",
+        "familyId": "contagem:restricao",
+        "prompt": "Quatro cartões trazem 0, 1, 2 e 3. Quantos números de dois algarismos diferentes podem ser feitos sem começar por zero?",
+        "explanation": "Há 3 escolhas não nulas para a dezena e 3 cartões restantes para a unidade: 9 números.",
+        "hints": [
+          "Lembre a ideia: O complemento pode facilitar: conte todas as possibilidades e subtraia as que não atendem à regra. Confira se os casos retirados não se sobrepõem.",
+          "Aplicando a esta questão: O zero é permitido na unidade, mas não na dezena.",
+          "Resolução guiada: Há 3 escolhas não nulas para a dezena e 3 cartões restantes para a unidade: 9 números."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "12", "9"],
+        "answer": "9",
+        "misconceptions": {
+          "6": "6 exclui o zero também da unidade, onde ele é permitido. Há 3 escolhas não nulas para a dezena e 3 cartões restantes para a unidade: 9 números.",
+          "12": "12 permite começar por zero, o que não forma um número de dois algarismos. Há 3 escolhas não nulas para a dezena e 3 cartões restantes para a unidade: 9 números."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contagem-3",
+    "version": 1,
+    "title": "Listar sem perder casos",
+    "skillId": "contagem",
+    "objective": "Organizar possibilidades sem repetir nem omitir.",
+    "introduction": "Uma lista organizada precisa de uma regra de ordem e um critério claro para saber quando terminou.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["contagem-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contagem-3-1",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:principio-multiplicativo",
+        "prompt": "Há 3 opções de entrada e 4 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
+        "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: principio multiplicativo.",
+          "Confira cada etapa: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["11", "7", "12"],
+        "answer": "12",
+        "misconceptions": {
+          "7": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+          "11": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+        }
+      },
+      {
+        "id": "contagem-3-2",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:lista-sem-repetir",
+        "prompt": "Com os algarismos 1, 2, 3, quantos números de dois algarismos distintos podem ser formados?",
+        "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: lista sem repetir.",
+          "Confira cada etapa: Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "3", "9"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
+          "9": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+        }
+      },
+      {
+        "id": "contagem-3-3",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:pares-sem-ordem",
+        "prompt": "Em um grupo de 5 pessoas, quantos pares diferentes podem conversar uma vez?",
+        "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: pares sem ordem.",
+          "Confira cada etapa: Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "10", "20"],
+        "answer": "10",
+        "misconceptions": {
+          "8": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
+          "20": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+        }
+      },
+      {
+        "id": "contagem-3-4",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:contagem-por-complemento",
+        "prompt": "Há 30 cartões numerados. 8 têm estrela. Quantos não têm estrela?",
+        "explanation": "O complemento é o total menos os casos que possuem a propriedade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contagem por complemento.",
+          "Confira cada etapa: O complemento é o total menos os casos que possuem a propriedade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["38", "22", "8"],
+        "answer": "22",
+        "misconceptions": {
+          "8": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade.",
+          "38": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade."
+        }
+      },
+      {
+        "id": "contagem-3-5",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:inclusao-exclusao",
+        "prompt": "Em 24 estudantes, 14 gostam de desenho, 11 de música e 5 de ambos. Quantos gostam de pelo menos uma atividade?",
+        "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: inclusao exclusao.",
+          "Confira cada etapa: Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["25", "30", "20"],
+        "answer": "20",
+        "misconceptions": {
+          "25": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
+          "30": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+        }
+      },
+      {
+        "id": "contagem-3-6",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:casos-com-restricao",
+        "prompt": "Uma senha tem uma letra entre 3 opções e um algarismo entre 4 opções, mas uma combinação específica é proibida. Quantas senhas são válidas?",
+        "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: casos com restricao.",
+          "Confira cada etapa: Contamos todas as combinações e retiramos exatamente o caso proibido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["11", "6", "12"],
+        "answer": "11",
+        "misconceptions": {
+          "6": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido.",
+          "12": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido."
+        }
+      },
+      {
+        "id": "contagem-3-7",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:caminhos-em-etapas",
+        "prompt": "Um percurso exige escolher uma de 2 pontes, depois uma de 3 trilhas e, por fim, uma de 2 saídas. Quantos percursos existem?",
+        "explanation": "As escolhas independentes de cada etapa são multiplicadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: caminhos em etapas.",
+          "Confira cada etapa: As escolhas independentes de cada etapa são multiplicadas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Você somou as opções de cada etapa. Escolhas independentes se multiplicam, porque cada ponte combina com cada trilha."
+          }
+        ]
+      },
+      {
+        "id": "contagem-3-8",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:subconjuntos-simples",
+        "prompt": "Uma pessoa pode escolher incluir ou não cada um de 4 adesivos diferentes. Quantas seleções existem, incluindo não escolher nenhum?",
+        "explanation": "Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: subconjuntos simples.",
+          "Confira cada etapa: Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Você multiplicou 2 pelo número de adesivos. Cada adesivo dobra o total de seleções possíveis."
+          }
+        ]
+      },
+      {
+        "id": "contagem-3-9",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:metodo-organizado",
+        "prompt": "Organize uma contagem por casos.",
+        "explanation": "Casos disjuntos podem ser somados quando formam uma cobertura completa.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Definir o que conta como resultado diferente → Escolher uma primeira categoria de casos → Contar cada categoria sem sobreposição → Somar e conferir se todos os casos foram cobertos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escolher uma primeira categoria de casos"
+          },
+          {
+            "id": "solve",
+            "label": "Contar cada categoria sem sobreposição"
+          },
+          {
+            "id": "verify",
+            "label": "Somar e conferir se todos os casos foram cobertos"
+          },
+          {
+            "id": "understand",
+            "label": "Definir o que conta como resultado diferente"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-3-10",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:argumentacao-1",
+        "prompt": "Explique como uma lista organizada evita repetir ou omitir casos.",
+        "explanation": "Uma boa justificativa liga a ideia “Uma lista organizada precisa de uma regra de ordem e um critério claro para saber quando terminou.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente casos disjuntos e cobertura completa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Para formar códigos com uma letra A ou B e um número 1, 2 ou 3, listo A1, A2, A3, B1, B2 e B3 em linhas. Cada par aparece uma vez e cada escolha possível ocupa uma linha e uma coluna. Assim, a organização mostra que são seis casos sem repetição ou omissão."
+      }
+    ]
+  },
+  {
+    "id": "contagem-4",
+    "version": 1,
+    "title": "Escolhas em etapas",
+    "skillId": "contagem",
+    "objective": "Usar soma ou multiplicação conforme a relação entre etapas.",
+    "introduction": "Quando cada escolha de uma etapa combina com todas da próxima, multiplicamos as quantidades.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contagem-4-1",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:principio-multiplicativo",
+        "prompt": "Há 4 opções de entrada e 5 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
+        "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: principio multiplicativo.",
+          "Confira cada etapa: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "19", "9"],
+        "answer": "20",
+        "misconceptions": {
+          "9": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+          "19": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+        }
+      },
+      {
+        "id": "contagem-4-2",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:lista-sem-repetir",
+        "prompt": "Com os algarismos 2, 4, 6, 8, quantos números de dois algarismos distintos podem ser formados?",
+        "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: lista sem repetir.",
+          "Confira cada etapa: Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "6", "16"],
+        "answer": "12",
+        "misconceptions": {
+          "6": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
+          "16": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+        }
+      },
+      {
+        "id": "contagem-4-3",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:pares-sem-ordem",
+        "prompt": "Em um grupo de 6 pessoas, quantos pares diferentes podem conversar uma vez?",
+        "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: pares sem ordem.",
+          "Confira cada etapa: Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["30", "12", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "12": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
+          "30": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+        }
+      },
+      {
+        "id": "contagem-4-4",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:contagem-por-complemento",
+        "prompt": "Há 50 cartões numerados. 13 têm estrela. Quantos não têm estrela?",
+        "explanation": "O complemento é o total menos os casos que possuem a propriedade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contagem por complemento.",
+          "Confira cada etapa: O complemento é o total menos os casos que possuem a propriedade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["37", "63", "13"],
+        "answer": "37",
+        "misconceptions": {
+          "13": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade.",
+          "63": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade."
+        }
+      },
+      {
+        "id": "contagem-4-5",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:inclusao-exclusao",
+        "prompt": "Em 36 estudantes, 20 gostam de desenho, 18 de música e 8 de ambos. Quantos gostam de pelo menos uma atividade?",
+        "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: inclusao exclusao.",
+          "Confira cada etapa: Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["30", "46", "38"],
+        "answer": "30",
+        "misconceptions": {
+          "38": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
+          "46": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+        }
+      },
+      {
+        "id": "contagem-4-6",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:casos-com-restricao",
+        "prompt": "Uma senha tem uma letra entre 4 opções e um algarismo entre 5 opções, mas uma combinação específica é proibida. Quantas senhas são válidas?",
+        "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: casos com restricao.",
+          "Confira cada etapa: Contamos todas as combinações e retiramos exatamente o caso proibido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "9", "19"],
+        "answer": "19",
+        "misconceptions": {
+          "9": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido.",
+          "20": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido."
+        }
+      },
+      {
+        "id": "contagem-4-7",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:caminhos-em-etapas",
+        "prompt": "Um percurso exige escolher uma de 3 pontes, depois uma de 4 trilhas e, por fim, uma de 2 saídas. Quantos percursos existem?",
+        "explanation": "As escolhas independentes de cada etapa são multiplicadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: caminhos em etapas.",
+          "Confira cada etapa: As escolhas independentes de cada etapa são multiplicadas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Você somou as opções de cada etapa. Escolhas independentes se multiplicam, porque cada ponte combina com cada trilha."
+          }
+        ]
+      },
+      {
+        "id": "contagem-4-8",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:subconjuntos-simples",
+        "prompt": "Uma pessoa pode escolher incluir ou não cada um de 5 adesivos diferentes. Quantas seleções existem, incluindo não escolher nenhum?",
+        "explanation": "Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: subconjuntos simples.",
+          "Confira cada etapa: Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 32,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "Você multiplicou 2 pelo número de adesivos. Cada adesivo dobra o total de seleções possíveis."
+          }
+        ]
+      },
+      {
+        "id": "contagem-4-9",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize uma contagem por casos.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-4-10",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:argumentacao-2",
+        "prompt": "Justifique quando escolhas devem ser multiplicadas em uma contagem.",
+        "explanation": "Uma boa justificativa liga a ideia “Quando cada escolha de uma etapa combina com todas da próxima, multiplicamos as quantidades.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente casos disjuntos e cobertura completa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se há 3 camisetas e 2 calças e qualquer uma pode combinar com qualquer outra, cada camiseta abre 2 escolhas. São 3 grupos de 2, isto é, 3·2=6 combinações. Multiplicamos porque as escolhas acontecem em etapas independentes e formam pares ordenados."
+      }
+    ]
+  },
+  {
+    "id": "contagem-5",
+    "version": 1,
+    "title": "Contar com restrições",
+    "skillId": "contagem",
+    "objective": "Separar casos, retirar proibições e conferir a exaustão.",
+    "introduction": "Restrições podem ser tratadas criando casos válidos ou contando tudo e retirando o complemento.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["contagem-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "contagem-5-1",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:principio-multiplicativo",
+        "prompt": "Há 5 opções de entrada e 6 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
+        "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: principio multiplicativo.",
+          "Confira cada etapa: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["11", "29", "30"],
+        "answer": "30",
+        "misconceptions": {
+          "11": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+          "29": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+        }
+      },
+      {
+        "id": "contagem-5-2",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:lista-sem-repetir",
+        "prompt": "Com os algarismos 1, 3, 5, 7, 9, quantos números de dois algarismos distintos podem ser formados?",
+        "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: lista sem repetir.",
+          "Confira cada etapa: Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "10", "25"],
+        "answer": "20",
+        "misconceptions": {
+          "10": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
+          "25": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+        }
+      },
+      {
+        "id": "contagem-5-3",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:pares-sem-ordem",
+        "prompt": "Em um grupo de 8 pessoas, quantos pares diferentes podem conversar uma vez?",
+        "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: pares sem ordem.",
+          "Confira cada etapa: Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["28", "56", "24"],
+        "answer": "28",
+        "misconceptions": {
+          "24": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
+          "56": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+        }
+      },
+      {
+        "id": "contagem-5-4",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:contagem-por-complemento",
+        "prompt": "Há 80 cartões numerados. 21 têm estrela. Quantos não têm estrela?",
+        "explanation": "O complemento é o total menos os casos que possuem a propriedade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contagem por complemento.",
+          "Confira cada etapa: O complemento é o total menos os casos que possuem a propriedade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["21", "59", "101"],
+        "answer": "59",
+        "misconceptions": {
+          "21": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade.",
+          "101": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade."
+        }
+      },
+      {
+        "id": "contagem-5-5",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:inclusao-exclusao",
+        "prompt": "Em 50 estudantes, 31 gostam de desenho, 24 de música e 12 de ambos. Quantos gostam de pelo menos uma atividade?",
+        "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: inclusao exclusao.",
+          "Confira cada etapa: Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["43", "55", "67"],
+        "answer": "43",
+        "misconceptions": {
+          "55": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
+          "67": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+        }
+      },
+      {
+        "id": "contagem-5-6",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:casos-com-restricao",
+        "prompt": "Uma senha tem uma letra entre 5 opções e um algarismo entre 6 opções, mas uma combinação específica é proibida. Quantas senhas são válidas?",
+        "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: casos com restricao.",
+          "Confira cada etapa: Contamos todas as combinações e retiramos exatamente o caso proibido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["30", "11", "29"],
+        "answer": "29",
+        "misconceptions": {
+          "11": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido.",
+          "30": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido."
+        }
+      },
+      {
+        "id": "contagem-5-7",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:caminhos-em-etapas",
+        "prompt": "Um percurso exige escolher uma de 4 pontes, depois uma de 5 trilhas e, por fim, uma de 3 saídas. Quantos percursos existem?",
+        "explanation": "As escolhas independentes de cada etapa são multiplicadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: caminhos em etapas.",
+          "Confira cada etapa: As escolhas independentes de cada etapa são multiplicadas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Você somou as opções de cada etapa. Escolhas independentes se multiplicam, porque cada ponte combina com cada trilha."
+          }
+        ]
+      },
+      {
+        "id": "contagem-5-8",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:subconjuntos-simples",
+        "prompt": "Uma pessoa pode escolher incluir ou não cada um de 6 adesivos diferentes. Quantas seleções existem, incluindo não escolher nenhum?",
+        "explanation": "Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: subconjuntos simples.",
+          "Confira cada etapa: Cada adesivo oferece duas decisões independentes; multiplicamos 2 por si mesmo para cada adesivo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 64,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Você multiplicou 2 pelo número de adesivos. Cada adesivo dobra o total de seleções possíveis."
+          }
+        ]
+      },
+      {
+        "id": "contagem-5-9",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma contagem por casos.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-5-10",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:argumentacao-3",
+        "prompt": "Explique como conferir que uma divisão em casos cobre todas as possibilidades.",
+        "explanation": "Uma boa justificativa liga a ideia “Restrições podem ser tratadas criando casos válidos ou contando tudo e retirando o complemento.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente casos disjuntos e cobertura completa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Ao contar números por paridade, separo todos os casos em pares e ímpares. Nenhum número inteiro pertence aos dois grupos e todo inteiro pertence a um deles. Como os casos são disjuntos e cobrem o universo, somar as duas contagens dá o total sem duplicação."
+      }
+    ]
+  },
+  {
+    "id": "contagem-recuperacao-1",
+    "version": 1,
+    "title": "Contagem organizada: novo encontro 1",
+    "skillId": "contagem",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contagem-recuperacao-1-1",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:principio-multiplicativo",
+        "prompt": "Um marcador pode ter 7 estampas e 3 formatos. Quantos modelos de uma estampa e um formato são possíveis?",
+        "explanation": "7 × 3 = 21 modelos.",
+        "hints": [
+          "Cada escolha pode ser combinada com todas as escolhas da outra etapa.",
+          "Multiplique as quantidades de opções independentes.",
+          "7 × 3 = 21 modelos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-recuperacao-1-2",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:pares-sem-ordem",
+        "prompt": "Nove clubes jogam uma vez contra cada adversário. Quantas partidas acontecem?",
+        "explanation": "9 × 8 ÷ 2 = 36 partidas.",
+        "hints": [
+          "Um par não muda quando trocamos a ordem dos integrantes.",
+          "Conte os pares ordenados e divida por dois.",
+          "9 × 8 ÷ 2 = 36 partidas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 36,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-recuperacao-1-3",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:contagem-por-complemento",
+        "prompt": "Há 4 capas e 6 ilustrações para um caderno. Uma combinação específica foi proibida. Quantas combinações restam?",
+        "explanation": "4 × 6 − 1 = 23.",
+        "hints": [
+          "Pode ser mais fácil contar todos e retirar os proibidos.",
+          "Não retire duas vezes o mesmo caso.",
+          "4 × 6 − 1 = 23."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 23,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "contagem-recuperacao-2",
+    "version": 1,
+    "title": "Contagem organizada: novo encontro 2",
+    "skillId": "contagem",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contagem-recuperacao-2-1",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:principio-multiplicativo",
+        "prompt": "Uma senha tem uma letra entre A, B, C, D e um símbolo entre !, ?, #, @, %. Quantas senhas são possíveis?",
+        "explanation": "4 letras × 5 símbolos = 20.",
+        "hints": [
+          "Cada escolha pode ser combinada com todas as escolhas da outra etapa.",
+          "Multiplique as quantidades de opções independentes.",
+          "4 letras × 5 símbolos = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-recuperacao-2-2",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:pares-sem-ordem",
+        "prompt": "Sete sabores podem ser escolhidos dois a dois, sem repetir sabor e sem importar a ordem. Quantas duplas há?",
+        "explanation": "7 × 6 ÷ 2 = 21 duplas.",
+        "hints": [
+          "Um par não muda quando trocamos a ordem dos integrantes.",
+          "Conte os pares ordenados e divida por dois.",
+          "7 × 6 ÷ 2 = 21 duplas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-recuperacao-2-3",
+        "skillId": "contagem",
+        "familyId": "contagem:learn:contagem-por-complemento",
+        "prompt": "Uma senha usa dois algarismos de 0 a 9, podendo começar por zero. Quantas senhas têm algarismos diferentes?",
+        "explanation": "São 100 pares; retirando os 10 pares iguais, restam 90.",
+        "hints": [
+          "Pode ser mais fácil contar todos e retirar os proibidos.",
+          "Não retire duas vezes o mesmo caso.",
+          "São 100 pares; retirando os 10 pares iguais, restam 90."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 90,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

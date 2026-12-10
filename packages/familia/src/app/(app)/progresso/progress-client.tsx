@@ -1,17 +1,10 @@
 'use client'
 
-import type { AdultCreatorCapability, AdultJourneyView } from '@sistemazero/core/journey'
 import { apiSend } from '@sistemazero/member-shell/lib/api'
-import type {
-  CatalogCourseView,
-  GamificationMeView,
-  MissionsMeView,
-  MyCourseView,
-} from '@sistemazero/member-shell/lib/types'
+import type { GamificationMeView, MissionsMeView } from '@sistemazero/member-shell/lib/types'
 import { Input } from '@sistemazero/ui/input'
 import {
   Armchair,
-  Check,
   ChevronRight,
   Coins,
   Flame,
@@ -25,122 +18,36 @@ import Link from 'next/link'
 import { type FormEvent, type ReactNode, useState } from 'react'
 import { toast } from 'sonner'
 import { useAdultGamification } from '@/components/community/gamification-provider'
-import {
-  AdultCreatorNextStep,
-  AdultCreatorStepper,
-  AdultMasteriesOpen,
-  creatorBadge,
-} from '@/components/community/journey/creator'
-import { StageChip } from '@/components/community/journey/stage'
-import { JourneyStepper } from '@/components/community/journey/stepper'
 import { AdultMissions } from '@/components/community/missions'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FIELD_CONTROL, ProfileField } from '@/components/community/profile/field'
 import { adultBadgeInfo } from '@/lib/adult-badges'
 import { cn } from '@/lib/cn'
-import { isLegend, normalizeJourney, stageBadgeOf, stageColor } from '@/lib/journey-stage'
-
-const CAPABILITY_LABELS: Record<AdultCreatorCapability, string> = {
-  studio: 'Estúdio',
-  pinta: 'Pinta',
-  molda: 'Molda',
-  'molda-intermediate': 'Molda intermediário',
-  'molda-professional': 'Molda profissional',
-  bridge: 'Ponte',
-  pro: 'Pro',
-  ai: 'Zappy',
-  pensa: 'Pensa',
-}
-
-/** O que a etapa libera, por extenso ("Ao concluir, libera: o Molda, a oficina 3D"). */
-const CAPABILITY_PHRASES: Record<AdultCreatorCapability, string> = {
-  studio: 'o Estúdio livre',
-  pinta: 'o Pinta',
-  molda: 'o Molda, a oficina 3D',
-  'molda-intermediate': 'as ferramentas intermediárias do Molda',
-  'molda-professional': 'as ferramentas profissionais do Molda',
-  bridge: 'a Ponte entre blocos e código',
-  pro: 'o Estúdio Pro, com código',
-  ai: 'o tutor Zappy no Estúdio',
-  pensa: 'o Pensa',
-}
-const capabilityPhrase = (capability: AdultCreatorCapability) => CAPABILITY_PHRASES[capability]
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import type { BandTrackCard } from '@/lib/learn-shelves'
 
 const numberPt = new Intl.NumberFormat('pt-BR')
 
-/** "a, b e c" */
-function joinPt(items: string[]): string {
-  if (items.length <= 1) return items[0] ?? ''
-  return `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`
-}
-
-/** `YYYY-MM-DD` (data civil de São Paulo, já resolvida no servidor) → `dd/mm/aaaa`. */
 function civilDate(value: string): string {
   const [year, month, day] = value.split('-')
   return year && month && day ? `${day}/${month}/${year}` : value
 }
 
-/**
- * O que a etapa em andamento ainda pede, com o nome do curso quando a página o conhece. Sem o nome,
- * a frase conta os cursos (nunca inventa um).
- */
-function missingSentence(
-  missing: AdultJourneyView['stages'][number]['missing'],
-  titles: Record<string, string>,
-): string {
-  const parts: string[] = []
-  let unnamedComplete = 0
-  let unnamedShowcase = 0
-  for (const item of missing) {
-    const title = titles[item.courseId]
-    if (!title) {
-      if (item.milestone === 'showcase') unnamedShowcase++
-      else unnamedComplete++
-      continue
-    }
-    parts.push(
-      item.milestone === 'showcase' ? `publicar o jogo de ${title} no Mural` : `concluir ${title}`,
-    )
-  }
-  const more = parts.length ? 'mais ' : ''
-  if (unnamedComplete)
-    parts.push(
-      unnamedComplete === 1
-        ? `concluir ${more}um curso da etapa`
-        : `concluir ${more}${unnamedComplete} cursos da etapa`,
-    )
-  if (unnamedShowcase)
-    parts.push(
-      unnamedShowcase === 1
-        ? `publicar ${more}um jogo no Mural`
-        : `publicar ${more}${unnamedShowcase} jogos no Mural`,
-    )
-  return `${joinPt(parts)}.`
-}
-
 export function ProgressClient({
   readOnly,
-  staff = false,
   missions,
-  ranking,
-  courseTitles,
-  catalog,
-  mine,
+  monthPosition,
+  tracks,
 }: {
   readOnly: boolean
-  /** A equipe abre todas as etapas da régua. */
-  staff?: boolean
   missions: MissionsMeView | null
-  /** A colocação lida pelo servidor (a atualização do cliente não a traz). */
-  ranking: GamificationMeView['ranking'] | null
-  courseTitles: Record<string, string>
-  /** Catálogo e Meus cursos: só chegam no currículo, para o próximo passo da etapa. */
-  catalog: readonly CatalogCourseView[]
-  mine: readonly MyCourseView[]
+  /** A posição no ranking do mês (lida pelo servidor); `null` sem posição. */
+  monthPosition: number | null
+  /** As trilhas da pessoa (`bandTrackCards`); `null` sem a leitura. */
+  tracks: readonly BandTrackCard[] | null
 }) {
   const state = useAdultGamification()
   const progress = state?.progress
-  const position = progress?.ranking ?? ranking
 
   return (
     <>
@@ -167,16 +74,15 @@ export function ProgressClient({
                 value={progress.coins.unlimited ? '∞' : numberPt.format(progress.coins.balance)}
               />
             ) : null}
-            <Link
-              href="/ranking"
-              prefetch={false}
-              className="sz-card-sm flex flex-col gap-1 p-5 text-foreground no-underline transition-colors hover:border-foreground"
-            >
-              <TileLabel icon={Trophy} label="Ranking geral" tone="var(--rosa)" />
+            <div className="sz-card-sm flex flex-col gap-1.5 p-5">
+              <TileLabel icon={Trophy} label="Ranking do mês" tone="var(--rosa)" />
               <strong className="sz-display text-[1.5rem] leading-[1.1] md:text-[2rem]">
-                {position ? `${position.position}º lugar` : 'Ver ranking'}
+                {monthPosition ? `${monthPosition}º lugar` : 'Sem posição ainda'}
               </strong>
-            </Link>
+              <Link href="/ranking" prefetch={false} className="sz-link mt-1 font-bold">
+                Ver ranking e liga
+              </Link>
+            </div>
           </div>
         ) : (
           <p role="status" className="mt-3 text-muted-foreground">
@@ -191,23 +97,66 @@ export function ProgressClient({
       </PageBand>
 
       <PageBody className="gap-10">
-        {progress?.journey?.configured ? (
-          <JourneySection
-            journey={progress.journey}
-            titles={courseTitles}
-            catalog={catalog}
-            mine={mine}
-            staff={staff}
-          />
-        ) : null}
-        <AdultMissions initial={missions} readOnly={readOnly} />
-        {progress ? <BadgesSection badges={progress.badges} /> : null}
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          {progress ? <StreakSection streak={progress.streak} readOnly={readOnly} /> : null}
-          <MoreLinks />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="flex flex-col gap-6">
+            {tracks && tracks.length > 0 ? <TracksSection tracks={tracks} /> : null}
+            <AdultMissions initial={missions} readOnly={readOnly} />
+          </div>
+          <div className="flex flex-col gap-6">
+            {progress ? <BadgesSection badges={progress.badges} /> : null}
+            {progress ? <StreakSection streak={progress.streak} readOnly={readOnly} /> : null}
+            <MoreLinks />
+          </div>
         </div>
       </PageBody>
     </>
+  )
+}
+
+/** "Suas trilhas" (prancha GF-Adulto): a barra de cada trilha e o que completar dá. */
+function TracksSection({ tracks }: { tracks: readonly BandTrackCard[] }) {
+  return (
+    <section aria-labelledby="suas-trilhas" className="sz-card flex flex-col gap-4 p-6 md:p-7">
+      <h2 id="suas-trilhas" className="sz-h2">
+        Suas trilhas
+      </h2>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {tracks.map((track) => {
+          const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
+          return (
+            <li
+              key={track.id}
+              className="flex flex-wrap items-center justify-between gap-4 border-border border-t py-4 first:border-t-0"
+            >
+              <span className="flex min-w-0 flex-col">
+                <strong className="font-extrabold">{track.name}</strong>
+                <span className="text-[0.9rem] text-muted-foreground">
+                  {track.done} de {track.total} {track.total === 1 ? 'curso' : 'cursos'}
+                  {/* As moedas sem número: passam pelo teto diário. A trilha completa não paga de novo. */}
+                  {track.done < track.total ? ' · completar dá 100 XP e moedas' : ''}
+                </span>
+              </span>
+              <span
+                role="progressbar"
+                aria-label={`${track.name}: ${track.done} de ${track.total}`}
+                aria-valuemin={0}
+                aria-valuemax={Math.max(track.total, 1)}
+                aria-valuenow={Math.min(track.done, Math.max(track.total, 1))}
+                className="h-2.5 w-40 overflow-hidden rounded-full bg-muted"
+              >
+                <span
+                  className="block h-full rounded-full bg-(--pen-ok-texto)"
+                  style={{ width: `${percent}%` }}
+                />
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+      <Link href={FAMILIA_ROUTES.aprender} prefetch={false} className="sz-link font-bold">
+        Ver em Aprender
+      </Link>
+    </section>
   )
 }
 
@@ -241,132 +190,6 @@ function StatTile({
       <TileLabel icon={icon} label={label} tone={tone} />
       <strong className="sz-display text-[1.5rem] leading-[1.1] md:text-[2rem]">{value}</strong>
     </div>
-  )
-}
-
-function JourneySection({
-  journey: received,
-  titles,
-  catalog,
-  mine,
-  staff,
-}: {
-  journey: AdultJourneyView
-  titles: Record<string, string>
-  catalog: readonly CatalogCourseView[]
-  mine: readonly MyCourseView[]
-  staff: boolean
-}) {
-  if (received.curriculum) {
-    const curriculum = received.curriculum
-    const unlocked = received.capabilities.map((capability) => CAPABILITY_LABELS[capability])
-    return (
-      <section
-        aria-labelledby="progresso-jornada"
-        className="sz-palco flex flex-col gap-6 rounded-[1.2rem] p-6 md:p-8"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex min-w-0 flex-1 basis-[20rem] flex-col gap-2">
-            <h2 id="progresso-jornada" className="sz-h2">
-              Sua jornada
-            </h2>
-            <p className="text-muted-foreground">
-              Sete etapas e a Lenda. Em cada uma, os cursos da trilha em 2D e 3D, a missão e os
-              Poderes. Depois da Lenda, as Maestrias.
-            </p>
-          </div>
-          <StageChip badge={creatorBadge(curriculum, curriculum.level)} />
-        </div>
-        <AdultCreatorStepper view={curriculum} staff={staff} />
-        <AdultCreatorNextStep view={curriculum} catalog={catalog} mine={mine} />
-        <AdultMasteriesOpen view={curriculum} />
-        {unlocked.length ? (
-          <span className="sz-chip sz-chip-ok h-auto self-start whitespace-normal py-1">
-            <Check aria-hidden />
-            Já liberados: {joinPt(unlocked)}
-          </span>
-        ) : null}
-      </section>
-    )
-  }
-  const journey = normalizeJourney(received)
-  const unlocked = journey.capabilities.map((capability) => CAPABILITY_LABELS[capability])
-  const stage = stageBadgeOf(journey)
-  if (!stage) return null
-  const current = isLegend(stage) ? undefined : journey.stages[stage.position - 1]
-  return (
-    // A Jornada é comemoração: um bloco de palco no meio da bancada (Estúdio à noite).
-    <section
-      aria-labelledby="progresso-jornada"
-      className="sz-palco flex flex-col gap-6 rounded-[1.2rem] p-6 md:p-8"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex min-w-0 flex-1 basis-[20rem] flex-col gap-2">
-          <h2 id="progresso-jornada" className="sz-h2">
-            Sua jornada
-          </h2>
-          <p className="text-muted-foreground">
-            Cada etapa tem os cursos de um nível e uma cor. Ao concluir uma etapa, você libera as
-            ferramentas dela e a próxima abre.
-          </p>
-        </div>
-        <StageChip badge={stage} />
-      </div>
-      <JourneyStepper
-        total={stage.total}
-        legendReached={isLegend(stage)}
-        items={journey.stages.map((item) => ({
-          key: item.id,
-          href: `/criar/jornada/etapa/${encodeURIComponent(item.id)}`,
-          title: item.title,
-          state: item.completed ? 'feita' : item.available ? 'aqui' : 'fechada',
-        }))}
-      />
-      {current && current.requirements.length === 0 ? (
-        <p role="status" className="m-0 text-muted-foreground">
-          Os cursos desta etapa ainda estão sendo preparados. Ela permanece bloqueada por enquanto.
-        </p>
-      ) : null}
-      {current && current.requirements.length > 0 ? (
-        <div
-          className="sz-card-sm flex flex-wrap items-center justify-between gap-4 p-5 md:px-7"
-          style={{ boxShadow: `inset 4px 0 0 ${stageColor(stage)}` }}
-        >
-          <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-1">
-            <strong className="sz-h4">
-              Etapa {stage.position} · {current.title}
-            </strong>
-            <p className="m-0 text-(--texto-claro-2)">
-              {current.requirements.length - current.missing.length} de{' '}
-              {current.requirements.length}{' '}
-              {current.requirements.length === 1 ? 'curso pronto' : 'cursos prontos'}.
-              {current.missing.length ? (
-                <> Para concluir: {missingSentence(current.missing, titles)}</>
-              ) : null}
-              {current.capabilities.length ? (
-                <>
-                  {' '}
-                  <b>Ao concluir, libera:</b> {joinPt(current.capabilities.map(capabilityPhrase))}.
-                </>
-              ) : null}
-            </p>
-          </div>
-          <Link
-            href={`/criar/jornada/etapa/${encodeURIComponent(current.id)}`}
-            prefetch={false}
-            className="sz-btn"
-          >
-            Ver a etapa
-          </Link>
-        </div>
-      ) : null}
-      {unlocked.length ? (
-        <span className="sz-chip sz-chip-ok h-auto self-start whitespace-normal py-1">
-          <Check aria-hidden />
-          Já liberados: {joinPt(unlocked)}
-        </span>
-      ) : null}
-    </section>
   )
 }
 
@@ -537,7 +360,7 @@ const MORE_LINKS: readonly { href: string; label: string; icon: LucideIcon }[] =
   { href: '/ranking', label: 'Ranking e liga', icon: Trophy },
   { href: '/meu-avatar', label: 'Meu avatar 3D', icon: UserRound },
   { href: '/quarto', label: 'Meu espaço 3D', icon: Armchair },
-  { href: '/criar/ferramentas', label: 'Ferramentas de criação', icon: Monitor },
+  { href: '/criar', label: 'Criar', icon: Monitor },
 ]
 
 function MoreLinks() {

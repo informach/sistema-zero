@@ -1,5 +1,6 @@
 'use client'
 
+import { isSchoolTabletLessonEditor } from '@sistemazero/core/institutions'
 import {
   isGalleryBlock,
   isInteractiveBlock,
@@ -38,6 +39,7 @@ import { apiSend } from '../lib/api'
 import { cn } from '../lib/cn'
 import { useAnyActivityExpanded } from '../lib/lesson-activity-expansion'
 import { LessonDraftSaveError, upToDateWorkspaceIds } from '../lib/lesson-draft-cloud'
+import { lessonGalleryWorks } from '../lib/lesson-gallery-works'
 import {
   ehEditorDeSecao,
   ehPreviaDeLivro,
@@ -60,6 +62,7 @@ import { MaterialsBookPreview } from './ebook/materials-book-preview'
 import { InteractiveLessonBlock } from './learning-activity'
 import { useLessonCopy } from './lesson-copy-context'
 import { LessonGalleryDelivery } from './lesson-gallery-delivery'
+import { LessonGalleryWorks } from './lesson-gallery-works'
 import {
   LessonPlayerProvider,
   type LessonVideoControls,
@@ -264,11 +267,13 @@ function BlockScope({
             }
           : undefined,
         onVideoProgress: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
           videoBus?.setTime(block.id, position)
           if (Date.now() - savedAt.current >= 10000) save(position)
         },
         onVideoFlush: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
           videoBus?.setTime(block.id, position)
           save(position)
@@ -289,9 +294,13 @@ function BlockScope({
           )
             save(seconds.current)
         },
-        onVideoPlayingChange: videoBus
-          ? (playing) => videoBus.setPlaying(block.id, playing)
-          : undefined,
+        onVideoPlayingChange:
+          videoBus || parent.onLearnerActivity
+            ? (playing) => {
+                if (playing) parent.onLearnerActivity?.()
+                videoBus?.setPlaying(block.id, playing)
+              }
+            : undefined,
         registerVideoControls: videoBus
           ? (controls) => videoBus.setControls(block.id, controls)
           : undefined,
@@ -1042,7 +1051,26 @@ function LessonSectionsContent({
           </p>
         )}
         <BlockScope block={block} lesson={lesson}>
-          {isGalleryBlock(block.content) ? (
+          {isGalleryBlock(block.content) && player?.deliveryUnavailable?.gallery ? (
+            <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+              {player.deliveryUnavailable.gallery}
+            </p>
+          ) : player?.editorUnavailable && isSchoolTabletLessonEditor(block) ? (
+            <p
+              className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground"
+              data-editor-unavailable
+            >
+              {player.editorUnavailable}
+            </p>
+          ) : isGalleryBlock(block.content) && player?.lessonGallery ? (
+            // D3: na escola (tablet e casa do perfil que veio dela), os trabalhos desta aula.
+            <LessonGalleryWorks
+              block={block}
+              tool={block.content.kind}
+              config={block.content.gallery}
+              works={lessonGalleryWorks(lesson, block.content.kind)}
+            />
+          ) : isGalleryBlock(block.content) ? (
             <LessonGalleryDelivery
               block={block}
               tool={block.content.kind}
@@ -1232,9 +1260,10 @@ function LessonSectionsContent({
     </Button>
   )
   // Na sala ao vivo o pedido de ajuda é o da barra da chamada (a professora vê na hora): dois
-  // botões de ajuda na mesma tela confundiam.
+  // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
+  // não oferece o pedido: a resposta não teria onde aparecer.
   const helpButton =
-    !preview && !controlled ? (
+    !preview && !controlled && player?.helpRequests !== false ? (
       <Button
         variant="ghost"
         className="sz-lesson-nav-help"

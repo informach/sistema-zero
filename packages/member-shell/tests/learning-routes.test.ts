@@ -80,24 +80,15 @@ describe('learning BFF boundary', () => {
     ).toBe(502)
   })
   test('a retomada lê a aula atual com a mesma fronteira de sessão e sem cache', async () => {
-    for (const current of [
-      user,
-      {
-        ...user,
-        activeProfile: undefined,
-        kids: { kind: 'parent' as const, sessionId: 's', authenticatedAt: 1 },
-      },
-    ]) {
-      const { routes, calls } = setup(current)
-      const req = new Request('https://kids.test/api', { headers: { 'x-sz-viewer': current.id } })
-      const res = await routes.learningResume.GET(req, {
-        params: Promise.resolve({ slug: 'curso-pais', lessonId }),
-      })
-      expect(res.status).toBe(200)
-      expect(res.headers.get('cache-control')).toBe('private, no-store')
-      expect(calls[0]?.path).toBe(`/members/courses/curso-pais/lessons/${lessonId}`)
-      expect(calls[0]?.opts.method).toBe('GET')
-    }
+    const { routes, calls } = setup(user)
+    const req = new Request('https://kids.test/api', { headers: { 'x-sz-viewer': user.id } })
+    const res = await routes.learningResume.GET(req, {
+      params: Promise.resolve({ slug: 'curso-pais', lessonId }),
+    })
+    expect(res.status).toBe(200)
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    expect(calls[0]?.path).toBe(`/members/courses/curso-pais/lessons/${lessonId}`)
+    expect(calls[0]?.opts.method).toBe('GET')
   })
 
   test('a retomada não aceita outra conta nem uma sessão expirada ou inativa', async () => {

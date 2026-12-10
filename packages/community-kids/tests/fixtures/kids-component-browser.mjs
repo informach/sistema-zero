@@ -35,12 +35,17 @@ export async function runKidsComponentBrowser(options, verify) {
     temp = mkdtempSync(join(tmpdir(), 'sz-kids-component-')),
     artifacts = resolve(root, '.cache/fase1-familias', options.artifacts),
     errors = [],
-    requests = []
+    requests = [],
+    /** Cada pedido ao BFF falso e o que ele respondeu (`status: null` = ainda sem resposta). */
+    apiCalls = []
   assert.equal(dirname(artifacts), resolve(root, '.cache/fase1-familias'))
   mkdirSync(artifacts, { recursive: true })
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   let server, browser, page
   try {
+    // Revisão do C2: `--outdir` com o nome fixo da entrada. O player do tablet traz o Estúdio, que
+    // importa CSS (Monaco, xterm): com `--outfile` o CSS e o JS caíam no mesmo arquivo e o
+    // `bun build` recusava ("Multiple files share the same output path").
     execFileSync(
       'bun',
       [
@@ -50,20 +55,42 @@ export async function runKidsComponentBrowser(options, verify) {
         'browser',
         '--define',
         'process.env={"NODE_ENV":"production"}',
-        '--outfile',
-        join(temp, 'fixture.js'),
+        '--outdir',
+        temp,
+        '--entry-naming',
+        'fixture.[ext]',
       ],
       { cwd: kidsRoot, stdio: 'pipe' },
     )
-    const js = readFileSync(join(temp, 'fixture.js'))
+    const js = readFileSync(join(temp, 'fixture.js')),
+      bundledCss = existsSync(join(temp, 'fixture.css'))
+        ? readFileSync(join(temp, 'fixture.css'), 'utf8')
+        : '',
+      bundledAssets = {
+        '.ttf': 'font/ttf',
+        '.woff': 'font/woff',
+        '.woff2': 'font/woff2',
+        '.svg': 'image/svg+xml',
+        '.png': 'image/png',
+      }
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)
-      const send = (body, status = 200) => {
+      const call = url.pathname.startsWith('/api/')
+        ? { method: request.method, path: url.pathname, status: null, code: null }
+        : null
+      if (call) apiCalls.push(call)
+      // `headers`: só os cabeçalhos extras de uma resposta (o `retry-after` da pausa, lote V6).
+      const send = (body, status = 200, headers = {}) => {
+        if (call) {
+          call.status = status
+          call.code = body?.error?.code ?? null
+        }
         if (response.destroyed) return
         response.writeHead(status, {
           'content-type': 'application/json',
           'cache-control': 'private, no-store',
+          ...headers,
         })
         response.end(JSON.stringify(body))
       }
@@ -75,7 +102,20 @@ export async function runKidsComponentBrowser(options, verify) {
         }
         if (url.pathname === '/style.css') {
           response.writeHead(200, { 'content-type': 'text/css' })
-          return response.end(fonts.css + css)
+          return response.end(fonts.css + css + bundledCss)
+        }
+        // O que o CSS do pacote referencia (as fontes de ícones do Monaco, por exemplo).
+        const bundled = join(temp, basename(url.pathname)),
+          bundledMime = bundledAssets[extname(bundled)]
+        if (
+          bundledMime &&
+          url.pathname === `/${basename(url.pathname)}` &&
+          basename(url.pathname) !== 'fixture.js' &&
+          existsSync(bundled) &&
+          statSync(bundled).isFile()
+        ) {
+          response.writeHead(200, { 'content-type': bundledMime })
+          return response.end(readFileSync(bundled))
         }
         if (fonts.assets.has(url.pathname)) {
           response.writeHead(200, { 'content-type': 'font/woff2' })
@@ -138,6 +178,34 @@ export async function runKidsComponentBrowser(options, verify) {
     })
     assert.deepEqual(errors, [])
   } catch (cause) {
+    // A falha se explica no log do CI: o texto visível da página e os pedidos ao BFF falso que não
+    // tiveram resposta de uma rota (sem resposta ou com erro, como o 503 de fora da prova).
+    const visible = page
+      ? await page
+          .evaluate(() => document.body?.innerText ?? '')
+          .catch((reason) => `(texto indisponível: ${reason?.message ?? reason})`)
+      : '(a página não abriu)'
+    const unanswered = apiCalls
+      .filter((call) => call.status === null || call.status >= 400)
+      .map(
+        (call) =>
+          `  ${call.method} ${call.path} -> ${call.status === null ? 'sem resposta' : `${call.status}${call.code ? ` ${call.code}` : ''}`}`,
+      )
+    console.error(
+      [
+        `[${options.artifacts}] a prova falhou: ${String(cause?.message ?? cause).split('\n')[0]}`,
+        `[${options.artifacts}] texto visível (até 2 KB):`,
+        visible.length > 2048 ? `${visible.slice(0, 2048)}…` : visible,
+        `[${options.artifacts}] pedidos ao BFF falso sem resposta de rota (${unanswered.length}):`,
+        ...(unanswered.length ? unanswered : ['  nenhum']),
+        ...(errors.length
+          ? [
+              `[${options.artifacts}] erros da página:`,
+              ...errors.slice(0, 5).map((e) => `  ${String(e?.message ?? e).split('\n')[0]}`),
+            ]
+          : []),
+      ].join('\n'),
+    )
     if (page) {
       await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
       writeFileSync(join(artifacts, 'falha.html'), await page.content())

@@ -1,0 +1,38 @@
+{
+  "candidate": "021986136f7dec4314ecfa2799cecfa51df255c4",
+  "run": "https://github.com/informach/sistema-zero/actions/runs/47344244579",
+  "base": "1cd50f637715dca4e018477275720d6fe3f9a9e2",
+  "scope": "private engine capability; not SDK/editor/online acceptance",
+  "focused": {
+    "passed": 15,
+    "assertions": 32
+  },
+  "regression": {
+    "passed": 2082,
+    "files": 71,
+    "assertions": 48321,
+    "includesFocused": true
+  },
+  "types": "complete Studio typecheck exit0",
+  "browser": {
+    "passed": 6,
+    "engines": ["chromium", "firefox", "webkit"],
+    "restartsPerEngine": 100,
+    "memoryQualification": false
+  },
+  "negative": {
+    "oldEngineExpectedPass": 1,
+    "oldEngineExpectedFailures": 14,
+    "previousNativeObservationExpectedFailures": 1,
+    "previousNativeDescriptorExpectedFailures": 1,
+    "restoration": "exact bytes each case"
+  },
+  "individualRuntimeSha256": "8a9bccb260de8ffc03200e48c182cd2060c0540fcfbd0df5826d4df1e4162987",
+  "refinementPatch": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "allPackageSourcesComparedToCandidate": true,
+  "sharedDatabase": false,
+  "deploy": false
+}

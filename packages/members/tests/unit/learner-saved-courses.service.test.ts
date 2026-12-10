@@ -4,7 +4,6 @@ import { ForbiddenError } from '@sistemazero/core/http'
 import { SAVED_COURSES_LIMIT } from '@sistemazero/core/learning-identity'
 import { LearnerSavedCoursesService } from '../../src/application/learning/learner-saved-courses.service'
 import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
-import { CourseNotFoundError } from '../../src/domain/course/course.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { isSavedCourseVisible } from '../../src/domain/learning/saved-course'
 import { InMemoryCourseRepository } from '../fakes/in-memory'
@@ -19,11 +18,7 @@ const request = (privileged = false) =>
   }) as unknown as LearningCourseRequest
 
 function setup(
-  input: {
-    sessionKind?: 'regular' | 'parent' | 'study'
-    role?: string | null
-    current?: () => number
-  } = {},
+  input: { sessionKind?: 'regular' | 'study'; role?: string | null; current?: () => number } = {},
 ) {
   let now = new Date('2026-12-04T12:00:00.000Z')
   const clock = () => now
@@ -62,9 +57,8 @@ describe('isSavedCourseVisible', () => {
     modality: 'recorded' as const,
     ...over,
   })
-  const adult = { kind: 'adult_account' as const, parentSession: false }
-  const child = { kind: 'learner_profile' as const, parentSession: false }
-  const parent = { kind: 'adult_account' as const, parentSession: true }
+  const adult = { kind: 'adult_account' as const }
+  const child = { kind: 'learner_profile' as const }
   test('status, modalidade e espaço', () => {
     expect(isSavedCourseVisible(course(), adult)).toBe(true)
     expect(isSavedCourseVisible(course({ status: 'archived' }), adult)).toBe(true)
@@ -76,8 +70,6 @@ describe('isSavedCourseVisible', () => {
     const parents = course({ audience: 'kids', learner: 'parents' })
     expect(isSavedCourseVisible(parents, adult)).toBe(true)
     expect(isSavedCourseVisible(parents, child)).toBe(false)
-    expect(isSavedCourseVisible(parents, parent)).toBe(true)
-    expect(isSavedCourseVisible(course(), parent)).toBe(false)
   })
 })
 
@@ -118,19 +110,6 @@ describe('LearnerSavedCoursesService', () => {
     ])
       await expect(run()).rejects.toBeInstanceOf(ForbiddenError)
     expect(team.saved.rows).toHaveLength(0)
-  })
-
-  test('sessão de responsável só enxerga curso para pais', async () => {
-    const ctx = setup({ sessionKind: 'parent' })
-    const adultCourse = seedSampleCourse(ctx.courses, 'adulto')
-    const parents = seedSampleCourse(ctx.courses, 'para-pais', 'published', 'kids')
-    const row = ctx.courses.courses.find((course) => course.id === parents.courseId)
-    if (!row) throw new Error('curso sumiu')
-    row.learner = 'parents'
-    await expect(ctx.service.save(request(), adultCourse.slug)).rejects.toBeInstanceOf(
-      CourseNotFoundError,
-    )
-    expect(await ctx.service.save(request(), parents.slug)).toMatchObject({ saved: true })
   })
 
   test('lista corta em SAVED_COURSES_LIMIT e omite os invisíveis antes do corte', async () => {

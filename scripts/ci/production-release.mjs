@@ -32,7 +32,11 @@ export const productionCiJobs = Object.freeze([
   'studio-e2e-chromium-2',
   'studio-e2e-chromium-3',
   'studio-e2e-firefox',
-  'studio-e2e-webkit',
+  'studio-e2e-firefox-webgl',
+  'studio-e2e-webkit-1',
+  'studio-e2e-webkit-2',
+  'studio-e2e-webkit-3',
+  'studio-e2e-webkit-4',
 ])
 
 /** No Railway provider is touched until the promoted tree, CI attempt and PR plan are proven. */
@@ -148,7 +152,7 @@ export function selectInitialProductionApplications(value, services, gameValue =
   return result
 }
 
-/** One owner; apps cannot be scheduled by this function before the V1 result. */
+/** One owner; apps cannot be scheduled by this function before the backend barrier. */
 export async function runProductionRelease(input, ports) {
   if (!shaPattern.test(input.sha ?? '')) throw new Error('SHA inválido')
   const services = selectProductionServices(input.services, ports.ids)
@@ -176,16 +180,16 @@ export async function runProductionRelease(input, ports) {
   // This operation is readonly: nonempty config is refused above and again by runConfig.
   await bounded(() => ports.checkConfiguration())
   const mode = services.includes('members') ? 'deploy' : 'verify'
+  // Lote FC2: sem o bootstrap da Jornada Kids, a barreira é a ordem Members → Auth retirados
+  // (`deployed`) ou, numa onda só de apps, o preflight readonly dos dois (`verified`), com o commit
+  // do Members ativo ancestral deste SHA (`verifyActive` → `gitIsAncestor`; o workflow faz o
+  // checkout com o histórico inteiro).
   const barrier = await bounded(() =>
     runKidsJourneyRollout({ mode, sha: input.sha }, ports.backend),
   )
-  if (
-    barrier.status !== 'published' ||
-    !Number.isSafeInteger(barrier.version) ||
-    barrier.version < 1
-  )
+  if (barrier.status !== (mode === 'deploy' ? 'deployed' : 'verified'))
     throw new Error('Barreira canônica de produção ausente')
-  ports.log({ stage: 'BACKEND_BARRIER_PASSED', publishedVersion: barrier.version })
+  ports.log({ stage: 'BACKEND_BARRIER_PASSED', backendBarrier: barrier.status })
   const apps = services.filter((name) => !['members', 'auth'].includes(name))
   // Queue, build, healthcheck and retirement share this budget, as in staging.
   // Keep the whole-wave deadline authoritative even after a long backend barrier.
@@ -228,7 +232,7 @@ export async function runProductionRelease(input, ports) {
     sha: input.sha,
     target: 'production',
     environment: kidsJourneyTargets.production.environment,
-    publishedVersion: barrier.version,
+    backendBarrier: barrier.status,
     deployments,
     initialApplications,
   }

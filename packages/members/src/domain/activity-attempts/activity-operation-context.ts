@@ -1,39 +1,43 @@
 import { type AccessDecision, AccessDecisionSchema } from '@sistemazero/core/access-rights'
 import { ForbiddenError } from '@sistemazero/core/http'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../learning/learning-storage-window'
 import type { LearningStorageProvider } from '../ports/learning-storage-provider.port'
 
-type ChildContext = Extract<LearningStorageContext, { kind: 'learner_profile' }>
+/**
+ * A sessão de estudo da conta (ator, família atestada e versão). O crachá da escola é outro
+ * principal, sem ator de conta nem família, e não entra nas atividades da biblioteca.
+ */
+type ChildContext = Extract<AccountSessionLearningStorageContext, { kind: 'learner_profile' }>
 
 /** One Study identity and one original session deadline across explicit evaluation phases. */
 export class CurrentActivityLearner {
   readonly #current: ReturnType<typeof captureLearningStorageWindow>
   readonly #session: () => number
   readonly #sessionDeadline: number
-  readonly #resolve: () => Promise<LearningStorageContext>
+  readonly #resolve: () => Promise<AccountSessionLearningStorageContext>
   readonly #clock: () => Date
   #deadline: number
   readonly #context: ChildContext
 
   private constructor(
     context: ChildContext,
-    resolve: () => Promise<LearningStorageContext>,
+    resolve: () => Promise<AccountSessionLearningStorageContext>,
     clock: () => Date,
     session: () => number,
     sessionDeadline: number,
     started: number,
   ) {
-    this.#current = captureLearningStorageWindow(context, clock)
+    const current = captureLearningStorageWindow(context, clock)
+    this.#current = current
     this.#resolve = resolve
     this.#clock = clock
     this.#session = session
     this.#sessionDeadline = sessionDeadline
-    this.#deadline = Math.min(this.#current.deadline, started + 2000, sessionDeadline)
-    if (this.#current.context.kind !== 'learner_profile')
-      throw new LearningIdentityUnavailableError()
-    this.#context = this.#current.context
+    this.#deadline = Math.min(current.deadline, started + 2000, sessionDeadline)
+    if (current.context.kind !== 'learner_profile') throw new LearningIdentityUnavailableError()
+    this.#context = current.context
     this.assertCurrent()
   }
 

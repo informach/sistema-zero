@@ -144,6 +144,72 @@ test('verified bootstrap is used when no later eligible deployment exists', asyn
   expect(await resolveBefore(f.ctx, f.deps)).toMatchObject({ before: B, source: 'bootstrap' })
 })
 
+test('consulta todo o histórico com até quatro leituras simultâneas e mantém a seleção por conclusão', async () => {
+  const f = fixture()
+  const history = Array.from({ length: 12 }, (_, index) =>
+    f.add(
+      201 + index,
+      sha(30 + index),
+      index === 0 ? '2026-10-25T12:00:00Z' : '2026-10-22T12:00:00Z',
+    ),
+  )
+  const original = f.deps.listJobs
+  const seen: number[] = []
+  let active = 0,
+    maximum = 0
+  f.deps.listRuns = async () => ({ runs: history, nextPage: null })
+  f.deps.listJobs = async (id, attempt, page) => {
+    seen.push(id)
+    if (id === 101) return original(id, attempt, page)
+    active++
+    maximum = Math.max(maximum, active)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, id % 3 === 0 ? 8 : 2))
+      return await original(id, attempt, page)
+    } finally {
+      active--
+    }
+  }
+  expect(await resolveBefore(f.ctx, f.deps)).toMatchObject({
+    before: sha(30),
+    runId: 201,
+    jobId: 2012,
+  })
+  expect(seen.sort((a, b) => a - b)).toEqual([101, ...history.map((item) => item.id)])
+  expect(maximum).toBe(4)
+})
+
+test('a conclusão ambígua anterior continua sendo recusada antes do metadado inválido posterior', async () => {
+  const f = fixture()
+  const first = f.add(201, sha(30), '2026-10-25T12:00:00Z')
+  const second = f.add(202, sha(31), '2026-10-25T12:00:00Z')
+  const invalid = f.add(203, sha(32), '2026-10-26T12:00:00Z')
+  f.jobPages.set(
+    invalid.id,
+    jobs(invalid).map((job) => ({ ...job, head_sha: C })),
+  )
+  f.deps.listRuns = async () => ({ runs: [first, second, invalid], nextPage: null })
+  await expect(resolveBefore(f.ctx, f.deps)).rejects.toThrow('ambiguous successful wave ordering')
+})
+
+test('uma falha encerra a fila de leituras sem começar o restante do histórico', async () => {
+  const f = fixture()
+  const history = Array.from({ length: 12 }, (_, index) => f.add(201 + index, sha(30 + index)))
+  const original = f.deps.listJobs
+  const seen: number[] = []
+  f.deps.listRuns = async () => ({ runs: history, nextPage: null })
+  f.deps.listJobs = async (id, attempt, page) => {
+    if (id === 101) return original(id, attempt, page)
+    seen.push(id)
+    if (id === 201) throw new Error('synthetic-provider-unavailable')
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    return original(id, attempt, page)
+  }
+  await expect(resolveBefore(f.ctx, f.deps)).rejects.toThrow('GitHub API failed (jobs)')
+  expect(seen.length).toBeLessThanOrEqual(4)
+  expect(seen).not.toContain(205)
+})
+
 test('serviço criado depois do bootstrap histórico usa identidade fixa sem inventar histórico', async () => {
   for (const [name, id] of [
     ['arquipelago-api', 'ee19a264-7708-471a-adf9-c9db1cfdb9a2'],

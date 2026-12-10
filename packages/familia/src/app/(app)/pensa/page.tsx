@@ -20,8 +20,8 @@ export default async function AdultPensaPage({
     )
   if (
     !state.access.pensa ||
-    !state.journey.capabilities.includes('pensa') ||
-    !state.journey.capabilities.includes('ai')
+    !state.tools.capabilities.includes('pensa') ||
+    !state.tools.capabilities.includes('ai')
   )
     return <ToolNotice tool="pensa" lock={toolLock('pensa', state)} />
   const services = await getAdultCreatorServices()

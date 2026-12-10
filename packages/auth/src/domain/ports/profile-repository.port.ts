@@ -57,6 +57,11 @@ export interface ProfileWithAccountRow {
 export interface ProfileRepository {
   /** Legacy profile sessions never authorize explicit custody or any guardian history. */
   canUseLegacySession(owner: ProfileOwner): Promise<boolean>
+  /**
+   * Os irmãos da criança da guarda nova (a sessão de estudo): os outros perfis ativos e prontos da
+   * mesma família ativa, só id e nome público. Vazio se a criança não for da guarda nova.
+   */
+  listFamilySiblings(profileId: string): Promise<{ id: string; name: string }[]>
   /** Public legacy directory excludes every explicit custody/guardian history. */
   listLegacyForSession(accountUserId: string, includePending: boolean): Promise<ProfileAggregate[]>
   /** Parent grade, including durable pending profiles; never use for session/ownership authorization. */

@@ -1,0 +1,555 @@
+{
+  "buckets": [
+    {
+      "bucket": "testes",
+      "changed": true,
+      "applied": true,
+      "before": [
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app",
+            "https://palco-gravacao-staging.up.railway.app",
+            "https://community-production-4149.up.railway.app",
+            "https://community-kids-production.up.railway.app",
+            "https://comunidade.sistemazero.com.br",
+            "https://kids.sistemazero.com.br"
+          ],
+          "ID": "public-direct-read",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ],
+      "proposed": [
+        {
+          "ID": "public-direct-read",
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "http://localhost:3018",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app",
+            "https://escola-staging.up.railway.app",
+            "https://palco-gravacao-staging.up.railway.app",
+            "https://community-production-4149.up.railway.app",
+            "https://community-kids-production.up.railway.app",
+            "https://comunidade.sistemazero.com.br",
+            "https://kids.sistemazero.com.br"
+          ],
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ],
+      "after": [
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "http://localhost:3018",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app",
+            "https://escola-staging.up.railway.app",
+            "https://palco-gravacao-staging.up.railway.app",
+            "https://community-production-4149.up.railway.app",
+            "https://community-kids-production.up.railway.app",
+            "https://comunidade.sistemazero.com.br",
+            "https://kids.sistemazero.com.br"
+          ],
+          "ID": "public-direct-read",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ]
+    },
+    {
+      "bucket": "testes-privado",
+      "changed": true,
+      "applied": true,
+      "before": [
+        {
+          "AllowedMethods": [
+            "PUT",
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://admin.sistemazero.com.br",
+            "http://localhost:3005",
+            "https://admin-staging-f8fe.up.railway.app"
+          ],
+          "ID": "admin-direct-upload",
+          "AllowedHeaders": [
+            "content-type",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app",
+            "https://palco-gravacao-staging.up.railway.app",
+            "https://community-production-4149.up.railway.app",
+            "https://community-kids-production.up.railway.app",
+            "https://comunidade.sistemazero.com.br",
+            "https://kids.sistemazero.com.br",
+            "https://admin-staging-f8fe.up.railway.app"
+          ],
+          "ID": "community-direct-download",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Disposition",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ],
+      "proposed": [
+        {
+          "AllowedMethods": [
+            "PUT",
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://admin.sistemazero.com.br",
+            "http://localhost:3005",
+            "https://admin-staging-f8fe.up.railway.app"
+          ],
+          "ID": "admin-direct-upload",
+          "AllowedHeaders": [
+            "content-type",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "ID": "community-direct-download",
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "http://localhost:3018",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app",
+            "https://escola-staging.up.railway.app",
+            "https://palco-gravacao-staging.up.railway.app",
+            "https://community-production-4149.up.railway.app",
+            "https://community-kids-production.up.railway.app",
+            "https://comunidade.sistemazero.com.br",
+            "https://kids.sistemazero.com.br",
+            "https://admin-staging-f8fe.up.railway.app"
+          ],
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Disposition",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ],
+      "after": [
+        {
+          "AllowedMethods": [
+            "PUT",
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://admin.sistemazero.com.br",
+            "http://localhost:3005",
+            "https://admin-staging-f8fe.up.railway.app"
+          ],
+          "ID": "admin-direct-upload",
+          "AllowedHeaders": [
+            "content-type",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "http://localhost:3018",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app",
+            "https://escola-staging.up.railway.app",
+            "https://palco-gravacao-staging.up.railway.app",
+            "https://community-production-4149.up.railway.app",
+            "https://community-kids-production.up.railway.app",
+            "https://comunidade.sistemazero.com.br",
+            "https://kids.sistemazero.com.br",
+            "https://admin-staging-f8fe.up.railway.app"
+          ],
+          "ID": "community-direct-download",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Disposition",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ]
+    },
+    {
+      "bucket": "testes-ugc",
+      "changed": true,
+      "applied": true,
+      "before": [
+        {
+          "AllowedMethods": [
+            "GET",
+            "PUT",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app"
+          ],
+          "ID": "dev-and-staging",
+          "AllowedHeaders": [
+            "content-type",
+            "if-none-match"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://admin-staging-f8fe.up.railway.app",
+            "http://localhost:3005"
+          ],
+          "ID": "staging-admin-review",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ],
+      "proposed": [
+        {
+          "AllowedMethods": [
+            "GET",
+            "PUT",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app"
+          ],
+          "ID": "dev-and-staging",
+          "AllowedHeaders": [
+            "content-type",
+            "if-none-match",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://admin-staging-f8fe.up.railway.app",
+            "http://localhost:3005"
+          ],
+          "ID": "staging-admin-review",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "ID": "learner-creations-upload",
+          "AllowedOrigins": [
+            "https://escola-staging.up.railway.app"
+          ],
+          "AllowedMethods": [
+            "GET",
+            "PUT",
+            "HEAD"
+          ],
+          "AllowedHeaders": [
+            "content-type",
+            "if-none-match",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ],
+      "after": [
+        {
+          "AllowedMethods": [
+            "GET",
+            "PUT",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "http://localhost:3007",
+            "http://localhost:3008",
+            "https://community-staging-66f2.up.railway.app",
+            "https://community-kids-staging.up.railway.app"
+          ],
+          "ID": "dev-and-staging",
+          "AllowedHeaders": [
+            "content-type",
+            "if-none-match",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "AllowedMethods": [
+            "GET",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://admin-staging-f8fe.up.railway.app",
+            "http://localhost:3005"
+          ],
+          "ID": "staging-admin-review",
+          "AllowedHeaders": [
+            "range",
+            "content-type"
+          ],
+          "ExposeHeaders": [
+            "ETag",
+            "Content-Length",
+            "Content-Type",
+            "Content-Range",
+            "Accept-Ranges"
+          ],
+          "MaxAgeSeconds": 3600
+        },
+        {
+          "AllowedMethods": [
+            "GET",
+            "PUT",
+            "HEAD"
+          ],
+          "AllowedOrigins": [
+            "https://escola-staging.up.railway.app"
+          ],
+          "ID": "learner-creations-upload",
+          "AllowedHeaders": [
+            "content-type",
+            "if-none-match",
+            "x-amz-checksum-sha256"
+          ],
+          "ExposeHeaders": [
+            "ETag"
+          ],
+          "MaxAgeSeconds": 3600
+        }
+      ]
+    }
+  ],
+  "preflightBefore": [
+    {
+      "bucket": "testes-ugc",
+      "origin": "https://community-kids-staging.up.railway.app",
+      "method": "PUT",
+      "headers": "content-type,if-none-match,x-amz-checksum-sha256",
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "bucket": "testes-ugc",
+      "origin": "https://community-staging-66f2.up.railway.app",
+      "method": "PUT",
+      "headers": "content-type,if-none-match,x-amz-checksum-sha256",
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "bucket": "testes-ugc",
+      "origin": "https://escola-staging.up.railway.app",
+      "method": "PUT",
+      "headers": "content-type,if-none-match,x-amz-checksum-sha256",
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "bucket": "testes-privado",
+      "origin": "https://escola-staging.up.railway.app",
+      "method": "GET",
+      "headers": "range",
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "bucket": "testes",
+      "origin": "https://escola-staging.up.railway.app",
+      "method": "GET",
+      "headers": "range",
+      "status": 403,
+      "allowOrigin": null
+    }
+  ],
+  "preflightAfter": [
+    {
+      "bucket": "testes-ugc",
+      "origin": "https://community-kids-staging.up.railway.app",
+      "method": "PUT",
+      "headers": "content-type,if-none-match,x-amz-checksum-sha256",
+      "status": 204,
+      "allowOrigin": "https://community-kids-staging.up.railway.app"
+    },
+    {
+      "bucket": "testes-ugc",
+      "origin": "https://community-staging-66f2.up.railway.app",
+      "method": "PUT",
+      "headers": "content-type,if-none-match,x-amz-checksum-sha256",
+      "status": 204,
+      "allowOrigin": "https://community-staging-66f2.up.railway.app"
+    },
+    {
+      "bucket": "testes-ugc",
+      "origin": "https://escola-staging.up.railway.app",
+      "method": "PUT",
+      "headers": "content-type,if-none-match,x-amz-checksum-sha256",
+      "status": 204,
+      "allowOrigin": "https://escola-staging.up.railway.app"
+    },
+    {
+      "bucket": "testes-privado",
+      "origin": "https://escola-staging.up.railway.app",
+      "method": "GET",
+      "headers": "range",
+      "status": 204,
+      "allowOrigin": "https://escola-staging.up.railway.app"
+    },
+    {
+      "bucket": "testes",
+      "origin": "https://escola-staging.up.railway.app",
+      "method": "GET",
+      "headers": "range",
+      "status": 204,
+      "allowOrigin": "https://escola-staging.up.railway.app"
+    }
+  ]
+}

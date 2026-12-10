@@ -72,7 +72,7 @@ const auth = createAuthStage(
   }),
 )
 
-test('24 literal routes are private/protected, preserve rates, match Members limits and remain unmounted', () => {
+test('24 literal routes are private/protected, preserve rates, match Members limits and are registered once', () => {
   expect(routes).toHaveLength(24)
   expect(new Set(routes.map((r) => r.id)).size).toBe(24)
   for (const r of routes) {
@@ -89,7 +89,8 @@ test('24 literal routes are private/protected, preserve rates, match Members lim
       r.pathPattern.includes('/learner/') ? 'actor.actor.profileId' : 'actor.accountId',
     )
     expect(r.rateLimit?.by).toBe('json-field')
-    expect(config.routes.some((active) => active.id === r.id)).toBe(false)
+    // Virada, lote V5: no registro, escuras antes da V7 (o Members recusa fora de `canonical`).
+    expect(config.routes.filter((active) => active.id === r.id)).toHaveLength(1)
   }
   for (const kind of ['learner', 'adult'] as const) {
     for (const [operation, max] of [

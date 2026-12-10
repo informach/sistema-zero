@@ -13,9 +13,10 @@ import {
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { activityAttemptHref } from '@/lib/activity-return'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
-export function AttemptPlayer({ attemptId }: { attemptId: string }) {
+export function AttemptPlayer({ attemptId, from }: { attemptId: string; from?: string }) {
   const router = useRouter()
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
   const [view, setView] = useState<ActivityPlayerView | null>(null)
@@ -49,7 +50,7 @@ export function AttemptPlayer({ attemptId }: { attemptId: string }) {
       api={api}
       workspace={ActivityStudioWorkspace}
       playStage={ActivityStudioPlayStage}
-      onRestarted={(next) => router.push(`/bibliotecas/tentativa/${next}`)}
+      onRestarted={(next) => router.push(activityAttemptHref(next, from))}
     />
   )
 }

@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { contentRoles } from '../../src/infrastructure/persistence/drizzle/editorial.schema'
+import { learnerBandSnapshots } from '../../src/infrastructure/persistence/drizzle/learner-band.schema'
 import { DrizzleLearningIndicatorsRepository } from '../../src/infrastructure/persistence/drizzle/learning-indicators.repository'
 import {
   courses,
   entitlements,
-  kidsJourneyEarned,
   learningConversationMessages,
   learningConversations,
   learningCourseRatings,
@@ -25,7 +25,7 @@ const DAY = 86_400_000
 /**
  * Indicadores de aprendizagem (melhoria do admin, Lote 13) no PostgreSQL real, com as migrations
  * oficiais e um banco novo por bateria: ativação dos pais pelo primeiro acesso, uso semanal com o
- * piso, níveis da Jornada, notas, a maior queda por curso, os assuntos das dúvidas e as contas de
+ * piso, crianças por faixa, notas, a maior queda por curso, os assuntos das dúvidas e as contas de
  * teste fora.
  */
 describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no PostgreSQL real', () => {
@@ -161,17 +161,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         updatedAt: now,
       },
     ])
-    await db.insert(kidsJourneyEarned).values(
-      kids.map((kid) => ({
-        userId: kid.userId,
-        accountId: kid.accountId,
-        level: 'coder' as const,
-        capabilities: [],
-        policyVersion: 1,
-        updatedAt: now,
-      })),
-    )
+    // Faixas (Trilhas por faixa): as dez no Construtor, a da conta de teste fora (o elo perfil →
+    // conta vem do uso), e a sem data de nascimento (sem faixa) não entra.
     const testKid = randomUUID()
+    await db.insert(learnerBandSnapshots).values([
+      ...[...kids.map((kid) => kid.userId), testKid].map((profileId) => ({
+        profileId,
+        band: 'construtor' as const,
+        source: 'age' as const,
+        ageBand: 'construtor' as const,
+        computedOn: today,
+      })),
+      { profileId: randomUUID(), band: null, source: 'none' as const, computedOn: today },
+    ])
     await db.insert(usageTimeDays).values({
       userId: testKid,
       accountId: testAccount,
@@ -271,7 +273,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     expect(indicators.weeklyUsage).toHaveLength(8)
     expect(indicators.weeklyUsage.at(-1)).toMatchObject({ activeChildren: 10, minutes: 100 })
     expect(indicators.weeklyUsage[0]).toMatchObject({ activeChildren: null, minutes: null })
-    expect(indicators.journeyLevels).toEqual([{ level: 'coder', children: 10 }])
+    expect(indicators.bandCounts).toEqual([{ band: 'construtor', children: 10 }])
     expect(indicators.activitySteps).toEqual([])
     expect(indicators.courseRatings).toEqual([
       { courseId, title: 'Vilão em aliado', average: 4, ratings: 10 },
@@ -321,7 +323,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     expect(mine.questionsAsked).toBe(2)
     expect(mine.parentActivation).toEqual({ newParents: null, activated: null, rate: null })
     expect(mine.weeklyUsage).toEqual([])
-    expect(mine.journeyLevels).toEqual([])
+    expect(mine.bandCounts).toEqual([])
     const elsewhere = await repository.read({
       from: new Date(now.getTime() - 30 * DAY),
       to: now,

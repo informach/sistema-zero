@@ -9,7 +9,11 @@ import {
   preloadCourseModels,
   soundManifest,
 } from '#core'
-import { extensionBootstrapContext, loadExtensionBootstrapScript } from '#extensions'
+import {
+  extensionBootstrapContext,
+  extensionEsmImports,
+  loadExtensionBootstrapScript,
+} from '#extensions'
 import { findExtension } from '#official-extensions'
 import { hasRegionalPintaReference } from '../core/pintaRegionalReference'
 import { buildProAssetBundle } from '../core/proAssets'
@@ -218,6 +222,8 @@ export async function buildClassicFileMap(
       continue
     }
     const src = `sz-ext/${installed.id}.js`
+    // Os módulos da variante que este código usa (o palco 3D da Cena Viva pede o three).
+    const esmImports = extensionEsmImports(ext, bootstrapContext)
     files[`public/${src}`] = await minifiers.js(
       regional && regionalEngine?.id === installed.id && !options.conversion
         ? await (
@@ -228,12 +234,12 @@ export async function buildClassicFileMap(
           )
         : await loadExtensionBootstrapScript(ext, bootstrapContext),
       {
-        module: Boolean(ext.runtime.esmImports),
+        module: Boolean(esmImports),
       },
     )
     extensionScriptSrcs.push(src)
-    if (ext.runtime.esmImports) {
-      Object.assign(importmap, ext.runtime.esmImports)
+    if (esmImports) {
+      Object.assign(importmap, esmImports)
       usesEsmImports = true
     }
   }

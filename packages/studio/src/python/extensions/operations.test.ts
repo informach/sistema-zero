@@ -362,6 +362,14 @@ describe('Python extension actions', () => {
       const sourceFiles = (p: typeof before) => (p.kind === 'classic' ? p.files : p.tree)
       // A troca não pede para remover antes, o que travaria quem já tem código.
       expect(pythonExtensionInstallIssue(before, environment, RAYLIB_3D_EXTENSION)).toBeNull()
+      // Tela ocupada: a instrução de remover vem antes, sem citar o Multiplayer oculto.
+      const withTurtle = {
+        ...before,
+        installedExtensions: [{ ...TURTLE_EXTENSION, installedAt: 1 }],
+      }
+      const occupied = pythonExtensionInstallIssue(withTurtle, environment, PGZERO_EXTENSION)
+      expect(occupied).toContain('usam a mesma tela')
+      expect(occupied).not.toContain('Multiplayer')
       expect(
         pythonExtensionCodeCheck(before.installedExtensions, RAYLIB_3D_EXTENSION, 'install'),
       ).toBeNull()

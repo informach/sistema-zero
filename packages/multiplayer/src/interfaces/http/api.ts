@@ -1,0 +1,308 @@
+import type {
+  OwnerDecision,
+  SocketRouteDecision,
+} from '../../application/operations/node-routing.service'
+import type { RoomService } from '../../application/rooms/room.service'
+import type { MultiplayerActor } from '../../domain/actor'
+import { RoomRefusal } from '../../domain/room-refusal'
+import type { TrustedNodeRoute } from '../../infrastructure/presence/node-registry'
+import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
+
+const MAX_BODY_BYTES = 4 * 1024
+/** A criação leva a cópia assinada do projeto salvo (recibo, chaves e endereços), nunca regras. */
+const MAX_CREATE_BODY_BYTES = 256 * 1024
+/** O corpo inteiro chega neste prazo (a borda e o BFF ficam na rede do servidor). */
+const BODY_DEADLINE_MS = 5_000
+const PRIVATE = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
+const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect|artifact)$/i
+/** Rotas entre os nós do serviço (6.6) e da borda: só com o token interno, sem pessoa. */
+const INTERNAL_ROOM_ROUTE = /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown)$/i
+/**
+ * O pedido que um nó repassou ao dono da sala. O dono nunca repassa de novo (sem segundo salto):
+ * se a sala mudou de dono no meio, a recusa é passageira e o cliente pede outra vez.
+ */
+export const FORWARDED_HEADER = 'x-mp-forwarded'
+const UNAVAILABLE = { error: { code: 'SERVICE_UNAVAILABLE' } }
+
+const json = (status: number, body: unknown) =>
+  new Response(JSON.stringify(body), { status, headers: PRIVATE })
+
+/**
+ * Lê o corpo em pedaços e para no teto: o servidor do Colyseus aceita corpos grandes, então o
+ * limite mora aqui. Corpo maior que o teto (ou sem fim) é recusado sem ser lido inteiro.
+ */
+async function readBody(
+  request: Request,
+  limit = MAX_BODY_BYTES,
+  deadlineMs = BODY_DEADLINE_MS,
+): Promise<Record<string, unknown> | null> {
+  const declared = Number(request.headers.get('content-length') ?? '0')
+  if (declared > limit) return null
+  const reader = request.body?.getReader()
+  const parts: Uint8Array[] = []
+  let size = 0
+  if (reader) {
+    // Um corpo que para abaixo do teto não prende a leitura: passado o prazo, recusa.
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const expired = new Promise<'expired'>((resolve) => {
+      timer = setTimeout(() => resolve('expired'), deadlineMs)
+    })
+    try {
+      while (true) {
+        const next = await Promise.race([reader.read(), expired])
+        if (next === 'expired') {
+          await reader.cancel().catch(() => undefined)
+          return null
+        }
+        const { done, value } = next
+        if (done) break
+        size += value.byteLength
+        if (size > limit) {
+          await reader.cancel().catch(() => undefined)
+          return null
+        }
+        parts.push(value)
+      }
+    } finally {
+      clearTimeout(timer)
+      reader.releaseLock()
+    }
+  }
+  if (!size) return {}
+  const bytes = new Uint8Array(size)
+  let offset = 0
+  for (const part of parts) {
+    bytes.set(part, offset)
+    offset += part.byteLength
+  }
+  try {
+    const value: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+    return value && typeof value === 'object' && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : null
+  } catch {
+    return null
+  }
+}
+
+export interface HttpApiDeps {
+  rooms: RoomService
+  /**
+   * Troca a reserva da borda pela reserva de socket da sala (MP-18) e o bilhete curto de upgrade
+   * (MP-20), que só vale pela borda. Sem ela, a rota recusa.
+   */
+  connect?: (
+    actor: MultiplayerActor,
+    input: { roomId: string; generation: number; reservationId: string },
+  ) => Promise<{ seat: unknown; upgradeTicket: string }>
+  /**
+   * O jogo da sala para quem tem lugar nela: o projeto conferido e as regras do servidor. Sem
+   * ela, a rota recusa.
+   */
+  artifact?: (actor: MultiplayerActor, roomId: string) => Promise<unknown>
+  /**
+   * Avisa a sala aberta que quem hospeda a encerrou: neste processo, ou no nó dono (o dono foi
+   * conferido antes de fechar no banco).
+   */
+  onRoomClosed?: (roomId: string, owner: 'self' | TrustedNodeRoute) => Promise<void>
+  /**
+   * Várias réplicas (6.6, MP-24): quem é o dono da sala, o repasse ao nó dono e o destino do
+   * socket que a borda pede. Sem isto, tudo é deste processo (uma réplica).
+   */
+  routing?: {
+    owner(roomId: string): Promise<OwnerDecision>
+    forward(
+      owner: TrustedNodeRoute,
+      input: { method: string; path: string; headers: Headers; body?: unknown },
+    ): Promise<Response>
+    socketRoute(input: {
+      binding: string
+      roomId: string
+      generation: number
+    }): Promise<SocketRouteDecision>
+  }
+  /** Este nó aceita salas e admissões novas (falso drenando ou sem registro estável). */
+  accepting?: () => boolean
+  /** As operações entre os nós (retomada pedida, aviso de fim, drenagem e situação do nó). */
+  internal?: {
+    recover(roomId: string, generation: number): Promise<unknown>
+    shutdown(roomId: string): Promise<void>
+    drain(nodeId: string): Promise<unknown>
+    status(): Promise<unknown>
+  }
+  internalToken: string | undefined
+  /** Só testes: o prazo da leitura do corpo (padrão 5 s). */
+  bodyDeadlineMs?: number
+  ready: () => Promise<boolean>
+  onError?: (error: unknown) => void
+}
+
+/**
+ * HTTP das salas, independente de framework: o mesmo `fetch` é montado no roteador do servidor do
+ * Colyseus (6.2). A identidade vem só da borda; o corpo escolhe a publicação ou a
+ * sala, nunca quem pede.
+ */
+export function createHttpApi(deps: HttpApiDeps) {
+  /**
+   * A rota que só o dono atende: aqui (`null`) ou repassada ao nó dono, com a mesma identidade da
+   * borda. Repasse de repasse não existe.
+   */
+  async function toOwner(
+    request: Request,
+    url: URL,
+    roomId: string,
+    body?: unknown,
+  ): Promise<Response | null> {
+    if (!deps.routing) return null
+    const decision = await deps.routing.owner(roomId)
+    if (!decision.ok) return json(decision.status, { error: { code: decision.code } })
+    if (decision.owner === 'self') return null
+    if (request.headers.get(FORWARDED_HEADER)) return json(503, UNAVAILABLE)
+    return deps.routing.forward(decision.owner, {
+      method: request.method,
+      path: url.pathname,
+      headers: request.headers,
+      body,
+    })
+  }
+
+  /** As rotas entre os nós e da borda: token interno obrigatório (sem token, nada). */
+  async function internalRoute(request: Request, url: URL): Promise<Response> {
+    try {
+      if (!deps.internalToken) return json(503, UNAVAILABLE)
+      assertInternalCaller(request.headers, deps.internalToken)
+      if (url.pathname === '/internal/v1/node') {
+        if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        if (!deps.internal) return json(503, UNAVAILABLE)
+        return json(200, await deps.internal.status())
+      }
+      if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+      const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
+      if (!body) throw new RoomRefusal('RULES_INVALID')
+      if (url.pathname === '/internal/v1/socket-route') {
+        if (!deps.routing) return json(200, { self: true })
+        const { binding, roomId, generation } = body
+        if (
+          typeof binding !== 'string' ||
+          typeof roomId !== 'string' ||
+          typeof generation !== 'number' ||
+          !Number.isSafeInteger(generation)
+        )
+          throw new RoomRefusal('RULES_INVALID')
+        const decision = await deps.routing.socketRoute({ binding, roomId, generation })
+        if (!decision.ok)
+          return json(decision.status, {
+            error: { code: decision.code, reason: decision.reason },
+          })
+        return json(
+          200,
+          decision.route === 'self'
+            ? { self: true }
+            : { route: { node: decision.route.node, address: decision.route.address } },
+        )
+      }
+      if (url.pathname === '/internal/v1/drain') {
+        if (!deps.internal || typeof body.nodeId !== 'string')
+          throw new RoomRefusal('RULES_INVALID')
+        return json(200, await deps.internal.drain(body.nodeId))
+      }
+      const match = INTERNAL_ROOM_ROUTE.exec(url.pathname)
+      const roomId = match?.[1]
+      const operation = match?.[2]
+      if (!roomId || !operation || !deps.internal)
+        return json(404, { error: { code: 'NOT_FOUND' } })
+      if (operation === 'shutdown') {
+        await deps.internal.shutdown(roomId)
+        return json(200, { ok: true })
+      }
+      if (typeof body.generation !== 'number' || !Number.isSafeInteger(body.generation))
+        throw new RoomRefusal('RULES_INVALID')
+      return json(200, await deps.internal.recover(roomId, body.generation))
+    } catch (error) {
+      if (error instanceof RoomRefusal)
+        return json(error.httpStatus, { error: { code: error.code } })
+      if (error instanceof HttpAuthError)
+        return json(error.status, { error: { code: 'UNAUTHENTICATED' } })
+      deps.onError?.(error)
+      return json(503, UNAVAILABLE)
+    }
+  }
+
+  return async function handle(request: Request): Promise<Response> {
+    const url = new URL(request.url)
+    if (request.method === 'GET' && url.pathname === '/healthz') return json(200, { ok: true })
+    if (request.method === 'GET' && url.pathname === '/readyz')
+      return (await deps.ready().catch(() => false))
+        ? json(200, { ok: true })
+        : json(503, { ok: false })
+    if (url.pathname.startsWith('/internal/')) return internalRoute(request, url)
+    const roomRoute = ROOM_ROUTE.exec(url.pathname)
+    const isCreate = url.pathname === '/v1/rooms'
+    if (!isCreate && !roomRoute) return json(404, { error: { code: 'NOT_FOUND' } })
+    const action = roomRoute?.[2]
+    if (request.method !== (action === 'artifact' ? 'GET' : 'POST'))
+      return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+    try {
+      assertInternalCaller(request.headers, deps.internalToken)
+      const actor = actorFromGateway(request.headers)
+      if (action === 'artifact') {
+        if (!deps.artifact || !roomRoute?.[1]) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        const routed = await toOwner(request, url, roomRoute[1])
+        if (routed) return routed
+        return json(200, await deps.artifact(actor, roomRoute[1]))
+      }
+      const body = await readBody(
+        request,
+        isCreate ? MAX_CREATE_BODY_BYTES : MAX_BODY_BYTES,
+        deps.bodyDeadlineMs,
+      )
+      if (!body) throw new RoomRefusal('RULES_INVALID')
+      if (isCreate) {
+        // Drenando, ou sem o registro estável, o nó não abre sala nova (a sala nasce aqui).
+        if (deps.accepting && !deps.accepting()) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        // O sinal do pedido: a borda que desiste (prazo de 10 s) cancela a leitura da cópia e a
+        // transação antes do commit, e a sala não fica órfã.
+        const created = await deps.rooms.create(
+          actor,
+          {
+            origin: body.origin,
+            idempotencyKey: request.headers.get('idempotency-key') ?? '',
+          },
+          { signal: request.signal },
+        )
+        return json(201, { room: created })
+      }
+      const [, roomId] = roomRoute as RegExpExecArray
+      const input = { roomId: roomId as string, generation: body.generation as number }
+      if (action === 'seats') return json(201, { seat: await deps.rooms.reserveSeat(actor, input) })
+      if (action === 'connect') {
+        if (!deps.connect) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        // Só o processo dono troca a reserva pelo bilhete: outro nó repassa (6.6).
+        const routed = await toOwner(request, url, input.roomId, body)
+        if (routed) return routed
+        if (deps.accepting && !deps.accepting()) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        const admission = await deps.connect(actor, {
+          ...input,
+          reservationId: body.reservationId as string,
+        })
+        return json(201, { seat: admission.seat, upgradeTicket: admission.upgradeTicket })
+      }
+      // O dono é conferido antes de fechar: depois, o banco já não diz quem tinha a sala aberta.
+      const owner = deps.routing ? await deps.routing.owner(input.roomId) : null
+      const closed = await deps.rooms.close(actor, input)
+      await deps
+        .onRoomClosed?.(input.roomId, owner?.ok ? owner.owner : 'self')
+        .catch(() => undefined)
+      return json(200, closed)
+    } catch (error) {
+      if (error instanceof RoomRefusal)
+        return json(error.httpStatus, { error: { code: error.code } })
+      if (error instanceof HttpAuthError)
+        return json(error.status, {
+          error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },
+        })
+      deps.onError?.(error)
+      return json(503, { error: { code: 'SERVICE_UNAVAILABLE' } })
+    }
+  }
+}

@@ -15,6 +15,7 @@ import {
   HELP_TUTORIAL_STATUSES,
   HELP_VIDEO_PROVIDERS,
 } from '@sistemazero/core/help'
+import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
@@ -26,6 +27,7 @@ import {
   MOLDA_LESSON_TOOL_TIERS,
 } from '@sistemazero/core/learning'
 import { LESSON_SET_STATUSES } from '@sistemazero/core/lesson-sets'
+import { SESSION_APPS } from '@sistemazero/core/security'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
 import { t } from 'elysia'
@@ -55,10 +57,17 @@ export const CreationCleanupClaimBody = t.Optional(
   }),
 )
 
+const CLEANUP_REVISION = t.Integer({ minimum: 1, maximum: 2147483647 })
 export const CreationCleanupFailureBody = t.Object({
   error: t.String({ minLength: 1, maxLength: 1000 }),
   attempts: t.Integer({ minimum: 1, maximum: 1000 }),
+  /** A versão da lista de prefixos do apagamento de um sujeito (`subject-erasure`). */
+  revision: t.Optional(CLEANUP_REVISION),
 })
+/** Corpo OPCIONAL da confirmação: só o job `subject-erasure` manda a versão da lista. */
+export const CreationCleanupCompleteBody = t.Optional(
+  t.Object({ revision: t.Optional(CLEANUP_REVISION) }),
+)
 
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,
@@ -86,6 +95,25 @@ export const MaterialDownloadBody = t.Object({
   itemId: UUID,
   expectedRevision: t.String({ pattern: '^[0-9a-f]{32}$' }),
   expectedStorageRefHash: t.String({ pattern: '^[0-9a-f]{64}$' }),
+  /**
+   * Revisão da A4: a sessão que o member-shell verificou (o app e os vínculos da claim `inst`),
+   * para a mesma régua de acesso dos caminhos com os cabeçalhos da sessão. Opcional: o BFF anterior
+   * não manda, e vale a régua de antes.
+   */
+  session: t.Optional(
+    t.Object({
+      app: t.Union(SESSION_APPS.map((app) => t.Literal(app))),
+      institutions: t.Array(
+        t.Object({
+          i: UUID,
+          k: t.String({ minLength: 1, maxLength: 32 }),
+          r: t.String({ minLength: 1, maxLength: 32 }),
+          g: t.Optional(t.String({ minLength: 1, maxLength: 8 })),
+        }),
+        { maxItems: MAX_INSTITUTION_LINK_CLAIMS },
+      ),
+    }),
+  ),
 })
 export const EbookResolveParams = t.Object({ slug: SLUG, lessonId: UUID, blockId: UUID })
 export const QuizAttemptParams = t.Object({ lessonId: UUID, blockId: UUID })
@@ -421,14 +449,6 @@ export const GrantWebhookBody = t.Object({
  */
 const GiftAudienceField = t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')]))
 
-/**
- * Corpo de `POST /members/internal/families/code-plan-payers` (Famílias e Escolas, lote 16): as
- * contas de uma página da contagem do `institutions` (até 500, o teto da rota).
- */
-export const CodePlanPayersBody = t.Object({
-  accountIds: t.Array(t.String({ format: 'uuid' }), { minItems: 1, maxItems: 500 }),
-})
-
 /** Query de `GET /members/webhooks/gift-course/:slug`: `audience` ausente = `kids`. */
 export const GiftCourseQuery = t.Object({ audience: GiftAudienceField })
 
@@ -542,13 +562,18 @@ export const ParentControlsBody = t.Object(
     aiChat: t.Optional(t.Boolean()),
     streak: t.Optional(t.Boolean()),
     clube: t.Optional(t.Boolean()),
-    ranking: t.Optional(t.Boolean()),
+    /** `null` devolve o ranking ao padrão da faixa (trilhas por faixa, G1). */
+    ranking: t.Optional(t.Union([t.Null(), t.Boolean()])),
     dailyLimitMinutes: t.Optional(
       t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
     ),
     limitWarning: t.Optional(t.Boolean()),
+    /** E6 (Sistema Zero Escola): "Feita antes", desligado por padrão. */
+    shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
     liveVoice: t.Optional(t.Boolean()),
     liveChat: t.Optional(t.Boolean()),
+    /** Trilhas por faixa (U2): falas gravadas (Cena Viva), desligada por padrão. */
+    recordedVoices: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )
@@ -635,12 +660,16 @@ export const SubscriptionWebhookBody = t.Object({
  * "qualificado" p/ o NÍVEL DO ALUNO. `accountId` vem do hub (a conta dona do perfil,
  * usada só se o perfil de gamificação ainda não existir — o marco é amount 0).
  */
-export const ShowcaseWebhookBody = t.Object({
-  userId: UUID,
-  accountId: UUID,
-  courseId: UUID,
-  audience: AUDIENCE,
-})
+export const ShowcaseWebhookBody = t.Union([
+  t.Object({ userId: UUID, accountId: UUID, courseId: UUID, audience: AUDIENCE }),
+  t.Object({
+    userId: UUID,
+    accountId: t.Union([UUID, t.Null()]),
+    courseId: UUID,
+    audience: AUDIENCE,
+    publication: t.Unknown(),
+  }),
+])
 
 /**
  * Corpo de `POST /members/webhooks/challenge` — o HUB avisa que o aluno publicou no
@@ -885,7 +914,7 @@ export const ManageEntitlementBody = t.Object({
 
 const COURSE_STATUS = t.Union([t.Literal('draft'), t.Literal('published'), t.Literal('archived')])
 // Nível (dificuldade) do curso — espelha o enum `course_level` do schema.
-// `lenda` = categoria fora da jornada (bônus da formatura, sempre careerSlot null).
+// `lenda` = categoria à parte (bônus da formatura).
 const COURSE_LEVEL = t.Union([
   t.Literal('primeiros-passos'),
   t.Literal('iniciante'),
@@ -952,12 +981,8 @@ const CourseBodyProperties = {
   level: t.Optional(t.Union([COURSE_LEVEL, t.Null()])),
   // Eixo 2D/3D. AUSENTE: create → `2d`; update → PRESERVA o atual (mesma régua).
   track: t.Optional(t.Union([COURSE_TRACK, t.Null()])),
-  // Slot da Jornada do Criador: 1 = curso-base; null = bônus/fora da jornada.
-  // Máx 8 por degrau (reforma 07/2026); a faixa fina por etapa é validada no domínio.
-  careerSlot: t.Optional(t.Union([t.Integer({ minimum: 1, maximum: 8 }), t.Null()])),
-  journeyRole: t.Optional(
-    t.Union([t.Literal('positioned'), t.Literal('reward'), t.Literal('extra')]),
-  ),
+  // Lote FC1 (07/12/2026): `careerSlot`/`journeyRole` (a posição na Jornada) saíram. O Admin
+  // anterior que ainda os mande tem os dois descartados pelo `normalize` do Elysia.
   // Gravado ou ao vivo. AUSENTE: create → `recorded`; update → PRESERVA a atual (régua do
   // audience). ⚠️ Declarado aqui de propósito: o `normalize` do Elysia descarta campo que o
   // schema não conhece, e a modalidade nunca chegaria ao serviço.
@@ -965,6 +990,16 @@ const CourseBodyProperties = {
   // Para quem (14/11/2026): criança ou pais. AUSENTE: create → `child`; update → PRESERVA.
   // ⚠️ Declarado aqui pelo mesmo motivo da modalidade (o `normalize` do Elysia).
   learner: t.Optional(t.Union([COURSE_LEARNER, t.Null()])),
+  // Jornada única (J6): curso da Jornada compartilhada ou específico de um app. AUSENTE: create →
+  // regra do público; update → PRESERVA. ⚠️ Declarado pelo mesmo motivo da modalidade.
+  distribution: t.Optional(
+    t.Union([
+      t.Literal('shared_journey'),
+      t.Literal('kids'),
+      t.Literal('familia'),
+      t.Literal('escola'),
+    ]),
+  ),
   // Blocos que este curso LIBERA no Estúdio livre ao satisfazer o critério atual:
   // bônus Kids e Adult exigem conclusão; curso Kids com posição exige também Mural.
   // Mesmo formato do `allowBlocks` da aula, só que no CURSO. Vira
@@ -984,6 +1019,9 @@ const CourseBodyProperties = {
       t.Null(),
     ]),
   ),
+  // Curso GRAVADO que pode ser usado em turma ao vivo (`metadata.liveCohortEligible`). Ausente
+  // preserva; num curso ao vivo é ignorado (ele já é de turma).
+  liveCohortEligible: t.Optional(t.Boolean()),
 }
 export const CourseBody = t.Object(CourseBodyProperties)
 /** PATCH exige a versão lida para impedir que uma aba antiga sobrescreva outra edição. */
@@ -1984,9 +2022,6 @@ export const LessonEvidenceBody = t.Object({
   until: t.Optional(t.Unknown()),
   timelineSince: t.Optional(t.Unknown()),
   skillsSince: t.Optional(t.Unknown()),
-})
-
-/** Corpo de `POST /members/internal/journey-levels` (lote 19, `JourneyLevelsRequest` do core). */
-export const JourneyLevelsBody = t.Object({
-  profileIds: t.Optional(t.Unknown()),
+  // E6 ("Feita antes"): quando cada aluno recebeu a atividade da escola.
+  assignedSince: t.Optional(t.Unknown()),
 })

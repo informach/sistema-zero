@@ -5,7 +5,6 @@ import {
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
-import { CourseJourneyLockedError } from '../../domain/course/course.errors'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
@@ -14,8 +13,14 @@ import { captureLearningStorageWindow } from '../../domain/learning/learning-sto
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LearnerLegacyAccessOriginAuthority } from '../../domain/ports/learner-legacy-access-origin-authority.port'
+import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import type { AccessShadowService } from '../access-rights/access-shadow.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
+import { profileCourseCoverage } from './profile-course-coverage'
+import {
+  type ProfileRecordedLicenseAuthority,
+  readProfileRecordedLicense,
+} from './profile-recorded-license'
 import { resolveRecordedLearningOrigin } from './recorded-learning-origin'
 
 /** Guarda V1 preservada durante a sombra. Origem comercial factual e sujeito de estudo têm funções distintas. */
@@ -28,9 +33,11 @@ export class LearnerLegacyRecordedAccessService {
         'findActiveForCourse' | 'listActiveByUser' | 'findById'
       >
       courses: Pick<CourseRepository, 'findCourseById'>
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
+      /** Lote FC1: o perfil precisa estar admitido na conta (no lugar do currículo da Jornada). */
+      kidsRegistry: KidsProfileRegistry
       shadow: Pick<AccessShadowService, 'observeRecordedCourse'>
       clock: () => Date
+      positive?: ProfileRecordedLicenseAuthority
     },
   ) {}
   /** Uma prova Auth para toda a coleção; matrícula e dados do aprendiz mantêm origens distintas. */
@@ -54,6 +61,26 @@ export class LearnerLegacyRecordedAccessService {
           : []
     origin.assertCurrent()
     const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
+    const profileId = origin.context.scope.identity.profileId
+    const inventory =
+      origin.allocationRequired && !origin.teamAccess ? this.deps.positive?.inventory : undefined
+    if (origin.allocationRequired && !origin.teamAccess && !inventory)
+      throw new LearningIdentityUnavailableError()
+    const evidence = inventory ? await inventory.profileEvidence(profileId) : null
+    origin.assertCurrent()
+    const selectedLicenses = new Map<
+      string,
+      { course: Course; ids: readonly string[]; seal: string }
+    >()
+    const seal = (
+      items: readonly import('../../domain/access-rights/access-facts').GrantEvidence[],
+      ids: readonly string[],
+    ) =>
+      JSON.stringify(
+        items
+          .filter((item) => ids.includes(item.grant.id))
+          .sort((a, b) => a.grant.id.localeCompare(b.grant.id)),
+      )
     for (const item of active) {
       const state = item.toSnapshot()
       if (
@@ -77,11 +104,58 @@ export class LearnerLegacyRecordedAccessService {
           allowed,
           'read',
         ),
+      ...(evidence !== null
+        ? {
+            profileCourseIds: [
+              ...new Set(
+                evidence.flatMap((item) =>
+                  item.grant.resource.kind === 'course' ? [item.grant.resource.courseId] : [],
+                ),
+              ),
+            ],
+            profileLicense: (course: Course) => {
+              const covered = profileCourseCoverage(
+                profileId,
+                course,
+                evidence,
+                new Date(origin.assertCurrent()),
+              )
+              if (covered)
+                selectedLicenses.set(course.id, {
+                  course,
+                  ids: covered.coverage.sourceGrantIds,
+                  seal: seal(evidence, covered.coverage.sourceGrantIds),
+                })
+              return covered
+            },
+          }
+        : {}),
       verify: async (selected: readonly EntitlementAggregate[]) => {
         origin.assertCurrent()
         if (origin.teamAccess) {
           if (selected.some((item) => item !== active[0]))
             throw new LearningIdentityUnavailableError()
+          return
+        }
+        if (inventory) {
+          const latest = await inventory.profileEvidence(profileId)
+          origin.assertCurrent()
+          for (const { course, ids, seal: previous } of selectedLicenses.values()) {
+            const fresh = profileCourseCoverage(
+              profileId,
+              course,
+              latest,
+              new Date(origin.assertCurrent()),
+            )
+            if (
+              !fresh ||
+              fresh.coverage.sourceGrantIds.length !== ids.length ||
+              fresh.coverage.sourceGrantIds.some((id) => !ids.includes(id)) ||
+              seal(latest, ids) !== previous
+            )
+              throw new LearningIdentityUnavailableError()
+          }
+          if (selected.length) throw new LearningIdentityUnavailableError()
           return
         }
         if (!accountId) {
@@ -152,9 +226,9 @@ export class LearnerLegacyRecordedAccessService {
           new Date(assertCurrent()),
           'kids',
         ),
+        license: null,
         accessReason: 'staff' as const,
         teamAccess: origin.teamAccess,
-        curriculum: undefined,
         checkedAt: current.started.toISOString(),
         validUntil: new Date(deadline).toISOString(),
         assertCurrent,
@@ -164,6 +238,43 @@ export class LearnerLegacyRecordedAccessService {
             checkedAt: current.started.toISOString(),
             validUntil: new Date(deadline).toISOString(),
           },
+        }),
+      }
+    }
+    if (origin.allocationRequired) {
+      const license = await readProfileRecordedLicense(
+        this.deps.positive,
+        origin.context,
+        course,
+        action,
+        assertCurrent,
+      )
+      deadline = Math.min(deadline, Date.parse(license.decision.validUntil))
+      await assertKidsProfileOfAccount(
+        this.deps.kidsRegistry,
+        profileId,
+        expected.identity.creatorAccountSnapshotId,
+      )
+      assertCurrent()
+      // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
+      const direct = license.independent
+      const latest = await this.deps.courses.findCourseById(course.id)
+      assertCurrent()
+      if (!latest || latest.version !== course.version) throw new LearningIdentityUnavailableError()
+      const checkedAt = current.started.toISOString(),
+        validUntil = new Date(deadline).toISOString()
+      return {
+        course,
+        entitlement: null,
+        license,
+        teamAccess: null,
+        accessReason: direct ? ('profile-license' as const) : ('journey' as const),
+        checkedAt,
+        validUntil,
+        assertCurrent,
+        context: LearningStorageContextSchema.parse({
+          ...context,
+          executionWindow: { checkedAt, validUntil },
         }),
       }
     }
@@ -190,12 +301,12 @@ export class LearnerLegacyRecordedAccessService {
         accountId,
         new Date(assertCurrent()),
       ),
-      direct = independentCourseAccessReason(course.slug, active, new Date(assertCurrent())),
-      state = await this.deps.journey.courseState(
-        { userId: profileId, accountId: expected.identity.creatorAccountSnapshotId },
-        [course.id],
-      ),
-      lock = state.locks.get(course.id)
+      direct = independentCourseAccessReason(course.slug, active, new Date(assertCurrent()))
+    await assertKidsProfileOfAccount(
+      this.deps.kidsRegistry,
+      profileId,
+      expected.identity.creatorAccountSnapshotId,
+    )
     assertCurrent()
     const latest = await this.deps.entitlements.findById(source.id),
       catalogue = await this.deps.courses.findCourseById(course.id)
@@ -215,14 +326,6 @@ export class LearnerLegacyRecordedAccessService {
       !latest.isActiveAt(new Date(assertCurrent()))
     )
       return denied()
-    if (!direct && lock?.locked && lock.reason) {
-      this.deps.shadow.observeRecordedCourse(profileId, course.id, false, action)
-      throw new CourseJourneyLockedError(
-        lock.reason,
-        lock.requiredLevel,
-        state.courseContexts.get(course.id),
-      )
-    }
     const checkedAt = current.started.toISOString(),
       validUntil = new Date(deadline).toISOString()
     this.deps.shadow.observeRecordedCourse(profileId, course.id, true, action)
@@ -230,9 +333,9 @@ export class LearnerLegacyRecordedAccessService {
     return {
       course,
       entitlement: latest,
-      accessReason: direct ?? ('journey' as const),
+      license: null,
       teamAccess: null,
-      curriculum: state.courseContexts.get(course.id),
+      accessReason: direct ?? ('journey' as const),
       checkedAt,
       validUntil,
       assertCurrent,

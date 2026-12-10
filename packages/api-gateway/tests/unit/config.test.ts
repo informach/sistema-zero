@@ -162,19 +162,38 @@ describe('loadGatewayConfig', () => {
       expect(registry.resolve('PUT', path!, 'v1')).toBeUndefined()
     }
   })
-  test('jornada adulta tem leitura autenticada e configuração restrita à equipe', () => {
+  test('lote FA: a Jornada adulta saiu da borda (leitura e configuração)', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
     )
-    expect(registry.resolve('GET', '/members/journey/adult', 'v1')?.route).toMatchObject({
-      auth: { strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-    })
+    expect(registry.resolve('GET', '/members/journey/adult', 'v1')).toBeUndefined()
     for (const method of ['GET', 'PUT'])
-      expect(registry.resolve(method, '/members/admin/journey/adult', 'v1')?.route).toMatchObject({
-        auth: { strategies: ['jwt'] },
-        authorize: { statuses: ['active'], roles: ['superadmin', 'admin', 'staff'] },
-      })
+      expect(registry.resolve(method, '/members/admin/journey/adult', 'v1')).toBeUndefined()
+    // O estado de criador adulto é S2S (Hub → members), nunca exposto na borda.
+    expect(registry.resolve('GET', '/members/internal/adult-creator-state', 'v1')).toBeUndefined()
+  })
+  test('lote FK: as Maestrias e os editores da Jornada Kids saíram da borda', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const id = '11111111-1111-4111-8111-111111111111'
+    for (const [method, path] of [
+      ['GET', '/members/journey/masteries'],
+      ['GET', '/members/journey/masteries/evidence'],
+      ['POST', '/members/journey/masteries/python2d/levels/1/submissions'],
+      ['GET', '/members/admin/journey/masteries/submissions'],
+      ['GET', `/members/admin/journey/masteries/submissions/${id}`],
+      ['POST', `/members/admin/journey/masteries/submissions/${id}/review`],
+      ['POST', '/members/admin/studio/mastery-review-runtime'],
+      ['GET', '/members/admin/journey/kids'],
+      ['GET', '/members/admin/journey/kids/history'],
+      ['POST', '/members/admin/journey/kids/preview'],
+      ['POST', '/members/admin/journey/kids/preparations'],
+      ['GET', `/members/admin/journey/kids/preparations/${id}`],
+      ['POST', `/members/admin/journey/kids/preparations/${id}/advance`],
+      ['POST', `/members/admin/journey/kids/preparations/${id}/publish`],
+    ] as const)
+      expect(registry.resolve(method, path, 'v1')).toBeUndefined()
   })
   test('live execution resolves its exact authenticated bounded route before generic room actions', () => {
     const registry = new RouteRegistry(
@@ -1081,6 +1100,45 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-admin-gamification-ranking')?.transforms).toBeDefined()
   })
 
+  test('placar da faixa e ficha da criança (trilhas por faixa, U4): só GET, só a equipe', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const profileId = '11111111-1111-4111-8111-111111111111'
+    const expected = {
+      service: 'members',
+      methods: ['GET'],
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+    }
+    const board = registry.resolve('GET', '/members/admin/gamification/band-scoreboard', 'v1')
+    const card = registry.resolve('GET', `/members/admin/learner-scorecards/${profileId}`, 'v1')
+    expect(board?.route).toMatchObject({
+      ...expected,
+      id: 'members-admin-gamification-band-scoreboard',
+    })
+    expect(card?.route).toMatchObject({ ...expected, id: 'members-admin-learner-scorecard' })
+    expect(board?.route.transforms).toBeDefined()
+    expect(card?.route.transforms).toBeDefined()
+    // Nada de escrita: a equipe não concede XP, moedas nem conquistas por aqui.
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE'] as const) {
+      expect(
+        registry.resolve(method, '/members/admin/gamification/band-scoreboard', 'v1'),
+      ).toBeUndefined()
+      expect(
+        registry.resolve(method, `/members/admin/learner-scorecards/${profileId}`, 'v1'),
+      ).toBeUndefined()
+    }
+    // As leituras da ficha por sujeito (6 segmentos) continuam com as rotas delas.
+    expect(
+      registry.resolve(
+        'GET',
+        `/members/admin/learners/learner_profile/${profileId}/tool-usage`,
+        'v1',
+      )?.route.id,
+    ).toBe('members-admin-member-tool-usage')
+  })
+
   test('entrega do bloco de Molda espelha a do Pinta (POST 30/min, GET 120/min, conta ativa)', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
@@ -1314,17 +1372,13 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-creations-commit')?.maxBodyBytes).toBeGreaterThanOrEqual(16 * 1024)
   })
 
-  // Famílias e Escolas, lote 14: o `enroll-existing-plan` (conferir a inscrição até 10 s + ler o
-  // plano 3 s + confirmar até 20 s) e o `status` com a confirmação passam dos 15 s de sempre.
+  // Famílias e Escolas, lote 15: o `status` e o `pay` com a conclusão da troca de plano passam dos
+  // 15 s de sempre (o `enroll-existing-plan` do lote 14 saiu no E1 do Sistema Zero Escola).
   test('o mini checkout do member-shell (member-commerce) espera até 45 s pelo funil', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
     )
-    const route = registry.resolve(
-      'POST',
-      '/funnel/internal/commerce/enroll-existing-plan',
-      'v1',
-    )?.route
+    const route = registry.resolve('POST', '/funnel/internal/commerce/status', 'v1')?.route
     expect(route).toMatchObject({
       id: 'member-commerce',
       service: 'funnel',

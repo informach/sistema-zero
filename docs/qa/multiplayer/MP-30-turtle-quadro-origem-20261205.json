@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_COMPONENT_ACCEPTED_NOT_RUNTIME_INSTALLED",
+  "run": 47513796459,
+  "source": "ecffcaf13bd5a14cdf3127d62dc5999ef40da501",
+  "exactCodeBlobsCompared": [
+    "packages/studio/src/runtime/python/turtle/_sz_turtle_backend.py",
+    "packages/studio/src/runtime/python/multiplayer/turtle_native.py",
+    "packages/studio/src/runtime/python/multiplayer/__tests__/turtle_native_test.py",
+    "packages/studio/src/runtime/python/multiplayer/turtleNative.test.ts"
+  ],
+  "bunTests": 96,
+  "bunFailures": 0,
+  "nativeCPythonTests": 30,
+  "missionCases": 33,
+  "healthCases": 4,
+  "formatFiles": 22683,
+  "normalProtocol": {
+    "status": "NORMAL_GRAPHICS_BYTES_IDENTICAL",
+    "baseline": "8453a18d6",
+    "requests": 16,
+    "bytes": 280937,
+    "sha256": "18df2e826ef04be1c31cc88c33f0757392c7a48eb408c8f27a80806f865814d5",
+    "scriptSha256": "40e7f2f439dc22d094cbbf525540e57dcd7f176941635be1a08f3debec51d97f",
+    "python": "3.14.2",
+    "scope": "Single Windows process per source; same real Turtle engine, 800 dots, fill, arc, stamps, resets. Not browser pixels or performance."
+  },
+  "scope": "Real Pyodide proof preserves normal Turtle and pedagogical missions; controller/bootstrap still uninstalled; no deploy or shared database."
+}

@@ -104,6 +104,12 @@ export interface AssetsPanelProps {
    * `captureAndStoreProjectThumb`; injetável só para os testes (o happy-dom não tem canvas).
    */
   captureThumb?: (project: Project) => Promise<boolean>
+  /**
+   * Alguém de fora pediu para trazer do Pinta ou do Molda (o + do palco da Cena Viva): a janela
+   * abre o diálogo da biblioteca e avisa que atendeu (`onLibraryImportHandled`).
+   */
+  libraryImportPending?: 'pinta' | 'molda' | null
+  onLibraryImportHandled?: () => void
 }
 
 const EMPTY_ASSETS: ProjectAsset[] = []
@@ -148,6 +154,8 @@ export function AssetsPanel({
   tab = 'images',
   onTabChange = () => {},
   captureThumb,
+  libraryImportPending = null,
+  onLibraryImportHandled,
 }: AssetsPanelProps): JSX.Element {
   const runtimeCapture = useStudioRuntimeCapture()
   const environment = useStudioRuntimeEnvironment()
@@ -282,6 +290,14 @@ export function AssetsPanel({
   // re-listagem abaixo serve aos dois.
   const moldaLibrary = useStudioMoldaLibrary()
   const [moldaOpen, setMoldaOpen] = useState(false)
+  // O pedido de fora (o + do palco) abre o diálogo uma vez e é limpo. Sem a biblioteca ligada
+  // (aula, admin), a janela fica na aba e o pedido também é limpo.
+  useEffect(() => {
+    if (!open || !libraryImportPending) return
+    if (libraryImportPending === 'pinta' && pintaLibrary) setPintaOpen(true)
+    if (libraryImportPending === 'molda' && moldaLibrary) setMoldaOpen(true)
+    onLibraryImportHandled?.()
+  }, [open, libraryImportPending, pintaLibrary, moldaLibrary, onLibraryImportHandled])
   // "Trazer da equipe" (Pensa em equipe): as artes que as colegas entregaram nas missões
   // do plano. Sem o adapter (jogo fora do Pensa, plano solo, aula, admin) nem o botão existe.
   const teamLibrary = useStudioTeamLibrary()

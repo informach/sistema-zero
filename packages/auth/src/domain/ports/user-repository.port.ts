@@ -55,6 +55,11 @@ export interface UserRepository {
    */
   prepareDeletion(id: string): Promise<{ profileIds: string[] } | null>
   /**
+   * Virada, lote V3b: o que `prepareDeletion` faria, só lendo (sem trava, sem bloquear, sem gravar
+   * a intenção): a mesma recusa e a mesma lista de perfis, arquivados inclusive.
+   */
+  readDeletionEligibility(id: string): Promise<{ profileIds: string[] } | null>
+  /**
    * Recibo durável de uma exclusão já concluída. Distingue retry legítimo de um
    * UUID que nunca existiu e preserva os donos enumerados antes da cascata.
    */

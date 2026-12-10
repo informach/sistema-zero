@@ -294,8 +294,10 @@ export class TeacherThreadsService {
     contextType: TeacherThreadContext,
     contextRef: string,
     before?: string,
+    /** Jornada única (J2b-2b): o público separa adulto e perfil de UUID igual. */
+    audience?: CourseAudience,
   ): Promise<{ thread: TeacherThreadView | null }> {
-    const thread = await this.repo.findByContext(userId, contextType, contextRef)
+    const thread = await this.repo.findByContext(userId, contextType, contextRef, audience)
     if (!thread) return { thread: null }
     const page = await this.repo.listMessages(thread.id, decodeCursor(before))
     return { thread: toThreadView(thread, page) }

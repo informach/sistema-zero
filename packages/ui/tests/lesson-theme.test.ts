@@ -88,6 +88,21 @@ test('the adult build is exactly the generated shared theme and Kids imports its
   ).toContain('@import "@sistemazero/ui/styles/creator-theme.css"')
 })
 
+test('o app Escola (A4) usa o mesmo tema das aulas, gerado e em dia', () => {
+  const root = resolve(import.meta.dir, '../../..')
+  const base = readFileSync(resolve(root, 'packages/escola/src/app/globals.css'), 'utf8')
+  const canonical = readFileSync(resolve(root, 'packages/ui/src/styles/creator-theme.css'), 'utf8')
+  const generated = readFileSync(
+    resolve(root, 'packages/escola/src/app/globals.generated.css'),
+    'utf8',
+  ).replaceAll('\r\n', '\n')
+  expect(generated).toBe(createLessonStyles(base, canonical))
+  // As regras do Escola só valem fora da aula ou na ilha das peças do Escola.
+  expect(generated).toContain(
+    ':where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-lessonbar',
+  )
+})
+
 test('different animations cannot silently replace an animation outside the lesson', () => {
   expect(() =>
     createLessonStyles('@keyframes appear {to{opacity:1}}', '@keyframes appear {to{opacity:0}}'),

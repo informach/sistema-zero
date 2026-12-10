@@ -1,12 +1,15 @@
 /** Dublê de protocolo/HTTP. SQL atômico, Auth e origem financeira reais têm provas separadas. */
+
 import { randomUUID } from 'node:crypto'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { learnerToolsView } from '@sistemazero/core/creator-tools'
 import { isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CheckAccessService } from '../../src/application/access/check-access.service'
 import type { AccessCheckService } from '../../src/application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
+import type { ToolAccessService } from '../../src/application/creator-tools/tool-access.service'
 import { claimAssignedMissionReward } from '../../src/application/gamification/claim-mission-reward'
+import type { KidsProfileRegistry } from '../../src/application/gamification/get-gamification.service'
 import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
 import { resolveMissionAccess } from '../../src/application/gamification/mission-access'
 import { readMissionCatalogue } from '../../src/application/gamification/mission-catalogue'
@@ -16,7 +19,6 @@ import {
   type NativeOwnGamificationStore,
 } from '../../src/application/gamification/native-own-gamification.service'
 import { SetVacationService } from '../../src/application/gamification/set-vacation.service'
-import type { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { toGamificationDeltaView } from '../../src/application/mappers/views'
 import type { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
 import { ContentNotFoundError } from '../../src/domain/course/course.errors'
@@ -29,6 +31,10 @@ import {
 } from '../../src/domain/gamification/gamification.errors'
 import { unitChestEvents } from '../../src/domain/gamification/learning-awards'
 import { MISSIONS_BY_SLUG } from '../../src/domain/gamification/missions'
+import {
+  ADULT_LEARNER_BAND_READING,
+  UNKNOWN_LEARNER_BAND_READING,
+} from '../../src/domain/learner-band/learner-band-snapshot'
 import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
 import type { CurrentLearningActorAuthority } from '../../src/domain/ports/current-learning-actor-authority.port'
@@ -42,8 +48,7 @@ import { currentLearningActorFixture } from '../support/learning-creation-contex
 export function nativeOwnGamificationFixture(input: {
   clock: () => Date
   gamification: GamificationRepository
-  kids: KidsJourneyQueryService
-  adult: AdultJourneyService
+  kids: KidsProfileRegistry
   parents: ParentControlsService
   courses: CourseRepository
   entitlements: EntitlementRepository
@@ -54,6 +59,8 @@ export function nativeOwnGamificationFixture(input: {
   community: Pick<HubGateway, 'canUseAdultShowcase'>
   creators: ReadonlyMap<string, string>
   authority?: CurrentLearningActorAuthority
+  /** As ferramentas de quem aprende (o fake do `ToolAccessService` do harness); sem ele, o padrão. */
+  tools?: Pick<ToolAccessService, 'forSession'>
 }) {
   const actors: CurrentLearningActorAuthority = input.authority ?? {
     resolve: async (actor) =>
@@ -117,10 +124,7 @@ export function nativeOwnGamificationFixture(input: {
         owner: { userId: s.userId, accountId: s.accountId },
         hasAccess,
         active,
-        now: input.clock,
         courses: input.courses,
-        kids: input.kids,
-        adult: input.adult,
       }),
       today = localDateSaoPaulo(input.clock()),
       view = await readMissionShelf({
@@ -140,8 +144,6 @@ export function nativeOwnGamificationFixture(input: {
         input.gamification,
         input.clock,
         input.kids,
-        undefined,
-        input.adult,
         input.parents,
       ).execute(s.userId, s.accountId, { audience: s.audience, privileged: s.privileged })
     },
@@ -172,6 +174,9 @@ export function nativeOwnGamificationFixture(input: {
         now: input.clock,
       })
     },
+    // Trilhas por faixa (G2): sem retrato da faixa neste fixture, nenhuma faixa nova (a regra e o
+    // SQL têm prova própria: `tests/unit/track-rewards.test.ts` e `tests/db/track-rewards.test.ts`).
+    celebrateBand: async () => ({ view: null, coinsGranted: 0 }),
     unitChest: async (context, authorized, moduleId) => {
       if (authorized.mode !== 'study') throw new AccessDeniedError()
       const s = own(context),
@@ -200,6 +205,24 @@ export function nativeOwnGamificationFixture(input: {
   return new NativeOwnGamificationService({
     actors,
     store,
+    // Trilhas por faixa (T4): o adulto é Realizador; a criança sem as fontes fica sem faixa.
+    bands: {
+      readingOf: async (identity) =>
+        identity.kind === 'adult_account'
+          ? ADULT_LEARNER_BAND_READING
+          : UNKNOWN_LEARNER_BAND_READING,
+    },
+    // Trilhas por faixa (T8): o adulto é Realizador; a criança sem faixa tem as da primeira faixa.
+    tools: input.tools ?? {
+      forSession: async (identity, reading) =>
+        learnerToolsView({
+          band: identity.kind === 'adult_account' ? 'realizador' : reading.view.band,
+          ageBand: identity.kind === 'adult_account' ? 'realizador' : reading.ageBand,
+          policy: new Map(),
+          retained: [],
+          legacyJourney: [],
+        }),
+    },
     clock: input.clock,
     community: input.community,
     courses: {

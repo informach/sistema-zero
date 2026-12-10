@@ -1,5 +1,154 @@
 # @sistemazero/studio
 
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
+  ela, a aba "Quatro jogadores" fica só com a sala local.
+- `labOnline`: a criação leva a `idempotencyKey` do PEDIDO (a mesma em cada repetição até chegar uma
+  sala; outro projeto, chave nova), e a entrada nova aborta a abertura que ainda estava pendente.
+- `editorHost/labOnline.ts` + `OnlineRoomSection.tsx`: abrir a sala do projeto salvo, entrar com o
+  código (`<sala>.<geração>`), pronto/começar, revogar ao trocar de projeto ou fontes, ao entrar
+  noutra sala, ao perder o direito e ao sair. A tela usa `buildSavedMultiplayerDocument` com o
+  projeto que o servidor conferiu e a execução online (`bridge/onlineExecution.ts`, a mesma
+  interface de `localExecution.ts`). O bootstrap do iframe não mudou.
+- `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
+  servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
+
+## Oferta de extensões JavaScript (L0, 08/12/2026)
+
+- `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza
+  **novas escolhas**: `offeredIds`, `initialIds` (até dois) e `detail: initial | expanded`.
+  Ausente conserva a vitrine anterior; `offeredIds: []` oferece nenhuma extensão. Python mantém
+  seu catálogo verificado. `allowExtensions`/`allowedExtensions` continuam sendo os direitos
+  de abrir, executar e importar; nunca usar a oferta para filtrar um documento salvo.
+- A janela nova e o painel de extensões mostram as escolhas adicionais em **Mais criações**.
+  Uma criação instala só o motor escolhido. Extensões já instaladas permanecem visíveis para
+  continuidade, inclusive fora da oferta. Se a preferência chega com a janela aberta, a escolha
+  atual permanece visível; se o direito ou a oferta a retiram, a pessoa precisa escolher de novo.
+- `starter-blocks.ts` confere os blocos materializados de um modelo contra o repertório e o
+  catálogo, antes de gravar. As áreas estruturais e sombras literais de fábrica conservam a
+  semântica da paleta; conquistar um comando não autoriza os demais comandos do modelo.
+  A conferência nunca saneia ou recorta blocos de projetos existentes. Os sete pontos de partida
+  iniciam sem programas prontos; Cena Viva também prepara palco e elenco nos dados do projeto.
+
+## Cena Viva: estados visuais e sinais (CV1–CV4, 08/12/2026)
+
+- A extensão `cena-viva` 0.2.0 acrescenta oito blocos aos 23 anteriores, nas mesmas seis
+  gavetas. Os tipos, campos e argumentos antigos continuam iguais. A gaveta com id `repetir`
+  passa a se chamar "Repetir e decidir"; o id e a cor não mudam.
+- **Vocabulário fechado:** `stateVocabulary.ts` concentra seis condições (`luz-acesa`,
+  `luz-apagada`, `estrelas-0` a `estrelas-3`), três sinais (`sol`, `lua`, `coracao`) e os limites
+  operacionais. Não há variáveis livres, expressão booleana, `senão` nem sinal com texto livre.
+- **Decisão e término:** `eu.se(condição, function () { ... })` e
+  `eu.repetirAte(condição, function () { ... })` usam o campo pictórico `COND` e o corpo `FAZER`.
+  Consultam o estado na execução; estrelas significam quantidade **exata**. Repetir até testa
+  antes da primeira volta (pode executar zero vezes), cede a interface e encerra somente a
+  sequência responsável ao atingir 1.000 voltas ou 60 segundos ativos. A pausa não conta; uma
+  guarda não executa a continuação nem uma comemoração.
+- **Contagem:** `iniciarEstrelas(0..3)` define o valor atual e seu começo;
+  `acrescentarEstrelas(1..3)` / `retirarEstrelas(1..3)` saturam no placar de zero a três;
+  `reiniciarEstrelas()` restaura o começo escolhido (zero por padrão). O antigo `estrela()`
+  permanece. `Quando juntar` reage somente a um acréscimo que muda o total para o alvo.
+- **Comunicação:** `enviarSinal(sinal)` e o chapéu `sz_frame_cv_sinal` (`QUEM`, `SINAL`) usam a
+  mesma figura. A entrega cede um quadro e não espera a conclusão do receptor. A trilha causal
+  e o orçamento compartilhado limitam ciclos entre programas, inclusive por eventos de luz,
+  estrelas, contato e troca de cena. Parar/reiniciar/descartar cancelam as entregas pendentes.
+- **Uma semântica nos dois palcos:** o motor e a barra observável são comuns ao 2D e à mesa 3D.
+  O início da contagem, o último teste e o sinal enviado aparecem quando usados. O placar atual
+  permanece visível; o painel adicional não aparece em projetos que só usam os blocos antigos.
+- **Persistência e aulas:** o catálogo continua sendo a fonte de tipos, validação de argumentos,
+  importação, níveis, IR e Ponte. Os comandos novos usam o `cv:command` existente e seu corpo;
+  não se amplia a união principal de `JSStatement`. A avaliação de objetivos visita esse corpo.
+  O host continua responsável pelo repertório de blocos e pela extensão permitida.
+- Quatro exemplos novos, um conceito por criação: "Pula com a luz", "A luz manda parar",
+  "Monte seu céu" e "Chame o amigo". Os quatro exemplos anteriores permanecem. Ao alterar os
+  exemplos, atualizar os contratos QA e regenerar o índice com `bun run gen:server-examples`.
+- Provas: `cena-viva/__tests__/stateCodec.test.ts`, `runtimeStates.test.ts`, `stateWords.test.ts`,
+  regressões em `codec.test.ts` / `runtime.test.ts`,
+  `blockly/__tests__/cenaVivaExpansion.integration.test.ts` e
+  `e2e/cena-viva-expansion.spec.ts` (Chromium, Firefox e WebKit).
+
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
+## A Cena Viva liberada e a nova criação com o palco (C7b-a, 07/12/2026)
+
+- **Liberada:** sem `catalogVisibility: 'unlisted'` (e fora de `STUDIO_UNRELEASED_EXTENSION_IDS` do
+  core, paridade em `extensions/unreleasedParity.test.ts`). Aparece na loja para quem tem a extensão
+  em `allowExtensions` (quem ganhou os blocos dela). Colar blocos `sz_cv_*` num projeto sem ela
+  continua recusado (`blockClipboard.ts`).
+- **Nova criação** (`ProjectList.cenaVivaCreation?: 'faisca' | 'explorador'`, decidido pelo host):
+  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, "Novo projeto" (cabeçalho e
+  cartão) abre `components/projects/CenaVivaStartDialog.tsx` (sob demanda): "No palco" ou "Na mesa
+  3D", pela figura (as artes prontas do palco) e com "Ouvir" (`core/deviceSpeech.ts`, a voz do
+  aparelho, a mesma do "segurar para ouvir"); na Faísca a pergunta é dita ao abrir e não há texto
+  de dica. O Explorador tem "Outro jogo", que abre o `NewProjectModal` de sempre. A escolha vira
+  `NewProjectCreateOptions { kind: 'cena-viva', palco }`: passa pelo `authorizeJavaScript('classic')`
+  do host e cria pelo `projectStore.createProjectFromIR` com `cena-viva/starter.ts`
+  (`cenaVivaStarterIR`: o palco nos dados `szCenaViva`, o gato pronto em cena e escolhido, nenhum
+  chapéu). O nome é o padrão da lista ("Meu projeto N").
+- **Revisão do C7b-a:**
+  - **"Outro jogo" na Faísca** quando há outro jogo liberado (nada liberado é retirado): outra
+    extensão em `allowedExtensions`, `pythonCreation` ou `ProjectList.cenaVivaOtherGames` (o host
+    sabe dos blocos do núcleo). Com figura e "Ouvir", sem dica escrita.
+  - **A pergunta é dita no toque de "Novo projeto"** (`ProjectList.openCreation` →
+    `components/projects/cenaVivaStartSpeech.ts`), não num efeito da janela: o iOS recusa a
+    primeira fala fora de um gesto. Todo texto falado tem também o "Ouvir" com toque.
+  - **A falha é dita e escrita, em duas frases:** "não está liberado" para a recusa do servidor
+    (`isStudioCreationRefusal`, `core/studio/creation-refusal`, que o host lança ao autorizar) e
+    "confira a internet" para o resto.
+  - **Janela leve:** as figuras usam `cena-viva/stageGrid.ts` (medidas, cena, gato e casa do
+    começo, sem import) e `art.ts`; `stage.ts` reexporta as medidas e `starter.ts` as usa. O teste
+    `components/projects/cenaVivaStartSpeech.test.ts` confere os imports da janela.
+- **Um caminho para "projeto a partir da IR":** `projects/projectFromIR.ts` (`buildProjectFromIR`),
+  usado pela galeria (`buildProjectFromKitEntry` delega) e pela nova criação.
+- **Jeito da Faísca:** `resolveStudioConfig` desliga o passeio de primeiros passos quando
+  `features.faisca` (é todo em texto). O host liga `faisca` só num projeto da Cena Viva, com
+  `allowedModes: ['blocks']` (`member-shell/lib/cena-viva-band.ts`).
+- Testes: `cena-viva/__tests__/starter.test.ts`, `projects/__tests__/ProjectList.cases.tsx` (a
+  escolha do palco na Faísca e no Explorador e a janela de sempre sem a Cena Viva) e
+  `studio/config.test.ts`.
+
+## Cena Viva: a Ponte guarda quem entrou sozinho no palco (C7b-b, 07/12/2026)
+
+- `CenaCastMember.auto?: true` (`cena-viva/stage.ts`) viaja nos dados do palco (`szCenaViva`), na
+  IR (`cv:scene.stage.elenco`, no esquema de `cena-viva/ir.ts`; sem ele o `z.object` apagava a
+  marca) e no código: `{ quem: "pronta:peixe", coluna: 1, linha: 2, auto: true }`. O parser só
+  aceita a marca escrita `auto: true`; qualquer outra forma deixa a cena como código avançado.
+- `resolveCenaStage` marca `auto` em quem entra sem casa guardada (citado por um bloco). Antes, a
+  ida e volta pela Ponte transformava todo o elenco em escolha da criança (e quem saía dos blocos
+  ficava em cena).
+- O código gerado passa a trazer `auto: true` nos citados (o motor ignora a chave: lê só quem,
+  coluna e linha). Código antigo, sem a marca, continua entrando pela Ponte (a casa vira escolha da
+  criança, como antes).
+- Teste: `cena-viva/__tests__/codec.test.ts` ("Ponte: quem entrou sozinho no palco").
+
+## A marca da fala gravada (proteção do menor, 07/12/2026)
+
+- `ProjectAsset.capture?: 'microphone'`: o `SpeechRecorderDialog` grava a fala com a marca pelo
+  `addAsset` (`NewAssetInput.capture`, só vale em `kind: 'audio'`). O saneador de lista fechada
+  (`sanitizeProjectAssets`) preserva a marca só em som e o `renameAsset` a leva junto (copia o
+  asset). A marca é o ÚNICO sinal da voz da criança que os servidores leem
+  (`@sistemazero/core/studio/recorded-voice`): um som `fala-1` enviado do computador é um som
+  qualquer.
+- ⚠️ `assertProjectContentPreserved`: um Estúdio de antes desta versão recusa abrir um projeto com a
+  marca (campo desconhecido some no saneador). Só nasce em projeto da Cena Viva (liberada no C7b-a:
+  publicar o Estúdio antes dos hosts que abrem o projeto).
+- `Topbar`: com fala gravada, o Compartilhar fica inerte com a frase do core
+  (`STUDIO_RECORDED_VOICE_REFUSAL`) e volta sozinho quando as falas saem do projeto.
+- Testes: `SpeechRecorderDialog.test.tsx` (marca, renomear, só em som), `projectAssets.test.ts`,
+  `state/editableProjectValidation.test.ts` (ida e volta do disco) e `Topbar.test.tsx`.
+
+
+## A revisão de Maestria saiu (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram o subpath `./mastery-review-runtime` e `src/runtime/masteryReviewEnvironment.ts` (+ teste);
+`contextEnvironmentCore.ts` não conhece mais o contexto `mastery-review` (só público e mural da
+escola são "só executar").
+
 ## Jogo de Treino: extensão com áreas próprias (04/12/2026)
 
 Extensão oficial `jogo-de-treino` (`official-extensions/training-game/`, blocos `sz_jt_*`, motor
@@ -720,6 +869,12 @@ placa de vídeo, o primeiro desenho com os modelos trava os quadros por 4 a 6 s,
 apertadas ali não andavam nada. O robô de navegação 3D segura a seta nos trechos longos
 (`check-approach-3d.mjs`). Declarado no `HOST_CONTRACT` do `runtimeTypecheck` do Jogo 3D.
 
+**Mesa 3D da Cena Viva (07/12/2026, C7b-b):** a mesma espera vale quando o palco 3D da Cena Viva
+se apresentou (`SZCenaViva.__palco === '3d'`, posto por `cena-viva/runtimeStage.ts`): a vista 3D
+conta as peças do Molda no mesmo `__szModelosPendentes` (`runtimeView3D.ts`). O teste é
+`usesSharedModelLoader` em `check-models-ready.mjs`; o palco 2D da Cena Viva não espera. Mudar o
+nome ou o valor de `__palco` exige mudar o executor junto (e o perfil de validação do runtime).
+
 ## Jogo 2D: "Quando começar a encostar em algum do grupo" (29/10/2026)
 
 Decisão dela, para o Poder "Moedas no caminho": alinhar o 2D ao 3D no encontro com GRUPO.
@@ -758,6 +913,8 @@ Ficam com "IA" só os prompts do modelo (`ai.ts`) e o módulo legado `src/ai/` (
 `EditableStudioProject` representa as duas linguagens; `Project` continua sendo o tipo JavaScript legado. Projetos sem linguagem explícita continuam JavaScript. Documentos Python usam formato 3 e referência de runtime validada; não enviar seu código ao compilador JavaScript nem converter formatos por cast.
 
 Os módulos Python, a paleta de Programação e a extensão Turtle são carregados conforme a linguagem do projeto. `StudioProjectPlayer` escolhe o player antes de carregar a cadeia de execução, inclusive na página pública. O ambiente Python vem da autorização do contexto (autoria, aula, sala, Estúdio livre ou publicação); nome de perfil e URL enviados pelo navegador não concedem acesso.
+
+D2 (Sistema Zero Escola, 06/12/2026): `@sistemazero/studio/school-wall-runtime` (`createSchoolWallPythonRuntimeEnvironment`) é o ambiente de jogar do mural da escola: contexto `school-wall` do core (o envio, a revisão e a impressão), só execução (como a página pública), mas com quem joga no ator (`userId` da página). O host manda só o envio; nenhuma análise, exportação, terminal ou paleta.
 
 Os objetivos da parte substituem a antiga atividade do bloco nas duas linguagens. `src/activity/python.ts` permanece como avaliador interno da simulação formativa do Admin; sua existência não restaura nota, atividade do bloco ou aprovação reportada pelo cliente. O estado e os gates restantes da implementação estão em `docs/superpowers/plans/2026-10-16-studio-python-execution-state.md`; testes funcionais isolados não aprovam desempenho.
 

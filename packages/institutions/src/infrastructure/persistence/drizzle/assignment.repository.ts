@@ -34,7 +34,6 @@ import {
   type AssignmentSnapshot,
   type AssignmentSystemRepository,
   type AssignmentTenantRepository,
-  type ChildReach,
   type CreateAssignmentOutcome,
   type DraftChanges,
   emptyPhaseCounts,
@@ -43,7 +42,7 @@ import {
   type UpdateDraftOutcome,
 } from '../../../domain/assignment'
 import type { Database } from './db'
-import { isUniqueViolation, uniqueConstraintName } from './pg-errors'
+import { isUniqueViolation } from './pg-errors'
 import {
   assignmentRecipients,
   assignmentResults,
@@ -57,6 +56,13 @@ type AssignmentRow = typeof assignments.$inferSelect
 type ResultRow = typeof assignmentResults.$inferSelect
 
 const OPEN = [...ASSIGNMENT_OPEN_STATUSES]
+/**
+ * E4 (Sistema Zero Escola): a atividade da turma mora na mesma tabela (com `class_id`) e tem o
+ * serviço dela (`InstitutionSchoolActivitiesService`). Este repositório é só da tarefa antiga do
+ * lote 18: toda leitura e escrita daqui filtra `class_id is null`, e a atividade da turma nunca
+ * aparece na lista, no detalhe, no ciclo do resultado nem no bloco do Admin.
+ */
+const LEGACY = isNull(assignments.classId)
 /** As linhas do Admin e da lista nunca mostram o rascunho jogado fora. */
 const NOT_DISCARDED = sql`coalesce(${assignments.endedReason}, '') <> 'descartada'`
 const COLLATOR = new Intl.Collator('pt-BR', { sensitivity: 'base' })
@@ -75,7 +81,17 @@ function lessonsOf(raw: unknown): AssignmentLessonRef[] {
   })
 }
 
-/** A linha de `assignments` como registro (lote 19: a área lê os planos pela mesma régua). */
+/**
+ * O retrato do conjunto da tarefa antiga. O CHECK `assignments_legacy_check` garante as seis colunas
+ * na linha sem turma, a única que este repositório lê (`LEGACY`): o nulo aqui é um erro de verdade.
+ */
+function legacyColumn<T>(value: T | null, column: string): T {
+  if (value === null)
+    throw new Error(`Tarefa sem ${column}: a linha é uma atividade da turma (E4).`)
+  return value
+}
+
+/** A linha de `assignments` como registro (só a tarefa antiga, sem turma). */
 export function assignmentRecord(row: AssignmentRow): AssignmentRecord {
   return {
     id: row.id,
@@ -87,14 +103,13 @@ export function assignmentRecord(row: AssignmentRow): AssignmentRecord {
     createdBy: row.createdBy,
     createdByName: row.createdByName,
     createdByRole: row.createdByRole,
-    lessonSetId: row.lessonSetId,
-    lessonSetTitle: row.lessonSetTitle,
-    courseId: row.courseId,
-    courseTitle: row.courseTitle,
-    lessonIds: [...row.lessonIds],
-    lessons: lessonsOf(row.lessons),
+    lessonSetId: legacyColumn(row.lessonSetId, 'lesson_set_id'),
+    lessonSetTitle: legacyColumn(row.lessonSetTitle, 'lesson_set_title'),
+    courseId: legacyColumn(row.courseId, 'course_id'),
+    courseTitle: legacyColumn(row.courseTitle, 'course_title'),
+    lessonIds: [...legacyColumn(row.lessonIds, 'lesson_ids')],
+    lessons: lessonsOf(legacyColumn(row.lessons, 'lessons')),
     draftProfileIds: [...row.draftProfileIds],
-    planProfileId: row.planProfileId,
     startsAt: iso(row.startsAt),
     dueAt: iso(row.dueAt),
     passedAt: iso(row.passedAt),
@@ -152,14 +167,9 @@ function snapshotColumns(snapshot: AssignmentSnapshot) {
   }
 }
 
-/** O filtro do papel (autorização, não isolamento). ⚠️ Nomes escritos no `sql` cru. */
+/** O filtro do papel (autorização, não isolamento): o professor vê as que passou. */
 function scopeWhere(filter: AssignmentScopeFilter) {
   if (filter.scope === 'proprias') return eq(assignments.createdBy, filter.userId)
-  if (filter.scope === 'atendidas')
-    return and(
-      eq(assignments.kind, 'plano'),
-      sql`exists (select 1 from "institutions"."enrollments" e where e.profile_id = "assignments"."plan_profile_id" and e.status = 'confirmada' and e.professional_user_id = ${filter.userId})`,
-    )
   return undefined
 }
 
@@ -171,12 +181,11 @@ function stateWhere(state: AssignmentListState) {
 
 /**
  * As crianças com a inscrição CONFIRMADA na instituição (no papel do espaço, a política filtra), uma
- * por perfil (a confirmação mais recente); com `reach.professionalUserId`, só as que ele atende.
+ * por perfil (a confirmação mais recente).
  */
 async function confirmedChildren(
   tx: Transaction,
   profileIds: readonly string[],
-  reach: ChildReach,
 ): Promise<Map<string, string>> {
   if (profileIds.length === 0) return new Map()
   const rows = await tx
@@ -186,13 +195,7 @@ async function confirmedChildren(
     })
     .from(enrollments)
     .where(
-      and(
-        eq(enrollments.status, 'confirmada'),
-        inArray(enrollments.profileId, [...profileIds]),
-        reach.professionalUserId
-          ? eq(enrollments.professionalUserId, reach.professionalUserId)
-          : undefined,
-      ),
+      and(eq(enrollments.status, 'confirmada'), inArray(enrollments.profileId, [...profileIds])),
     )
     .orderBy(asc(enrollments.profileId), desc(enrollments.confirmedAt))
   const out = new Map<string, string>()
@@ -242,7 +245,6 @@ async function aggregates(tx: Transaction, rows: AssignmentRow[]): Promise<Assig
             childName: enrollments.childName,
             grade: enrollments.grade,
             status: enrollments.status,
-            professionalUserId: enrollments.professionalUserId,
           })
           .from(enrollments)
           .where(and(inArray(enrollments.profileId, profiles), VISIBLE_ENROLLMENT))
@@ -262,7 +264,6 @@ async function aggregates(tx: Transaction, rows: AssignmentRow[]): Promise<Assig
         childName: found.childName,
         grade: found.grade,
         active: found.status === 'confirmada',
-        professionalUserId: found.professionalUserId,
       },
     ]
   }
@@ -340,7 +341,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.requestId, requestId))
+        .where(and(eq(assignments.requestId, requestId), LEGACY))
         .limit(1)
       return row ? assignmentRecord(row) : null
     })
@@ -351,7 +352,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .limit(1)
       if (!row) return null
       const [aggregate] = await aggregates(tx, [row])
@@ -361,23 +362,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
 
   async reaches(assignment: AssignmentRecord, filter: AssignmentScopeFilter): Promise<boolean> {
     if (filter.scope === 'todas') return true
-    if (filter.scope === 'proprias') return assignment.createdBy === filter.userId
-    const planProfileId = assignment.planProfileId
-    if (assignment.kind !== 'plano' || !planProfileId) return false
-    return this.run(async (tx) => {
-      const [row] = await tx
-        .select({ id: enrollments.id })
-        .from(enrollments)
-        .where(
-          and(
-            eq(enrollments.profileId, planProfileId),
-            eq(enrollments.status, 'confirmada'),
-            eq(enrollments.professionalUserId, filter.userId),
-          ),
-        )
-        .limit(1)
-      return Boolean(row)
-    })
+    return assignment.createdBy === filter.userId
   }
 
   list(
@@ -389,14 +374,14 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const rows = await tx
         .select()
         .from(assignments)
-        .where(and(stateWhere(state), NOT_DISCARDED, scopeWhere(filter)))
+        .where(and(stateWhere(state), NOT_DISCARDED, scopeWhere(filter), LEGACY))
         .orderBy(desc(assignments.createdAt), desc(assignments.id))
         .limit(limit)
       return aggregates(tx, rows)
     })
   }
 
-  assignableChildren(reach: ChildReach, limit: number): Promise<AssignableChildView[]> {
+  assignableChildren(limit: number): Promise<AssignableChildView[]> {
     return this.run(async (tx) => {
       const rows = await tx
         .selectDistinctOn([enrollments.profileId], {
@@ -405,56 +390,34 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           grade: enrollments.grade,
         })
         .from(enrollments)
-        .where(
-          and(
-            eq(enrollments.status, 'confirmada'),
-            isNotNull(enrollments.profileId),
-            reach.professionalUserId
-              ? eq(enrollments.professionalUserId, reach.professionalUserId)
-              : undefined,
-          ),
-        )
+        .where(and(eq(enrollments.status, 'confirmada'), isNotNull(enrollments.profileId)))
         .orderBy(asc(enrollments.profileId), desc(enrollments.confirmedAt))
-      const children = rows
+      // E1: o plano combinado saiu; `openPlanId` fica no contrato do lote 18, sempre nulo.
+      return rows
         .filter((row): row is typeof row & { profileId: string } => row.profileId !== null)
         .sort((a, b) => COLLATOR.compare(a.name, b.name) || a.profileId.localeCompare(b.profileId))
         .slice(0, limit)
-      if (children.length === 0) return []
-      const plans = await tx
-        .select({ id: assignments.id, profileId: assignments.planProfileId })
-        .from(assignments)
-        .where(
-          and(
-            eq(assignments.kind, 'plano'),
-            inArray(assignments.status, OPEN),
-            inArray(
-              assignments.planProfileId,
-              children.map((c) => c.profileId),
-            ),
-          ),
-        )
-      const planByProfile = new Map(plans.map((p) => [p.profileId ?? '', p.id]))
-      return children.map((child) => ({
-        profileId: child.profileId,
-        name: child.name,
-        grade: child.grade,
-        openPlanId: planByProfile.get(child.profileId) ?? null,
-      }))
+        .map((child) => ({
+          profileId: child.profileId,
+          name: child.name,
+          grade: child.grade,
+          openPlanId: null,
+        }))
     })
   }
 
-  async create(input: NewAssignment, reach: ChildReach): Promise<CreateAssignmentOutcome> {
+  async create(input: NewAssignment): Promise<CreateAssignmentOutcome> {
     try {
       return await this.run(async (tx): Promise<CreateAssignmentOutcome> => {
         if (input.requestId) {
           const [existing] = await tx
             .select()
             .from(assignments)
-            .where(eq(assignments.requestId, input.requestId))
+            .where(and(eq(assignments.requestId, input.requestId), LEGACY))
             .limit(1)
           if (existing) return { outcome: 'request-exists', assignment: assignmentRecord(existing) }
         }
-        const byProfile = await confirmedChildren(tx, input.profileIds, reach)
+        const byProfile = await confirmedChildren(tx, input.profileIds)
         if (input.profileIds.some((id) => !byProfile.has(id)))
           return { outcome: 'child-out-of-reach' }
         const [row] = await tx
@@ -469,7 +432,6 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
             createdByRole: input.createdByRole,
             ...snapshotColumns(input.snapshot),
             draftProfileIds: input.pass ? [] : input.profileIds,
-            planProfileId: input.kind === 'plano' ? (input.profileIds[0] ?? null) : null,
             startsAt: input.startsAt,
             dueAt: input.dueAt,
             passedAt: input.pass ? input.now : null,
@@ -490,8 +452,6 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       })
     } catch (error) {
       if (!isUniqueViolation(error)) throw error
-      if (uniqueConstraintName(error) === 'assignments_open_plan_uq')
-        return { outcome: 'plan-open' }
       // O mesmo `requestId` ao mesmo tempo: a outra criação venceu; relê e devolve a mesma.
       if (input.requestId) {
         const existing = await this.findByRequestId(input.requestId)
@@ -501,50 +461,39 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
     }
   }
 
-  async updateDraft(
-    assignmentId: string,
-    changes: DraftChanges,
-    reach: ChildReach,
-  ): Promise<UpdateDraftOutcome> {
-    try {
-      return await this.run(async (tx): Promise<UpdateDraftOutcome> => {
-        const [row] = await tx
-          .select()
-          .from(assignments)
-          .where(eq(assignments.id, assignmentId))
-          .for('update')
-          .limit(1)
-        if (row?.status !== 'rascunho') return { outcome: 'not-draft' }
-        const set: PgUpdateSetSource<typeof assignments> = { updatedAt: sql`now()` }
-        if (changes.profileIds !== undefined) {
-          const byProfile = await confirmedChildren(tx, changes.profileIds, reach)
-          if (changes.profileIds.some((id) => !byProfile.has(id)))
-            return { outcome: 'child-out-of-reach' }
-          set.draftProfileIds = changes.profileIds
-          if (row.kind === 'plano') set.planProfileId = changes.profileIds[0] ?? row.planProfileId
-        }
-        if (changes.snapshot) Object.assign(set, snapshotColumns(changes.snapshot))
-        if (changes.startsAt !== undefined) set.startsAt = changes.startsAt
-        if (changes.dueAt !== undefined) set.dueAt = changes.dueAt
-        if (changes.acceptLate !== undefined) set.acceptLate = changes.acceptLate
-        if (changes.grading !== undefined) set.grading = changes.grading
-        if (changes.objective !== undefined) set.objective = changes.objective
-        if (changes.weeklyLessons !== undefined) set.weeklyLessons = changes.weeklyLessons
-        if (changes.reviewOn !== undefined) set.reviewOn = changes.reviewOn
-        if (changes.focusSkills !== undefined) set.focusSkills = changes.focusSkills
-        const [updated] = await tx
-          .update(assignments)
-          .set(set)
-          .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho')))
-          .returning()
-        if (!updated) return { outcome: 'not-draft' }
-        return { outcome: 'updated', assignment: assignmentRecord(updated) }
-      })
-    } catch (error) {
-      if (isUniqueViolation(error) && uniqueConstraintName(error) === 'assignments_open_plan_uq')
-        return { outcome: 'plan-open' }
-      throw error
-    }
+  updateDraft(assignmentId: string, changes: DraftChanges): Promise<UpdateDraftOutcome> {
+    return this.run(async (tx): Promise<UpdateDraftOutcome> => {
+      const [row] = await tx
+        .select()
+        .from(assignments)
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
+        .for('update')
+        .limit(1)
+      if (row?.status !== 'rascunho') return { outcome: 'not-draft' }
+      const set: PgUpdateSetSource<typeof assignments> = { updatedAt: sql`now()` }
+      if (changes.profileIds !== undefined) {
+        const byProfile = await confirmedChildren(tx, changes.profileIds)
+        if (changes.profileIds.some((id) => !byProfile.has(id)))
+          return { outcome: 'child-out-of-reach' }
+        set.draftProfileIds = changes.profileIds
+      }
+      if (changes.snapshot) Object.assign(set, snapshotColumns(changes.snapshot))
+      if (changes.startsAt !== undefined) set.startsAt = changes.startsAt
+      if (changes.dueAt !== undefined) set.dueAt = changes.dueAt
+      if (changes.acceptLate !== undefined) set.acceptLate = changes.acceptLate
+      if (changes.grading !== undefined) set.grading = changes.grading
+      if (changes.objective !== undefined) set.objective = changes.objective
+      if (changes.weeklyLessons !== undefined) set.weeklyLessons = changes.weeklyLessons
+      if (changes.reviewOn !== undefined) set.reviewOn = changes.reviewOn
+      if (changes.focusSkills !== undefined) set.focusSkills = changes.focusSkills
+      const [updated] = await tx
+        .update(assignments)
+        .set(set)
+        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho'), LEGACY))
+        .returning()
+      if (!updated) return { outcome: 'not-draft' }
+      return { outcome: 'updated', assignment: assignmentRecord(updated) }
+    })
   }
 
   updateActive(assignmentId: string, changes: ActiveChanges): Promise<AssignmentRecord | null> {
@@ -563,6 +512,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           and(
             eq(assignments.id, assignmentId),
             eq(assignments.status, 'ativa'),
+            LEGACY,
             // O prazo só muda antes de o resultado ser gravado (o ciclo pode gravar ao mesmo tempo).
             changes.dueAt !== undefined ? isNull(assignments.resultsRecordedAt) : undefined,
           ),
@@ -575,18 +525,17 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
   pass(
     assignmentId: string,
     input: { snapshot: AssignmentSnapshot; startsAt: Date; now: Date },
-    reach: ChildReach,
   ): Promise<PassOutcome> {
     return this.run(async (tx): Promise<PassOutcome> => {
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .for('update')
         .limit(1)
       if (row?.status !== 'rascunho') return { outcome: 'not-draft' }
       const profileIds = [...row.draftProfileIds]
-      const byProfile = await confirmedChildren(tx, profileIds, reach)
+      const byProfile = await confirmedChildren(tx, profileIds)
       if (profileIds.length === 0 || profileIds.some((id) => !byProfile.has(id)))
         return { outcome: 'child-out-of-reach' }
       const [updated] = await tx
@@ -599,7 +548,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           draftProfileIds: [],
           updatedAt: input.now,
         })
-        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho')))
+        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho'), LEGACY))
         .returning()
       if (!updated) return { outcome: 'not-draft' }
       await insertRecipients(tx, updated.id, updated.institutionId, byProfile, profileIds)
@@ -612,7 +561,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .for('update')
         .limit(1)
       if (!row || row.status === 'encerrada') return null
@@ -629,7 +578,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           closedAt: !draft && row.resultsRecordedAt ? (row.closedAt ?? at) : row.closedAt,
           updatedAt: at,
         })
-        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, row.status)))
+        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, row.status), LEGACY))
         .returning()
       return updated ? assignmentRecord(updated) : null
     })
@@ -698,7 +647,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .limit(1)
       return row ? assignmentRecord(row) : null
     })
@@ -715,6 +664,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
             isNull(assignments.resultsRecordedAt),
             lte(assignments.dueAt, now),
             retryDue(now),
+            LEGACY,
           ),
         )
         .orderBy(asc(assignments.dueAt), asc(assignments.id))
@@ -734,6 +684,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
             eq(assignments.endedReason, 'encerrada'),
             isNull(assignments.resultsRecordedAt),
             retryDue(now),
+            LEGACY,
           ),
         )
         .orderBy(asc(assignments.endedAt), asc(assignments.id))
@@ -747,7 +698,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
       const rows = await tx
         .select()
         .from(assignments)
-        .where(and(isNotNull(assignments.resultsRecordedAt), isNull(assignments.closedAt)))
+        .where(and(isNotNull(assignments.resultsRecordedAt), isNull(assignments.closedAt), LEGACY))
         .orderBy(asc(assignments.updatedAt), asc(assignments.id))
         .limit(limit)
       return rows.map(assignmentRecord)
@@ -793,7 +744,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
       const rows = await tx
         .update(assignments)
         .set({ resultsRecordedAt: at, ...(close ? { closedAt: at } : {}), updatedAt: at })
-        .where(and(eq(assignments.id, assignmentId), isNull(assignments.resultsRecordedAt)))
+        .where(and(eq(assignments.id, assignmentId), isNull(assignments.resultsRecordedAt), LEGACY))
         .returning({ id: assignments.id })
       return rows.length > 0
     })
@@ -813,7 +764,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
           resultsRecordedAt: assignments.resultsRecordedAt,
         })
         .from(assignments)
-        .where(eq(assignments.id, assignment.id))
+        .where(and(eq(assignments.id, assignment.id), LEGACY))
         .for('update')
         .limit(1)
       if (!row || row.resultsRecordedAt !== null) return 'already'
@@ -919,6 +870,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
             eq(assignments.id, assignmentId),
             isNotNull(assignments.resultsRecordedAt),
             isNull(assignments.closedAt),
+            LEGACY,
           ),
         )
         .returning({ id: assignments.id })
@@ -938,7 +890,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
         .where(eq(institutions.id, institutionId))
         .limit(1)
       if (!institution) return null
-      const scope = and(eq(assignments.institutionId, institutionId), NOT_DISCARDED)
+      const scope = and(eq(assignments.institutionId, institutionId), NOT_DISCARDED, LEGACY)
       // A contagem por fase no SQL (a régua de `assignmentPhase`, com o agora como texto ISO: o
       // `Date` nunca vai cru no `sql`).
       const at = sql`${now.toISOString()}::timestamptz`
@@ -996,7 +948,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
         items: rows.map((row) => ({
           id: row.id,
           kind: row.kind,
-          lessonSetTitle: row.lessonSetTitle,
+          lessonSetTitle: legacyColumn(row.lessonSetTitle, 'lesson_set_title'),
           recipients:
             row.status === 'rascunho' ? row.draftProfileIds.length : (countById.get(row.id) ?? 0),
           phase: assignmentPhase(

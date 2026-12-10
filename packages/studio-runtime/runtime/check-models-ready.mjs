@@ -2,6 +2,22 @@ const MODELS_READY_MS = 15_000
 const STEADY_FRAME_GAP_MS = 400
 const STEADY_WINDOW_MS = 2_000
 
+/**
+ * Os palcos que trazem peças 3D pelo carregador compartilhado dos runtimes (`createSzModels`) e
+ * contam as que ainda estão chegando em `window.__szModelosPendentes`: o Jogo 3D (`SZGame3D`) e a
+ * mesa 3D da Cena Viva (o palco 3D se apresenta em `SZCenaViva.__palco`, no `runtimeStage.ts` do
+ * Estúdio). O palco 2D da Cena Viva não carrega modelos e segue sem espera.
+ * Executado no mundo da página.
+ */
+export function usesSharedModelLoader() {
+  return (
+    typeof window.SZGame3D === 'object' ||
+    (typeof window.SZCenaViva === 'object' &&
+      window.SZCenaViva !== null &&
+      window.SZCenaViva.__palco === '3d')
+  )
+}
+
 // Executado no mundo isolado, sem os relógios e callbacks substituídos pelo jogo.
 export function observeSteadyFrames(ms) {
   return new Promise((resolve) => {
@@ -39,7 +55,7 @@ export async function waitForModels(page, probe) {
       clearTimeout(timer)
     }
   }
-  if (!(await bounded(() => probe.main(() => typeof window.SZGame3D === 'object')))) return
+  if (!(await bounded(() => probe.main(usesSharedModelLoader)))) return
   const pending = async () => {
     const count = await bounded(() => probe.main(() => window.__szModelosPendentes ?? 0))
     if (!Number.isSafeInteger(count) || count < 0)

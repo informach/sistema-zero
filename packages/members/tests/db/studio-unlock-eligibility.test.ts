@@ -143,7 +143,7 @@ describe.skipIf(!testDatabaseUrl)('ferramentas de bônus Kids (SQL real)', () =>
          'kids', 'iniciante', '2d', null, ${JSON.stringify({ studioUnlockBlocks: ['sz_js_function'] })}::jsonb)`
     // A mesma pessoa concluiu o curso adulto, um curso Kids no público Kids e OUTRO curso Kids com
     // a conclusão no público adulto. São dois cursos Kids porque o banco de verdade só aceita uma
-    // conclusão por pessoa e curso (`xp_events_user_source_uq`): com um curso só, este teste
+    // conclusão por pessoa e curso (`xp_events_user_audience_source_uq`): com um curso só, este teste
     // reprovava quando o arquivo do ranking criava o índice antes (CI, 13/11/2026).
     await conn.sql`
       insert into members.xp_events

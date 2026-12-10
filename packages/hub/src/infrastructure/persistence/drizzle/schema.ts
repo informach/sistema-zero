@@ -1,6 +1,28 @@
+import type { ShowcasePublicationFact } from '@sistemazero/core/hub-showcase-delivery'
+import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
 import { communityAgreementReceipts } from './community-agreements.schema'
 
 export { communityAgreementReceipts } from './community-agreements.schema'
+
+import { schoolWallPosts } from './school-wall.schema'
+
+export { schoolWallPosts } from './school-wall.schema'
+
+import { profileMergeReceipts } from './profile-merge.schema'
+
+export { profileMergeReceipts } from './profile-merge.schema'
+
+import {
+  attachmentObjectCleanups,
+  learnerAttachmentCleanups,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
+
+export {
+  attachmentObjectCleanups,
+  learnerAttachmentCleanups,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
 
 import {
   generalContentSubjects,
@@ -615,7 +637,8 @@ export const showcaseDeliveries = hub.table(
       .primaryKey()
       .references(() => threads.id, { onDelete: 'cascade' }),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    publication: jsonb('publication').$type<ShowcasePublicationFact>(),
     courseId: uuid('course_id').notNull(),
     audience: audienceEnum('audience').notNull(),
     attempts: integer('attempts').notNull().default(0),
@@ -623,6 +646,10 @@ export const showcaseDeliveries = hub.table(
     deliveredAt: timestamp('delivered_at', { withTimezone: true }),
   },
   (t) => [
+    check(
+      'showcase_deliveries_origin_ck',
+      sql`(${t.accountId} is not null or (${t.publication} is not null and ${t.audience}='kids' and ${t.publication}->>'protocol'='hub-showcase-publication-v1' and ${t.publication}->>'threadId'=${t.threadId}::text and ${t.publication}->'subject'->>'subjectId'=${t.userId}::text and ${t.publication}->'subject'->'creatorAccountSnapshotId'='null'::jsonb and ${t.publication}->>'courseId'=${t.courseId}::text)) is true`,
+    ),
     index('showcase_deliveries_pending_idx')
       .on(t.nextAttemptAt)
       .where(sql`${t.deliveredAt} is null`),
@@ -730,7 +757,8 @@ export const learningPublicationSubjects = hub.table(
     targetId: uuid('target_id').notNull(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    subjectProvenance: jsonb('subject_provenance').$type<InstitutionalLearningProvenance>(),
     learnerProfileCreatedAt: text('learner_profile_created_at'),
     courseId: uuid('course_id').notNull(),
     acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
@@ -742,14 +770,21 @@ export const learningPublicationSubjects = hub.table(
       'learning_publication_subjects_target_ck',
       sql`${t.targetKind} in ('thread','reservation')`,
     ),
-    check(
+    generalSubjectConstraint(
       'learning_publication_subjects_owner_ck',
-      sql`(${t.subjectKind}='adult_account' and ${t.subjectId}=${t.creatorAccountSnapshotId} and ${t.learnerProfileCreatedAt} is null) or (${t.subjectKind}='learner_profile' and ${t.learnerProfileCreatedAt} is not null and ${t.learnerProfileCreatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$')`,
+      {
+        ...t,
+        subjectCreatedAt: t.learnerProfileCreatedAt,
+      },
+      t.subjectId,
     ),
   ],
 )
 
 export const schema = {
+  attachmentObjectCleanups,
+  learnerAttachmentCleanups,
+  learnerRemovalPeerReceipts,
   communityAgreementReceipts,
   generalContentSubjects,
   generalModerationSeen,
@@ -774,6 +809,8 @@ export const schema = {
   studioPublicationEvents,
   studioReservationCleanups,
   wallParticipants,
+  schoolWallPosts,
+  profileMergeReceipts,
 }
 
 export type SpaceRow = typeof spaces.$inferSelect

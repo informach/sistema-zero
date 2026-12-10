@@ -16,7 +16,7 @@ const USER: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId: SID, authenticatedAt: 1_800_000_000 },
+  regularSessionId: SID,
 }
 const ANA = '11111111-1111-4111-8111-111111111111'
 const OUTRA = '33333333-3333-4333-8333-333333333333'
@@ -126,7 +126,7 @@ describe('chaves dos pais (shell.routes.parentChildControls)', () => {
   test('sem sessão parental própria, os dois caminhos recusam antes de consultar dados', async () => {
     const forbidden: (SessionUser | null)[] = [
       null,
-      { ...USER, kids: undefined },
+      { ...USER, regularSessionId: undefined },
       { ...USER, status: 'blocked' },
       { ...USER, act: { sub: ANA, mode: 'readonly' } },
       { ...USER, act: { sub: ANA, mode: 'write' } },

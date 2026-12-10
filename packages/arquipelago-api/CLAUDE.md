@@ -1,12 +1,38 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## O currículo de blocos sem a Jornada (07/12/2026, trilhas por faixa, T9)
+
+- O Members manda os cursos sem posto, sem papel e sem cursos-base, e a régua do jogador inteira
+  aberta. Curso sem posto não é "depois da ilha" (`coberturaDosBlocos` no contrato). O Quadro das
+  Cores segue exigindo um bloco de base da trilha, que agora vem só do repertório planejado
+  (`repertorio-planejado.json`).
+
+## Exclusão definitiva do perfil da criança: o par do jogo (lote 7, 06/12/2026)
+
+- **Rota:** `POST /arquipelago/internal/learner-removal/peer`, S2S direto do Auth com o
+  `INTERNAL_API_TOKEN`. Recusa `authorization` e `x-auth-*`; o gateway não a expõe (as rotas do
+  jogo lá são explícitas). Só existe com `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN`.
+- **Serviço:** `ServicoDaExclusaoDaCrianca` (`application/exclusao-da-crianca.ts`) relê o propósito
+  no Auth antes da transação.
+- **Repositório** (`repositorio-da-exclusao-da-crianca.ts`, política `arquipelago-learner-v1`):
+  - trava primeiro a linha do salvamento, como os escritores;
+  - acha no catálogo do Postgres as tabelas do esquema com `jogador_id`, `perfil_id` ou
+    `perfil_anfitriao` e apaga as linhas da criança, com o salvamento por último. Tabela nova
+    entra sozinha;
+  - perfil-padrão legado com o UUID da conta de quem pediu: o salvamento do adulto tem a mesma
+    chave. Nada sai; as contagens vão a `retained` e a operação vai à revisão.
+- **Recibo:** `recibos_da_exclusao_da_crianca` (migration `0031_sturdy_the_captain`).
+- **Teste:** `tests/db/exclusao-da-crianca.test.ts` (Postgres descartável).
+
 ## O responsável pela sessão regular (app Família, 04/12/2026)
 
 `lerResponsavel` (`interfaces/http/identidade.ts`) aceita também a sessão REGULAR própria do
 adulto (`x-auth-regular-session-id`), lida pela regra única do core
 (`guardianSessionFromGatewayHeaders`): nunca junto do contexto Kids, de perfil, de suporte ou de
 desktop. `sessaoId` = id da família de refresh, e a cobertura por perfil segue no Members → Auth.
-A sessão adulta do Kids (contexto `parent`) continua como antes, inclusive o suporte só leitura.
+**Desde 07/12/2026 (camada 3b do corte)** é o ÚNICO portador do responsável: a sessão adulta do
+Kids (contexto `parent`) é recusada em `lerResponsavel` e em `lerJogador`. Efeito: o suporte não lê
+mais as permissões e o tempo da família (a regra do portador regular recusa suporte).
 Testes: `tests/unit/identidade.test.ts` e o bloco das permissões em
 `tests/integration/familia.test.ts`.
 
@@ -408,19 +434,17 @@ dois, o serviço sobe igual e as leituras ficam desligadas.
 - `domain/membros.port.ts` (`PortaDosMembros`, `MembrosIndisponiveisError` com o motivo) e
   `infrastructure/members/membros-http.ts` (teto de `TEMPO_DA_LEITURA_MS`, resposta validada pelo
   contrato: formato estranho conta como indisponível).
-- `application/mapa-das-ilhas.ts` (`ConferenciaDoMapa`): na subida, sem segurar o boot, confere o
-  mapa ilha → posto do contrato contra `GET /jornada` (`conferirMapaDasIlhas`). Problema vai ao log
-  (`arquipelago.mapa_das_ilhas_invalido`) e ao `/readyz` (`mapaDasIlhas`: `desligada`, `pendente`,
-  `ok`, `com-problemas`, `indisponivel`), que continua 200.
+- A conferência do mapa ilha → posto contra a jornada publicada (`ConferenciaDoMapa`, `GET /jornada`,
+  `mapaDasIlhas` no `/readyz` e `mapa` na cobertura do Admin) saiu em 07/12/2026 (trilhas por
+  faixa, T9): o jogo não depende mais da Jornada do Criador.
 - `application/leituras-dos-membros.ts` (`LeiturasDosMembros`): posto e blocos de quem joga
   (`GET /jogador`, cache de 30 s por pessoa, teto de 5 mil no processo) e o currículo de blocos
   (`GET /curriculo-de-blocos`, 5 min por público); pedidos iguais dividem a ida e falha não fica no
   cache. Sem Members, ou com ele fora, `PlataformaIndisponivelError` → 424 (nunca 5xx: o disjuntor
   do gateway contaria contra o jogo inteiro).
 - `application/servico-das-cartas.ts` (`ServicoDasCartas`): `GET /arquipelago/cartas`.
-- Testes: `tests/unit/mapa-das-ilhas.test.ts` (postos do contrato iguais ao `JOURNEY_LEVEL_SLUGS`
-  do core, conferência e adaptador), `tests/unit/leituras-dos-membros.test.ts` e os cartões em
-  `tests/integration/http.test.ts`.
+- Testes: `tests/unit/leituras-dos-membros.test.ts`, o adaptador em
+  `tests/unit/galeria-portas.test.ts` e os cartões em `tests/integration/http.test.ts`.
 
 ## Seção Jogo do Admin: cadastro dos desafios (27/10/2026)
 
@@ -583,7 +607,8 @@ Regras do jogo, em linguagem da dona e com onde mudar cada número: `docs/arquip
 - **Quem é quem** (`interfaces/http/identidade.ts`, mesmas regras de sessão do Members): sessão de
   perfil (`x-auth-account-id`, contexto `student` ou ausente) = criança do Kids, salvamento no
   PERFIL e limite na CONTA da família; sem perfil e sem contexto do Kids = membro adulto, sem
-  limite; contexto `parent` = responsável, que não joga e só muda o limite.
+  limite; o responsável (sessão regular, sem perfil) joga como adulto e muda o limite pelas rotas
+  da família. Qualquer outro contexto do Kids (inclusive o antigo `parent`) dá 403.
 - **Suporte** (`x-auth-impersonator-id`, em qualquer modo: o gateway não injeta nem limpa o modo) só lê: gravar salvamento ou limite dá
   403 `SOMENTE_LEITURA` e o tempo não é somado.
 - **Quem vê o jogo** (`domain/acesso.ts`): `ARQUIPELAGO_MODO` desligado (todos bloqueados,

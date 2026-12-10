@@ -1,9 +1,11 @@
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   BookOpen,
   Bot,
   CalendarCheck,
   CalendarDays,
   ChartColumn,
+  ChartColumnBig,
   ClipboardCheck,
   Compass,
   CreditCard,
@@ -15,7 +17,7 @@ import {
   type LucideIcon,
   MessageSquareText,
   Package,
-  Route,
+  School,
   ScrollText,
   ShieldCheck,
   Sparkles,
@@ -32,8 +34,8 @@ export interface NavItem {
   /** Prefixo p/ marcar ativo e resolver a seção (default = href). */
   match?: string
   /**
-   * Outros prefixos que também pertencem ao item: as telas que viraram abas dele. A Jornada
-   * tem duas telas (Kids e Família) e o Desafio do mês; as três acendem a Jornada.
+   * Outros prefixos que também pertencem ao item: as telas que viraram abas dele (o Tema do mês
+   * acende a Comunidade).
    */
   alsoMatch?: readonly string[]
   /** Destino por comunidade: o item leva à tela da comunidade escolhida no filtro. */
@@ -75,7 +77,7 @@ export const ADMINISTRACAO = ['superadmin', 'admin'] as const
  * responde quatro perguntas (o que precisa de mim hoje, quem é esta família, o conteúdo está
  * pronto, estamos indo bem) em cinco partes. As telas que saíram do menu continuam no mesmo
  * endereço e viraram abas de um item (ver as `*_TABS` abaixo); o `alsoMatch` liga cada uma ao
- * item dono. A ambiguidade /admin/membros (Famílias) × /admin/membros/cursos (Cursos e trilhas)
+ * item dono. A ambiguidade /admin/membros (Famílias) × /admin/membros/cursos (Cursos)
  * resolve por longest-prefix (`activeHref`/`sectionForPath`).
  */
 export const NAV_GROUPS: NavGroup[] = [
@@ -101,7 +103,6 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Inbox,
         alsoMatch: [
           '/admin/professor/entregas',
-          '/admin/professor/maestrias',
           '/admin/professor/lenda',
           '/admin/professor/recados',
           '/admin/atendimento',
@@ -136,6 +137,14 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Users,
         alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
       },
+      {
+        // Sistema Zero Escola (lote G): a equipe cria a escola, o contrato, as bibliotecas, as
+        // cobranças e a implantação, e convida a gestão. A equipe lê; Admin muda (a borda confere).
+        label: 'Escolas',
+        href: '/admin/escolas',
+        icon: School,
+        roles: TEAM_ROLES,
+      },
     ],
   },
   {
@@ -144,37 +153,28 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       // Melhoria do admin, Lote 8: a esteira de cada conteúdo, da pauta à publicação.
       { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck, teaching: {} },
+      // Trilhas por faixa (U4): as sete faixas, as áreas, a matriz de trilhas, os recursos das
+      // ferramentas e a cobertura da BNCC. Uma organização só para o Kids, o Família e o Escola:
+      // não segue o filtro de público. A equipe lê; a administração muda (o Members confere).
+      { label: 'Faixas e trilhas', href: '/admin/faixas', icon: ChartColumnBig },
       {
-        label: 'Cursos e trilhas',
+        label: 'Cursos',
         teaching: { href: '/admin/meus-cursos' },
         href: '/admin/membros/cursos',
         icon: BookOpen,
         // Conjuntos ficam guardados para o Escola: fora do menu, a tela ainda acende aqui.
-        alsoMatch: [
-          '/admin/membros/trilhas',
-          '/admin/membros/analises',
-          '/admin/mapa-de-habilidades',
-          '/admin/conjuntos',
-        ],
+        alsoMatch: ['/admin/membros/analises', '/admin/mapa-de-habilidades', '/admin/conjuntos'],
       },
       // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
       { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
-      {
-        label: 'Jornada',
-        href: '/admin/professor/jornada-kids',
-        icon: Route,
-        alsoMatch: ['/admin/professor/jornada-adulta', '/admin/professor/desafio'],
-        platformHref: {
-          kids: '/admin/professor/jornada-kids',
-          adult: '/admin/professor/jornada-adulta',
-        },
-      },
       { label: 'Oficinas', href: '/admin/oficinas', icon: CalendarDays },
       {
         label: 'Comunidade',
         href: '/admin/comunidade/servidores',
         icon: MessageSquareText,
         match: '/admin/comunidade',
+        // Trilhas por faixa (U4): o Tema do mês (o desafio do Mural) mora nas abas da Comunidade.
+        alsoMatch: ['/admin/professor/desafio'],
         badgeKey: 'moderacao',
       },
       { label: 'Como fazer', href: '/admin/como-fazer', icon: LifeBuoy },
@@ -234,12 +234,12 @@ export const NAV_GROUPS: NavGroup[] = [
         roles: ADMINISTRACAO,
       },
       {
-        // A troca para o registro novo: o histórico de aprendizagem antigo (administração) e a
-        // sombra e o inventário dos direitos antigos.
+        // A troca para o registro novo: o histórico de aprendizagem antigo (administração), a
+        // sombra e o inventário dos direitos antigos e a virada das criações (administração).
         label: 'Transição',
         href: '/admin/historico-aprendizagem',
         icon: History,
-        alsoMatch: ['/admin/membros/direitos'],
+        alsoMatch: ['/admin/membros/direitos', '/admin/virada-das-criacoes'],
         fallbackHref: '/admin/membros/direitos',
       },
     ],
@@ -254,9 +254,10 @@ export const NAV_GROUPS: NavGroup[] = [
 export const RESTRICTED_PATHS: readonly { prefix: string; roles: readonly string[] }[] = [
   { prefix: '/admin/origem-das-vendas', roles: ADMINISTRACAO },
   { prefix: '/admin/historico-aprendizagem', roles: ADMINISTRACAO },
+  { prefix: '/admin/virada-das-criacoes', roles: ADMINISTRACAO },
 ]
 
-/** Destino do item para a comunidade do filtro (a Jornada muda de tela; os outros, não). */
+/** Destino do item para a comunidade do filtro (o item com `platformHref` muda de tela). */
 export function hrefForPlatform(item: NavItem, platform: Platform): string {
   return item.platformHref?.[platform] ?? item.href
 }
@@ -284,7 +285,6 @@ export interface SectionTab {
 export const CAIXA_TABS: readonly SectionTab[] = [
   { label: 'Caixa', href: '/admin/caixa' },
   { label: 'Projetos', href: '/admin/professor/entregas' },
-  { label: 'Maestrias', href: '/admin/professor/maestrias' },
   { label: 'Projetos da Lenda', href: '/admin/professor/lenda' },
   { label: 'Recados', href: '/admin/professor/recados' },
   // Lote 10: a triagem das dúvidas das aulas (grupos por minuto e assunto).
@@ -298,27 +298,28 @@ export const FAMILIAS_TABS: readonly SectionTab[] = [
   { label: 'Alunos', href: '/admin/membros' },
   { label: 'Pais', href: '/admin/membros/pais', platform: 'kids' },
   { label: 'Contas', href: '/admin/usuarios' },
-  { label: 'Nível e XP', href: '/admin/membros/ranking' },
+  { label: 'XP e liga', href: '/admin/membros/ranking' },
   { label: 'Bolsas', href: '/admin/bolsas' },
 ]
 
 export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Cursos', href: '/admin/membros/cursos' },
-  // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
-  { label: 'Trilhas', href: '/admin/membros/trilhas' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },
 ]
 
-export const JORNADA_TABS: readonly SectionTab[] = [
-  { label: 'Jornada', href: '/admin/professor/jornada-kids', platform: 'kids' },
-  { label: 'Jornada', href: '/admin/professor/jornada-adulta', platform: 'adult' },
-  { label: 'Desafio do mês', href: '/admin/professor/desafio' },
+/** Faixas e trilhas (trilhas por faixa, U4). A edição de uma trilha abre fora das abas. */
+export const FAIXAS_TABS: readonly SectionTab[] = [
+  { label: 'Faixas', href: '/admin/faixas' },
+  { label: 'Matriz de trilhas', href: '/admin/faixas/matriz' },
+  { label: 'Recursos das ferramentas', href: '/admin/faixas/recursos' },
+  { label: 'Cobertura da BNCC', href: '/admin/faixas/cobertura' },
 ]
 
 export const COMUNIDADE_TABS: readonly SectionTab[] = [
   { label: 'Clube e espaços', href: '/admin/comunidade/servidores' },
   { label: 'Moderação', href: '/admin/comunidade/moderacao' },
+  { label: 'Tema do mês', href: '/admin/professor/desafio' },
 ]
 
 export const VENDAS_TABS: readonly SectionTab[] = [
@@ -358,6 +359,8 @@ export const TRANSICAO_TABS: readonly SectionTab[] = [
   },
   // Os direitos são da Comunidade dos Criadores: a tela não segue o filtro de público.
   { label: 'Direitos', href: '/admin/membros/direitos' },
+  // Lote V7b-admin: os passos da virada das criações (só a administração).
+  { label: 'Virada das criações', href: '/admin/virada-das-criacoes', roles: ADMINISTRACAO },
 ]
 
 /** As abas que o papel e a comunidade do filtro veem, na ordem da lista. */
@@ -425,7 +428,7 @@ interface ResolvedNav {
 
 /**
  * Item dono do path por LONGEST-PREFIX: /admin/membros/cursos/x pertence a
- * "Cursos e trilhas" (conteudo), não a "Famílias" (pessoas): o prefixo mais longo vence.
+ * "Cursos" (conteudo), não a "Famílias" (pessoas): o prefixo mais longo vence.
  */
 function resolveNav(pathname: string): ResolvedNav | null {
   let best: ResolvedNav | null = null

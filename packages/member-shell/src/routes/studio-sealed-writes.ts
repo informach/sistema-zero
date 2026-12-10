@@ -24,6 +24,7 @@ import {
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { CREATION_BLOB_CONTENT_TYPE } from '../server/creation-download'
+import { creationSourceRetryHeaders } from '../server/creation-source-migrating'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
 import {
   authorizePintaActor,
@@ -54,8 +55,8 @@ const UpstreamConflict = z.object({
   reason: z.string(),
   studioHead: StudioSealedHeadSchema.optional(),
 })
-const reply = (body: unknown, status = 200) =>
-  NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
+const reply = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store', ...headers } })
 const failure = (status: number, code: string, details?: { currentRevision: number }) =>
   reply(
     {
@@ -123,7 +124,7 @@ export function createStudioSealedWrites({
     }
     throw new Rejected(
       result.body
-        ? reply(result.body, result.status)
+        ? reply(result.body, result.status, creationSourceRetryHeaders(result))
         : failure(result.status, 'STUDIO_SEALED_UNAVAILABLE'),
     )
   }

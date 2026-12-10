@@ -26,7 +26,6 @@ import { hydrateConversationIdentities } from './conversation-identities'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 import { listAppeals, listPending } from './hub'
 import { listLessonQuestionLessons } from './lesson-questions'
-import { getMasteryQueue } from './masteries'
 import { listAllStudioSubmissions, resolveSubmissionIdentities } from './studio-submissions'
 import { listTeacherThreads } from './teacher-threads'
 import { resolveTeamOwners } from './team'
@@ -77,9 +76,6 @@ function source(
     .catch(() => ({ id, label, queue, state: 'error' as const, items: [], total: null }))
 }
 
-const audiences = (audience: CaixaAudience | null): CaixaAudience[] =>
-  audience ? [audience] : ['kids', 'adult']
-
 async function studioSubmissions(request: CaixaRequest) {
   const response = await listAllStudioSubmissions({
     status: 'pending',
@@ -104,39 +100,6 @@ async function studioSubmissions(request: CaixaRequest) {
         audience: row.audience,
         openedAt: row.submittedAt,
         href: `/admin/professor/entregas?abrir=${enc(`${row.userId}:${row.blockId}`)}`,
-        accountId: row.accountId,
-      }
-    }),
-  }
-}
-
-async function masteries(request: CaixaRequest) {
-  const pages = await Promise.all(
-    audiences(request.audience).map((audience) =>
-      getMasteryQueue({ audience, status: 'pending', limit: CAIXA_SOURCE_LIMIT, offset: 0 }),
-    ),
-  )
-  if (pages.some((page) => !ok(page) || !Array.isArray(page.body?.submissions))) return null
-  const rows = pages.flatMap((page) => page.body?.submissions ?? [])
-  const identityOf = request.countOnly
-    ? () => ({ childName: null, accountName: null, accountEmail: null })
-    : await resolveSubmissionIdentities(
-        rows.map((row) => ({ userId: row.userId, accountId: row.accountId })),
-      )
-  return {
-    total: null,
-    capped: pages.some((page) => (page.body?.submissions.length ?? 0) >= CAIXA_SOURCE_LIMIT),
-    items: rows.map((row): CaixaSourceItem => {
-      const identity = identityOf({ userId: row.userId, accountId: row.accountId })
-      return {
-        key: `projetos:maestria:${row.id}`,
-        queue: 'projetos',
-        origin: 'maestria',
-        title: `Maestria · ${row.areaTitle}, nível ${row.level}`,
-        who: identity.childName ?? identity.accountName,
-        audience: row.audience,
-        openedAt: row.submittedAt,
-        href: '/admin/professor/maestrias',
         accountId: row.accountId,
       }
     }),
@@ -437,7 +400,6 @@ export async function loadCaixa(request: CaixaRequest): Promise<CaixaResponse> {
   }
   const sourceWork: Promise<CaixaSourceResult>[] = [
     source('estudio', 'Projetos do Estúdio', 'projetos', () => studioSubmissions(request)),
-    source('maestrias', 'Maestrias', 'projetos', () => masteries(request)),
     source('lenda', 'Projetos da Lenda', 'projetos', () => legendReviews(request)),
     source('recados', 'Recados', 'recados', () => messages(request)),
     source('duvidas', 'Dúvidas das aulas', 'duvidas', () => lessonQuestions(request)),

@@ -3,6 +3,7 @@ import { and, eq, gt, isNull, or } from 'drizzle-orm'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
+import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import { profiles, refreshTokenFamilies, studyDevices, studyGrants, users } from './schema'
 import {
   deviceBindingPredicate,
@@ -72,6 +73,8 @@ export async function readCurrentStudyAuthorization(
         eq(studyGrants.accountUserId, userId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
+        // E5: o estudo é da família; o perfil provisório da escola (sem conta) nunca entra aqui.
+        ownedProfilePredicate(),
         profileStudyCustodyPredicate(),
         eq(studyDevices.id, claim.deviceId),
         deviceBindingPredicate(),
@@ -104,7 +107,7 @@ export async function readCurrentStudyAuthorization(
   )
   if (!delegation) return null
   return {
-    profile: grant.profile,
+    profile: { ...grant.profile, accountUserId: requireProfileOwner(grant.profile.accountUserId) },
     authorizationVersion: delegation.authorizationVersion,
     validUntil: new Date(
       Math.min(

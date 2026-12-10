@@ -103,6 +103,8 @@ function fixture(tool: Tool = 'lesson-studio') {
     beforeRead: async () => {},
     transform: (value: unknown): unknown => value,
     sourceError: initialError,
+    /** Virada, lote V1: o `retry-after` da recusa do Members (a fonte das criações pausada). */
+    retryAfter: null as string | null,
     document: initialDocument,
   }
   const part = () => ({
@@ -190,7 +192,11 @@ function fixture(tool: Tool = 'lesson-studio') {
       const command = CurrentOwnedLessonRequestSchemas[operation].parse(JSON.parse(raw))
       calls.push({ operation, command, headers: new Headers(init?.headers), raw })
       await state.beforeReply()
-      if (state.status !== 200) return Response.json(state.sourceError, { status: state.status })
+      if (state.status !== 200)
+        return Response.json(state.sourceError, {
+          status: state.status,
+          ...(state.retryAfter ? { headers: { 'retry-after': state.retryAfter } } : {}),
+        })
       const value = result(operation, command)
       return Response.json(
         state.transform({
@@ -674,6 +680,76 @@ test('current errors preserve structured stale-base details and classification h
   expect(f.legacyCalls.count).toBe(0)
 })
 
+test('virada, lote V1: a fonte das criações pausada chega como 503 com o código e o retry-after', async () => {
+  const f = fixture()
+  f.state.status = 503
+  f.state.sourceError = {
+    error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+  }
+  f.state.retryAfter = '12'
+  const response = await f.routes.creationsUploadUrl.POST(
+    f.request('POST', {
+      name: 'Rascunho',
+      kind: 'model',
+      bytes: 10,
+      itemUpdatedAt: new Date(BASE).toISOString(),
+    }),
+    f.context,
+  )
+  expect(response.status).toBe(503)
+  expect(response.headers.get('retry-after')).toBe('12')
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(await response.json()).toMatchObject({ error: { code: 'CREATION_SOURCE_MIGRATING' } })
+  expect(f.puts).toEqual([])
+  expect(f.legacyCalls.count).toBe(0)
+  // A fonte já virada e o perfil removido também chegam com o código, sem o cabeçalho.
+  for (const [code, status] of [
+    ['CREATION_REOPEN_REQUIRED', 409],
+    ['LEARNER_PROFILE_REMOVED', 410],
+  ] as const) {
+    const g = fixture()
+    g.state.status = status
+    g.state.sourceError = { error: { code } }
+    g.state.retryAfter = '12'
+    const refused = await g.routes.creationsList.GET(g.request(), g.context)
+    expect({ code, status: refused.status }).toEqual({ code, status })
+    expect(refused.headers.get('retry-after')).toBeNull()
+    expect(await refused.json()).toMatchObject({ error: { code } })
+  }
+})
+
+test('virada, lote V6: a recusa de reabrir chega ao navegador com a fonte indicada (a nuvem troca)', async () => {
+  for (const creationSource of ['canonical_subject', 'legacy'] as const) {
+    const f = fixture()
+    f.state.status = 409
+    f.state.sourceError = {
+      error: { code: 'CREATION_REOPEN_REQUIRED' },
+      details: { creationSource },
+    }
+    const response = await f.routes.creationsUploadUrl.POST(
+      f.request('POST', {
+        name: 'Rascunho',
+        kind: 'model',
+        bytes: 10,
+        itemUpdatedAt: new Date(BASE).toISOString(),
+      }),
+      f.context,
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toMatchObject({
+      error: { code: 'CREATION_REOPEN_REQUIRED' },
+      details: { creationSource },
+    })
+    expect(f.puts).toEqual([])
+  }
+  // A mesma recusa sem a fonte segue sem `details`.
+  const g = fixture()
+  g.state.status = 409
+  g.state.sourceError = { error: { code: 'CREATION_REOPEN_REQUIRED' } }
+  const plain = await g.routes.creationsList.GET(g.request(), g.context)
+  expect('details' in ((await plain.json()) as object)).toBe(false)
+})
+
 test('Members current-actor denial is403 while source and local lifecycle outages remain explicit503', async () => {
   for (const [code, status] of [
     ['CURRENT_LEARNING_ACTOR_DENIED', 403],
@@ -807,16 +883,17 @@ test('captured user and original cancellation do not follow a mutable options ob
   expect(f.calls).toHaveLength(1)
 })
 
-test('support, Kids parent and profile contexts never become own regular lesson access', async () => {
+test('support, Kids and profile contexts never become own regular lesson access', async () => {
   const mutations: ((user: SessionUser) => void)[] = [
     (user) => {
       user.act = { sub: randomUUID(), mode: 'write' }
     },
     (user) => {
       user.kids = {
-        kind: 'parent',
+        kind: 'student',
         sessionId: randomUUID(),
-        authenticatedAt: Math.floor(BASE / 1000),
+        deviceId: randomUUID(),
+        grantId: randomUUID(),
       }
     },
     (user) => {

@@ -1,3 +1,4 @@
+import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import { and, asc, eq, isNull, lte } from 'drizzle-orm'
 import type { ShowcaseDeliveryRepository } from '../../../domain/ports/showcase-delivery-repository.port'
 import type { Database } from './db'
@@ -40,12 +41,13 @@ export class DrizzleShowcaseDeliveryRepository implements ShowcaseDeliveryReposi
         .where(eq(showcaseDeliveries.threadId, row.threadId))
       return {
         threadId: row.threadId,
-        payload: {
+        payload: ShowcasePublicationNotificationSchema.parse({
           userId: row.userId,
           accountId: row.accountId,
           courseId: row.courseId,
           audience: row.audience,
-        },
+          ...(row.publication ? { publication: row.publication } : {}),
+        }),
       }
     })
   }

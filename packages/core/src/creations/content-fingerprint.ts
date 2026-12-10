@@ -146,6 +146,8 @@ export async function studioContentFingerprint(project: unknown): Promise<string
         tree: project.tree ?? null,
         extensions: versions.map(canonicalJson).sort(),
         assets: own,
+        // Só quando existe: a impressão dos projetos sem Multiplayer continua a mesma.
+        ...(project.multiplayer === undefined ? {} : { multiplayer: project.multiplayer }),
       }),
     )}`
   }

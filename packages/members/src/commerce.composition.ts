@@ -38,6 +38,7 @@ export function commerceFulfillmentHttpDeps(input: {
     | 'holdGroup'
     | 'releaseGroupHold'
     | 'withdrawGroupBooking'
+    | 'canceledPurchases'
   >
 }) {
   return {

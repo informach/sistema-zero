@@ -102,16 +102,16 @@ const ADULT_BADGE_COPY: Record<BadgeSlug, { title: string; description: string }
     description: 'Concluiu três projetos com o Pensa.',
   },
   'challenge-first': {
-    title: 'Desafio do mês',
-    description: 'Participou do Desafio do mês com um jogo.',
+    title: 'Criador do tema',
+    description: 'Participou do Tema do mês com um jogo.',
   },
   'clube-primeiro-post': {
     title: 'Primeira conversa',
     description: 'Começou a primeira conversa no Clube dos Criadores.',
   },
   'challenge-3': {
-    title: 'Três desafios',
-    description: 'Participou de 3 Desafios do mês.',
+    title: 'Criador de temas',
+    description: 'Participou de 3 Temas do mês.',
   },
   'remix-first': {
     title: 'Primeira versão',
@@ -136,6 +136,27 @@ const ADULT_BADGE_COPY: Record<BadgeSlug, { title: string; description: string }
   'live-course-complete': {
     title: 'Oficina completa',
     description: 'Terminou todas as aulas de uma oficina ao vivo.',
+  },
+  // Trilhas por faixa (G2).
+  'track-complete': {
+    title: 'Trilha completa',
+    description: 'Concluiu todos os itens de uma trilha.',
+  },
+  'track-complete-3': {
+    title: 'Três trilhas',
+    description: 'Concluiu três trilhas.',
+  },
+  'went-beyond': {
+    title: 'Foi além',
+    description: 'Fez o primeiro desafio de uma trilha da faixa seguinte.',
+  },
+  'went-beyond-3': {
+    title: 'Foi além 3',
+    description: 'Fez três desafios.',
+  },
+  'went-beyond-10': {
+    title: 'Foi além 10',
+    description: 'Fez dez desafios.',
   },
 }
 

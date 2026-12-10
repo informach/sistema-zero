@@ -5,6 +5,10 @@ import type {
   ActivityLibraryActivitySummary,
   ActivityLibraryView,
 } from '@sistemazero/core/activity-library'
+import type {
+  ActivityManifest,
+  ActivityManifestApplyView,
+} from '@sistemazero/core/activity-manifests'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
@@ -34,7 +38,10 @@ import {
   pendingRequestIds,
 } from '@/lib/activity-library'
 import { ErrorNote } from './activity-fields'
+import { ActivityManifestExport } from './activity-manifest-export'
+import { ActivityManifestImport } from './activity-manifest-import'
 import { stateVariant } from './libraries-list'
+import { MissaoSaberImport } from './missao-saber-import'
 
 type Failure = { message: string; issues: ReturnType<typeof activityErrorIssues> }
 const failureOf = (error: unknown): Failure => ({
@@ -51,6 +58,7 @@ export function LibraryDetail({
   onBack,
   onOpenDraft,
   onLibraryChanged,
+  onImported,
 }: {
   library: ActivityLibraryView
   activities: readonly ActivityLibraryActivitySummary[] | null
@@ -59,12 +67,17 @@ export function LibraryDetail({
   onBack: () => void
   onOpenDraft: (draftId: string, activityId: string) => void
   onLibraryChanged: (library: ActivityLibraryView) => void
+  onImported: (
+    result: ActivityManifestApplyView,
+    kind: ActivityManifest['kind'],
+  ) => void | Promise<void>
 }) {
   const [title, setTitle] = useState(library.title)
   const [description, setDescription] = useState(library.description)
   const [framework, setFramework] = useState(library.curriculumFramework ?? '')
   const [newTitle, setNewTitle] = useState('')
   const [busy, setBusy] = useState<'save' | 'draft' | null>(null)
+  const [manifestBusy, setManifestBusy] = useState(false)
   const [failure, setFailure] = useState<Failure | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const saveIds = useRef(pendingRequestIds())
@@ -165,7 +178,7 @@ export function LibraryDetail({
     <div className="space-y-6">
       {confirmDialog}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button variant="ghost" size="sm" onClick={onBack}>
+        <Button variant="ghost" size="sm" disabled={manifestBusy} onClick={onBack}>
           <ArrowLeft className="size-4" /> Todas as bibliotecas
         </Button>
         <div className="flex flex-wrap items-center gap-2">
@@ -174,12 +187,17 @@ export function LibraryDetail({
             {library.publishedActivityCount} de {library.activityCount} atividades publicadas
           </span>
           {canWrite && library.state !== 'published' ? (
-            <Button size="sm" onClick={() => changeState('publish')}>
+            <Button size="sm" disabled={manifestBusy} onClick={() => changeState('publish')}>
               Publicar a biblioteca
             </Button>
           ) : null}
           {canWrite && library.state !== 'archived' ? (
-            <Button size="sm" variant="outline" onClick={() => changeState('archive')}>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={manifestBusy}
+              onClick={() => changeState('archive')}
+            >
               Arquivar
             </Button>
           ) : null}
@@ -193,6 +211,35 @@ export function LibraryDetail({
       ) : null}
       <ErrorNote message={failure?.message ?? null} issues={failure?.issues} />
 
+      <div className="space-y-4">
+        <ActivityManifestExport
+          target={{ kind: 'library', id: library.id }}
+          disabled={changed || busy !== null || manifestBusy}
+          disabledReason="Salve os dados da biblioteca antes de exportar o conteúdo salvo."
+        />
+        <ActivityManifestImport
+          targetLibraryId={library.id}
+          targetLibraryTitle={library.title}
+          canWrite={canWrite}
+          disabled={changed || busy !== null}
+          disabledReason="Salve os dados da biblioteca antes de conferir uma importação."
+          onImported={onImported}
+          onOpenDraft={onOpenDraft}
+          onBusyChange={setManifestBusy}
+        />
+      </div>
+
+      {canWrite ? (
+        <fieldset className="min-w-0" disabled={manifestBusy}>
+          <MissaoSaberImport
+            key={library.id}
+            libraryId={library.id}
+            curriculumFramework={library.curriculumFramework}
+            onOpenDraft={onOpenDraft}
+          />
+        </fieldset>
+      ) : null}
+
       <Card>
         <CardHeader>
           <CardTitle>Dados da biblioteca</CardTitle>
@@ -205,7 +252,7 @@ export function LibraryDetail({
                 id="library-edit-title"
                 value={title}
                 maxLength={120}
-                disabled={!canWrite || busy !== null}
+                disabled={!canWrite || busy !== null || manifestBusy}
                 onChange={(event) => setTitle(event.target.value)}
               />
             </Field>
@@ -219,7 +266,7 @@ export function LibraryDetail({
                 id="library-edit-framework"
                 value={framework}
                 maxLength={200}
-                disabled={!canWrite || busy !== null}
+                disabled={!canWrite || busy !== null || manifestBusy}
                 onChange={(event) => setFramework(event.target.value)}
               />
             </Field>
@@ -229,7 +276,7 @@ export function LibraryDetail({
                 rows={2}
                 maxLength={2000}
                 value={description}
-                disabled={!canWrite || busy !== null}
+                disabled={!canWrite || busy !== null || manifestBusy}
                 onChange={(event) => setDescription(event.target.value)}
               />
             </Field>
@@ -241,7 +288,8 @@ export function LibraryDetail({
                     !changed ||
                     title.trim().length < 3 ||
                     frameworkProblem !== undefined ||
-                    busy !== null
+                    busy !== null ||
+                    manifestBusy
                   }
                 >
                   {busy === 'save' ? <Spinner /> : null} Salvar os dados
@@ -272,11 +320,14 @@ export function LibraryDetail({
                   value={newTitle}
                   maxLength={160}
                   placeholder="Título da atividade"
-                  disabled={busy !== null}
+                  disabled={busy !== null || manifestBusy}
                   onChange={(event) => setNewTitle(event.target.value)}
                 />
               </Field>
-              <Button type="submit" disabled={newTitle.trim().length === 0 || busy !== null}>
+              <Button
+                type="submit"
+                disabled={newTitle.trim().length === 0 || busy !== null || manifestBusy}
+              >
                 {busy === 'draft' ? <Spinner /> : <Plus className="size-4" />} Criar o rascunho
               </Button>
             </form>
@@ -306,6 +357,7 @@ export function LibraryDetail({
                     <TableCell>
                       <button
                         type="button"
+                        disabled={manifestBusy}
                         className="text-left font-medium text-primary hover:underline"
                         onClick={() => onOpenDraft(activity.draftId, activity.activityId)}
                       >

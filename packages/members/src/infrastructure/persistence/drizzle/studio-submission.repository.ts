@@ -129,6 +129,12 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
       where tt.user_id = ${studioSubmissions.userId}
         and tt.context_type = 'studio_submission'
         and tt.context_ref = ${studioSubmissions.blockId}::text
+        -- Jornada única (J2b-2b): a conversa do mesmo sujeito. Perfil e curso para pais vêm do
+        -- Kids; o resto do adulto, do Família (o público da conversa é o do app).
+        and tt.audience::text = (
+          select case when ${studioSubmissions.subjectKind} = 'learner_profile'
+            or c.learner = 'parents' then 'kids' else 'adult' end
+          from ${courses} c where c.id = ${studioSubmissions.courseId})
         and tm.author_role = 'teacher'
         and tm.created_at >= ${studioSubmissions.submittedAt}
     )`

@@ -19,10 +19,16 @@ export interface LiveActor {
    * em que está, pelas ações do escopo (`educatorScopes`). Nunca vira `staff`.
    */
   educator?: boolean
+  /**
+   * Oficinas da escola E-6: as escolas do vínculo de equipe da sessão do app Escola (conta adulta,
+   * sem suporte). Sozinho não dá nada: o Members confere, a cada pedido da sala, a delegação de
+   * agora no serviço das escolas (`qualifySchoolEducator`).
+   */
+  schoolStaffInstitutionIds?: string[]
   /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
   subjectKind?: 'adult_account' | 'learner_profile'
   sessionId?: string
-  sessionKind?: 'regular' | 'parent'
+  sessionKind?: 'regular'
   sessionExpiresAt?: string
   support?: boolean
   deliveryActor?: LearningDeliveryActor
@@ -87,8 +93,31 @@ export interface LiveRepository {
   overdueOccurrences(now: Date): Promise<string[]>
   /** Turmas com reserva de compra vencida ainda marcada `held` (até 100). */
   cohortsWithExpiredHolds(now: Date): Promise<string[]>
+  /** Turmas abertas vendidas com mínimo que ainda estão formando (até 100). */
+  cohortsForming(): Promise<string[]>
+  /** Turmas canceladas pela formação desde `since` (até 100), para o funil devolver as compras. */
+  cohortsCanceledSince(since: Date): Promise<string[]>
   /** As turmas exclusivas compradas por esta conta (poucas; o comprador vê os lugares). */
   cohortsWithGroupOf(accountId: string): Promise<LiveCohortAggregate[]>
+  /**
+   * E-7, a ajuda das oficinas da escola no app Escola: as turmas destas escolas (dono
+   * `institution`), fora do rascunho, em que a pessoa está entre quem conduz (até 50). Quem pode
+   * ver de fato é conferido depois, pelo escopo e pela delegação de agora.
+   */
+  schoolCohortsTaughtBy(
+    institutionIds: readonly string[],
+    userId: string,
+  ): Promise<LiveCohortAggregate[]>
+  /**
+   * Oficinas da escola E-5: alguma destas pessoas já conduz um encontro que cruza um destes
+   * horários, em outra turma em rascunho ou aberta (de qualquer dono)? Só sim ou não: quem pergunta
+   * nunca sabe qual turma ocupa o horário.
+   */
+  teacherBusy(
+    userIds: readonly string[],
+    ranges: readonly { startsAt: string; endsAt: string }[],
+    excludeCohortId: string,
+  ): Promise<boolean>
   findCohort(id: string): Promise<LiveCohortAggregate | null>
   findBySession(id: string): Promise<LiveCohortAggregate | null>
   findByOccurrence(id: string): Promise<LiveCohortAggregate | null>

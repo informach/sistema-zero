@@ -63,6 +63,8 @@ export function LessonGalleryDelivery({
         tool,
         viewerId: player?.viewerId ?? '',
         get: apiGet,
+        // Virada, lote V6: a lista do armazenamento que a leitura da aula indicou.
+        ...(player?.creationSource ? { source: player.creationSource } : {}),
         ...(listing.current ? { mode: listing.current } : {}),
         ...(next ? { cursor: next } : {}),
       })

@@ -121,10 +121,36 @@ const EnvSchema = z
     // Corte operacional separado de credenciais reutilizadas. Manter false até
     // qualificar os namespaces, cercas de escrita e política de retenção V2.
     ADULT_REMOVAL_V2_ENABLED: optionalBool(false),
+    // Exclusão definitiva do perfil da criança (06/12/2026). Desligada até existirem o trabalhador e
+    // os pares: sem eles, o perfil ficaria arquivado depois do prazo sem ninguém apagar.
+    LEARNER_REMOVAL_ENABLED: optionalBool(false),
+    // Os pares são fixos (`LEARNER_REMOVAL_REQUIRED_PEERS` do core): ligada, o Auth exige a URL e o
+    // token de cada um (members, hub, helpdesk e arquipelago) e não sobe sem eles.
     HUB_BASE_URL: z.string().url().optional(),
     HUB_INTERNAL_TOKEN: z
       .string()
       .min(16, 'HUB_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+    // Par helpdesk da exclusão da criança (S2S direto; o token é o INTERNAL_API_TOKEN do helpdesk).
+    HELPDESK_BASE_URL: z.string().url().optional(),
+    HELPDESK_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'HELPDESK_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+    // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família. Desligada por
+    // padrão; ligada, o Auth exige os três pares (Members, Hub e o serviço das escolas) e não sobe
+    // sem eles. O par do serviço das escolas é S2S direto (o INTERNAL_API_TOKEN dele).
+    PROFILE_MERGE_ENABLED: optionalBool(false),
+    INSTITUTIONS_BASE_URL: z.string().url().optional(),
+    INSTITUTIONS_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'INSTITUTIONS_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+    // Par do jogo (arquipelago-api) da exclusão da criança: o INTERNAL_API_TOKEN do jogo.
+    ARQUIPELAGO_BASE_URL: z.string().url().optional(),
+    ARQUIPELAGO_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'ARQUIPELAGO_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
 
     // Envio de e-mail via gateway → messaging (HMAC de borda, consumer `auth`).
@@ -207,6 +233,22 @@ const EnvSchema = z
   )
   // Produção exige o token interno do members: sem ele a rota S2S de allowance
   // responde 401 e NENHUM perfil pode ser criado (o create falha fechado).
+  .refine(
+    (e) =>
+      !e.PROFILE_MERGE_ENABLED ||
+      Boolean(
+        e.MEMBERS_INTERNAL_TOKEN &&
+          e.HUB_BASE_URL &&
+          e.HUB_INTERNAL_TOKEN &&
+          e.INSTITUTIONS_BASE_URL &&
+          e.INSTITUTIONS_INTERNAL_TOKEN,
+      ),
+    {
+      message:
+        'PROFILE_MERGE_ENABLED exige a URL e o token dos três pares (members, hub e institutions)',
+      path: ['PROFILE_MERGE_ENABLED'],
+    },
+  )
   .refine(
     (e) =>
       !e.ADULT_REMOVAL_V2_ENABLED ||

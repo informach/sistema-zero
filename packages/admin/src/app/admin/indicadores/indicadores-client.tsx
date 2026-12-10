@@ -53,7 +53,7 @@ import {
   INDICATOR_TABS,
   type IndicatorTab,
   monthLabel,
-  orderedJourneyLevels,
+  orderedBandCounts,
   PARENT_ACTIVATION_REFERENCE,
   percentLabel,
   periodQuery,
@@ -499,7 +499,7 @@ function LearningTab({ query }: { query: string }) {
     return <Loading state={learning.state} what="os indicadores de aprendizagem" onRetry={reload} />
   const data = learning.data
   const activation = activationState(data.parentActivation)
-  const levels = orderedJourneyLevels(data.journeyLevels)
+  const bands = orderedBandCounts(data.bandCounts)
   // O professor (Lote 16) lê só o que é dos cursos dele: os números da plataforma não aparecem.
   const platformWide = data.scope === 'tudo'
   return (
@@ -509,9 +509,7 @@ function LearningTab({ query }: { query: string }) {
           ? 'Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa.'
           : 'Só os cursos em que você é autor ou revisor. Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa. As contas de teste da equipe podem entrar nestes números.'}
       </p>
-      {platformWide ? (
-        <PlatformLearning data={data} activation={activation} levels={levels} />
-      ) : null}
+      {platformWide ? <PlatformLearning data={data} activation={activation} bands={bands} /> : null}
       <CourseLearning data={data} />
     </div>
   )
@@ -520,11 +518,11 @@ function LearningTab({ query }: { query: string }) {
 function PlatformLearning({
   data,
   activation,
-  levels,
+  bands,
 }: {
   data: LearningIndicators
   activation: ReturnType<typeof activationState>
-  levels: ReturnType<typeof orderedJourneyLevels>
+  bands: ReturnType<typeof orderedBandCounts>
 }) {
   return (
     <>
@@ -588,20 +586,20 @@ function PlatformLearning({
         />
       </IndicatorCard>
       <IndicatorCard
-        question="Em que nível da Jornada estão as crianças?"
-        answer="Quantas crianças em cada nível da Jornada do Criador, hoje."
-        howToRead="Cada criança aparece no nível que já conquistou. Nível com menos de 10 crianças fica sem número."
+        question="Em que faixa estão as crianças?"
+        answer="Quantas crianças em cada faixa, hoje."
+        howToRead="Cada criança aparece na faixa que vale para ela agora: a da idade ou, numa turma vigente, a da turma. A criança sem data de nascimento não entra. Faixa com menos de 10 crianças fica sem número."
       >
-        {levels.length === 0 ? (
-          <EmptyState title="Nenhuma criança na Jornada ainda." />
+        {bands.length === 0 ? (
+          <EmptyState title="Nenhuma criança com faixa ainda." />
         ) : (
           <IndicatorBarChart
-            categoryHeader="Nível"
+            categoryHeader="Faixa"
             measure="Crianças"
-            points={levels.map((level) => ({
-              label: level.label,
-              value: level.children,
-              display: countLabel(level.children),
+            points={bands.map((row) => ({
+              label: row.label,
+              value: row.children,
+              display: countLabel(row.children),
             }))}
           />
         )}

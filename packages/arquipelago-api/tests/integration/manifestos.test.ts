@@ -7,11 +7,9 @@ import {
   type DesafioDoManifesto,
   type ManifestoDeDesafios,
   ManifestoDeDesafiosSchema,
-  POSTOS_DA_JORNADA,
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -79,10 +77,6 @@ beforeEach(() => {
   const membros = membrosDeMentira({
     analisarObjetivos: analisar as unknown as PortaDosMembros['analisarObjetivos'],
     lerCurriculo: async () => curriculo,
-    lerJornada: async () => ({
-      kids: { versao: 1, postos: [...POSTOS_DA_JORNADA] },
-      adulto: { versao: 0, configurada: false, etapas: [] },
-    }),
   })
   const politica = {
     modo: 'aberto' as const,
@@ -99,7 +93,6 @@ beforeEach(() => {
       desafios,
       membros,
       leituras,
-      new ConferenciaDoMapa(membros, createLogger({ level: 'error' })),
       () => AGORA,
       () => `88888888-8888-4888-8888-${String(++n).padStart(12, '0')}`,
     ),

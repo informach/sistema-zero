@@ -14,20 +14,16 @@ export interface PensaTeamFacts {
   base: PensaProjectBase
   code: {
     profileId: string
-    level: string | null
-    journey?: import('@sistemazero/core/journey').AdultJourneyView
-    kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-    kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
+    /** Trilhas por faixa (T8): as ferramentas da pessoa (a equipe na pré-visualização: todas). */
+    tools: import('@sistemazero/core/creator-tools').LearnerToolsView
     blocks: string[]
     access: { studio: boolean; pinta: boolean; molda: boolean }
     creations: { pinta: CreationSummary[]; molda: CreationSummary[] }
   }
   art: Array<{
     profileId: string
-    level: string | null
-    journey?: import('@sistemazero/core/journey').AdultJourneyView
-    kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-    kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
+    /** Trilhas por faixa (T8): as ferramentas da pessoa (a equipe na pré-visualização: todas). */
+    tools: import('@sistemazero/core/creator-tools').LearnerToolsView
     access: { studio: boolean; pinta: boolean; molda: boolean }
   }>
   gameTicket: PensaCreationDownloadTicket | null

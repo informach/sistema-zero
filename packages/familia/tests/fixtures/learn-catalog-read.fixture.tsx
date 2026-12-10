@@ -51,7 +51,8 @@ mock.module('@/server/members', () => ({
       : { status: 200, body: { courses: mode === 'started' ? [course] : [] } }
   },
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
-  listPublishedTracksReadonly: async () => [],
+  // Trilhas por faixa (U2): Aprender lê os filhos (as faixas e os guias); sem rosto, o padrão.
+  listChildAvatarsReadonly: async () => null,
 }))
 const { default: CatalogPage } = await import('../../src/app/(app)/aprender/page')
 

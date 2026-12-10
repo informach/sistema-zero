@@ -1,5 +1,294 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Aprender e dificuldade por faixa (09/12/2026)
+
+- O menu familiar chama `/trilhas` de **Aprender**. Cursos, bibliotecas e `/atividades` pertencem
+  a essa parte; Atividades não é mais um destino concorrente no menu familiar. As rotas existentes
+  continuam válidas. O menu próprio do tablet escolar conserva Atividades.
+- Aprender apresenta as trilhas mistas já existentes e dá acesso secundário às bibliotecas e à
+  continuidade das atividades. Não usar `/cursos` como catálogo avulso: ele redireciona às trilhas.
+- `PedagogicalDifficultyBadges` mostra somente classificações editorialmente revisadas, sempre
+  com tema e faixa explícitos. Catálogo/ficha usam a faixa de referência do conteúdo; os itens de
+  trilha usam a faixa efetiva do contexto. Ausência, proposta ou faixa incompatível não recebem
+  fallback. O nível curricular numérico deixou de ser badge da ficha e do catálogo.
+- Ser conteúdo de outra faixa não significa ser mais difícil. Os convites existentes continuam,
+  sem essa equivalência na copy. A classificação não libera ferramentas nem altera progresso.
+- A origem `?de=trilha-<uuid>` atravessa ficha, início, retomada e recomeço da atividade. O botão
+  de retorno abre a mesma trilha; sem origem válida conserva o fluxo da biblioteca. A allowlist
+  de `lib/activity-return.ts` aceita somente trilha UUID, Início e Desafios, nunca caminhos livres.
+- Provas dirigidas: `pedagogical-difficulty-badges.test.tsx`, `nav-back.test.ts`,
+  `school-nav.test.tsx`, `course-return.test.ts`, `activity-return.test.ts`, `band-tracks.test.ts`
+  e as guardas de navegação existentes.
+
+## Galeria da aula em casa (09/12/2026)
+
+- Em casa, o perfil que a família assumiu da escola vê a galeria de sempre quando a leitura da aula
+  traz `creationSource: 'canonical_subject'` (o Members só diz a esse perfil, com a fonte em
+  `canonical`): `schoolOriginLessonPlayer(lessonDraftSource, creationSource)` em
+  `lib/school-origin-lesson.ts` tira o `lessonGallery` e passa `creationSource: 'canonical'`. Sem o
+  campo (`legacy`, `frozen`, a produção por semanas), a galeria da aula do D3, como antes. Os
+  rascunhos e o envio do desenho seguem pelo C3b. A aula gravada e a oficina ao vivo passam
+  `lesson.creationSource`. O tablet (`school-lesson-player.tsx`) segue no D3 e não lê o campo.
+- Testes: `school-origin-lesson-player` (os três casos), `school-lesson-player` (o tablet com o
+  campo) e a fase `?fonte=canonical_subject` de `escola-casa-browser.mjs`. Detalhes:
+  `docs/implantacao/escola/README.md`, "Galeria da aula em casa".
+
+## Bibliotecas: resolver desafios no player nativo (08/12/2026)
+
+- O `ActivityPlayer` do member-shell abre a modalidade `interactive` com ordenação, caminhos e
+  padrões, preservando as atividades de projeto existentes. O piloto tem **9 modelos em 3 faixas**:
+  Explorador (7–8), Construtor (9–10) e Inventor (11–12), preparados pelo importador do Admin.
+  Nenhuma biblioteca/atividade desse piloto foi publicada remotamente nesta entrega.
+- Respostas usam o BFF `/api/bibliotecas/tentativas/:attemptId/interactions`. O cliente envia
+  estado, versão e operação; o Members confere a revisão fixada e decide a conclusão. Não importar
+  soluções, `/activity-interactions/pilot` ou o avaliador editorial no cliente Kids. Mudança local
+  impede concluir com acerto antigo; salvar também exige nova conferência. Pistas marcam apoio,
+  leitura em voz alta e auxílio para usar controles não. Preservar pausa, retomada e recuperação
+  explícita de conflito sem apagar silenciosamente a resposta local.
+- Identidade visual da plataforma: paleta do perfil, Nunito, Baloo 2 pela classe canônica
+  `sz-display`, cartões e botões existentes, Zappy oficial, controles nativos por botão/teclado
+  e alvos de toque de ao menos 44px. O CSS/interface do Missão Saber não é portado.
+- `tests/activity-interactive-player.test.tsx` cobre o player; `tests/visual/` contém o ensaio em
+  loopback com player/CSS reais e **API simulada**, sem tráfego para ambientes publicados. As
+  provas de transação e persistência usam PostgreSQL real em testes separados do Members.
+  O typecheck focal do player/Família/novos testes Kids passou; o CI completo permanece pendente.
+  Detalhes: `docs/bibliotecas-de-atividades/atividades-interativas-2026-12-08.md`.
+
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+As páginas do Estúdio, do Estúdio Pro, do Pinta e do Molda passam `creationSource` (de
+`/members/access`) ao editor; os players da aula (curso e oficina) escolhem o rascunho pela leitura
+da aula (`lessonDraftCloudForSource`). Em `legacy`, a nuvem V1 de sempre. Prova de navegador:
+`tests/virada-v6-aula-browser.mjs`. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
+## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
+
+- **Estúdio livre:** nada novo na página; o tier do member-shell (`studioTierFromTools`) já traz
+  `cenaViva` e `initialExtensions: ['cena-viva']` para a Faísca e a Explorador com os blocos da Cena
+  Viva (vêm dos cursos da trilha). O "Novo projeto" da lista abre a escolha do palco (o palco 2D ou
+  "Na mesa 3D", pela figura, com "Ouvir"); a Faísca abre o projeto da Cena Viva no jeito dela.
+  O "Nova criação" do Criar continua levando ao `/estudio`.
+- **Aula:** a página (`cursos/[slug]/aulas/[lessonId]/page.tsx`) passa `cenaViva` pela faixa efetiva
+  das ferramentas (`learnerToolsForSession(...).band`); o `LessonPlayer` a põe no contexto do
+  player. Testes: `tests/recorded-speech.test.ts` (o fixture da página, em processo à parte) e
+  `tests/studio-full-editor.test.tsx` (as props que o host entrega ao editor).
+
+## O ranking pelo padrão da idade (proteção do menor, 07/12/2026)
+
+- `rankingShownFor` (`lib/gamification-label.ts`): a escolha dos pais; sem ela, o `rankingDefault`
+  que o members manda pronto no `/gamification/me` (pela faixa da IDADE: desligado na Faísca e sem
+  idade conhecida). Nunca deduzir da `ageBand` (a faixa da turma). Sem o campo (members antigo),
+  desligado. As ferramentas já chegam sem o Zappy quando a idade não o libera (`tools`).
+  Teste: `tests/ranking-shown.test.ts`.
+
+## As falas gravadas: a chave dos pais e a recusa pública (proteção do menor, 07/12/2026)
+
+- **O gravador da Cena Viva** aparece só com a chave "Falas gravadas" dos pais (`recordedVoices`,
+  aba Limites do Família): `studioRecordedSpeechAllowed(session, gamification)` em
+  `lib/recorded-speech.ts` (perfil de aluno, sem sessão de suporte e `parentAllowsRecordedVoices`
+  do core; módulo leve de propósito: os testes das páginas trocam o `server/studio-services` por um
+  dublê). Vai no `prepareStudioServices` (Estúdio livre, Pro e o Estúdio do Arquipélago, pelo
+  `studioConfig`) e na aula (`recordedSpeech` do `LessonPlayer`).
+- **Mandar ao mural da escola:** `schoolWallSendText` traduz `SCHOOL_WALL_RECORDED_VOICE` na frase
+  do core (é a autora quem manda). Teste: `tests/school-mural.test.tsx`.
+- Testes do gravador: `tests/recorded-speech.test.ts` (a regra: suporte, crachá da escola, chave
+  ausente, desligada e ligada; e a página da aula repassando a chave, pelo fixture
+  `fixtures/lesson-recorded-speech.fixture.ts` em processo à parte) e o fixture do Arquipélago
+  (`fixtures/arquipelago-tool-access.ts`, o `studioConfig` com `recordedSpeechAllowed`).
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- **Continuar do Início:** `lib/course-state.ts` (`pickContinueCourse(courses, tracks)`): o primeiro
+  curso não feito da trilha principal da faixa (`mainTrack`) que a criança tem; sem trilha, o
+  primeiro curso em andamento, senão o primeiro a começar. `courseState`/`COURSE_STATE_RANK`
+  ordenam os "Outros cursos". Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
+- **Publicação pendente:** `lib/course-badge.ts` virou `coursePublicationPending` (concluído, sem
+  publicação e com `showcaseLessonId`), igual para todos os cursos: a seção `#publicar` do detalhe
+  e a comemoração da última aula usam a mesma régua. O cartão da home e o herói não têm mais o
+  estado "publicar" (a lista não sabe se o curso tem projeto do Mural); saiu
+  `components/kids/course-badge-chip.tsx`. O sobretítulo do cartão é sempre "Curso".
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram as rotas do BFF das Maestrias (`app/api/members/journey/masteries/**`); os endereços
+`/maestrias` continuam levando às trilhas. As chaves de IA vêm de
+`@sistemazero/member-shell/lib/ai-chat-controls` (era `kids-journey-access`). O autor do Clube/Mural
+não traz mais `authorLevel`.
+
+## Trilhas por faixa nas telas (07/12/2026, lote U1)
+
+As seções mais abaixo que falam da Jornada do Criador (mapa, postos, Maestrias, linha do tempo,
+comemoração de posto) são histórico: essas telas saíram. Hoje:
+
+- **Trilhas:** `app/(app)/trilhas` (as da faixa, as "para relembrar" e as livres), `trilhas/[id]`
+  (uma trilha, com os itens em ordem e a marca de desafio) e `trilhas/desafio` (a trilha desafio,
+  calculada no members). Regras de tela em `lib/band-tracks.ts` (`mainTrack`, `nextItem`,
+  `itemStatus`, `challengeGroups`, `alsoIn`) e as peças em `components/kids/band-tracks/`.
+- **Menu:** "Trilhas" no lugar de "Cursos" (`components/kids/nav.ts`), com a faixa no cartão do
+  menu. Os endereços antigos (`/cursos/trilha/[level]`, `/maestrias`, `/maestrias/[areaId]`) são
+  páginas que só redirecionam (308) para as trilhas.
+- **Início:** `components/kids/home/track-home-cards.tsx` (Sua trilha, o desafio, Minha semana) e
+  `home/faisca-home.tsx` (o Início da Faísca: três cartões grandes, moedas, missão de hoje e
+  conquistas, com o botão Ouvir).
+- **Perfil:** Minhas faixas e os selos das trilhas (`components/kids/my-bands.tsx`).
+- **Ranking:** ranking do mês e liga da semana dentro da faixa (`app/(app)/ranking`). Com a chave
+  dos pais desligada (padrão na Faísca), a página explica e não lista ninguém. A aura do avatar
+  mostra a divisão da liga (`avatar-with-aura.tsx`, `lib/league-info.ts`).
+- **Criar:** a capa de cada ferramenta e o que chega na próxima faixa (`lib/next-band-tools.ts`).
+- **Comemorações:** trilha completa, item feito como desafio e faixa nova
+  (`components/kids/track-celebrations.tsx`, regras em `lib/track-celebrations.ts`; o que já foi
+  visto fica no `localStorage` por perfil, `seenStorageKey`). Substituem a subida de nível.
+- **Remix:** o remix travado diz a faixa em que o código chega (`lib/remix-lock.ts`).
+- **Tablet da escola:** a aba Ranking (`app/escola/(tablet)/ranking`) aparece só quando a turma
+  liga o ranking (`navItemsForSession(kind, { rankingShown })`).
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U1).
+
+## As ferramentas pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
+
+- Toda porta de ferramenta lê o `tools` do `/gamification/me` (`learnerTools`, do member-shell):
+  Estúdio (`server/studio-gate.ts`: `locked` com `band` ou `no-blocks`), Pro
+  (`server/studio-pro-access.ts`: o catálogo da equipe só com papel de equipe), Pinta, Pensa, Molda,
+  Molda Cenários, remix, atalho "Criar no Estúdio" (`lib/studio-cta.ts`), Arquipélago e o menu
+  (`server/creative-tools.ts`, antes `creator-journey.ts`; estados `available`, `band-locked`,
+  `not-included`, `unavailable`, com `opensAt`).
+- Ferramenta da conta que a faixa ainda não traz: `KidsBandLockedTool` ("O Pensa chega na faixa
+  Construtor"). Produto não comprado: `KidsLockedProduct` com a faixa em que chega
+  (`lib/tool-opens-at.ts`: `toolOpensAtBand`, `toolInBand`). Saíram as telas
+  `kids-journey-locked-*` e `lib/molda-tool-access.ts`.
+- Pinta essencial: a página passa `allowTools={pintaAllowToolsFromTools(tools)}` ao `PintaClient`.
+- A Jornada saiu das telas no U1 (seção acima). Os nomes das faixas vêm do catálogo da autoria
+  (`/members/age-bands`), com os padrões do core quando ele não responde.
+
+## O aceite conjunto da Escola (06/12/2026, lote C5)
+
+O K3 (`components/escola/school-activity-view.tsx`) diz "A turma só vê se você mandar para o mural
+da escola e a professora aprovar." (o canvas, com a aprovação do C4; antes, a contenção dizia que a
+turma não via). ⚠️ O fixture da aula de casa (`tests/fixtures/school-origin-lesson-data.mjs`) usa
+um desenho do Pinta publicável (`PINTA_INITIAL_ASSET`): com `initialAsset: null` fora da galeria o
+parser do member-shell descarta o bloco e a aula fica sem o editor (CI 47626703953). A prova
+`escola-casa-browser.mjs` espera o botão do bloco, o GET do rascunho e a confirmação gravados pelo
+BFF falso; o caso da página em `school-origin-lesson-player.test.tsx` confere o mesmo GET com as duas
+provas da sessão. Detalhes: `docs/implantacao/escola/README.md`, seção C5.
+
+## A galeria da aula no tablet e em casa (06/12/2026, lote D3)
+
+O tablet passa `lessonGallery` ao player: a galeria escolhe entre os trabalhos desta aula pelo BFF do
+crachá (o caminho de sempre da aula, que o documento desvia). Com o perfil da família no tablet,
+`deliveryUnavailable.gallery` diz que os trabalhos da aula não ficam guardados lá. Em casa,
+`schoolOriginLessonPlayer('canonical')` passa `lessonGallery.url = schoolOriginGalleryDeliveryUrl`
+(atalho `/api/aulas/[lessonId]/entregas/galeria/[blockId]`, `shell.routes.schoolOriginGalleryDelivery`);
+o texto da galeria fica só para `school_origin_preparing`. Provas: `school-lesson-gallery.test.tsx`,
+`school-lesson-player`, `school-origin-lesson-player`, `escola-aula-browser.mjs` (a galeria do tablet
+abre a lista desta aula) e `escola-casa-browser.mjs` (a entrega da galeria pelo BFF de casa). Desde
+09/12, em casa com a fonte em `canonical` a galeria é a de sempre (seção "Galeria da aula em casa").
+
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+O K5 usa o player do member-shell (`SchoolWallPlayer`) com o `runtime`: o Python pede o ambiente a
+`/api/escola/mural/:postId/ambiente` e o Pro o artefato a `/pro` (atalhos do
+`shell.routes.schoolWallRuntime`/`schoolWallPro`), com a sessão do crachá como identidade da
+página. `schoolLessonSendsToWall` vale para Clássico, Python e Pro e recusa o bloco com a extensão em
+construção (o Multiplayer escondido); a frase de `SCHOOL_WALL_UNRELEASED_EXTENSION` é a do core.
+Provas: `school-mural`, `school-wall-lesson`, `school-lesson-player` e os passos novos de
+`tests/escola-mural-browser.mjs`. Detalhes: README da Escola, seção D2.
+
+## O mural da escola no tablet (06/12/2026, lote C4)
+
+Revisão final: o K3 diz "Os colegas da escola só veem o jogo depois que você mandar para o mural da
+escola e a professora aprovar." só quando a aula tem um jogo que vai ao mural
+(`lib/school-wall-lesson.ts`, `schoolLessonSendsToWall`, a régua do botão do bloco do Estúdio: vitrine
+ligada, perfil da escola; desde o D2 também Python e Pro). Prova: `school-activity` e
+`school-wall-lesson`.
+
+K5 (`components/escola/school-mural-view.tsx`): Todos, Minha turma e Meus, jogar (o projeto do BFF,
+pela régua do host) e tirar o envio. Revisão do C4: "Ver mais" com o cursor (a página vazia com
+cursor nunca mostra "Ainda não há jogos"), cada pedido com o seu número (a resposta velha de lista
+ou de jogar não entra na tela), "Tirar meu envio" também no que mudou e a frase do envio pela
+situação devolvida (`schoolWallSubmitResult`). Os atalhos `/api/escola/mural*` reexportam o
+`shell.routes.schoolWall*`. O player do tablet passa o `schoolWall` (o bloco do Estúdio com vitrine
+manda o jogo à professora); o perfil da família segue com o texto. Frases em `lib/school-wall.ts` e
+no core (`SCHOOL_WALL_TEXTS`). Prova: `tests/escola-mural-browser.mjs` com o BFF falso de
+`tests/fixtures/school-wall-data.mjs`. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
+## A aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+O player da aula (`cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx`) e o da oficina ao vivo
+usam `schoolOriginLessonDraftCloudFor` quando a leitura da aula diz `lessonDraftSource: 'canonical'`
+(decisão do servidor), e passam `deliveryUnavailable` (`lib/school-origin-lesson.ts`): o envio do
+desenho do Pinta e a galeria ainda leem a nuvem de sempre. Atalhos novos:
+`/api/aulas/[lessonId]/rascunhos/[tool]/[blockId]` (+ `/baixar`, `/reservar`, `/confirmar`). Prova de
+navegador: `tests/escola-casa-browser.mjs` (fixture `school-origin-lesson-browser.tsx`), no passo do
+Kids com escola.
+**Revisão do C3b.** `schoolOriginLessonPlayer(lessonDraftSource)` (`lib/school-origin-lesson.ts`):
+`canonical` envia o desenho do Pinta pelo BFF de casa (`/api/aulas/[lessonId]/entregas/pinta/[blockId]`,
+`pintaDeliveryUrl`) e só a galeria fica com o texto; `school_origin_preparing` (perfil ainda sem
+admissão) não monta nuvem e mostra o recado do preparo no lugar do editor. Testes:
+`school-origin-lesson-player.test.tsx` e o passo do envio em `escola-casa-browser.mjs`.
+
+## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
+
+`school-lesson-player.tsx`: o envio do desenho do Pinta abriu (sem `deliveryUnavailable.pinta`); a
+galeria seguia com o texto (abriu no D3); `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
+Estúdio. Atalhos novos: `/api/escola/python-language`, `/[id]` e `/[id]/start`
+(`shell.routes.schoolPythonLanguage*`). A prova de navegador `escola-aula-browser.mjs` tem o passo da
+aula com Python (o ambiente pronto pelo BFF do crachá); o fixture responde na página a aula, o
+vínculo e a decisão do ambiente, que dependem dos bytes do catálogo.
+
+## A aula do tablet no player comum (05/12/2026, lote C2)
+
+`/escola/aula/[lessonId]` abre só pela atividade recebida (`?atividade=`) e monta
+`components/escola/school-lesson-player.tsx` (as peças do player de casa) com os rascunhos do C1
+(`schoolLessonDraftCloudFor`, sem o id do perfil no navegador). O layout do tablet declara
+`sz-session` e `sz-lesson-api`: o player fala com `/api/escola/membros/*` (atalho de
+`shell.routes.schoolLearning`). `server/school-tablet.ts` `readSchoolPlayer` lê o curso pelo id da
+atividade e a aula pelo slug. O "Sair" chama `flushSchoolWork` (o rascunho do editor registrado por
+`registerSchoolFlush`). Saíram `school-lesson-view.tsx`, `lib/school-lesson.ts` e os atalhos da aula
+do E6. Testes: `school-lesson-player.test.tsx`; navegador: `escola-aula-browser.mjs`.
+Revisão do C2: `readSchoolPlayer` tem o estado `locked` (423, a trava de sequência: a professora não
+mandou esta aula), com o texto `SCHOOL_LESSON_LOCKED_TEXT` na aula e na atividade. A atividade usa só
+`lesson.tabletCompletion` do Members. `registerSchoolFlush(key, label, flush, pending)`: o "Sair"
+lista só o editor com rascunho pendente, com um prazo só. Teste das páginas com os módulos do
+servidor trocados: `school-tablet-pages.test.ts` (processo próprio). ⚠️ `kids-component-browser.mjs`
+empacota com `--outdir` (o Estúdio importa CSS; `--outfile` recusava).
+
+## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
+
+> **Lote D1 (06/12/2026):** a fonte Escola por perfil e as frases da escola em "Se algo mudar" foram
+> para Conta › Compras do Família (`familia/src/components/familia/school/children-school-access.tsx`,
+> `familia/src/lib/children-school-access-reader.ts` e `familia/src/lib/child-school-seat.ts`). Como a área
+> dos pais saiu do Kids (proposta Família #32) e `/pais/conta` só leva ao Família, o código morto do
+> Kids saiu: `server/child-school-seats.ts`, `lib/child-school-seat.ts` e `child-school-seat.test.ts`.
+> Nada do Kids lê mais a vaga da escola pelas chaves dos pais. Detalhes: seção D1 de
+> `docs/implantacao/escola/README.md`.
+
+## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
+
+Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
+- **`/escola/*` é o tablet da escola** (K1 a K7), fora do `(app)` e fora dos `protectedPrefixes`
+  do `proxy.ts`: as páginas conferem a sessão do crachá nos cookies próprios do tablet
+  (`server/school-tablet.ts`, sobre `shell.schoolTablet`) e voltam ao `/escola/entrar` sem ela.
+  O `/login/aluno` (entrega do aparelho da família) não mudou.
+- O menu do tablet sai de `navItemsForSession('school')` em `components/kids/nav.ts` (Início,
+  Atividades, Mural da escola; Recados e Sair). As telas moram em `components/escola/`; as rotas
+  `/api/escola/*` são atalhos de `shell.routes.school*`. As telas do tablet chamam o BFF com
+  `useSchoolApi` (prova `x-sz-session` da sessão do crachá). C2: o player comum usa o `sessionFetch`,
+  que no tablet leva a prova do crachá (meta `sz-session` do layout do tablet).
+- O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage; o texto de cada
+  recado também mora lá, um por conversa) e o relógio `school-tablet-watch.tsx` renova com
+  atividade e sai sozinho com 10 minutos parado. ⚠️ O vídeo da aula é iframe: tela nova com
+  atividade que a janela não vê chama `useSchoolActivity().markActivity()`. O `/escola/sair` fica
+  fora da moldura e tem o relógio só de saída (`<SchoolTabletWatch renew={false} />`).
+- ⚠️ Ir ao "Sair" é navegação SEM carregar (a lista e os rascunhos vivem na memória da página).
+  O que pode cair no `/escola/entrar` com a sessão acabada carrega a página inteira.
+- A câmera abre só em `/escola/entrar` (`Permissions-Policy` própria no `next.config.ts`; teste
+  `tests/escola-entrar-headers.test.ts`). A política vale por documento: quem chega ao crachá sem
+  carregar herda a da página anterior, e o `BadgeCamera` carrega a página uma vez (`?camera=1`
+  impede a segunda).
+- Em casa, item novo **Atividades** (`/atividades`, `desktopOnly`): Para fazer, Minhas bibliotecas e
+  Continuar. O "Da escola" e o "De casa" em casa esperam a frente Família.
+- Provas de navegador: `tests/escola-<tela>-browser.mjs` (fixture único
+  `tests/fixtures/school-tablet-browser.tsx`).
 ## Área dos pais saiu do Kids (proposta Família #32, fase 1, 05/12/2026)
 
 O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais abaixo que dizem que algo
@@ -26,14 +315,17 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
   (`parentAreaHref`, encerra a sessão da criança antes) e a Ajuda para entrar usam
   `familiaHref(...)`. A sessão parental antiga que cai na área da criança (`(app)/layout.tsx`) e
   `/perfis?manage=1` vão a `/minha-familia` do Família.
-- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`), o `StudentAreaButton` (mesmo
-  sem uso), os cheques defensivos de `kind === 'parent'` (hub e Arquipélago) e o
-  `PARENT_ACCESS_GUIDE_VERSION` da telemetria. O tipo de sessão `parent` sai na **fase 2**
-  (member-shell, auth, gateway).
+- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`) e o `StudentAreaButton` (mesmo
+  sem uso). Na camada 3 da fase 2 (06/12/2026) saíram o tipo de sessão `parent` (member-shell, auth,
+  gateway), os cheques `kind === 'parent'` (layout, `/perfis`, hub e Arquipélago), o guia dos pais
+  da telemetria (`PARENT_ACCESS_GUIDE_VERSION`, audiência `parent`) e o `api/study/forget`, que no
+  Kids sempre recusava (esquecer o aparelho é do Família).
 - Testes: `tests/familia-redirects.test.tsx` e o `e2e/login.spec.ts` (com `COMMUNITY_URL` no
   `playwright.config.ts`).
 
 ## Trilhas editoriais em Cursos (proposta Família, Etapa 3, 05/12/2026)
+
+⚠️ **Histórico (07/12/2026, trilhas por faixa, lote FE):** a vitrine `GET /members/tracks`, o `listPublishedTracksReadonly` e o `publishedTrackListSchema` saíram; as trilhas vêm de `bandTracksReadonly` (as trilhas por faixa). O texto abaixo descreve o que existia.
 
 - **Prateleira "Trilhas"** (`components/kids/editorial-tracks.tsx`, server): depois da entrada das
   Atividades, nas duas versões da página de Cursos. Lê `listPublishedTracksReadonly()` (público
@@ -139,10 +431,10 @@ ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`
   confirmada, `StudentEntry` chama `notifySessionChange` para avisar as outras abas do Kids.
   Sessão infantil e autorização do aparelho são preservadas. Isso não remove o fluxo parental
   que continua necessário às páginas restantes abaixo.
-- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
-  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
-  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
-  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
+- **Camada 3 do corte (06/12/2026):** a sessão `kids.parent` saiu (Core, Gateway, Auth, member-shell).
+  O layout, `/perfis`, o hub e as ferramentas do Arquipélago não testam mais o responsável; o
+  `StudentEntry` não lê `sessionEnded`. Ficam o `/login/responsavel` e as páginas `/pais/*`, que só
+  encaminham ao Família.
 
 ## Marca do Sistema Zero Kids (03/12/2026)
 
@@ -467,6 +759,10 @@ o tempo entra no lote 4 (ranking e Clube nos lotes 12 e 17). Perfil não encontr
 Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
 recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
 Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
+Revisão da E6 (Escola): a página do Pensa usa `aiChatAllowed` (pais E escola). Com a escola
+desligando, `KidsPensaAiOff schoolReason` mostra "Combinado da escola" e a frase de
+`SCHOOL_AI_CHAT_REASON_LABELS`; os pais vêm primeiro. Testes: `tests/kids-pensa-ai-off.test.tsx` e
+`tests/fixtures/pensa-page-support.tsx`.
 
 ## Área dos pais: os cursos para pais à venda (25/11/2026, Lote 6)
 
@@ -1587,6 +1883,12 @@ criar", "Em três passos a criança já começa a criar", "Pronto! Na hora de en
 e o balão da bolinha "Quando <nome> quiser entrar…" (antes "estudar", que brigava com o "criar" do mesmo
 diálogo). O tutorial `plataforma-trocar-de-perfil` do "Como fazer" e o print dele acompanham a pergunta
 nova.
+
+> ⚠️ **Histórico (camadas 3 e 3b do corte, 06–07/12/2026):** o guia dos pais saiu do Kids. A
+> apresentação que o guia da criança usa mora em `components/kids/guide-ui.tsx` (era
+> `parent-guide.tsx`), sem `onSkip` e sem `GuideTargetItem`; a telemetria
+> (`lib/onboarding-telemetry.ts`) aceita só as ações e os passos da criança. O texto abaixo
+> descreve o guia antigo.
 
 **⭐ Tutorial guiado dos PAIS (08/2026):** os primeiros passos confundiam (com ZERO perfis a grade
 renderizava VAZIA e o "+" só existe atrás da senha). O guia **segue o ESTADO real**, não um roteiro:

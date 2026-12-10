@@ -34,6 +34,7 @@ export const SubjectDomainOriginProofSchema = z
       kind: z.literal('empty_initialization'),
       source: z.enum([
         'current_learning_actor',
+        'school_learning_scope_v1',
         'guardian_subject_context_v1',
         'learner_materialization_v2',
         'own_parent_learning_v1',
@@ -72,6 +73,11 @@ export const SubjectDomainOriginSchema = z
         origin.key.domain !== 'parent_controls') ||
         (origin.proof.source === 'learner_materialization_v2' &&
           origin.key.identity.kind !== 'learner_profile') ||
+        (origin.proof.source === 'school_learning_scope_v1' &&
+          (origin.key.identity.kind !== 'learner_profile' ||
+            !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(
+              origin.key.domain,
+            ))) ||
         (origin.proof.source === 'own_parent_learning_v1' &&
           (origin.key.identity.kind !== 'adult_account' ||
             !['curriculum', 'learning', 'certificates', 'gamification'].includes(
@@ -97,7 +103,10 @@ export function canonicalSubjectDomainOrigin(input: Omit<SubjectDomainOrigin, 'o
     value.receiptRef,
     identity.kind,
     identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
-    identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId,
+    identity.kind === 'adult_account'
+      ? identity.accountId
+      : (identity.creatorAccountSnapshotId ??
+        `institution:${identity.provenance.institutionId}:${identity.provenance.registrationId}`),
     value.key.authCreatedAtUTC6,
     value.key.domain,
     proof.kind,

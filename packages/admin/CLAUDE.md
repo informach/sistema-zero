@@ -1,5 +1,209 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Dificuldade dentro da faixa (09/12/2026)
+
+- `PedagogicalClassificationsEditor` é compartilhado pela ficha da atividade e pela aba Faixa e
+  marcações do curso. A inclusão exige faixa, tema e dificuldade escolhidos explicitamente;
+  ausência é **a revisar**, sem inferência de básico a partir de idade, ano ou nível legado.
+- `pedagogicalClassifications` conserva objetivo, justificativa, conhecimentos necessários e
+  apoios. Proposta e revisão editorial são estados distintos; revisão editorial não declara
+  validação com estudantes. Cursos admitem intervalo de dificuldade. Um intervalo já cadastrado
+  é preservado ao editar uma atividade.
+- Os campos `levels` da ficha continuam sendo referências curriculares (0–12), com esse rótulo.
+  Os nomes e os números históricos do contrato não são convertidos em dificuldade pedagógica.
+- No formulário geral do curso, o seletor legado `level + track` diz Configuração das ferramentas
+  e tipo de jogo. As opções e os valores continuam iguais; a orientação leva a dificuldade
+  pedagógica à aba Faixa e marcações, sem alterar os contratos do Estúdio.
+- O formulário do curso preserva o campo opcional e permite limpeza explícita por lista vazia;
+  uma resposta antiga sem o campo não acrescenta classificação nem a remove silenciosamente.
+- Provas dirigidas: `pedagogical-classifications-editor.test.tsx`,
+  `course-band-panel-ui.test.tsx` e regressões da ficha. A validação do contrato é do Core/Members.
+
+## Manifestos de bibliotecas e atividades (08/12/2026)
+
+- `ActivityManifestImport` aparece na lista de bibliotecas e dentro de cada biblioteca. A lista
+  recebe uma biblioteca inteira; o detalhe aceita biblioteca ou atividade avulsa no destino aberto.
+  Arquivo JSON e colagem usam o contrato `@sistemazero/core/activity-manifests`: V1 interativo,
+  orientações inline, até 50 atividades e 2 MiB. Projetos e anexos não são exportados parcialmente.
+- A prévia é do servidor (`POST /api/activity-library/manifests/preview`), com os estados nova,
+  atualizar, sem mudança e conflito. `ActivityManifestComparison` mostra as seções diferentes;
+  o conteúdo detalhado só monta ao expandir. Conflitos exigem **manter** ou **usar arquivo**, sem
+  escolha destrutiva prévia. Impedimentos sem ações disponíveis bloqueiam a aplicação. O aviso
+  `library.reason` também aparece em atualização: metadados de biblioteca já publicada podem
+  mudar no catálogo; as revisões publicadas das atividades permanecem iguais.
+  `currentContent: null` em item existente também pode indicar limite de tamanho da comparação:
+  mostre o recado do servidor e comparação indisponível, nunca um rascunho aparentemente vazio.
+- Aplicar (`POST .../manifests/apply`) manda `expectedFingerprint` e conserva o mesmo corpo e
+  `operationId` quando a resposta não chega. Edição de fonte invalida a prévia; recusa de prévia
+  vencida pede outra conferência. Mudança de destino, permissão ou sessão descarta respostas
+  atrasadas. O servidor mantém as identidades portáteis e detecta edição manual; a UI não deriva
+  identidade de título, posição ou slug. Reimportar não remove atividades ausentes do arquivo.
+- Importar grava rascunhos e dados de biblioteca, sem aprovar, publicar ou conceder acesso.
+  Atividade avulsa abre o editor normal; biblioteca abre seu detalhe, com acesso aos rascunhos.
+  Pontos importados atualizam a lista em grupos de cinco sem perder as páginas carregadas.
+- `ActivityManifestExport` lê o conteúdo **salvo** pelos GETs `libraries/:id/manifest` e
+  `activities/:id/manifest`. Edição local pendente desabilita o download. A equipe de leitura
+  pode conferir arquivos e exportar; só a administração aplica. O JSON editorial
+  contém respostas de referência e nunca é enviado ao catálogo infantil.
+  O download usa JSON indentado quando cabe em 2 MiB; acima disso usa a forma compacta,
+  sem acrescentar bytes ao teto. O arquivo baixado precisa ser aceito pelo próprio importador.
+- Preserve fontes, componentes, cores e alvos de toque do Admin. Testes DOM isolados em
+  `tests/activity-manifests-ui.test.ts`; prova de navegador em
+  `tests/activity-manifests-browser.mjs` (UI real, fontes canônicas, API simulada). A prova SQL
+  real e as verificações de acesso ficam nas suítes Members/BFF; esta UI não as substitui.
+
+## Bibliotecas: autoria e importação de desafios interativos (08/12/2026)
+
+- A variante `modality: 'interactive'` usa `format: 'solve'` e desafios `ordering`, `grid_path`
+  ou `pattern`. `ActivityInteractionEditor` (`bibliotecas/activity-interaction-editor.tsx`) edita
+  enunciado, pistas, cartões/dependências, mapa e padrões por campos visuais, sem JSON livre.
+  `DraftContentEditor` oferece guias inline; `EditorialReviewPanel` preserva a revisão normal.
+- `MissaoSaberImport` prepara um modelo por vez na biblioteca escolhida: **9 modelos, 3 por faixa**
+  Explorador (7–8), Construtor (9–10) e Inventor (11–12). POST cria o rascunho; PUT grava o conteúdo.
+  A mesma preparação conserva requestIds e rascunho ao repetir uma falha. Não gera aprovação,
+  revisão publicada, licença ou venda. O módulo `/activity-interactions/pilot` contém soluções:
+  seu uso é editorial, nunca no bundle da criança. Idade, faixa e nível são marcações separadas.
+- Bibliotecas com política curricular continuam exigindo referências; os modelos não inventam
+  códigos BNCC. Outra pessoa da equipe revisa a prévia antes de publicar. Esta entrega não
+  publicou bibliotecas/atividades remotamente. Preserve componentes e tokens visuais do Admin;
+  o conteúdo aproveitado do Missão Saber não traz o CSS nem a interface daquele aplicativo.
+- Testes: `activity-interaction-editor.test.tsx`, `missao-saber-import.test.tsx` (fixture isolada),
+  `activity-libraries-ui.test.ts` e regressões de autoria. Os typechecks focais verificados estão
+  verdes; a checagem completa continua pendente no CI. Evidências e limites em
+  `docs/bibliotecas-de-atividades/atividades-interativas-2026-12-08.md`.
+
+## A virada das criações (08/12/2026, lote V7b-admin)
+
+- **Aba "Virada das criações"** em Configuração, Transição (`/admin/virada-das-criacoes`, só
+  superadmin e admin, `TRANSICAO_TABS` e `RESTRICTED_PATHS` em `components/admin/nav.ts`). Cliente
+  `app/admin/virada-das-criacoes/creation-cut-client.tsx`, textos em `lib/creation-cut.ts`, BFF
+  `server/creation-cut.ts` e `app/api/creation-cut/*` (só repassa ao Gateway, com o corpo refeito
+  por um esquema estrito). ⚠️ O navegador nunca monta a prévia: ela volta como um selo opaco do
+  Members e vai de volta igual.
+- **Confirmar a identidade** (`server/session-step-up.ts`, `app/api/session/step-up`): o mesmo
+  `POST /auth/session/step-up` do Família. Use para outra ação que peça login recente.
+  - O Auth devolve só o access novo (sem `refreshToken`): `setAccessCookie` regrava só ele, e o
+    cookie do refresh fica.
+  - ⚠️ A prova vai por `gatewayFetchWithoutRetry`, nunca pelo `gatewayFetch`: o refresh-on-401
+    mandaria a mesma senha ou código de novo e contaria o erro duas vezes. O access vencido é
+    renovado antes, sem a prova.
+  - ⚠️ A senha ou o código errado é 401 do Auth com a sessão viva. O BFF devolve 401 com o código
+    da recusa (`STEP_UP_PROOF_REFUSAL_CODES`, `lib/session-step-up.ts`), e qualquer outro 401 como
+    `UNAUTHENTICATED`. O painel chama `apiSend(..., { refusalCodesOn401 })` e mostra o recado; sem a
+    lista, todo 401 vai ao login. Outra tela de confirmação declara os mesmos códigos.
+- **Depois da virada (09/12/2026):** o cartão "Ancorar os sujeitos" roda também com a fonte em
+  `canonical` (a mesma prévia, `ANCORAR` e sem login recente) e liga quem tem histórico e nenhuma
+  criação antiga. O texto do cartão troca pelo `afterVirada` de `CREATION_CUT_FLOW` quando o estado
+  diz `canonical` (`StepCard` recebe `sourceMode`). A prévia traz `historyOnly`. Detalhes:
+  `docs/implantacao/escola/README.md`, "Ancoragem depois da virada".
+- Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`,
+  `tests/session-step-up-no-retry.test.ts`, `tests/api-step-up-refusal.test.ts`.
+  Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
+
+## O padrão do ranking pela idade no placar e na ficha (07/12/2026)
+
+- O placar da faixa (`lib/band-scoreboard.ts`) recebe `rankingDefault` POR CRIANÇA em cada item (saiu
+  o da página: na faixa da turma cabem idades diferentes). "Desligado pelo padrão da idade" e, na
+  ficha, "Ranking ligado/desligado pelo padrão da idade" (`bandDefault` agora é pela faixa da idade).
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- Saiu `lib/course-legacy-journey.ts`: o formulário do curso não manda mais `careerSlot` nem
+  `journeyRole` (o members ignora os campos e ele mesmo tira a posição antiga ao salvar).
+- `CourseView` (`lib/types.ts`) sem `careerSlot`, `journeyRole`, `hasShowcaseBlock` e
+  `creatorPlanning`; saiu o aviso das "aulas planejadas" do formulário (a regra saiu do members).
+- `lib/course-errors.ts`: os 409 `CAREER_SLOT_CONFLICT` e `NO_SHOWCASE_BLOCK` não existem mais no
+  members; código desconhecido mostra o recado do servidor.
+
+## A faixa no lugar do posto (07/12/2026, trilhas por faixa, lote FK)
+
+- Alunos (`membros/children-client.tsx`): a coluna "Nível" virou "Faixa" (`overview.ageBand`, o
+  retrato da faixa que o members manda; nome pela autoria com `bandName`, "Sem faixa" sem retrato).
+- Ficha (`membros/[userId]/member-detail-client.tsx`, aba de XP do adulto): "Faixa: Realizador" no
+  lugar do posto (a criança vê a faixa na aba "Trilhas e conquistas").
+- Ranking da comunidade adulta (`membros/ranking`): saiu a coluna "Nível". Saiu `lib/student-rank.ts`.
+- Saiu o teste órfão `tests/mastery-evidence.test.tsx` (as fixtures já tinham saído no U4).
+
+## A tela antiga das trilhas saiu (07/12/2026, trilhas por faixa, lote FE)
+
+- **Saiu:** "Cursos e trilhas › Trilhas" (`app/admin/membros/trilhas`, Lote 9), o BFF
+  `app/api/editorial/tracks/**` e `app/api/editorial/track-order`, as funções de trilha de
+  `server/editorial.ts`, a aba de `CURSOS_TABS` e o `alsoMatch`. `/admin/membros/trilhas` leva à
+  Matriz (`/admin/faixas/matriz`, 308, `redirects()` do `next.config.ts`; teste em
+  `tests/retired-journey-redirects.test.ts`). Toda trilha (livre, dos pais, "outras") é da Matriz.
+- **"Quem já começou"** veio para o editor da trilha (`faixas/trilhas/track-editor.tsx`, só na trilha
+  salva, relido depois de cada gravação): `GET /api/members/faixas/trilhas/[id]/quem-comecou` →
+  `getBandTrackStartStats` (`server/band-authoring.ts`: id não UUID = 404 sem chamar o gateway;
+  contrato estrito `BandTrackStartStatsSchema` do core, trilha errada = 502; sem cache). O texto é o
+  `trackStatsLine` (agora em `lib/band-tracks-admin.ts`). Só os cursos contam; atividade não entra.
+- `lib/editorial-tracks.ts` virou `lib/track-course-options.ts` (só `loadTrackCourseOptions`, usado
+  pelo seletor de cursos do editor; teste `tests/track-course-options.test.ts`).
+- Testes: `tests/band-track-stats-bff.test.ts`, `tests/faixas-ui.test.tsx` (Editar trilha),
+  `tests/band-tracks-admin.test.ts`, `tests/nav.test.ts`.
+
+## Faixas e trilhas no lugar da Jornada (07/12/2026, trilhas por faixa, lote U4)
+
+As seções mais abaixo sobre a Jornada do Criador (editores Kids e adulto, `creator-curriculum-editor`,
+`course-curriculum-placement`, "Lugar na Jornada", Revisar Maestrias) são histórico: tudo saiu.
+Hoje:
+
+- **Menu "Faixas e trilhas"** (`/admin/faixas`, abas `FAIXAS_TABS` em `components/admin/nav.ts`):
+  Faixas (nome, cor, frase, anos e guia de cada faixa), Matriz de trilhas (área × faixa), Editar
+  trilha (`faixas/trilhas/[id]` e `nova`, itens em ordem com a marca de desafio e a trilha
+  seguinte), Recursos das ferramentas (a política de cada faixa) e Cobertura da BNCC. BFF em
+  `app/api/members/faixas/**`, servidor em `server/band-authoring.ts`, desafios pela `nextTrackId`
+  em `lib/band-tracks-admin.ts`.
+- **Curso:** a aba "Faixa e marcações" (`membros/cursos/[courseId]/course-band-panel.tsx`: faixa ou
+  todas as idades, área principal, curso de apoio, BNCC e competências; rota
+  `api/members/courses/[id]/band-markings`). O formulário e a lista de cursos não mostram mais a
+  posição na Jornada. ⚠️ Até o lote final tirar `careerSlot`/`journeyRole` do contrato do members,
+  o curso antigo que ainda guarda a Jornada manda o neutro (`careerSlot: null`, `journeyRole:
+  'reward'`) ao salvar, para o servidor não recusar a edição (`lib/course-legacy-journey.ts`).
+- **Ficha da atividade** (`bibliotecas/activity-record-editor.tsx`): faixa (sem Realizador), área
+  da trilha e competências socioemocionais.
+- **XP e liga** (`membros/ranking`, aba Kids): o placar da faixa no mês ou na semana, com quem está
+  fora e o motivo (`band-scoreboard-content.tsx`, BFF `api/admin/ranking/faixa`, que acrescenta o
+  nome da criança e do responsável). A comunidade adulta segue com a lista de XP.
+- **Ficha da criança:** a aba "Trilhas e conquistas" (`membros/[userId]/scorecard-tab.tsx`, BFF
+  `api/members/[userId]/scorecard`; `?aba=trilhas` abre direto). O adulto segue com a aba antiga.
+- **Indicadores:** "Em que faixa estão as crianças?" (`lib/indicators.ts`, `orderedBandCounts`).
+- O `toCsv` (`lib/referral-origin.ts`, usado pelos CSVs do Admin) neutraliza fórmula: texto que começa com `= + - @`, tabulação ou retorno ganha `'`.
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U4).
+
+## A cópia da galeria da aula da escola (revisão do D3, 06/12/2026)
+
+`components/professor/gallery-submission-viewer.tsx` abre as cópias pelos leitores do member-shell
+(`lib/gallery-snapshot.ts`): o Estúdio pelo materializador do core, que lê o manifesto v1 e o selado
+v2 (a cópia de um trabalho da aula do tablet ou da casa do perfil da escola), e o Pinta por
+`readGalleryPintaCopy` (o desenho de sempre ou o documento completo da aula, formato 8, aberto com
+`initialDocument`; baixar leva o arquivo da galeria do Pinta). Detalhes na seção D3 de
+`docs/implantacao/escola/README.md`.
+
+## Escolas (Sistema Zero Escola, lote G, 05/12/2026)
+
+`/admin/escolas` (Pessoas, ícone `School`, `roles: TEAM_ROLES` do core): a equipe lê, Admin muda
+(a borda confere com `TEAM_ADMIN_ROLES`). Lista com o resumo de cada escola: o serviço manda o
+resumo (`school`) na própria lista `kind=escola` e o BFF corta a página de 20, com UM pedido à borda
+por página (nunca ler o bloco `/school` de cada escola: esgota o teto de leituras da equipe); sem
+resumo, `summary: null`, "Não carregou". Página da escola em
+`app/admin/escolas/[id]/` com as abas Contrato, Bibliotecas, Cobranças, Implantação, Gestão e
+Encerramento (`?aba=`). O preço do mês sai de `schoolMonthlyPrice` (`@sistemazero/core/school-pricing`)
+com as faixas do contrato; o valor da cobrança é sempre do serviço. A nota fiscal sobe pelo
+`FileUploader` (presign privado) e o serviço guarda a chave sem `r2priv:` (`invoiceKeyFromReference`).
+Só PDF: a tela confere o tipo, e o BFF e o serviço a chave (`schoolInvoiceKeyRefusal` do core).
+Quem só lê vê os botões e os formulários das abas apagados (nunca sumidos), com `ReadOnlyNotice`.
+O convite é sempre da gestão (o BFF força `role: 'gestao'`). BFF `src/server/schools.ts` + 18 rotas
+em `src/app/api/admin/schools/**` (corpos remontados por campo, id torto = 404 sem gateway). Réguas
+puras em `src/lib/schools.ts`. Testes: `tests/schools-bff.test.ts`, `tests/schools-ui.test.tsx` e
+`tests/nav.test.ts`. Detalhes e limites: `docs/implantacao/escola/README.md`, seção G.
+
+## Referências da BNCC no editor de aula (05/12/2026, Sistema Zero Escola E6)
+
+`components/editor/lesson-curriculum-refs.tsx`, no painel Dados do editor de aula: o código e o texto
+de cada habilidade, até 20, com a régua do core (`@sistemazero/core/learning/curriculum-refs`) antes
+do servidor. BFF `app/api/members/lessons/[id]/curriculum-refs` (GET e PUT, a lista inteira). Só
+`superadmin`/`admin` gravam. Teste: `tests/lesson-curriculum-refs.test.tsx`.
 
 ## Oficinas: gravação dos encontros online (proposta Família, Etapa 4, 05/12/2026)
 
@@ -98,8 +302,8 @@ documento antes de mexer no menu, nas abas, no filtro de público, na Caixa ou n
 **Menu** (`components/admin/nav.ts`, fonte única). São cinco partes:
 - dia a dia, sem título: Hoje, Caixa, Revisão da semana, Indicadores;
 - Pessoas: Famílias;
-- Conteúdo: Publicação, Cursos e trilhas, Bibliotecas, Jornada, Oficinas, Comunidade, Como fazer,
-  Jogo;
+- Conteúdo: Publicação, Faixas e trilhas, Cursos, Bibliotecas, Oficinas, Comunidade, Como fazer,
+  Jogo (07/12/2026: a Jornada saiu e as trilhas ficam em Faixas e trilhas);
 - Negócio: Vendas, Ofertas e preços, Origem das vendas, Custos de uso;
 - Configuração: Equipe e filas, Políticas, Auditoria, Transição.
 
@@ -189,11 +393,10 @@ conferência (`lib/refund-request.ts`, estrito; o resto 400 antes do gateway). T
 
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
-A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola
-é etapa futura, com projeto próprio. O grupo "Instituições" do menu, as telas
-`/admin/instituicoes`, o BFF `api/admin/institutions` e os testes deles saíram. O serviço
-`packages/institutions`, os contratos do core e as rotas do gateway continuam parados, só na
-staging, como base do Escola. Não recrie telas de instituição aqui.
+A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições. O grupo
+"Instituições" do menu, as telas `/admin/instituicoes`, o BFF `api/admin/institutions` e os testes
+deles saíram. Não recrie a clínica, a parceira, o código nem a cortesia: a parte das escolas voltou
+como "Escolas" (lote G, seção acima), só para escola.
 
 ## Hold do histórico de denúncias (03/12/2026)
 
@@ -848,9 +1051,20 @@ publicação à vista (Mudar no rascunho, Comparar com a versão no ar, Dizer o 
 perfis, Publicar), só LENDO o estado do editor. ⚠️ Decisão da dona: **"Conferir o próximo grupo
 de perfis" continua MANUAL, um grupo por clique** (o antigo "Verificar próximo lote"); nada de
 laço automático nem nova tentativa sozinha. O ID da preparação e o da conta que publicou ficam em
-"Detalhes técnicos" (o histórico não traz o nome: aparece "Alguém da equipe"). O item "Jornada"
-do menu segue a lente, e as duas páginas fazem `router.replace` para a outra quando a lente
-muda (Kids na lente Adultos vai para `/jornada-adulta`, e vice-versa).
+"Detalhes técnicos" (o histórico não traz o nome: aparece "Alguém da equipe"). ~~O item "Jornada"
+do menu segue a lente~~ (substituído pela J6 abaixo).
+
+**Editor único da Jornada (J6, Jornada compartilhada, 04/12/2026):** `/admin/professor/jornada`
+(`jornada/creator-journey-workspace.tsx`) é o único editor, nas duas lentes (está em
+`BOTH_COMMUNITIES_PREFIXES`). Abas: "Editar e publicar" (o editor Kids com `embedded`, que não
+segue a lente e guarda `?preparacao=` na página única), "Regras do Família" (o editor adulto com
+`embedded`) e "Prévias" Kids/Família/Escola da mesma revisão publicada. As prévias só leem e
+marcam cada curso como "Aparece", "Fora deste app" ou "Ainda não publicado" pela origem do curso.
+O Escola aparece como "em preparação". `jornada-kids` e `jornada-adulta` redirecionam no servidor
+(`lib/creator-journey-path.ts`), levando `preparacao` e `posto`. O modo de lente dos dois editores
+continua só nos testes antigos. O cadastro do curso pede a origem
+(`lib/course-distribution.ts`, regra do Core `@sistemazero/core/course/distribution`). O curso
+da Jornada não tem mais "Publicar e atualizar no adulto".
 
 ## Autoria do Estúdio em duas linguagens (18/10/2026)
 
@@ -2096,7 +2310,11 @@ Dockerfile: valida e só então importa o `server.js` standalone).
   Edição com `version` (concorrência otimista → 409 se defasada). Guards de papel/status são do `auth`
   (o client só faz gating de UX por `currentUser.role`).
   **Exclusão EM CASCATA (endurecida em 19/08/2026):** `DELETE /api/admin/users/:id` →
-  `server/users.ts deleteUser` ORQUESTRA: `POST /auth/admin/users/:id/deletion/prepare` bloqueia a
+  `server/users.ts deleteUser` ORQUESTRA: (virada, lote V3b) primeiro duas conferências só de
+  leitura, `GET /auth/admin/users/:id/deletion/eligibility` (a recusa, o `completed` e os perfis que
+  o prepare daria) e `GET /members/admin/users/:id/data/deletion-preflight?profileIds=` com esses
+  perfis; qualquer recusa volta intacta e nada é bloqueado nem apagado (`server/user-deletion.ts`,
+  teste `tests/user-deletion.test.ts`) → `POST /auth/admin/users/:id/deletion/prepare` bloqueia a
   conta e devolve **todos** os perfis, inclusive arquivados → varre no R2 UGC
   `creations/<conta|perfil>/…`
   → `DELETE /members/admin/users/:id/data?profileIds=` → `DELETE /hub/admin/users/:id/data?profileIds=`

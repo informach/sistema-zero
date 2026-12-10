@@ -1,0 +1,2854 @@
+{
+  "formatVersion": 1,
+  "tables": [
+    {
+      "schema": "members",
+      "name": "hosting_inbox",
+      "columns": 8
+    },
+    {
+      "schema": "members",
+      "name": "hosting_outbox",
+      "columns": 12
+    },
+    {
+      "schema": "members",
+      "name": "studio_hosting_intervals",
+      "columns": 13
+    },
+    {
+      "schema": "members",
+      "name": "studio_hosting_projection",
+      "columns": 14
+    },
+    {
+      "schema": "members",
+      "name": "studio_publication_bindings",
+      "columns": 11
+    },
+    {
+      "schema": "members",
+      "name": "studio_publication_subject_bindings",
+      "columns": 10
+    },
+    {
+      "schema": "multiplayer",
+      "name": "admission_requests",
+      "columns": 11
+    },
+    {
+      "schema": "multiplayer",
+      "name": "author_room_slots",
+      "columns": 5
+    },
+    {
+      "schema": "multiplayer",
+      "name": "event_inbox",
+      "columns": 7
+    },
+    {
+      "schema": "multiplayer",
+      "name": "host_room_leases",
+      "columns": 4
+    },
+    {
+      "schema": "multiplayer",
+      "name": "idempotency_keys",
+      "columns": 9
+    },
+    {
+      "schema": "multiplayer",
+      "name": "outbox",
+      "columns": 12
+    },
+    {
+      "schema": "multiplayer",
+      "name": "reports",
+      "columns": 10
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_checkpoints",
+      "columns": 14
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_commands",
+      "columns": 11
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_events",
+      "columns": 8
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_input_batches",
+      "columns": 14
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_invitations",
+      "columns": 10
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_participants",
+      "columns": 9
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_seats",
+      "columns": 3
+    },
+    {
+      "schema": "multiplayer",
+      "name": "rooms",
+      "columns": 29
+    },
+    {
+      "schema": "multiplayer",
+      "name": "trusted_play_links",
+      "columns": 12
+    },
+    {
+      "schema": "multiplayer",
+      "name": "upgrade_ticket_uses",
+      "columns": 7
+    }
+  ],
+  "indexes": [
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_aggregate_idx",
+      "definition": "CREATE INDEX hosting_inbox_aggregate_idx ON members.hosting_inbox USING btree (source, aggregate_id, source_version)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_pending_idx",
+      "definition": "CREATE INDEX hosting_inbox_pending_idx ON members.hosting_inbox USING btree (received_at) WHERE (processed_at IS NULL)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_pkey",
+      "definition": "CREATE UNIQUE INDEX hosting_inbox_pkey ON members.hosting_inbox USING btree (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_aggregate_idx",
+      "definition": "CREATE INDEX hosting_outbox_aggregate_idx ON members.hosting_outbox USING btree (aggregate_id, aggregate_version)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_lease_idx",
+      "definition": "CREATE INDEX hosting_outbox_lease_idx ON members.hosting_outbox USING btree (lease_until) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_pkey",
+      "definition": "CREATE UNIQUE INDEX hosting_outbox_pkey ON members.hosting_outbox USING btree (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_ready_idx",
+      "definition": "CREATE INDEX hosting_outbox_ready_idx ON members.hosting_outbox USING btree (available_at) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_account_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_account_idx ON members.studio_hosting_intervals USING btree (account_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_resolve_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_resolve_idx ON members.studio_hosting_intervals USING btree (profile_id, capability, starts_at, ends_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_snapshot_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_snapshot_idx ON members.studio_hosting_intervals USING btree (profile_id, account_id, source_kind, source_id, source_version)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_source_idx ON members.studio_hosting_intervals USING btree (source_kind, source_id, source_version)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source_uq",
+      "definition": "CREATE UNIQUE INDEX studio_hosting_interval_source_uq ON members.studio_hosting_intervals USING btree (profile_id, source_kind, source_id, source_version, capability, starts_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_intervals_pkey",
+      "definition": "CREATE UNIQUE INDEX studio_hosting_intervals_pkey ON members.studio_hosting_intervals USING btree (id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_account_idx",
+      "definition": "CREATE INDEX studio_hosting_projection_account_idx ON members.studio_hosting_projection USING btree (account_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_pkey",
+      "definition": "CREATE UNIQUE INDEX studio_hosting_projection_pkey ON members.studio_hosting_projection USING btree (profile_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_recheck_idx",
+      "definition": "CREATE INDEX studio_hosting_projection_recheck_idx ON members.studio_hosting_projection USING btree (recheck_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_account_idx",
+      "definition": "CREATE INDEX studio_publication_binding_account_idx ON members.studio_publication_bindings USING btree (account_id, profile_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_profile_idx",
+      "definition": "CREATE INDEX studio_publication_binding_profile_idx ON members.studio_publication_bindings USING btree (profile_id, created_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_bindings_publication_id_revision_pk",
+      "definition": "CREATE UNIQUE INDEX studio_publication_bindings_publication_id_revision_pk ON members.studio_publication_bindings USING btree (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_owner_version_uq",
+      "definition": "CREATE UNIQUE INDEX studio_publication_owner_version_uq ON members.studio_publication_bindings USING btree (publication_id, ownership_version)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_receipt_uq",
+      "definition": "CREATE UNIQUE INDEX studio_publication_receipt_uq ON members.studio_publication_bindings USING btree (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_publication_subject_bindings_publication_id_revision_pk",
+      "definition": "CREATE UNIQUE INDEX studio_publication_subject_bindings_publication_id_revision_pk ON members.studio_publication_subject_bindings USING btree (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_author_idx",
+      "definition": "CREATE INDEX studio_subject_binding_author_idx ON members.studio_publication_subject_bindings USING btree (subject_kind, subject_id, publication_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_receipt_uq",
+      "definition": "CREATE UNIQUE INDEX studio_subject_binding_receipt_uq ON members.studio_publication_subject_bindings USING btree (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_version_uq",
+      "definition": "CREATE UNIQUE INDEX studio_subject_binding_version_uq ON members.studio_publication_subject_bindings USING btree (publication_id, ownership_version)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_expiry_idx",
+      "definition": "CREATE INDEX admission_expiry_idx ON multiplayer.admission_requests USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_invitation_idx",
+      "definition": "CREATE INDEX admission_invitation_idx ON multiplayer.admission_requests USING btree (invitation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_pending_profile_uq",
+      "definition": "CREATE UNIQUE INDEX admission_pending_profile_uq ON multiplayer.admission_requests USING btree (room_id, profile_id) WHERE (status = 'pending'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_profile_idx",
+      "definition": "CREATE INDEX admission_profile_idx ON multiplayer.admission_requests USING btree (profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_requests_pkey",
+      "definition": "CREATE UNIQUE INDEX admission_requests_pkey ON multiplayer.admission_requests USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_room_idx",
+      "definition": "CREATE INDEX admission_room_idx ON multiplayer.admission_requests USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_room_uq",
+      "definition": "CREATE UNIQUE INDEX author_room_slot_room_uq ON multiplayer.author_room_slots USING btree (room_id) WHERE (room_id IS NOT NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slots_profile_id_slot_pk",
+      "definition": "CREATE UNIQUE INDEX author_room_slots_profile_id_slot_pk ON multiplayer.author_room_slots USING btree (profile_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_aggregate_idx",
+      "definition": "CREATE INDEX event_inbox_aggregate_idx ON multiplayer.event_inbox USING btree (source, aggregate_id, source_version)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_pending_idx",
+      "definition": "CREATE INDEX event_inbox_pending_idx ON multiplayer.event_inbox USING btree (received_at) WHERE (processed_at IS NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_pkey",
+      "definition": "CREATE UNIQUE INDEX event_inbox_pkey ON multiplayer.event_inbox USING btree (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_expiry_idx",
+      "definition": "CREATE INDEX host_room_lease_expiry_idx ON multiplayer.host_room_leases USING btree (lease_until)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_room_uq",
+      "definition": "CREATE UNIQUE INDEX host_room_lease_room_uq ON multiplayer.host_room_leases USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_leases_pkey",
+      "definition": "CREATE UNIQUE INDEX host_room_leases_pkey ON multiplayer.host_room_leases USING btree (host_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_expiry_idx",
+      "definition": "CREATE INDEX idempotency_expiry_idx ON multiplayer.idempotency_keys USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_actor_id_operation_key_hash_pk",
+      "definition": "CREATE UNIQUE INDEX idempotency_keys_actor_id_operation_key_hash_pk ON multiplayer.idempotency_keys USING btree (actor_id, operation, key_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_room_idx",
+      "definition": "CREATE INDEX idempotency_room_idx ON multiplayer.idempotency_keys USING btree (result_room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_aggregate_idx",
+      "definition": "CREATE INDEX outbox_aggregate_idx ON multiplayer.outbox USING btree (aggregate_id, aggregate_version)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_lease_idx",
+      "definition": "CREATE INDEX outbox_lease_idx ON multiplayer.outbox USING btree (lease_until) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_pkey",
+      "definition": "CREATE UNIQUE INDEX outbox_pkey ON multiplayer.outbox USING btree (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_ready_idx",
+      "definition": "CREATE INDEX outbox_ready_idx ON multiplayer.outbox USING btree (available_at) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_open_time_idx",
+      "definition": "CREATE INDEX report_open_time_idx ON multiplayer.reports USING btree (created_at) WHERE (status = 'open'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_reporter_idx",
+      "definition": "CREATE INDEX report_reporter_idx ON multiplayer.reports USING btree (reporter_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_room_idx",
+      "definition": "CREATE INDEX report_room_idx ON multiplayer.reports USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "reports_pkey",
+      "definition": "CREATE UNIQUE INDEX reports_pkey ON multiplayer.reports USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_uq",
+      "definition": "CREATE UNIQUE INDEX room_checkpoint_blob_uq ON multiplayer.room_checkpoints USING btree (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_created_idx",
+      "definition": "CREATE INDEX room_checkpoint_created_idx ON multiplayer.room_checkpoints USING btree (created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoints_room_id_generation_cursor_pk",
+      "definition": "CREATE UNIQUE INDEX room_checkpoints_room_id_generation_cursor_pk ON multiplayer.room_checkpoints USING btree (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_operation_uq",
+      "definition": "CREATE UNIQUE INDEX room_command_operation_uq ON multiplayer.room_commands USING btree (room_id, profile_id, operation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_profile_idx",
+      "definition": "CREATE INDEX room_command_profile_idx ON multiplayer.room_commands USING btree (profile_id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_commands_room_id_generation_cursor_pk",
+      "definition": "CREATE UNIQUE INDEX room_commands_room_id_generation_cursor_pk ON multiplayer.room_commands USING btree (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_actor_idx",
+      "definition": "CREATE INDEX room_event_actor_idx ON multiplayer.room_events USING btree (actor_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_correlation_idx",
+      "definition": "CREATE INDEX room_event_correlation_idx ON multiplayer.room_events USING btree (correlation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_room_time_idx",
+      "definition": "CREATE INDEX room_event_room_time_idx ON multiplayer.room_events USING btree (room_id, created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_events_pkey",
+      "definition": "CREATE UNIQUE INDEX room_events_pkey ON multiplayer.room_events USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_batches_room_id_generation_first_tick_last_tick_pk",
+      "definition": "CREATE UNIQUE INDEX room_input_batches_room_id_generation_first_tick_last_tick_pk ON multiplayer.room_input_batches USING btree (room_id, generation, first_tick, last_tick)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_uq",
+      "definition": "CREATE UNIQUE INDEX room_input_blob_uq ON multiplayer.room_input_batches USING btree (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_created_idx",
+      "definition": "CREATE INDEX room_input_created_idx ON multiplayer.room_input_batches USING btree (created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_expiry_idx",
+      "definition": "CREATE INDEX room_invitation_expiry_idx ON multiplayer.room_invitations USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_id_room_uq",
+      "definition": "CREATE UNIQUE INDEX room_invitation_id_room_uq ON multiplayer.room_invitations USING btree (id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_issuer_idx",
+      "definition": "CREATE INDEX room_invitation_issuer_idx ON multiplayer.room_invitations USING btree (issuer_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_room_idx",
+      "definition": "CREATE INDEX room_invitation_room_idx ON multiplayer.room_invitations USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_token_uq",
+      "definition": "CREATE UNIQUE INDEX room_invitation_token_uq ON multiplayer.room_invitations USING btree (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitations_pkey",
+      "definition": "CREATE UNIQUE INDEX room_invitations_pkey ON multiplayer.room_invitations USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_active_slot_uq",
+      "definition": "CREATE UNIQUE INDEX room_participant_active_slot_uq ON multiplayer.room_participants USING btree (room_id, slot) WHERE (status <> 'left'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_profile_idx",
+      "definition": "CREATE INDEX room_participant_profile_idx ON multiplayer.room_participants USING btree (profile_id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participants_room_id_profile_id_pk",
+      "definition": "CREATE UNIQUE INDEX room_participants_room_id_profile_id_pk ON multiplayer.room_participants USING btree (room_id, profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_epoch_uq",
+      "definition": "CREATE UNIQUE INDEX room_seats_epoch_uq ON multiplayer.room_seats USING btree (room_id, slot, seat_epoch)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_room_id_slot_pk",
+      "definition": "CREATE UNIQUE INDEX room_seats_room_id_slot_pk ON multiplayer.room_seats USING btree (room_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_active_author_slot_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_active_author_slot_uq ON multiplayer.rooms USING btree (author_profile_id, author_slot) WHERE (status <> 'closed'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_active_lease_idx",
+      "definition": "CREATE INDEX rooms_active_lease_idx ON multiplayer.rooms USING btree (lease_until, id) WHERE (status <> 'closed'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_artifact_hashes_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_artifact_hashes_uq ON multiplayer.rooms USING btree (id, rules_hash, kernel_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_history_idx",
+      "definition": "CREATE INDEX rooms_author_history_idx ON multiplayer.rooms USING btree (author_profile_id, created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_slot_id_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_author_slot_id_uq ON multiplayer.rooms USING btree (author_profile_id, author_slot, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_host_id_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_host_id_uq ON multiplayer.rooms USING btree (host_profile_id, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_id_generation_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_id_generation_uq ON multiplayer.rooms USING btree (id, generation)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_pkey",
+      "definition": "CREATE UNIQUE INDEX rooms_pkey ON multiplayer.rooms USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_publication_revision_idx",
+      "definition": "CREATE INDEX rooms_publication_revision_idx ON multiplayer.rooms USING btree (publication_id, revision)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_expiry_idx",
+      "definition": "CREATE INDEX trusted_play_expiry_idx ON multiplayer.trusted_play_links USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_issuer_idx",
+      "definition": "CREATE INDEX trusted_play_issuer_idx ON multiplayer.trusted_play_links USING btree (issuer_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_links_pkey",
+      "definition": "CREATE UNIQUE INDEX trusted_play_links_pkey ON multiplayer.trusted_play_links USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_recipient_idx",
+      "definition": "CREATE INDEX trusted_play_recipient_idx ON multiplayer.trusted_play_links USING btree (recipient_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_room_idx",
+      "definition": "CREATE INDEX trusted_play_room_idx ON multiplayer.trusted_play_links USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_token_uq",
+      "definition": "CREATE UNIQUE INDEX trusted_play_token_uq ON multiplayer.trusted_play_links USING btree (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_expiry_idx",
+      "definition": "CREATE INDEX upgrade_ticket_expiry_idx ON multiplayer.upgrade_ticket_uses USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_profile_idx",
+      "definition": "CREATE INDEX upgrade_ticket_profile_idx ON multiplayer.upgrade_ticket_uses USING btree (profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_room_idx",
+      "definition": "CREATE INDEX upgrade_ticket_room_idx ON multiplayer.upgrade_ticket_uses USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_uses_pkey",
+      "definition": "CREATE UNIQUE INDEX upgrade_ticket_uses_pkey ON multiplayer.upgrade_ticket_uses USING btree (jti_hash)"
+    }
+  ],
+  "constraints": [
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_hash",
+      "type": "c",
+      "definition": "CHECK (((payload_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_outcome",
+      "type": "c",
+      "definition": "CHECK (((((processed_at IS NULL) AND (outcome IS NULL)) OR ((processed_at IS NOT NULL) AND (outcome = ANY (ARRAY['applied'::text, 'obsolete'::text])))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_source",
+      "type": "c",
+      "definition": "CHECK ((((source ~ '^[a-z][a-z0-9.-]{0,47}$'::text) AND ((length(aggregate_id) >= 1) AND (length(aggregate_id) <= 160)) AND ((source_version >= 1) AND (source_version <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_attempts",
+      "type": "c",
+      "definition": "CHECK ((((attempts >= 0) AND (attempts <= 2147483647)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_kind",
+      "type": "c",
+      "definition": "CHECK (((kind ~ '^[a-z][a-z0-9.-]{0,95}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_lease",
+      "type": "c",
+      "definition": "CHECK ((((lease_owner IS NULL) = (lease_until IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_payload",
+      "type": "c",
+      "definition": "CHECK ((((jsonb_typeof(payload) = 'object'::text) AND (octet_length((payload)::text) <= 65536) AND (payload_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_version",
+      "type": "c",
+      "definition": "CHECK ((((aggregate_version >= 1) AND (aggregate_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_capability",
+      "type": "c",
+      "definition": "CHECK (((capability = ANY (ARRAY['single-player'::text, 'multiplayer'::text])) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_dates",
+      "type": "c",
+      "definition": "CHECK ((((ends_at IS NULL) OR (ends_at > starts_at)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_evidence",
+      "type": "c",
+      "definition": "CHECK (((evidence_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source",
+      "type": "c",
+      "definition": "CHECK ((((source_kind = ANY (ARRAY['purchase'::text, 'subscription'::text, 'manual'::text, 'institution'::text])) AND ((length(source_id) >= 1) AND (length(source_id) <= 160)) AND ((source_version >= 1) AND (source_version <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source_uq",
+      "type": "u",
+      "definition": "UNIQUE (profile_id, source_kind, source_id, source_version, capability, starts_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_status",
+      "type": "c",
+      "definition": "CHECK (((((status = 'confirmed'::text) AND (revoked_at IS NULL)) OR ((status = 'revoked'::text) AND (revoked_at IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_intervals_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_fence",
+      "type": "c",
+      "definition": "CHECK ((((deletion_fenced_at IS NULL) OR ((NOT single_player_allowed) AND (NOT multiplayer_allowed))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_hash",
+      "type": "c",
+      "definition": "CHECK (((projection_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_intervals",
+      "type": "c",
+      "definition": "CHECK ((((cardinality(interval_ids) <= 4096) AND (array_position(interval_ids, NULL::uuid) IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (profile_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_sources",
+      "type": "c",
+      "definition": "CHECK ((((cardinality(source_event_ids) <= 4096) AND (array_position(source_event_ids, NULL::uuid) IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_versions",
+      "type": "c",
+      "definition": "CHECK (((((policy_version >= 1) AND (policy_version <= '9007199254740991'::bigint)) AND ((rights_epoch >= 0) AND (rights_epoch <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_audience",
+      "type": "c",
+      "definition": "CHECK (((audience = ANY (ARRAY['kids'::text, 'adult'::text])) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_receipt",
+      "type": "c",
+      "definition": "CHECK (((receipt_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_revision",
+      "type": "c",
+      "definition": "CHECK ((((length(revision) >= 1) AND (length(revision) <= 160)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_space",
+      "type": "c",
+      "definition": "CHECK (((((space_kind = 'public'::text) AND (space_id IS NULL)) OR ((space_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (space_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_version",
+      "type": "c",
+      "definition": "CHECK ((((ownership_version >= 1) AND (ownership_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_bindings_publication_id_revision_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_owner_version_uq",
+      "type": "u",
+      "definition": "UNIQUE (publication_id, ownership_version)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_receipt_uq",
+      "type": "u",
+      "definition": "UNIQUE (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_publication_subject_bindings_publication_id_revision_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_generation_ck",
+      "type": "c",
+      "definition": "CHECK ((subject_generation_created_at ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z$'::text))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_hashes_ck",
+      "type": "c",
+      "definition": "CHECK (((revision ~ '^[a-f0-9]{64}$'::text) AND (receipt_hash ~ '^[a-f0-9]{64}$'::text)))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_namespace_ck",
+      "type": "c",
+      "definition": "CHECK ((subject_kind = ANY (ARRAY['adult_account'::text, 'learner_profile'::text])))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_receipt_ck",
+      "type": "c",
+      "definition": "CHECK ((((jsonb_typeof(receipt) = 'object'::text) AND ((receipt ->> 'version'::text) = '2'::text) AND (octet_length((receipt)::text) <= 16384)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_receipt_uq",
+      "type": "u",
+      "definition": "UNIQUE (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_version_ck",
+      "type": "c",
+      "definition": "CHECK (((ownership_version >= 1) AND (ownership_version <= '9007199254740991'::bigint)))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_version_uq",
+      "type": "u",
+      "definition": "UNIQUE (publication_id, ownership_version)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_approval_proof",
+      "type": "c",
+      "definition": "CHECK ((((status <> 'approved'::text) OR ((approved_by_account_id IS NOT NULL) AND (consent_version > 0) AND (consent_hash ~ '^[a-f0-9]{64}$'::text) AND (decided_at IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_consent_range",
+      "type": "c",
+      "definition": "CHECK ((((consent_version >= 0) AND (consent_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_invitation_room_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (invitation_id, room_id) REFERENCES multiplayer.room_invitations(id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_requests_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_requests_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_status_allowed",
+      "type": "c",
+      "definition": "CHECK (((status = ANY (ARRAY['pending'::text, 'approved'::text, 'denied'::text, 'revoked'::text, 'expired'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_binding_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (profile_id, slot, room_id) REFERENCES multiplayer.rooms(author_profile_id, author_slot, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_generation_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, generation) REFERENCES multiplayer.rooms(id, generation) ON UPDATE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 0) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_lease_shape",
+      "type": "c",
+      "definition": "CHECK ((((room_id IS NULL) = (lease_until IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((slot >= 1) AND (slot <= 3)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slots_profile_id_slot_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (profile_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((payload_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_source_shape",
+      "type": "c",
+      "definition": "CHECK (((source ~ '^[a-z][a-z0-9.-]{0,47}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_version_range",
+      "type": "c",
+      "definition": "CHECK ((((source_version >= 1) AND (source_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_binding_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (host_profile_id, room_id) REFERENCES multiplayer.rooms(host_profile_id, id) ON UPDATE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_generation_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, generation) REFERENCES multiplayer.rooms(id, generation) ON UPDATE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_room_uq",
+      "type": "u",
+      "definition": "UNIQUE (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_leases_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (host_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_hashes_shape",
+      "type": "c",
+      "definition": "CHECK ((((key_hash ~ '^[a-f0-9]{64}$'::text) AND (payload_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_actor_id_operation_key_hash_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (actor_id, operation, key_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_result_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (result_room_id) REFERENCES multiplayer.rooms(id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_operation_length",
+      "type": "c",
+      "definition": "CHECK ((((length(operation) >= 1) AND (length(operation) <= 48)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_status_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'pending'::text) AND (response_status IS NULL)) OR ((status = 'complete'::text) AND ((response_status >= 200) AND (response_status <= 599)))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_attempts_range",
+      "type": "c",
+      "definition": "CHECK ((((attempts >= 0) AND (attempts <= 2147483647)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_kind_shape",
+      "type": "c",
+      "definition": "CHECK (((kind ~ '^[a-z][a-z0-9.-]{0,95}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_lease_shape",
+      "type": "c",
+      "definition": "CHECK ((((lease_owner IS NULL) = (lease_until IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_payload_shape",
+      "type": "c",
+      "definition": "CHECK ((((payload_hash ~ '^[a-f0-9]{64}$'::text) AND ((length(private_payload_ref) >= 1) AND (length(private_payload_ref) <= 512))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_version_range",
+      "type": "c",
+      "definition": "CHECK ((((aggregate_version >= 1) AND (aggregate_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_close_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'open'::text) AND (closed_at IS NULL) AND (closed_by_account_id IS NULL)) OR ((status = 'closed'::text) AND (closed_at IS NOT NULL) AND (closed_by_account_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_identity_shape",
+      "type": "c",
+      "definition": "CHECK ((((reporter_profile_id IS NOT NULL) OR (anonymized_at IS NOT NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_reason_allowed",
+      "type": "c",
+      "definition": "CHECK (((reason = ANY (ARRAY['unsafe-content'::text, 'unexpected-player'::text, 'other'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "reports_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "reports_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE SET NULL"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_artifact_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, rules_hash, kernel_hash) REFERENCES multiplayer.rooms(id, rules_hash, kernel_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_shape",
+      "type": "c",
+      "definition": "CHECK (((((length(blob_ref) >= 1) AND (length(blob_ref) <= 512)) AND (blob_hash ~ '^[a-f0-9]{64}$'::text) AND ((length(key_id) >= 1) AND (length(key_id) <= 64)) AND (nonce ~ '^[a-f0-9]{24}$'::text) AND (tag ~ '^[a-f0-9]{32}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_sizes",
+      "type": "c",
+      "definition": "CHECK (((((plain_bytes >= 1) AND (plain_bytes <= 2097152)) AND ((stored_bytes >= 1) AND (stored_bytes <= 2101248))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_uq",
+      "type": "u",
+      "definition": "UNIQUE (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_counters",
+      "type": "c",
+      "definition": "CHECK (((((generation >= 1) AND (generation <= '4294967295'::bigint)) AND ((cursor >= 0) AND (cursor <= '4294967295'::bigint)) AND ((tick >= 0) AND (tick <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_hashes",
+      "type": "c",
+      "definition": "CHECK ((((rules_hash ~ '^[a-f0-9]{64}$'::text) AND (kernel_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoints_room_id_generation_cursor_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoints_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_counters_range",
+      "type": "c",
+      "definition": "CHECK (((((generation >= 1) AND (generation <= '4294967295'::bigint)) AND ((cursor >= 1) AND (cursor <= '4294967295'::bigint)) AND ((tick >= 0) AND (tick <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((payload_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_operation_uq",
+      "type": "u",
+      "definition": "UNIQUE (room_id, profile_id, operation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_ref_length",
+      "type": "c",
+      "definition": "CHECK ((((length(private_journal_ref) >= 1) AND (length(private_journal_ref) <= 512)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_seat_range",
+      "type": "c",
+      "definition": "CHECK (((((player_slot >= 1) AND (player_slot <= 4)) AND ((seat_epoch >= 1) AND (seat_epoch <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_commands_room_id_generation_cursor_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_commands_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_details_length",
+      "type": "c",
+      "definition": "CHECK ((((private_details_ref IS NULL) OR ((length(private_details_ref) >= 1) AND (length(private_details_ref) <= 512))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_kind_shape",
+      "type": "c",
+      "definition": "CHECK (((kind ~ '^[a-z][a-z0-9.-]{0,95}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_events_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_events_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_batches_room_id_generation_first_tick_last_tick_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, generation, first_tick, last_tick)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_batches_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_shape",
+      "type": "c",
+      "definition": "CHECK (((((length(blob_ref) >= 1) AND (length(blob_ref) <= 512)) AND (blob_hash ~ '^[a-f0-9]{64}$'::text) AND ((length(key_id) >= 1) AND (length(key_id) <= 64)) AND (nonce ~ '^[a-f0-9]{24}$'::text) AND (tag ~ '^[a-f0-9]{32}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_sizes",
+      "type": "c",
+      "definition": "CHECK (((((plain_bytes >= 1) AND (plain_bytes <= 2097152)) AND ((stored_bytes >= 1) AND (stored_bytes <= 2101248))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_uq",
+      "type": "u",
+      "definition": "UNIQUE (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_cursor_range",
+      "type": "c",
+      "definition": "CHECK (((((first_cursor >= 0) AND (first_cursor <= '4294967295'::bigint)) AND ((last_cursor >= first_cursor) AND (last_cursor <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_tick_range",
+      "type": "c",
+      "definition": "CHECK (((((generation >= 1) AND (generation <= '4294967295'::bigint)) AND ((first_tick >= 0) AND (first_tick <= '4294967295'::bigint)) AND ((last_tick >= first_tick) AND (last_tick <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((token_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_id_room_uq",
+      "type": "u",
+      "definition": "UNIQUE (id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_scope_shape",
+      "type": "c",
+      "definition": "CHECK (((((scope_kind = 'closed'::text) AND (scope_id IS NULL)) OR ((scope_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (scope_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_token_uq",
+      "type": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitations_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitations_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_current_seat_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, slot, reserved_seat_epoch) REFERENCES multiplayer.room_seats(room_id, slot, seat_epoch)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_epoch_range",
+      "type": "c",
+      "definition": "CHECK ((((seat_epoch >= 1) AND (seat_epoch <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_epoch_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'left'::text) AND (reserved_seat_epoch IS NULL) AND (left_at IS NOT NULL)) OR ((status <> 'left'::text) AND (reserved_seat_epoch = seat_epoch) AND (left_at IS NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_reconnect_shape",
+      "type": "c",
+      "definition": "CHECK ((((status = 'reconnecting'::text) = (reconnect_until IS NOT NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((slot >= 1) AND (slot <= 4)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_status_allowed",
+      "type": "c",
+      "definition": "CHECK (((status = ANY (ARRAY['reserved'::text, 'connected'::text, 'reconnecting'::text, 'left'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participants_room_id_profile_id_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participants_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seat_epoch_range",
+      "type": "c",
+      "definition": "CHECK ((((seat_epoch >= 1) AND (seat_epoch <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seat_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((slot >= 1) AND (slot <= 4)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_epoch_uq",
+      "type": "u",
+      "definition": "UNIQUE (room_id, slot, seat_epoch)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_room_id_slot_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_artifact_hashes_uq",
+      "type": "u",
+      "definition": "UNIQUE (id, rules_hash, kernel_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_audience_allowed",
+      "type": "c",
+      "definition": "CHECK (((audience = ANY (ARRAY['kids'::text, 'adult'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_slot_id_uq",
+      "type": "u",
+      "definition": "UNIQUE (author_profile_id, author_slot, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((author_slot >= 1) AND (author_slot <= 3)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_closed_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'closed'::text) AND (closed_at IS NOT NULL) AND (close_reason ~ '^[a-z][a-z0-9.-]{0,95}$'::text)) OR ((status <> 'closed'::text) AND (closed_at IS NULL) AND (close_reason IS NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_hashes_shape",
+      "type": "c",
+      "definition": "CHECK ((((rules_hash ~ '^[a-f0-9]{64}$'::text) AND (kernel_hash ~ '^[a-f0-9]{64}$'::text) AND (ownership_receipt_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_host_id_uq",
+      "type": "u",
+      "definition": "UNIQUE (host_profile_id, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_id_generation_uq",
+      "type": "u",
+      "definition": "UNIQUE (id, generation)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_manifest_shape",
+      "type": "c",
+      "definition": "CHECK ((((jsonb_typeof(manifest) = 'object'::text) AND (octet_length((manifest)::text) <= 4096) AND ((manifest ->> 'rulesHash'::text) = rules_hash) AND ((manifest ->> 'kernelHash'::text) = kernel_hash) AND ((manifest ->> 'protocolVersion'::text) = '1'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_revision_length",
+      "type": "c",
+      "definition": "CHECK ((((length(revision) >= 1) AND (length(revision) <= 160)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_space_shape",
+      "type": "c",
+      "definition": "CHECK (((((space_kind = 'public'::text) AND (space_id IS NULL)) OR ((space_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (space_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_status_allowed",
+      "type": "c",
+      "definition": "CHECK (((status = ANY (ARRAY['reserved'::text, 'lobby'::text, 'running'::text, 'recovering'::text, 'draining'::text, 'closed'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_tick_cursor_range",
+      "type": "c",
+      "definition": "CHECK (((((durable_tick >= 0) AND (durable_tick <= '4294967295'::bigint)) AND ((durable_cursor >= 0) AND (durable_cursor <= '4294967295'::bigint)) AND ((checkpoint_cursor >= 0) AND (checkpoint_cursor <= durable_cursor))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_versions_range",
+      "type": "c",
+      "definition": "CHECK (((((ownership_version >= 1) AND (ownership_version <= '9007199254740991'::bigint)) AND ((rights_epoch >= 0) AND (rights_epoch <= '9007199254740991'::bigint)) AND ((policy_version >= 1) AND (policy_version <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_consent_range",
+      "type": "c",
+      "definition": "CHECK ((((consent_version >= 1) AND (consent_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_distinct_profiles",
+      "type": "c",
+      "definition": "CHECK (((issuer_profile_id <> recipient_profile_id) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_hashes_shape",
+      "type": "c",
+      "definition": "CHECK ((((token_hash ~ '^[a-f0-9]{64}$'::text) AND (consent_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_links_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_links_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_scope_shape",
+      "type": "c",
+      "definition": "CHECK (((((scope_kind = 'room'::text) AND (room_id IS NOT NULL) AND (scope_id = room_id)) OR ((scope_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (room_id IS NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_token_uq",
+      "type": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > consumed_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((jti_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_uses_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (jti_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_uses_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    }
+  ],
+  "triggers": [
+    {
+      "table": "room_checkpoints",
+      "name": "guard_checkpoint_journal",
+      "definition": "CREATE TRIGGER guard_checkpoint_journal BEFORE INSERT OR UPDATE ON multiplayer.room_checkpoints FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "room_commands",
+      "name": "guard_command_journal",
+      "definition": "CREATE TRIGGER guard_command_journal BEFORE INSERT OR UPDATE ON multiplayer.room_commands FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "room_events",
+      "name": "guard_event_journal",
+      "definition": "CREATE TRIGGER guard_event_journal BEFORE INSERT OR UPDATE ON multiplayer.room_events FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "room_input_batches",
+      "name": "guard_input_journal",
+      "definition": "CREATE TRIGGER guard_input_journal BEFORE INSERT OR UPDATE ON multiplayer.room_input_batches FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "rooms",
+      "name": "guard_room_update",
+      "definition": "CREATE TRIGGER guard_room_update BEFORE UPDATE ON multiplayer.rooms FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_update()"
+    },
+    {
+      "table": "upgrade_ticket_uses",
+      "name": "guard_upgrade_ticket",
+      "definition": "CREATE TRIGGER guard_upgrade_ticket BEFORE INSERT OR UPDATE ON multiplayer.upgrade_ticket_uses FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    }
+  ],
+  "journals": {
+    "multiplayer": [
+      {
+        "hash": "e6d93255ec7ffa94406f41b275f955c5f920bdb2cba64a2a3df4f5e3fe88feb6",
+        "created_at": "1796017778130"
+      },
+      {
+        "hash": "3cbb237092555aefa7fb396288a6fb0155e06ee2e64200116686c836d8423475",
+        "created_at": "1796018392216"
+      },
+      {
+        "hash": "eb95505bde2b0b90f3fcb515b41e863b0404cd4899793f13bc7d377d5fa9ac6b",
+        "created_at": "1796018392935"
+      },
+      {
+        "hash": "5b838f695d59e44720f15bf9ae1230f4d2d4009a3763507416d183c827e357e0",
+        "created_at": "1796019146799"
+      },
+      {
+        "hash": "6fc8b5ea7b58f63503093ed13208f34de39e75dcc10341ca7a155b673c60f3d2",
+        "created_at": "1796019158068"
+      }
+    ],
+    "members": [
+      {
+        "hash": "7f76bcc9a878dda9fca616d270c30c5603d6759a5ae95cd7d2c54d63f27e3701",
+        "created_at": "1780427966238"
+      },
+      {
+        "hash": "44b64abf02984750c5904a2f4902da177822725f54987f6f19cb5c1e40b7c78f",
+        "created_at": "1780591269741"
+      },
+      {
+        "hash": "46f37edb85ca4374988c7445ab2df3f53a7022a436e37833436db7c5c52d34a9",
+        "created_at": "1780592109246"
+      },
+      {
+        "hash": "4a8371f8072292214e625e34a5058b366f0ed29395e57491e2a6b522e594d80e",
+        "created_at": "1780594443630"
+      },
+      {
+        "hash": "927bb46d46c85c67f13f189f99955addbb7a7f99d61f10fe1740017370409265",
+        "created_at": "1780600526479"
+      },
+      {
+        "hash": "42c36d1bdfd801703c9fb1f8e9599283b856f3cc3da821bde3c2fc4db7b8aeb5",
+        "created_at": "1780603630472"
+      },
+      {
+        "hash": "9422b9f1f18132004e70c5eedb33eba71287fa46e601b32a97177b2466dbb147",
+        "created_at": "1780655281476"
+      },
+      {
+        "hash": "118701c8a88f1c17295de3dd449fa07efeafa3ade2ab6a48eaf37ec17414fd73",
+        "created_at": "1780689317475"
+      },
+      {
+        "hash": "a5e28bbae200900b36a1f287b359cc4090c18b285c74e05ce35b188e6ecf66c0",
+        "created_at": "1781123985633"
+      },
+      {
+        "hash": "536a0c2281f85a815fa8368ddf1f47b0e8fff1e8e11b17ead671422714027b5b",
+        "created_at": "1781219705508"
+      },
+      {
+        "hash": "6013e6d61f1d948faf750696bdc040331d1f118c25d0fffc90702161a89dcbaf",
+        "created_at": "1781223723993"
+      },
+      {
+        "hash": "5738b3179208e075badc12b4d6e14b6bd994ce09a55beb477b34d69723d90392",
+        "created_at": "1781224538010"
+      },
+      {
+        "hash": "082602cb70f3937025472b8cbcfe737c212b946a1f139a5fe3b76c5998108765",
+        "created_at": "1781225385035"
+      },
+      {
+        "hash": "17de19e1002055cab5f5e5d40b46a3452a6adf2be5bfcc6b4bd7a8eff567e139",
+        "created_at": "1781463483944"
+      },
+      {
+        "hash": "3ee780034807d50ededa94ce11be19e922052b1559426d0a413c56a78af1c8bf",
+        "created_at": "1781660216667"
+      },
+      {
+        "hash": "6aad12b3763084c30b3292d4cdadecf3b19ca55e80a2328ad9294fc4d19d6023",
+        "created_at": "1781716745977"
+      },
+      {
+        "hash": "abc7f98eed9dbb71bb95702aaac8845bce0ff8a27e84aeced3d0bf22f8ada4b9",
+        "created_at": "1781733079781"
+      },
+      {
+        "hash": "ef9771a210f457e83b0593afba134069b413fb6bbc4aec7b17be1f7a35e4d139",
+        "created_at": "1781787098089"
+      },
+      {
+        "hash": "82ccbd285af0ed563d3e15862603da3975202a383321403a3be1c45f0fbf06ab",
+        "created_at": "1781966817102"
+      },
+      {
+        "hash": "33582e74948b4d76cbb16b2b409dd896d2150f8514fce504dd5cd0c3b3d55b82",
+        "created_at": "1781968014939"
+      },
+      {
+        "hash": "aabca7c2f7170ed5566a25f2155d5f11cc48ae0778d636dba8cc94873335c43d",
+        "created_at": "1781974372291"
+      },
+      {
+        "hash": "0e0e537e4d7b5b61728b723fb83aed480dd56e7afc976eea60c7f64c160fc6f9",
+        "created_at": "1781976862521"
+      },
+      {
+        "hash": "67c0850af907ff0fc50fe63b30142b0ebab3c5c1d6b75f75229ac4e3b6848c28",
+        "created_at": "1781978338544"
+      },
+      {
+        "hash": "8fdd0b00858f7a3465df50c1c990b5550e03feeba1777445d15711f90507ebee",
+        "created_at": "1782047617208"
+      },
+      {
+        "hash": "251af14eb3378b467d28d9be00d5f1997564f7649d3ddd6b367105fce9ae8bc8",
+        "created_at": "1782062392671"
+      },
+      {
+        "hash": "ba57658ebbc1930879c5326ec4e2735a7d5eee8516f97832c37fea6472b85ea1",
+        "created_at": "1782245292078"
+      },
+      {
+        "hash": "89ce20caa09057d0da8a91c742ce9fdcb1380c27c7ffb0ccf5294c773fc3a3c0",
+        "created_at": "1782429906065"
+      },
+      {
+        "hash": "028660a9b6fb9ed2c007fcd33d97258e4caabc378072d8ecb28edbef7cc18902",
+        "created_at": "1782588740897"
+      },
+      {
+        "hash": "7a28cf52e9925b645308f81185d7fe1160ca8e46aac3a13add5daedc6f84ee93",
+        "created_at": "1782646097944"
+      },
+      {
+        "hash": "dcf226abc31916a710184ff95b1a30b7d2c5a7a657df08382825264b0dafca77",
+        "created_at": "1782675585090"
+      },
+      {
+        "hash": "591fa63c521fcc6f730568eae72a50f83133703d2e19e13bae4c5ce9e08ac8db",
+        "created_at": "1782683981298"
+      },
+      {
+        "hash": "cf02bdcc825311417e66efc4355f91c672c86e6af7d672fe8a20439f5daf79af",
+        "created_at": "1782944116169"
+      },
+      {
+        "hash": "cc70b8219a8844f3c93ddff82d17edb6220d78e68c9516ac0743991dfe4e4c26",
+        "created_at": "1782945499262"
+      },
+      {
+        "hash": "8a94d81d0beb0f2dddfa0a2c5f0746706831775cd0fb122599dd560389d1190f",
+        "created_at": "1782950784437"
+      },
+      {
+        "hash": "cbdb532f9aa5fb81d4b4f982ab96d0844a9af8816ecaa2d01a1cc1a543831f82",
+        "created_at": "1783035848177"
+      },
+      {
+        "hash": "8bcf9476a321d3c66f5ccc8e37cf40728ace1f2366ed1824d9ee9c907b60acd2",
+        "created_at": "1783068754427"
+      },
+      {
+        "hash": "e1032c51874364edc4282a6819041a9f79ae4c582f79e4ecdb8fbd09425d6e67",
+        "created_at": "1783100000000"
+      },
+      {
+        "hash": "58694056258e507d26d05bcb10527a740514eb64e30073f63d565e68a1e7c906",
+        "created_at": "1783200000000"
+      },
+      {
+        "hash": "207b1d6c61ada3472a207f39eaebf39ecf009c11d00fb4ea54272206ddd151c2",
+        "created_at": "1783300000000"
+      },
+      {
+        "hash": "74181e42398b6c75b3ea8c4984339cc0274b42e2b0b4ddbc9d2e3dab41c99e99",
+        "created_at": "1783529828184"
+      },
+      {
+        "hash": "688dd73b91869a9435768f2efdb06afacb4261fde4b1ddd425ea10258bcaabf9",
+        "created_at": "1783541006052"
+      },
+      {
+        "hash": "0d85f5298b9e87e2ad1efef8b49592e5fcdee20aaa702a31c43abe5f5a4edbfe",
+        "created_at": "1783683368556"
+      },
+      {
+        "hash": "b1e6212e1c37fd05c4b83d2ef49749a9f0293209e25a60b00743b48b84361f03",
+        "created_at": "1783689304483"
+      },
+      {
+        "hash": "a9e7e45fe149c55d3a971e96abf61db8bf1086f9c16e30eb63afbb725ca4c9f2",
+        "created_at": "1783866124122"
+      },
+      {
+        "hash": "87f3184825b9fef707847d46fb79204eefc0978ccaf67114cadba21afc522724",
+        "created_at": "1784285436848"
+      },
+      {
+        "hash": "9abe96e6527193b1ef8b24524d40fd8ac23f33453169aef581b6604cd585bba7",
+        "created_at": "1784397693099"
+      },
+      {
+        "hash": "9c201c2ca3575ed03d3d8bd71b72dca268b3c852e8001629c5945a1ceed30316",
+        "created_at": "1784414477318"
+      },
+      {
+        "hash": "deb460d6a0c0d0316be4fecf8d30914a9f390a0922a7750b9cb3873b4a5b453e",
+        "created_at": "1784740692948"
+      },
+      {
+        "hash": "3c356c91f6346841a53d4791ee8c86ed59be2fdc847877c7d8509977fb4de3ca",
+        "created_at": "1784746845685"
+      },
+      {
+        "hash": "fbd9d326b7a4d1e83a61eb274e455eb8abad10a2d685921a7f150bff4322177f",
+        "created_at": "1784746869660"
+      },
+      {
+        "hash": "5e844ebbfbbb006548274438c69aed3d7f0fcc1faa5c7d89caf9369809ad21d9",
+        "created_at": "1785000000000"
+      },
+      {
+        "hash": "6ea00b73d4846737fb9d2dfdc790c7acf3154f0c86cc5a8f9a0e9e4b3b7b231c",
+        "created_at": "1785000100000"
+      },
+      {
+        "hash": "4ad139f07d5110ab6e8269203ccac3439d86cd5cf0ea591337e536852c0a19b0",
+        "created_at": "1785000200000"
+      },
+      {
+        "hash": "c146a878b4c7ea52f99b6a80e41f44c9c0707ac9d323ef8c402d066d9cb083fd",
+        "created_at": "1785000300000"
+      },
+      {
+        "hash": "5efe21395a833ececd9161820ae2249babe9b6fa9f81a8952f159db696af2d8f",
+        "created_at": "1785700000000"
+      },
+      {
+        "hash": "652b12285e4fa57562f25617ed71caa39f2531b029a06eb7f200df60f9bfff33",
+        "created_at": "1785800000000"
+      },
+      {
+        "hash": "726a23625a88760a29ff069467bedaf64e26eb367c653418c572fd45a5ab2760",
+        "created_at": "1785800100000"
+      },
+      {
+        "hash": "d394f5e05aa704b6961046f0ec4ffa6c4344e7be195c522b0b3012cd33ee2f47",
+        "created_at": "1785800200000"
+      },
+      {
+        "hash": "19c34048896dbd45ea2cb5bc6387e662ac886a7c076d61673ae4c378ba94a2ec",
+        "created_at": "1785800300000"
+      },
+      {
+        "hash": "b7f4a685089cd66e744c4a4b447aeef367d083ed815a5e035cb846adc9ad9d4f",
+        "created_at": "1785800400000"
+      },
+      {
+        "hash": "5b2dd49bd800084f819a54f6e96357cdd6373ffa234dcd37a4306ddaa4745e9f",
+        "created_at": "1785876820284"
+      },
+      {
+        "hash": "a84d5ef2634ffa4433f324ca665a6b81573424b7a9f7e8555711024910c52db9",
+        "created_at": "1786184793918"
+      },
+      {
+        "hash": "597e6f38a825074400b9e63ab84b1ec492afd2a4d4d0bb82c202c82f79f99a20",
+        "created_at": "1786665239422"
+      },
+      {
+        "hash": "89e43d09a38ee050944861b810016a79fcde6b30f123c05a52677a70c89ed5fd",
+        "created_at": "1786711379073"
+      },
+      {
+        "hash": "2d667baf75caf482a50ab9ddbde669411fef7daeb573e8856350d527cd129b54",
+        "created_at": "1786754843645"
+      },
+      {
+        "hash": "b34c063a780dc7999030ad7492bd494a96775704f8d242e40c1b0fc14ffcc553",
+        "created_at": "1786790416110"
+      },
+      {
+        "hash": "2719324090527133dd8fe0fd786e9f58b8aeeebe4ed2a4a215b3fa804db946b7",
+        "created_at": "1787063063942"
+      },
+      {
+        "hash": "fc19c50d55c7940ca385cadae745f3808a92b2f8ab817d872a7b0e85a50dde87",
+        "created_at": "1787084859640"
+      },
+      {
+        "hash": "a1caf2cec77ec2ce661827eef42fbc7afcf72f5234b9d7a822dd2f0e03146d9c",
+        "created_at": "1787131836028"
+      },
+      {
+        "hash": "52542373f556b77f44637e2f8c28acb85c51f4b0caf67d8b1edebb7f8748d5b9",
+        "created_at": "1787136457009"
+      },
+      {
+        "hash": "05edc4e9d7fdec139df8c6f645d7306b12153a52793741115c2324d7cab56de3",
+        "created_at": "1787138787470"
+      },
+      {
+        "hash": "ed5889b901a150b2092e916848c5d7fc2587c75b332218a6b42eb571b391200c",
+        "created_at": "1787165630510"
+      },
+      {
+        "hash": "9b8c4ba7131bedf98336e03dea1f274e79bd914e7d32f7c921047c3754004376",
+        "created_at": "1788546621926"
+      },
+      {
+        "hash": "a07df8e56135b084b2bee640504dd950b530e0e8509508523d3e422def75ea45",
+        "created_at": "1788603621402"
+      },
+      {
+        "hash": "2c6858d3f33fbc2aa424c8e2561eb8375041e7809faa5673b194b57d1812cdbb",
+        "created_at": "1788737566615"
+      },
+      {
+        "hash": "1cb01b4e773b0fe54b7df77a785da063b96b91d34fc4fa6d4d0dc925c2de1d08",
+        "created_at": "1788738340499"
+      },
+      {
+        "hash": "d46e02e1a5918bddbc8062f8cb927af1b9d792c06b59a1cfb271af36f210d60b",
+        "created_at": "1788814681805"
+      },
+      {
+        "hash": "dc6373bf1601cf6b6ecefabb0baa0424db2abce0fef095e31407d2e33c7de587",
+        "created_at": "1788815876554"
+      },
+      {
+        "hash": "6f0d8b27a642a43da8881891efdce57c4d6f7bb678ae81887a7790800377ade2",
+        "created_at": "1788894736523"
+      },
+      {
+        "hash": "725ea8329d12c8f6c7d4a4ea9ad9d46f08b62fd47ca7b074a9d6598db935c5a8",
+        "created_at": "1788894738267"
+      },
+      {
+        "hash": "f4d5b233afa0bb1d3357ec7f4cbe4662367ac26a619d3dfcc3e0303e60eda6ea",
+        "created_at": "1788894739540"
+      },
+      {
+        "hash": "535caaa8ba50903f531b1ebc33d86274e588858a6a94663b9f36298c1612e7d0",
+        "created_at": "1788911752205"
+      },
+      {
+        "hash": "5764b7628bc264fa1c717987b5a17062872956cab7a1d33300df464c3fe4db0f",
+        "created_at": "1789063697703"
+      },
+      {
+        "hash": "6bfc978555c3999d0b54b2b3cdbfaeeaf70ce9196233543e9affa8ed95675f19",
+        "created_at": "1789070492192"
+      },
+      {
+        "hash": "a1c2bf447425770e26a9ddf13d44374930c30fb42a9a5b1f953c60d1496bce1f",
+        "created_at": "1789177695801"
+      },
+      {
+        "hash": "47984e43a2056778a8785bcc3c164a04ac313783a77643ddf87281238db2bc63",
+        "created_at": "1789177707494"
+      },
+      {
+        "hash": "598684ced554b5f31969f652f6963d7386b7d46bf8dc2eb508c58f44bbdb5f16",
+        "created_at": "1789225708714"
+      },
+      {
+        "hash": "706d0dde6bf1fe47b5bdfc7fab0218690b15eafe47546bf28287e7ffe73796ef",
+        "created_at": "1789593444391"
+      },
+      {
+        "hash": "65dcbc91f3ce022b4f3d857702c7a3601597738d09e17b550a2229b14ac94bf4",
+        "created_at": "1789659402727"
+      },
+      {
+        "hash": "1c3074fa2bbd3a8682a2098ae8c3d8b0eef00e12072d67f69c9199778257243b",
+        "created_at": "1789729437431"
+      },
+      {
+        "hash": "f73fda97d8a1fba18f1302a51bcfb9c5894afa46e407f6ca696055ed74605d22",
+        "created_at": "1789814248293"
+      },
+      {
+        "hash": "7125771b2b3caf6b667f882a2e2ea3edc6f809aa07fb96d1de6920586578577e",
+        "created_at": "1789854211951"
+      },
+      {
+        "hash": "ebd56c80d65d4cd8daa4fc84839f8987b69ca4f2e96ceea9e1152b10d7e634a5",
+        "created_at": "1789854238550"
+      },
+      {
+        "hash": "db50d0fa7bbc06f7e395cc384e15aae8c0c3eb9bfd331156baf71e8af0a86215",
+        "created_at": "1789855090276"
+      },
+      {
+        "hash": "1c470bd1463a539d8c3a6d3c27c2437e4d6c4bbc7e5f2bc8e1789efc6183834c",
+        "created_at": "1789922973430"
+      },
+      {
+        "hash": "4d702c61b0cb77e51a629eef36f469c49ec9173540577ff1323b5926f008814b",
+        "created_at": "1789995598540"
+      },
+      {
+        "hash": "6b0012d5309bd2bef62fb8ba22782c31942906f79c34797dce3031d54f8b7b79",
+        "created_at": "1790328115823"
+      },
+      {
+        "hash": "c7736be63809608844a30f4999a4c8531a23bce8dcbbb5877a767b19951bd5f8",
+        "created_at": "1790418515276"
+      },
+      {
+        "hash": "a90f3c2200219c4ff292eedc0875054fffef5fde2df852e32b47ccfc7a10de9f",
+        "created_at": "1790433246068"
+      },
+      {
+        "hash": "cd4f5216ef638f622181fddfeae4679ab8b3fd8025c429794affdf7d9bb98514",
+        "created_at": "1791034382592"
+      },
+      {
+        "hash": "78e796fa24dc9cc48630df720175adb0ccc9c5d5ea16d8f0e1d92f86fae25211",
+        "created_at": "1791666488890"
+      },
+      {
+        "hash": "aeec373386062616efe036d4bc0da327cb05f9f7b6f8259bec32e8ac6a00fe91",
+        "created_at": "1791666505573"
+      },
+      {
+        "hash": "b48418528fa0383a8257039bf84849cd1bf0e49824394b5474ea58f73e61cc96",
+        "created_at": "1791981583946"
+      },
+      {
+        "hash": "af0e1b9c3c052d0e5ca4a160f3233c57d94f4a0882db600884a8d15f0fb93751",
+        "created_at": "1791981757445"
+      },
+      {
+        "hash": "83b8efd840fb835301341cf2552d2dc91170ec5c11b90067db92e001bc8e608e",
+        "created_at": "1791982295214"
+      },
+      {
+        "hash": "3df785a2c1fee4af3af606930a1ac7808cd2cf38f59232ac7369da6c360ed5bd",
+        "created_at": "1791983052607"
+      },
+      {
+        "hash": "6e37a5ea7d0080599277dcd84466532181b0e767dc901439b526b39be3dd61d9",
+        "created_at": "1791984332314"
+      },
+      {
+        "hash": "5c32366bf02bdec3758e226174cc32f7d73e4096ed674b986ccd1c5c81fa50c1",
+        "created_at": "1792000899277"
+      },
+      {
+        "hash": "3750f1afd6f7a1b2bf9bcf9dc3d4d535d72b22d12fa9f73a4e6afcaa8cf9741a",
+        "created_at": "1792006537827"
+      },
+      {
+        "hash": "4330535a92d55e4d58d0e2d3ecce4df2aebef6ec055fd7ca73f4619d3f71db2d",
+        "created_at": "1792007717770"
+      },
+      {
+        "hash": "38bf07530b8bbfaca832beb6ff92f1bd5720876649c8324c0aeda353a3cf6abe",
+        "created_at": "1792009115431"
+      },
+      {
+        "hash": "82f39c46f0227aeddeb9f530541b008466d60f0a6b69584650a6360ee1fc2184",
+        "created_at": "1792009220471"
+      },
+      {
+        "hash": "89c03120a1f88aa1d46aaa55223e9bc911dcd17221fa4397da33219175d4babf",
+        "created_at": "1792023397140"
+      },
+      {
+        "hash": "e3fa6447eabddeadf7a3d5b40e45f2a2349c470e8ef5e2d016d2cae9fdfe149a",
+        "created_at": "1792023398140"
+      },
+      {
+        "hash": "14667775f04b247d4d9b13bed81c0ed177042c2ee3e320a920eef8387f2bf6cd",
+        "created_at": "1792023399140"
+      },
+      {
+        "hash": "1807e81c324caeb6e5b1a7d2f60cec22298d9940c168fa8639b6f04c341479b6",
+        "created_at": "1792025250906"
+      },
+      {
+        "hash": "2edaeac626b620df4577a7d35fc72a5bbabc66f56de8021d0cdef7f8c32980a0",
+        "created_at": "1792077355178"
+      },
+      {
+        "hash": "d1117496ac1b69f17691fbd53499a7f75bb40149b2c43b7d051bc785fa3bde76",
+        "created_at": "1792078476737"
+      },
+      {
+        "hash": "3ddadea2260a3274f026385366ebcc4fe7c2976636efcb07eb26240a78ab3d43",
+        "created_at": "1792079049342"
+      },
+      {
+        "hash": "39894e66e41818dc9ac954949f9a9bf8ddfc543307fe63fc9dc39adc37e98df4",
+        "created_at": "1792079567019"
+      },
+      {
+        "hash": "3172df0bc52125fc6694935ebc0a7c0c880e7a3c7b45550bb954dadfb0bd3649",
+        "created_at": "1792085709200"
+      },
+      {
+        "hash": "9c69fb1f88156945db4b5ac8114d8ff58a399acf26509cedc0478111a7ccc72c",
+        "created_at": "1792086226896"
+      },
+      {
+        "hash": "34b37819b7e30aeb2f87efaaedd50e8051ecc9592847f361baf7b13080a6866b",
+        "created_at": "1792086667044"
+      },
+      {
+        "hash": "6ef22681ab2b957aa7a8efdd693b460daa3b5eda59222bab8fbf65641fb68a3d",
+        "created_at": "1792094714878"
+      },
+      {
+        "hash": "188b272afa10da51ee454159771df30c120216681cb5b7f5d834d6c8aa236b6c",
+        "created_at": "1792096464841"
+      },
+      {
+        "hash": "43781597eb0fd10da5eda6c01d11fff422405c95c0cf4db5db48d60743e78270",
+        "created_at": "1792119905904"
+      },
+      {
+        "hash": "5baaab9f3ef55fb7528db828e199408848dc3cb0855039e4d0f7bba0f2ba28f7",
+        "created_at": "1792189515268"
+      },
+      {
+        "hash": "741ee404984058523c9432d9784833081c26733da03ffd6550f4c146dea3da43",
+        "created_at": "1792189774166"
+      },
+      {
+        "hash": "a16dd38967349c810c532be4abccb1c302dd747f1179e1b725dba17c92531570",
+        "created_at": "1792189783775"
+      },
+      {
+        "hash": "782140a35a78a42766b3c4271e307c2008bb6f4dce540ac071001c6e24ab9560",
+        "created_at": "1792318977591"
+      },
+      {
+        "hash": "3fa0a4a49acc48ebce873765af5616d92fbc6e6c16ead6286d92c6f961d87903",
+        "created_at": "1792327557118"
+      },
+      {
+        "hash": "bd67ac60ccd91d9fb192bffbc564b62859de01723ffaf05c0a34eb4c9f5b08ca",
+        "created_at": "1792328327548"
+      },
+      {
+        "hash": "8123cf81a73e52a6ea98376b00c86a2a35ccee7d38d3656316447d6d53690591",
+        "created_at": "1792330294215"
+      },
+      {
+        "hash": "077304605b82a8cd9dbee8e91dd1d195926266e8d5c71777ff0fd6312b1f820f",
+        "created_at": "1792332248864"
+      },
+      {
+        "hash": "dd4c2b77520315f2873a17821f3750db1b9274f1bbda5ef9b1f9cd5c1b54db39",
+        "created_at": "1792332720652"
+      },
+      {
+        "hash": "6f9e5c3422d04cf5c6d01d2f606c5850f5a43892de982d7b2dd744e79fafe8bd",
+        "created_at": "1792343823376"
+      },
+      {
+        "hash": "c16be823969b8d7bcc68cba91b2a2f9e9269d43f6888183eb6ab43aa1a632a7d",
+        "created_at": "1792358354428"
+      },
+      {
+        "hash": "e62c0570652fe20df22a2f682e2ca0e80bd31aa69a8e80bbc64395b4a502c60c",
+        "created_at": "1792364213276"
+      },
+      {
+        "hash": "6cee60275fb3714bc2de540a840558485ff39c7396120e526a34f7e4b71728e1",
+        "created_at": "1792493298588"
+      },
+      {
+        "hash": "0fc0e317a4f0b53cfc5f97e9b747184280ed5bf2b6dd36898b80281b0f92557c",
+        "created_at": "1792975821971"
+      },
+      {
+        "hash": "9dbb66e373b43611be57587532eeabb08923938c49a3be8649281f027adec94f",
+        "created_at": "1793004351794"
+      },
+      {
+        "hash": "79b3f5f20a052ecc5da13486beda5bfe92e030095fb4f62dbd13a8f0f50280c8",
+        "created_at": "1793125814900"
+      },
+      {
+        "hash": "2cebdcb9cffd1ad8d7bb89acfe16488e9f79d192b997a4bbb5cb0d800ef5ef72",
+        "created_at": "1793334428456"
+      },
+      {
+        "hash": "d8df77b8ccbc20963e4aeb67ddfcd839d2624c18b06dc04be4002c4594e75419",
+        "created_at": "1793476555798"
+      },
+      {
+        "hash": "0fd650eea3acf8fe4088b83e888412c60c776f70c61faf7f3d283ae99a0158f9",
+        "created_at": "1793490314724"
+      },
+      {
+        "hash": "bc9380283fda2d799d4d9ffefe3152b58d3b1c7e1b7ea1268efed672fb4454e0",
+        "created_at": "1793535367270"
+      },
+      {
+        "hash": "3839f5ec3aa9f537ceec8e50f6eadb697dc41091abdea1ff00a9a512fe81f835",
+        "created_at": "1793539440873"
+      },
+      {
+        "hash": "5a8233722337dfe3cf95415178f7a4c160fe49b8a2cbe76eae684908038a7e48",
+        "created_at": "1793543431732"
+      },
+      {
+        "hash": "342604e77fe71d7237f3469562a729cf19533eab9b965b81b107c0f11ce268f0",
+        "created_at": "1793547014966"
+      },
+      {
+        "hash": "a2ea07bf07b81d9c4993c6f997c8cb2ab6f2660fd22af32e0a210fe9ae85652d",
+        "created_at": "1794667965303"
+      },
+      {
+        "hash": "dacd3893932bfc1b3c814a501c207bda19183ee3834235780909cb31e68e6579",
+        "created_at": "1794704912937"
+      },
+      {
+        "hash": "3a5c71100074a7e0e42bf08d88fe372ab39fcb003f668c635b88d62714f930b4",
+        "created_at": "1794853129629"
+      },
+      {
+        "hash": "adf1fcd58c087ec7bddcd866759495c2f1d3e144b68df2c739ee8696074aecd5",
+        "created_at": "1794862222687"
+      },
+      {
+        "hash": "232b67586430c4e43a82930206c6fd115a8fb12ecfa8d0e98d54aa6c53bb4528",
+        "created_at": "1794863998044"
+      },
+      {
+        "hash": "79a883b3d456c6433878e041cf4e9ebbadd0f8d94986b47452a059116a9814db",
+        "created_at": "1794866267313"
+      },
+      {
+        "hash": "bf1b8d06daaf58e7fae5b8808620afe882692a8987a3705ac9d2a35e92a2a152",
+        "created_at": "1794870522560"
+      },
+      {
+        "hash": "4f31c50fb78a3dc15d1f92a05c3029f706847e04a05eedb626b1aed92d843d39",
+        "created_at": "1794902036900"
+      },
+      {
+        "hash": "1f281b7007fd36522e76a835c68fd3615062e79ebba484d104c790b105c915b3",
+        "created_at": "1794907965152"
+      },
+      {
+        "hash": "2467f425f74f9e69c3eb211fe312dfc33bee4900ea2b3f5b7784a47facae044c",
+        "created_at": "1794939988305"
+      },
+      {
+        "hash": "26dc7f0f972035be3c82a7d2536afea30170d3af53a9dffa72b1ccb4f9192d3f",
+        "created_at": "1794940326706"
+      },
+      {
+        "hash": "0dcaa7cdb1db30df0e2f512892baae57c7edf3cac212cce0feb7f3ba47926ee6",
+        "created_at": "1794943444737"
+      },
+      {
+        "hash": "adfa7a9fa6d5f0da1f6358fb3bcac16a121b82b62670e32af0f6abdfcb60160c",
+        "created_at": "1794953761090"
+      },
+      {
+        "hash": "ffae26b44da204ddd050dd2c1f0a454cab4986ecfad057a675009a016fe21748",
+        "created_at": "1794963508933"
+      },
+      {
+        "hash": "748bd022cdde74469c72188515552ffd9c8595eab28f4d9901943fe17733f591",
+        "created_at": "1795096981133"
+      },
+      {
+        "hash": "83706a61d1478847376fb42adfcfff7d808e351d139b1a087114e0cd05c77286",
+        "created_at": "1795124771882"
+      },
+      {
+        "hash": "c20542c6dd59b3ddd126c654e80178bdfe0fa3f85e966afd69ea1a13af11334d",
+        "created_at": "1795167512450"
+      },
+      {
+        "hash": "d383877c7707737cdc4548abf510720ddfcde87d06b663e964d543577e8f34c1",
+        "created_at": "1795363314831"
+      },
+      {
+        "hash": "058a9542efa306d47c96603da7ef320d76c47107355eb8b767cd13c6139da089",
+        "created_at": "1795363318799"
+      },
+      {
+        "hash": "807fed01b4971f8d9c74b1802351b1266268d1c0d6e46065bb0c956168d1b05f",
+        "created_at": "1795366983980"
+      },
+      {
+        "hash": "790edce8e1f272b6b28e88b5a4a7d1a60e8c92932d6c9d132582ed76afdd7f38",
+        "created_at": "1795367464373"
+      },
+      {
+        "hash": "5ffd334905cb8fe4cb2bd5b340d4d1cb7340133e487927d51841724bb16a0a3c",
+        "created_at": "1795367916453"
+      },
+      {
+        "hash": "b4ed94ecf8e5e4f2be4b61c485d2b5d0fe0045fd1b96a50b014e389a38014cab",
+        "created_at": "1795382483459"
+      },
+      {
+        "hash": "11925676080604587b6ab2702af9aa6791e9508fac9962c6bf6583d8f96898c8",
+        "created_at": "1795382487118"
+      },
+      {
+        "hash": "7af3b80748d44e8bda7284bcde768bf993e38256fd86e5f1559ef36305e8c7f5",
+        "created_at": "1795386993274"
+      },
+      {
+        "hash": "781957f19c88cc0a7ab77a2ae65bc0aed3fb4ec356edd4e3cfe06cb74b8aef8c",
+        "created_at": "1795388161697"
+      },
+      {
+        "hash": "9c03a417c47fec73da6388c9c5f8d1ba4f29e65cc235377826fca03750006316",
+        "created_at": "1795388165761"
+      },
+      {
+        "hash": "1af88396b166b2625de93b8d32d67c4d198633dda825cf1a81d575603ddb1877",
+        "created_at": "1795400000000"
+      },
+      {
+        "hash": "c0408ecd7c6b8bdb9b5c337bf204d0a0985c7c0b4d2c6c4c53f2ec5bb4b5867c",
+        "created_at": "1795889413242"
+      },
+      {
+        "hash": "b6036d1c604d504f0dc8ff6144479ee48ec6ba4273bfbd9074913fb23a7c7e30",
+        "created_at": "1795897077825"
+      },
+      {
+        "hash": "2797d91acce2e1b2f8ad02b0408c2addd4657b59f253080f1002cadabe7aaef1",
+        "created_at": "1795953432128"
+      },
+      {
+        "hash": "15a4acb909790b4c8eb84f378547e11a66f45e46e960b01c15ac8728597bb563",
+        "created_at": "1795966503690"
+      },
+      {
+        "hash": "501c903ab575c91550b2523941f2a61d94183929d60000646e69dec4f244320b",
+        "created_at": "1796006922326"
+      },
+      {
+        "hash": "aef67314892be5c332fcb9c8f2a2717374b4fca9352fbc02175655f55748ba61",
+        "created_at": "1796007636916"
+      },
+      {
+        "hash": "c9592cc4588be07d84f81c4206c89db2231074958ad18a888a819bd69a4591d6",
+        "created_at": "1796016008294"
+      },
+      {
+        "hash": "d3a454a6de42f718ad80e805ac3aa805523742ba04ec441c9b4a8890f679b3e6",
+        "created_at": "1796049609998"
+      },
+      {
+        "hash": "0821025025f242db2d1f5c44c82255c5baab5f2cce4c9ed46a3817a42601e5a6",
+        "created_at": "1796083955391"
+      },
+      {
+        "hash": "e440350d43044cac89299c08768afce578303415b395970a45e4fb50cceca3f1",
+        "created_at": "1796086980001"
+      },
+      {
+        "hash": "252ea5a3ec31d6c967d95f219c0c02ca7e52ce671b14d82665e681180a43e3e0",
+        "created_at": "1796090304062"
+      },
+      {
+        "hash": "f3b1416ce078c706bc5bbde89378d335653844c8b8026c0906be3423667166eb",
+        "created_at": "1796093786227"
+      },
+      {
+        "hash": "318d9ea4f4d8978330700cfa8b8741f157ad45ff402acf29f987efb44428cec7",
+        "created_at": "1796099503486"
+      },
+      {
+        "hash": "52724ba9e1342b498ed519fb47f7335af6daea51e9f63df9e1644a9561d18c1e",
+        "created_at": "1796113312008"
+      },
+      {
+        "hash": "dfb5358e8bca242e67b10127e009f5e1458b2c5df1d0716244ce2e6c76a2eceb",
+        "created_at": "1796117822789"
+      },
+      {
+        "hash": "621e8c77546e6772a76b1ae1d3c4d59f3d48b98aa11a95dfe2965b44594b3857",
+        "created_at": "1796120523230"
+      },
+      {
+        "hash": "bf13b8ff9c6347bc5f890e141439d68bc30b25ee5627857c41e60ef9e638be7d",
+        "created_at": "1796122443465"
+      },
+      {
+        "hash": "728c475ec636e8b360b7c2dc1e219f123e73e641cdde1a1e4e08f77826a27525",
+        "created_at": "1796122449484"
+      },
+      {
+        "hash": "d7fd02dd484aee2b17bf63660b263a66e7b8b848966bbcd76971028987c9f7d2",
+        "created_at": "1796123874614"
+      },
+      {
+        "hash": "7686ae9f75f99ab8e4e2db7fe1e2dfdca7be55422874ddfa1c2db2210a98dd40",
+        "created_at": "1796125786716"
+      },
+      {
+        "hash": "94e1406871966bc92da66a2eee2f2289dee92e0c4d53b246eec4c093c1dbb4e8",
+        "created_at": "1796133484985"
+      },
+      {
+        "hash": "ef5c1c323feda5023bfbd2fc60b89fb590e0310c43e4e4375ddea86ae10609fc",
+        "created_at": "1796145010674"
+      },
+      {
+        "hash": "b827e91ed972a4669c4f0b6d1270743afb8749af696046f5ca795b1f7796fc24",
+        "created_at": "1796148305294"
+      },
+      {
+        "hash": "058f9e57177669d7eb927560768130d85f82c28e705e78f33e11d7b7301ffa5a",
+        "created_at": "1796151574304"
+      },
+      {
+        "hash": "99a17bf8ad079fdfe589cfee7cf0a590f342fca33bc580c87c9b479a67d36ff1",
+        "created_at": "1796155906519"
+      },
+      {
+        "hash": "07a2220e2f08fc36a54102453fdd38fb81a1cbaa9aba1d8f700d140eef510384",
+        "created_at": "1796158057964"
+      },
+      {
+        "hash": "65804e17695b85fbabf85967a9e3bac64c4f1f0f3d08de4f8362ae4819b83fda",
+        "created_at": "1796199013846"
+      },
+      {
+        "hash": "ed19b16c28e32d60adc432b7ec26e80a9b550bcd7b4e48418e46e2a8e4aafa83",
+        "created_at": "1796215423955"
+      },
+      {
+        "hash": "bf450959a5399be7c1507e1234c649463f213eb6023452d35eeb02631a8e27f5",
+        "created_at": "1796227679510"
+      },
+      {
+        "hash": "b52640f57f5232ce68b7e0d00cca1fcbcc716c1f6d5fec6225dfbd4dba68cac4",
+        "created_at": "1796235437135"
+      },
+      {
+        "hash": "90a2560d339081d87689145ef1474d8d65eb3d981238123d7b9ac4c896b35c09",
+        "created_at": "1796242669156"
+      },
+      {
+        "hash": "b2d5f408075edcf954ac5d206cc50029f3d2f8730e2ac94b004894ded4809a88",
+        "created_at": "1796247804302"
+      },
+      {
+        "hash": "5b1b7704afc6eb36a2e931ddc2dc68e2918a356f7ee0187acfcdbdcf9d0503fc",
+        "created_at": "1796248381978"
+      },
+      {
+        "hash": "7a1602f0d924233646587163fc2e8fe53ecb5d4e0e48d5bf518b510c5fb440ee",
+        "created_at": "1796250370275"
+      },
+      {
+        "hash": "1ef5a90acd252306d289c1fe9d412f105899c58925d1f3deee8c9b9b77f6e327",
+        "created_at": "1796252645457"
+      },
+      {
+        "hash": "9edf4699af8652e728e8086eeaecea638a9164c0148c3c3ef08cf5717449e029",
+        "created_at": "1796256655808"
+      },
+      {
+        "hash": "87b56535988bfdff3fbf1a2d0606082227124b758f00943d1d207bc75f75e6b5",
+        "created_at": "1796257398821"
+      },
+      {
+        "hash": "22d12e9183e6c0243b4d26264efa38c35f8f320c2ce4743ba7148932c986c062",
+        "created_at": "1796260652689"
+      },
+      {
+        "hash": "facaf06b1317a1545f8a5eab45ef20f878fbd1551a992d9e329532b527d31e04",
+        "created_at": "1796260656583"
+      },
+      {
+        "hash": "9a2294e511f71b87ef30a9496d5524f2176fd6e07bd8d2bb3286d7cb47b35f74",
+        "created_at": "1796265098635"
+      },
+      {
+        "hash": "d32df00bc26861e77e3e51a0749271d7bb39241899e975826c2b0fc33b47e11f",
+        "created_at": "1796266263340"
+      },
+      {
+        "hash": "e0ea7302b27f9a9e00fe8a6715f298b04fdffa96e8bcf9c8684f94bb2b082562",
+        "created_at": "1796269756541"
+      },
+      {
+        "hash": "464e5210a60d0107db64d03cef9cb789044522ebb366f141e5d139a257eb2202",
+        "created_at": "1796269759325"
+      },
+      {
+        "hash": "dbc9a3be1a2fd421169550e80d7626d4cd34d9c221f71c2b756cf1f6e33c56c6",
+        "created_at": "1796272893006"
+      },
+      {
+        "hash": "ae9c2494116d7b315e5739c23942e40aa96de502a943d4acf7aa549e05e2abde",
+        "created_at": "1796273245126"
+      },
+      {
+        "hash": "83621f4f9c989d749be9e9bd28d1de64fa568d15f91f43e1d08b7f8005cbbb1c",
+        "created_at": "1796276575121"
+      },
+      {
+        "hash": "8e78da94a6402f6b366e69998245d6530463d622327071e58bf6d2d554490e00",
+        "created_at": "1796276783877"
+      },
+      {
+        "hash": "40911ad4b1d7b52305fa5314db98d1a2a5b6001334147f7135d77ff89d94f360",
+        "created_at": "1796278340961"
+      },
+      {
+        "hash": "b52414567eed30c9f0222ed2468f952815cdb3ad12c76a70f06948dc71001d86",
+        "created_at": "1796285338049"
+      },
+      {
+        "hash": "1a92ab444f1d2187d5b6b26c8960cace98763eb4bf1a5d1fd79da01583ac14b1",
+        "created_at": "1796285581653"
+      },
+      {
+        "hash": "d0819ddc81976437e4216a2b4f35fa296ffbda50cf442ac557939a29605a9ffe",
+        "created_at": "1796287547680"
+      },
+      {
+        "hash": "73754dc168d9b3330f42a95003e915800cb0b2231b43766c416a81d22c7214cd",
+        "created_at": "1796291273461"
+      },
+      {
+        "hash": "0706251675eaeb04b8db0e664d4322268f21fb00e78c4e3cd524ac5593f9e4d6",
+        "created_at": "1796305728667"
+      },
+      {
+        "hash": "ef287625c38dec661df4fa0667ee188ac69f48c306a2d5689b5eb173e2afcfa0",
+        "created_at": "1796311431264"
+      },
+      {
+        "hash": "914640bcf4b6758abbbf6053f875dcbcee62bc9ec8d9ea6c665ce064e35607f9",
+        "created_at": "1796311449872"
+      },
+      {
+        "hash": "92b60a0ed0b3d907c9191bf974e72329299e117a48f3fbffa6fff5afcdea5a52",
+        "created_at": "1796311628933"
+      },
+      {
+        "hash": "d6c0b963932c084ab420a6d6a0a7b0fa798d93d380fdf730ca176b95ca12c630",
+        "created_at": "1796311638588"
+      },
+      {
+        "hash": "60d96b14e640407e14c29d9db89fe5182ef394ba9946a49d1f65629c2ec9dc28",
+        "created_at": "1796322763949"
+      },
+      {
+        "hash": "a3db0176c037a53f669b0a48d8179111d41a709025cf0865189b67cdf7192b93",
+        "created_at": "1796351989462"
+      },
+      {
+        "hash": "e6ee26a4d630d7f861af921fdd24da1bb79a8c95dd1c6f15431ccea35da2e5ba",
+        "created_at": "1796353810474"
+      },
+      {
+        "hash": "e5524f4dad8c3ed2931126f318e2156ab0e05e47434ad1b74b3acaa17b833bfc",
+        "created_at": "1796355009403"
+      },
+      {
+        "hash": "b67aecb42b392aab621544e9f807f24bfed41a5f92c6ccb0a7630c33d4a49212",
+        "created_at": "1796356122148"
+      },
+      {
+        "hash": "b97d10c1bf3fea648ed2e6c0d680230f75e39b7c06ecbef4f307399462b315e1",
+        "created_at": "1796380937787"
+      },
+      {
+        "hash": "b854a6ef897ad69bcc01b2b2e39d78ee3caa1462cc6cfed4c9e4290c2fdaf71d",
+        "created_at": "1796383934363"
+      },
+      {
+        "hash": "eb3384f52826cc7b67b7516523522e17cb057af495612f1e206eab3c1c02af34",
+        "created_at": "1796387252058"
+      },
+      {
+        "hash": "e837644730066b3800000ffd430d8dc9e5525698a7cc6d0c9f4bd81cad1caf91",
+        "created_at": "1796387254788"
+      },
+      {
+        "hash": "de88319d5d2c5892cf20c740571a88ea9b7566424ab45b3136d312e2c6d411bd",
+        "created_at": "1796387257501"
+      },
+      {
+        "hash": "79001fbf14f32bad93b9136092981b69b1a597378a61d79831850c138c106978",
+        "created_at": "1796387260084"
+      },
+      {
+        "hash": "4d2fc5136551e2e7c6ff1068108190695b463c00f704ebf36d752a8ac29125d1",
+        "created_at": "1796387262714"
+      },
+      {
+        "hash": "0d25f07b2b99f3d199b05c48717968064ca4313153aff2fd5f6dc92a49517f73",
+        "created_at": "1796387265368"
+      },
+      {
+        "hash": "d2e3b77d8572b9b0db29e299eea788316bd3769bce3e464ba6c1d91f742d1975",
+        "created_at": "1796387268010"
+      },
+      {
+        "hash": "b4c6bf1dc4aac4a9c36265151d2a1b091416dbf5d0741c04b99a4cee93d6eddf",
+        "created_at": "1796387270696"
+      },
+      {
+        "hash": "bf29b265b9b6cd396fcf346948443f23d052258b2a0882e887bbee913a0b556e",
+        "created_at": "1796387273478"
+      },
+      {
+        "hash": "a3c14d83ee84db34de42766aada1cf2a935e6550a8f222a8a1710db560a8b841",
+        "created_at": "1796387276312"
+      },
+      {
+        "hash": "eb9e73d9197cb0ccf0c28fce30df744e60c89aed65545469bcb8da1e7fc0efde",
+        "created_at": "1796387279092"
+      },
+      {
+        "hash": "d503bd43eb7949101b6eb707a3b2364cb6cbbbde94bb9070b821b0e01ee76766",
+        "created_at": "1796387281848"
+      },
+      {
+        "hash": "d784ee76b385bf97b8cc49b7a693f23c89db8d7102f5f70c022709985b0d9fbf",
+        "created_at": "1796387284636"
+      },
+      {
+        "hash": "45da4c7c6dabcd176f5df4a54460a95574adf58b938d3f13a4c1ec284b202b87",
+        "created_at": "1796387287429"
+      },
+      {
+        "hash": "e62ba5d8a407b1dfe3c556d7b91d687e60f19f21f68b7279019c4a9a28f1b264",
+        "created_at": "1796387290388"
+      },
+      {
+        "hash": "9be82b8796c842431a98e7859559f45b3ad7f6ac200b440f2d53944a3d423038",
+        "created_at": "1796387293233"
+      },
+      {
+        "hash": "c7edc0be2ca6a714479f687fa5a81cc91d2bf3c32558f7490dde9612baf4a3e8",
+        "created_at": "1796387296118"
+      },
+      {
+        "hash": "ec36be6de1466c21c9d7f453aee64573ca0abaf156db14b53d9811cc59d58485",
+        "created_at": "1796387299066"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1279 @@
+[
+  {
+    "id": "logica-1",
+    "version": 1,
+    "title": "O que as pistas permitem concluir",
+    "skillId": "logica",
+    "objective": "Separe conclusões necessárias de possibilidades.",
+    "introduction": "Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "logica-1-1",
+        "skillId": "logica",
+        "familyId": "logica:implicacao",
+        "prompt": "Todos os quadrados de uma caixa são azuis. Encontramos uma peça quadrada dessa caixa. O que sabemos?",
+        "explanation": "A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça.",
+        "hints": [
+          "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+          "Aplicando a esta questão: A regra começa pela condição de ser quadrado.",
+          "Resolução guiada: A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Ela é azul", "Toda peça azul é quadrada", "Ela é a única peça azul"],
+        "answer": "Ela é azul",
+        "misconceptions": {
+          "Toda peça azul é quadrada": "Inverter a regra não é válido: outras formas também podem ser azuis. A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça.",
+          "Ela é a única peça azul": "A regra não informa quantas peças azuis existem. A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça."
+        }
+      },
+      {
+        "id": "logica-1-2",
+        "skillId": "logica",
+        "familyId": "logica:ordem",
+        "prompt": "Lia chegou antes de Nilo; Nilo chegou antes de Omar. Quem chegou primeiro entre os três?",
+        "explanation": "A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada.",
+        "hints": [
+          "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+          "Aplicando a esta questão: Organize os nomes numa fila.",
+          "Resolução guiada: A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Lia", "Omar", "Nilo"],
+        "answer": "Lia",
+        "misconceptions": {
+          "Nilo": "Nilo chegou depois de Lia, então não pode ter sido o primeiro dos três. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada.",
+          "Omar": "Omar chegou depois de Nilo e, portanto, depois de Lia. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+        }
+      },
+      {
+        "id": "logica-1-3",
+        "skillId": "logica",
+        "familyId": "logica:restricoes",
+        "prompt": "Um número é maior que 10, menor que 15 e múltiplo de 3. Qual é ele?",
+        "explanation": "Os candidatos 11, 12, 13 e 14 incluem apenas um múltiplo de 3: 12.",
+        "hints": [
+          "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+          "Aplicando a esta questão: Todas as pistas precisam valer ao mesmo tempo.",
+          "Resolução guiada: Os candidatos 11, 12, 13 e 14 incluem apenas um múltiplo de 3: 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "15", "9"],
+        "answer": "12",
+        "misconceptions": {
+          "9": "Nove é múltiplo de três, mas não é maior que dez. Os candidatos 11, 12, 13 e 14 incluem apenas um múltiplo de 3: 12.",
+          "15": "Quinze é múltiplo de três, mas não é menor que quinze. Os candidatos 11, 12, 13 e 14 incluem apenas um múltiplo de 3: 12."
+        }
+      },
+      {
+        "id": "logica-1-4",
+        "skillId": "logica",
+        "familyId": "logica:exclusao",
+        "prompt": "Um botão só pode estar ligado ou desligado. Se ele não está desligado, qual é seu estado?",
+        "explanation": "Foram definidos apenas dois estados. Excluir um deles determina o outro.",
+        "hints": [
+          "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+          "Aplicando a esta questão: Use a informação de que há exatamente dois estados.",
+          "Resolução guiada: Foram definidos apenas dois estados. Excluir um deles determina o outro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Os dois estados", "Ligado", "Não é possível concluir"],
+        "answer": "Ligado",
+        "misconceptions": {
+          "Os dois estados": "O enunciado define estados exclusivos; o botão não pode ocupar os dois. Foram definidos apenas dois estados. Excluir um deles determina o outro.",
+          "Não é possível concluir": "Com apenas dois estados possíveis, excluir um determina o outro. Foram definidos apenas dois estados. Excluir um deles determina o outro."
+        }
+      },
+      {
+        "id": "logica-1-5",
+        "skillId": "logica",
+        "familyId": "logica:contraposicao",
+        "prompt": "Todos os cartões vermelhos têm número par. Um cartão tem número ímpar. Pode ser vermelho?",
+        "explanation": "Se fosse vermelho, teria número par, contradizendo a informação de que é ímpar.",
+        "hints": [
+          "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+          "Aplicando a esta questão: Teste o que aconteceria se ele fosse vermelho.",
+          "Resolução guiada: Se fosse vermelho, teria número par, contradizendo a informação de que é ímpar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Sim, obrigatoriamente", "Não", "Sim, se for maior que dez"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, obrigatoriamente": "Um cartão vermelho teria de ser par, contradizendo a informação dada. Se fosse vermelho, teria número par, contradizendo a informação de que é ímpar.",
+          "Sim, se for maior que dez": "O tamanho do número não muda a regra que exige paridade. Se fosse vermelho, teria número par, contradizendo a informação de que é ímpar."
+        }
+      },
+      {
+        "id": "logica-1-6",
+        "skillId": "logica",
+        "familyId": "logica:exclusao",
+        "prompt": "Uma caixa contém somente círculos e triângulos. Há 9 peças ao todo e 4 são círculos. Quantos triângulos há?",
+        "explanation": "Como não existe terceiro tipo, todas as 9 − 4 = 5 peças restantes são triângulos.",
+        "hints": [
+          "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
+          "Aplicando a esta questão: Os dois tipos cobrem todas as peças.",
+          "Resolução guiada: Como não existe terceiro tipo, todas as 9 − 4 = 5 peças restantes são triângulos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5", "4", "13"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Quatro é a quantidade de círculos, não de triângulos. Como não existe terceiro tipo, todas as 9 − 4 = 5 peças restantes são triângulos.",
+          "13": "Treze soma uma parte ao total, contando círculos novamente. Como não existe terceiro tipo, todas as 9 − 4 = 5 peças restantes são triângulos."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-2",
+    "version": 1,
+    "title": "Convencer com um argumento",
+    "skillId": "logica",
+    "objective": "Use contraexemplos e justificativas que cubram todos os casos.",
+    "introduction": "Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "logica-2-1",
+        "skillId": "logica",
+        "familyId": "logica:contraexemplo",
+        "prompt": "Qual exemplo refuta a frase todo número ímpar é primo?",
+        "explanation": "9 é ímpar, mas é divisível por 3. Portanto não é primo e refuta a afirmação.",
+        "hints": [
+          "Lembre a ideia: Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+          "Aplicando a esta questão: Busque um ímpar com divisor além de um e dele mesmo.",
+          "Resolução guiada: 9 é ímpar, mas é divisível por 3. Portanto não é primo e refuta a afirmação."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "5", "3"],
+        "answer": "9",
+        "misconceptions": {
+          "3": "Três é ímpar e primo, então confirma um caso em vez de refutar a frase. 9 é ímpar, mas é divisível por 3. Portanto não é primo e refuta a afirmação.",
+          "5": "Cinco também é ímpar e primo; não funciona como contraexemplo. 9 é ímpar, mas é divisível por 3. Portanto não é primo e refuta a afirmação."
+        }
+      },
+      {
+        "id": "logica-2-2",
+        "skillId": "logica",
+        "familyId": "logica:prova",
+        "prompt": "Testar uma regra em três números e acertar prova que ela vale para todos os inteiros?",
+        "explanation": "Uma amostra finita não cobre todos os inteiros. É necessário um argumento geral para essa conclusão.",
+        "hints": [
+          "Lembre a ideia: Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+          "Aplicando a esta questão: O que garante os casos que não foram testados?",
+          "Resolução guiada: Uma amostra finita não cobre todos os inteiros. É necessário um argumento geral para essa conclusão."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Sim; três testes bastam",
+          "Sim; se os números forem grandes",
+          "Não; outros casos ainda precisam de argumento"
+        ],
+        "answer": "Não; outros casos ainda precisam de argumento",
+        "misconceptions": {
+          "Sim; três testes bastam": "Três testes cobrem só três casos, não todos os inteiros. Uma amostra finita não cobre todos os inteiros. É necessário um argumento geral para essa conclusão.",
+          "Sim; se os números forem grandes": "Números grandes também são casos particulares; seu tamanho não torna o teste uma prova. Uma amostra finita não cobre todos os inteiros. É necessário um argumento geral para essa conclusão."
+        }
+      },
+      {
+        "id": "logica-2-3",
+        "skillId": "logica",
+        "familyId": "logica:generalizacao",
+        "prompt": "Todo múltiplo de 4 é par. Qual justificativa serve para qualquer múltiplo de 4?",
+        "explanation": "A expressão mostra um fator 2 para qualquer inteiro k. Os exemplos isolados não abrangem todos os múltiplos.",
+        "hints": [
+          "Lembre a ideia: Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+          "Aplicando a esta questão: Prefira um argumento que não dependa de uma lista limitada.",
+          "Resolução guiada: A expressão mostra um fator 2 para qualquer inteiro k. Os exemplos isolados não abrangem todos os múltiplos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "4k = 2 × (2k), para inteiro k",
+          "Os primeiros dez exemplos são pares",
+          "4 e 8 são pares"
+        ],
+        "answer": "4k = 2 × (2k), para inteiro k",
+        "misconceptions": {
+          "4 e 8 são pares": "Quatro e oito mostram dois casos; não justificam todos os múltiplos. A expressão mostra um fator 2 para qualquer inteiro k. Os exemplos isolados não abrangem todos os múltiplos.",
+          "Os primeiros dez exemplos são pares": "Dez exemplos ainda deixam infinitos múltiplos sem justificativa. A expressão mostra um fator 2 para qualquer inteiro k. Os exemplos isolados não abrangem todos os múltiplos."
+        }
+      },
+      {
+        "id": "logica-2-4",
+        "skillId": "logica",
+        "familyId": "logica:restricoes",
+        "prompt": "Exatamente uma entre duas portas está aberta. A porta A está fechada. O que segue?",
+        "explanation": "Como exatamente uma precisa estar aberta e A não está, só B pode satisfazer a condição.",
+        "hints": [
+          "Lembre a ideia: Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+          "Aplicando a esta questão: Use a palavra exatamente.",
+          "Resolução guiada: Como exatamente uma precisa estar aberta e A não está, só B pode satisfazer a condição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["A pode estar aberta", "B também está fechada", "B está aberta"],
+        "answer": "B está aberta",
+        "misconceptions": {
+          "B também está fechada": "As duas fechadas contradiriam a exigência de exatamente uma aberta. Como exatamente uma precisa estar aberta e A não está, só B pode satisfazer a condição.",
+          "A pode estar aberta": "A já foi informada como fechada; não é uma possibilidade em aberto. Como exatamente uma precisa estar aberta e A não está, só B pode satisfazer a condição."
+        }
+      },
+      {
+        "id": "logica-2-5",
+        "skillId": "logica",
+        "familyId": "logica:contraposicao",
+        "prompt": "Se chove, a quadra fecha. Hoje a quadra está aberta. O que podemos concluir respeitando essa regra?",
+        "explanation": "Se estivesse chovendo, a quadra estaria fechada. A quadra aberta exclui chuva; nada foi dito sobre temperatura.",
+        "hints": [
+          "Lembre a ideia: Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+          "Aplicando a esta questão: Teste a hipótese de estar chovendo.",
+          "Resolução guiada: Se estivesse chovendo, a quadra estaria fechada. A quadra aberta exclui chuva; nada foi dito sobre temperatura."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Não chove", "Quadra aberta garante dia quente", "Chove"],
+        "answer": "Não chove",
+        "misconceptions": {
+          "Chove": "Chuva obrigaria a quadra a estar fechada, contrariando o observado. Se estivesse chovendo, a quadra estaria fechada. A quadra aberta exclui chuva; nada foi dito sobre temperatura.",
+          "Quadra aberta garante dia quente": "A regra não relaciona a quadra à temperatura. Se estivesse chovendo, a quadra estaria fechada. A quadra aberta exclui chuva; nada foi dito sobre temperatura."
+        }
+      },
+      {
+        "id": "logica-2-6",
+        "skillId": "logica",
+        "familyId": "logica:contraexemplo",
+        "prompt": "Uma pessoa diz: retângulos com a mesma área têm sempre o mesmo perímetro. Qual par refuta isso?",
+        "explanation": "Ambos têm área 12; os perímetros são 26 e 14. Os demais pares apenas giram o mesmo retângulo.",
+        "hints": [
+          "Lembre a ideia: Exemplos podem sugerir uma regra, mas não provam que ela vale sempre. Para refutar uma afirmação universal basta um contraexemplo; para provar, o argumento precisa abranger todos os casos.",
+          "Aplicando a esta questão: O exemplo precisa manter a área e mudar o perímetro.",
+          "Resolução guiada: Ambos têm área 12; os perímetros são 26 e 14. Os demais pares apenas giram o mesmo retângulo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2 por 3 e 3 por 2", "1 por 12 e 3 por 4", "2 por 5 e 5 por 2"],
+        "answer": "1 por 12 e 3 por 4",
+        "misconceptions": {
+          "2 por 5 e 5 por 2": "Esse par apenas gira o mesmo retângulo e mantém também seu perímetro. Ambos têm área 12; os perímetros são 26 e 14. Os demais pares apenas giram o mesmo retângulo.",
+          "2 por 3 e 3 por 2": "Trocar a ordem dos lados não produz perímetros diferentes. Ambos têm área 12; os perímetros são 26 e 14. Os demais pares apenas giram o mesmo retângulo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-3",
+    "version": 1,
+    "title": "Pistas e conclusões",
+    "skillId": "logica",
+    "objective": "Combinar pistas eliminando somente casos incompatíveis.",
+    "introduction": "Liste as possibilidades e aplique uma pista por vez, registrando o motivo de cada eliminação.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["logica-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "logica-3-1",
+        "skillId": "logica",
+        "familyId": "logica:learn:negacao",
+        "prompt": "Qual é a negação lógica de “Todos os robôs acenderam”?",
+        "explanation": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: negacao.",
+          "Confira cada etapa: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Pelo menos um robô não acendeu",
+          "Alguns robôs acenderam",
+          "Nenhum robô acendeu"
+        ],
+        "answer": "Pelo menos um robô não acendeu",
+        "misconceptions": {
+          "Nenhum robô acendeu": "Essa alternativa usa apenas parte dos dados. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+          "Alguns robôs acenderam": "Essa alternativa troca a relação pedida por outra. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+        }
+      },
+      {
+        "id": "logica-3-2",
+        "skillId": "logica",
+        "familyId": "logica:learn:implicacao",
+        "prompt": "Sabemos: “Se a chave é azul, então abre a porta 2”. A chave é azul. O que podemos concluir?",
+        "explanation": "A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: implicacao.",
+          "Confira cada etapa: A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Toda chave que abre a porta 2 é azul",
+          "Ela não abre a porta 2",
+          "Ela abre a porta 2"
+        ],
+        "answer": "Ela abre a porta 2",
+        "misconceptions": {
+          "Ela não abre a porta 2": "Essa alternativa usa apenas parte dos dados. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
+          "Toda chave que abre a porta 2 é azul": "Essa alternativa troca a relação pedida por outra. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+        }
+      },
+      {
+        "id": "logica-3-3",
+        "skillId": "logica",
+        "familyId": "logica:learn:conversa-invalida",
+        "prompt": "Sabemos: “Se um número é múltiplo de 4, então é par”. Um número é par. O que é correto afirmar?",
+        "explanation": "Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: conversa invalida.",
+          "Confira cada etapa: Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Ele certamente é múltiplo de 4",
+          "Ele pode ou não ser múltiplo de 4",
+          "Ele certamente não é múltiplo de 4"
+        ],
+        "answer": "Ele pode ou não ser múltiplo de 4",
+        "misconceptions": {
+          "Ele certamente é múltiplo de 4": "Essa alternativa usa apenas parte dos dados. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
+          "Ele certamente não é múltiplo de 4": "Essa alternativa troca a relação pedida por outra. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+        }
+      },
+      {
+        "id": "logica-3-4",
+        "skillId": "logica",
+        "familyId": "logica:learn:eliminacao",
+        "prompt": "Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+        "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: eliminacao.",
+          "Confira cada etapa: Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["azul", "vermelha", "verde"],
+        "answer": "azul",
+        "misconceptions": {
+          "vermelha": "Essa alternativa usa apenas parte dos dados. Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
+          "verde": "Essa alternativa troca a relação pedida por outra. Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+        }
+      },
+      {
+        "id": "logica-3-5",
+        "skillId": "logica",
+        "familyId": "logica:learn:contradicao",
+        "prompt": "Duas placas dizem: A: “O prêmio está na caixa 1”. B: “O prêmio não está na caixa 1”. Quantas dessas frases podem ser verdadeiras ao mesmo tempo?",
+        "explanation": "As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contradicao.",
+          "Confira cada etapa: As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2", "1", "0"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "Essa alternativa usa apenas parte dos dados. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
+          "2": "Essa alternativa troca a relação pedida por outra. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+        }
+      },
+      {
+        "id": "logica-3-6",
+        "skillId": "logica",
+        "familyId": "logica:learn:contraexemplo",
+        "prompt": "Qual número é um contraexemplo para “Todo número ímpar é primo”?",
+        "explanation": "Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contraexemplo.",
+          "Confira cada etapa: Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7", "9", "2"],
+        "answer": "9",
+        "misconceptions": {
+          "2": "Essa alternativa troca a relação pedida por outra. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
+          "7": "Essa alternativa usa apenas parte dos dados. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+        }
+      },
+      {
+        "id": "logica-3-7",
+        "skillId": "logica",
+        "familyId": "logica:learn:posicoes-com-restricoes",
+        "prompt": "3 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+        "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: posicoes com restricoes.",
+          "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+          },
+          {
+            "value": 3,
+            "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+          }
+        ]
+      },
+      {
+        "id": "logica-3-8",
+        "skillId": "logica",
+        "familyId": "logica:learn:verdadeiros-e-falsos",
+        "prompt": "Em 7 afirmações, exatamente 3 são falsas. Quantas são verdadeiras?",
+        "explanation": "As afirmações se dividem entre verdadeiras e falsas; subtraímos as falsas do total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: verdadeiros e falsos.",
+          "Confira cada etapa: As afirmações se dividem entre verdadeiras e falsas; subtraímos as falsas do total."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Esse é o número de afirmações falsas. A pergunta pede as verdadeiras."
+          }
+        ]
+      },
+      {
+        "id": "logica-3-9",
+        "skillId": "logica",
+        "familyId": "logica:learn:metodo-organizado",
+        "prompt": "Organize a resolução de um problema de pistas.",
+        "explanation": "Cada eliminação precisa ser justificada por uma pista e a solução deve satisfazer o conjunto inteiro.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Listar todas as possibilidades → Traduzir cada pista sem acrescentar suposições → Eliminar casos contraditórios → Conferir que a possibilidade restante atende a todas as pistas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Traduzir cada pista sem acrescentar suposições"
+          },
+          {
+            "id": "solve",
+            "label": "Eliminar casos contraditórios"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir que a possibilidade restante atende a todas as pistas"
+          },
+          {
+            "id": "understand",
+            "label": "Listar todas as possibilidades"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-3-10",
+        "skillId": "logica",
+        "familyId": "logica:learn:argumentacao-1",
+        "prompt": "Explique por que uma conclusão não pode usar uma informação que não aparece nas pistas.",
+        "explanation": "Uma boa justificativa liga a ideia “Liste as possibilidades e aplique uma pista por vez, registrando o motivo de cada eliminação.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente premissas, casos compatíveis e conclusão.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se as únicas pistas dizem que Ana não está no meio e Bia está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas."
+      }
+    ]
+  },
+  {
+    "id": "logica-4",
+    "version": 1,
+    "title": "Condições sem inversão",
+    "skillId": "logica",
+    "objective": "Aplicar implicações sem inverter condição e consequência.",
+    "introduction": "Uma frase do tipo “se..., então...” permite avançar quando sua condição é confirmada.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "logica-4-1",
+        "skillId": "logica",
+        "familyId": "logica:learn:negacao",
+        "prompt": "Qual é a negação lógica de “Todos os times pontuaram”?",
+        "explanation": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: negacao.",
+          "Confira cada etapa: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Nenhum time pontuou",
+          "Alguns times pontuaram",
+          "Pelo menos um time não pontuou"
+        ],
+        "answer": "Pelo menos um time não pontuou",
+        "misconceptions": {
+          "Nenhum time pontuou": "Essa alternativa usa apenas parte dos dados. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+          "Alguns times pontuaram": "Essa alternativa troca a relação pedida por outra. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+        }
+      },
+      {
+        "id": "logica-4-2",
+        "skillId": "logica",
+        "familyId": "logica:learn:implicacao",
+        "prompt": "Sabemos: “Se um cartão tem estrela, então vale dois pontos”. O cartão tem estrela. O que podemos concluir?",
+        "explanation": "A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: implicacao.",
+          "Confira cada etapa: A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "O cartão vale dois pontos",
+          "Todo cartão de dois pontos tem estrela",
+          "O cartão vale um ponto"
+        ],
+        "answer": "O cartão vale dois pontos",
+        "misconceptions": {
+          "O cartão vale um ponto": "Essa alternativa usa apenas parte dos dados. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
+          "Todo cartão de dois pontos tem estrela": "Essa alternativa troca a relação pedida por outra. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+        }
+      },
+      {
+        "id": "logica-4-3",
+        "skillId": "logica",
+        "familyId": "logica:learn:conversa-invalida",
+        "prompt": "Sabemos: “Se um número é múltiplo de 6, então é múltiplo de 3”. Um número é múltiplo de 3. O que é correto afirmar?",
+        "explanation": "Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: conversa invalida.",
+          "Confira cada etapa: Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Ele pode ou não ser múltiplo de 6",
+          "Ele certamente não é múltiplo de 6",
+          "Ele certamente é múltiplo de 6"
+        ],
+        "answer": "Ele pode ou não ser múltiplo de 6",
+        "misconceptions": {
+          "Ele certamente é múltiplo de 6": "Essa alternativa usa apenas parte dos dados. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
+          "Ele certamente não é múltiplo de 6": "Essa alternativa troca a relação pedida por outra. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+        }
+      },
+      {
+        "id": "logica-4-4",
+        "skillId": "logica",
+        "familyId": "logica:learn:eliminacao",
+        "prompt": "Bia escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
+        "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: eliminacao.",
+          "Confira cada etapa: Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["vermelha", "azul", "verde"],
+        "answer": "verde",
+        "misconceptions": {
+          "azul": "Essa alternativa usa apenas parte dos dados. Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
+          "vermelha": "Essa alternativa troca a relação pedida por outra. Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+        }
+      },
+      {
+        "id": "logica-4-5",
+        "skillId": "logica",
+        "familyId": "logica:learn:contradicao",
+        "prompt": "Uma ficha diz “o número é par” e outra diz “o número não é par”. Quantas podem ser verdadeiras ao mesmo tempo?",
+        "explanation": "As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contradicao.",
+          "Confira cada etapa: As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2", "1", "0"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "Essa alternativa usa apenas parte dos dados. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
+          "2": "Essa alternativa troca a relação pedida por outra. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+        }
+      },
+      {
+        "id": "logica-4-6",
+        "skillId": "logica",
+        "familyId": "logica:learn:contraexemplo",
+        "prompt": "Qual número é um contraexemplo para “Todo número ímpar é primo”?",
+        "explanation": "Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contraexemplo.",
+          "Confira cada etapa: Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["11", "3", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "3": "Essa alternativa troca a relação pedida por outra. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
+          "11": "Essa alternativa usa apenas parte dos dados. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+        }
+      },
+      {
+        "id": "logica-4-7",
+        "skillId": "logica",
+        "familyId": "logica:learn:posicoes-com-restricoes",
+        "prompt": "4 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+        "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: posicoes com restricoes.",
+          "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+          },
+          {
+            "value": 3,
+            "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+          }
+        ]
+      },
+      {
+        "id": "logica-4-8",
+        "skillId": "logica",
+        "familyId": "logica:learn:verdadeiros-e-falsos",
+        "prompt": "Em 11 afirmações, exatamente 5 são falsas. Quantas são verdadeiras?",
+        "explanation": "As afirmações se dividem entre verdadeiras e falsas; subtraímos as falsas do total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: verdadeiros e falsos.",
+          "Confira cada etapa: As afirmações se dividem entre verdadeiras e falsas; subtraímos as falsas do total."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Esse é o número de afirmações falsas. A pergunta pede as verdadeiras."
+          }
+        ]
+      },
+      {
+        "id": "logica-4-9",
+        "skillId": "logica",
+        "familyId": "logica:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize a resolução de um problema de pistas.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-4-10",
+        "skillId": "logica",
+        "familyId": "logica:learn:argumentacao-2",
+        "prompt": "Justifique por que a volta de uma implicação pode ser falsa.",
+        "explanation": "Uma boa justificativa liga a ideia “Uma frase do tipo “se..., então...” permite avançar quando sua condição é confirmada.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente premissas, casos compatíveis e conclusão.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Da frase 'se é múltiplo de 4, então é par' não segue que todo par seja múltiplo de 4. O número 6 é par e não é múltiplo de 4. Esse contraexemplo mostra que inverter a implicação pode produzir uma afirmação falsa."
+      }
+    ]
+  },
+  {
+    "id": "logica-5",
+    "version": 1,
+    "title": "Argumentos e contraexemplos",
+    "skillId": "logica",
+    "objective": "Negar afirmações e construir contraexemplos conclusivos.",
+    "introduction": "Um contraexemplo basta para refutar uma afirmação universal, desde que cumpra a hipótese.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["logica-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "logica-5-1",
+        "skillId": "logica",
+        "familyId": "logica:learn:negacao",
+        "prompt": "Qual é a negação lógica de “Todos os vasos têm etiqueta”?",
+        "explanation": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: negacao.",
+          "Confira cada etapa: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Nenhum vaso tem etiqueta",
+          "Pelo menos um vaso não tem etiqueta",
+          "Alguns vasos têm etiqueta"
+        ],
+        "answer": "Pelo menos um vaso não tem etiqueta",
+        "misconceptions": {
+          "Nenhum vaso tem etiqueta": "Essa alternativa usa apenas parte dos dados. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+          "Alguns vasos têm etiqueta": "Essa alternativa troca a relação pedida por outra. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+        }
+      },
+      {
+        "id": "logica-5-2",
+        "skillId": "logica",
+        "familyId": "logica:learn:implicacao",
+        "prompt": "Sabemos: “Se a luz verde acende, então a passagem está liberada”. A luz verde acendeu. O que podemos concluir?",
+        "explanation": "A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: implicacao.",
+          "Confira cada etapa: A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A passagem está bloqueada",
+          "Toda passagem liberada acende essa luz",
+          "A passagem está liberada"
+        ],
+        "answer": "A passagem está liberada",
+        "misconceptions": {
+          "A passagem está bloqueada": "Essa alternativa usa apenas parte dos dados. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
+          "Toda passagem liberada acende essa luz": "Essa alternativa troca a relação pedida por outra. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+        }
+      },
+      {
+        "id": "logica-5-3",
+        "skillId": "logica",
+        "familyId": "logica:learn:conversa-invalida",
+        "prompt": "Sabemos: “Se um número termina em zero, então é múltiplo de 5”. Um número é múltiplo de 5. O que é correto afirmar?",
+        "explanation": "Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: conversa invalida.",
+          "Confira cada etapa: Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Ele pode ou não terminar em zero",
+          "Ele certamente termina em zero",
+          "Ele certamente não termina em zero"
+        ],
+        "answer": "Ele pode ou não terminar em zero",
+        "misconceptions": {
+          "Ele certamente termina em zero": "Essa alternativa usa apenas parte dos dados. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
+          "Ele certamente não termina em zero": "Essa alternativa troca a relação pedida por outra. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+        }
+      },
+      {
+        "id": "logica-5-4",
+        "skillId": "logica",
+        "familyId": "logica:learn:eliminacao",
+        "prompt": "Caio escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+        "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: eliminacao.",
+          "Confira cada etapa: Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["verde", "vermelha", "azul"],
+        "answer": "azul",
+        "misconceptions": {
+          "vermelha": "Essa alternativa usa apenas parte dos dados. Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
+          "verde": "Essa alternativa troca a relação pedida por outra. Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+        }
+      },
+      {
+        "id": "logica-5-5",
+        "skillId": "logica",
+        "familyId": "logica:learn:contradicao",
+        "prompt": "Uma seta afirma “a porta está aberta” e outra “a porta não está aberta”. Quantas podem ser verdadeiras ao mesmo tempo?",
+        "explanation": "As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contradicao.",
+          "Confira cada etapa: As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2", "0", "1"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "Essa alternativa usa apenas parte dos dados. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
+          "2": "Essa alternativa troca a relação pedida por outra. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+        }
+      },
+      {
+        "id": "logica-5-6",
+        "skillId": "logica",
+        "familyId": "logica:learn:contraexemplo",
+        "prompt": "Qual número é um contraexemplo para “Todo número ímpar é primo”?",
+        "explanation": "Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: contraexemplo.",
+          "Confira cada etapa: Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["13", "21", "5"],
+        "answer": "21",
+        "misconceptions": {
+          "5": "Essa alternativa troca a relação pedida por outra. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
+          "13": "Essa alternativa usa apenas parte dos dados. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+        }
+      },
+      {
+        "id": "logica-5-7",
+        "skillId": "logica",
+        "familyId": "logica:learn:posicoes-com-restricoes",
+        "prompt": "5 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+        "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: posicoes com restricoes.",
+          "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+          },
+          {
+            "value": 3,
+            "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+          }
+        ]
+      },
+      {
+        "id": "logica-5-8",
+        "skillId": "logica",
+        "familyId": "logica:learn:verdadeiros-e-falsos",
+        "prompt": "Em 15 afirmações, exatamente 7 são falsas. Quantas são verdadeiras?",
+        "explanation": "As afirmações se dividem entre verdadeiras e falsas; subtraímos as falsas do total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: verdadeiros e falsos.",
+          "Confira cada etapa: As afirmações se dividem entre verdadeiras e falsas; subtraímos as falsas do total."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Esse é o número de afirmações falsas. A pergunta pede as verdadeiras."
+          }
+        ]
+      },
+      {
+        "id": "logica-5-9",
+        "skillId": "logica",
+        "familyId": "logica:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a resolução de um problema de pistas.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-5-10",
+        "skillId": "logica",
+        "familyId": "logica:learn:argumentacao-3",
+        "prompt": "Explique como um único contraexemplo refuta uma afirmação universal.",
+        "explanation": "Uma boa justificativa liga a ideia “Um contraexemplo basta para refutar uma afirmação universal, desde que cumpra a hipótese.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente premissas, casos compatíveis e conclusão.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A afirmação 'todo número primo é ímpar' é universal. O número 2 é primo e é par, logo não satisfaz a conclusão. Um único caso que atende à condição e contraria a conclusão basta para refutar a afirmação universal."
+      }
+    ]
+  },
+  {
+    "id": "logica-recuperacao-1",
+    "version": 1,
+    "title": "Lógica e argumentos: novo encontro 1",
+    "skillId": "logica",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "logica-recuperacao-1-1",
+        "skillId": "logica",
+        "familyId": "logica:learn:implicacao",
+        "prompt": "Todo robô azul tem antena. Lume é um robô azul. O que se conclui?",
+        "explanation": "Lume satisfaz a condição da regra, então recebe sua conclusão.",
+        "hints": [
+          "Uma regra de mão única não pode ser invertida sem justificativa.",
+          "Use apenas o sentido declarado pela regra.",
+          "Lume satisfaz a condição da regra, então recebe sua conclusão."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Lume não tem antena", "Nada se pode saber sobre a antena", "Lume tem antena"],
+        "answer": "Lume tem antena",
+        "misconceptions": {
+          "Lume não tem antena": "Esta alternativa não corresponde às condições da pergunta. Lume satisfaz a condição da regra, então recebe sua conclusão.",
+          "Nada se pode saber sobre a antena": "Confira esta alternativa usando a relação pedida. Lume satisfaz a condição da regra, então recebe sua conclusão."
+        }
+      },
+      {
+        "id": "logica-recuperacao-1-2",
+        "skillId": "logica",
+        "familyId": "logica:learn:negacao",
+        "prompt": "Qual frase nega 'Todas as caixas estão vazias'?",
+        "explanation": "Basta existir uma caixa não vazia para a frase universal ser falsa.",
+        "hints": [
+          "Negar 'todos' pede pelo menos uma exceção.",
+          "Não confunda uma exceção com a afirmação de que nenhum serve.",
+          "Basta existir uma caixa não vazia para a frase universal ser falsa."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Alguma caixa não está vazia",
+          "Nenhuma caixa está vazia",
+          "Alguma caixa está vazia"
+        ],
+        "answer": "Alguma caixa não está vazia",
+        "misconceptions": {
+          "Nenhuma caixa está vazia": "Esta alternativa não corresponde às condições da pergunta. Basta existir uma caixa não vazia para a frase universal ser falsa.",
+          "Alguma caixa está vazia": "Confira esta alternativa usando a relação pedida. Basta existir uma caixa não vazia para a frase universal ser falsa."
+        }
+      },
+      {
+        "id": "logica-recuperacao-1-3",
+        "skillId": "logica",
+        "familyId": "logica:learn:contraexemplo",
+        "prompt": "Qual número refuta 'Todo múltiplo de 3 é ímpar'?",
+        "explanation": "12 é múltiplo de 3 e é par.",
+        "hints": [
+          "Uma afirmação sobre todos os casos cai com um caso que falha.",
+          "Teste o exemplo na regra completa.",
+          "12 é múltiplo de 3 e é par."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "9", "15"],
+        "answer": "12",
+        "misconceptions": {
+          "9": "Esta alternativa não corresponde às condições da pergunta. 12 é múltiplo de 3 e é par.",
+          "15": "Confira esta alternativa usando a relação pedida. 12 é múltiplo de 3 e é par."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-recuperacao-2",
+    "version": 1,
+    "title": "Lógica e argumentos: novo encontro 2",
+    "skillId": "logica",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "logica-recuperacao-2-1",
+        "skillId": "logica",
+        "familyId": "logica:learn:implicacao",
+        "prompt": "Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?",
+        "explanation": "A regra garante acesso para dourados, mas não exclui outros acessos.",
+        "hints": [
+          "Uma regra de mão única não pode ser invertida sem justificativa.",
+          "Use apenas o sentido declarado pela regra.",
+          "A regra garante acesso para dourados, mas não exclui outros acessos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Garante que era prateado", "Não", "Sim"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim": "Esta alternativa não corresponde às condições da pergunta. A regra garante acesso para dourados, mas não exclui outros acessos.",
+          "Garante que era prateado": "Confira esta alternativa usando a relação pedida. A regra garante acesso para dourados, mas não exclui outros acessos."
+        }
+      },
+      {
+        "id": "logica-recuperacao-2-2",
+        "skillId": "logica",
+        "familyId": "logica:learn:negacao",
+        "prompt": "Qual frase nega 'Existe uma porta aberta'?",
+        "explanation": "A existência só é falsa se não houver porta aberta.",
+        "hints": [
+          "Negar 'existe' exige que nenhum caso satisfaça a propriedade.",
+          "Para não existir porta aberta, nenhuma pode estar aberta.",
+          "A existência só é falsa se não houver porta aberta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Nenhuma porta está aberta",
+          "Alguma porta está fechada",
+          "Todas as portas estão abertas"
+        ],
+        "answer": "Nenhuma porta está aberta",
+        "misconceptions": {
+          "Todas as portas estão abertas": "Esta alternativa não corresponde às condições da pergunta. A existência só é falsa se não houver porta aberta.",
+          "Alguma porta está fechada": "Confira esta alternativa usando a relação pedida. A existência só é falsa se não houver porta aberta."
+        }
+      },
+      {
+        "id": "logica-recuperacao-2-3",
+        "skillId": "logica",
+        "familyId": "logica:learn:contraexemplo",
+        "prompt": "Qual par refuta 'A soma de dois primos é sempre par'?",
+        "explanation": "2 e 7 são primos e somam 9, que é ímpar.",
+        "hints": [
+          "Uma afirmação sobre todos os casos cai com um caso que falha.",
+          "Teste o exemplo na regra completa.",
+          "2 e 7 são primos e somam 9, que é ímpar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3 e 5", "5 e 11", "2 e 7"],
+        "answer": "2 e 7",
+        "misconceptions": {
+          "3 e 5": "Esta alternativa não corresponde às condições da pergunta. 2 e 7 são primos e somam 9, que é ímpar.",
+          "5 e 11": "Confira esta alternativa usando a relação pedida. 2 e 7 são primos e somam 9, que é ímpar."
+        }
+      }
+    ]
+  }
+]

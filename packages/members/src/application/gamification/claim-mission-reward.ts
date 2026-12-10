@@ -9,6 +9,7 @@ import {
   assignWeeklyMissions,
   type MissionAccessPredicate,
   type MissionDef,
+  missionSourceTypes,
   monthlyPeriodKey,
   periodBoundsFor,
   periodKeyFor,
@@ -36,7 +37,13 @@ export async function claimAssignedMissionReward(input: {
           : assignWeeklyMissions(userId, weeklyPeriodKey(today), hasAccess)
   if (!assigned.some((item) => item.slug === mission.slug)) throw new MissionNotFoundError()
   const { from, to } = periodBoundsFor(mission, today),
-    count = await repo.countEventsInPeriod(userId, audience, [mission.goalType], from, to)
+    count = await repo.countEventsInPeriod(
+      userId,
+      audience,
+      missionSourceTypes(mission.goalType),
+      from,
+      to,
+    )
   if (count < mission.target) throw new MissionNotCompletedError()
   const result = await repo.claimMission({
     userId,

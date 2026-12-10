@@ -1,4 +1,6 @@
-import type { CreativeToolId, JourneyLevelSlug, ToolAvailability } from '@sistemazero/core/journey'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { CreativeTool, CreativeToolState } from '@sistemazero/core/creator-tools'
+import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
 import { ExternalLink, Info } from 'lucide-react'
 import Link from 'next/link'
 import { HELP_TOOL_INFO } from '@/lib/help-collections'
@@ -9,7 +11,7 @@ import { HELP_TOOL_INFO } from '@/lib/help-collections'
  * pedido de compra:
  *  - liberada: o atalho "Abrir o Pinta";
  *  - ainda não incluída neste perfil: a frase diz isso e nada mais;
- *  - abre mais adiante na jornada: idem.
+ *  - chega numa próxima faixa: idem.
  * A régua é a MESMA do menu (`getCreativeTools`, resolvida no servidor); a página só
  * mostra o que ela respondeu. `unavailable` (a consulta falhou) não mostra nada: um soluço de
  * rede não pode dizer à criança que ela não tem a ferramenta.
@@ -17,12 +19,13 @@ import { HELP_TOOL_INFO } from '@/lib/help-collections'
 export function HelpToolNotice({
   tool,
   state,
-  requiredLevel,
+  opensAt,
   studioCurriculum,
 }: {
-  tool: CreativeToolId
-  state: ToolAvailability | null
-  requiredLevel?: JourneyLevelSlug | null
+  tool: CreativeTool
+  state: CreativeToolState['state'] | null
+  /** A faixa em que a ferramenta chega (`band-locked`). */
+  opensAt?: AgeBand | null
   studioCurriculum?: 'ready' | 'empty' | 'unavailable'
 }) {
   const info = HELP_TOOL_INFO[tool]
@@ -34,8 +37,8 @@ export function HelpToolNotice({
         role={studioCurriculum === 'unavailable' ? 'status' : undefined}
       >
         {studioCurriculum === 'empty'
-          ? 'Você já conquistou o Estúdio. Os blocos para criar vêm dos seus cursos.'
-          : 'Você já conquistou o Estúdio. Não foi possível consultar seus blocos agora.'}{' '}
+          ? 'O Estúdio já faz parte das suas ferramentas. Os blocos para criar vêm dos seus cursos.'
+          : 'O Estúdio já faz parte das suas ferramentas. Não foi possível consultar seus blocos agora.'}{' '}
         Você pode ler este passo a passo mesmo assim.
       </p>
     )
@@ -56,8 +59,8 @@ export function HelpToolNotice({
     )
   }
   const motivo =
-    state === 'career-locked' && requiredLevel
-      ? `O ${info.label} abre mais adiante na sua jornada.`
+    state === 'band-locked' && opensAt
+      ? `O ${info.label} chega na faixa ${defaultBandName(opensAt)}.`
       : `O ${info.label} ainda não está liberado neste perfil.`
   return (
     <p className="sz-help-tool-notice flex items-start gap-3 rounded-2xl bg-(--band-creme) px-4 py-3 text-foreground text-sm">

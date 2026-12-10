@@ -17,11 +17,11 @@ await runFamiliaComponentBrowser(
     const nav = page.getByRole('navigation', { name: 'De quem são os jogos' })
     assert.equal(
       await nav.getByRole('link', { name: 'De adultos' }).getAttribute('href'),
-      '/criar/mural',
+      '/comunidade/mural',
     )
     const family = nav.getByRole('link', { name: 'Da minha família' })
     assert.equal(await family.getAttribute('aria-current'), 'page')
-    assert.equal(await family.getAttribute('href'), '/criar/mural?aba=familia')
+    assert.equal(await family.getAttribute('href'), '/comunidade/mural?aba=familia')
     await assertFonts()
 
     const games = page.getByRole('listitem').filter({ has: page.getByRole('heading') })

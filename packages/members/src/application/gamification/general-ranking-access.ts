@@ -1,4 +1,6 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { FamilyTierView } from '@sistemazero/core/family-tier'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import type { CourseAudience } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
@@ -51,7 +53,22 @@ export async function generalRankingRefusal(input: FamilyTierRefusalInput): Prom
 
 /** Quem lê as chaves dos pais do perfil (o `ParentControlsService`). */
 export interface RankingVisibilityReader {
-  forChild(userId: string): Promise<{ readonly ranking: boolean }>
+  forChild(userId: string): Promise<{ readonly ranking: boolean | null }>
+}
+
+/**
+ * As duas faixas de quem vê o ranking e a liga: a efetiva (`band`: a turma, o piso ou a idade; decide
+ * com quem a criança disputa) e a pela IDADE (`ageBand`: decide se ela aparece quando os pais não
+ * escolheram, decisão de 07/12/2026). O adulto é Realizador nas duas.
+ */
+export interface RankingBands {
+  readonly band: AgeBand | null
+  readonly ageBand: AgeBand | null
+}
+
+/** Trilhas por faixa (G1): as faixas de quem vê o ranking e a liga. */
+export interface RankingBandReader {
+  bandsOf(userId: string, audience: CourseAudience): Promise<RankingBands>
 }
 
 /**
@@ -64,7 +81,10 @@ export async function assertShownInRanking(
   parentControls: RankingVisibilityReader | undefined,
   userId: string,
   audience: CourseAudience,
+  /** A faixa pela IDADE (o padrão quando os pais não escolheram), nunca a efetiva. */
+  ageBand: AgeBand | null,
 ): Promise<void> {
   if (!parentControls || audience !== 'kids') return
-  if (!(await parentControls.forChild(userId)).ranking) throw new RankingHiddenByParentError()
+  if (!parentRankingShown(await parentControls.forChild(userId), ageBand))
+    throw new RankingHiddenByParentError()
 }

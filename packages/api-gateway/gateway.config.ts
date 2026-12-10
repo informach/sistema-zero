@@ -17,11 +17,14 @@ import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activit
 import { aiGatewayFromEnv } from './src/infrastructure/config/ai-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
+import { bandAuthoringGatewayRoutes } from './src/infrastructure/config/band-authoring-routes'
 import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
+import { canonicalCreationsGatewayRoutes } from './src/infrastructure/config/canonical-creations-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { creationSourceCutAdminGatewayRoutes } from './src/infrastructure/config/creation-source-cut-admin-routes'
 import { earlyExitAuthorityGatewayRoutes } from './src/infrastructure/config/early-exit-authority-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
@@ -43,6 +46,7 @@ import type { GatewayConfigInput } from './src/infrastructure/config/gateway-con
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import { learningHistoryGatewayRoutes } from './src/infrastructure/config/learning-history-routes'
+import { multiplayerGatewayFromEnv } from './src/infrastructure/config/multiplayer-routes'
 import {
   PARENT_REPORT_SOURCE_ROUTE_ID,
   parentReportGatewayRoutes,
@@ -51,7 +55,16 @@ import {
   pintaCausalRoutes,
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
+import { profileMergeGatewayRoutes } from './src/infrastructure/config/profile-merge-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
+import {
+  schoolLessonCreationsGatewayRoutes,
+  schoolLessonDeliveriesGatewayRoutes,
+} from './src/infrastructure/config/school-lesson-creations-routes'
+import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
+import { schoolOriginLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-creations-routes'
+import { schoolOriginLessonDeliveriesGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-deliveries-routes'
+import { schoolWallRuntimeGatewayRoutes } from './src/infrastructure/config/school-wall-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
   supportChannelsHelpdeskRoutes,
@@ -995,9 +1008,9 @@ const config: GatewayConfigInput = {
       ],
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
-      // Lote 14 (Famílias e Escolas): o `enroll-existing-plan` (conferir a inscrição + ler o plano +
-      // confirmar no `institutions`, que cria o perfil e o vínculo no auth) e o `status` com a
-      // confirmação depois do pagamento passam dos 15 s de sempre.
+      // Lote 15 (Famílias e Escolas): o `status` e o `pay` com a conclusão da troca de plano depois
+      // do pagamento (cancelar a assinatura antiga) passam dos 15 s de sempre. O `enroll-existing-plan`
+      // do lote 14 saiu no E1 do Sistema Zero Escola (04/12/2026); o prazo fica.
       timeoutMs: 45_000,
     },
     {
@@ -1517,6 +1530,19 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // Virada, lote V3b ("exclusão sem trava"): o que o prepare responderia, só lendo (sem bloquear
+    // a conta nem gravar nada). O painel confere aqui primeiro. Mesmo papel do prepare; 5
+    // segmentos, literal `eligibility` (GET) não colide com `prepare` (POST).
+    {
+      id: 'auth-admin-user-deletion-eligibility',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/users/:id/deletion/eligibility',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     // Hidratação de identidade em LOTE (≤100 ids) — usada pelo painel admin (área de
     // membros lista userIds e precisa de nome/email). Leitura → superadmin/admin/staff.
     {
@@ -1653,6 +1679,8 @@ const config: GatewayConfigInput = {
     ...familyIdentityGatewayRoutes(authInternalTransforms),
     ...familyMembershipGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
+    // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
+    ...profileMergeGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],
@@ -1707,6 +1735,30 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Suporte na área da criança (08/12/2026): a sessão de suporte da conta de um responsável lista
+    // as crianças convertidas e entra, só para olhar, na que tem a autorização `support_access`. O
+    // Auth confere a sessão de suporte, a guarda e a autorização; a entrada emite uma sessão também
+    // de leitura (controle permitido em `impersonation-write`).
+    {
+      id: 'auth-support-children',
+      methods: ['GET'],
+      pathPattern: '/auth/support/children',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'auth-support-child-view',
+      methods: ['POST'],
+      pathPattern: '/auth/support/children/:id/view',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
     },
     // Os irmãos da criança na sessão de PERFIL (Arquipélago, fase3-12): só id e nome dos outros
     // perfis ativos da mesma conta, para o BFF pôr o nome nos recordes e nas visitas do jogo. O
@@ -1876,8 +1928,12 @@ const config: GatewayConfigInput = {
     }),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
+    // E6 (Sistema Zero Escola): gravar as referências da BNCC da aula (editor de curso do Admin).
+    ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
+    ...bandAuthoringGatewayRoutes(membersInternalTransforms),
     ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
     ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...familyRiderReviewGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
@@ -1889,6 +1945,8 @@ const config: GatewayConfigInput = {
     ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
+    // Virada das criações, lote V7b-admin: a página "Virada das criações" do Admin.
+    ...creationSourceCutAdminGatewayRoutes(membersInternalTransforms),
     ...conversationHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
@@ -2124,6 +2182,20 @@ const config: GatewayConfigInput = {
       authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    // A troca excepcional de um lugar da turma exclusiva depois do início: só a administração,
+    // com o motivo gravado na turma, e auditada aqui também.
+    {
+      id: 'members-admin-live-group-slot-recover',
+      methods: ['POST'],
+      pathPattern: '/members/admin/live/cohorts/:id/group/slots/:slotId/recover',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4096,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
     {
@@ -2453,150 +2525,6 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-adult-journey',
-      methods: ['GET'],
-      pathPattern: '/members/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    ...['/members/journey/masteries', '/members/journey/masteries/evidence'].map(
-      (pathPattern, index): GatewayConfigInput['routes'][number] => ({
-        id: `members-masteries-read-${index}`,
-        methods: ['GET'],
-        pathPattern,
-        service: 'members',
-        auth: { required: true, mode: 'any', strategies: ['jwt'] },
-        authorize: { statuses: ['active'] },
-        transforms: membersInternalTransforms,
-        rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-      }),
-    ),
-    {
-      id: 'members-masteries-submit',
-      methods: ['POST'],
-      pathPattern: '/members/journey/masteries/:areaId/levels/:level/submissions',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 16 * 1024,
-    },
-    ...[
-      '/members/admin/journey/masteries/submissions',
-      '/members/admin/journey/masteries/submissions/:id',
-    ].map((pathPattern, index): GatewayConfigInput['routes'][number] => ({
-      id: `members-masteries-admin-read-${index}`,
-      methods: ['GET'],
-      pathPattern,
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    })),
-    {
-      id: 'members-masteries-review',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/masteries/submissions/:id/review',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 64 * 1024,
-    },
-    {
-      id: 'members-admin-adult-journey',
-      methods: ['GET', 'PUT'],
-      pathPattern: '/members/admin/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    // Kids global policy: read/preview by staff; publication only by own Admin account
-    // (Members also rejects profile/impersonation/context identities before persistence).
-    {
-      id: 'members-admin-kids-journey-policy',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-history',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids/history',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-preview',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preview',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-prepare',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-preparation',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-advance',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id/advance',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-publish',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id/publish',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
     },
     {
       id: 'members-gamification-me',
@@ -3623,6 +3551,21 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 20, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
       maxBodyBytes: 16384,
     },
+    // C1 (Sistema Zero Escola): os rascunhos da aula do tablet pelo transporte privado do BFF.
+    ...schoolLessonCreationsGatewayRoutes(membersInternalTransforms),
+    // C2b: a entrega do desenho do Pinta do crachá, do objeto canônico do C1 (só o BFF, por HMAC).
+    ...schoolLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // C3b: os rascunhos da aula em casa do perfil assumido da escola (só o BFF, por HMAC).
+    ...schoolOriginLessonCreationsGatewayRoutes(membersInternalTransforms),
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (só o BFF, por HMAC).
+    ...schoolOriginLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // Virada, lote V5: os transportes canônicos de todo sujeito (ferramentas livres, grafo causal do
+    // Pinta e rascunhos da aula), só o BFF por HMAC, escuros antes da V7 (o Members recusa fora de
+    // `canonical`).
+    ...canonicalCreationsGatewayRoutes(membersInternalTransforms),
+    // D2: o ambiente Python do jogo do mural da escola (só o BFF, por HMAC; o Members confere a
+    // fonte de agora). As outras rotas do mural ficam com o módulo do serviço das escolas.
+    ...schoolWallRuntimeGatewayRoutes(membersInternalTransforms),
     {
       id: 'members-gallery-prepare',
       methods: ['POST'],
@@ -4063,16 +4006,16 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/members/webhooks/grant-manual',
       service: 'members',
-      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) e, desde o lote 16
-      // de Famílias e Escolas, o institutions (cada mês do plano de cortesia) chamam. Sem a
-      // allowlist, qualquer consumer HMAC do registry (auth/fiscal/members/marketing, que só
-      // mandam e-mail) alcançaria a concessão com assinatura válida. A borda não confere se o
-      // consumidor existe: na produção, sem o consumidor `institutions`, nada muda.
+      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) chama. O institutions
+      // (cada mês do plano de cortesia, lote 16 de Famílias e Escolas) saiu no E1 do Sistema Zero
+      // Escola (04/12/2026). Sem a allowlist, qualquer consumer HMAC do registry
+      // (auth/fiscal/members/marketing, que só mandam e-mail) alcançaria a concessão com
+      // assinatura válida.
       auth: {
         required: true,
         mode: 'any',
         strategies: ['hmac'],
-        allowedConsumers: ['referrals', 'institutions'],
+        allowedConsumers: ['referrals'],
       },
       upstreamAuth: 'resign',
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
@@ -4132,6 +4075,31 @@ const config: GatewayConfigInput = {
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Trilhas por faixa (U4): o placar de cada faixa para a equipe ("XP e liga"): o ranking do
+      // mês (ou a semana) como as crianças veem, mais quem está fora e o motivo. Só leitura.
+      id: 'members-admin-gamification-band-scoreboard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/gamification/band-scoreboard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Trilhas por faixa (U4): a ficha da criança, aba "Trilhas e conquistas" (XP, moedas,
+      // sequência, liga, trilhas e conquistas). Só leitura; 5 segmentos, não colide com as
+      // leituras `/learners/:subjectKind/:subjectId/*` (6 segmentos).
+      id: 'members-admin-learner-scorecard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/learner-scorecards/:profileId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       // Uso das ferramentas (Pensa/Pinta/Estúdio + Clube/Mural via hub best-effort)
@@ -4379,19 +4347,6 @@ const config: GatewayConfigInput = {
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: 2_000_000,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-studio-mastery-review-runtime',
-      methods: ['POST'],
-      pathPattern: '/members/admin/studio/mastery-review-runtime',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      // Browser body remains identity-only (4 KiB in the BFF). The server adds
-      // up to 128 exact-key signed asset references, never project/source bytes.
-      maxBodyBytes: 2 * 1024 * 1024,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     // "Já conferi esta entrega" (`/studio-submissions/:blockId/:userId/review`).
@@ -4724,6 +4679,19 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // Virada, lote V3b ("exclusão sem trava"): a conferência prévia da purga acima, só leitura.
+    // O Admin chama ANTES de bloquear a conta no Auth; a recusa volta igual. Mesmo papel da purga.
+    // 6 segmentos, literal `deletion-preflight`: não colide com a purga (5 seg, DELETE).
+    {
+      id: 'members-admin-user-purge-preflight',
+      methods: ['GET'],
+      pathPattern: '/members/admin/users/:id/data/deletion-preflight',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-activity-demo-private-claim',
       methods: ['POST'],
@@ -4758,6 +4726,54 @@ const config: GatewayConfigInput = {
       id: 'members-activity-demo-private-fail',
       methods: ['POST'],
       pathPattern: '/members/internal/activity-demo-private/fail',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-claim',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/claim',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-confirm',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/confirm',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-fail',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/fail',
       service: 'members',
       auth: {
         required: true,
@@ -5372,6 +5388,102 @@ const config: GatewayConfigInput = {
       },
       transforms: hubInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-claim',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/claim',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-complete',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/complete',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-fail',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/fail',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-claim',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/claim',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-complete',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/complete',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-fail',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/fail',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     // Jornada do aluno: agregado dos próprios jogos no Mural (publicados + jogadas).
     {
@@ -6283,12 +6395,12 @@ if (ARQUIPELAGO_URL) {
 // tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Lote 11: o
 // consumidor HMAC `institutions` (INSTITUTIONS_HMAC_SECRET, o MESMO do serviço; opcional, fora do
 // PROD_REQUIRED_SECRETS) e as rotas internas de vínculo do auth, com o token interno do auth.
-// Lote 16: a rota interna do members que conta as famílias pagantes pelo código mora no módulo
-// (só existe com o serviço) e leva o token interno do members.
+// Lote 16: a rota interna do members que contava as famílias pagantes pelo código saiu no E1
+// (04/12/2026), com o plano de cortesia.
 // Lote 17: a sincronização do mural (`PUT /hub/internal/institution-walls/:id`) e a moderação
 // da instituição (`/hub/institution/:id/...`) também moram no módulo, com o token interno do hub.
-// Lote 18: as leituras internas do members para a tarefa e o plano (os conjuntos usáveis e as
-// evidências de vários perfis) moram no módulo, com o token interno do members.
+// Lote 18: as leituras internas do members para a tarefa (os conjuntos usáveis e as evidências
+// de vários perfis) moram no módulo, com o token interno do members.
 const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
   authTransforms: authInternalTransforms,
   membersTransforms: membersInternalTransforms,
@@ -6308,6 +6420,18 @@ const ai = aiGatewayFromEnv(process.env, sharedResilience, console.warn)
 if (ai) {
   config.services.ai = ai.service
   config.routes.push(...ai.routes)
+}
+
+// Multiplayer (@sistemazero/multiplayer), lote 6.3 (MP-20). SEM default: sem MULTIPLAYER_URL o
+// serviço, as rotas e o socket não existem (o portão RAILWAY_MULTIPLAYER_SERVICE_ID fecha o
+// serviço; a produção não tem a variável). Durante a construção, só a equipe alcança. O token
+// interno DEVE bater com o INTERNAL_API_TOKEN do serviço; MULTIPLAYER_SOCKET_ORIGINS são as
+// origens https exatas que podem abrir o socket.
+const multiplayer = multiplayerGatewayFromEnv(process.env, sharedResilience, console.warn)
+if (multiplayer) {
+  config.services.multiplayer = multiplayer.service
+  config.routes.push(...multiplayer.routes)
+  config.sockets = [...(config.sockets ?? []), multiplayer.socket]
 }
 
 // O Helpdesk compartilha suporte e casos de privacidade/segurança nas mesmas rotas.

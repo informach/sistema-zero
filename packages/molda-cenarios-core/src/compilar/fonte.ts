@@ -1,4 +1,4 @@
-import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import { z } from 'zod'
 import type { DocumentoDeCenario } from '../v2/documento'
 import { IdentificadorDeCenarioSchema } from '../v2/entidades-schema'

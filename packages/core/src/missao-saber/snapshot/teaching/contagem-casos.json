@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "contagem-casos-1",
+    "version": 1,
+    "title": "Multiplicar possibilidades",
+    "skillId": "contagem-casos",
+    "objective": "Usar o princípio multiplicativo em escolhas sucessivas.",
+    "introduction": "Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa. A pergunta certa é: quantas opções sobram em cada etapa?",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contagem-casos-1-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:principio-multiplicativo",
+        "prompt": "Um lanche tem 3 opções de pão e 4 de recheio. Quantos lanches diferentes podem ser montados com um pão e um recheio?",
+        "explanation": "3 × 4 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 3 × 4 = 12."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou as opções; escolhas sucessivas se multiplicam."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-1-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:principio-multiplicativo",
+        "prompt": "Quantas senhas de 3 algarismos podem ser formadas usando só os algarismos 1, 2 e 3, podendo repetir?",
+        "explanation": "3 × 3 × 3 = 27.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 3 × 3 × 3 = 27."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9", "6", "27"],
+        "answer": "27",
+        "misconceptions": {
+          "6": "6 é a contagem sem repetição: 3 × 2 × 1. 3 × 3 × 3 = 27.",
+          "9": "9 conta só duas posições. 3 × 3 × 3 = 27."
+        }
+      },
+      {
+        "id": "contagem-casos-1-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:permutacao-simples",
+        "prompt": "De quantas maneiras 4 amigos podem sentar em 4 cadeiras em fila?",
+        "explanation": "4 × 3 × 2 × 1 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 4 × 3 × 2 × 1 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "4 × 4 permitiria a mesma pessoa em duas cadeiras."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-1-4",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:algarismos-distintos",
+        "prompt": "Quantos números de 2 algarismos distintos podem ser formados com 1, 2, 3, 4 e 5?",
+        "explanation": "5 opções para a dezena e 4 para a unidade: 5 × 4 = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 5 opções para a dezena e 4 para a unidade: 5 × 4 = 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "25", "10"],
+        "answer": "20",
+        "misconceptions": {
+          "10": "10 é o número de pares sem ordem; aqui 12 e 21 são números diferentes. 5 opções para a dezena e 4 para a unidade: 5 × 4 = 20.",
+          "25": "25 permite repetir o algarismo. 5 opções para a dezena e 4 para a unidade: 5 × 4 = 20."
+        }
+      },
+      {
+        "id": "contagem-casos-1-5",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:principio-multiplicativo",
+        "prompt": "Uma bandeira tem 3 faixas horizontais que devem ter cores diferentes, escolhidas entre 5 cores. Quantas bandeiras são possíveis?",
+        "explanation": "5 × 4 × 3 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 5 × 4 × 3 = 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 125,
+            "feedback": "5 × 5 × 5 permitiria repetir cores; as três faixas precisam ser diferentes."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-1-6",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:principio-multiplicativo",
+        "prompt": "Um restaurante oferece 4 entradas, 6 pratos e 3 sobremesas. Quem escolhe uma opção de cada tipo tem quantas refeições possíveis?",
+        "explanation": "4 × 6 × 3 = 72.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 4 × 6 × 3 = 72."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["13", "24", "72"],
+        "answer": "72",
+        "misconceptions": {
+          "13": "13 soma as opções em vez de multiplicar. 4 × 6 × 3 = 72.",
+          "24": "24 esquece as sobremesas. 4 × 6 × 3 = 72."
+        }
+      },
+      {
+        "id": "contagem-casos-1-7",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:contagem-com-restricao",
+        "prompt": "Quantos números de três algarismos são pares e começam com 7?",
+        "explanation": "Centena fixa 7; dezena qualquer (10 opções); unidade par (0, 2, 4, 6, 8: 5 opções): 1 × 10 × 5 = 50.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. Centena fixa 7; dezena qualquer (10 opções); unidade par (0, 2, 4, 6, 8: 5 opções): 1 × 10 × 5 = 50."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 50,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 45,
+            "feedback": "Excluiu o zero da dezena, mas 702 e 708 valem."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-1-8",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:principio-multiplicativo",
+        "prompt": "Quantas placas com 2 letras (de um alfabeto de 26) seguidas de 2 algarismos existem, com repetição permitida?",
+        "explanation": "26 × 26 × 10 × 10 = 67.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa.",
+          "Confira cada etapa. 26 × 26 × 10 × 10 = 67.600."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["776", "6.760", "67.600"],
+        "answer": "67.600",
+        "misconceptions": {
+          "776": "776 soma as combinações de letras (676) com as de algarismos (100) em vez de multiplicar. 26 × 26 × 10 × 10 = 67.600.",
+          "6.760": "6.760 usa só um algarismo. 26 × 26 × 10 × 10 = 67.600."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contagem-casos-2",
+    "version": 1,
+    "title": "Separar em casos",
+    "skillId": "contagem-casos",
+    "objective": "Contar dividindo em casos que não se misturam e usando o complementar.",
+    "introduction": "Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some. Às vezes é mais fácil contar o que não serve e tirar do total.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-casos-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contagem-casos-2-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:casos-com-sobreposicao",
+        "prompt": "Quantos números de 1 a 100 têm o algarismo 7?",
+        "explanation": "Com 7 nas unidades: 10 números; com 7 nas dezenas: 10; o 77 está nos dois grupos: 10 + 10 − 1 = 19.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. Com 7 nas unidades: 10 números; com 7 nas dezenas: 10; o 77 está nos dois grupos: 10 + 10 − 1 = 19."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 19,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "Contou o 77 duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-2-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:listar-casos",
+        "prompt": "Quantos números de dois algarismos têm a soma dos algarismos igual a 9?",
+        "explanation": "18, 27, 36, 45, 54, 63, 72, 81 e 90: nove números; 09 tem um algarismo só.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. 18, 27, 36, 45, 54, 63, 72, 81 e 90: nove números; 09 tem um algarismo só."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["10", "8", "9"],
+        "answer": "9",
+        "misconceptions": {
+          "8": "8 esquece o 90. 18, 27, 36, 45, 54, 63, 72, 81 e 90: nove números; 09 tem um algarismo só.",
+          "10": "10 conta o 09, que não tem dois algarismos. 18, 27, 36, 45, 54, 63, 72, 81 e 90: nove números; 09 tem um algarismo só."
+        }
+      },
+      {
+        "id": "contagem-casos-2-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:listar-casos",
+        "prompt": "De quantas maneiras é possível pagar exatamente R$ 10 usando apenas notas de R$ 2 e de R$ 5?",
+        "explanation": "Cinco notas de 2, ou duas notas de 5. Com uma nota de 5 sobram 5 reais, que não se pagam com notas de 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. Cinco notas de 2, ou duas notas de 5. Com uma nota de 5 sobram 5 reais, que não se pagam com notas de 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Uma nota de 5 mais notas de 2 nunca dá 10."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-2-4",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:listar-casos",
+        "prompt": "Quantos triângulos diferentes com lados de medidas inteiras têm perímetro 9?",
+        "explanation": "(1, 4, 4), (2, 3, 4) e (3, 3, 3). O trio (2, 2, 5) não fecha, pois 2 + 2 < 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. (1, 4, 4), (2, 3, 4) e (3, 3, 3). O trio (2, 2, 5) não fecha, pois 2 + 2 < 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2", "4", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "2 esquece um dos três casos válidos. (1, 4, 4), (2, 3, 4) e (3, 3, 3). O trio (2, 2, 5) não fecha, pois 2 + 2 < 5.",
+          "4": "4 conta (2, 2, 5), que não forma triângulo. (1, 4, 4), (2, 3, 4) e (3, 3, 3). O trio (2, 2, 5) não fecha, pois 2 + 2 < 5."
+        }
+      },
+      {
+        "id": "contagem-casos-2-5",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:casos-com-sobreposicao",
+        "prompt": "Quantos números de 1 a 50 são múltiplos de 3 ou de 5?",
+        "explanation": "Múltiplos de 3: 16; de 5: 10; de 15 (contados duas vezes): 3. Total 16 + 10 − 3 = 23.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. Múltiplos de 3: 16; de 5: 10; de 15 (contados duas vezes): 3. Total 16 + 10 − 3 = 23."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 23,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 26,
+            "feedback": "Somou sem descontar os múltiplos de 15."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-2-6",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:casos-com-sobreposicao",
+        "prompt": "Em uma sala há 30 alunos: 18 gostam de futebol, 15 de vôlei e 8 gostam dos dois. Quantos não gostam de nenhum dos dois?",
+        "explanation": "Gostam de pelo menos um: 18 + 15 − 8 = 25; sobram 30 − 25 = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. Gostam de pelo menos um: 18 + 15 − 8 = 25; sobram 30 − 25 = 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["13", "5", "3"],
+        "answer": "5",
+        "misconceptions": {
+          "3": "3 vem de 33 − 30, mas 33 conta duas vezes quem gosta dos dois. Gostam de pelo menos um: 18 + 15 − 8 = 25; sobram 30 − 25 = 5.",
+          "13": "13 desconta os 8 duas vezes. Gostam de pelo menos um: 18 + 15 − 8 = 25; sobram 30 − 25 = 5."
+        }
+      },
+      {
+        "id": "contagem-casos-2-7",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:listar-casos",
+        "prompt": "Quantos quadrados, de qualquer tamanho, podem ser vistos em um tabuleiro 3 × 3?",
+        "explanation": "9 quadrados de lado 1, 4 de lado 2 e 1 de lado 3: 14.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. 9 quadrados de lado 1, 4 de lado 2 e 1 de lado 3: 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Contou só os quadradinhos de lado 1."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-2-8",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:listar-casos",
+        "prompt": "Quantos números inteiros de 10 a 99 têm os dois algarismos iguais?",
+        "explanation": "11, 22, ..., 99: nove números.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some.",
+          "Confira cada etapa. 11, 22, ..., 99: nove números."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["90", "10", "9"],
+        "answer": "9",
+        "misconceptions": {
+          "10": "10 conta o 00, que não está entre 10 e 99. 11, 22, ..., 99: nove números.",
+          "90": "90 é o total de números de dois algarismos. 11, 22, ..., 99: nove números."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contagem-casos-3",
+    "version": 1,
+    "title": "Arranjos e ordem",
+    "skillId": "contagem-casos",
+    "objective": "Contar filas e anagramas, com e sem restrições.",
+    "introduction": "Quando a ordem importa, cada posição é uma etapa. Com restrição, comece pela posição mais limitada; com elementos que precisam ficar juntos, trate-os como um bloco.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-casos-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contagem-casos-3-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:permutacao-simples",
+        "prompt": "De quantas maneiras 5 livros diferentes podem ser colocados em fila em uma prateleira?",
+        "explanation": "5 × 4 × 3 × 2 × 1 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. 5 × 4 × 3 × 2 × 1 = 120."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "5 × 5 repetiria livros em posições diferentes."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-3-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:arranjo",
+        "prompt": "De quantas maneiras podem ser definidos o 1º, o 2º e o 3º lugares em uma corrida com 6 participantes?",
+        "explanation": "6 × 5 × 4 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. 6 × 5 × 4 = 120."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "216", "120"],
+        "answer": "120",
+        "misconceptions": {
+          "20": "20 ignora a ordem dos lugares. 6 × 5 × 4 = 120.",
+          "216": "216 permitiria a mesma pessoa em dois lugares. 6 × 5 × 4 = 120."
+        }
+      },
+      {
+        "id": "contagem-casos-3-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:anagramas",
+        "prompt": "Quantos anagramas tem a palavra LIVRO?",
+        "explanation": "5 letras diferentes: 5 × 4 × 3 × 2 × 1 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. 5 letras diferentes: 5 × 4 × 3 × 2 × 1 = 120."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "5 × 5 não é o número de ordens de 5 letras."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-3-4",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:anagramas",
+        "prompt": "Quantos anagramas da palavra BOLA começam com vogal?",
+        "explanation": "Primeira letra O ou A (2 opções) e as outras 3 em qualquer ordem (6): 2 × 6 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. Primeira letra O ou A (2 opções) e as outras 3 em qualquer ordem (6): 2 × 6 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["24", "12", "6"],
+        "answer": "12",
+        "misconceptions": {
+          "6": "6 fixa uma única vogal na frente. Primeira letra O ou A (2 opções) e as outras 3 em qualquer ordem (6): 2 × 6 = 12.",
+          "24": "24 é o total de anagramas, sem a restrição. Primeira letra O ou A (2 opções) e as outras 3 em qualquer ordem (6): 2 × 6 = 12."
+        }
+      },
+      {
+        "id": "contagem-casos-3-5",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:bloco-junto",
+        "prompt": "De quantas maneiras 4 pessoas podem sentar em fila se Ana e Beto querem ficar lado a lado?",
+        "explanation": "Junte Ana e Beto em um bloco: 3 blocos em 6 ordens, e o bloco tem 2 ordens internas: 6 × 2 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. Junte Ana e Beto em um bloco: 3 blocos em 6 ordens, e o bloco tem 2 ordens internas: 6 × 2 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Esqueceu que Ana e Beto podem trocar de lugar dentro do bloco."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-3-6",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:algarismos-distintos",
+        "prompt": "Quantos números de 3 algarismos distintos podem ser formados com 0, 1, 2, 3 e 4?",
+        "explanation": "Centena: 4 opções (não pode ser 0); dezena: 4 restantes; unidade: 3. 4 × 4 × 3 = 48.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. Centena: 4 opções (não pode ser 0); dezena: 4 restantes; unidade: 3. 4 × 4 × 3 = 48."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["100", "48", "60"],
+        "answer": "48",
+        "misconceptions": {
+          "60": "60 permite começar com 0, o que não dá um número de 3 algarismos. Centena: 4 opções (não pode ser 0); dezena: 4 restantes; unidade: 3. 4 × 4 × 3 = 48.",
+          "100": "100 é 4 × 5 × 5: permite repetir algarismos. Centena: 4 opções (não pode ser 0); dezena: 4 restantes; unidade: 3. 4 × 4 × 3 = 48."
+        }
+      },
+      {
+        "id": "contagem-casos-3-7",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:anagramas",
+        "prompt": "Quantos anagramas tem a palavra ARARA?",
+        "explanation": "5 letras, com A repetido 3 vezes e R 2 vezes: 120 ÷ (6 × 2) = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. 5 letras, com A repetido 3 vezes e R 2 vezes: 120 ÷ (6 × 2) = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 120,
+            "feedback": "Tratou letras iguais como se fossem diferentes."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-3-8",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:bloco-junto",
+        "prompt": "De quantas maneiras 3 casais podem sentar em 6 cadeiras em fila de modo que cada casal fique junto?",
+        "explanation": "3 blocos em 6 ordens; cada bloco tem 2 ordens internas: 6 × 2 × 2 × 2 = 48.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
+          "Confira cada etapa. 3 blocos em 6 ordens; cada bloco tem 2 ordens internas: 6 × 2 × 2 × 2 = 48."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "48", "720"],
+        "answer": "48",
+        "misconceptions": {
+          "6": "6 esquece as trocas dentro de cada casal. 3 blocos em 6 ordens; cada bloco tem 2 ordens internas: 6 × 2 × 2 × 2 = 48.",
+          "720": "720 é sem nenhuma restrição. 3 blocos em 6 ordens; cada bloco tem 2 ordens internas: 6 × 2 × 2 × 2 = 48."
+        }
+      },
+      {
+        "id": "contagem-casos-3-9",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:metodo-organizado",
+        "prompt": "Organize um método para contar possibilidades sem esquecer nem repetir.",
+        "explanation": "Primeiro definimos o que conta como possibilidade, depois estruturamos em etapas ou casos; multiplicamos e somamos e conferimos com uma lista pequena.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Entender o que é uma possibilidade e se a ordem importa → Dividir em etapas sucessivas ou em casos que não se misturam → Multiplicar as etapas e somar os casos → Conferir com um caso pequeno listado à mão."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Dividir em etapas sucessivas ou em casos que não se misturam"
+          },
+          {
+            "id": "solve",
+            "label": "Multiplicar as etapas e somar os casos"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir com um caso pequeno listado à mão"
+          },
+          {
+            "id": "understand",
+            "label": "Entender o que é uma possibilidade e se a ordem importa"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-casos-3-10",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:argumentacao-1",
+        "prompt": "Explique por que o número de maneiras de escolher 2 pessoas entre 5 é 10 e não 20, usando a ideia de ordem.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a distinção entre escolhas com ordem e sem ordem.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Escolhendo em ordem há 5 × 4 = 20 possibilidades, mas a dupla Ana e Beto é a mesma que Beto e Ana. Cada dupla aparece 2 vezes na contagem ordenada, então o número de duplas é 20 ÷ 2 = 10."
+      }
+    ]
+  },
+  {
+    "id": "contagem-casos-4",
+    "version": 1,
+    "title": "Escolher sem ordem",
+    "skillId": "contagem-casos",
+    "objective": "Contar escolhas em que a ordem não importa.",
+    "introduction": "Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes. Divida pelo número de ordens de cada grupo, ou pense em pares: n × (n − 1) ÷ 2.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-casos-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contagem-casos-4-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Em uma reunião com 8 pessoas, cada uma cumprimenta todas as outras exatamente uma vez. Quantos cumprimentos acontecem?",
+        "explanation": "8 × 7 ÷ 2 = 28: cada cumprimento envolve duas pessoas e não pode ser contado duas vezes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 8 × 7 ÷ 2 = 28: cada cumprimento envolve duas pessoas e não pode ser contado duas vezes."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 28,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 56,
+            "feedback": "Contou cada cumprimento duas vezes, uma para cada pessoa."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-4-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "De quantas maneiras podemos escolher 2 frutas diferentes entre 5 tipos?",
+        "explanation": "5 × 4 ÷ 2 = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 5 × 4 ÷ 2 = 10."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "25", "10"],
+        "answer": "10",
+        "misconceptions": {
+          "20": "20 conta a ordem da escolha. 5 × 4 ÷ 2 = 10.",
+          "25": "25 permite repetir a fruta e conta a ordem. 5 × 4 ÷ 2 = 10."
+        }
+      },
+      {
+        "id": "contagem-casos-4-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Quantas diagonais tem um hexágono?",
+        "explanation": "De cada um dos 6 vértices saem 3 diagonais, e cada diagonal é contada duas vezes: 6 × 3 ÷ 2 = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. De cada um dos 6 vértices saem 3 diagonais, e cada diagonal é contada duas vezes: 6 × 3 ÷ 2 = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "Contou cada diagonal pelas duas pontas."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-4-4",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:combinacao-de-tres",
+        "prompt": "Uma comissão de 3 alunos será escolhida entre 6. Quantas comissões diferentes são possíveis?",
+        "explanation": "6 × 5 × 4 conta cada comissão 6 vezes (as ordens de 3 pessoas): 120 ÷ 6 = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 6 × 5 × 4 conta cada comissão 6 vezes (as ordens de 3 pessoas): 120 ÷ 6 = 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "120", "18"],
+        "answer": "20",
+        "misconceptions": {
+          "18": "18 é 6 × 3, sem relação com a escolha. 6 × 5 × 4 conta cada comissão 6 vezes (as ordens de 3 pessoas): 120 ÷ 6 = 20.",
+          "120": "120 conta a ordem em que os alunos são escolhidos. 6 × 5 × 4 conta cada comissão 6 vezes (as ordens de 3 pessoas): 120 ÷ 6 = 20."
+        }
+      },
+      {
+        "id": "contagem-casos-4-5",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Quantos segmentos podem ser traçados ligando dois a dois 7 pontos, sem três deles alinhados?",
+        "explanation": "7 × 6 ÷ 2 = 21.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 7 × 6 ÷ 2 = 21."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 42,
+            "feedback": "Contou cada segmento pelas duas pontas."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-4-6",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Quantos subconjuntos com exatamente 2 elementos tem o conjunto {a, b, c, d}?",
+        "explanation": "4 × 3 ÷ 2 = 6: {a,b}, {a,c}, {a,d}, {b,c}, {b,d}, {c,d}.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 4 × 3 ÷ 2 = 6: {a,b}, {a,c}, {a,d}, {b,c}, {b,d}, {c,d}."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "8", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "8": "8 é 2 × 4, sem relação com pares. 4 × 3 ÷ 2 = 6: {a,b}, {a,c}, {a,d}, {b,c}, {b,d}, {c,d}.",
+          "12": "12 conta os pares em ordem, como (a, b) e (b, a). 4 × 3 ÷ 2 = 6: {a,b}, {a,c}, {a,d}, {b,c}, {b,d}, {c,d}."
+        }
+      },
+      {
+        "id": "contagem-casos-4-7",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Em um campeonato, cada time joga uma vez contra cada um dos outros. Com 10 times, quantos jogos há?",
+        "explanation": "10 × 9 ÷ 2 = 45.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 10 × 9 ÷ 2 = 45."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 90,
+            "feedback": "Contou ida e volta, mas cada dupla joga só uma vez."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-4-8",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Uma pizzaria oferece 6 sabores. Quantas pizzas de dois sabores diferentes podem ser pedidas?",
+        "explanation": "6 × 5 ÷ 2 = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes.",
+          "Confira cada etapa. 6 × 5 ÷ 2 = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["36", "30", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "30": "30 conta a ordem dos sabores, mas meio a meio é a mesma pizza. 6 × 5 ÷ 2 = 15.",
+          "36": "36 permite repetir o sabor e conta a ordem. 6 × 5 ÷ 2 = 15."
+        }
+      },
+      {
+        "id": "contagem-casos-4-9",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Escolher sem ordem”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-casos-4-10",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:argumentacao-2",
+        "prompt": "Um colega diz que há 100 números de dois algarismos diferentes porque 10 × 10 = 100. Explique o erro e dê a contagem correta.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a distinção entre escolhas com ordem e sem ordem.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "10 × 10 permite o 0 na dezena (como 07, que não tem dois algarismos) e permite repetir o algarismo (como 33). Dezena: 9 opções (1 a 9); unidade: 9 opções, qualquer algarismo diferente da dezena. Total 9 × 9 = 81."
+      }
+    ]
+  },
+  {
+    "id": "contagem-casos-5",
+    "version": 1,
+    "title": "Contagem para argumentar",
+    "skillId": "contagem-casos",
+    "objective": "Combinar princípios de contagem em problemas de várias etapas.",
+    "introduction": "Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições. Confira sempre em um exemplo pequeno que dá para listar à mão.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["contagem-casos-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "contagem-casos-5-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:caminhos-na-malha",
+        "prompt": "Em uma malha quadriculada, para ir de um ponto A a um ponto B andando só para a direita ou para cima, são necessários 3 passos para a direita e 2 para cima. Quantos caminhos diferentes existem?",
+        "explanation": "Basta escolher em quais 2 dos 5 passos vamos para cima: 5 × 4 ÷ 2 = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. Basta escolher em quais 2 dos 5 passos vamos para cima: 5 × 4 ÷ 2 = 10."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "5", "10"],
+        "answer": "10",
+        "misconceptions": {
+          "5": "5 é o número de passos, não de caminhos. Basta escolher em quais 2 dos 5 passos vamos para cima: 5 × 4 ÷ 2 = 10.",
+          "6": "6 é 3 × 2, sem relação com a escolha das posições dos passos. Basta escolher em quais 2 dos 5 passos vamos para cima: 5 × 4 ÷ 2 = 10."
+        }
+      },
+      {
+        "id": "contagem-casos-5-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:complementar",
+        "prompt": "Quantos números de 1 a 1.000 não são divisíveis nem por 2 nem por 5?",
+        "explanation": "Divisíveis por 2: 500; por 5: 200; por 10 (contados duas vezes): 100. Divisíveis por 2 ou 5: 600; restam 400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. Divisíveis por 2: 500; por 5: 200; por 10 (contados duas vezes): 100. Divisíveis por 2 ou 5: 600; restam 400."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "Subtraiu 700 sem descontar os múltiplos de 10 contados duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-5-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:principio-multiplicativo",
+        "prompt": "Quantos números de 4 algarismos têm todos os algarismos ímpares?",
+        "explanation": "5 opções (1, 3, 5, 7, 9) para cada uma das 4 posições: 5⁴ = 625.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. 5 opções (1, 3, 5, 7, 9) para cada uma das 4 posições: 5⁴ = 625."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["500", "3.125", "625"],
+        "answer": "625",
+        "misconceptions": {
+          "500": "500 usa 5 × 100, misturando contagens. 5 opções (1, 3, 5, 7, 9) para cada uma das 4 posições: 5⁴ = 625.",
+          "3.125": "3.125 é 5⁵, com uma posição a mais. 5 opções (1, 3, 5, 7, 9) para cada uma das 4 posições: 5⁴ = 625."
+        }
+      },
+      {
+        "id": "contagem-casos-5-4",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:mesa-redonda",
+        "prompt": "Em quantas ordens diferentes 6 pessoas podem sentar em torno de uma mesa redonda, considerando iguais as ordens que só giram a mesa?",
+        "explanation": "Fixe uma pessoa como referência; as outras 5 se organizam de 5 × 4 × 3 × 2 × 1 = 120 maneiras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. Fixe uma pessoa como referência; as outras 5 se organizam de 5 × 4 × 3 × 2 × 1 = 120 maneiras."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 720,
+            "feedback": "720 conta como diferentes as ordens que são só giros da mesa."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-5-5",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:pares-sem-ordem",
+        "prompt": "Quantos números de dois algarismos têm o algarismo das dezenas maior que o das unidades?",
+        "explanation": "Escolha 2 algarismos diferentes de 0 a 9: 45 pares; só uma ordem põe o maior na dezena, e o maior nunca é 0.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. Escolha 2 algarismos diferentes de 0 a 9: 45 pares; só uma ordem põe o maior na dezena, e o maior nunca é 0."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["36", "45", "50"],
+        "answer": "45",
+        "misconceptions": {
+          "36": "36 exclui os pares com 0, mas 10, 20, ..., 90 valem. Escolha 2 algarismos diferentes de 0 a 9: 45 pares; só uma ordem põe o maior na dezena, e o maior nunca é 0.",
+          "50": "50 é metade de 100, mas algarismos iguais não contam e o 0 não pode ser dezena. Escolha 2 algarismos diferentes de 0 a 9: 45 pares; só uma ordem põe o maior na dezena, e o maior nunca é 0."
+        }
+      },
+      {
+        "id": "contagem-casos-5-6",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:casos-com-sobreposicao",
+        "prompt": "Uma urna tem bolas numeradas de 1 a 20. De quantas maneiras é possível retirar duas bolas cuja soma dos números seja par?",
+        "explanation": "Duas pares: 10 × 9 ÷ 2 = 45; duas ímpares: 45. Total 90.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. Duas pares: 10 × 9 ÷ 2 = 45; duas ímpares: 45. Total 90."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 90,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 190,
+            "feedback": "190 é o total de pares de bolas, sem a condição."
+          }
+        ]
+      },
+      {
+        "id": "contagem-casos-5-7",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:divisores",
+        "prompt": "Quantos divisores positivos tem o número 72?",
+        "explanation": "72 = 2³ × 3²; (3 + 1) × (2 + 1) = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. 72 = 2³ × 3²; (3 + 1) × (2 + 1) = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "12", "9"],
+        "answer": "12",
+        "misconceptions": {
+          "8": "8 esquece divisores como 18, 24 e 36. 72 = 2³ × 3²; (3 + 1) × (2 + 1) = 12.",
+          "9": "9 é o número de divisores de 36, não de 72. 72 = 2³ × 3²; (3 + 1) × (2 + 1) = 12."
+        }
+      },
+      {
+        "id": "contagem-casos-5-8",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:objetos-identicos",
+        "prompt": "De quantas maneiras podemos distribuir 3 bolas idênticas em 2 caixas diferentes?",
+        "explanation": "A primeira caixa pode receber 0, 1, 2 ou 3 bolas, e a segunda fica com o resto: 4 maneiras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições.",
+          "Confira cada etapa. A primeira caixa pode receber 0, 1, 2 ou 3 bolas, e a segunda fica com o resto: 4 maneiras."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "4", "6"],
+        "answer": "4",
+        "misconceptions": {
+          "6": "6 é 3 × 2, sem significado aqui. A primeira caixa pode receber 0, 1, 2 ou 3 bolas, e a segunda fica com o resto: 4 maneiras.",
+          "8": "8 seria com bolas diferentes: 2 × 2 × 2. A primeira caixa pode receber 0, 1, 2 ou 3 bolas, e a segunda fica com o resto: 4 maneiras."
+        }
+      },
+      {
+        "id": "contagem-casos-5-9",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Contagem para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-casos-5-10",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:argumentacao-3",
+        "prompt": "Mostre por que contar os múltiplos de 3 ou de 5 exige descontar os múltiplos de 15, usando os números de 1 a 30.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a distinção entre escolhas com ordem e sem ordem.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "De 1 a 30 há 10 múltiplos de 3 e 6 múltiplos de 5, mas 15 e 30 aparecem nas duas listas. Somando 10 + 6 = 16 contamos esses dois números duas vezes; o correto é 16 − 2 = 14."
+      }
+    ]
+  },
+  {
+    "id": "contagem-casos-recuperacao-1",
+    "version": 1,
+    "title": "Contagem por casos: novo encontro 1",
+    "skillId": "contagem-casos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contagem-casos-recuperacao-1-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:contagem-com-restricao",
+        "prompt": "Com os algarismos 1, 2, 3, 4 e 5, quantos números de dois algarismos distintos são pares?",
+        "explanation": "A unidade pode ser 2 ou 4; para cada uma restam 4 dezenas: 8.",
+        "hints": [
+          "A restrição muda as opções de algumas posições.",
+          "Conte separadamente as opções de cada etapa depois de aplicar as restrições.",
+          "A unidade pode ser 2 ou 4; para cada uma restam 4 dezenas: 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-casos-recuperacao-1-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:casos-com-sobreposicao",
+        "prompt": "Dos estudantes, 18 leem quadrinhos, 15 leem poemas e 6 leem ambos. Quantos leem ao menos um desses tipos?",
+        "explanation": "18 + 15 − 6 = 27.",
+        "hints": [
+          "Somar grupos pode contar a interseção duas vezes.",
+          "Subtraia uma vez o que está em ambos os grupos.",
+          "18 + 15 − 6 = 27."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 27,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-casos-recuperacao-1-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:anagramas",
+        "prompt": "Quantos anagramas distintos tem a palavra ARARA, incluindo arranjos sem significado?",
+        "explanation": "5!/(3! × 2!) = 10.",
+        "hints": [
+          "Trocar letras iguais entre si não produz uma nova palavra.",
+          "Divida as permutações pelo número de repetições internas de cada letra.",
+          "5!/(3! × 2!) = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "contagem-casos-recuperacao-2",
+    "version": 1,
+    "title": "Contagem por casos: novo encontro 2",
+    "skillId": "contagem-casos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contagem-casos-recuperacao-2-1",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:contagem-com-restricao",
+        "prompt": "Cinco pessoas diferentes disputam presidente e vice. Ana não pode ser presidente. Quantas duplas com cargos são possíveis?",
+        "explanation": "Há 4 presidentes possíveis e, escolhido um, 4 vices: 16.",
+        "hints": [
+          "A restrição muda as opções de algumas posições.",
+          "Conte separadamente as opções de cada etapa depois de aplicar as restrições.",
+          "Há 4 presidentes possíveis e, escolhido um, 4 vices: 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-casos-recuperacao-2-2",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:casos-com-sobreposicao",
+        "prompt": "Entre 1 e 50, incluindo extremos, quantos inteiros são múltiplos de 4 ou de 6?",
+        "explanation": "Há 12 múltiplos de 4, 8 de 6 e 4 de 12: 12 + 8 − 4 = 16.",
+        "hints": [
+          "Somar grupos pode contar a interseção duas vezes.",
+          "Subtraia uma vez o que está em ambos os grupos.",
+          "Há 12 múltiplos de 4, 8 de 6 e 4 de 12: 12 + 8 − 4 = 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-casos-recuperacao-2-3",
+        "skillId": "contagem-casos",
+        "familyId": "contagem-casos:learn:anagramas",
+        "prompt": "Quantas filas diferentes podem ser feitas com três fichas azuis idênticas e duas fichas verdes idênticas?",
+        "explanation": "Escolhem-se as duas posições verdes entre cinco: 5 × 4/2 = 10.",
+        "hints": [
+          "Trocar letras iguais entre si não produz uma nova palavra.",
+          "Divida as permutações pelo número de repetições internas de cada letra.",
+          "Escolhem-se as duas posições verdes entre cinco: 5 × 4/2 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

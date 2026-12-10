@@ -47,7 +47,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: âncora factual do envio para 
     const db = database.connection.db,
       f = await seedStaffLearningSubmission(db, clock, true),
       reader = new DrizzleSystemTeamConversationTargetReader(db, clock)
-    const duplicate = await db
+    // Jornada única: o tipo do sujeito entra na chave do vínculo da aula (0267, continuidade
+    // 9392f3b039; README da Escola, J2 e C2b "Revisão"). A conta adulta com o mesmo UUID tem o
+    // próprio vínculo explícito, e ele não muda o dono da entrega infantil.
+    const coexists = await db
       .insert(learningLessonSubjects)
       .values({
         subjectKind: 'adult_account',
@@ -57,10 +60,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: âncora factual do envio para 
         createdAt: clock(),
       })
       .then(
-        () => false,
         () => true,
+        () => false,
       )
-    expect(duplicate).toBe(true)
+    expect(coexists).toBe(true)
     expect(await reader.bySubmission(proof(), { userId: f.profileId, blockId: f.blockId })).toEqual(
       {
         target: {

@@ -27,7 +27,8 @@ let loseCapture = true,
   wrongOperator = false,
   failRead = false,
   finalized = false,
-  heldRead = null
+  heldRead = null,
+  execution = 'enabled'
 let held = Promise.withResolvers(),
   release = null
 const target = (id) => ({ kind: 'adult_account', accountId: id })
@@ -63,7 +64,7 @@ const inventory = (accountId, cursor) => {
   return {
     operatorId: wrongOperator ? B : operatorId,
     target: target(accountId),
-    executionState: 'paused',
+    executionState: execution,
     result: operation
       ? { state: 'operation', operation }
       : {
@@ -76,7 +77,7 @@ const inventory = (accountId, cursor) => {
 function preflight(accountId) {
   const empty = { items: [], total: 0, nextCursor: null }
   return {
-    executionState: 'paused',
+    executionState: execution,
     preflight: {
       source: 'auth-adult-removal-preflight-v1',
       request: {
@@ -137,6 +138,7 @@ function reset() {
   failRead = false
   finalized = false
   heldRead = null
+  execution = 'enabled'
 }
 
 await runConsoleBrowser({
@@ -181,7 +183,7 @@ await runConsoleBrowser({
               recordHash: sha,
             }
           : null,
-        executionState: 'paused',
+        executionState: execution,
       })
     }
     if (body.action === 'preflight') return send(preflight(accountId))
@@ -274,7 +276,7 @@ await runConsoleBrowser({
     await fresh()
     await dialog.getByText('Pedido confirmado. A conta está bloqueada.', { exact: false }).waitFor()
     assert.equal(writes.filter((write) => write.body.action === 'confirm').length, 1)
-    await dialog.getByText('A execução automática está pausada', { exact: false }).waitFor()
+    await dialog.getByText('A execução automática está habilitada', { exact: false }).waitFor()
     assert.deepEqual(
       await page.evaluate(() => ({
         local: Object.keys(localStorage),
@@ -287,6 +289,28 @@ await runConsoleBrowser({
       fullPage: true,
       animations: 'disabled',
     })
+
+    // Execução desligada: a análise abre, mas a confirmação fica desabilitada e nada é enviado.
+    reset()
+    execution = 'paused'
+    const waiting = makeCase()
+    cases.set(waiting.receipt.id, waiting)
+    await fresh()
+    await recorded()
+    await dialog
+      .getByRole('alert')
+      .filter({ hasText: 'A remoção de contas está desligada' })
+      .waitFor()
+    await dialog
+      .getByLabel('Motivo da remoção', { exact: false })
+      .fill('Pedido conferido com a família, aguardando a remoção ser ligada.')
+    assert.equal(
+      await dialog
+        .getByRole('button', { name: 'Confirmar e bloquear a conta', exact: true })
+        .isDisabled(),
+      true,
+    )
+    assert.equal(writes.filter((write) => write.body.action === 'confirm').length, 0)
 
     // Conflict is a known rollback: an expired case remains available for explicit cancellation.
     reset()

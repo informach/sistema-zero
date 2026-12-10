@@ -18,14 +18,6 @@ test('consulta canônica de pagamento exige HMAC do funil e rota exata, sem aces
   expect(registry.resolve('POST', '/payments/lookup/extra', 'v1')).toBeUndefined()
   expect(
     kidsMayAccess(
-      { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 },
-      '/payments/lookup',
-      'POST',
-      'parent',
-    ),
-  ).toBe(false)
-  expect(
-    kidsMayAccess(
       { kind: 'student', sessionId: 'qa', deviceId: 'qa', grantId: 'qa' },
       '/payments/lookup',
       'POST',

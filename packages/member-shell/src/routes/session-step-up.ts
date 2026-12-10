@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import type { GatewayModule } from '../server/gateway'
-import type { AuthTokens, SessionModule } from '../server/session'
+import type { AuthSessionAccessToken, SessionModule } from '../server/session'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
 
@@ -18,12 +19,18 @@ const StepUpBody = z.union([
     .strict(),
 ])
 
-function isTokens(value: unknown): value is AuthTokens {
+/**
+ * O Auth devolve só o access novo da MESMA família (`AuthSessionAccessToken`): o refresh não é
+ * consumido nem trocado. Exigir um `refreshToken` aqui fazia toda confirmação bem-sucedida virar
+ * 503 (08/12/2026).
+ */
+function isAccessToken(value: unknown): value is AuthSessionAccessToken {
   if (!value || typeof value !== 'object') return false
   const tokens = value as Record<string, unknown>
   return (
     typeof tokens.accessToken === 'string' &&
-    typeof tokens.refreshToken === 'string' &&
+    tokens.tokenType === 'Bearer' &&
+    typeof tokens.expiresIn === 'number' &&
     typeof tokens.refreshExpiresIn === 'number'
   )
 }
@@ -36,14 +43,14 @@ function json(body: unknown, status: number) {
  * Confirmar a identidade na sessão regular do Família (proposta Família 1.6). As ações sensíveis da
  * área dos pais (remover perfil, consentir, gerar código de aparelho...) recebem do Auth
  * `PARENT_REAUTH_REQUIRED` quando o login não é recente; esta rota renova o `auth_time` da MESMA
- * família de sessão (`POST /auth/session/step-up`) e grava os tokens novos. Só a própria conta
+ * família de sessão (`POST /auth/session/step-up`) e regrava só o access. Só a própria conta
  * adulta: perfil, Kids e sessão de suporte são recusados aqui e de novo no Auth.
  */
 export function createSessionStepUpRoutes(deps: {
-  session: Pick<SessionModule, 'getSession' | 'setSessionCookies'>
-  gateway: Pick<GatewayModule, 'gatewayFetch'>
+  session: Pick<SessionModule, 'getSession' | 'setAccessCookie'>
+  gateway: Pick<GatewayModule, 'gatewayFetch' | 'gatewayFetchOnce'>
 }) {
-  async function guard(): Promise<NextResponse | null> {
+  async function guard(req: Request): Promise<NextResponse | null> {
     const user = await deps.session.getSession()
     if (!user) return json({ error: { code: 'UNAUTHENTICATED' } }, 401)
     if (user.act)
@@ -58,6 +65,10 @@ export function createSessionStepUpRoutes(deps: {
       )
     if (!user.regularSessionId || user.activeProfile || user.kids)
       return json({ error: { code: 'OWN_ACCOUNT_REQUIRED' } }, 403)
+    const carrier = parentSessionOf(user)
+    if (!carrier) return json({ error: { code: 'OWN_ACCOUNT_REQUIRED' } }, 403)
+    if (!documentMatchesParentSession(req, carrier))
+      return json({ error: { code: 'SESSION_CHANGED' } }, 409)
     return null
   }
 
@@ -69,7 +80,7 @@ export function createSessionStepUpRoutes(deps: {
 
   const confirm = {
     POST: async (req: Request) => {
-      const refused = await guard()
+      const refused = await guard(req)
       if (refused) return refused
       const parsed = StepUpBody.safeParse(await req.json().catch(() => null))
       if (!parsed.success)
@@ -84,7 +95,8 @@ export function createSessionStepUpRoutes(deps: {
         )
       let res: Awaited<ReturnType<typeof deps.gateway.gatewayFetch>>
       try {
-        res = await deps.gateway.gatewayFetch('/auth/session/step-up', {
+        // A prova vai uma vez só: senha ou código errado (401) não gira o refresh nem repete.
+        res = await deps.gateway.gatewayFetchOnce('/auth/session/step-up', {
           method: 'POST',
           body: parsed.data,
         })
@@ -93,15 +105,16 @@ export function createSessionStepUpRoutes(deps: {
       }
       if (res.status !== 200 && res.status !== 201) return upstreamFailure(res.status, res.body)
       const tokens = (res.body as { tokens?: unknown } | null)?.tokens
-      if (!isTokens(tokens)) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
-      await deps.session.setSessionCookies(tokens)
+      if (!isAccessToken(tokens)) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      // Regrava só o access: o refresh vigente continua sendo a credencial da família.
+      await deps.session.setAccessCookie(tokens)
       return json({ ok: true }, 200)
     },
   }
 
   const requestCode = {
-    POST: async () => {
-      const refused = await guard()
+    POST: async (req: Request) => {
+      const refused = await guard(req)
       if (refused) return refused
       let res: Awaited<ReturnType<typeof deps.gateway.gatewayFetch>>
       try {
@@ -110,10 +123,13 @@ export function createSessionStepUpRoutes(deps: {
         return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
       }
       if (res.status !== 200 && res.status !== 201) return upstreamFailure(res.status, res.body)
-      const sent = (res.body as { sent?: unknown } | null)?.sent === true
-      return json({ ok: true, sent }, 200)
+      const receipt = SessionStepUpCodeReceiptSchema.safeParse(res.body)
+      if (!receipt.success) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      return json(receipt.data, 200)
     },
   }
 
   return { sessionStepUp: confirm, sessionStepUpRequest: requestCode }
 }
+
+import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'

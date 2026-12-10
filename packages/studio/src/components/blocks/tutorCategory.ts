@@ -11,6 +11,7 @@ export interface TutorToolboxItem {
 
 export interface TutorToolbox {
   getToolboxItems?: () => TutorToolboxItem[]
+  getSelectedItem?: () => TutorToolboxItem | null
   setSelectedItem?: (item: TutorToolboxItem) => void
 }
 
@@ -51,25 +52,49 @@ function findBlockOwner(items: TutorToolboxItem[], blockType: string): TutorTool
   return null
 }
 
-function findExactCategory(items: TutorToolboxItem[], category: string): TutorToolboxItem | null {
+function matchingCategoryPaths(
+  items: TutorToolboxItem[],
+  category: string,
+  ancestors: TutorToolboxItem[] = [],
+): TutorToolboxItem[][] {
   const wanted = normalized(category)
   // O catálogo fala o nome-chave ("HTML"); a paleta mostra o de exibição ("Página · HTML").
   const shown = normalized(CATEGORY_DISPLAY_NAMES[category] ?? category)
+  const matches: TutorToolboxItem[][] = []
   for (const item of items) {
+    if (item.szSearch) continue
+    const path = [...ancestors, item]
     const name = normalized(item.getName?.() ?? '')
-    if (name === wanted || name === shown) return item
-    const found = findExactCategory(item.getChildToolboxItems?.() ?? [], category)
-    if (found) {
-      item.setExpanded?.(true)
-      return found
-    }
+    if (name === wanted || name === shown) matches.push(path)
+    matches.push(...matchingCategoryPaths(item.getChildToolboxItems?.() ?? [], category, path))
   }
-  return null
+  return matches
+}
+
+function findCategoryFallback(
+  items: TutorToolboxItem[],
+  category: string,
+  subcategory?: string,
+): TutorToolboxItem | null {
+  const parents = matchingCategoryPaths(items, category)
+  if (parents.length !== 1) return null
+  let path = parents[0]!
+  if (subcategory) {
+    const sections = matchingCategoryPaths(
+      path.at(-1)!.getChildToolboxItems?.() ?? [],
+      subcategory,
+      path,
+    )
+    if (sections.length > 1) return null
+    if (sections.length === 1) path = sections[0]!
+  }
+  for (const ancestor of path.slice(0, -1)) ancestor.setExpanded?.(true)
+  return path.at(-1)!
 }
 
 /**
  * Seleciona a categoria que contém o tipo autoritativo; o rótulo é só fallback
- * exato — a subcategoria (nó folha, quando presente) vence a categoria de topo,
+ * exato e sem ambiguidade. A subcategoria é procurada apenas dentro da categoria,
  * que num toolbox colapsável só expande em vez de abrir o flyout do bloco.
  */
 export function openTutorCategory(
@@ -82,10 +107,9 @@ export function openTutorCategory(
   if (!toolbox?.getToolboxItems || !toolbox.setSelectedItem) return false
   const items = toolbox.getToolboxItems()
   const item =
-    findBlockOwner(items, blockType) ??
-    (subcategory ? findExactCategory(items, subcategory) : null) ??
-    findExactCategory(items, category)
+    findBlockOwner(items, blockType) ?? findCategoryFallback(items, category, subcategory)
   if (!item) return false
-  toolbox.setSelectedItem(item)
+  // Blockly toggles the selected category closed when it is selected again.
+  if (toolbox.getSelectedItem?.() !== item) toolbox.setSelectedItem(item)
   return true
 }

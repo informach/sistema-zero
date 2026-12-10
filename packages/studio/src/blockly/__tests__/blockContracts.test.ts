@@ -81,9 +81,15 @@ describe('contrato central de posicionamento', () => {
     for (const extension of OFFICIAL_CATALOG) {
       const docs = await loadExtensionDocs(extension)
       const ai = extension.ai?.promptContext ?? extension.ai?.promptSummary ?? ''
-      // Extensão com áreas próprias (Jogo de Treino) ensina as dela, não as do núcleo.
+      // Extensão com áreas próprias (Jogo de Treino) ensina as dela, não as do núcleo; a de
+      // chapéus (Cena Viva) não tem área nenhuma: o programa começa no "Quando".
       const own = EXTENSION_AREA_SETS.find((set) => set.extensionId === extension.manifest.id)
-      for (const label of own ? own.labels : Object.values(BEHAVIOR_AREA_LABELS)) {
+      const labels = own
+        ? own.kind === 'areas'
+          ? own.labels
+          : ['Quando']
+        : Object.values(BEHAVIOR_AREA_LABELS)
+      for (const label of labels) {
         expect(docs).toContain(label)
         expect(ai).toContain(label)
       }
@@ -167,6 +173,10 @@ describe('contrato central de posicionamento', () => {
       'sz_js_try_catch',
       'sz_js_class',
     ])
+    // Corpo DECLARATIVO: os efeitos de "Regra da ação" (Multiplayer) não executam no navegador.
+    // Viram dados da regra (`mp.rules.action`) que o servidor confere; não há callback local
+    // para cronometrar, e a IR não guarda esse corpo como statements.
+    const declarativeContainers = new Set(['multiplayer_define_action_rule'])
     const all = [
       ...CORE_BLOCKS,
       ...OFFICIAL_CATALOG.flatMap((extension) => extension.blockly.blocks),
@@ -190,7 +200,8 @@ describe('contrato central de posicionamento', () => {
           contract.placement?.role !== 'event' &&
           contract.placement?.role !== 'loop' &&
           contract.bodyExecution === 'structural' &&
-          !syntacticContainers.has(block.type)
+          !syntacticContainers.has(block.type) &&
+          !declarativeContainers.has(block.type)
         )
       })
       .map((block) => block.type)
@@ -302,6 +313,11 @@ describe('contrato central de posicionamento', () => {
         } else if (contract.placement?.root[0]) {
           const frame = workspace.newBlock(`sz_frame_${contract.placement.root[0]}`)
           connect(frame, 'CHILDREN', target)
+        } else if (block.type.startsWith('sz_cv_')) {
+          // Comando da Cena Viva: encaixado embaixo de um chapéu "Quando…".
+          const hat = workspace.newBlock('sz_frame_cv_comecar')
+          if (!hat.nextConnection?.connect(target.previousConnection as Blockly.Connection))
+            throw new Error(`${block.type}: não encaixou embaixo do chapéu`)
         } else if (block.type.startsWith('sz_jt_')) {
           // Bloco de extensão com áreas próprias: hospedado na área dele (a que aceitar).
           const host = [...EXTENSION_AREA_FRAME_TYPES]

@@ -75,11 +75,11 @@ describe('bolsas da família no Família', () => {
     install([item])
     render(<FamilyScholarships />)
     expect(await screen.findByText('Bolsa Jornada Sistema Zero')).toBeTruthy()
-    expect(screen.getByText(/Cobre a Jornada e as ferramentas de criação para Lia\./)).toBeTruthy()
+    expect(screen.getByText(/Cobre as trilhas e as ferramentas de criação para Lia\./)).toBeTruthy()
     expect(screen.getByText('A equipe pode renovar antes do fim.')).toBeTruthy()
     expect(
       scholarshipCovers({ ...item, covers: { ...item.covers, freeTools: false } } as never),
-    ).toBe('a Jornada')
+    ).toBe('as trilhas')
   })
 
   test('sem bolsa, nada aparece', async () => {

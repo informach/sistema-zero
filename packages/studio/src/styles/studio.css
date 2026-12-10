@@ -2140,6 +2140,9 @@
 .sz-cat-icon--world::before {
   content: "🌍" / "";
 }
+.sz-cat-icon--players::before {
+  content: "👥" / "";
+}
 .sz-cat-icon--page::before {
   content: "📄" / "";
 }

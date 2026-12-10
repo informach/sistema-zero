@@ -42,7 +42,7 @@ export class EquipAvatarService {
 
   async execute(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     input: EquipAvatarInput,
   ): Promise<AvatarConfig> {

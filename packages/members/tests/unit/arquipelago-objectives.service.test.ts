@@ -342,6 +342,40 @@ describe('analisar', () => {
     expect(chamadas).toHaveLength(0)
   })
 
+  test('extensão ainda em construção (Multiplayer) impede publicar o desafio, sem rodar nada', async () => {
+    const { executor, chamadas } = executorFalso(() => true)
+    const multiplayer = { id: 'multiplayer', version: '1.0.0', installedAt: 1 }
+    const comMultiplayer = await analisar(criar(executor), {
+      gabarito: { ...gabarito, installedExtensions: [multiplayer] },
+    })
+    expect(codigos(comMultiplayer)).toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
+    expect(chamadas).toHaveLength(0)
+    const semMultiplayer = await analisar(criar(executor))
+    expect(codigos(semMultiplayer)).not.toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
+  })
+
+  test('fala gravada no microfone do Estúdio impede publicar o desafio, sem rodar nada (proteção do menor)', async () => {
+    const { executor, chamadas } = executorFalso(() => true)
+    const som = (capture?: 'microphone') => ({
+      id: 'f1',
+      name: 'fala-1',
+      kind: 'audio',
+      source: 'upload',
+      dataUrl: 'data:audio/webm;base64,AAAA',
+      ...(capture ? { capture } : {}),
+    })
+    const comFala = await analisar(criar(executor), {
+      gabarito: { ...gabarito, assets: [som('microphone')] },
+    })
+    expect(codigos(comFala)).toContain('STUDIO_RECORDED_VOICE')
+    expect(chamadas).toHaveLength(0)
+    // O nome sozinho não conta: o som `fala-1` enviado do computador é um som qualquer.
+    const semMarca = await analisar(criar(executor), {
+      gabarito: { ...gabarito, assets: [som()] },
+    })
+    expect(codigos(semMarca)).not.toContain('STUDIO_RECORDED_VOICE')
+  })
+
   test('tetos do desafio, regra inválida, repetidos e sem obrigatório', async () => {
     const servico = criar(executorFalso(() => true).executor)
     const muitos = Array.from({ length: 21 }, (_, i) => ({ ...usaRepetir, id: `o${i}` }))

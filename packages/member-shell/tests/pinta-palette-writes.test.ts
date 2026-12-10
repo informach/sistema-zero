@@ -30,7 +30,15 @@ const library = {
   removed: [],
 }
 
-function fixture(options: { enabled?: boolean; parent?: boolean; expired?: boolean } = {}) {
+function fixture(
+  options: {
+    enabled?: boolean
+    account?: boolean
+    expired?: boolean
+    /** Virada, lote V1: a reserva responde o 503 da fonte das criações pausada. */
+    paused?: { status: number; body: unknown; retryAfter?: string }
+  } = {},
+) {
   const content = gzipSync(JSON.stringify(library))
   const ticket = {
     protocol,
@@ -78,8 +86,11 @@ function fixture(options: { enabled?: boolean; parent?: boolean; expired?: boole
                 id: userId,
                 status: 'active',
                 role: 'staff',
-                activeProfile: { accountId },
-                kids: { kind: options.parent ? 'parent' : 'student', sessionId },
+                // A conta adulta no Kids (sem perfil nem contexto Kids): a claim antiga do
+                // responsável (`kids.parent`) já derruba a sessão inteira (corte, camada 3).
+                ...(options.account
+                  ? {}
+                  : { activeProfile: { accountId }, kids: { kind: 'student', sessionId } }),
               },
             },
     } as never,
@@ -88,6 +99,7 @@ function fixture(options: { enabled?: boolean; parent?: boolean; expired?: boole
       gatewayFetchHmac: async (path: string) => {
         const action = path.split('/').at(-1)!
         calls.push(action)
+        if (action === 'reserve' && options.paused) return options.paused
         if (action === 'reserve') return { status: 200, body: { ticket } }
         if (action === 'ticket')
           return {
@@ -237,9 +249,9 @@ test('absence is authenticated and distinguishable from disabled negotiation', a
   expect(await absent.json()).toMatchObject({
     paletteHead: { protocol, generation, adopted: true, exists: false, revision: 0 },
   })
-  // Sem flag (23/11/2026): só a infraestrutura desligada, a sessão dos pais ou a sessão vencida
-  // ficam de fora, sem tocar no Members.
-  for (const options of [{ enabled: false }, { parent: true }, { expired: true }]) {
+  // Sem flag (23/11/2026): só a infraestrutura desligada, a conta adulta sem perfil ou a sessão
+  // vencida ficam de fora, sem tocar no Members.
+  for (const options of [{ enabled: false }, { account: true }, { expired: true }]) {
     const blocked = fixture(options)
     const response = await blocked.routes.head(blocked.req())
     expect(await response.json()).not.toHaveProperty('paletteHead')
@@ -258,4 +270,32 @@ test('an oversized upstream ticket fails before storage or proof', async () => {
   expect(refused.status).toBe(503)
   expect(f.calls).toEqual(['ticket'])
   expect(f.objects.size).toBe(0)
+})
+
+test('virada, lote V1: a reserva da paleta com a fonte pausada repassa o 503 e o retry-after', async () => {
+  const migrating = {
+    error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+  }
+  const reserve = {
+    protocol,
+    baseGeneration: null,
+    baseRevision: 0,
+    bytes: 10,
+    itemUpdatedAt: now,
+  }
+  const paused = fixture({ paused: { status: 503, body: migrating, retryAfter: '12' } })
+  const response = await paused.routes.reserve(paused.req(), reserve)
+  expect(response.status).toBe(503)
+  expect(response.headers.get('retry-after')).toBe('12')
+  expect(await response.json()).toEqual(migrating)
+  const other = fixture({
+    paused: {
+      status: 503,
+      body: { error: { code: 'LEARNING_STORAGE_UNAVAILABLE', message: 'x' } },
+      retryAfter: '12',
+    },
+  })
+  const unavailable = await other.routes.reserve(other.req(), reserve)
+  expect(unavailable.status).toBe(503)
+  expect(unavailable.headers.get('retry-after')).toBeNull()
 })

@@ -16,7 +16,7 @@ import { shell } from './shell'
  */
 export const getMyWallsReadonly = cache(async (): Promise<MyWallsView | null> => {
   const session = await getSession()
-  if (!session?.activeProfile || session.kids?.kind === 'parent') return null
+  if (!session?.activeProfile) return null
   try {
     const res = await shell.hub.myWallsReadonly()
     return res.status === 200 ? readMyWallsView(res.body) : null

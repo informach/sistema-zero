@@ -1,5 +1,5 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import {
   checkCreativeToolsAccessReadonly,
   getGamificationReadonly,
@@ -22,7 +22,7 @@ export const authorizeFreeStudioPro = async () => {
       language: 'javascript',
       session,
       studioAccess: access.body?.access?.['estudio-completo'] === true,
-      journey: kidsJourneyAccess(progress.body),
+      tools: learnerTools(progress.body),
       blocks: unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : null,
     }).allowed
   )

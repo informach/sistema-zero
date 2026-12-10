@@ -1,0 +1,34 @@
+{
+  "state": "component qualified; C/D and MP22/MP30 open",
+  "qualifiedSource": "eda045aea62f289c4af71ebca37075dde0abf895",
+  "run": 47485780748,
+  "counts": {
+    "pass": 621,
+    "fail": 0,
+    "skip": 3,
+    "assertions": 86835
+  },
+  "browserPreservation": {
+    "chromium": 12,
+    "firefox": 12,
+    "webkit": 12,
+    "pythonBrowserProof": false
+  },
+  "sourceBlobs": {
+    "packages/multiplayer-client/src/authoring/index.ts": "78b9a7430e162d4d37ca658cf82c7bf48d4c60ed",
+    "packages/multiplayer-client/src/authoring/state.ts": "07a8d5b7bed070d81b9c851450506fe8343a1e30",
+    "packages/studio/src/runtime/python/interpreter.py": "c7b62f4fb81377ecd930590be93a54541204fb9b",
+    "packages/studio/src/runtime/python/multiplayer/__tests__/interpreter_owner_test.py": "b94a20245e3df01a9990b876858509a313310c5d",
+    "packages/studio/src/runtime/python/multiplayer/backend.test.ts": "49f1563da7335f1f3dc3cc9d2daf290ad8451843",
+    "packages/studio/src/runtime/python/multiplayer/backend.ts": "2212f291a668b9129fb0443a8833f6a086969d25",
+    "packages/studio/src/runtime/python/multiplayer/idleDispatcher.test.ts": "346f7b39526cfade7082043a8b46e1f2975fce98",
+    "packages/studio/src/runtime/python/multiplayer/idleDispatcher.ts": "8644c07f891a3c1be679ed8af8a9de7da776e6d6",
+    "packages/studio/src/runtime/python/multiplayer/module.test.ts": "f57c7b379d45eb03e5b29366e6fc35bf15b835f8",
+    "packages/studio/src/runtime/python/multiplayer/protocol.test.ts": "a18e6bdb96f3192ccd7e68242d1918dbe7b00d4d",
+    "packages/studio/src/runtime/python/multiplayer/protocol.ts": "c5156a12fa95a2465578dcce0897a7b00c9f9138",
+    "packages/studio/src/official-extensions/multiplayer/preview/game2dBootstrap.generated.json": "96b0ea2dad1dcbd5169b2fd495f194e9cd7c0960"
+  },
+  "generatedByOfficialRunner": [
+    "packages/studio/src/official-extensions/multiplayer/preview/game2dBootstrap.generated.json"
+  ]
+}

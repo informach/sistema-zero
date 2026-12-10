@@ -11,6 +11,9 @@ mock.module('next/navigation', () => ({
   redirect: (path: string) => {
     throw new Error(`redirect:${path}`)
   },
+  permanentRedirect: (path: string) => {
+    throw new Error(`redirect:${path}`)
+  },
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
   usePathname: () => '/cursos',
   useSearchParams: () => new URLSearchParams(),
@@ -33,8 +36,6 @@ let collection: NativeCourseCollectionView | null = {
       audience: 'adult',
       level: 'faisca',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'core',
       salesPageUrl: null,
       createdAt: '2026-12-02T12:00:00.000Z',
     },
@@ -72,11 +73,7 @@ const user: SessionUser = {
   lastName: '',
   role: 'admin',
   status: 'active',
-  kids: {
-    kind: 'parent',
-    sessionId: '33333333-3333-4333-8333-333333333333',
-    authenticatedAt: Date.now(),
-  },
+  regularSessionId: '33333333-3333-4333-8333-333333333333',
 }
 mock.module('@/server/session', () => ({ getSession: async () => user }))
 mock.module('@/lib/env', () => ({
@@ -90,31 +87,10 @@ const pages = [
     run: async () => (await import('../../src/app/(app)/aprender/page')).default(),
   },
   {
-    name: 'jornada',
-    run: async () =>
-      (await import('../../src/app/(app)/criar/jornada/page')).default({
-        searchParams: Promise.resolve({}),
-      }),
-  },
-  {
     name: 'trilha',
     run: async () =>
       (await import('../../src/app/(app)/aprender/trilhas/[track]/page')).default({
-        params: Promise.resolve({ track: '2d' }),
-      }),
-  },
-  {
-    name: 'etapa',
-    run: async () =>
-      (await import('../../src/app/(app)/criar/jornada/etapa/[id]/page')).default({
-        params: Promise.resolve({ id: 'etapa' }),
-      }),
-  },
-  {
-    name: 'maestria',
-    run: async () =>
-      (await import('../../src/app/(app)/criar/jornada/maestrias/[areaId]/page')).default({
-        params: Promise.resolve({ areaId: 'area' }),
+        params: Promise.resolve({ track: '11111111-1111-4111-8111-111111111111' }),
       }),
   },
   {

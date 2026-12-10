@@ -1,3 +1,8 @@
+import { canonicalJson } from '@sistemazero/core/creations'
+import {
+  type CanonicalCreationViewer,
+  canonicalCreationViewerForIdentity,
+} from '@sistemazero/core/creations/storage-owner'
 import type {
   LearningStorageContext,
   LearningStorageIdentity,
@@ -14,7 +19,8 @@ import type {
 export interface InMemorySavedCourseRow {
   subjectKind: LearningStorageIdentity['kind']
   subjectId: string
-  creatorAccountSnapshotId: string
+  creatorAccountSnapshotId: string | null
+  originalSubject?: CanonicalCreationViewer
   courseId: string
   savedAt: Date
 }
@@ -27,6 +33,23 @@ function coordinates(context: LearningStorageContext) {
         userId: context.scope.identity.profileId,
         accountId: context.scope.identity.creatorAccountSnapshotId,
       }
+}
+
+/**
+ * A origem do sujeito institucional (perfil sem conta criadora), o único caso em que o SQL guarda a
+ * origem na linha (`institutionalSubjectOriginOn`). Adulto e perfil de família conferem só a conta
+ * criadora, como no SQL: não passam pelo visualizador canônico, cujo uuid RFC recusaria ids no
+ * formato da identidade (`IDENTITY_UUID_PATTERN`, sem versão nem variante), aceitos pelo SQL.
+ */
+function institutionalOrigin(context: LearningStorageContext): CanonicalCreationViewer | null {
+  if (context.kind === 'adult_account' || context.scope.identity.creatorAccountSnapshotId !== null)
+    return null
+  return canonicalCreationViewerForIdentity(
+    context.scope.identity,
+    'generationCreatedAt' in context.scope
+      ? context.scope.generationCreatedAt
+      : context.scope.authCreatedAtUTC6,
+  )
 }
 
 /** Espelho em memória do SQL: PK (kind, sujeito, curso), ordem `saved_at desc, course_id`. */
@@ -43,7 +66,12 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
     )
   }
   private project(row: InMemorySavedCourseRow, context: LearningStorageContext) {
-    if (row.creatorAccountSnapshotId !== coordinates(context).accountId)
+    if (
+      row.creatorAccountSnapshotId !== coordinates(context).accountId ||
+      (row.creatorAccountSnapshotId === null &&
+        (!row.originalSubject ||
+          canonicalJson(row.originalSubject) !== canonicalJson(institutionalOrigin(context))))
+    )
       throw new LearningConflictError()
     return { courseId: row.courseId, savedAt: row.savedAt } satisfies LearningSavedCourse
   }
@@ -57,15 +85,17 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
   }
   async save(context: LearningStorageContext, courseId: string) {
     const course = await this.courses.findCourseById(courseId)
-    if (!course || !isSavedCourseVisible(course, { kind: context.kind, parentSession: false }))
+    if (!course || !isSavedCourseVisible(course, { kind: context.kind }))
       throw new CourseNotFoundError()
     const existing = this.owned(context).find((row) => row.courseId === courseId)
     if (existing) return this.project(existing, context)
     const owner = coordinates(context),
-      row = {
+      origin = institutionalOrigin(context),
+      row: InMemorySavedCourseRow = {
         subjectKind: owner.kind,
         subjectId: owner.userId,
         creatorAccountSnapshotId: owner.accountId,
+        ...(origin ? { originalSubject: origin } : {}),
         courseId,
         savedAt: this.clock(),
       }
@@ -81,6 +111,11 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
           row.courseId === courseId &&
           row.creatorAccountSnapshotId === owner.accountId,
       )
-    if (index >= 0) this.rows.splice(index, 1)
+    if (index >= 0) {
+      const row = this.rows[index]
+      if (!row) throw new LearningConflictError()
+      this.project(row, context)
+      this.rows.splice(index, 1)
+    }
   }
 }

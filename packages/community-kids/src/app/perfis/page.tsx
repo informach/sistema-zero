@@ -14,19 +14,26 @@ export default async function ProfilesPage({
 }: {
   searchParams: Promise<{ manage?: string }>
 }) {
-  // Gerenciar os perfis e a sessão parental antiga (inclusive a de um link de e-mail para
-  // `/perfis`) vão para Minha família, no Sistema Zero Família. A grade é só das crianças.
+  // Gerenciar os perfis (inclusive um link de e-mail para `/perfis`) vai para Minha família, no
+  // Sistema Zero Família. A grade é só das crianças.
   const family = familiaHref('/minha-familia') ?? '/pais'
   if ((await searchParams).manage === '1') redirect(family)
   const session = await shell.session.getSession()
-  if (session?.kids?.kind === 'parent') redirect(family)
   if (session?.act) {
-    const profiles = await shell.profiles.listReadonly()
+    const [profiles, converted] = await Promise.all([
+      shell.profiles.listReadonly(),
+      // Suporte na área da criança: as crianças da conta no modelo novo, com a autorização da
+      // família ligada ou não (o Auth decide; sem a rota, a lista fica vazia).
+      shell.gateway.gatewayFetchReadonly<{
+        children?: { id: string; name: string; supportAllowed: boolean }[]
+      }>('/auth/support/children'),
+    ])
     if (profiles.status !== 200) return <ProfilesUnavailable />
     return (
       <KidsScreen innerClassName="max-w-xl">
         <SupportProfileSelector
           profiles={(profiles.body?.profiles ?? []).map(({ id, name }) => ({ id, name }))}
+          familyChildren={converted.status === 200 ? (converted.body?.children ?? []) : []}
           actorName={actorLabel(session.act)}
           familyName={session.firstName}
           mode={session.act.mode}

@@ -9,7 +9,7 @@ import {
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { withPrivateLearningStorage } from './private-learning-storage'
-import { transientSqlFailure } from './transient-sql-failure'
+import { sqlFailureMatches, transientSqlFailure } from './transient-sql-failure'
 
 export type ConversationHistoryTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -25,6 +25,11 @@ export async function withConversationHistoryAuthority<T>(
     at: Date,
   ) => Promise<T>,
   additionalAccountIds: readonly string[] = [],
+  /**
+   * Virada, lote V3 (opt-in): espera curta por TODA trava da transação, inclusive as das contas
+   * logo abaixo, e a trava que não vem a tempo (ou o impasse) vira `busy()`. Sem isso, nada muda.
+   */
+  lock?: { timeoutMs: number; busy: () => Error },
 ): Promise<T> {
   const current = captureStaffConversationWindow(input, 'manage', clock),
     actor = current.authorization.request.actor.userId,
@@ -36,6 +41,10 @@ export async function withConversationHistoryAuthority<T>(
       async (tx) => {
         const remaining = Math.max(1, current.deadline - current.assertCurrent())
         await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true)`)
+        if (lock)
+          await tx.execute(
+            sql`select set_config('lock_timeout', ${`${Math.max(1, Math.min(lock.timeoutMs, remaining))}ms`}, true)`,
+          )
         await tx.execute(sql`set local time zone 'UTC'`)
         if (write)
           for (const id of [
@@ -56,6 +65,7 @@ export async function withConversationHistoryAuthority<T>(
       write ? undefined : { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
   } catch (cause) {
+    if (lock && sqlFailureMatches(cause, ['55P03', '40P01'])) throw lock.busy()
     if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()
     return withPrivateLearningStorage(() => Promise.reject(cause))
   }

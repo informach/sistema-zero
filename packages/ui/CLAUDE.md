@@ -15,7 +15,8 @@
   - copia os arquivos da área para `public/marca/` do app;
   - gera os favicons 16 e 32, o apple-touch-icon (180, fundo cheio), os android-chrome 192 e 512 e
     o `src/app/favicon.ico` (16, 32 e 48 em PNG).
-- A Escola ainda não tem app: os arquivos dela ficam só aqui.
+- A Escola tem app desde a A1 do Sistema Zero Escola (05/12/2026): `packages/escola` recebe a marca
+  com `bun scripts/marca/gerar-icones.ts escola` (o gerador aceita a área como filtro).
 - **`tests/system-brand.test.ts`** confere:
   - o conjunto de arquivos;
   - as caixas e a cor do ícone;
@@ -32,6 +33,15 @@ ação, escuro do menu, chamada amarela, estado). NÃO tem cor: todo valor é um
 que existe, e a paleta escolhida (`data-sz-palette`) continua valendo. Componentes compartilhados
 seguem lendo os tokens de sempre; nenhum decide cor por público. O Kids ganha o seu quando a área
 dele mudar (etapa 1.7). Contrato: `tests/system-familia.test.ts`.
+
+## Sistema por público: `system-escola.css` (05/12/2026)
+
+`src/styles/system-escola.css` (export `@sistemazero/ui/system-escola.css`) declara, sob
+`[data-sz-system="escola"]`, os papéis `--sz-escola-*` do app Escola (`packages/escola`, A1 do
+Sistema Zero Escola): página, cartão, tinta, ação, o menu lateral escuro, o contador amarelo e o
+verde dos selos. Como a do Família, NÃO tem cor: todo valor é um `var(--sz-community-*)` que existe.
+O app fixa a paleta azul (`data-sz-palette="blue"`, sem cookie da cor). Contrato:
+`tests/system-escola.test.ts`.
 
 ## `Dialog.bodyClassName` (25/11/2026)
 

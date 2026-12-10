@@ -66,8 +66,7 @@ describe('Curso para pais — autoria', () => {
     expect(res.status).toBe(201)
     const created = await readJson(res)
     expect(created.learner).toBe('parents')
-    expect(created.careerSlot).toBeNull()
-    expect(created.journeyRole).toBe('reward')
+    expect('careerSlot' in created).toBe(false)
   })
 
   test('sem o campo, o curso é da criança', async () => {
@@ -75,13 +74,27 @@ describe('Curso para pais — autoria', () => {
     expect((await readJson(await create(env))).learner).toBe('child')
   })
 
-  test('recusa curso para pais no adulto, ao vivo ou com posição na Jornada', async () => {
+  test('recusa curso para pais no adulto, ao vivo ou liberando blocos do Estúdio', async () => {
     const env = buildApp({ now: NOW })
     expect((await create(env, { learner: 'parents', audience: 'adult' })).status).toBe(400)
     expect((await create(env, { learner: 'parents', modality: 'live' })).status).toBe(400)
-    expect(
-      (await create(env, { learner: 'parents', careerSlot: 2, journeyRole: 'positioned' })).status,
-    ).toBe(400)
+    // A regra que ficou da antiga conferência da Jornada (lote FC1): o curso para pais não
+    // libera blocos no Estúdio das crianças, ao criar e ao editar.
+    const blocks = await create(env, { learner: 'parents', studioUnlockBlocks: ['sz_frame_start'] })
+    expect(blocks.status).toBe(400)
+    expect(JSON.stringify(await readJson(blocks))).toContain('não libera blocos no Estúdio')
+    const created = await readJson(await create(env, { learner: 'parents' }))
+    const patched = await request(env, `/members/admin/courses/${created.id}`, {
+      method: 'PATCH',
+      body: {
+        ...COURSE,
+        learner: 'parents',
+        studioUnlockBlocks: ['sz_frame_start'],
+        version: created.version,
+      },
+    })
+    expect(patched.status).toBe(400)
+    expect(env.courses.courses).toHaveLength(1)
   })
 
   test('virar curso para pais: recusa Estúdio ou Pinta em aula já publicada', async () => {
@@ -107,7 +120,6 @@ describe('Curso para pais — autoria', () => {
           ...COURSE,
           slug: 'curso-rascunho',
           learner: 'parents',
-          careerSlot: null,
           version: current.version,
         },
       })

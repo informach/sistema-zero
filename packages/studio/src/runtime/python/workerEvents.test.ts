@@ -123,3 +123,23 @@ test('a saved file carries only a portable path and bounded bytes', () => {
   ])
     expect(readPythonWorkerEvent(raw)).toBeUndefined()
 })
+
+test('the Multiplayer lifecycle is end-only and cannot carry new authority', () => {
+  expect(readPythonWorkerEvent({ type: 'multiplayer-ended' })).toEqual({
+    type: 'multiplayer-ended',
+  })
+  expect(readPythonWorkerEvent({ type: 'multiplayer-ended', port: {} })).toBeUndefined()
+  expect(readPythonWorkerEvent({ type: 'multiplayer-ready' })).toBeUndefined()
+})
+
+test('an idle callback request carries correlation only, never ports or a readiness grant', () => {
+  expect(
+    readPythonWorkerEvent({ type: 'multiplayer-idle-request', requestId: 'events-1' }),
+  ).toEqual({ type: 'multiplayer-idle-request', requestId: 'events-1' })
+  for (const data of [
+    { type: 'multiplayer-idle-request' },
+    { type: 'multiplayer-idle-request', requestId: 'bad\n' },
+    { type: 'multiplayer-idle-request', requestId: 'events-1', accepted: true },
+  ])
+    expect(readPythonWorkerEvent(data)).toBeUndefined()
+})

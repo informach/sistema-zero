@@ -1,14 +1,26 @@
+import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import {
   type FamilyTier,
   type FamilyTierView,
   institutionEntitlementOrigin,
 } from '@sistemazero/core/family-tier'
 import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
+import { CLUBE_ACCESS_REF } from '../../domain/gamification/missions'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+import type { ProfileScopedAccessService } from './profile-scoped-access.service'
 
 /** Quem lê as chaves dos pais da criança (lote 17: a chave `clube`). */
 export type AccessCheckParentControls = Pick<ParentControlsService, 'forChild'>
+
+/**
+ * Revisão do C4: as refs do Clube dos Criadores (Kids e adulto). Só com uma delas pedida a resposta
+ * lê a chave dos pais do perfil; a posse simples (o Estúdio livre, as ferramentas) não depende dela.
+ */
+const CLUB_REFS: ReadonlySet<string> = new Set([
+  CLUBE_ACCESS_REF,
+  creatorCommunityAccessRef(CLUBE_ACCESS_REF, 'adult'),
+])
 
 export interface AccessCheckResult {
   /** Subconjunto de `courseRefs` em que o usuário tem matrícula ATIVA específica (de CURSO). */
@@ -31,8 +43,9 @@ export interface AccessCheckResult {
   fullPlan?: boolean
   /**
    * Lote 17 (regra adotada 71): a chave dos pais "Deixar participar do Clube dos Criadores" do
-   * PERFIL pedido. Só vem quando o hub manda o `profileId`; sem linha guardada vale o padrão
-   * (ligada). O hub fecha o Clube Kids só com `false`: o members anterior, sem o campo, = ligado.
+   * PERFIL pedido. Só vem quando o hub manda o `profileId` E pede a ref do Clube (revisão do C4);
+   * sem linha guardada vale o padrão (ligada). O hub fecha o Clube Kids só com `false`: o members
+   * anterior, sem o campo, = ligado.
    */
   clube?: boolean
 }
@@ -52,6 +65,7 @@ export class AccessCheckService {
      * Estúdio livre), que nunca passa `profileId`; a rota S2S recebe sempre.
      */
     private readonly parentControls?: AccessCheckParentControls,
+    private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
   ) {}
 
   async commerceAccess(userId: string) {
@@ -83,21 +97,44 @@ export class AccessCheckService {
   }
 
   /**
-   * Com `profileId` (lote 17), a resposta ganha `clube`: a chave dos pais daquele perfil. Falha
-   * ao ler as chaves SOBE (5xx): o hub trata como "não consegui verificar", nunca como ligada.
-   * Sem `profileId`, a resposta é a de antes (sem o campo).
+   * Com `profileId` e a ref do Clube pedida (lote 17; revisão do C4), a resposta ganha `clube`: a
+   * chave dos pais daquele perfil. Falha ao ler as chaves SOBE (5xx): o hub trata como "não
+   * consegui verificar", nunca como ligada. Sem `profileId`, ou sem a ref do Clube, a resposta não
+   * tem o campo e as chaves nem são lidas: a posse do Estúdio de um perfil não depende delas.
+   * `options` como no `executeQualified`.
    */
   async execute(
     userId: string,
     courseRefs: string[],
     profileId?: string,
+    options: { clube?: boolean } = {},
   ): Promise<AccessCheckResult> {
-    return (await this.executeQualified(userId, courseRefs, profileId)).access
+    return (await this.executeQualified(userId, courseRefs, profileId, options)).access
   }
 
-  /** Same V1 decision, with the next real entitlement boundary for a short private lease. */
-  async executeQualified(userId: string, courseRefs: string[], profileId?: string) {
-    const clube = profileId === undefined ? undefined : await this.clubeOf(profileId)
+  /**
+   * Same V1 decision, with the next real entitlement boundary for a short private lease. A chave
+   * dos pais (`clube`) só é lida com `profileId` e a ref do Clube pedida, ou com `options.clube`
+   * `true` (a consulta do hub por espaço, que precisa da chave para todo perfil). `options.clube`
+   * `false` pede só a posse, mesmo com a ref do Clube: quem decide pelos grants e pelas comunidades
+   * (as missões) não lê nem depende da chave, como a posse simples da revisão do C4.
+   */
+  async executeQualified(
+    userId: string,
+    courseRefs: string[],
+    profileId?: string,
+    options: { clube?: boolean } = {},
+  ) {
+    const asksClube = options.clube ?? courseRefs.some((ref) => CLUB_REFS.has(ref))
+    const clube = profileId === undefined || !asksClube ? undefined : await this.clubeOf(profileId)
+    if (profileId && this.profiles) {
+      const scoped = await this.profiles.read(profileId, courseRefs)
+      if (scoped)
+        return {
+          ...scoped,
+          access: { ...scoped.access, ...(clube === undefined ? {} : { clube }) },
+        }
+    }
     const at = this.clock()
     const active = await this.entitlements.listActiveByUser(userId, at)
     const hasMaster = active.some((e) => e.accessType === 'all_courses')

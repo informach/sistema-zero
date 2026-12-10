@@ -4,6 +4,10 @@ import type { StudioRuntimeEnvironment } from '../environment'
 import { createStudioRuntimeRegistry } from '../registry'
 import type { StudioHostAudioPreference, StudioRuntimeEvent, StudioRuntimeSession } from '../types'
 import { createPythonExecutionController } from './controller'
+import {
+  PRIVATE_PYTHON_MULTIPLAYER,
+  type PythonMultiplayerAdmission,
+} from './multiplayer/admission'
 import { preparePythonExecutionSnapshot } from './snapshot'
 
 async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) {
@@ -17,6 +21,8 @@ async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) 
   let allowRepl = true
   let epoch = 1
   let muted = false
+  let multiplayer: PythonMultiplayerAdmission | undefined
+  const requests: (PythonMultiplayerAdmission | undefined)[] = []
   const audioPreferences: (StudioHostAudioPreference | undefined)[] = []
   const runMutes: boolean[] = []
   const backgroundRequests: (true | undefined)[] = []
@@ -42,7 +48,9 @@ async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) 
         kinds: ['classic', 'pro'],
         load: async () => ({
           id: 'test-controller',
-          prepare: async ({ identity, hostAudio, pythonBackground }) => {
+          prepare: async (input) => {
+            const { identity, hostAudio, pythonBackground } = input
+            requests.push(input[PRIVATE_PYTHON_MULTIPLAYER])
             audioPreferences.push(hostAudio)
             backgroundRequests.push(pythonBackground)
             await beforePrepare()
@@ -93,6 +101,7 @@ async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) 
     canExecute: () => true,
     writerEpoch: () => epoch,
     audioMuted: () => muted,
+    multiplayer: () => multiplayer,
     mountFrame: () => {
       frames++
       let removed = false
@@ -113,6 +122,10 @@ async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) 
     audioPreferences,
     runMutes,
     backgroundRequests,
+    requests,
+    admit: (request: PythonMultiplayerAdmission) => {
+      multiplayer = request
+    },
     mute: (value: boolean) => {
       muted = value
       controller.syncAudioPreference()
@@ -133,6 +146,9 @@ async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) 
     },
     epoch: () => {
       epoch++
+    },
+    sameSourceCopy: () => {
+      currentProject = { ...currentProject }
     },
     changeSource: () => {
       currentProject = { ...project, name: 'Changed while preparing' }
@@ -361,6 +377,31 @@ test('context authorization receives the real snapshot revision before a frame o
   await f.controller.dispose()
 })
 
+test('a carga cancela quando a store troca o objeto do projeto, mesmo com a mesma fonte', async () => {
+  // Reprodução do achado 6 do laboratório: `project()` lido da store e um objeto novo e igual
+  // (blocksState, modo, atualização regional) no meio da carga.
+  const f = await fixture()
+  let entered!: () => void
+  let release!: () => void
+  const started = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const pending = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  f.environment.authorize = async () => {
+    entered()
+    await pending
+  }
+  const run = f.controller.run()
+  await started
+  f.sameSourceCopy()
+  release()
+  await expect(run).rejects.toThrow()
+  expect(f.runs()).toBe(0)
+  await f.controller.dispose()
+})
+
 test('late authorization after Stop or editing cannot start the captured project', async () => {
   for (const action of ['stop', 'edit'] as const) {
     const f = await fixture()
@@ -386,4 +427,54 @@ test('late authorization after Stop or editing cannot start the captured project
     expect(f.frames()).toBe(0)
     await f.controller.dispose()
   }
+})
+
+test('a Multiplayer request is a revocable parent capability outside the source and snapshot', async () => {
+  const f = await fixture(),
+    scope = new AbortController()
+  const request: PythonMultiplayerAdmission = {
+    signal: scope.signal,
+    async prepare() {
+      throw new Error('Provider-only capability')
+    },
+  }
+  const before = await preparePythonExecutionSnapshot(f.project)
+  try {
+    f.admit(request)
+    await f.controller.run()
+    expect(f.requests).toEqual([request])
+    expect(f.sessions[0]?.identity.revision).toBe(before.revision)
+    expect(f.project).not.toHaveProperty('multiplayer')
+    scope.abort()
+    expect(f.controller.getSnapshot().status).toBe('failed')
+    await expect(f.controller.evaluate('late', '1')).rejects.toThrow()
+    expect(f.evaluations()).toBe(0)
+  } finally {
+    await f.controller.dispose()
+  }
+})
+
+test('revoking a Multiplayer request during provider preparation cannot start a late generation', async () => {
+  const f = await fixture(),
+    scope = new AbortController(),
+    entered = Promise.withResolvers<void>(),
+    pending = Promise.withResolvers<void>()
+  f.admit({
+    signal: scope.signal,
+    async prepare() {
+      throw new Error('Provider-only capability')
+    },
+  })
+  f.beforePrepare(async () => {
+    entered.resolve()
+    await pending.promise
+  })
+  const run = f.controller.run()
+  await entered.promise
+  scope.abort()
+  pending.resolve()
+  await expect(run).rejects.toThrow()
+  expect(f.runs()).toBe(0)
+  expect(f.frames()).toBe(0)
+  await f.controller.dispose()
 })

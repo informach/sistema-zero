@@ -15,11 +15,15 @@ import {
   toCourseProgressView,
   toCourseRatingView,
 } from '../mappers/views'
+import type { SchoolLessonAuthorization } from '../school-access/school-lesson-authorization'
 import type {
   AuthorizedLearningCourse,
   LearningCourseAuthorization,
   LearningCourseRequest,
 } from './learning-course-authorization'
+import type { SchoolLearningExecutionRequest } from './learning-execution-request'
+
+const COURSE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export interface CourseContentPreviewView {
   viewMode: 'content_preview'
@@ -51,8 +55,10 @@ export class LearnerCourseService {
   constructor(
     private readonly deps: {
       authorization: Pick<LearningCourseAuthorization, 'course'>
+      schoolAuthorization?: Pick<SchoolLessonAuthorization, 'course'>
       state: LearningCourseStateReader
-      catalogue: Pick<CourseRepository, 'findOutline' | 'findCourseById'>
+      catalogue: Pick<CourseRepository, 'findOutline' | 'findCourseById'> &
+        Partial<Pick<CourseRepository, 'findCourseBySlug'>>
       ratings: LearningCourseRatingRepository
     },
   ) {}
@@ -85,6 +91,30 @@ export class LearnerCourseService {
         salesPageUrl: resolveSalesPageUrl(course),
       }
     }
+    return this.projectStudy(scope)
+  }
+  /**
+   * C2: the badge course page. The tablet knows the course by the school activity (its id) or by
+   * the slug; either way the school source (seat, shared Journey) authorizes it, never an account.
+   */
+  async schoolDetail(
+    request: SchoolLearningExecutionRequest,
+    slug: string,
+  ): Promise<NativeLearningCourseView> {
+    const authorization = this.deps.schoolAuthorization
+    const record =
+      (await this.deps.catalogue.findCourseBySlug?.(slug)) ??
+      (COURSE_ID.test(slug) ? await this.deps.catalogue.findCourseById(slug.toLowerCase()) : null)
+    if (!authorization || !record) throw new ForbiddenError('O curso escolar está indisponível.')
+    const scope = await authorization.course(request, record.id)
+    return this.projectStudy(scope)
+  }
+  private async projectStudy(
+    scope:
+      | Extract<AuthorizedLearningCourse, { mode: 'study' }>
+      | Awaited<ReturnType<SchoolLessonAuthorization['course']>>,
+  ): Promise<NativeLearningCourseView> {
+    const { course } = scope
     const state = await this.deps.state.read(scope.context, course.id)
     if (state.course.id !== course.id || state.course.version !== course.version)
       throw new LearningConflictError()
@@ -113,9 +143,9 @@ export class LearnerCourseService {
       viewMode: 'study',
       accessPeriod: scope.period,
       ratingState: state.rating.classificationReasons.length ? 'classification_pending' : 'known',
-      ...(scope.curriculum ? { curriculum: scope.curriculum } : {}),
-      ...(scope.accessReason ? { accessReason: scope.accessReason } : {}),
-      careerLock: { locked: false },
+      ...('accessReason' in scope && scope.accessReason
+        ? { accessReason: scope.accessReason }
+        : {}),
       ...(state.milestones ? { milestones: state.milestones } : {}),
       materialLessonIds: state.materialLessonIds.filter((id) => !locked.has(id)),
       showcaseLessonId: state.showcaseLessonIds.find((id) => !locked.has(id)) ?? null,

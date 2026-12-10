@@ -5,8 +5,6 @@ import { eq, sql } from 'drizzle-orm'
 import { LessonCreationAccessService } from '../../../members/src/application/creations/lesson-creation-access.service'
 import { AccessDeniedError } from '../../../members/src/domain/entitlement/entitlement.errors'
 import { createCurrentLearningActorHttpGateway } from '../../../members/src/infrastructure/gateways/current-learning-actor-http.gateway'
-import { createLearningEventDeliveryLifecycleHttpGateway } from '../../../members/src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
-import { createOwnParentSessionHttpGateway } from '../../../members/src/infrastructure/gateways/own-parent-session-http.gateway'
 import {
   familyAccounts,
   refreshTokenFamilies,
@@ -27,7 +25,8 @@ describe.skipIf(!configured)('origem contextual de rascunho de aula — Auth rea
   afterAll(async () => {
     await stack?.stop()
   }, 60_000)
-  test('Parent real conserva role null e Study de B conserva P/A/C após remover A; revogação recusa sem fallback', async () => {
+  // O ator `own_parent` (sessão parental do Kids) saiu na camada 3b do corte (07/12/2026).
+  test('Study de B conserva P/A/C após remover A; revogação recusa sem fallback', async () => {
     if (!stack) throw new Error('Stack ausente.')
     const s = stack,
       clock = () => new Date(),
@@ -38,40 +37,17 @@ describe.skipIf(!configured)('origem contextual de rascunho de aula — Auth rea
       },
       access = new LessonCreationAccessService({
         actors: createCurrentLearningActorHttpGateway(options),
-        parent: createOwnParentSessionHttpGateway(options),
-        lifecycle: createLearningEventDeliveryLifecycleHttpGateway(options),
         courses: { findBlockLessonId: unexpected },
         lessons: { authorizeLesson: unexpected },
         sections: { assertBlockReadOnly: unexpected },
         clock,
       }),
       home = await s.household(),
-      parentActor = {
-        kind: 'own_parent' as const,
-        accountId: home.principalId,
-        sessionId: home.session.sessionId,
-        sessionExpiresAt: new Date(Date.now() + 60000).toISOString(),
-      },
       selection = {
         operation: 'read_own' as const,
         tool: 'lesson-pinta' as const,
         blockId: randomUUID(),
-      },
-      parent = await access.authorize({
-        purpose: 'lesson_creation_access_v1',
-        actor: parentActor,
-        selection,
-      })
-    expect(parent.identity).toEqual({ kind: 'adult_account', accountId: home.principalId })
-    expect(parent.currentRole).toBeNull()
-    expect(parent.generationCreatedAt).toMatch(/\.\d{6}Z$/)
-    expect(parent.sourceFrameSha256).toMatch(/^[a-f0-9]{64}$/)
-    expect(parent.financialOrigin).toEqual({
-      state: 'known',
-      accountId: home.principalId,
-      familyId: null,
-    })
-    expect(parent.curriculum).toBeNull()
+      }
     const admission = await s.familySource(
         home.familyId,
         [{ kind: 'journey', audience: 'kids' }],

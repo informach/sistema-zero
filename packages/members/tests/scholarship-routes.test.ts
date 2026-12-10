@@ -238,8 +238,7 @@ describe('P1-09: rotas das bolsas no Members', () => {
       'x-internal-token': token,
       'x-auth-user-id': userId,
       'x-auth-user-status': 'active',
-      'x-auth-kids-context': 'parent',
-      'x-auth-kids-session-id': sessionId,
+      'x-auth-regular-session-id': sessionId,
     }
     const path = `/members/parents/families/${familyId}/scholarships`
     expect((await call('GET', path, parent)).status).toBe(200)

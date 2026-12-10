@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { canonicalJson } from '@sistemazero/core/creations'
+import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
 import { WeeklyParentReportGamesRequestSchema } from '@sistemazero/core/hub-subject-report/weekly-parent'
 import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
@@ -96,12 +97,9 @@ describe.skipIf(!configured)('jogos semanais — coorte Hub readonly em PostgreS
       createdAt: at,
       updatedAt: at,
     })
-    const subjects = f.request.scope.children.map((child) => ({
-      subjectKind: 'learner_profile' as const,
-      subjectId: child.identity.profileId,
-      creatorAccountSnapshotId: child.identity.creatorAccountSnapshotId,
-      subjectCreatedAt: child.generationCreatedAt,
-    }))
+    const subjects = f.request.scope.children.map((child) =>
+      hubSubjectSnapshotForIdentity(child.identity, child.generationCreatedAt),
+    )
     const scope: AuthorizedWeeklyParentReportGames = {
       request: f.request,
       guardianId: f.guardian,

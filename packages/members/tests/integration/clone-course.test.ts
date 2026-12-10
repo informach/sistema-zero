@@ -26,7 +26,7 @@ describe('clone de curso para a outra plataforma', () => {
     expect(view.title).toBe('Curso Demo')
     expect(view.status).toBe('draft')
     expect(view.audience).toBe('adult')
-    expect(view.careerSlot).toBeNull()
+    expect('careerSlot' in view).toBe(false)
     expect(view.clonedFrom).toBe('curso-kids')
     // Os dois públicos usam a paleta por curso; o clone gravado preserva o currículo.
     expect(view.studioUnlockBlocks).toEqual(['sz_g2d_x'])

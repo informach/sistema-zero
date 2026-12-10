@@ -1121,6 +1121,75 @@ export const EXAMPLE_QA_CONTRACTS = [
     interactions: ['click'],
   },
   {
+    key: 'cena-viva:Um programa na Cena Viva',
+    name: 'Um programa na Cena Viva',
+    experience: 'game',
+    promise: 'Ver o gato andar, pular e sorrir e juntar três estrelas até a comemoração.',
+    scenario:
+      'A bandeira começa; tocar no gato faz ele subir batendo palma; a estrela some ao encostar.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Dança dos sinos',
+    name: 'Dança dos sinos',
+    experience: 'game',
+    promise: 'Ver o peixe dançar sem parar e ouvir a música de sinos que se repete.',
+    scenario: 'A bandeira começa a dança e a música; trocar a ordem dos sinos muda a música.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Acende e apaga',
+    name: 'Acende e apaga',
+    experience: 'game',
+    promise: 'Acender a luz tocando na lâmpada e fazer o gato aparecer.',
+    scenario: 'Começa no escuro; tocar na lâmpada acende; tocar no gato apaga de novo.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Minha historinha',
+    name: 'Minha historinha',
+    experience: 'game',
+    promise: 'Uma história em começo, meio e fim que muda da praia para a floresta.',
+    scenario: 'O gato triste vai até o peixe, a cena muda e ele comemora no fim.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Pula com a luz',
+    name: 'Pula com a luz',
+    experience: 'game',
+    promise: 'Fazer o gato pular somente quando a luz corresponde à condição escolhida.',
+    scenario:
+      'Tocar no gato no escuro e com a luz acesa; trocar a condição para comparar as respostas.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:A luz manda parar',
+    name: 'A luz manda parar',
+    experience: 'game',
+    promise: 'Repetir uma ação até a luz acender e então continuar a sequência.',
+    scenario:
+      'Acender a lâmpada enquanto o gato pula; testar outra ação e começar com a condição satisfeita.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Monte seu céu',
+    name: 'Monte seu céu',
+    experience: 'game',
+    promise: 'Escolher o começo do placar, acrescentar e retirar estrelas e voltar ao início.',
+    scenario:
+      'Tocar no gato para acrescentar, no peixe para retirar e na estrela para reiniciar o placar.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Chame o amigo',
+    name: 'Chame o amigo',
+    experience: 'game',
+    promise: 'Fazer um personagem reagir ao sinal enviado por outro na mesa 3D.',
+    scenario:
+      'Tocar no gato; combinar os sinais e depois trocar só um para descobrir qual personagem reage.',
+    interactions: ['click'],
+  },
+  {
     key: 'world-3d:Meu Mundo',
     name: 'Meu Mundo',
     experience: 'exploration',

@@ -13,13 +13,11 @@ import {
   accountDeletionFences,
   canonicalLearnerProfiles,
   creatorJourneyCourseGrants,
-  kidsJourneyPolicy,
   learnerMaterializationOperations,
   masterySubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 async function failure(work: Promise<unknown>) {
   try {
@@ -37,7 +35,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       service: KidsProfileAdmissionService
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      repository = await publishKidsSeedForTest(database.connection.db)
+      repository = new DrizzleKidsJourneyRepository(database.connection.db)
       service = new KidsProfileAdmissionService(repository)
     }, 60000)
     afterAll(async () => {
@@ -152,12 +150,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .sql`select to_char(auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as birth,creator_account_snapshot_id as origin from members.creation_subject_generations where subject_kind='learner_profile' and subject_id=${adult}::uuid`
       expect(anchor).toEqual({ birth: command.authProfileCreatedAtUTC6, origin: adult })
       expect(await counts(adult)).toEqual({ anchors: 1, canonical: 1, earned: 1, operations: 1 })
-      await database.connection.db.update(kidsJourneyPolicy).set({ version: 2 })
-      try {
-        expect(await service.initializeLearnerV2(command)).toEqual(first)
-      } finally {
-        await database.connection.db.update(kidsJourneyPolicy).set({ version: 1 })
-      }
+      // A repetição devolve o número gravado na operação concluída, não o número do registro de
+      // agora (lote FC2): um recibo de antes, com a versão da política daquela época, fica igual.
+      await database.connection.db
+        .update(learnerMaterializationOperations)
+        .set({ firstPolicyVersion: 7 })
+        .where(eq(learnerMaterializationOperations.id, command.operationId))
+      if (!first) throw new Error('A primeira materialização devia ter recibo.')
+      expect(await service.initializeLearnerV2(command)).toEqual({ ...first, policyVersion: 7 })
     })
     test('operação e âncora recusam geração divergente, mantendo o ACK original', async () => {
       const command = learnerMaterializationV2Fixture(),

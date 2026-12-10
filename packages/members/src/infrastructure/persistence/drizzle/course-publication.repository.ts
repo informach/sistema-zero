@@ -12,6 +12,7 @@ import {
   type MediaProof,
   planCourseSync,
   sourceHash,
+  withNeutralLegacyPosition,
 } from '../../../domain/course-publication/course-sync'
 import {
   CoursePublicationConflictError,
@@ -83,7 +84,13 @@ export class DrizzleCoursePublicationRepository {
           throw new ContentNotFoundError('Curso Kids gravado publicado não encontrado')
         const source = await readCourseSnapshot(tx, course, this.dependencies.parseBlock)
         // Historical source rows are not teaching content and are never exported to another environment.
-        return { ...source, archivedModules: [], archivedLessons: [] }
+        // Lote FC1: a posição neutra viaja por uma versão (o ambiente anterior a exige).
+        return {
+          ...source,
+          course: withNeutralLegacyPosition(source.course),
+          archivedModules: [],
+          archivedLessons: [],
+        }
       },
       { isolationLevel: 'repeatable read' },
     )

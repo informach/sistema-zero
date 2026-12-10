@@ -17,6 +17,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { guardedProfileDirectoryPredicate } from './guarded-profile-directory'
 import { legacyProfileReadPredicate } from './legacy-profile-read'
+import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import { readCurrentRegularSession } from './regular-session-state'
 import {
   familyAccounts,
@@ -157,10 +158,14 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
                 eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
               )
               .where(
-                guardedProfileDirectoryPredicate(request.actor.userId, at, {
-                  after: null,
-                  limit: FAMILY_SHOWCASE_ROSTER_CHILDREN_MAX,
-                }),
+                and(
+                  guardedProfileDirectoryPredicate(request.actor.userId, at, {
+                    after: null,
+                    limit: FAMILY_SHOWCASE_ROSTER_CHILDREN_MAX,
+                  }),
+                  // O perfil provisório da escola (sem conta) não é sujeito da Mostra da família.
+                  ownedProfilePredicate(),
+                ),
               )
               .orderBy(asc(profiles.id))
               .limit(FAMILY_SHOWCASE_ROSTER_CHILDREN_MAX + 1)
@@ -170,7 +175,12 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
               .select(profileColumns)
               .from(profiles)
               .innerJoin(users, eq(users.id, profiles.accountUserId))
-              .where(legacyProfileReadPredicate(request.actor.userId, true))
+              .where(
+                and(
+                  legacyProfileReadPredicate(request.actor.userId, true),
+                  ownedProfilePredicate(),
+                ),
+              )
               .orderBy(asc(profiles.id))
               .limit(FAMILY_SHOWCASE_ROSTER_CHILDREN_MAX + 1)
             assertCurrent()
@@ -187,7 +197,7 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
               subjects.set(`learner_profile:${row.id}`, {
                 subjectKind: 'learner_profile',
                 subjectId: row.id,
-                creatorAccountSnapshotId: row.creator,
+                creatorAccountSnapshotId: requireProfileOwner(row.creator),
                 subjectCreatedAt: row.createdAt,
               })
             decision = {

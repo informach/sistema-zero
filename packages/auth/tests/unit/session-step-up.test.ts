@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { Logger } from '@sistemazero/core/logging'
-import { parseKidsSessionClaim, sha256Hex } from '@sistemazero/core/security'
+import { sha256Hex } from '@sistemazero/core/security'
 import { decodeJwt, SignJWT } from 'jose'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { LoginService } from '../../src/application/login/login.service'
@@ -12,7 +12,6 @@ import { RegisterService } from '../../src/application/register/register.service
 import { SessionStepUpService } from '../../src/application/session/session-step-up.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
-import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import {
@@ -153,15 +152,11 @@ describe('hora da autenticação na sessão regular (authenticated_at / auth_tim
     }
   })
 
-  test('Kids, suporte, perfil e família aberta sem autenticação não gravam a hora nem levam auth_time', async () => {
+  test('suporte, perfil e família aberta sem autenticação não gravam a hora nem levam auth_time', async () => {
     const f = await fixture()
     const actorId = randomUUID()
     const requested = new Date()
     const issued = {
-      kids: await f.tokens.issueForUser(f.user, {
-        ...newParentKidsSession(),
-        authenticatedAt: requested,
-      }),
       support: await f.tokens.issueForUser(f.user, {
         impersonation: { actorId, act: { sub: actorId, mode: 'write' } },
         authenticatedAt: requested,
@@ -184,8 +179,6 @@ describe('hora da autenticação na sessão regular (authenticated_at / auth_tim
     const unbound = await f.tokens.issueAccessForUser(f.user, { authenticatedAt: requested })
     expect(decodeJwt(unbound.accessToken).auth_time).toBeUndefined()
     expect(decodeJwt(unbound.accessToken).sid).toBeUndefined()
-    // A sessão adulta antiga do Kids continua com a hora na própria claim.
-    expect(decodeJwt(issued.kids.accessToken).kids).toMatchObject({ kind: 'parent' })
   })
 
   test('rotação preserva a hora da família (conhecida ou desconhecida) e nunca a renova', async () => {
@@ -377,11 +370,9 @@ describe('confirmação de identidade da sessão regular (step-up)', () => {
     ).toMatchObject({ code: 'PASSWORD_NOT_SET' })
   })
 
-  test('só a sessão regular própria e viva: suporte, perfil, Kids, desktop, sem SID, revogada e conta inativa são recusados', async () => {
+  test('só a sessão regular própria e viva: suporte, perfil, desktop, sem SID, revogada e conta inativa são recusados', async () => {
     const f = await fixture()
     const actorId = randomUUID()
-    // Sessão adulta antiga do Kids (o login não a emite mais desde o corte da área dos pais).
-    const kids = { tokens: await f.tokens.issueForUser(f.user, newParentKidsSession()) }
     const support = await f.tokens.issueForUser(f.user, {
       impersonation: { actorId, act: { sub: actorId, mode: 'write' } },
     })
@@ -393,16 +384,7 @@ describe('confirmação de identidade da sessão regular (step-up)', () => {
     })
     const regular = await f.login.execute({ email: f.user.email, password: PASSWORD })
     const regularClaims = await f.claimsOf(regular.tokens.accessToken)
-    const kidsPayload = decodeJwt(kids.tokens.accessToken).kids
-    if (!kidsPayload || typeof kidsPayload !== 'object') throw new Error('Claim Kids ausente.')
     const refused: AccessTokenClaims[] = [
-      // A sessão adulta do Kids reautentica pelo login do Kids, nunca por aqui.
-      {
-        ...regularClaims,
-        sid: undefined,
-        authTime: undefined,
-        kids: parseKidsSessionClaim(kidsPayload) ?? undefined,
-      },
       await f.claimsOf(support.accessToken),
       await f.claimsOf(readonlySupport.accessToken),
       await f.claimsOf(profile.accessToken),
@@ -413,7 +395,6 @@ describe('confirmação de identidade da sessão regular (step-up)', () => {
         desktop: { app: 'marketing' as const, deviceId: randomUUID(), sessionId: randomUUID() },
       },
     ]
-    expect(refused[0]?.kids?.kind).toBe('parent')
     for (const claims of refused) {
       expect(
         await rejectionOf(() => f.stepUp.confirm(claims, { password: PASSWORD })),

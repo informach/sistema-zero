@@ -7,6 +7,7 @@ import {
 import type { Logger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import type { Env } from '../../infrastructure/config/env'
+import { assertSupportReadOnly } from './auth'
 import { buildErrorResponse } from './error-handler'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accountDeletionRoutes } from './routes/account-deletion.routes'
@@ -19,9 +20,12 @@ import { generalModerationDeliveryRoutes } from './routes/general-moderation-del
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institution.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
+import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { type ModerationRoutesDeps, moderationRoutes } from './routes/moderation.routes'
+import { profileMergeRoutes } from './routes/profile-merge.routes'
 import { type ReactionsRoutesDeps, reactionsRoutes } from './routes/reactions.routes'
 import { type ReportRoutesDeps, reportRoutes } from './routes/report.routes'
+import { type SchoolWallRoutesDeps, schoolWallRoutes } from './routes/school-wall.routes'
 import { type ShowcaseRoutesDeps, showcaseRoutes } from './routes/showcase.routes'
 import { type SpacesRoutesDeps, spacesRoutes } from './routes/spaces.routes'
 import { subjectReportRoutes } from './routes/subject-report.routes'
@@ -34,6 +38,10 @@ export interface HttpDeps {
   accountDeletionFence: AccountDeletionFence
   /** P1-02/A6: par Hub da remoção adulta V2 (só com o Auth configurado). */
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
+  /** Exclusão do perfil da criança: o par (com o Auth configurado) e a fila dos anexos. */
+  learnerRemoval?: Parameters<typeof learnerRemovalPeerRoutes>[0]
+  /** Lote M do Sistema Zero Escola: o par Hub da junção do perfil da escola no da família. */
+  profileMergePeer?: Parameters<typeof profileMergeRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
   communityAgreements: Parameters<typeof communityAgreementsRoutes>[0]
   readiness: ReadinessProbe
@@ -54,6 +62,8 @@ export interface HttpDeps {
   moderationDelivery?: Parameters<typeof generalModerationDeliveryRoutes>[0]
   /** O mural de cada instituição (lote 17): a sincronização e a moderação da instituição. */
   institution: InstitutionRoutesDeps
+  /** C4: o mural da escola, só do serviço das escolas (`/hub/internal/school-wall/*`). */
+  schoolWall?: SchoolWallRoutesDeps
 }
 
 /**
@@ -96,6 +106,11 @@ export function createServer(deps: HttpDeps) {
       set.status = status
       return body
     })
+    // Suporte na área da criança (09/12/2026): a sessão de suporte só lê no Hub. No `onRequest`,
+    // antes da leitura e da validação do corpo: a recusa vem sempre primeiro.
+    .onRequest(({ request }) =>
+      assertSupportReadOnly(request.method, Object.fromEntries(request.headers)),
+    )
     .onBeforeHandle({ as: 'global' }, ({ request, headers }) =>
       assertAccountMutationAllowed({
         method: request.method,
@@ -136,6 +151,8 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
+    .use(deps.learnerRemoval ? learnerRemovalPeerRoutes(deps.learnerRemoval) : new Elysia())
+    .use(deps.profileMergePeer ? profileMergeRoutes(deps.profileMergePeer) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
     .use(internalRoutes(deps.internal))
@@ -151,4 +168,5 @@ export function createServer(deps: HttpDeps) {
         : new Elysia(),
     )
     .use(institutionRoutes(deps.institution))
+    .use(deps.schoolWall ? schoolWallRoutes(deps.schoolWall) : new Elysia())
 }

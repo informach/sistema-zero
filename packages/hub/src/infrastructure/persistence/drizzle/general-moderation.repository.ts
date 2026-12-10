@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { isInstitutionKind, type WallRemovedBy } from '@sistemazero/core/institutions'
-import { and, desc, eq, isNull, sql } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import {
   AppealNotAllowedError,
   CommentNotFoundError,
@@ -40,6 +40,11 @@ import {
   requireGeneralContentSubject,
   withGeneralHubOperation,
 } from './general-subject-context'
+import {
+  hubSubjectOriginPredicate,
+  hubSubjectStorageFields,
+  sameStoredHubSubjectOrigin,
+} from './hub-subject-storage'
 import { DrizzleModerationRepository } from './moderation.repository'
 import {
   appeals,
@@ -517,11 +522,7 @@ export class DrizzleGeneralModerationRepository extends DrizzleModerationReposit
           ),
         )
         .limit(1)
-      if (
-        row &&
-        (row.creatorAccountSnapshotId !== scope.subject.creatorAccountSnapshotId ||
-          row.subjectCreatedAt !== scope.subject.subjectCreatedAt)
-      )
+      if (row && !sameStoredHubSubjectOrigin(row, scope.subject))
         throw new HubSubjectClassificationRequiredError()
       return row?.seenAt ?? null
     })
@@ -534,19 +535,11 @@ export class DrizzleGeneralModerationRepository extends DrizzleModerationReposit
     await withGeneralHubOperation(this.generalDb, context, userId, async (scope) => {
       const [row] = await scope.tx
         .insert(generalModerationSeen)
-        .values({ ...scope.subject, seenAt: at })
+        .values({ ...scope.subject, ...hubSubjectStorageFields(scope.subject), seenAt: at })
         .onConflictDoUpdate({
           target: [generalModerationSeen.subjectKind, generalModerationSeen.subjectId],
           set: { seenAt: at },
-          setWhere: and(
-            eq(
-              generalModerationSeen.creatorAccountSnapshotId,
-              scope.subject.creatorAccountSnapshotId,
-            ),
-            scope.subject.subjectCreatedAt === null
-              ? isNull(generalModerationSeen.subjectCreatedAt)
-              : eq(generalModerationSeen.subjectCreatedAt, scope.subject.subjectCreatedAt),
-          ),
+          setWhere: hubSubjectOriginPredicate(generalModerationSeen, scope.subject),
         })
         .returning({ id: generalModerationSeen.subjectId })
       if (!row) throw new HubSubjectClassificationRequiredError()

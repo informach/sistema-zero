@@ -92,7 +92,7 @@ export function citedLearnerMaterial(
   const content = toLearnerActivityContent(input.content, input.variantId)
   const cited = new Set(
     content?.steps.flatMap((step) => [
-      step.learnerDocument.materialId,
+      ...(step.learnerDocument ? [step.learnerDocument.materialId] : []),
       ...step.assets.map((asset) => asset.materialId),
     ]) ?? [],
   )

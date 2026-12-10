@@ -57,6 +57,7 @@ export function ArquipelagoCreationDialog({
   studioAvailable,
   narrationEnabled,
   toolAccess,
+  pintaAllowTools = null,
   studioConfig,
   objeto = null,
   onFinish,
@@ -67,6 +68,8 @@ export function ArquipelagoCreationDialog({
   studioAvailable: boolean
   narrationEnabled: boolean
   toolAccess: MoldaToolAccess | null
+  /** A caixa do Pinta (o Pinta essencial da faixa); `null` = todas. */
+  pintaAllowTools?: readonly string[] | null
   studioConfig: ArquipelagoStudioConfig | null
   /** A aparência de um objeto do jogo: a ferramenta abre com o molde dele. */
   objeto?: PedidoDeObjeto | null
@@ -226,6 +229,7 @@ export function ArquipelagoCreationDialog({
                 studioAvailable={studioAvailable}
                 narrationEnabled={narrationEnabled}
                 onCompletionControlChange={registerControl}
+                {...(pintaAllowTools ? { allowTools: pintaAllowTools } : {})}
                 {...(objeto?.ferramenta === 'pinta' ? { initialCanvas: objeto.tela } : {})}
               />
             ) : ferramenta === 'molda' ? (

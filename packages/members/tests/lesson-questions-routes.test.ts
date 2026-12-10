@@ -46,7 +46,7 @@ function indicators(from: Date, to: Date) {
     scope: 'tudo' as const,
     parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
     weeklyUsage: [],
-    journeyLevels: [],
+    bandCounts: [],
     activitySteps: [],
     courseRatings: [],
     biggestDrops: [],

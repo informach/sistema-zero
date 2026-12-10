@@ -79,6 +79,13 @@ test('V5 requires private same-op/owner proof; historical literal receipt preima
     }).state,
   ).toBe('review_required')
   expect(adultRemovalPeerReceiptHash(v5) === adultRemovalPeerReceiptHash(historical)).toBe(false)
+  // v6 (07/12/2026): as mesmas chaves e a mesma exigência da limpeza privada da operação.
+  const v6 = { ...v5, policy: 'members-adult-namespace-v6' }
+  expect(qualifyAdultRemovalPeerDestination(v6).state).toBe('qualified')
+  expect(
+    qualifyAdultRemovalPeerDestination({ ...historical, policy: 'members-adult-namespace-v6' })
+      .state,
+  ).toBe('review_required')
   const command = {
     purpose: 'adult_removal_peer_v2',
     namespace: historical.namespace,

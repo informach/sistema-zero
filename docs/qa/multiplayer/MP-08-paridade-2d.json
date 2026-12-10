@@ -1,0 +1,61 @@
+{
+  "dimension": "2d",
+  "scenario": "race",
+  "kernelHash": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+  "rulesHash": "307af69cf71565cbb87524624a9c0b73ce794c4a79929441b983328d6ad0795a",
+  "ticks": 10000,
+  "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+  "traceHash": "836f86203d8a7219ec74ef4c014bf8a2e24c3e531f4685c56f2aa95069d0b530",
+  "checkpointHashes": [
+    "b5cf4649d74102308f8d5869a071de0044c4e4b6d50d0f3f6048691fe5a32560",
+    "577940a124961954b05ac618e5897f57f5690afcf6bc93df5f2efdfd3a4a6b9e",
+    "94ec62a1fccafa5611c64136f7db7a8934e9d606850d98676545262a558105b9",
+    "2479a023f85cc3c466bcee62dde23ab98c9ff71296e093198b0ea52ced50ec16"
+  ],
+  "predictionTraceHash": "a315bd1b49d2c78d2dbb50a56d50e807cdd3716b2327a572ca4a2300daa218ce",
+  "measurements": {
+    "bun": {
+      "elapsedMs": 16908.114700000002,
+      "ticks": 10000,
+      "tickP95Ms": 1.6829000000000178,
+      "predictionTickP95Ms": 0.5892000000003463,
+      "runtimeVersion": "1.3.11"
+    },
+    "chromium": {
+      "elapsedMs": 18049.599999964237,
+      "ticks": 10000,
+      "tickP95Ms": 1.800000011920929,
+      "predictionTickP95Ms": 0.5999999642372131,
+      "runtimeVersion": "159.0.8154.6"
+    },
+    "firefox": {
+      "elapsedMs": 17289,
+      "ticks": 10000,
+      "tickP95Ms": 2,
+      "predictionTickP95Ms": 1,
+      "runtimeVersion": "159.0"
+    },
+    "webkit": {
+      "elapsedMs": 157440,
+      "ticks": 10000,
+      "tickP95Ms": 2,
+      "predictionTickP95Ms": 1,
+      "runtimeVersion": "27.2"
+    },
+    "wasmtime": {
+      "ticks": 10000,
+      "initializationFuel": 13381731,
+      "maxPredictionInitializationFuel": 14366275,
+      "predictionTickP95Ms": 0.3931000246666372,
+      "maxPredictionTickFuel": 746985,
+      "elapsedMs": 9015.069399960339,
+      "tickP95Ms": 0.6716999923810363,
+      "maxTickFuel": 2849147,
+      "memoryBytes": 33554432,
+      "memoryLocked": true,
+      "fuelTrapped": true,
+      "wasmtime": "51.0.0",
+      "python": "3.13.17"
+    }
+  }
+}

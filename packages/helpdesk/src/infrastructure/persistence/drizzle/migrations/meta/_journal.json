@@ -204,6 +204,13 @@
       "when": 1796373273422,
       "tag": "0028_team_week_capacity_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796564894043,
+      "tag": "0029_sudden_wolf_cub",
+      "breakpoints": true
     }
   ]
 }

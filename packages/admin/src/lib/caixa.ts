@@ -24,7 +24,6 @@ export type CaixaAudience = 'kids' | 'adult'
 /** De onde o item veio (a fonte que continua sendo o lugar de agir). */
 export type CaixaOrigin =
   | 'estudio'
-  | 'maestria'
   | 'lenda'
   | 'recado'
   | 'duvida'
@@ -35,7 +34,6 @@ export type CaixaOrigin =
 
 export const CAIXA_ORIGIN_LABELS: Record<CaixaOrigin, string> = {
   estudio: 'Projeto',
-  maestria: 'Maestria',
   lenda: 'Projeto da Lenda',
   recado: 'Recado',
   duvida: 'Dúvidas da aula',

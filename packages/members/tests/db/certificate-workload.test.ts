@@ -40,6 +40,9 @@ describe.skipIf(!url)('carga horária do certificado (Postgres)', () => {
       'issued_at timestamptz',
       'revoked_at timestamptz',
       'workload_hours smallint',
+      // A origem institucional da 0281: o repositório grava e lê as duas colunas em toda emissão.
+      'institution_profile_id uuid generated always as (case when account_id is null then user_id else null end) stored',
+      'institution_origin_sha256 varchar(64)',
     ])
     await conn.sql`create unique index if not exists certificates_issued_user_course_uq on members.certificates_issued (user_id, course_id)`
     repo = new DrizzleCertificateRepository(conn.db)

@@ -40,7 +40,7 @@ test('revogação canônica barra JWT ainda válido; indisponibilidade também f
   })
   expect(await offline.authenticate(ctx)).toMatchObject({ ok: false, status: 503 })
 })
-test('aluno não usa finanças nem área adulta e responsável não usa área infantil', async () => {
+test('aluno não usa finanças nem área adulta; a claim antiga do responsável é recusada', async () => {
   const strategy = createJwtStrategy({ hs256Secret: secret, validateKidsSession: async () => true })
   expect(
     (
@@ -64,12 +64,12 @@ test('aluno não usa finanças nem área adulta e responsável não usa área in
     sessionId: randomUUID(),
     authenticatedAt: Math.floor(Date.now() / 1000),
   }
-  expect(await strategy.authenticate(await context('/members/me', { kids: parent }))).toMatchObject(
-    { ok: false, status: 403 },
-  )
-  expect(
-    (await strategy.authenticate(await context('/payments/my/orders', { kids: parent }))).ok,
-  ).toBe(true)
+  // Corte da área dos pais (camada 3): `kids.parent` é ilegível e derruba o token inteiro.
+  for (const path of ['/members/me', '/payments/my/orders'])
+    expect(await strategy.authenticate(await context(path, { kids: parent }))).toMatchObject({
+      ok: false,
+      status: 401,
+    })
 })
 test('perfil legado precisa do novo login; conta adulta de outro produto continua válida', async () => {
   const strategy = createJwtStrategy({ hs256Secret: secret })

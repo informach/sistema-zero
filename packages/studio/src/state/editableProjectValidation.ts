@@ -80,5 +80,9 @@ export async function prepareEditableStudioProject(
   const { refineJavaScriptProjectDocument } = await import('./javaScriptProjectValidation')
   const project = refineJavaScriptProjectDocument(snapshot, policy)
   await assertScene3DAssets(project.assets ?? [])
+  if (project.multiplayer) {
+    const { assertMultiplayerRecord } = await import('../core/multiplayerProject')
+    await assertMultiplayerRecord(project.multiplayer)
+  }
   return project
 }

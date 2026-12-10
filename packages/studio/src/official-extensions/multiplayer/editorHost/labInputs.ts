@@ -1,0 +1,209 @@
+/**
+ * Insumos do laboratório do Multiplayer no editor (Etapa 2, decisão de 06/12/2026): o kernel
+ * versionado no repositório, o descritor do motor que a prévia de fato roda, a aparência das
+ * réplicas tirada das regras compiladas e a chave das fontes que entram na compilação.
+ *
+ * Tudo aqui é transitório: nada vai para o documento do projeto nem para o armazenamento.
+ * Este módulo só é baixado quando a equipe abre a aba "Quatro jogadores".
+ */
+import type { EngineDescriptor, RulesArtifact } from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import { sha256Hex } from '@sistemazero/core/security/sha256'
+import {
+  COMMITTED_KERNEL_HASH,
+  COMMITTED_KERNEL_PUBLIC_PATH,
+} from '@sistemazero/multiplayer-sim/committed-kernel'
+import { projectSourceKey } from '../../../state/projectSourceKey'
+import { findExtension } from '../../index'
+import { GAME_2D_PRESENTATION } from '../adapters/game2d'
+import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
+import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
+import { GAME_3D_ADVANCED_PRESENTATION } from '../adapters/game3dAdvancedPresentation'
+import { GAME_3D_PRESENTATION } from '../adapters/game3dPresentation'
+import { WORLD_3D_PRESENTATION } from '../adapters/world3dPresentation'
+import type { MultiplayerPreviewEngineId } from '../preview/enginePreludes'
+
+/** Motivos pelos quais o laboratório não abre, cada um com a sua frase em `panelCopy`. */
+export type LabProblemCode =
+  | 'not-installed'
+  | 'python'
+  | 'engine'
+  | 'kernel'
+  | 'rules'
+  | 'unsaved'
+  | 'loading'
+  | 'changed'
+  | 'screen'
+  | 'world'
+  | 'world-pending'
+  | 'page'
+  | 'python-screen'
+  | 'python-runtime'
+  | 'python-pro'
+  | 'python-editor'
+  | 'python-project'
+  | 'python-syntax'
+  | 'python-analyzer'
+  | 'failed'
+
+export class LabProblem extends Error {
+  constructor(
+    readonly code: LabProblemCode,
+    /** Detalhe técnico: vai para o console e para "Detalhes", nunca no lugar da frase. */
+    readonly detail?: string,
+    /** Valores da frase (o arquivo e a linha de um erro de sintaxe, a causa do projeto). */
+    readonly params?: Readonly<Record<string, string | number>>,
+  ) {
+    super(detail ? `${code}: ${detail}` : code)
+  }
+}
+
+/**
+ * Os motores JavaScript que já abrem as quatro telas no editor, com o vínculo nativo (Etapa 3): a
+ * mesma tabela da prévia (`preview/enginePreludes.ts`).
+ */
+export type LabJavaScriptEngineId = MultiplayerPreviewEngineId
+/**
+ * Os motores do laboratório: os JavaScript da tabela e, no Python (Etapa 4), o Turtle, que abre
+ * cada tela num quadro protegido da distribuição Python. Os outros continuam recusados.
+ */
+export type LabEngineId = LabJavaScriptEngineId | 'python-turtle'
+
+/**
+ * Unidades do motor por unidade do kernel, como a ponte de cada motor apresenta (px do palco nos
+ * 2D; blocos ou metros nos motores 3D, onde a aparência só leva a cor e o tamanho fica com o objeto
+ * da criança).
+ */
+const LAB_UNITS: Readonly<Record<LabJavaScriptEngineId, number>> = Object.freeze({
+  'game-2d': GAME_2D_PRESENTATION.unitsPerKernelUnit,
+  'game-2d-advanced': GAME_2D_ADVANCED_PRESENTATION.unitsPerKernelUnit,
+  'game-3d': GAME_3D_PRESENTATION.unitsPerKernelUnit,
+  'game-3d-advanced': GAME_3D_ADVANCED_PRESENTATION.unitsPerKernelUnit,
+  'world-3d': WORLD_3D_PRESENTATION.unitsPerKernelUnit,
+})
+
+function isLabEngine(id: unknown): id is LabJavaScriptEngineId {
+  return typeof id === 'string' && Object.hasOwn(LAB_UNITS, id)
+}
+
+export type LabSupport =
+  | { readonly ok: true; readonly engineId: LabEngineId }
+  | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'python-pro' | 'engine' }
+
+/**
+ * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
+ * Python, com o Turtle. Os outros motores Python ainda não têm a porta nativa e ficam recusados.
+ */
+export function labSupport(project: {
+  readonly kind?: string
+  readonly programmingLanguage?: string
+  readonly installedExtensions?: readonly { readonly id: string }[]
+}): LabSupport {
+  const ids = (project.installedExtensions ?? []).map((e) => e.id)
+  if (!ids.includes('multiplayer')) return { ok: false, code: 'not-installed' }
+  const roles = inspectExtensionRoles(ids)
+  if (project.programmingLanguage === 'python') {
+    // O Python Pro (Código) ainda não abre as quatro telas, com qualquer motor.
+    if (project.kind === 'pro') return { ok: false, code: 'python-pro' }
+    if (!roles.ok || roles.primaryId !== 'python-turtle') return { ok: false, code: 'python' }
+    return { ok: true, engineId: 'python-turtle' }
+  }
+  if (project.kind === 'pro' || !roles.ok || !isLabEngine(roles.primaryId))
+    return { ok: false, code: 'engine' }
+  return { ok: true, engineId: roles.primaryId }
+}
+
+/** O laboratório deste motor abre quadros protegidos do Python, não documentos da prévia. */
+export const isLabPythonEngine = (engineId: LabEngineId): engineId is 'python-turtle' =>
+  engineId === 'python-turtle'
+
+/** A mesma chave das fontes que a prévia usa (`state/projectSourceKey.ts`). */
+export const labSourceKey = projectSourceKey
+
+/**
+ * O kernel qualificado, servido pelo app em `/multiplayer/` (copiado no build) e conferido aqui
+ * pelo hash antes de qualquer sala abrir. Um arquivo diferente do qualificado nunca roda.
+ */
+export async function loadCommittedKernel(
+  fetcher: (url: string, init: RequestInit) => Promise<Response> = (url, init) => fetch(url, init),
+  signal?: AbortSignal,
+): Promise<{ bytes: Uint8Array; hash: string }> {
+  let response: Response
+  try {
+    response = await fetcher(COMMITTED_KERNEL_PUBLIC_PATH, { signal, credentials: 'same-origin' })
+  } catch (error) {
+    signal?.throwIfAborted()
+    throw new LabProblem('kernel', String(error))
+  }
+  if (!response.ok) throw new LabProblem('kernel', `HTTP ${response.status}`)
+  const bytes = new Uint8Array(await response.arrayBuffer())
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes.slice()))
+  const hash = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
+  if (hash !== COMMITTED_KERNEL_HASH)
+    throw new LabProblem('kernel', 'O arquivo recebido não é o kernel qualificado.')
+  return { bytes, hash }
+}
+
+/**
+ * O descritor do motor que a prévia injeta: a versão que o projeto declara instalada (a prévia
+ * roda o runtime atual para qualquer versão instalada) e o hash do runtime completo do motor (a
+ * variante padrão de `loadBootstrapScript`). Ainda não é o inventário aprovado da publicação
+ * (MP-26/27); serve à sala local e nunca sai do navegador.
+ */
+export async function labEngineDescriptor(
+  engineId: LabJavaScriptEngineId,
+  installedVersion: string,
+): Promise<EngineDescriptor> {
+  const extension = findExtension(engineId)
+  if (!extension) throw new LabProblem('engine', `Motor ${engineId} fora do catálogo.`)
+  const runtime = extension.runtime
+  const script = runtime.loadBootstrapScript
+    ? await runtime.loadBootstrapScript()
+    : runtime.bootstrapScript
+  if (!script) throw new LabProblem('engine', `Motor ${engineId} sem runtime.`)
+  return {
+    engineId,
+    language: 'javascript',
+    engineVersion: installedVersion,
+    adapterVersion: MULTIPLAYER_AUTHORING_VERSION,
+    engineHash: sha256Hex(new TextEncoder().encode(script)),
+    protocolVersion: 1,
+  }
+}
+
+const DEFAULT_SIZE = 16
+const LAB_COLORS = { world: '#fbbf24', player: '#38bdf8', own: '#facc15' } as const
+
+/**
+ * Aparência das réplicas pelo catálogo de entidades das regras compiladas (a mesma leitura das
+ * formas da ponte do Pygame Zero): o tamanho vem do primeiro colisor, convertido para px do palco
+ * na escala com que a ponte do motor posiciona (sem isso o personagem vinculado encolhia para o
+ * tamanho em unidades do kernel); a cor separa mundo, outros jogadores e o próprio jogador.
+ * Nunca vem da partida nem de outro jogador.
+ */
+export function labAppearance(
+  rules: RulesArtifact,
+  engineId: LabJavaScriptEngineId,
+): Game2dReplicaAppearance[] {
+  const scale = LAB_UNITS[engineId]
+  const assets = new Map(rules.assets.map((asset) => [asset.id, asset]))
+  return rules.entities.map((entity) => {
+    const asset = entity.colliders[0] ? assets.get(entity.colliders[0].assetId) : undefined
+    let w = DEFAULT_SIZE
+    let h = DEFAULT_SIZE
+    if (asset?.kind === 'box' && asset.halfExtents[0] > 0 && asset.halfExtents[1] > 0) {
+      w = asset.halfExtents[0] * 2 * scale
+      h = asset.halfExtents[1] * 2 * scale
+    } else if (asset?.kind === 'sphere' && asset.radius > 0) {
+      w = asset.radius * 2 * scale
+      h = w
+    } else if (asset?.kind === 'capsule' && asset.radius > 0) {
+      w = asset.radius * 2 * scale
+      h = (asset.halfHeight + asset.radius) * 2 * scale
+    }
+    return entity.owner === 'player'
+      ? { w, h, color: LAB_COLORS.player, ownColor: LAB_COLORS.own }
+      : { w, h, color: LAB_COLORS.world }
+  })
+}

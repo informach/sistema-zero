@@ -15,6 +15,7 @@ import {
   AdultRemovalPeerConflictError,
   type AdultRemovalPeerRepository,
 } from '../../../domain/account-removal/adult-removal'
+import { eraseAdultHubNativeContent } from './adult-removal-native-erasure'
 import {
   readAdultHubNativeInventory,
   unclassifiedHubTarget,
@@ -34,7 +35,7 @@ import {
   threads,
 } from './schema'
 
-export const HUB_ADULT_NAMESPACE_POLICY = 'hub-adult-namespace-v3'
+export const HUB_ADULT_NAMESPACE_POLICY = 'hub-adult-namespace-v4'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -178,6 +179,12 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
           .returning({ one: sql<number>`1` })
         deleted[step.key] = rows.length
       }
+      // v4: o conteúdo do adulto (tópicos, comentários, anexos e reservas) antes da contagem.
+      const content = await eraseAdultHubNativeContent(tx, accountId, this.clock(), () => {
+        assertPurposeCurrent()
+      })
+      Object.assign(deleted, content.deleted)
+      for (const [key, value] of Object.entries(content.queued)) deleted[`queued_${key}`] = value
       for (const step of RETAINED_STEPS) {
         assertPurposeCurrent()
         const [row] = await tx

@@ -1,0 +1,1 @@
+ALTER TABLE "members"."parent_controls" ADD COLUMN "recorded_voices" boolean DEFAULT false NOT NULL;

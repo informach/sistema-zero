@@ -36,17 +36,21 @@ import {
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl(),
+  // As missões diárias que contam o próprio tipo no ledger (`xp_events.source_type`).
+  LedgerGoal = z.enum([
+    'lesson_complete',
+    'quiz_passed',
+    'studio_submitted',
+    'mural_comment',
+    'clube_thread',
+  ]),
   MissionShelf = z.object({
     daily: z.array(
       z.object({
         slug: z.string(),
-        goalType: z.enum([
-          'lesson_complete',
-          'quiz_passed',
-          'studio_submitted',
-          'mural_comment',
-          'clube_thread',
-        ]),
+        // Trilhas por faixa (G2): `track_item` conta os itens concluídos
+        // (`course_complete`/`activity_complete`), não o próprio tipo.
+        goalType: z.union([LedgerGoal, z.literal('track_item')]),
         target: z.number().int(),
       }),
     ),
@@ -239,27 +243,34 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
       status: 200,
       body: { xpAwarded: 0 },
     })
-    const shelfResponse = await s.membersRequest(`${own}/missions/me?audience=kids`, { headers }),
-      shelfBody: unknown = await shelfResponse.json()
-    expect({ status: shelfResponse.status, body: shelfBody }).toMatchObject({ status: 200 })
-    const mission = MissionShelf.parse(shelfBody).daily.find(
-      (item) => item.goalType !== 'clube_thread',
-    )
-    if (!mission) throw new Error('Missão universal ausente.')
-    // Marco factual privado da fixture: não fabrica autoridade Auth nem licença. O claim lê o ledger real.
+    // Marcos factuais privados da fixture, um de cada tipo que as missões diárias contam no ledger
+    // (a aula já foi concluída de verdade acima): não fabricam autoridade Auth nem licença, e o
+    // claim lê o ledger real. Sem eles, a prateleira tira as missões que a criança não tem mais como
+    // cumprir, e o sorteio diário (por perfil e dia, o perfil é novo a cada execução) podia não
+    // trazer nenhuma missão que conte o próprio tipo.
     await db.transaction(async (tx) => {
       await tx.insert(xpEvents).values(
-        Array.from({ length: mission.target }, () => ({
+        (['quiz_passed', 'studio_submitted', 'mural_comment'] as const).map((sourceType) => ({
           id: randomUUID(),
           userId: profileId,
           audience: 'kids' as const,
-          sourceType: mission.goalType,
+          sourceType,
           sourceId: randomUUID(),
           amount: 0,
           createdAt: new Date(),
         })),
       )
     })
+    const shelfResponse = await s.membersRequest(`${own}/missions/me?audience=kids`, { headers }),
+      shelfBody: unknown = await shelfResponse.json()
+    expect({ status: shelfResponse.status, body: shelfBody }).toMatchObject({ status: 200 })
+    const mission = MissionShelf.parse(shelfBody).daily.find(
+      // A missão que conta o próprio tipo no ledger (o Clube pede posse; a de trilha conta outros tipos).
+      (item) => item.goalType !== 'clube_thread' && item.goalType !== 'track_item',
+    )
+    if (!mission) throw new Error('Missão universal ausente.')
+    // As missões diárias pedem um marco só: o desta já está no ledger.
+    expect(mission.target).toBe(1)
     const claimPath = `${own}/missions/${mission.slug}/claim?audience=kids`,
       claim = await s.membersRequest(claimPath, { method: 'POST', headers, body: {} })
     expect({ status: claim.status, body: await claim.json() }).toMatchObject({
@@ -284,9 +295,13 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
     const me = await s.membersRequest(`${own}/me?audience=kids`, { headers })
     expect(me.status).toBe(200)
     expect(me.headers.get('cache-control')).toBe('private, no-store')
-    expect(
-      (await s.membersRequest(`${own}/me?audience=kids&ranking=true`, { headers })).status,
-    ).toBe(503)
+    // O ranking aguarda a conferência da coorte (9a71512242): a Jornada qualificada continua, sem
+    // posição inventada, marcada `rankingUnavailable` (antes era 503).
+    const ranked = await s.membersRequest(`${own}/me?audience=kids&ranking=true`, { headers })
+    expect(ranked.status).toBe(200)
+    const rankedBody = (await ranked.json()) as { rankingUnavailable?: boolean; ranking?: unknown }
+    expect(rankedBody.rankingUnavailable).toBe(true)
+    expect(rankedBody.ranking).toBeUndefined()
     await s.db
       .update(refreshTokenFamilies)
       .set({ revokedAt: new Date() })

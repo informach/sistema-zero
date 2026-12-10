@@ -204,3 +204,97 @@ test('V2 histórica conserva inventário próprio; V3 distingue tombstone e regi
     }),
   ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
 })
+
+test('v6 (07/12/2026): ambíguo da criança e registro da equipe não travam; avaliação adulta e conflito continuam travando', () => {
+  const base = receipt('members')
+  const v6 = {
+    ...base,
+    policy: 'members-adult-namespace-v6',
+    privateCleanup: {
+      purpose: 'activity_demo_private_retirement_v1',
+      state: 'confirmed',
+      operationId: base.operationId,
+      accountId: base.target.accountId,
+      manifestHash: 'd'.repeat(64),
+      objectCount: 0,
+      proofHash: 'e'.repeat(64),
+      completedAt: base.completedAt,
+      receiptHash: 'f'.repeat(64),
+    },
+  } as AdultRemovalPeerReceipt
+  const preserved = {
+    ...v6,
+    retained: {
+      ...v6.retained,
+      ambiguous_lesson_completions: 3,
+      ambiguous_certificates_issued: 1,
+      creation_history_adult_decisions: 2,
+      creation_history_unclassified_decisions: 1,
+    },
+  }
+  expect(qualifyAdultRemovalPeerDestination(preserved)).toEqual({ state: 'qualified' })
+  // A mesma contagem na v5 continua pedindo revisão (inventário de cada versão).
+  expect(
+    qualifyAdultRemovalPeerDestination({ ...preserved, policy: 'members-adult-namespace-v5' }),
+  ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+  for (const key of ['ambiguous_course_ratings', 'teacher_threads', 'learning_creations'])
+    expect(
+      qualifyAdultRemovalPeerDestination({ ...v6, retained: { ...v6.retained, [key]: 1 } }),
+    ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})
+
+test('members v7 (08/12/2026): recado antigo de público Kids com o UUID do adulto fica guardado sem travar', () => {
+  const base = receipt('members')
+  const v7 = {
+    ...base,
+    policy: 'members-adult-namespace-v7',
+    privateCleanup: {
+      purpose: 'activity_demo_private_retirement_v1',
+      state: 'confirmed',
+      operationId: base.operationId,
+      accountId: base.target.accountId,
+      manifestHash: 'd'.repeat(64),
+      objectCount: 0,
+      proofHash: 'e'.repeat(64),
+      completedAt: base.completedAt,
+      receiptHash: 'f'.repeat(64),
+    },
+    retained: { ...base.retained, ambiguous_legacy_teacher_threads: 2 },
+  } as AdultRemovalPeerReceipt
+  expect(qualifyAdultRemovalPeerDestination(v7)).toEqual({ state: 'qualified' })
+  // A chave nova não existe na v6: o inventário dela fica incompleto.
+  expect(
+    qualifyAdultRemovalPeerDestination({ ...v7, policy: 'members-adult-namespace-v6' }),
+  ).toEqual({ state: 'review_required', reason: 'incomplete_inventory' })
+  // Sem a chave, a v7 também pede revisão; os recados do próprio adulto continuam travando.
+  const { ambiguous_legacy_teacher_threads: _, ...withoutKey } = v7.retained
+  expect(qualifyAdultRemovalPeerDestination({ ...v7, retained: withoutKey })).toEqual({
+    state: 'review_required',
+    reason: 'incomplete_inventory',
+  })
+  for (const key of ['teacher_threads', 'conversation_history_unqualified'])
+    expect(
+      qualifyAdultRemovalPeerDestination({ ...v7, retained: { ...v7.retained, [key]: 1 } }),
+    ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})
+
+test('hub v4 (07/12/2026): moderação e antigos sem classificação não travam; conteúdo do adulto e conflito travam', () => {
+  const v4 = { ...receipt('hub'), policy: 'hub-adult-namespace-v4' }
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...v4,
+      retained: {
+        ...v4.retained,
+        native_reports: 2,
+        general_moderation_decisions: 1,
+        general_moderation_outbox: 1,
+        ambiguous_threads: 3,
+        ambiguous_reactions: 4,
+      },
+    }),
+  ).toEqual({ state: 'qualified' })
+  for (const key of ['native_threads', 'native_attachments', 'hub_subject_binding_conflicts'])
+    expect(
+      qualifyAdultRemovalPeerDestination({ ...v4, retained: { ...v4.retained, [key]: 1 } }),
+    ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})

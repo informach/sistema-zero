@@ -1,3 +1,4 @@
+import { PLANNED_PAUSE_HEADER } from '@sistemazero/core/http'
 import {
   formatInstitutionLinksHeader,
   INSTITUTION_LINKS_HEADER,
@@ -94,13 +95,16 @@ export const IDENTITY_HEADERS = {
   // sessão (ex.: selecionar um perfil) — sem ele a impersonação seria "lavada" numa
   // sessão normal. De IDENTIDADE (auto-stripado da entrada + redigido no log).
   impersonatorId: 'x-auth-impersonator-id',
-  // Público da sessão do Kids (claim `kids`) e, só no responsável, a hora do login. O Auth
-  // os usa para exigir login recente nas ações sensíveis e recusar o fluxo antigo de perfis.
+  // Público da sessão do Kids (claim `kids`). A hora do login era só do responsável, que não tem
+  // mais sessão no Kids: o Gateway não a injeta, mas segue removendo-a da entrada.
   // De IDENTIDADE (auto-stripados da entrada + redigidos no log).
   kidsContext: KIDS_IDENTITY_HEADERS.context,
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
   kidsSessionId: KIDS_IDENTITY_HEADERS.sessionId,
+  // E5: a escola da sessão do crachá (claim `kids.school`). De IDENTIDADE: o que o navegador mandar
+  // é removido; o serviço das escolas lê o aluno por ela, nunca pela URL.
+  kidsInstitutionId: KIDS_IDENTITY_HEADERS.institutionId,
   regularSessionId: REGULAR_SESSION_HEADER,
   // Hora (segundos) da autenticação da sessão REGULAR (claim `auth_time`). Só acompanha o
   // `x-auth-regular-session-id`; o Auth exige login recente do responsável por ela. De
@@ -135,9 +139,9 @@ export interface IdentityHeaderInput {
   profileName?: string
   profilePublic?: boolean
   impersonatorId?: string
-  kidsContext?: 'parent' | 'student'
+  kidsContext?: 'student' | 'school' | 'support'
+  kidsInstitutionId?: string
   desktopDeviceId?: string
-  kidsAuthTime?: number
   kidsSessionId?: string
   institutions?: readonly InstitutionLinkClaim[]
   app?: SessionApp
@@ -156,7 +160,12 @@ export function stripIdentityHeaders(headers: Headers): void {
  * vazaria intacto nas rotas sem o inject — o contrato "este header só existe se
  * o gateway o pôs" quebraria em silêncio na primeira rota nova.
  */
-export const INTERNAL_TRUST_HEADERS = ['x-internal-token'] as const
+export const INTERNAL_TRUST_HEADERS = [
+  'x-internal-token',
+  // Virada, lote V1: o marcador da pausa planejada é do upstream (resposta); o cliente nunca o
+  // manda para o upstream.
+  PLANNED_PAUSE_HEADER,
+] as const
 
 /** Remove os headers de confiança interna da entrada (anti-spoof do cliente). */
 export function stripInternalTrustHeaders(headers: Headers): void {
@@ -225,8 +234,8 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.kidsContext && user.kidsSessionId)
     headers.set(IDENTITY_HEADERS.kidsSessionId, user.kidsSessionId)
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
-  if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
-    headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))
+  if (user.kidsContext === 'school' && user.kidsInstitutionId)
+    headers.set(IDENTITY_HEADERS.kidsInstitutionId, user.kidsInstitutionId)
   // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).
   const institutions = formatInstitutionLinksHeader(user.institutions ?? [])
   if (institutions) headers.set(IDENTITY_HEADERS.institutions, institutions)

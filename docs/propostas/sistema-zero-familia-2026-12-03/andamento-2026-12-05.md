@@ -235,9 +235,12 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Banco:** sem migration (o funil grava no pedido de sempre).
 - **Testes:** Core, members (vitrine), funil (unit e Postgres real), Gateway e Família (BFF e tela).
 - **Pendente:**
-  - Desfazer a reserva quando a cobrança fecha sem pagamento. Hoje ela vence sozinha em 60 min,
-    pela varredura do members.
-  - Formação mínima e cancelamento da ocorrência.
+  - ~~Desfazer a reserva quando a cobrança fecha sem pagamento~~: feito em 07/12/2026. O funil
+    libera a vaga ou a turma assim que o pedido fecha (`releaseWorkshopHolds`).
+  - ~~Formação mínima e cancelamento da ocorrência~~: feito em 07/12/2026 (mínimo na venda da
+    turma, decisão 72 h antes, cancelamento com devolução pelo funil; o texto do ingresso cita o
+    mínimo e o prazo; a vaga paga avisa a turma formando ou cancelada; o Admin mostra o
+    estado). Fica de fora a transferência por escolha expressa.
   - A venda segue fechada pelo `FAMILY_COMMERCE_ENABLED`, como a assinatura e a biblioteca.
 
 ## Fase 1, item 4: turma exclusiva com convidados (decisão preservada 9)
@@ -252,8 +255,9 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Telas (Família):** a compra da turma inteira, os lugares em Minha família › Oficinas (convite de
   uso único, liberar antes do início) e a página do convite (`/convite/oficina`, o convite vai no
   fragmento do link).
-- **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê,
-  com caso e autoridade).
+- ~~Recuperação excepcional auditada de um lugar depois do início~~: feito em 07/12/2026 (só a
+  administração, com o motivo registrado; o comprador convida outra família até o encontro
+  seguinte; o texto da turma exclusiva cita a exceção).
 
 ## Fase 1, item 10: cópia de projeto de casa (FEITO em 06/12/2026, ver `packages/members/CLAUDE.md`)
 
@@ -293,15 +297,27 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   `/pais/conta/planos`, `/pais/ajuda`, as dúvidas e o aceite do convite já têm destino no Família.
 - **Planos antigos do Kids:** não portados (a proposta tem um pacote só). A assinatura antiga é vista
   e cancelada em Conta › Compras.
-- ⚠️ A compra pendente do curso para pais não aparece em "pendentes" do Família (a lista é do
-  público adulto).
+- ~~A compra pendente do curso para pais não aparece em "pendentes" do Família~~: feito em
+  07/12/2026 (a rota de pendentes do Família busca também as do público Kids que vêm da oferta de um
+  curso para pais).
 
 ## Fase 2, 2.3: trilhas no Kids
 
 - A página de Cursos do Kids ganhou a prateleira "Trilhas" e a página `/cursos/trilhas/<id>`, com a
   mesma régua do Aprender do Família (cursos casados pelo id, trilha vazia some).
 
-## Fase 2, 2.4: P1-11 F2 (NÃO FEITO)
+## Fase 2, 2.4: P1-11 F2 (F2a feita em 06/12/2026; F2b na exclusão da criança; F2c em 07/12/2026)
+
+- **F2a:** licença por arquivo no pedido da chave, commit só com a licença, varredura dos envios
+  abandonados e fila de retirada com lápide pelo cron. Ver `packages/members/CLAUDE.md`. Usa a
+  migration nova `activity_attempt_objects`.
+- **F2b (pendente):** a remoção de conta ou perfil não apaga as tentativas da criança, nem no SQL nem
+  no R2. Hoje NENHUM fluxo apaga `activity_attempts`. Precisa de desenho junto com a remoção
+  canônica do perfil.
+- **F2c (feita em 07/12/2026, members 0294):** os objetos v1 (`activity-attempts/<dono>/<etapa>/<sha>.json`)
+  das revisões da criança excluída entram na fila de retirada. Ver `packages/members/CLAUDE.md`.
+
+### Registro anterior
 
 - Conferido: a F2 não foi feita. O pedido da chave (`projectKey`) não registra intenção, e o commit
   não confere uma licença emitida.
@@ -347,12 +363,14 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     members (desafio, fim do acesso, lembretes de curso, renovação, relatório dos pais, bolsas),
     referrals (presente), institutions (cortesia), funnel (boas-vindas, troca de plano) e helpdesk
     (resposta do portal).
-- **Variável no Railway (pendente):** `STUDIO_AI_CALLBACK_ORIGINS` do members precisa incluir a
-  origem do Família (`COMMUNITY_URL`), senão a conexão do OpenRouter na Conta do Família é recusada.
+- **Variável no Railway:** `STUDIO_AI_CALLBACK_ORIGINS` do members na staging passou a incluir a
+  origem do Família (`COMMUNITY_URL`), além da do Kids (06/12/2026, sem deploy: vale no próximo).
+  Falta a de produção.
 - **Revisão independente da venda das oficinas:** grave e médios corrigidos em `767cf701`.
   Pendentes:
   - devolução da turma exclusiva dentro dos 7 dias;
-  - a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil.
+  - ~~a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil~~: feito em
+    07/12/2026 (o Auth aceita o adulto da família com `manage_family` na posse do perfil).
 
 
 ## Fase 2 do corte da área dos pais (06/12/2026)
@@ -386,9 +404,32 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     - o aviso de fim da cortesia do institutions (o serviço sai na staging local da Escola);
     - o link da página de resgate do presente no funil (página, não e-mail);
     - a copy dos e-mails, que ainda fala em "Área dos pais".
-- **Falta (camada 3):** retirar o tipo `parent` do Core (`kids-session`, carrier `kids_parent`),
-  os ramos dos serviços (members, arquipelago-api, institutions, hub, payments, referrals),
-  member-shell (`parent-session`, `kids-bff-policy`, `proxy`, rotas `family-plans` e
-  `guardian-signup`), Gateway (`kids-access-policy`, `header-rules`) e Auth (`validateSession`,
-  `newParentKidsSession`). São uns 110 arquivos; ficam para depois da publicação da staging local da
-  Escola, para não conflitar com ela.
+- **Camada 3 (06/12/2026, depois da publicação da Escola):** o tipo `parent` saiu do Core
+  (`KidsSessionClaim` = `student | school`; portador só `regular`), do Gateway (ramo `parent` da
+  política, `kidsAuthTime`; a claim antiga dá 401), do Auth (`newParentKidsSession`,
+  `PARENT_SESSION_MAX_AGE_MS`, o ramo `parent` do `validateSession` e do predicado do portador; o
+  suporte nos consentimentos recusa qualquer `x-auth-kids-*`), do member-shell (BFF, sessão do
+  responsável, preparo do aparelho, download para pais; apagados `routes/family-plans.ts`,
+  `server/family-plans.ts` e `routes/guardian-signup.ts`) e do app Kids.
+- **Camada 3b (07/12/2026), o código que o Gateway não alcançava mais:**
+  - **Core:** sem o ator `parent_account` (`LearningCourseDeliveryActor` = perfil ou conta regular)
+    e sem o `sessionKind 'parent'` da leitura própria. As origens `own_parent_*` ficam só para ler
+    as linhas antigas de `subject_domain_origins`.
+  - **members:** sem `parentSessionId`, o ator `own_parent` das criações de aula,
+    `OwnParentLessonCreationOrigin`, `OwnParentLearningContext` e o `sessionKind 'parent'`. O header
+    `x-auth-kids-context: parent` é recusado como contexto desconhecido. A porta
+    `OwnParentSessionAuthority` fica: o Auth a responde com a sessão regular do responsável.
+  - **arquipelago-api:** o responsável só pela sessão regular. Efeito: o suporte não lê mais as
+    permissões e o tempo da família (o portador regular recusa suporte).
+  - **member-shell:**
+    - o BFF de comércio recusa `family-plan`/`extra-profile` (404, como `institution-enrollment`);
+    - os lugares `pais-*`, os endereços `/pais/*` e a copy do Kids saíram;
+    - `lib/family-plans.ts` ficou só com o que o checkout ainda lê;
+    - o OpenRouter, sem caminho, usa os do Família.
+
+    As rotas de aparelho (`studyGrants`/`studyForget`) já eram só do Família, e o Kids não as monta.
+  - **Kids:** a telemetria do onboarding aceita só as ações e os passos da criança. O
+    `parent-guide.tsx` virou `guide-ui.tsx`, sem `onSkip` nem `GuideTargetItem`.
+  - **Fica (contrato e histórico):** as origens `family-plan`/`extra-profile` no core e no funil, e
+    os lugares `pais-*` na leitura da Origem das vendas do Admin. Ficam também os testes de hub,
+    institutions, helpdesk e Auth que mandam `parent` para conferir a recusa.

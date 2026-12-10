@@ -51,3 +51,19 @@ test('o texto do ingresso diz o que a plataforma entrega e a versão', () => {
   expect(text).toContain('não inclui vagas em oficinas')
   expect(text).toContain(LIVE_TICKET_TERMS_VERSION)
 })
+
+test('a turma com mínimo põe no texto quantas crianças, o prazo no fuso da turma e a devolução', () => {
+  const base = { title: 'Jogos', occurrences: 2, occurrencePriceCents: 8990 }
+  const text = liveTicketTermsText({
+    ...base,
+    formation: {
+      minimumPaidSeats: 4,
+      decisionAt: '2026-11-11T17:00:00.000Z',
+      timeZone: 'America/Sao_Paulo',
+    },
+  })
+  expect(text).toContain(
+    'A turma acontece com pelo menos 4 crianças com o ingresso pago. Se não completar até 11 de novembro, às 14:00, ela é cancelada e o valor volta inteiro para quem pagou.',
+  )
+  expect(liveTicketTermsText(base)).not.toContain('pelo menos')
+})

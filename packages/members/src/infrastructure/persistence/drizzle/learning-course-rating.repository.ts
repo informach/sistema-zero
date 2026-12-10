@@ -10,17 +10,19 @@ import { z } from 'zod'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import type { CourseRatingUpsert } from '../../../domain/ports/course-rating-repository.port'
 import type {
   LearningCourseRatingRepository,
   LearningCourseRatingState,
 } from '../../../domain/ports/learning-course-rating-repository.port'
 import type { CourseRating } from '../../../domain/rating/course-rating'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { awardLearningEvents } from './learning-award'
-import { hasForeignRewardAudience } from './learning-reward-namespace'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
-import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { courseRatings, courses, learningCourseRatings as ratings } from './schema'
 
 const feedbackAnswer = z.enum(['yes', 'no', 'unsure'])
@@ -84,12 +86,8 @@ export async function readQualifiedLearningCourseRating(
       .limit(1)
   const classificationReasons: LearningCourseRatingState['classificationReasons'] = []
   if (legacy) classificationReasons.push('legacy_rating_unclassified')
-  if (
-    await hasForeignRewardAudience(tx, owner.userId, learningAudience(identity.kind), [
-      { sourceType: 'course_rated', sourceId: courseId },
-    ])
-  )
-    classificationReasons.push('reward_namespace_conflict')
+  // Jornada única (J2b-2b): o XP do outro público, no mesmo UUID, é de outro sujeito (a chave do
+  // XP tem o público). Não pede classificação.
   return {
     rating: native ? project(native, identity) : null,
     legacy: legacy ? 'requires_classification' : 'absent',
@@ -115,10 +113,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
       const [course] = await tx.select().from(courses).where(eq(courses.id, courseId)).for('share')
       if (!course || !isCourseAccessible(course.status)) throw new CourseNotFoundError()
-      if (
-        (identity.kind === 'learner_profile') !==
-        (course.audience === 'kids' && course.learner === 'child')
-      )
+      if (!courseInLearningSpace(course, identity.kind))
         throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
       const [previous] = await tx.select().from(ratings).where(owned(identity, courseId)).limit(1)
       if (previous) project(previous, identity)
@@ -127,6 +122,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
       const [row] = await tx
         .insert(ratings)
         .values({
+          ...(await institutionalSubjectOriginOn(tx, identity)),
           id: randomUUID(),
           subjectKind: identity.kind,
           subjectId: owner.userId,
@@ -139,7 +135,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
         .onConflictDoUpdate({
           target: [ratings.subjectKind, ratings.subjectId, ratings.courseId],
           set: { ...fields, updatedAt: at },
-          where: eq(ratings.creatorAccountSnapshotId, owner.accountId),
+          where: creatorAccountMatches(ratings.creatorAccountSnapshotId, owner.accountId),
         })
         .returning()
       if (!row) throw new LearningConflictError()

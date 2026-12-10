@@ -31,6 +31,8 @@ const regular = {
 }
 /** Declaram o responsável mas não formam portador (ou são de outra pessoa/contexto). */
 const refused: Record<string, string>[] = [
+  // A sessão adulta do Kids saiu na camada 3 do corte: os headers dela não portam mais.
+  kids,
   { ...regular, ...kids },
   { ...regular, 'x-auth-account-id': randomUUID() },
   { ...regular, 'x-auth-impersonator-id': randomUUID() },
@@ -59,9 +61,9 @@ function withErrors(plugin: AnyElysia) {
 const call = (app: AnyElysia, path: string, headers: Record<string, string>) =>
   app.handle(new Request(`http://members.test${path}`, { headers }))
 
-describe('ator responsável: os dois portadores, uma regra (a do core)', () => {
-  test('a sessão adulta do Kids e a regular própria viram o mesmo ator (id da família)', () => {
-    expect(resolveParentActor(kids)).toEqual({ userId, sessionId: sid })
+describe('ator responsável: só a sessão regular própria, pela regra do core', () => {
+  test('a sessão regular própria vira o ator (id da família); a adulta do Kids, não', () => {
+    expect(() => resolveParentActor(kids)).toThrow()
     expect(resolveParentActor(regular)).toEqual({ userId, sessionId: sid })
     expect(resolveParentActor({ ...regular, [REGULAR_SESSION_AUTH_TIME_HEADER]: '' })).toEqual({
       userId,
@@ -92,14 +94,11 @@ describe('rotas que tinham a regra copiada agora aceitam o SID regular', () => {
       }),
     )
     const path = `/members/parents/family-access?profileId=${profileId}`
-    for (const headers of [kids, regular])
+    for (const headers of [regular])
       expect((await call(app, path, { ...headers, 'x-internal-token': INTERNAL })).status).toBe(200)
     for (const headers of refused)
       expect((await call(app, path, { ...headers, 'x-internal-token': INTERNAL })).status).toBe(403)
-    expect(reads).toEqual([
-      { userId, sessionId: sid },
-      { userId, sessionId: sid },
-    ])
+    expect(reads).toEqual([{ userId, sessionId: sid }])
   })
 
   test('fontes de perfil da família e bolsas da família', async () => {
@@ -131,7 +130,7 @@ describe('rotas que tinham a regra copiada agora aceitam o SID regular', () => {
       [scholarships, `/members/parents/families/${familyId}/scholarships`],
     ]
     for (const [app, path] of paths) {
-      for (const headers of [kids, regular])
+      for (const headers of [regular])
         expect((await call(app, path, { ...headers, 'x-internal-token': INTERNAL })).status).toBe(
           200,
         )
@@ -140,7 +139,7 @@ describe('rotas que tinham a regra copiada agora aceitam o SID regular', () => {
           403,
         )
     }
-    expect(seen).toHaveLength(4)
+    expect(seen).toHaveLength(2)
   })
 
   test('sessão regular SEM guarda da criança recebe 404, sem nenhum dado do perfil', async () => {

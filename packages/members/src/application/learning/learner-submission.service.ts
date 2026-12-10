@@ -6,13 +6,14 @@ import {
   isPintaLessonDelivery,
   pintaLessonDeliveryForOwner,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { submissionBlockNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock, type SubmissionBlockKind } from '../../domain/course/lesson-block'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
+import { lessonProjectViewerId } from '../../domain/learning/lesson-project-viewer'
 import {
   assertSubmissionDocumentSize,
   assertSubmissionTriangleLimit,
@@ -102,17 +103,7 @@ export class LearnerSubmissionService {
     let scope = await authorize()
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não entrega trabalho de aluno.')
-    const key = (context: LearningStorageContext) =>
-        JSON.stringify(
-          context.kind === 'adult_account'
-            ? { kind: context.kind, accountId: context.accountId }
-            : {
-                identity: context.scope.identity,
-                actor: context.scope.actor,
-                version: context.scope.authorizationVersion,
-                familyId: context.scope.verifiedActor.familyId,
-              },
-        ),
+    const key = learningStoragePrincipalKey,
       originalKey = key(scope.context),
       originalCourseId = scope.course.id,
       owner =
@@ -227,14 +218,20 @@ export class LearnerSubmissionService {
           command.project.programmingLanguage === 'python' &&
           (!baseline.bound ||
             !('id' in command.project) ||
-            command.project.id !== lessonStudioProjectId(blockId, owner.userId))
+            // C2b: no tablet da escola o projeto é guardado pela sessão do crachá.
+            command.project.id !==
+              lessonStudioProjectId(blockId, lessonProjectViewerId(scope.context)))
         )
           throw new LearningConflictError()
       }
       if (captured.kind === 'pinta' && !options.gallery && !document) {
         const [saved, drafts] = await Promise.all([
           this.deps.submissions.find(scope.context, lessonId, blockId),
-          this.deps.drafts.read(scope.context, lessonId, 'lesson-pinta', [blockId]),
+          // Lote V6 (decisão): a guarda do envio antigo segue a régua antiga no perfil da escola
+          // (desde o lote V8, a de todo perfil: o canônico com a fonte em `canonical`).
+          this.deps.drafts.read(scope.context, lessonId, 'lesson-pinta', [blockId], {
+            schoolProfile: 'legacy',
+          }),
         ])
         if (
           isPintaLessonDelivery(saved?.project) ||

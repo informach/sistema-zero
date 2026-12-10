@@ -165,6 +165,130 @@ describe('game-2d — gerador dos novos statements', () => {
     expect(contextsCreated).toBe(1)
   })
 
+  for (const errorName of ['InvalidStateError', 'NotAllowedError']) {
+    it(`áudio: o jogo responde à recusa ${errorName} e tenta de novo no próximo gesto`, async () => {
+      const listeners: Record<string, Array<(event: unknown) => void>> = {}
+      let available = false
+      let contextsCreated = 0
+      let resumeCalls = 0
+      let soundsStarted = 0
+      class FakeAudioContext {
+        state = 'suspended'
+        currentTime = 0
+        destination = {}
+        constructor() {
+          contextsCreated += 1
+        }
+        resume() {
+          resumeCalls += 1
+          if (!available)
+            return Promise.reject(new DOMException('Failed to start the audio device', errorName))
+          this.state = 'running'
+          return Promise.resolve()
+        }
+        createOscillator() {
+          const thisContext = this
+          return {
+            frequency: { setValueAtTime() {} },
+            connect() {},
+            start() {
+              if (thisContext.state === 'running') soundsStarted += 1
+            },
+            stop() {},
+          }
+        }
+        createGain() {
+          return {
+            gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+            connect() {},
+          }
+        }
+      }
+      const win = {
+        addEventListener(name: string, listener: (event: unknown) => void) {
+          listeners[name] ??= []
+          listeners[name].push(listener)
+        },
+        AudioContext: FakeAudioContext,
+        SZGame2D: undefined,
+      } as unknown as Record<string, unknown>
+      new Function('window', 'requestAnimationFrame', gameTwoDRuntime)(win, () => 0)
+      const api = win.SZGame2D as Engine & { onKey(key: string, handler: () => void): void }
+      const actor = api.createSprite({ x: 0 })
+      api.onKey('ArrowRight', () => {
+        actor.x += 1
+      })
+      const interact = async () => {
+        for (const listener of listeners.keydown ?? [])
+          listener({ key: 'ArrowRight', code: 'ArrowRight', repeat: false })
+        await Promise.resolve()
+      }
+      const warn = spyOn(console, 'warn').mockImplementation(() => {})
+      try {
+        expect(contextsCreated).toBe(0)
+        await interact()
+        await interact()
+        expect(actor.x).toBe(2)
+        expect(resumeCalls).toBe(2)
+        expect(soundsStarted).toBe(0)
+        expect(warn).toHaveBeenCalledTimes(1)
+        expect(String(warn.mock.calls[0]?.[0])).toContain('Interaja com o jogo para tentar de novo')
+
+        available = true
+        await interact()
+        api.playNote('C', 120)
+        expect(actor.x).toBe(3)
+        expect(contextsCreated).toBe(1)
+        expect(resumeCalls).toBe(3)
+        expect(soundsStarted).toBe(1)
+        expect(warn).toHaveBeenCalledTimes(1)
+      } finally {
+        warn.mockRestore()
+      }
+    })
+  }
+
+  it('áudio: uma rejeição inesperada continua rejeitada com o erro original', async () => {
+    const failure = new Error('falha inesperada no contexto')
+    const listeners: Record<string, Array<(event: unknown) => void>> = {}
+    let forwarded: Promise<void> | undefined
+    class FakeAudioContext {
+      state = 'suspended'
+      resume() {
+        const operation = Promise.reject<void>(failure)
+        // Observe a promessa derivada para conferi-la sem emitir unhandled no próprio runner.
+        // O runtime continua responsável por instalar seu handler na promessa real.
+        Object.defineProperty(operation, 'catch', {
+          value(handler: (error: unknown) => void) {
+            const result = Promise.prototype.catch.call(operation, handler) as Promise<void>
+            forwarded = result
+            void result.catch(() => {})
+            return result
+          },
+        })
+        return operation
+      }
+    }
+    const win = {
+      addEventListener(name: string, listener: (event: unknown) => void) {
+        listeners[name] ??= []
+        listeners[name].push(listener)
+      },
+      AudioContext: FakeAudioContext,
+    }
+    new Function('window', 'requestAnimationFrame', gameTwoDRuntime)(win, () => 0)
+    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      for (const listener of listeners.keydown ?? [])
+        listener({ key: 'ArrowRight', code: 'ArrowRight', repeat: false })
+      expect(forwarded).toBeDefined()
+      await expect(forwarded).rejects.toBe(failure)
+      expect(warn).not.toHaveBeenCalled()
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
   it('Tier 1: gerador de comandos (mira, vida, aparência, mundo, pausa)', () => {
     expect(gen({ type: 'g2d:aimAt', spriteVar: 'nave', targetVar: 'inimigo' })).toBe(
       'SZGame2D.aimAt(nave, inimigo);',

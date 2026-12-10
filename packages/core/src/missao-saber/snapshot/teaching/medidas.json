@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "medidas-1",
+    "version": 1,
+    "title": "Por dentro e pela borda",
+    "skillId": "medidas",
+    "objective": "Distinga a superfície coberta do contorno percorrido.",
+    "introduction": "Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "medidas-1-1",
+        "skillId": "medidas",
+        "familyId": "medidas:area-retangulo",
+        "prompt": "Um retângulo mede 6 cm por 4 cm. Qual é sua área em cm²?",
+        "explanation": "São 4 fileiras de 6 quadrados de 1 cm²: 6 × 4 = 24 cm².",
+        "hints": [
+          "Lembre a ideia: Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+          "Aplicando a esta questão: Conte linhas e colunas de quadradinhos.",
+          "Resolução guiada: São 4 fileiras de 6 quadrados de 1 cm²: 6 × 4 = 24 cm²."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["24", "10", "20"],
+        "answer": "24",
+        "misconceptions": {
+          "10": "10 soma dois lados, sem contar a superfície coberta. São 4 fileiras de 6 quadrados de 1 cm²: 6 × 4 = 24 cm².",
+          "20": "20 é o contorno do retângulo, medido em cm, não a área. São 4 fileiras de 6 quadrados de 1 cm²: 6 × 4 = 24 cm²."
+        }
+      },
+      {
+        "id": "medidas-1-2",
+        "skillId": "medidas",
+        "familyId": "medidas:contorno",
+        "prompt": "Um retângulo mede 6 cm por 4 cm. Qual é seu perímetro em cm?",
+        "explanation": "O contorno tem dois lados de 6 e dois de 4: 6 + 4 + 6 + 4 = 20.",
+        "hints": [
+          "Lembre a ideia: Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+          "Aplicando a esta questão: Percorra os quatro lados, inclusive os opostos.",
+          "Resolução guiada: O contorno tem dois lados de 6 e dois de 4: 6 + 4 + 6 + 4 = 20."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "10", "24"],
+        "answer": "20",
+        "misconceptions": {
+          "10": "10 soma apenas dois dos quatro lados. O contorno tem dois lados de 6 e dois de 4: 6 + 4 + 6 + 4 = 20.",
+          "24": "24 é a área; o perímetro percorre a borda. O contorno tem dois lados de 6 e dois de 4: 6 + 4 + 6 + 4 = 20."
+        }
+      },
+      {
+        "id": "medidas-1-3",
+        "skillId": "medidas",
+        "familyId": "medidas:lados-compartilhados",
+        "prompt": "Três quadrados de lado 1 cm são colocados em uma fila, sem sobreposição. Qual é o perímetro em cm?",
+        "explanation": "A fila forma um retângulo 3 por 1. Seu perímetro é 3 + 1 + 3 + 1 = 8 cm.",
+        "hints": [
+          "Lembre a ideia: Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+          "Aplicando a esta questão: Os lados entre quadrados vizinhos ficam no interior.",
+          "Resolução guiada: A fila forma um retângulo 3 por 1. Seu perímetro é 3 + 1 + 3 + 1 = 8 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "6", "8"],
+        "answer": "8",
+        "misconceptions": {
+          "6": "6 conta somente os dois lados compridos e esquece as pontas. A fila forma um retângulo 3 por 1. Seu perímetro é 3 + 1 + 3 + 1 = 8 cm.",
+          "12": "12 conta os lados internos compartilhados como se fossem externos. A fila forma um retângulo 3 por 1. Seu perímetro é 3 + 1 + 3 + 1 = 8 cm."
+        }
+      },
+      {
+        "id": "medidas-1-4",
+        "skillId": "medidas",
+        "familyId": "medidas:inverso",
+        "prompt": "Um quadrado tem perímetro 28 cm. Qual é a medida de um lado em cm?",
+        "explanation": "O quadrado tem quatro lados iguais. Cada um mede 28 ÷ 4 = 7 cm.",
+        "hints": [
+          "Lembre a ideia: Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+          "Aplicando a esta questão: Divida o contorno igualmente entre os quatro lados.",
+          "Resolução guiada: O quadrado tem quatro lados iguais. Cada um mede 28 ÷ 4 = 7 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["14", "4", "7"],
+        "answer": "7",
+        "misconceptions": {
+          "4": "4 é a quantidade de lados, não a medida de cada um. O quadrado tem quatro lados iguais. Cada um mede 28 ÷ 4 = 7 cm.",
+          "14": "14 reparte o perímetro em apenas dois lados, mas o quadrado tem quatro. O quadrado tem quatro lados iguais. Cada um mede 28 ÷ 4 = 7 cm."
+        }
+      },
+      {
+        "id": "medidas-1-5",
+        "skillId": "medidas",
+        "familyId": "medidas:area-retangulo",
+        "prompt": "Um piso retangular tem 5 fileiras de 7 ladrilhos, todos iguais. Quantos ladrilhos cobrem o piso?",
+        "explanation": "Cada uma das cinco fileiras tem sete ladrilhos: 5 × 7 = 35.",
+        "hints": [
+          "Lembre a ideia: Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+          "Aplicando a esta questão: Conte ladrilhos, não lados da borda.",
+          "Resolução guiada: Cada uma das cinco fileiras tem sete ladrilhos: 5 × 7 = 35."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["35", "12", "24"],
+        "answer": "35",
+        "misconceptions": {
+          "12": "12 soma fileiras e colunas em vez de contar todas as posições. Cada uma das cinco fileiras tem sete ladrilhos: 5 × 7 = 35.",
+          "24": "24 é o contorno em lados de ladrilhos, não a quantidade que cobre o piso. Cada uma das cinco fileiras tem sete ladrilhos: 5 × 7 = 35."
+        }
+      },
+      {
+        "id": "medidas-1-6",
+        "skillId": "medidas",
+        "familyId": "medidas:lados-compartilhados",
+        "prompt": "Dois quadrados de lado 2 cm se encostam por um lado inteiro. Qual é o perímetro da figura formada em cm?",
+        "explanation": "Os dois contornos somam 16, mas o lado compartilhado de 2 foi contado duas vezes. 16 − 4 = 12.",
+        "hints": [
+          "Lembre a ideia: Área conta quadradinhos cobertos. Perímetro conta lados na borda. Quando dois quadradinhos se encostam, o lado compartilhado fica dentro da figura e não entra no perímetro.",
+          "Aplicando a esta questão: Retire as duas contagens do lado que ficou por dentro.",
+          "Resolução guiada: Os dois contornos somam 16, mas o lado compartilhado de 2 foi contado duas vezes. 16 − 4 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "12", "16"],
+        "answer": "12",
+        "misconceptions": {
+          "8": "8 é o perímetro de um quadrado sozinho; a figura formada é maior. Os dois contornos somam 16, mas o lado compartilhado de 2 foi contado duas vezes. 16 − 4 = 12.",
+          "16": "16 soma dois contornos completos e inclui o lado compartilhado duas vezes. Os dois contornos somam 16, mas o lado compartilhado de 2 foi contado duas vezes. 16 − 4 = 12."
+        }
+      }
+    ]
+  },
+  {
+    "id": "medidas-2",
+    "version": 2,
+    "title": "Tirar uma peça muda o quê?",
+    "skillId": "medidas",
+    "objective": "Analise separadamente a mudança na área e na borda.",
+    "introduction": "Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["medidas-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "medidas-2-1",
+        "skillId": "medidas",
+        "familyId": "medidas:retirada-area",
+        "prompt": "De uma placa 4 por 4 formada por quadrados unitários, retiramos um quadrado de canto. Qual é a área restante?",
+        "explanation": "A placa tinha 16 quadrados. Tirando um, restam 15 unidades de área.",
+        "hints": [
+          "Lembre a ideia: Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+          "Aplicando a esta questão: A posição da peça não muda a área que ela ocupa.",
+          "Resolução guiada: A placa tinha 16 quadrados. Tirando um, restam 15 unidades de área."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16", "12", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "12": "12 não corresponde à retirada de um único quadradinho. A placa tinha 16 quadrados. Tirando um, restam 15 unidades de área.",
+          "16": "16 era a área antes de retirar a peça. A placa tinha 16 quadrados. Tirando um, restam 15 unidades de área."
+        }
+      },
+      {
+        "id": "medidas-2-2",
+        "skillId": "medidas",
+        "familyId": "medidas:retirada-canto",
+        "prompt": "De uma placa de 4 por 4 quadrados unitários, retiramos só um quadrado de canto. Qual é o novo perímetro?",
+        "explanation": "Saem dois lados externos do canto e aparecem dois lados internos. O perímetro permanece 16.",
+        "hints": [
+          "Lembre a ideia: Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+          "Aplicando a esta questão: Compare os lados que somem com os que aparecem.",
+          "Resolução guiada: Saem dois lados externos do canto e aparecem dois lados internos. O perímetro permanece 16."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["14", "16", "18"],
+        "answer": "16",
+        "misconceptions": {
+          "14": "14 retira os lados que somem sem acrescentar os novos expostos. Saem dois lados externos do canto e aparecem dois lados internos. O perímetro permanece 16.",
+          "18": "18 seria o caso de um recorte na borda fora do canto. Saem dois lados externos do canto e aparecem dois lados internos. O perímetro permanece 16."
+        }
+      },
+      {
+        "id": "medidas-2-3",
+        "skillId": "medidas",
+        "familyId": "medidas:retirada-borda",
+        "prompt": "De uma placa 4 por 4, retiramos um quadrado da borda superior que não é canto. Qual é o perímetro restante?",
+        "explanation": "Um lado da borda desaparece e três aparecem no recorte. O contorno aumenta 2: de 16 para 18.",
+        "hints": [
+          "Lembre a ideia: Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+          "Aplicando a esta questão: O recorte passa a ter três lados expostos.",
+          "Resolução guiada: Um lado da borda desaparece e três aparecem no recorte. O contorno aumenta 2: de 16 para 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["18", "14", "16"],
+        "answer": "18",
+        "misconceptions": {
+          "14": "14 supõe que retirar uma peça sempre diminui o contorno. Um lado da borda desaparece e três aparecem no recorte. O contorno aumenta 2: de 16 para 18.",
+          "16": "16 é o perímetro anterior; o recorte expõe mais lados do que retira. Um lado da borda desaparece e três aparecem no recorte. O contorno aumenta 2: de 16 para 18."
+        }
+      },
+      {
+        "id": "medidas-2-4",
+        "skillId": "medidas",
+        "familyId": "medidas:comparacao",
+        "prompt": "Retângulos 2 por 6 e 3 por 4 têm a mesma área. Qual tem menor perímetro?",
+        "explanation": "As áreas são 12. Os perímetros são 16 e 14; o retângulo 3 por 4 tem menor perímetro.",
+        "hints": [
+          "Lembre a ideia: Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+          "Aplicando a esta questão: Mesma área não obriga o contorno a ser igual.",
+          "Resolução guiada: As áreas são 12. Os perímetros são 16 e 14; o retângulo 3 por 4 tem menor perímetro."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2 por 6", "3 por 4", "Perímetros iguais"],
+        "answer": "3 por 4",
+        "misconceptions": {
+          "2 por 6": "O retângulo mais comprido tem contorno maior neste caso. As áreas são 12. Os perímetros são 16 e 14; o retângulo 3 por 4 tem menor perímetro.",
+          "Perímetros iguais": "A igualdade das áreas não garante igualdade de perímetros. As áreas são 12. Os perímetros são 16 e 14; o retângulo 3 por 4 tem menor perímetro."
+        }
+      },
+      {
+        "id": "medidas-2-5",
+        "skillId": "medidas",
+        "familyId": "medidas:escala",
+        "prompt": "Um quadrado de lado 3 cm passa a ter lado 6 cm. Por qual fator sua área é multiplicada?",
+        "explanation": "As áreas são 9 e 36 cm². 36 ÷ 9 = 4; dobrar as duas dimensões quadruplica a área.",
+        "hints": [
+          "Lembre a ideia: Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+          "Aplicando a esta questão: As linhas e as colunas dobram.",
+          "Resolução guiada: As áreas são 9 e 36 cm². 36 ÷ 9 = 4; dobrar as duas dimensões quadruplica a área."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "3", "2"],
+        "answer": "4",
+        "misconceptions": {
+          "2": "Dobrar só uma dimensão dobraria a área; aqui ambas dobram. As áreas são 9 e 36 cm². 36 ÷ 9 = 4; dobrar as duas dimensões quadruplica a área.",
+          "3": "3 é a medida inicial do lado, não o fator de crescimento da área. As áreas são 9 e 36 cm². 36 ÷ 9 = 4; dobrar as duas dimensões quadruplica a área."
+        }
+      },
+      {
+        "id": "medidas-2-6",
+        "skillId": "medidas",
+        "familyId": "medidas:retirada-area",
+        "prompt": "Uma moldura quadrada 5 por 5 tem um vazio central 3 por 3. Quantos quadrados unitários formam a moldura?",
+        "explanation": "A área externa é 25 e o vazio ocupa 9. A moldura ocupa 25 − 9 = 16.",
+        "hints": [
+          "Lembre a ideia: Retirar uma peça sempre reduz a área ocupada, mas o perímetro pode aumentar, diminuir ou permanecer. Compare quantos lados deixam a borda e quantos novos lados aparecem.",
+          "Aplicando a esta questão: Subtraia a região vazia da região externa.",
+          "Resolução guiada: A área externa é 25 e o vazio ocupa 9. A moldura ocupa 25 − 9 = 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "25", "16"],
+        "answer": "16",
+        "misconceptions": {
+          "20": "20 é o contorno externo, não a área da moldura. A área externa é 25 e o vazio ocupa 9. A moldura ocupa 25 − 9 = 16.",
+          "25": "25 inclui os quadradinhos do vazio central. A área externa é 25 e o vazio ocupa 9. A moldura ocupa 25 − 9 = 16."
+        }
+      }
+    ]
+  },
+  {
+    "id": "medidas-3",
+    "version": 2,
+    "title": "Contorno e cobertura",
+    "skillId": "medidas",
+    "objective": "Distinguir perímetro, área e unidade de medida.",
+    "introduction": "Perímetro mede o contorno; área mede a cobertura. Desenhe e marque a unidade antes da conta.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["medidas-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "medidas-3-1",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:perimetro-retangulo",
+        "prompt": "Uma horta retangular mede 6 m por 4 m. Quantos metros de cerca contornam a horta?",
+        "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: perimetro retangulo.",
+          "Confira cada etapa: O perímetro soma os quatro lados: duas larguras e duas alturas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "24", "10"],
+        "answer": "20",
+        "misconceptions": {
+          "10": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas.",
+          "24": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas."
+        }
+      },
+      {
+        "id": "medidas-3-2",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-retangulo",
+        "prompt": "Um painel retangular tem 8 fileiras e 5 colunas de quadrados iguais. Quantos quadrados o cobrem?",
+        "explanation": "A área conta todas as células: fileiras multiplicadas por colunas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area retangulo.",
+          "Confira cada etapa: A área conta todas as células: fileiras multiplicadas por colunas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["13", "26", "40"],
+        "answer": "40",
+        "misconceptions": {
+          "13": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
+          "26": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+        }
+      },
+      {
+        "id": "medidas-3-3",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-composta",
+        "prompt": "Uma placa de 8 por 6 quadrados perdeu um recorte de 2 por 2. Qual área restou?",
+        "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area composta.",
+          "Confira cada etapa: Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["40", "48", "44"],
+        "answer": "44",
+        "misconceptions": {
+          "40": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
+          "48": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+        }
+      },
+      {
+        "id": "medidas-3-4",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:mesmo-perimetro",
+        "prompt": "Qual retângulo tem perímetro 24 unidades?",
+        "explanation": "Para lados a e b, o perímetro é 2(a + b).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: mesmo perimetro.",
+          "Confira cada etapa: Para lados a e b, o perímetro é 2(a + b)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6 por 8", "4 por 7", "5 por 7"],
+        "answer": "5 por 7",
+        "misconceptions": {
+          "4 por 7": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b).",
+          "6 por 8": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b)."
+        }
+      },
+      {
+        "id": "medidas-3-5",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:conversao-de-comprimento",
+        "prompt": "2,4 metros correspondem a quantos centímetros?",
+        "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: conversao de comprimento.",
+          "Confira cada etapa: Cada metro tem 100 centímetros, então multiplicamos por 100."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2400", "240", "24"],
+        "answer": "240",
+        "misconceptions": {
+          "24": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100.",
+          "2400": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100."
+        }
+      },
+      {
+        "id": "medidas-3-6",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:escala-em-malha",
+        "prompt": "Em uma planta, cada lado de quadradinho representa 2 m. Um caminho ocupa 7 lados. Qual é o comprimento real?",
+        "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: escala em malha.",
+          "Confira cada etapa: Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["28", "9", "14"],
+        "answer": "14",
+        "misconceptions": {
+          "9": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
+          "28": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+        }
+      },
+      {
+        "id": "medidas-3-7",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-triangulo",
+        "prompt": "Um triângulo tem base 10 cm e altura 6 cm. Qual é a área?",
+        "explanation": "A área de um triângulo é metade do produto da base pela altura.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area triangulo.",
+          "Confira cada etapa: A área de um triângulo é metade do produto da base pela altura."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "cm²",
+            "aliases": ["cm2", "centímetros quadrados"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "Esse é o produto da base pela altura, que corresponde ao retângulo inteiro. A área do triângulo é a metade dele."
+          }
+        ]
+      },
+      {
+        "id": "medidas-3-8",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:lado-por-area",
+        "prompt": "Um quadrado tem área 49 cm². Qual é a medida do lado?",
+        "explanation": "O lado é o número que, multiplicado por si mesmo, produz a área.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: lado por area.",
+          "Confira cada etapa: O lado é o número que, multiplicado por si mesmo, produz a área."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "cm",
+            "aliases": ["centímetro", "centímetros"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 24.5,
+            "feedback": "Você dividiu a área por 2. O lado é o número que, multiplicado por si mesmo, devolve a área."
+          }
+        ]
+      },
+      {
+        "id": "medidas-3-9",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:metodo-organizado",
+        "prompt": "Organize a solução de uma área composta.",
+        "explanation": "A decomposição transforma a figura em áreas conhecidas e conserva a unidade.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Desenhar ou decompor a figura → Marcar as medidas e unidades → Calcular as áreas das partes → Somar ou subtrair as partes e conferir a unidade quadrada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Marcar as medidas e unidades"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular as áreas das partes"
+          },
+          {
+            "id": "verify",
+            "label": "Somar ou subtrair as partes e conferir a unidade quadrada"
+          },
+          {
+            "id": "understand",
+            "label": "Desenhar ou decompor a figura"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [["understand", "solve"], ["represent", "solve"], ["solve", "verify"]]
+        }
+      },
+      {
+        "id": "medidas-3-10",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:argumentacao-1",
+        "prompt": "Explique a diferença entre medir contorno e medir cobertura.",
+        "explanation": "Uma boa justificativa liga a ideia “Perímetro mede o contorno; área mede a cobertura. Desenhe e marque a unidade antes da conta.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente a grandeza e a unidade correspondentes.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Num retângulo de 5 m por 3 m, o contorno mede 2·(5+3)=16 m, enquanto a cobertura mede 5·3=15 m². O primeiro soma comprimentos da borda; o segundo conta unidades quadradas internas. Por isso perímetro e área medem aspectos diferentes."
+      }
+    ]
+  },
+  {
+    "id": "medidas-4",
+    "version": 2,
+    "title": "Compor e recortar áreas",
+    "skillId": "medidas",
+    "objective": "Calcular áreas por decomposição e subtração de recortes.",
+    "introduction": "Figuras compostas podem ser divididas em partes conhecidas ou vistas como uma área maior com recortes.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["medidas-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "medidas-4-1",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:perimetro-retangulo",
+        "prompt": "Uma horta retangular mede 9 m por 7 m. Quantos metros de cerca contornam a horta?",
+        "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: perimetro retangulo.",
+          "Confira cada etapa: O perímetro soma os quatro lados: duas larguras e duas alturas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["63", "32", "16"],
+        "answer": "32",
+        "misconceptions": {
+          "16": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas.",
+          "63": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas."
+        }
+      },
+      {
+        "id": "medidas-4-2",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-retangulo",
+        "prompt": "Um painel retangular tem 11 fileiras e 8 colunas de quadrados iguais. Quantos quadrados o cobrem?",
+        "explanation": "A área conta todas as células: fileiras multiplicadas por colunas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area retangulo.",
+          "Confira cada etapa: A área conta todas as células: fileiras multiplicadas por colunas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["88", "19", "38"],
+        "answer": "88",
+        "misconceptions": {
+          "19": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
+          "38": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+        }
+      },
+      {
+        "id": "medidas-4-3",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-composta",
+        "prompt": "Uma placa de 12 por 9 quadrados perdeu um recorte de 3 por 2. Qual área restou?",
+        "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area composta.",
+          "Confira cada etapa: Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["102", "108", "96"],
+        "answer": "102",
+        "misconceptions": {
+          "96": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
+          "108": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+        }
+      },
+      {
+        "id": "medidas-4-4",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:mesmo-perimetro",
+        "prompt": "Qual retângulo tem perímetro 34 unidades?",
+        "explanation": "Para lados a e b, o perímetro é 2(a + b).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: mesmo perimetro.",
+          "Confira cada etapa: Para lados a e b, o perímetro é 2(a + b)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6 por 10", "7 por 10", "8 por 11"],
+        "answer": "7 por 10",
+        "misconceptions": {
+          "6 por 10": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b).",
+          "8 por 11": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b)."
+        }
+      },
+      {
+        "id": "medidas-4-5",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:conversao-de-comprimento",
+        "prompt": "3,75 metros correspondem a quantos centímetros?",
+        "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: conversao de comprimento.",
+          "Confira cada etapa: Cada metro tem 100 centímetros, então multiplicamos por 100."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["375", "3750", "37.5"],
+        "answer": "375",
+        "misconceptions": {
+          "3750": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100.",
+          "37.5": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100."
+        }
+      },
+      {
+        "id": "medidas-4-6",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:escala-em-malha",
+        "prompt": "Em uma planta, cada lado de quadradinho representa 3 m. Um caminho ocupa 9 lados. Qual é o comprimento real?",
+        "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: escala em malha.",
+          "Confira cada etapa: Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["36", "27", "12"],
+        "answer": "27",
+        "misconceptions": {
+          "12": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
+          "36": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+        }
+      },
+      {
+        "id": "medidas-4-7",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-triangulo",
+        "prompt": "Um triângulo tem base 14 cm e altura 9 cm. Qual é a área?",
+        "explanation": "A área de um triângulo é metade do produto da base pela altura.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area triangulo.",
+          "Confira cada etapa: A área de um triângulo é metade do produto da base pela altura."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 63,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "cm²",
+            "aliases": ["cm2", "centímetros quadrados"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 126,
+            "feedback": "Esse é o produto da base pela altura, que corresponde ao retângulo inteiro. A área do triângulo é a metade dele."
+          }
+        ]
+      },
+      {
+        "id": "medidas-4-8",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:lado-por-area",
+        "prompt": "Um quadrado tem área 121 cm². Qual é a medida do lado?",
+        "explanation": "O lado é o número que, multiplicado por si mesmo, produz a área.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: lado por area.",
+          "Confira cada etapa: O lado é o número que, multiplicado por si mesmo, produz a área."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "cm",
+            "aliases": ["centímetro", "centímetros"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 60.5,
+            "feedback": "Você dividiu a área por 2. O lado é o número que, multiplicado por si mesmo, devolve a área."
+          }
+        ]
+      },
+      {
+        "id": "medidas-4-9",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize a solução de uma área composta.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "medidas-4-10",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:argumentacao-2",
+        "prompt": "Justifique uma decomposição usada para calcular uma área recortada.",
+        "explanation": "Uma boa justificativa liga a ideia “Figuras compostas podem ser divididas em partes conhecidas ou vistas como uma área maior com recortes.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente a grandeza e a unidade correspondentes.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma figura em L pode ser vista como um retângulo 6×4 sem um canto 2×1. Calculo 24 − 2 = 22 unidades quadradas. As duas partes não se sobrepõem e recompõem exatamente a figura, então a decomposição preserva sua área."
+      }
+    ]
+  },
+  {
+    "id": "medidas-5",
+    "version": 2,
+    "title": "Medidas em representações",
+    "skillId": "medidas",
+    "objective": "Interpretar escalas, conversões e medidas indiretas.",
+    "introduction": "Uma representação em escala conserva relações; cada segmento precisa ser convertido para a medida real.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["medidas-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "medidas-5-1",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:perimetro-retangulo",
+        "prompt": "Uma horta retangular mede 12 m por 9 m. Quantos metros de cerca contornam a horta?",
+        "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: perimetro retangulo.",
+          "Confira cada etapa: O perímetro soma os quatro lados: duas larguras e duas alturas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["21", "42", "108"],
+        "answer": "42",
+        "misconceptions": {
+          "21": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas.",
+          "108": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas."
+        }
+      },
+      {
+        "id": "medidas-5-2",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-retangulo",
+        "prompt": "Um painel retangular tem 14 fileiras e 10 colunas de quadrados iguais. Quantos quadrados o cobrem?",
+        "explanation": "A área conta todas as células: fileiras multiplicadas por colunas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area retangulo.",
+          "Confira cada etapa: A área conta todas as células: fileiras multiplicadas por colunas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["24", "48", "140"],
+        "answer": "140",
+        "misconceptions": {
+          "24": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
+          "48": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+        }
+      },
+      {
+        "id": "medidas-5-3",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-composta",
+        "prompt": "Uma placa de 15 por 10 quadrados perdeu um recorte de 5 por 3. Qual área restou?",
+        "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area composta.",
+          "Confira cada etapa: Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["135", "150", "120"],
+        "answer": "135",
+        "misconceptions": {
+          "120": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
+          "150": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+        }
+      },
+      {
+        "id": "medidas-5-4",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:mesmo-perimetro",
+        "prompt": "Qual retângulo tem perímetro 46 unidades?",
+        "explanation": "Para lados a e b, o perímetro é 2(a + b).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: mesmo perimetro.",
+          "Confira cada etapa: Para lados a e b, o perímetro é 2(a + b)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["9 por 14", "10 por 15", "8 por 14"],
+        "answer": "9 por 14",
+        "misconceptions": {
+          "8 por 14": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b).",
+          "10 por 15": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b)."
+        }
+      },
+      {
+        "id": "medidas-5-5",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:conversao-de-comprimento",
+        "prompt": "5,2 metros correspondem a quantos centímetros?",
+        "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: conversao de comprimento.",
+          "Confira cada etapa: Cada metro tem 100 centímetros, então multiplicamos por 100."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["520", "5200", "52"],
+        "answer": "520",
+        "misconceptions": {
+          "52": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100.",
+          "5200": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100."
+        }
+      },
+      {
+        "id": "medidas-5-6",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:escala-em-malha",
+        "prompt": "Em uma planta, cada lado de quadradinho representa 5 m. Um caminho ocupa 12 lados. Qual é o comprimento real?",
+        "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: escala em malha.",
+          "Confira cada etapa: Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["120", "60", "17"],
+        "answer": "60",
+        "misconceptions": {
+          "17": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
+          "120": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+        }
+      },
+      {
+        "id": "medidas-5-7",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-triangulo",
+        "prompt": "Um triângulo tem base 18 cm e altura 12 cm. Qual é a área?",
+        "explanation": "A área de um triângulo é metade do produto da base pela altura.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: area triangulo.",
+          "Confira cada etapa: A área de um triângulo é metade do produto da base pela altura."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 108,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "cm²",
+            "aliases": ["cm2", "centímetros quadrados"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 216,
+            "feedback": "Esse é o produto da base pela altura, que corresponde ao retângulo inteiro. A área do triângulo é a metade dele."
+          }
+        ]
+      },
+      {
+        "id": "medidas-5-8",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:lado-por-area",
+        "prompt": "Um quadrado tem área 196 cm². Qual é a medida do lado?",
+        "explanation": "O lado é o número que, multiplicado por si mesmo, produz a área.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: lado por area.",
+          "Confira cada etapa: O lado é o número que, multiplicado por si mesmo, produz a área."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "cm",
+            "aliases": ["centímetro", "centímetros"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 98,
+            "feedback": "Você dividiu a área por 2. O lado é o número que, multiplicado por si mesmo, devolve a área."
+          }
+        ]
+      },
+      {
+        "id": "medidas-5-9",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a solução de uma área composta.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "medidas-5-10",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:argumentacao-3",
+        "prompt": "Explique por que uma mudança de escala altera comprimentos e áreas de maneiras diferentes.",
+        "explanation": "Uma boa justificativa liga a ideia “Uma representação em escala conserva relações; cada segmento precisa ser convertido para a medida real.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente a grandeza e a unidade correspondentes.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Ao dobrar todas as medidas de um quadrado de lado 3, o lado vira 6: o comprimento dobra, mas a área passa de 9 para 36, quatro vezes maior. Como a área multiplica duas dimensões, uma escala k multiplica comprimentos por k e áreas por k²."
+      }
+    ]
+  },
+  {
+    "id": "medidas-recuperacao-1",
+    "version": 1,
+    "title": "Área e perímetro: novo encontro 1",
+    "skillId": "medidas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "medidas-recuperacao-1-1",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-retangulo",
+        "prompt": "Uma faixa retangular de tecido mede 9 m por 2,5 m. Qual é sua área em m²?",
+        "explanation": "9 × 2,5 = 22,5 m².",
+        "hints": [
+          "Área mede a superfície coberta.",
+          "Multiplique as duas dimensões perpendiculares.",
+          "9 × 2,5 = 22,5 m²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 22.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "medidas-recuperacao-1-2",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:perimetro-retangulo",
+        "prompt": "Um cartaz retangular tem lados de 17 cm e 23 cm. Quantos centímetros de fita são necessários para dar uma volta completa?",
+        "explanation": "2 × (17 + 23) = 80 cm.",
+        "hints": [
+          "Perímetro percorre todos os lados externos.",
+          "No retângulo, há dois comprimentos e duas larguras.",
+          "2 × (17 + 23) = 80 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 80,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "medidas-recuperacao-1-3",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-composta",
+        "prompt": "De uma placa retangular de 13 cm por 8 cm retira-se um quadrado de lado 3 cm. Qual área resta, em cm²?",
+        "explanation": "13 × 8 − 3 × 3 = 104 − 9 = 95.",
+        "hints": [
+          "Separe a figura em áreas que você sabe calcular.",
+          "Desconte os recortes; não conte uma região duas vezes.",
+          "13 × 8 − 3 × 3 = 104 − 9 = 95."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 95,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "medidas-recuperacao-2",
+    "version": 1,
+    "title": "Área e perímetro: novo encontro 2",
+    "skillId": "medidas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "medidas-recuperacao-2-1",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-retangulo",
+        "prompt": "Um canteiro retangular tem área 84 m² e largura 7 m. Qual é seu comprimento em m?",
+        "explanation": "84 ÷ 7 = 12 m.",
+        "hints": [
+          "Área mede a superfície coberta.",
+          "Divida a área pela largura para encontrar o comprimento.",
+          "84 ÷ 7 = 12 m."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "medidas-recuperacao-2-2",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:perimetro-retangulo",
+        "prompt": "Uma moldura quadrada usa 148 cm de fita em uma volta. Quanto mede cada lado em cm?",
+        "explanation": "148 ÷ 4 = 37 cm.",
+        "hints": [
+          "Perímetro percorre todos os lados externos.",
+          "No quadrado, divida o perímetro pelos quatro lados iguais.",
+          "148 ÷ 4 = 37 cm."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 37,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "medidas-recuperacao-2-3",
+        "skillId": "medidas",
+        "familyId": "medidas:learn:area-composta",
+        "prompt": "Dois retângulos de áreas 26 e 35 cm² são unidos sem sobreposição. Qual é a área da união em cm²?",
+        "explanation": "Sem sobreposição, as áreas se somam: 26 + 35 = 61.",
+        "hints": [
+          "Separe a figura em áreas que você sabe calcular.",
+          "Some as áreas das partes, pois não há sobreposição.",
+          "Sem sobreposição, as áreas se somam: 26 + 35 = 61."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 61,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

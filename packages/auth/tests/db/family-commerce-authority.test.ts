@@ -129,6 +129,42 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
     ).toMatchObject({ family: null })
   })
 
+  test('vaga da oficina: o segundo responsável escolhe a criança da família; outro adulto, não', async () => {
+    const own = await family(),
+      other = await family(),
+      repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now),
+      guardianId = randomUUID()
+    await connection.db.insert(users).values({
+      id: guardianId,
+      email: `${guardianId}@example.invalid`,
+      passwordHash: 'test-only',
+      firstName: 'Segundo',
+      lastName: 'Responsável',
+      status: 'active',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await connection.db.insert(familyMembers).values({
+      familyId: own.familyId,
+      userId: guardianId,
+      permissions: ['manage_family'],
+      startsAt: now,
+    })
+    expect(await repo.canSelectProfile(guardianId, own.profileId, now)).toBe(true)
+    expect(await repo.canSelectProfile(guardianId, other.profileId, now)).toBe(false)
+    expect(await repo.canSelectProfile(other.accountId, own.profileId, now)).toBe(false)
+    // Sem `manage_family`, ou com a pertença encerrada, não escolhe.
+    await connection.db
+      .update(familyMembers)
+      .set({ permissions: ['manage_billing'] })
+      .where(eq(familyMembers.userId, guardianId))
+    expect(await repo.canSelectProfile(guardianId, own.profileId, now)).toBe(false)
+    await connection.db
+      .update(familyMembers)
+      .set({ permissions: ['manage_family'], endsAt: now })
+      .where(eq(familyMembers.userId, guardianId))
+    expect(await repo.canSelectProfile(guardianId, own.profileId, now)).toBe(false)
+  })
   test('crédito do curso: só quem cobra vê os adultos atuais da família, nunca os que saíram', async () => {
     const own = await family(),
       partner = await family(),

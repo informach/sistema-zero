@@ -47,6 +47,18 @@ describe('resolveStudioConfig — modo profissional', () => {
   })
 })
 
+describe('resolveStudioConfig — o jeito da Faísca', () => {
+  it('desliga o passeio de primeiros passos, que é todo em texto', () => {
+    expect(resolveStudioConfig({ firstStepsTour: true }, ['blocks']).firstStepsTour).toBe(true)
+    const faisca = resolveStudioConfig({ firstStepsTour: true, faisca: true }, ['blocks'])
+    expect(faisca).toMatchObject({ faisca: true, firstStepsTour: false })
+    expect(resolveStudioConfig({ blockWords: true }, undefined)).toMatchObject({
+      blockWords: true,
+      faisca: false,
+    })
+  })
+})
+
 describe('resolveStudioConfig — IA gerenciada pelo host', () => {
   it('aceita um provider sem transportar segredo e desliga BYOK por padrão', () => {
     const provider = new MockAIProvider()

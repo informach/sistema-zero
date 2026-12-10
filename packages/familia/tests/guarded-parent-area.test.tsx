@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import { GuardedChildProgress } from '../src/app/(app)/minha-familia/_components/guarded-child-progress'
 import { GuardedChildClient } from '../src/app/(app)/minha-familia/crianca/[id]/guarded-child-client'
@@ -39,6 +39,24 @@ afterEach(() => {
 })
 
 describe('percurso parental por guarda', () => {
+  test('responsável acompanhante com organização abre o mesmo cadastro canônico', async () => {
+    install()
+    render(
+      <GuardedChildClient
+        accountId={guardianId}
+        profile={{
+          ...profile,
+          guardian: { ...profile.guardian, permissions: ['organize_activities'] },
+        }}
+        initialTab="perfil"
+        dashboard={null}
+      />,
+    )
+    await waitFor(() => expect(paths.includes(`/api/familia/children/${id}/cadastro`)).toBe(true))
+    expect(screen.queryByText('Seu acompanhamento') === null).toBe(true)
+    expect(paths.some((path) => path.startsWith('/api/profiles/'))).toBe(false)
+  })
+
   test('B acompanha progresso sem compra, cadastro privado, controles ou acesso a aparelhos', () => {
     install()
     const dashboard = ParentDashboardSchema.parse({
@@ -115,9 +133,10 @@ describe('percurso parental por guarda', () => {
       '/minha-familia/criancas/nova',
     )
     expect(screen.queryByText(/Seu plano tem|Você usa|Nenhum perfil liberado/) === null).toBe(true)
-    expect(
-      paths.some((path) => path.includes('children-stats') || path.includes('arquipelago')),
-    ).toBe(false)
+    // Quem acompanha o progresso vê os números da criança da guarda nova (07/12/2026); o limite do
+    // Arquipélago e as vagas do plano antigo continuam fora.
+    expect(paths.some((path) => path.includes('children-stats'))).toBe(true)
+    expect(paths.some((path) => path.includes('arquipelago'))).toBe(false)
   })
 
   test('Início mostra a criança guardada sem orientar o convidado a criar um primeiro perfil', () => {
@@ -132,12 +151,35 @@ describe('percurso parental por guarda', () => {
         avatarPhotoByProfile={{}}
       />,
     )
-    expect(
-      screen.getByRole('link', { name: /Sofia Responsável acompanhante/ }).getAttribute('href'),
-    ).toBe(`/minha-familia/crianca/${id}`)
+    // Com o acompanhamento do progresso, a linha é a mesma do formato antigo (nome e semana).
+    expect(screen.getByRole('link', { name: /Sofia/ }).getAttribute('href')).toBe(
+      `/minha-familia/crianca/${id}`,
+    )
     expect(screen.queryByText(/Vamos preparar a primeira entrada|Comece criando/) === null).toBe(
       true,
     )
+    expect(paths.some((path) => path.includes('children-stats'))).toBe(true)
+  })
+
+  test('sem acompanhar o progresso, a criança da guarda nova fica só com a identidade', () => {
+    install()
+    const companion: GuardedProfileSummary = {
+      ...profile,
+      guardian: { ...profile.guardian, permissions: ['organize_activities'] },
+    }
+    render(
+      <ParentsClient
+        accountId={guardianId}
+        parentName="Bia"
+        initialProfiles={[]}
+        guardedProfiles={[companion]}
+        profileAllowance={{ kind: 'none' }}
+        avatarPhotoByProfile={{}}
+      />,
+    )
+    expect(
+      screen.getByRole('link', { name: /Sofia Responsável acompanhante/ }).getAttribute('href'),
+    ).toBe(`/minha-familia/crianca/${id}`)
     expect(paths.some((path) => path.includes('children-stats'))).toBe(false)
   })
 })
@@ -145,7 +187,7 @@ describe('percurso parental por guarda', () => {
 describe('relatório mínimo sem valores inventados', () => {
   for (const kind of ['unavailable', 'pending', 'forbidden'] as const)
     test(`${kind} é um estado próprio, sem estatísticas preenchidas com zeros`, () => {
-      render(<GuardedChildProgress name="Sofia" read={{ kind }} />)
+      render(<GuardedChildProgress name="Sofia" read={{ kind }} canEditDetails={false} />)
       expect(screen.queryByRole('region', { name: 'No total' }) === null).toBe(true)
       expect(screen.getByRole('status')).toBeTruthy()
       expect(screen.queryByRole('button', { name: 'Tentar de novo' }) !== null).toBe(
@@ -160,7 +202,9 @@ describe('relatório mínimo sem valores inventados', () => {
       skills: { week: [], month: [{ skill: 'testar', count: 3 }], highlight: null },
       limits: { skills: true, topics: true },
     })
-    render(<GuardedChildProgress name="Sofia" read={{ kind: 'ok', value }} />)
+    render(
+      <GuardedChildProgress name="Sofia" read={{ kind: 'ok', value }} canEditDetails={false} />,
+    )
     expect(screen.queryByText(/XP e dias seguidos ainda não têm registro/) === null).toBe(true)
     expect(screen.getByText(/não mede o quanto sabe/)).toBeTruthy()
     expect(screen.getByText(/mapa de habilidades mostra um recorte/)).toBeTruthy()

@@ -3,6 +3,7 @@ import {
   CONVERSATION_SOURCE,
   ConversationSourceConflictError,
   ConversationSourceUnavailableError,
+  legacyConversationPurgeRefused,
 } from '../../../domain/conversations/conversation-source-control'
 import type { ConversationHistoryTransaction } from './conversation-history-context'
 import type { Database } from './db'
@@ -52,6 +53,18 @@ export async function lockFrozenConversationSource(
   if (state.mode !== 'frozen' || state.version !== expectedVersion || !state.operationId)
     throw new ConversationSourceConflictError()
   return state
+}
+/**
+ * Lote V3b, só leitura e sem trava: a recusa que o gatilho da fonte de recados daria ao DELETE de
+ * `teacher_threads` da purga legada (o mesmo `ConversationSourceUnavailableError`, 503).
+ */
+export async function assertLegacyConversationPurgeAllowed(tx: Pick<Database, 'select'>) {
+  const [state] = await tx
+    .select({ mode: conversationSourceControls.mode })
+    .from(conversationSourceControls)
+    .where(eq(conversationSourceControls.source, CONVERSATION_SOURCE))
+  if (legacyConversationPurgeRefused(state?.mode ?? null))
+    throw new ConversationSourceUnavailableError()
 }
 export function rethrowConversationSourceFailure(cause: unknown): void {
   if (sqlFailureMatches(cause, ['PZ001', 'PZ002', '40001']))

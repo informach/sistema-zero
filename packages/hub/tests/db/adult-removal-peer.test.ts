@@ -190,7 +190,8 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
         expectedPurposeHash: '1'.repeat(64),
       },
       receipt = await peer().purge(command)
-    expect(receipt.policy).toBe('hub-adult-namespace-v3')
+    expect(receipt.policy).toBe('hub-adult-namespace-v4')
+    // v4: o recibo traz também as contagens do conteúdo do adulto (zero nesta fixture).
     expect(receipt.deleted).toEqual({
       appeals: 1,
       community_agreement_receipts: 0,
@@ -198,6 +199,17 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
       native_read_state: 0,
       native_mutes_bans: 0,
       general_moderation_seen: 0,
+      native_attachments: 0,
+      native_bindings_released: 0,
+      native_comments: 0,
+      native_comments_redacted: 0,
+      native_publication_reservations: 0,
+      native_threads: 0,
+      native_threads_redacted: 0,
+      queued_attachments: 0,
+      queued_studio_artifacts: 0,
+      reactions_on_removed: 0,
+      studio_publication_events: 0,
     })
     expect(receipt.retained).toEqual({
       ...Object.fromEntries(

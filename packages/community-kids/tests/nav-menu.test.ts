@@ -44,13 +44,12 @@ describe('o que o menu oferece', () => {
       'Nossa turma',
       'Mural dos Criadores',
       'Clube dos Criadores',
-      'Ranking',
     ])
   })
 
-  it('Início e Explorar (a Jornada) continuam links simples', () => {
+  it('Início e Trilhas continuam links simples', () => {
     expect(visibleChildren(item('/'), null)).toEqual([])
-    expect(visibleChildren(item('/cursos'), null)).toEqual([])
+    expect(visibleChildren(item('/trilhas'), null)).toEqual([])
   })
 })
 
@@ -73,8 +72,10 @@ describe('qual grupo fica aberto', () => {
     expect(openGroupFor('/recados', null)).toBeNull()
   })
 
-  it('no Explorar (a Jornada) e no Início não há grupo a abrir', () => {
+  it('em Trilhas e no Início não há grupo a abrir', () => {
     expect(openGroupFor('/', null)).toBe('/')
-    expect(openGroupFor('/cursos', null)).toBe('/cursos')
+    expect(openGroupFor('/trilhas', null)).toBe('/trilhas')
+    // A página do curso acende Trilhas.
+    expect(openGroupFor('/cursos/um-curso', null)).toBe('/trilhas')
   })
 })

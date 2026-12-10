@@ -13,12 +13,14 @@ import {
 } from '../fakes/in-memory'
 import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
-// Rotas do lote 14 por `app.handle` (contrato em docs/familias-e-escolas/contratos/lote-14-codigo.md).
+// Rotas da inscrição por `app.handle` (contrato em docs/familias-e-escolas/contratos/lote-14-codigo.md).
+// E1 (04/12/2026): a consulta do código, as opções, criar pelo código, as rotas do funil, o aceite
+// da cortesia e o acompanhamento da área saíram; ficam ler, listar, escolher a criança e encerrar.
 const TOKEN = 'token-interno-de-teste-123'
 const ACTOR = '11111111-1111-4111-8111-111111111111'
 const FAMILIA = '22222222-2222-4222-8222-222222222222'
 const OUTRA = '33333333-3333-4333-8333-333333333333'
-const LEAD = '44444444-4444-4444-8444-444444444444'
+const QUALQUER = '44444444-4444-4444-8444-444444444444'
 
 async function montar(opts: { internalToken?: string } = { internalToken: TOKEN }) {
   const staff = new InMemoryStaffRepository()
@@ -49,18 +51,19 @@ async function montar(opts: { internalToken?: string } = { internalToken: TOKEN 
     internalToken: opts.internalToken,
     readiness: async () => {},
   })
-  const clinica = await staff.createInstitution({
-    kind: 'clinica',
-    name: 'Clínica Girassol',
-    slug: 'clinica-girassol',
-    contractModes: ['codigo'],
+  const escola = await staff.createInstitution({
+    kind: 'escola',
+    name: 'Escola Aurora',
+    slug: 'escola-aurora',
+    contractModes: ['grade'],
     document: null,
     createdBy: ACTOR,
   })
-  if (!clinica) throw new Error('seed')
-  await staff.updateInstitution(clinica.id, { status: 'em_uso' })
-  await staff.createCode(clinica.id, 'GIRASSOL-CRIAR', ACTOR)
-  return { server, gateway, store, staff, clinica: clinica.id }
+  if (!escola) throw new Error('seed')
+  await staff.updateInstitution(escola.id, { status: 'em_uso' })
+  const pendente = () =>
+    store.seed({ institutionId: escola.id, accountId: FAMILIA, status: 'aguardando_pagamento' })
+  return { server, gateway, store, staff, escola: escola.id, pendente }
 }
 
 type Server = Awaited<ReturnType<typeof montar>>['server']
@@ -75,14 +78,6 @@ function familia(extra: Record<string, string> = {}, userId = FAMILIA): Record<s
     'x-auth-user-status': 'active',
     'x-auth-kids-context': 'parent',
     ...extra,
-  }
-}
-
-function funil(consumer = 'funnel'): Record<string, string> {
-  return {
-    'content-type': 'application/json',
-    'x-internal-token': TOKEN,
-    'x-consumer-id': consumer,
   }
 }
 
@@ -102,117 +97,59 @@ function call(
   )
 }
 
-const inscricao = {
-  code: 'GIRASSOL-CRIAR',
-  child: { name: 'Theo Lima', birthDate: '2017-04-10' },
-  professionalRef: null,
-  authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-  responsible: true,
-}
-
 async function codigo(res: Response): Promise<string | undefined> {
   return ((await res.json()) as { error?: { code?: string } }).error?.code
 }
 
-describe('a consulta do código', () => {
-  test('pública: só o token interno, sem identidade; private, no-store', async () => {
-    const { server } = await montar()
-    const res = await call(
-      server,
-      'POST',
-      '/institutions/codes/lookup',
-      {
-        'content-type': 'application/json',
-        'x-internal-token': TOKEN,
-      },
-      { code: 'girassol-criar' },
-    )
-    expect(res.status).toBe(200)
-    expect(res.headers.get('cache-control')).toBe('private, no-store')
-    expect(await res.json()).toEqual({
-      code: {
-        kind: 'instituicao',
-        code: 'GIRASSOL-CRIAR',
-        institutionName: 'Clínica Girassol',
-        institutionKind: 'clinica',
-        state: 'disponivel',
-      },
-    })
-    const sem = await call(
-      server,
-      'POST',
-      '/institutions/codes/lookup',
-      {
-        'content-type': 'application/json',
-      },
-      { code: 'GIRASSOL-CRIAR' },
-    )
-    expect(sem.status).toBe(401)
-    const nao = await call(server, 'POST', '/institutions/codes/lookup', funil(), {
-      code: 'NAO-EXISTE',
-    })
-    expect(nao.status).toBe(404)
-    expect(await codigo(nao)).toBe('INSTITUTION_CODE_NOT_FOUND')
-  })
-
-  test('a interna é só do consumidor funnel', async () => {
-    const { server } = await montar()
-    const ok = await call(server, 'POST', '/institutions/internal/codes/lookup', funil(), {
-      code: 'GIRASSOL-CRIAR',
-    })
-    expect(ok.status).toBe(200)
-    for (const headers of [funil('member-shell'), familia()]) {
-      const res = await call(server, 'POST', '/institutions/internal/codes/lookup', headers, {
-        code: 'GIRASSOL-CRIAR',
-      })
-      expect(res.status).toBe(403)
+describe('E1: as rotas do código, do funil e da cortesia saíram', () => {
+  test('a consulta do código, as opções, criar, o funil, a cortesia e o acompanhamento: 404', async () => {
+    const { server, pendente } = await montar()
+    const id = pendente().id
+    const funil = {
+      'content-type': 'application/json',
+      'x-internal-token': TOKEN,
+      'x-consumer-id': 'funnel',
     }
-    // Sem o token interno configurado, nenhum consumidor passa nas internas.
-    const solto = await montar({ internalToken: undefined })
-    const res = await call(solto.server, 'POST', '/institutions/internal/codes/lookup', funil(), {
-      code: 'GIRASSOL-CRIAR',
-    })
-    expect(res.status).toBe(403)
+    const removidas: [string, string, Record<string, string>, unknown][] = [
+      ['POST', '/institutions/codes/lookup', familia(), { code: 'GIRASSOL-CRIAR' }],
+      ['POST', '/institutions/internal/codes/lookup', funil, { code: 'GIRASSOL-CRIAR' }],
+      ['POST', '/institutions/enrollments', familia(), { code: 'GIRASSOL-CRIAR' }],
+      ['POST', '/institutions/internal/enrollments/check', funil, { enrollmentId: id }],
+      ['POST', '/institutions/internal/enrollments/confirm', funil, { enrollmentId: id }],
+      ['POST', '/institutions/internal/families/code-plan-eligibility', funil, {}],
+      ['POST', `/institutions/enrollments/${id}/courtesy`, familia(), {}],
+      ['GET', `/institutions/enrollments/${id}/follow-up`, familia(), undefined],
+    ]
+    for (const [method, path, headers, body] of removidas) {
+      const res = await call(server, method, path, headers, body)
+      expect([path, res.status]).toEqual([path, 404])
+    }
+    // `options` agora cai no `/enrollments/:id` (não é uuid de uma inscrição da conta).
+    const opcoes = await call(server, 'GET', '/institutions/enrollments/options', familia())
+    expect([opcoes.status, await codigo(opcoes)]).toEqual([404, 'ENROLLMENT_NOT_FOUND'])
   })
 })
 
 describe('a família', () => {
-  test('cria (201), atualiza a pendente (200), lê, lista e vê as opções', async () => {
-    const { server } = await montar()
-    const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    expect(criada.status).toBe(201)
-    expect(criada.headers.get('cache-control')).toBe('private, no-store')
-    const { enrollment } = (await criada.json()) as { enrollment: { id: string; status: string } }
-    expect(enrollment.status).toBe('aguardando_pagamento')
-    const de_novo = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    expect(de_novo.status).toBe(200)
-    const lida = await call(server, 'GET', `/institutions/enrollments/${enrollment.id}`, familia())
-    expect(((await lida.json()) as { enrollment: { id: string } }).enrollment.id).toBe(
-      enrollment.id,
-    )
+  test('lê e lista, sem o código na vista; outra conta: 404', async () => {
+    const { server, pendente } = await montar()
+    const id = pendente().id
+    const lida = await call(server, 'GET', `/institutions/enrollments/${id}`, familia())
+    expect(lida.status).toBe(200)
+    expect(lida.headers.get('cache-control')).toBe('private, no-store')
+    const { enrollment } = (await lida.json()) as { enrollment: Record<string, unknown> }
+    expect(enrollment).toMatchObject({
+      id,
+      institutionName: 'Escola Aurora',
+      institutionKind: 'escola',
+      status: 'aguardando_pagamento',
+    })
+    for (const key of ['code', 'payable', 'institutionSellsCodePlan'])
+      expect(key in enrollment).toBe(false)
     const lista = await call(server, 'GET', '/institutions/enrollments', familia())
     expect(((await lista.json()) as { enrollments: unknown[] }).enrollments).toHaveLength(1)
-    const opcoes = await call(
-      server,
-      'GET',
-      '/institutions/enrollments/options?code=GIRASSOL-CRIAR',
-      familia(),
-    )
-    expect(opcoes.status).toBe(200)
-    expect(await opcoes.json()).toMatchObject({
-      code: { code: 'GIRASSOL-CRIAR' },
-      professionals: [],
-      asksGrade: false,
-      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-    })
-    const outra = await call(
-      server,
-      'GET',
-      `/institutions/enrollments/${enrollment.id}`,
-      familia({}, OUTRA),
-    )
-    expect(outra.status).toBe(404)
-    expect(await codigo(outra)).toBe('ENROLLMENT_NOT_FOUND')
+    const outra = await call(server, 'GET', `/institutions/enrollments/${id}`, familia({}, OUTRA))
+    expect([outra.status, await codigo(outra)]).toEqual([404, 'ENROLLMENT_NOT_FOUND'])
   })
 
   test('a conta adulta também passa; perfil, aluno, computador e sem identidade não', async () => {
@@ -245,204 +182,80 @@ describe('a família', () => {
   })
 
   test('a sessão de suporte lê, mas não escreve', async () => {
-    const { server } = await montar()
+    const { server, pendente } = await montar()
+    const id = pendente().id
     const suporte = familia({ 'x-auth-impersonator-id': ACTOR })
     expect((await call(server, 'GET', '/institutions/enrollments', suporte)).status).toBe(200)
-    const escrita = await call(server, 'POST', '/institutions/enrollments', suporte, inscricao)
-    expect(escrita.status).toBe(403)
-    expect(await codigo(escrita)).toBe('FORBIDDEN')
+    const escrita = await call(server, 'POST', `/institutions/enrollments/${id}/end`, suporte, {})
+    expect([escrita.status, await codigo(escrita)]).toEqual([403, 'FORBIDDEN'])
   })
 
-  test('os erros do contrato no envelope', async () => {
-    const { server, staff, clinica } = await montar()
-    const versao = await call(server, 'POST', '/institutions/enrollments', familia(), {
-      ...inscricao,
-      authorizationVersion: 'velha',
-    })
-    expect([versao.status, await codigo(versao)]).toEqual([409, 'AUTHORIZATION_CHANGED'])
-    const responsavel = await call(server, 'POST', '/institutions/enrollments', familia(), {
-      ...inscricao,
-      responsible: false,
-    })
-    expect([responsavel.status, await codigo(responsavel)]).toEqual([400, 'ENROLLMENT_INVALID'])
-    const corpo = await call(server, 'POST', '/institutions/enrollments', familia(), { code: 1 })
-    expect([corpo.status, await codigo(corpo)]).toEqual([400, 'VALIDATION_ERROR'])
-    await staff.updateInstitution(clinica, { status: 'preparando' })
-    const fechado = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    expect([fechado.status, await codigo(fechado)]).toEqual([409, 'INSTITUTION_CODE_UNAVAILABLE'])
-  })
-
-  test('escolher a criança fora de aguardando_crianca → 409; encerrar a pendente cancela', async () => {
-    const { server, gateway } = await montar()
-    const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    const { enrollment } = (await criada.json()) as { enrollment: { id: string } }
+  test('escolher a criança fora de aguardando_crianca → 409; corpo torto → 400; encerrar a pendente cancela', async () => {
+    const { server, gateway, pendente } = await montar()
+    const id = pendente().id
     const maya = gateway.addProfile(FAMILIA, 'Maya')
-    const escolha = await call(
-      server,
-      'POST',
-      `/institutions/enrollments/${enrollment.id}/child`,
-      familia(),
-      {
-        profileId: maya,
-        responsible: true,
-        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-        authorizationContext: 'a'.repeat(64),
-      },
-    )
+    const escolha = await call(server, 'POST', `/institutions/enrollments/${id}/child`, familia(), {
+      profileId: maya,
+      responsible: true,
+      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
+      authorizationContext: 'a'.repeat(64),
+    })
     expect([escolha.status, await codigo(escolha)]).toEqual([409, 'ENROLLMENT_UNAVAILABLE'])
-    const fim = await call(
-      server,
-      'POST',
-      `/institutions/enrollments/${enrollment.id}/end`,
-      familia(),
-      {},
-    )
+    const torto = await call(server, 'POST', `/institutions/enrollments/${id}/child`, familia(), {
+      profileId: maya,
+    })
+    expect([torto.status, await codigo(torto)]).toEqual([400, 'VALIDATION_ERROR'])
+    const fim = await call(server, 'POST', `/institutions/enrollments/${id}/end`, familia(), {})
     expect(fim.status).toBe(200)
     expect(((await fim.json()) as { enrollment: { status: string } }).enrollment.status).toBe(
       'cancelada',
     )
-  })
-})
-
-describe('o funil', () => {
-  test('confere e confirma; outro consumidor e a família não passam', async () => {
-    const { server, store } = await montar()
-    const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    const { enrollment } = (await criada.json()) as { enrollment: { id: string } }
-    const check = await call(server, 'POST', '/institutions/internal/enrollments/check', funil(), {
-      enrollmentId: enrollment.id,
-      accountId: FAMILIA,
-    })
-    expect(check.status).toBe(200)
-    expect(await check.json()).toMatchObject({ payable: true, reason: null })
-    const deOutra = await call(
+    const fantasma = await call(
       server,
       'POST',
-      '/institutions/internal/enrollments/check',
-      funil(),
+      `/institutions/enrollments/${QUALQUER}/end`,
+      familia(),
+      {},
+    )
+    expect([fantasma.status, await codigo(fantasma)]).toEqual([404, 'ENROLLMENT_NOT_FOUND'])
+  })
+
+  test('esperando a criança: a prévia e a escolha confirmam a inscrição', async () => {
+    const { server, gateway, store, escola } = await montar()
+    const seeded = store.seed({
+      institutionId: escola,
+      accountId: FAMILIA,
+      status: 'aguardando_crianca',
+    })
+    const maya = gateway.addProfile(FAMILIA, 'Maya Lima')
+    const previa = await call(
+      server,
+      'POST',
+      `/institutions/enrollments/${seeded.id}/child`,
+      familia(),
+      { profileId: maya, preview: true },
+    )
+    expect(previa.status).toBe(200)
+    const { preview } = (await previa.json()) as {
+      preview: { authorization: { version: string; text: string; context: string } }
+    }
+    expect(preview.authorization.text).toContain('Maya Lima')
+    const escolha = await call(
+      server,
+      'POST',
+      `/institutions/enrollments/${seeded.id}/child`,
+      familia(),
       {
-        enrollmentId: enrollment.id,
-        accountId: OUTRA,
+        profileId: maya,
+        responsible: true,
+        authorizationVersion: preview.authorization.version,
+        authorizationContext: preview.authorization.context,
       },
     )
-    expect([deOutra.status, await codigo(deOutra)]).toEqual([404, 'ENROLLMENT_NOT_FOUND'])
-    const corpo = {
-      enrollmentId: enrollment.id,
-      accountId: FAMILIA,
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-mensal',
-      leadId: LEAD,
+    expect(escolha.status).toBe(200)
+    const { enrollment } = (await escolha.json()) as {
+      enrollment: { status: string; child: { profileId: string } }
     }
-    for (const headers of [funil('outro'), familia()]) {
-      const res = await call(
-        server,
-        'POST',
-        '/institutions/internal/enrollments/confirm',
-        headers,
-        corpo,
-      )
-      expect(res.status).toBe(403)
-    }
-    const confirm = await call(
-      server,
-      'POST',
-      '/institutions/internal/enrollments/confirm',
-      funil(),
-      corpo,
-    )
-    expect(confirm.status).toBe(200)
-    expect(((await confirm.json()) as { outcome: string }).outcome).toBe('confirmada')
-    expect(store.plans).toHaveLength(1)
-    const invalido = await call(
-      server,
-      'POST',
-      '/institutions/internal/enrollments/confirm',
-      funil(),
-      { ...corpo, planSku: 'perfil-extra' },
-    )
-    expect([invalido.status, await codigo(invalido)]).toEqual([400, 'VALIDATION_ERROR'])
-  })
-
-  test('lote 15: a elegibilidade ao código é só do funnel e só da conta pedida', async () => {
-    const { server, clinica } = await montar()
-    const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    const { enrollment } = (await criada.json()) as { enrollment: { id: string } }
-    const caminho = '/institutions/internal/families/code-plan-eligibility'
-    const antes = await call(server, 'POST', caminho, funil(), { accountId: FAMILIA })
-    expect(antes.status).toBe(200)
-    expect(antes.headers.get('cache-control')).toBe('private, no-store')
-    expect(await antes.json()).toEqual({ eligible: false, institutions: [], enrollments: [] })
-    await call(server, 'POST', '/institutions/internal/enrollments/confirm', funil(), {
-      enrollmentId: enrollment.id,
-      accountId: FAMILIA,
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-mensal',
-      leadId: LEAD,
-    })
-    const depois = await call(server, 'POST', caminho, funil(), { accountId: FAMILIA })
-    expect(await depois.json()).toMatchObject({
-      eligible: true,
-      institutions: [{ id: clinica, name: 'Clínica Girassol', kind: 'clinica' }],
-      enrollments: [{ id: enrollment.id, institutionId: clinica, status: 'confirmada' }],
-    })
-    const outra = await call(server, 'POST', caminho, funil(), { accountId: OUTRA })
-    expect(((await outra.json()) as { eligible: boolean }).eligible).toBe(false)
-    // A família lê o próprio estado pela view da inscrição, nunca por esta rota.
-    const lida = await call(server, 'GET', `/institutions/enrollments/${enrollment.id}`, familia())
-    expect(
-      ((await lida.json()) as { enrollment: { institutionSellsCodePlan: boolean } }).enrollment
-        .institutionSellsCodePlan,
-    ).toBe(true)
-    for (const headers of [funil('member-shell'), familia()]) {
-      const res = await call(server, 'POST', caminho, headers, { accountId: FAMILIA })
-      expect(res.status).toBe(403)
-    }
-    const semToken = await call(
-      server,
-      'POST',
-      caminho,
-      { 'content-type': 'application/json', 'x-consumer-id': 'funnel' },
-      { accountId: FAMILIA },
-    )
-    expect(semToken.status).toBe(401)
-    for (const corpo of [{ accountId: 'nao-e-uuid' }, {}, { accountId: 7 }]) {
-      const res = await call(server, 'POST', caminho, funil(), corpo)
-      expect([res.status, await codigo(res)]).toEqual([400, 'VALIDATION_ERROR'])
-    }
-  })
-
-  test('auth fora na confirmação → 502 UPSTREAM_ERROR; plano existente com a instituição pausada → 409', async () => {
-    const { server, gateway, staff, clinica } = await montar()
-    const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
-    const { enrollment } = (await criada.json()) as { enrollment: { id: string } }
-    gateway.down = true
-    const corpo = {
-      enrollmentId: enrollment.id,
-      accountId: FAMILIA,
-      planSource: 'plano-existente',
-      planSku: 'comunidade-dos-criadores',
-      offerSlug: null,
-      leadId: null,
-    }
-    const fora = await call(
-      server,
-      'POST',
-      '/institutions/internal/enrollments/confirm',
-      funil(),
-      corpo,
-    )
-    expect([fora.status, await codigo(fora)]).toEqual([502, 'UPSTREAM_ERROR'])
-    gateway.down = false
-    await staff.updateInstitution(clinica, { status: 'pausada' })
-    const pausada = await call(
-      server,
-      'POST',
-      '/institutions/internal/enrollments/confirm',
-      funil(),
-      corpo,
-    )
-    expect([pausada.status, await codigo(pausada)]).toEqual([409, 'INSTITUTION_CODE_UNAVAILABLE'])
+    expect(enrollment).toMatchObject({ status: 'confirmada', child: { profileId: maya } })
   })
 })

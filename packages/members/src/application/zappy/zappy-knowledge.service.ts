@@ -126,9 +126,8 @@ export class ZappyKnowledgeService {
       input.audience ?? 'kids',
       input.accountId,
     )
-    const available = courses.filter((course) => !course.careerLock.locked)
     const details = await Promise.all(
-      available.map((course) =>
+      courses.map((course) =>
         this.getMyCourse.execute(
           input.userId,
           course.courseSlug,

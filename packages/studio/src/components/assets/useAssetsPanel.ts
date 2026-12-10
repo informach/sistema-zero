@@ -1,4 +1,4 @@
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import type { AssetsPanelProps } from './AssetsPanel'
 
 /**
@@ -12,12 +12,21 @@ import type { AssetsPanelProps } from './AssetsPanel'
  */
 export function useAssetsPanelWiring(): Pick<
   AssetsPanelProps,
-  'open' | 'tab' | 'onClose' | 'onTabChange'
+  'open' | 'tab' | 'onClose' | 'onTabChange' | 'libraryImportPending' | 'onLibraryImportHandled'
 > {
   const open = useUIStore((s) => s.showAssets)
+  const libraryImportPending = useUIStore((s) => s.libraryImportPending)
+  const store = useUIStoreApi()
   const tab = useUIStore((s) => s.assetsTab)
   const setShowAssets = useUIStore((s) => s.setShowAssets)
   // `setAssetsTab`, NUNCA `openAssetsTab`: a aba só escolhe o que mostrar.
   const onTabChange = useUIStore((s) => s.setAssetsTab)
-  return { open, tab, onTabChange, onClose: () => setShowAssets(false) }
+  return {
+    open,
+    tab,
+    onTabChange,
+    libraryImportPending,
+    onLibraryImportHandled: () => store.setState({ libraryImportPending: null }),
+    onClose: () => setShowAssets(false),
+  }
 }

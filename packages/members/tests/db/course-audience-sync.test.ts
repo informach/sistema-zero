@@ -4,7 +4,6 @@ import { CourseTransferPendingError } from '@sistemazero/core/course/publication
 import { defaultLessonSection, type LessonDraftDocument } from '@sistemazero/core/learning'
 import { chaveDeVoz } from '@sistemazero/core/learning/scene'
 import { eq } from 'drizzle-orm'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { CoursePromotionProcessor } from '../../src/application/course-publication/course-promotion.processor'
 import {
@@ -55,6 +54,8 @@ import {
 } from '../../src/interfaces/http/routes/course-promotion-peer.routes'
 import { coursePublicationRoutes } from '../../src/interfaces/http/routes/course-publication.routes'
 import { silentLogger } from '../fakes/in-memory'
+import { pedagogicalClassification } from '../support/pedagogical-classification'
+import { migrateMembersTestDatabase } from './members-test-migrations'
 
 const executeCourseSync = (
   db: Parameters<typeof executeWithDependencies>[0],
@@ -62,6 +63,8 @@ const executeCourseSync = (
 ) => executeWithDependencies(db, request, { parseBlock: parsePublishedLessonBlock })
 
 const url = process.env.COURSE_SYNC_TEST_DATABASE_URL
+if (process.env.COURSE_SYNC_TEST_REQUIRED === '1' && !url)
+  throw new Error('A qualificação exige COURSE_SYNC_TEST_DATABASE_URL; não pode pular a prova SQL.')
 if (
   url &&
   (!['localhost', '127.0.0.1'].includes(new URL(url).hostname) ||
@@ -82,13 +85,7 @@ async function rejected(operation: Promise<unknown>): Promise<unknown> {
 describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () => {
   beforeAll(async () => {
     if (!conn) throw new Error('Banco local ausente')
-    await migrate(conn.db, {
-      migrationsFolder: new URL(
-        '../../src/infrastructure/persistence/drizzle/migrations',
-        import.meta.url,
-      ).pathname.replace(/^\/([A-Z]:)/, '$1'),
-      migrationsTable: 'members_migrations',
-    })
+    await migrateMembersTestDatabase(conn)
     // This URL is guarded above and belongs only to the disposable course publication tests.
     await conn.db.delete(coursePublicationJobs)
   }, 120_000)
@@ -529,6 +526,21 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     const original = await executeCourseSync(f.db, f.request)
     await f.db.update(courses).set({ audience: 'kids' }).where(eq(courses.id, f.target))
     const source = structuredClone(original.snapshot!.source)
+    source.course.metadata = {
+      ...source.course.metadata,
+      pedagogicalClassifications: [pedagogicalClassification({ status: 'reviewed' })],
+    }
+    const targetClassifications = [
+      pedagogicalClassification({
+        ageBand: 'inventor',
+        difficulty: { from: 'advanced', to: 'advanced' },
+        status: 'reviewed',
+      }),
+    ]
+    await f.db
+      .update(courses)
+      .set({ metadata: { pedagogicalClassifications: targetClassifications } })
+      .where(eq(courses.id, f.target))
     // Different databases can legitimately have identical seeded IDs and slugs.
     source.course.id = f.target
     source.course.slug = f.request.targetSlug
@@ -612,6 +624,22 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     )
     expect(verified.plan!.changed).toBe(false)
     expect(verified.snapshot!.target.lessons[0]!.row.id).toBe(f.tl)
+    const [classified] = await f.db.select().from(courses).where(eq(courses.id, f.target))
+    expect(classified!.metadata?.pedagogicalClassifications).toEqual(targetClassifications)
+
+    // O mesmo snapshot externo, com marcação própria, não a instala num novo destino.
+    await f.db.delete(courses).where(eq(courses.id, f.target))
+    const missing = await executeWithDependencies(f.db, { ...request, media }, dependencies)
+    expect(missing.plan!.course.metadata?.pedagogicalClassifications).toBeUndefined()
+    expect(
+      await executeWithDependencies(
+        f.db,
+        { ...request, mode: 'apply', media, expectedPlanHash: missing.plan!.planHash },
+        dependencies,
+      ),
+    ).toMatchObject({ applied: true, verified: true })
+    const [created] = await f.db.select().from(courses).where(eq(courses.slug, request.targetSlug))
+    expect(created!.metadata?.pedagogicalClassifications).toBeUndefined()
   }, 30_000)
   test('rotas reais conferem identidade, prévia, versão e cancelamento no Postgres', async () => {
     const f = await publicationFixture()
@@ -855,6 +883,57 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     expect(await executeCourseSync(f.db, second)).toMatchObject({ applied: false, verified: true })
     const [after] = await f.db.select().from(courses).where(eq(courses.id, f.target))
     expect(hash(before)).toBe(hash(after))
+  }, 30_000)
+  test('trilhas por faixa (T5): as marcações não viajam nem impedem a conferência', async () => {
+    const f = await fixture()
+    const sourceClassifications = [pedagogicalClassification({ status: 'reviewed' })]
+    const targetClassifications = [
+      pedagogicalClassification({ ageBand: 'realizador', status: 'reviewed' }),
+    ]
+    await f.db
+      .update(courses)
+      .set({
+        ageBand: 'explorador',
+        allAges: true,
+        primaryAreaSlug: 'arte',
+        supportCourseId: f.target,
+        metadata: { pedagogicalClassifications: sourceClassifications },
+      })
+      .where(eq(courses.id, f.source))
+    await f.db.update(courses).set({ ageBand: 'realizador' }).where(eq(courses.id, f.target))
+    const preparedBeforeReview = await prepared(f.request)
+    // A revisão local entre plano e aplicação deve sobreviver sem invalidar conteúdo/mídia.
+    await f.db
+      .update(courses)
+      .set({ metadata: { pedagogicalClassifications: targetClassifications } })
+      .where(eq(courses.id, f.target))
+    expect(await executeCourseSync(f.db, preparedBeforeReview)).toMatchObject({
+      applied: true,
+      verified: true,
+    })
+    const marcas = async () => {
+      const [row] = await f.db.select().from(courses).where(eq(courses.slug, f.request.targetSlug))
+      return [
+        row?.ageBand,
+        row?.allAges,
+        row?.primaryAreaSlug,
+        row?.supportCourseId,
+        row?.metadata?.pedagogicalClassifications,
+      ]
+    }
+    expect(await marcas()).toEqual(['realizador', false, null, null, targetClassifications])
+    expect(await executeCourseSync(f.db, await prepared(f.request))).toMatchObject({
+      applied: false,
+      verified: true,
+    })
+    // O destino novo nasce sem marcações (a área e o apoio podem nem existir lá).
+    await f.db.update(courses).set({ supportCourseId: null }).where(eq(courses.id, f.source))
+    await f.db.delete(courses).where(eq(courses.id, f.target))
+    expect(await executeCourseSync(f.db, await prepared(f.request))).toMatchObject({
+      applied: true,
+      verified: true,
+    })
+    expect(await marcas()).toEqual([null, false, null, null, undefined])
   }, 30_000)
   test('cria o curso adulto ausente e não duplica numa nova execução', async () => {
     const f = await fixture()

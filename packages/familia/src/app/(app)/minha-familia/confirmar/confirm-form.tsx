@@ -1,6 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import {
+  SessionStepUpCodeReceiptSchema,
+  SessionStepUpReceiptSchema,
+} from '@sistemazero/core/account-session'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
+import { useEffect, useRef, useState } from 'react'
 import {
   AuthAlert,
   CODE_ERROR,
@@ -30,26 +35,55 @@ const ERRORS: Record<string, string> = {
   IMPERSONATION_FORBIDDEN: 'A confirmação é só da própria conta do responsável.',
   OWN_ACCOUNT_REQUIRED: 'A confirmação é só da própria conta do responsável.',
   STEP_UP_SESSION_REQUIRED: 'Entre de novo na sua conta para continuar.',
+  SESSION_CHANGED: 'A conta mudou em outra aba. Reabra esta página para continuar.',
 }
 
 function messageFor(code: string): string {
   return ERRORS[code] ?? 'Não conseguimos confirmar agora. Tente de novo em instantes.'
 }
 
-/** Senha ou código por e-mail. Confirmado, volta (navegação completa) para onde a pessoa estava. */
-export function ConfirmIdentityForm({ next }: { next: string }) {
+/**
+ * Senha ou código por e-mail. Confirmado, volta (navegação completa) para onde a pessoa estava. Lote F
+ * (o bilhete da escola): com `onConfirmed`, fica na mesma página e avisa quem chamou, que refaz o
+ * pedido sem perder o que a pessoa digitou.
+ */
+export function ConfirmIdentityForm({
+  next,
+  onConfirmed,
+}: {
+  next: string
+  onConfirmed?: () => void
+}) {
   const [mode, setMode] = useState<Mode>('password')
   const [password, setPassword] = useState('')
   const [visible, setVisible] = useState(false)
   const [code, setCode] = useState('')
   const [codeSentAt, setCodeSentAt] = useState<Date | null>(null)
+  const [codeRequested, setCodeRequested] = useState(false)
   const [loading, setLoading] = useState(false)
   const [requesting, setRequesting] = useState(false)
   const [error, setError] = useState('')
   const [fieldError, setFieldError] = useState('')
   const [live, setLive] = useState('')
+  const pending = useRef<AbortController | null>(null)
+  const ended = useRef(false)
+  const capture = useLearningRequestInstance('account-step-up', () => {
+    ended.current = true
+    pending.current?.abort()
+    setPassword('')
+    setCode('')
+    setCodeSentAt(null)
+    setCodeRequested(false)
+    setLoading(false)
+    setRequesting(false)
+    setError(messageFor('SESSION_CHANGED'))
+    setFieldError('')
+    setLive('')
+  })
+  useEffect(() => () => pending.current?.abort(), [])
 
   function switchMode(target: Mode) {
+    if (pending.current || ended.current) return
     setMode(target)
     setError('')
     setFieldError('')
@@ -57,26 +91,49 @@ export function ConfirmIdentityForm({ next }: { next: string }) {
   }
 
   async function requestCode() {
+    if (pending.current || ended.current) return
+    const controller = new AbortController()
+    pending.current = controller
+    const current = capture()
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20_000)])
     setRequesting(true)
     setError('')
     try {
-      const res = await postJson('/api/familia/confirmar/codigo', {})
+      const res = await postJson('/api/familia/confirmar/codigo', {}, { signal })
+      signal.throwIfAborted()
+      if (!current()) return
       if (!res.ok) {
-        setError(messageFor(await errorCodeOf(res)))
+        const code = await errorCodeOf(res)
+        if (current()) setError(messageFor(code))
+        return
+      }
+      const result = SessionStepUpCodeReceiptSchema.safeParse(await res.json().catch(() => null))
+      if (!current()) return
+      if (!result.success) {
+        setError(NETWORK_ERROR)
+        return
+      }
+      setCodeRequested(true)
+      if (!result.data.sent) {
+        setLive(
+          'Nenhum novo código foi enviado agora. Se você já recebeu um código, pode usá-lo; caso contrário, aguarde e tente novamente.',
+        )
         return
       }
       const now = new Date()
       setCodeSentAt(now)
       setLive(`Código enviado ao seu e-mail às ${clockTime(now)}.`)
     } catch {
-      setError(NETWORK_ERROR)
+      if (current()) setError(NETWORK_ERROR)
     } finally {
-      setRequesting(false)
+      if (pending.current === controller) pending.current = null
+      if (current()) setRequesting(false)
     }
   }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    if (pending.current || ended.current) return
     setError('')
     setFieldError('')
     if (mode === 'password' && !password) {
@@ -87,34 +144,53 @@ export function ConfirmIdentityForm({ next }: { next: string }) {
       setFieldError(CODE_ERROR)
       return
     }
+    const controller = new AbortController()
+    pending.current = controller
+    const current = capture()
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20_000)])
     setLoading(true)
     try {
       const res = await postJson(
         '/api/familia/confirmar',
         mode === 'password' ? { password } : { code },
+        { signal },
       )
+      signal.throwIfAborted()
+      if (!current()) return
       if (!res.ok) {
         const errorCode = await errorCodeOf(res)
+        if (!current()) return
         if (errorCode === 'UNAUTHENTICATED' || errorCode === 'UNAUTHORIZED') {
           window.location.replace('/login')
           return
         }
         setError(messageFor(errorCode))
-        setLoading(false)
+        return
+      }
+      const receipt = SessionStepUpReceiptSchema.safeParse(await res.json().catch(() => null))
+      if (!current()) return
+      if (!receipt.success) {
+        setError(NETWORK_ERROR)
+        return
+      }
+      if (onConfirmed) {
+        onConfirmed()
         return
       }
       // Navegação completa: a página de destino relê a sessão com o login recente.
       window.location.replace(next)
     } catch {
-      setError(NETWORK_ERROR)
-      setLoading(false)
+      if (current()) setError(NETWORK_ERROR)
+    } finally {
+      if (pending.current === controller) pending.current = null
+      if (current()) setLoading(false)
     }
   }
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <LiveMessage message={live} />
-      <fieldset className="flex flex-wrap gap-2">
+      <fieldset className="flex flex-wrap gap-2" disabled={loading || requesting}>
         <legend className="sr-only">Como você quer confirmar</legend>
         {(
           [
@@ -164,7 +240,7 @@ export function ConfirmIdentityForm({ next }: { next: string }) {
               O código vai para o e-mail da sua conta.
             </AuthAlert>
           )}
-          {codeSentAt ? (
+          {codeRequested ? (
             <Field
               id="confirmar-codigo"
               label="Código enviado ao seu e-mail"
@@ -187,7 +263,7 @@ export function ConfirmIdentityForm({ next }: { next: string }) {
         </>
       )}
 
-      {mode === 'password' || codeSentAt ? (
+      {mode === 'password' || codeRequested ? (
         <SubmitButton loading={loading}>Confirmar e continuar</SubmitButton>
       ) : null}
     </form>

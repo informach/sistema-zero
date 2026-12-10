@@ -12,5 +12,10 @@ export interface LearningLessonDraftReader {
     lessonId: string,
     tool: LessonDraftTool,
     blockIds: readonly string[],
+    /**
+     * Virada, lote V6: de onde o perfil da escola (sem criador) lê. Ausente = o canônico (a
+     * verificação de projeto); `legacy` = a régua antiga (a guarda do envio antigo do Pinta).
+     */
+    options?: { schoolProfile?: 'canonical' | 'legacy' },
   ): Promise<(CreationDraftState & { formatVersion: number })[]>
 }

@@ -1,30 +1,25 @@
 'use client'
 
-import { Bookmark, BookOpen, Search, SearchX } from 'lucide-react'
+import { Bookmark, Search, SearchX } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { CatalogCourseCard } from '@/components/community/catalog-course-card'
 import { CatalogFilterBar } from '@/components/community/catalog-filter-bar'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { cn } from '@/lib/cn'
 import { lockedCourseLink } from '@/lib/continuity'
+import { trilhaHref } from '@/lib/familia-routes'
 import {
-  levelLabel,
-  summarizeTrack,
-  TRACKS,
-  type TrackSummary,
-  trackLabel,
-} from '@/lib/course-levels'
-import {
+  type BandTrackCard,
   continueWatching,
-  type EditorialShelf,
   type LearnCourse,
   type LearnTab,
   parentShelf,
   readLearnTab,
   type SavedCourseRef,
   savedShelf,
-  trackCourses,
+  trackItemsNoun,
 } from '@/lib/learn-shelves'
 import { type CatalogFilters, useCatalogFilters } from '@/lib/use-catalog-filters'
 import { Shelf, ShelfItem } from './shelf'
@@ -32,32 +27,39 @@ import { ShelfCourseCard } from './shelf-course-card'
 
 const TAB_LABELS: Record<LearnTab, string> = {
   todas: 'Todas as trilhas',
-  'trilha-2d': trackLabel('2d'),
-  'trilha-3d': trackLabel('3d'),
   'minha-lista': 'Minha lista',
 }
 
-const trackHref = (track: string) => `/aprender/trilhas/${track}`
+/** A capa de cada área (as cores das telas das trilhas). */
+const AREA_COLORS: Record<string, string> = {
+  'criacao-de-jogos': '#0f1a33',
+  computacao: '#0e7c86',
+  matematica: '#0b7a3e',
+  'lingua-portuguesa': '#d97a00',
+  ciencias: '#0e7c86',
+  arte: '#6b3fd1',
+  'emocoes-e-convivencia': '#1b5cf3',
+}
+const COVER_COLORS = ['#6b3fd1', '#d97a00', '#0b7a3e', '#0e7c86', '#1b5cf3'] as const
 
 /**
- * O Aprender em prateleiras (proposta Família 1.8, tela "Aprender"): a busca no alto, as abas
- * (todas as trilhas, uma por trilha que tem curso e Minha lista) e as prateleiras. Na aba de todas:
- * "Continue assistindo", "Minha lista", as trilhas editoriais (uma prateleira por trilha da
- * autoria, "Ver trilha" abre o objetivo e a sequência sugerida), as trilhas 2D e 3D e "Todos os
- * cursos" com os filtros. Com uma busca, as prateleiras saem e ficam os resultados. A busca, o
+ * O Aprender (proposta Família 1.8 e trilhas por faixa, U2: prancha Fam-Aprender): a busca no alto,
+ * as abas (todas as trilhas e Minha lista) e as prateleiras. Na aba de todas: "Continue
+ * assistindo", "Minha lista", "Trilhas para você" (as trilhas da faixa Realizador e as livres, em
+ * cartões; "Ver trilha" abre a sequência sugerida), "Para pais" e "Todos os cursos" com os filtros. Com uma busca, as prateleiras saem e ficam os resultados. A busca, o
  * acesso e a ordem são do MESMO hook (`?q=&acesso=&ordem=`); a aba é `?aba=`. Só dados do
  * catálogo, de Meus cursos, da lista e das trilhas publicadas: nada de duração ou professor.
  */
 export function LearnCatalog({
   courses,
   saved,
-  editorial = [],
+  bandTracks = [],
 }: {
   courses: LearnCourse[]
   /** Os salvos, do mais novo ao mais antigo; `null` quando a lista não pôde ser lida agora. */
   saved: readonly SavedCourseRef[] | null
-  /** As trilhas editoriais já casadas com o catálogo (`editorialShelves`); vazia sem leitura. */
-  editorial?: readonly EditorialShelf[]
+  /** As trilhas do adulto (`bandTrackCards`); vazia sem leitura. */
+  bandTracks?: readonly BandTrackCard[]
 }) {
   const searchParams = useSearchParams()
   const tab = readLearnTab(searchParams.get('aba'))
@@ -72,19 +74,8 @@ export function LearnCatalog({
     })
   }, [])
 
-  const tracks = useMemo(
-    () =>
-      TRACKS.map((track) => summarizeTrack(trackCourses(courses), track)).filter(
-        (summary) => summary.courses.length > 0,
-      ),
-    [courses],
-  )
   const forParents = useMemo(() => parentShelf(courses), [courses])
-  const tabs: LearnTab[] = [
-    'todas',
-    ...tracks.map((summary) => `trilha-${summary.track}` as LearnTab),
-    'minha-lista',
-  ]
+  const tabs: LearnTab[] = ['todas', 'minha-lista']
   const watching = useMemo(() => continueWatching(courses), [courses])
   const mine = useMemo(
     () =>
@@ -221,33 +212,12 @@ export function LearnCatalog({
               {shelfItems(mine)}
             </Shelf>
           ) : null}
-          {editorial.map((shelf) => (
-            <Shelf
-              key={shelf.id}
-              id={`trilha-editorial-${shelf.id}`}
-              title={shelf.name}
-              count={shelf.courses.length}
-              action={<ShelfLink href={trackHref(shelf.id)}>Ver trilha</ShelfLink>}
-            >
-              {shelfItems(shelf.courses)}
-            </Shelf>
-          ))}
+          {bandTracks.length > 0 ? <TracksForYou tracks={bandTracks} /> : null}
           {forParents.length > 0 ? (
             <Shelf id="para-pais" title="Para pais" count={forParents.length}>
               {shelfItems(forParents)}
             </Shelf>
           ) : null}
-          {tracks.map((summary) => (
-            <Shelf
-              key={summary.track}
-              id={`trilha-${summary.track}`}
-              title={trackLabel(summary.track)}
-              count={summary.courses.length}
-              action={<ShelfLink href={trackHref(summary.track)}>Ver trilha</ShelfLink>}
-            >
-              {shelfItems(summary.levels.flatMap((level) => level.courses))}
-            </Shelf>
-          ))}
           <AllCourses
             total={courses.length}
             filtered={filtered}
@@ -257,52 +227,57 @@ export function LearnCatalog({
             hasActiveFilters={hasActiveFilters}
           />
         </>
-      ) : (
-        <TrackTab tab={tab} tracks={tracks} shelfItems={shelfItems} />
-      )}
+      ) : null}
     </div>
   )
 }
 
-/** A aba de uma trilha: uma prateleira por nível, na ordem da trilha, e o link para a trilha. */
-function TrackTab({
-  tab,
-  tracks,
-  shelfItems,
-}: {
-  tab: LearnTab
-  tracks: TrackSummary<LearnCourse>[]
-  shelfItems: (list: readonly LearnCourse[]) => ReactNode
-}) {
-  const summary = tracks.find((item) => `trilha-${item.track}` === tab)
-  if (!summary)
-    return (
-      <EmptyState icon={<BookOpen className="size-9" aria-hidden />}>
-        <p>Esta trilha ainda não tem curso publicado.</p>
-      </EmptyState>
-    )
+/** "Trilhas para você" (prancha Fam-Aprender): um cartão por trilha, com a capa na cor da área. */
+function TracksForYou({ tracks }: { tracks: readonly BandTrackCard[] }) {
+  const names = useBandNames()
+  const ownBand = tracks.some((track) => track.ageBand === 'realizador')
   return (
-    <>
+    <section aria-labelledby="trilhas-para-voce" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted-foreground">
-          {summary.done} de {summary.courses.length}{' '}
-          {summary.courses.length === 1 ? 'curso concluído' : 'cursos concluídos'} nesta trilha.
-        </p>
-        <Link href={trackHref(summary.track)} prefetch={false} className="sz-btn-outline sz-btn-sm">
-          Ver a trilha nível por nível
-        </Link>
+        <h2 id="trilhas-para-voce" className="sz-h2">
+          Trilhas para você
+        </h2>
+        {ownBand ? <span className="sz-chip">Faixa {names.label('realizador')}</span> : null}
       </div>
-      {summary.levels.map((level) => (
-        <Shelf
-          key={level.level}
-          id={`nivel-${summary.track}-${level.level}`}
-          title={levelLabel(level.level)}
-          count={level.courses.length}
-        >
-          {shelfItems(level.courses)}
-        </Shelf>
-      ))}
-    </>
+      <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 xl:grid-cols-3">
+        {tracks.map((track, index) => (
+          <li key={track.id} className="sz-card flex flex-col gap-3 p-6">
+            <span
+              aria-hidden="true"
+              className="flex h-[7.5rem] items-end rounded-[1.1rem] p-3.5 font-extrabold text-[1.15rem] text-white"
+              style={{
+                backgroundColor:
+                  AREA_COLORS[track.areaSlug ?? ''] ?? COVER_COLORS[index % COVER_COLORS.length],
+              }}
+            >
+              {track.name}
+            </span>
+            <strong className="font-extrabold">{track.name}</strong>
+            {track.ageBand === null ? (
+              <span className="sz-chip self-start">Para todas as idades</span>
+            ) : null}
+            <span className="text-[0.9rem] text-muted-foreground">
+              {track.objective ? `${track.objective} ` : ''}
+              {`${track.total} ${trackItemsNoun(track.kinds, track.total)}.`}
+              {track.done > 0 ? ` Você já fez ${track.done}.` : ''}
+            </span>
+            <Link
+              href={trilhaHref(track.id)}
+              prefetch={false}
+              aria-label={`Ver a trilha ${track.name}`}
+              className="sz-link mt-auto font-bold"
+            >
+              Ver trilha
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

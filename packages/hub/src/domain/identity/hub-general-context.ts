@@ -1,6 +1,8 @@
+import { canonicalJson } from '@sistemazero/core/creations'
 import {
   type HubSubjectSnapshot,
   HubSubjectSnapshotSchema,
+  hubSubjectSnapshotForIdentity,
 } from '@sistemazero/core/hub-moderation-delivery'
 import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 
@@ -33,13 +35,10 @@ export type HubGeneralTarget = Readonly<{
 export function hubSubjectSnapshot(context: HubActorIdentityContext): HubSubjectSnapshot {
   context.assertCurrent()
   const identity = context.identity
-  return HubSubjectSnapshotSchema.parse({
-    subjectKind: identity.kind,
-    subjectId: identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
-    creatorAccountSnapshotId:
-      identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId,
-    subjectCreatedAt: identity.kind === 'learner_profile' ? context.generationCreatedAt : null,
-  })
+  return hubSubjectSnapshotForIdentity(
+    identity,
+    identity.kind === 'learner_profile' ? context.generationCreatedAt : null,
+  )
 }
 export function assertHubSubjectUser(
   context: HubActorIdentityContext | undefined,
@@ -53,10 +52,8 @@ export function assertHubSubjectUser(
 }
 export function sameHubSubject(a: HubSubjectSnapshot, b: HubSubjectSnapshot) {
   return (
-    a.subjectKind === b.subjectKind &&
-    a.subjectId === b.subjectId &&
-    a.creatorAccountSnapshotId === b.creatorAccountSnapshotId &&
-    a.subjectCreatedAt === b.subjectCreatedAt
+    canonicalJson(HubSubjectSnapshotSchema.parse(a)) ===
+    canonicalJson(HubSubjectSnapshotSchema.parse(b))
   )
 }
 

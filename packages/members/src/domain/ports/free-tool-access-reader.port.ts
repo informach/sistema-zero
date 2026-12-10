@@ -6,6 +6,10 @@ import type { CurrentLearningActorContext } from '@sistemazero/core/learning-ide
 export interface FreeToolAccessFacts {
   mode: 'editor' | 'own_library'
   licenseOwned: boolean
+  /**
+   * A pessoa tem a ferramenta. Adulto (lote FA): a faixa Realizador ∪ o que a Jornada adulta já
+   * tinha dado (`learnerToolCapabilitiesOn`). O nome antigo fica: é a chave da observação.
+   */
   journeyAllowed: boolean
   dailyLimitReached: boolean
   nextChangeAt: string | null

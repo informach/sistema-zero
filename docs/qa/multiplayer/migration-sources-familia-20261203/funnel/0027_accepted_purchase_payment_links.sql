@@ -1,0 +1,3 @@
+ALTER TABLE "funil"."lead_payments" ADD COLUMN "purchase_contract_id" uuid;--> statement-breakpoint
+ALTER TABLE "funil"."lead_payments" ADD CONSTRAINT "lead_payments_purchase_contract_id_accepted_purchase_contracts_id_fk" FOREIGN KEY ("purchase_contract_id") REFERENCES "funil"."accepted_purchase_contracts"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "lead_payments_purchase_contract_idx" ON "funil"."lead_payments" USING btree ("purchase_contract_id");

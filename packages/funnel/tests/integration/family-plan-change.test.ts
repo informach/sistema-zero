@@ -3,8 +3,10 @@ import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { FamilyPlanOptionsView, PlanChangeView } from '@sistemazero/core/family-plan'
 import type { GatewayResult } from '../../src/lib/gateway-client'
 import { clearOfferCache } from '../../src/server/catalog'
-import { makeCompletePlanChanges } from '../../src/server/family-plan'
-import { makeConfirmInstitutionEnrollments } from '../../src/server/institution-enrollment'
+import {
+  type CodePlanEligibilitySource,
+  makeCompletePlanChanges,
+} from '../../src/server/family-plan'
 import { handleMemberCommerce, type MemberCommerceDeps } from '../../src/server/member-commerce'
 import { FAMILY_PLAN_CLAIM_KEY } from '../../src/server/member-commerce-plan-group'
 import { composeAfterGrant, makeGrantMembers } from '../../src/server/members-grant'
@@ -17,7 +19,9 @@ import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-sto
 
 // Lote 15 (Famílias e Escolas): a troca de plano, o pedido guardado, a renovação e o perfil extra
 // no funil. Contrato em `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 3, 4, 6 e 12.
-// Fakes de borda, catálogo, members, payments e institutions; a loja do mini checkout de sempre.
+// Fakes de borda, catálogo, members e payments; a loja do mini checkout de sempre. E1 do Sistema Zero
+// Escola (04/12/2026): a elegibilidade ao preço do código não vem mais do `institutions` (a produção
+// não tem fonte e ninguém é elegível); aqui a fonte é a dos testes, para exercitar a régua do core.
 
 const ACCOUNT = '10000000-0000-4000-8000-000000000001'
 const TOKEN = 'internal-secret'
@@ -272,10 +276,17 @@ function setup(nowIso: string) {
     repo: state.repo,
     log,
     afterGrant: composeAfterGrant(
-      makeConfirmInstitutionEnrollments({ gateway: gw.gateway, store, repo: state.repo, log }),
       makeCompletePlanChanges({ gateway: gw.gateway, store, log, alert, now: clock }),
     ),
   })
+  // A fonte da elegibilidade dos testes: começa "desconhecida" (como a leitura que não respondia).
+  type Eligibility = Awaited<ReturnType<CodePlanEligibilitySource>>
+  let eligibility: Eligibility = { codePlan: 'unknown', institutions: [] }
+  let eligibilityCalls = 0
+  const codePlanEligibility: CodePlanEligibilitySource = async () => {
+    eligibilityCalls += 1
+    return eligibility
+  }
   const deps: MemberCommerceDeps = {
     internalToken: TOKEN,
     repo: state.repo,
@@ -286,6 +297,7 @@ function setup(nowIso: string) {
     termsForOffer: () => ({ url: 'https://funnel.example.com/termos', version: 'qa' }),
     alert,
     now: clock,
+    codePlanEligibility,
   }
   const call = (action: string, body: Record<string, unknown>) =>
     handleMemberCommerce(request({ account, ...body }), action, deps)
@@ -359,22 +371,12 @@ function setup(nowIso: string) {
   }
 
   function eligible(value: boolean) {
-    gw.setCodePlanEligibilityResult({
-      status: 200,
-      body: {
-        eligible: value,
-        institutions: value
-          ? [
-              {
-                id: '70000000-0000-4000-8000-000000000001',
-                name: 'Clínica Girassol',
-                kind: 'clinica',
-              },
-            ]
-          : [],
-        enrollments: [],
-      },
-    })
+    eligibility = {
+      codePlan: value ? 'yes' : 'no',
+      institutions: value
+        ? [{ id: '70000000-0000-4000-8000-000000000001', name: 'Escola Girassol', kind: 'escola' }]
+        : [],
+    }
   }
 
   return {
@@ -396,6 +398,11 @@ function setup(nowIso: string) {
     haveSubscription,
     haveOneTime,
     eligible,
+    /** A fonte da elegibilidade sem resposta (a leitura desconhecida). */
+    eligibilityDown: () => {
+      eligibility = { codePlan: 'unknown', institutions: [] }
+    },
+    eligibilityCalls: () => eligibilityCalls,
     setNow: (iso: string) => {
       now = new Date(iso)
     },
@@ -894,14 +901,14 @@ describe('lote 15: R$ 97 → código, pedido guardado', () => {
     expect(ctx.gw.calls.createSubscription).toHaveLength(0)
   })
 
-  test('sem elegibilidade: CODE_PLAN_NOT_ELIGIBLE; institutions fora: 503 e nada é cobrado nem cancelado', async () => {
+  test('sem elegibilidade: CODE_PLAN_NOT_ELIGIBLE; a fonte sem resposta: 503 e nada é cobrado nem cancelado', async () => {
     const ctx = setup('2026-09-10T15:00:00.000Z')
     await ctx.haveSubscription(KM, PERIOD)
     ctx.eligible(false)
     const refused = await schedule(ctx, CM.slug)
     expect(refused.status).toBe(409)
     expect(await errorOf(refused)).toBe('CODE_PLAN_NOT_ELIGIBLE')
-    ctx.gw.setCodePlanEligibilityResult(null)
+    ctx.eligibilityDown()
     const down = await schedule(ctx, CM.slug)
     expect(down.status).toBe(503)
     expect(await errorOf(down)).toBe('INSTITUTIONS_UNAVAILABLE')
@@ -1343,7 +1350,7 @@ describe('lote 15: o perfil extra', () => {
 })
 
 describe('lote 15: não regressão', () => {
-  test('a Comunidade pela origem community: igual a hoje, sem institutions nem troca', async () => {
+  test('a Comunidade pela origem community: igual a hoje, sem a elegibilidade nem troca', async () => {
     const ctx = setup('2026-09-10T15:00:00.000Z')
     const { paid } = await openAndPay(ctx, KM, { kind: 'community' }, { ...card(9700) })
     expect(paid.status).toBe(200)
@@ -1352,8 +1359,7 @@ describe('lote 15: não regressão', () => {
       (ctx.gw.calls.createSubscription[0]?.input as Record<string, unknown>)
         .firstChargeAmountInCents,
     ).toBeUndefined()
-    expect(ctx.gw.calls.codePlanEligibility).toHaveLength(0)
-    expect(ctx.gw.calls.institutionChecks).toHaveLength(0)
+    expect(ctx.eligibilityCalls()).toBe(0)
     expect(rowsOf(ctx)).toHaveLength(0)
     expect(((await paid.json()) as { planChange?: unknown }).planChange).toBeUndefined()
   })

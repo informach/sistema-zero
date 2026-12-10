@@ -1,6 +1,8 @@
 import { and, asc, eq, inArray, lt, lte, or, sql } from 'drizzle-orm'
-import { lockRetirementOwner, retirementIdentity } from './canonical-retirement-owner'
+import { canonicalRowIsLive } from './canonical-provenance'
+import { lockRetirementOwner, readRetirementIdentity } from './canonical-retirement-owner'
 import { canonicalCreationSqlStore } from './creation-sql-store'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import { expirePintaUnits } from './pinta-causal-leases'
 import { learningPintaCausalUnits as units } from './schema'
@@ -13,9 +15,11 @@ export async function reapCanonicalPintaUnits(db: Database, now: Date) {
     await tx.execute(
       sql`select set_config('statement_timeout','5000ms',true),set_config('lock_timeout','5000ms',true)`,
     )
+    // Virada, lote V4: a unidade importada no escuro não vence nem sai antes da ativação.
     const terminal = and(
       inArray(units.state, ['committed', 'expired', 'aborted']),
       lt(units.expiresAt, cutoff),
+      canonicalRowIsLive(units.provenance),
     )
     const [owner] = await tx
       .select({
@@ -27,20 +31,24 @@ export async function reapCanonicalPintaUnits(db: Database, now: Date) {
       .from(units)
       .where(
         or(
-          and(inArray(units.state, ['collecting', 'reserved']), lte(units.expiresAt, now)),
+          and(
+            inArray(units.state, ['collecting', 'reserved']),
+            lte(units.expiresAt, now),
+            canonicalRowIsLive(units.provenance),
+          ),
           terminal,
         ),
       )
       .orderBy(asc(units.expiresAt), asc(units.opId))
       .limit(1)
     if (!owner) return
-    const subject = retirementIdentity(owner)
+    const subject = await readRetirementIdentity(tx, owner)
     await lockRetirementOwner(tx, subject)
     await expirePintaUnits(tx, owner, now, true, canonicalCreationSqlStore(subject))
     const scoped = and(
       eq(units.subjectKind, owner.subjectKind),
       eq(units.userId, owner.userId),
-      eq(units.accountId, owner.accountId),
+      creatorAccountMatches(units.accountId, owner.accountId),
       terminal,
     )
     const rows = await tx

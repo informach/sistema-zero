@@ -3,6 +3,7 @@ import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { AccessResolutionService } from './application/access/access-resolution.service'
 import { ResolveHubGeneralActorService } from './application/access/resolve-general-actor.service'
 import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
+import { LearnerRemovalPeerService } from './application/account-removal/learner-removal-peer.service'
 import { AdultAuthorNames } from './application/adult-author-names'
 import { AttachmentService } from './application/attachments/attachment.service'
 import {
@@ -11,11 +12,13 @@ import {
 } from './application/community-admin/community-admin.service'
 import { CommunityAgreementsService } from './application/community-agreements.service'
 import { InstitutionWallService } from './application/institution-walls/institution-wall.service'
+import { SchoolWallService } from './application/institution-walls/school-wall.service'
 import { DeliverGeneralModerationService } from './application/moderation/deliver-general-moderation.service'
 import { ModerationFeedbackService } from './application/moderation/feedback.service'
 import { GeneralModerationService } from './application/moderation/general-moderation.service'
 import { ModerationService } from './application/moderation/moderation.service'
 import { ReportService } from './application/moderation/report.service'
+import { ProfileMergeHubPeerService } from './application/profile-merge/profile-merge-peer.service'
 import { PurgeUserDataService } from './application/purge-user-data/purge-user-data.service'
 import { ReactionService } from './application/reactions/reaction.service'
 import { ReadCommunityService } from './application/read-community/read-community.service'
@@ -44,8 +47,10 @@ import { createFamilyShowcaseRosterV2HttpGateway } from './infrastructure/gatewa
 import { createHubAccessHttpGateway } from './infrastructure/gateways/hub-access-http.gateway'
 import { createHubActorIdentityHttpGateway } from './infrastructure/gateways/hub-actor-identity-http.gateway'
 import { createHubModerationTargetHttpGateway } from './infrastructure/gateways/hub-moderation-target-http.gateway'
+import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
 import { createModerationDeliveryHttpGateway } from './infrastructure/gateways/moderation-delivery-http.gateway'
+import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
 import { createPublicationConsentHttpGateway } from './infrastructure/gateways/publication-consent-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
 import { createStudioReservationCleanupHttpGateway } from './infrastructure/gateways/studio-reservation-cleanup-http.gateway'
@@ -53,6 +58,7 @@ import { createHubSubjectReportAuthority } from './infrastructure/gateways/subje
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAttachmentRepository } from './infrastructure/persistence/drizzle/attachment.repository'
+import { DrizzleAttachmentObjectCleanupRepository } from './infrastructure/persistence/drizzle/attachment-object-cleanup.repository'
 import { DrizzleCommunityAdminRepository } from './infrastructure/persistence/drizzle/community-admin.repository'
 import { DrizzleCommunityAgreementsRepository } from './infrastructure/persistence/drizzle/community-agreements.repository'
 import { DrizzleCommunityReadRepository } from './infrastructure/persistence/drizzle/community-read.repository'
@@ -62,9 +68,13 @@ import { DrizzleGeneralModerationDecisionRepository } from './infrastructure/per
 import { DrizzleGeneralModerationDeliveryRepository } from './infrastructure/persistence/drizzle/general-moderation-delivery.repository'
 import { DrizzleGeneralThreadRepository } from './infrastructure/persistence/drizzle/general-thread.repository'
 import { DrizzleInstitutionWallRepository } from './infrastructure/persistence/drizzle/institution-wall.repository'
+import { DrizzleLearnerAttachmentCleanupRepository } from './infrastructure/persistence/drizzle/learner-attachment-cleanup.repository'
+import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { DrizzleProfileMergeHubRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProtectedReportTargetReader } from './infrastructure/persistence/drizzle/protected-report-target.reader'
 import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/reaction.repository'
 import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle/read-state.repository'
+import { DrizzleSchoolWallRepository } from './infrastructure/persistence/drizzle/school-wall.repository'
 import { DrizzleShowcaseDeliveryRepository } from './infrastructure/persistence/drizzle/showcase-delivery.repository'
 import { DrizzleStudioCleanupRepository } from './infrastructure/persistence/drizzle/studio-cleanup.repository'
 import { DrizzleStudioEventRepository } from './infrastructure/persistence/drizzle/studio-event.repository'
@@ -329,6 +339,29 @@ export async function createApplication(env: Env): Promise<Application> {
           () => new Date(),
         )
       : undefined
+  // Exclusão definitiva do perfil da criança (lote 6): o par Hub e a fila dos anexos no R2.
+  const learnerRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new LearnerRemovalPeerService(
+          createLearnerRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+          new DrizzleLearnerRemovalPeerRepository(db, () => new Date()),
+          () => new Date(),
+        )
+      : undefined
+  // Lote M do Sistema Zero Escola: o par Hub da junção do perfil da escola no da família.
+  const profileMergePeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new ProfileMergeHubPeerService({
+          repository: new DrizzleProfileMergeHubRepository(db),
+          purpose: createProfileMergePurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+        })
+      : undefined
   const generalModerationDeliveries = new DrizzleGeneralModerationDeliveryRepository(db)
   const server = createServer({
     communityAgreements: {
@@ -343,6 +376,15 @@ export async function createApplication(env: Env): Promise<Application> {
     env,
     logger,
     accountDeletionFence: userDataPurgeRepository,
+    learnerRemoval: {
+      ...(learnerRemovalPeer ? { service: learnerRemovalPeer } : {}),
+      attachments: new DrizzleLearnerAttachmentCleanupRepository(db, () => new Date()),
+      objects: new DrizzleAttachmentObjectCleanupRepository(db, () => new Date()),
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    ...(profileMergePeer
+      ? { profileMergePeer: { service: profileMergePeer, internalToken: env.INTERNAL_API_TOKEN } }
+      : {}),
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
@@ -439,6 +481,16 @@ export async function createApplication(env: Env): Promise<Application> {
       walls: new InstitutionWallService(
         institutionWallRepo,
         accessResolution,
+        () => new Date(),
+        () => randomUUID(),
+      ),
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    // C4: o mural da escola. Só o serviço das escolas chega (HMAC pela borda), com a autoridade
+    // de agora já resolvida; o hub guarda o envio e a decisão presa à revisão do jogo.
+    schoolWall: {
+      walls: new SchoolWallService(
+        new DrizzleSchoolWallRepository(db),
         () => new Date(),
         () => randomUUID(),
       ),

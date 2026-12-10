@@ -306,3 +306,34 @@ test('setup completion forwards facts from the validated saved game, never a bro
     ).status,
   ).toBe(400)
 })
+
+test('the source pause on copy and restore forwards its code and retry-after (virada, lote V2)', async () => {
+  const f = fixture()
+  const actions: string[] = []
+  f.members.pensaProtect = async (_actor, _id, action) => {
+    actions.push(action.type)
+    return {
+      status: 503,
+      body: { error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Pausa.' } },
+      retryAfter: '45',
+    } as unknown as Awaited<ReturnType<typeof f.members.pensaProtect>>
+  }
+  const input = { requestId: pensaId(30), baseRevisionId: pensaId(31), saveRevision: '7' }
+  for (const path of [
+    ['projects', pensaId(1), 'checkpoints'],
+    ['projects', pensaId(1), 'checkpoints', pensaId(45), 'restore'],
+  ]) {
+    const response = await f.request('POST', path, input)
+    expect(response.status).toBe(503)
+    expect(response.headers.get('retry-after')).toBe('45')
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({ error: { code: 'CREATION_SOURCE_MIGRATING' } })
+  }
+  expect(actions).toEqual(['prepare', 'prepare'])
+  // Outra recusa do mesmo passo segue sem o cabeçalho.
+  f.members.pensaProtect = async () =>
+    ({ status: 409, body: f.context.view }) as Awaited<ReturnType<typeof f.members.pensaProtect>>
+  const refused = await f.request('POST', ['projects', pensaId(1), 'checkpoints'], input)
+  expect(refused.status).toBe(409)
+  expect(refused.headers.get('retry-after')).toBeNull()
+})

@@ -2792,3 +2792,25 @@ cobrem merge limpo, conflito de conteúdo, modify/delete, nomes com tab/quebra d
 linha, status de conflito sem caminhos e limites de exportação. Tudo no GitHub,
 sem merge pesado, teste ou build local. Após conferir o relatório, resolver cada
 conflito preservando as regras novas e requalificar a fonte conciliada.
+
+
+**Conciliação preparada (10/12):** prévias48614739608 e48615924588.
+Os seis controles nativos Git passaram nas duas rodadas. A prévia identificou
+5815 arquivos alterados na staging,31 caminhos sobrepostos e16 conflitos. Onze
+fontes/documentos foram resolvidos preservando ambas as funcionalidades; cinco
+arquivos derivados conservam temporariamente os bytes da staging até a geração
+canônica no GitHub. Não editar bundles nem inventar fingerprint de validação.
+
+Preservados Multiplayer (hoisting de regras, dono único, revogação e preparação
+transacional), áreas das extensões, contexto de crachá escolar e o observador de
+módulos/frame dos objetivos. Imports antigos sem uso da Jornada foram retirados,
+sem restaurar slugs estáticos ou repositório de níveis antigo. Os testes das duas
+frentes foram conservados; o fixture de frame mantém seus argumentos anteriores.
+
+A árvore combinada é montada a partir da staging fixada e do delta Git calculado
+no executor remoto; cada novo blob é conferido pelo ID Git. O commit de mesclagem
+terá os dois pais e atualizará somente a branch de implementação, com compare-and-
+swap do SHA esperado e sem force. Não mudar staging, produção, catálogo ou dados.
+Após criar a candidata: regenerar contratos/perfil, conferir tipos e testes das
+duas frentes, atualizar inventário e só então considerar esta conciliação aceita.
+O aceite anterior ccb1a2b222 não qualifica a fonte conciliada.

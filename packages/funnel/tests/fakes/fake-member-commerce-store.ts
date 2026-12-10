@@ -5,10 +5,7 @@ import {
   PLAN_CHANGE_REMINDER_AFTER_DAYS,
 } from '@sistemazero/core/family-plan'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import {
-  commerceOriginKey,
-  institutionEnrollmentIdsFromKeys,
-} from '../../src/server/member-commerce-origin'
+import { commerceOriginKey } from '../../src/server/member-commerce-origin'
 import { commerceClaimKey, extraProfileClaimKey } from '../../src/server/member-commerce-plan-group'
 import type {
   MemberCheckout,
@@ -384,16 +381,6 @@ export function createFakeMemberCommerceStore(state: FakeRepoState): {
       c.pendingRequest = null
       c.dispatchPlan = null
       c.attemptPhase = 'recorded'
-    },
-    async institutionEnrollmentsForLead(leadId) {
-      const own = [...checkouts.values()].filter((c) => c.leadId === leadId)
-      return {
-        enrollmentIds: institutionEnrollmentIdsFromKeys(
-          own.flatMap((c) => [...c.originKeys, commerceOriginKey(c.origin)]),
-        ),
-        // Como a real: o SKU do produto da oferta gravada na apresentação do checkout.
-        productSku: own[0]?.presentation.offer.product.sku ?? null,
-      }
     },
     planChanges: plan.planChanges,
   }

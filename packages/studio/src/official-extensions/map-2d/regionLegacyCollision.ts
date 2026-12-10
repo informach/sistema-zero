@@ -187,4 +187,4 @@ function transformBox(
   }
 }
 
-import { PINTA_REGION_SIDE } from '@sistemazero/core/creations'
+import { PINTA_REGION_SIDE } from '@sistemazero/core/creations/pinta-regions'

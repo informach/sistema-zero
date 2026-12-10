@@ -24,6 +24,11 @@ describe('BFF das oficinas no painel: a lista do que passa', () => {
     expect(path('POST', `enrollments/${ID}/assign`)).not.toBeNull()
     expect(path('POST', `sessions/${ID}/recording/publish`)).not.toBeNull()
     expect(path('POST', `sessions/${ID}/occurrences`)).not.toBeNull()
+    // A troca excepcional de um lugar da turma exclusiva (só a administração).
+    expect(path('POST', `cohorts/${ID}/group/slots/${ID}/recover`)).toBe(
+      `/members/admin/live/cohorts/${ID}/group/slots/${ID}/recover`,
+    )
+    expect(path('GET', `cohorts/${ID}/group/slots/${ID}/recover`)).toBeNull()
     expect(path('POST', `workspaces/${ID}/return`)).not.toBeNull()
     // Plano de conteúdo do encontro: a equipe lê, a administração revisa.
     expect(path('GET', `sessions/${ID}/content-plan`)).toBe(

@@ -19,15 +19,13 @@ test('autoedição conserva Bearer, origem interna e limites por principal com r
 
 test('autoedição é do aluno, limitada a GET/PATCH e não abre destinos escolhidos pelo cliente', () => {
   const student = {
-      kind: 'student' as const,
-      sessionId: crypto.randomUUID(),
-      grantId: crypto.randomUUID(),
-      deviceId: crypto.randomUUID(),
-    },
-    parent = { kind: 'parent' as const, sessionId: crypto.randomUUID(), authenticatedAt: 1 }
+    kind: 'student' as const,
+    sessionId: crypto.randomUUID(),
+    grantId: crypto.randomUUID(),
+    deviceId: crypto.randomUUID(),
+  }
   for (const method of ['GET', 'PATCH']) {
     expect(kidsMayAccess(student, '/auth/kids/profile/details', method, 'perfil')).toBe(true)
-    expect(kidsMayAccess(parent, '/auth/kids/profile/details', method, 'conta')).toBe(false)
   }
   for (const method of ['POST', 'PUT', 'DELETE'])
     expect(kidsMayAccess(student, '/auth/kids/profile/details', method, 'perfil')).toBe(false)

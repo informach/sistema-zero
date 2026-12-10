@@ -16,7 +16,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1796000000 },
+  regularSessionId: sessionId,
 }
 const view = {
   profileId,
@@ -81,7 +81,7 @@ const issue = () => ({
 test('responsáveis BFF: exige sessão própria e documento atual antes de consultar', async () => {
   for (const user of [
     null,
-    { ...parent, kids: undefined },
+    { ...parent, regularSessionId: undefined },
     { ...parent, act: { sub: randomUUID(), mode: 'write' as const } },
     {
       ...parent,

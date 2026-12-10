@@ -9,7 +9,6 @@ import {
 import { createLogger } from '@sistemazero/core/logging'
 import { AcessoBloqueadoError, SomenteLeituraError } from '../../src/application/erros'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDaObraEstendida } from '../../src/application/servico-da-obra-estendida'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
@@ -107,12 +106,7 @@ function montar() {
     obraEstendida: servico,
     servico: new ServicoDoJogo(new RepositorioEmMemoria(), politica),
     cartas: new ServicoDasCartas(politica, leituras),
-    equipe: new ServicoDaEquipe(
-      new DesafiosEmMemoria(),
-      null,
-      leituras,
-      new ConferenciaDoMapa(null, logger),
-    ),
+    equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), null, leituras),
     desafios: desafiosDesligados(politica),
     cliente: { dir: '.', servirMapas: false },
     tokenInterno: TOKEN,

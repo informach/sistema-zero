@@ -89,9 +89,10 @@ test('pedido na URL não ultrapassa a guarda regular própria da página', async
     {
       ...adult,
       kids: {
-        kind: 'parent',
+        kind: 'student',
         sessionId: adult.regularSessionId ?? orderId,
-        authenticatedAt: 1796428800,
+        deviceId: orderId,
+        grantId: orderId,
       },
     },
   ]

@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBandSettingsView } from '@sistemazero/core/band-authoring'
 import { Badge } from '@sistemazero/ui/badge'
 import { Card } from '@sistemazero/ui/card'
 import { Input } from '@sistemazero/ui/input'
@@ -23,16 +24,16 @@ import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { ageFrom } from '@/lib/age'
 import { type ApiError, apiGet } from '@/lib/api'
+import { bandName } from '@/lib/band-tracks-admin'
 import { relativeCivilDayLabel } from '@/lib/format'
 import { createForegroundPriority, runLatestForeground } from '@/lib/latest-wins'
 import { COMMUNITY_NAMES } from '@/lib/platform'
-import { STUDENT_RANK_LABELS } from '@/lib/student-rank'
 
 const LIMIT = 20
 
 /**
  * Listagem de CRIANÇAS (modo Kids): a criança é a entidade de primeira classe —
- * busca pelo NOME dela (ou do responsável), idade em vez de e-mail, nível/XP,
+ * busca pelo NOME dela (ou do responsável), idade em vez de e-mail, faixa/XP,
  * sequência de dias, última atividade e projetos esperando a equipe. A linha abre
  * a ficha da família FOCADA na criança (`?learner=`).
  */
@@ -44,6 +45,15 @@ export function ChildrenClient() {
   const [loading, setLoading] = useState(true)
   const [loadFailed, setLoadFailed] = useState(false)
   const loadAuthority = useRef(createForegroundPriority()).current
+  // Os nomes das faixas da autoria (sem a lista, os padrões do core).
+  const [bands, setBands] = useState<AgeBandSettingsView[] | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    apiGet<{ bands: AgeBandSettingsView[] }>('/api/members/faixas', { signal: controller.signal })
+      .then((catalog) => setBands(catalog.bands))
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -104,7 +114,7 @@ export function ChildrenClient() {
             <TableRow>
               <TableHead>Criança</TableHead>
               <TableHead>Responsável</TableHead>
-              <TableHead>Nível</TableHead>
+              <TableHead>Faixa</TableHead>
               <TableHead>Sequência de dias</TableHead>
               <TableHead>Última atividade</TableHead>
               <TableHead>Esperando a equipe</TableHead>
@@ -173,10 +183,9 @@ export function ChildrenClient() {
                       {child.overview ? (
                         <>
                           <div className="text-sm">
-                            {child.overview.levelSlug === null
-                              ? 'Indisponível'
-                              : (STUDENT_RANK_LABELS[child.overview.levelSlug] ??
-                                child.overview.levelSlug)}
+                            {child.overview.ageBand === null
+                              ? 'Sem faixa'
+                              : bandName(bands, child.overview.ageBand)}
                           </div>
                           <div className="text-muted-foreground text-xs">
                             {child.overview.xp} XP

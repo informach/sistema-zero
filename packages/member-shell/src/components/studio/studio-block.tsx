@@ -3,6 +3,14 @@
 import { compareContentFingerprints } from '@sistemazero/core/creations'
 import { isStudioProArtifact } from '@sistemazero/core/studio'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
+import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import { createProToolchainPreparer, proRuntimeProjectInput } from '../../lib/pro-toolchain'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 import { showcaseErrorMessage } from '../../lib/showcase-failure'
@@ -10,6 +18,7 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
+import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
@@ -44,6 +53,7 @@ import {
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
+import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
 import { cn } from '../../lib/cn'
 import { dataUrlBase64ToBlob } from '../../lib/data-url'
 import { useLearningRequestInstance } from '../../lib/learning-request-instance'
@@ -597,13 +607,22 @@ function LessonStudioBlockView({
   // aqui re-renderizaria o editor inteiro a cada segundo de trabalho.
   const projectListeners = useRef(new Set<(project: { updatedAt?: number }) => void>())
   const onStudioProjectChange = player?.onStudioProjectChange
+  // Proteção do menor: o projeto de agora tem a voz gravada da criança? O "Mandar para o mural da
+  // escola" diz por que não vai antes de a criança tentar (o BFF recusa de novo, pelos bytes). Só
+  // muda quando a resposta muda: o mesmo booleano não re-renderiza o bloco.
+  const [hasRecordedVoice, setHasRecordedVoice] = useState(false)
   const notifyProjectChange = useCallback(
     (project: Project) => {
       for (const listener of projectListeners.current) listener(project)
       onStudioProjectChange?.(blockId, project)
+      setHasRecordedVoice(studioProjectHasRecordedVoice(project))
     },
     [onStudioProjectChange, blockId],
   )
+  // O projeto que abriu (o rascunho guardado) já vale antes da primeira mudança.
+  useEffect(() => {
+    setHasRecordedVoice(studioProjectHasRecordedVoice(seed))
+  }, [seed])
   const subscribeProjectChanges = useCallback(
     (listener: (project: { updatedAt?: number }) => void) => {
       projectListeners.current.add(listener)
@@ -1198,8 +1217,10 @@ function LessonStudioBlockView({
   // admin define o resumo (`presetDescription`) — a criança só ajusta, sem IA. A IA
   // (gerar resumo) vive SÓ no Estúdio Completo (`studio-full-client`), onde o projeto
   // é livre. `publish` sobe o projeto inteiro + print por multipart e devolve os links.
+  // C2b: no tablet da escola a publicação não abre (recusa explícita; o texto vai sob o editor).
+  const publicationUnavailable = player?.publicationUnavailable
   const share = useMemo<StudioShareAdapter | undefined>(() => {
-    if (!enableShare || !lessonId) return undefined
+    if (!enableShare || !lessonId || publicationUnavailable) return undefined
     return {
       presetTitle,
       titleEditable: false,
@@ -1273,6 +1294,7 @@ function LessonStudioBlockView({
     }
   }, [
     enableShare,
+    publicationUnavailable,
     lessonId,
     blockId,
     estudio.compartilharIgual,
@@ -1284,6 +1306,9 @@ function LessonStudioBlockView({
   ])
 
   const ready = StudioLesson !== null && seed?.id === projectId && !seedLoadFailed
+  // A Cena Viva da faixa (C7b-a): numa aula da Cena Viva, a Faísca abre o editor no jeito dela (só
+  // Blocos) e o Explorador vê as palavras ao lado das figuras. Fixado na montagem do editor.
+  const cena = cenaVivaEditorSetup(player?.cenaViva, seed)
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -1408,6 +1433,26 @@ function LessonStudioBlockView({
         </div>
       </div>
 
+      {publicationUnavailable && content.showcase?.enabled ? (
+        // C4: no tablet da escola o jogo vai ao mural DA ESCOLA (a professora aprova antes).
+        player?.schoolWall && lessonId ? (
+          <SchoolWallSend
+            lessonId={lessonId}
+            blockId={blockId}
+            wall={player.schoolWall}
+            drafts={player.lessonDrafts ?? null}
+            refusal={
+              studioProjectUsesUnreleasedExtension(content.initialProject)
+                ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
+                : hasRecordedVoice
+                  ? STUDIO_RECORDED_VOICE_REFUSAL
+                  : undefined
+            }
+          />
+        ) : (
+          <p className="px-3 text-sm text-muted-foreground">{publicationUnavailable}</p>
+        )
+      ) : null}
       {lessonRuntime.loading || lessonRuntime.error ? (
         <div
           role="status"
@@ -1449,14 +1494,22 @@ function LessonStudioBlockView({
             level={content.level}
             allowBlocks={content.allowBlocks}
             allowCategories={content.allowCategories}
-            allowedModes={content.allowedModes}
+            allowedModes={cena.blocksOnly ? ['blocks'] : content.allowedModes}
             allowLevelReveal={content.allowLevelReveal}
             onChange={notifyProjectChange}
             pythonLevel={content.pythonLevel}
-            features={{ extensions: false, professional: isProLesson, terminal: false }}
+            features={{
+              extensions: false,
+              professional: isProLesson,
+              terminal: false,
+              faisca: cena.faisca,
+              blockWords: cena.blockWords,
+            }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}
             share={share}
+            // O gravador das falas da Cena Viva: só com a chave dos pais (o Kids decide no servidor).
+            recordedSpeechAllowed={player?.recordedSpeech === true}
             // O "Compartilhar" da aula só habilita DEPOIS de enviar à equipe (publicar exige
             // a entrega; o members também barra com SHOWCASE_NOT_ELIGIBLE). Depois dele,
             // compartilhar de novo ATUALIZA o mesmo post (sem trava de uma vez só).

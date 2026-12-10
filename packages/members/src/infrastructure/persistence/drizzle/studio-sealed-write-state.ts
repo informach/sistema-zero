@@ -50,7 +50,7 @@ export function studioHead(
 
 export async function studioGeneration(
   db: Pick<Database, 'select'>,
-  owner: Omit<StudioSealOwner, 'accountId'> & { accountId?: string },
+  owner: Omit<StudioSealOwner, 'accountId'> & { accountId?: string | null },
   selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
   budget: LearningStorageSqlBudget = async () => {},
 ) {
@@ -67,7 +67,7 @@ export async function studioGeneration(
         eq(studioSealedHeads.itemId, owner.itemId),
       ),
     )
-  if (owner.accountId && entry && entry.accountId !== owner.accountId)
+  if (owner.accountId !== undefined && entry && entry.accountId !== owner.accountId)
     throw new StudioSealedWriteError('ticket-invalid')
   return entry?.generation ?? null
 }

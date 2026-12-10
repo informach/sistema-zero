@@ -6,6 +6,8 @@ import type { LeagueMeView, RankingLeaderboardView } from '../src/lib/types'
 const originalFetch = globalThis.fetch
 
 const ranking: RankingLeaderboardView = {
+  band: 'explorador',
+  monthKey: 'm:2026-12',
   items: [
     {
       position: 1,
@@ -13,7 +15,7 @@ const ranking: RankingLeaderboardView = {
       isMe: false,
       firstName: 'Bia',
       photoUrl: null,
-      levelSlug: 'coder',
+      division: 'ouro',
       profileId: '22222222-2222-2222-2222-222222222222',
     },
     {
@@ -22,7 +24,7 @@ const ranking: RankingLeaderboardView = {
       isMe: false,
       firstName: 'Caio',
       photoUrl: null,
-      levelSlug: 'noob',
+      division: 'bronze',
     },
     {
       position: 3,
@@ -30,7 +32,7 @@ const ranking: RankingLeaderboardView = {
       isMe: false,
       firstName: 'Duda',
       photoUrl: null,
-      levelSlug: 'hacker',
+      division: 'prata',
     },
     {
       position: 4,
@@ -38,7 +40,7 @@ const ranking: RankingLeaderboardView = {
       isMe: false,
       firstName: 'Eli',
       photoUrl: null,
-      levelSlug: 'noob',
+      division: 'bronze',
     },
   ],
   total: 5,
@@ -50,7 +52,7 @@ const ranking: RankingLeaderboardView = {
     isMe: true,
     firstName: 'Lia',
     photoUrl: null,
-    levelSlug: 'coder',
+    division: 'ouro',
   },
 }
 
@@ -63,15 +65,10 @@ const league: LeagueMeView = {
   entries: [{ position: 1, weeklyXp: 40, isMe: true, firstName: 'Lia' }],
 }
 
-test('ranking preserves unavailable rank as an explicit state instead of showing a new Faísca', () => {
-  const unavailable: RankingLeaderboardView = {
-    ...ranking,
-    items: ranking.items.map((entry) => ({ ...entry, levelSlug: null })),
-    me: ranking.me ? { ...ranking.me, levelSlug: null } : null,
-  }
-  render(<RankingHub initialRanking={unavailable} league={league} />)
+test('o placar não mostra mais o posto da Jornada (saiu com as trilhas por faixa)', () => {
+  render(<RankingHub initialRanking={ranking} league={league} />)
+  expect(screen.queryAllByText('Posto indisponível').length).toBe(0)
   expect(screen.queryAllByText('Faísca').length).toBe(0)
-  expect(screen.getAllByText('Posto indisponível').length).toBeGreaterThan(0)
 })
 
 afterEach(() => {
@@ -94,7 +91,8 @@ describe('central de ranking kids', () => {
     // A aura do nível (19/10/2026): o pódio passa o nível de cada um ao avatar.
     const avatar = screen.getByRole('img', { name: 'Avatar de Bia' })
     expect(avatar.className).toContain('kids-aura')
-    expect(avatar.getAttribute('style')).toContain('--kids-aura-cor: var(--level-coder)')
+    // A cor em volta do avatar é a divisão da liga (G1).
+    expect(avatar.getAttribute('style')).toContain('--kids-aura-cor: #ffc02e')
   })
 
   test('o pódio DIZ o lugar de cada um (o desenho troca a ordem e o placar tem empate)', () => {
@@ -103,23 +101,30 @@ describe('central de ranking kids', () => {
     const empate: RankingLeaderboardView = {
       ...ranking,
       items: [
-        { position: 1, xp: 900, isMe: false, firstName: 'Bia', photoUrl: null, levelSlug: 'coder' },
-        { position: 1, xp: 900, isMe: false, firstName: 'Caio', photoUrl: null, levelSlug: 'noob' },
+        { position: 1, xp: 900, isMe: false, firstName: 'Bia', photoUrl: null, division: 'ouro' },
+        {
+          position: 1,
+          xp: 900,
+          isMe: false,
+          firstName: 'Caio',
+          photoUrl: null,
+          division: 'bronze',
+        },
         {
           position: 3,
           xp: 600,
           isMe: false,
           firstName: 'Duda',
           photoUrl: null,
-          levelSlug: 'hacker',
+          division: 'prata',
         },
       ],
     }
     render(<RankingHub initialRanking={empate} league={league} />)
     expect(screen.getAllByText('1º lugar')).toHaveLength(2)
     expect(screen.getByText('3º lugar')).toBeTruthy()
-    // O número do bloco de metal é só desenho (o leitor não o lê duas vezes).
-    expect(screen.getByText('3º').getAttribute('aria-hidden')).toBe('true')
+    // O número do cartão é só desenho (o leitor não o lê duas vezes).
+    expect(screen.getByText('3º ·').getAttribute('aria-hidden')).toBe('true')
   })
 
   test('sem placar, "Placar em pausa" oferece tentar de novo', () => {
@@ -153,7 +158,9 @@ describe('central de ranking kids', () => {
   test('ranking desligado pelos pais (lote 12): recado neutro nas duas abas, sem castigo', () => {
     render(<RankingHub initialRanking={null} league={null} hiddenByParent canPublish />)
     expect(screen.getByText('O ranking está desligado para você agora')).toBeTruthy()
-    expect(screen.getByText('Essa é uma escolha da sua família.', { exact: false })).toBeTruthy()
+    expect(
+      screen.getByText('pela sua faixa ou por escolha da sua família', { exact: false }),
+    ).toBeTruthy()
     expect(screen.queryByText('Placar em pausa') === null).toBe(true)
     expect(screen.queryByRole('button', { name: 'Tentar de novo' }) === null).toBe(true)
     expect(screen.queryByText('XP é o que move o placar') === null).toBe(true)
@@ -189,13 +196,46 @@ describe('central de ranking kids', () => {
 
   test('quanto vale cada coisa: o jogo publicado só entra para quem pode publicar', () => {
     const { unmount } = render(<RankingHub initialRanking={ranking} league={league} />)
-    expect(screen.getByText('Terminar uma aula')).toBeTruthy()
-    expect(screen.getByText('+10 XP')).toBeTruthy()
-    expect(screen.queryByText('Publicar um jogo no Mural')).toBeNull()
+    expect(screen.getByText('Terminar uma aula ou uma atividade')).toBeTruthy()
+    expect(screen.getByText('Completar uma trilha')).toBeTruthy()
+    expect(screen.getByText('x2')).toBeTruthy()
+    expect(screen.queryByText('Publicar um jogo no Mural. Vale uma vez por dia.')).toBeNull()
+    expect(screen.getByText(/Moedas não contam aqui/)).toBeTruthy()
     unmount()
 
     render(<RankingHub initialRanking={ranking} league={league} canPublish />)
-    expect(screen.getByText('Publicar um jogo no Mural')).toBeTruthy()
+    expect(screen.getByText('Publicar um jogo no Mural. Vale uma vez por dia.')).toBeTruthy()
+  })
+
+  test('a liga: a divisão, quantos da faixa, quando termina e para onde os primeiros sobem', () => {
+    render(
+      <RankingHub
+        initialRanking={ranking}
+        league={{
+          ...league,
+          tier: 'ouro',
+          promotionCount: 4,
+          relegationCount: 2,
+          myPosition: 1,
+          entries: [
+            { position: 1, weeklyXp: 40, isMe: true, firstName: 'Lia', division: 'ouro' },
+            { position: 2, weeklyXp: 30, isMe: false, firstName: 'Bia', division: 'ouro' },
+          ],
+        }}
+        bandLabel="Explorador"
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Minha liga' }))
+    expect(screen.getByText('Liga Ouro')).toBeTruthy()
+    expect(
+      screen.getByText('Você está em 1º · 2 criadores da faixa Explorador nesta liga'),
+    ).toBeTruthy()
+    expect(screen.getByText('Termina no domingo')).toBeTruthy()
+    expect(
+      screen.getByText('Os 4 primeiros sobem para a Liga Platina no domingo. Bora pro topo!'),
+    ).toBeTruthy()
+    // O quadro de "XP é o que move o placar" é do ranking do mês (a prancha da liga não o tem).
+    expect(screen.queryByText('XP é o que move o placar') === null).toBe(true)
   })
 
   test('alterna para a liga e carrega a próxima página do geral', async () => {
@@ -213,8 +253,8 @@ describe('central de ranking kids', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Minha liga' }))
     expect(screen.getByText('Liga Bronze')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Ranking geral' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Ver mais posições' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ranking do mês' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
     expect(screen.queryByText('Sua posição')).toBeNull()
   })

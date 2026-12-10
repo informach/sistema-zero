@@ -5,6 +5,7 @@ node_modules
 packages/admin/public/edisvg/
 packages/community-kids/public/edisvg/
 packages/familia/public/edisvg/
+packages/escola/public/edisvg/
 
 # output
 out

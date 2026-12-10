@@ -25,5 +25,4 @@ export const {
   getProfileAllowanceReadonly,
   listChildAvatarsReadonly,
   listSavedCoursesReadonly,
-  listPublishedTracksReadonly,
 } = shell.members

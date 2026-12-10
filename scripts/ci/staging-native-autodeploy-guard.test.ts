@@ -2,9 +2,10 @@ import { expect, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { stagingJourney } from '../release/kids-journey-bootstrap.mjs'
+import { stagingJourney } from '../release/kids-journey-targets.mjs'
 import {
   requireStagingNativeDisabled,
+  stagingIacDefinitions,
   stagingNativeServiceIds,
 } from './staging-native-autodeploy-guard.mjs'
 
@@ -174,6 +175,52 @@ test('reutiliza o mapa canônico e as variáveis existentes, incluindo Instituti
   expect(() => stagingNativeServiceIds('sem mapa', {})).toThrow('inventario-invalido')
 })
 
+test('o app Escola entra no inventário só com a variável, e com um id válido', () => {
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const semEscola = stagingNativeServiceIds(workflow, { INSTITUTIONS_SERVICE_ID: ids[3] })
+  expect(Object.hasOwn(semEscola, 'escola')).toBe(false)
+  const comEscola = stagingNativeServiceIds(workflow, {
+    INSTITUTIONS_SERVICE_ID: ids[3],
+    ESCOLA_SERVICE_ID: ids[4],
+  })
+  expect(comEscola.escola).toBe(ids[4])
+  expect(() =>
+    stagingNativeServiceIds(workflow, {
+      INSTITUTIONS_SERVICE_ID: ids[3],
+      ESCOLA_SERVICE_ID: 'nao-e-uuid',
+    }),
+  ).toThrow('escola-invalido')
+  // O deploy espelha: o id da variável entra no mapa e o caminho do pacote chama o add_escola.
+  expect(workflow).toContain(`ESCOLA_SERVICE_ID: \${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}`)
+  expect(workflow).toContain(
+    `[ -n "\${ESCOLA_SERVICE_ID:-}" ] && SVC_ID[escola]="$ESCOLA_SERVICE_ID"`,
+  )
+  expect(workflow).toContain('packages/escola/*) add_escola ;;')
+})
+
+test('o Escola segue a IaC: na IaC exige o id (escola-ausente); atrás do portão e sem a variável, fica fora', () => {
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const base = { INSTITUTIONS_SERVICE_ID: ids[3] }
+  // A árvore real: `escola.json` mora em staging-services, atrás do portão da variável.
+  expect(stagingIacDefinitions()).toContain('escola')
+  expect(Object.hasOwn(stagingNativeServiceIds(workflow, base), 'escola')).toBe(false)
+  expect(
+    Object.hasOwn(stagingNativeServiceIds(workflow, { ...base, ESCOLA_SERVICE_ID: '' }), 'escola'),
+  ).toBe(false)
+  // Definição na IaC sem portão: o `config apply` pode publicá-la, então o toggle precisa ser lido.
+  const semPortao = { definitions: ['escola', 'institutions'], gates: {} }
+  expect(() => stagingNativeServiceIds(workflow, base, semPortao)).toThrow('escola-ausente')
+  expect(
+    stagingNativeServiceIds(workflow, { ...base, ESCOLA_SERVICE_ID: ids[4] }, semPortao).escola,
+  ).toBe(ids[4])
+  // Sem a definição, a variável sozinha ainda põe o serviço na conferência (o mapa da onda o usa).
+  const semDefinicao = { definitions: ['institutions'], gates: {} }
+  expect(Object.hasOwn(stagingNativeServiceIds(workflow, base, semDefinicao), 'escola')).toBe(false)
+  expect(
+    stagingNativeServiceIds(workflow, { ...base, ESCOLA_SERVICE_ID: ids[4] }, semDefinicao).escola,
+  ).toBe(ids[4])
+})
+
 test('CLI em ref de produção falha antes de consultar e sem imprimir segredo', () => {
   const child = spawnSync('node', [resolve('scripts/ci/staging-native-autodeploy-guard.mjs')], {
     encoding: 'utf8',
@@ -184,4 +231,25 @@ test('CLI em ref de produção falha antes de consultar e sem imprimir segredo',
   expect(child.status).toBe(1)
   expect(child.stderr).toContain('ref-nao-staging')
   expect(child.stdout + child.stderr).not.toContain(token)
+})
+
+test('o Multiplayer segue o mesmo portão do Escola: fora sem a variável, conferido com o id', () => {
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const base = { INSTITUTIONS_SERVICE_ID: ids[3] }
+  expect(stagingIacDefinitions()).toContain('multiplayer')
+  expect(Object.hasOwn(stagingNativeServiceIds(workflow, base), 'multiplayer')).toBe(false)
+  expect(
+    stagingNativeServiceIds(workflow, { ...base, MULTIPLAYER_SERVICE_ID: ids[5] }).multiplayer,
+  ).toBe(ids[5])
+  expect(() =>
+    stagingNativeServiceIds(workflow, { ...base, MULTIPLAYER_SERVICE_ID: 'nao-e-uuid' }),
+  ).toThrow('multiplayer-invalido')
+  const semPortao = { definitions: ['multiplayer', 'institutions'], gates: {} }
+  expect(() => stagingNativeServiceIds(workflow, base, semPortao)).toThrow('multiplayer-ausente')
+  // O deploy espelha: o id entra no mapa e o caminho do pacote chama o add_multiplayer.
+  expect(workflow).toContain(`MULTIPLAYER_SERVICE_ID: \${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}`)
+  expect(workflow).toContain(
+    `[ -n "\${MULTIPLAYER_SERVICE_ID:-}" ] && SVC_ID[multiplayer]="$MULTIPLAYER_SERVICE_ID"`,
+  )
+  expect(workflow).toContain('packages/multiplayer/*) add_multiplayer ;;')
 })

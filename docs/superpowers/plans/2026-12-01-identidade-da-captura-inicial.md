@@ -1,0 +1,21 @@
+# Identidade durável da captura inicial
+
+Continuação do bloco 3 da primeira entrega, em MP-13. Falha reproduzida: aviso de ciclo posterior, com preço cheio igual ao primeiro, responde 200 e ocupa `accepted_purchase_contracts.payment_id` quando o primeiro ainda não foi ligado. Recibo vermelho `.cache/mp13-initial-capture-order-red.log`. Não publicar o lote parcial.
+
+## Autoridade
+
+A identidade inicial vem da cobrança indicada pela resposta autenticada de criação no provedor. A documentação [Efí, assinatura](https://dev.efipay.com.br/docs/api-cobrancas/assinatura/) apresenta a cobrança na resposta de criação. Não promover `parcel`, índice do array, contador, menor data, último ciclo ou primeiro aviso a esse papel. Criação perdida antes de chegar ao serviço permanece sem prova desse papel; não repetir a cobrança nem inventar uma ligação.
+
+Persistir a identidade nativa inicial junto com a resposta do pai, antes de materializar o filho. Depois, ligar uma referência explícita ao pagamento local inicial na assinatura de Payments, criando/encontrando a cobrança PENDING com aquele ID nativo exato e conferindo sua posse. Assim, uma queda entre a gravação do pai e a do filho não apaga o papel inicial nem exige repetir POST. Essas referências não provam dinheiro nem período. O pagamento, o ledger e as capturas financeiras continuam sendo suas próprias autoridades. Nenhuma nova rede durante SQL.
+
+## Sequência
+
+1. [x] Domínio e armazenamento das referências nullable `initialProviderPaymentId` e `initialPaymentId`. Binding explícito e imutável; pai/dono/provedor/ID nativo/meio/moeda/valor conferidos na unidade de fonte financeira. DDL 0042 gerado pelo script Drizzle e guard customizado 0043 separado; nenhum backfill heurístico. Replay, troca/remoção, filho/consumidor incorretos, concorrência e SQL direto revisados. PostgreSQL completo: 326 passaram; regressão Payments: 756 passaram; tipos e Biome passaram. Recibo `MP-13-identidade-inicial-armazenada.md`.
+2. [x] Os dois criadores conservam a identidade nativa no pai antes do filho; o helper liga o filho próprio antes de conferir liquidação. Reenvio/worker usam esse ID persistido sem outro POST e sem transformar o aviso em papel inicial. Queda após o pai, reenvio, aviso posterior e materialização por dois executores revisados. 55 testes dos serviços, 45 SQL, regressão Payments de 759 testes, tipos e Biome passaram. Recibo `MP-13-produtores-da-identidade-inicial.md`.
+3. [x] Fato opcional da fonte recorrente derivado do vínculo próprio, validado antes da capacidade; ausência conserva hashes antigos. Qualificador recusa inicial desconhecida/divergente e conserva o ciclo posterior independente. Guard customizado 0044 confere cabeça, inclusive escritor antigo e snapshot que inventa identidade. Testados PENDING, capacidade, fonte sem vínculo e hashes. Core/commerce: 64 passaram; PostgreSQL completo: 331 passaram; tipos Core/Payments/Astro e Biome passaram. Recibo `MP-13-identidade-inicial-na-fonte.md`.
+4. [x] Recuperação consulta a fonte atual e o peer atestado antes de preencher fonte desconhecida, inclusive avulsa. Liga a inicial comprovada e registra ciclo posterior separado; sem papel, 503 sem efeitos de comprador/concessão/recibo/cupom. Correlação não substitui conferências antes/depois de Auth. Revisão corrigiu vínculo avulso indevido e boas-vindas no ciclo posterior. Matriz de 52 testes, regressão Core/Funil de 1.089 testes, sete SQL, Astro e Biome passaram. Recibo `MP-13-recuperacao-da-inicial-comprovada.md`.
+5. [x] Regressão consolidada: 1.848 testes Core/commerce/Payments/Funil passaram, 407 pulados, zero falhas. PostgreSQL Payments: 331 passaram; Funil: sete passaram; tipos Core/Payments/Astro e Biome passaram. Revisão do bloco 3 concluída no recibo `MP-13-primeira-entrega-funil-revisada.md`. Caminhos legados sem referência permanecem no bloco 6. MP-13/consumidor público não foram encerrados/habilitados.
+
+## Implantação futura
+
+DDL aditivo nullable e sem backfill heurístico. Readers compatíveis antes de produtores; referência nova só pode ser escrita pelos dois caminhos de criação qualificados. FK/guards preservam a identidade financeira e o diário/outbox atômicos. Auditar colisão da sequência de migrations com a outra frente antes de qualquer publicação. Nenhuma mudança em staging/produção ou efeito bancário real neste trabalho.

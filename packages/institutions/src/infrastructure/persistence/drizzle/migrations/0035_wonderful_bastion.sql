@@ -1,0 +1,2 @@
+ALTER TABLE "institutions"."workshop_schedules" ADD COLUMN "recording_retention_days" integer;--> statement-breakpoint
+ALTER TABLE "institutions"."workshop_schedules" ADD CONSTRAINT "workshop_schedules_recording_check" CHECK ("institutions"."workshop_schedules"."recording_retention_days" is null or ("institutions"."workshop_schedules"."recording_retention_days" between 1 and 90 and "institutions"."workshop_schedules"."format" <> 'onsite'));

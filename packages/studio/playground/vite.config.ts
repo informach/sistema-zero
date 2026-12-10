@@ -1,4 +1,4 @@
-import { realpathSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
@@ -10,6 +10,10 @@ import {
   CLASSIC_SHELL_PATH,
   classicShellHeaders,
 } from '../../core/src/studio/classic-shell'
+import {
+  COMMITTED_KERNEL_FILE,
+  COMMITTED_KERNEL_PUBLIC_PATH,
+} from '../../multiplayer-sim/src/committedKernel'
 
 // Dev server LOCAL do package (não deployado). Adaptado do vite.config do repo
 // de origem (sistema-zero-studio/apps/studio): mantém plugins, optimizeDeps,
@@ -52,9 +56,27 @@ function classicShellRoute(): Plugin {
   }
 }
 
+/**
+ * O kernel versionado do Multiplayer no mesmo caminho em que os apps o servem (`public/multiplayer`,
+ * copiado no build por `multiplayer-sim/scripts/sync-kernel.mjs`). O laboratório confere o hash.
+ */
+function multiplayerKernelRoute(): Plugin {
+  const file = resolve(here, '../../multiplayer-sim/kernel', COMMITTED_KERNEL_FILE)
+  const handle = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    if (req.url?.split('?')[0] !== COMMITTED_KERNEL_PUBLIC_PATH) return next()
+    res.writeHead(200, { 'Content-Type': 'application/wasm', 'Cache-Control': 'no-store' })
+    res.end(readFileSync(file))
+  }
+  return {
+    name: 'sz-multiplayer-kernel',
+    configureServer: (server) => void server.middlewares.use(handle),
+    configurePreviewServer: (server) => void server.middlewares.use(handle),
+  }
+}
+
 export default defineConfig({
   root: here,
-  plugins: [react(), tailwindcss(), classicShellRoute()],
+  plugins: [react(), tailwindcss(), classicShellRoute(), multiplayerKernelRoute()],
   resolve: {
     alias: {
       '@sistemazero/studio/styles.css': r('../src/styles/studio.css'),
@@ -176,15 +198,23 @@ export default defineConfig({
                 [
                   /(?:[\\/]src[\\/](?:monaco[\\/]modelPaths|core[\\/](?:assetBinary|project|blankProject|projectAssets|pintaImageAsset|proAssets|proModelMetadata|proPaths|proAssetPaths|proProject)|creations[\\/]content-fingerprint|preview[\\/](?:limits|scriptIntegrity|types)|studio[\\/](?:observation|code-observation|pro-runtime|pro-revision|runtime-environment|examples-visibility|layoutContext|portable-path|python-learning|python-source-positions|python-material-policy)|state[\\/]pythonProjectLayout|runtime[\\/]types|hooks[\\/](?:useMeasuredWidth|useDebounced)|components[\\/](?:layout[\\/](?:TabStrip|layoutBreakpoints)|preview[\\/]playerOriginAdapter|assets[\\/]has3DConsumer))\.tsx?$|[\\/]core[\\/]src[\\/]studio[\\/](?:project-identity|pinta-image|project-environment|runtime-catalog|python-provided-modules|python-provided-modules-render|python-preview-input|python-preview-reference|pro-artifact)\.ts$|[\\/]studio[\\/]src[\\/]runtime[\\/]python[\\/]turtle[\\/]contract\.ts$|[\\/]zustand[\\/]esm[\\/](?:vanilla|react)[\\/]shallow\.mjs$)/
                     .source,
+                  // Integrity and material contracts need this import-free primitive. Keeping
+                  // its initializer in a lazy player chunk creates a reverse dependency from
+                  // this shared contract chunk and can run project initializers before assignment.
+                  /[\\/]core[\\/]src[\\/]security[\\/]sha256\.ts$/.source,
                   coreZodModules.source,
                 ].join('|'),
               ),
             },
             {
               // Both validators run at the same document boundary. Keep the dispatch and
-              // legacy validator together; Python's refinement remains a dynamic import.
+              // legacy validator and its document schema together; Python's refinement
+              // remains a dynamic import. A second lazy document consumer must not
+              // split the already loaded schema into another request per editor mode.
+              // The Multiplayer record and its manifest schema are part of that document
+              // schema; alone they became two one-module requests in every editor mode.
               name: 'studio-document-validation',
-              test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata))\.ts$/,
+              test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata|project-document|project-multiplayer)|core[\\/]src[\\/]multiplayer[\\/]manifest-schema)\.ts$/,
             },
             {
               // Blockly-only presentation remains absent from source-only modes.

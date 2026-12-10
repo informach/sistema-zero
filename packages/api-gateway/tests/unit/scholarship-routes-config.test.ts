@@ -53,9 +53,6 @@ test('bolsas da família: só o responsável na área dos pais, nunca a criança
   expect(route?.id).toBe('members-parents-family-scholarships')
   expect(route?.authorize?.statuses).toEqual(['active'])
   const sessionId = crypto.randomUUID()
-  expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
-    true,
-  )
   expect(
     kidsMayAccess(
       { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },

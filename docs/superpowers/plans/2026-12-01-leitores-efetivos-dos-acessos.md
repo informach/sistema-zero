@@ -1,0 +1,103 @@
+# Leitores efetivos dos acessos
+
+Continuação do item 5 da cobertura e do item 6 do recibo de reconciliação. As projeções, visitante e proteções transacionais foram revisados. MP-13 e o consumidor público continuam pendentes.
+
+1. [x] Definir um modelo imutável de leitura, com o estado persistido original separado da resolução efetiva e da janela corrente. A resolução distingue ativo, inativo conhecido e revisão. Não expor métodos de mutação nem oferecer um agregado com datas substituídas. Conferir isolamento de snapshots/datas e a separação de autoridade das vagas ao vivo/equipe.
+2. [x] Implementar a leitura SQL compartilhada das provas correntes: matrícula, cabeça, recibo físico, definição selada, fonte/contrato, versão do normalizador e auditoria própria. Fonte registrada sem projeção/recibo é revisão, nunca fallback positivo. O visitante recorrente consulta o pai original. Usar metadados limitados e períodos indexados; não carregar JSON de capturas nem revalidar corpos de definições em cada leitura.
+3. [x] Implementar predicado de atividade e consulta da união contínua que contém o instante. Dinheiro e manual conservam provas independentes. O predicado booleano pode consultar os dois períodos atuais; o prazo da janela precisa seguir também encadeamentos que se tocam/sobrepõem entre definições, sem atravessar lacunas. Conferir duas definições disjuntas com até 4.096 períodos cada, orçamento global e índices.
+4. [x] Alterar os retornos de leitura da porta e dos repositórios, mappers e consumidores. Manter `findById`, `findByIdempotencyKey`, gravação e CAS como operações de agregados persistidos. A decisão por curso precisa distinguir falta de matrícula de prova indisponível; uma liberação independente válida permanece utilizável. Conservar a origem/prazo comprado nas telas administrativas e expor o estado efetivo separadamente.
+5. [x] Aplicar os predicados compartilhados ao SQL direto: gamificação e aliases do plano, lembretes, ciclo do Desafio, renovação, contagens/filtros do Admin, compra empilhada e pagantes pelo código. Rever cada alias e os critérios de seleção, sem usar status físico como atalho. Vagas ao vivo permanecem com sua própria autoridade.
+6. [ ] Qualificar com SQL real, tipos e fluxos HTTP: lacunas/futuro, carência original, estorno, manual independente, visita, recibo/cabeça ausentes, natural expiry, versões concorrentes, fonte em revisão e exclusão. Medir leitura isolada e agregações. Rever a compatibilidade com presentes/manuais/licenças e fontes históricas antes da ativação pública, conforme o bloco 7 da cobertura.
+
+## Andamento do item 5
+
+- [x] Ranking/liga e alias do plano completo, com provas SQL reais.
+- [x] Contagens/filtros ativos do Admin e pagantes pelo código.
+- [x] Alocações financeiras futuras, relógio de processamento e falha diante de compra anterior desconhecida.
+- [x] Base SQL para ponto histórico/futuro, prova corrente e continuidade por recurso.
+- [x] Lembretes de curso, início de acesso separado do recibo, keyset e cadência.
+- [x] Ciclo comportamental do Desafio e seus aliases.
+- [x] Renovação avulsa e expiração do Desafio pela continuidade efetiva do recurso.
+- [x] Fim de assinatura/presente e dias extras.
+- [x] Revisão conjunta dos SQL diretos antes de concluir o item 5.
+
+## Decisões de leitura
+
+A licença de curso é durável e depende da versão/hash corrente da fonte registrada, conforme o modelo de projeção. O lease de quinze segundos é a validade da observação monetária usada na transação e da hospedagem executável. Não transformar a licença de curso em uma chamada obrigatória ao Payments a cada quinze segundos. O consumidor financeiro precisa manter as cabeças locais atualizadas; sua ativação continua condicionada à revisão completa. Manual auditado não renova essa observação nem depende de dinheiro disponível.
+
+O modelo de leitura deve conservar `toSnapshot()` como cópia do recibo persistido, com status e datas originais. A resolução efetiva tem campos próprios. Mappers de acesso e comparações da permissão usam a janela efetiva; preço, histórico, garantia e ações CAS continuam ligados ao recibo original. Um DTO de leitura não pode ser passado ao writer do agregado.
+
+Para a janela contínua, consultar somente o período com último início adequado em cada definição e seus vizinhos necessários. Duas definições podem formar uma cadeia: licença `[1,3)`, manual `[2,5)` e licença `[4,6)` cobrem continuamente até 6. Escolher o maior fim dos dois períodos que contêm o instante não basta. A consulta precisa alcançar um ponto fixo, com limite explícito, usando o índice de definição/início. A consulta booleana de atividade não precisa percorrer essa cadeia.
+
+Uma fonte financeira registrada, mesmo incompleta, impede o fallback positivo. A compatibilidade de uma matrícula não registrada deve vir da sua autoridade original conferida; não concluir que toda ausência de registro prova um presente ou acesso manual. Casos históricos ainda sem qualificação ficam explícitos até o bloco de recuperação. A publicação de leitores, migrations, writers e guards exige a coordenação registrada no recibo anterior.
+
+Revisão do item 1: `EntitlementReadModel` mantém o recibo original em estado privado e devolve cópias de datas/snapshots. A resolução efetiva tem janela e autoridade próprias; ativo físico não vira fallback para uma resolução inativa/em revisão. O modelo não é atribuível ao agregado de escrita e não expõe seus mutadores. Vagas ao vivo/equipe conservam o formato virtual próprio e não podem relabelar uma matrícula paga. Passaram 200 testes de domínio (5.842 verificações), tipos completos de Members, Biome e diff. A porta e os chamadores ainda não foram alterados; a prova SQL e a união corrente permanecem nos itens 2/3.
+
+Revisão do item 2: migration customizada 0206 e leitor privado limitado de metadados. A consulta usa uma única visão MVCC por statement, confere dono, normalizador, recibo físico, histórico, auditoria própria, definições seladas e fonte/contrato atuais. Financeiro e manual têm flags distintas; financeiro em revisão não remove o manual comprovado. Fonte não registrada retorna `original-authority-required`, sem presumir permissão legada. Uma revalidação monetária do mesmo conhecimento não vira um novo prazo de curso.
+
+Passaram 108 testes SQL em três arquivos (576 verificações), tipos completos de Members e dos testes de Multiplayer, Biome e diff. O lote de 4.096 consultas, com uma matrícula própria e 4.095 ausentes, concluiu em 158 ms. Esse ensaio não certifica o custo de 4.096 fontes financeiras positivas; a medição do conjunto real e das agregações permanece no item 6. A API recusa lote excedente, UUIDs duplicados/case aliases, relógios inválidos e registros fora do protocolo, sem retornar resultado parcial. O cálculo do período e os consumidores ainda estão nos itens 3/4.
+
+Revisão do item 3: migration customizada 0207. A decisão booleana consulta os períodos atuais das duas provas; a janela percorre vizinhos indexados e une a cadeia contínua, inclusive pontes que não contêm o instante inicial. O cálculo de dados não fornece autoridade por hash. As funções vinculadas à matrícula conferem a prova corrente, o dono e as duas autoridades separadas antes de usar esses dados. Ausência de projeção, auditoria desconhecida e exclusão não voltam ao status físico. Uma liberação manual própria continua válida quando a licença está em revisão.
+
+Passaram nove ensaios matemáticos SQL (325 verificações), incluindo comparação independente por ordenação/união em 48 históricos, e 108 ensaios dos fluxos financeiros reais (591 verificações). Dois conjuntos completos com 8.192 períodos conectados resolveram em 86 ms; 8.192 definições separadas resolveram em 354 ms. Uma cadeia de 69.632 períodos recusou o resultado completo em 698 ms ao atingir o limite de 65.536 operações, sem fornecer prazo parcial. Tipos completos de Members e dos testes de Multiplayer passaram. A integração nos leitores e a medição das agregações continuam pendentes.
+
+## Reservas futuras e prazo por recurso
+
+O empilhamento de compras deve consultar alocações futuras comprovadas, além da janela ativa agora. A terceira compra precisa começar depois do fim da segunda, mesmo que a segunda ainda não tenha começado. Uma regressão com três compras financeiras reais preserva essa regra. A porta de alocação terá critério próprio; substituir seu predicado por ativo agora causaria sobreposição.
+
+A validade exibida para um curso deve considerar a união contínua das matrículas que o cobrem, inclusive a continuação futura já comprada. Essa janela pertence à decisão do recurso, sem substituir a data original de nenhum recibo. Os lembretes também precisam considerar essa continuação para não solicitar uma renovação já paga. A função de união aceita até 8.192 definições para o conjunto de até 4.096 matrículas, com limite de percurso explícito e resultado indivisível.
+
+Checkpoint do item 4: porta de leitura por conta e reader imutável, com original e decisão no mesmo statement. A união por curso combina matrículas e chave da audiência, mantém a origem primária e devolve a janela do recurso em campo próprio. Uma compra indisponível não apaga outra autoridade comprovada. Orçamento dos corpos é conferido no servidor antes da transferência; ausência/estrangeiro difere de revisão. Passaram 119 ensaios SQL e tipos dos dois grafos pertinentes. A ligação aos consumidores/mappers e a qualificação histórica permanecem pendentes; não marcar o item concluído. Evidência consolidada em `docs/qa/multiplayer/MP-13-leitura-das-provas-de-acesso.md`.
+
+
+Checkpoint adicional do item 4: as concessões manuais/presentes novas registram a autoridade independente original e suas janelas no mesmo commit, com origem privada do Admin ou HMAC. A alteração não qualifica linhas históricas por cópia. O marcador de entrega nativa também é atômico e retido; concorrência entre contas reverte o lote perdedor. As ações do Admin reconciliam a cabeça própria. Passaram 17 testes de domínio, 14 SQL/HTTP e a regressão de Members (3.056 testes). Os tipos completos de Members e dos testes Multiplayer passaram; a consolidação SQL passou nos cinco arquivos, com 133 ensaios distintos e os 14 casos nativos repetidos no fechamento. Os leitores produtivos/mappers e a recuperação histórica continuam pendentes.
+
+
+Checkpoint dos consumidores do item 4: o curso usa `resolveCourseAccess` e a união própria do recurso; 503 para prova em revisão, 403 para ausência/inatividade. `listActiveByUser` devolve modelos imutáveis comprovados, sem mutadores. Equipe e vagas ao vivo preservam suas autoridades próprias. Passaram os 218 testes selecionados, os tipos completos de Members e dos testes Multiplayer e os 16 cenários SQL/HTTP nativos. Três compras financeiras reais foram conferidas até o HTTP do detalhe, com a janela contínua sem reescrever o primeiro recibo. A união futura dos cards em lote e os leitores administrativos/DTOs ainda precisam ser integrados. Não marcar o item 4 concluído.
+
+
+Checkpoint administrativo do item 4: `readAccessByIds` fornece originais e prova atual ao detalhe do membro. Status/CAS e datas do registro são mantidos; resolução, janela e instante da conferência têm campos próprios. O Admin distingue conferência, inatividade conhecida e permissão atual. Passaram 43 testes direcionados, 16 SQL/HTTP com o repositório real e os tipos completos de Members, testes Multiplayer e Admin. O trecho visual foi conferido com CSS/componentes reais, dados sintéticos e capturas de desktop/tela estreita. DTOs de confirmação de escrita, união futura dos cards, SQL direto e recuperação histórica permanecem pendentes; não encerrar o item 4.
+
+
+Checkpoint das confirmações do item 4: grants e ações administrativas consultam modelos comprovados após o commit. O mapper administrativo só aceita o modelo imutável; status e datas físicos não liberam acesso por fallback. Falha de consulta não desfaz corte aceito, e a invalidação ocorre antes da leitura. Passaram os 107 testes direcionados, os 161 cenários SQL conjuntos, os 16 casos nativos com asserções HTTP adicionais, a regressão completa de Members (3.059 testes) e os tipos completos de Members/testes Multiplayer. A fixture de expiração foi alinhada ao relógio real que o guard SQL já exige. A união futura dos cards permanece pendente; não encerrar o item 4.
+
+
+Fechamento do item 4 (01/12): `resolveCourses`/`resolveCourseAccessBatch` calculam as janelas por curso em uma única visão MVCC, com limites de quantidade e bytes antes de trazer os recibos. Cards e detalhe mostram a mesma continuidade futura comprovada; o recibo não é reescrito. O mapper dos cards recebe a janela do recurso, e decisões ausentes/em revisão não voltam à matrícula física. O pedido usa um único horário capturado. A repetição de refs é deduplicada; o escopo da conta e da audiência é preservado.
+
+A revisão final encontrou ainda o Mural temporário derivado de presente: a identidade e a promessa do recibo continuam sendo verificadas, mas a liberação adicional agora exige a prova ativa do curso e não ultrapassa sua janela. Três negativas reproduzidas passaram após a correção. O SQL/HTTP real confirmou que um recibo legado sem autoridade não gera matrículas nem marcador de entrega: responde 503 para permitir recuperação/reentrega legítima.
+
+Passaram a regressão completa de Members (3.064 testes, 861 cenários de banco pulados fora do runner protegido), os 79 cenários SQL dos dois arquivos afetados, os tipos completos de Members, dos testes Multiplayer e do Studio já integrado com MP-29/30. No ensaio final, 128 cursos nativos foram resolvidos em 101 ms, com isolamento entre contas. Biome e diff sem erros. O item 4 fica concluído localmente; os itens 5 e 6, a recuperação histórica e a ativação financeira continuam abertos. As notas anteriores que deixavam o item 4 pendente são checkpoints históricos, superados por este fechamento.
+
+
+Checkpoint do item 5 (01/12): ranking/liga, alias do degrau da família e contagens/filtros ativos do Admin usam o predicado compartilhado. Pagantes pelo código exigem o ramo financeiro atual comprovado; restauração manual após estorno preserva o acesso, sem contar como pagamento. A alocação da renovação consulta períodos financeiros comprovados, inclusive futuros, mantendo a exclusão da própria compra. Uma compra anterior não qualificada exige recuperação em vez de sobrepor prazos. A data histórica do pagamento e o relógio de conferência têm parâmetros separados; a transação fornece o relógio do processamento.
+
+As fixtures do ranking e dos pagantes agora usam o histórico completo, originais manuais privados ou contratos financeiros originais com observação verificada. Metadados legados estranhos são comparados ao Core separadamente, sem transformá-los em permissão. O CI conserva as provas em bancos próprios; lista de responsáveis também usa concessões nativas. Passaram Members completo (3.064 testes), os 88 cenários SQL de cinco arquivos, os 12 cenários no caminho de bancos do CI e os tipos completos de Members/testes Multiplayer. O reforço final dos seis cenários dos consumidores conferiu ainda rollback de contrato, fonte e matrículas quando há compra anterior em revisão. Evidência e limitações em MP-13-leitura-das-provas-de-acesso.md.
+
+Não encerrar o item 5: os SQL de lembretes de curso, ciclo do Desafio, renovação e mensagens de fim ainda precisam migrar juntos para janelas comprovadas. O item 6 e a recuperação histórica também continuam abertos; o consumidor financeiro público permanece fechado.
+
+### Próximo trecho do item 5: lembretes e fim do acesso
+
+- Separar o instante da prova (`asOf`, capturado pelo job) do ponto consultado na janela: mensagens de expiração precisam consultar o período que terminou, usando a prova corrente. Não conferir a cabeça atual com o relógio histórico do fim.
+- Selecionar e paginar depois de conferir autoridade. Uma linha física ativa/futura não autoriza um lembrete, nem pode suprimir uma mensagem legítima. Devolver o início/fim da janela comprovada, preservando as datas originais de compra em campos próprios.
+- Exigir que um aviso de fim natural corresponda ao prazo prometido comprovado. Estorno, corte administrativo ou fonte em revisão não devem virar um aviso falso de vencimento.
+- Supressão por renovação acompanha a união contínua do MESMO recurso, incluindo continuação futura já comprada. Não atravessar lacunas nem deixar uma visita permanente ao Mural, de outro item do combo, esconder o vencimento do curso.
+- Conservar isolamento por conta/público, agrupamento por entrega, dedupe, keyset em milissegundos, limites e progresso por posse autoritativa. Atualizar as fixtures SQL pela origem original; não qualificar recibos antigos copiando seu estado atual.
+- Conferir as portas dos jobs e seus relógios explícitos, a atividade atual, o fim recente, presente/visitante, carência original e as três compras futuras. Revisar esse conjunto antes de seguir à qualificação histórica/capacidade.
+
+
+Checkpoint da base temporal dos lembretes (01/12): migration customizada 0211, gerada pelo script do pacote. A prova corrente (`asOf`) e o ponto examinado na janela são separados em `projected_entitlement_access_at`. `resolve_projected_resource_access_at` calcula a continuidade por curso/audiência, comunidade/ref, download/produto ou chave-mestra exata. O contrato atual de curso e o de matrícula delegam para essa mesma implementação, mantendo assinatura, resultado e razões anteriores.
+
+O resultado por recurso informa `complete_proof`: outra matrícula relevante em revisão não retira um acesso independente comprovado, mas impede afirmar que o fim conhecido é o fim de todo o recurso. Um consumidor de lembretes deve exigir essa flag. Itens distintos do combo e a visita permanente não estendem o curso; intervalos futuros só prolongam a janela se forem contínuos. Os limites existentes (4.096 matrículas, 8.192 definições, percurso limitado) foram mantidos.
+
+Passaram 128 cenários SQL (1.075 asserções), incluindo cortes/restaurações, lacunas, expiração conhecida, guarda de recibos/cabeças, três compras reais e os HTTP de curso, e os 12 cenários no caminho DB do CI. O lote de 128 cursos nativos resolveu em 117 ms nessa rodada. Tipos completos de Members e do grafo de testes Multiplayer passaram. O snapshot ORM novo tem o mesmo corpo do anterior e encadeamento correto: não há alteração de tabelas nem backfill. A prova inicial reproduziu a ausência da função, e os casos passaram com a migration.
+
+As consultas produtivas dos lembretes ainda não foram migradas. O item 5 e o item 6 permanecem abertos. Não ativar o consumidor financeiro público por causa deste checkpoint. O roteiro do restante continua sendo o bloco anterior; conferir os avisos pela autoridade de cada recurso que o Hub efetivamente usa (a chave-mestra cobre cursos, não comunidades).
+
+
+Checkpoint dos lembretes de curso do item 5 (01/12): o SQL de `DrizzleCourseRemindersRepository` consulta a janela atual comprovada em uma relação lateral antes do limite/paginação, sem status/deadline físicos como permissão. `grantedAt` continua sendo o recibo original e o cursor/dedupe; `accessStartedAt` é o início da janela real usado pela cadência de dois dias. Uma renovação paga futura só entra na lista quando começa. Progresso, posse ambígua, público, curso para pais, exclusão do Desafio, conclusão por conta/curso e histórico de envios foram mantidos.
+
+A paginação de metadados tem predicado compartilhado, com a mesma precisão de milissegundos na ordem e no cursor. Um teste SQL com microssegundos antigos confere essa ordem sem promover os registros desconhecidos em originais. Outro desconhecido mais recente não ocupa o primeiro lugar da lista de envio. As fixtures positivas usam compras originais normalizadas, concessões nativas e corte administrativo real. A parte antiga do teste de dias extras foi rotulada como cálculo de calendário, sem afirmar autoridade; o leitor de bônus ainda está pendente.
+
+Passaram 14 testes de domínio/envio (37 asserções), os quatro cenários SQL do arquivo no caminho DB do CI (30 asserções, incluindo o cálculo legado de calendário), os tipos completos de Members/testes Multiplayer e a regressão completa de Members (3.066 testes, 27.349 asserções). A negativa da cadência reproduziu a perda do lembrete de uma compra antiga cujo acesso começou agora; passou com o início separado. Nenhuma matrícula nem data original foi reescrita pelo leitor.
+
+Ainda faltam no item 5: ciclo comportamental do Desafio, renovação e mensagens de fim/dias extras, com seus aliases. O item 6 e a ativação pública seguem pendentes.

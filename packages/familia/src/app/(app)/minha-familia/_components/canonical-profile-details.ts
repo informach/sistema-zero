@@ -15,7 +15,7 @@ import type { ProfileFormValues } from '@/components/familia/parents/profile-man
 
 /**
  * Cadastro canônico (P1-02): perfis com custódia familiar são editados pelo Auth com versões
- * (CAS) e só pelo responsável principal. O editor antigo exige resposta positiva e explícita
+ * (CAS) e pela guarda atual com organização autorizada. O editor antigo exige resposta positiva e explícita
  * do Auth sobre o perfil próprio sem custódia/guardas. Erro404 nunca classifica o cadastro.
  */
 const path = (profileId: string) => `/api/familia/children/${profileId}/cadastro`

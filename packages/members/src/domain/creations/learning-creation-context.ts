@@ -1,23 +1,26 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
 import {
+  AccountSessionLearningStorageContextSchema,
   LearningOwnReadReceiptSchema,
-  LearningStorageContextSchema,
+  SchoolLearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { z } from 'zod'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
-import { OwnParentLessonCreationOrigin } from './own-parent-lesson-creation-origin'
+import { SchoolLearningContext } from '../learning/school-learning-context'
 
 /** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
 export class LearningCreationContext {
-  #source: CurrentLearningActorContext | OwnParentLessonCreationOrigin
+  #source: CurrentLearningActorContext | SchoolLearningContext
   #clock: () => Date
   #deadline: number
   #last: number
   #closed = false
   #restrictions: (() => number)[] = []
+  #priorAdmission = false
+  #canonicalSource = false
   private constructor(
-    source: CurrentLearningActorContext | OwnParentLessonCreationOrigin,
+    source: CurrentLearningActorContext | SchoolLearningContext,
     clock: () => Date,
   ) {
     this.#source = source
@@ -29,13 +32,11 @@ export class LearningCreationContext {
     this.assertCurrent()
   }
   static capture(source: CurrentLearningActorContext, clock: () => Date) {
-    if (source instanceof OwnParentLessonCreationOrigin)
-      throw new LearningIdentityUnavailableError()
+    if (source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
     return new LearningCreationContext(source, clock)
   }
-  static captureOwnParent(source: OwnParentLessonCreationOrigin, clock: () => Date) {
-    if (!(source instanceof OwnParentLessonCreationOrigin))
-      throw new LearningIdentityUnavailableError()
+  static captureSchool(source: SchoolLearningContext, clock: () => Date) {
+    if (!(source instanceof SchoolLearningContext)) throw new LearningIdentityUnavailableError()
     return new LearningCreationContext(source, clock)
   }
   assertCurrent() {
@@ -73,6 +74,33 @@ export class LearningCreationContext {
       throw error
     }
   }
+  /**
+   * Revisão do C3b: este contexto nunca admite. O caminho de casa do perfil assumido da escola só
+   * grava sobre a admissão que já existe (registro canônico vivo, âncora e recibo das criações):
+   * o SQL confere de novo dentro da transação do gravador e nunca cria a âncora. Só estreita; não
+   * há como desligar.
+   */
+  requirePriorAdmission() {
+    this.assertCurrent()
+    this.#priorAdmission = true
+  }
+  get requiresPriorAdmission() {
+    return this.#priorAdmission
+  }
+  /**
+   * Virada, lote V5: este contexto veio de um transporte canônico de um sujeito da família ou
+   * adulto. Os gravadores e leitores canônicos da aula só o atendem com a fonte global em
+   * `canonical` (`assertCanonicalCreationSource`): `legacy` pede para reabrir pelo V1 (409) e
+   * `frozen` é a pausa (503). Sem a marca, as regras de sempre (o crachá, a casa da escola). Só
+   * estreita; não há como desligar.
+   */
+  requireCanonicalSource() {
+    this.assertCurrent()
+    this.#canonicalSource = true
+  }
+  get requiresCanonicalSource() {
+    return this.#canonicalSource
+  }
   get identity() {
     return this.#source.identity
   }
@@ -82,17 +110,32 @@ export class LearningCreationContext {
   get sourceFrameSha256() {
     return this.#source.frameHash
   }
-  /** A finalidade nominal original acompanha a prova; um arquivo parental não qualifica XP. */
+  /** A finalidade nominal original acompanha a prova. */
   get originSourceKind() {
     this.assertCurrent()
-    return this.#source instanceof OwnParentLessonCreationOrigin
-      ? ('own_parent_lesson_creation_v1' as const)
-      : ('current_learning_actor' as const)
+    if (this.#source instanceof SchoolLearningContext) return 'school_learning_scope_v1' as const
+    return 'current_learning_actor' as const
   }
   get financialOrigin() {
+    if (this.#source instanceof SchoolLearningContext)
+      return Object.freeze({
+        state: 'known' as const,
+        accountId: null,
+        familyId: null,
+        allocationRequired: true as const,
+      })
     return this.#source.financialOrigin
   }
+  get requiresProfileAllocation() {
+    const origin = this.financialOrigin
+    return (
+      this.#source.identity.kind === 'learner_profile' &&
+      'allocationRequired' in origin &&
+      origin.allocationRequired === true
+    )
+  }
   get currentRole() {
+    if (this.#source instanceof SchoolLearningContext) return 'aluno' as const
     return this.#source.currentRole
   }
   get validUntil() {
@@ -101,8 +144,8 @@ export class LearningCreationContext {
   }
   get storage() {
     this.assertCurrent()
-    if (this.#source instanceof OwnParentLessonCreationOrigin) {
-      return LearningStorageContextSchema.parse({
+    if (this.#source instanceof SchoolLearningContext) {
+      return SchoolLearningStorageContextSchema.parse({
         ...this.#source.storage,
         executionWindow: {
           checkedAt: this.#source.checkedAt,
@@ -117,24 +160,31 @@ export class LearningCreationContext {
       }
     if (this.#source.kind === 'learner_profile') {
       if (frame.kind !== 'learner_profile') throw new LearningIdentityUnavailableError()
-      return LearningStorageContextSchema.parse({
+      return AccountSessionLearningStorageContextSchema.parse({
         kind: 'learner_profile',
         scope: frame.study,
         executionWindow,
       })
     }
     if (frame.kind !== 'adult_account') throw new LearningIdentityUnavailableError()
-    return LearningStorageContextSchema.parse({
+    return AccountSessionLearningStorageContextSchema.parse({
       kind: 'adult_account',
       accountId: this.#source.identity.accountId,
       executionWindow,
     })
   }
+  /** Only account-authenticated entry points may use the regular course authorizer. */
+  get accountSessionStorage() {
+    this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
+    return AccountSessionLearningStorageContextSchema.parse(this.storage)
+  }
+
   /** Private cross-service correlation only; the original source still guards every SQL effect. */
   adultOwnReadReceipt() {
     this.assertCurrent()
     const source = this.#source
-    if (source instanceof OwnParentLessonCreationOrigin || source.actor.kind !== 'adult_account')
+    if (source instanceof SchoolLearningContext || source.actor.kind !== 'adult_account')
       throw new LearningIdentityUnavailableError()
     const actor = source.actor
     return LearningOwnReadReceiptSchema.parse({

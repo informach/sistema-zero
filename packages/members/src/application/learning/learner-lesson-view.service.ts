@@ -22,7 +22,17 @@ export class LearnerLessonViewService {
     },
   ) {}
 
-  async read(input: LearningStorageContext, lessonInput: LessonWithContent) {
+  /**
+   * `sequenceSettled`: a execução (`LearningExecutionService`) já decidiu a trava de sequência e ela
+   * não é aplicada de novo aqui. Liga quando o serviço das escolas confirmou a atividade da
+   * professora para esta aula (revisão do C2) ou quando a aula abriu só pela vaga na turma (curso
+   * gravado marcado, 08/12/2026: abre pela data do encontro). Todo o resto da leitura continua igual.
+   */
+  async read(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    options: { sequenceSettled?: boolean } = {},
+  ) {
     const current = captureLearningStorageWindow(input, this.deps.clock),
       context = current.context,
       lesson = structuredClone(lessonInput)
@@ -33,12 +43,13 @@ export class LearnerLessonViewService {
     if (!lesson.isPublished || !orderedPublishedLessonIds.includes(lesson.id))
       throw new LessonNotFoundError()
     const { course } = courseState
-    assertLessonUnlockedFromState(
-      course,
-      lesson.id,
-      { completedLessonIds: courseState.completedLessonIds, orderedPublishedLessonIds },
-      false,
-    )
+    if (options.sequenceSettled !== true)
+      assertLessonUnlockedFromState(
+        course,
+        lesson.id,
+        { completedLessonIds: courseState.completedLessonIds, orderedPublishedLessonIds },
+        false,
+      )
     const { facts, sectionProgress } = await this.deps.sections.inspect(context, lesson)
     if (facts.publication.courseId !== course.id || facts.publication.modality !== course.modality)
       throw new LearningConflictError()

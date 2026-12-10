@@ -1,0 +1,2 @@
+ALTER TABLE "payments"."payments" ADD COLUMN "reconciliation_attempted_at" timestamp with time zone;--> statement-breakpoint
+CREATE INDEX "payments_reconciliation_due_idx" ON "payments"."payments" USING btree (greatest("updated_at", coalesce("reconciliation_attempted_at", "updated_at")),"id") WHERE "payments"."payments"."status" = 'PENDING';

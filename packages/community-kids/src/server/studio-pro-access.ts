@@ -1,8 +1,5 @@
-import {
-  hasKidsCapability,
-  isKidsStaffPreview,
-  type KidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
+import { hasTool } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 
@@ -39,27 +36,30 @@ export type StudioProAccessDecision =
 export function resolveStudioProAccess({
   session,
   studioAccess,
-  journey,
+  tools,
   blocks,
   language,
 }: {
   session: StudioProSession | null
   studioAccess: boolean
-  journey: KidsJourneyAccess | null
+  /** As ferramentas da faixa (`tools` do Members); `null` = leitura falhou. */
+  tools: LearnerToolsView | null
   blocks: readonly string[] | null
   /** Shared page has not loaded its document yet; JS dependencies already know their language. */
   language: 'javascript' | 'any'
 }): StudioProAccessDecision {
   if (!session?.activeProfile) return { allowed: false, code: 'PROFILE_SESSION_REQUIRED' }
   if (!studioAccess) return { allowed: false, code: 'STUDIO_ACCESS_REQUIRED' }
-  if (!journey) return { allowed: false, code: 'JOURNEY_UNAVAILABLE' }
-  // Defesa em profundidade: a prévia vem do Members só para a equipe; nunca a aceite de outro papel.
-  if (isKidsStaffPreview(journey) && !isPrivilegedRole(session.role))
+  if (!tools) return { allowed: false, code: 'JOURNEY_UNAVAILABLE' }
+  // Defesa em profundidade: o catálogo da equipe vem do Members só para a equipe; nunca o aceite
+  // de outro papel.
+  const staff = tools.catalog === 'all'
+  if (staff && !isPrivilegedRole(session.role))
     return { allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' }
-  if (!hasKidsCapability(journey, 'studio') || !hasKidsCapability(journey, 'pro')) {
+  if (!hasTool(tools, 'studio') || !hasTool(tools, 'pro')) {
     return { allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' }
   }
-  if (!isKidsStaffPreview(journey)) {
+  if (!staff) {
     if (blocks === null) return { allowed: false, code: 'CURRICULUM_UNAVAILABLE' }
     if (
       !hasStudioLanguageAchievement('javascript', blocks) &&

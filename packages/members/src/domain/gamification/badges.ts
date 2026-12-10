@@ -34,7 +34,7 @@ export const BADGE_SLUGS = [
   'pensa-first-idea',
   'pensa-first-launch',
   'pensa-creator-3',
-  // Participação no Desafio do mês (game jam — ledger `challenge_entry`): 1ª e 3ª. 07/2026.
+  // Participação no Tema do mês (o antigo Desafio do mês; ledger `challenge_entry`): 1ª e 3ª.
   'challenge-first',
   'challenge-3',
   // 1ª conversa aprovada no Clube dos Criadores (ledger `clube_thread`). 07/2026.
@@ -56,6 +56,13 @@ export const BADGE_SLUGS = [
   // Bônus de produto: só quem tem vaga numa turma alcança. Nenhuma das duas mexe na Jornada.
   'live-first-encounter',
   'live-course-complete',
+  // Trilhas por faixa (G2, 07/12/2026): trilhas completas (ledger `track_complete`: 1ª e 3ª) e
+  // "Foi além", os itens feitos como desafio (ledger `challenge_bonus`: 1º, 3º e 10º).
+  'track-complete',
+  'track-complete-3',
+  'went-beyond',
+  'went-beyond-3',
+  'went-beyond-10',
 ] as const
 
 export type BadgeSlug = (typeof BADGE_SLUGS)[number]

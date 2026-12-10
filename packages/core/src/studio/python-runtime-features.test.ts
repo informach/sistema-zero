@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import {
   PYTHON_MOLDA_SCENE_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
   type StudioPythonRuntimeFeature,
@@ -29,4 +30,14 @@ test('capacidades repetidas e nomes desconhecidos são recusados', () => {
   expect(StudioPythonRuntimeFeaturesSchema.safeParse(['molda-scene-assets-v999']).success).toBe(
     false,
   )
+})
+
+test('Turtle Multiplayer support is explicit and does not require old releases to advertise it', () => {
+  expect(StudioPythonRuntimeFeaturesSchema.parse([])).toEqual([])
+  expect(StudioPythonRuntimeFeaturesSchema.parse([PYTHON_MULTIPLAYER_TURTLE_FEATURE])).toEqual([
+    'python-multiplayer-turtle-v1',
+  ])
+  expect(
+    StudioPythonRuntimeFeaturesSchema.safeParse(['python-multiplayer-pygame-v1']).success,
+  ).toBe(false)
 })

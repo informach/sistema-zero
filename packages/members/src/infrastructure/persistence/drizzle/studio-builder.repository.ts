@@ -20,6 +20,7 @@ import {
 import { verifyStudioPythonBuilderPreview } from '@sistemazero/core/studio/python-builder-preview'
 import { and, desc, eq, gt, inArray, lt, or, sql } from 'drizzle-orm'
 import { StudioBuilderConflictError } from '../../../domain/studio-pro/studio-builder.errors'
+import { assertCreationSubjectOpen } from './creation-subject-fence'
 import type { Database } from './db'
 import {
   adultStudioBuilderProjectDeletions,
@@ -366,6 +367,9 @@ export class DrizzleStudioBuilderRepository implements StudioProBuilderRepositor
         return null
       }
       if (command.operation === 'create') {
+        // O sujeito cujas criações já foram apagadas (perfil cercado ou adulto encerrado) não
+        // abre trabalho novo; a trava do perfil espera um apagamento em andamento.
+        await assertCreationSubjectOpen(tx, actor)
         const [removed] = await tx
           .select()
           .from(deletions)

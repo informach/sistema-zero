@@ -129,7 +129,7 @@ describe('o tipo, quem pode e a nota', () => {
     expect(assignmentKindFor('parceira')).toBe('plano')
   })
 
-  test('a tabela de acesso inteira (4.2)', () => {
+  test('a tabela de acesso inteira (4.2; E1: só a escola)', () => {
     const expected: Record<
       InstitutionKind,
       Partial<Record<InstitutionLinkRole, AssignmentAccess>>
@@ -139,14 +139,9 @@ describe('o tipo, quem pode e a nota', () => {
         coordenacao: { create: true, scope: 'todas', facts: true },
         professor: { create: true, scope: 'proprias', facts: true },
       },
-      clinica: {
-        profissional: { create: true, scope: 'atendidas', facts: true },
-        coordenacao: { create: false, scope: 'todas', facts: false },
-      },
-      parceira: {
-        profissional: { create: true, scope: 'atendidas', facts: true },
-        coordenacao: { create: false, scope: 'todas', facts: false },
-      },
+      // E1 (04/12/2026): o plano combinado da clínica e da parceira saiu; ninguém tem acesso.
+      clinica: {},
+      parceira: {},
     }
     for (const kind of INSTITUTION_KINDS)
       for (const role of INSTITUTION_LINK_ROLES)

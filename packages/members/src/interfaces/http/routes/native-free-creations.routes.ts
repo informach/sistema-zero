@@ -5,13 +5,23 @@ import { Elysia } from 'elysia'
 import type { z } from 'zod'
 import type { FreeToolAccessService } from '../../../application/creations/free-tool-access.service'
 import type { NativeFreeCreationsService } from '../../../application/creations/native-free-creations.service'
+import { canonicalCreationSourceRefusal } from '../../../domain/creations/canonical-creation-source'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import { withPrivateLearningStorage } from '../../../infrastructure/persistence/drizzle/private-learning-storage'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 import * as D from '../dtos/native-free-creations'
 
 export type NativeFreeCreationsRoutesDeps = {
   internalToken: string | undefined
+  /**
+   * Virada, lote V5: o transporte canônico das ferramentas livres fica escuro antes da V7. Toda rota
+   * recusa, depois das guardas da origem e antes de qualquer trabalho, se a fonte global não está em
+   * `canonical` (`legacy`: 409 `CREATION_REOPEN_REQUIRED`; `frozen`: 503
+   * `CREATION_SOURCE_MIGRATING`), para todo sujeito: as ferramentas livres do perfil da escola estão
+   * fechadas hoje e continuam fechadas. Os gravadores conferem de novo sob a trava.
+   */
+  source: CreationSourceModeReader
   access: Pick<FreeToolAccessService, 'inspect'>
   creations: Pick<
     NativeFreeCreationsService,
@@ -42,7 +52,10 @@ function decode<T extends { actor: LearningDeliveryActor }>(
   return parsed.data
 }
 
-/** Prepared private transport. Root mounts it only after the storage cutover review. */
+/**
+ * Virada, lote V5: o transporte privado das ferramentas livres no armazenamento canônico, montado
+ * no composition root e escuro antes da V7 (ver `source`).
+ */
 export function nativeFreeCreationsRoutes(deps: NativeFreeCreationsRoutesDeps) {
   function subjectRoutes(kind: Kind) {
     const service = deps.creations
@@ -64,6 +77,10 @@ export function nativeFreeCreationsRoutes(deps: NativeFreeCreationsRoutesDeps) {
           throw new UnauthorizedError('Use somente o comando privado do member-shell.')
         if (new URL(request.url).search)
           throw new ValidationError('Use somente o corpo do comando privado.')
+      })
+      .onBeforeHandle(async () => {
+        const refusal = canonicalCreationSourceRefusal(await deps.source.mode())
+        if (refusal) throw refusal
       })
       .onError(({ set }) => {
         set.headers['cache-control'] = 'private, no-store'

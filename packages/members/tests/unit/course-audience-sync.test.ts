@@ -27,6 +27,7 @@ import {
 } from '../../src/domain/course-publication/transfer'
 import type { PublicationWorkTask } from '../../src/domain/ports/course-publication.port'
 import { canonicalJson, stableJson } from '../../src/domain/shared/stable-json'
+import { pedagogicalClassification } from '../support/pedagogical-classification'
 
 describe('promoção do Kids staging para produção', () => {
   test('a impressão não depende do idioma do servidor e mantém as identidades já derivadas', () => {
@@ -41,7 +42,6 @@ describe('promoção do Kids staging para produção', () => {
     snapshot.sourceEnvironment = 'staging'
     snapshot.operation = 'promote-kids'
     snapshot.target.course.audience = 'kids'
-    snapshot.source.course.careerSlot = 2
     snapshot.source.course.coverImageUrl = 'https://stage.test/capa.png'
     snapshot.source.course.metadata!.salesPageUrl = 'https://oferta-staging.test/kids/busca'
     const lesson = snapshot.source.lessons[0]!
@@ -95,7 +95,7 @@ describe('promoção do Kids staging para produção', () => {
     const plan = planCourseSync(snapshot, media)
     expect(plan.course.id).toBe(snapshot.target.course.id)
     expect(plan.course.audience).toBe('kids')
-    expect(plan.course.careerSlot).toBe(2)
+    expect('careerSlot' in plan.course).toBe(false)
     expect(plan.course.coverImageUrl).toBe('https://prod.test/capa.png')
     expect(plan.course.metadata?.salesPageUrl).toBe('https://sistemazero.com.br/kids/busca')
     expect(plan.lessons[0]!.document.plannedVideos[0]!.videoId).toBe('2000')
@@ -149,8 +149,6 @@ export function fixture(): Snapshot {
     audience: 'kids' as const,
     level: 'primeiros-passos' as const,
     track: '2d' as const,
-    careerSlot: null,
-    journeyRole: 'extra' as const,
     sequentialLock: true,
     videoBeforeActivity: true,
     workloadHours: 1,
@@ -316,7 +314,7 @@ describe('sincronizar curso publicado entre públicos', () => {
     expect(plan.course.slug).toBe('busca-adulto')
     expect(plan.course.audience).toBe('adult')
     expect(plan.course.status).toBe('published')
-    expect(plan.course.journeyRole).toBe('extra')
+    expect('journeyRole' in plan.course).toBe(false)
     expect(plan.course.metadata?.salesPageUrl).toBe('https://sistemazero.com.br/pro/busca')
     expect(plan.course.metadata?.creatorSeed).toBeUndefined()
     expect(plan.course.metadata?.studioUnlockBlocks).toEqual(['sz_frame_start'])
@@ -343,6 +341,51 @@ describe('sincronizar curso publicado entre públicos', () => {
     const again = planCourseSync(snapshot, proof(snapshot))
     expect(again.changed).toBe(false)
     expect(again.lessons.map((l) => l.row.id)).toEqual(plan.lessons.map((l) => l.row.id))
+  })
+  test('capturas externas não transferem a classificação e a revisão própria do destino não cria diferenças', () => {
+    for (const operation of ['copy-adult', 'promote-kids'] as const) {
+      const snapshot = fixture()
+      snapshot.source.course.metadata = {
+        ...snapshot.source.course.metadata,
+        pedagogicalClassifications: [pedagogicalClassification({ status: 'reviewed' })],
+      }
+      snapshot.operation = operation
+      if (operation === 'promote-kids') {
+        snapshot.environment = 'production'
+        snapshot.sourceEnvironment = 'staging'
+        snapshot.target = missingKidsTarget(snapshot.source.course, 'busca', 'production')
+      } else {
+        snapshot.target = missingAdultTarget(snapshot.source.course, 'busca-adulto', 'local')
+      }
+      const before = hash(snapshot.source)
+      const plan = planCourseSync(snapshot)
+      expect(plan.course.metadata?.pedagogicalClassifications).toBeUndefined()
+      snapshot.target = {
+        course: {
+          ...plan.course,
+          metadata: {
+            ...plan.course.metadata,
+            pedagogicalClassifications: [
+              pedagogicalClassification({
+                ageBand: 'inventor',
+                difficulty: { from: 'advanced', to: 'advanced' },
+                status: 'reviewed',
+              }),
+            ],
+          },
+        },
+        modules: plan.modules,
+        lessons: plan.lessons.map((lesson) => ({
+          row: lesson.row,
+          published: lesson.document,
+          publishedRevision: 'next',
+          draft: { revision: randomUUID(), document: lesson.document },
+        })),
+      }
+      expect(planCourseSync(snapshot).changed).toBe(false)
+      expect(hash(snapshot.source)).toBe(before)
+      expect(sourceHash(snapshot)).toBe(plan.sourceHash)
+    }
   })
   test('recusa edição não publicada, curso e aulas não publicados', () => {
     const snapshot = fixture()
@@ -446,13 +489,6 @@ describe('sincronizar curso publicado entre públicos', () => {
     snapshot.source.lessons[0]!.published.sections[0]!.blockIds = [randomUUID()]
     snapshot.source.lessons[0]!.draft = null
     expect(() => planCourseSync(snapshot)).toThrow('Referência sem destino')
-  })
-  test('a concessão de uma posição Kids não reclassifica a jornada adulta', () => {
-    const snapshot = fixture()
-    snapshot.source.course.careerSlot = 1
-    snapshot.source.course.journeyRole = 'positioned'
-    expect(planCourseSync(snapshot).course.careerSlot).toBeNull()
-    expect(planCourseSync(snapshot).course.journeyRole).toBe(snapshot.target.course.journeyRole)
   })
   test('traduz somente o segmento comercial e recusa adivinhação', () => {
     expect(adultSalesUrl('https://sistemazero.com.br/kids/busca?ref=kids', null)).toBe(

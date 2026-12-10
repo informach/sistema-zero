@@ -46,7 +46,13 @@ export interface PythonReferenceQuery {
    */
   names?: ReadonlySet<string>
   /** Names injected into the entry point by the extension, without an import. */
-  provided?: { provider: string; names: readonly string[]; handlers: readonly string[] }
+  provided?: {
+    provider: string
+    names: readonly string[]
+    handlers: readonly string[]
+    /** The names are reserved in every file, not only the entry point (Multiplayer `sz`). */
+    everywhere?: true
+  }
 }
 
 /** Only CPython AST data is inspected; learner source is never evaluated. */
@@ -125,7 +131,7 @@ export async function inspectPythonReferences(
         const handlers = new Set(query.provided?.handlers)
         const provider = query.provided?.provider
         const implicitResolver =
-          entrypoint && provider
+          (entrypoint || query.provided?.everywhere) && provider
             ? pythonBindingResolver(document.tree, new Set([...modules, provider]), new Set(), {
                 builtins: new Map([...provided].map((name) => [name, { provider }])),
               })

@@ -9,6 +9,7 @@ import { LearningSubjectClassificationRequiredError } from '../../../domain/lear
 import type { SystemTeamConversationTargetReader } from '../../../domain/ports/system-team-conversation-target-reader.port'
 import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import type { Database } from './db'
+import { readInstitutionalSubjectOn } from './institutional-subject-origin'
 import {
   canonicalLearnerProfiles,
   courses,
@@ -53,7 +54,11 @@ export async function readQualifiedConversationSubmissionTarget(
   const [row] = rows
   if (!row) throw new ContentNotFoundError('Entrega não encontrada.')
   const { binding, submission, lesson, course } = row
-  if (!binding || submission.accountId === null)
+  // Revisão do C2b: a entrega sem a conta (linha antiga, de antes da coluna) com um vínculo de conta
+  // concreta pede a classificação, que preenche a conta pelo vínculo. A continuidade (7e8323c82f)
+  // tirou essa guarda para aceitar o NULL da origem institucional, mas esse NULL tem o vínculo
+  // também NULL e segue para a conferência institucional abaixo.
+  if (!binding || (submission.accountId === null && binding.creatorAccountSnapshotId !== null))
     throw new LearningSubjectClassificationRequiredError()
   if (
     binding.creatorAccountSnapshotId !== submission.accountId ||
@@ -78,7 +83,9 @@ export async function readQualifiedConversationSubmissionTarget(
     },
     identity:
       subject.kind === 'learner_profile'
-        ? { ...subject, creatorAccountSnapshotId: binding.creatorAccountSnapshotId }
+        ? binding.creatorAccountSnapshotId === null
+          ? (await readInstitutionalSubjectOn(tx, binding.subjectId)).identity
+          : { ...subject, creatorAccountSnapshotId: binding.creatorAccountSnapshotId }
         : subject,
     metadata: { courseId: course.id, lessonId: lesson.id, title: lesson.title },
   }
@@ -88,7 +95,7 @@ async function qualifiedSubject(
   tx: Transaction,
   kind: Conversation['subjectKind'],
   id: string,
-  creator: string,
+  creator: string | null,
 ) {
   const unavailable = () => new ContentNotFoundError('Conversa não encontrada.')
   if (kind === 'adult_account') {
@@ -101,6 +108,7 @@ async function qualifiedSubject(
     .where(eq(canonicalLearnerProfiles.profileId, id))
   if (!profile || profile.deletedAt || profile.creatorAccountSnapshotId !== creator)
     throw new LearningConflictError()
+  if (creator === null) await readInstitutionalSubjectOn(tx, id)
   return { kind: 'learner_profile' as const, profileId: id }
 }
 const contextQuery = z.strictObject({

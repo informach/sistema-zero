@@ -1,0 +1,39 @@
+{
+  "scope": "local integration",
+  "bun": "1.3.11",
+  "reason": "Immutable world guards, current capture before suspension, and selection ring allocation: +763 characters; no other engine budget changed.",
+  "windows": [
+    {
+      "name": "full",
+      "chars": 378300,
+      "gzip": 111054,
+      "sha256": "3bfe4cd69866f520efe44f29ce7bedeff6406ceefa0e307eb2cc60206873736c"
+    },
+    {
+      "name": "no-scene",
+      "chars": 370533,
+      "gzip": 108897,
+      "sha256": "987f101c2d7e265b818cf1c1bc880eb4f38ce585ac58bcea2038f65e64b2e26e"
+    }
+  ],
+  "linux": [
+    {
+      "name": "full",
+      "chars": 378300,
+      "gzip": 106781,
+      "sha256": "3bfe4cd69866f520efe44f29ce7bedeff6406ceefa0e307eb2cc60206873736c"
+    },
+    {
+      "name": "no-scene",
+      "chars": 370533,
+      "gzip": 104715,
+      "sha256": "987f101c2d7e265b818cf1c1bc880eb4f38ce585ac58bcea2038f65e64b2e26e"
+    }
+  ],
+  "linuxImage": "oven/bun:1.3.11",
+  "network": "none",
+  "mount": "readonly",
+  "sameBytes": true,
+  "runtimeExecutedOnLinux": false,
+  "previousReport": "MP-38-payload.json"
+}

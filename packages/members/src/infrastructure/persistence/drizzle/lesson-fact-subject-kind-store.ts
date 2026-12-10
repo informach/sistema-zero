@@ -1,4 +1,5 @@
 import { sql } from 'drizzle-orm'
+import { HistoryClassificationConflictError } from '../../../domain/conversations/conversation-history-classification'
 import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import type { Database } from './db'
 
@@ -25,8 +26,10 @@ const LESSON_FACT_TABLES = [
  * (o preenchimento da 0243 usou o público do curso, ou a conta no fato órfão).
  *
  * Quem chama passa só as aulas cujo curso já não existe: nas outras o tipo decidido é o do curso,
- * igual ao gravado. Até o contrato (J2b) a chave antiga, sem o tipo, impede que o mesmo UUID tenha
- * fatos dos dois tipos na mesma aula, então nada de outro sujeito é reescrito aqui.
+ * igual ao gravado. Desde o contrato (J2b-2) o mesmo UUID pode ter fatos dos dois tipos na mesma
+ * aula (adulto e perfil de UUID igual): se o tipo decidido já tem fatos numa aula onde também há
+ * fatos do outro tipo, a reclassificação juntaria dois sujeitos. Ela é recusada inteira, para a
+ * equipe revisar, e nada é reescrito.
  */
 export async function relabelLessonFactsSubjectKind(
   tx: Executor,
@@ -39,6 +42,17 @@ export async function relabelLessonFactsSubjectKind(
     lessonIds.map((id) => sql`${id}::uuid`),
     sql`, `,
   )}]`
+  for (const table of LESSON_FACT_TABLES) {
+    const [mixed] = await tx.execute<{ mixed: boolean }>(sql`
+      select exists (
+        select 1 from ${sql.raw(`members.${table}`)} kept
+          join ${sql.raw(`members.${table}`)} other
+            on other.user_id = kept.user_id and other.lesson_id = kept.lesson_id
+         where kept.user_id = ${subjectId}::uuid and kept.lesson_id = any(${lessons})
+           and kept.subject_kind = ${kind} and other.subject_kind <> ${kind}
+      ) as mixed`)
+    if (mixed?.mixed) throw new HistoryClassificationConflictError()
+  }
   for (const table of LESSON_FACT_TABLES)
     await tx.execute(sql`
       update ${sql.raw(`members.${table}`)} set subject_kind = ${kind}

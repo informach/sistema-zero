@@ -9,6 +9,7 @@ import type {
 } from '@sistemazero/core/studio/python-mission-observation'
 import type { StudioRuntimeImage } from '@sistemazero/core/studio/runtime-image'
 import type { PrivateRegionalProjectReadOptions } from '../core/pintaRegionalReference'
+import type { PythonMultiplayerPrepareOptions } from './python/multiplayer/admission'
 
 export type { StudioRuntimeImage } from '@sistemazero/core/studio/runtime-image'
 
@@ -115,7 +116,9 @@ export interface StudioRuntimeSession {
   ): Promise<void>
 }
 
-export interface StudioRuntimePrepareInput extends PrivateRegionalProjectReadOptions {
+export interface StudioRuntimePrepareInput
+  extends PrivateRegionalProjectReadOptions,
+    PythonMultiplayerPrepareOptions {
   pythonMission?: true
   /** Host validation result for an admitted regional Pinta material. */
   requirePintaScenes?: true

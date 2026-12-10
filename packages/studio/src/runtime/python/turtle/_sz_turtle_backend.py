@@ -20,6 +20,7 @@ _transport = None
 _project_root = None
 _activity_checkpoint = None
 _mission_enabled = False
+_native_motion_guard = None
 # The screens of this run, to show what is still queued when the program ends.
 _screens = weakref.WeakSet()
 MAX_ITEMS = LIMITS['items']
@@ -43,10 +44,14 @@ def present_pending():
             screen._flush({'type': 'present'})
 
 
-def configure(transport, project_root, activity_checkpoint=None, *, mission=False):
-    global _transport, _project_root, _activity_checkpoint, _mission_enabled
+def configure(transport, project_root, activity_checkpoint=None, *, mission=False,
+              native_motion_guard=None):
+    global _transport, _project_root, _activity_checkpoint, _mission_enabled, _native_motion_guard
     if _transport is not None:
         raise RuntimeError('Turtle backend already configured')
+    if native_motion_guard is not None and not callable(native_motion_guard):
+        raise TypeError('O motor não forneceu o controle do movimento da partida.')
+    _native_motion_guard = native_motion_guard
     _transport = transport
     _project_root = Path(project_root).resolve()
     _activity_checkpoint = activity_checkpoint
@@ -152,17 +157,79 @@ class BrowserImage:
 class TclError(Exception):
     """Compatibility error for invalid canvas operations; does not expose Tk."""
 
+def _queue_screen_state(state, operation, terminator):
+    if state['_closed']:
+        raise terminator()
+    encoded = _encode(operation)
+    size = len(encoded) + 1
+    points = len(operation.get('points', ()))
+    # JS counts UTF-16 units; JSON is ASCII so its byte budget is exact.
+    text = len(operation.get('text', '').encode('utf-16-le', errors='surrogatepass')) // 2
+    if size > MAX_QUEUE_BYTES or points > MAX_POINTS or text > LIMITS['textChars']:
+        raise RuntimeError('Uma operação Turtle excedeu o limite do perfil')
+    if (state['_queued_bytes'] + size > MAX_QUEUE_BYTES or
+            state['_queued_points'] + points > MAX_POINTS or
+            state['_queued_text'] + text > LIMITS['textChars']):
+        _flush_screen_state(state)
+    state['_operations'].append(encoded)
+    state['_queued_bytes'] += size
+    state['_queued_points'] += points
+    state['_queued_text'] += text
+    if len(state['_operations']) >= MAX_OPERATIONS:
+        _flush_screen_state(state)
+
+
+def _flush_screen_state(state, query=None):
+    state['_just_waited'] = False
+    operations, state['_operations'] = state['_operations'], []
+    state['_queued_bytes'] = state['_queued_points'] = state['_queued_text'] = 0
+    response = _exchange(operations, query)
+    incoming = response.get('events', [])
+    if len(state['_incoming']) + len(incoming) > 256:
+        raise RuntimeError('Muitos eventos Turtle aguardando processamento')
+    state['_incoming'].extend(incoming)
+    return response
+
+
+def _present_native_turtle(state, object_id, position, items, visible):
+    """Owner-only flush of an actual captured screen. No virtual calls or input dispatch.
+
+    TurtleNativeReferences supplies the screen's real storage and the real actor descriptor.
+    This only settles existing graphics and actor metadata, never claims or admits a binding.
+    """
+    if (type(state) is not dict or state.get('_closed') is not False or
+            state.get('_native_observation') is not True or
+            type(state.get('_operations')) is not list or
+            type(state.get('_incoming')) is not deque):
+        raise RuntimeError('A tela nativa desta tartaruga não está disponível.')
+    for key in ('_queued_bytes', '_queued_points', '_queued_text'):
+        if type(state.get(key)) is not int or state[key] < 0:
+            raise RuntimeError('A fila nativa desta tartaruga não confere.')
+    operations = state['_operations']
+    if len(operations) > MAX_OPERATIONS or any(type(value) is not str for value in operations):
+        raise RuntimeError('A fila nativa desta tartaruga não confere.')
+    _queue_screen_state(state, {'op': 'actor', 'id': object_id, 'x': position[0],
+                              'y': position[1], 'items': list(items), 'visible': visible}, RuntimeError)
+    return _flush_screen_state(state, {'type': 'present'})
+
+
 class TurtleScreenBase:
     _graphics_error = ValueError
     _terminator = RuntimeError
 
+    def _guard_native_turtle_motion(self, turtle):
+        # Configured only by the execution owner. Solo runs keep the original geometry.
+        if _native_motion_guard is not None:
+            _native_motion_guard(turtle)
+
     def _observe_turtle(self, object_id, position, items, visible):
-        if _mission_enabled:
+        if _mission_enabled or _native_motion_guard is not None:
             self._queue({'op': 'actor', 'id': object_id, 'x': position[0], 'y': position[1],
                          'items': list(items), 'visible': bool(visible)})
 
     def __init__(self, cv):
         self._mission_observation = _mission_enabled
+        self._native_observation = _native_motion_guard is not None
         self.cv = None  # No DOM or native window is exposed to the engine.
         self.canvwidth, self.canvheight = 400, 300
         self.xscale = self.yscale = 1.0
@@ -187,36 +254,10 @@ class TurtleScreenBase:
         self._viewport = self._flush({'type': 'viewport'})['value']
 
     def _queue(self, operation):
-        if self._closed:
-            raise self._terminator()
-        encoded = _encode(operation)
-        size = len(encoded) + 1
-        points = len(operation.get('points', ()))
-        # JS counts UTF-16 units; JSON is ASCII so its byte budget is exact.
-        text = len(operation.get('text', '').encode('utf-16-le', errors='surrogatepass')) // 2
-        if size > MAX_QUEUE_BYTES or points > MAX_POINTS or text > LIMITS['textChars']:
-            raise RuntimeError('Uma operação Turtle excedeu o limite do perfil')
-        if (self._queued_bytes + size > MAX_QUEUE_BYTES or
-                self._queued_points + points > MAX_POINTS or
-                self._queued_text + text > LIMITS['textChars']):
-            self._flush()
-        self._operations.append(encoded)
-        self._queued_bytes += size
-        self._queued_points += points
-        self._queued_text += text
-        if len(self._operations) >= MAX_OPERATIONS:
-            self._flush()
+        return _queue_screen_state(vars(self), operation, self._terminator)
 
     def _flush(self, query=None):
-        self._just_waited = False
-        operations, self._operations = self._operations, []
-        self._queued_bytes = self._queued_points = self._queued_text = 0
-        response = _exchange(operations, query)
-        incoming = response.get('events', [])
-        if len(self._incoming) + len(incoming) > 256:
-            raise RuntimeError('Muitos eventos Turtle aguardando processamento')
-        self._incoming.extend(incoming)
-        return response
+        return _flush_screen_state(vars(self), query)
 
     def _create(self, kind, **data):
         if len(self._items) >= MAX_ITEMS:

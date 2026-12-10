@@ -4,10 +4,10 @@ import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { resolveUserId } from './auth'
 
 /**
- * A sessão do RESPONSÁVEL que o Gateway declarou: a adulta do Kids (`x-auth-kids-*`) ou a
- * regular própria (`x-auth-regular-session-id`, a do app Família), nunca as duas e nunca perfil,
- * aluno, suporte ou desktop (`guardianSessionFromGatewayHeaders`, a mesma regra do Auth). O
- * `sessionId` é o id da família de refresh nos dois casos. Isto só LÊ a identidade: o Auth
+ * A sessão do RESPONSÁVEL que o Gateway declarou: a regular própria (`x-auth-regular-session-id`,
+ * a do app Família), nunca com contexto Kids, perfil, suporte ou desktop
+ * (`guardianSessionFromGatewayHeaders`, a mesma regra do Auth). A adulta do Kids saiu na camada 3
+ * do corte da área dos pais. O `sessionId` é o id da família de refresh. Isto só LÊ a identidade: o Auth
  * autoriza cada ação (guarda, permissão e sessão atuais no banco).
  */
 export function resolveParentActor(headers: Record<string, string | undefined>) {

@@ -61,7 +61,8 @@ const aspas = (s: string) => `'${s.replaceAll("'", "'\\''")}'`
  */
 export async function noServico<T>(
   ambiente: Ambiente,
-  servico: 'members' | 'admin',
+  // Lote V7a da virada: o community-kids e o community (o R2 das criações) para os bytes da importação.
+  servico: 'members' | 'admin' | 'community-kids' | 'community',
   codigo: string,
   pedido: unknown,
 ): Promise<T> {

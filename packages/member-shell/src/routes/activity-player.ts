@@ -8,11 +8,14 @@ import {
   ActivityMeasurementsReceiptSchema,
   ActivityPlayerViewSchema,
   ATTEMPT_PROJECT_MAX_BYTES,
+  type AttemptObjectPermit,
+  AttemptObjectPermitSchema,
   AttemptProjectSourceSchema,
   GuardianCataloguePageSchema,
   GuardianCatalogueQuerySchema,
   LearnerLibraryAccessSchema,
   LearnerLibraryPageSchema,
+  RecordActivityInteractionCommandSchema,
   SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -30,9 +33,19 @@ import {
   LearnerActivitySuggestionListSchema,
   OpenGuardianActivityDemoCommandSchema,
 } from '@sistemazero/core/activity-guidance'
+import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
+import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
@@ -110,6 +123,7 @@ const ATTEMPT_ACTIONS = new Set([
   'variant-successors',
   'verifications',
   'participation-records',
+  'interactions',
   'complete',
   'measurements',
 ])
@@ -155,6 +169,9 @@ function parentPageQuery(request: Request): Record<string, string> | Response {
     limit: String(data.limit),
     ...(data.after === undefined ? {} : { after: data.after }),
     ...(data.libraryId === undefined ? {} : { libraryId: data.libraryId }),
+    ...(data.band === undefined || data.bandMode === undefined
+      ? {}
+      : { band: data.band, bandMode: data.bandMode }),
   }
 }
 
@@ -197,6 +214,7 @@ async function projectSaveOf(request: Request): Promise<ProjectSave | Response> 
  * demonstração do responsável; `base` é o caminho dele). O Members autoriza e diz a chave; o BFF
  * lê ou grava no bucket privado e confere o SHA-256. Regra única dos dois donos.
  */
+
 const storedProject = {
   /** A revisão salva mais recente ou o ponto de partida publicado, com o hash conferido. */
   async read(send: Send, storage: ActivityStorage, base: string, stepId: string) {
@@ -209,7 +227,16 @@ const storedProject = {
     const object = await storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
     if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
     const text = new TextDecoder().decode(object.bytes)
-    return reply({ revision: source.data.revision, project: JSON.parse(text), text })
+    const project: unknown = JSON.parse(text)
+    // O ponto de partida publicado com extensão ainda em construção (Multiplayer, 06/12/2026) não
+    // chega à criança; o que ela mesma salvou continua abrindo.
+    if (source.data.kind !== 'saved' && studioProjectUsesUnreleasedExtension(project))
+      return failure('STUDIO_UNRELEASED_EXTENSION', STUDIO_UNRELEASED_EXTENSION_REFUSAL, 409)
+    // Nem com a voz gravada de outra criança (proteção do menor, C7b-a): o ponto de partida
+    // publicado chega a todas as crianças da biblioteca. Quem abre só vê o jogo: a frase neutra.
+    if (source.data.kind !== 'saved' && studioProjectHasRecordedVoice(project))
+      return failure(STUDIO_RECORDED_VOICE, STUDIO_RECORDED_VOICE_VIEWER_REFUSAL, 409)
+    return reply({ revision: source.data.revision, project, text })
   },
   /** Salva: o Members deriva a chave; o BFF grava os bytes e só então confirma. */
   async save(
@@ -223,7 +250,7 @@ const storedProject = {
     const keyResult = await send(`${base}/projects/${stepId}/key/${save.sha}`, 'GET')
     if (keyResult.status >= 400) return upstreamError(keyResult)
     let storageKey: string
-    let permit: z.infer<typeof DemoPrivatePermitSchema> | undefined
+    let permit: z.infer<typeof DemoPrivatePermitSchema> | AttemptObjectPermit | undefined
     if (demoPrivateId) {
       const key = DemoPrivatePermitSchema.safeParse(keyResult.body)
       if (
@@ -236,9 +263,19 @@ const storedProject = {
       permit = key.data
       storageKey = key.data.storageKey
     } else {
-      const key = KeySchema.safeParse(keyResult.body)
-      if (!key.success) return UNAVAILABLE()
-      storageKey = key.data.storageKey
+      // P1-11 F2: a licença do arquivo (endereço novo, ligado ao dono, à etapa e ao conteúdo).
+      // Sem licença (Members anterior à F2), a chave antiga pelo conteúdo.
+      const licensed = AttemptObjectPermitSchema.safeParse(keyResult.body)
+      if (licensed.success) {
+        if (licensed.data.stepId !== stepId || licensed.data.sha256 !== save.sha)
+          return UNAVAILABLE()
+        permit = licensed.data
+        storageKey = licensed.data.storageKey
+      } else {
+        const key = KeySchema.safeParse(keyResult.body)
+        if (!key.success) return UNAVAILABLE()
+        storageKey = key.data.storageKey
+      }
     }
     await storage.create(storageKey, save.bytes, PROJECT_CONTENT_TYPE)
     const commit = await send(`${base}/projects/${stepId}`, 'POST', {
@@ -564,9 +601,29 @@ export function createActivityPlayerRoutes(deps: {
           return failure('NOT_FOUND', 'Ação não encontrada.', 404)
         const body = await bodyOf(
           request,
-          action === 'verifications' ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024 : 16 * 1024,
+          action === 'verifications'
+            ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024
+            : action === 'interactions'
+              ? ACTIVITY_INTERACTION_REQUEST_MAX_BYTES
+              : 16 * 1024,
         )
         if (body instanceof Response) return body
+        if (action === 'interactions') {
+          const command = RecordActivityInteractionCommandSchema.safeParse(body)
+          if (!command.success) return failure('INVALID_BODY', 'Resposta inválida.', 400)
+          return guarded(
+            request,
+            () =>
+              forward(
+                request,
+                `/members/activity-attempts/${attemptId}/interactions`,
+                'POST',
+                ActivityPlayerViewSchema,
+                command.data,
+              ),
+            'activity.interaction_failed',
+          )
+        }
         if (action === 'measurements') {
           // Medição agregada do Jogo de Treino: corpo pelo contrato do Core, recibo próprio.
           const command = ActivityMeasurementsCommandSchema.safeParse(body)

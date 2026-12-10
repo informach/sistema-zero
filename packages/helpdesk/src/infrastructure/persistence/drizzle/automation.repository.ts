@@ -65,6 +65,15 @@ export class DrizzleAutomationRepository implements AutomationRepository {
   private currentModel(): string | null {
     return resolveModel(this.modelSource)
   }
+  /** Só evita trabalho vazio. Havendo tarefa, a transação relê tudo sob os locks usuais. */
+  private async hasActiveJobs(): Promise<boolean> {
+    const [job] = await this.db
+      .select({ id: automationJobs.id })
+      .from(automationJobs)
+      .where(inArray(automationJobs.state, [...activeStates]))
+      .limit(1)
+    return job !== undefined
+  }
   private async policyReady(
     tx: HelpdeskTx,
     policy: typeof automationPolicy.$inferSelect,
@@ -182,6 +191,7 @@ export class DrizzleAutomationRepository implements AutomationRepository {
     )
   }
   async claim(at: Date): Promise<{ job: AutomationJob; ticket: Ticket } | null> {
+    if (!(await this.hasActiveJobs())) return null
     return this.db.transaction(async (tx) => {
       const policy = await lockAutomationPolicy(tx)
       at = new Date(Math.max(at.getTime(), Date.now()))
@@ -256,6 +266,7 @@ export class DrizzleAutomationRepository implements AutomationRepository {
     })
   }
   async expire(at: Date): Promise<number> {
+    if (!(await this.hasActiveJobs())) return 0
     return this.db.transaction(async (tx) => {
       const policy = await lockAutomationPolicy(tx)
       const candidates = await tx

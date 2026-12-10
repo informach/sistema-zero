@@ -10,7 +10,6 @@ import type {
 } from '../../../domain/ports/studio-submission-repository.port'
 import type { Database } from './db'
 import type { LessonFactOwner } from './learning-subject-coordinates'
-import { upsertLessonFact } from './lesson-fact-key-transition'
 import { galleryCopyAttempts, lessonBlocks, lessonEvidence, studioSubmissions } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -24,7 +23,7 @@ export interface SubmissionReceiptMetadata {
 /** Caller qualifies subject/lesson/window and holds subject+block locks. */
 export async function writeStudioSubmission(
   tx: Transaction,
-  submission: StudioSubmissionRecord & { accountId: string },
+  submission: StudioSubmissionRecord & { accountId: string | null },
   options: { revision?: string; galleryRequestId?: string } | undefined,
   evidence: { id: string; metadata: SubmissionReceiptMetadata | null },
   clock: () => Date,
@@ -93,7 +92,7 @@ export async function writeStudioSubmission(
           eq(galleryCopyAttempts.generation, submission.project.copyGeneration),
           eq(galleryCopyAttempts.subjectKind, submission.subjectKind),
           eq(galleryCopyAttempts.userId, submission.userId),
-          eq(galleryCopyAttempts.accountId, submission.accountId),
+          sql`${galleryCopyAttempts.accountId} is not distinct from ${submission.accountId}::uuid`,
           eq(galleryCopyAttempts.blockId, submission.blockId),
           sql`${galleryCopyAttempts.snapshot} = ${JSON.stringify(submission.project)}::jsonb`,
           isNull(galleryCopyAttempts.retiredAt),
@@ -137,26 +136,20 @@ export async function writeStudioSubmission(
     if (!insertedEvidence.length) throw new LearningConflictError()
   }
 
-  await upsertLessonFact(tx, (fact) =>
-    fact
-      .insert(studioSubmissions)
-      .values(values)
-      .onConflictDoUpdate({
-        target: [
-          studioSubmissions.subjectKind,
-          studioSubmissions.userId,
-          studioSubmissions.blockId,
-        ],
-        set: {
-          ...previousBackupSet,
-          project: values.project,
-          submittedAt: values.submittedAt,
-          message: values.message,
-          messageSpoken: values.messageSpoken,
-          contentFingerprint: values.contentFingerprint,
-        },
-      }),
-  )
+  await tx
+    .insert(studioSubmissions)
+    .values(values)
+    .onConflictDoUpdate({
+      target: [studioSubmissions.subjectKind, studioSubmissions.userId, studioSubmissions.blockId],
+      set: {
+        ...previousBackupSet,
+        project: values.project,
+        submittedAt: values.submittedAt,
+        message: values.message,
+        messageSpoken: values.messageSpoken,
+        contentFingerprint: values.contentFingerprint,
+      },
+    })
 }
 
 /** No payload or historical owner IDs are needed by the section gate. */

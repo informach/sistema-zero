@@ -90,6 +90,11 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     return readAccessGrantEvidence(this.db, input)
   }
 
+  /** Inventário privado para a coleção do próprio aprendiz já autorizado; não concede acesso. */
+  async profileEvidence(profileId: string) {
+    return readGrantEvidenceRows(this.db, IdentityUuidSchema.parse(profileId), null)
+  }
+
   async recordDecision(input: Parameters<AccessRightsRepository['recordDecision']>[0]) {
     const selection = AccessSelectionSchema.parse(input.selection)
     const decision = AccessDecisionSchema.parse(input.decision)
@@ -278,8 +283,18 @@ export async function readAccessGrantEvidence(
   input: AccessSelection,
   beforeSql: () => Promise<void> = async () => {},
 ) {
-  await beforeSql()
   const selection = AccessSelectionSchema.parse(input)
+  return readGrantEvidenceRows(executor, selection.profileId, selection.resource, beforeSql)
+}
+
+/** Sem recurso (`null`), lê o inventário inteiro do perfil; com recurso, só o que o cobre. */
+async function readGrantEvidenceRows(
+  executor: Database | AccessSourceTransaction,
+  profileId: string,
+  resource: AccessSelection['resource'] | null,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
   const rows = await executor
     .select({
       grant: accessGrants,
@@ -312,21 +327,23 @@ export async function readAccessGrantEvidence(
       and(
         eq(profileAllocations.sourceKind, accessGrants.sourceKind),
         eq(profileAllocations.sourceId, accessGrants.sourceId),
-        eq(profileAllocations.profileId, selection.profileId),
+        eq(profileAllocations.profileId, profileId),
         eq(profileAllocations.state, 'active'),
       ),
     )
     .where(
       and(
-        or(
-          ...resourcesCovering(selection.resource).map(
-            (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
-          ),
-        ),
+        resource === null
+          ? undefined
+          : or(
+              ...resourcesCovering(resource).map(
+                (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
+              ),
+            ),
         or(
           and(
             eq(accessGrants.beneficiaryKind, 'profile'),
-            eq(accessGrants.beneficiaryId, selection.profileId),
+            eq(accessGrants.beneficiaryId, profileId),
           ),
           isNotNull(profileAllocations.id),
         ),

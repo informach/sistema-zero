@@ -6,10 +6,12 @@ import { EDITORIAL_ERROR_STATUS } from '@sistemazero/core/editorial'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
 import {
+  CREATION_SOURCE_PLANNED_PAUSE,
   type ErrorEnvelope,
   envelope,
   ForbiddenError,
   PayloadTooLargeError,
+  PLANNED_PAUSE_HEADER,
   TooManyRequestsError,
   UnauthorizedError,
 } from '@sistemazero/core/http'
@@ -19,8 +21,11 @@ import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
 import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
 import {
   ACTIVITY_LIBRARY_ERROR_STATUS,
+  ActivityManifestError,
   ActivityPublicationRefusedError,
 } from '../../domain/activity-library/errors'
+import { BAND_AUTHORING_ERROR_STATUS } from '../../domain/band-authoring/band-authoring'
+import { BAND_TRACK_ERROR_STATUS } from '../../domain/band-tracks/band-tracks'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -29,12 +34,16 @@ import {
   CenarioInvalidoError,
   CenarioRegioesDesligadasError,
 } from '../../domain/cenarios/cenarios.errors'
-import { CourseJourneyLockedError, QuizCooldownError } from '../../domain/course/course.errors'
+import { CourseMovedError, QuizCooldownError } from '../../domain/course/course.errors'
 import {
   CreationClientOutdatedError,
   CreationPartMissingError,
   CreationPartsNeedBytesError,
+  CreationReopenRequiredError,
+  type CreationSourceHint,
+  CreationSourceMigratingError,
   CreationStaleBaseError,
+  SchoolOriginCreationsClosedError,
 } from '../../domain/creations/creation.errors'
 import { PintaCausalError } from '../../domain/creations/pinta-causal-graph'
 import { PintaPaletteWriteError } from '../../domain/creations/pinta-palette-write'
@@ -47,6 +56,8 @@ export type { ErrorEnvelope }
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
   ACTIVITY_DEMO_PRIVATE_CONFLICT: 409,
+  ACTIVITY_ATTEMPT_OBJECT_CONFLICT: 409,
+  ACTIVITY_ATTEMPT_OBJECT_PENDING: 503,
   ACTIVITY_DEMO_PRIVATE_PENDING: 503,
   PARENT_REPORT_DELIVERY_UNAVAILABLE: 503,
   OWN_GAMIFICATION_UNAVAILABLE: 503,
@@ -54,11 +65,23 @@ const DOMAIN_STATUS: Record<string, number> = {
   HUB_MODERATION_DELIVERY_UNAVAILABLE: 503,
   CANONICAL_RETIREMENT_CONFLICT: 409,
   CANONICAL_RETIREMENT_UNAVAILABLE: 503,
+  CREATION_SUBJECT_ERASURE_CONFLICT: 409,
+  // Virada, lote V1: a fonte antiga pausada (503 com Retry-After, abaixo), já virada (409) e o
+  // perfil removido (410).
+  CREATION_SOURCE_MIGRATING: 503,
+  // Virada das criações, lote V7b-admin (a página do Admin).
+  CREATION_CUT_STEP_REFUSED: 409,
+  CREATION_CUT_RECENT_LOGIN_REQUIRED: 403,
+  CREATION_CUT_ADMIN_ENVIRONMENT: 403,
+  CREATION_REOPEN_REQUIRED: 409,
+  LEARNER_PROFILE_REMOVED: 410,
   ...SCHOLARSHIP_ERROR_STATUS,
   ...HELP_ERROR_STATUS,
   ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   ...EDITORIAL_ERROR_STATUS,
+  ...BAND_AUTHORING_ERROR_STATUS,
+  ...BAND_TRACK_ERROR_STATUS,
   ...LESSON_QUESTION_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
@@ -72,10 +95,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   COURSE_PUBLICATION_CONFLICT: 409,
   COURSE_PUBLICATION_PEER_UNAVAILABLE: 424,
   COURSE_PUBLICATION_LEASE_LOST: 409,
-  KIDS_JOURNEY_CONFLICT: 409,
-  KIDS_JOURNEY_PREPARATION_MISSING: 404,
+  PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN: 409,
   KIDS_JOURNEY_CATALOG_BUSY: 409,
-  KIDS_JOURNEY_INITIALIZING: 503,
   KIDS_JOURNEY_UNAVAILABLE: 503,
   LEARNING_IDENTITY_UNAVAILABLE: 503,
   CURRENT_LEARNING_ACTOR_DENIED: 403,
@@ -106,6 +127,20 @@ const DOMAIN_STATUS: Record<string, number> = {
   CONVERSATION_DELIVERY_LIFECYCLE_UNAVAILABLE: 503,
   ADULT_REMOVAL_PURPOSE_UNAVAILABLE: 503,
   ADULT_REMOVAL_PEER_CONFLICT: 409,
+  LEARNER_REMOVAL_NOT_CONFIRMED: 409,
+  LEARNER_REMOVAL_PEER_CONFLICT: 409,
+  LEARNER_REMOVAL_PURPOSE_UNAVAILABLE: 503,
+  // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
+  PROFILE_MERGE_CREATION_SOURCE_REQUIRED: 409,
+  PROFILE_MERGE_TARGET_NOT_READY: 409,
+  PROFILE_MERGE_STORAGE_UNAVAILABLE: 503,
+  PROFILE_MERGE_QUOTA_EXCEEDED: 409,
+  PROFILE_MERGE_TOO_MANY_ITEMS: 409,
+  PROFILE_MERGE_CHANGED: 409,
+  PROFILE_MERGE_PURPOSE_MISMATCH: 409,
+  PROFILE_MERGE_PURPOSE_UNAVAILABLE: 503,
+  PROFILE_MERGE_PREVIEW_TIMEOUT: 503,
+  LEARNER_REMOVAL_CREATIONS_PENDING: 503,
   ADULT_REMOVAL_PEER_NOT_CONFIRMED: 409,
   HISTORY_CLASSIFICATION_REVIEW_REQUIRED: 409,
   HISTORY_CLASSIFICATION_CONFLICT: 409,
@@ -134,8 +169,31 @@ const DOMAIN_STATUS: Record<string, number> = {
   LESSON_SET_NOT_FOUND: 404,
   LESSON_SET_STATE: 409,
   LESSON_EVIDENCE_INVALID: 400,
+  // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola.
+  SCHOOL_CONTENT_NOT_FOUND: 404,
+  SCHOOL_CONTENT_INVALID: 400,
+  // Revisão do E4: a aula de curso sem as evidências da aula (não é Kids, das crianças, gravado).
+  SCHOOL_CONTENT_UNAVAILABLE: 409,
+  // Sistema Zero Escola, lote E6: as vagas, as licenças e o aluno no tablet da escola.
+  SCHOOL_ACCESS_INVALID: 400,
+  SCHOOL_SEAT_REQUIRED: 403,
+  SCHOOL_ACCESS_UNAVAILABLE: 503,
+  // C2b: o que segue fechado ao crachá (publicação e entrega pela galeria).
+  SCHOOL_PUBLICATION_CLOSED: 403,
+  SCHOOL_GALLERY_DELIVERY_CLOSED: 403,
+  // Revisão do C3b: em casa, o perfil assumido da escola também não entrega pela galeria.
+  SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED: 403,
+  // C4: o jogo do mural da escola mudou depois do envio (ou não está mais guardado).
+  SCHOOL_WALL_SOURCE_CHANGED: 409,
+  // D2: o jogo do mural que usa uma extensão ainda em construção (o Multiplayer escondido).
+  SCHOOL_WALL_UNRELEASED_EXTENSION: 409,
+  // Proteção do menor (07/12/2026): o jogo do mural com a voz gravada da criança.
+  SCHOOL_WALL_RECORDED_VOICE: 409,
+  // Lote K: a atividade da biblioteca no tablet da escola.
+  SCHOOL_ACTIVITY_NOT_FOUND: 404,
+  SCHOOL_ACTIVITY_UNAVAILABLE: 409,
+  LESSON_CURRICULUM_REFS_INVALID: 400,
   LESSON_LOCKED: 423,
-  COURSE_CAREER_LOCKED: 423,
   ATTACHMENT_NOT_FOUND: 404,
   CONTENT_NOT_FOUND: 404,
   ENTITLEMENT_NOT_FOUND: 404,
@@ -169,12 +227,11 @@ const DOMAIN_STATUS: Record<string, number> = {
   CLONE_SAME_AUDIENCE: 409,
   // Cursos ao vivo (14/10/2026).
   COURSE_MODALITY_LOCKED: 409,
+  COURSE_COHORT_SOURCE_LOCKED: 409,
   LIVE_LESSON_CLOSED: 403,
-  CAREER_SLOT_CONFLICT: 409,
   CONCURRENCY_CONFLICT: 409,
   COURSE_EQUIVALENCE_IN_USE: 409,
   NO_PUBLISHED_LESSON: 409,
-  NO_SHOWCASE_BLOCK: 409,
   PINTA_CHAIN_TYPE_MISMATCH: 409,
   ART_SLOT_CONFLICT: 409,
   QUIZ_GATE_NOT_PASSED: 409,
@@ -223,6 +280,10 @@ const DOMAIN_STATUS: Record<string, number> = {
   OPERATION_FAILED: 409,
   CREATION_NOT_FOUND: 404,
   CREATION_QUOTA_EXCEEDED: 409,
+  CREATION_PROFILE_SCHOOL_ORIGIN: 409,
+  // C3b: o transporte canônico de casa só serve o perfil assumido da escola, já admitido.
+  CREATION_PROFILE_NOT_SCHOOL_ORIGIN: 409,
+  CREATION_PROFILE_NOT_ADMITTED: 409,
   CREATION_REVISION_MISMATCH: 409,
   CREATION_STALE_BASE: 409,
   CREATION_PARTS_NEED_BYTES: 409,
@@ -247,6 +308,7 @@ export function buildErrorResponse(input: {
 }): {
   status: number
   body: ErrorEnvelope & {
+    moved?: { courseSlug: string; lessonId?: string }
     reason?: string
     itemId?: string
     retryAvailableAt?: string
@@ -261,24 +323,48 @@ export function buildErrorResponse(input: {
       | { digests: string[] }
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
-    careerLock?: {
-      reason: 'future-tier' | 'foundation-first' | 'tier-reward'
-      requiredLevel?: string
-      curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
-    }
+      | { issues: readonly Readonly<{ path: readonly (string | number)[]; message: string }>[] }
+      | { creationSource: CreationSourceHint }
   }
+  /** Cabeçalhos da resposta de erro (hoje só o `retry-after` da fonte das criações pausada). */
+  headers?: Record<string, string>
 } {
   const { error, code } = input
 
-  if (error instanceof CourseJourneyLockedError) {
+  // Virada, lote V1: a fonte antiga pausada. O cliente guarda na fila e espera o `retry-after`; o
+  // marcador da pausa planejada tira este 503 da conta do disjuntor do gateway (só este 503).
+  if (error instanceof CreationSourceMigratingError) {
     return {
-      status: 423,
+      status: 503,
+      body: envelope(error.code, error.message),
+      headers: {
+        'retry-after': String(error.retryAfterSeconds),
+        [PLANNED_PAUSE_HEADER]: CREATION_SOURCE_PLANNED_PAUSE,
+      },
+    }
+  }
+
+  // Virada, lote V6: a recusa de reabrir diz de onde veio (o gravador V1 em `canonical` ou o
+  // transporte canônico em `legacy`); o cliente troca de transporte em vez de parar. Sem o campo, a
+  // resposta de sempre.
+  if (error instanceof CreationReopenRequiredError && error.creationSource) {
+    return {
+      status: 409,
       body: {
         ...envelope(error.code, error.message),
-        careerLock: {
-          reason: error.reason,
-          ...(error.requiredLevel ? { requiredLevel: error.requiredLevel } : {}),
-          ...(error.curriculum ? { curriculum: error.curriculum } : {}),
+        details: { creationSource: error.creationSource },
+      },
+    }
+  }
+
+  if (error instanceof CourseMovedError) {
+    return {
+      status: 409,
+      body: {
+        ...envelope(error.code, error.message),
+        moved: {
+          courseSlug: error.courseSlug,
+          ...(error.lessonId ? { lessonId: error.lessonId } : {}),
         },
       },
     }
@@ -311,7 +397,7 @@ export function buildErrorResponse(input: {
     }
   }
   // Recusa da autoria de atividades: o Admin aponta cada falta pelo caminho no conteúdo.
-  if (error instanceof ActivityPublicationRefusedError) {
+  if (error instanceof ActivityPublicationRefusedError || error instanceof ActivityManifestError) {
     return {
       status: DOMAIN_STATUS[error.code] ?? 422,
       body: {
@@ -350,6 +436,12 @@ export function buildErrorResponse(input: {
       },
     }
   }
+  // Revisão do C3: o grafo causal do Pinta lê só `reason`; o índice das criações lê o código.
+  if (error instanceof SchoolOriginCreationsClosedError)
+    return {
+      status: 409,
+      body: { ...envelope(error.code, error.message), reason: 'school-profile' },
+    }
   if (error instanceof PintaCausalError) {
     return {
       status: error.reason === 'not-found' ? 404 : 409,

@@ -1,0 +1,3 @@
+ALTER TABLE "members"."activity_attempts" ALTER COLUMN "creator_account_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."activity_attempts" ALTER COLUMN "family_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."activity_attempts" ADD CONSTRAINT "activity_attempts_owner_check" CHECK ("members"."activity_attempts"."origin_kind" = 'institution_assignment' or ("members"."activity_attempts"."family_id" is not null and "members"."activity_attempts"."creator_account_id" is not null));

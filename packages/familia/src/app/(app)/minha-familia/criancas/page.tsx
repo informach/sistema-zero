@@ -6,8 +6,12 @@ import { canViewParentArea } from '@/lib/parent-view-session'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { getProfileAllowanceReadonly, listChildAvatarsReadonly } from '@/server/members'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
+import { readChildrenSchoolsReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
-import { parentDirectoryGroups } from '../parent-directory-presentation'
+import {
+  parentDirectoryEnrichmentTargets,
+  parentDirectoryGroups,
+} from '../parent-directory-presentation'
 import { FamilyClient } from './family-client'
 
 export const dynamic = 'force-dynamic'
@@ -39,10 +43,17 @@ export default async function FamilyPage({
   // limite do plano. Só sem saber o limite (e sem criança) é que pede para tentar de novo.
   if (!profiles.length && !guarded.length && allowance.kind === 'unavailable')
     return <ProfilesUnavailable reason="allowance" />
-  const ids = profiles.map((profile) => profile.id)
-  const [avatars, access] = await Promise.all([
-    ids.length ? listChildAvatarsReadonly(ids).catch(() => null) : null,
-    listFamilyGrantsReadonly(ids),
+  // As crianças dos dois formatos: a convertida para a guarda nova (07/12/2026) tem a mesma foto,
+  // os mesmos aparelhos e os mesmos números do cartão antigo.
+  const { photoIds, grantIds } = parentDirectoryEnrichmentTargets(profiles, guarded)
+  // Lote F: a escola de cada filho (o selo do cartão); sem leitura, o cartão segue sem o selo.
+  const [avatars, access, schools] = await Promise.all([
+    photoIds.length ? listChildAvatarsReadonly(photoIds).catch(() => null) : null,
+    listFamilyGrantsReadonly(grantIds),
+    readChildrenSchoolsReadonly([
+      ...profiles.map((profile) => profile.id),
+      ...guarded.map((p) => p.profileId),
+    ]),
   ])
   const photos = Object.fromEntries(
     Object.entries(avatars?.status === 200 ? (avatars.body?.avatars ?? {}) : {}).map(
@@ -57,6 +68,7 @@ export default async function FamilyPage({
       profileAllowance={allowance}
       avatarPhotoByProfile={photos}
       access={access}
+      schoolByProfile={schools}
       studentDestination={requestedStudyDestination(params.aluno) ?? undefined}
       semAreaDaCrianca={!profiles.length && !guarded.length}
     />

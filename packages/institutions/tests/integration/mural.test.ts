@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test'
-import {
-  ENROLLMENT_AUTHORIZATION_VERSION,
-  type EnrollmentMuralView,
-  type InstitutionMuralView,
-  type InstitutionWallSyncInput,
+import type {
+  EnrollmentMuralView,
+  InstitutionMuralView,
+  InstitutionWallSyncInput,
 } from '@sistemazero/core/institutions'
-import { InstitutionAdminService } from '../../src/application/institution-admin.service'
+import {
+  InstitutionAdminService,
+  slugFromName,
+} from '../../src/application/institution-admin.service'
 import { InstitutionEnrollmentService } from '../../src/application/institution-enrollment.service'
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
@@ -13,12 +15,13 @@ import { startMuralSyncCycle } from '../../src/application/mural-sync-cycle'
 import { MuralNotClinicError } from '../../src/domain/mural'
 import { createServer } from '../../src/interfaces/http/server'
 import {
+  FakeCycleLock,
   FakeInstitutionsGateway,
   InMemoryEnrollmentStore,
   InMemoryInvitationStore,
   InMemoryStaffRepository,
+  RecordingLogger,
 } from '../fakes/in-memory'
-import { FakeCycleLock, RecordingLogger } from '../fakes/in-memory-courtesy'
 import { inMemoryIdentity } from '../fakes/in-memory-identity'
 import { InMemoryMuralStore } from '../fakes/in-memory-mural'
 
@@ -31,7 +34,6 @@ const ACTOR = { id: '11111111-1111-4111-8111-111111111111', name: 'Equipe' }
 const COORDENADORA = '55555555-5555-4555-8555-555555555555'
 const FAMILIA = '22222222-2222-4222-8222-222222222222'
 const OUTRA_FAMILIA = '33333333-3333-4333-8333-333333333333'
-const LEAD = '44444444-4444-4444-8444-444444444444'
 const MOTIVO = 'A clínica pediu por e-mail para ligar o mural.'
 
 async function montar() {
@@ -79,46 +81,56 @@ async function montar() {
     internalToken: TOKEN,
     readiness: async () => {},
   })
-  /** Cria pelo serviço do Admin (o padrão do mural é dele) e, com `status`, põe em uso. */
+  /** O "código" que os casos usam para achar a instituição da inscrição semeada. */
+  const byCode = new Map<string, string>()
+  /**
+   * Cria direto no repositório da equipe (E1: o Admin só cria escola; a clínica e a parceira são
+   * histórico, e o mural antigo delas continua) com o padrão do mural pelo tipo e, com `status`,
+   * põe em uso pelo Admin.
+   */
   const criar = async (
     kind: 'escola' | 'clinica' | 'parceira',
     name: string,
     opts: { status?: 'em_uso' | 'pausada'; code?: string } = {},
   ) => {
-    const made = await admin.create(
-      { kind, name, contractModes: kind === 'parceira' ? ['vagas'] : ['codigo'] },
-      ACTOR,
-    )
+    const made = await staff.createInstitution({
+      kind,
+      name,
+      slug: slugFromName(name),
+      contractModes: kind === 'escola' ? ['grade'] : kind === 'parceira' ? ['vagas'] : ['codigo'],
+      document: null,
+      createdBy: ACTOR.id,
+    })
+    if (!made) throw new Error('semente')
     if (opts.status) await admin.update(made.id, { status: opts.status })
-    if (opts.code) await staff.createCode(made.id, opts.code, ACTOR.id)
+    if (opts.code) byCode.set(opts.code, made.id)
     return made.id
   }
-  /** Uma inscrição confirmada pela família (o caminho do lote 14, com o pagamento). */
+  /** Uma inscrição esperando o pagamento, semeada na loja (E1: a inscrição pelo código saiu). */
   const inscrever = async (code: string, opts: { account?: string; grade?: 'ef6' } = {}) => {
-    const account = opts.account ?? FAMILIA
-    const { enrollment } = await enrollments.create(
-      {
-        code,
-        child: { name: 'Theo Lima', birthDate: '2017-04-10' },
-        ...(opts.grade ? { grade: opts.grade } : {}),
-        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-        responsible: true,
-      },
-      { userId: account },
-    )
-    return enrollment.id
+    const institutionId = byCode.get(code)
+    if (!institutionId) throw new Error(`instituição do código ${code}`)
+    return enrollmentStore.seed({
+      institutionId,
+      accountId: opts.account ?? FAMILIA,
+      status: 'aguardando_pagamento',
+      grade: opts.grade ?? null,
+    }).id
   }
+  /** A inscrição semeada vira confirmada, com o perfil novo no auth de mentira. */
   const confirmar = async (enrollmentId: string, account = FAMILIA) => {
-    const done = await enrollments.confirm({
-      enrollmentId,
-      accountId: account,
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-mensal',
-      leadId: LEAD,
+    const row = enrollmentStore.rows.find((r) => r.id === enrollmentId && r.accountId === account)
+    if (!row) throw new Error('inscrição semeada')
+    const profileId = gateway.addProfile(account, row.childName)
+    enrollmentStore.write(row, {
+      status: 'confirmada',
+      profileId,
+      childRef: `profile:${profileId}`,
+      childBirthDate: null,
+      authLinkId: 'bbbbbbbb-0000-4000-8000-00000000c0de',
+      confirmedAt: new Date().toISOString(),
     })
-    expect(done.outcome).toBe('confirmada')
-    return done.enrollment?.child.profileId ?? ''
+    return profileId
   }
   return {
     staff,
@@ -285,7 +297,7 @@ describe('lote 17: o mural no serviço institutions', () => {
     })
     expect((await t.murals.adminView(escola)).pendingSync).toBe(false)
     // Mudar só os modos não mexe no mural.
-    await t.admin.update(escola, { contractModes: ['codigo', 'grade'] })
+    await t.admin.update(escola, { contractModes: ['grade'] })
     expect(empurroes(t, escola)).toBe(1)
     // A pausa vai ao hub com uma versão maior.
     await t.admin.update(escola, { status: 'pausada' })

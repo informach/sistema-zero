@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "workshop_offerings_institution_uq" ON "institutions"."workshop_offerings" USING btree ("id","institution_id");

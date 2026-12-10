@@ -117,6 +117,11 @@ export const HelpAcceptedLearningSourceSchema = z
     if (
       value.identity.profileId !== value.profileSnapshot.profileId ||
       value.identity.creatorAccountSnapshotId !== value.profileSnapshot.creatorAccountSnapshotId ||
+      (value.identity.creatorAccountSnapshotId === null &&
+        (value.identity.provenance.institutionId !==
+          value.profileSnapshot.provenance?.institutionId ||
+          value.identity.provenance.registrationId !==
+            value.profileSnapshot.provenance?.registrationId)) ||
       value.profileSnapshot.status !== 'active' ||
       value.profileSnapshot.admissionState !== 'ready'
     )

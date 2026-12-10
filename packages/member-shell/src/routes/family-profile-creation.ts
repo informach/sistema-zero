@@ -8,6 +8,11 @@ import type { Logger } from '@sistemazero/core/logging'
 import {
   FamilyAdmissionChangeCommandSchema,
   FamilyAdmissionViewSchema,
+  FamilyProfileAllocationChoiceSchema,
+  FamilyProfileAllocationPageSchema,
+  FamilyProfileAllocationQuerySchema,
+  FamilyProfileAllocationReceiptSchema,
+  FamilyProfileAllocationReleaseSchema,
   FamilyProfilePreparationSchema,
   FamilyProfileSourcesQuerySchema,
   FamilyProfileSourcesSchema,
@@ -55,6 +60,11 @@ const FamilyPage = z.strictObject({
   nextCursor: IdentityUuidSchema.nullable(),
 })
 const KNOWN_CONFLICTS: Record<string, string> = {
+  PROFILE_CAPACITY_FULL:
+    'Todas as vagas dessa fonte estão em uso. Escolha outra fonte ou libere uma vaga antes de continuar.',
+  PROFILE_SOURCE_UNAVAILABLE: 'Essa fonte de acesso mudou. Atualize a lista antes de continuar.',
+  PROFILE_RESERVATION_CONFLICT:
+    'Essa vaga já mudou ou o perfil já a utiliza. Confira a lista atual.',
   PROFILE_CREATION_CONFLICT: 'Esta criação mudou. Confira o estado atual antes de repetir.',
   FAMILY_STATE_CONFLICT: 'A família mudou. Reabra a página e confira antes de continuar.',
   GUARDIANSHIP_POLICY_CONFLICT:
@@ -270,6 +280,73 @@ export function createFamilyProfileCreationRoutes(deps: {
             ProfileCreationTermsSchema,
           ),
         ),
+    },
+    allocations: {
+      GET: (request: Request, context: Context) =>
+        run(request, async () => {
+          const id = await idOf(context)
+          const query = FamilyProfileAllocationQuerySchema.safeParse(
+            Object.fromEntries(new URL(request.url).searchParams),
+          )
+          if (!id.success || !query.success) return invalid()
+          return checked(
+            request,
+            `/members/parents/families/${id.data}/profile-allocations`,
+            {
+              method: 'GET',
+              query: {
+                profileId: query.data.profileId,
+                limit: query.data.limit,
+                ...(query.data.cursor ? { cursor: query.data.cursor } : {}),
+              },
+            },
+            FamilyProfileAllocationPageSchema.refine(
+              (page) => page.familyId === id.data && page.profileId === query.data.profileId,
+            ),
+          )
+        }),
+      POST: (request: Request, context: Context) =>
+        run(request, async () => {
+          const id = await idOf(context)
+          const command = FamilyProfileAllocationChoiceSchema.safeParse(await body(request))
+          if (!id.success || !command.success) return invalid()
+          return checked(
+            request,
+            `/members/parents/families/${id.data}/profile-allocations`,
+            {
+              method: 'POST',
+              body: command.data,
+            },
+            FamilyProfileAllocationReceiptSchema.refine(
+              (receipt) =>
+                receipt.operationId === command.data.operationId &&
+                receipt.allocationId === command.data.operationId &&
+                receipt.state === 'active',
+            ),
+          )
+        }),
+    },
+    releaseAllocation: {
+      POST: (request: Request, context: Context) =>
+        run(request, async () => {
+          const id = await idOf(context)
+          const command = FamilyProfileAllocationReleaseSchema.safeParse(await body(request))
+          if (!id.success || !command.success) return invalid()
+          return checked(
+            request,
+            `/members/parents/families/${id.data}/profile-allocations/release`,
+            {
+              method: 'POST',
+              body: command.data,
+            },
+            FamilyProfileAllocationReceiptSchema.refine(
+              (receipt) =>
+                receipt.operationId === command.data.operationId &&
+                receipt.allocationId === command.data.allocationId &&
+                receipt.state === 'ended',
+            ),
+          )
+        }),
     },
     sources: {
       GET: (request: Request, context: Context) =>

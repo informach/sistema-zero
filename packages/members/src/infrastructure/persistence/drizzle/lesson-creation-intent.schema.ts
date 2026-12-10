@@ -15,6 +15,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')
 /** Separate durable byte admission. Curriculum identifiers are snapshots, never cascading FKs. */
@@ -23,7 +24,8 @@ export const lessonCreationIntents = members.table(
   {
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -55,10 +57,10 @@ export const lessonCreationIntents = members.table(
       t.blockId,
       t.revision,
     ),
-    unique('lesson_creation_intents_object_origin_uq').on(
+    unique('lesson_creation_intents_storage_object_origin_uq').on(
       t.subjectKind,
       t.subjectId,
-      t.creatorAccountSnapshotId,
+      t.storageOriginKey,
       t.authCreatedAt,
       t.operationId,
       t.tool,
@@ -68,11 +70,11 @@ export const lessonCreationIntents = members.table(
     ),
     foreignKey({
       name: 'lesson_creation_intents_generation_fk',
-      columns: [t.subjectKind, t.subjectId, t.creatorAccountSnapshotId, t.authCreatedAt],
+      columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt],
       foreignColumns: [
         creationSubjectGenerations.subjectKind,
         creationSubjectGenerations.subjectId,
-        creationSubjectGenerations.creatorAccountSnapshotId,
+        creationSubjectGenerations.storageOriginKey,
         creationSubjectGenerations.authCreatedAt,
       ],
     }),
@@ -103,7 +105,8 @@ export const lessonCreationIntents = members.table(
     and ${t.ticket}->>'generationCreatedAt'=to_char(${t.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
     and ${t.ticket}->'identity'->>'kind'=${t.subjectKind}
     and (case when ${t.subjectKind}='adult_account' then ${t.ticket}->'identity'->>'accountId'=${t.subjectId}::text
-      else ${t.ticket}->'identity'->>'profileId'=${t.subjectId}::text and ${t.ticket}->'identity'->>'creatorAccountSnapshotId'=${t.creatorAccountSnapshotId}::text end)
+      else ${t.ticket}->'identity'->>'profileId'=${t.subjectId}::text and (${t.ticket}->'identity'->>'creatorAccountSnapshotId' is not distinct from ${t.creatorAccountSnapshotId}::text)
+        and (${t.creatorAccountSnapshotId} is not null or (jsonb_typeof(${t.ticket}->'identity'->'provenance')='object' and ${t.ticket}->'identity'->'provenance'->>'kind'='institution')) end)
     and ${t.request}->>'operationId'=${t.operationId}::text and ${t.request}->>'tool'=${t.tool}
     and ${t.request}->>'blockId'=${t.blockId}::text
   ) is true`,
@@ -115,14 +118,21 @@ export const lessonCreationIntents = members.table(
   ],
 )
 
-/** One inventory/retirement queue for contextual files. No document, request, SID or token. */
+/**
+ * One inventory/retirement queue for contextual files. No document, request, SID or token.
+ * Virada, lote V4: a importação do histórico registra aqui os objetos do rascunho da aula
+ * importado (`history_import`, com a admissão e sem bilhete: não há intenção nativa). Sem o
+ * `ticket_hash`, a FK da intenção não vale para a linha importada (MATCH SIMPLE). O CHECK e a FK
+ * da proveniência entram NOT VALID na custom 0306, como nas seis tabelas canônicas.
+ */
 export const learningLessonCreationObjects = members.table(
   'learning_lesson_creation_objects',
   {
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -132,7 +142,7 @@ export const learningLessonCreationObjects = members.table(
     tool: text('tool').$type<LessonCreationTool>().notNull(),
     blockId: uuid('block_id').notNull(),
     revision: integer('revision').notNull(),
-    ticketHash: varchar('ticket_hash', { length: 64 }).notNull(),
+    ticketHash: varchar('ticket_hash', { length: 64 }),
     objectKey: varchar('object_key', { length: 1024 }).notNull(),
     role: text('role').$type<'staged' | 'main' | 'part'>().notNull(),
     gzipSha256: varchar('gzip_sha256', { length: 64 }).notNull(),
@@ -142,6 +152,13 @@ export const learningLessonCreationObjects = members.table(
     attempts: integer('attempts').notNull().default(0),
     completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }),
     receiptHash: varchar('receipt_hash', { length: 64 }),
+    provenance: text('provenance')
+      .$type<'native_intent' | 'history_import' | 'profile_merge'>()
+      .notNull()
+      .default('native_intent'),
+    importAdmissionId: uuid('import_admission_id'),
+    /** Lote M: o objeto que a junção do perfil da escola copiou para F. */
+    profileMergeRunId: uuid('profile_merge_run_id'),
   },
   (t) => [
     unique('learning_lesson_creation_objects_key_uq').on(t.objectKey),
@@ -150,7 +167,7 @@ export const learningLessonCreationObjects = members.table(
       columns: [
         t.subjectKind,
         t.subjectId,
-        t.creatorAccountSnapshotId,
+        t.storageOriginKey,
         t.authCreatedAt,
         t.operationId,
         t.tool,
@@ -161,7 +178,7 @@ export const learningLessonCreationObjects = members.table(
       foreignColumns: [
         lessonCreationIntents.subjectKind,
         lessonCreationIntents.subjectId,
-        lessonCreationIntents.creatorAccountSnapshotId,
+        lessonCreationIntents.storageOriginKey,
         lessonCreationIntents.authCreatedAt,
         lessonCreationIntents.operationId,
         lessonCreationIntents.tool,
@@ -193,7 +210,7 @@ export const learningLessonCreationObjects = members.table(
     ),
     check(
       'lesson_creation_objects_metadata_ck',
-      sql`(${t.tool} in ('lesson-pinta','lesson-studio','lesson-molda') and ${t.role} in ('staged','main','part') and (${t.role}<>'staged' or ${t.tool}='lesson-pinta') and (${t.role}<>'part' or ${t.tool}='lesson-studio') and ${t.revision}>0 and ${t.bytes}>0 and ${t.bytes}<=41943040 and ${t.attempts}>=0 and ${t.gzipSha256} ~ '^[0-9a-f]{64}$' and ${t.ticketHash} ~ '^[0-9a-f]{64}$') is true`,
+      sql`(${t.tool} in ('lesson-pinta','lesson-studio','lesson-molda') and ${t.role} in ('staged','main','part') and (${t.role}<>'staged' or ${t.tool}='lesson-pinta') and (${t.role}<>'part' or ${t.tool}='lesson-studio') and ${t.revision}>0 and ${t.bytes}>0 and ${t.bytes}<=41943040 and ${t.attempts}>=0 and ${t.gzipSha256} ~ '^[0-9a-f]{64}$' and (${t.ticketHash} is null or ${t.ticketHash} ~ '^[0-9a-f]{64}$')) is true`,
     ),
     check(
       'lesson_creation_objects_key_ck',

@@ -293,6 +293,49 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     )
   })
 
+  test('curso gravado marcado: a equipe escolhe as aulas dos encontros e cada uma vai no pedido', async () => {
+    setPlatform('kids')
+    const recorded: LiveCourseSummary = {
+      ...COURSE,
+      id: 'c3',
+      title: 'Farol gravado',
+      cohortSource: 'recorded',
+      lessons: [...COURSE.lessons, { id: 'l3', title: 'O farol' }],
+    }
+    const requests = server(() => catalogOf([recorded]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Nova turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const encounters = () =>
+      [...dialog.querySelectorAll('legend')]
+        .map((legend) => legend.textContent ?? '')
+        .filter((text) => text.startsWith('Encontro'))
+    expect(encounters()).toEqual([])
+    expect(dialog.textContent).toContain('A família da turma recebe só essas aulas')
+    expect(view.textContent).toContain('cada turma escolhe as aulas dos encontros')
+    const picks = [...dialog.querySelectorAll<HTMLInputElement>('input[data-encounter-lesson]')]
+    expect(picks.map((pick) => pick.value)).toEqual(['l1', 'l2', 'l3'])
+    await act(async () => picks[2]!.click())
+    await act(async () => picks[1]!.click())
+    // Os encontros seguem a ordem do curso, não a ordem dos cliques.
+    expect(encounters()).toEqual(['Encontro 1: A chave', 'Encontro 2: O farol'])
+    const input = (name: string) => dialog.querySelector<HTMLInputElement>(`input[name="${name}"]`)!
+    await act(async () => type(input('title'), 'Turma do gravado'))
+    await act(async () => type(input('start-0'), '2026-10-17T15:00'))
+    await act(async () => type(input('end-0'), '2026-10-17T16:30'))
+    await act(async () => type(input('start-1'), '2026-10-24T15:00'))
+    await act(async () => type(input('end-1'), '2026-10-24T16:30'))
+    await act(async () => button(document.body, 'Salvar como rascunho').click())
+    await settle()
+    const created = requests.find((r) => r.path === '/api/admin/live/courses/c3/cohorts')
+    expect((created?.body as { schedule: unknown[] } | undefined)?.schedule).toEqual([
+      { startsAt: '2026-10-17T18:00:00.000Z', endsAt: '2026-10-17T19:30:00.000Z', lessonId: 'l2' },
+      { startsAt: '2026-10-24T18:00:00.000Z', endsAt: '2026-10-24T19:30:00.000Z', lessonId: 'l3' },
+    ])
+  })
+
   test('turma presencial: o formato muda o teto das vagas e vai no pedido', async () => {
     setPlatform('kids')
     const requests = server(() => catalogOf([COURSE]))
@@ -485,8 +528,8 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     await settle()
     expect(document.querySelector<HTMLSelectElement>('#cmodality')?.value).toBe('live')
     expect(document.querySelector<HTMLSelectElement>('#caudience')?.value).toBe('kids')
-    // Curso ao vivo não ocupa posição na Jornada.
-    expect(document.querySelector('#journey-slot') !== null).toBe(false)
+    // Curso ao vivo abre pela turma: sem a trava das aulas em ordem.
+    expect(document.querySelector('#csequentiallock') === null).toBe(true)
     expect(document.body.textContent).toContain(
       'Ao vivo: os encontros acontecem em turmas e o curso só aparece em Oficinas.',
     )

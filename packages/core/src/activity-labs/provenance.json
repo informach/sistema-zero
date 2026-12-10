@@ -1,0 +1,199 @@
+{
+  "repository": "informach/informach-apps",
+  "commit": "e26917c48774e10cd3587b060056de831790f597",
+  "engineVersion": "missao-saber-labs-e26917c-v1",
+  "files": [
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/counting.ts",
+      "sha256": "43a7ff12d8bbde986c307f23ebe1a382a5e0191fd43237fc4185bc41eddb64ce"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/fractions.ts",
+      "sha256": "106b88d0985300dbcb231cb04c2de0e528ed69fec6a4e6d4c507d1164b0b5145"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/geometry.ts",
+      "sha256": "3338822b1c8760570bdd2ada7cd620a5890dc515960e6bbfbf76760a33834708"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/math.ts",
+      "sha256": "595f826ab19f10183ef5c6149d196781dcd0d79ff58b123af9a260eb9d5f4f3e"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/measures.ts",
+      "sha256": "20547988463e32c400e01e4b9b663d1c30ebe6ca233c47ca62eb0890f4d13e39"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/ratios.ts",
+      "sha256": "08f19379e660687bfd6606b041b796b9adb8410560c80cd14237eb7f09d14c8c"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+      "sha256": "af7c59a9c2076ff460d1acf888f9b327de29bfecd3ac1cf24d16ff0ce588633d"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/solids.ts",
+      "sha256": "530a83a7b6e7dc5755da060e869d761051ccfe7b8f1240112165c6af0416fef2"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/transforms.ts",
+      "sha256": "3ea5e7d6d2e9280b34c2d0a689d649942cf08dffbce3b79f15f1ba93613d3e75"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/elementary/two-quantities.ts",
+      "sha256": "f97a9a742cf96e8dcd0edb2c12094951bce2627cdd73e9b6f4c37418c5e5c5bc"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/advanced-equations.ts",
+      "sha256": "e3b2d086384e042db5ccc57f2ca37ae68fef2935ca2d76c77d93067334a751a4"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/advanced-functions.ts",
+      "sha256": "bfe1a246a26e6df2152421d14db9c69591beffda4633bf4eb89ae83a3c70e09d"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/advanced-sequences.ts",
+      "sha256": "edcc36adcaf42689e0d6b758cddb300b171e4741095a83f44b28b47202fa93e2"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/advanced-triangles.ts",
+      "sha256": "a27a70aa8269e8e52ab17470c83d7931ff2ccc2742b15b5e8d84404331606a0e"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/combine-tools.ts",
+      "sha256": "c760d89ed4ac53b52f6992d103a7cfe673045fdf9627cbf393d43e2bac503443"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/equation-given-summary.ts",
+      "sha256": "899dd294d0bdfcf05ce3ab47157347f975f84ea501e49897b693c17b079f0a2d"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/equations-family.ts",
+      "sha256": "44cf95f64c70044e890d6586beebe1ca785e62af6b458ffcf6da72ae1c9eace0"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/equations.ts",
+      "sha256": "4cef4fe6e7778badeed0867ae6c8f605971c70eefaadae2204df17f332845881"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/function-given-summary.ts",
+      "sha256": "407670131b0564637666ccf6761f7fac37af7036af1d9be096c1e8e1bb4761ec"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/functions-family.ts",
+      "sha256": "d5a7cd5402cbfacbf869f2da2fd37d7156e88a0202b5ccc8f1a2a35039d67d43"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/functions.ts",
+      "sha256": "14696418f715197c55d76c4aa18fe64eddbb47bbd800875c8b3904a096842266"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/intervals.ts",
+      "sha256": "4c9a1e470448a0b20fd51d07ae9976f3a3f9868974dd09b6dcbc1c611157df8b"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/math.ts",
+      "sha256": "8e2fb553952aafab6ab2a1c861f4903d7c3547ea9c09194ffc77816227ae0e08"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/number-given-summary.ts",
+      "sha256": "d5cc97f885fd72ce147f0544d1a251887154ad009f6836d1b95110b4d20fcef3"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/numbers.ts",
+      "sha256": "43d2b6d8d3605abf88b4ab86a3fba3669b45c4aded872320ef2ec1b503209036"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/plane.ts",
+      "sha256": "311fb0131b39911bd085daec5cb153b476b0a6f279efac089b1e016052e51588"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/polynomial-math.ts",
+      "sha256": "ccdd20636b3e381dc80aa11a9a4a06b3f6c6c3ee828e324df5b73dba0f406182"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequence-given-summary.ts",
+      "sha256": "0f91d7af1c06346e9ecf616b5e99cf9ef1a72caaf2189ee650dd6bce8bfda7d6"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences-family.ts",
+      "sha256": "a1554fb99c2efbc927fa5ed468b8567101dc5d1de01e06794ee76358426a1309"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+      "sha256": "8705eb9e0a757a36ac9a7924a9cddbd3e5a2c3ad97a89c1dd9180c5148392fa1"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/shared.ts",
+      "sha256": "8ca15e82fa434877001094fd0550e81668ddbe957a914b73113950597fc19b18"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/triangle-given-summary.ts",
+      "sha256": "3cb459606bc4b50cb5b0d3e6980fb10b549a8697abdb416bb76b437ffa9c3af0"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/triangles-family.ts",
+      "sha256": "a841a0580fdd65c30a51b55463a6c5726aaa3ce86e42fba902f32446930b7287"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/algebra/triangles.ts",
+      "sha256": "d18039d4dd66be29dd273b6bb1abecf8cefc833f53b15ab4506587ba4875a5e2"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/budget.ts",
+      "sha256": "cb9d241f8e5521db1700aacb191c8036292c819b847c02b253d98129bdf9497a"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/cards.ts",
+      "sha256": "f6ac4cd640d6a928faa59ef5e8157529eb0ea72db66453b8bf55e98e1000da84"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/combinatorics.ts",
+      "sha256": "ffa97e32912996a7ba24a666577454784b4499a437cf9bd431de22ac374eeee0"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/common.ts",
+      "sha256": "bb0c0c9bbcbc127e4454d03656456854cd844757602ec171053d470f809dda4f"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/consumer.ts",
+      "sha256": "f27fbb44ac670c1e94ab33653232c6fe4a3dd91c748ab395e0a89afca9bfd4aa"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/data.ts",
+      "sha256": "14c89103f30d2267338586d6a5b86116cc30fe23e9b3692352fbc484931e9df5"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/dice.ts",
+      "sha256": "2af3dce88800e59ce8386da9dd3145713c8f81756e02e80fabbe7632ef285c27"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/enumeration.ts",
+      "sha256": "4595429befe00b1ed4943efc2f5d2a5d46e87843246f707b30b5aa796f2d28b0"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/finance.ts",
+      "sha256": "079d936f49290ca6a12de113b08cba8469c95675b0c8a78af2639f1b6a84c4d4"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/logic.ts",
+      "sha256": "085ab3a3c8aa417a571c348df8953205cbf84ab6b6ada23459c543d9f627ea7e"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/matching.ts",
+      "sha256": "ff277853d2474cd2531b742d5ecaa3534273eb1091d50854031b68c5e1fd170b"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/probability.ts",
+      "sha256": "86f224b1e9921f488ad62f3c05262dfd44a1ed7647c3d561e6d4b0ad74c28696"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/reasoning/processes.ts",
+      "sha256": "55566164bf8b818a153009af5df9320732eb613bf02642b11c7eeae0dec3b462"
+    },
+    {
+      "path": "apps/missao-saber/src/features/labs/runtime/types.ts",
+      "sha256": "b89cf658ab113fa2c19f961064040fc03bbf2413a68ea55dfe8004b12a282f35"
+    }
+  ]
+}

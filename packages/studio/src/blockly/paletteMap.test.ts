@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'bun:test'
 import { FULL_LEARNING_PROFILE } from '../core/levels'
+import { cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
 import { gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import { gameKitToolboxCategory } from '../official-extensions/game-2d-advanced/blocks'
 import { gameThreeDToolboxCategory } from '../official-extensions/game-3d/blocks'
 import { gameKit3DToolboxCategory } from '../official-extensions/game-3d-advanced/blocks'
+import { multiplayerToolboxCategory } from '../official-extensions/multiplayer/blocks'
 import { trainingGameToolboxCategory } from '../official-extensions/training-game/blocks'
 import { world3DToolboxCategory } from '../official-extensions/world-3d/blocks'
 import { SERVER_BLOCK_CATALOG } from './blockCatalog'
@@ -38,7 +40,9 @@ const toolbox = buildCoreToolbox(
     gameThreeDToolboxCategory,
     gameKit3DToolboxCategory,
     world3DToolboxCategory,
+    multiplayerToolboxCategory,
     trainingGameToolboxCategory,
+    cenaVivaToolboxCategory,
   ] as never,
   FULL_LEARNING_PROFILE,
 )

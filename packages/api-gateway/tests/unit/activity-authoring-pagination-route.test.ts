@@ -21,9 +21,6 @@ test('FAM27 point summary preserves staff-only authoring routing and never expos
   expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
   expect(registry.resolve('GET', `${path}/materials`, 'v1')).toBeUndefined()
   expect(
-    kidsMayAccess({ kind: 'parent', sessionId: id, authenticatedAt: 1 }, path, 'GET', id),
-  ).toBe(false)
-  expect(
     kidsMayAccess({ kind: 'student', sessionId: id, deviceId: id, grantId: id }, path, 'GET', id),
   ).toBe(false)
 })

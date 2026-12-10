@@ -9,7 +9,7 @@ export interface MoradaHouseRepository {
   get(userId: string, audience: CourseAudience): Promise<MoradaHouseRecord | null>
   compareAndSwap(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     expectedRevision: number,
     house: MoradaHouse,

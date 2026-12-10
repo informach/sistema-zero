@@ -1,12 +1,541 @@
 # CLAUDE.md — @sistemazero/institutions
 
-## Vira o serviço das escolas (04/12/2026)
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0038 e 0039)
 
-Não existirão clínica nem instituição parceira. Este serviço passa a ser a base do Sistema Zero
-Escola (frente `docs/implantacao/escola/README.md`): saem área de clínica e parceira, cortesia,
-código de inscrição e plano combinado; entram unidade, ano letivo, turma, contrato com vagas,
-cobranças, importação, recados e aula em sala. O nome técnico (`institutions`, schema e serviço
-Railway) continua. As seções abaixo sobre clínica, parceira, código e cortesia são histórico.
+`POST /institutions/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`):
+o Auth chama direto, com o token interno e `x-consumer-id: auth` (`requireInternalConsumer`).
+`ProfileMergeInstitutionsPeerService` relê o propósito no Auth pela borda (`profileMergePurpose` no
+cliente do gateway, rota `auth-internal-profile-merge-purpose`). O repositório
+(`DrizzleProfileMergeInstitutionsRepository`) é sempre `withStaff`. As matrículas da turma de S vão
+para F (as abertas por `registrationsChanging`, a régua das vagas do E6); as mensagens do aluno, a
+inscrição antiga das famílias, os rascunhos e o plano das atividades e a agenda das oficinas também.
+A atividade recebida pelos dois é item (`institutions:activity:<atividade>`; "Escola" troca os
+resultados por um destinatário de passagem).
+⚠️ `profile_merge_receipts` é só da equipe: está em `TABLES` e em `STAFF_ONLY_TABLES` da bateria de
+isolamento, com as duas políticas (0039, custom) e o bloco no teste do journal.
+- **As decisões de autorização ficam em S** (`KEPT` do repositório, contadas em `kept` e no hash do
+  inventário): `enrollment_authorization_decisions` é append-only e nominal, e a 0013 tira UPDATE e
+  DELETE da equipe. O primeiro desenho as movia, e qualquer aplicação caía com 42501 (`permission
+  denied`) já no plano, com ou sem linha de S. Nunca dê UPDATE nessa tabela a ninguém para a junção.
+- **Repetição:** a aplicação e a volta pegam a trava da junção
+  (`institutions-profile-merge-run:<runId>`) dentro da transação e releem o recibo com `for update`:
+  o mesmo pedido (também em paralelo) devolve o recibo gravado; a volta da troca dos resultados
+  (`undoSwap`) roda uma vez só (a linha travada em `applied`). Um inventário diferente fora da
+  transação confere o recibo de novo antes de recusar com `PROFILE_MERGE_CHANGED`.
+- **As vagas do E6 na repetição:** o recibo repetido acerta as vagas de novo pelo livro
+  (`seatRegistrations` com as matrículas abertas do livro; S pode perder a vaga na aplicação, F na
+  volta). Repetir não muda nada no Members; a aplicação que gravou e caiu antes do acerto se cura na
+  repetição do Auth.
+- **Itens demais:** acima de `PROFILE_MERGE_ITEM_MAX`, 409 `PROFILE_MERGE_TOO_MANY_ITEMS`.
+- **Apagamento:** o serviço das escolas não tem par da exclusão da criança nem purga de conta (com
+  histórico escolar, o Auth manda a exclusão à revisão da equipe). Por isso a volta deixa o livro
+  enxuto (`profileMergeSlimLedger`: sai cada cópia de linha, fica só a escola, o cadastro e a
+  situação das matrículas abertas, para a repetição acertar as vagas). A junção pronta guarda o livro
+  inteiro (a volta da equipe precisa dele).
+- Provas: `tests/application/profile-merge-peer.service.test.ts`,
+  `tests/unit/profile-merge-ledger.test.ts`; Postgres real: os dois casos do lote M em
+  `tests/db/isolation.test.ts`.
+
+## O ranking da turma (07/12/2026, trilhas por faixa, lote G1b)
+
+- **Rotas:** `GET /institutions/space/:id/school/classes/:classId/ranking` (app Escola, a régua das
+  telas de turma da A3: a professora só nas turmas dela, outra turma é 404; gestão e coordenação em
+  todas) e `GET /institutions/school-student/class-ranking` (tablet, a turma da matrícula ATIVA do
+  perfil do crachá; o perfil fora da matrícula é corrigido pelo Auth uma vez).
+  `class-ranking.routes.ts` e `InstitutionSchoolClassRankingService` (usa a transação da atividade;
+  porta nova `findYear`). Na borda: `institutions-space-school-class-ranking` e
+  `institutions-school-student-class-ranking` (15 s), e o `GET` exato na política do crachá
+  (`kids-access-policy.ts`).
+- **Resposta:** desligado (`classes.ranking_enabled` falso) = `{enabled: false}` e nada mais, sem ir
+  ao Members. Ligado = `{enabled: true, className, monthKey, entries}`, na ordem e com as posições do
+  Members (`POST /members/internal/class-ranking`, contrato no core; quem pode aparecer decide lá).
+  Linha: `{position, xp, firstName}`, com `firstName` = apelido do crachá (`schoolBadgeNickname`,
+  "Ana S.", o do mural); o tablet leva só `isMe` (nenhum id nem nome completo); a equipe leva
+  `enrollmentId` e `name` (o cadastro, como na lista da turma).
+- **Turma vigente** (a régua do T3): turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo),
+  escola não encerrada. Fora disso a equipe recebe 409 `SCHOOL_CONFLICT`; o tablet, `{enabled: false}`.
+- **Quem vai ao Members:** só as matrículas `ativa` com perfil. Turma sem nenhum: lista vazia do mês,
+  sem chamada. Mais de 60 (o teto do contrato; a turma cabe 40, então é dado torto): 503 com log
+  `institutions.class_ranking.too_many`, nunca um corte calado.
+- **Members fora, recusando ou torto** (formato do core, perfil não pedido ou repetido): 503
+  `CLASS_RANKING_UNAVAILABLE`, nunca a lista vazia.
+- Provas: `tests/application/institution-school-class-ranking.service.test.ts`,
+  `tests/integration/class-ranking-routes.test.ts` e o caso G1b do `gateway-client`.
+
+## A faixa etária da turma (07/12/2026, trilhas por faixa, lote T3)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`.
+- **Colunas:** `classes.age_band` (obrigatória; CHECK `classes_age_band_check` com
+  `SCHOOL_CLASS_AGE_BANDS`, sem `realizador`) e `classes.ranking_enabled` (padrão falso). Migration
+  `0036`: coluna nula, preenchimento pelo ano escolar (a régua de `suggestedSchoolClassAgeBand`, que um
+  teste confere lendo o SQL) e só então `NOT NULL`. ⚠️ Todo `insert` cru em `classes` (bateria SQL)
+  precisa dizer `age_band`.
+- **Serviço:** `createClass` usa a faixa sugerida quando não vem; `ageBand`/`rankingEnabled` errados
+  dão 400 `SCHOOL_INVALID`. `updateClass` muda os dois. A faixa vale para o aluno enquanto a turma
+  está vigente, em casa também (o members compõe com `effectiveAgeBand`).
+- **Leitura do members:** `POST /institutions/internal/profile-class-bands`
+  (`profile-class-bands.routes.ts`, `requireInternalConsumer('members')`, `private, no-store`; gateway
+  `institutions-internal-profile-class-bands`, HMAC só do members). `ProfileClassBandsService` valida
+  com o zod do core e responde na ordem pedida; `DrizzleProfileClassBandsRepository` (`withStaff`,
+  índice parcial `class_enrollments_profile_idx`):
+  - vigente = matrícula `ativa`, turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo) e escola
+    não `encerrada`; em duas escolas, a ativada por último;
+  - piso = a matrícula que chegou a ser ativada, num ano que COMEÇOU (`ativo`/`encerrado` com o
+    primeiro dia passado), terminada depois do primeiro dia e em que algo terminou de verdade (a
+    matrícula, a turma, o ano ou a escola). ⚠️ Nunca "não vigente": a turma do ano seguinte, ainda
+    `planejado` (o `move` da virada), não é piso. Vale a que terminou por último; o fim de cada uma é
+    o primeiro que aconteceu, nunca depois de agora (`least` entre o fim da matrícula, o fim da
+    turma, 0h do dia seguinte ao fim do ano em São Paulo e, na escola encerrada, o `updated_at` dela,
+    porque a escola não guarda a data do encerramento).
+  - Só saem ids, a faixa e o último dia do ano letivo (`endsOn`, para o members mostrar até quando a
+    faixa da turma vale): nunca nome, turma por nome ou escola por nome.
+  - ⚠️ A matrícula encerrada some com a retenção de 90 dias (`delete_after`), e o `profile_id` só é
+    gravado nas matrículas abertas (E5): o piso que vale para sempre é o que o members guarda no
+    retrato da faixa (que nunca desce), não esta leitura.
+- **Editar a faixa:** depois do último dia do ano letivo (ou com o ano encerrado), `updateClass`
+  recusa trocar a faixa (409 `SCHOOL_CONFLICT`): ela é o piso de quem passou pela turma.
+- **Até uma faixa acima da sugerida (proteção do menor, decisão de 07/12/2026):** `createClass` e
+  `updateClass` só aceitam `allowedSchoolClassAgeBands(grade)` do core (a sugerida pelo ano escolar,
+  qualquer uma abaixo ou a logo acima). Fora disso, 400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`
+  (`SchoolClassAgeBandTooHighError`, código no core) com a frase "Neste ano escolar (1º ano), a faixa
+  da turma vai até Explorador: …". O ano escolar não muda depois de criada a turma, então a mudança
+  confere pelo `grade` gravado. A régua vale na ESCRITA: a turma gravada antes fora do limite continua
+  legível, e só a faixa nova é conferida (renomear ou repetir a própria faixa passa; descer para dentro
+  do limite pode). O motivo: uma turma de 5 anos marcada Construtor dava à criança Zappy e Pensa em
+  casa.
+- Entre escolas não há trava de uma matrícula por aluno (a recusa revelaria a outra escola); dentro
+  da escola, `class_enrollments_open_uq` já garante uma aberta por cadastro.
+
+## Gravação das turmas online (06/12/2026, oficinas da escola E-8)
+
+- **Coluna:** `workshop_schedules.recording_retention_days`, migration `0035`.
+  - CHECK: nulo, ou de 1 a 90 com formato diferente de `onsite`.
+  - O `INSERT` da tabela inteira já vale para o papel `institutions_tenant`.
+- **Agendar e reagendar:** aceitam `recordingRetentionDays` (core `recordingIssue`).
+  - No reagendamento, ausente mantém o valor anterior e `null` desliga.
+- **Sincronização:** `syncSchedule` manda `recordingPolicy` ao Members. Cada família autoriza no
+  Família.
+
+## O módulo Oficinas no contrato da escola (06/12/2026, proposta Família, oficinas da escola E-1)
+
+Decisão da direção: as oficinas da escola são um **módulo do contrato**, com o preço do contrato (sem
+tabela à parte). O módulo não empresta licença: cada aluno precisa da própria vaga.
+- **Core** (`institutions/school.ts`): `SCHOOL_MODULES` ganhou `'oficinas'`; `SchoolWorkshopLimits`
+  (`educatorsPerUnit` 1 a 4, monitores incluídos; `simultaneousRooms` só 1 por enquanto; `formats`
+  entre `onsite` até 40, `guided_group` até 8 e `classroom` até 40; `studentsPerEncounter` até o teto
+  do maior formato escolhido; `endsOn` opcional, dentro do contrato). A régua é
+  `schoolWorkshopLimitsIssue`; `schoolWorkshopLimitsOf` guarda na ordem da régua, com o fim ausente
+  como `null`; `schoolWorkshopStudentsFor` dá o teto de um formato.
+- **Banco:** `0025_school_workshop_limits` (gerada): `contract_modules.workshop_limits` jsonb e a
+  CHECK `contract_modules_workshop_limits_check` (os limites existem só nas Oficinas, e elas sempre os
+  têm, como objeto). A bateria `tests/db` prova as recusas.
+- **Serviço e rota:** o `PUT …/contracts/:id/modules` aceita `workshopLimits` em cada item; o serviço
+  recusa limites fora das Oficinas e confere a régua contra o contrato. A troca é da lista inteira.
+  Por isso o Admin manda os outros módulos como estão (`otherModulesPayload`), tanto na aba Oficinas
+  quanto na das Bibliotecas: antes, salvar a biblioteca apagaria as oficinas.
+- **Admin:** aba "Oficinas" no bloco da escola (`school-workshops.tsx`).
+- **E-2, a delegação de educador (06/12/2026):** régua no Core (`school-workshop-delegations.ts`:
+  ações `select_content`/`schedule`/`conduct`/`assist`/`review_recording`, rótulo professor, tutor
+  ou monitor, turmas, formatos dentro dos contratados, vigência dentro das Oficinas; sem fim vale até o
+  fim delas). Banco: `0026_e2_educator_delegations` (gerada; CHECKs das listas e das datas, um único
+  parcial de uma delegação em aberto por pessoa) e `0027_e2_educator_delegations_rls` (custom: o
+  espaço lê, concede e muda SÓ `revoked_at`/`revoked_by`; nunca apaga). Serviço
+  `InstitutionSchoolWorkshopsService` (gestão e coordenação, pela porta `SchoolAccess.write`): a
+  pessoa precisa ter o convite aceito; o teto de educadores conta quem tem delegação ativa ou
+  agendada, sob a trava `lockDelegations`. Rotas em `school-workshops.routes.ts`:
+  `GET|POST …/school/educator-delegations` e `POST …/:delegationId/revoke`. A rota interna
+  `POST /institutions/internal/school-workshops/authority` (só o HMAC `members`) responde sim ou não
+  à autoridade de hoje (delegação ativa, ação, turma ativa, formato contratado, pessoa ainda na
+  equipe, Oficinas em vigor). O Members passa a perguntar a cada operação no E-5. **Ainda não:** o
+  aviso imediato ao Members na revogação (encerrar lease e mídia pelo `onPermissionsChanged`) entra
+  com a turma da escola no E-5; até lá não há turma da escola para encerrar.
+- **E-3, a escolha do conteúdo (06/12/2026):** régua no Core (`school-workshop-offerings.ts`). Os
+  cursos aptos vêm do Members (`GET /members/internal/school-content/workshop-courses[/:courseId]`,
+  só o HMAC `institutions`): cursos AO VIVO das crianças, publicados, com 1 a 24 aulas; o presencial
+  só com a qualificação no tablet. O serviço corta os formatos que o contrato não tem. A oferta
+  (`workshop_offerings`, migrations `0028_e3_workshop_offerings` gerada e `0029_…_rls` custom) guarda
+  o curso, o formato, o título, as orientações e o recorte das aulas NA ORDEM do curso, com os
+  títulos do momento. Campo a mais (blocos, partes, regras) é recusado com
+  `SCHOOL_WORKSHOP_CONTENT_ONLY_PUBLISHED`. O curso não muda (o RLS nem deixa); cada mudança sobe a
+  versão (`PATCH` na versão vista, 409 na velha); arquivar, nunca apagar. Quem escolhe: gestão,
+  coordenação ou o professor com a delegação `select_content` ativa no formato. A leitura do Members
+  roda SEMPRE fora da transação. Rotas: `GET …/school/workshop-courses`,
+  `GET|POST …/school/workshop-offerings`, `PATCH …/:offeringId`, `POST …/:offeringId/archive`.
+  **Ainda não:** atividade da biblioteca como conteúdo de oficina (a turma ao vivo é de curso).
+- **E-4, a agenda e a reserva (06/12/2026):** régua no Core (`school-workshop-schedules.ts`): um
+  encontro por aula do recorte, na ordem, de 1 min a 4 h, no futuro, dentro do contrato e do período
+  das Oficinas (dia de São Paulo), 1 a 4 pessoas conduzindo. Banco: `0030` (índice único
+  `workshop_offerings (id, institution_id)`, gerado À PARTE: no mesmo arquivo o drizzle-kit criava a
+  FK antes do índice), `0031_e4_workshop_schedules` (gerada; FKs compostas da oferta e da turma da
+  mesma escola) e `0032_…_rls` (custom: o espaço muda só a situação). O serviço confere quem agenda
+  (gestão, coordenação ou a delegação `schedule` na turma), a turma ativa com a lotação dentro do
+  teto do formato e a delegação `conduct` de cada pessoa até o dia do último encontro; sob a trava
+  `lockSchedules`, o choque (`schoolWorkshopScheduleClash`: a mesma turma, a mesma pessoa, o teto de
+  salas simultâneas) tem um vencedor. Reagendar cria uma linha nova (`previous_id`, versão + 1) e
+  marca a anterior `reagendada`; cancelar marca `cancelada`; nunca apaga. Rotas:
+  `GET|POST …/school/workshop-schedules`, `POST …/:scheduleId/reschedule` e `/cancel`.
+  **Ainda não:** o choque com outra escola ou com as oficinas oficiais (a mesma pessoa em dois
+  lugares) é do Members, no E-5; o aviso às famílias e o ICS também.
+- **E-5, a turma do live (06/12/2026):** depois de gravar a agenda (criar, reagendar, cancelar), FORA
+  da transação, o serviço monta o comando (`LiveSchoolWorkshopCommand` do Core `live`: a primeira
+  agenda da cadeia como `rootScheduleId`, a versão, o curso da oferta, quem conduz com o rótulo e só as
+  ações do live da delegação, os alunos ATIVOS da turma com perfil) e chama o Members
+  (`POST /members/internal/school-workshops/materialize|cancel`, HMAC `institutions`). O resultado
+  fica na agenda (`materialization`: `pending` com o Members fora, `done` com a turma e quem ficou sem
+  vaga, `refused` com a frase), coluna da `0033` (gerada) com a permissão da `0034` (custom).
+  `POST …/workshop-schedules/:scheduleId/sync` tenta de novo (quem agenda). **Ainda não:** um ciclo
+  que retome as pendentes sozinho; o aviso às famílias e o ICS.
+- **Ainda não feito (E-6 em diante):**
+  a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
+  do app Escola e carga de 40 alunos.
+
+## O mural da escola (06/12/2026, lote C4)
+
+`InstitutionSchoolWallService` é a autoridade do mural e o único caminho até o hub e o Members
+(`gateway.client.ts`, HMAC `institutions`). O aluno do crachá
+(`/institutions/school-student/wall*`, `schoolWallStudentRoutes`) pela matrícula ativa de agora: o
+segmento (`schoolWallSegmentGrades`), a turma e os próprios envios, só com o apelido do crachá. A
+equipe (`/institutions/space/:id/school/wall*`, `schoolWallSpaceRoutes`): o professor só nas turmas
+dele, ler pelo convite aceito, decidir pelo vínculo no Auth e com a escola em uso. A atenção conta
+por turma (`classes`, a turma de agora do autor). Revisão do C4: a atenção e o `pendingCount` vêm da
+conta exata do hub (`countSchoolWall`), com o jogo que mudou; o tablet segue lendo até
+`SCHOOL_WALL_PAGE_SCAN_MAX` páginas quando a conferência esvazia uma página e devolve o cursor; o
+cursor torto é 400; "Meus" pede `latestPerGame`; só aprovar lê a fonte no Members, e a resposta da
+decisão sai do envio gravado (sem ler o Members de novo). Toda leitura confere as fontes no Members e
+valida as respostas do hub contra a autoridade mandada. Erros em `domain/school-wall.ts`
+(`SchoolWallError`). Sem tabela nova aqui. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+**Revisão final.** Escola pausada: a equipe tira do mural e recusa ("não aprovar"), mas não aprova
+(`staffScope(..., 'remove')` e `SchoolAccess.teach(..., { whilePaused: true })`, com o vínculo no Auth,
+o convite e as turmas do professor). ⚠️ `wallStudents` não tem teto: a autoridade inteira; o serviço
+divide os autores em lotes de `SCHOOL_WALL_AUTHORS_MAX` (`authorBatches`), junta as páginas na ordem
+do hub (o cursor seguinte é `schoolWallCursorAfter` do último entregue) e soma as contas; decidir manda
+só o autor do envio. Provas: os casos "revisão final" do serviço e de `tests/db/isolation.test.ts`.
+
+## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
+
+- Rota interna nova `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor
+  `members`, em `school-access.routes.ts`): `studentLessonAssignment` responde só
+  `{assigned, assignmentId}`, sempre 200. Sim só com a atividade ABERTA da Jornada
+  (`jornada_aula`) para a aula, recebida numa matrícula ATIVA do perfil na escola da sessão. O
+  rascunho, a encerrada, o colega e a outra escola dão não. O perfil fora da matrícula é corrigido
+  pelo Auth uma vez. Porta nova do espaço: `receivedLessonActivity` (a política de linha filtra a
+  escola). Provas: `school-student-routes` e o caso C2 de `tests/db/isolation.test.ts`.
+
+## A escola do filho para a família (05/12/2026, lote F)
+
+- `GET /institutions/family/children/:profileId/school` (`familySchool`): as matrículas ATIVAS do
+  perfil, com a escola, a turma, quem dá aula e as atividades que ele recebeu (sem o rascunho, sem
+  os colegas, sem o resultado). O Auth decide antes (`assertFamilyChild`, também nos recados do E4):
+  a dona do perfil (`profileOwnership`) ou, revisão do lote F, quem acompanha com a sessão de
+  responsável de agora (`familyGuardianSession`, o `guardianSessionFromGatewayHeaders` do core) e
+  `read_progress` na guarda de agora (`guardianAuthorization` →
+  `/auth/internal/guardian-authorization`, rota da borda `auth-internal-guardian-authorization`, só
+  do consumidor `institutions`). A decisão é conferida contra o pedido (usuário, sessão, perfil,
+  permissão, validade de até 2 s); fora disso, 502. Sem a sessão de responsável (suporte), só a dona.
+- `POST /institutions/family/children/:profileId/school-sync`: depois do resgate do bilhete, as
+  matrículas passam a apontar o perfil que o Auth diz ser o de agora (`syncProfileLinks`, todas as
+  escolas, com as vagas do E6; repetir não muda nada). A dona ou quem acompanha com
+  `organize_activities` (a mesma permissão que o Auth confere no resgate); a sessão de suporte é
+  recusada.
+- Provas: `institution-school-activities.service`, `activities-routes`,
+  `institution-school-access.service` e o caso F de `tests/db/isolation.test.ts`.
+
+## O tablet da escola (05/12/2026, lote K)
+
+- `assignment_messages.kind` (`recado` | `ajuda`, migration gerada `0024_k_recado_ajuda`): o
+  "Chamar a professora" do tablet é um recado do aluno marcado. CHECK: só o aluno chama. A `0023`
+  não deixa o espaço mudar a coluna. `studentHelp` (pela rota de recados do aluno com
+  `kind: 'ajuda'`) devolve o chamado aberto quando a professora ainda não leu (200).
+  `unreadActivities` conta os chamados (`helpCalls` na atenção do P1).
+- Rota interna nova `POST /institutions/internal/school-student/recipient` (só o consumidor
+  `members`, em `school-access.routes.ts`): `studentRecipient` confirma quem recebeu a atividade da
+  biblioteca (matrícula ativa, `recipientId`, revisão presa) antes de o Members gravar a tentativa
+  da escola. O perfil fora da matrícula é corrigido pelo Auth uma vez.
+
+## As telas do professor no app Escola (05/12/2026, lote A3)
+
+- `GET …/school/my-classes` devolve a vista inteira de cada turma (`SchoolTeacherClassView` estende
+  `SchoolClassView`: a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem dá aula junto),
+  mais `schoolYearLabel`.
+- `GET …/school/implantation` abre ao professor só com os encontros (as contas feitas sobre eles); a
+  gestão e a coordenação seguem lendo tudo.
+- Rota nova `GET …/school/classes/:classId/students` (`activities.classStudents`): as matrículas
+  abertas da turma (nome, situação, se o perfil existe). A professora só nas turmas dela (outra turma é
+  404); a gestão e a coordenação, todas.
+- Revisão da A3: rota nova `GET …/school/attention` (`activities.attention`, o "Pede sua atenção" do
+  P1). Só nas turmas da própria pessoa (`teacherClassIds`, também para quem é gestão ou coordenação):
+  as abertas (`listActivities`) e as encerradas com recado de aluno sem ler (porta nova
+  `unreadActivities`, as contas antes do teto e depois a vista), até
+  `SCHOOL_ATTENTION_MAX_ACTIVITIES` (20) de cada. Na biblioteca, os trabalhos para olhar saem das
+  tentativas `ready_for_review` no Members (uma leitura por atividade, juntas, depois da transação;
+  sem leitura, `toLook: null` e `progressUnavailable`). Só volta a atividade que pede alguma coisa.
+  O fake `schoolAttempts` filtra pelo `assignmentId` quando a tentativa tem um.
+- Testes: `institution-school.service`, `institution-school-activities.service`, `activities-routes`,
+  `school-routes` e os casos do `myClasses` e da atenção (revisão) em `tests/db/isolation.test.ts`.
+  Detalhes: `docs/implantacao/escola/README.md`, A3.
+
+## O convite pelo app Escola e a equipe da escola (05/12/2026, lote A2)
+
+- **Link do convite.** `ESCOLA_URL` (env opcional, sem loopback em produção; vazia ou só com espaços
+  vale como ausente): o convite da equipe de uma escola leva a `<ESCOLA_URL>/convite/instituicao?token=`
+  (G1 do app Escola). Sem ela, o link segue na `COMMUNITY_URL`, como antes
+  (`InstitutionPeopleService.inviteBase`). A consulta pública devolve `expiresAt` (opcional no core).
+  - No Railway, o nome NÃO está na lista do `institutions` em `.railway/variables.ts`: entra com o
+    portão do serviço `escola` (`.railway/staging-gates.mjs`, `variables.institutions`), só com
+    `ESCOLA_SERVICE_ID`. Criar no painel na ativação do `escola`, antes da variável de repositório
+    (ordem em `docs/implantacao/escola/README.md`, A1).
+- **A equipe pelo app (G6).** `InstitutionSchoolPeopleService` + `school-people.routes.ts`, no espaço
+  da escola: `GET …/school/people` (gestão e coordenação) e `POST …/school/invitations`,
+  `…/:invitationId/resend` e `/revoke` (só a gestão, `SchoolAccess.manage`: o papel conferido no Auth
+  na hora). Depois da porta, o `InstitutionPeopleService` de sempre (limite de professores, 14 dias,
+  e-mail). Ninguém tira a si mesmo (`SCHOOL_PEOPLE_SELF_REMOVAL`). Teste:
+  `tests/integration/school-people-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`, A2.
+  - Revisão: as escritas vão com `actingAs` (`TenantActingMember`, a gestão de quem age). A fábrica do
+    espaço (`tenantRepositoryFactory(db)(id, actingAs)`) confere em CADA transação, antes do trabalho,
+    o convite aceito de gestão (`StaffActorLeftError`, 403). Quem é tirado da gestão entre a porta e a
+    escrita não grava nada. O Admin (equipe do Sistema Zero) segue sem `actingAs`. Prova no Postgres:
+    `tests/db/isolation.test.ts` ("agindo pela gestão").
+
+## As turmas no bloco da escola do Admin (05/12/2026, lote G)
+
+`GET /institutions/admin/institutions/:id/school` traz `classes` (`SchoolAdminClassView`: o ano
+letivo, o nome, a série, a situação e os alunos com matrícula aberta), do ano mais novo para o mais
+antigo e por nome. A leitura é `SchoolStaffRepository.classSummaries`, pela porta da equipe
+(`withStaff`, filtro pela escola pedida). O Admin escolhe nelas as turmas da Biblioteca Escolar.
+Sem rota nova e sem mudança na borda. Detalhes: `docs/implantacao/escola/README.md`, seção G.
+
+Revisão do G: a lista da equipe (`GET /institutions/admin/institutions`) traz `school` em cada
+escola (`SchoolAdminListItemView`; `null` na clínica e na parceira antigas): a situação do contrato
+que a página mostra, as vagas do em vigor, as matrículas ativas e as cobranças em aberto e vencidas
+(o dia de São Paulo). `InstitutionSchoolAdminService.summaries` chama
+`SchoolStaffRepository.summaries`, três leituras de conjunto pela porta da equipe (nunca uma por
+escola); a rota só monta quando o `schoolAdmin` está ligado no servidor. A chave da nota fiscal
+precisa terminar em `.pdf` (`schoolInvoiceKeyRefusal` do core); a já gravada não é conferida.
+
+## As vagas e as licenças no Members (05/12/2026, lote E6)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6). `SchoolLicenseSyncService`
+(`application/school-license-sync.service.ts`) espelha no Members o contrato, as vagas e a Jornada do
+professor, SEMPRE depois de gravar e fora das transações, e nunca lança (log
+`institutions.school_license.*_failed`). Leituras pela porta do espaço em
+`school-licenses.repository.ts` (`withInstitution`). Ganchos: contrato (Admin: mudar, ativar, aviso,
+encerrar, bibliotecas), matrícula (ativar, encerrar, mudar de turma), perfil ligado
+(`applyLinks` no acesso: lê antes e depois e solta o provisório), fechar o ano (`yearClosing`) e
+equipe (aceite e retirada nas escolas). O cliente da borda ganhou `putSchoolContract`,
+`putSchoolSeats` e `putSchoolStaff` (PUT assinados). O resultado da aula da Jornada manda
+`assignedSince` (quando cada aluno recebeu) e mostra "Feita antes" quando a família deixa.
+Revisão da E6: a Jornada do professor só existe com um contrato ativo ou em aviso (`staffChanged` manda
+fechar sem ele; `contractChanged` chama `resyncStaff`, que abre a equipe de agora com um contrato em
+vigor e fecha sem nenhum; a equipe vem de `activeStaff`, os convites aceitos). A retirada fecha a
+licença antes de sincronizar com o Auth e lendo os convites direto (`staffLeft`); a repetição de uma
+retirada já gravada fecha de novo. O `assignedSince` fica no máximo no corte (`until`): o relógio do
+banco à frente do processo fazia o Members recusar o pedido inteiro.
+
+## O aluno da escola, o bilhete, o tablet e o crachá (04/12/2026, lote E5)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). O Auth guarda o perfil
+provisório, o bilhete, o tablet, o crachá e a sessão; este serviço pede pela borda (`SchoolAccessGateway`
+no `gateway.client.ts`, rotas `/auth/internal/school/*`) e guarda só o `profile_id` das matrículas.
+Sem migration.
+- **Ativar** (`InstitutionSchoolStudentsService.activate`, dep `profiles`): depois da transação, o
+  perfil no Auth com o cadastro como chave e o `profile_id` nas matrículas abertas do cadastro
+  (`DrizzleSchoolProfileLinksRepository`, cada escola na transação dela). Auth fora: a matrícula fica
+  ativa sem perfil e ativar de novo (ou imprimir) tenta outra vez. **Encerrar** pede ao Auth o fim do
+  bilhete, do crachá e da sessão (falha só no log).
+- **Espaço** (`InstitutionSchoolAccessService`, `school-access.routes.ts`): `POST …/school/classes/
+  :classId/tickets` e `/badges` `{enrollmentIds?}` (gestão e coordenação, até 40 alunos com matrícula
+  ativa; os códigos só na resposta), `GET …/school/devices`, `POST …/school/devices/codes`
+  `{label, location?}` (quem trabalha na escola) e `POST …/devices/:deviceId/revoke`.
+- **Aluno no tablet** (`/institutions/school-student/activities[/:activityId/open|thread|messages]`):
+  `schoolStudent(headers)` exige `x-auth-kids-context: school`, a sessão, o perfil e
+  `x-auth-kids-institution-id` (a escola da claim, nunca da URL) e recusa perfil da família, suporte,
+  computador e sessão regular. Na falta da matrícula do perfil (a família ligou o perfil que já
+  tinha), `syncStudentProfile` pergunta ao Auth e corrige a matrícula, uma vez por pedido. Só no 404
+  do serviço: `studentActivities` lança `SchoolNotFoundError` sem matrícula ativa do perfil, e a rota
+  da lista devolve `[]` quando nem a correção acha (revisão do E5).
+- **Imprimir (revisão do E5):** os escolhidos vêm pelo id (`SchoolStudentsFilter.enrollmentIds`, a
+  turma e a situação ativa no banco), não recortados da lista por nome. Os perfis que faltavam vão ao
+  Auth 5 de cada vez; um que não veio, ou mais de 15 segundos, param antes de emitir (502).
+- Provas: `tests/application/institution-school-access.service.test.ts`,
+  `tests/integration/school-student-routes.test.ts`, os casos E5 de `gateway-client` e de
+  `tests/db/isolation.test.ts`.
+
+## A atividade da escola, os recados e a aula em sala (04/12/2026, lote E4)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E4). Vocabulário, vistas, a régua do
+texto, a janela do Zappy e o fio com o Members em `@sistemazero/core/institutions`
+(`school-activities.ts`, puro, roda no navegador).
+- **Banco:** `0021_e4_atividade_da_turma` (gerada: as colunas da atividade em `assignments`, as seis do
+  retrato do conjunto aceitando nulo e o único `(id, institution_id)` de `class_enrollments`),
+  `0022_e4_atividades_recados_aula` (gerada: `assignment_students`, `assignment_instructions`,
+  `assignment_threads`, `assignment_messages`, `class_sessions`) e `0023_e4_atividades_rls` (custom). O
+  espaço lê e grava as cinco e nunca apaga; em `assignment_messages` só muda as duas colunas de leitura
+  (`GRANT UPDATE (read_by_student_at, read_by_teacher_at)`), em `assignment_students` só a versão vista
+  (`GRANT UPDATE (seen_instruction_version, first_opened_at)`), e a instrução e a conversa só se
+  acrescentam.
+  Em duas gerações porque a FK composta de quem recebe precisa do único da matrícula antes.
+- **⚠️ A atividade da turma é a linha de `assignments` com `class_id`.** `assignments_legacy_check` e
+  `assignments_class_check` separam as duas: a tarefa antiga sempre com o retrato do conjunto; a
+  atividade com o conteúdo (`content_*`), `audience` e nada do conjunto. O repositório antigo
+  (`assignment.repository.ts`) filtra `class_id is null` em TODA leitura e escrita (`LEGACY`): a
+  atividade nunca entra na lista, no detalhe, no ciclo do resultado nem no bloco do Admin. O plano
+  combinado segue só como histórico (o CHECK não deixa virar atividade).
+- **Versão por aluno:** `assignment_students` guarda, de cada matrícula que recebeu, a revisão do
+  conteúdo e a versão da instrução de quando recebeu e a última versão que o aluno abriu. A revisão é
+  lida de novo no Members ao atribuir e fica presa; quem entra depois recebe a presa e a versão de
+  agora, só com a confirmação (`POST …/students`). `id` é o `recipientId` da origem
+  `institution_assignment` no Members.
+- **Portas** (`school-activities.repository.ts`): o espaço (`DrizzleSchoolActivitiesTenantRepository`,
+  `withInstitution`, o convite aceito conferido antes, como no E2; o que já existia vem do
+  `DrizzleSchoolTx`, agora exportado) e o sistema (`DrizzleSchoolActivitiesSystemRepository`,
+  `withStaff`: a rota interna filtra pela escola e pela turma; a família, pelo perfil que o auth
+  conferiu). Os cursores levam o `created_at` com os microssegundos (`to_char`), e encerrar a aula no
+  fim marcado grava `closed_at = closes_at` no próprio banco (o `Date` perderia os microssegundos).
+- **Quem age:** `SchoolAccess` ficou genérica na transação e ganhou `teach` (escrita de qualquer papel
+  de escola, todos conferidos no auth). A professora só alcança as turmas em `class_teachers` (escrever
+  numa turma que não é dela: 403; ler a atividade de outra turma: 404); gestão e coordenação, todas.
+  Ordem das travas: turma (`share`) e depois atividade ou aula (`update`).
+- **Serviço** `InstitutionSchoolActivitiesService`: atividade (criar, ler, listar, mudar, atribuir,
+  encerrar, quem entrou depois), resultado (evidências da aula ou tentativas da biblioteca, uma leitura
+  do Members por página, depois da transação), recados, aula em sala, a rota interna da regra do Zappy,
+  as costuras do aluno (`student*`, sem rota até o E5) e a leitura da família.
+- **Rotas** (`activities.routes.ts`): o espaço em `/institutions/space/:institutionId/school`
+  (`activities*`, `classes/:classId/session`, `sessions/:sessionId*`), a interna
+  `POST /institutions/internal/class-sessions/status` (`requireInternalConsumer(headers, 'members')`) e a
+  família `GET /institutions/family/children/:profileId/school-messages`. Erro novo: 409
+  `SCHOOL_CONTENT_UNAVAILABLE`. Revisão da E6: o perfil sem matrícula ativa na escola responde 404
+  `SCHOOL_PROFILE_NOT_IN_CLASS` (código no Core; o Members só lê esse 404 como "sem regra"). A borda pelo serviço ganhou `resolveSchoolContent` e `schoolAttempts`
+  (`InstitutionsGatewayClient`). Env nova: `CLASS_SESSION_MAX_MINUTES` (120, de 15 a 240; não vai ao
+  painel).
+- **Revisão do E4:** o mesmo `requestId` ao mesmo tempo relê numa transação nova a que venceu
+  (`SchoolConflictError.constraint === 'assignments_request_uq'`, vindo do `withConflicts`); o pedido de
+  uma tarefa antiga dá 409 com a frase. As leituras do Members (`lessonEvidence`,
+  `resolveSchoolContent`, `schoolAttempts`) têm o prazo `MEMBERS_READ_TIMEOUT_MS` (8 s, abaixo dos 10 s
+  da borda), não o `S2S_TIMEOUT_MS`. O "Da escola" do aluno filtra quem recebeu no banco antes do teto
+  (`receivedActivities`). Sem a leitura do Members, a linha do resultado sai `sem_leitura` e fica fora
+  das contagens.
+- Testes: `institution-school-activities.service` (fakes em `tests/fakes/in-memory-activities.ts`),
+  `activities-routes`, os blocos E4 de `gateway-client`, `env` e `migrations-journal`, e a bateria
+  (as cinco tabelas na `TABLES` e na semente; em `assignments` moram duas linhas semeadas por escola).
+
+## A matrícula na turma e a planilha da secretaria (04/12/2026, lote E3)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E3). Vocabulário, vistas, a leitura
+do CSV e a chave estável em `@sistemazero/core/institutions` (`school-students.ts` e
+`school-import.ts`, puros, rodam no navegador).
+- **Banco:** `0019_e3_matricula_importacao` (gerada: `import_batches`, `learner_registrations`,
+  `class_enrollments`) e `0020_e3_matricula_rls` (custom; o espaço tem `SELECT, INSERT, UPDATE` nas
+  três, nunca apaga). ⚠️ A matrícula na turma é `class_enrollments`, NÃO a `enrollments` antiga (a
+  inscrição da família pelo código, histórico; não conta mais nas vagas). Um cadastro por
+  `stable_key` (`ra:<número>` ou `nome:<nome sem acento>|<nascimento>`) e uma matrícula aberta por
+  aluno (únicos); FKs compostas para a turma, o cadastro, a planilha e o ano da MESMA escola.
+- **Vagas:** `used` = matrículas ativas (a vaga do G5), `reserved` = solicitadas (guardam o lugar).
+  Salvar a planilha cabe se ativas + solicitadas ficam dentro das vagas; ativar, se as ativas ficam.
+  O contrato (mudar as vagas ou ativar) nunca fica abaixo de ativas + solicitadas (`SchoolCounts`
+  traz `seatsReserved`).
+  Encerrar libera na hora. Tudo que muda vagas ou lugares de turma pega `lockSeats()` (trava de
+  transação por escola, `school-students.repository.ts`), também a mudança do contrato (depois da
+  trava dos professores). `studentsByClass` conta as abertas (o limite da turma).
+- **Serviço:** `InstitutionSchoolStudentsService` (prévia, salvar, descartar, alunos, ativar,
+  encerrar, mudar de turma, exportar o ano em CSV). O acesso ao espaço (convite aceito no banco,
+  vínculo no auth nas escritas) saiu do `InstitutionSchoolService` para `SchoolAccess`
+  (`application/school-access.ts`), usado pelos dois. Encerrar o ano (`updateYear`) encerra também
+  as matrículas abertas (`fim_do_ano`, `delete_after` = hoje + 90); a turma com matrícula aberta não
+  se encerra.
+- **Ordem das travas:** vagas → prévias vencidas (`skip locked`) → planilha (`update`) → ano
+  (`share`) → turmas do ano (`share`) no salvar; vagas → turma nova (`share`) → matrícula (`update`)
+  → cadastro no mudar de turma (turmas, matrículas, cadastros, como encerrar o ano: a ordem
+  contrária dá deadlock, provado na bateria).
+- **Rotas** (`students.routes.ts`, prefixo `/institutions/space/:institutionId/school`): `imports*`,
+  `students`, `enrollments/:id/activate|end|move`, `years/:yearId/export`. Erros novos 409
+  `SEATS_FULL` e `CLASS_FULL`. `GET students` em páginas (`limit` até 500, `cursor` =
+  `nextCursor`, ordem nome e id). Corpo: `MAX_REQUEST_BODY_BYTES` 16 KB; só `POST …/imports` aceita
+  512 KB (`requestBodyLimit` no `onParse` do `server.ts`, 413 `PAYLOAD_TOO_LARGE`).
+- **Revisão da E3 (sem migration):** a planilha casa o título INTEIRO da lista
+  `SCHOOL_IMPORT_HEADER_NAMES` (core); a chave do nome guarda letras de qualquer alfabeto e o nome
+  precisa de 2 letras; os tamanhos contam code points (como `char_length`). Duas linhas no mesmo
+  cadastro: a segunda sai `duplicada` (`planSchoolImportRows`). Achado pelo número, salvar atualiza
+  nome, nascimento e `name_key` (`importRegistrationRefresh`). Mudar de turma atualiza `class_id` e
+  `class_name` do cadastro. A prévia com mais de 7 dias vira `descartada` sem os dados
+  (`expireImportPreviews`: a cada pedido da planilha no espaço e, pela equipe, na volta do ciclo da
+  tarefa via `expireStalePreviews`).
+- **Não existe ainda:** o ciclo que apaga depois de `delete_after`, o `.xlsx`, o perfil provisório,
+  o bilhete e o crachá (E5) e a vaga no Members (E6). Até o E5, ativar é da gestão ou coordenação.
+
+## A escola: unidade, ano letivo, turmas, contrato, cobranças e implantação (04/12/2026, lote E2)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E2). O vocabulário e as vistas moram
+em `@sistemazero/core/institutions` (`school.ts`); o preço, em `@sistemazero/core/school-pricing`.
+- **Banco:** `0017_e2_escola_unidade_turma_contrato` (gerada: `institutions.unit_name` e as tabelas
+  `school_years`, `classes`, `class_teachers`, `contracts`, `contract_modules`, `charges`,
+  `implantation_steps`) e `0018_e2_escola_rls` (custom). O espaço lê tudo o que é dele e grava só ano
+  letivo, turmas e quem dá aula (`class_teachers` com `DELETE`); contrato, bibliotecas, cobranças e
+  passos, só a equipe. FKs compostas: a turma no ano DA MESMA escola; quem dá aula, a cobrança, a
+  biblioteca e o passo no contrato/turma da mesma escola (também na equipe). As sete tabelas estão na
+  `TABLES` da bateria.
+- **Duas portas** (`school.repository.ts`): `DrizzleSchoolTenantRepository.run(member, work)` (uma
+  transação de `withInstitution` que confere ANTES o convite aceito da pessoa com o papel; `{ ok:
+  false }` → 403) e `DrizzleSchoolStaffRepository` (`withStaff`, sempre filtrando pela escola). Os
+  23505 viram `SchoolConflictError` com a frase (`SCHOOL_CONFLICT_MESSAGES`).
+- **Serviços:** `InstitutionSchoolAdminService` (equipe: contrato rascunho → ativo → em aviso →
+  encerrado, faixas congeladas, bibliotecas, cobrança do mês pelas faixas do contrato, Pix e chave da
+  nota à mão, passos) e `InstitutionSchoolService` (espaço: `schoolActor` no `auth.ts` devolve
+  TODOS os papéis de escola do cabeçalho, do maior alcance ao menor; vale o mais alto que ainda tem
+  o convite aceito (`acceptedRole`, na transação) e, nas escritas, em vigor no auth; a coordenação
+  não vê contrato nem cobranças; o professor só `my-classes` e a unidade sem vagas).
+- **Revisão da E2 (04/12/2026, sem migration):** toda mudança do contrato passa por
+  `changeContract(…, expected, plan)`, que trava e relê a linha (`for update`) e deixa o `plan`
+  decidir com os valores de agora (`counts()` pega a trava dos professores depois). O rascunho não
+  se encerra: `DELETE …/contracts/:contractId` (`discard`) apaga o rascunho sem cobrança, com as
+  bibliotecas e os passos (FK em cascata); `encerrado` sempre esteve em vigor e ainda cobra os meses
+  da vigência e a implantação. Os tetos do preço moram no core (`SCHOOL_MAX_UNIT_CENTS`,
+  `SCHOOL_MAX_IMPLANTATION_CENTS`, `SCHOOL_MAX_CHARGE_CENTS`, `schoolMonthlyTotalRefusal`).
+  `findYear`/`findClass` aceitam a trava: criar turma `share` no ano, encerrar o ano `update`, pôr e
+  tirar quem dá aula `share` na turma. Data e hora sempre com fuso. Provas das corridas na bateria
+  (`E2 (revisão)`, com `pg_locks` para esperar a trava de verdade).
+- **Limite de professores:** o convite de professor (`createInvitation` do espaço) e o professor novo
+  nas turmas contam com `lockSchoolTeachers` (trava de transação por escola) contra o
+  `max_teachers` do contrato em vigor (sem contrato, 4): 409 `TEACHER_LIMIT`.
+- **Costura do E3 (fechada no E3):** `seatsUsed` conta as matrículas ativas e `studentsByClass` as
+  matrículas abertas de `class_enrollments`.
+
+## O serviço das escolas (04/12/2026, Sistema Zero Escola, lote E1)
+
+Não existem mais clínica nem instituição parceira. Este serviço é a base do Sistema Zero Escola
+(frente `docs/implantacao/escola/README.md`). Vão entrar unidade, ano letivo, turma, contrato com
+vagas, cobranças, importação, recados e aula em sala. O nome técnico (`institutions`, schema,
+journal e serviço Railway) continua. **As seções abaixo sobre clínica, parceira, código, cortesia,
+plano combinado e área são histórico:** o código delas saiu no E1.
+
+**O que o E1 tirou:**
+- a área de clínica e parceira: `area.routes.ts`, `institution-area.service.ts`,
+  `area.repository.ts`, `domain/area.ts` e, no core, `institutions/area.ts`;
+- a cortesia: `courtesy.routes.ts`, `institution-courtesy.service.ts`, `courtesy-cycle.ts`,
+  `courtesy.repository.ts`, `domain/courtesy.ts`, o lock de sessão do ciclo e as envs
+  `KIDS_COMMUNITY_URL` e `COURTESY_CYCLE_INTERVAL_MS` (a que sobrar no painel é ignorada);
+- o código de inscrição: a consulta (família e funil), criar a inscrição pelo código, as opções e
+  as rotas internas do funil (`enrollments/check`, `enrollments/confirm`,
+  `families/code-plan-eligibility`), mais o acompanhamento da área (`follow-up`);
+- o plano da inscrição (`enrollment_plans`) e o plano combinado (a tarefa do tipo `plano`);
+- o papel `profissional` nos convites novos (só `gestao`, `coordenacao` e `professor`);
+- criar clínica ou parceira e os modos `codigo`, `vagas` e `programa`: a escola nova contrata pela
+  grade (`INSTITUTION_CREATABLE_KINDS` e `INSTITUTION_CREATABLE_CONTRACT_MODES` no core).
+
+**O que ficou:** cadastro e edição pela equipe (a instituição antiga muda de situação, não de
+modo), entrada com motivo, pessoas e convites, o mural, as tarefas (só o tipo `tarefa`), a
+reconciliação de vínculos e, na inscrição, ler, listar, escolher a criança e encerrar.
+
+**Migrations (geradas pelo `drizzle-kit generate`, em dois passos):** a `0014` apaga
+`courtesies`, `courtesy_counts`, `courtesy_grants` e `enrollment_plans`, tira a chave estrangeira
+de `enrollments.code_id` e deixa a coluna aceitar nulo; a `0015` apaga `institution_codes`. Os dois
+passos existem porque, num passo só, o `DROP TABLE ... CASCADE` levava a chave junto e o
+`DROP CONSTRAINT` gerado depois falhava. Nunca editar as duas à mão.
+
+**Histórico preservado de propósito:** as listas completas do core (`INSTITUTION_KINDS`,
+`CONTRACT_MODES`, `ASSIGNMENT_KINDS`, os papéis), a coluna `enrollments.code_id` (sem chave), os
+CHECKs de `plan`/`plan_profile_id` em `assignments`, o `invitations_role_check` com `profissional`,
+a lógica do mural para clínica e as frases da autorização com o texto da clínica. As linhas antigas
+continuam legíveis.
 
 ## Setup da prova SQL (01/12/2026)
 
@@ -15,6 +544,8 @@ novo. O limite implícito5s falhou no runner antes de executar testes (a07 SQL);
 não é prazo de operação ou relaxamento de assertivas. Prova em banco novo owned:
 49testes/454asserts, review independente limpo. Não amplia funcionalidades de
 instituições nem antecipa fase2; testcases e deadlines de produto preservados.
+Depois do E1 (04/12/2026), a bateria tem 33 testes: os da cortesia, do código e do plano saíram
+com as tabelas.
 
 
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7** para Elysia,
@@ -85,8 +616,8 @@ Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-19-area.md`
   `ended_by = 'instituicao'` com a autorização do mural zerada e o pedido de sincronização no mesmo
   UPDATE/transação (`DrizzleEnrollmentTenantRepository.endByInstitution`), e empurra o mural na
   clínica depois do commit. A vista da inscrição da família ganhou `endedBy`.
-- **A borda pelo serviço:** `profileAges` (`POST /auth/internal/profiles/ages`) e `journeyLevels`
-  (`POST /members/internal/journey-levels`), até 60 por chamada, conferidos pelas guardas do core;
+- **A borda pelo serviço:** `profileAges` e `journeyLevels` foram apagados no E1a/E1b (as rotas
+  `/auth/internal/profiles/ages` e `/members/internal/journey-levels` não existem mais);
   `lessonEvidence` manda `timelineSince`/`skillsSince` só quando vêm. Falha = dado ausente, nunca
   erro; o cliente nulo responde 502.
 - **Rotas** (`area.routes.ts`, prefixo `/institutions`, token interno e `private, no-store`; ids

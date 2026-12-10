@@ -455,12 +455,15 @@ export function AdultRemovalDialog({
                 </li>
               ))}
             </ul>
-            {step.item.canConfirm ? (
+            {step.item.canConfirm && step.executionState === 'paused' ? (
+              <p role="alert">
+                A remoção de contas está desligada neste ambiente. A confirmação fica disponível
+                quando ela for ligada; até lá, nada é bloqueado.
+              </p>
+            ) : step.item.canConfirm ? (
               <p>
-                Ao confirmar, a conta é bloqueada imediatamente.{' '}
-                {step.executionState === 'paused'
-                  ? 'A execução automática está pausada; a remoção ficará pendente de liberação operacional.'
-                  : 'A execução automática está habilitada; a remoção depende da confirmação dos serviços.'}{' '}
+                Ao confirmar, a conta é bloqueada imediatamente. A remoção depende da confirmação
+                dos serviços.{' '}
                 <strong>O bloqueio confirmado não pode ser desfeito por esta tela.</strong>
               </p>
             ) : (
@@ -473,7 +476,9 @@ export function AdultRemovalDialog({
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="destructive"
-                disabled={busy || !reasonOk || !step.item.canConfirm}
+                disabled={
+                  busy || !reasonOk || !step.item.canConfirm || step.executionState === 'paused'
+                }
                 onClick={() =>
                   mutate({
                     action: 'confirm',

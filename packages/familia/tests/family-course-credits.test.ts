@@ -85,7 +85,7 @@ describe('crédito do curso: o BFF da Conta', () => {
       [null, 401, 'UNAUTHENTICATED'],
       [{ ...adult, act: { sub: 'x', email: 'a@b.c', name: 'A' } }, 403, 'IMPERSONATION_FORBIDDEN'],
       [{ ...adult, activeProfile: { id: 'p' } }, 403, 'OWN_ACCOUNT_REQUIRED'],
-      [{ ...adult, kids: { kind: 'parent' } }, 403, 'OWN_ACCOUNT_REQUIRED'],
+      [{ ...adult, kids: { kind: 'student' } }, 403, 'OWN_ACCOUNT_REQUIRED'],
       [{ ...adult, regularSessionId: undefined }, 403, 'OWN_ACCOUNT_REQUIRED'],
     ] as const) {
       const { routes, list, authorize, revoke } = setup({

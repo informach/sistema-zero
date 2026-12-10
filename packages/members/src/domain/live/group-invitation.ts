@@ -15,7 +15,10 @@ export function liveGroupInvitationIssue(input: {
   cohortId: string
   invitationId: string
   now: number
-  /** O primeiro encontro: o convite vence antes dele. */
+  /**
+   * O prazo do convite: o primeiro encontro (antes do início) ou, no lugar reaberto pela equipe, o
+   * começo do encontro seguinte (`liveGroupInvitationDeadline`). O convite vence antes dele.
+   */
   firstStartsAt: string
 }): { invitation: LiveGroupInvitation; token: string } {
   const secret = randomBytes(32).toString('base64url')

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'bun:test'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { createEmptyProject } from '../core/project'
 import { retainProjectTools } from '../core/projectDocument'
+import { OFFICIAL_CATALOG } from '../official-extensions'
 import { documentFixture } from './fixtures/projectDocuments'
 import {
   prepareProjectForHost,
   sanitizeCoverAssetName,
+  sanitizeImportedExtensions,
   sanitizeStoredBlocksState,
   sanitizeStoredProject,
   validateEditableStudioCreationSnapshot,
@@ -208,5 +211,17 @@ describe('a explicação de uma recusa numa cadeia longa', () => {
     }
     expect(message).toContain('tipo "tipo_que_nao_existe" fora da allowlist')
     expect(message).toContain('(sz_som_stop).next[0]')
+  })
+})
+
+describe('extensões oficiais ao abrir um projeto', () => {
+  it('toda extensão oficial abre (uma permissão nova não pode trancar os projetos dela)', () => {
+    // As companheiras (o Multiplayer) só existem junto de uma principal: a composição é outra regra.
+    const alone = OFFICIAL_CATALOG.filter((e) => inspectExtensionRoles([e.manifest.id]).ok)
+    expect(alone.map((e) => e.manifest.id)).toContain('cena-viva')
+    for (const extension of alone) {
+      const { id, version } = extension.manifest
+      expect(sanitizeImportedExtensions([{ id, version }]).map((e) => e.id)).toEqual([id])
+    }
   })
 })

@@ -62,8 +62,13 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
     // concorrente por advisory lock (padrão do submit do Estúdio) — o índice único
     // parcial é o backstop. Reusa a existente sem sobrescrever os denormalizados.
     return withLegacyConversationMutation(this.db, async (tx) => {
+      // Jornada única (J2b-2b): a trava antiga (sem o público) continua, primeiro, para a versão
+      // anterior e a nova se serializarem durante o deploy; a nova separa os públicos.
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`tt:${values.userId}:${values.contextType}:${contextRef}`}, 0))`,
+      )
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`tt:${values.userId}:${values.audience}:${values.contextType}:${contextRef}`}, 0))`,
       )
       const existing = await tx
         .select({ id: teacherThreads.id })
@@ -71,6 +76,8 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
         .where(
           and(
             eq(teacherThreads.userId, values.userId),
+            // Jornada única (J2b-2b): adulto e perfil de UUID igual têm conversas separadas.
+            eq(teacherThreads.audience, values.audience),
             eq(teacherThreads.contextType, values.contextType),
             eq(teacherThreads.contextRef, contextRef),
           ),
@@ -158,6 +165,7 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
     userId: string,
     contextType: TeacherThreadContext,
     contextRef: string,
+    audience?: CourseAudience,
   ): Promise<TeacherThreadRecord | null> {
     const rows = await this.db
       .select({ thread: teacherThreads, courseTitle: courses.title })
@@ -166,10 +174,13 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
       .where(
         and(
           eq(teacherThreads.userId, userId),
+          audience ? eq(teacherThreads.audience, audience) : undefined,
           eq(teacherThreads.contextType, contextType),
           eq(teacherThreads.contextRef, contextRef),
         ),
       )
+      // Sem o público (abertura antiga pela equipe), a conversa mais recente do contexto.
+      .orderBy(desc(teacherThreads.lastMessageAt))
       .limit(1)
     const row = rows[0]
     return row ? { ...this.toRecord(row.thread), courseTitle: row.courseTitle ?? null } : null

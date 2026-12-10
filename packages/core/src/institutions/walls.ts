@@ -494,18 +494,18 @@ export function wallAuthorLine(name: string, grade: InstitutionGrade | null): st
     : author
 }
 
-const CARE_WHO: Readonly<Record<InstitutionKind, { who: string; wall: string }>> = {
-  escola: { who: 'a escola', wall: 'no mural da escola' },
-  clinica: { who: 'a clínica', wall: 'no mural da clínica' },
-  parceira: { who: 'o projeto', wall: 'no mural do projeto' },
+const CARE_WHO: Readonly<Record<InstitutionKind, string>> = {
+  escola: 'a escola',
+  clinica: 'a clínica',
+  parceira: 'o projeto',
 }
 
 /** O cartão do fim da C4, "Quem cuida deste mural" (regra adotada 65: diz a verdade). */
 export function wallCareTexts(kind: InstitutionKind): { title: string; text: string } {
-  const care = CARE_WHO[kind]
+  // Trilhas por faixa (07/12/2026): a frase da Jornada saiu com ela; o cartão diz só quem cuida.
   return {
     title: 'Quem cuida deste mural',
-    text: `A equipe do Sistema Zero e ${care.who} cuidam do que aparece aqui. Publicar um jogo ${care.wall} conta para a sua Jornada.`,
+    text: `A equipe do Sistema Zero e ${CARE_WHO[kind]} cuidam do que aparece aqui.`,
   }
 }
 

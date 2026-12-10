@@ -2,14 +2,11 @@ import { studioAiProviderMetadataValid } from '@sistemazero/core/ai-credits'
 import { ValidationError } from '@sistemazero/core/errors'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { StudioAiUsageService } from '../../../application/ai-usage/studio-ai-usage.service'
-import {
-  AI_CHAT_OFF_MESSAGE,
-  type ParentControlsService,
-} from '../../../application/parent-controls/parent-controls.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import { StudioAiUnavailableError } from '../../../domain/ai-usage/studio-ai.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 
@@ -20,9 +17,10 @@ export function studioAiUsageRoutes(deps: {
   service?: StudioAiUsageService
   internalToken?: string
   accessCheck: AccessCheckService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
   /** Chaves dos pais: a conversa desligada recusa reservas novas da criança. */
-  parentControls?: Pick<ParentControlsService, 'aiChatAllowed'>
+  parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
 }) {
   return new Elysia({ prefix: '/members/internal/studio-ai' })
     .onTransform(({ headers }) => {
@@ -52,7 +50,11 @@ export function studioAiUsageRoutes(deps: {
           !actor.privileged &&
           actor.audience !== 'adult'
         ) {
-          const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+          const access = await deps.accessCheck.execute(
+            actor.accountId,
+            ['estudio-completo'],
+            actor.userId,
+          )
           if (
             !access.grants.includes('estudio-completo') &&
             !access.communities.includes('estudio-completo')
@@ -61,10 +63,12 @@ export function studioAiUsageRoutes(deps: {
         }
         if (
           (action.operation === 'reserve' || action.operation === 'dispatch') &&
-          deps.parentControls &&
-          !(await deps.parentControls.aiChatAllowed(actor))
-        )
-          throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
+          deps.parentControls
+        ) {
+          // Os pais e a regra do Zappy da escola (E6): a frase diz quem desligou.
+          const refusal = await deps.parentControls.aiChatRefusal(actor)
+          if (refusal) throw new AccessDeniedError(refusal)
+        }
         const context = actor.audience === 'adult' ? { audience: 'adult' as const } : {}
         switch (action.operation) {
           case 'reserve':

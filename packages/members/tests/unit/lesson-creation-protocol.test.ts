@@ -194,6 +194,7 @@ test('promoção usa o aceite original do objeto; liberar lease após DELETE inc
       subjectKind: identity.kind,
       subjectId: id,
       creatorAccountSnapshotId: creator,
+      storageOriginKey: creator ?? 'institution',
       authCreatedAt: ticket.generationCreatedAt,
       operationId: ticket.operationId,
       tool: ticket.tool,
@@ -209,6 +210,11 @@ test('promoção usa o aceite original do objeto; liberar lease após DELETE inc
       attempts: 0,
       completedAt: null,
       receiptHash: null,
+      // Virada, lote V4: a proveniência da fila da aula (o gravador nativo, sem admissão).
+      provenance: 'native_intent',
+      importAdmissionId: null,
+      // Lote M (0309): só a parte copiada pela junção do perfil da escola leva a junção que a gravou.
+      profileMergeRunId: null,
     }
   expect(() => assertLessonCreationObjectRow(row, ticket, ticket.generationCreatedAt)).not.toThrow()
   const changes: Partial<typeof row>[] = [

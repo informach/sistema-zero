@@ -8,6 +8,7 @@ import {
   type SkillFacts,
   verificationResults,
 } from '../../../domain/ports/learning-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import {
   courses,
@@ -25,7 +26,7 @@ const SKILL_FACTS_LIMIT = 2000
 
 export async function readSkillFactsReport(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,
@@ -55,7 +56,7 @@ export async function readSkillFactsReport(
       and(
         eq(lessonSectionProgress.subjectKind, subjectKind),
         eq(lessonSectionProgress.userId, userId),
-        eq(lessonSectionProgress.accountId, accountId),
+        creatorAccountMatches(lessonSectionProgress.accountId, accountId),
         gte(lessonSectionProgress.completedAt, since),
         lte(lessonSectionProgress.completedAt, until),
         published,
@@ -81,7 +82,7 @@ export async function readSkillFactsReport(
       and(
         eq(lessonEvidence.subjectKind, subjectKind),
         eq(lessonEvidence.userId, userId),
-        eq(lessonEvidence.accountId, accountId),
+        creatorAccountMatches(lessonEvidence.accountId, accountId),
         eq(lessonEvidence.kind, 'section_project'),
         gte(lessonEvidence.createdAt, since),
         lte(lessonEvidence.createdAt, until),
@@ -107,7 +108,7 @@ export async function readSkillFactsReport(
 /** Existing callers retain their facts-only contract. Native reports also expose the read boundary. */
 export async function readSkillFacts(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,
@@ -287,7 +288,7 @@ async function readSkillFactsFrom(
 }
 export async function readWeeklyTopicsReport(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,
@@ -318,7 +319,7 @@ export async function readWeeklyTopicsReport(
       and(
         eq(lessonBlockProgress.subjectKind, lessonFactKindOfAudience(audience)),
         eq(lessonBlockProgress.userId, userId),
-        eq(lessonBlockProgress.accountId, accountId),
+        creatorAccountMatches(lessonBlockProgress.accountId, accountId),
         gte(lessonBlockProgress.updatedAt, since),
         lte(lessonBlockProgress.updatedAt, until),
         eq(courses.audience, audience),
@@ -347,7 +348,7 @@ export async function readWeeklyTopicsReport(
 
 export async function readWeeklyTopics(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,

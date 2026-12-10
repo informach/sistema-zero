@@ -45,8 +45,6 @@ function mount(c: FamilyTierCase) {
   const gamification = new InMemoryGamificationRepository({ entitlements, courses })
   const app = new Elysia().use(
     arquipelagoInternalRoutes({
-      kidsJourney: {} as never,
-      adultJourney: {} as never,
       leituras: {} as never,
       objetivos: {} as never,
       token,

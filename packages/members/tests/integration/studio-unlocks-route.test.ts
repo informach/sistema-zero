@@ -72,7 +72,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('curso concluído E publicado entrega os blocos dele', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship', 'sz_g2d_on_key'])
     await qualify(gamification, course.id)
 
@@ -82,7 +82,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('concluir entrega os blocos curriculares mesmo sem publicar no Mural', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship'])
     await markCourse(gamification, course.id, { showcased: false })
     expect((await readJson(await getUnlocks(app))).blocks).toEqual(['sz_g2d_create_ship'])
@@ -90,7 +90,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('publicar no Mural sem concluir não entrega os blocos curriculares', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship'])
     await markCourse(gamification, course.id, { completed: false })
     expect((await readJson(await getUnlocks(app))).blocks).toEqual([])
@@ -98,7 +98,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('bônus Kids concluído entrega blocos sem publicação no Mural', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'bonus-2d', 'published', 'kids', false, 'iniciante', '2d', null)
+    seedSampleCourse(courses, 'bonus-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'bonus-2d', ['sz_g2d_create_ship'])
     await markCourse(gamification, course.id, { showcased: false })
 
@@ -107,7 +107,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('bônus Kids apenas publicado, sem conclusão, não entrega blocos', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'bonus-2d', 'published', 'kids', false, 'iniciante', '2d', null)
+    seedSampleCourse(courses, 'bonus-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'bonus-2d', ['sz_g2d_create_ship'])
     await markCourse(gamification, course.id, { completed: false })
 
@@ -116,8 +116,8 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('dois cursos somam sem repetir', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
-    seedSampleCourse(courses, 'dois-2d', 'published', 'kids', false, 'iniciante', '2d', 2)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
+    seedSampleCourse(courses, 'dois-2d', 'published', 'kids', false, 'iniciante', '2d')
     const a = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship', 'sz_val_number'])
     const b = withUnlocks(courses, 'dois-2d', ['sz_g2d_on_key', 'sz_val_number'])
     await qualify(gamification, a.id)
@@ -129,7 +129,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('a identidade segrega: perfil Kids é recusado e a conta adulta não herda o currículo infantil', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship'])
     await qualify(gamification, course.id)
     expect((await getUnlocks(app, '?audience=adult')).status).toBe(403)
@@ -144,7 +144,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('sem `?audience` o default continua Kids para os clientes anteriores', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship'])
     await qualify(gamification, course.id)
     expect((await readJson(await getUnlocks(app, ''))).blocks).toEqual(['sz_g2d_create_ship'])
@@ -152,7 +152,7 @@ describe('Members HTTP — GET /members/studio/unlocks', () => {
 
   test('o currículo é do PERFIL: a conquista de um irmão não vaza para o outro', async () => {
     const { app, courses, gamification } = buildApp()
-    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d', 1)
+    seedSampleCourse(courses, 'base-2d', 'published', 'kids', false, 'iniciante', '2d')
     const course = withUnlocks(courses, 'base-2d', ['sz_g2d_create_ship'])
     await qualify(gamification, course.id, '99999999-9999-4999-8999-999999999999')
     expect((await readJson(await getUnlocks(app))).blocks).toEqual([])

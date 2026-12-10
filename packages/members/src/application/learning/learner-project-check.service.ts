@@ -1,12 +1,11 @@
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { SectionProjectLiveContext } from '@sistemazero/core/learning'
-import {
-  type LearningStorageContext,
-  LearningStorageContextSchema,
-} from '@sistemazero/core/learning-identity'
+import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
+import { lessonProjectViewerId } from '../../domain/learning/lesson-project-viewer'
 import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import type { LearningActivityRepository } from '../../domain/ports/learning-activity-repository.port'
 import type { LearningCertificateRepository } from '../../domain/ports/learning-certificate-repository.port'
@@ -57,17 +56,7 @@ export class LearnerProjectCheckService {
       }
     let current = await authorize()
     const original = current,
-      identityKey = (context: LearningStorageContext) =>
-        JSON.stringify(
-          context.kind === 'adult_account'
-            ? { kind: context.kind, accountId: context.accountId }
-            : {
-                identity: context.scope.identity,
-                actor: context.scope.actor,
-                version: context.scope.authorizationVersion,
-                familyId: context.scope.verifiedActor.familyId,
-              },
-        ),
+      identityKey = learningStoragePrincipalKey,
       key = identityKey(current.context),
       owner =
         current.context.kind === 'adult_account'
@@ -81,7 +70,7 @@ export class LearnerProjectCheckService {
               accountId: current.context.scope.identity.creatorAccountSnapshotId,
               subjectKind: 'learner_profile' as const,
             }
-    const assertOwner = (selected: { userId: string; accountId?: string }) => {
+    const assertOwner = (selected: { userId: string; accountId?: string | null }) => {
       if (
         selected.userId !== owner.userId ||
         (selected.accountId !== undefined && selected.accountId !== owner.accountId)
@@ -189,6 +178,8 @@ export class LearnerProjectCheckService {
         audience: original.course.audience,
         learner: original.course.learner,
         privileged: original.privileged,
+        // C2b: o projeto Python do tablet da escola é guardado pela sessão do crachá.
+        lessonProjectViewerId: lessonProjectViewerId(original.context),
         authorizeLesson: async (signal) => {
           signal.throwIfAborted()
           const fresh = await authorize()

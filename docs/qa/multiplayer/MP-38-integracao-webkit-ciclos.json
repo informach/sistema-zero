@@ -1,0 +1,122 @@
+{
+  "cycleBaseline": {
+    "postProcessing": false,
+    "geometries": [8, 8, 8, 35],
+    "textures": [5, 5, 5, 5]
+  },
+  "jsHeapInicio": null,
+  "jsHeapFim": null,
+  "iframes": 0,
+  "amostras": [
+    {
+      "cycle": 1,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 10,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 20,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 30,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 40,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 50,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 60,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 70,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 80,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 90,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    },
+    {
+      "cycle": 100,
+      "kernelInstances": 5,
+      "replicas": [12, 12, 12, 12],
+      "entities": [12, 12, 12, 12],
+      "flags": 2,
+      "geometries": [8, 8, 8, 35],
+      "textures": [5, 5, 5, 5],
+      "listeners": [4, 4, 4, 4]
+    }
+  ]
+}

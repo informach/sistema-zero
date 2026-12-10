@@ -1,15 +1,16 @@
 'use client'
 
+import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { areaAdultaContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
-import { levelInfo } from '@sistemazero/member-shell/lib/level-info'
 import {
   ArrowLeft,
   ArrowUpRight,
   CalendarDays,
   Monitor,
   Pencil,
+  School,
   ShieldCheck,
   Sparkles,
   TreePalm,
@@ -18,14 +19,22 @@ import Link from 'next/link'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
+import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel'
+import { ProfileMergeCard } from '@/components/familia/school/profile-merge-card'
+import { SchoolBadge } from '@/components/familia/school/school-badge'
+import { SchoolProgressFilter } from '@/components/familia/school/school-progress-filter'
+import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
+import { childBandLine } from '@/lib/child-band'
+import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 import { profileAgeOn } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
+import { BandHowItWorks, ChildBandCard } from '../../_components/child-band-explainer'
 import { ChildLimits } from '../../_components/child-limits'
 import { ChildProgress } from '../../_components/child-progress'
 import { ParentShell } from '../../_components/parent-shell'
-import { LevelChip, PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-ui'
+import { ChildBandChip, PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-ui'
 import { ProfileEditor } from '../../_components/profile-editor'
 import {
   archiveProfile,
@@ -34,12 +43,14 @@ import {
 } from '../../_components/remove-profile'
 import { statsFor, useChildrenStats } from '../../_components/use-children-stats'
 import { WeeklyReportToggle } from '../../_components/weekly-report-toggle'
-import { type ChildTab, childEditHref, familyHref } from '../../parent-routes'
+import { type ChildTab, childEditHref, childHref, familyHref } from '../../parent-routes'
 
 export type { ChildTab }
 
-const TABS: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
+const ALL_TABS: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
   { id: 'progresso', label: 'Progresso', icon: Sparkles },
+  // Lote F: só para o filho com matrícula ativa numa escola.
+  { id: 'escola', label: 'Escola', icon: School },
   { id: 'aparelhos', label: 'Aparelhos', icon: Monitor },
   { id: 'limites', label: 'Limites', icon: ShieldCheck },
   { id: 'jogo', label: 'No jogo', icon: TreePalm },
@@ -59,20 +70,27 @@ export function ChildClient({
   initialTab,
   studentDestination,
   voiceAvailable = false,
+  school = null,
 }: {
   accountId: string
   parentName?: string
   profile: ProfileView
   photoUrl: string | null
+  /** Lote F: as matrículas ativas do filho (`null` = sem escola ou sem leitura: sem a aba). */
+  school?: SchoolFamilyChildView | null
   initialTab: ChildTab
   /** A aula do link que trouxe o responsável (`?aluno=`): abre depois da troca para a criança. */
   studentDestination?: string
   /** A fala está ligada no servidor: o formulário do perfil oferece "Falar em vez de escrever". */
   voiceAvailable?: boolean
 }) {
-  const [tab, setTab] = useState<ChildTab>(initialTab)
+  const TABS = school ? ALL_TABS : ALL_TABS.filter((item) => item.id !== 'escola')
+  const [tab, setTab] = useState<ChildTab>(
+    initialTab === 'escola' && !school ? 'progresso' : initialTab,
+  )
   const tabRefs = useRef<Record<ChildTab, HTMLButtonElement | null>>({
     progresso: null,
+    escola: null,
     aparelhos: null,
     limites: null,
     jogo: null,
@@ -80,7 +98,6 @@ export function ChildClient({
   })
   const stats = useChildrenStats()
   const child = statsFor(stats, profile.id)
-  const level = child ? levelInfo(child.journey.level) : null
   // O dia de São Paulo, igual no servidor e no navegador: a idade não muda na hidratação.
   const age = profileAgeOn(profile.birthDate, saoPauloDayKey())
   const [removing, setRemoving] = useState(false)
@@ -177,15 +194,25 @@ export function ChildClient({
         <div className="min-w-0 flex-1">
           <h1 className="sz-display break-words text-[2.25rem] leading-tight">{profile.name}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            {level ? (
-              <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
-            ) : null}
+            <ChildBandChip view={child?.band} />
             <span className="text-muted-foreground text-sm">{details.join(' · ')}</span>
           </div>
+          {child ? (
+            <p className="mt-2 text-muted-foreground text-sm">
+              {childBandLine(child.band, profile.birthDate ?? null, saoPauloDayKey())}
+            </p>
+          ) : null}
+          <SchoolBadge enrollment={mainEnrollment(school)} className="mt-2" />
         </div>
         <button type="button" onClick={() => choose('perfil')} className={SECONDARY_ACTION}>
           <Pencil className="size-4" aria-hidden="true" /> Editar perfil
         </button>
+        <Link
+          href={`/minha-familia/crianca/${encodeURIComponent(profile.id)}/acessos`}
+          className={SECONDARY_ACTION}
+        >
+          Gerenciar vagas
+        </Link>
       </section>
       {age !== null && age >= 18 ? (
         // O perfil Kids não é cortado aos 18 (regra aprovada): ele segue funcionando, e a área
@@ -271,13 +298,36 @@ export function ChildClient({
         hidden={tab !== 'progresso'}
       >
         {/* O resumo da semana por e-mail fica aqui: é onde o próprio e-mail manda desligá-lo. */}
-        <ChildProgress
-          name={profile.name}
-          profileId={profile.id}
-          stats={stats}
-          aside={<WeeklyReportToggle />}
-        />
+        {school ? (
+          <SchoolProgressFilter name={profile.name} onOpenSchool={() => choose('escola')}>
+            <ChildProgress
+              name={profile.name}
+              profileId={profile.id}
+              stats={stats}
+              aside={<WeeklyReportToggle />}
+            />
+          </SchoolProgressFilter>
+        ) : (
+          <ChildProgress
+            name={profile.name}
+            profileId={profile.id}
+            stats={stats}
+            aside={<WeeklyReportToggle />}
+          />
+        )}
       </div>
+      {school ? (
+        <div
+          role="tabpanel"
+          id="painel-escola"
+          aria-labelledby="tab-escola"
+          hidden={tab !== 'escola'}
+        >
+          {tab === 'escola' ? (
+            <ChildSchoolPanel profileId={profile.id} name={profile.name} school={school} />
+          ) : null}
+        </div>
+      ) : null}
       <div
         role="tabpanel"
         id="painel-aparelhos"
@@ -285,6 +335,7 @@ export function ChildClient({
         hidden={tab !== 'aparelhos'}
       >
         <StudyDeviceManager profileId={profile.id} name={profile.name} accountId={accountId} />
+        {school ? <SchoolTabletsRow name={profile.name} /> : null}
       </div>
       <div
         role="tabpanel"
@@ -303,7 +354,26 @@ export function ChildClient({
         aria-labelledby="tab-perfil"
         hidden={tab !== 'perfil'}
       >
-        <ProfileEditor profile={profile} voiceAvailable={voiceAvailable} embedded />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-5">
+            {tab === 'perfil' ? (
+              <ProfileMergeCard
+                profileId={profile.id}
+                confirmNext={childHref(profile.id, 'perfil')}
+              />
+            ) : null}
+            <ProfileEditor profile={profile} voiceAvailable={voiceAvailable} embedded />
+            {child ? (
+              <ChildBandCard
+                name={profile.name}
+                view={child.band}
+                birthDate={profile.birthDate ?? null}
+                today={saoPauloDayKey()}
+              />
+            ) : null}
+          </div>
+          <BandHowItWorks />
+        </div>
       </div>
       <RemoveProfileDialog
         name={profile.name}

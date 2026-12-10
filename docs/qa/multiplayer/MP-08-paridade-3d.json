@@ -1,0 +1,61 @@
+{
+  "dimension": "3d",
+  "scenario": "race",
+  "kernelHash": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+  "rulesHash": "cde4de9a0847a1a97f6c1ae3688935d80e4cacf5d129bf338562205c1ae4ae40",
+  "ticks": 10000,
+  "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+  "traceHash": "75dd2cbb591c0361332830c611d342e3bdbfbce27c0c79cbacb3fb2f4a067be3",
+  "checkpointHashes": [
+    "a2965058e637309b280c60b4494a9783ab5a18917f3f8980edf48ebdd2e970fd",
+    "f2598814d64017b18f5e91d6d2c5e93b05366e4f2195ed0fc39e735a85083464",
+    "1c891f23241f8cb6529e75f6138923a280c4f70cf7cb48b5c620a6d049240970",
+    "2109f9deadffdb51d3c6609b9017911c178b17443669b66ec3a686511d4e9c62"
+  ],
+  "predictionTraceHash": "22ae1b5113dad1abd37dc1ba881c3393f20e7af6e5299af3b6901521219b1265",
+  "measurements": {
+    "bun": {
+      "elapsedMs": 24751.6398,
+      "ticks": 10000,
+      "tickP95Ms": 2.276900000000296,
+      "predictionTickP95Ms": 0.9798999999998159,
+      "runtimeVersion": "1.3.11"
+    },
+    "chromium": {
+      "elapsedMs": 27871.69999998808,
+      "ticks": 10000,
+      "tickP95Ms": 2.400000035762787,
+      "predictionTickP95Ms": 0.800000011920929,
+      "runtimeVersion": "159.0.8154.6"
+    },
+    "firefox": {
+      "elapsedMs": 24810,
+      "ticks": 10000,
+      "tickP95Ms": 3,
+      "predictionTickP95Ms": 1,
+      "runtimeVersion": "159.0"
+    },
+    "webkit": {
+      "elapsedMs": 157652,
+      "ticks": 10000,
+      "tickP95Ms": 2,
+      "predictionTickP95Ms": 1,
+      "runtimeVersion": "27.2"
+    },
+    "wasmtime": {
+      "ticks": 10000,
+      "initializationFuel": 21623199,
+      "maxPredictionInitializationFuel": 23288386,
+      "predictionTickP95Ms": 0.5135000101290643,
+      "maxPredictionTickFuel": 4690020,
+      "elapsedMs": 10836.951099976432,
+      "tickP95Ms": 0.8576000109314919,
+      "maxTickFuel": 6040553,
+      "memoryBytes": 33554432,
+      "memoryLocked": true,
+      "fuelTrapped": true,
+      "wasmtime": "51.0.0",
+      "python": "3.13.17"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
+import { type AgeBand, isAgeBand } from '@sistemazero/core/age-bands'
 import type {
   RankingCursorCodec,
   RankingCursorPayload,
@@ -6,22 +7,28 @@ import type {
 
 const IV_BYTES = 12
 const TAG_BYTES = 16
-const AAD = Buffer.from('members:ranking-cursor:v2')
+// v3 (trilhas por faixa, G1): o mês e a faixa do ranking. Os cursores v2 deixam de valer.
+const AAD = Buffer.from('members:ranking-cursor:v3')
 
 interface EncodedRankingCursor {
-  v: 2
+  v: 3
   a: 'adult' | 'kids'
   p: string
   s: string
   x: number
   u: string
+  m: string
+  b: AgeBand | null
 }
 
 function validPayload(value: unknown): value is EncodedRankingCursor {
   if (!value || typeof value !== 'object') return false
   const payload = value as Partial<EncodedRankingCursor>
   return (
-    payload.v === 2 &&
+    payload.v === 3 &&
+    typeof payload.m === 'string' &&
+    /^m:\d{4}-\d{2}$/.test(payload.m) &&
+    (payload.b === null || isAgeBand(payload.b)) &&
     (payload.a === 'adult' || payload.a === 'kids') &&
     typeof payload.p === 'string' &&
     payload.p.length > 0 &&
@@ -44,12 +51,14 @@ export class EncryptedRankingCursorCodec implements RankingCursorCodec {
 
   encode(payload: RankingCursorPayload): string {
     const compact: EncodedRankingCursor = {
-      v: 2,
+      v: 3,
       a: payload.audience,
       p: payload.viewerUserId,
       s: payload.snapshot,
       x: payload.xp,
       u: payload.userId,
+      m: payload.monthKey,
+      b: payload.band,
     }
     const iv = randomBytes(IV_BYTES)
     const cipher = createCipheriv('aes-256-gcm', this.key, iv)
@@ -81,6 +90,8 @@ export class EncryptedRankingCursorCodec implements RankingCursorCodec {
         snapshot: decoded.s,
         xp: decoded.x,
         userId: decoded.u,
+        monthKey: decoded.m,
+        band: decoded.b,
       }
     } catch {
       return null

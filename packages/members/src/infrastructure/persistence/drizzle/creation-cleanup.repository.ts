@@ -1,17 +1,30 @@
+import type { Logger } from '@sistemazero/core/logging'
 import { and, asc, eq, isNull, lt, lte, or, sql } from 'drizzle-orm'
 import type {
   CreationCleanupJob,
   CreationCleanupRepository,
   CreationCleanupScope,
 } from '../../../domain/ports/creation-cleanup-repository.port'
+import { readCreationSourceMode } from './creation-source-control'
+import { DrizzleCreationSubjectErasureQueue } from './creation-subject-erasure'
 import type { Database } from './db'
 import { DrizzleGalleryCopyRepository } from './gallery-copy.repository'
 import { DrizzlePintaRetirementRepository } from './pinta-causal-retirement'
 import { creationCleanupJobs, pensaDeletionJobs } from './schema'
 import { DrizzleStudioSealedRetirementRepository } from './studio-sealed-retirement'
 
+/** As filas de retirada que gravam linhas V1 (gatilho 0219): param fora do `legacy`. */
+const LEGACY_RETIREMENT_SCOPES = [
+  'pinta',
+  'studio-seal',
+] as const satisfies readonly CreationCleanupScope[]
+
 export class DrizzleCreationCleanupRepository implements CreationCleanupRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    /** Só o aviso da pausa da retirada V1 (lote V2). Sem ele, nada é registrado. */
+    private readonly logger: Pick<Logger, 'warn'> = { warn: () => {} },
+  ) {}
 
   async claimDue(
     now: Date,
@@ -98,19 +111,39 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       )
       if (gallery) return gallery
     }
-    if (scopes.includes('pinta')) {
-      const pinta = await new DrizzlePintaRetirementRepository(this.db).claim(
-        now,
-        leaseExpiredBefore,
-      )
-      if (pinta) return pinta
+    // Virada, lote V2: a retirada do Pinta causal e do Estúdio selado grava linhas V1. Fora do
+    // `legacy` ela para quieta: um aviso estruturado por passada, nada arrendado, e a fila segue
+    // para o apagamento dos sujeitos. Os repositórios também param sozinhos se o modo mudar no meio.
+    const retirements = LEGACY_RETIREMENT_SCOPES.filter((scope) => scopes.includes(scope))
+    const mode = retirements.length ? await readCreationSourceMode(this.db) : 'legacy'
+    if (mode !== null && mode !== 'legacy')
+      this.logger.warn('creation_retirement.paused', { mode, scopes: retirements })
+    else {
+      if (scopes.includes('pinta')) {
+        const pinta = await new DrizzlePintaRetirementRepository(this.db).claim(
+          now,
+          leaseExpiredBefore,
+        )
+        if (pinta) return pinta
+      }
+      if (scopes.includes('studio-seal')) {
+        const studio = await new DrizzleStudioSealedRetirementRepository(this.db).claim(
+          now,
+          leaseExpiredBefore,
+        )
+        if (studio) return studio
+      }
     }
-    return scopes.includes('studio-seal')
-      ? new DrizzleStudioSealedRetirementRepository(this.db).claim(now, leaseExpiredBefore)
+    // Apagamento das criações de UM sujeito: só os prefixos, nunca a finalização da conta.
+    return scopes.includes('subject-erasure')
+      ? new DrizzleCreationSubjectErasureQueue(this.db).claim(now, leaseExpiredBefore)
       : null
   }
 
-  async complete(id: string, now: Date): Promise<boolean> {
+  async complete(id: string, now: Date, revision?: number): Promise<boolean> {
+    // Só o apagamento de um sujeito tem versão; sem ela, essa fila nunca confirma.
+    if (revision !== undefined)
+      return new DrizzleCreationSubjectErasureQueue(this.db).complete(id, now, revision)
     const rows = await this.db
       .update(creationCleanupJobs)
       .set({ completedAt: now, lockedAt: null, lastError: null, updatedAt: now })
@@ -130,7 +163,15 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
     )
   }
 
-  async fail(id: string, error: string, now: Date, retryAt: Date): Promise<boolean> {
+  async fail(
+    id: string,
+    error: string,
+    now: Date,
+    retryAt: Date,
+    revision?: number,
+  ): Promise<boolean> {
+    if (revision !== undefined)
+      return new DrizzleCreationSubjectErasureQueue(this.db).fail(id, error, now, retryAt, revision)
     const rows = await this.db
       .update(creationCleanupJobs)
       .set({ lockedAt: null, lastError: error, notBefore: retryAt, updatedAt: now })
@@ -146,7 +187,10 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       plans.length === 1 ||
       (await new DrizzleGalleryCopyRepository(this.db).fail(id, error, now, retryAt)) ||
       (await new DrizzlePintaRetirementRepository(this.db).fail(id, retryAt)) ||
-      new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)
+      (await new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)) ||
+      // Um job de apagamento que voltou sem a versão (malformado) ainda solta o arrendamento e
+      // grava o erro: falhar nunca confirma, então não precisa de cerca.
+      new DrizzleCreationSubjectErasureQueue(this.db).fail(id, error, now, retryAt)
     )
   }
 }

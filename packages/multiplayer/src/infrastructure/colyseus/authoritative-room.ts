@@ -1,0 +1,884 @@
+import { type AuthContext, type Client, CloseCode, Room, ServerError } from '@colyseus/core'
+import {
+  MULTIPLAYER_LIMITS_V1 as limits,
+  type MultiplayerErrorCode,
+  type PlayerSlot,
+} from '@sistemazero/core/multiplayer'
+import {
+  parseRoomClientMessage,
+  ROOM_CLIENT_MESSAGES,
+  ROOM_CLOSE_CODES,
+  ROOM_JOIN_REFUSED_CODE,
+  ROOM_SERVER_MESSAGES,
+  type RoomInfoMessage,
+  type RoomRefusedMessage,
+} from '@sistemazero/multiplayer-client/room-protocol'
+import { AuthorityError, type TickReport } from '../../application/rooms/room-authority'
+import {
+  type ConsumedSeat,
+  RECOVERY_WINDOW_MS,
+  type RoomRuntimeStore,
+} from '../../application/rooms/room-runtime.store'
+import { RoomKernelError } from '../../domain/ports/room-kernel.port'
+import { RoomRefusal } from '../../domain/room-refusal'
+import type { SocketAdmission } from '../socket/socket-admission'
+import { ConnectionBudget, RoomOutputBudget } from './connection-budget'
+import { LeaseGuard } from './lease-guard'
+import type { RoomRuntime } from './room-runtime-factory'
+
+/**
+ * Códigos de fechamento da sala para o cliente: o contrato mora no protocolo comum
+ * (`room-protocol`), fora da faixa 4000-4010 que o Colyseus e o SDK usam.
+ */
+export { ROOM_CLOSE_CODES }
+
+const TICK_MS = 1000 / limits.authoritativeHz
+/** Estado confirmado no ritmo dos deltas (15 Hz); efeito ou resultado próprio vai na hora. */
+const DELIVERY_EVERY_TICKS = Math.max(1, Math.round(limits.authoritativeHz / limits.deltaHz))
+const PLAYER_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
+/** Entre consumir a reserva e a conexão entrar na sala: a varredura não a trata como caída. */
+const JOIN_GRACE_MS = 5_000
+/** Descarga regular do diário (contrato: lote a cada segundo). */
+const JOURNAL_FLUSH_MS = 1_000
+/** Checkpoint periódico (contrato: a cada cinco segundos e em cada troca de fase). */
+const CHECKPOINT_EVERY_MS = 5_000
+/** Prefixo durável mais atrasado que isto: a sala para de avançar até o diário alcançar. */
+const DURABLE_LAG_LIMIT_MS = 5_000
+const encoder = new TextEncoder()
+
+export interface AuthoritativeRoomDeps {
+  store: RoomRuntimeStore
+  /** Bilhete de upgrade e prova da borda (MP-20): sem os dois, ninguém entra no socket. */
+  admission: Pick<SocketAdmission, 'verify' | 'use'>
+  /**
+   * Entrega o runtime que o serviço já montou para esta sala, uma vez, contra o segredo da
+   * criação. Sem ele, a sala não nasce: não existe matchmaking público.
+   */
+  takeRuntime(roomId: string, token: unknown): RoomRuntime | null
+  /** A reserva de socket desta pessoa foi usada: a próxima conexão pede outra. */
+  onConsumed?(roomId: string, profileId: string): void
+  now?: () => number
+  log?: (event: string, details?: Record<string, unknown>) => void
+}
+
+/** O que o socket consumiu, mais a conexão (cada consumo conta uma nova). */
+type ConsumedConnection = ConsumedSeat & { connection: number }
+
+interface Binding {
+  client: Client
+  seat: ConsumedConnection
+  /** Perfil e época do lugar no banco: o ocupante, para a sala e para o kernel. */
+  identity: string
+  budget: ConnectionBudget
+  needsSnapshot: boolean
+  consented: boolean
+}
+
+/** Gravação de saída ou queda que o banco ainda não confirmou: a sala tenta de novo. */
+interface PendingWrite {
+  kind: 'left' | 'dropped'
+  profileId: string
+  connection: number
+}
+
+interface CreateOptions {
+  roomId?: unknown
+  token?: unknown
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+const identityOf = (seat: { profileId: string; seatEpoch: number }) =>
+  `${seat.profileId}:${seat.seatEpoch}`
+
+function refusalOf(error: unknown): MultiplayerErrorCode {
+  if (error instanceof RoomRefusal || error instanceof RoomKernelError) return error.code
+  if (error instanceof AuthorityError) {
+    if (error.code === 'RATE_LIMITED' || error.code === 'RULES_INVALID') return error.code
+    if (error.code === 'PLAYER_LIMIT') return 'PLAYER_LIMIT'
+    if (error.code === 'NOT_ENOUGH_PLAYERS') return 'ADMISSION_PENDING'
+    return 'STALE_GENERATION'
+  }
+  return 'SERVICE_UNAVAILABLE'
+}
+
+/** Fila de envio do socket do Bun (bytes ainda não escritos). Outros transportes: zero. */
+export function bufferedBytes(client: Client): number {
+  const ws = (client as unknown as { ref?: { ws?: { getBufferedAmount?: () => number } } }).ref?.ws
+  const amount = typeof ws?.getBufferedAmount === 'function' ? ws.getBufferedAmount() : 0
+  return Number.isFinite(amount) ? amount : 0
+}
+
+/** O que fazer com um estado confirmado para um destinatário. */
+export function planDelivery(input: {
+  bytes: number
+  queue: 'ok' | 'skip' | 'drop'
+  fitsOutput: (bytes: number) => boolean
+}): 'send' | 'skip' | 'drop' | 'too-large' {
+  // Um estado maior que a rajada de saída da sala nunca caberia: é estouro de orçamento.
+  if (input.bytes > limits.roomOutputBurstBytes) return 'too-large'
+  if (input.queue === 'drop') return 'drop'
+  if (input.queue === 'skip' || !input.fitsOutput(input.bytes)) return 'skip'
+  return 'send'
+}
+
+/**
+ * A sala do Colyseus que liga sockets à autoridade (MP-18). Cada cliente entra consumindo a sua
+ * reserva válida (a borda conferiu que é dele), e a sala sabe o lugar e a época pelo banco, nunca
+ * pelo que ele diz. O ocupante de um lugar é perfil + época do banco: um ocupante novo nunca herda
+ * a vaga, o estado privado ou a época do antigo. O tick roda a 30 Hz sem recuperar ticks perdidos,
+ * e para de confirmar quando a posse vence; o kernel roda no processo do pool.
+ */
+export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
+  const now = deps.now ?? (() => performance.now())
+  const log = deps.log ?? (() => {})
+
+  return class AuthoritativeRoom extends Room {
+    #runtime: RoomRuntime | null = null
+    readonly #bindings = new Map<string, Binding>()
+    readonly #bySession = new Map<string, string>()
+    readonly #ready = new Set<PlayerSlot>()
+    /** Contador de conexões consumidas por perfil: a queda de uma conexão antiga não vale. */
+    readonly #connections = new Map<string, number>()
+    /** Quando cada perfil consumiu a última reserva (a conexão ainda pode estar entrando). */
+    readonly #consumedAt = new Map<string, number>()
+    /** Gravações do lugar, uma de cada vez e na ordem: consumo, queda e saída nunca se cruzam. */
+    #writes: Promise<unknown> = Promise.resolve()
+    #pendingWrites: PendingWrite[] = []
+    /** Há lugar guardado (queda ou reserva nova) esperando conexão: a sala não está vazia. */
+    #waiting = false
+    #sweeping = false
+    #output = new RoomOutputBudget(now())
+    #ticking = false
+    #ending = false
+    #emptySince: number | null = null
+    #lobbySince: number | null = null
+    #stopLost: (() => void) | null = null
+    #lease = new LeaseGuard(limits.processLeaseMs, now())
+    #timers: ReturnType<typeof setInterval>[] = []
+    /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
+    #unconfirmed: TickReport | null = null
+    #confirming: Promise<boolean> | null = null
+    #flushing = false
+    #lastFlushAt = now()
+    #lastCheckpointAt = now()
+    #lastCheckpointSeq = 0
+
+    override onCreate(options: CreateOptions) {
+      if (typeof options?.roomId !== 'string' || !UUID.test(options.roomId))
+        throw new RoomRefusal('TICKET_INVALID')
+      const runtime = deps.takeRuntime(options.roomId, options.token)
+      if (!runtime) throw new RoomRefusal('TICKET_INVALID')
+      this.roomId = options.roomId
+      // Quatro vagas; a folga é só para a troca de conexão de quem já joga.
+      this.maxClients = limits.playersPerRoom * 2
+      this.autoDispose = false
+      this.setPatchRate(null)
+      this.#runtime = runtime
+      // A posse conta do instante de antes da abertura no banco (o mesmo relógio do processo).
+      this.#lease = new LeaseGuard(limits.processLeaseMs, runtime.openedAt)
+      this.#lobbySince = now()
+      this.#emptySince = now()
+      this.#lastCheckpointSeq = runtime.authority.seq
+      // Retomada (6.5): os lugares guardados esperam a volta pela borda; a varredura confere.
+      if (runtime.recovered) this.#waiting = true
+      this.#stopLost = runtime.onKernelLost((code) => void this.#fail(code))
+      this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
+      this.#timers.push(
+        setInterval(() => void this.#tick(), TICK_MS),
+        setInterval(() => void this.#renew(), limits.processLeaseRenewMs),
+        setInterval(() => void this.#housekeeping(), 1_000),
+      )
+      log('room.opened', { roomId: this.roomId, generation: runtime.opened.generation })
+    }
+
+    /** Uma gravação de lugar por vez, na ordem em que a sala pediu. */
+    #write<T>(task: () => Promise<T>): Promise<T> {
+      const run = this.#writes.then(task, task)
+      this.#writes = run.catch(() => undefined)
+      return run
+    }
+
+    /**
+     * A entrada do socket: o bilhete assinado pelo serviço, com a prova da borda, tem de ser
+     * desta sala, desta geração, desta reserva de socket (`sessionId`) e de quem recebeu o lugar.
+     * O `jti` é consumido junto com a reserva. A recusa sai como erro do Colyseus com o código do
+     * contrato na mensagem (`ROOM_JOIN_REFUSED_CODE`), nunca texto interno.
+     */
+    override async onAuth(
+      client: Client,
+      options: { profileId?: unknown },
+      context: AuthContext,
+    ): Promise<ConsumedConnection> {
+      try {
+        return await this.#admit(client, options, context)
+      } catch (error) {
+        if (!(error instanceof RoomRefusal))
+          log('room.join_failed', { name: error instanceof Error ? error.name : 'unknown' })
+        throw new ServerError(ROOM_JOIN_REFUSED_CODE, refusalOf(error))
+      }
+    }
+
+    async #admit(
+      client: Client,
+      options: { profileId?: unknown },
+      context: AuthContext,
+    ): Promise<ConsumedConnection> {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending) throw new RoomRefusal('STALE_GENERATION')
+      const profileId = options?.profileId
+      if (typeof profileId !== 'string' || !UUID.test(profileId))
+        throw new RoomRefusal('TICKET_INVALID')
+      const claims = deps.admission.verify(context.headers)
+      if (
+        !claims ||
+        claims.room !== runtime.opened.roomId ||
+        claims.gen !== runtime.opened.generation ||
+        claims.sid !== client.sessionId ||
+        claims.sub !== profileId.toLowerCase()
+      )
+        throw new RoomRefusal('TICKET_INVALID')
+      const ticket = deps.admission.use(claims)
+      return this.#write(async (): Promise<ConsumedConnection> => {
+        const seat = await deps.store.consumeFor({
+          roomId: runtime.opened.roomId,
+          generation: runtime.opened.generation,
+          profileId,
+          ticket,
+        })
+        const connection = (this.#connections.get(seat.profileId) ?? 0) + 1
+        this.#connections.set(seat.profileId, connection)
+        this.#consumedAt.set(seat.profileId, now())
+        deps.onConsumed?.(runtime.opened.roomId, seat.profileId)
+        return { ...seat, connection }
+      })
+    }
+
+    override onJoin(client: Client, _options: unknown, seat: ConsumedConnection) {
+      const runtime = this.#runtime!
+      if (seat.connection !== this.#connections.get(seat.profileId)) {
+        // Outra conexão desta pessoa já consumiu depois desta: esta não vale mais.
+        client.leave(ROOM_CLOSE_CODES.replaced)
+        return
+      }
+      const identity = identityOf(seat)
+      const previous = this.#bindings.get(seat.profileId)
+      this.#bindings.set(seat.profileId, {
+        client,
+        seat,
+        identity,
+        budget: new ConnectionBudget(now()),
+        needsSnapshot: true,
+        consented: false,
+      })
+      this.#bySession.set(client.sessionId, seat.profileId)
+      if (
+        previous &&
+        previous.client !== client &&
+        this.#bySession.delete(previous.client.sessionId)
+      ) {
+        // Troca de conexão: a antiga (ainda aberta) sai sem levar o lugar junto.
+        previous.client.leave(ROOM_CLOSE_CODES.replaced)
+      }
+      try {
+        // O mesmo ocupante (reconexão) não muda nada; um ocupante novo entra só depois de o
+        // antigo sair do kernel.
+        runtime.authority.occupy(seat.slot as PlayerSlot, identity)
+      } catch (error) {
+        this.#refuse(client, refusalOf(error))
+      }
+      this.#emptySince = null
+      this.#broadcastInfo()
+    }
+
+    override async onLeave(client: Client, code?: number) {
+      const profileId = this.#bySession.get(client.sessionId)
+      if (!profileId) return
+      this.#bySession.delete(client.sessionId)
+      const binding = this.#bindings.get(profileId)
+      if (!binding || binding.client !== client) return
+      const runtime = this.#runtime
+      if (!runtime || this.#ending) return
+      const slot = binding.seat.slot as PlayerSlot
+      if (code === CloseCode.CONSENTED || binding.consented) {
+        this.#bindings.delete(profileId)
+        if (runtime.authority.occupant(slot) === binding.identity) {
+          this.#ready.delete(slot)
+          runtime.authority.leave(slot)
+        }
+        this.#broadcastInfo()
+        await this.#persist({ kind: 'left', profileId, connection: binding.seat.connection })
+        return
+      }
+      // Queda: o lugar e a época ficam guardados pelo prazo de reconexão (a volta passa de novo
+      // pela reserva da borda, que conserva lugar e época). A varredura tira quem não voltar.
+      this.#waiting = true
+      await this.#persist({ kind: 'dropped', profileId, connection: binding.seat.connection })
+    }
+
+    /**
+     * Grava saída ou queda na fila das gravações. Só vale para a conexão que caiu ou saiu: se a
+     * pessoa já voltou por outra conexão, a gravação antiga não marca nada. Erro do banco não se
+     * perde: a gravação volta para a fila de novas tentativas e a varredura confere o resultado.
+     */
+    #persist(write: PendingWrite): Promise<void> {
+      const runtime = this.#runtime
+      if (!runtime) return Promise.resolve()
+      return this.#write(async () => {
+        if (this.#connections.get(write.profileId) !== write.connection) return
+        try {
+          if (write.kind === 'left') await deps.store.left(runtime.opened.roomId, write.profileId)
+          else await deps.store.dropped(runtime.opened.roomId, write.profileId)
+        } catch (error) {
+          log('room.seat_write_failed', {
+            roomId: this.roomId,
+            kind: write.kind,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+          this.#pendingWrites.push(write)
+          this.#waiting = true
+        }
+      })
+    }
+
+    /**
+     * Confere no banco quem ainda tem o lugar. O ocupante que a sala conhece é perfil + época; se
+     * o banco não tem mais esse ocupante no lugar (saiu, venceu a reconexão ou outra pessoa pegou
+     * o lugar), ele sai do kernel, e a conexão dele, se ainda houver, sai da sala.
+     */
+    async #sweepSeats() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || this.#sweeping) return
+      this.#sweeping = true
+      try {
+        const rows = await this.#write(() => deps.store.seats(runtime.opened.roomId))
+        this.#waiting =
+          rows.some((row) => row.status !== 'connected') || this.#pendingWrites.length > 0
+        let changed = false
+        const live = new Set(
+          [...this.#bindings.values()]
+            .filter((binding) => this.#bySession.has(binding.client.sessionId))
+            .map((binding) => binding.identity),
+        )
+        for (const slot of PLAYER_SLOTS) {
+          const occupant = runtime.authority.occupant(slot)
+          if (!occupant) continue
+          const row = rows.find((item) => item.slot === slot)
+          if (row && identityOf(row) === occupant) {
+            // Sem conexão viva e sem volta em andamento, mas ainda "conectado" no banco: a queda
+            // se perdeu (erro ou corrida). A sala grava a queda agora; o prazo de reconexão conta.
+            const consumedAt = this.#consumedAt.get(row.profileId) ?? -Infinity
+            if (
+              row.status === 'connected' &&
+              !row.returning &&
+              !live.has(occupant) &&
+              now() - consumedAt > JOIN_GRACE_MS
+            )
+              void this.#persist({
+                kind: 'dropped',
+                profileId: row.profileId,
+                connection: this.#connections.get(row.profileId) ?? 0,
+              })
+            continue
+          }
+          for (const [profileId, binding] of this.#bindings) {
+            if (binding.identity !== occupant) continue
+            this.#bindings.delete(profileId)
+            if (this.#bySession.delete(binding.client.sessionId))
+              binding.client.leave(ROOM_CLOSE_CODES.replaced)
+          }
+          this.#ready.delete(slot)
+          runtime.authority.leave(slot)
+          changed = true
+        }
+        if (changed) this.#broadcastInfo()
+      } catch (error) {
+        log('room.sweep_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      } finally {
+        this.#sweeping = false
+      }
+    }
+
+    #bindingOf(client: Client): Binding | null {
+      const profileId = this.#bySession.get(client.sessionId)
+      const binding = profileId ? this.#bindings.get(profileId) : undefined
+      return binding && binding.client === client ? binding : null
+    }
+
+    #isHost(binding: Binding): boolean {
+      return binding.seat.profileId === this.#runtime?.opened.hostProfileId
+    }
+
+    #refuse(client: Client, code: MultiplayerErrorCode, operationId: string | null = null) {
+      const message: RoomRefusedMessage = { code, operationId }
+      client.send(ROOM_SERVER_MESSAGES.refused, message)
+    }
+
+    /** Falha do kernel: com a rodada aberta, a sala acaba; sem rodada, só o pedido é recusado. */
+    async #kernelError(client: Client, error: RoomKernelError) {
+      if (this.#runtime?.authority.status === 'failed') await this.#fail(error.code)
+      else this.#refuse(client, error.code)
+    }
+
+    async #message(client: Client, type: string | number, payload: unknown) {
+      const binding = this.#bindingOf(client)
+      const runtime = this.#runtime
+      if (!binding || !runtime || this.#ending) return
+      const at = now()
+      const parsed = parseRoomClientMessage(type, payload)
+      if (!parsed.ok) {
+        if (binding.budget.violation()) client.leave(ROOM_CLOSE_CODES.protocol)
+        else this.#refuse(client, 'PROTOCOL_MISMATCH')
+        return
+      }
+      const { message } = parsed
+      const authority = runtime.authority
+      const operationId =
+        message.type === ROOM_CLIENT_MESSAGES.command ? message.value.operationId : null
+      try {
+        if (message.type === ROOM_CLIENT_MESSAGES.input) {
+          if (!binding.budget.input(at)) return
+          // A vaga no kernel que é DESTE ocupante; sem ela (ainda entrando), o controle não vale.
+          const seat = authority.seatOf(binding.identity)
+          if (!seat) return
+          authority.receiveInput(seat.slot, seat.seatEpoch, message.value)
+          return
+        }
+        if (!binding.budget.action(at)) {
+          this.#refuse(client, 'RATE_LIMITED', operationId)
+          return
+        }
+        switch (message.type) {
+          case ROOM_CLIENT_MESSAGES.command: {
+            const seat = authority.seatOf(binding.identity)
+            if (!seat) throw new AuthorityError('STALE_GENERATION')
+            // O ACK sai quando a ação está no diário durável (6.5): reenvio de uma ação já
+            // confirmada (inclusive antes de uma retomada) recebe o ACK de novo, sem entrar outra vez.
+            const receipt = authority.receiveCommand(seat.slot, seat.seatEpoch, message.value)
+            if (receipt === 'confirmed')
+              client.send(ROOM_SERVER_MESSAGES.ack, { operationId: message.value.operationId })
+            return
+          }
+          case ROOM_CLIENT_MESSAGES.ready: {
+            const slot = binding.seat.slot as PlayerSlot
+            if (authority.status === 'lobby' && authority.occupant(slot) === binding.identity) {
+              this.#ready.add(slot)
+              this.#broadcastInfo()
+            }
+            return
+          }
+          case ROOM_CLIENT_MESSAGES.leave:
+            binding.consented = true
+            client.leave(CloseCode.CONSENTED)
+            return
+          case ROOM_CLIENT_MESSAGES.start:
+          case ROOM_CLIENT_MESSAGES.pause:
+          case ROOM_CLIENT_MESSAGES.resume:
+          case ROOM_CLIENT_MESSAGES.restart:
+            if (!this.#isHost(binding)) throw new RoomRefusal('SPACE_FORBIDDEN')
+            await this.#hostControl(message.type)
+            return
+        }
+      } catch (error) {
+        if (error instanceof RoomKernelError) return this.#kernelError(client, error)
+        this.#refuse(client, refusalOf(error), operationId)
+      }
+    }
+
+    async #hostControl(type: string) {
+      const runtime = this.#runtime!
+      const authority = runtime.authority
+      if (type === ROOM_CLIENT_MESSAGES.start) {
+        const roster = authority.players
+        // Prontidão: todos os que estão na sala disseram que estão prontos.
+        if (roster.some((slot) => !this.#ready.has(slot)))
+          throw new RoomRefusal('ADMISSION_PENDING')
+        // O banco grava "partida rodando" ANTES: sem a gravação, nenhuma partida começa pela metade.
+        try {
+          await deps.store.markRunning(runtime.opened.roomId, runtime.opened.generation)
+        } catch (error) {
+          if (error instanceof RoomRefusal) throw error
+          throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        }
+        const report = await authority.start()
+        this.#lobbySince = null
+        // A rodada nova só aparece depois do checkpoint dela (o ponto de partida da retomada);
+        // até lá nenhum tick avança.
+        this.#unconfirmed = report
+        await this.#phaseCheckpoint()
+        await this.#confirm()
+      } else if (type === ROOM_CLIENT_MESSAGES.pause) {
+        authority.pause()
+        void this.#phaseCheckpoint()
+      } else if (type === ROOM_CLIENT_MESSAGES.resume) {
+        authority.resume()
+        void this.#phaseCheckpoint()
+      } else {
+        await authority.restart()
+        this.#ready.clear()
+        this.#lobbySince = now()
+        void this.#phaseCheckpoint()
+      }
+      this.#broadcastInfo()
+    }
+
+    /** Checkpoint de troca de fase: obrigatório (fica pendente se falhar; nada passa na frente). */
+    async #phaseCheckpoint() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return
+      try {
+        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime), true)
+      } catch (error) {
+        log('room.checkpoint_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+    }
+
+    async #captureCheckpoint(runtime: RoomRuntime) {
+      const captured = await runtime.authority.capture()
+      this.#lastCheckpointAt = now()
+      this.#lastCheckpointSeq = captured.snapshot.seq
+      return captured
+    }
+
+    /** Checkpoint periódico: falhou, o último bom continua valendo. */
+    async #periodicCheckpoint() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return
+      const status = runtime.authority.status
+      if (status !== 'running' && status !== 'paused') return
+      if (runtime.authority.seq === this.#lastCheckpointSeq) return
+      this.#lastCheckpointAt = now()
+      try {
+        await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime))
+      } catch (error) {
+        log('room.checkpoint_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+    }
+
+    /**
+     * Confirma o tick que esperava o diário: grava (com a posse conferida no banco), e só então
+     * entrega o estado, os resultados e os ACKs. Falhou, nada sai; a próxima tentativa repete.
+     */
+    #confirm(): Promise<boolean> {
+      this.#confirming ??= (async () => {
+        const runtime = this.#runtime
+        const report = this.#unconfirmed
+        if (!runtime || !report) return true
+        try {
+          await runtime.durability.commit()
+        } catch (error) {
+          log('room.journal_failed', {
+            roomId: this.roomId,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+          return false
+        }
+        this.#lastFlushAt = now()
+        // Posse vencida no meio da gravação: não confirma (outro processo pode retomar).
+        if (this.#ending || !this.#lease.fresh(now())) return false
+        runtime.authority.markDurable(runtime.durability.durableSeq)
+        this.#unconfirmed = null
+        this.#deliver(report)
+        for (const command of report.commands)
+          this.#clientOf(command.occupant)?.client.send(ROOM_SERVER_MESSAGES.ack, {
+            operationId: command.operationId,
+          })
+        if (report.joined.length || report.left.length || report.joinRefused.length)
+          this.#broadcastInfo()
+        return true
+      })().finally(() => {
+        this.#confirming = null
+      })
+      return this.#confirming
+    }
+
+    /** Descarga regular do diário (movimento): não bloqueia o tick, uma por vez. */
+    async #flushJournal() {
+      const runtime = this.#runtime
+      if (!runtime || this.#flushing || this.#ending) return
+      this.#flushing = true
+      try {
+        await runtime.durability.commit()
+        this.#lastFlushAt = now()
+        runtime.authority.markDurable(runtime.durability.durableSeq)
+      } catch (error) {
+        log('room.journal_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      } finally {
+        this.#flushing = false
+      }
+    }
+
+    /** Há quanto tempo o diário tem coisa não durável (ms), ou 0. */
+    #durableLag(at: number): number {
+      const since = this.#runtime?.durability.pendingSince ?? null
+      return since === null ? 0 : at - since
+    }
+
+    async #tick() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || this.#ticking) return
+      // Posse vencida (banco pendurado ou recusando): nenhuma confirmação a mais.
+      if (!this.#lease.fresh(now()))
+        return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
+      if (runtime.authority.status !== 'running' && !this.#unconfirmed) return
+      this.#ticking = true
+      try {
+        // O tick anterior espera o diário durável: nada avança antes de ele ser confirmado.
+        if (this.#unconfirmed && !(await this.#confirm())) return
+        // Prefixo durável atrasado demais (banco ou armazenamento fora): a sala não avança.
+        if (this.#durableLag(now()) > DURABLE_LAG_LIMIT_MS) return
+        if (runtime.authority.status !== 'running') return
+        const report = await runtime.authority.step()
+        if (report && !this.#ending) {
+          if (report.journal) runtime.durability.record(report.journal)
+          if (report.irreversible) {
+            this.#unconfirmed = report
+            await this.#confirm()
+          } else {
+            this.#deliver(report)
+            if (report.joined.length || report.left.length || report.joinRefused.length)
+              this.#broadcastInfo()
+          }
+        }
+      } catch (error) {
+        // A autoridade ocupada só pula este tick; o kernel que falhou acaba a sala.
+        if (!(error instanceof AuthorityError)) await this.#fail(refusalOf(error))
+      } finally {
+        this.#ticking = false
+      }
+    }
+
+    /** A conexão viva do ocupante dono desta vaga no kernel. */
+    #clientOf(occupant: string): Binding | null {
+      for (const binding of this.#bindings.values())
+        if (binding.identity === occupant && this.#bySession.has(binding.client.sessionId))
+          return binding
+      return null
+    }
+
+    #deliver(report: TickReport) {
+      const at = now()
+      for (const delivery of report.deliveries) {
+        const binding = this.#clientOf(delivery.occupant)
+        if (!binding) continue
+        const due =
+          delivery.urgent || binding.needsSnapshot || report.tick % DELIVERY_EVERY_TICKS === 0
+        if (!due) continue
+        const bytes = encoder.encode(JSON.stringify(delivery.snapshot)).length
+        const plan = planDelivery({
+          bytes,
+          queue: binding.budget.sendQueue(bufferedBytes(binding.client), at),
+          fitsOutput: (size) => this.#output.spend(size, at),
+        })
+        if (plan === 'too-large') {
+          void this.#fail('RUNTIME_BUDGET_EXCEEDED')
+          return
+        }
+        if (plan === 'drop') {
+          binding.client.leave(ROOM_CLOSE_CODES.slow)
+          continue
+        }
+        if (plan === 'skip') {
+          binding.needsSnapshot = true
+          continue
+        }
+        binding.client.send(ROOM_SERVER_MESSAGES.snapshot, delivery.snapshot)
+        binding.needsSnapshot = false
+      }
+    }
+
+    #broadcastInfo() {
+      const runtime = this.#runtime
+      if (!runtime) return
+      const authority = runtime.authority
+      const host = this.#bindings.get(runtime.opened.hostProfileId)
+      const status =
+        authority.status === 'running' || authority.status === 'paused' ? authority.status : 'lobby'
+      for (const binding of this.#bindings.values()) {
+        if (!this.#bySession.has(binding.client.sessionId)) continue
+        const slot = binding.seat.slot as PlayerSlot
+        const info: RoomInfoMessage = {
+          version: 1,
+          status: this.#ending ? 'closing' : status,
+          round: authority.round,
+          minimumPlayers: runtime.opened.manifest.minimumPlayers,
+          players: authority.players,
+          ready: [...this.#ready].sort(),
+          hostSlot: (host?.seat.slot as PlayerSlot | undefined) ?? null,
+          you: {
+            slot,
+            seatEpoch: authority.seatOf(binding.identity)?.seatEpoch ?? binding.seat.seatEpoch,
+          },
+        }
+        binding.client.send(ROOM_SERVER_MESSAGES.room, info)
+      }
+    }
+
+    async #renew() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending) return
+      // Uma renovação em voo por vez; o instante que conta é o de antes do pedido.
+      const startedAt = this.#lease.begin(now())
+      if (startedAt === null) return
+      let owned: boolean
+      try {
+        owned = await deps.store.renew(runtime.opened.roomId, runtime.opened.generation)
+        if (owned) this.#lease.succeeded(startedAt)
+        else this.#lease.failed()
+      } catch (error) {
+        this.#lease.failed()
+        log('room.lease_renew_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+        owned = this.#lease.fresh(now())
+      }
+      // Sem posse, a sala não confirma mais nada: outro dono, outra geração ou sala fechada.
+      if (!owned) await this.#end('lease-lost', ROOM_CLOSE_CODES.fenced, false)
+    }
+
+    async #housekeeping() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending) return
+      if (!this.#lease.fresh(now()))
+        return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
+      const at = now()
+      // Sem durabilidade de volta no prazo da retomada, a sala acaba com motivo.
+      if (this.#durableLag(at) > RECOVERY_WINDOW_MS)
+        return this.#end('durability-lost', ROOM_CLOSE_CODES.failed, true)
+      if (!this.#unconfirmed && at - this.#lastFlushAt >= JOURNAL_FLUSH_MS) {
+        this.#lastFlushAt = at
+        void this.#flushJournal()
+      }
+      if (at - this.#lastCheckpointAt >= CHECKPOINT_EVERY_MS) void this.#periodicCheckpoint()
+      for (const write of this.#pendingWrites.splice(0)) await this.#persist(write)
+      const live = new Set(
+        [...this.#bindings.values()]
+          .filter((binding) => this.#bySession.has(binding.client.sessionId))
+          .map((binding) => binding.identity),
+      )
+      // Ocupante sem conexão viva: confere no banco quem ainda tem lugar guardado.
+      if (
+        this.#waiting ||
+        PLAYER_SLOTS.some((slot) => {
+          const occupant = runtime.authority.occupant(slot)
+          return occupant !== null && !live.has(occupant)
+        })
+      )
+        await this.#sweepSeats()
+      if (live.size > 0 || this.#waiting) this.#emptySince = null
+      else this.#emptySince ??= at
+      if (this.#emptySince !== null && at - this.#emptySince >= limits.emptyRoomMs)
+        return this.#end('empty', ROOM_CLOSE_CODES.ended, true)
+      if (
+        runtime.authority.status === 'lobby' &&
+        this.#lobbySince !== null &&
+        at - this.#lobbySince >= limits.lobbyIdleMs
+      )
+        return this.#end('lobby-idle', ROOM_CLOSE_CODES.ended, true)
+    }
+
+    async #fail(code: MultiplayerErrorCode) {
+      if (this.#ending) return
+      log('room.failed', { roomId: this.roomId, code })
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId)) this.#refuse(binding.client, code)
+      await this.#end('kernel-failed', ROOM_CLOSE_CODES.failed, true)
+    }
+
+    /** Fim da sala: para o tick, solta o kernel, tira todos e devolve slot e vaga no banco. */
+    async #end(reason: string, closeCode: number, owned: boolean) {
+      if (this.#ending) return
+      this.#ending = true
+      const runtime = this.#runtime
+      for (const timer of this.#timers) clearInterval(timer)
+      this.#timers = []
+      this.#stopLost?.()
+      if (runtime) {
+        await runtime.authority.dispose()
+        // A sala cercada (posse perdida) não fecha nem altera a linha: a varredura do serviço
+        // fecha a sala sem dono quando a posse vence.
+        if (owned)
+          await deps.store
+            .close(runtime.opened.roomId, runtime.opened.generation, reason)
+            .catch((error) =>
+              log('room.close_failed', {
+                roomId: this.roomId,
+                name: error instanceof Error ? error.name : 'unknown',
+              }),
+            )
+      }
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId)) binding.client.leave(closeCode)
+      this.#bindings.clear()
+      this.#bySession.clear()
+      log('room.ended', { roomId: this.roomId, reason })
+      await this.disconnect(closeCode).catch(() => undefined)
+    }
+
+    /**
+     * Drenagem (6.6, MP-24): a sala sai deste processo sem fechar. Para de avançar, grava o diário
+     * e um checkpoint, solta a posse no banco e tira os jogadores com "posse perdida" (eles voltam
+     * pela borda com admissão nova, no nó que eleger a sala). O diário é a fonte da retomada: se o
+     * checkpoint falhar, a retomada repete o diário desde o último bom. `false`: a sala não é
+     * durável ou já não era deste processo (nada solto).
+     */
+    async transfer(): Promise<boolean> {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !runtime.durability.durable) return false
+      this.#ending = true
+      for (const timer of this.#timers) clearInterval(timer)
+      this.#timers = []
+      this.#stopLost?.()
+      let released = false
+      try {
+        await this.#confirming
+        await runtime.durability.commit()
+        try {
+          await runtime.durability.checkpoint(() => runtime.authority.capture(), true)
+        } catch (error) {
+          log('room.transfer_checkpoint_failed', {
+            roomId: this.roomId,
+            name: error instanceof Error ? error.name : 'unknown',
+          })
+        }
+        released = await deps.store.release(runtime.opened.roomId, runtime.opened.generation)
+      } catch (error) {
+        log('room.transfer_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      }
+      await runtime.authority.dispose()
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId))
+          binding.client.leave(ROOM_CLOSE_CODES.fenced)
+      this.#bindings.clear()
+      this.#bySession.clear()
+      log('room.transferred', { roomId: this.roomId, released })
+      await this.disconnect(ROOM_CLOSE_CODES.fenced).catch(() => undefined)
+      return released
+    }
+
+    /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */
+    async shutdown(reason: string) {
+      await this.#end(reason, ROOM_CLOSE_CODES.ended, true)
+    }
+
+    override async onDispose() {
+      if (!this.#ending) await this.#end('disposed', ROOM_CLOSE_CODES.ended, true)
+    }
+  }
+}

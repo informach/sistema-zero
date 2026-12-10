@@ -1,28 +1,34 @@
+import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
-import { Flame, Lock, Sparkles } from 'lucide-react'
+import { areaColor } from '@/components/kids/band-tracks/track-parts'
+import { trackInitials } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView } from '@/lib/types'
 import { badgeInfo, isStreakBadge } from './badges'
-import { KidsSectionHeader } from './kids-section-header'
 
 const UNLOCK_DATE = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' })
 
-/** As pílulas brancas à direita do título (XP e recorde). */
-const PILULA =
-  'inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 font-extrabold text-sm tabular-nums'
+/** As cores dos círculos das medalhas ganhas (as da prancha), na ordem. */
+const MEDAL_COLORS = ['#c98c00', '#1b5cf3', '#c0392b', '#6b3fd1', '#0b7a3e', '#0e7c86'] as const
+
+/** As próximas medalhas, apagadas, depois das ganhas (a prancha mostra duas). */
+const NEXT_MEDALS = 2
 
 /**
- * Vitrine de conquistas do perfil: o catálogo COMPLETO (na ordem da API). Slug
- * desconhecido (backend mais novo) é ignorado.
- *
- * Desenho das telas-modelo (11/09/2026, medido a 1440px): grade de cinco colunas de
- * ~196px, a conquistada com o contorno azul da marca sobre um azul bem clarinho e o
- * ícone num círculo azul cheio, a travada num cartão branco comum com o cadeado num
- * círculo cinza (sem tracejado nem transparência, que liam como "quebrado"). O XP e o
- * recorde de dias viram pílulas brancas à direita do título.
+ * "Minhas conquistas" do perfil (prancha GK-Perfil da proposta de gamificação de 06/12/2026):
+ * - os SELOS DE TRILHA: cada trilha que a criança completou (o selo que a trilha completa dá), na
+ *   cor da área;
+ * - as MEDALHAS: as ganhas, cada uma num círculo colorido com o ícone, e as próximas apagadas.
+ *   Slug desconhecido (servidor mais novo) é ignorado; com a sequência escondida pelos pais, as
+ *   medalhas de dias seguidos também saem.
  */
-export function BadgeShowcase({ gamification }: { gamification: GamificationMeView }) {
-  // Com a sequência escondida pelos pais, as conquistas de dias seguidos também saem da vitrine.
+export function BadgeShowcase({
+  gamification,
+  completedTracks,
+}: {
+  gamification: GamificationMeView
+  completedTracks: readonly LearnerTrackView[]
+}) {
   const showStreak = parentShowsStreak(gamification)
   const badges = gamification.badges
     .filter((b) => showStreak || !isStreakBadge(b.slug))
@@ -30,73 +36,88 @@ export function BadgeShowcase({ gamification }: { gamification: GamificationMeVi
     .filter((b): b is typeof b & { info: NonNullable<ReturnType<typeof badgeInfo>> } =>
       Boolean(b.info),
     )
+  const unlocked = badges
+    .filter((b) => b.unlockedAt !== null)
+    .sort((a, b) => (a.unlockedAt ?? '').localeCompare(b.unlockedAt ?? ''))
+  const next = badges.filter((b) => b.unlockedAt === null).slice(0, NEXT_MEDALS)
 
   return (
-    <section aria-labelledby="minhas-conquistas">
-      <KidsSectionHeader
-        id="minhas-conquistas"
-        title="Minhas conquistas"
-        subtitle="Continue criando para desbloquear todas!"
-        actions={
-          <>
-            <span className={PILULA}>
-              <Sparkles className="size-4 text-primary" aria-hidden />
-              {gamification.xp} XP
-            </span>
-            {gamification.streak.best > 0 && showStreak ? (
-              <span className={PILULA}>
-                <Flame className="size-4 text-(--sz-kids-laranja-texto)" aria-hidden />
-                Recorde: {gamification.streak.best}{' '}
-                {gamification.streak.best === 1 ? 'dia' : 'dias'}
-              </span>
-            ) : null}
-          </>
-        }
-      />
+    <section aria-labelledby="minhas-conquistas" className="rounded-[1.75rem] bg-card p-5 md:p-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="minhas-conquistas" className="sz-display text-xl md:text-[1.375rem]">
+          Minhas conquistas
+        </h2>
+        <p className="font-medium text-muted-foreground text-sm">
+          Continue criando para desbloquear todas!
+        </p>
+      </div>
 
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
-        {badges.map(({ slug, unlockedAt, info }) => {
-          const Icon = info.icon
-          const unlocked = unlockedAt !== null
-          return (
-            <li
-              key={slug}
-              className={cn(
-                'flex flex-col items-center rounded-[1.5rem] px-3.5 py-5 text-center',
-                unlocked
-                  ? 'bg-[color-mix(in_oklab,var(--primary)_7%,var(--card))] ring-2 ring-primary ring-inset'
-                  : 'kids-carta',
-              )}
-            >
-              <span
-                aria-hidden="true"
+      {completedTracks.length > 0 ? (
+        <>
+          <h3 className="mt-5 font-extrabold text-muted-foreground text-xs uppercase tracking-[0.14em]">
+            Selos de trilha
+          </h3>
+          <ul className="mt-3 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))]">
+            {completedTracks.map((track) => (
+              <li
+                key={track.id}
+                className="flex flex-col items-center gap-2 rounded-[1.25rem] bg-background px-4 py-4 text-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className="grid size-12 place-items-center rounded-full font-extrabold text-white"
+                  style={{ backgroundColor: areaColor(track.areaSlug) }}
+                >
+                  {trackInitials(track.name)}
+                </span>
+                <span className="font-extrabold text-sm">{track.name}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      <h3 className="mt-5 font-extrabold text-muted-foreground text-xs uppercase tracking-[0.14em]">
+        Medalhas
+      </h3>
+      {unlocked.length === 0 && next.length === 0 ? (
+        <p className="mt-3 font-medium text-muted-foreground text-sm">
+          Conclua uma aula para ganhar a sua primeira medalha.
+        </p>
+      ) : (
+        <ul className="mt-3 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
+          {[...unlocked, ...next].map(({ slug, unlockedAt, info }, index) => {
+            const Icon = info.icon
+            const locked = unlockedAt === null
+            return (
+              <li
+                key={slug}
+                title={info.description}
                 className={cn(
-                  'grid size-11 place-items-center rounded-full',
-                  unlocked ? 'kids-marca' : 'bg-muted text-muted-foreground',
+                  'flex flex-col items-center gap-2 rounded-[1.25rem] bg-background px-3 py-4 text-center',
+                  locked && 'opacity-55',
                 )}
               >
-                {unlocked ? <Icon className="size-5" /> : <Lock className="size-5" />}
-              </span>
-              <p
-                className={cn(
-                  'mt-3 font-extrabold text-sm leading-tight',
-                  !unlocked && 'text-muted-foreground',
-                )}
-              >
-                {info.title}
-              </p>
-              <p className="mt-1.5 font-medium text-muted-foreground text-xs leading-snug">
-                {info.description}
-              </p>
-              {unlocked ? (
-                <p className="mt-2 font-extrabold text-[0.6875rem] text-primary">
-                  Conquistada em {UNLOCK_DATE.format(new Date(unlockedAt))}
-                </p>
-              ) : null}
-            </li>
-          )
-        })}
-      </ul>
+                <span
+                  aria-hidden="true"
+                  className="grid size-12 place-items-center rounded-full text-white"
+                  style={{
+                    backgroundColor: locked ? '#9aa9bf' : MEDAL_COLORS[index % MEDAL_COLORS.length],
+                  }}
+                >
+                  <Icon className="size-6" />
+                </span>
+                <span className="font-extrabold text-sm leading-tight">{info.title}</span>
+                <span className="sr-only">
+                  {locked
+                    ? `Ainda não ganhou. ${info.description}`
+                    : `Conquistada em ${UNLOCK_DATE.format(new Date(unlockedAt))}.`}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </section>
   )
 }

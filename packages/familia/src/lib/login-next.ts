@@ -21,6 +21,9 @@ const FAMILY_RETURNS: readonly string[] = [
   '/conta/compras',
   '/recados',
   '/ajuda',
+  // Revisão do lote F: o bilhete da escola, aberto pelo QR antes de entrar. Só o caminho: o código
+  // fica depois do `#` e nunca vai no endereço da volta.
+  '/bilhete',
 ]
 const COURSE_RETURN = /^\/cursos\/[a-z0-9][a-z0-9-]{0,159}$/
 const BASE = 'https://familia.invalid'
@@ -63,4 +66,9 @@ export function signupHref(next: string | null): string {
 
 export function loginHref(next: string | null): string {
   return next ? `/login?next=${encodeURIComponent(next)}` : '/login'
+}
+
+/** O endereço do login com a volta ao bilhete da escola (`/login?next=%2Fbilhete`, lote F). */
+export function loginWithNext(next: '/bilhete'): string {
+  return loginHref(next)
 }

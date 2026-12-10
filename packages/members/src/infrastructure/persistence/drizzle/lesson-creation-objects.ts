@@ -9,6 +9,7 @@ import { CreationObjectNotPromotableError } from '../../../domain/creations/crea
 import type { AuthorizedLessonCreationContext } from '../../../domain/creations/lesson-creation-context'
 import { lessonCreationHash } from '../../../domain/creations/lesson-creation-protocol'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
@@ -79,7 +80,7 @@ function owner(context: AuthorizedLessonCreationContext) {
   return and(
     eq(objects.subjectKind, context.identity.kind),
     eq(objects.subjectId, id.userId),
-    eq(objects.creatorAccountSnapshotId, id.accountId),
+    creatorAccountMatches(objects.creatorAccountSnapshotId, id.accountId),
     eq(objects.authCreatedAt, context.generationCreatedAt),
     eq(objects.tool, context.selection.tool),
     eq(objects.blockId, context.selection.blockId),
@@ -171,6 +172,18 @@ export async function assertLessonCreationObjectsPromotable(
       role: 'part',
     })),
   ]
+  const keys = wanted.map((row) => row.key)
+  if (lockRows === 'update') {
+    // PostgreSQL refuses `FOR UPDATE OF "schema"."table"` (Drizzle qualifies a pgSchema table).
+    // Lock only the object rows, in key order, before the joined read below.
+    await beforeSql()
+    await tx
+      .select({ id: objects.id })
+      .from(objects)
+      .where(and(owner(context), inArray(objects.objectKey, keys)))
+      .orderBy(asc(objects.objectKey))
+      .for('update')
+  }
   await beforeSql()
   const query = tx
     .select({
@@ -179,7 +192,7 @@ export async function assertLessonCreationObjectsPromotable(
       authUTC6: sql<string>`to_char(${objects.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
     })
     .from(objects)
-    .innerJoin(
+    .leftJoin(
       intents,
       and(
         eq(intents.subjectKind, objects.subjectKind),
@@ -188,19 +201,27 @@ export async function assertLessonCreationObjectsPromotable(
         eq(intents.ticketHash, objects.ticketHash),
       ),
     )
-    .where(
-      and(
-        owner(context),
-        inArray(
-          objects.objectKey,
-          wanted.map((row) => row.key),
-        ),
-      ),
-    )
+    .where(and(owner(context), inArray(objects.objectKey, keys)))
     .orderBy(asc(objects.objectKey))
-  const found = lockRows === 'update' ? await query.for('update', { of: objects }) : await query
-  for (const record of found)
+  const found = await query
+  for (const record of found) {
+    // Virada, lote V4: a parte reaproveitada de um rascunho importado do histórico não tem
+    // intenção nativa (nem bilhete). Vale a linha da fila, conferida abaixo como as outras.
+    // Lote M: a parte copiada pela junção do perfil da escola também não tem intenção nativa.
+    if (record.row.provenance === 'history_import' || record.row.provenance === 'profile_merge') {
+      if (
+        record.row.role !== 'part' ||
+        record.row.ticketHash !== null ||
+        (record.row.provenance === 'history_import'
+          ? record.row.importAdmissionId === null
+          : record.row.profileMergeRunId === null)
+      )
+        throw new CreationObjectNotPromotableError()
+      continue
+    }
+    if (record.ticket === null) throw new CreationObjectNotPromotableError()
     assertLessonCreationObjectRow(record.row, record.ticket, record.authUTC6)
+  }
   const rows = found.map((record) => record.row)
   if (
     rows.length !== wanted.length ||
@@ -238,7 +259,8 @@ export async function retireLessonCreationReferences(
   const changed = await tx
     .update(objects)
     .set({
-      notBefore: sql`greatest(${objects.notBefore},${new Date(at.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS)})`,
+      // A raw Date parameter breaks postgres.js under Bun: send the ISO instant with its cast.
+      notBefore: sql`greatest(${objects.notBefore},${new Date(at.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS).toISOString()}::timestamptz)`,
     })
     .where(and(owner(context), inArray(objects.objectKey, keys)))
     .returning({ key: objects.objectKey })

@@ -3,20 +3,18 @@
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Award, LogOut, ShieldCheck, User, Users } from 'lucide-react'
+import { Award, ExternalLink, LogOut, ShieldCheck, User, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import { profileMenuSubtitle } from '@/lib/gamification-label'
-import { levelInfo } from '@/lib/level-info'
 import { endRenovationVisits } from '@/lib/platform-renovation-visit'
 import { leaveStudy, studyRequest } from '@/lib/study-access-client'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName } from '@/lib/user-display'
 import { AvatarWithAura } from './avatar-with-aura'
-import { LevelBadge } from './level-badge'
 
 /**
  * As iniciais do responsável (sessão da CONTA, sem foto) no `UserAvatar` do member-shell são
@@ -30,8 +28,8 @@ const AVATAR_SOBRE_O_ESCURO = '[&>span]:bg-primary [&>span]:text-primary-foregro
  * Menu do avatar: cabeçalho com foto + nome + colocação no ranking/XP (NÃO o
  * e-mail dos pais — decisão 06/2026), itens Trocar de perfil, Meu perfil, Área dos pais e
  * Sair (o "Mudar tema" saiu em 17/09/2026: a cor é escolhida no perfil, num lugar só).
- * "Área dos pais" é só um atalho para o login do responsável no Sistema Zero Família:
- * encerra a sessão da criança antes de abrir o Família. "Sair" pede confirmação porque encerra o acesso
+ * "Área dos pais" abre o Sistema Zero Família numa aba nova (07/12/2026): a criança continua no
+ * Kids, e o Família pede o login do responsável (outra sessão, outro app). "Sair" pede confirmação porque encerra o acesso
  * deste perfil neste navegador (outro código para voltar). SEM
  * "Compras" (decisão da v1 kids: a compra é do RESPONSÁVEL — histórico financeiro
  * não aparece na área da criança). Dropdown custom.
@@ -39,8 +37,8 @@ const AVATAR_SOBRE_O_ESCURO = '[&>span]:bg-primary [&>span]:text-primary-foregro
  * Duas roupas do MESMO botão, as duas sobre a âncora escura do Pen:
  *  - `avatar` (top bar do celular): só o círculo, abre para baixo;
  *  - `card` (rodapé do menu, telas-modelo de 11/09/2026): o cartão INTEIRO, em branco a
- *    8%, é o botão, com o avatar, o nome e o nível de verdade (`LEVEL_INFO`, nunca o
- *    rótulo da imagem), e o menu abre para cima, na largura do cartão.
+ *    8%, é o botão, com o avatar, o nome e a faixa (trilhas por faixa, U1), e o menu abre
+ *    para cima, na largura do cartão.
  */
 export function UserMenu({
   user,
@@ -49,6 +47,7 @@ export function UserMenu({
   direction = 'down',
   variant = 'avatar',
   parentAreaHref = '/login/responsavel',
+  bandLabel = null,
 }: {
   user: SessionUserWithAvatar
   gamification?: GamificationMeView | null
@@ -58,10 +57,12 @@ export function UserMenu({
   direction?: 'up' | 'down'
   variant?: 'avatar' | 'card'
   /**
-   * A "Área dos pais": o login do Sistema Zero Família (endereço absoluto lido no servidor). Sem
-   * ele, `/login/responsavel`, que explica onde fica.
+   * A "Área dos pais": a Minha família do Sistema Zero Família (endereço absoluto lido no servidor;
+   * sem login, o Família pede antes). Sem a origem, `/login/responsavel`, que explica onde fica.
    */
   parentAreaHref?: string
+  /** Trilhas por faixa (U1): o nome da faixa da criança, embaixo do nome (no lugar do posto). */
+  bandLabel?: string | null
 }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -109,18 +110,12 @@ export function UserMenu({
   // troca nome/foto pelo perfil ativo). O subtítulo mostra ranking/XP (não o e-mail).
   const isProfile = Boolean(user.activeProfile)
   const subtitle = profileMenuSubtitle(gamification, isProfile)
-  const levelSlug = gamification?.level?.slug
   const displayName = user.firstName || 'Criador(a)'
   const card = variant === 'card'
 
   const avatar = (size: 'sm' | 'md') =>
     isProfile ? (
-      <AvatarWithAura
-        photoUrl={avatarPhotoUrl}
-        name={displayName}
-        levelSlug={levelSlug}
-        size={size}
-      />
+      <AvatarWithAura photoUrl={avatarPhotoUrl} name={displayName} size={size} />
     ) : (
       <UserAvatar
         avatarUrl={user.avatarUrl}
@@ -139,7 +134,7 @@ export function UserMenu({
           onClick={() => setOpen((v) => !v)}
           aria-haspopup="menu"
           aria-expanded={open}
-          // O cartão do rodapé do menu escuro do Pen: branco a 8%, nome em branco e o nível
+          // O cartão do rodapé do menu escuro do Pen: branco a 8%, nome em branco e a faixa
           // no cinza do menu.
           className="flex h-16 w-full items-center gap-3 rounded-2xl bg-(--menu-vidro) px-3 text-left text-white transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
@@ -151,7 +146,6 @@ export function UserMenu({
               <AvatarWithAura
                 photoUrl={avatarPhotoUrl}
                 name={displayName}
-                levelSlug={levelSlug}
                 size="sm"
                 className="size-10"
               />
@@ -163,9 +157,9 @@ export function UserMenu({
             <span className="block truncate font-extrabold text-[0.9375rem] leading-tight">
               {displayName}
             </span>
-            {isProfile && levelSlug ? (
+            {isProfile && bandLabel ? (
               <span className="mt-0.5 block truncate text-(--menu-icone) text-[0.8125rem]">
-                {levelInfo(levelSlug).label}
+                {bandLabel}
               </span>
             ) : subtitle ? (
               <span className="mt-0.5 block truncate text-(--menu-icone) text-[0.8125rem]">
@@ -204,7 +198,9 @@ export function UserMenu({
               <p className="truncate font-semibold text-sm">
                 {getUserDisplayName(user.firstName, user.lastName, user.email)}
               </p>
-              {isProfile ? <LevelBadge levelSlug={levelSlug} size="sm" className="mt-1" /> : null}
+              {isProfile && bandLabel ? (
+                <p className="mt-1 truncate font-bold text-xs">Faixa {bandLabel}</p>
+              ) : null}
               {subtitle ? (
                 <p className="mt-1 truncate text-muted-foreground text-xs">{subtitle}</p>
               ) : null}
@@ -223,15 +219,18 @@ export function UserMenu({
             <Award className="size-4" aria-hidden /> Meus certificados
           </Link>
           {!user.act ? (
-            <button
-              type="button"
+            <a
+              href={parentAreaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
               className={itemClass}
-              disabled={busy}
-              onClick={() => void leave(parentAreaHref)}
             >
               <ShieldCheck className="size-4" />
               Área dos pais
-            </button>
+              <ExternalLink className="ml-auto size-3.5 text-muted-foreground" aria-hidden />
+              <span className="sr-only">(abre em outra aba)</span>
+            </a>
           ) : null}
           {/* A cor mora em Meu perfil (logo acima). Dois lugares escrevendo o mesmo estado
               foi como o adulto e o kids divergiram antes. */}

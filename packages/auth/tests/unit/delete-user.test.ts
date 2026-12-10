@@ -118,4 +118,50 @@ describe('DeleteUserService', () => {
       service.execute({ targetId: crypto.randomUUID(), actor: SUPERADMIN }),
     ).rejects.toBeInstanceOf(UserNotFoundError)
   })
+
+  // Virada, lote V3b: a conferência só de leitura que o painel faz antes de bloquear.
+  const failure = (work: Promise<unknown>) =>
+    work.then(
+      () => null,
+      (error: unknown) => error,
+    )
+
+  test('conferência devolve os perfis que o prepare capturaria, sem bloquear a conta', async () => {
+    const target = makeUser({ role: 'customer' })
+    users.seed(target)
+    users.profileIdsByAccount.set(target.id, ['perfil-ativo', 'perfil-arquivado'])
+
+    expect(await service.eligibility({ targetId: target.id, actor: SUPERADMIN })).toEqual({
+      profileIds: ['perfil-ativo', 'perfil-arquivado'],
+    })
+    expect((await users.findById(target.id))?.status).toBe('active')
+    expect(await service.prepare({ targetId: target.id, actor: SUPERADMIN })).toEqual({
+      profileIds: ['perfil-ativo', 'perfil-arquivado'],
+    })
+  })
+
+  test('conferência: exclusão concluída devolve completed; os mesmos guards do prepare', async () => {
+    const target = makeUser({ role: 'customer' })
+    users.seed(target)
+    users.profileIdsByAccount.set(target.id, ['perfil-a'])
+    await service.execute({ targetId: target.id, actor: SUPERADMIN })
+    expect(await service.eligibility({ targetId: target.id, actor: SUPERADMIN })).toEqual({
+      profileIds: ['perfil-a'],
+      completed: true,
+    })
+    const other = makeUser({ role: 'customer' })
+    const adminTarget = makeUser({ role: 'admin' })
+    users.seed(other)
+    users.seed(adminTarget)
+    const admin: DeleteUserActor = { id: crypto.randomUUID(), role: 'admin' }
+    expect(await failure(service.eligibility({ targetId: other.id, actor: admin }))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    expect(
+      await failure(service.eligibility({ targetId: adminTarget.id, actor: SUPERADMIN })),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await failure(service.eligibility({ targetId: crypto.randomUUID(), actor: SUPERADMIN })),
+    ).toBeInstanceOf(UserNotFoundError)
+  })
 })

@@ -6,16 +6,20 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { captureCourseDownloadRead } from '../server/course-download-read'
+import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
-import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createMultiplayerRoutes } from './multiplayer'
 import { createParentChildrenStatsRoute } from './parent-children-stats'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
-import { createProfilePreferencesRoutes } from './profile-preferences'
+import {
+  createProfilePreferencesRoutes,
+  createSchoolProfilePreferencesRoutes,
+} from './profile-preferences'
 import { replaceSessionLogin } from './session-login'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
@@ -30,6 +34,7 @@ import {
   resolveDownloadMedia,
   WATERMARK_MAX_BYTES,
 } from '../lib/download-mime'
+import { getEnv } from '../lib/env'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
 import { IMPERSONATION_MODES } from '../lib/types'
@@ -53,7 +58,9 @@ import {
   r2GetObjectPrivate,
   r2HeadObjectPrivate,
   r2PresignGetPrivate,
+  r2PresignGetUgc,
 } from '../server/r2'
+import type { SchoolTabletModule } from '../server/school-tablet'
 import type { SessionModule } from '../server/session'
 import { watermarkImage } from '../server/watermark'
 import { WatermarkUnavailableError } from '../server/watermark-error'
@@ -116,6 +123,8 @@ export interface ShellRoutesDeps {
   media: MediaModule
   /** Nome do cookie que espelha a cor escolhida (ver `lib/palette-cookie`). */
   paletteCookie: string
+  /** Só a composição Kids fornece o transporte próprio da sessão de crachá. */
+  schoolTablet?: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
 }
 
 export type ShellRoutes = ReturnType<typeof createShellRoutes>
@@ -393,6 +402,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   const authImpersonationMode = {
     POST: async (req: Request) => {
       const user = await session.getSession()
+      // A área da criança vista pelo suporte (`kids.support`) é sempre só leitura.
+      if (user?.kids)
+        return NextResponse.json(
+          { error: { code: 'IMPERSONATION_READONLY', message: 'Esta sessão de suporte só olha.' } },
+          { status: 403 },
+        )
       if (!user?.act) {
         return NextResponse.json(
           { error: { code: 'IMPERSONATION_REQUIRED', message: 'Sessão de suporte necessária.' } },
@@ -652,7 +667,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       req: Request,
       ctx: { params: Promise<{ slug: string; lessonId: string; attachmentId: string }> },
     ) => {
-      const user = await media.requireUploadSession(req, { parentCourseDownload: true })
+      const user = await media.requireUploadSession(req)
       if (user instanceof NextResponse) return user
 
       const { slug, lessonId, attachmentId } = await ctx.params
@@ -763,6 +778,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           itemId,
           expectedRevision: blockRevision,
           expectedStorageRefHash: createHash('sha256').update(storageRef).digest('hex'),
+          // Revisão da A4: o app e os vínculos verificados (o Members decide onde o curso vale).
+          ...(current.context ? { session: current.context } : {}),
         })
         if (recorded.status !== 200) {
           await response.body?.cancel().catch(() => undefined)
@@ -927,7 +944,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       req: Request,
       ctx: { params: Promise<{ slug: string; lessonId: string; blockId: string }> },
     ) => {
-      const user = await media.requireUploadSession(req, { parentCourseDownload: true })
+      const user = await media.requireUploadSession(req)
       if (user instanceof NextResponse) return user
 
       const { slug, lessonId, blockId } = await ctx.params
@@ -1401,8 +1418,11 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  // As crianças da família nos dois formatos (a convertida para a guarda nova também).
+  const familyLearnerList = createFamilyLearnerList({ session, gateway })
+
   const childrenStats = createParentChildrenStatsRoute({
-    listProfiles: () => profiles.list(),
+    listProfiles: familyLearnerList,
     readStats: (ids) => members.getChildrenStats(ids),
   })
 
@@ -1410,16 +1430,14 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * A foto do avatar 3D de cada filho da conta, para o menu da área dos pais (kids), que monta
    * a lista dos filhos no navegador. Antes de 21/11/2026 o menu mostrava só a inicial, enquanto
    * o Início e a Família, que leem as fotos no servidor, mostravam o rosto. Os ids saem da
-   * própria conta (`profiles.list()`), nunca do pedido. O shim do KIDS gateia com
+   * própria família (o diretório dos responsáveis, os dois formatos), nunca do pedido. O shim do KIDS gateia com
    * `requireParentGateAccountOnly`, como o children-stats.
    */
   const familyAvatars = {
     GET: async () => {
-      const list = await profiles.list()
-      if (list.status !== 200) {
-        return NextResponse.json(list.body ?? { avatars: {} }, { status: list.status })
-      }
-      const ids = (list.body?.profiles ?? []).map((profile) => profile.id)
+      const list = await familyLearnerList()
+      if (list.status !== 200) return NextResponse.json(list.body, { status: list.status })
+      const ids = list.body.profiles.map((profile) => profile.id)
       if (ids.length === 0) return NextResponse.json({ avatars: {} })
       const found = await members.listAvatarsByProfileIds(ids)
       if (found.status !== 200) {
@@ -2141,7 +2159,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     courseRating,
     savedCourses,
     savedCourse,
-    masteries: createMasteryRoutes(session, gateway),
     lessonComplete,
     gamificationMe,
     gamificationRanking,
@@ -2179,6 +2196,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningActionCheck,
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
+    schoolProfilePreferences: createSchoolProfilePreferencesRoutes(deps.schoolTablet),
     galleryDelivery: createGalleryDeliveryRoutes(session, gateway),
     pintaLessonDelivery: createPintaLessonDeliveryRoutes(session, gateway),
     learningAttempt,
@@ -2188,6 +2206,14 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     studioContext,
     studioRuntime: createStudioLessonRuntimeRoutes(members),
     studioFree: createStudioFreeRuntimeRoutes(members, session.audience),
+    // Sala online do laboratório da equipe (Etapa 6.4): o projeto salvo pela borda.
+    multiplayer: createMultiplayerRoutes({
+      session,
+      gateway,
+      members,
+      presignGet: r2PresignGetUgc,
+      socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+    }),
     studioSubmissionGet,
     pintaSubmit,
     pintaSubmissionGet,

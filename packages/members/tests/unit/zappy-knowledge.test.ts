@@ -162,7 +162,7 @@ describe('ZappyKnowledgeService', () => {
     ).rejects.toThrow(/tamanho máximo/i)
   })
 
-  test('busca envia ao repositório apenas aulas compradas, publicadas e liberadas', async () => {
+  test('busca envia ao repositório apenas aulas compradas, publicadas e liberadas na sequência', async () => {
     let allowedLessonIds: string[] = []
     const service = new ZappyKnowledgeService(
       repository({
@@ -172,10 +172,7 @@ describe('ZappyKnowledgeService', () => {
         },
       }),
       {
-        execute: async () => [
-          { courseSlug: 'liberado', careerLock: { locked: false } },
-          { courseSlug: 'curso-travado', careerLock: { locked: true } },
-        ],
+        execute: async () => [{ courseSlug: 'liberado', careerLock: { locked: false } }],
       } as never,
       {
         execute: async () => ({

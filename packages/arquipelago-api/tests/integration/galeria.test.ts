@@ -9,7 +9,6 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDaGaleria } from '../../src/application/servico-da-galeria'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
@@ -53,13 +52,7 @@ function montar() {
       (jogador) => galeria.aparenciasPagas(jogador),
     ),
     cartas: new ServicoDasCartas(politica, leituras),
-    equipe: new ServicoDaEquipe(
-      new DesafiosEmMemoria(),
-      membros,
-      leituras,
-      new ConferenciaDoMapa(membros, logger),
-      () => AGORA,
-    ),
+    equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), membros, leituras, () => AGORA),
     desafios: desafiosDesligados(politica),
     galeria,
     cliente: { dir: '/nao-existe', servirMapas: false },

@@ -1,0 +1,170 @@
+# CLAUDE.md: @sistemazero/multiplayer
+
+Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](README.md); plano em
+`docs/superpowers/plans/2026-11-29-multiplayer-completo.md` (ordem revisada em 07/12/2026).
+
+## Armadilhas
+
+- **Os limites moram no banco, não no código.** Três salas por autor (`author_room_slots`, slots 1
+  a 3), uma sala por anfitrião (`host_room_leases`, chave primária do anfitrião) e quatro lugares
+  por sala (índice único dos participantes ativos). Nunca contar e depois inserir.
+- **Ordem dos locks.** `withRoomTransaction` toma o lock consultivo do AUTOR e depois o de cada
+  anfitrião do escopo, em ordem de id, e trava as linhas de sala em ordem de id (`lockRoom`). Nunca
+  tome os locks de dois autores na mesma transação: a sala vencida de outro autor sai na transação
+  própria (`closeIfAbandoned`), antes. Uma sala fora do escopo (autor ou anfitrião) volta `null`.
+- **Gatilhos de guarda (migration 0002, `--custom`).** O vínculo da publicação na sala é imutável,
+  sala fechada não muda, troca de processo exige geração nova, só transições válidas de estado
+  (`reserved` → `lobby`/`draining`/`closed`, …), posições duráveis e versões de direito não voltam.
+  O diário (`room_commands`, `room_checkpoints`, `room_input_batches`, `room_events`,
+  `upgrade_ticket_uses`) é só de inserção e confere a geração atual da sala.
+- **Migrações.** Só pelo `db:generate` oficial (as custom com `--custom`), com `MP_DATABASE_URL`
+  definida (para gerar, qualquer URL serve; não conecta). O `migrate.ts` próprio confere a ordem do
+  journal e o HASH de cada migration já aplicada em `drizzle.multiplayer_migrations`: mudar o corpo
+  de uma migration aplicada trava o deploy. Nunca escrever `when` à mão.
+- **Reserva de lugar com prazo.** `reserved` exige `reservation_id` e `reservation_until`; vencida,
+  a pessoa sai (`left`) e o lugar volta. Quem já joga (`connected`) pode ter uma reserva de troca de
+  conexão; vencida, só a reserva some, nunca o jogador. Novo ocupante avança a época do lugar.
+- **Sala só reservada vence em 30 s** sem processo dono: fecha na criação seguinte do mesmo autor,
+  na criação do mesmo anfitrião ou na varredura (5 s). Uma sala que falha na varredura não para as
+  outras.
+- **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a
+  equipe, falando por si mesma). Não espalhe regra de direito pelos serviços.
+- **Identidade** só dos `x-auth-*` da borda e do `x-internal-token`. Na sessão de perfil,
+  `x-auth-account-id` é a conta do responsável e `x-auth-user-id` o perfil que ocupa o lugar.
+
+- **A sala online segue a sala local.** A montagem do frame (`room-authority.ts`) é a mesma de
+  `studio/.../simulator/controller.ts`; mudar uma sem a outra quebra a paridade
+  (`tests/integration/local-room-parity.test.ts`). Os prazos do kernel (`watchdog.ts`) são
+  conferidos contra `roomDeadlines.ts` no mesmo teste.
+- **O kernel nunca roda na thread do Colyseus.** Só pelo `KernelProcessPool` (processo filho,
+  quadros com tamanho na frente). O processo nasce com `kernelProcessEnvironment()`: nenhuma
+  variável do serviço. Resposta fora do pedido em voo derruba o processo.
+- **Quem cria sala é só o `RoomGateway`.** `matchMaker.controller.exposedMethods = []`; a sala nasce
+  com o runtime montado (kernel e regras conferidos) e um segredo de criação de uso único. O
+  matchmaker do Colyseus é global por processo: um servidor por processo, inclusive nos testes.
+- **Posse.** A sala renova `lease_until` a cada `processLeaseRenewMs`; sem renovar além de
+  `processLeaseMs`, ela se cerca sozinha. A sala cercada não fecha nem altera a linha no banco.
+- **Socket só pela borda (6.3, MP-20).** `POST /v1/rooms/:id/connect` devolve `{ seat, upgradeTicket }`
+  (`infrastructure/socket/socket-admission.ts`, chave derivada do `INTERNAL_API_TOKEN`; sem token,
+  não há bilhete). O upgrade exige a prova da borda (`x-mp-upgrade-*`) em `rooms-transport.ts`: o
+  `beforeUpgrade` recusa com 401, e o `onConnection` confere de novo e fecha com 1008, porque o
+  Colyseus só chama o `beforeUpgrade` com `Upgrade: websocket` e o Bun 1.3.11 faz o upgrade só com o
+  `Sec-WebSocket-Key` (sem isso, quem soubesse o `sessionId` queimava a reserva alheia). Nem o
+  "ping" do Colyseus abre sem prova. O `onAuth` confere sala, geração,
+  `sessionId` e perfil e grava o `jti` em `upgrade_ticket_uses` NA MESMA transação do consumo da
+  reserva. Recusa no socket sai como `ServerError(ROOM_JOIN_REFUSED_CODE, código do contrato)`:
+  o erro do Colyseus só codifica número. O bilhete e a prova usam o relógio de parede (o da borda);
+  o lugar segue o relógio da sala. Os testes da sala falando direto com o serviço assinam a prova
+  como a borda (`gatewayProofHeaders` em `tests/helpers/rooms-app.ts`).
+- **Códigos de fechamento** moram em `@sistemazero/multiplayer-client/room-protocol` (41xx da sala,
+  4429/4503 da borda): 4000-4010 são do Colyseus e o SDK reage a eles.
+
+- **Origem da sala (6.4).** O pedido de criação diz a origem por tipo explícito
+  (`origin: { kind }`, `@sistemazero/core/multiplayer/room-origin`): `saved-project` (a cópia
+  selada do "Guardado na sua conta") ou `publication` (o `PublicationBinding`, sem fonte até a
+  MP-27). Quem resolve é a porta `RoomOriginResolver` (`RoomOriginRouter` por tipo). No banco,
+  `origin_kind` + os campos de cada tipo (`rooms_origin_shape`); a origem entra no vínculo
+  imutável da guarda (0007). Nunca derive um id de publicação para o projeto salvo.
+- **Projeto salvo.** `SavedProjectResolver` lê nos endereços que o BFF assinou (base
+  `MP_SAVED_PROJECT_STORAGE_BASE_URL`, caminho exato da chave), só a cópia do perfil da borda
+  (chave física ou `subject-creations/v1/<tipo>/`), confere o recibo (bytes, manifesto, cada
+  parte) e compila com `@sistemazero/studio/multiplayer-saved-project`. As regras e o projeto
+  conferidos ficam em `SavedProjectArtifacts` (memória do processo; saem sem sala aberta). A cópia
+  canônica (Virada, 6.4b) é o mesmo selo imutável no prefixo do sujeito, com o `audience` do
+  sujeito (`adult` → `adult_account`, `kids` → `learner_profile`); a origem não muda. O jogo
+  da sala sai por `GET /v1/rooms/:id/artifact` só para quem tem lugar. A criação lê até 256 KiB;
+  o resto, 4 KiB. A `ConstructionTeamPolicy` só deixa o próprio autor abrir a sala do projeto
+  salvo.
+- **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
+  (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
+  idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem
+  espaço (32 entradas, 256 MiB de JSON conferido, reservas pendentes contando), `CAPACITY_REACHED`.
+  Só a varredura (`retainOnly`) solta o que nenhuma sala aberta usa. Nunca guarde no resolvedor.
+- **Prazo da criação.** A conferência da cópia tem `SAVED_PROJECT_RESOLVE_TIMEOUT_MS` (7 s), dentro
+  dos 10 s da borda (teste de contrato em `saved-project-origin.test.ts`). O sinal do pedido vai da
+  API ao resolvedor e à transação: cancelado antes do commit, nada fica. Depois do commit, a mesma
+  chave de idempotência (o BFF a prende à cópia) devolve a mesma sala. Mudou um prazo, mude o outro.
+- **O jogo da sala** (`seatedOrigin`) confere o prazo do lugar como o `expireLapsed` (que é
+  preguiçoso): reserva ou volta vencida não é lugar, mesmo antes de a linha dizer `left`.
+- ⚠️ **A revisão do projeto salvo não é provada pelo serviço**: vem do Members pelo BFF, e nem o
+  recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
+  6.4 (ponto em aberto).
+
+- **Retomada (6.5, MP-23).** A sala anota cada quadro do kernel no diário (`RoomJournalWriter`):
+  lotes cifrados (AES-256-GCM, anel de chaves próprio `MP_JOURNAL_KEYS`: a primeira cifra, as
+  outras decifram; o `key_id` vai em cada lote e checkpoint; id fora do anel fecha com
+  `recovery-key-unknown`) no
+  armazenamento privado (`CheckpointBlobStore`: R2 privado em produção, diretório só fora dela),
+  relidos e conferidos ANTES do registro no banco (`appendJournal`/`recordCheckpoint`, com a posse
+  conferida na linha travada: mesma geração, mesmo processo, posse no prazo). `seq` é a posição do
+  diário da sala (um por quadro e por troca de rodada, nunca volta; é o `durable_tick` e o `tick`
+  de `room_input_batches`/`room_checkpoints`); o `durable_cursor` conta as ações confirmadas.
+  ACK, placar e resultado só saem depois do `commit` (tick com ação, efeito, resultado, entrada ou
+  saída espera o diário; movimento vai na hora e desce em lote a cada 1 s). Prefixo durável 5 s
+  atrasado: a sala para de avançar; 60 s sem durabilidade: fecha com `durability-lost`.
+  Checkpoint a cada 5 s e em cada troca de fase (início, pausa, volta, recomeço); o de troca de
+  fase é obrigatório: falhou, fica pendente e nenhum quadro passa na frente dele.
+- **Eleição.** `claimRecovery` só com a posse vencida, geração esperada e OUTRO processo (o gatilho
+  exige processo novo para subir a geração): o próprio processo que perdeu a posse não se elege.
+  O prazo (`recovery_deadline`) nasce na primeira eleição da queda (60 s desde a última posse) e
+  vale até o fim. A sala volta com as regras da cópia conferida (`DurableRoomArtifacts`, gravada
+  antes de a sala abrir), o checkpoint e o diário repetido conferindo o hash público de cada
+  quadro; divergência, objeto truncado ou versão desconhecida fecham com `recovery-failed`. Quem
+  jogava fica `reconnecting` até o prazo e volta pela borda com admissão nova (geração nova).
+- **Sem armazenamento privado ou sem `MP_JOURNAL_KEYS`** (vazias ou `pendente` contam como
+  ausentes), nada é durável
+  (`VolatileDurability`) e a sala sem dono fecha na varredura (`owner-lost`), como antes da 6.5.
+
+- **Várias réplicas (6.6, MP-24).** Cada processo é um nó: anuncia no Redis (`MP_REDIS_URL`, porta
+  `PresenceStore`), a cada 5 s com prazo de 15 s, um registro ASSINADO (`MP_NODE_REGISTRY_KEY`) com o
+  endereço interno (`MP_NODE_ADDRESS`: `auto` = o único IP privado do contêiner, ou
+  `http://<IP privado>:<porta>`), release, kernel, formatos do diário, estado e capacidade
+  (`infrastructure/presence/`). O `nodeBinding` do socket é o `processId` do Colyseus; o
+  `process_id` da sala é o do serviço: o registro guarda os dois. O `TrustedNodeRoute` só circula
+  entre os nós e a borda (`/internal/v1/*`, token interno), nunca na resposta ao visitante.
+- **O banco e o registro precisam concordar** (`application/operations/node-routing.service.ts`):
+  o socket só vai ao nó que o registro diz E que o banco diz ser o dono, na geração do bilhete.
+  As rotas que só o dono atende (`connect`, `artifact`, o aviso de fim) chegam a qualquer réplica e
+  são repassadas ao dono (`x-mp-forwarded`; repasse não repassa de novo). Sem Redis, só o próprio
+  processo é rota (uma réplica, como até a 6.5). Redis fora: o nó não fica pronto (`readyz` 503),
+  não abre sala nem admite, e a rota de outro nó recusa com `registry-unavailable`; as salas já
+  abertas seguem (o Redis é auxiliar).
+- **Drenagem** (`drain-node.service.ts`, SIGTERM e `POST /internal/v1/drain`): primeiro para de
+  criar e admitir (anúncio `draining`); com durabilidade, cada sala sai pelo diário e checkpoint
+  (`AuthoritativeRoom.transfer` solta a posse no banco e tira os jogadores com `fenced`) e o nó
+  compatível de mais vaga a retoma (`/internal/v1/rooms/:id/recover`); sem nó compatível, a
+  varredura de um nó do mesmo kernel retoma. Sala de outro kernel nunca é eleita nem convertida
+  (`PROTOCOL_MISMATCH` na eleição; fecha com `recovery-expired` no prazo). Sem durabilidade, as
+  salas seguem até `MP_DRAIN_GRACE_MS` e as que sobram fecham com `node-drained`. Drenando, o nó
+  não varre (não pega nem fecha sala de ninguém).
+- **Geração nova pelo lugar.** Depois de uma eleição, quem tem lugar pede `seats` com a geração que
+  conhecia e recebe a reserva com `generation` nova (o BFF segue com ela no `connect`); sem lugar,
+  geração velha continua `STALE_GENERATION`. No cliente, `fenced` não é fim de sessão: o host pede
+  admissão nova (se a sala acabou, a admissão diz).
+
+## Testes
+
+- `bun run test`: unitários, sem banco nem `.env`. Os de banco (`tests/db/`) e a qualificação usam
+  `dbTest` e pulam calados sem `MP_TEST_DATABASE_URL`.
+- Os testes do pool sobem processos filhos de verdade; os de prazo usam processos de teste
+  (`tests/fixtures/kernel-*-process.ts`) que travam ou dizem ter passado do orçamento.
+- `bun --no-env-file scripts/multiplayer/test-foundation.ts` (o passo do CI): sobe Postgres e Redis
+  descartáveis em containers desta execução, exige o kernel qualificado e roda tudo, sem pular.
+- `bun run test:db`: o mesmo, sem a exigência do kernel.
+
+## Em aberto
+
+- A camada de aplicação (`RoomService`, `RoomRuntimeStore`) usa direto os repositórios
+  transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
+  do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
+  para quando precisar.
+- A origem `publication` continua sem fonte (MP-27). As réplicas (6.6) estão no código; a ativação
+  no Railway (serviço, Redis, bucket e variáveis) segue o recibo
+  `docs/qa/multiplayer/ETAPA-6-6-replicas-20261210.md`.
+- Retomada (6.5): o bucket privado do R2 (`MP_CHECKPOINT_R2_BUCKET` + `R2_*`) e o
+  `MP_JOURNAL_KEYS` estão declarados em `.railway/variables.ts` e são criados na ativação (recibo
+  da 6.6); o coletor de objetos órfãos e a compactação do diário depois do checkpoint também não.
+  `sz_checkpoint` é operação da preparação (`KERNEL_SETUP_OPERATIONS` e o
+  `ROOM_KERNEL_SETUP_OPERATIONS` do Estúdio): nunca entra no juiz do passo.
+- O prazo do bilhete ainda não é limitado pelo fim conhecido do direito (`access_end`): entra com
+  os direitos pela `HostingPolicy`.

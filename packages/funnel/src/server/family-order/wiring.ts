@@ -26,6 +26,7 @@ import {
   gatewayPayments,
   gatewayPixCharges,
   gatewayRecurringAmounts,
+  gatewayWorkshopCancellationSource,
   gatewayWorkshopGroupWithdrawals,
   gatewayWorkshopHolds,
 } from './gateway-adapters'
@@ -34,6 +35,9 @@ import { createRecurringRiderStore } from './recurring-rider-store'
 import { createRecurringRiders, type RecurringRiders } from './recurring-riders'
 import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
+import { createWorkshopCancellations, type WorkshopCancellations } from './workshop-cancellation'
+import { createWorkshopCancellationStore } from './workshop-cancellation-store'
+import { createFamilyWorkshopRefunds } from './workshop-refund-overview'
 import { createWorkshopWithdrawals, type WorkshopWithdrawals } from './workshop-withdrawal'
 import { createWorkshopWithdrawalStore } from './workshop-withdrawal-store'
 
@@ -45,6 +49,7 @@ let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
 let accountLibrary: AccountLibrary | undefined
 let workshopWithdrawals: WorkshopWithdrawals | undefined
+let workshopCancellations: WorkshopCancellations | undefined
 let started = false
 
 /**
@@ -87,6 +92,7 @@ export function familyEarlyExits(
     refunds: gatewayPartialRefunds(gateway),
     clock: () => new Date(),
     log,
+    workshopRefunds: createFamilyWorkshopRefunds(db),
   })
   return earlyExits
 }
@@ -158,6 +164,22 @@ export function familyWorkshopWithdrawals(
   return workshopWithdrawals
 }
 
+/** A devolução das compras da turma cancelada por não formar (técnica 08, seção 11). */
+export function familyWorkshopCancellations(
+  db: Database,
+  gateway: GatewayClient,
+  log: (message: string, meta?: Record<string, unknown>) => void = () => {},
+): WorkshopCancellations {
+  workshopCancellations ??= createWorkshopCancellations({
+    store: createWorkshopCancellationStore(db),
+    source: gatewayWorkshopCancellationSource(gateway),
+    refunds: gatewayPartialRefunds(gateway),
+    clock: () => new Date(),
+    log,
+  })
+  return workshopCancellations
+}
+
 /** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
 export function familyAccountLibrary(
   gateway: GatewayClient,
@@ -199,6 +221,10 @@ export function startFamilyOrderCycle(
       { event: 'family_order.annual_notice_cycle', run: annualNotices },
       { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
       { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
+      {
+        event: 'family_order.workshop_cancellation_cycle',
+        run: () => familyWorkshopCancellations(db, gateway, log).cycle(),
+      },
       {
         event: 'family_order.workshop_withdrawal_cycle',
         run: () =>

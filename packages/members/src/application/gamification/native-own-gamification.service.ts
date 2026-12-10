@@ -1,3 +1,4 @@
+import { type BandCelebrationView, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import { isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningDeliveryActor,
@@ -10,6 +11,8 @@ import { NativeOwnGamificationUnavailableError } from '../../domain/gamification
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
+import type { ToolAccessService } from '../creator-tools/tool-access.service'
+import type { LearnerBandService } from '../learner-band/learner-band.service'
 import type {
   AuthorizedLearningCourse,
   LearningCourseAuthorization,
@@ -23,7 +26,7 @@ import type {
 } from '../mappers/views'
 
 export interface NativeOwnGamificationStore {
-  me(context: LearningCreationContext, presentation?: CourseAudience): Promise<GamificationMeView>
+  me(context: LearningCreationContext): Promise<GamificationMeView>
   vacation(
     context: LearningCreationContext,
     from: string | null,
@@ -40,7 +43,17 @@ export interface NativeOwnGamificationStore {
     authorized: AuthorizedLearningCourse,
     moduleId: string,
   ): Promise<GamificationDeltaView | null>
+  /**
+   * Trilhas por faixa (G2): reconhece a faixa nova do retrato (com o presente de aniversário) e
+   * devolve a última celebração, com as moedas que entraram agora. Só a criança.
+   */
+  celebrateBand(
+    context: LearningCreationContext,
+  ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }>
 }
+
+/** A folga entre o fim da leitura da faixa e o fim da janela da sessão. */
+const BAND_WINDOW_MARGIN_MS = 300
 
 /** Sessão atual autoriza o próprio sujeito; A, B e C conservam funções distintas. */
 export class NativeOwnGamificationService {
@@ -50,11 +63,22 @@ export class NativeOwnGamificationService {
       store: NativeOwnGamificationStore
       courses: Pick<LearningCourseAuthorization, 'course'>
       community: Pick<HubGateway, 'canUseAdultShowcase'>
+      /** Trilhas por faixa (T4): a faixa de quem está na sessão (com a faixa pela idade). */
+      bands: Pick<LearnerBandService, 'readingOf'>
+      /** Trilhas por faixa (T8): as ferramentas de quem está na sessão. */
+      tools: Pick<ToolAccessService, 'forSession'>
       clock: () => Date
     },
   ) {}
 
   private async current(input: LearningDeliveryActor, presentation?: CourseAudience) {
+    return (await this.currentView(input, presentation)).context
+  }
+  /**
+   * O contexto e se a sessão é o suporte na área da criança (09/12/2026), pelo caso de suporte
+   * que o Auth atesta (`verifiedActor.supportCaseId`), nunca por cabeçalho.
+   */
+  private async currentView(input: LearningDeliveryActor, presentation?: CourseAudience) {
     const actor = LearningDeliveryActorSchema.parse(input),
       source = await this.deps.actors.resolve(actor)
     source.assertCurrent()
@@ -62,18 +86,53 @@ export class NativeOwnGamificationService {
       throw new NativeOwnGamificationUnavailableError()
     if (source.kind === 'learner_profile' && presentation === 'adult')
       throw new AccessDeniedError('Use a gamificação do seu perfil de estudo.')
-    return LearningCreationContext.capture(source, this.deps.clock)
+    return {
+      context: LearningCreationContext.capture(source, this.deps.clock),
+      supportView:
+        source.frames.kind === 'learner_profile' &&
+        source.frames.study.verifiedActor.supportCaseId !== null,
+    }
   }
   async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {
-    const context = await this.current(actor, presentation)
-    const view = await this.deps.store.me(context, presentation)
+    const { context, supportView } = await this.currentView(actor, presentation)
+    // A faixa não pode passar da janela da sessão: com as fontes lentas, vale o retrato guardado.
+    // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
+    const remaining = Math.floor(Date.parse(context.validUntil) - context.assertCurrent())
+    const deadline = new AbortController()
+    const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
+    const staff = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole)
+    // A faixa é lida uma vez: as ferramentas saem da mesma faixa (nunca divergem na resposta).
+    const [stored, reading] = await Promise.all([
+      this.deps.store.me(context),
+      this.deps.bands.readingOf(context.identity, deadline.signal),
+    ]).finally(() => clearTimeout(timer))
+    const tools = await this.deps.tools.forSession(context.identity, reading, staff)
+    // A faixa nova sai do retrato que a leitura acima acabou de gravar. O suporte só olha: a
+    // comemoração e o presente da faixa nova ficam para a própria criança.
+    const celebration =
+      context.identity.kind === 'learner_profile' && !supportView
+        ? await this.deps.store.celebrateBand(context)
+        : { view: null, coinsGranted: 0 }
     context.assertCurrent()
+    const view: GamificationMeView = {
+      ...stored,
+      ...(celebration.coinsGranted > 0
+        ? { coins: { ...stored.coins, balance: stored.coins.balance + celebration.coinsGranted } }
+        : {}),
+      ageBand: reading.view,
+      tools,
+      ...(context.identity.kind === 'learner_profile'
+        ? {
+            bandCelebration: celebration.view,
+            // O padrão do ranking (os pais sem escolha) pela faixa da IDADE, pronto: a faixa da
+            // idade não sai na resposta (decisão de 07/12/2026, proteção do menor).
+            rankingDefault: rankingVisibleByDefault(reading.ageBand),
+          }
+        : {}),
+    }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
-    return withRanking &&
-      !(context.identity.kind === 'adult_account' && isTeamRole(context.currentRole))
-      ? { ...view, rankingUnavailable: true as const }
-      : view
+    return withRanking && !staff ? { ...view, rankingUnavailable: true as const } : view
   }
   async vacation(
     actor: LearningDeliveryActor,
@@ -145,7 +204,7 @@ export class NativeOwnGamificationService {
         storage: {
           resolve: async () => {
             context.assertCurrent()
-            return context.storage
+            return context.accountSessionStorage
           },
         },
       },

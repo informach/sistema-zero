@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
+import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
+import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import {
   INSTITUTION_GRADES,
   type InstitutionGrade,
@@ -23,7 +25,6 @@ import {
 import type { HubActorIdentityContext } from '../../src/domain/identity/hub-actor-identity'
 import {
   type HubSubjectSnapshot,
-  HubSubjectSnapshotSchema,
   hubSubjectSnapshot,
   sameHubSubject,
 } from '../../src/domain/identity/hub-general-context'
@@ -101,6 +102,7 @@ import type {
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
 import type { FamilyShowcaseReadContext } from '../../src/domain/showcase/family-showcase-read-context'
+import { learningPublicationNotification } from '../../src/domain/showcase/learning-publication-authority'
 import type { Audience, Channel, Space } from '../../src/domain/space/space'
 import type { Comment, Thread } from '../../src/domain/thread/thread'
 
@@ -514,15 +516,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     if (!input.learningAuthority) return input.generalSubject ?? null
     const source = LearningShowcaseSourceSchema.parse(input.learningAuthority.source),
       identity = source.identity
-    return HubSubjectSnapshotSchema.parse({
-      subjectKind: identity.kind,
-      subjectId: identity.kind === 'learner_profile' ? identity.profileId : identity.accountId,
-      creatorAccountSnapshotId:
-        identity.kind === 'learner_profile'
-          ? identity.creatorAccountSnapshotId
-          : identity.accountId,
-      subjectCreatedAt: source.learnerProfileCreatedAt,
-    })
+    return hubSubjectSnapshotForIdentity(identity, source.learnerProfileCreatedAt)
   }
 
   /** Dedupe da vitrine: chave de idempotência → id do tópico (a chave não é do domínio). */
@@ -728,7 +722,12 @@ export class InMemoryThreadRepository implements ThreadRepository {
       const existing = this.threads.find((t) => t.id === existingId)
       if (existing) {
         if (input.coursePublication)
-          this.showcaseDeliveries.set(existing.id, input.coursePublication)
+          this.showcaseDeliveries.set(
+            existing.id,
+            input.learningAuthority
+              ? learningPublicationNotification(input.learningAuthority, existing)
+              : ShowcasePublicationNotificationSchema.parse(input.coursePublication),
+          )
         return { thread: this.publicationRow(existing), deduped: true }
       }
     }
@@ -770,7 +769,13 @@ export class InMemoryThreadRepository implements ThreadRepository {
     }
     this.threads.push(thread)
     this.showcaseKeys.set(input.idempotencyKey, thread.id)
-    if (input.coursePublication) this.showcaseDeliveries.set(thread.id, input.coursePublication)
+    if (input.coursePublication)
+      this.showcaseDeliveries.set(
+        thread.id,
+        input.learningAuthority
+          ? learningPublicationNotification(input.learningAuthority, thread)
+          : ShowcasePublicationNotificationSchema.parse(input.coursePublication),
+      )
     return { thread: this.publicationRow(thread), deduped: false }
   }
 
@@ -2055,6 +2060,11 @@ export class FakeMembersGateway implements MembersGateway {
   clubeByProfile = new Map<string, boolean>()
   /** Perfis em que o access-check com `profileId` falha (members fora). */
   failingProfiles = new Set<string>()
+  /**
+   * Revisão do C4: perfis em que ler a chave dos pais falha. Como no Members, a chave só é lida
+   * quando a ref do Clube vem em `courseRefs` (a posse simples não depende dela).
+   */
+  failingClubeReads = new Set<string>()
   /** Os `profileId` recebidos (o hub só manda no Clube Kids). */
   profileCalls: string[] = []
   calls = 0
@@ -2080,6 +2090,11 @@ export class FakeMembersGateway implements MembersGateway {
     if (profileId) {
       this.profileCalls.push(profileId)
       if (this.failingProfiles.has(profileId)) throw new Error('members fora')
+      const asksClube = courseRefs.some(
+        (ref) => ref === 'clube-dos-criadores' || ref === 'adult-clube-dos-criadores',
+      )
+      if (asksClube && this.failingClubeReads.has(profileId))
+        throw new Error('chaves dos pais fora')
     }
     const owned = this.grantsByUser.get(userId) ?? new Set<string>()
     const tier = this.familyTiers.get(userId)

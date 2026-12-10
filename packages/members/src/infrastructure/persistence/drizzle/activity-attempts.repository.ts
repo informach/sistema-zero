@@ -11,16 +11,21 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
-import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import { and, asc, desc, eq, inArray, ne, sql } from 'drizzle-orm'
+import type { JourneyCourseLease } from '../../../application/journey-executions/journey-course-authority'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
 import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
 import { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
+import type { ActivityInteractionPayload } from '../../../domain/activity-attempts/interactive-response'
 import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
 } from '../../../domain/activity-library/errors'
+import { activityCompletionEvents } from '../../../domain/gamification/track-rewards'
+import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { readAccessGrantEvidence } from './access-rights.repository'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
@@ -28,6 +33,8 @@ import { lockActivityExecution } from './activity-revision-execution-lock'
 import { insertActivityWorkStart } from './activity-work-start'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
+import { awardLearningEvents } from './learning-award'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
@@ -58,8 +65,9 @@ const EVIDENCE_LIMIT = 2_000
 export type AttemptRecord = Readonly<{
   id: string
   profileId: string
-  creatorAccountId: string
-  familyId: string
+  /** E5: nulos só na tentativa da escola (`institution_assignment`), feita pelo crachá. */
+  creatorAccountId: string | null
+  familyId: string | null
   libraryId: string
   activityId: string
   revisionId: string
@@ -98,7 +106,7 @@ export type ProjectRevisionRecord = Readonly<{
 export type EvidenceRecord = Readonly<{
   id: string
   attemptId: string
-  kind: 'project_check' | 'participation' | 'confirmation'
+  kind: 'project_check' | 'participation' | 'confirmation' | 'interactive_response'
   stepId: string
   criterionId: string | null
   projectRevision: number | null
@@ -108,6 +116,8 @@ export type EvidenceRecord = Readonly<{
   actorId: string
   withSupport: boolean
   statement: string | null
+  /** Ausente nas evidências anteriores aos formatos interativos. */
+  interactionPayload?: ActivityInteractionPayload | null
   recordedAt: Date
 }>
 export type NewEvidence = Omit<EvidenceRecord, 'recordedAt'> &
@@ -193,6 +203,7 @@ const toEvidence = (row: EvidenceRow): EvidenceRecord => ({
   actorId: row.actorId,
   withSupport: row.withSupport,
   statement: row.statement,
+  interactionPayload: row.interactionPayload,
   recordedAt: row.recordedAt,
 })
 
@@ -208,6 +219,21 @@ export class DrizzleActivityAttemptRepository {
   ) {}
 
   private readonly budgets = new WeakMap<Tx | Database, () => Promise<void>>()
+  /** A identidade de quem aprende na transação dela (o prêmio da conclusão, G2). */
+  private readonly learners = new WeakMap<Tx, LearningStorageIdentity>()
+
+  /**
+   * Trilhas por faixa (G2): a atividade concluída rende XP e moedas como uma aula, na MESMA
+   * transação da conclusão (o dono, os locks e o orçamento da criança). O award também detecta a
+   * trilha completa e o desafio. Só na transação aberta por `inLearnerOperation`.
+   */
+  async awardCompletion(tx: Tx, activityId: string, at: Date) {
+    const identity = this.learners.get(tx)
+    if (!identity) throw new LearningIdentityUnavailableError()
+    return awardLearningEvents(tx, identity, activityCompletionEvents(activityId), at, () =>
+      this.beforeSql(tx),
+    )
+  }
   private async beforeSql(tx: Tx | Database) {
     await this.budgets.get(tx)?.()
   }
@@ -223,7 +249,8 @@ export class DrizzleActivityAttemptRepository {
       requestHash: string
     }>,
     now: Date,
-    work: (tx: Tx) => Promise<T>,
+    /** `beforeSql`: o orçamento da transação da criança (a licença do arquivo o usa, F2). */
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
   ) {
     if (operation.actorId !== learner.profileId) throw attemptErrors.notFound()
     return this.inLearnerTransaction(learner, async (tx, beforeSql) => {
@@ -242,7 +269,9 @@ export class DrizzleActivityAttemptRepository {
         if (attempt.sharedSessionId) await this.lockSession(tx, attempt.sharedSessionId)
         await this.lockAttempt(tx, attempt.id)
       }
-      return this.operationInTransaction(tx, operation, now, work)
+      return this.operationInTransaction(tx, operation, now, (inner) =>
+        work(inner, () => this.beforeSql(inner)),
+      )
     })
   }
 
@@ -256,19 +285,21 @@ export class DrizzleActivityAttemptRepository {
         this.db,
         learner.storage,
         this.clock,
-        async (tx, _identity, _at, budget) => {
+        async (tx, identity, _at, budget) => {
           const beforeSql = async () => {
             learner.assertCurrent()
             await budget(learner.validUntil)
             learner.assertCurrent()
           }
           this.budgets.set(tx, beforeSql)
+          this.learners.set(tx, identity)
           try {
             const result = await work(tx, beforeSql)
             await beforeSql()
             return result
           } finally {
             this.budgets.delete(tx)
+            this.learners.delete(tx)
           }
         },
       ),
@@ -678,6 +709,30 @@ export class DrizzleActivityAttemptRepository {
     return rows.map(toAttempt)
   }
 
+  /**
+   * Lote K (Sistema Zero Escola): a tentativa da escola no tablet, sem conta nem família (o CHECK
+   * `activity_attempts_owner_check` só deixa na origem `institution_assignment`). Numa transação: a
+   * aberta do perfil nesta atividade volta como está (`created: false`); senão grava. Duas ao mesmo
+   * tempo caem no único `activity_attempts_open_solo_uq` e a segunda relê a que venceu.
+   */
+  async startSchoolAttempt(
+    attempt: NewAttempt & {
+      origin: Extract<ActivityOrigin, { kind: 'institution_assignment' }>
+      familyId: null
+      creatorAccountId: null
+    },
+  ): Promise<Readonly<{ attempt: AttemptRecord; created: boolean }>> {
+    return this.db.transaction(async (tx) => {
+      const open = await this.findOpenSolo(attempt.profileId, attempt.activityId, tx)
+      if (open) return { attempt: open, created: false }
+      const inserted = await this.insertAttempt(tx, attempt)
+      if (inserted) return { attempt: inserted, created: true }
+      const raced = await this.findOpenSolo(attempt.profileId, attempt.activityId, tx)
+      if (raced) return { attempt: raced, created: false }
+      throw attemptErrors.version()
+    })
+  }
+
   /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
   async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
     await this.beforeSql(tx)
@@ -685,6 +740,9 @@ export class DrizzleActivityAttemptRepository {
       .insert(activityAttempts)
       .values({
         ...attempt,
+        ...(attempt.origin.kind !== 'institution_assignment'
+          ? await institutionalProfileOriginOn(tx, attempt.profileId, attempt.creatorAccountId)
+          : {}),
         originKind: attempt.origin.kind,
         origin: attempt.origin as unknown as Record<string, unknown>,
         policy: attempt.policy as unknown as Record<string, unknown>,
@@ -890,7 +948,13 @@ export class DrizzleActivityAttemptRepository {
     const rows = await tx
       .select()
       .from(participationEvidence)
-      .where(inArray(participationEvidence.attemptId, [...attemptIds]))
+      .where(
+        and(
+          inArray(participationEvidence.attemptId, [...attemptIds]),
+          // Respostas interativas têm leitura própria, sem teto por quantidade de eventos.
+          ne(participationEvidence.kind, 'interactive_response'),
+        ),
+      )
       .orderBy(desc(participationEvidence.sequence))
       .limit(EVIDENCE_LIMIT)
     return rows.reverse().map(toEvidence)
@@ -903,6 +967,25 @@ export class DrizzleActivityAttemptRepository {
       .insert(participationEvidence)
       .values(rows.map((row) => ({ ...row, recordedAt: now })))
       .onConflictDoNothing()
+  }
+
+  /**
+   * Uma resposta atual por etapa, sempre da tentativa individual. A paginação do histórico não
+   * pode esconder uma etapa concluída depois de muitos salvamentos em outra etapa.
+   */
+  async latestInteractions(attemptId: string, tx: Tx | Database = this.db) {
+    await this.beforeSql(tx)
+    const rows = await tx
+      .selectDistinctOn([participationEvidence.stepId])
+      .from(participationEvidence)
+      .where(
+        and(
+          eq(participationEvidence.attemptId, attemptId),
+          eq(participationEvidence.kind, 'interactive_response'),
+        ),
+      )
+      .orderBy(asc(participationEvidence.stepId), desc(participationEvidence.sequence))
+    return rows.map(toEvidence)
   }
 
   // ── Dupla ────────────────────────────────────────────────────────────────────────────────
@@ -1165,24 +1248,42 @@ export class DrizzleActivityAttemptRepository {
   // ── Jornada ──────────────────────────────────────────────────────────────────────────────
 
   /** Idempotente: a execução própria é uma por perfil e curso; a primeira fixa o manifesto. */
-  async resolveJourney(row: JourneyExecutionRecord & Readonly<{ originKind: string }>) {
-    await this.db
-      .insert(journeyExecutions)
-      .values({ ...row, manifest: [...row.manifest] })
-      .onConflictDoNothing()
-    const [stored] = await this.db
-      .select()
-      .from(journeyExecutions)
-      .where(
-        and(
-          eq(journeyExecutions.profileId, row.profileId),
-          eq(journeyExecutions.courseId, row.courseId),
-          eq(journeyExecutions.originKind, row.originKind),
-        ),
-      )
-      .limit(1)
-    if (!stored) throw attemptErrors.journeyNotFound()
-    return this.toJourney(stored)
+  async resolveJourney(
+    row: JourneyExecutionRecord & Readonly<{ originKind: string }>,
+    authority: JourneyCourseLease,
+  ) {
+    authority.assertCurrent()
+    if (row.profileId !== authority.context.scope.identity.profileId)
+      throw attemptErrors.journeyNotFound()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(
+        this.db,
+        authority.context,
+        () => new Date(authority.assertCurrent()),
+        async (tx, _identity, _at, budget) => {
+          await budget()
+          await tx
+            .insert(journeyExecutions)
+            .values({ ...row, manifest: [...row.manifest] })
+            .onConflictDoNothing()
+          await budget()
+          const [stored] = await tx
+            .select()
+            .from(journeyExecutions)
+            .where(
+              and(
+                eq(journeyExecutions.profileId, row.profileId),
+                eq(journeyExecutions.courseId, row.courseId),
+                eq(journeyExecutions.originKind, row.originKind),
+              ),
+            )
+            .limit(1)
+          if (!stored) throw attemptErrors.journeyNotFound()
+          authority.assertCurrent()
+          return this.toJourney(stored)
+        },
+      ),
+    )
   }
 
   async findJourney(id: string): Promise<JourneyExecutionRecord | null> {

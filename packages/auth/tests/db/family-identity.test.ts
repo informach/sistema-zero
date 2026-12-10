@@ -19,6 +19,10 @@ import {
 } from '@sistemazero/core/account-removal/case'
 import { ConfirmAdultRemovalRequestSchema } from '@sistemazero/core/account-removal/confirmation'
 import {
+  type LearnerRemovalPeerRequest,
+  learnerRemovalPeerReceiptHash,
+} from '@sistemazero/core/account-removal/learner'
+import {
   ADULT_REMOVAL_RETENTION_POLICIES,
   type AdultRemovalPeerNamespace,
   type AdultRemovalPeerReceipt,
@@ -75,7 +79,12 @@ import {
   canonicalHistoryIdentityRecords,
 } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
-import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+  sha256Hex,
+} from '@sistemazero/core/security'
 import {
   canonicalStaffRecipientDirectorySnapshot,
   StaffAccessRightsRequestSchema,
@@ -114,6 +123,7 @@ import { ReadStaffAccessRightsAuthorityService } from '../../src/application/int
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from '../../src/application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
+import { LearnerRemovalWorker } from '../../src/application/maintenance/learner-removal-worker'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
@@ -129,12 +139,12 @@ import { FamilyAccountAggregate } from '../../src/domain/family/family-account'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
-import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { AdultAuthDetachmentUnavailableError } from '../../src/domain/user/adult-auth-detachment.errors'
 import {
   AdultRemovalCaseConflictError,
   AdultRemovalCaseReviewRequiredError,
   AdultRemovalCaseUnavailableError,
+  AdultRemovalSoleGuardianError,
 } from '../../src/domain/user/adult-removal-case.errors'
 import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
 import { AdultRemovalPurposeUnavailableError } from '../../src/domain/user/adult-removal-purpose.errors'
@@ -154,6 +164,7 @@ import {
   ADULT_REMOVAL_LEASE_MS,
   DrizzleAdultRemovalSchedule,
 } from '../../src/infrastructure/persistence/drizzle/adult-removal-schedule.repository'
+import { DrizzleAdultRemovalSoleGuardianCheck } from '../../src/infrastructure/persistence/drizzle/adult-removal-sole-guardian'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
@@ -174,6 +185,7 @@ import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persi
 import { DrizzleLearnerCertificateIdentityRepository } from '../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
 import { DrizzleLearnerLegacyAccessOriginRepository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzleOwnParentSessionRepository } from '../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
@@ -210,6 +222,7 @@ import {
   impersonationTokens,
   institutionLinkSources,
   institutionLinks,
+  learnerRemovalOperations,
   otpCodes,
   passwordResetTokens,
   profileConsentDecisions,
@@ -529,9 +542,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
   })
 
-  test('regularização etária parental exige principal, guarda atual e sessão própria recente', async () => {
+  test('regularização etária parental exige permissão, guarda atual e sessão própria recente', async () => {
     const f = await ageDeclarationFixture(),
-      guest = await companion(f.profileId, ['organize_activities'])
+      guest = await companion(f.profileId, ['read_progress'])
     expect(
       await rejectionOf(() => f.service.review(actor(guest.userId), f.profileId)),
     ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
@@ -554,6 +567,42 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         .from(assuranceEvidence)
         .where(eq(assuranceEvidence.profileId, f.profileId)),
     ).toHaveLength(0)
+  })
+
+  test('regularização etária permite ao acompanhante organizar o cadastro com a própria prova', async () => {
+    const f = await ageDeclarationFixture(),
+      guest = await companion(f.profileId, ['organize_activities']),
+      parent = actor(guest.userId)
+    const view = await f.service.review(parent, f.profileId)
+    expect(view.status.state).toBe('declaration_available')
+    expect(view.guardianAuthorizationVersion).toBe(1)
+    expect(
+      await rejectionOf(() =>
+        f.service.declare(parent, f.profileId, {
+          ...f.command,
+          expectedGuardianVersion: 2,
+        }),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    const receipt = await f.service.declare(parent, f.profileId, f.command)
+    expect(receipt.profileId).toBe(f.profileId)
+    expect(await f.service.declare(parent, f.profileId, f.command)).toEqual(receipt)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.requestId, f.command.requestId)),
+    ).toMatchObject([{ recordedBy: guest.userId, profileId: f.profileId }])
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect(await rejectionOf(() => f.service.review(parent, f.profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    expect(
+      await rejectionOf(() => f.service.declare(parent, f.profileId, f.command)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
   })
 
   test('regularização etária parental recusa versões e termos alterados antes de qualquer evidência', async () => {
@@ -1460,9 +1509,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.request.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       {
@@ -2470,37 +2520,84 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
-  test('painel V2 informa execução pausada antes e depois da confirmação, sem executar remoção', async () => {
+  test('remoção adulta: o único responsável ativo de uma criança não é removido', async () => {
+    const home = await household()
+    const check = new DrizzleAdultRemovalSoleGuardianCheck(current().db)
+    expect(await rejectionOf(() => check.assertNotSoleGuardian(home.principalId))).toBeInstanceOf(
+      AdultRemovalSoleGuardianError,
+    )
+    // Com outro responsável ativo, a criança segue acompanhada e a remoção pode seguir.
+    const b = (await companion(home.profileId, ['organize_activities'])).userId
+    await check.assertNotSoleGuardian(home.principalId)
+    // Outro responsável com a conta bloqueada não conta.
+    await current().db.update(users).set({ status: 'blocked' }).where(eq(users.id, b))
+    expect(await rejectionOf(() => check.assertNotSoleGuardian(home.principalId))).toBeInstanceOf(
+      AdultRemovalSoleGuardianError,
+    )
+    // Quem não é responsável de ninguém passa.
+    await check.assertNotSoleGuardian(await newUser())
+  }, 30_000)
+
+  test('irmãos na sessão de estudo: só os outros perfis prontos da mesma família ativa, pelo apelido', async () => {
+    const home = await household()
+    const sibling = await legacyProfile(home.principalId)
+    await current()
+      .db.update(profiles)
+      .set({ publicNickname: 'Raio' })
+      .where(eq(profiles.id, sibling))
+    expect(await repository.preserveLegacyOwner(home.principalId, sibling, now)).toBeTruthy()
+    // Um perfil pendente da mesma família e uma criança de outra família não aparecem.
+    const pending = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, pending, now)
+    await current()
+      .db.update(profiles)
+      .set({ admissionState: 'pending' })
+      .where(eq(profiles.id, pending))
+    const other = await household()
+    const repo = new DrizzleProfileRepository(current().db)
+    expect(await repo.listFamilySiblings(home.profileId)).toEqual([{ id: sibling, name: 'Raio' }])
+    expect(await repo.listFamilySiblings(sibling)).toEqual([
+      { id: home.profileId, name: 'Criador(a)' },
+    ])
+    expect(await repo.listFamilySiblings(other.profileId)).toEqual([])
+    // O perfil antigo (sem a guarda nova) não lê irmãos por este caminho.
+    const legacyOnly = await legacyProfile(await newUser())
+    expect(await repo.listFamilySiblings(legacyOnly)).toEqual([])
+  }, 30_000)
+
+  test('painel V2 com a execução pausada recusa a confirmação sem bloquear; ligada, confirma sem executar', async () => {
     const f = await removalConfirmationFixture(),
-      routes = new Elysia().use(
-        adultRemovalAdminRoutes({
-          recovery: new ReadAdultRemovalRecoveryService(
-            new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
-          ),
-          preflight: new ReadAdultRemovalPreflightService(
-            new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
-          ),
-          cases: new AdultRemovalCaseService(f.repo),
-          operations: new AdultRemovalOperationService(f.operations),
-          finalizations: new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
-          executionState: 'paused',
-          internalToken: 'adult-removal-admin-test-token',
-        }),
-      ),
+      panel = (executionState: 'paused' | 'enabled') =>
+        new Elysia().use(
+          adultRemovalAdminRoutes({
+            recovery: new ReadAdultRemovalRecoveryService(
+              new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
+            ),
+            preflight: new ReadAdultRemovalPreflightService(
+              new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
+            ),
+            cases: new AdultRemovalCaseService(f.repo),
+            operations: new AdultRemovalOperationService(f.operations),
+            finalizations: new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
+            executionState,
+            internalToken: 'adult-removal-admin-test-token',
+          }),
+        ),
       headers = {
         'content-type': 'application/json',
         'x-internal-token': 'adult-removal-admin-test-token',
         'x-auth-user-id': f.confirmation.actor.userId,
         'x-auth-regular-session-id': f.confirmation.actor.sessionId,
       },
-      send = (path: string, body?: unknown) =>
-        routes.handle(
+      sendTo = (executionState: 'paused' | 'enabled') => (path: string, body?: unknown) =>
+        panel(executionState).handle(
           new Request(`http://auth.test/auth/admin/adult-removal${path}`, {
             method: body ? 'POST' : 'GET',
             headers,
             ...(body ? { body: JSON.stringify(body) } : {}),
           }),
         ),
+      send = sendTo('paused'),
       target = f.confirmation.command.target.accountId,
       preflight = await send('/preflight', { accountId: target })
     expect(preflight.status).toBe(200)
@@ -2517,19 +2614,40 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     expect((await send(`/targets/${target}/recovery?unexpected=1`)).status).toBe(422)
     const command = f.confirmation.command
-    const confirmed = await send('/operations', {
+    const confirmation = {
       operationId: command.operationId,
       caseId: command.caseId,
       accountId: target,
       expectedCaptureHash: command.expectedCaptureHash,
       expectedScopeHash: command.expectedScopeHash,
       reason: command.reason,
+    }
+    // Pausada: a confirmação é recusada antes do serviço; a conta segue como estava e o caso,
+    // aberto (07/12/2026: antes ela bloqueava a conta sem ninguém para executar).
+    const statusBefore = (await current().db.select().from(users).where(eq(users.id, target)))[0]
+      ?.status
+    const paused = await send('/operations', confirmation)
+    // Sem o tratador de erros do servidor (o 409 `ADULT_REMOVAL_PAUSED` é provado no teste HTTP):
+    // aqui vale que não confirmou e não mexeu na conta.
+    expect(paused.status).not.toBe(200)
+    expect((await current().db.select().from(users).where(eq(users.id, target)))[0]?.status).toBe(
+      statusBefore,
+    )
+    expect(
+      AdultRemovalAdminRecoverySchema.parse(
+        await (await send(`/targets/${target}/recovery`)).json(),
+      ),
+    ).toMatchObject({
+      result: { state: 'cases' },
     })
+    // Ligada: a confirmação cerca a conta, e nada é executado nesta rota.
+    const enabled = sendTo('enabled')
+    const confirmed = await enabled('/operations', confirmation)
     expect(confirmed.status).toBe(200)
-    const response = await send(`/operations/${command.operationId}`)
+    const response = await enabled(`/operations/${command.operationId}`)
     expect(response.status).toBe(200)
     const after = AdultRemovalAdminStatusSchema.parse(await response.json())
-    expect(after.executionState).toBe('paused')
+    expect(after.executionState).toBe('enabled')
     expect(after.operation.target.accountId).toBe(target)
     expect(after.finalization).toBeNull()
     const recovered = await send(`/targets/${target}/recovery`)
@@ -4531,9 +4649,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .set({
         impersonatorUserId: null,
         kidsContext: {
-          kind: 'parent',
+          kind: 'student',
           sessionId: staff.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       })
       .where(eq(refreshTokenFamilies.id, staff.actor.sessionId))
@@ -5049,9 +5168,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .set({
         revokedAt: null,
         kidsContext: {
-          kind: 'parent',
+          kind: 'student',
           sessionId: inspector.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       })
       .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
@@ -5154,7 +5274,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   })
 
-  test('sessão parental própria permite conteúdo antes do primeiro perfil e não vira identidade regular', async () => {
+  test('sessão parental própria permite conteúdo antes do primeiro perfil', async () => {
     const userId = await newUser(),
       sessionId = parentSessions.get(userId)
     if (!sessionId) throw new Error('Sessão parental factual ausente.')
@@ -5166,14 +5286,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       accountId: userId,
       authorizationVersion: 1,
     })
-    expect(
-      (
-        await new DrizzleOwnRegularSessionRepository(current().db, () => now).read({
-          purpose: 'own_regular_session',
-          actor: request.actor,
-        })
-      ).state,
-    ).toBe('denied')
     const other = await parentSession(await newUser())
     expect(
       (
@@ -5183,11 +5295,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         })
       ).state,
     ).toBe('denied')
-    await current()
-      .db.update(refreshTokenFamilies)
-      .set({ kidsContext: null })
-      .where(eq(refreshTokenFamilies.id, sessionId))
-    expect((await repository.read(request)).state).toBe('denied')
   })
 
   test('sessão parental própria respeita vencimento, suporte, autenticação futura e cerca terminal', async () => {
@@ -5195,17 +5302,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       sessionId = parentSessions.get(userId)
     if (!sessionId) throw new Error('Sessão parental factual ausente.')
     const request = { purpose: 'own_parent_session' as const, actor: { userId, sessionId } },
-      repository = new DrizzleOwnParentSessionRepository(current().db, () => now),
-      parent = {
-        kind: 'parent' as const,
-        sessionId,
-        authenticatedAt: Math.floor(now.getTime() / 1000),
-      }
+      repository = new DrizzleOwnParentSessionRepository(current().db, () => now)
     for (const change of [
       { revokedAt: now },
       { expiresAt: now },
       { impersonatorUserId: randomUUID() },
-      { kidsContext: { ...parent, authenticatedAt: parent.authenticatedAt + 1 } },
+      { authenticatedAt: new Date(now.getTime() + 1_000) },
     ]) {
       await current()
         .db.update(refreshTokenFamilies)
@@ -5213,7 +5315,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           revokedAt: null,
           expiresAt: new Date(now.getTime() + 3600_000),
           impersonatorUserId: null,
-          kidsContext: parent,
+          authenticatedAt: now,
           ...change,
         })
         .where(eq(refreshTokenFamilies.id, sessionId))
@@ -5222,7 +5324,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const until = new Date(now.getTime() + 250)
     await current()
       .db.update(refreshTokenFamilies)
-      .set({ kidsContext: parent, expiresAt: until })
+      .set({ authenticatedAt: now, expiresAt: until })
       .where(eq(refreshTokenFamilies.id, sessionId))
     expect(await repository.read(request)).toMatchObject({
       state: 'resolved',
@@ -5352,9 +5454,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       {
@@ -5532,9 +5635,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       { expiresAt: now },
@@ -5657,9 +5761,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       {
@@ -5902,9 +6007,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent',
+          kind: 'student',
           sessionId: request.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
     ] satisfies Array<Partial<typeof refreshTokenFamilies.$inferInsert>>) {
@@ -6353,7 +6459,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(await repository.preserveLegacyOwner(userId, profileId, now)).not.toBeNull()
     const canonical = await service.read(actor(userId), profileId)
     expect('kind' in canonical).toBe(false)
-    const guest = await companion(profileId, ['organize_activities'])
+    const guest = await companion(profileId, ['read_progress'])
     expect(await rejectionOf(() => service.read(actor(guest.userId), profileId))).toMatchObject({
       code: 'PROFILE_NOT_FOUND',
     })
@@ -6454,13 +6560,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
   })
 
-  test('cadastro parental não delega nome e nascimento ao acompanhante nem aceita suporte', async () => {
+  test('cadastro parental não expõe nome e nascimento sem organização nem aceita suporte', async () => {
     const home = await household(),
-      guest = await companion(home.profileId, [
-        'organize_activities',
-        'manage_consents',
-        'read_progress',
-      ]),
+      guest = await companion(home.profileId, ['manage_consents', 'read_progress']),
       service = detailsService()
     expect(
       await rejectionOf(() => service.read(actor(guest.userId), home.profileId)),
@@ -6490,6 +6592,46 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
         ?.voiceInputEnabled,
     ).toBe(false)
+  })
+
+  test('cadastro parental permite a mesma edição ao acompanhante com prova atual e organização', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['organize_activities']),
+      parent = actor(guest.userId),
+      service = detailsService(),
+      command = {
+        ...editCommand(),
+        changes: { name: 'Cadastro compartilhado', birthDate: '2017-02-12' },
+      }
+    expect(await service.read(parent, home.profileId)).toMatchObject({
+      fullName: 'Criança Teste',
+      guardianAuthorizationVersion: 1,
+    })
+    const receipt = await service.edit(parent, home.profileId, command)
+    expect(receipt.detailsVersion).toBe(2)
+    expect(await service.edit(parent, home.profileId, command)).toEqual(receipt)
+    expect(await service.read(actor(home.principalId), home.profileId)).toMatchObject({
+      fullName: 'Cadastro compartilhado',
+      birthDate: '2017-02-12',
+      detailsVersion: 2,
+    })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.accountUserId,
+    ).toBe(home.principalId)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toMatchObject([{ actorId: guest.userId, targetId: home.profileId }])
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect(await rejectionOf(() => service.read(parent, home.profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    expect(await rejectionOf(() => service.edit(parent, home.profileId, command))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
   })
 
   test('cadastro parental repete recibo sem duplicar efeito e conflita ao reutilizar pedido', async () => {
@@ -6770,7 +6912,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     const user = await people.findById(userId)
     if (!user) throw new Error('Adulto de teste ausente.')
-    const parent = await tokens.issueForUser(user, newParentKidsSession())
+    const parent = await tokens.issueForUser(user, { authenticatedAt: new Date() })
     const claims = await issuer.verifyAccessToken(parent.accessToken)
     if (!claims) throw new Error('Sessão parental real não foi emitida.')
     return {
@@ -7293,11 +7435,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test('estudo público revalida a sessão parental no efeito depois da decisão inicial', async () => {
     const home = await household(),
       flow = await publicStudyServices(home.principalId)
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    if (!flow.claims.sid) throw new Error('Sessão parental ausente.')
     const readAt = new Date(),
       authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
         {
-          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          actor: { userId: home.principalId, sessionId: flow.claims.sid },
           profileId: home.profileId,
           permission: 'organize_activities',
         },
@@ -7308,7 +7450,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     await current()
       .db.update(refreshTokenFamilies)
       .set({ revokedAt: readAt })
-      .where(eq(refreshTokenFamilies.id, flow.claims.kids.sessionId))
+      .where(eq(refreshTokenFamilies.id, flow.claims.sid))
     expect(
       await rejectionOf(() =>
         new DrizzleStudyAccessRepository(current().db).createAsParent(authority, {
@@ -7333,11 +7475,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test('estudo público cancela toda a gravação se a janela expira dentro do INSERT', async () => {
     const home = await household(),
       flow = await publicStudyServices(home.principalId)
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    if (!flow.claims.sid) throw new Error('Sessão parental ausente.')
     const readAt = new Date(),
       authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
         {
-          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          actor: { userId: home.principalId, sessionId: flow.claims.sid },
           profileId: home.profileId,
           permission: 'organize_activities',
         },
@@ -7709,7 +7851,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         durationDays: 7,
         label: 'Tablet da prova curta',
       })
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    if (!flow.claims.sid) throw new Error('Sessão parental ausente.')
     const ordered = [home.profileId, siblingId].sort(),
       readAt = new Date()
     const [firstGuardian] = await current()
@@ -7744,7 +7886,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const studies = new DrizzleStudyAccessRepository(observedDb, { clock: () => observedAt })
     const error = await rejectionOf(() =>
       studies.forgetAsParent(
-        { userId: home.principalId, sessionId: flow.claims.kids?.sessionId ?? '' },
+        { userId: home.principalId, sessionId: flow.claims.sid ?? '' },
         sha256Hex(deviceToken),
       ),
     )
@@ -7961,8 +8103,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       durationDays: 7,
       label: 'Aparelho vazio',
     })
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão ausente.')
-    const sessionId = flow.claims.kids.sessionId,
+    if (!flow.claims.sid) throw new Error('Sessão ausente.')
+    const sessionId = flow.claims.sid,
       readAt = new Date()
     await current().db.delete(studyGrants).where(eq(studyGrants.profileId, home.profileId))
     await current()
@@ -8269,16 +8411,27 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     authenticatedAt = Math.floor(now.getTime() / 1000),
     at = now,
   ) {
+    // Sessão regular própria do responsável: família sem contexto, refresh vivo e a hora do login.
     const sessionId = randomUUID()
     await current()
       .db.insert(refreshTokenFamilies)
       .values({
         id: sessionId,
         userId,
-        kidsContext: { kind: 'parent', sessionId, authenticatedAt },
+        authenticatedAt: new Date(authenticatedAt * 1000),
         expiresAt: new Date(at.getTime() + 3_600_000),
         createdAt: at,
         updatedAt: at,
+      })
+    await current()
+      .db.insert(refreshTokens)
+      .values({
+        id: randomUUID(),
+        userId,
+        familyId: sessionId,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
       })
     return {
       sessionId,
@@ -8287,9 +8440,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         'x-auth-user-id': userId,
         'x-auth-user-role': 'customer',
         'x-auth-user-status': 'active',
-        [KIDS_IDENTITY_HEADERS.context]: 'parent',
-        [KIDS_IDENTITY_HEADERS.authTime]: String(authenticatedAt),
-        [KIDS_IDENTITY_HEADERS.sessionId]: sessionId,
+        [REGULAR_SESSION_HEADER]: sessionId,
+        [REGULAR_SESSION_AUTH_TIME_HEADER]: String(authenticatedAt),
         'content-type': 'application/json',
       },
     }
@@ -10118,7 +10270,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
   })
 
-  test('autoedição não aceita outro perfil, campo parental, suporte ou sessão de responsável', async () => {
+  test('autoedição não aceita outro perfil, campo parental ou suporte', async () => {
     const f = await learnerFixture(),
       sibling = await legacyProfile(f.home.principalId)
     await repository.preserveLegacyOwner(f.home.principalId, sibling, now)
@@ -10141,18 +10293,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
     expect(
       await rejectionOf(() => f.service.read({ ...f.claims, act: { sub: f.home.principalId } })),
-    ).toBeInstanceOf(ForbiddenError)
-    expect(
-      await rejectionOf(() =>
-        f.service.read({
-          ...f.claims,
-          kids: {
-            kind: 'parent',
-            sessionId: f.opened.claim.sessionId,
-            authenticatedAt: Math.floor(now.getTime() / 1000),
-          },
-        }),
-      ),
     ).toBeInstanceOf(ForbiddenError)
     expect((await f.service.read(f.claims)).detailsVersion).toBe(1)
   })
@@ -10849,7 +10989,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )
     expect((await read({ 'x-internal-token': 'incorreto' })).status).toBe(401)
     expect((await read({ 'x-auth-user-id': stranger })).status).toBe(401)
-    expect((await read({ [KIDS_IDENTITY_HEADERS.sessionId]: '' })).status).toBe(401)
+    // SID vazio não forma o portador regular: recusa antes de ler a família.
+    expect((await read({ [REGULAR_SESSION_HEADER]: '' })).status).toBe(403)
     expect((await read({ 'x-auth-impersonator-id': stranger })).status).toBe(403)
     await current()
       .db.update(refreshTokenFamilies)
@@ -10862,7 +11003,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const { principalId, profileId } = await household()
     const other = await companion(profileId)
     const { headers } = await parentSession(principalId, Math.floor(now.getTime() / 1000) - 901)
-    headers[KIDS_IDENTITY_HEADERS.authTime] = String(Math.floor(now.getTime() / 1000))
+    headers[REGULAR_SESSION_AUTH_TIME_HEADER] = String(Math.floor(now.getTime() / 1000))
     const response = await httpApp().handle(
       new Request(`http://family.test/auth/profiles/${profileId}/guardians/${other.userId}`, {
         method: 'DELETE',
@@ -12996,7 +13137,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       app.handle(new Request(url, { method: 'POST', headers, body: JSON.stringify(body) }))
     expect((await post(command)).status).toBe(403)
     const patches: Record<string, string>[] = [
-      { [KIDS_IDENTITY_HEADERS.context]: 'parent' },
+      { [KIDS_IDENTITY_HEADERS.context]: 'student' },
       { 'x-auth-account-id': randomUUID() },
       { 'x-auth-desktop-device-id': randomUUID() },
       { 'x-auth-impersonator-id': 'nao-e-uuid' },
@@ -14171,5 +14312,270 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const receipt = ConsentPolicyWithdrawalReceiptSchema.parse(await response.json())
     expect(receipt.withdrawnBy).toBe(fixture.operator)
     expect(receipt.reason).toBe('policy_change')
+  })
+
+  describe('exclusão definitiva do perfil da criança (lote 2, Auth)', () => {
+    function removal(clock: () => Date = () => now) {
+      return new DrizzleLearnerRemovalRepository(current().db, clock)
+    }
+
+    test('o principal pede: perfil bloqueado, aparelhos revogados, 7 dias para desistir; repetir devolve a mesma', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      const view = await removal().request(actor(home.principalId), home.profileId, operationId)
+      expect(view).toMatchObject({
+        operationId,
+        state: 'scheduled',
+        eraseAfter: new Date(now.getTime() + 7 * 86_400_000).toISOString(),
+      })
+      const [profile] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId))
+      expect(profile?.status).toBe('archived')
+      expect(await removal().request(actor(home.principalId), home.profileId, operationId)).toEqual(
+        view,
+      )
+      expect(
+        await rejectionOf(() =>
+          removal().request(actor(home.principalId), home.profileId, randomUUID()),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      expect(await removal().read(actor(home.principalId), home.profileId)).toEqual(view)
+      // O perfil arquivado some da lista da família; a exclusão em andamento aparece aqui.
+      const mine = await removal().listMine(actor(home.principalId))
+      expect(mine.find((item) => item.removal.operationId === operationId)?.removal).toEqual(view)
+      expect(await removal().listMine(actor(await newUser()))).toEqual([])
+    })
+
+    test('quem não tem a guarda não pede nem lê; login antigo pede de novo a senha', async () => {
+      const home = await household(),
+        stranger = await newUser()
+      expect(
+        await rejectionOf(() => removal().request(actor(stranger), home.profileId, randomUUID())),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      expect(
+        await rejectionOf(() => removal().read(actor(stranger), home.profileId)),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      const old = await parentSession(home.principalId, Math.floor(now.getTime() / 1000) - 20 * 60)
+      expect(
+        await rejectionOf(() =>
+          removal().request(
+            { ...actor(home.principalId), sessionId: old.sessionId },
+            home.profileId,
+            randomUUID(),
+          ),
+        ),
+      ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+      const [profile] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId))
+      expect(profile?.status).toBe('active')
+    })
+
+    test('cancelar no prazo devolve o perfil; depois do prazo não cancela e o propósito passa a valer', async () => {
+      const home = await household()
+      const first = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, first)
+      const cancelled = await removal().cancel(actor(home.principalId), home.profileId, first)
+      expect(cancelled.state).toBe('cancelled')
+      const [back] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId))
+      expect(back?.status).toBe('active')
+      const second = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, second)
+      const target = { kind: 'learner_profile' as const, profileId: home.profileId }
+      const request = {
+        purpose: 'learner_removal_purpose_v1' as const,
+        operationId: second,
+        target,
+      }
+      // No prazo: não há o que apagar.
+      expect((await removal().purpose(request)).confirmation).toBeNull()
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      // Uma sessão nova, de agora (a de antes venceu), e o prazo já passou: não cancela mais.
+      const fresh = await parentSession(home.principalId, Math.floor(later.getTime() / 1000), later)
+      expect(
+        await rejectionOf(() =>
+          removal(() => later).cancel(
+            { ...actor(home.principalId), sessionId: fresh.sessionId },
+            home.profileId,
+            second,
+          ),
+        ),
+      ).toMatchObject({ code: 'LEARNER_REMOVAL_CONFLICT' })
+      const purpose = await removal(() => later).purpose(request)
+      expect(purpose.confirmation?.record).toMatchObject({
+        operationId: second,
+        requestedBy: home.principalId,
+      })
+      // Operação cancelada nunca confirma.
+      expect(
+        (await removal(() => later).purpose({ ...request, operationId: first })).confirmation,
+      ).toBeNull()
+    })
+
+    function fakePeer(retained: Record<string, number> = {}, down = false) {
+      const calls: string[] = []
+      return {
+        calls,
+        peer: {
+          namespace: 'members' as const,
+          async purge(request: LearnerRemovalPeerRequest) {
+            calls.push(request.operationId)
+            if (down) throw new Error('fora do ar')
+            const base = {
+              namespace: 'members' as const,
+              operationId: request.operationId,
+              target: request.target,
+              state: 'peer_purged' as const,
+              purposeHash: request.expectedPurposeHash,
+              policy: 'members-learner-v1',
+              completedAt: now.toISOString(),
+              deleted: { lesson_progress: 2 },
+              queued: {},
+              retained,
+            }
+            return { ...base, receiptHash: learnerRemovalPeerReceiptHash(base) }
+          },
+        },
+      }
+    }
+
+    test('depois do prazo o trabalhador chama o par e finaliza: o perfil e a guarda saem, o registro mínimo fica', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, operationId)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      // No prazo, nada é chamado.
+      expect(
+        (
+          await new LearnerRemovalWorker(
+            removal(),
+            [f.peer],
+            createLogger({ level: 'error' }),
+          ).runCycle(50)
+        )[operationId],
+      ).toBeUndefined()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBe('finalized')
+      expect(f.calls).toContain(operationId)
+      expect(
+        await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+      ).toEqual([])
+      expect(
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, home.profileId)),
+      ).toEqual([])
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('finalized')
+      // Mais uma volta não pega a mesma operação.
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+    })
+
+    test('com histórico escolar (vínculo já encerrado), vai à revisão antes de qualquer par apagar', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, operationId)
+      await current()
+        .db.insert(institutionLinks)
+        .values({
+          id: randomUUID(),
+          subjectId: home.profileId,
+          subjectKind: 'profile',
+          institutionId: randomUUID(),
+          institutionKind: 'escola',
+          role: 'aluno',
+          status: 'ended',
+          startsAt: new Date(now.getTime() - 86_400_000),
+          endsAt: now,
+          createdAt: now,
+          updatedAt: now,
+        })
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+      expect(f.calls).not.toContain(operationId)
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('review')
+    })
+
+    test('perfil-padrão com o mesmo UUID da conta vai à revisão antes de qualquer par apagar', async () => {
+      const principalId = await newUser()
+      const profileId = await legacyProfile(principalId, principalId)
+      if (!(await repository.preserveLegacyOwner(principalId, profileId, now)))
+        throw new Error('Família não preservada.')
+      const operationId = randomUUID()
+      await removal().request(actor(principalId), profileId, operationId)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+      expect(f.calls).not.toContain(operationId)
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('review')
+    })
+
+    test('par fora do ar espera; recibo com algo retido vai à revisão e o perfil fica', async () => {
+      const down = await household()
+      const downOperation = randomUUID()
+      await removal().request(actor(down.principalId), down.profileId, downOperation)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const offline = fakePeer({}, true)
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [offline.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[downOperation]).toBe('retry')
+      // A espera crescente segura a próxima tentativa.
+      expect((await worker.runCycle(50))[downOperation]).toBeUndefined()
+      const held = await household()
+      const heldOperation = randomUUID()
+      await removal().request(actor(held.principalId), held.profileId, heldOperation)
+      const retaining = fakePeer({ learning_creations: 3 })
+      expect(
+        (
+          await new LearnerRemovalWorker(
+            removal(() => later),
+            [retaining.peer],
+            createLogger({ level: 'error' }),
+          ).runCycle(50)
+        )[heldOperation],
+      ).toBe('review')
+      const [profile] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, held.profileId))
+      expect(profile?.status).toBe('archived')
+    })
   })
 })

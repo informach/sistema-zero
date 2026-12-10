@@ -3,16 +3,15 @@ import { randomUUID } from 'node:crypto'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
   type LearnerStorageScopeRequest,
-  type LearningStorageContext,
   ResolvedLearnerStorageScopeSchema,
 } from '@sistemazero/core/learning-identity'
-import type { PalettePreference } from '@sistemazero/core/palette'
 import { Elysia } from 'elysia'
 import { LearningPreferencesService } from '../../src/application/profile-preferences/learning-preferences.service'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { createLearningStorageRequest } from '../../src/interfaces/http/learning-storage-request'
 import { learningPreferencesRoutes } from '../../src/interfaces/http/routes/learning-preferences.routes'
+import { InMemoryLearningPreferencesRepository } from '../fakes/learning-preferences-in-memory'
 
 const base = Date.parse('2026-12-01T00:00:00Z'),
   creator = randomUUID(),
@@ -22,7 +21,12 @@ const actor: LearnerStorageScopeRequest = {
   profileId: randomUUID(),
   sessionId: randomUUID(),
 }
-function resolved(input: LearnerStorageScopeRequest, time: number, origin = creator) {
+function resolved(
+  input: LearnerStorageScopeRequest,
+  time: number,
+  origin = creator,
+  supportCaseId: string | null = null,
+) {
   return ResolvedLearnerStorageScopeSchema.parse({
     state: 'resolved',
     actor: input,
@@ -32,7 +36,7 @@ function resolved(input: LearnerStorageScopeRequest, time: number, origin = crea
       sessionId: input.sessionId,
       effectiveProfileId: input.profileId,
       familyId,
-      supportCaseId: null,
+      supportCaseId,
       authorizationVersion: 1,
     },
     identity: {
@@ -202,20 +206,27 @@ test('current student with profile UUID equal to authorizer remains a learner na
   })
   expect(h.calls[0]).toMatchObject({ profileId: actor.userId, userId: actor.userId })
 })
-test.each([
-  undefined,
-  'parent',
-] as const)('own adult native preferences for %s never fabricate a child or proof', async (kind) => {
+test('own adult native preferences never fabricate a child or proof', async () => {
   const h = harness(),
     accountId = randomUUID()
   const headers: Record<string, string | undefined> = {
     'x-internal-token': 'members-private',
     'x-auth-user-id': accountId,
     'x-auth-user-status': 'active',
-    'x-auth-kids-context': kind,
-    'x-auth-kids-session-id': kind ? randomUUID() : undefined,
   }
   expect(await h.request(headers).resolve()).toEqual({ kind: 'adult_account', accountId })
+  expect(h.calls).toHaveLength(0)
+})
+test('the old Kids parent context no longer reaches the adult account', async () => {
+  const h = harness()
+  const headers: Record<string, string | undefined> = {
+    'x-internal-token': 'members-private',
+    'x-auth-user-id': randomUUID(),
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'parent',
+    'x-auth-kids-session-id': randomUUID(),
+  }
+  await expect(h.request(headers).resolve()).rejects.toBeInstanceOf(UnauthorizedError)
   expect(h.calls).toHaveLength(0)
 })
 test.each([
@@ -303,17 +314,8 @@ test('UUID case is normalized before matching the private scope', async () => {
 
 test('prepared HTTP endpoints derive subject from headers, reject injected context and preserve namespaces', async () => {
   const h = harness(),
-    data = new Map<string, PalettePreference>()
-  const key = (c: LearningStorageContext) =>
-    c.kind === 'adult_account' ? `account:${c.accountId}` : `profile:${c.scope.identity.profileId}`
-  const preferences = new LearningPreferencesService({
-    async getPalette(c) {
-      return data.get(key(c)) ?? null
-    },
-    async setPalette(c, value) {
-      data.set(key(c), value)
-    },
-  })
+    repository = new InMemoryLearningPreferencesRepository(),
+    preferences = new LearningPreferencesService(repository)
   const app = new Elysia({ prefix: '/members' })
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({
@@ -351,8 +353,14 @@ test('prepared HTTP endpoints derive subject from headers, reject injected conte
   expect((await app.handle(request('PUT', adultHeaders, { palette: 'pink' }))).status).toBe(200)
   const childResponse = await app.handle(request('GET', h.headers)),
     adultResponse = await app.handle(request('GET', adultHeaders))
-  expect(await childResponse.json()).toEqual({ palette: 'green' })
-  expect(await adultResponse.json()).toEqual({ palette: 'pink' })
+  expect(await childResponse.json()).toEqual({
+    palette: 'green',
+    creatorTools: { version: 1, tools: {} },
+  })
+  expect(await adultResponse.json()).toEqual({
+    palette: 'pink',
+    creatorTools: { version: 1, tools: {} },
+  })
   expect(childResponse.headers.get('cache-control')).toBe('private, no-store')
   expect(
     (
@@ -371,5 +379,36 @@ test('prepared HTTP endpoints derive subject from headers, reject injected conte
   expect(
     (await app.handle(request('GET', { ...h.headers, 'x-internal-token': 'wrong' }))).status,
   ).toBe(401)
-  expect(data.get(`profile:${actor.profileId}`)).toBe('green')
+  expect(await repository.getPalette(await h.request().resolve())).toBe('green')
+})
+
+test('suporte na área da criança: só a sessão kids.support em leitura, com o caso reconhecido pelo Auth', async () => {
+  const h = harness()
+  const support = {
+    ...studentHeaders(),
+    'x-auth-kids-context': 'support',
+    'x-auth-impersonator-id': randomUUID(),
+  }
+  h.setImplementation(async (input) => resolved(input, base, creator, input.sessionId))
+  const context = await h.request(support).resolve()
+  expect(context).toMatchObject({ kind: 'learner_profile', scope: { actor } })
+  // Sem o ator, ou com o ator em escrita, recusa.
+  const { 'x-auth-impersonator-id': _actor, ...noActor } = support
+  await expect(h.request(noActor).resolve()).rejects.toBeInstanceOf(UnauthorizedError)
+  await expect(
+    h.request({ ...support, 'x-auth-impersonation-mode': 'write' }).resolve(),
+  ).rejects.toBeInstanceOf(ForbiddenError)
+  // O Auth precisa reconhecer o caso de suporte; o aluno com caso de suporte também é recusado.
+  h.setImplementation(async (input) => resolved(input, base))
+  await expect(h.request(support).resolve()).rejects.toBeInstanceOf(
+    LearningIdentityUnavailableError,
+  )
+  h.setImplementation(async (input) => resolved(input, base, creator, input.sessionId))
+  await expect(h.request(studentHeaders()).resolve()).rejects.toBeInstanceOf(
+    LearningIdentityUnavailableError,
+  )
+  // Outra sessão de suporte (sem kids.support) continua recusada.
+  await expect(
+    h.request({ ...studentHeaders(), 'x-auth-impersonator-id': randomUUID() }).resolve(),
+  ).rejects.toBeInstanceOf(ForbiddenError)
 })

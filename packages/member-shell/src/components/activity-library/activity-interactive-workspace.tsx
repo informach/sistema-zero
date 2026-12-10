@@ -1,0 +1,404 @@
+'use client'
+
+import type {
+  ActivityInteractionView,
+  ActivityPlayerView,
+} from '@sistemazero/core/activity-attempts'
+import {
+  type ActivityInteractionState,
+  createActivityInteractionState,
+  type LearnerActivityInteraction,
+} from '@sistemazero/core/activity-interactions'
+import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
+import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
+import { Button } from '@sistemazero/ui/button'
+import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ZappyStill } from '../lesson-ui/mascot'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
+import { ActivityInteractionFields } from './activity-interaction-fields'
+import { type ActivityPlayerApi, ActivityRequestError } from './activity-player-api'
+
+/** Estado local preservado numa falha; o mesmo comando repete o mesmo id até receber resposta. */
+export function ActivityInteractiveWorkspace({
+  attemptId,
+  stepId,
+  expectedVersion,
+  interaction,
+  response,
+  api,
+  readOnly,
+  busy,
+  onView,
+  onBusy,
+  onDirty,
+  feedbackMode = 'immediate',
+}: Readonly<{
+  attemptId: string
+  stepId: string
+  expectedVersion: number
+  interaction: LearnerActivityInteraction
+  response?: ActivityInteractionView
+  api: ActivityPlayerApi
+  readOnly: boolean
+  busy: boolean
+  onView: (view: ActivityPlayerView) => void
+  onBusy: (busy: boolean) => void
+  onDirty: (dirty: boolean) => void
+  feedbackMode?: 'immediate' | 'after_finish'
+}>) {
+  const [state, setState] = useState<ActivityInteractionState>(
+    () => response?.state ?? createActivityInteractionState(interaction),
+  )
+  const [withSupport, setWithSupport] = useState(response?.withSupport ?? false)
+  const [accessSupport, setAccessSupport] = useState(response?.support?.access ?? false)
+  const [hintCount, setHintCount] = useState(response?.support?.openedHints ?? 0)
+  const [dirty, setDirty] = useState(false)
+  const [result, setResult] = useState(response)
+  const [error, setError] = useState<string | null>(null)
+  const [conflict, setConflict] = useState(false)
+  const pending = useRef<{ key: string; operationId: string } | null>(null)
+  const inFlight = useRef(false)
+  const disabled = readOnly || busy || conflict
+  const delayedFeedback = feedbackMode === 'after_finish'
+  const recordingExplanation = interaction.kind === 'justification'
+  const hasResponse =
+    interaction.kind === 'lab' && state.kind === 'lab'
+      ? isActivityLabAnswered(interaction.config, state)
+      : interaction.kind === 'pieces' && state.kind === 'pieces'
+        ? isActivityPiecesAnswered(interaction.config, state)
+        : state.kind === 'choice'
+          ? state.choiceId !== null
+          : state.kind === 'numeric' || state.kind === 'justification'
+            ? state.answer.trim().length > 0
+            : true
+  const instructionsToRead = [
+    interaction.prompt,
+    ...(interaction.figure ? [interaction.figure.title, interaction.figure.description] : []),
+    ...(interaction.kind === 'choice'
+      ? interaction.config.choices.map((choice) => choice.label)
+      : []),
+    ...(interaction.kind === 'numeric' || interaction.kind === 'justification'
+      ? [interaction.config.answerLabel]
+      : []),
+    ...(interaction.kind === 'ordering' ? interaction.config.steps.map((step) => step.label) : []),
+    ...(interaction.kind === 'pattern'
+      ? [
+          interaction.config.ruleDescription,
+          ...interaction.config.choices.map((choice) => choice.label),
+        ]
+      : []),
+  ]
+  const feedback =
+    result?.result === 'saved'
+      ? 'Resposta guardada. Você pode continuar depois.'
+      : delayedFeedback || result?.result === 'pending'
+        ? result
+          ? 'Resposta registrada. Você poderá rever os resultados ao concluir a atividade.'
+          : undefined
+        : result?.feedback
+
+  useEffect(() => {
+    if (!dirty) setResult(response)
+  }, [response, dirty])
+
+  useEffect(() => {
+    if (!dirty) return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [dirty])
+
+  function markDirty() {
+    setDirty(true)
+    onDirty(true)
+    setError(null)
+  }
+
+  async function record(action: 'save' | 'submit') {
+    if (disabled || inFlight.current) return
+    const input = {
+      expectedVersion,
+      stepId,
+      action,
+      state,
+      withSupport,
+      support: { access: accessSupport, solutionHint: withSupport, openedHints: hintCount },
+    }
+    const key = JSON.stringify(input)
+    if (pending.current?.key !== key) pending.current = { key, operationId: crypto.randomUUID() }
+    inFlight.current = true
+    onBusy(true)
+    setError(null)
+    try {
+      const next = await api.interact(attemptId, {
+        ...input,
+        operationId: pending.current.operationId,
+      })
+      pending.current = null
+      const saved = next.interactions?.find((item) => item.stepId === stepId)
+      setResult(saved)
+      setWithSupport(saved?.withSupport ?? withSupport)
+      setAccessSupport(saved?.support?.access ?? accessSupport)
+      setHintCount(saved?.support?.openedHints ?? hintCount)
+      setDirty(false)
+      onDirty(false)
+      onView(next)
+    } catch (failure) {
+      if (failure instanceof ActivityRequestError && failure.status === 409) {
+        setConflict(true)
+        setDirty(true)
+        onDirty(true)
+        setError(
+          'Esta atividade mudou em outra tela. Sua resposta continua aqui. Reabra a atividade para carregar a versão guardada.',
+        )
+      } else
+        setError(
+          failure instanceof ActivityRequestError
+            ? failure.message
+            : 'Não deu para guardar agora. Sua resposta continua aqui; tente de novo.',
+        )
+    } finally {
+      inFlight.current = false
+      onBusy(false)
+    }
+  }
+
+  async function reloadSaved() {
+    if (inFlight.current) return
+    inFlight.current = true
+    onBusy(true)
+    setError(null)
+    try {
+      const next = await api.get(attemptId)
+      const saved = next.interactions?.find((item) => item.stepId === stepId)
+      const restoredHintCount = Math.max(saved?.support?.openedHints ?? 0, hintCount)
+      const restoredAccess = !!saved?.support?.access || accessSupport
+      const restoredSupport = !!saved?.withSupport || withSupport || restoredHintCount > 0
+      const stillOpen = ['created', 'in_progress', 'paused', 'ready_for_review'].includes(
+        next.attempt.state,
+      )
+      const supportChanged =
+        stillOpen &&
+        (restoredSupport !== (saved?.withSupport ?? false) ||
+          restoredAccess !== (saved?.support?.access ?? false) ||
+          restoredHintCount !== (saved?.support?.openedHints ?? 0))
+      setState(saved?.state ?? createActivityInteractionState(interaction))
+      setWithSupport(restoredSupport)
+      setAccessSupport(restoredAccess)
+      setHintCount(restoredHintCount)
+      setResult(saved)
+      setDirty(supportChanged)
+      setConflict(false)
+      pending.current = null
+      onDirty(supportChanged)
+      onView(next)
+    } catch (failure) {
+      setError(
+        failure instanceof ActivityRequestError
+          ? failure.message
+          : 'Não deu para abrir a resposta guardada. Tente novamente.',
+      )
+    } finally {
+      inFlight.current = false
+      onBusy(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-start gap-3 rounded-2xl bg-muted/40 p-4 sm:p-5">
+        <ZappyStill expression="thinking" />
+        <p className="min-w-0 flex-1 whitespace-pre-line text-base font-medium leading-relaxed">
+          {interaction.prompt}
+        </p>
+        <ZappyOuvirButton textos={instructionsToRead} rotulo="Ouvir as instruções" />
+      </div>
+      <ActivityInteractionFields
+        id={stepId}
+        interaction={interaction}
+        state={state}
+        disabled={disabled}
+        hideResults={delayedFeedback}
+        onChange={(next) => {
+          setState(next)
+          markDirty()
+        }}
+      />
+      {!delayedFeedback && interaction.hints.length ? (
+        <div className="flex flex-col items-start gap-2">
+          {interaction.hints.slice(0, hintCount).map((hint, index) => (
+            <div
+              key={hint}
+              className="flex flex-wrap items-center gap-3 rounded-xl bg-muted/40 p-3 text-sm"
+            >
+              <p className="min-w-0 flex-1">
+                Pista {index + 1}: {hint}
+              </p>
+              <ZappyOuvirButton textos={[hint]} rotulo={`Ouvir pista ${index + 1}`} />
+            </div>
+          ))}
+          <Button
+            type="button"
+            className="min-h-11 rounded-full px-4"
+            variant="outline"
+            disabled={disabled || hintCount >= interaction.hints.length}
+            onClick={() => {
+              setHintCount((value) => value + 1)
+              setWithSupport(true)
+              markDirty()
+            }}
+          >
+            <Lightbulb className="size-4" aria-hidden="true" /> Ver uma pista
+          </Button>
+        </div>
+      ) : null}
+      {!readOnly ? (
+        <>
+          {delayedFeedback ? (
+            <p className="rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed">
+              Registre suas respostas no seu ritmo. As explicações aparecem quando você concluir a
+              atividade.
+            </p>
+          ) : null}
+          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+            <input
+              type="checkbox"
+              className="size-5"
+              checked={accessSupport}
+              disabled={disabled || response?.support?.access === true}
+              onChange={(event) => {
+                setAccessSupport(event.target.checked)
+                markDirty()
+              }}
+            />
+            Recebi ajuda para ler ou usar os botões
+          </label>
+          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+            <input
+              type="checkbox"
+              className="size-5"
+              checked={withSupport}
+              disabled={disabled || hintCount > 0 || response?.withSupport === true}
+              onChange={(event) => {
+                setWithSupport(event.target.checked)
+                markDirty()
+              }}
+            />
+            Recebi uma pista sobre a resposta
+          </label>
+          <p className="text-sm text-muted-foreground">
+            Ouvir as instruções ou receber ajuda para usar os botões não conta como pista.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              className="min-h-12 rounded-full px-5"
+              variant="outline"
+              disabled={disabled || (!dirty && !!result)}
+              onClick={() => record('save')}
+            >
+              <Save className="size-4" aria-hidden="true" /> Salvar resposta
+            </Button>
+            <Button
+              type="button"
+              className="min-h-12 rounded-full px-5"
+              disabled={disabled || !hasResponse}
+              onClick={() => record('submit')}
+            >
+              <CheckCircle2 className="size-4" aria-hidden="true" />{' '}
+              {interaction.kind === 'lab'
+                ? 'Registrar investigação'
+                : delayedFeedback || recordingExplanation
+                  ? 'Registrar resposta'
+                  : 'Conferir resposta'}
+            </Button>
+          </div>
+        </>
+      ) : null}
+      {error ? (
+        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
+          {error}
+        </p>
+      ) : null}
+      {conflict ? (
+        <div className="flex flex-col items-start gap-2 rounded-2xl border border-border p-4">
+          <p className="text-sm">
+            Você pode carregar a resposta guardada. Isso substitui as mudanças que ainda estão nesta
+            tela.
+          </p>
+          <Button
+            className="min-h-11 rounded-full px-4"
+            variant="outline"
+            disabled={busy}
+            onClick={reloadSaved}
+          >
+            Carregar resposta guardada
+          </Button>
+        </div>
+      ) : null}
+      {dirty ? (
+        <p role="status" className="text-sm">
+          Você mudou a resposta. Salve ou registre antes de trocar de etapa.
+        </p>
+      ) : result && feedback ? (
+        <div
+          role="status"
+          className={`flex flex-wrap items-center gap-3 rounded-2xl border p-4 font-medium ${!delayedFeedback && result.result === 'passed' ? 'border-success/30 bg-success/10' : 'border-border bg-muted/40'}`}
+        >
+          <p className="min-w-0 flex-1">{feedback}</p>
+          <ZappyOuvirButton textos={[feedback]} rotulo="Ouvir o resultado" />
+        </div>
+      ) : null}
+      {!dirty && !delayedFeedback && result?.review ? (
+        <section
+          className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5"
+          aria-label="Rever sua explicação"
+        >
+          <h3 className="sz-display text-xl font-semibold">Vamos olhar para o seu raciocínio?</h3>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Sua explicação foi registrada. Use estas referências para comparar caminhos e pensar no
+            que você acrescentaria.
+          </p>
+          <div className="space-y-2">
+            <h4 className="font-semibold">Pontos para observar</h4>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              {result.review.rubric.map((criterion) => (
+                <li key={criterion}>{criterion}</li>
+              ))}
+            </ul>
+          </div>
+          {result.review.transferRubric ? (
+            <div className="space-y-2">
+              <h4 className="font-semibold">No novo caso</h4>
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                {result.review.transferRubric.map((criterion) => (
+                  <li key={criterion}>{criterion}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {result.review.sampleResponse ? (
+            <div className="space-y-2 rounded-xl bg-muted/40 p-4">
+              <h4 className="font-semibold">Um jeito de explicar</h4>
+              <p className="whitespace-pre-line text-sm leading-relaxed">
+                {result.review.sampleResponse}
+              </p>
+            </div>
+          ) : null}
+          <ZappyOuvirButton
+            textos={[
+              ...result.review.rubric,
+              ...(result.review.transferRubric ?? []),
+              ...(result.review.sampleResponse ? [result.review.sampleResponse] : []),
+            ]}
+            rotulo="Ouvir as referências"
+          />
+        </section>
+      ) : null}
+    </div>
+  )
+}

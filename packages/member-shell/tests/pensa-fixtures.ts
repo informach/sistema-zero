@@ -1,9 +1,4 @@
-import type {
-  JourneyLevelSlug,
-  KidsCreatorCapability,
-  KidsJourneyView,
-} from '@sistemazero/core/journey'
-import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
+import type { CreatorCapability, LearnerToolsView } from '@sistemazero/core/creator-tools'
 import {
   type PensaActor,
   PensaCapabilitiesSchema,
@@ -16,6 +11,7 @@ import { SERVER_MECHANIC_DOCUMENTS } from '@sistemazero/studio/server-knowledge'
 import type { SessionUser } from '../src/lib/types'
 import type { PrivateNarrationMembers } from '../src/routes/private-narration'
 import type { PensaContext, PensaContextMembers } from '../src/server/pensa/context'
+import { learnerToolsFixture } from './fixtures/learner-tools'
 
 export function pensaId(n: number): string {
   return `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
@@ -212,9 +208,9 @@ export function pensaWork(context = pensaContext()): PensaOperationWork {
   }
 }
 
-export function pensaKidsJourney(
-  level: JourneyLevelSlug = 'god',
-  capabilities: KidsCreatorCapability[] = [
+/** As ferramentas da faixa de quem está no Pensa (por padrão, todas as que o Pensa consulta). */
+export function pensaTools(
+  capabilities: readonly CreatorCapability[] = [
     'studio',
     'pinta',
     'bridge',
@@ -225,18 +221,8 @@ export function pensaKidsJourney(
     'molda-intermediate',
     'molda-professional',
   ],
-): KidsJourneyView {
-  return {
-    audience: 'kids',
-    policyVersion: 2,
-    mode: 'active',
-    tierAccess: initialKidsJourneyPolicy().tierAccess,
-    earned: { level, capabilities, courseAccess: { entry: [], expanded: [], reward: [] } },
-    nextLevel: null,
-    missing: [],
-    advances: [],
-    readiness: { status: 'incomplete', horizon: 'noob', issues: [] },
-  }
+): LearnerToolsView {
+  return learnerToolsFixture(capabilities)
 }
 
 export function pensaContextMembers(context = pensaContext()): PensaContextMembers {
@@ -246,8 +232,7 @@ export function pensaContextMembers(context = pensaContext()): PensaContextMembe
       body: {
         code: {
           profileId: PENSA_ACTOR.profileId,
-          level: 'god',
-          kidsJourney: pensaKidsJourney(),
+          tools: pensaTools(),
           blocks: context.capabilities.participants[0]?.blockIds ?? [],
           access: { studio: true, pinta: true, molda: false },
           creations: { pinta: [], molda: [] },
@@ -276,7 +261,7 @@ export function pensaNarrationMembers(context = pensaContext()): PrivateNarratio
     getGamification: () =>
       Promise.resolve({
         status: 200,
-        body: { kidsJourney: pensaKidsJourney() },
+        body: { tools: pensaTools() },
       }) as unknown as ReturnType<PrivateNarrationMembers['getGamification']>,
     zappyHistory: async () => ({ status: 200, body: { messages: [], nextCursor: null } }),
     pensaMissionContext: async () => ({

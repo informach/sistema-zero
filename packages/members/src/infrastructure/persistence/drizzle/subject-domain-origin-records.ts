@@ -15,6 +15,11 @@ export class SubjectDomainOriginIntegrityError extends Error {
     super('Registro de origem do domínio indisponível.')
   }
 }
+/**
+ * Virada, lote V3: o inventário de uma fonte passou de 10 mil linhas (não é corrupção). Subclasse,
+ * para todo leitor de antes seguir igual; só a ancoragem distingue os dois casos.
+ */
+export class SubjectDomainInventoryLimitError extends SubjectDomainOriginIntegrityError {}
 
 /** Apenas integridade, não autoridade. O leitor SQL precisa buscar o recibo/âncora reais no mesmo snapshot. */
 export function parseSubjectDomainOriginRecord(raw: unknown) {

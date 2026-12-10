@@ -7,7 +7,7 @@ export interface StudioReservationInput {
   scopeKey: string
   idempotencyKey: string
   authorId: string
-  accountId: string
+  accountId: string | null
   audience: 'kids' | 'adult'
   context: string
   semanticHash: string

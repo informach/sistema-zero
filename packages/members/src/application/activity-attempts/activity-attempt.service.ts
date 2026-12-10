@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type {
   AccessAction,
   AccessDecision,
@@ -8,9 +9,11 @@ import {
   type ActivityAttemptCard,
   type ActivityAttemptState,
   type ActivityCompletionPolicy,
+  ActivityInteractionViewSchema,
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
   type AttemptCompletionFacts,
+  AttemptObjectPermitSchema,
   type AttemptProjectSource,
   AttemptVersionCommandSchema,
   attemptProjectKey,
@@ -23,12 +26,21 @@ import {
   type LearnerLibraryPage,
   LearnerLibraryPageSchema,
   OPEN_ATTEMPT_STATES,
+  RecordActivityInteractionCommandSchema,
   RecordParticipationCommandSchema,
   RestartAttemptCommandSchema,
   StartActivityAttemptCommandSchema,
   VariantSuccessorCommandSchema,
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import {
+  mergeActivityInteractionSupport,
+  parseActivityInteractionState,
+} from '@sistemazero/core/activity-interactions'
+import {
+  evaluateActivityInteraction,
+  isActivityInteractionAnswered,
+} from '@sistemazero/core/activity-interactions/evaluate'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
@@ -43,6 +55,11 @@ import {
   sha256Hex,
 } from '../../domain/activity-attempts/attempt'
 import {
+  ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
+  ActivityInteractionPayloadSchema,
+  assertActivityInteractionPayloadSize,
+} from '../../domain/activity-attempts/interactive-response'
+import {
   citedLearnerMaterial,
   latestRevisionOf,
   projectStepOf,
@@ -53,6 +70,7 @@ import {
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import type { AttemptObjectLicenses } from '../../domain/ports/activity-attempt-objects.port'
 import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type {
   AttemptRecord,
@@ -71,6 +89,10 @@ import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { activityCatalogueQuery, qualifyCataloguePage } from './catalogue-page'
 
 type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
+/** A transação da operação da criança (a mesma que `inLearnerOperation` entrega). */
+type AttemptTx = Parameters<
+  Parameters<DrizzleActivityAttemptRepository['inLearnerOperation']>[5]
+>[0]
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
   | 'inLearnerOperation'
@@ -87,12 +109,14 @@ type Repository = Pick<
   | 'insertRevision'
   | 'evidence'
   | 'insertEvidence'
+  | 'latestInteractions'
   | 'findSharedSession'
   | 'setOperator'
   | 'lockAttempt'
   | 'lockSession'
   | 'blockWithdrawnAttempt'
   | 'hasSuccessor'
+  | 'awardCompletion'
 >
 
 export type ActivityRuleCheck = Readonly<{
@@ -179,6 +203,14 @@ function deniedMessage(decision: Extract<AccessDecision, { status: 'denied' }>) 
  * variante e das evidências gravadas; o navegador nunca envia resultado. Biblioteca não chama a
  * gamificação: nenhum XP, moeda, posto ou ranking.
  */
+/**
+ * O commit com a licença emitida no pedido da chave (F2). Opcional no esquema para que a
+ * tentativa de outra criança continue recebendo 404 (dono conferido antes); exigida logo depois.
+ */
+const CommitAttemptProjectWithPermitSchema = CommitAttemptProjectCommandSchema.unwrap()
+  .extend({ permit: AttemptObjectPermitSchema.optional() })
+  .readonly()
+
 export class ActivityAttemptService {
   constructor(
     private readonly deps: {
@@ -192,6 +224,11 @@ export class ActivityAttemptService {
       confirmers: ActivityConfirmerDirectory
       clock: () => Date
       logger: Logger
+      /**
+       * P1-11 F2: as licenças dos arquivos. Sem ela (testes antigos, ambiente sem a migration),
+       * vale a chave antiga derivada do conteúdo.
+       */
+      objects?: AttemptObjectLicenses<AttemptTx>
     },
   ) {}
 
@@ -732,7 +769,10 @@ export class ActivityAttemptService {
     stepId: string,
     raw: unknown,
   ) {
-    const command = parse(CommitAttemptProjectCommandSchema, raw)
+    const objects = this.deps.objects
+    // F2: com as licenças ligadas, o commit leva a licença emitida no pedido da chave.
+    const withPermit = objects ? parse(CommitAttemptProjectWithPermitSchema, raw) : null
+    const command = withPermit ?? parse(CommitAttemptProjectCommandSchema, raw)
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     this.projectStep(attempt, stepId)
@@ -740,6 +780,19 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
     const owner = this.ownerOf(attempt)
     const ownerId = ownerIdOf(owner)
+    // A licença tipada pela própria régua (já validada no esquema do comando): pelo esquema estendido
+    // o tipo inferido da licença virava `{}` no typecheck.
+    const permit = withPermit?.permit ? AttemptObjectPermitSchema.parse(withPermit.permit) : null
+    if (objects && !permit) throw new ValidationError('Projeto inválido.')
+    if (
+      permit &&
+      (permit.ownerKind !== owner.kind ||
+        permit.ownerId !== ownerId ||
+        permit.stepId !== stepId ||
+        permit.sha256 !== command.sha256 ||
+        permit.writerProfileId !== learner.profileId)
+    )
+      throw new ActivityAccessDeniedError()
     const now = this.deps.clock()
     const { response } = await this.deps.repository.inLearnerOperation(
       learner,
@@ -752,7 +805,7 @@ export class ActivityAttemptService {
         requestHash: requestHashOf('attempt.project', `${attemptId}:${stepId}`, command),
       },
       now,
-      async (tx) => {
+      async (tx, beforeSql) => {
         if (attempt.sharedSessionId) {
           await this.deps.repository.lockSession(tx, attempt.sharedSessionId)
           await this.deps.repository.setOperator(
@@ -763,6 +816,10 @@ export class ActivityAttemptService {
           )
         }
         await this.deps.repository.touchWorking(tx, attempt.id, now)
+        const storageKey =
+          objects && permit
+            ? await objects.requireIssued(tx, permit, beforeSql)
+            : attemptProjectKey(ownerId, stepId, command.sha256)
         const revision = await this.deps.repository.insertRevision(
           tx,
           owner,
@@ -772,7 +829,7 @@ export class ActivityAttemptService {
             expectedRevision: command.expectedRevision,
             sha256: command.sha256,
             bytes: command.bytes,
-            storageKey: attemptProjectKey(ownerId, stepId, command.sha256),
+            storageKey,
             writerProfileId: learner.profileId,
             operationId: command.operationId,
           },
@@ -792,7 +849,35 @@ export class ActivityAttemptService {
     if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
     await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
     if (!/^[0-9a-f]{64}$/.test(sha256)) throw new ValidationError('Projeto inválido.')
-    return { storageKey: attemptProjectKey(ownerIdOf(this.ownerOf(attempt)), stepId, sha256) }
+    const owner = this.ownerOf(attempt)
+    const objects = this.deps.objects
+    if (!objects) return { storageKey: attemptProjectKey(ownerIdOf(owner), stepId, sha256) }
+    // F2: a intenção é registrada ANTES do PUT: uma licença por arquivo, com endereço novo.
+    const { response } = await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
+      {
+        actorId: learner.profileId,
+        operationId: randomUUID(),
+        kind: 'attempt.project-key',
+        requestHash: requestHashOf('attempt.project-key', `${attemptId}:${stepId}`, { sha256 }),
+      },
+      this.deps.clock(),
+      async (tx, beforeSql) => ({
+        ...(await objects.issue(
+          tx,
+          {
+            owner: { kind: owner.kind, id: ownerIdOf(owner) },
+            writerProfileId: learner.profileId,
+            stepId,
+            sha256,
+          },
+          beforeSql,
+        )),
+      }),
+    )
+    return AttemptObjectPermitSchema.parse(response)
   }
 
   // ── Conferir, declarar e concluir ──────────────────────────────────────────────────────
@@ -1004,9 +1089,137 @@ export class ActivityAttemptService {
   }
 
   /**
+   * Guarda uma resposta ou confere a regra interativa da revisão fixada. Salvar é um evento de
+   * trabalho, sem aprovação. A resposta atual é individual, mesmo quando há uma dupla; não
+   * fabrica contribuição, conclusão, prêmio nem interpretação pedagógica.
+   */
+  async recordInteraction(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(RecordActivityInteractionCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.allowed(
+      learner,
+      attempt.libraryId,
+      command.action === 'submit' ? 'execute' : 'edit',
+      attempt.id,
+    )
+    const pinned = await this.continuable(attempt.revisionId, attempt.variantId)
+    const step = pinned.content.variants
+      .find((variant) => variant.id === attempt.variantId)
+      ?.steps.find((item) => item.id === command.stepId)
+    if (
+      step?.workspace.kind !== 'interactive' ||
+      !attempt.policy.steps.some(
+        (item) => item.stepId === command.stepId && item.workspace === 'interactive',
+      )
+    )
+      throw attemptErrors.stepInvalid()
+    let state: ReturnType<typeof parseActivityInteractionState>
+    try {
+      state = parseActivityInteractionState(step.workspace.interaction, command.state)
+    } catch {
+      throw new ValidationError('Resposta inválida para esta atividade.')
+    }
+    const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
+    if ((command.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
+      throw new ValidationError('A quantidade de pistas não corresponde a esta atividade.')
+    if (
+      command.action === 'submit' &&
+      attempt.policy.policyVersion === 'sz-activity-attempt-v3' &&
+      !answered
+    )
+      throw new ValidationError('Preencha uma resposta válida antes de registrar esta etapa.')
+    const evaluation =
+      command.action === 'submit'
+        ? evaluateActivityInteraction(step.workspace.interaction, state)
+        : null
+    const payload = ActivityInteractionPayloadSchema.parse({
+      version: 1,
+      state,
+      feedback: evaluation?.feedback ?? '',
+      summary: evaluation?.summary ?? '',
+      submitted: command.action === 'submit' && answered,
+      ...(evaluation?.review ? { review: evaluation.review } : {}),
+    })
+    const now = this.deps.clock()
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.interaction',
+        requestHash: requestHashOf('attempt.interaction', attemptId, command),
+      },
+      now,
+      async (tx) => {
+        // inLearnerOperation já trava a tentativa e consulta o ledger antes deste callback.
+        // O replay repete o recibo; uma segunda aba com outra operação encontra a versão nova.
+        await this.deps.repository.casAttempt(
+          tx,
+          attempt.id,
+          command.expectedVersion,
+          OPEN_ATTEMPT_STATES,
+          { state: 'in_progress' },
+          now,
+        )
+        const previousInteraction = (
+          await this.deps.repository.latestInteractions(attempt.id, tx)
+        ).find((item) => item.stepId === command.stepId)
+        const previousPayload = previousInteraction
+          ? ActivityInteractionPayloadSchema.parse(previousInteraction.interactionPayload)
+          : undefined
+        const support = mergeActivityInteractionSupport(
+          command,
+          previousInteraction
+            ? {
+                withSupport: previousInteraction.withSupport,
+                ...(previousPayload?.support ? { support: previousPayload.support } : {}),
+              }
+            : undefined,
+        )
+        const interactionPayload = {
+          ...payload,
+          ...(support.support ? { support: support.support } : {}),
+        }
+        // O envelope inclui a devolutiva privada e os apoios conservados da etapa. Se exceder
+        // o CHECK do banco, a transação desfaz também o CAS e não consome a operação.
+        assertActivityInteractionPayloadSize(interactionPayload)
+        await this.deps.repository.insertEvidence(
+          tx,
+          [
+            {
+              id: evidenceIdFor(attempt.id, command.operationId, 'interaction'),
+              attemptId: attempt.id,
+              kind: 'interactive_response',
+              stepId: command.stepId,
+              criterionId: null,
+              projectRevision: null,
+              projectSha256: null,
+              result: evaluation?.result ?? 'saved',
+              source: evaluation ? 'system' : 'learner',
+              actorId: learner.profileId,
+              withSupport: support.withSupport,
+              statement: null,
+              interactionPayload,
+              evaluatorRelease: evaluation ? ACTIVITY_INTERACTION_EVALUATOR_RELEASE : null,
+              operationId: command.operationId,
+            },
+          ],
+          now,
+        )
+        return { recorded: true }
+      },
+    )
+    return this.view(learner, await this.own(learner, attemptId))
+  }
+
+  /**
    * Conclui só com todos os requisitos da política (lidos na mesma transação, com a tentativa e
    * a dupla travadas). Falta só confirmação com papel e ninguém pode confirmar: encerra em
-   * `closed_pending_validation`, sem data de conclusão e sem prêmio. Nunca chama a gamificação.
+   * `closed_pending_validation`, sem data de conclusão e sem prêmio. Concluída, rende o prêmio da
+   * atividade na mesma transação (trilhas por faixa, G2).
    */
   async complete(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
     const command = parse(AttemptVersionCommandSchema, raw)
@@ -1047,6 +1260,10 @@ export class ActivityAttemptService {
             : { state: 'closed_pending_validation', closedReason: 'validation_unavailable' },
           now,
         )
+        // Trilhas por faixa (G2): concluída, rende como uma aula (e pode completar a trilha ou
+        // valer como desafio), na mesma transação. Encerrada sem conclusão não rende nada.
+        if (next.state === 'completed')
+          await this.deps.repository.awardCompletion(tx, current.activityId, now)
         return { state: next.state }
       },
     )
@@ -1065,6 +1282,7 @@ export class ActivityAttemptService {
     facts: AttemptCompletionFacts
     revisions: readonly ProjectRevisionRecord[]
     evidence: readonly EvidenceRecord[]
+    interactions: readonly ReturnType<typeof ActivityInteractionViewSchema.parse>[]
   }> {
     const revisions = await this.deps.repository.revisions(this.ownerOf(attempt), tx)
     let attemptIds = [attempt.id]
@@ -1080,6 +1298,32 @@ export class ActivityAttemptService {
     }
     const evidence = await this.deps.repository.evidence(attemptIds, tx)
     const own = evidence.filter((item) => item.attemptId === attempt.id)
+    const interactionSteps = new Set(
+      attempt.policy.steps
+        .filter((step) => step.workspace === 'interactive')
+        .map((step) => step.stepId),
+    )
+    const interactionRows = interactionSteps.size
+      ? await this.deps.repository.latestInteractions(attempt.id, tx)
+      : []
+    const interactions = interactionRows
+      .filter((item) => interactionSteps.has(item.stepId))
+      .map((item) => {
+        const payload = ActivityInteractionPayloadSchema.safeParse(item.interactionPayload)
+        if (!payload.success) throw new ActivityAccessUnavailableError()
+        return ActivityInteractionViewSchema.parse({
+          stepId: item.stepId,
+          state: payload.data.state,
+          result: item.result,
+          feedback: payload.data.feedback,
+          summary: payload.data.summary,
+          ...(payload.data.submitted !== undefined ? { submitted: payload.data.submitted } : {}),
+          ...(payload.data.review ? { review: payload.data.review } : {}),
+          ...(payload.data.support ? { support: payload.data.support } : {}),
+          withSupport: item.withSupport,
+          recordedAt: item.recordedAt.toISOString(),
+        })
+      })
     const startSha256: Record<string, string | null> = {}
     for (const step of attempt.policy.steps) {
       if (step.workspace !== 'project') continue
@@ -1093,6 +1337,7 @@ export class ActivityAttemptService {
     return {
       revisions,
       evidence,
+      interactions,
       facts: {
         profileId: attempt.profileId,
         startSha256,
@@ -1129,6 +1374,12 @@ export class ActivityAttemptService {
             role: item.source as 'guardian' | 'teacher' | 'professional',
             result: item.result as 'confirmed' | 'not_yet',
           })),
+        interactions: interactions.map(({ stepId, result, withSupport, submitted }) => ({
+          stepId,
+          result,
+          withSupport,
+          ...(submitted !== undefined ? { submitted } : {}),
+        })),
         confirmerAvailable,
       },
     }
@@ -1139,9 +1390,13 @@ export class ActivityAttemptService {
     if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
-    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
+    const deferFeedback =
+      attempt.policy.interactionMode === 'assessment' && attempt.state !== 'completed'
+    const content = toLearnerActivityContent(pinned.content, attempt.variantId, {
+      revealAssessmentHints: !deferFeedback,
+    })
     if (!content) throw new ActivityAccessDeniedError()
-    const { facts, revisions, evidence } = await this.facts(attempt, true)
+    const { facts, revisions, evidence, interactions } = await this.facts(attempt, true)
     const decision = decideAttemptCompletion(attempt.policy, facts)
     const missing = decision.kind === 'complete' ? [] : decision.missing
     const latestChecks = new Map<string, (typeof evidence)[number]>()
@@ -1169,6 +1424,18 @@ export class ActivityAttemptService {
         revision: item.projectRevision,
         result: item.result,
       })),
+      ...(interactions.length
+        ? {
+            interactions: deferFeedback
+              ? interactions.map(({ review: _review, ...response }) => ({
+                  ...response,
+                  result: response.result === 'saved' ? 'saved' : 'pending',
+                  feedback: '',
+                  summary: '',
+                }))
+              : interactions,
+          }
+        : {}),
       missing,
       context: {
         kind: 'activity',

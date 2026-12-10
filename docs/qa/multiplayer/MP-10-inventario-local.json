@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "complete": true,
+  "consistency": "read-only-per-page-and-live-authorities",
+  "entries": [
+    {
+      "observation": {
+        "publicationId": "4008164f-6684-4dea-a738-7af6e4b082eb",
+        "records": [
+          {
+            "source": "reservation",
+            "id": "b4a7d74d-1552-4425-9cb7-9db6760e612c",
+            "authorId": "356801fd-9218-4014-8f61-d5a365d4eab0",
+            "accountId": "420d83e5-8f88-4ffb-935a-afd758a3d732",
+            "authorIdentity": "profile",
+            "audience": "kids",
+            "snapshotHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "source": "thread",
+            "id": "b13b6c23-1380-4b21-b1ba-d1aa7df5d742",
+            "authorId": "356801fd-9218-4014-8f61-d5a365d4eab0",
+            "accountId": "420d83e5-8f88-4ffb-935a-afd758a3d732",
+            "authorIdentity": null,
+            "audience": "kids",
+            "snapshotHash": null
+          }
+        ],
+        "truncated": false
+      },
+      "revisions": [
+        {
+          "revision": "61eff9aa7dfd4c27b9f936a65e9d5659906bca1f36ae42e7b286ac7a035dc8ec",
+          "resolution": "verified-evidence",
+          "receiptHash": "b85a7f16b5d7d45500b4464f84beee19b7a27bd532ffdcf33bfeef3d0d87304e",
+          "reason": null
+        }
+      ],
+      "resolution": "verified-evidence",
+      "reason": null
+    },
+    {
+      "observation": {
+        "publicationId": "554b4f8b-60ac-482d-8f94-88d476d12426",
+        "records": [
+          {
+            "source": "reservation",
+            "id": "f8dd62b2-2f5f-4aa3-96b0-022ff52b3761",
+            "authorId": "5ddaa4bf-7f13-4c6e-8566-023a02b29437",
+            "accountId": "0dce948d-5530-46c9-88c0-e5efb6f4a78a",
+            "authorIdentity": null,
+            "audience": "kids",
+            "snapshotHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "source": "thread",
+            "id": "5cc3134f-ed09-4da6-b299-6b8d467a0296",
+            "authorId": "5ddaa4bf-7f13-4c6e-8566-023a02b29437",
+            "accountId": "0dce948d-5530-46c9-88c0-e5efb6f4a78a",
+            "authorIdentity": null,
+            "audience": "kids",
+            "snapshotHash": null
+          }
+        ],
+        "truncated": false
+      },
+      "revisions": [],
+      "resolution": "unresolved",
+      "reason": "source-unresolved"
+    }
+  ],
+  "inventoryHash": "0b87eb6db896f04be32474b75985195962b55bdf22ef8897d1260a7602d9bd39"
+}

@@ -9,7 +9,8 @@ import {
   tamanhoDoPng,
   triangulosDoGlb,
 } from '@sistemazero/arquipelago-contracts'
-import { type CloudCreationSummary, createCreationsCloud } from './creations-cloud'
+import { creationsCloudFor } from './canonical-creations-cloud'
+import type { CloudCreationSummary } from './creations-cloud'
 import { sessionFetch } from './session-fetch'
 
 type Ferramenta = 'molda' | 'pinta'
@@ -144,7 +145,8 @@ function portaDaConta(perfil: string): LeituraDeAparencia {
       return r.ok ? r.json() : null
     },
     async listar(tool, signal) {
-      const cloud = createCreationsCloud({ tool, viewerId: perfil })
+      // Virada, lote V6: a fábrica segue a fonte que a lista e a baixa V1 dizem.
+      const cloud = creationsCloudFor(undefined, { tool, viewerId: perfil })
       try {
         return await cloud.list({ signal })
       } finally {
@@ -152,7 +154,8 @@ function portaDaConta(perfil: string): LeituraDeAparencia {
       }
     },
     async baixar(tool, id, signal) {
-      const cloud = createCreationsCloud({ tool, viewerId: perfil })
+      // Virada, lote V6: a fábrica segue a fonte que a lista e a baixa V1 dizem.
+      const cloud = creationsCloudFor(undefined, { tool, viewerId: perfil })
       try {
         const r = await cloud.download(id, { signal })
         return r?.summary.itemId === id ? r.json : null

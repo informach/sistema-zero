@@ -177,6 +177,14 @@ export class InMemoryUserRepository implements UserRepository {
     return { profileIds: [...profileIds] }
   }
 
+  async readDeletionEligibility(id: string): Promise<{ profileIds: string[] } | null> {
+    if (!this.byId.get(id)) return null
+    const profileIds = this.deletionPreparations.get(id) ?? [
+      ...(this.profileIdsByAccount.get(id) ?? []),
+    ]
+    return { profileIds: [...profileIds] }
+  }
+
   async findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null> {
     const profileIds = this.deletionReceipts.get(id)
     return profileIds ? { profileIds: [...profileIds] } : null
@@ -632,6 +640,11 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
 
   /** `accounts` alimenta o LEFT JOIN do `searchWithAccount` (ausente → `account: null`). */
   constructor(private readonly accounts?: InMemoryUserRepository) {}
+
+  /** O dublê não modela a guarda nova (família): a prova é a SQL, em tests/db. */
+  async listFamilySiblings(_profileId: string): Promise<{ id: string; name: string }[]> {
+    return []
+  }
 
   async canUseLegacySession(owner: ProfileOwner): Promise<boolean> {
     // These fixtures only model legacy profiles. Canonical custody and history use real SQL tests.

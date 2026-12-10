@@ -33,8 +33,6 @@ let collection: NativeCourseCollectionView | null = {
       audience: 'kids',
       level: 'noob',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'core',
       salesPageUrl: null,
       createdAt: '2026-12-02T12:00:00.000Z',
     },
@@ -68,11 +66,7 @@ const user: SessionUser = {
   lastName: '',
   role: 'admin',
   status: 'active',
-  kids: {
-    kind: 'parent',
-    sessionId: '33333333-3333-4333-8333-333333333333',
-    authenticatedAt: Date.now(),
-  },
+  regularSessionId: '33333333-3333-4333-8333-333333333333',
 }
 mock.module('@/server/session', () => ({ getSession: async () => user }))
 mock.module('@/lib/env', () => ({
@@ -80,24 +74,6 @@ mock.module('@/lib/env', () => ({
 }))
 const pages = [
   { name: 'in\u00edcio', run: async () => (await import('../../src/app/(app)/page')).default() },
-  {
-    name: 'cat\u00e1logo',
-    run: async () => (await import('../../src/app/(app)/cursos/page')).default(),
-  },
-  {
-    name: 'trilha',
-    run: async () =>
-      (await import('../../src/app/(app)/cursos/trilha/[level]/page')).default({
-        params: Promise.resolve({ level: 'noob' }),
-      }),
-  },
-  {
-    name: 'maestria',
-    run: async () =>
-      (await import('../../src/app/(app)/maestrias/[areaId]/page')).default({
-        params: Promise.resolve({ areaId: 'area' }),
-      }),
-  },
 ]
 for (const page of pages)
   test(`${page.name}: coleção de prévia não lê nem representa fatos de aluno`, async () => {

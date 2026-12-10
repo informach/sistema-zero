@@ -84,7 +84,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('editorial publication transaction rev
         )
       const content = new DrizzleContentAdminRepository(db),
         catalogue = new DrizzleCourseRepository(db),
-        admin = new CourseAdminService(content, catalogue, async () => false, editorial),
+        admin = new CourseAdminService(content, catalogue, editorial),
         course = await catalogue.findCourseById(courseId)
       if (!course) throw Error('course fixture missing')
       const name = `editorial_pause_${courseId.replaceAll('-', '')}`

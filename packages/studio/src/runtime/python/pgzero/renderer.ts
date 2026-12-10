@@ -11,6 +11,13 @@ import {
 } from '../pintaRegionProtocol'
 import { createPintaTextureStore } from '../pintaRegionTextures'
 import { createPythonRendererFocus, type PythonRendererFocusOptions } from '../rendererFocus'
+import {
+  createPgzeroHostPresentation,
+  type PgzeroHostInputListener,
+  type PgzeroHostPresentation,
+  type PgzeroHostPresentationContents,
+  type PgzeroHostPresentationCounts,
+} from './hostPresentation'
 import { createPgzeroInputQueue, readPgzeroKey } from './inputQueue'
 import { PGZERO_KEY_MODS } from './keyCodes.generated'
 import { createPgzeroFramePacer } from './pacing'
@@ -23,6 +30,7 @@ import {
   drawRect,
   type PixelTarget,
 } from './pixelShapes'
+import type { PgzeroPresentationBatch } from './presentationProtocol'
 import {
   PGZERO_DEFAULT_FONT_ATTACHMENT,
   PGZERO_FONT_ATTACHMENT_BASE,
@@ -61,7 +69,22 @@ export interface PgzeroRenderer {
   /** Quantos quadros já pintou (a aba Desempenho conta por aqui; não toca no programa). */
   paintedFrames(): number
   missionPose(objectId: number): ExecutionMotionSample | null
+  /**
+   * A camada da partida compartilhada (MP-40), só quando o renderizador foi criado com
+   * `presentation: true` (o Pygame Zero; o pygame-ce ainda não usa esta porta).
+   */
+  readonly presentation?: PgzeroRendererPresentation
   dispose(): void
+}
+
+/** O lado de quem hospeda: a ponte do Multiplayer manda lotes e recebe a entrada da partida. */
+export interface PgzeroRendererPresentation {
+  apply(batch: PgzeroPresentationBatch): 'applied' | 'stale'
+  subscribeInput(listener: PgzeroHostInputListener): () => void
+  counts(): PgzeroHostPresentationCounts
+  inspect(): PgzeroHostPresentationContents
+  /** Quantas vezes a camada foi pintada (nunca conta como quadro do programa). */
+  paints(): number
 }
 
 /** ptext constants (Pygame Zero 1.2.1). */
@@ -111,6 +134,11 @@ export function createPgzeroRenderer(
     onTitle?(title: string): void
     /** Protected observations acknowledge the presented frame before Python resumes. */
     mission?: true
+    /**
+     * A camada da partida compartilhada (MP-40): uma superfície própria por cima da tela do jogo,
+     * que o Python, o `get_at`, a captura e os quadros contados não veem.
+     */
+    presentation?: true
   } = {},
 ): PgzeroRenderer {
   const focusCanvas = createPythonRendererFocus(options)
@@ -157,6 +185,118 @@ export function createPgzeroRenderer(
   let lastMouse: [number, number] | undefined
   const measureCanvas = new OffscreenCanvas(1, 1)
   const measure = measureCanvas.getContext('2d')!
+  /** `images/nave.png` → o id da imagem que o jogo carregou ali (aparência da partida). */
+  const imagePaths = new Map<string, number>()
+  const imageIdPaths = new Map<number, string>()
+  let hostCanvas: HTMLCanvasElement | undefined
+  let hostContext: CanvasRenderingContext2D | undefined
+  let hostStatus: HTMLElement | undefined
+  let hostRaf: number | undefined
+  let hostPaints = 0
+  const host: PgzeroHostPresentation | undefined = options.presentation
+    ? createPgzeroHostPresentation({
+        onChange: () => scheduleHostPaint(),
+        image(path) {
+          const id = imagePaths.get(path)
+          const image = id === undefined ? undefined : images.get(id)
+          return image ? { source: image.source, width: image.width, height: image.height } : null
+        },
+      })
+    : undefined
+
+  /** O caminho do projeto a partir da pasta `images/` (o Python manda o caminho do arquivo). */
+  function projectImagePath(filePath: string) {
+    const normalized = filePath.replaceAll('\\', '/')
+    const at = normalized.lastIndexOf('/images/')
+    return at >= 0 ? normalized.slice(at + 1) : normalized
+  }
+  function rememberImagePath(id: number, filePath: string) {
+    if (!host) return
+    const previous = imageIdPaths.get(id)
+    if (previous !== undefined && imagePaths.get(previous) === id) imagePaths.delete(previous)
+    const path = projectImagePath(filePath)
+    imageIdPaths.set(id, path)
+    imagePaths.set(path, id)
+    // Uma imagem atrasada só muda a aparência: a camada pinta de novo, sem mexer em nada mais.
+    scheduleHostPaint()
+  }
+
+  /**
+   * A camada da partida pinta no próprio quadro de animação, nunca no do programa: não conta em
+   * `frameSequence`, não avança a missão e não depende do Python (parado, segurado pela pausa do
+   * Investigar, com erro ou mandando quadros iguais).
+   */
+  function scheduleHostPaint() {
+    if (!host || disposed || hostRaf !== undefined) return
+    hostRaf = requestAnimationFrame((now) => {
+      hostRaf = undefined
+      paintHost(now)
+    })
+  }
+  /**
+   * A superfície da camada, criada só quando a partida chega: uma execução solo (sem partida)
+   * continua com um canvas só, sem texto de status nem observadores a mais.
+   */
+  function ensureLayer() {
+    if (hostCanvas && hostContext) return
+    if (!canvas) return
+    // Depois da tela do jogo: `querySelector('canvas')`, a captura e o get_at continuam nela.
+    const layer = document.createElement('canvas')
+    layer.setAttribute('aria-hidden', 'true')
+    layer.dataset.szLayer = 'partida'
+    layer.style.cssText =
+      'position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;object-fit:contain'
+    const layerContext = layer.getContext('2d')
+    if (!layerContext) throw new Error('Canvas 2D não está disponível neste navegador.')
+    layer.width = canvas.width
+    layer.height = canvas.height
+    if (width) layer.style.aspectRatio = `${width} / ${height}`
+    hostCanvas = layer
+    hostContext = layerContext
+    canvas.after(layer)
+    // A tela do jogo pode mudar de tamanho ou lugar sem a janela mudar: a camada vai junto.
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => scheduleHostPaint())
+      observer.observe(canvas)
+      listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+    }
+    // O placar e o aviso da partida também em texto, para leitores de tela.
+    const status = document.createElement('div')
+    status.setAttribute('role', 'status')
+    status.style.cssText =
+      'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0'
+    hostStatus = status
+    layer.after(status)
+  }
+  function paintHost(now: number) {
+    if (!host || disposed || !canvas || !width || !host.live()) return
+    ensureLayer()
+    if (!hostCanvas || !hostContext) return
+    // A superfície acompanha a tela do jogo onde ela estiver (o quadro a centraliza e ajusta).
+    const bounds = canvas.getBoundingClientRect()
+    const style = hostCanvas.style
+    style.left = `${bounds.left}px`
+    style.top = `${bounds.top}px`
+    style.width = `${bounds.width}px`
+    style.height = `${bounds.height}px`
+    hostContext.setTransform(1, 0, 0, 1, 0, 0)
+    hostContext.clearRect(0, 0, hostCanvas.width, hostCanvas.height)
+    hostContext.setTransform(scale, 0, 0, scale, 0, 0)
+    // Quantos pixels da página mostram um pixel do jogo: o texto da camada nunca fica ilegível.
+    const gliding = host.draw(
+      hostContext,
+      width,
+      height,
+      now,
+      bounds.width > 0 ? bounds.width / width : 1,
+    )
+    hostPaints++
+    if (hostStatus) {
+      const text = host.text()
+      if (hostStatus.textContent !== text) hostStatus.textContent = text
+    }
+    if (gliding) scheduleHostPaint()
+  }
 
   function active() {
     if (disposed) throw new Error('A execução do Pygame Zero foi encerrada.')
@@ -199,6 +339,13 @@ export function createPgzeroRenderer(
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.fillStyle = '#000'
     ctx.fillRect(0, 0, canvas!.width, canvas!.height)
+    if (hostCanvas) {
+      hostCanvas.width = canvas!.width
+      hostCanvas.height = canvas!.height
+      hostCanvas.style.aspectRatio = `${w} / ${h}`
+    }
+    // Uma partida que chegou antes da primeira tela do jogo pinta agora.
+    scheduleHostPaint()
     return ctx
   }
 
@@ -243,6 +390,9 @@ export function createPgzeroRenderer(
       (event) => {
         if (disposed) return
         const key = event as KeyboardEvent
+        // A partida recebe a tecla sem atalhos (Ctrl, Meta, Alt); a soltura sempre chega a ela.
+        if (host && !key.ctrlKey && !key.metaKey && !key.altKey)
+          host.key(key.code || key.key, key.key, true, key.repeat)
         heldModifiers.add(key.code)
         const read = readPgzeroKey(key)
         if (read.key === undefined) return
@@ -262,6 +412,7 @@ export function createPgzeroRenderer(
       (event) => {
         if (disposed) return
         const key = event as KeyboardEvent
+        host?.key(key.code || key.key, key.key, false, false)
         heldModifiers.delete(key.code)
         input.keyUp(key.code, modifiers(key))
       },
@@ -274,8 +425,14 @@ export function createPgzeroRenderer(
       heldModifiers.clear()
       input.releaseKeys()
       input.releaseButtons(...(lastMouse ?? [0, 0]))
+      host?.release()
     }
     target.addEventListener('blur', release, settings)
+    // A tela do jogo pode mudar de lugar ou de tamanho: a camada da partida a acompanha.
+    if (host) target.addEventListener('resize', () => scheduleHostPaint(), settings)
+    /** O toque/ponteiro para a partida, em pixels do jogo a partir do centro da tela. */
+    const hostPointer = (pos: readonly [number, number], down: boolean) =>
+      host?.pointer(pos[0] - width / 2, pos[1] - height / 2, down)
     element.ownerDocument.addEventListener(
       'visibilitychange',
       () => {
@@ -292,6 +449,7 @@ export function createPgzeroRenderer(
         element.setPointerCapture?.(event.pointerId)
         lastMouse = pos
         if (!disposed) input.syncButtons(pos[0], pos[1], buttonsMask(event))
+        if (!disposed && event.button === 0) hostPointer(pos, true)
         event.preventDefault()
       },
       settings,
@@ -302,6 +460,7 @@ export function createPgzeroRenderer(
         const pos = position(event)
         if (!pos || disposed) return
         input.syncButtons(pos[0], pos[1], buttonsMask(event))
+        if (!(event.buttons & 1)) hostPointer(pos, false)
       },
       settings,
     )
@@ -314,6 +473,7 @@ export function createPgzeroRenderer(
           if (disposed) return
           const pos = position(event) ?? lastMouse ?? [0, 0]
           input.releaseButtons(pos[0], pos[1])
+          hostPointer(pos, false)
         },
         settings,
       )
@@ -327,6 +487,7 @@ export function createPgzeroRenderer(
         // A second button pressed or released arrives here, not as pointerdown/pointerup.
         input.syncButtons(pos[0], pos[1], buttonsMask(event))
         input.motion(pos[0], pos[1], pos[0] - previous[0], pos[1] - previous[1], buttonsMask(event))
+        hostPointer(pos, !!(event.buttons & 1))
       },
       settings,
     )
@@ -858,6 +1019,7 @@ export function createPgzeroRenderer(
       imagePixels += w * h
       images.get(id)?.close()
       images.set(id, { ...vector, width: w, height: h, vector: true })
+      rememberImagePath(id, filePath)
       return
     }
     const type = /\.png$/i.test(filePath)
@@ -895,6 +1057,7 @@ export function createPgzeroRenderer(
       vector: false,
       close: () => bitmap.close(),
     })
+    rememberImagePath(id, filePath)
   }
   /** RGBA of a vector image at its own size, in one transferable buffer. */
   function vectorPixels(id: number) {
@@ -924,7 +1087,16 @@ export function createPgzeroRenderer(
     textCachePixels = 0
   }
 
+  const presentation: PgzeroRendererPresentation | undefined = host && {
+    apply: (batch) => host.apply(batch),
+    subscribeInput: (listener) => host.subscribeInput(listener),
+    counts: () => host.counts(),
+    inspect: () => host.inspect(),
+    paints: () => hostPaints,
+  }
+
   return {
+    ...(presentation ? { presentation } : {}),
     missionPose(objectId) {
       return disposed ? null : mission.read(objectId)
     },
@@ -1121,6 +1293,16 @@ export function createPgzeroRenderer(
       listeners.abort()
       if (raf !== undefined) cancelAnimationFrame(raf)
       raf = undefined
+      if (hostRaf !== undefined) cancelAnimationFrame(hostRaf)
+      hostRaf = undefined
+      host?.dispose()
+      hostCanvas?.remove()
+      hostCanvas = undefined
+      hostContext = undefined
+      hostStatus?.remove()
+      hostStatus = undefined
+      imagePaths.clear()
+      imageIdPaths.clear()
       pendingPaint?.reject(new Error('A execução do Pygame Zero foi encerrada.'))
       pendingPaint = undefined
       pinta?.dispose()

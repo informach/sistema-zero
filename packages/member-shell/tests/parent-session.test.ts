@@ -17,11 +17,13 @@ const base: SessionUser = {
   role: 'customer',
   status: 'active',
 }
-const kidsParent: SessionUser = {
+const regular: SessionUser = { ...base, regularSessionId: regularSid }
+// A claim adulta antiga do Kids (`kids.parent`) saiu no corte da área dos pais (camada 3): só
+// aparece aqui para provar que não porta mais o responsável.
+const legacyKidsParent = {
   ...base,
   kids: { kind: 'parent', sessionId: kidsSid, authenticatedAt: 1_800_000_000 },
-}
-const regular: SessionUser = { ...base, regularSessionId: regularSid }
+} as unknown as SessionUser
 
 function withDocument(sid: string | null) {
   return new Request('https://familia.test/api/familia/learners', {
@@ -29,21 +31,18 @@ function withDocument(sid: string | null) {
   })
 }
 
-describe('sessão do responsável no BFF (os dois portadores)', () => {
-  test('a sessão adulta do Kids porta o responsável com o id da família Kids', () => {
-    expect(parentSessionOf(kidsParent)).toEqual({
-      userId,
-      sessionId: kidsSid,
-      carrier: 'kids_parent',
-    })
-  })
-
+describe('sessão do responsável no BFF (só a regular do Família)', () => {
   test('a sessão regular do Família porta o responsável com o sid verificado', () => {
     expect(parentSessionOf(regular)).toEqual({
       userId,
       sessionId: regularSid,
       carrier: 'regular',
     })
+  })
+
+  test('a claim adulta antiga do Kids não porta mais o responsável', () => {
+    expect(parentSessionOf(legacyKidsParent)).toBeNull()
+    expect(readParentSession(legacyKidsParent)).toEqual({ ok: false, reason: 'forbidden' })
   })
 
   test('perfil, aluno, suporte, conta inativa e sessão sem sid nunca portam', () => {
@@ -55,7 +54,6 @@ describe('sessão do responsável no BFF (os dois portadores)', () => {
         kids: { kind: 'student', sessionId: kidsSid },
       } as SessionUser,
       { ...regular, act: { sub: userId, mode: 'readonly' } } as SessionUser,
-      { ...kidsParent, act: { sub: userId, mode: 'readonly' } } as SessionUser,
       { ...regular, status: 'suspended' },
       base,
       null as unknown as SessionUser,
@@ -64,20 +62,18 @@ describe('sessão do responsável no BFF (os dois portadores)', () => {
   })
 
   test('Kids e sid regular juntos é mistura: recusado', () => {
-    expect(parentSessionOf({ ...kidsParent, regularSessionId: regularSid })).toBeNull()
+    expect(parentSessionOf({ ...legacyKidsParent, regularSessionId: regularSid })).toBeNull()
   })
 
   test('ids que não são UUID: entrar de novo, não "sem permissão"', () => {
-    expect(readParentSession({ ...kidsParent, id: 'torto' })).toEqual({
+    expect(readParentSession({ ...regular, id: 'torto' })).toEqual({
       ok: false,
       reason: 'unauthorized',
     })
-    expect(
-      readParentSession({
-        ...base,
-        kids: { kind: 'parent', sessionId: 'torto', authenticatedAt: 1 },
-      }),
-    ).toEqual({ ok: false, reason: 'unauthorized' })
+    expect(readParentSession({ ...base, regularSessionId: 'torto' })).toEqual({
+      ok: false,
+      reason: 'forbidden',
+    })
     expect(readParentSession(base)).toEqual({ ok: false, reason: 'forbidden' })
   })
 

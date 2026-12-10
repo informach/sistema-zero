@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import type { StudioReservationInput } from '../../src/domain/ports/studio-reservation-repository.port'
@@ -115,15 +116,17 @@ describe.skipIf(!databaseUrl)('publicação de aula conserva o prazo até o efei
         },
       },
     }
+    const originalAccountId = IdentityUuidSchema.parse(
+      authority.source.identity.kind === 'learner_profile'
+        ? authority.source.identity.creatorAccountSnapshotId
+        : authority.source.identity.accountId,
+    )
     const id = randomUUID()
     const post = {
       id,
       channelId,
       authorId,
-      authorAccountId:
-        authority.source.identity.kind === 'learner_profile'
-          ? authority.source.identity.creatorAccountSnapshotId
-          : authority.source.identity.accountId,
+      authorAccountId: originalAccountId,
       authorDisplayName: 'QA',
       authorPublic: false,
       title: 'Jogo',
@@ -137,10 +140,7 @@ describe.skipIf(!databaseUrl)('publicação de aula conserva o prazo até o efei
       learningAuthority: authority,
       coursePublication: {
         userId: authorId,
-        accountId:
-          authority.source.identity.kind === 'learner_profile'
-            ? authority.source.identity.creatorAccountSnapshotId
-            : authority.source.identity.accountId,
+        accountId: originalAccountId,
         courseId: authority.source.payload.courseId,
         audience: 'kids' as const,
       },
@@ -358,11 +358,13 @@ describe.skipIf(!databaseUrl)('publicação de aula conserva o prazo até o efei
     if (!purge) throw new Error('Purge did not start')
     const receipt = await purge
     expect(receipt.retained.ambiguous_threads).toBe(0)
-    expect(receipt.retained.native_threads).toBe(1)
+    // Política hub v4: a publicação que entrou antes da purga sai com ela (só a lápide do vínculo).
+    expect(receipt.retained.native_threads).toBe(0)
+    expect(receipt.deleted.native_threads).toBe(1)
     expect(receipt.retained.learning_publication_bindings).toBe(1)
     expect(
       await connection.db.select().from(threads).where(eq(threads.id, f.post.id)),
-    ).toHaveLength(1)
+    ).toHaveLength(0)
     expect(
       await f.repo.createShowcaseThread(f.post).then(
         () => null,
@@ -744,5 +746,72 @@ describe.skipIf(!databaseUrl)('publicação de aula conserva o prazo até o efei
     expect(
       (await connection.db.select().from(threads).where(eq(threads.id, f.post.id)))[0]?.body,
     ).toBe('Versão1')
+  })
+  test('a origem institucional sobrevive à publicação após o resgate, à reserva e ao reenvio durável', async () => {
+    const f = await fixture()
+    const authority: LearningPublicationAuthority = {
+      ...f.authority,
+      source: {
+        ...f.authority.source,
+        identity: {
+          kind: 'learner_profile',
+          profileId: f.post.authorId,
+          creatorAccountSnapshotId: null,
+          provenance: {
+            kind: 'institution',
+            institutionId: randomUUID(),
+            registrationId: randomUUID(),
+          },
+        },
+      },
+    }
+    const post = {
+      ...f.post,
+      learningAuthority: authority,
+      authorAccountId: null,
+      coursePublication: { ...f.post.coursePublication, accountId: null },
+    }
+    const reservation = { ...f.reservation, learningAuthority: authority, accountId: null }
+    const prepared = await f.repo.prepareStudioPublication(reservation)
+    if (prepared.state !== 'reserved') throw new Error('A reserva institucional não foi criada.')
+    const result = await f.repo.finalizeStudioPublication(prepared.reservationId, reservation, {
+      ...post,
+      playId: prepared.playId,
+    })
+    expect(result.thread.authorAccountId).toBeNull()
+    const replay = await f.repo.finalizeStudioPublication(prepared.reservationId, reservation, {
+      ...post,
+      playId: prepared.playId,
+    })
+    expect(replay.thread.id).toBe(result.thread.id)
+    const queue = await connection.db
+      .select()
+      .from(showcaseDeliveries)
+      .where(eq(showcaseDeliveries.threadId, result.thread.id))
+    expect(queue.length).toBe(1)
+    expect(queue[0]?.publication).toMatchObject({
+      protocol: 'hub-showcase-publication-v1',
+      threadId: result.thread.id,
+      subject: { creatorAccountSnapshotId: null, provenance: { kind: 'institution' } },
+    })
+    const changed: LearningPublicationAuthority = {
+      ...authority,
+      source: {
+        ...authority.source,
+        identity: {
+          kind: 'learner_profile',
+          profileId: f.post.authorId,
+          creatorAccountSnapshotId: null,
+          provenance: {
+            kind: 'institution',
+            institutionId: randomUUID(),
+            registrationId: randomUUID(),
+          },
+        },
+      },
+    }
+    await expect(
+      f.repo.prepareStudioPublication({ ...reservation, learningAuthority: changed }),
+    ).rejects.toBeInstanceOf(Error)
   })
 })

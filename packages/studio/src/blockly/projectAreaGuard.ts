@@ -1,10 +1,13 @@
 import type * as Blockly from 'blockly/core'
-import { isExtensionAreaFrame } from './extensionAreas'
+import { isExtensionSingleAreaFrame } from './extensionAreas'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
 
-/** A chave da área: o tipo da área do núcleo, ou a própria moldura de extensão. */
+/**
+ * A chave da área: o tipo da área do núcleo, ou a própria moldura de área de extensão. Os chapéus
+ * de extensão (os "Quando…" da Cena Viva) não entram: a criança usa quantos quiser.
+ */
 function areaKind(type: string): string | undefined {
-  return PROJECT_AREA_BY_FRAME.get(type) ?? (isExtensionAreaFrame(type) ? type : undefined)
+  return PROJECT_AREA_BY_FRAME.get(type) ?? (isExtensionSingleAreaFrame(type) ? type : undefined)
 }
 
 export interface ProjectAreaGuardResult {

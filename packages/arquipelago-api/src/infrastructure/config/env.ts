@@ -68,6 +68,11 @@ const EnvSchema = z
      */
     ARQUIPELAGO_DESAFIOS: z.enum(['desligado', 'equipe', 'aberto']).optional(),
 
+    // ── Exclusão definitiva do perfil da criança (S2S direto com o Auth) ─────
+    /** Sem os dois, a rota do par da exclusão não existe. */
+    AUTH_BASE_URL: z.string().url().optional(),
+    AUTH_INTERNAL_TOKEN: z.string().min(16).optional(),
+
     // ── Borda própria ────────────────────────────────────────────────────────
     /** Prova de origem do gateway (header-inject) nas rotas /arquipelago/*. */
     INTERNAL_API_TOKEN: z.string().min(16).optional(),

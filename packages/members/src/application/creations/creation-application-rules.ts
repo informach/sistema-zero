@@ -122,6 +122,12 @@ export const CREATION_LIST_PAGE_SIZE = 250
 export const CREATION_LIST_MAX_PAGE_SIZE = 500
 export const CREATION_TOMBSTONE_RETENTION_MS = 90 * 24 * 60 * 60_000
 export const CREATION_TOMBSTONE_COMPACT_BATCH = 500
+/**
+ * Virada, lote V8: a compactação das lápides canônicas só começa um dia depois da ativação da fonte.
+ * A desativação (a volta da V7b) exige nenhuma escrita nativa desde a ativação, e apagar uma lápide
+ * conta como escrita: a compactação sozinha não fecha a volta no dia da virada.
+ */
+export const CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS = 24 * 60 * 60_000
 
 export function encodeCreationCursor(cursor: { itemUpdatedAt: Date; itemId: string }): string {
   return Buffer.from(
@@ -502,7 +508,7 @@ export function projectCreationDownload(
   tool: CreationTool,
   itemId: string,
   location: CreationProjectionLocation,
-  studioRead?: { reader: string; accountId: string },
+  studioRead?: { reader: string; accountId: string | null },
 ): CreationDownloadTicket {
   if (!record || record.deletedAt !== null || !record.storageRef) {
     throw new CreationNotFoundError()

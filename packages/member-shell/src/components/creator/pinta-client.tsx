@@ -15,7 +15,12 @@ import { RefreshCw } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { concluirPinta } from '../../lib/arquipelago-pinta'
-import { type CreationsCloud, createCreationsCloud } from '../../lib/creations-cloud'
+import {
+  creationSourceFromServer,
+  creationsCloudFor,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
+import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import { navigatePensaMission } from '../../lib/pensa-next-mission'
@@ -71,22 +76,38 @@ type PintaResyncResult =
 export function PintaClient({
   viewerId,
   audience = 'kids',
+  creationSource,
   studioAvailable,
   narrationEnabled = false,
   onCompletionControlChange,
   initialCanvas,
+  allowTools,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   studioAvailable: boolean
   narrationEnabled?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   /** O molde de um objeto do Arquipélago: o Pinta abre (ou reabre) a planificação dele. */
   initialCanvas?: PintaInitialCanvas
+  /**
+   * Trilhas por faixa (T8): as ferramentas da caixa (o Pinta essencial, `pintaAllowToolsFromTools`).
+   * Ausente = o Pinta completo.
+   */
+  allowTools?: readonly string[]
 }) {
+  // O servidor manda uma lista nova a cada render: pelo CONTEÚDO, o adapter só muda quando muda.
+  const allowToolsKey = allowTools ? JSON.stringify(allowTools) : null
+  const stableAllowTools = useMemo<readonly string[] | undefined>(
+    () => (allowToolsKey ? (JSON.parse(allowToolsKey) as string[]) : undefined),
+    [allowToolsKey],
+  )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
   // flag: o escopo vem do servidor (`PintaAccountSession`) e cobre também o Pinta do Arquipélago.
   const account = usePintaAccount(viewerId, audience)
+  const source = creationSourceFromServer(creationSource)
   const localNamespace = creatorStorageNamespace(viewerId, audience)
   const [attempt, setAttempt] = useState(0)
   const loadKey = JSON.stringify([viewerId, audience, attempt, account])
@@ -171,7 +192,7 @@ export function PintaClient({
             nativeCeiling: PINTA_WORKSHOP_CAPABILITIES.nativeCeiling,
           })
         } else {
-          cloud = createCreationsCloud({
+          cloud = creationsCloudFor(source, {
             tool: 'pinta',
             maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
             viewerId,
@@ -231,7 +252,7 @@ export function PintaClient({
       // The old profile's documents and outbox stay in its database for the next session.
       cloud?.dispose({ abort: true })
     }
-  }, [audience, loadKey, localNamespace, account, viewerId])
+  }, [audience, loadKey, localNamespace, account, viewerId, source])
 
   // O selo acompanha a descida (a galeria já abriu com o local; os desenhos de outro aparelho
   // vão chegando). Ao trocar de persistência (perfil), a antiga desliga o que escutava por fora.
@@ -284,6 +305,7 @@ export function PintaClient({
     const taskSession = missionSession
     return {
       theme,
+      ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>
@@ -351,6 +373,7 @@ export function PintaClient({
     }
     // ⚠️ `theme` saiu do dep array: virou constante (sem tema escuro nesta plataforma).
   }, [
+    stableAllowTools,
     studioAvailable,
     router,
     handoff,

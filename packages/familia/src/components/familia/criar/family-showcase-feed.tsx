@@ -11,7 +11,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { FamilyShowcaseState } from '@/lib/family-showcase'
 import { FamilyShowcase } from './family-showcase'
 
-const HREF = '/criar/mural?aba=familia'
+const HREF = '/comunidade/mural?aba=familia'
 export function FamilyMuralSessionBoundary() {
   return (
     <DocumentSessionBoundary

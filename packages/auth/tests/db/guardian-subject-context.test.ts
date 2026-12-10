@@ -26,6 +26,7 @@ import {
   profileGuardians,
   profiles,
   refreshTokenFamilies,
+  refreshTokens,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -120,11 +121,18 @@ describe.skipIf(!configured)('guarda e geração para controles pending — SQL/
         expiresAt: new Date(now.getTime() + 60000),
         createdAt: now,
         updatedAt: now,
-        kidsContext: {
-          kind: 'parent',
-          sessionId: sid,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
-        },
+        authenticatedAt: now,
+      })
+    // Sessão regular própria do responsável: a família só vale com um refresh vivo.
+    await current()
+      .db.insert(refreshTokens)
+      .values({
+        id: randomUUID(),
+        userId: b,
+        familyId: sid,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(now.getTime() + 60000),
+        createdAt: now,
       })
     if (!legacy)
       await current().db.insert(familyAccounts).values({

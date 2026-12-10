@@ -1,31 +1,31 @@
 import type { CourseAudience } from '../../domain/course/course'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
-import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
 import { ESTUDIO_ACCESS_REF, type MissionAccessPredicate } from '../../domain/gamification/missions'
-import { courseEnrollments } from '../../domain/learning/course-enrollment'
+import {
+  adultSharedJourneyEntitlement,
+  courseEnrollments,
+  NO_ADULT_JOURNEY_READING,
+} from '../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import { journeyLockViews } from '../journey-course-locking/journey-course-locking'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 
 /** Metadados e pedagogia compartilhados; active é V1 real e owner continua A, nunca C. */
 export async function readMissionCatalogue(input: {
-  owner: { userId: string; accountId: string }
+  owner: { userId: string; accountId: string | null }
   audience: CourseAudience
   privileged: boolean
   active: readonly EntitlementAggregate[]
   hasAccess: MissionAccessPredicate
-  now: () => Date
-  courses: Pick<CourseRepository, 'listPublishedCourses' | 'findAccessibleCoursesBySlugs'>
-  kids: Pick<KidsJourneyQueryService, 'get' | 'courseState'>
-  adult: Pick<AdultJourneyService, 'get' | 'courseState'>
+  courses: Pick<
+    CourseRepository,
+    'listPublishedCourses' | 'findAccessibleCoursesBySlugs' | 'adultJourneyReading'
+  >
 }) {
-  const { owner, audience, privileged, active, courses } = input,
-    capabilities =
-      audience === 'kids'
-        ? (await input.kids.get(owner)).earned.capabilities
-        : (await input.adult.get(owner.userId, privileged)).capabilities,
-    selected = courseEnrollments(active, audience),
+  const { audience, privileged, active, courses } = input,
+    // Jornada única (J7): depois da conversão, o adulto tem o curso da Jornada no lugar da cópia.
+    reading = audience === 'adult' ? await courses.adultJourneyReading() : NO_ADULT_JOURNEY_READING,
+    selected = courseEnrollments(active, audience, reading.aliases),
+    sharedForAdult = (course: { origin?: string | null }) =>
+      audience === 'adult' && course.origin === 'shared_journey',
     candidates =
       privileged || selected.master
         ? await courses.listPublishedCourses(audience)
@@ -36,25 +36,19 @@ export async function readMissionCatalogue(input: {
     if (missing.length) candidates.push(...(await courses.findAccessibleCoursesBySlugs(missing)))
   }
   const matching = candidates.filter(
-      (course) => course.audience === audience && course.modality === 'recorded',
+      (course) =>
+        course.modality === 'recorded' &&
+        !(reading.converted && course.origin === 'journey_copy') &&
+        (course.audience === audience ||
+          (sharedForAdult(course) &&
+            reading.converted &&
+            (privileged || adultSharedJourneyEntitlement(course.slug, active, reading) !== null))),
     ),
-    ids = matching.map((course) => course.id),
-    state = privileged
-      ? null
-      : audience === 'kids'
-        ? await input.kids.courseState(owner, ids)
-        : await input.adult.courseState(owner.userId, ids),
-    locks = journeyLockViews(matching, state?.locks ?? null),
-    courseSlugs = matching
-      .filter(
-        (course) =>
-          privileged ||
-          independentCourseAccessReason(course.slug, active, input.now()) ||
-          locks.get(course.id)?.locked === false,
-      )
-      .map((course) => course.slug)
+    // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
+    courseSlugs = matching.map((course) => course.slug)
   return {
     courseSlugs,
-    freeCreation: capabilities.includes('studio') && input.hasAccess(ESTUDIO_ACCESS_REF),
+    // Trilhas por faixa (G2): a criação livre depende só do Estúdio Completo (sem trava de faixa).
+    freeCreation: input.hasAccess(ESTUDIO_ACCESS_REF),
   }
 }

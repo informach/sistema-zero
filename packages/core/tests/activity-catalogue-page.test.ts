@@ -3,6 +3,8 @@ import { randomUUID } from 'node:crypto'
 import {
   ActivityCatalogueCursorSchema,
   ActivityCatalogueQuerySchema,
+  activityBandFilterOf,
+  GuardianCatalogueQuerySchema,
   LearnerLibraryPageSchema,
 } from '../src/activity-attempts'
 
@@ -40,4 +42,23 @@ test('empty filtered page may have more candidates; navigation is bounded per pa
   expect(
     ActivityCatalogueQuerySchema.safeParse({ actor: { accountId: randomUUID() } }).success,
   ).toBe(false)
+})
+
+test('o filtro pela faixa (U2): faixa e modo juntos, só dentro de uma biblioteca', () => {
+  const libraryId = randomUUID()
+  const ok = GuardianCatalogueQuerySchema.parse({
+    libraryId,
+    band: 'explorador',
+    bandMode: 'faixa',
+  })
+  expect(activityBandFilterOf(ok)).toEqual({ band: 'explorador', mode: 'faixa' })
+  expect(activityBandFilterOf(GuardianCatalogueQuerySchema.parse({ libraryId }))).toBeNull()
+  for (const query of [
+    { libraryId, band: 'explorador' },
+    { libraryId, bandMode: 'desafio' },
+    { band: 'explorador', bandMode: 'faixa' },
+    { libraryId, band: 'adulto', bandMode: 'faixa' },
+    { libraryId, band: 'explorador', bandMode: 'todas' },
+  ])
+    expect(GuardianCatalogueQuerySchema.safeParse(query).success).toBe(false)
 })

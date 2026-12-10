@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "movement",
+      "parser": "input",
+      "accepted": true,
+      "input": { "seq": 1, "tick": 1, "action": "move", "values": [1, 0] }
+    },
+    {
+      "name": "u32-edge",
+      "parser": "input",
+      "accepted": true,
+      "input": {
+        "seq": 4294967295,
+        "tick": 4294967295,
+        "action": "move",
+        "values": [-1000000, 1000000]
+      }
+    },
+    {
+      "name": "overflow",
+      "parser": "input",
+      "accepted": false,
+      "input": { "seq": 4294967296, "tick": 1, "action": "move", "values": [] }
+    },
+    {
+      "name": "free-text",
+      "parser": "input",
+      "accepted": false,
+      "input": { "seq": 1, "tick": 1, "action": "Oi colega!", "values": [] }
+    },
+    {
+      "name": "extra-field",
+      "parser": "input",
+      "accepted": false,
+      "input": { "seq": 1, "tick": 1, "action": "move", "values": [], "secret": "not-allowed" }
+    },
+    {
+      "name": "argument-type",
+      "parser": "input",
+      "accepted": false,
+      "input": { "seq": 1, "tick": 1, "action": "move", "values": ["1"] }
+    },
+    {
+      "name": "confirmable-command",
+      "parser": "command",
+      "accepted": true,
+      "input": {
+        "operationId": "12345678-1234-1234-1234-123456789abc",
+        "expectedRevision": 1,
+        "action": "collect",
+        "entityId": 7,
+        "values": []
+      }
+    },
+    {
+      "name": "null-world-reference",
+      "parser": "command",
+      "accepted": true,
+      "input": {
+        "operationId": "12345678-1234-1234-1234-123456789abc",
+        "expectedRevision": 0,
+        "action": "ready",
+        "entityId": null,
+        "values": []
+      }
+    },
+    {
+      "name": "negative-entity",
+      "parser": "command",
+      "accepted": false,
+      "input": {
+        "operationId": "12345678-1234-1234-1234-123456789abc",
+        "expectedRevision": 1,
+        "action": "collect",
+        "entityId": -1,
+        "values": []
+      }
+    },
+    {
+      "name": "arbitrary-operation",
+      "parser": "command",
+      "accepted": false,
+      "input": {
+        "operationId": "message",
+        "expectedRevision": 1,
+        "action": "collect",
+        "entityId": 7,
+        "values": []
+      }
+    }
+  ]
+}

@@ -50,8 +50,9 @@ import type { ReadOwnParentSessionService } from '../../application/internal/rea
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
 import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
-import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
+import type { ReadProfileAgeBandsService } from '../../application/internal/read-profile-age-bands.service'
 import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
+import type { ReadSchoolLearningScopeService } from '../../application/internal/read-school-learning-scope.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
@@ -72,9 +73,11 @@ import type { FamilyProfileCreationService } from '../../application/profiles/fa
 import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
+import type { SchoolAccessService } from '../../application/school-access/school-access.service'
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
+import type { SupportChildViewService } from '../../application/support-child-view/support-child-view.service'
 import type { FamilyDirectoryReader } from '../../domain/ports/family-directory.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { TokenIssuer } from '../../domain/ports/token-issuer.port'
@@ -123,6 +126,7 @@ import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-i
 import { learnerLegacyAccessOriginRoutes } from './routes/learner-legacy-access-origin.routes'
 import { learnerLegacyAccessOriginV2Routes } from './routes/learner-legacy-access-origin-v2.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
+import { learnerRemovalPurposeRoutes, learnerRemovalRoutes } from './routes/learner-removal.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { learningEventDeliveryLifecycleRoutes } from './routes/learning-event-delivery-lifecycle.routes'
 import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
@@ -135,9 +139,15 @@ import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.rout
 import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
 import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
-import { profileCohortRoutes } from './routes/profile-cohort.routes'
+import {
+  profileMergeAdminRoutes,
+  profileMergePurposeRoutes,
+  profileMergeRoutes,
+} from './routes/profile-merge.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
+import { schoolAccessRoutes } from './routes/school-access.routes'
+import { schoolLearningScopeRoutes } from './routes/school-learning-scope.routes'
 import { sessionStepUpRoutes } from './routes/session-step-up.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
@@ -145,6 +155,7 @@ import { staffConversationAuthorityRoutes } from './routes/staff-conversation-au
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { supportChildViewRoutes } from './routes/support-child-view.routes'
 import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
 export interface HttpDeps {
@@ -161,6 +172,7 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  schoolLearningScope?: ReadSchoolLearningScopeService
   profileAffiliations?: ReadProfileAffiliationsService
   learnerLegacyAccessOrigin?: ReadLearnerLegacyAccessOriginService
   learnerLegacyAccessOriginV2?: ReadLearnerLegacyAccessOriginV2Service
@@ -195,6 +207,11 @@ export interface HttpDeps {
   consents?: ConsentService
   /** Cadastro privado canônico do perfil pelo responsável (P1-02/A7); exige `familyManagement`. */
   parentProfileDetails?: Parameters<typeof parentProfileDetailsRoutes>[0]['details']
+  /** Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). */
+  learnerRemoval?: Parameters<typeof learnerRemovalRoutes>[0]['removal'] &
+    Parameters<typeof learnerRemovalPurposeRoutes>[0]['removal']
+  /** Lote M do Sistema Zero Escola: a junção do perfil da escola no da família. */
+  profileMerges?: Parameters<typeof profileMergeRoutes>[0]['merges']
   parentAgeDeclarations?: Parameters<typeof parentAgeDeclarationRoutes>[0]['declarations']
   /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
   parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
@@ -208,6 +225,8 @@ export interface HttpDeps {
   activityDemoNoticeRecipient?: Parameters<typeof activityDemoNoticeRecipientRoutes>[0]['reader']
   /** Autoridade familiar por conta para o comércio (P1-05), S2S. */
   familyCommerceAuthority?: Parameters<typeof familyCommerceAuthorityRoutes>[0]['authority']
+  /** O segundo responsável também escolhe a criança numa vaga da oficina (régua da compra). */
+  familySelection?: Parameters<typeof internalRoutes>[0]['familySelection']
   /** D3: ponte perfil → família → conta antiga (Members, migração de direitos legados). */
   legacyFamilyBridge?: Parameters<typeof legacyFamilyBridgeRoutes>[0]['bridge']
   readAccessIdentity: ReadAccessIdentityService
@@ -215,6 +234,8 @@ export interface HttpDeps {
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
   studyAccess?: StudyAccessService
+  /** E5 (Sistema Zero Escola): o aluno da escola, o bilhete, o tablet e o crachá. */
+  schoolAccess?: SchoolAccessService
   learnerProfileDetails: LearnerProfileDetailsService
   /** Vínculos com instituições (rotas internas, lote 10). Ausente: as rotas não existem. */
   institutionLinks?: InstitutionLinksService
@@ -254,12 +275,15 @@ export interface HttpDeps {
   createImpersonationToken: CreateImpersonationTokenService
   exchangeImpersonationToken: ExchangeImpersonationTokenService
   changeImpersonationMode: ChangeImpersonationModeService
+  /** Suporte na área da criança (`/auth/support/*`), com a autorização `support_access`. */
+  supportChildView?: SupportChildViewService
   /** Confirmação de identidade da sessão regular própria (`/auth/session/step-up*`). */
   sessionStepUp?: SessionStepUpService
   /** Report dos pais (S2S members): identidade mínima em lote (users/emails + profiles/batch). */
   users: UserRepository
   profilesRepo: ProfileRepository
-  readProfileCohort: ReadProfileCohortService
+  /** Faixa etária pela data de nascimento (S2S members, trilhas por faixa). */
+  readProfileAgeBands: ReadProfileAgeBandsService
   /** Gerenciamento de perfis (estilo Netflix) pelo responsável. */
   profiles: ProfilesRoutesDeps
 }
@@ -356,6 +380,22 @@ export function createServer(deps: HttpDeps) {
         parentProfileDetailsRoutes({
           service: deps.familyManagement.guardians,
           details: deps.parentProfileDetails,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.learnerRemoval)
+      app.use(
+        learnerRemovalRoutes({
+          service: deps.familyManagement.guardians,
+          removal: deps.learnerRemoval,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.profileMerges)
+      app.use(
+        profileMergeRoutes({
+          service: deps.familyManagement.guardians,
+          merges: deps.profileMerges,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )
@@ -470,6 +510,16 @@ export function createServer(deps: HttpDeps) {
         trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
       }),
     )
+  if (deps.schoolAccess)
+    app.use(
+      schoolAccessRoutes({
+        service: deps.schoolAccess,
+        tokenIssuer: deps.tokenIssuer,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        trustProxy: deps.env.TRUST_PROXY,
+        trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+      }),
+    )
   if (deps.institutionLinks)
     app.use(
       institutionLinksRoutes({
@@ -477,6 +527,27 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.learnerRemoval)
+    app.use(
+      learnerRemovalPurposeRoutes({
+        removal: deps.learnerRemoval,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.profileMerges) {
+    app.use(
+      profileMergePurposeRoutes({
+        merges: deps.profileMerges,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    app.use(
+      profileMergeAdminRoutes({
+        merges: deps.profileMerges,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  }
   if (deps.adultRemovalPurpose)
     app.use(
       adultRemovalPurposeRoutes({
@@ -648,6 +719,13 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.schoolLearningScope)
+    app.use(
+      schoolLearningScopeRoutes({
+        service: deps.schoolLearningScope,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   if (deps.profileAffiliations)
     app.use(
       profileAffiliationsRoutes({
@@ -714,12 +792,6 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(
-      profileCohortRoutes({
-        read: deps.readProfileCohort,
-        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-      }),
-    )
-    .use(
       internalRoutes({
         // Lote 14: o mesmo serviço de criar perfil da área dos pais (teto, admissão, consentimento).
         createProfile: deps.profiles.createProfile,
@@ -729,6 +801,8 @@ export function createServer(deps: HttpDeps) {
         writeAuditLog: deps.writeAuditLog,
         users: deps.users,
         profiles: deps.profilesRepo,
+        readProfileAgeBands: deps.readProfileAgeBands,
+        ...(deps.familySelection ? { familySelection: deps.familySelection } : {}),
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
@@ -739,6 +813,16 @@ export function createServer(deps: HttpDeps) {
         exchange: deps.exchangeImpersonationToken,
         changeMode: deps.changeImpersonationMode,
       }),
+    )
+    .use(
+      deps.supportChildView
+        ? supportChildViewRoutes({
+            service: deps.supportChildView,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+            trustProxy: deps.env.TRUST_PROXY,
+            trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          })
+        : new Elysia(),
     )
     .use(
       deps.sessionStepUp

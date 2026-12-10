@@ -1,13 +1,15 @@
 import { describe, expect, test } from 'bun:test'
-import { Library } from 'lucide-react'
+import { ChartColumnBig, Library, School } from 'lucide-react'
 import {
   activeHref,
+  CAIXA_TABS,
+  COMUNIDADE_TABS,
   CURSOS_TABS,
   canAccessSection,
+  FAIXAS_TABS,
   FAMILIAS_TABS,
   homeForRole,
   hrefFor,
-  hrefForPlatform,
   NAV_GROUPS,
   OFERTAS_TABS,
   ORIGEM_TABS,
@@ -49,12 +51,12 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
   test('os itens de cada parte, na ordem da proposta', () => {
     expect(NAV_GROUPS.map((g) => g.items.map((i) => i.label))).toEqual([
       ['Hoje', 'Caixa', 'Revisão da semana', 'Indicadores'],
-      ['Famílias'],
+      ['Famílias', 'Escolas'],
       [
         'Publicação',
-        'Cursos e trilhas',
+        'Faixas e trilhas',
+        'Cursos',
         'Bibliotecas',
-        'Jornada',
         'Oficinas',
         'Comunidade',
         'Como fazer',
@@ -72,7 +74,6 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/professor/ao-vivo/s-1', '/admin/hoje'],
       ['/admin/caixa', '/admin/caixa'],
       ['/admin/professor/entregas', '/admin/caixa'],
-      ['/admin/professor/maestrias', '/admin/caixa'],
       ['/admin/professor/lenda', '/admin/caixa'],
       ['/admin/professor/recados', '/admin/caixa'],
       ['/admin/atendimento', '/admin/caixa'],
@@ -86,14 +87,15 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/usuarios', '/admin/familias'],
       ['/admin/usuarios/remocao/u-1', '/admin/familias'],
       ['/admin/bolsas', '/admin/familias'],
+      ['/admin/escolas', '/admin/escolas'],
+      ['/admin/escolas/e-1', '/admin/escolas'],
       ['/admin/membros/cursos', '/admin/membros/cursos'],
       ['/admin/membros/cursos/c-1/aulas/a-1', '/admin/membros/cursos'],
       ['/admin/membros/analises', '/admin/membros/cursos'],
       ['/admin/mapa-de-habilidades', '/admin/membros/cursos'],
       ['/admin/conjuntos', '/admin/membros/cursos'],
-      ['/admin/professor/jornada-kids', '/admin/professor/jornada-kids'],
-      ['/admin/professor/jornada-adulta', '/admin/professor/jornada-kids'],
-      ['/admin/professor/desafio', '/admin/professor/jornada-kids'],
+      // Trilhas por faixa (U4): a Jornada saiu; o Tema do mês acende a Comunidade.
+      ['/admin/professor/desafio', '/admin/comunidade/servidores'],
       ['/admin/comunidade/servidores/s-1', '/admin/comunidade/servidores'],
       ['/admin/comunidade/moderacao', '/admin/comunidade/servidores'],
       ['/admin/pagamentos/resumo', '/admin/pagamentos/resumo'],
@@ -106,9 +108,15 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/verificacao-de-idade', '/admin/autorizacoes'],
       ['/admin/responsabilidade-inicial', '/admin/autorizacoes'],
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
+      ['/admin/virada-das-criacoes', '/admin/historico-aprendizagem'],
       ['/admin/equipe', '/admin/equipe'],
       ['/admin/publicacao', '/admin/publicacao'],
-      ['/admin/membros/trilhas', '/admin/membros/cursos'],
+      ['/admin/faixas', '/admin/faixas'],
+      ['/admin/faixas/matriz', '/admin/faixas'],
+      ['/admin/faixas/recursos', '/admin/faixas'],
+      ['/admin/faixas/cobertura', '/admin/faixas'],
+      ['/admin/faixas/trilhas/nova', '/admin/faixas'],
+      ['/admin/faixas/trilhas/t-1', '/admin/faixas'],
       ['/admin/duvidas', '/admin/caixa'],
     ]
     for (const [path, owner] of casos) expect([path, activeHref(path)]).toEqual([path, owner])
@@ -120,6 +128,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
   test('sectionForPath: cada tela cai na parte do item dono', () => {
     expect(sectionForPath('/admin/professor/recados')).toBe('dia')
     expect(sectionForPath('/admin/membros/u-123')).toBe('pessoas')
+    expect(sectionForPath('/admin/escolas/e-1')).toBe('pessoas')
     expect(sectionForPath('/admin/membros/cursos/c-1')).toBe('conteudo')
     expect(sectionForPath('/admin/comunidade/moderacao')).toBe('conteudo')
     expect(sectionForPath('/admin/notas-fiscais')).toBe('negocio')
@@ -128,11 +137,24 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
     expect(sectionForPath('/fora-da-nav')).toBeNull()
   })
 
-  test('a Jornada leva à tela do público do filtro', () => {
-    const jornada = item('Jornada')
-    expect(hrefForPlatform(jornada, 'kids')).toBe('/admin/professor/jornada-kids')
-    expect(hrefForPlatform(jornada, 'adult')).toBe('/admin/professor/jornada-adulta')
-    expect(hrefFor(jornada, 'staff', 'adult')).toBe('/admin/professor/jornada-adulta')
+  test('trilhas por faixa (U4): a Jornada e as Maestrias saíram do menu e da Caixa', () => {
+    const labels = NAV_GROUPS.flatMap((group) => group.items.map((entry) => entry.label))
+    expect(labels.includes('Jornada')).toBe(false)
+    expect(CAIXA_TABS.some((tab) => tab.href === '/admin/professor/maestrias')).toBe(false)
+    expect(COMUNIDADE_TABS.map((tab) => tab.label)).toContain('Tema do mês')
+    expect(sectionForPath('/admin/professor/jornada')).toBeNull()
+  })
+
+  test('lote FE: a tela antiga das trilhas saiu das abas de Cursos (as trilhas são da Matriz)', () => {
+    expect(CURSOS_TABS.map((tab) => tab.label)).toEqual([
+      'Cursos',
+      'Mapa de habilidades',
+      'Cenários 3D',
+    ])
+    const cursos = NAV_GROUPS.flatMap((group) => group.items).find(
+      (entry) => entry.href === '/admin/membros/cursos',
+    )
+    expect(cursos?.alsoMatch?.includes('/admin/membros/trilhas')).toBe(false)
   })
 
   test('Hoje é a entrada de todo mundo', () => {
@@ -174,6 +196,11 @@ describe('nav — papéis', () => {
     expect(pathIsRoleRestricted('/admin/historico-aprendizagem')).toBe(true)
     expect(canAccessSection('staff', '/admin/historico-aprendizagem')).toBe(false)
     expect(canAccessSection('admin', '/admin/historico-aprendizagem')).toBe(true)
+    // Lote V7b-admin: a virada das criações é só da administração.
+    expect(pathIsRoleRestricted('/admin/virada-das-criacoes')).toBe(true)
+    expect(canAccessSection('staff', '/admin/virada-das-criacoes')).toBe(false)
+    expect(canAccessSection('admin', '/admin/virada-das-criacoes')).toBe(true)
+    expect(canAccessSection('superadmin', '/admin/virada-das-criacoes')).toBe(true)
     expect(canAccessSection('staff', '/admin/membros/direitos')).toBe(true)
   })
 
@@ -219,6 +246,11 @@ describe('nav — abas', () => {
       'Preços familiares',
     )
     expect(visibleTabs(TRANSICAO_TABS, 'staff', 'adult').map((t) => t.label)).toEqual(['Direitos'])
+    expect(visibleTabs(TRANSICAO_TABS, 'admin', 'adult').map((t) => t.label)).toEqual([
+      'Histórico de aprendizagem',
+      'Direitos',
+      'Virada das criações',
+    ])
     expect(visibleTabs(CURSOS_TABS, 'staff', 'kids').map((t) => t.label)).not.toContain(
       'Cenários 3D',
     )
@@ -276,6 +308,29 @@ describe('nav — filtro de público (Família × Kids)', () => {
 })
 
 describe('nav — conteúdo', () => {
+  test('Faixas e trilhas: em Conteúdo, para a equipe toda, sem filtro de público', () => {
+    const faixas = item('Faixas e trilhas')
+    expect(faixas.icon).toBe(ChartColumnBig)
+    expect(faixas.href).toBe('/admin/faixas')
+    expect(faixas.roles).toBeUndefined()
+    expect(faixas.teaching).toBeUndefined()
+    expect(sectionForPath('/admin/faixas/matriz')).toBe('conteudo')
+    expect(pathIsRoleRestricted('/admin/faixas/trilhas/t-1')).toBe(false)
+    expect(canAccessSection('staff', '/admin/faixas/recursos')).toBe(true)
+    // O professor não abre (fica fora da lista de permitidos dele).
+    expect(canAccessSection('professor', '/admin/faixas')).toBe(false)
+    // Uma organização só para o Kids, o Família e o Escola.
+    expect(pathIsPlatformScoped('/admin/faixas')).toBe(false)
+    expect(pathIsPlatformScoped('/admin/faixas/trilhas/t-1')).toBe(false)
+    expect(FAIXAS_TABS.map((tab) => [tab.label, tab.href])).toEqual([
+      ['Faixas', '/admin/faixas'],
+      ['Matriz de trilhas', '/admin/faixas/matriz'],
+      ['Recursos das ferramentas', '/admin/faixas/recursos'],
+      ['Cobertura da BNCC', '/admin/faixas/cobertura'],
+    ])
+    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(4)
+  })
+
   test('Bibliotecas e Como fazer moram em Conteúdo e a equipe inteira vê', () => {
     expect(item('Bibliotecas').icon).toBe(Library)
     expect(sectionForPath('/admin/bibliotecas')).toBe('conteudo')
@@ -299,6 +354,20 @@ describe('nav — conteúdo', () => {
     expect(hrefs.some((href) => href.startsWith('/admin/instituicoes'))).toBe(false)
     expect(sectionForPath('/admin/instituicoes')).toBeNull()
   })
+
+  test('Escolas (Sistema Zero Escola, lote G) mora em Pessoas: a equipe vê, o professor não', () => {
+    expect(item('Escolas').icon).toBe(School)
+    expect(item('Escolas').roles).toEqual(['superadmin', 'admin', 'staff'])
+    for (const role of ['superadmin', 'admin', 'staff']) {
+      const labels = visibleGroups(role).flatMap((group) => group.items.map((i) => i.label))
+      expect([role, labels.includes('Escolas')]).toEqual([role, true])
+      expect([role, canAccessSection(role, '/admin/escolas/e-1')]).toEqual([role, true])
+    }
+    const professor = visibleGroups('professor').flatMap((g) => g.items.map((i) => i.label))
+    expect(professor).not.toContain('Escolas')
+    expect(canAccessSection('professor', '/admin/escolas')).toBe(false)
+    expect(canAccessSection('customer', '/admin/escolas')).toBe(false)
+  })
 })
 
 describe('nav — papel Professor (Lote 16)', () => {
@@ -312,7 +381,7 @@ describe('nav — papel Professor (Lote 16)', () => {
       ['Caixa', '/admin/duvidas'],
       ['Indicadores', '/admin/indicadores'],
       ['Publicação', '/admin/publicacao'],
-      ['Cursos e trilhas', '/admin/meus-cursos'],
+      ['Cursos', '/admin/meus-cursos'],
     ])
   })
 

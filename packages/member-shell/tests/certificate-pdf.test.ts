@@ -352,7 +352,7 @@ describe('a chave do PDF guardado leva a versão do desenho', () => {
       '../src/routes/certificate'
     )
     expect(CERTIFICATE_LAYOUT_VERSION).toBeGreaterThanOrEqual(3)
-    const key = certificatePdfKey(CERT.id, { workloadHours: 2, config: {} })
+    const key = certificatePdfKey(CERT.id, { workloadHours: 2, config: {}, verifyBase: '' })
     expect(key).toMatch(
       new RegExp(`^certificates/${CERT.id}\\.v${CERTIFICATE_LAYOUT_VERSION}\\.[0-9a-f]{16}\\.pdf$`),
     )
@@ -363,15 +363,107 @@ describe('a chave do PDF guardado leva a versão do desenho', () => {
 
   test('a carga horária e a config do bloco mudam a chave (o PDF guardado é refeito)', async () => {
     const { certificatePdfKey } = await import('../src/routes/certificate')
-    const base = certificatePdfKey(CERT.id, { workloadHours: 2, config: {} })
-    expect(certificatePdfKey(CERT.id, { workloadHours: 2, config: {} })).toBe(base)
-    expect(certificatePdfKey(CERT.id, { workloadHours: 3, config: {} })).not.toBe(base)
+    const base = certificatePdfKey(CERT.id, { workloadHours: 2, config: {}, verifyBase: '' })
+    expect(certificatePdfKey(CERT.id, { workloadHours: 2, config: {}, verifyBase: '' })).toBe(base)
+    expect(certificatePdfKey(CERT.id, { workloadHours: 3, config: {}, verifyBase: '' })).not.toBe(
+      base,
+    )
     expect(
       certificatePdfKey(CERT.id, {
         workloadHours: 2,
         config: { signatures: [{ name: 'Vivianne', role: 'instructor' }] },
+        verifyBase: '',
       }),
     ).not.toBe(base)
+  })
+
+  // Revisão da A4: o PDF guardado no R2 privado é o mesmo para o Família e o Escola. Sem a base da
+  // verificação na chave, o PDF montado sem o QR (app sem `APP_PUBLIC_URL`) era servido depois a
+  // quem tinha a base, para sempre.
+  test('a base da verificação (o QR) muda a chave: o PDF sem QR nunca serve o pedido com QR', async () => {
+    const { certificatePdfKey } = await import('../src/routes/certificate')
+    const semQr = certificatePdfKey(CERT.id, { workloadHours: 2, config: {}, verifyBase: '' })
+    const comQr = certificatePdfKey(CERT.id, {
+      workloadHours: 2,
+      config: {},
+      verifyBase: 'https://familia.example',
+    })
+    expect(comQr).not.toBe(semQr)
+    expect(
+      certificatePdfKey(CERT.id, {
+        workloadHours: 2,
+        config: {},
+        verifyBase: 'https://outra.example',
+      }),
+    ).not.toBe(comQr)
+  })
+
+  test('a rota monta o PDF com o QR da base configurada, na chave dessa base', async () => {
+    const { createCertificateRoutes, certificatePdfKey } = await import('../src/routes/certificate')
+    const guardado = new Map<string, Uint8Array<ArrayBuffer>>()
+    const storage = {
+      head: async (key: string) => {
+        const bytes = guardado.get(key)
+        return bytes
+          ? { contentType: 'application/pdf', contentLength: bytes.length, etag: null }
+          : null
+      },
+      get: async (key: string) => {
+        const bytes = guardado.get(key)
+        if (!bytes) throw new Error('Artefato não preparado no armazenamento do teste.')
+        return {
+          body: new ReadableStream<Uint8Array>({
+            start(controller) {
+              controller.enqueue(bytes)
+              controller.close()
+            },
+          }),
+          contentType: 'application/pdf',
+          contentLength: bytes.length,
+        }
+      },
+      put: async ({ key, body }: { key: string; body: Buffer | Uint8Array }) => {
+        guardado.set(key, new Uint8Array(body))
+      },
+    }
+    const unused = async (): Promise<never> => {
+      throw new Error('Operação não prevista nesta prova de PDF.')
+    }
+    const members: Parameters<typeof createCertificateRoutes>[0]['members'] = {
+      getCertificateState: unused,
+      validateCertificate: unused,
+      listOwnCertificates: unused,
+      exportOwnCertificate: unused,
+      issueCertificate: async () => ({
+        status: 200,
+        body: { certificate: CERT, config: {}, readReceipt: certificateReadReceipt() },
+      }),
+    }
+    const ctx = { params: Promise.resolve({ lessonId: 'aula', blockId: 'bloco' }) }
+    const baixar = async (verifyBase: string) =>
+      new Uint8Array(
+        await (
+          await createCertificateRoutes({
+            members,
+            session: { getSession: async () => null },
+            storage,
+            verifyBase: () => verifyBase,
+          }).certificateIssue.POST(new Request('http://x/c'), ctx)
+        ).arrayBuffer(),
+      )
+    // Primeiro um app sem a base (o PDF sem QR fica guardado), depois um com a base.
+    const semQr = await baixar('')
+    const comQr = await baixar('https://familia.example/')
+    expect(guardado.has(certificatePdfKey(CERT.id, { config: {}, verifyBase: '' }))).toBe(true)
+    expect(
+      guardado.has(
+        certificatePdfKey(CERT.id, { config: {}, verifyBase: 'https://familia.example' }),
+      ),
+    ).toBe(true)
+    // O QR é a única imagem do layout sem imagem base (o dicionário da imagem fica fora dos fluxos).
+    const imagem = (bytes: Uint8Array) => Buffer.from(bytes).toString('latin1').includes('/Image')
+    expect(imagem(semQr)).toBe(false)
+    expect(imagem(comQr)).toBe(true)
   })
 
   test('a rota monta, guarda e serve o PDF NA chave da versão; o da v1 nunca é lido', async () => {
@@ -439,7 +531,7 @@ describe('a chave do PDF guardado leva a versão do desenho', () => {
     expect(primeira.status).toBe(200)
     const pdf = new Uint8Array(await primeira.arrayBuffer())
     expect(pdfHeader(pdf)).toBe('%PDF-')
-    const key = certificatePdfKey(CERT.id, { config: {} })
+    const key = certificatePdfKey(CERT.id, { config: {}, verifyBase: '' })
     expect(guardado.has(key)).toBe(true)
 
     // O segundo download serve o guardado, da MESMA chave versionada.

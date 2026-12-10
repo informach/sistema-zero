@@ -35,7 +35,7 @@ function fixture() {
       authorName: 'Equipe',
       audience: { kind: 'kids' },
     },
-    profile: SystemTeamBroadcastProfile = {
+    profile = {
       profileId: randomUUID(),
       creatorAccountSnapshotId: randomUUID(),
       status: 'active',
@@ -43,7 +43,7 @@ function fixture() {
       detailsVersion: 1,
       createdAt: '2026-11-29T00:00:00.123456Z',
       custody: { kind: 'family_account', familyId: randomUUID() },
-    },
+    } satisfies SystemTeamBroadcastProfile,
     clock = () => new Date(time),
     proof = (request: StaffConversationRequest): ResolvedStaffConversationAuthorization => ({
       state: 'resolved',

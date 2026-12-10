@@ -71,6 +71,11 @@ export interface ExtensionPaletteOptions<B extends PaletteBlock> {
   ) => string | undefined
   /** `palette` reordena os blocos na ordem da árvore; `source` mantém a de declaração. */
   readonly order?: 'palette' | 'source'
+  /**
+   * Uma cor PRÓPRIA por família, na ordem da árvore, no lugar dos tons da cor base. Para a paleta
+   * em que a cor é a identidade de cada gaveta (a Cena Viva, sempre com ícone junto).
+   */
+  readonly familyColours?: readonly string[]
 }
 
 export interface ExtensionPalette<B> {
@@ -84,7 +89,7 @@ export function buildExtensionPalette<B extends PaletteBlock>(
   options: ExtensionPaletteOptions<B>,
 ): ExtensionPalette<B> {
   const { colour: base, tree, shadows = {} } = options
-  const shades = categoryShades(base, tree.length)
+  const shades = options.familyColours ?? categoryShades(base, tree.length)
   const familyColour = (index: number) => shades[index] ?? base
   const colourByType = new Map<string, string>(
     tree.flatMap((family, index) =>

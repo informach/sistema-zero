@@ -17,6 +17,7 @@ import {
   PersonAlreadyActiveError,
   UpstreamUnavailableError,
 } from '../../src/domain/invitation'
+import { TeacherLimitError } from '../../src/domain/school'
 import {
   FakeInstitutionsGateway,
   InMemoryInvitationStore,
@@ -33,9 +34,17 @@ const PAULA = {
 }
 const COMMUNITY = 'https://comunidade.exemplo.com.br/'
 const DAY = 86_400_000
+/** E1: tokens de convites antigos gravados direto na loja (43 caracteres base64url). */
+const TOKEN_ANTIGO = 'A'.repeat(43)
+const TOKEN_ANTIGO_ESCOLA = 'B'.repeat(43)
 
 async function montar(
-  opts: { communityUrl?: string | null; gateway?: FakeInstitutionsGateway } = {},
+  opts: {
+    communityUrl?: string | null
+    escolaUrl?: string | null
+    gateway?: FakeInstitutionsGateway
+    licenses?: ConstructorParameters<typeof InstitutionPeopleService>[0]['licenses']
+  } = {},
 ) {
   const staff = new InMemoryStaffRepository()
   const store = new InMemoryInvitationStore(staff)
@@ -47,6 +56,8 @@ async function montar(
     lookup: store,
     gateway,
     communityUrl: opts.communityUrl === undefined ? COMMUNITY : opts.communityUrl,
+    escolaUrl: opts.escolaUrl,
+    licenses: opts.licenses,
     logger: silentLogger,
     clock: () => clock.now,
   })
@@ -58,6 +69,7 @@ async function montar(
     document: null,
     createdBy: ACTOR.id,
   })
+  // E1: a clínica antiga (histórico) e uma segunda escola.
   const clinica = await staff.createInstitution({
     kind: 'clinica',
     name: 'Clínica Girassol',
@@ -66,7 +78,15 @@ async function montar(
     document: null,
     createdBy: ACTOR.id,
   })
-  if (!escola || !clinica) throw new Error('seed')
+  const outraEscola = await staff.createInstitution({
+    kind: 'escola',
+    name: 'Escola Ipê',
+    slug: 'escola-ipe',
+    contractModes: ['grade'],
+    document: null,
+    createdBy: ACTOR.id,
+  })
+  if (!escola || !clinica || !outraEscola) throw new Error('seed')
   return {
     service,
     store,
@@ -75,6 +95,7 @@ async function montar(
     identity: inMemoryIdentity(store, gateway, () => clock.now),
     escola: escola.id,
     clinica: clinica.id,
+    outraEscola: outraEscola.id,
   }
 }
 
@@ -210,6 +231,39 @@ describe('review-001: pendência observável e convergência', () => {
     expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
     await service.revoke(escola, person.invitationId, ACTOR)
   })
+
+  test('revisão da E6: a retirada gravada fecha a Jornada do professor mesmo com o Auth falhando, e a repetição fecha de novo', async () => {
+    const transport = new ReviewIdentityTransportGateway()
+    const staffCalls: { institutionId: string; userId: string; active: boolean }[] = []
+    const licenses = {
+      staffChanged: async (institutionId: string, userId: string, active: boolean) => {
+        staffCalls.push({ institutionId, userId, active })
+      },
+    }
+    const { service, gateway, escola, store } = await montar({ gateway: transport, licenses })
+    const { person } = await service.invite(
+      escola,
+      { email: PAULA.email, role: 'coordenacao' },
+      ACTOR,
+    )
+    await service.accept(tokenDoEmail(gateway), PAULA)
+    expect(staffCalls).toEqual([{ institutionId: escola, userId: PAULA.userId, active: true }])
+    // A sincronização com o Auth falha depois de a retirada ficar gravada.
+    transport.failEnd = true
+    expect(await falha(() => service.revoke(escola, person.invitationId, ACTOR))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+    expect(store.rows.find((row) => row.id === person.invitationId)?.status).toBe('ended')
+    transport.failEnd = false
+    // A repetição cai no convite já encerrado e fecha a licença de novo (repetir não muda nada).
+    await service.revoke(escola, person.invitationId, ACTOR)
+    const closes = staffCalls.filter((call) => !call.active)
+    expect(closes.length).toBeGreaterThan(0)
+    expect(
+      closes.every((call) => call.userId === PAULA.userId && call.institutionId === escola),
+    ).toBe(true)
+    expect(staffCalls.at(-1)?.active).toBe(false)
+  })
 })
 
 describe('convidar', () => {
@@ -252,9 +306,12 @@ describe('convidar', () => {
 
   test('o papel precisa existir no tipo da instituição; e-mail e instituição são conferidos', async () => {
     const { service, escola, clinica } = await montar()
-    expect(
-      await falha(() => service.invite(clinica, { email: 'a@b.com', role: 'professor' }, ACTOR)),
-    ).toBeInstanceOf(InstitutionValidationError)
+    // E1: a clínica antiga não recebe convite novo (nem de profissional).
+    for (const role of ['professor', 'profissional', 'coordenacao']) {
+      const refused = await falha(() => service.invite(clinica, { email: 'a@b.com', role }, ACTOR))
+      expect(refused).toBeInstanceOf(InstitutionValidationError)
+      expect((refused as Error).message).toBe('O Sistema Zero atende só escolas.')
+    }
     expect(
       await falha(() => service.invite(escola, { email: 'a@b.com', role: 'profissional' }, ACTOR)),
     ).toBeInstanceOf(InstitutionValidationError)
@@ -273,19 +330,50 @@ describe('convidar', () => {
         ),
       ),
     ).toBeInstanceOf(InstitutionNotFoundError)
-    const ok = await service.invite(clinica, { email: 'a@b.com', role: 'profissional' }, ACTOR)
-    expect(ok.person.role).toBe('profissional')
+    const ok = await service.invite(escola, { email: 'a@b.com', role: 'professor' }, ACTOR)
+    expect(ok.person.role).toBe('professor')
+  })
+
+  test('E1: o convite antigo de profissional não é reenviado nem aceito; a página diz que não vale mais', async () => {
+    const { service, store, gateway, clinica, escola } = await montar()
+    const antigo = await store.tenant(clinica).createInvitation({
+      email: PAULA.email,
+      role: 'profissional',
+      tokenHash: hashInvitationToken(TOKEN_ANTIGO),
+      invitedBy: ACTOR.id,
+      expiresAt: new Date('2026-12-10T12:00:00Z'),
+    })
+    expect((await service.publicView(TOKEN_ANTIGO)).state).toBe('ended')
+    const reenvio = await falha(() => service.resend(clinica, antigo.id, ACTOR))
+    expect(reenvio).toBeInstanceOf(InvitationUnavailableError)
+    expect(await falha(() => service.accept(TOKEN_ANTIGO, PAULA))).toBeInstanceOf(
+      InvitationUnavailableError,
+    )
+    expect(gateway.identityCommands).toEqual([])
+    expect(gateway.emails).toEqual([])
+    // O convite de profissional antigo numa escola também não vale mais.
+    const naEscola = await store.tenant(escola).createInvitation({
+      email: 'outra@exemplo.com.br',
+      role: 'profissional',
+      tokenHash: hashInvitationToken(TOKEN_ANTIGO_ESCOLA),
+      invitedBy: ACTOR.id,
+      expiresAt: new Date('2026-12-10T12:00:00Z'),
+    })
+    expect((await service.publicView(TOKEN_ANTIGO_ESCOLA)).state).toBe('ended')
+    expect(await falha(() => service.resend(escola, naEscola.id, ACTOR))).toBeInstanceOf(
+      InvitationUnavailableError,
+    )
   })
 
   test('convite pendente (no prazo ou vencido) repetido dá 409; pessoa ativa também', async () => {
-    const { service, gateway, clock, escola, clinica } = await montar()
+    const { service, gateway, clock, escola, outraEscola } = await montar()
     await service.invite(escola, { email: 'paula@exemplo.com.br', role: 'professor' }, ACTOR)
     const repetido = await falha(() =>
       service.invite(escola, { email: 'PAULA@exemplo.com.br', role: 'gestao' }, ACTOR),
     )
     expect(repetido).toBeInstanceOf(InvitationExistsError)
     // Na outra instituição o mesmo e-mail pode ser convidado.
-    await service.invite(clinica, { email: 'paula@exemplo.com.br', role: 'coordenacao' }, ACTOR)
+    await service.invite(outraEscola, { email: 'paula@exemplo.com.br', role: 'coordenacao' }, ACTOR)
 
     clock.now = new Date(clock.now.getTime() + 15 * DAY)
     const vencido = await falha(() =>
@@ -303,6 +391,31 @@ describe('convidar', () => {
         service.invite(escola, { email: 'paula@exemplo.com.br', role: 'professor' }, ACTOR),
       ),
     ).toBeInstanceOf(PersonAlreadyActiveError)
+  })
+
+  test('A2: com a ESCOLA_URL, o convite da equipe da escola leva ao aceite do app Escola', async () => {
+    const { service, gateway, escola } = await montar({
+      escolaUrl: 'https://escola.exemplo.com.br/',
+    })
+    await service.invite(escola, { email: PAULA.email, role: 'coordenacao' }, ACTOR)
+    const token = tokenDoEmail(gateway)
+    expect(gateway.emails[0]?.input.variables.link).toBe(
+      `https://escola.exemplo.com.br/convite/instituicao?token=${token}`,
+    )
+    // Sem a COMMUNITY_URL, a ESCOLA_URL basta para o convite da escola.
+    const soEscola = await montar({
+      communityUrl: null,
+      escolaUrl: 'https://escola.exemplo.com.br',
+    })
+    const enviado = await soEscola.service.invite(
+      soEscola.escola,
+      { email: PAULA.email, role: 'professor' },
+      ACTOR,
+    )
+    expect(enviado.emailSent).toBe(true)
+    expect(soEscola.gateway.emails[0]?.input.variables.link).toStartWith(
+      'https://escola.exemplo.com.br/convite/instituicao?token=',
+    )
   })
 
   test('falha no e-mail não desfaz o convite; sem COMMUNITY_URL não manda', async () => {
@@ -427,6 +540,10 @@ describe('consulta pública e aceite', () => {
       role: 'gestao',
       emailHint: 'pa***@exemplo.com.br',
       state: 'valid',
+      // E2: o nome da unidade (G1), ainda sem nome.
+      unitName: null,
+      // A2: até quando vale (G1), 14 dias depois do convite.
+      expiresAt: new Date(Date.parse('2026-12-01T12:00:00Z') + 14 * DAY).toISOString(),
     })
     expect(await falha(() => service.publicView('x'.repeat(43)))).toBeInstanceOf(
       InvitationNotFoundError,
@@ -673,5 +790,37 @@ describe('acertos da revisão (28/11/2026)', () => {
       email: 'JOÃO@escola.com.br',
     })
     expect(aceito.role).toBe('professor')
+  })
+})
+
+describe('E2: o limite de professores do plano', () => {
+  test('o quinto convite de professor é recusado; gestão e coordenação não contam; cancelar libera', async () => {
+    const { service, store, escola, outraEscola } = await montar()
+    for (const n of [1, 2, 3, 4])
+      await service.invite(escola, { email: `prof${n}@exemplo.com.br`, role: 'professor' }, ACTOR)
+    const recusa = await falha(() =>
+      service.invite(escola, { email: 'prof5@exemplo.com.br', role: 'professor' }, ACTOR),
+    )
+    expect(recusa).toBeInstanceOf(TeacherLimitError)
+    expect((recusa as TeacherLimitError).max).toBe(4)
+    expect((recusa as Error).message).toContain('até 4 professores')
+    // A gestão e a coordenação não ocupam lugar de professor; a outra escola tem os dela.
+    await service.invite(escola, { email: 'coord@exemplo.com.br', role: 'coordenacao' }, ACTOR)
+    await service.invite(escola, { email: 'gestao@exemplo.com.br', role: 'gestao' }, ACTOR)
+    await service.invite(outraEscola, { email: 'prof1@exemplo.com.br', role: 'professor' }, ACTOR)
+    // O convite vencido continua ocupando o lugar até ser cancelado; cancelar libera.
+    const professores = (await service.people(escola)).filter((p) => p.role === 'professor')
+    expect(professores).toHaveLength(4)
+    const primeiro = professores.at(-1)
+    if (!primeiro) throw new Error('seed')
+    await service.revoke(escola, primeiro.invitationId, ACTOR)
+    await service.invite(escola, { email: 'prof5@exemplo.com.br', role: 'professor' }, ACTOR)
+    // O contrato em vigor com 2 professores: nada de convite novo de professor.
+    store.teacherLimit = () => 2
+    expect(
+      await falha(() =>
+        service.invite(escola, { email: 'prof6@exemplo.com.br', role: 'professor' }, ACTOR),
+      ),
+    ).toBeInstanceOf(TeacherLimitError)
   })
 })

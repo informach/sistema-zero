@@ -5,8 +5,6 @@ import type { GamificationRepository } from '../../domain/ports/gamification-rep
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
 import type { LiveLessonAccessPort } from '../../domain/ports/live-lesson-access.port'
 import type { AccessCheckService } from '../access-check/access-check.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { ListMyCoursesService } from '../list-my-courses/list-my-courses.service'
 import type { MissionsMeView } from '../mappers/views'
 import { resolveMissionAccess } from './mission-access'
@@ -24,10 +22,8 @@ export class GetMissionsService {
     private readonly accessCheck: AccessCheckService,
     private readonly clock: () => Date,
     private readonly listMyCourses: ListMyCoursesService,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'get' | 'staffPreview'>,
     /** Vaga nas oficinas ao vivo (missão `live_encounter`). Ausente = a missão não entra. */
     private readonly liveSeats?: Pick<LiveLessonAccessPort, 'hasActiveSeat'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
     private readonly hub?: Pick<HubGateway, 'canUseAdultShowcase'>,
   ) {}
 
@@ -47,19 +43,8 @@ export class GetMissionsService {
       privileged,
       now: this.clock(),
     })
-    // Kids `privileged` = the team preview admitted by `resolveKidsStaffPreviewActor` (staff
-    // account or a profile of its OWN account, never support); progress stays on `userId`.
-    const kidsCapabilities =
-      audience !== 'kids'
-        ? null
-        : privileged
-          ? (await this.kidsJourney.staffPreview()).capabilities
-          : (await this.kidsJourney.get({ userId, accountId })).earned.capabilities
-    const adult = audience === 'adult' ? await this.adultJourney?.get(userId, privileged) : null
-    const freeCreation =
-      audience === 'adult'
-        ? Boolean(adult?.capabilities.includes('studio') && hasAccess(ESTUDIO_ACCESS_REF))
-        : Boolean(kidsCapabilities?.includes('studio') && hasAccess(ESTUDIO_ACCESS_REF))
+    // Trilhas por faixa (G2): a criação livre depende só do Estúdio Completo (sem trava de faixa).
+    const freeCreation = hasAccess(ESTUDIO_ACCESS_REF)
     const communityAvailable =
       audience === 'adult'
         ? privileged || (await this.hub?.canUseAdultShowcase?.(userId, accountId)) === true
@@ -72,9 +57,9 @@ export class GetMissionsService {
       freeCreation,
       communityAvailable,
       repo: this.repo,
-      courseSlugs: (await this.listMyCourses.execute(userId, privileged, audience, accountId))
-        .filter((course) => !course.careerLock.locked)
-        .map((course) => course.courseSlug),
+      courseSlugs: (await this.listMyCourses.execute(userId, privileged, audience, accountId)).map(
+        (course) => course.courseSlug,
+      ),
     })
   }
 }

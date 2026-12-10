@@ -12,7 +12,7 @@ import {
   PALETTE_LIBRARY_ITEM_ID,
   PALETTE_LIBRARY_KIND,
 } from '../../src/domain/creations/palette-library'
-import { buildApp, grantCommunity, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantCommunity, grantLifetime } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const ACCOUNT = '33333333-3333-3333-3333-333333333333'
@@ -79,30 +79,8 @@ const reserve = (ctx: Ctx, tool: string, itemId: string, over = {}) =>
 
 describe('biblioteca adulta e compatibilidade Kids', () => {
   test('licença Kids não libera adulto, cache é isolado e o mesmo item tem duas revisões independentes', async () => {
+    // O adulto é Realizador (lote FA): a ferramenta vem da faixa; a licença adulta decide.
     const ctx = buildWithTools()
-    const course = seedSampleCourse(ctx.courses)
-    await ctx.adultJourney.configure(
-      {
-        schemaVersion: 1,
-        stages: [
-          {
-            id: 'primeiro-jogo',
-            title: 'Primeiro jogo',
-            requirements: [{ courseId: course.courseId, milestone: 'complete' }],
-            capabilities: ['studio'],
-          },
-        ],
-      },
-      0,
-    )
-    ctx.gamification.events.push({
-      userId: ACCOUNT,
-      audience: 'adult',
-      sourceType: 'course_complete',
-      sourceId: course.courseId,
-      amount: 0,
-      createdAt: new Date(),
-    })
     const headers = { 'x-auth-user-id': ACCOUNT, 'content-type': 'application/json' }
     const path = '/members/creations/studio/same-game'
     const kids = await req(ctx.app, 'POST', `${path}/upload`, uploadBody(), headers)
@@ -1144,7 +1122,7 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'blender', 'm-1')).status).not.toBe(200)
   })
 
-  test('a posse é CONSULTADA uma vez por minuto por (conta, ferramenta): reservas seguidas não batem nos entitlements; recusa não é guardada', async () => {
+  test('reserva infantil relê o perfil em cada operação e não reaproveita o cache de posse da conta', async () => {
     const ctx = buildWithTools()
     const original = ctx.entitlements.listActiveByUser.bind(ctx.entitlements)
     let lookups = 0
@@ -1155,9 +1133,9 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'pinta', 'd-1')).status).toBe(200)
     expect((await reserve(ctx, 'pinta', 'd-2')).status).toBe(200)
     expect((await reserve(ctx, 'pinta', 'd-3')).status).toBe(200)
-    // Ferramenta DIFERENTE = outra chave de cache (uma consulta a mais).
+    // Outra ferramenta também precisa da própria licença atual.
     expect((await reserve(ctx, 'studio', 'p-1')).status).toBe(200)
-    expect(lookups).toBe(2)
+    expect(lookups).toBe(4)
     // Sem posse: cada tentativa consulta de novo (a criança acabou de comprar e tenta outra vez).
     const denied = buildApp()
     const originalDenied = denied.entitlements.listActiveByUser.bind(denied.entitlements)
@@ -1179,7 +1157,7 @@ describe('criações guardadas na conta — HTTP', () => {
       subscriptionId: 'sub-1',
     })
     expect((await reserve(ctx, 'pinta', 'd-1')).status).toBe(200)
-    // Posse em cache: mesmo que os entitlements mudem por fora, a reserva passaria por 60 s…
+    // A revogação também conserva a invalidação do cache para os consumidores adultos.
     const { RevokeEntitlementService } = await import(
       '../../src/application/revoke-entitlement/revoke-entitlement.service'
     )

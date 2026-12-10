@@ -1,6 +1,7 @@
 import 'server-only'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import { decodeJwt } from 'jose'
 import { headers } from 'next/headers'
 import { getEnv } from '@/lib/env'
 import {
@@ -205,6 +206,42 @@ export async function gatewayFetch<T = unknown>(
     opts.signal?.throwIfAborted()
     if (renewed) res = await rawFetch(path, opts, renewed)
   }
+  const body = await readJson<T>(res)
+  opts.signal?.throwIfAborted()
+  return { status: res.status, body }
+}
+
+/** Folga para o access não vencer no caminho até o gateway. */
+const ACCESS_EXPIRY_MARGIN_MS = 30_000
+
+/** O access do cookie ainda vale com folga (só para decidir renovar antes; o gateway confere). */
+function accessIsFresh(access: string | null): boolean {
+  if (!access) return false
+  try {
+    const { exp } = decodeJwt(access)
+    return typeof exp === 'number' && exp * 1000 - Date.now() > ACCESS_EXPIRY_MARGIN_MS
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Uma chamada só, SEM o refresh-on-401 do `gatewayFetch` e sem repetir: para o corpo que é uma
+ * prova contada pelo Auth (a senha ou o código de "Confirme a sua identidade"). O 401 dali é a
+ * prova errada (ou a sessão que caiu); repetir rotacionava o refresh e mandava a MESMA prova de
+ * novo, contando o erro duas vezes. O access vencido (ou perto de vencer) é renovado ANTES, sem a
+ * prova; a prova vai uma vez só. Mesmas restrições de uso do `gatewayFetch` (a renovação escreve
+ * cookies).
+ */
+export async function gatewayFetchWithoutRetry<T = unknown>(
+  path: string,
+  opts: CallOpts = {},
+): Promise<GatewayResponse<T>> {
+  opts.signal?.throwIfAborted()
+  let access = await getAccessToken()
+  if (!accessIsFresh(access)) access = (await tryRefresh(opts.signal)) ?? access
+  opts.signal?.throwIfAborted()
+  const res = await rawFetch(path, opts, access)
   const body = await readJson<T>(res)
   opts.signal?.throwIfAborted()
   return { status: res.status, body }

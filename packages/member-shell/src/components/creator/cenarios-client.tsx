@@ -11,9 +11,13 @@ import { ArrowLeft, RefreshCw } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
+import {
+  creationSourceFromServer,
+  creationsCloudFor,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
 import { enderecoDaRota, idDoEndereco as id, rotaDoEndereco } from '../../lib/cenarios-endereco'
 import { criarFonteDeMoldes, criarFonteDeTexturas } from '../../lib/cenarios-moldes'
-import { createCreationsCloud } from '../../lib/creations-cloud'
 import { sessionFetch } from '../../lib/session-fetch'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
@@ -32,7 +36,11 @@ export { enderecoDaRota, rotaDoEndereco } from '../../lib/cenarios-endereco'
 export function CenariosClient({
   viewerId,
   ferramentas,
+  creationSource,
 }: {
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
+
   viewerId: string | null
   /** As faixas de ferramentas da jornada de quem usa; ausente = todas (a equipe). */
   ferramentas?: AcessoAsFerramentas
@@ -63,7 +71,11 @@ export function CenariosClient({
       ...(viewerId ? { pessoaId: viewerId } : {}),
     })
     const cloud = viewerId
-      ? createCreationsCloud({ tool: 'molda', viewerId, maxFormatVersion: 2 })
+      ? creationsCloudFor(creationSourceFromServer(creationSource), {
+          tool: 'molda',
+          viewerId,
+          maxFormatVersion: 2,
+        })
       : null
     if (viewerId && cloud) {
       novo.molda = criarFonteDeMoldes({ perfilId: viewerId, cloud, host: novo })
@@ -71,7 +83,7 @@ export function CenariosClient({
     }
     setConexao({ perfil: viewerId, host: novo })
     return () => cloud?.dispose({ abort: true })
-  }, [mod, viewerId])
+  }, [mod, viewerId, creationSource])
   const host = conexao?.perfil === viewerId ? conexao.host : null
 
   const aoNavegar = useCallback(

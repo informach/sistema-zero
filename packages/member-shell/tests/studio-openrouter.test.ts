@@ -23,7 +23,7 @@ const user: SessionUser = {
   lastName: '',
   role: 'member',
   status: 'active',
-  kids: { kind: 'parent', sessionId: 'd132cc36-3e62-4d82-b179-e8a5a4eb08b3', authenticatedAt: 1 },
+  regularSessionId: 'd132cc36-3e62-4d82-b179-e8a5a4eb08b3',
 }
 const view: StudioAiAccountView = {
   available: true,
@@ -86,7 +86,7 @@ const request = (path: string, method = 'POST', origin = 'http://kids.test', bod
 test('all connection operations require the real parent session; support/profile/anonymous cannot access them', async () => {
   for (const session of [
     null,
-    { ...user, kids: undefined },
+    { ...user, regularSessionId: undefined },
     { ...user, act: { sub: 'support' } } as SessionUser,
     { ...user, activeProfile: { id: 'profile', accountId: user.id } } as SessionUser,
     {
@@ -97,17 +97,17 @@ test('all connection operations require the real parent session; support/profile
     const f = setup(session)
     expect((await f.studioOpenRouter.GET()).status).toBe(403)
     expect(
-      (await f.studioOpenRouterConnect.POST(request('/api/parents/openrouter/connect'))).status,
+      (await f.studioOpenRouterConnect.POST(request('/api/familia/openrouter/connect'))).status,
     ).toBe(403)
     expect(
-      (await f.studioOpenRouter.DELETE(request('/api/parents/openrouter', 'DELETE'))).status,
+      (await f.studioOpenRouter.DELETE(request('/api/familia/openrouter', 'DELETE'))).status,
     ).toBe(403)
     expect(f.calls).toHaveLength(0)
   }
 })
 test('OAuth binds the authenticated account and parent session; secrets never enter the browser response', async () => {
   const f = setup()
-  const start = await f.studioOpenRouterConnect.POST(request('/api/parents/openrouter/connect'))
+  const start = await f.studioOpenRouterConnect.POST(request('/api/familia/openrouter/connect'))
   expect(start.status).toBe(200)
   expect(cookieOptions[0]).toMatchObject({
     httpOnly: true,
@@ -120,9 +120,9 @@ test('OAuth binds the authenticated account and parent session; secrets never en
   expect(f.calls[0]!.actor).toEqual({ accountId: user.id, userId: user.id, parent: true })
   expect(await start.text()).not.toContain('binding')
   const callback = await f.studioOpenRouterCallback.GET(
-    request('/api/parents/openrouter/callback?state=x&code=y', 'GET'),
+    request('/api/familia/openrouter/callback?state=x&code=y', 'GET'),
   )
-  expect(callback.headers.get('location')).toEndWith('/pais/conta?openrouter=connected')
+  expect(callback.headers.get('location')).toEndWith('/conta?openrouter=connected')
   expect(callback.headers.get('referrer-policy')).toBe('no-referrer')
   expect(f.calls[1]!.action).toMatchObject({
     operation: 'complete',
@@ -131,7 +131,7 @@ test('OAuth binds the authenticated account and parent session; secrets never en
   expect([...jar.values()]).toEqual([''])
   const before = f.calls.length
   await f.studioOpenRouterCallback.GET(
-    request('/api/parents/openrouter/callback?state=x&code=y', 'GET'),
+    request('/api/familia/openrouter/callback?state=x&code=y', 'GET'),
   )
   expect(f.calls).toHaveLength(before)
 })
@@ -147,10 +147,7 @@ test('a new parent login changes the callback binding, and foreign origins or ov
   expect(f.calls).toHaveLength(0)
   await f.studioOpenRouterConnect.POST(request('/connect'))
   const first = f.calls[0]!.action
-  f.setUser({
-    ...user,
-    kids: { kind: 'parent', sessionId: '7a6f6f0e-0d5c-4d1e-9b0a-3c2b1a090807', authenticatedAt: 2 },
-  })
+  f.setUser({ ...user, regularSessionId: '7a6f6f0e-0d5c-4d1e-9b0a-3c2b1a090807' })
   await f.studioOpenRouterCallback.GET(request('/callback?state=x&code=y', 'GET'))
   const second = f.calls[1]!.action
   expect('binding' in second && second.binding).not.toBe('binding' in first && first.binding)
@@ -159,7 +156,6 @@ test('a new parent login changes the callback binding, and foreign origins or ov
 test('no Família (#32): a sessão regular própria conecta, e o OAuth volta para a Conta do Família', async () => {
   const familia: SessionUser = {
     ...user,
-    kids: undefined,
     regularSessionId: '8a2f1c3e-1111-4222-8333-944455556666',
   }
   const f = setup(familia, { callback: '/api/familia/openrouter/callback', returnTo: '/conta' })

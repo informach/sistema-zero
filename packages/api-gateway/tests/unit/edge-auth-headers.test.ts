@@ -369,7 +369,7 @@ describe('hora da autenticação da sessão regular (x-auth-session-auth-time)',
   test('sem SID regular, ou em sessão Kids/suporte/perfil/desktop, a hora nunca é injetada', () => {
     for (const patch of [
       { regularSessionId: undefined },
-      { kidsContext: 'parent' as const, kidsSessionId: sid, kidsAuthTime: 1_796_300_000 },
+      { kidsContext: 'school' as const, kidsSessionId: sid },
       { kidsContext: 'student' as const, kidsSessionId: sid, accountId: 'conta-1' },
       { impersonatorId: 'admin-9' },
       { accountId: 'conta-1' },

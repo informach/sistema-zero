@@ -4,8 +4,9 @@ import {
   AccessIdentityScopeSchema,
 } from '@sistemazero/core/access-rights'
 import type { ProfileGuardianPermission } from '@sistemazero/core/family-identity'
-import { parseKidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, isNull, sql } from 'drizzle-orm'
+import { ProfileCommercialOriginSchema } from '@sistemazero/core/profile-admission'
+import { type KidsSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
+import { and, eq, gt, isNotNull, isNull, sql } from 'drizzle-orm'
 import type { AccessIdentityRepository } from '../../../domain/ports/access-identity-repository.port'
 import type { StudyAccessRepository } from '../../../domain/ports/study-access-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
@@ -16,6 +17,7 @@ import { guardianSessionState, verifyGuardianSessionRow } from './parent-session
 import {
   familyAccounts,
   guardianAuthorities,
+  institutionLearnerProfiles,
   profiles,
   refreshTokenFamilies,
   studyDevices,
@@ -29,7 +31,47 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
   constructor(
     private readonly db: Database,
     private readonly study: Pick<StudyAccessRepository, 'validateSession'>,
+    /** Suporte na área da criança: a régua da sessão `kids.support` (operador, guarda, autorização). */
+    private readonly support?: {
+      validateSession(
+        claim: KidsSessionClaim,
+        accountUserId: string,
+        profileId: string,
+        actorUserId: string | undefined,
+        now: Date,
+      ): Promise<boolean>
+    },
   ) {}
+  async commercialProfile(profileId: string, now: Date) {
+    const start = now.getTime()
+    if (!Number.isFinite(start)) throw new Error('Relógio de identidade inválido.')
+    return this.db.transaction(
+      async (tx) => {
+        await tx.execute(sql`select set_config('statement_timeout','2000ms',true)`)
+        const [row] = await tx
+          .select({
+            status: profiles.status,
+            allocated: sql<boolean>`exists(select 1 from ${institutionLearnerProfiles} s
+          where s.provisional_profile_id=${profiles.id})`,
+          })
+          .from(profiles)
+          .where(eq(profiles.id, profileId))
+          .limit(1)
+        return ProfileCommercialOriginSchema.parse({
+          profileId,
+          model:
+            !row || row.status !== 'active'
+              ? 'unavailable_profile'
+              : row.allocated
+                ? 'profile_allocation'
+                : 'legacy_account',
+          checkedAt: now.toISOString(),
+          validUntil: new Date(start + 2000).toISOString(),
+        })
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
 
   async scope(input: AccessIdentityRequest, now: Date) {
     const request = AccessIdentityRequestSchema.parse(input)
@@ -47,8 +89,73 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
         authorizationVersion: version,
         validUntil: new Date(until).toISOString(),
       })
-    // A política de suporte será explicitamente delimitada; o papel ou um caso declarado não basta.
-    if (actor.kind === 'service' || actor.supportCaseId !== null) return result()
+    // Suporte na área da criança (08/12/2026): a política de suporte é só esta. O caso é a própria
+    // sessão `kids.support` (o papel ou um caso declarado não bastam), só a criança da sessão e só
+    // LER; a sessão, a guarda `read_progress` e a autorização `support_access` são conferidas aqui.
+    if (actor.supportCaseId !== null) {
+      if (
+        !this.support ||
+        actor.kind !== 'learner' ||
+        actor.supportCaseId !== actor.sessionId ||
+        actor.effectiveProfileId !== request.profileId ||
+        request.action !== 'read'
+      )
+        return result()
+      const [family] = await this.db
+        .select({
+          kidsContext: refreshTokenFamilies.kidsContext,
+          supportActorId: refreshTokenFamilies.impersonatorUserId,
+          expiresAt: refreshTokenFamilies.expiresAt,
+        })
+        .from(refreshTokenFamilies)
+        .where(
+          and(
+            eq(refreshTokenFamilies.id, actor.sessionId),
+            eq(refreshTokenFamilies.userId, actor.actorId),
+            isNull(refreshTokenFamilies.revokedAt),
+            isNotNull(refreshTokenFamilies.impersonatorUserId),
+            eq(refreshTokenFamilies.impersonationWritable, false),
+            gt(refreshTokenFamilies.expiresAt, now),
+          ),
+        )
+        .limit(1)
+      const claim = parseKidsSessionClaim(family?.kidsContext)
+      if (!family || claim?.kind !== 'support' || claim.sessionId !== actor.sessionId)
+        return result()
+      if (
+        !(await this.support.validateSession(
+          claim,
+          actor.actorId,
+          request.profileId,
+          family.supportActorId ?? undefined,
+          now,
+        ))
+      )
+        return result()
+      const [supported] = await this.db
+        .select({ admission: profiles.admissionState, familyId: profiles.familyId })
+        .from(profiles)
+        .where(and(eq(profiles.id, request.profileId), eq(profiles.status, 'active')))
+        .limit(1)
+      if (!supported || (actor.familyId !== null && actor.familyId !== supported.familyId))
+        return result()
+      const guardian = await readGuardian(
+        this.db,
+        actor.actorId,
+        request.profileId,
+        'read_progress',
+        now,
+        false,
+      )
+      if (!guardian) return result()
+      admission = supported.admission
+      version = guardian.authorizationVersion
+      until = Math.min(until, family.expiresAt.getTime())
+      if (guardian.endsAt !== null) until = Math.min(until, Date.parse(guardian.endsAt))
+      allowed = true
+      return result()
+    }
+    if (actor.kind === 'service') return result()
     // O aprendiz usa a família Kids do aluno; o adulto, o portador único da sessão do
     // responsável (Kids adulto ou regular própria), avaliado no mesmo SQL da família.
     const carrier = guardianSessionState(this.db, now)

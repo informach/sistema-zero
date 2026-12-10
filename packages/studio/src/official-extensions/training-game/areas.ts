@@ -1,4 +1,4 @@
-import type { JSStatement } from '../../ir/schema'
+import type { FixedExtensionAreaSet } from '../../blockly/extensionAreaSet'
 import { TRAINING_BLOCK_PREFIX, TRAINING_EXTENSION_ID, type TrainingArea } from './catalog'
 import type { TrainingGame } from './ir'
 
@@ -42,23 +42,6 @@ export const TRAINING_AREA_TOOLTIPS: Readonly<Record<TrainingArea, string>> = {
 /** A cor das molduras: o anil mais escuro da extensão, para os blocos de dentro aparecerem. */
 export const TRAINING_AREA_COLOUR = '#164e63'
 
-/** Contrato que o Estúdio usa para tratar molduras de extensão como áreas do projeto. */
-export interface ExtensionAreaSet {
-  extensionId: string
-  /** Prefixo dos blocos da extensão: oferecer um deles na paleta oferece as áreas. */
-  blockPrefix: string
-  /** As molduras, na ordem de leitura. */
-  frames: readonly string[]
-  /** Os nomes das áreas que a criança vê (mesma ordem de `frames`). */
-  labels: readonly string[]
-  /** Junta o conteúdo das molduras (na ordem de `frames`) num statement da seção "start". */
-  toStatement(children: readonly JSStatement[][]): JSStatement
-  /** Reconhece o statement e devolve o conteúdo de cada moldura (ou null). */
-  fromStatement(statement: JSStatement): JSStatement[][] | null
-  /** Monta os blocos de uma moldura sabendo qual é (IR → blocos). */
-  inFrame<T>(frame: string, run: () => T): T
-}
-
 /**
  * A área do jogo cujos blocos estão sendo montados agora (IR → blocos). Um comando só vira bloco
  * dentro da área dele; fora (na Ponte, `SZTreino.dizer` solto ou dentro da regra), o codec o deixa
@@ -72,7 +55,8 @@ export function currentTrainingArea(): TrainingArea | null {
 
 const ORDER: readonly TrainingArea[] = ['look', 'rule', 'rounds']
 
-export const TRAINING_AREA_SET: ExtensionAreaSet = {
+export const TRAINING_AREA_SET: FixedExtensionAreaSet = {
+  kind: 'areas',
   extensionId: TRAINING_EXTENSION_ID,
   blockPrefix: TRAINING_BLOCK_PREFIX,
   frames: ORDER.map((area) => TRAINING_AREA_FRAMES[area]),

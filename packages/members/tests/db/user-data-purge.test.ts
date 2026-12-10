@@ -5,7 +5,6 @@ import { PurgeUserDataService } from '../../src/application/admin/purge-user-dat
 import { InvalidStateTransitionError } from '../../src/domain/shared/errors'
 import { DrizzleCenariosRepository } from '../../src/infrastructure/persistence/drizzle/cenarios.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzlePensaProjectRepository } from '../../src/infrastructure/persistence/drizzle/pensa-project.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { kidsJourneyTestTarget, OwnedKidsJourneyTestWork } from './kids-journey-database'
@@ -75,23 +74,17 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     const profileId = randomUUID()
     const entitlementId = randomUUID()
 
-    const kids = new DrizzleKidsJourneyRepository(conn.db)
-    await kids.initializeSeed()
-    const preparation = (await kids.createSeedPreparation())!
-    const authOwners = [
-      { userId: profileId, accountId },
-      { userId: randomUUID(), accountId }, // A child omitted from purge.userIds is still account-owned.
-    ].sort((a, b) => a.userId.localeCompare(b.userId))
-    await kids.startSeedOwnerCapture(preparation.id, authOwners.at(-1)!.userId)
-    let authCursor: string | null = null
-    for (const owner of authOwners) {
-      await kids.appendSeedOwner({
-        preparationId: preparation.id,
-        expectedCursor: authCursor,
-        owner,
-      })
-      authCursor = owner.userId
-    }
+    // Histórico do bootstrap da Jornada Kids (saiu no lote FC2): a coorte capturada da conta também
+    // sai na purga, inclusive o filho que não veio em `userIds`.
+    const preparationId = randomUUID()
+    await conn.sql`insert into members.kids_journey_preparations
+      (id, expected_version, source_policy, candidate_policy, draft_hash, catalog_hash, catalog,
+       origin, actor_kind, capture_stage, status, reason, created_at, updated_at)
+      values (${preparationId}, 0, '{}'::jsonb, '{}'::jsonb, repeat('a',64), repeat('b',64),
+        '[]'::jsonb, 'seed', 'system', 'auth', 'capturing', 'Carga inicial', now(), now())`
+    for (const userId of [profileId, randomUUID()])
+      await conn.sql`insert into members.kids_journey_preparation_owners(preparation_id, user_id, account_id)
+        values (${preparationId}, ${userId}, ${accountId})`
     await addEntitlement(accountId, entitlementId)
     await conn.sql`insert into members.pinta_causal_units(user_id,account_id,audience,op_id,intent_hash,state,expires_at)
       values(${profileId},${accountId},'kids',${randomUUID()},repeat('1',64),'reserved',now())`

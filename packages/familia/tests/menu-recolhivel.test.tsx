@@ -126,7 +126,7 @@ describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 
       'Início',
       'Aprender',
       'Comunidade',
-      'Criar jogos',
+      'Criar',
       'Minha família',
     ])
     const aside = html.slice(
@@ -147,9 +147,9 @@ describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 
   })
 
   test('o celular tem as cinco abas, sem "Mais", com o nome inteiro para o leitor de tela', () => {
-    const html = render('/criar/ferramentas')
+    const html = render('/criar')
     expect(html).not.toContain('>Mais<')
-    expect(html).toContain('aria-label="Criar jogos"')
+    expect(html).toContain('>Criar<')
     expect(html).toContain('aria-label="Minha família"')
     expect(html).toContain('>Minha<')
   })
@@ -160,9 +160,10 @@ describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 
     expect(active('/')).toEqual(['Início'])
     expect(active('/cursos/curso/aulas/aula')).toEqual(['Aprender'])
     expect(active('/aprender/trilhas/2d')).toEqual(['Aprender'])
-    expect(active('/criar/jornada/maestrias/area')).toEqual(['Criar jogos'])
-    expect(active('/estudio')).toEqual(['Criar jogos'])
-    expect(active('/criar/mural')).toEqual(['Criar jogos'])
+    expect(active('/criar')).toEqual(['Criar'])
+    expect(active('/estudio')).toEqual(['Criar'])
+    // Trilhas por faixa (U2): o Mural é uma aba da Comunidade.
+    expect(active('/comunidade/mural')).toEqual(['Comunidade'])
     expect(active('/criador/abc')).toEqual(['Comunidade'])
     expect(active('/minha-familia')).toEqual(['Minha família'])
     expect(active('/conta/compras')).toEqual([])

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { ListCatalogService } from '../../src/application/list-catalog/list-catalog.service'
 import type { Course, CourseStatus } from '../../src/domain/course/course'
+import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import {
   InMemoryCourseRepository,
   InMemoryEntitlementRepository,
@@ -29,8 +29,6 @@ function makeCourse(over: Partial<Course> & { slug: string; title: string }): Co
     workloadHours: 1,
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'reward',
     modality: 'recorded',
     learner: 'child',
     metadata: null,
@@ -44,14 +42,11 @@ function build() {
   const courses = new InMemoryCourseRepository()
   const entitlements = new InMemoryEntitlementRepository()
   const gamification = new InMemoryGamificationRepository({ entitlements, courses })
-  const service = new ListCatalogService(
-    courses,
-    entitlements,
-    gamification,
-    clock,
-    new KidsJourneyQueryService(new InMemoryKidsJourneySnapshots(courses, gamification)),
-  )
-  return { courses, entitlements, gamification, service }
+  const registry = new InMemoryKidsJourneySnapshots(gamification)
+  const service = new ListCatalogService(courses, entitlements, gamification, clock, {
+    owners: (ids) => registry.listOwners(ids),
+  })
+  return { courses, entitlements, gamification, registry, service }
 }
 
 describe('ListCatalogService (catálogo "Todos os cursos")', () => {
@@ -133,12 +128,7 @@ describe('ListCatalogService (catálogo "Todos os cursos")', () => {
       audience: 'adult',
       level: 'iniciante',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'reward',
-      careerLock: { locked: false },
-      curriculum: undefined,
       accessReason: 'journey',
-      // This isolated fixture omits the adult journey reader; it has no ledger facts.
       milestones: { completed: false, showcased: false },
       hasAccess: true,
       salesPageUrl: null,
@@ -146,5 +136,40 @@ describe('ListCatalogService (catálogo "Todos os cursos")', () => {
       description: null,
       createdAt: '2026-06-01T00:00:00.000Z',
     })
+  })
+
+  test('lote FC1: o catálogo Kids não lê a Jornada; o selo vem do ledger e o perfil precisa ser da conta', async () => {
+    const { courses, entitlements, gamification, registry, service } = build()
+    const course = makeCourse({ slug: 'kids-curso', title: 'Kids', audience: 'kids' })
+    courses.courses.push(course)
+    const profileId = randomUUID()
+    const accountId = randomUUID()
+    grantLifetime(entitlements, { userId: accountId, courseRef: 'kids-curso' })
+    gamification.events.push({
+      userId: profileId,
+      audience: 'kids',
+      sourceType: 'course_complete',
+      sourceId: course.id,
+      amount: 0,
+      createdAt: NOW,
+    })
+    registry.owners.set(profileId, accountId)
+
+    const [view] = await service.execute(profileId, false, 'kids', accountId)
+    expect(view).toMatchObject({ courseSlug: 'kids-curso', hasAccess: true })
+    expect(view?.milestones).toEqual({ completed: true, showcased: false })
+    expect(view && 'curriculum' in view).toBe(false)
+    expect(view && 'careerSlot' in view).toBe(false)
+
+    // Perfil de outra conta ou não admitido: recusado como antes (KIDS_JOURNEY_UNAVAILABLE).
+    await expect(service.execute(profileId, false, 'kids', randomUUID())).rejects.toBeInstanceOf(
+      KidsJourneyUnavailableError,
+    )
+    registry.unavailableProfiles.add(profileId)
+    await expect(service.execute(profileId, false, 'kids', accountId)).rejects.toBeInstanceOf(
+      KidsJourneyUnavailableError,
+    )
+    // A equipe não depende do registro.
+    expect(await service.execute(profileId, true, 'kids', accountId)).toHaveLength(1)
   })
 })

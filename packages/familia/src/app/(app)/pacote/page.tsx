@@ -84,7 +84,7 @@ export default async function PackageLockPage({
     tools?.kind === 'ready' &&
     toolLockReason(origin.tool, tools) !== 'plan'
   )
-    redirect(FAMILIA_ROUTES.ferramentas)
+    redirect(FAMILIA_ROUTES.criar)
   if (origin.kind === 'mural' && muralOpen(mural)) redirect(FAMILIA_ROUTES.mural)
 
   const myCourses = mine?.status === 200 ? studyCoursesOf(mine.body) : null

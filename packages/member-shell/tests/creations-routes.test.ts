@@ -1410,3 +1410,58 @@ describe('BFF das criações — o rascunho da aula (10/10/2026)', () => {
     expect(Date.parse(body.serverNow)).toBeGreaterThanOrEqual(antes - 1000)
   })
 })
+
+describe('virada, lote V1: a fonte das criações pausada atravessa o BFF', () => {
+  const migrating = {
+    error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+  }
+  const reserveBody = {
+    formatVersion: 2,
+    name: 'Nave',
+    kind: 'classic',
+    itemUpdatedAt: '2026-08-18T12:00:00.000Z',
+    bytes: 1234,
+  }
+
+  test('reserva, confirmação e lixeira repassam o 503 com o retry-after e nada assinam', async () => {
+    const paused = async () => ({ status: 503, body: migrating, retryAfter: '12' })
+    const { routes } = buildRoutes({
+      members: {
+        reserveCreationUpload: paused,
+        commitCreationUpload: paused,
+        deleteCreation: paused,
+      },
+    })
+    for (const response of [
+      await routes.creationsUploadUrl.POST(post(reserveBody), item),
+      await routes.creationsCommit.POST(post({ revision: 2 }), item),
+      await routes.creationsDelete.DELETE(deleteRequest(2), item),
+    ]) {
+      expect(response.status).toBe(503)
+      expect(response.headers.get('retry-after')).toBe('12')
+      expect(await response.json()).toEqual(migrating)
+    }
+    expect(r2.presignPut).toEqual([])
+    expect(r2.deleted).toEqual([])
+  })
+
+  test('sem retry-after do members vai o padrão; outro 503 segue sem o cabeçalho', async () => {
+    const { routes } = buildRoutes({
+      members: { reserveCreationUpload: async () => ({ status: 503, body: migrating }) },
+    })
+    const defaulted = await routes.creationsUploadUrl.POST(post(reserveBody), item)
+    expect(defaulted.headers.get('retry-after')).toBe('30')
+    const other = buildRoutes({
+      members: {
+        reserveCreationUpload: async () => ({
+          status: 503,
+          body: { error: { code: 'LEARNING_STORAGE_UNAVAILABLE', message: 'x' } },
+          retryAfter: '12',
+        }),
+      },
+    })
+    const unavailable = await other.routes.creationsUploadUrl.POST(post(reserveBody), item)
+    expect(unavailable.status).toBe(503)
+    expect(unavailable.headers.get('retry-after')).toBeNull()
+  })
+})

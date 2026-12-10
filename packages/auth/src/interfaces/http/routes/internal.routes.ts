@@ -1,7 +1,6 @@
-import { ageOnDay, parseProfileAgesRequest } from '@sistemazero/core/institutions'
-import { saoPauloDayKey } from '@sistemazero/core/time'
 import { Elysia, t } from 'elysia'
 import type { EnsureBuyerService } from '../../../application/ensure-buyer/ensure-buyer.service'
+import type { ReadProfileAgeBandsService } from '../../../application/internal/read-profile-age-bands.service'
 import type { WriteAuditLogService } from '../../../application/internal/write-audit-log/write-audit-log.service'
 import type { CreatePasswordTokenService } from '../../../application/password-reset/create-password-token.service'
 import type { CreateProfileService } from '../../../application/profiles/create-profile.service'
@@ -16,6 +15,7 @@ import {
   WriteAuditBody,
 } from '../dtos'
 import { requireInternalToken } from '../internal-auth'
+import { internalProfileAgeBandsRoutes } from './internal-profile-age-bands.routes'
 import { internalProfileIdentitiesRoutes } from './internal-profile-identities.routes'
 
 export interface InternalRoutesDeps {
@@ -33,6 +33,15 @@ export interface InternalRoutesDeps {
   /** Identidade mínima do responsável + nomes das crianças (report dos pais, S2S members). */
   users: UserRepository
   profiles: ProfileRepository
+  /** Faixa etária pela data de nascimento (trilhas por faixa, S2S members). */
+  readProfileAgeBands: Pick<ReadProfileAgeBandsService, 'execute'>
+  /**
+   * Outro adulto da família (o segundo responsável) também escolhe a criança numa vaga da oficina:
+   * a régua da seleção da compra. Ausente = só o titular da conta do perfil.
+   */
+  familySelection?: {
+    canSelectProfile(accountId: string, profileId: string, now: Date): Promise<boolean>
+  }
   /** `AUTH_INTERNAL_TOKEN` — injetado pelo gateway nas rotas internas (defesa em profundidade). */
   internalToken: string | undefined
 }
@@ -122,7 +131,17 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           if (account?.status !== 'active') return { valid: false }
           if (body.profileId === null) return { valid: true, name: account.firstName }
           const [profile] = await deps.profiles.listActiveByIds([body.profileId])
-          if (!profile || profile.accountUserId !== account.id) return { valid: false }
+          if (!profile) return { valid: false }
+          // O outro adulto da família só vale quando quem pergunta pede (`familyAdult`: a vaga da
+          // oficina, no live do Members). O Institutions segue com a dona da conta do perfil.
+          if (
+            profile.accountUserId !== account.id &&
+            !(
+              body.familyAdult === true &&
+              (await deps.familySelection?.canSelectProfile(account.id, profile.id, new Date()))
+            )
+          )
+            return { valid: false }
           // `name` segue o nome público (as oficinas); `fullName` é o nome que os pais cadastraram
           // (lote 14: a inscrição pelo código mostra a criança pelo nome na autorização).
           return { valid: true, name: profile.displayName, fullName: profile.name }
@@ -131,40 +150,9 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           body: t.Object({
             accountId: t.String({ format: 'uuid' }),
             profileId: t.Union([t.String({ format: 'uuid' }), t.Null()]),
+            familyAdult: t.Optional(t.Boolean()),
           }),
         },
-      )
-      // Lote 19 (Famílias e Escolas, contrato `lote-19-area.md`, seção 7): a idade em anos de cada
-      // perfil, para a área da instituição (as listas e a ficha). Só o consumidor `institutions`
-      // alcança na borda. Lê pela PK (`listActiveByIds`, a mesma do `/ownership`); a idade é
-      // `ageOnDay` no dia de São Paulo. Perfil arquivado, inexistente ou sem nascimento → `null`.
-      // ⚠️ Nunca a data, o nome, a conta ou o apelido: só `profileId` e `age`.
-      .post(
-        '/profiles/ages',
-        async ({ body, headers, set }) => {
-          requireInternalToken(headers, deps.internalToken)
-          set.headers['cache-control'] = 'private, no-store'
-          const request = parseProfileAgesRequest(body)
-          if (!request) {
-            set.status = 400
-            return { error: { code: 'VALIDATION_ERROR', message: 'Peça de 1 a 60 perfis.' } }
-          }
-          const found = await deps.profiles.listActiveByIds(request.profileIds)
-          const today = saoPauloDayKey(new Date())
-          const ages = new Map(
-            found.map((profile) => [
-              profile.id.toLowerCase(),
-              profile.birthDate ? ageOnDay(profile.birthDate, today) : null,
-            ]),
-          )
-          return {
-            ages: request.profileIds.map((profileId) => ({
-              profileId,
-              age: ages.get(profileId) ?? null,
-            })),
-          }
-        },
-        { body: t.Object({ profileIds: t.Optional(t.Unknown()) }) },
       )
       .get(
         '/teacher-recipients',
@@ -322,6 +310,12 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       .use(
         internalProfileIdentitiesRoutes({
           profiles: deps.profiles,
+          internalToken: deps.internalToken,
+        }),
+      )
+      .use(
+        internalProfileAgeBandsRoutes({
+          read: deps.readProfileAgeBands,
           internalToken: deps.internalToken,
         }),
       )

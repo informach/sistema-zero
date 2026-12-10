@@ -17,6 +17,7 @@ import {
 import { admitRegionalProjectAssets } from '../core/pintaRegionalProjectAdmission'
 import { buildProAssetBundle } from '../core/proAssets'
 import { digestProAssistance, getProAssistance } from '../core/proAssistance'
+import { withoutProjectSession } from '../core/projectSession'
 import type { ProjectTree } from '../core/proProject'
 import type { ProEngineInventory } from '../modes/pro/proEngineCopies'
 import { proHistoryRecorder } from './proHistoryRecorder'
@@ -598,7 +599,7 @@ async function saveApplication(
         'A edição aplicada não está mais aberta nesta sessão. Reabra a cópia preservada antes de continuar.',
       )
     }
-    await adapter.save(project)
+    await adapter.save(withoutProjectSession(project))
     const saved = readLocalRevision(project)?.lineage.saved.has(record.operationId)
     if (!saved) throw new Error('A aplicação ainda aguarda confirmação local.')
     receipt.status = 'saved'

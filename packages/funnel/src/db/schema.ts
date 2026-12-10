@@ -50,7 +50,9 @@ import type { LeadOriginV1 } from '../lib/lead-origin'
 import type { QuizAnswers } from '../lib/quiz-types'
 import type { CheckoutPlan } from '../server/checkout-plan'
 import {
+  WORKSHOP_CANCELLATION_STATES,
   WORKSHOP_WITHDRAWAL_STATES,
+  type WorkshopCancellationState,
   type WorkshopWithdrawalLine,
   type WorkshopWithdrawalState,
 } from '../server/family-order/workshop-withdrawal-types'
@@ -937,6 +939,44 @@ export const workshopWithdrawals = funil.table(
       sql`(${t.state} = 'requested') = (${t.withdrawnAt} is null)`,
     ),
     check('workshop_withdrawals_attempts_check', sql`${t.attempts} >= 0`),
+  ],
+)
+
+/**
+ * A devolução das compras da turma cancelada por não formar (técnica 08, seção 11): uma operação
+ * por componente pago, com as devoluções de cada pagamento (`workshop-cancellation.ts`).
+ */
+export const workshopCancellationRefunds = funil.table(
+  'workshop_cancellation_refunds',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    cohortId: uuid('cohort_id').notNull(),
+    canceledAt: timestamp('canceled_at', { withTimezone: true }).notNull(),
+    state: text('state').$type<WorkshopCancellationState>().notNull(),
+    lines: jsonb('lines').$type<WorkshopWithdrawalLine[]>().notNull(),
+    note: text('note'),
+    attempts: integer('attempts').notNull().default(0),
+    retryAt: timestamp('retry_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('workshop_cancellation_refunds_component_uq').on(t.orderId, t.componentId),
+    index('workshop_cancellation_refunds_due_idx')
+      .on(t.retryAt)
+      .where(sql`${t.state} = 'refunding'`),
+    check(
+      'workshop_cancellation_refunds_state_check',
+      sql`${t.state} in (${sqlList(WORKSHOP_CANCELLATION_STATES)})`,
+    ),
+    check(
+      'workshop_cancellation_refunds_lines_check',
+      sql`jsonb_typeof(${t.lines}) = 'array' and jsonb_array_length(${t.lines}) > 0`,
+    ),
+    check('workshop_cancellation_refunds_attempts_check', sql`${t.attempts} >= 0`),
   ],
 )
 

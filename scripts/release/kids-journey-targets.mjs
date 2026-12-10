@@ -24,6 +24,10 @@ export const kidsJourneyTargets = Object.freeze({
   }),
 })
 
+/** O alvo de staging da onda Auth/Members (o nome ficou da Jornada Kids; o bootstrap saiu no lote FC2). */
+export const stagingJourney = kidsJourneyTargets.staging
+export const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/
+
 /** Existing staging callers keep their target; production always requires its literal name. */
 export function resolveKidsJourneyTarget(target = 'staging') {
   if (typeof target !== 'string' || !Object.hasOwn(kidsJourneyTargets, target))

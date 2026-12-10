@@ -13,8 +13,6 @@ import {
 } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { ConsumeAiUsageService } from '../../../application/ai-usage/consume-ai-usage.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
 import type { StudioAiAccountService } from '../../../application/ai-usage/studio-ai-account.service'
@@ -25,7 +23,7 @@ import type { GetAvatarService } from '../../../application/avatar/get-avatar.se
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
 import type { GetGuardianChildrenStatsService } from '../../../application/children-stats/get-guardian-children-stats.service'
-import type { CodePlanPayersService } from '../../../application/code-plan-payers/code-plan-payers.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
@@ -49,10 +47,7 @@ import type { LearningCourseRequest } from '../../../application/learning/learni
 import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
-import {
-  AI_CHAT_OFF_MESSAGE,
-  type ParentControlsService,
-} from '../../../application/parent-controls/parent-controls.service'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import type { ParentReportPrefsService } from '../../../application/parent-report/report-prefs.service'
 import type { NativeOwnPersonaService } from '../../../application/persona/native-own-persona.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
@@ -74,11 +69,15 @@ import type { TeacherThreadsService } from '../../../application/teacher-threads
 import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
+import { CourseMovedError } from '../../../domain/course/course.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
+import { LEGACY_ADULT_SUFFIX } from '../../../domain/journey-unification/course-equivalence'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import type { RoomState } from '../../../domain/room/room-catalog'
 import type { LearningCourseExecution } from '../../../learning-course-execution.composition'
 import {
@@ -87,6 +86,8 @@ import {
   isPrivilegedActor,
   resolveAccountId,
   resolveAdultLearnerId,
+  resolveCourseSession,
+  resolveDeliveryCourseSession,
   resolveStudentName,
   resolveStudioFreeActor,
   resolveUserId,
@@ -102,7 +103,6 @@ import {
   AvatarsBatchQuery,
   CertificateParams,
   ChildrenStatsQuery,
-  CodePlanPayersBody,
   CourseListQuery,
   CourseRatingBody,
   EbookResolveParams,
@@ -143,15 +143,35 @@ import {
   ZappyQuestionParams,
 } from '../dtos'
 import type { LearnerSubjectFactory } from '../learner-subject'
-import { learningExecutionRequest } from '../learning-execution-request'
-import { ownPersonaActor } from '../own-persona-actor'
+import {
+  learningExecutionRequest,
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
+import { ownPersonaActor, ownPersonaReadActor } from '../own-persona-actor'
 import { resolveParentActor as parentActor } from '../parent-actor'
+import { withCreationSource } from './creations.routes'
 
 export interface MembersRoutesDeps {
+  /**
+   * Virada, lote V6: a fonte global das criações. A resposta de `/members/access` (a leitura que
+   * toda página de ferramenta faz) leva `creationSource` fora do `legacy`; em `legacy`, a de sempre.
+   */
+  creationSource?: CreationSourceModeReader
+  /**
+   * Jornada única (J7): a cópia antiga `-adulto` que mudou para o canônico depois da conversão do
+   * histórico. Ausente (testes antigos), nada muda.
+   */
+  journeyCopies?: {
+    movedJourneyCopy(
+      slug: string,
+    ): Promise<{ courseSlug: string; lessons: Record<string, string> } | null>
+  }
   ownGamification?: NativeOwnGamificationService
   persona?: NativeOwnPersonaService
   /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
   learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
   execution: Pick<
     LearningExecutionService,
     | 'open'
@@ -171,7 +191,7 @@ export interface MembersRoutesDeps {
     collection: Pick<LearningCourseExecution['collection'], 'list'>
     courses: Pick<
       LearningCourseExecution['courses'],
-      'detail' | 'progress' | 'rating' | 'saveRating'
+      'detail' | 'schoolDetail' | 'progress' | 'rating' | 'saveRating'
     >
     certificates: Pick<
       LearningCourseExecution['certificates'],
@@ -192,18 +212,14 @@ export interface MembersRoutesDeps {
   usageTime?: UsageTimeService
   moradaHouse?: MoradaHouseService
   buyMoradaPiece?: BuyMoradaPieceService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha ganhado). */
+  adultTools?: AdultToolGate
   studioAiAccount?: StudioAiAccountService
   studioAiUsage?: StudioAiUsageService
   studioBuilder?: StudioBuilderService
   listMyCourses: ListMyCoursesService
   listCatalog: ListCatalogService
   accessCheck: AccessCheckService
-  /**
-   * Lote 16: as contas que pagam o plano pelo código (rota interna do `institutions`). Sem ele
-   * (testes antigos), a rota responde 404.
-   */
-  codePlanPayers?: CodePlanPayersService
   getMyCourse: GetMyCourseService
   resolveAttachment: GetAttachmentDownloadService
   recordMaterialDownload: RecordMaterialDownloadService
@@ -260,6 +276,24 @@ export interface MembersRoutesDeps {
  * O `onTransform` confirma (em prod) que a chamada veio do gateway (token interno)
  * ANTES da validação do corpo/params — 401 antes de 422, espelhando o HMAC dos webhooks.
  */
+/**
+ * Jornada única (J7): no Família, o endereço da cópia antiga `-adulto` leva ao curso canônico
+ * depois da conversão do histórico (a aula pelo mapa da prova; sem par, o curso).
+ */
+async function assertCopyNotMoved(deps: MembersRoutesDeps, slug: string, lessonId?: string) {
+  // As cópias da Jornada têm o sufixo `-adulto` (seed e cópia para o adulto): os outros cursos não
+  // pagam a consulta.
+  if (!slug.endsWith(LEGACY_ADULT_SUFFIX)) return
+  const moved = await deps.journeyCopies?.movedJourneyCopy(slug)
+  if (!moved) return
+  const lesson = lessonId
+    ? Object.entries(moved.lessons).find(
+        ([legacy]) => legacy.toLowerCase() === lessonId.toLowerCase(),
+      )?.[1]
+    : undefined
+  throw new CourseMovedError(moved.courseSlug, lesson)
+}
+
 export function membersRoutes(deps: MembersRoutesDeps) {
   const ownPersona = () => {
     if (!deps.persona) throw new LearningIdentityUnavailableError()
@@ -272,18 +306,20 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   const gamificationActor = (
     headers: Record<string, string | undefined>,
     audience?: 'kids' | 'adult',
+    /** Só as leituras aceitam a sessão de suporte na área da criança (`ownPersonaReadActor`). */
+    use: 'read' | 'write' = 'write',
   ) => {
     resolveUserId(headers)
-    const actor = ownPersonaActor(headers)
+    const actor = use === 'read' ? ownPersonaReadActor(headers) : ownPersonaActor(headers)
     if (actor.kind === 'learner_profile' && audience === 'adult')
       throw new AccessDeniedError('Use a gamificação do perfil de estudo.')
     return actor
   }
   const learningRequest = (headers: Record<string, string | undefined>) =>
-    learningExecutionRequest(headers, deps.learnerSubject)
+    nativeLearningExecutionRequest(headers, deps.learnerSubject, deps.schoolLearningRequest)
   const courseRequest = (headers: Record<string, string | undefined>): LearningCourseRequest => {
     // A identidade vem primeiro: pedido sem `x-auth-user-id` é 401, não indisponibilidade (503).
-    const request = learningRequest(headers)
+    const request = learningExecutionRequest(headers, deps.learnerSubject)
     const expires = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
     if (!expires.success) throw new LearningIdentityUnavailableError()
     return {
@@ -291,9 +327,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       actor: {
         ...request.actor,
         sessionExpiresAt: expires.data,
-        ...(headers['x-auth-kids-context'] === 'parent'
-          ? { parentSessionId: headers['x-auth-kids-session-id'] }
-          : {}),
+        // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
+        session: resolveCourseSession(headers),
       },
     }
   }
@@ -314,7 +349,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
     }
     if (isPrivilegedActor(headers)) return
-    const access = await deps.accessCheck.execute(resolveAccountId(headers), ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      resolveAccountId(headers),
+      ['estudio-completo'],
+      headers['x-auth-kids-context'] === 'student' ? resolveUserId(headers) : undefined,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -366,7 +405,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   }) => {
     if (actor.audience === 'adult') return assertAdultCreativeAccess(deps, actor, 'studio')
     if (actor.privileged) return
-    const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      actor.accountId,
+      ['estudio-completo'],
+      actor.userId,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -440,24 +483,6 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: t.Object({ userId: t.String({ format: 'uuid' }) }) },
       )
-      // Lote 16: "destas contas, quais pagam o plano pelo código?" Só o `institutions` (a borda
-      // re-injeta o `x-consumer-id` autenticado pelo HMAC), com o token interno configurado. A
-      // resposta é o subconjunto pedido, sem nada do plano.
-      .post(
-        '/internal/families/code-plan-payers',
-        async ({ headers, body, set }) => {
-          if (!deps.internalToken || headers['x-consumer-id'] !== 'institutions') {
-            set.status = 403
-            return { error: { code: 'FORBIDDEN', message: 'Consumidor não permitido.' } }
-          }
-          if (!deps.codePlanPayers) {
-            set.status = 404
-            return { error: { code: 'NOT_FOUND', message: 'Página não encontrada' } }
-          }
-          return deps.codePlanPayers.execute(body.accountIds)
-        },
-        { body: CodePlanPayersBody },
-      )
       .get('/commerce/access', async ({ headers }) => ({
         items: await deps.accessCheck.commerceAccess(resolveAccountId(headers)),
       }))
@@ -469,52 +494,59 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // JWT p/ o app do aluno consumir num Server Component.
       .get(
         '/access',
-        async ({ headers, query }) => {
-          // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
-          // recebem `false` EXPLÍCITO — em vez de sumir e o chamador não distinguir
-          // "sem acesso" de "ref descartada".
-          const requested = splitRequestedRefs(query.refs)
-          // Passe livre da equipe (mesma régua dos cursos): superadmin/admin/staff acessam
-          // TODO produto vendável (ex.: o Estúdio Completo) sem matrícula — testar/verificar
-          // o Kids como um aluno comprador. O `x-auth-user-role` é confiável (gateway).
-          if (isPrivilegedActor(headers)) {
-            const access: Record<string, boolean> = {}
-            for (const ref of requested) access[ref] = true
-            return { access }
-          }
-          const valid = parseAccessRefs(query.refs)
-          const audience = query.audience ?? 'kids'
-          const result = await deps.accessCheck.execute(
-            resolveAccountId(headers),
-            valid.map((ref) => creativeToolAccessRef(ref, audience)),
-          )
-          const validSet = new Set(valid)
-          const access: Record<string, boolean> = {}
-          // ⚠️ A chave-mestra (`all_courses`/`all_kids_courses`) é SÓ para CURSOS (decisão
-          // do usuário). Esta rota gateia PRODUTOS NÃO-CURSO vendidos à parte (Estúdio,
-          // e refs de comunidade), que exigem o PRÓPRIO acesso (`community`/matrícula
-          // específica) — por isso NÃO aplicamos a chave-mestra aqui. (O acesso a curso
-          // continua honrando a chave-mestra, mas pelo caminho do curso, não por esta rota.)
-          for (const ref of requested) {
-            access[ref] =
-              validSet.has(ref) &&
-              (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
-                result.communities.includes(creativeToolAccessRef(ref, audience)))
-          }
-          // P1-03: sombra só na sessão da própria criança, depois de decidida a resposta antiga.
-          if (
-            audience === 'kids' &&
-            headers['x-auth-kids-context'] === 'student' &&
-            headers['x-auth-impersonator-id'] === undefined
-          ) {
-            try {
-              deps.accessShadow?.observeTools(resolveUserId(headers), access)
-            } catch {
-              // A sombra nunca muda a resposta antiga (identidade incompleta só não é observada).
-            }
-          }
-          return { access }
-        },
+        async ({ headers, query }) =>
+          withCreationSource(
+            deps.creationSource,
+            (async (): Promise<{ access: Record<string, boolean> }> => {
+              // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
+              // recebem `false` EXPLÍCITO — em vez de sumir e o chamador não distinguir
+              // "sem acesso" de "ref descartada".
+              const requested = splitRequestedRefs(query.refs)
+              // Passe livre da equipe (mesma régua dos cursos): superadmin/admin/staff acessam
+              // TODO produto vendável (ex.: o Estúdio Completo) sem matrícula — testar/verificar
+              // o Kids como um aluno comprador. O `x-auth-user-role` é confiável (gateway).
+              if (isPrivilegedActor(headers)) {
+                const access: Record<string, boolean> = {}
+                for (const ref of requested) access[ref] = true
+                return { access }
+              }
+              const valid = parseAccessRefs(query.refs)
+              const audience = query.audience ?? 'kids'
+              const result = await deps.accessCheck.execute(
+                resolveAccountId(headers),
+                valid.map((ref) => creativeToolAccessRef(ref, audience)),
+                audience === 'kids' && headers['x-auth-kids-context'] === 'student'
+                  ? resolveUserId(headers)
+                  : undefined,
+              )
+              const validSet = new Set(valid)
+              const access: Record<string, boolean> = {}
+              // ⚠️ A chave-mestra (`all_courses`/`all_kids_courses`) é SÓ para CURSOS (decisão
+              // do usuário). Esta rota gateia PRODUTOS NÃO-CURSO vendidos à parte (Estúdio,
+              // e refs de comunidade), que exigem o PRÓPRIO acesso (`community`/matrícula
+              // específica) — por isso NÃO aplicamos a chave-mestra aqui. (O acesso a curso
+              // continua honrando a chave-mestra, mas pelo caminho do curso, não por esta rota.)
+              for (const ref of requested) {
+                access[ref] =
+                  validSet.has(ref) &&
+                  (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
+                    result.communities.includes(creativeToolAccessRef(ref, audience)))
+              }
+              // P1-03: sombra só na sessão da própria criança, depois de decidida a resposta antiga.
+              if (
+                audience === 'kids' &&
+                headers['x-auth-kids-context'] === 'student' &&
+                headers['x-auth-impersonator-id'] === undefined
+              ) {
+                try {
+                  deps.accessShadow?.observeTools(resolveUserId(headers), access)
+                } catch {
+                  // A sombra nunca muda a resposta antiga (identidade incompleta só não é observada).
+                }
+              }
+              return { access }
+            })(),
+          ),
         { query: AccessQuery },
       )
       // Teto de PERFIS (kids) da CONTA — o app dos pais usa p/ travar o botão
@@ -545,21 +577,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               body.feature.startsWith('pensa') ? 'pensa' : 'studio',
             )
           }
-          // Conversa com IA desligada pelos pais: recusa de DOMÍNIO, como a cota (o BFF mostra o
-          // recado e não chama o provedor). Nada é consumido.
-          if (
-            query.audience !== 'adult' &&
-            deps.parentControls &&
-            !(await deps.parentControls.aiChatAllowed({
-              userId: resolveUserId(headers),
-              accountId: resolveAccountId(headers),
-              privileged: isPrivilegedActor(headers),
-            }))
-          ) {
+          // Conversa com IA desligada pelos pais ou pela regra do Zappy da escola (E6): recusa de
+          // DOMÍNIO, como a cota (o BFF mostra o recado e não chama o provedor). Nada é consumido.
+          // O escopo diz quem desligou (`parent` ou `school`), e a frase vai junto.
+          const blocked =
+            query.audience !== 'adult' && deps.parentControls
+              ? await deps.parentControls.aiChatBlock({
+                  userId: resolveUserId(headers),
+                  accountId: resolveAccountId(headers),
+                  privileged: isPrivilegedActor(headers),
+                })
+              : null
+          if (blocked) {
             const credits = await deps.aiCredits.execute(resolveAccountId(headers), false)
             return {
               allowed: false,
-              scope: 'parent' as const,
+              scope: blocked.by,
+              message: blocked.message,
               usedDay: credits.dayLimit - credits.dayRemaining,
               usedMonth: credits.monthLimit - credits.monthRemaining,
               credits,
@@ -584,10 +618,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             if (
               headers['x-auth-kids-context'] ||
               resolveUserId(headers) !== resolveAccountId(headers) ||
-              !deps.adultJourney
+              !deps.adultTools
             )
               throw new AccessDeniedError('Use sua conta adulta.')
-            await deps.adultJourney.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
+            await deps.adultTools.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
           }
           return deps.aiCredits.execute(resolveAccountId(headers), isPrivilegedActor(headers))
         },
@@ -618,8 +652,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           assertMemberShellConsumer(headers['x-consumer-id'])
           await zappyActorAccess(body.actor)
           // Pergunta nova só com a conversa liberada pelos pais (completar a já aceita segue).
-          if (deps.parentControls && !(await deps.parentControls.aiChatAllowed(body.actor)))
-            throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
+          const refusal = deps.parentControls
+            ? await deps.parentControls.aiChatRefusal(body.actor)
+            : null
+          if (refusal) throw new AccessDeniedError(refusal)
           return zappy().reserve({
             userId: body.actor.userId,
             accountId: body.actor.accountId,
@@ -696,7 +732,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, query, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           return ownGamification().me(
-            gamificationActor(headers, query.audience),
+            gamificationActor(headers, query.audience, 'read'),
             query.audience,
             query.ranking === 'true',
           )
@@ -778,7 +814,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, query, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           return ownGamification().missions(
-            gamificationActor(headers, query.audience),
+            gamificationActor(headers, query.audience, 'read'),
             query.audience,
           )
         },
@@ -903,7 +939,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Estado: equipado + catálogo (owned/locked/price) + saldo Zappy (a lojinha).
       .get(
         '/avatar',
-        async ({ headers, query }) => ownPersona().avatar(ownPersonaActor(headers), query.audience),
+        async ({ headers, query }) =>
+          ownPersona().avatar(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       // Compra uma peça PAGA com moedas (idempotente; já possuída → no-op; sem saldo → 402).
@@ -950,7 +987,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             (resolveUserId(headers) !== resolveAccountId(headers) || headers['x-auth-kids-context'])
           )
             throw new AccessDeniedError('Use sua conta adulta.')
-          return deps.getPublicProfile.execute(params.profileId, query.audience ?? 'kids')
+          return deps.getPublicProfile.execute(
+            params.profileId,
+            query.audience ?? 'kids',
+            // Trilhas por faixa (G1): quem vê (a criança fora do ranking não vê a posição).
+            headers['x-auth-user-id'] ? resolveUserId(headers) : undefined,
+          )
         },
         { params: PublicProfileParams, query: AudienceQuery },
       )
@@ -990,7 +1032,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
       .get(
         '/house',
-        async ({ headers, query }) => ownPersona().house(ownPersonaActor(headers), query.audience),
+        async ({ headers, query }) =>
+          ownPersona().house(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       .put(
@@ -1042,7 +1085,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // ── Quarto virtual (decore-do-seu-jeito) — recurso do PRÓPRIO perfil ────
       .get(
         '/room',
-        async ({ headers, query }) => ownPersona().room(ownPersonaActor(headers), query.audience),
+        async ({ headers, query }) =>
+          ownPersona().room(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       // Salva o quarto montado (canonicalizado contra o inventário; só itens possuídos).
@@ -1081,15 +1125,27 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: ChildrenStatsQuery },
       )
-      // Controles por criança: sessão parental atual e manage_consents revalidados no Auth.
+      // Controles por criança: sessão parental atual e manage_consents revalidados no Auth. Lote F:
+      // com vaga numa escola, `school` traz a vaga e a regra do Zappy da escola (ausente sem vaga; a
+      // vaga que não deu para ler vem como `seatUnavailable`, nunca ausente).
       .get(
         '/parents/children/:profileId/controls',
         async ({ headers, params, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          return {
-            controls: await parentControls.read(parentActor(headers), params.profileId),
-          }
+          const { controls, school } = await parentControls.readWithSchool(
+            parentActor(headers),
+            params.profileId,
+          )
+          // Trilhas por faixa (G1): o padrão do ranking pela faixa da idade (`controls.ranking`
+          // nulo) e, desde 07/12/2026, se o Zappy está hoje nas ferramentas (só os booleanos).
+          const [rankingDefault, zappyInTools] = await Promise.all([
+            parentControls.rankingDefault(params.profileId),
+            parentControls.zappyInTools(params.profileId),
+          ])
+          return school
+            ? { controls, rankingDefault, zappyInTools, school }
+            : { controls, rankingDefault, zappyInTools }
         },
         { params: ParentChildParams },
       )
@@ -1098,9 +1154,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params, body, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          return {
-            controls: await parentControls.save(parentActor(headers), params.profileId, body),
-          }
+          const controls = await parentControls.save(parentActor(headers), params.profileId, body)
+          return { controls, rankingDefault: await parentControls.rankingDefault(params.profileId) }
         },
         { params: ParentChildParams, body: ParentControlsBody },
       )
@@ -1147,8 +1202,24 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       })
       .get(
         '/courses/:slug',
-        ({ headers, params, query }) =>
-          deps.courseExecution.courses.detail(courseRequest(headers), params.slug, query.audience),
+        async ({ headers, params, query }) => {
+          // C2: the badge projects the course only through the school source (the institution
+          // contract seat), never through an account license. Adult audience is never school.
+          if (headers['x-auth-kids-context'] === 'school') {
+            if (query.audience === 'adult' || !deps.schoolLearningRequest)
+              throw new LearningIdentityUnavailableError()
+            return deps.courseExecution.courses.schoolDetail(
+              deps.schoolLearningRequest(headers),
+              params.slug,
+            )
+          }
+          if (query.audience === 'adult') await assertCopyNotMoved(deps, params.slug)
+          return deps.courseExecution.courses.detail(
+            courseRequest(headers),
+            params.slug,
+            query.audience,
+          )
+        },
         { params: SlugParams, query: AudienceQuery },
       )
       .get(
@@ -1196,6 +1267,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/courses/:slug/lessons/:lessonId',
         async ({ headers, params, query }) => {
+          if (query.audience === 'adult')
+            await assertCopyNotMoved(deps, params.slug, params.lessonId)
           return deps.execution.open(
             learningRequest(headers),
             params.slug,
@@ -1222,14 +1295,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         '/internal/material-downloads',
         async ({ headers, body }) => {
           assertMemberShellConsumer(headers['x-consumer-id'])
-          const { actor, requesterAccountId, ...command } = body,
+          const { actor, requesterAccountId, session, ...command } = body,
             captured = LearningCourseDeliveryActorSchema.parse(actor)
           if (
             (captured.kind === 'learner_profile' ? captured.actor.userId : captured.accountId) !==
             requesterAccountId
           )
             throw new AccessDeniedError()
-          const request = await deps.courseExecution.materialActors.resolve(captured)
+          // Revisão da A4: a sessão verificada pelo BFF decide onde o curso vale, como nos caminhos
+          // com os cabeçalhos da sessão (a trilha do Escola e o canônico da Jornada no Família).
+          const request = await deps.courseExecution.materialActors.resolve(
+            captured,
+            resolveDeliveryCourseSession(captured.kind, session),
+          )
           return deps.courseExecution.downloads.material(request, {
             ...command,
             readReceipt: LearningOwnReadReceiptSchema.parse(command.readReceipt),

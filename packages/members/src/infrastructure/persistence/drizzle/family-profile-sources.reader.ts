@@ -8,7 +8,13 @@ import {
 import { and, eq, gt, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { Database } from './db'
-import { accessGrantSources, accessGrants, entitlements, profileAllocations } from './schema'
+import {
+  accessGrantSources,
+  accessGrants,
+  courses,
+  entitlements,
+  profileAllocations,
+} from './schema'
 
 /**
  * Snapshot read-only das fontes confirmadas da família com capacidade de perfis: vagas ativas e
@@ -132,6 +138,22 @@ export class DrizzleFamilyProfileSourcesReader {
               or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
             ),
           )
+        const courseIds = [
+          ...new Set(
+            grants.flatMap((grant) => {
+              const resource = ResourceRefSchema.parse(grant.resource)
+              return resource.kind === 'course' ? [resource.courseId] : []
+            }),
+          ),
+        ]
+        deadline()
+        const courseTitles = courseIds.length
+          ? await tx
+              .select({ courseId: courses.id, title: courses.title })
+              .from(courses)
+              .where(inArray(courses.id, courseIds))
+          : []
+        deadline()
         const views = pageSources.flatMap((source) => {
           if (source.profileCapacity === null) return []
           const own = grants.filter(
@@ -153,6 +175,11 @@ export class DrizzleFamilyProfileSourcesReader {
           return [
             FamilyProfileSourceViewSchema.parse({
               source: { kind: source.kind, id: source.id, version: source.version },
+              courseTitles: courseTitles.filter((course) =>
+                [...resources.values()].some(
+                  (ref) => ref.kind === 'course' && ref.courseId === course.courseId,
+                ),
+              ),
               profileCapacity: source.profileCapacity,
               allocated:
                 allocations.find((row) => row.kind === source.kind && row.id === source.id)

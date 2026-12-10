@@ -90,9 +90,15 @@ export async function andar3d(page: Page, x: number, z: number) {
       const nota = (vx * dx + vz * dz) / d
       if (!melhor || nota > melhor.nota) melhor = { nota, teclas: [...teclas] }
     }
-    for (const t of melhor?.teclas ?? []) await page.keyboard.down(t)
-    await page.waitForTimeout(Math.max(40, Math.min(250, (d / 4) * 1000)))
-    for (const t of melhor?.teclas ?? []) await page.keyboard.up(t)
+    // Envie o acorde junto. Esperar a resposta de cada tecla deixava uma seta andar
+    // sozinha por centenas de ms sob carga, tirando o herói da ponte na volta.
+    const teclas = melhor?.teclas ?? []
+    try {
+      await Promise.all(teclas.map((tecla) => page.keyboard.down(tecla)))
+      await page.waitForTimeout(Math.max(40, Math.min(250, (d / 4) * 1000)))
+    } finally {
+      await Promise.all(teclas.map((tecla) => page.keyboard.up(tecla)))
+    }
   }
   const p = await ilha(page)
   throw new Error(`não chegou a (${x}, ${z}): parou em (${p.x}, ${p.z})`)

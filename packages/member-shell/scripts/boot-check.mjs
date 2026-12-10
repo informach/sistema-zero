@@ -13,6 +13,12 @@
  */
 const prod = process.env.NODE_ENV === 'production'
 const requireCreationCleanup = process.argv.includes('--require-creation-cleanup')
+// O app que sobe vem do CMD do Dockerfile (`--app=@sistemazero/escola`). Sem ele (ou com um nome
+// fora do formato), vale o nome histórico do Família.
+const appArgument = process.argv.find((arg) => arg.startsWith('--app='))?.slice('--app='.length)
+const appName = /^@sistemazero\/[a-z0-9-]+$/.test(appArgument ?? '')
+  ? appArgument
+  : '@sistemazero/familia'
 const problems = []
 
 const hs256 = process.env.JWT_HS256_SECRET?.trim()
@@ -61,7 +67,7 @@ if (prod) {
 }
 
 if (problems.length > 0) {
-  console.error(`@sistemazero/familia: env de boot inválida — ${problems.join('; ')}`)
+  console.error(`${appName}: env de boot inválida — ${problems.join('; ')}`)
   process.exit(1)
 }
 

@@ -5,6 +5,7 @@ import type {
 import { GuardianCoverageResponseSchema } from '@sistemazero/core/access-rights'
 import {
   ActivityCatalogueLibraryPageSchema,
+  activityBandFilterOf,
   type GuardianCataloguePage,
   type GuardianCatalogueQuerySchema,
 } from '@sistemazero/core/activity-attempts'
@@ -72,7 +73,7 @@ export async function guardianCataloguePage(
   profileIds: readonly string[],
   query: z.infer<typeof GuardianCatalogueQuerySchema>,
 ): Promise<GuardianCataloguePage> {
-  const { libraryId, ...page } = query
+  const { libraryId, band, bandMode, ...page } = query
   if (libraryId) {
     if (
       !(await guardianLibraryCovered(deps.coverage, current.actor, profileIds, libraryId, current))
@@ -80,7 +81,12 @@ export async function guardianCataloguePage(
       throw new ActivityAccessDeniedError()
     const library = await deps.catalogue.library(current, libraryId)
     if (!library) throw attemptErrors.notFound()
-    const activities = await deps.catalogue.activities(current, libraryId, page)
+    const activities = await deps.catalogue.activities(
+      current,
+      libraryId,
+      page,
+      activityBandFilterOf({ band, bandMode }),
+    )
     current.assertCurrent()
     return { kind: 'activities', libraryId, page: activities }
   }

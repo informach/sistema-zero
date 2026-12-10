@@ -1,0 +1,526 @@
+import { randomUUID } from 'node:crypto'
+import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
+import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import postgres from 'postgres'
+import { z } from 'zod'
+import {
+  type DrainingRoom,
+  type DrainReport,
+  NodeDrainService,
+} from './application/operations/drain-node.service'
+import { NodeRoutingService } from './application/operations/node-routing.service'
+import {
+  CHECKPOINT_FORMAT_VERSION,
+  JOURNAL_FORMAT_VERSION,
+} from './application/recovery/checkpoint.service'
+import { RoomRecoveryService } from './application/recovery/recover-room.service'
+import { RoomService } from './application/rooms/room.service'
+import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
+import type { CheckpointBlobStore } from './domain/ports/checkpoint-blob-store.port'
+import type { HostingPolicy } from './domain/ports/hosting-policy.port'
+import type { PresenceStore } from './domain/ports/presence-store.port'
+import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
+import type { RoomOriginResolver } from './domain/ports/room-origin-resolver.port'
+import { RoomRefusal } from './domain/room-refusal'
+import {
+  type RoomRecoveryStorage,
+  RoomRuntimeFactory,
+} from './infrastructure/colyseus/room-runtime-factory'
+import { createRoomsServer, type RoomGateway } from './infrastructure/colyseus/server'
+import type { Env } from './infrastructure/config/env'
+import { DurableRoomArtifacts } from './infrastructure/origin/durable-room-artifacts'
+import { RoomOriginRouter } from './infrastructure/origin/room-origin.router'
+import { SavedProjectResolver } from './infrastructure/origin/saved-project.resolver'
+import { SavedProjectArtifacts } from './infrastructure/origin/saved-project-artifacts'
+import { roomOriginKey } from './infrastructure/persistence/drizzle/room-origin'
+import type { MultiplayerDatabase } from './infrastructure/persistence/drizzle/transaction'
+import { ConstructionTeamPolicy } from './infrastructure/policy/construction-team.policy'
+import { NodeHeartbeat } from './infrastructure/presence/node-heartbeat'
+import {
+  advertisedNodeAddress,
+  type NodeAnnouncement,
+  NodeRegistry,
+  type NodeState,
+  type TrustedNodeRoute,
+} from './infrastructure/presence/node-registry'
+import { RedisPresenceStore } from './infrastructure/presence/redis'
+import { loadCommittedKernel } from './infrastructure/simulation/committed-kernel'
+import { type KernelPoolOptions, KernelProcessPool } from './infrastructure/simulation/process-pool'
+import { SocketAdmission } from './infrastructure/socket/socket-admission'
+import { FileCheckpointStore } from './infrastructure/storage/file-checkpoint-store'
+import { JournalCipher, parseJournalKeys } from './infrastructure/storage/journal-cipher'
+import { R2CheckpointStore } from './infrastructure/storage/r2-checkpoint-store'
+import { createHttpApi, FORWARDED_HEADER } from './interfaces/http/api'
+
+/** A varredura devolve slots de salas reservadas cujo processo dono nunca chegou. */
+const SWEEP_INTERVAL_MS = 5_000
+/** A cada quanto as regras de projetos salvos sem sala aberta saem da memória. */
+const ARTIFACT_SWEEP_INTERVAL_MS = 30_000
+/** Prazo de um pedido entre os nós (repasse ao dono, retomada pedida, aviso de fim). */
+const PEER_TIMEOUT_MS = 5_000
+/** A retomada pedida a outro nó lê o diário inteiro: prazo maior que o repasse comum. */
+const HANDOFF_TIMEOUT_MS = 30_000
+/** O que o nó que retoma a sala responde (o `RecoveryResult` da MP-23). */
+const HandOffResultSchema = z.object({
+  status: z.enum(['restored', 'closed']),
+  generation: z.number().int().min(1),
+})
+const PRIVATE_JSON = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
+
+export interface MultiplayerApplication {
+  readonly processId: string
+  /** O `nodeBinding` deste processo (o `processId` do Colyseus); existe depois de `start()`. */
+  readonly binding: string | undefined
+  readonly rooms: RoomService
+  readonly runtime: RoomRuntimeStore
+  /** A sala do Colyseus e a troca de reservas; existe depois de `start()`. */
+  readonly gateway: RoomGateway | undefined
+  readonly pool: KernelProcessPool | undefined
+  /** A retomada (6.5); `undefined` sem armazenamento privado (nada durável). */
+  readonly recovery: RoomRecoveryService | undefined
+  start(): Promise<void>
+  /**
+   * Drenagem deste nó (6.6, MP-24): para de aceitar salas e admissões e passa as salas adiante
+   * pelo diário (ou deixa acabar). O desligamento comum (SIGTERM) drena antes de parar.
+   */
+  drain(): Promise<DrainReport>
+  stop(): Promise<void>
+}
+
+export interface MultiplayerOverrides {
+  policy?: HostingPolicy
+  /** Só testes: a fonte da origem (a de produção é o roteador por tipo). */
+  origins?: RoomOriginResolver
+  artifacts?: RoomArtifactSource
+  kernel?: Partial<Pick<KernelPoolOptions, 'entry' | 'maxProcesses' | 'maxRoomsPerProcess'>>
+  /** Só testes: envolve o que a sala grava (banco pendurado ou recusando, por exemplo). */
+  wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
+  clock?: () => Date
+  log?: (event: string, details?: Record<string, unknown>) => void
+  /** Só testes: o armazenamento privado da retomada (o de produção é o bucket do R2). */
+  checkpoints?: CheckpointBlobStore
+  /** Só testes: a presença dos nós (a de produção é o Redis de `MP_REDIS_URL`). */
+  presence?: PresenceStore
+}
+
+/** Pedido entre os nós: só o token interno; a identidade da borda vai quando é repasse. */
+async function peerRequest(
+  route: TrustedNodeRoute,
+  input: {
+    method: string
+    path: string
+    token: string | undefined
+    headers?: Headers
+    body?: unknown
+    timeoutMs?: number
+  },
+): Promise<Response> {
+  const headers: Record<string, string> = { [FORWARDED_HEADER]: '1' }
+  if (input.token) headers['x-internal-token'] = input.token
+  for (const [name, value] of input.headers ?? [])
+    if (name.toLowerCase().startsWith('x-auth-')) headers[name.toLowerCase()] = value
+  if (input.body !== undefined) headers['content-type'] = 'application/json'
+  return fetch(`${route.address}${input.path}`, {
+    method: input.method,
+    headers,
+    body: input.body === undefined ? undefined : JSON.stringify(input.body),
+    redirect: 'error',
+    signal: AbortSignal.timeout(input.timeoutMs ?? PEER_TIMEOUT_MS),
+  })
+}
+
+/** O armazenamento dos objetos da retomada: R2 privado, diretório local fora da produção, ou nada. */
+function checkpointStore(env: Env, override?: CheckpointBlobStore): CheckpointBlobStore | null {
+  if (override) return override
+  if (
+    env.MP_CHECKPOINT_R2_BUCKET &&
+    env.R2_ACCOUNT_ID &&
+    env.R2_ACCESS_KEY_ID &&
+    env.R2_SECRET_ACCESS_KEY
+  )
+    return new R2CheckpointStore({
+      bucket: env.MP_CHECKPOINT_R2_BUCKET,
+      accountId: env.R2_ACCOUNT_ID,
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+    })
+  if (env.MP_CHECKPOINT_DIR && env.NODE_ENV !== 'production')
+    return new FileCheckpointStore(env.MP_CHECKPOINT_DIR)
+  return null
+}
+
+export function createApplication(
+  env: Env,
+  overrides: MultiplayerOverrides = {},
+): MultiplayerApplication {
+  const log = overrides.log ?? (() => {})
+  const client = postgres(env.MP_DATABASE_URL, {
+    max: env.DATABASE_POOL_MAX,
+    onnotice() {},
+    // Prazos do lado do banco; o banco que nem responde é coberto pela posse da sala (LeaseGuard),
+    // que para de confirmar sem esperar a resposta.
+    connect_timeout: 5,
+    connection: {
+      application_name: 'multiplayer',
+      statement_timeout: 5_000,
+      idle_in_transaction_session_timeout: 10_000,
+    },
+  })
+  const db: MultiplayerDatabase = drizzle(client)
+  const processId = randomUUID()
+  // A origem "projeto salvo" (Etapa 6.4): a cópia selada lida nos endereços que o BFF assinou,
+  // conferida e compilada aqui. Sem a base do armazenamento, o tipo fica recusado. A publicação
+  // não tem fonte até a MP-27.
+  const savedArtifacts = new SavedProjectArtifacts()
+  const savedProject = env.MP_SAVED_PROJECT_STORAGE_BASE_URL
+    ? new SavedProjectResolver({
+        storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
+        allowLoopbackHttp: env.NODE_ENV !== 'production',
+        kernelHash: COMMITTED_KERNEL_HASH,
+        compile: compileSavedMultiplayerProject,
+        artifacts: savedArtifacts,
+        onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
+      })
+    : undefined
+  const rooms = new RoomService({
+    db,
+    policy: overrides.policy ?? new ConstructionTeamPolicy(),
+    origins: overrides.origins ?? new RoomOriginRouter({ savedProject }),
+    clock: overrides.clock ?? (() => new Date()),
+    processId,
+  })
+  const baseRuntime = new RoomRuntimeStore({
+    db,
+    clock: overrides.clock ?? (() => new Date()),
+    processId,
+  })
+  const runtime = overrides.wrapRuntimeStore?.(baseRuntime) ?? baseRuntime
+  // A retomada (6.5): objetos cifrados com o anel de chaves próprio do diário (a primeira cifra, as
+  // anteriores decifram). Sem armazenamento ou sem chaves, nada é durável e a sala sem dono fecha.
+  const blobs = checkpointStore(env, overrides.checkpoints)
+  const cipher = env.MP_JOURNAL_KEYS
+    ? new JournalCipher(parseJournalKeys(env.MP_JOURNAL_KEYS))
+    : null
+  const recoveryStorage: RoomRecoveryStorage | undefined =
+    blobs && cipher
+      ? {
+          blobs,
+          cipher,
+          artifacts: new DurableRoomArtifacts({ blobs, cipher, saved: savedArtifacts }),
+        }
+      : undefined
+  // Várias réplicas (6.6, MP-24): presença dos nós no Redis, anúncios assinados. Sem Redis, este
+  // processo é a única rota (como até a 6.5).
+  const allowLoopback = env.NODE_ENV !== 'production'
+  const presence =
+    overrides.presence ??
+    (env.MP_REDIS_URL ? new RedisPresenceStore(env.MP_REDIS_URL, env.MP_REDIS_NAMESPACE) : null)
+  const registry =
+    presence && env.MP_NODE_REGISTRY_KEY
+      ? new NodeRegistry({ store: presence, secret: env.MP_NODE_REGISTRY_KEY, allowLoopback })
+      : null
+  const release = env.MP_RELEASE ?? env.RAILWAY_DEPLOYMENT_ID ?? 'local'
+  let binding: (() => string) | undefined
+  let heartbeat: NodeHeartbeat | undefined
+  let started = false
+  let draining = false
+  let drained: Promise<DrainReport> | undefined
+  const accepting = () => started && !draining && (!heartbeat || heartbeat.fresh)
+  const routing = new NodeRoutingService({
+    store: baseRuntime,
+    registry,
+    self: {
+      node: processId,
+      binding: () => binding?.() ?? '',
+    },
+    clock: overrides.clock ?? (() => new Date()),
+  })
+  let recovery: RoomRecoveryService | undefined
+  let gateway: RoomGateway | undefined
+  let pool: KernelProcessPool | undefined
+  let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
+  // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
+  const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
+  const handle = createHttpApi({
+    rooms,
+    connect: async (actor, input) => {
+      if (!gateway) throw new Error('Sala ainda não está pronta.')
+      const seat = await gateway.connect(actor, input)
+      return {
+        seat,
+        upgradeTicket: admission.issue({
+          jti: randomUUID(),
+          sub: actor.subjectId.toLowerCase(),
+          room: seat.roomId,
+          gen: input.generation,
+          node: seat.processId,
+          sid: seat.sessionId,
+        }),
+      }
+    },
+    onRoomClosed: async (roomId, owner) => {
+      if (owner === 'self') return gateway?.shutdown(roomId, 'host-closed')
+      // O dono é outro nó: o aviso vai a ele (a sala de lá também perceberia na renovação).
+      await peerRequest(owner, {
+        method: 'POST',
+        path: `/internal/v1/rooms/${roomId.toLowerCase()}/shutdown`,
+        token: env.INTERNAL_API_TOKEN,
+        body: {},
+      })
+    },
+    routing: {
+      owner: (roomId) => routing.owner(roomId),
+      socketRoute: (input) => routing.socketRoute(input),
+      forward: async (owner, input) => {
+        try {
+          const response = await peerRequest(owner, {
+            method: input.method,
+            path: input.path,
+            token: env.INTERNAL_API_TOKEN,
+            headers: input.headers,
+            body: input.body,
+          })
+          return new Response(await response.arrayBuffer(), {
+            status: response.status,
+            headers: PRIVATE_JSON,
+          })
+        } catch (error) {
+          log('rooms.forward_failed', { name: error instanceof Error ? error.name : 'unknown' })
+          return new Response(JSON.stringify({ error: { code: 'SERVICE_UNAVAILABLE' } }), {
+            status: 503,
+            headers: PRIVATE_JSON,
+          })
+        }
+      },
+    },
+    accepting,
+    internal: {
+      recover: async (roomId, generation) => {
+        if (!recovery || draining) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        return recovery.recoverRoom(roomId, generation)
+      },
+      shutdown: async (roomId) => {
+        await gateway?.shutdown(roomId, 'host-closed')
+      },
+      drain: (nodeId) => {
+        if (nodeId !== processId) throw new RoomRefusal('STALE_GENERATION')
+        return drainNode()
+      },
+      status: async () => ({
+        node: processId,
+        binding: binding?.() ?? null,
+        release,
+        state: draining ? 'draining' : 'ready',
+        ready: accepting(),
+        rooms: (await gateway?.localRooms()) ?? [],
+        capacity: pool?.capacity ?? 0,
+        kernelHash: pool?.kernelHash ?? null,
+      }),
+    },
+    // O jogo da sala do projeto salvo, só para quem tem lugar (o projeto e as regras conferidos).
+    artifact: async (actor, roomId) => {
+      const origin = await rooms.seatedOrigin(actor, roomId)
+      const artifact = savedArtifacts.artifact(origin)
+      if (!artifact) throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
+      return {
+        project: artifact.project,
+        rules: artifact.rules,
+        declarationRules: artifact.declarationRules,
+      }
+    },
+    internalToken: env.INTERNAL_API_TOKEN,
+    // Pronto = banco respondendo, versão (kernel) carregada e, com várias réplicas, o anúncio
+    // aceito no registro; drenando, não está pronto.
+    ready: async () => {
+      await client`select 1`
+      return accepting()
+    },
+    onError: (error) =>
+      log('http.unexpected_error', {
+        name: error instanceof Error ? error.name : 'unknown',
+      }),
+  })
+  /** O que este nó anuncia, relido a cada batida (capacidade livre reconstruída do que existe). */
+  async function describe(state: NodeState): Promise<NodeAnnouncement> {
+    if (!pool || !gateway || !binding || !env.MP_NODE_ADDRESS)
+      throw new Error('O nó ainda não subiu.')
+    return {
+      node: processId,
+      binding: binding(),
+      address: advertisedNodeAddress(env.MP_NODE_ADDRESS, env.PORT, allowLoopback),
+      release,
+      kernelHash: pool.kernelHash,
+      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_FORMAT_VERSION },
+      state,
+      rooms: (await gateway.localRooms()).length,
+      capacity: pool.capacity,
+    }
+  }
+
+  /** As salas abertas no Colyseus deste processo que o banco ainda diz serem dele. */
+  async function ownedRooms(): Promise<DrainingRoom[]> {
+    const ids = (await gateway?.localRooms()) ?? []
+    const owned: DrainingRoom[] = []
+    for (const roomId of ids) {
+      const room = await baseRuntime.ownership(roomId)
+      if (
+        room &&
+        room.processId === processId &&
+        (room.status === 'lobby' || room.status === 'running')
+      )
+        owned.push({
+          roomId: room.roomId,
+          generation: room.generation,
+          kernelHash: room.kernelHash,
+        })
+    }
+    return owned
+  }
+
+  function drainNode(): Promise<DrainReport> {
+    drained ??= new NodeDrainService({
+      nodeId: processId,
+      stopAdmissions: async () => {
+        draining = true
+        await heartbeat?.drain()
+      },
+      rooms: ownedRooms,
+      durable: Boolean(recoveryStorage),
+      release: async (roomId) => (gateway ? gateway.transfer(roomId) : false),
+      peers: async () => (registry ? registry.live() : []),
+      handOff: async (peer, room) => {
+        const response = await peerRequest(peer, {
+          method: 'POST',
+          path: `/internal/v1/rooms/${room.roomId}/recover`,
+          token: env.INTERNAL_API_TOKEN,
+          body: { generation: room.generation },
+          timeoutMs: HANDOFF_TIMEOUT_MS,
+        })
+        const result = HandOffResultSchema.safeParse(await response.json().catch(() => null))
+        if (!response.ok || !result.success) throw new Error('O nó não retomou a sala.')
+        return { status: result.data.status, generation: result.data.generation }
+      },
+      close: async (roomId) => {
+        await gateway?.shutdown(roomId, 'node-drained')
+      },
+      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_FORMAT_VERSION },
+      graceMs: env.MP_DRAIN_GRACE_MS,
+      log,
+    }).drainNode(processId)
+    return drained
+  }
+
+  let sweep: ReturnType<typeof setInterval> | undefined
+  let artifactSweep: ReturnType<typeof setInterval> | undefined
+  let sweeping: Promise<void> | undefined
+  return {
+    processId,
+    get binding() {
+      return binding?.()
+    },
+    rooms,
+    runtime,
+    get gateway() {
+      return gateway
+    },
+    get pool() {
+      return pool
+    },
+    get recovery() {
+      return recovery
+    },
+    async start() {
+      const kernel = await loadCommittedKernel()
+      pool = new KernelProcessPool({
+        kernelPath: kernel.path,
+        kernelHash: kernel.hash,
+        ...overrides.kernel,
+        onEvent: (event) => log(`kernel.${event.type}`, { ...event }),
+      })
+      const factory = new RoomRuntimeFactory({
+        store: runtime,
+        artifacts: overrides.artifacts ?? savedArtifacts,
+        pool,
+        recovery: recoveryStorage,
+        clock: overrides.clock,
+      })
+      roomsServer = await createRoomsServer({
+        store: runtime,
+        factory,
+        http: handle,
+        admission,
+        log,
+      })
+      gateway = roomsServer.gateway
+      const opened = roomsServer.gateway
+      if (recoveryStorage)
+        recovery = new RoomRecoveryService({
+          store: runtime,
+          factory,
+          kernelHash: pool.kernelHash,
+          blobs: recoveryStorage.blobs,
+          cipher: recoveryStorage.cipher,
+          adopt: (recovered) => opened.adopt(recovered),
+          log,
+        })
+      await roomsServer.listen(env.PORT, env.HOST)
+      binding = roomsServer.binding
+      started = true
+      if (registry) heartbeat = new NodeHeartbeat({ registry, describe, log })
+      // O primeiro anúncio antes de dizer "pronto"; falhou, o nó segue não pronto e tenta de novo.
+      await heartbeat?.start()
+      sweep = setInterval(() => {
+        // Drenando, o nó não pega nem fecha sala de ninguém: os outros nós varrem.
+        if (sweeping || draining) return
+        const recover = recovery
+        sweeping = rooms
+          .sweepAbandoned(
+            recover ? (roomId, generation) => recover.recoverRoom(roomId, generation) : undefined,
+          )
+          .then(({ closed, failed, recovered }) => {
+            if (closed) log('rooms.reservations_expired', { closed })
+            if (recovered) log('rooms.recovered', { recovered })
+            if (failed) log('rooms.sweep_room_failed', { failed })
+          })
+          .catch((error) =>
+            log('rooms.sweep_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+          )
+          .finally(() => {
+            sweeping = undefined
+          })
+      }, SWEEP_INTERVAL_MS)
+      artifactSweep = setInterval(() => {
+        void rooms
+          .openSavedProjectOrigins()
+          .then((origins) =>
+            savedArtifacts.retainOnly(
+              origins.map(roomOriginKey),
+              (overrides.clock ?? (() => new Date()))(),
+            ),
+          )
+          .catch((error) =>
+            log('rooms.artifact_sweep_failed', {
+              name: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
+      }, ARTIFACT_SWEEP_INTERVAL_MS)
+      log('app.started', { port: env.PORT, processId, release })
+    },
+    drain: drainNode,
+    async stop() {
+      draining = true
+      const identity = binding ? { node: processId, binding: binding() } : null
+      if (heartbeat && identity) await heartbeat.stop(identity)
+      if (sweep) clearInterval(sweep)
+      if (artifactSweep) clearInterval(artifactSweep)
+      await roomsServer?.stop()
+      await pool?.dispose()
+      // A varredura em curso termina antes de o banco fechar; prazo para não travar o desligamento.
+      if (sweeping)
+        await Promise.race([sweeping, new Promise((resolve) => setTimeout(resolve, 5_000))])
+      await client.end({ timeout: 5 })
+      if (presence instanceof RedisPresenceStore) presence.close()
+    },
+  }
+}

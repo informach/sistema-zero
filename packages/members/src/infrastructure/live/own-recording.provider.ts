@@ -185,6 +185,8 @@ export class OwnRecordingProvider {
           and coalesce(${recording}->>'state', '') <> 'purged'
           and coalesce((${recording}->'purge'->>'nextAttemptAt')::timestamptz <= ${now}::timestamptz, true)`,
       )
+      // A mais antiga primeiro: sem ordem, o lote podia deixar uma gravação vencida sempre de fora.
+      .orderBy(sql`(${recording}->>'retainUntil')::timestamptz`, liveOccurrences.id)
       .limit(PURGE_BATCH)
     return rows.map((row) => row.occurrenceId)
   }

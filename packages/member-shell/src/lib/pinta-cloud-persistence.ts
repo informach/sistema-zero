@@ -87,7 +87,12 @@ import {
   sanitizePintaAsset,
 } from '@sistemazero/pinta/assets'
 import { conflictCopyName, uniqueCreationName } from './creation-names'
-import type { CloudCreationSummary, CloudDownload, CreationsCloud } from './creations-cloud'
+import {
+  CLOUD_MESSAGES,
+  type CloudCreationSummary,
+  type CloudDownload,
+  type CreationsCloud,
+} from './creations-cloud'
 import { createStoredSyncedMarks, reconcileCreations, type SyncedMarks } from './creations-sync'
 import { perfSpanAsync } from './perf'
 import {
@@ -101,7 +106,11 @@ import {
   preparePintaOfflineRemap,
   stagePintaCausalWrite,
 } from './pinta-causal-authoring'
-import { PintaCausalRequestError, pintaCausalGzipHash } from './pinta-causal-cloud'
+import {
+  PINTA_CAUSAL_SOURCE_MIGRATING,
+  PintaCausalRequestError,
+  pintaCausalGzipHash,
+} from './pinta-causal-cloud'
 import { encodePintaObservedResources } from './pinta-causal-pins'
 import {
   discoverPintaCausalSnapshot,
@@ -109,6 +118,7 @@ import {
   readPintaCausalJson,
 } from './pinta-causal-pull'
 import { flushPintaCausalOutbox, freezePintaCausalPending } from './pinta-causal-queue'
+import { pintaCausalRetryDelay } from './pinta-causal-retry'
 import { syncPintaCausalAccount } from './pinta-causal-sync'
 
 /** O que o wrapper avisa ao pacote (espelho estrutural de `PintaPersistenceEvent`). */
@@ -348,6 +358,8 @@ const LIST_TIMEOUT_MS = 4000
 const RECONCILE_MIN_INTERVAL_MS = 60_000
 /** Teto da espera pela fila antes de uma reconciliação (um DELETE em voo sobe primeiro; igual ao Estúdio). */
 const FLUSH_BEFORE_PULL_MS = 3_000
+/** Virada, lote V1: a fonte pausada sem `retry-after` espera o mesmo do Members (30 s). */
+const CAUSAL_SOURCE_RETRY_MS = 30_000
 const MAX_NAME = PINTA_LIMITS.maxNameChars
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
@@ -465,6 +477,33 @@ export function createCloudMirroredPintaPersistence(
     }))
   }
   let causalTimer: ReturnType<typeof setTimeout> | null = null
+  let causalRetryTimer: ReturnType<typeof setTimeout> | null = null
+  /** Até quando (relógio de parede) a fonte das criações pediu para esperar; 0 = sem pausa. */
+  let causalPausedUntil = 0
+  let causalRetryUnit: string | null = null
+  let causalTransientFailures = 0
+  function retryCausalTransient(error: unknown, unitId: string): boolean {
+    if (causalRetryUnit !== unitId) {
+      causalRetryUnit = unitId
+      causalTransientFailures = 0
+    }
+    const delay = pintaCausalRetryDelay(error, causalTransientFailures + 1)
+    if (delay === null) return false
+    causalTransientFailures += 1
+    causalPausedUntil = Date.now() + delay
+    scheduleCausalRetry(delay)
+    return true
+  }
+  /** Retomada da fila durável após pausa ou falha transitória, sem reconciliações concorrentes. */
+  function scheduleCausalRetry(delayMs: number): void {
+    if (!causalLocal || !causalCloud || causalSession.signal.aborted || causalRetryTimer) return
+    causalRetryTimer = setTimeout(() => {
+      causalRetryTimer = null
+      if (causalSession.signal.aborted) return
+      if (reconcileInFlight) scheduleCausalRetry(delayMs)
+      else startReconcile(() => local.listAllAssets())
+    }, delayMs)
+  }
   async function reportCausalQueue(error?: unknown): Promise<void> {
     if (error instanceof PintaCausalRecoveryNeedsFilesError) needsRetainedRecovery = true
     if (!causalLocal || !cloud.reportPintaQueue || causalSession.signal.aborted) return
@@ -491,7 +530,32 @@ export function createCloudMirroredPintaPersistence(
         return
       }
     }
-    if (!ids.size) cloud.reportPintaQueue([], recovered?.size ? 'device-only' : 'saved')
+    if (!ids.size) {
+      causalRetryUnit = null
+      causalTransientFailures = 0
+      causalPausedUntil = 0
+      if (causalRetryTimer) clearTimeout(causalRetryTimer)
+      causalRetryTimer = null
+      cloud.reportPintaQueue([], recovered?.size ? 'device-only' : 'saved')
+    } else if (
+      error instanceof PintaCausalRequestError &&
+      error.reason === PINTA_CAUSAL_SOURCE_MIGRATING
+    ) {
+      // Virada, lote V1: a fonte das criações está pausada (o servidor respondeu, então há rede).
+      // As unidades seguem na fila deste aparelho (nada foi descartado nem confirmado), o selo
+      // segue "guardando" e a fila volta sozinha depois do `retry-after`.
+      cloud.reportPintaQueue([...ids], 'saving')
+      const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
+      causalPausedUntil = Date.now() + wait
+      scheduleCausalRetry(wait)
+    } else if (
+      error &&
+      retryCausalTransient(
+        error,
+        sealed?.intent.opId ?? pending[0]?.opId ?? [...ids].sort().join(','),
+      )
+    )
+      cloud.reportPintaQueue([...ids], 'saving')
     else if (typeof navigator !== 'undefined' && !navigator.onLine)
       cloud.reportPintaQueue([...ids], 'offline')
     else if (error)
@@ -500,16 +564,18 @@ export function createCloudMirroredPintaPersistence(
         'error',
         error instanceof PintaCausalRecoveryNeedsFilesError
           ? 'Faltam peças da versão anterior. Baixe as edições guardadas na galeria.'
-          : error instanceof PintaClientOutdatedError ||
-              (error instanceof PintaCausalRequestError &&
-                [
-                  'operation-expired',
-                  'operation-aborted',
-                  'not-found',
-                  'unresolved-predecessor',
-                ].includes(error.reason))
-            ? 'Seus desenhos estão neste aparelho. Uma nova versão da conta precisa ser conferida.'
-            : 'Seus desenhos estão neste aparelho. Não consegui guardá-los na conta agora.',
+          : error instanceof PintaCausalRequestError && error.reason === 'school-profile'
+            ? CLOUD_MESSAGES.schoolProfile
+            : error instanceof PintaClientOutdatedError ||
+                (error instanceof PintaCausalRequestError &&
+                  [
+                    'operation-expired',
+                    'operation-aborted',
+                    'not-found',
+                    'unresolved-predecessor',
+                  ].includes(error.reason))
+              ? 'Seus desenhos estão neste aparelho. Uma nova versão da conta precisa ser conferida.'
+              : 'Seus desenhos estão neste aparelho. Não consegui guardá-los na conta agora.',
       )
     else cloud.reportPintaQueue([...ids], 'saving')
   }
@@ -678,8 +744,19 @@ export function createCloudMirroredPintaPersistence(
   }
   function wakeCausal(): void {
     if (!causalLocal || !causalCloud || causalSession.signal.aborted || causalTimer) return
+    // Virada, lote V1 (revisão): durante a pausa da fonte (o `retry-after` do 503), a edição só fica
+    // na fila deste aparelho; a nova tentativa agendada leva tudo junto quando a espera acabar.
+    // A conferência vale também quando o acordar foi armado antes de a pausa chegar.
+    const deferToPause = () => {
+      const paused = causalPausedUntil - Date.now()
+      if (paused <= 0) return false
+      scheduleCausalRetry(paused)
+      return true
+    }
+    if (deferToPause()) return
     causalTimer = setTimeout(() => {
       causalTimer = null
+      if (deferToPause()) return
       if (reconcileInFlight) {
         wakeCausal()
         return
@@ -2291,6 +2368,7 @@ export function createCloudMirroredPintaPersistence(
     dispose() {
       causalSession.abort()
       if (causalTimer) clearTimeout(causalTimer)
+      if (causalRetryTimer) clearTimeout(causalRetryTimer)
       if (typeof window !== 'undefined') window.removeEventListener('online', wakeCausal)
       unsubscribeLocal?.()
       unsubscribeOpenState?.()

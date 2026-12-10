@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { stagingJourney } from '../release/kids-journey-bootstrap.mjs'
-import { kidsJourneyTargets } from '../release/kids-journey-targets.mjs'
+import { kidsJourneyTargets, stagingJourney } from '../release/kids-journey-targets.mjs'
 import {
   createRailwayPorts,
   describeKidsJourneyRolloutFailure,
@@ -205,7 +204,7 @@ describe('actual Railway boundary without remote I/O', () => {
     expect(f.commands.filter((call) => call[1] === 'ssh')).toHaveLength(2)
     expect(f.queries.filter((query) => query.includes('deployment(id:'))).toHaveLength(2)
     expect(f.queries.some((query) => query.startsWith('mutation'))).toBe(false)
-    await expect(f.ports.remote('verify', 'active')).rejects.toThrow('versionado')
+    await expect(f.ports.verifyActive()).rejects.toThrow('versionado')
     expect(await f.ports.deploy('members')).toBe(newId)
   })
 
@@ -924,7 +923,7 @@ describe('actual Railway boundary without remote I/O', () => {
     }
     expect(() => validateBackendRolloutPlan(plan)).not.toThrow()
     expect(() => validateBackendRolloutPlan({ ...plan, environmentId: 'production' })).toThrow()
-    for (const service of ['auth', 'members', 'admin', 'community', 'community-kids'])
+    for (const service of ['auth', 'members', 'admin', 'community', 'community-kids', 'escola'])
       for (const field of ['build', 'deploy', 'source'])
         expect(() =>
           validateBackendRolloutPlan({

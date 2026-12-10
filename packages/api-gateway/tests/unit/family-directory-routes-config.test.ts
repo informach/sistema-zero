@@ -40,8 +40,5 @@ test('a criança e a sessão dos pais não alcançam a leitura da equipe', () =>
         ID,
       ),
     ).toBe(false)
-    expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
-      false,
-    )
   }
 })

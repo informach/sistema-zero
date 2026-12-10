@@ -32,6 +32,7 @@ const EXTENSION_LABELS: Record<string, string> = {
   'game-3d-advanced': 'Jogo 3D Avançado',
   'world-3d': 'Mundo 3D',
   'jogo-de-treino': 'Jogo de Treino',
+  'cena-viva': 'Cena Viva',
 }
 
 export interface BlockClipboardPayload {
@@ -70,7 +71,12 @@ function extensionIdForBlockType(type: string): string | null {
   if (type.startsWith('sz_g3d_')) return 'game-3d'
   if (type.startsWith('sz_gk_')) return 'game-2d-advanced'
   if (type.startsWith('sz_w3d_')) return 'world-3d'
+  // O Multiplayer (complemento oculto na loja) NUNCA é ligado por colar: sem ele instalado,
+  // o projeto recusa os blocos colados em vez de instalar um complemento sem motor.
   if (type.startsWith('sz_jt_') || type.startsWith('sz_frame_jt_')) return 'jogo-de-treino'
+  // A Cena Viva também não (mantido no lançamento, C7b-a): colar num projeto que já a usa
+  // funciona; num projeto sem ela, os blocos são recusados. O projeto da Cena Viva nasce pela nova
+  // criação (o palco ou a mesa 3D) ou pela loja de extensões.
   return null
 }
 

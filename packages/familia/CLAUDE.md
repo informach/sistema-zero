@@ -1,5 +1,177 @@
 # CLAUDE.md — @sistemazero/familia
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+- **Tela:** `components/familia/school/profile-merge-flow.tsx` (a prévia, o que fica no perfil da
+  escola, a escolha de cada item, o "Entendi", a confirmação com o `ConfirmIdentityForm` ali mesmo,
+  o andamento lido a cada 2 s e o resultado). Frases em `lib/profile-merge.ts` (puras, só tipos do
+  core: o módulo do core usa o crypto do Node).
+- **Entradas:** o bilhete (`BilheteFlow`: o resgate que devolve `merge` abre a tela no lugar da
+  escolha) e a página do filho (`ProfileMergeCard`, na aba Perfil, só com `organize_activities`, e
+  só quando a aba está aberta; sem par ou com a junção desligada, nada aparece).
+- **BFF:** `server/profile-merge.ts` (`GET /api/familia/children/:id/juncao`, `POST /api/familia/juncoes`,
+  `GET /api/familia/juncoes/:runId`, `POST /api/familia/juncoes/:runId/confirmar`), composto em
+  `server/school-routes.ts`; o resgate do bilhete passa a junção validada (`readProfileMerge`).
+- **Revisão do lote M:**
+  - ⚠️ Com a junção desligada no Auth, o bilhete fica igual ao de antes, frase por frase. A
+    conferência traz `profileMergeAvailable: true` só com ela ligada (`readTicketCheck` só passa o
+    `true`), e só então o "O que acontece" diz que a prévia vem antes. O cartão na página do filho
+    leva o espaço nele mesmo (`className`): sem par, nenhum vão vazio.
+  - A tela lê de novo a prévia em preparo (`previewing`: o Auth responde antes dos três serviços) e
+    os passos que andam (`mergeIsPolled`). A leitura para com a frase na sessão que acabou (401, com
+    "Entrar de novo"), na junção de outra conta (404) e na outra conta em outra aba (409); 429, 5xx
+    e a rede caída seguem tentando.
+  - Cada passo diz o estado em texto (`mergeStepStateText`). O consentimento recusado porque a
+    prévia mudou oferece "Ver de novo"; a prévia que não pôde ser preparada, "Tentar de novo". A
+    frase dos itens é verdadeira no rascunho da aula (a versão de casa que perde fica no histórico do
+    perfil da família, não no da escola).
+  - No bilhete, a junção que não deu (ou não anda mais) oferece "Usar o perfil da escola"
+    (`onUseSchoolProfile`); "Voltar" e uma conferência nova tiram a junção da tela, e o "Continuar"
+    do bilhete some enquanto ela está aberta. O nascimento diferente e a junção em andamento chegam
+    com a frase do Auth (`ticketErrorText(code, message)`, só para `PROFILE_MERGE_*`).
+  - O cartão trata `failed` como viva (espera a equipe). A junção viva começada por outro adulto
+    vem sem `runId` do Auth: o cartão só avisa, sem o botão que dava num 404.
+- Provas: `profile-merge-bff`, `profile-merge-ticket` e `profile-merge-screens`.
+
+## O padrão do ranking pela idade (07/12/2026)
+
+- Aba Limites: o `rankingDefault` que o members devolve com as chaves é pela faixa da IDADE (a turma
+  da escola não liga o ranking); o texto diz "desligada até os 6 anos e ligada a partir dos 7".
+  O recado do Zappy (`zappyArrives`) usa o `zappyInTools` que vem com as chaves (o Zappy está hoje
+  nas ferramentas, pela régua da idade; `null` = a tela não afirma nada), e nunca a faixa da tela,
+  que pode ser a da turma. O `ChildLimits` não recebe mais a faixa.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- O próximo curso do Início segue as trilhas do adulto: `nextTrackCourse(view, courses)` em
+  `lib/learn-shelves.ts` (trilhas Realizador e livres, na ordem; o primeiro curso não feito que a
+  pessoa tem; sem isso, o primeiro em andamento, senão o primeiro a começar). A página lê
+  `shell.members.bandTracksReadonly()` em melhor esforço.
+- A publicação pendente na comemoração da aula usa a régua única (concluído, sem publicação e com
+  `showcaseLessonId`); no adulto o detalhe não traz marcos, então não aparece.
+
+## As Maestrias saíram do BFF (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram as rotas `app/api/members/journey/masteries/**`; os redirecionamentos de `/maestrias`
+(`lib/familia-routes.ts`) continuam.
+
+## Trilhas por faixa nas telas (07/12/2026, lote U2)
+
+As seções mais abaixo sobre a Jornada do Criador e o menu "Criar jogos" são histórico. Hoje:
+
+- **Menu:** "Criar" no lugar de "Criar jogos": `/criar` é a página das ferramentas e das criações;
+  o Mural foi para a Comunidade (`/comunidade/mural`). Endereços em `lib/familia-routes.ts`.
+- **Aprender:** as trilhas Realizador do adulto, os guias das faixas dos filhos
+  (`components/familia/learn/children-band-cards.tsx`) e a página da trilha
+  (`learn/band-track-page.tsx`, endereço em `lib/familia-routes.ts`, `trilhaHref`). Sugerir
+  atividade filtra pela faixa no servidor (`learn/libraries/libraries-client.tsx`, `band` e
+  `bandMode` na consulta; as livres entram em "Da faixa").
+- **Minha família:** a faixa e as trilhas do filho vêm do resumo dos pais na versão 2
+  (`tracks: read | unavailable`, em melhor esforço; `guarded-child-progress.tsx`). A faixa
+  desconhecida (`stale`) não diz que falta a data de nascimento. A aba Limites traz o ranking pelo
+  padrão da faixa, as falas gravadas e o recado do Zappy (`child-limits.tsx`). A aba Perfil explica
+  a faixa (`child-band-explainer.tsx`).
+- **Nomes das faixas:** do catálogo da autoria, pelo `components/familia/band-names-provider.tsx`
+  (`bandNamesFrom` de `@sistemazero/core/band-authoring`), com os padrões do core sem o catálogo.
+- **Seu progresso:** o do adulto com as trilhas. A Jornada adulta (etapas, Maestrias, linha de
+  etapas) saiu; os endereços dela (`/cursos/etapa/:level`, `/maestrias`) vão para Aprender pelo
+  `FAMILIA_REDIRECTS` (308).
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U2).
+
+
+## As ferramentas pela faixa Realizador (07/12/2026, trilhas por faixa, lote T8b)
+
+- `server/creative-tools.ts` lê o `tools` do `/gamification/me` (`learnerTools`) e monta o nível do
+  Estúdio com `studioTierFromTools`; o estado devolve `tools` no lugar da `journey`.
+- `lib/tool-lock.ts`: os motivos do cadeado são `plan` (sem a licença; `earned` quando a ferramenta
+  já faz parte da faixa), `band` (a faixa Realizador não a libera: só com a política editada pela
+  equipe) e `no-blocks` (o Estúdio sem bloco conquistado nos cursos). Saíram as etapas da jornada no
+  cadeado (`toolStageTitle`, `currentStageHref`).
+- Molda, Molda Cenários, Pinta (com `pintaAllowToolsFromTools`), Pensa, Estúdio, conta e Arquipélago
+  leem `state.tools`. As telas da Jornada adulta saíram no U2 (seção acima).
+
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+`getCreativeToolsState` traz `creationSource` (de `/members/access`) para o Estúdio, o Estúdio Pro,
+o Pinta e o Molda. O player da aula passa a fonte da leitura da aula para
+`createAdultLessonDraftScope({ source })`. Em `legacy`, a nuvem V1 de sempre. Prova de navegador:
+`tests/virada-v6-aula-browser.mjs`. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
+## Exclusão definitiva do perfil da criança (06/12/2026)
+
+- **Cartão:** `_components/learner-removal.tsx` tem o `LearnerRemovalCard`, na aba Perfil da criança
+  com guarda (só para o principal com `manage_consents`), e o `PendingRemovals`, na página da
+  família.
+- **Rotas:**
+  - `api/familia/children/[id]/exclusao` (GET e POST);
+  - `.../exclusao/[operationId]/cancelar`;
+  - `api/familia/exclusoes`.
+
+  Todas pela rota do member-shell `parent-learner-removal`.
+- **Regras:** quem decide é o Auth. Só o principal, com login recente (`PARENT_REAUTH_REQUIRED`
+  leva ao "Entrar de novo"). Há 7 dias para desistir, e depois tudo some. A chave
+  `LEARNER_REMOVAL_ENABLED` do Auth liga.
+## Família com escola (Sistema Zero Escola, lote F, 05/12/2026)
+
+Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção F.
+- **Revisão final:** ligar o perfil da família recusa com `SCHOOL_PROVISIONAL_HAS_WORK` quando o perfil
+  da escola já tem atividades (o código passa no BFF, `server/school-ticket.ts`). O `BilheteFlow`
+  explica e oferece "Usar o perfil da escola" (`take_provisional`); os perfis da família ficam
+  desligados. Nenhuma frase promete que o trabalho fica guardado com a escola. Prova: `school-screens`.
+- **Bilhete (F1 a F3):** `/bilhete` (`app/bilhete/page.tsx`, fora do `(app)` e dos prefixos do
+  proxy). O QR traz o código depois de `#` (`/bilhete#codigo=…`), lido no navegador e tirado do
+  endereço na hora (`lib/school-ticket.ts`). Sem sessão, a página pede para entrar e guarda o código
+  só nesta aba (`sessionStorage`); o login volta ao bilhete (`/login?next=%2Fbilhete`,
+  `lib/login-next.ts`: a ÚNICA volta aceita pelo login, lista fechada; o resto vai ao Início). Fluxo
+  em `components/familia/school/bilhete-flow.tsx`: código e nascimento, o perfil que segue (os com o
+  mesmo nascimento primeiro; nada se junta sozinho), o "entre de novo" (`PARENT_REAUTH_REQUIRED`) com
+  o `ConfirmIdentityForm` ali mesmo (`onConfirmed`) e o pronto. "Tenho um código" na Conta (`/conta`).
+  Revisão: os filhos que não deu para ler chegam como `profiles: null` (tentar de novo, sem o perfil
+  da escola), nunca `[]`; a recusa depois de confirmar sai da confirmação e aparece junto da escolha;
+  a sessão que acaba guarda o código na aba (`keepTicketCode`) e vai ao login com a volta.
+- **BFF:** `server/school-ticket.ts` (`POST /api/familia/bilhete/conferir` e `/resgatar` →
+  `/auth/school/tickets/check|redeem`; a própria conta do responsável com `x-sz-session`; da resposta
+  do Auth só passam status, código e frase, com o código lido antes do status: 401 com código
+  conhecido passa, sem ele é `UNAUTHENTICATED`; ligar o perfil chama
+  `POST /institutions/family/children/:id/school-sync`, e a falha vira `schoolSynced: false`; a
+  conferência que devolve `redeemed` com `link_existing` refaz a correção e diz o resultado) e
+  `server/child-school.ts` (`GET /api/familia/children/:id/escola` e `/escola/recados`, atrás do
+  `requireParentGateAccountOnly`; leituras de Server Component em `server/school-routes.ts`).
+- **Minha família:** a aba `escola` (`ChildTab`) só com matrícula ativa; o selo nos cartões e na
+  página do filho; o filtro Em casa e Na escola (`SchoolProgressFilter`, sem número para a escola);
+  os tablets da escola em Aparelhos; a regra do Zappy da escola em Limites (o campo `school` das
+  chaves dos pais, `parseParentChildSchool` do core). O motivo `indisponivel` (a regra ou a vaga que
+  não deu para conferir, `seatUnavailable`) mostra "Desligada até conferir", nunca "Desligada pela
+  escola" nem "A escola não desliga" (`schoolZappyUnconfirmed`). A escola do filho para quem
+  acompanha sem ser o dono: o serviço das escolas pede `read_progress` na guarda de agora.
+- **Início só com a escola (F7):** filho com matrícula ativa, nenhum curso e `readFamilyPlan()` =
+  `none` → `SchoolOnlyHome`. O cartão `FamiliaOfferCard` é o mesmo para qualquer adulto sem
+  assinatura e não recebe dado do filho nem da escola (sem preço escrito à mão).
+- **A fonte Escola em Conta › Compras (F6, lote D1, 06/12/2026):** veio da Conta dos pais do Kids,
+  que saiu com a área dos pais. "De onde vem o acesso de cada filho" (`ChildrenSchoolAccess`) e "Se
+  algo mudar" com a escola (`SchoolIfSomethingChanges`), em
+  `components/familia/school/children-school-access.tsx`. A vaga é POR PERFIL: o servidor da página
+  lê, para cada filho, `GET /members/parents/children/:id/controls` (a fábrica pura
+  `lib/children-school-access-reader.ts`, composta com o shell em `school-routes.ts` como
+  `readChildrenSchoolAccessReadonly`; só a sessão própria do responsável). Os filhos são os de Minha
+  família, pelo diretório dos pais: os da conta e os acompanhados, com o rótulo
+  (`schoolAccessChildren`). A vaga do acompanhado só é pedida com `manage_consents` (a régua do
+  Members nas chaves dos pais); o link "Ver as vagas da família de <nome>"
+  (`/minha-familia/crianca/:id/acessos`) só com `organize_activities`. O navegador não pede nem manda
+  a vaga. `schoolSeatFromControls` (`lib/child-school-seat.ts`, puro): a leitura que falha, o campo
+  torto e `seatUnavailable` ficam `undefined` (a linha some), nunca "sem escola". Sem filho com a vaga
+  lida, as duas seções não aparecem e a página fica como antes. A página NÃO espera a leitura: as
+  duas seções (`ChildrenSchoolAccessAfterRead` e `SchoolIfSomethingChangesAfterRead`) esperam a mesma
+  promessa dentro de `<Suspense fallback={null}>`. As frases da assinatura só com o plano pago pela
+  família (`selfPaidFamilyPlan`: a Comunidade; o plano pelo código e a cortesia nunca) e com o nome
+  de quem tem a vaga ("Theo continua"). "As duas fontes somam" saiu (a vaga da família é de cada filho
+  e a página não a lê).
+- Testes: `school-ticket`, `child-school`, `school-screens`, `login-next`, `child-limits`,
+  `child-school-seat`, `children-school-access`, `compras-escola` (processo próprio, com o shell
+  falso: a composição do servidor e a página com o Suspense) e as provas `bilhete`,
+  `minha-familia-escola`, `escola-do-filho`, `familia-so-escola` e `conta-escola` (`*-browser.mjs`,
+  passo "Família com escola" do CI).
 
 ## Oficinas: o ingresso avulso (proposta Família, Etapa 4, 05/12/2026)
 
@@ -131,6 +303,23 @@ Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sess�
   de redirecionamentos vem com o corte do ramo dos pais.
 - Testes: `tests/course-reads.test.ts` e o bloco "os cursos para pais no Aprender" de
   `tests/learn-shelves.test.tsx`.
+
+## Bibliotecas: desafios interativos no guia e na demonstração (08/12/2026)
+
+- `GuideContent` mostra `homeGuidance` inline e, nas variantes `modality: 'interactive'`,
+  "O que a criança pratica". `tool` pode ser `null`: apresentar "Desafio interativo", sem
+  pressupor Estúdio nem documento externo. Variantes antigas continuam com o guia de projeto.
+- `DemoClient` usa `ActivityInteractionFields` do member-shell e a projeção pública do Core;
+  nunca importa avaliador, piloto editorial nem solução. Prompt e dicas estão na própria tela.
+  As escolhas ficam no estado React, entre etapas; abrir de novo, mudar conta/criança ou perder
+  a sessão descarta esse estado. Não há endpoint de resposta de demonstração, avaliação,
+  salvamento, conclusão ou evidência da criança. A tela explica esse limite.
+- Instruções baixáveis só aparecem com `learnerDocument` presente. As mesmas capacidades e
+  prazos do servidor continuam valendo: interagir exige `canEdit && canExecute`, consulta exige
+  `canRead`; a troca de sessão fecha a tela. A continuidade da interativa não promete exportar
+  escolhas locais. Projeto/Estúdio conserva o salvamento e a exportação já existentes.
+- Testes: `tests/activity-libraries.test.tsx` e `tests/demo-client.test.tsx` cobrem guia inline,
+  exploração sem requisição de resposta, documento nulo, consulta bloqueada e troca de conta.
 
 ## Bibliotecas: a promessa do treino organizado (Jogo de Treino, 05/12/2026)
 
@@ -434,7 +623,8 @@ Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/apren
   salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
   `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
   uma prateleira por nível. ⚠️ Nada de duração ou professor: o catálogo ainda não tem. Não inventar.
-- **Trilhas editoriais (Etapa 3, 05/12/2026)**: a página lê também `listPublishedTracksReadonly()`
+- **Trilhas editoriais (Etapa 3, 05/12/2026; histórico: a vitrine saiu no lote FE de 07/12, as
+  trilhas vêm de `bandTracksReadonly`)**: a página lia também `listPublishedTracksReadonly()`
   (member-shell, `GET /members/tracks?audience=adult`, corpo conferido com
   `publishedTrackListSchema` de `@sistemazero/core/editorial`; falha = `null` = as prateleiras
   editoriais somem e o resto segue). `editorialShelves` (`lib/learn-shelves.ts`) casa cada curso da

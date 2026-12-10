@@ -27,7 +27,7 @@ export const GuardianSubjectContextRequestSchema = z
   })
   .readonly()
 export type GuardianSubjectContextRequest = z.infer<typeof GuardianSubjectContextRequestSchema>
-const ProfileSchema = LearnerProfileLifecycleSchema.extend({
+const ProfileSchema = LearnerProfileLifecycleSchema.safeExtend({
   status: z.literal('active'),
   registrationKind: z.enum(['custody', 'legacy_private']),
 })

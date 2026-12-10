@@ -16,5 +16,7 @@ export const ADULT_TROPHY_HINTS: Readonly<Record<string, string>> = {
   'trofeu-console': 'Cumpra os objetivos do Estúdio em 3 aulas.',
   'trofeu-estrela-do-mural': 'Tenha um jogo seu jogado 100 vezes.',
   'trofeu-oficina-completa': 'Conclua todas as partes de uma oficina ao vivo.',
+  'trofeu-trilha': 'Conclua a sua primeira trilha.',
+  'trofeu-foi-alem': 'Faça 10 desafios de trilha.',
   'estante-trofeus': 'Conquiste o seu primeiro troféu e a estante vem junto.',
 }

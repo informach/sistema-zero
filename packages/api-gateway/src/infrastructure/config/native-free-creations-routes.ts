@@ -4,7 +4,10 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
 export const NATIVE_FREE_CREATIONS_PROOF_BODY_BYTES = 256 * 1024
 export const NATIVE_FREE_CREATIONS_SMALL_BODY_BYTES = 16 * 1024
 
-/** Prepared only: no production registry includes these routes until Root's cutover. */
+/**
+ * Virada, lote V5: no registro pela `canonicalCreationsGatewayRoutes` (escuras antes da V7: o
+ * Members recusa fora de `canonical`).
+ */
 export function nativeFreeCreationsGatewayRoutes(transforms: Route['transforms']): Route[] {
   const operations = [
     ['inspect', 120],

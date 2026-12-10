@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
-import { creatorJourneyEditorialReviews } from '../../src/application/creator-journey/creator-journey-editorial-review'
 
 interface Manifest {
   blocks: {
@@ -92,21 +91,4 @@ test('Farol and Cadê explicitly offer optional sharing without weakening the pr
       ),
     ).toBe(true)
   }
-})
-
-test('seed reports exact editorial fields with course identity/version and never treats a remote lesson as audited', () => {
-  const course = { id: crypto.randomUUID(), slug: 'cade-todo-mundo-adulto', version: 19 }
-  const reviews = creatorJourneyEditorialReviews([course, { ...course, slug: 'corre-dino' }])
-  expect(reviews).toHaveLength(1)
-  expect(reviews[0]).toMatchObject({
-    courseId: course.id,
-    expectedCourseVersion: 19,
-    action: 'review-existing-lesson-draft',
-  })
-  expect(reviews[0]?.sourceFields).toEqual([
-    'blocks[key=ponte-a2-publicar].content.text',
-    'sections[key=conclusao].title',
-    'sections[key=conclusao].objective',
-  ])
-  expect(reviews[0]?.reason).toContain('não contém a revisão da aula')
 })

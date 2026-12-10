@@ -151,6 +151,9 @@ const trophies: Record<string, string> = {
   console: 'Console de Criador',
   'estrela-do-mural': 'Estrela do Mural',
   'oficina-completa': 'Troféu da Oficina',
+  // Trilhas por faixa (07/12/2026): a 1ª trilha completa e o 10º desafio feito.
+  trilha: 'Troféu da Trilha',
+  'foi-alem': 'Troféu Foi Além',
 }
 /**
  * A escala dos troféus: a conversão do herói antigo (ponte 1,85) para a escala nativa e, desde

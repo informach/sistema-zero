@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import type { KidsSessionClaim } from '@sistemazero/core/security'
 import { sha256Hex } from '@sistemazero/core/security'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { RefreshTokenRepository } from '../../domain/ports/refresh-token-repository.port'
@@ -28,7 +29,45 @@ export class RefreshService {
     private readonly impersonationSessions: ImpersonationSessionValidator,
     private readonly logger: Logger,
     private readonly studyAccess?: StudyAccessRepository,
+    /** Suporte na área da criança: operador, guarda e autorização a cada renovação. */
+    private readonly supportChildView?: {
+      validateSession(
+        claim: KidsSessionClaim,
+        accountUserId: string,
+        profileId: string,
+        actorUserId: string | undefined,
+        now: Date,
+      ): Promise<boolean>
+    },
   ) {}
+
+  /** A sessão Kids da família continua valendo (aluno pelo estudo; suporte pela régua dele)? */
+  private async kidsSessionValid(record: {
+    kidsContext: KidsSessionClaim
+    userId: string
+    activeProfileId: string | null
+    impersonatorUserId: string | null
+  }): Promise<boolean> {
+    if (record.kidsContext.kind === 'support')
+      return (
+        record.activeProfileId !== null &&
+        (await this.supportChildView?.validateSession(
+          record.kidsContext,
+          record.userId,
+          record.activeProfileId,
+          record.impersonatorUserId ?? undefined,
+          new Date(),
+        )) === true
+      )
+    return (
+      (await this.studyAccess?.validateSession(
+        record.kidsContext,
+        record.userId,
+        record.activeProfileId,
+        new Date(),
+      )) === true
+    )
+  }
 
   async execute(command: RefreshCommand): Promise<AuthTokens> {
     const presented = command.refreshToken?.trim()
@@ -57,12 +96,7 @@ export class RefreshService {
     if (record.expiresAt.getTime() <= Date.now()) throw new InvalidRefreshTokenError()
     if (
       record.kidsContext &&
-      !(await this.studyAccess?.validateSession(
-        record.kidsContext,
-        record.userId,
-        record.activeProfileId,
-        new Date(),
-      ))
+      !(await this.kidsSessionValid({ ...record, kidsContext: record.kidsContext }))
     ) {
       await this.refreshTokens.revokeFamily(record.familyId)
       throw new InvalidRefreshTokenError()
@@ -114,14 +148,10 @@ export class RefreshService {
     let profileSession: { profileId: string; claim: ProfileClaim } | null = null
     if (record.activeProfileId) {
       const profile = await this.profiles.findById(record.activeProfileId)
+      // O aluno pelo estudo; o suporte na área da criança pela régua dele (só leitura).
       const delegatedStudy =
-        record.kidsContext?.kind === 'student' &&
-        (await this.studyAccess?.validateSession(
-          record.kidsContext,
-          user.id,
-          record.activeProfileId,
-          new Date(),
-        ))
+        (record.kidsContext?.kind === 'student' || record.kidsContext?.kind === 'support') &&
+        (await this.kidsSessionValid({ ...record, kidsContext: record.kidsContext }))
       if (
         profile?.isSelectable &&
         (delegatedStudy ||

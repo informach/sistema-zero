@@ -6,12 +6,23 @@ import type {
   StudioLessonOwner,
 } from '../../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioLessonBaseline } from '../../../domain/studio/lesson-baseline'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import { lockInstitutionalSubjectOn } from './institutional-subject-origin'
 import { accountDeletionFences, studioLessonBaselines, studioLessonBindings } from './schema'
 
 export type StudioBindingTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-export async function lockStudioAccount(tx: StudioBindingTransaction, accountId: string) {
+export async function lockStudioAccount(
+  tx: StudioBindingTransaction,
+  accountId: string | null,
+  profileId?: string,
+) {
+  if (accountId === null) {
+    if (!profileId) throw new AccessDeniedError('A origem do perfil precisa ser conferida.')
+    await lockInstitutionalSubjectOn(tx, profileId)
+    return
+  }
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`}, 0))`,
   )
@@ -35,7 +46,7 @@ export async function readStudioLessonBinding(
       and(
         eq(studioLessonBindings.subjectKind, owner.subjectKind),
         eq(studioLessonBindings.userId, owner.userId),
-        eq(studioLessonBindings.accountId, owner.accountId),
+        creatorAccountMatches(studioLessonBindings.accountId, owner.accountId),
         eq(studioLessonBindings.blockId, blockId),
       ),
     )
@@ -72,7 +83,7 @@ export class DrizzleStudioLessonBindingRepository implements StudioLessonBinding
   }
   bindRecorded(owner: StudioLessonOwner, baseline: StudioLessonBaseline) {
     return this.db.transaction(async (tx) => {
-      await lockStudioAccount(tx, owner.accountId)
+      await lockStudioAccount(tx, owner.accountId, owner.userId)
       const stored = await readStudioLessonBinding(tx, owner, baseline.blockId)
       if (stored) {
         if (stored.workspaceId)

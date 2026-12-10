@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { ActivityMeasurementService } from '../../src/application/activity-attempts/activity-measurement.service'
 import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
 import {
@@ -156,7 +156,7 @@ describe('ActivityMeasurementService', () => {
     const learner = await CurrentActivityLearner.capture(
       {
         resolve: async () =>
-          LearningStorageContextSchema.parse({
+          AccountSessionLearningStorageContextSchema.parse({
             kind: 'learner_profile',
             scope: {
               state: 'resolved',

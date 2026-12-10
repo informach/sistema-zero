@@ -23,7 +23,6 @@ import type {
 import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
 import { eq, inArray } from 'drizzle-orm'
 import postgres from 'postgres'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/conversations/conversation-delivery-lifecycle'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
@@ -38,7 +37,6 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleBroadcastEligibilityReader } from '../../src/infrastructure/persistence/drizzle/broadcast-eligibility.reader'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningLiveLessonReader } from '../../src/infrastructure/persistence/drizzle/learning-live-lesson.reader'
 import {
   accountDeletionFences,
@@ -117,15 +115,19 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     let time = base
     const clock = clockInput ?? (() => new Date(time)),
       actor = { userId: randomUUID(), sessionId: randomUUID() },
-      profiles: SystemTeamBroadcastProfile[] = Array.from({ length: count }, () => ({
-        profileId: randomUUID(),
-        creatorAccountSnapshotId: randomUUID(),
-        status: 'active',
-        admissionState: 'ready',
-        detailsVersion: 1,
-        createdAt: '2026-11-29T00:00:00.123456Z',
-        custody: { kind: 'family_account', familyId: randomUUID() },
-      })),
+      profiles: (SystemTeamBroadcastProfile & { creatorAccountSnapshotId: string })[] = Array.from(
+        { length: count },
+        () =>
+          ({
+            profileId: randomUUID(),
+            creatorAccountSnapshotId: randomUUID(),
+            status: 'active',
+            admissionState: 'ready',
+            detailsVersion: 1,
+            createdAt: '2026-11-29T00:00:00.123456Z',
+            custody: { kind: 'family_account', familyId: randomUUID() },
+          }) satisfies SystemTeamBroadcastProfile,
+      ),
       command: PrepareSystemTeamBroadcast = {
         id: randomUUID(),
         title: 'Encontro de criadores',
@@ -184,13 +186,14 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
             }
           }),
           replyRequest = eventOperationDrift ? { ...request, operationId: randomUUID() } : request
+        const checkedAt = clock()
         return Response.json(
           LearningEventDeliveryLifecycleSchema.parse({
             source: 'auth-learning-event-delivery-lifecycle-v1',
             request: replyRequest,
             records,
-            checkedAt: clock().toISOString(),
-            validUntil: new Date(clock().getTime() + eventLifetime).toISOString(),
+            checkedAt: checkedAt.toISOString(),
+            validUntil: new Date(checkedAt.getTime() + eventLifetime).toISOString(),
             snapshotHash: sha256Hex(
               canonicalLearningEventDeliveryLifecycle({ request: replyRequest, records }),
             ),
@@ -203,7 +206,6 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
         db: db().db,
         rights,
         courses: new DrizzleCourseRepository(db().db),
-        journey: new KidsJourneyQueryService(new DrizzleKidsJourneyRepository(db().db)),
         live: new DrizzleLearningLiveLessonReader(db().db),
         clock,
         eventLifecycle,
@@ -251,14 +253,17 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       )
     const proof = (
       action: ResolvedStaffConversationAuthorization['request']['action'] = 'manage',
-    ): ResolvedStaffConversationAuthorization => ({
-      state: 'resolved',
-      request: { actor, action },
-      role: 'staff',
-      userVersion: 0,
-      checkedAt: clock().toISOString(),
-      validUntil: new Date(clock().getTime() + 2000).toISOString(),
-    })
+    ): ResolvedStaffConversationAuthorization => {
+      const checkedAt = clock()
+      return {
+        state: 'resolved',
+        request: { actor, action },
+        role: 'staff',
+        userVersion: 0,
+        checkedAt: checkedAt.toISOString(),
+        validUntil: new Date(checkedAt.getTime() + 2000).toISOString(),
+      }
+    }
     const directory = (selected = profiles): StaffRecipientDirectory => {
       const records: StaffRecipientDirectoryRecord[] = selected.map((profile) => ({
           profileId: profile.profileId,
@@ -312,16 +317,19 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       })),
       req = request,
       lifetime = 2000,
-    ) => ({
-      source: 'auth-conversation-delivery-lifecycle-v1' as const,
-      request: structuredClone(req),
-      records: selected,
-      checkedAt: clock().toISOString(),
-      validUntil: new Date(clock().getTime() + lifetime).toISOString(),
-      snapshotHash: sha256Hex(
-        canonicalConversationDeliveryLifecycle({ request: req, records: selected }),
-      ),
-    })
+    ) => {
+      const checkedAt = clock()
+      return {
+        source: 'auth-conversation-delivery-lifecycle-v1' as const,
+        request: structuredClone(req),
+        records: selected,
+        checkedAt: checkedAt.toISOString(),
+        validUntil: new Date(checkedAt.getTime() + lifetime).toISOString(),
+        snapshotHash: sha256Hex(
+          canonicalConversationDeliveryLifecycle({ request: req, records: selected }),
+        ),
+      }
+    }
     const confirm = async () => {
       const preview = await repo.preview(proof('read'), command.id),
         confirmation = {

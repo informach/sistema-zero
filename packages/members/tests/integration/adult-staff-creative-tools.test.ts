@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { ADULT_CREATOR_CAPABILITIES } from '@sistemazero/core/journey'
+import { CREATOR_CAPABILITIES } from '@sistemazero/core/creator-tools'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../src/application/adult-journey/adult-creative-access'
+import { assertAdultCreativeAccess } from '../../src/application/creator-tools/adult-creative-access'
 import { resolveAdultLearnerId, resolveStudioFreeActor } from '../../src/interfaces/http/auth'
 import { buildApp } from '../helpers'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
@@ -10,8 +10,8 @@ import { currentLearningActorFixture } from '../support/learning-creation-contex
 /**
  * The adult community (member-shell `audience: 'adult'`) has no profile gate: a staff member uses
  * the account session itself. `getCreativeToolsState` needs 200 from `/members/access` (creative
- * refs), `/members/gamification/me` with `journey` and `/members/studio/unlocks`. Staging case:
- * no `adult_journey_policy` row yet (empty policy, version 0) and no adult license.
+ * refs), `/members/gamification/me` with the `tools` of the session and `/members/studio/unlocks`.
+ * The adult is Realizador (lote FA): no adult journey, and staff without an adult license.
  */
 const account = randomUUID()
 const adultAdmin = (role = 'admin') => ({
@@ -41,12 +41,11 @@ const currentTeamRole = (
   },
 })
 
-test('privileged adult account opens the creative tools gate with an empty policy and no license', async () => {
+test('privileged adult account opens the creative tools gate without a license', async () => {
   for (const role of ['staff', 'admin', 'superadmin'] as const) {
     // The own gamification trusts the CURRENT Auth role, not the role claim in the header: the
     // fixture declares the team member as the Auth source would attest it.
     const ctx = buildApp({ ownGamificationAuthority: currentTeamRole(role) })
-    expect(ctx.adultJourneyRepository.record).toBeNull()
     const access = await get(
       ctx,
       '/access?refs=estudio-completo,pinta,molda,pensa&audience=adult',
@@ -66,7 +65,9 @@ test('privileged adult account opens the creative tools gate with an empty polic
     )
     expect(gamification.status).toBe(200)
     const body = await gamification.json()
-    expect(body.journey.capabilities).toEqual([...ADULT_CREATOR_CAPABILITIES])
+    expect(body.tools.capabilities).toEqual([...CREATOR_CAPABILITIES])
+    expect(body).not.toHaveProperty('level')
+    expect(body).not.toHaveProperty('journey')
     expect(body).not.toHaveProperty('kidsPreview')
     expect(body).not.toHaveProperty('ranking')
     // The role claim alone (Auth still says customer) is not a team member: with the position
@@ -87,19 +88,21 @@ test('privileged adult account opens the creative tools gate with an empty polic
   }
 })
 
-test('the same calls for a customer with an empty policy stay locked (no regression)', async () => {
+test('the same calls for a customer without a license stay locked (no regression)', async () => {
   const ctx = buildApp()
   const customer = { ...adultAdmin(), 'x-auth-user-role': 'customer' }
   const access = await get(ctx, '/access?refs=estudio-completo&audience=adult', customer)
   expect((await access.json()).access).toEqual({ 'estudio-completo': false })
   const body = await (await get(ctx, '/gamification/me?audience=adult', customer)).json()
-  expect(body.journey.capabilities).toEqual([])
+  // The Realizador band lists the tools; the product license still decides the access above.
+  expect(body.tools.band).toBe('realizador')
+  expect(body).not.toHaveProperty('journey')
 })
 
-test('adult creative access lets privileged staff in without license or policy; customers are refused', async () => {
+test('adult creative access lets privileged staff in without license; customers are refused', async () => {
   const ctx = buildApp()
   const deps = {
-    adultJourney: ctx.adultJourney,
+    adultTools: ctx.adultTools,
     accessCheck: new AccessCheckService(ctx.entitlements, () => new Date()),
   }
   const actor = { userId: account, accountId: account, privileged: true }

@@ -206,7 +206,7 @@ export function isProjectAreaType(type: string): boolean {
   return PROJECT_AREA_TYPES.has(type)
 }
 
-const BODY_CONTEXTS: readonly StatementContext[] = [
+export const BODY_CONTEXTS: readonly StatementContext[] = [
   'statement',
   'event-body',
   'user-gesture-body',
@@ -372,6 +372,7 @@ const CHECK_BY_CONTEXT: Readonly<Record<StatementContext, string>> = {
   'trainer-team': 'JSStmt',
   'g3k-mold-parts': 'JSStmt',
   'game-event-body': 'JSStmt',
+  'multiplayer-rule': 'MPRuleStmt',
 }
 
 export const NESTED_STATEMENT_CHECKS = [

@@ -1,5 +1,4 @@
 import {
-  type InstitutionCodeView,
   type InstitutionDetailView,
   type InstitutionKind,
   type InstitutionStaffEntryView,
@@ -9,7 +8,6 @@ import {
 } from '@sistemazero/core/institutions'
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, lt, ne, or, sql } from 'drizzle-orm'
 import {
-  InstitutionCodeTakenError,
   type InstitutionPatch,
   type InvitationAcceptance,
   InvitationConflictError,
@@ -19,7 +17,9 @@ import {
   type NewInstitution,
   type NewInvitation,
   type StaffActor,
+  StaffActorLeftError,
   type StaffInstitutionRepository,
+  type TenantActingMember,
   type TenantInstitutionRepository,
 } from '../../../domain/institution'
 import type {
@@ -29,14 +29,19 @@ import type {
   MuralTenantRepository,
   MuralToggleResult,
 } from '../../../domain/mural'
+import { TeacherLimitError } from '../../../domain/school'
 import type { Database } from './db'
 import { endIdentityIntents } from './identity-intent-transitions'
 import { isUniqueViolation } from './pg-errors'
-import { enrollments, institutionCodes, institutions, invitations, staffEntries } from './schema'
+import { enrollments, institutions, invitations, staffEntries } from './schema'
+import {
+  lockSchoolTeachers,
+  professorInvitationsTaken,
+  schoolTeacherLimit,
+} from './school.repository'
 import { type Transaction, withInstitution, withStaff } from './tenant'
 
 type InstitutionRow = typeof institutions.$inferSelect
-type CodeRow = typeof institutionCodes.$inferSelect
 type InvitationRow = typeof invitations.$inferSelect
 type StaffEntryRow = typeof staffEntries.$inferSelect
 
@@ -53,13 +58,10 @@ function institutionView(row: InstitutionRow): InstitutionView {
     contractModes: [...row.contractModes],
     status: row.status,
     document: row.document,
+    unitName: row.unitName,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   }
-}
-
-function codeView(row: CodeRow): InstitutionCodeView {
-  return { id: row.id, code: row.code, status: row.status, createdAt: row.createdAt.toISOString() }
 }
 
 function staffEntryView(row: StaffEntryRow): InstitutionStaffEntryView {
@@ -348,11 +350,6 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
     return withStaff(this.db, async (tx) => {
       const [row] = await tx.select().from(institutions).where(eq(institutions.id, id)).limit(1)
       if (!row) return null
-      const codes = await tx
-        .select()
-        .from(institutionCodes)
-        .where(eq(institutionCodes.institutionId, id))
-        .orderBy(asc(institutionCodes.createdAt), asc(institutionCodes.id))
       const [pending] = await tx
         .select({ n: count() })
         .from(invitations)
@@ -365,7 +362,6 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
         .limit(STAFF_ENTRIES_SHOWN)
       return {
         ...institutionView(row),
-        codes: codes.map(codeView),
         pendingInvitations: Number(pending?.n ?? 0),
         staffEntries: entries.map(staffEntryView),
       }
@@ -380,6 +376,7 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
           ...(patch.name !== undefined ? { name: patch.name } : {}),
           ...(patch.status !== undefined ? { status: patch.status } : {}),
           ...(patch.contractModes !== undefined ? { contractModes: patch.contractModes } : {}),
+          ...(patch.unitName !== undefined ? { unitName: patch.unitName } : {}),
           // Lote 17: o nome e a situação vão ao mural do hub (pedido de sincronização junto).
           ...(patch.name !== undefined || patch.status !== undefined
             ? { muralSyncRequestedAt: NEXT_MURAL_SYNC_REQUEST }
@@ -389,23 +386,6 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
         .where(eq(institutions.id, id))
         .returning()
       return row ? institutionView(row) : null
-    })
-  }
-
-  createCode(
-    institutionId: string,
-    code: string,
-    createdBy: string,
-  ): Promise<InstitutionCodeView | null> {
-    return withStaff(this.db, async (tx) => {
-      if (!(await exists(tx, institutionId))) return null
-      const [row] = await tx
-        .insert(institutionCodes)
-        .values({ institutionId, code, createdBy })
-        .onConflictDoNothing({ target: institutionCodes.code })
-        .returning()
-      if (!row) throw new InstitutionCodeTakenError()
-      return codeView(row)
     })
   }
 
@@ -453,26 +433,21 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
   constructor(
     private readonly db: Database,
     readonly institutionId: string,
+    /** Revisão da A2: quem age pela gestão da escola (app Escola), conferido em cada transação. */
+    private readonly actingAs?: TenantActingMember,
   ) {}
 
   private run<T>(fn: (tx: Transaction) => Promise<T>): Promise<T> {
-    return withInstitution(this.db, this.institutionId, fn)
+    return withInstitution(this.db, this.institutionId, async (tx) => {
+      if (this.actingAs) await assertActingMember(tx, this.actingAs)
+      return fn(tx)
+    })
   }
 
   institution(): Promise<InstitutionView | null> {
     return this.run(async (tx) => {
       const [row] = await tx.select().from(institutions).limit(1)
       return row ? institutionView(row) : null
-    })
-  }
-
-  codes(): Promise<InstitutionCodeView[]> {
-    return this.run(async (tx) => {
-      const rows = await tx
-        .select()
-        .from(institutionCodes)
-        .orderBy(asc(institutionCodes.createdAt), asc(institutionCodes.id))
-      return rows.map(codeView)
     })
   }
 
@@ -524,6 +499,13 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
   async createInvitation(input: NewInvitation): Promise<InvitationRecord> {
     try {
       return await this.run(async (tx) => {
+        // E2: o limite de professores do plano, na mesma transação e com a contagem travada (dois
+        // convites ao mesmo tempo não passam do limite).
+        if (input.role === 'professor') {
+          await lockSchoolTeachers(tx, this.institutionId)
+          const max = await schoolTeacherLimit(tx, null)
+          if ((await professorInvitationsTaken(tx, null)) >= max) throw new TeacherLimitError(max)
+        }
         const [row] = await tx
           .insert(invitations)
           .values({
@@ -648,6 +630,7 @@ export class DrizzleInvitationLookupRepository implements InvitationLookupReposi
             name: institutions.name,
             kind: institutions.kind,
             status: institutions.status,
+            unitName: institutions.unitName,
           },
         })
         .from(invitations)
@@ -661,8 +644,32 @@ export class DrizzleInvitationLookupRepository implements InvitationLookupReposi
   }
 }
 
-/** Fábrica do espaço de cada instituição (uma instância por pedido, presa ao id). */
+/**
+ * Revisão da A2: o convite aceito de quem age pela gestão, NA MESMA transação do trabalho (como o
+ * `acceptedRole` do espaço da escola). Como as outras consultas do espaço, não filtra pela
+ * instituição de propósito: quem filtra é a política de linha do papel do espaço.
+ */
+async function assertActingMember(tx: Transaction, member: TenantActingMember): Promise<void> {
+  if (!member.roles.length) throw new StaffActorLeftError()
+  const [row] = await tx
+    .select({ id: invitations.id })
+    .from(invitations)
+    .where(
+      and(
+        eq(invitations.status, 'accepted'),
+        eq(invitations.acceptedUserId, member.userId),
+        inArray(invitations.role, [...member.roles]),
+      ),
+    )
+    .limit(1)
+  if (!row) throw new StaffActorLeftError()
+}
+
+/**
+ * Fábrica do espaço de cada instituição (uma instância por pedido, presa ao id). Com `actingAs`,
+ * cada transação confere antes o convite aceito de quem age pela gestão.
+ */
 export function tenantRepositoryFactory(db: Database) {
-  return (institutionId: string): TenantInstitutionRepository =>
-    new DrizzleTenantInstitutionRepository(db, institutionId)
+  return (institutionId: string, actingAs?: TenantActingMember): TenantInstitutionRepository =>
+    new DrizzleTenantInstitutionRepository(db, institutionId, actingAs)
 }

@@ -4,17 +4,20 @@ import {
   Blocks,
   Box,
   CalendarDays,
+  ChartColumn,
   CircleHelp,
   CircleUserRound,
-  Compass,
   Home,
   Lightbulb,
+  ListChecks,
+  LogOut,
   type LucideIcon,
+  MessageCircle,
   MessagesSquare,
   Palette,
+  Route,
   Sparkles,
   TreePalm,
-  Trophy,
   UserRound,
   Users,
 } from 'lucide-react'
@@ -57,10 +60,9 @@ export interface NavItem {
 /** Stable destinations across desktop and mobile, regardless of earned tools. */
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Início', icon: Home, backLabel: 'Voltar ao início' },
-  // ⭐ "Cursos" desde a unificação da linguagem (21/10/2026): foi "Aprender" (03/10) e "Explorar"
-  // (06/10 a 21/10). O item diz o que a coisa é, em par com o "Criar" logo abaixo. A página continua
-  // sendo o mapa da Jornada do Criador.
-  { href: '/cursos', label: 'Cursos', icon: Compass, backLabel: 'Voltar aos cursos' },
+  // Aprender reúne as trilhas, seus cursos e as atividades. O endereço das trilhas é preservado.
+  { href: '/trilhas', label: 'Aprender', icon: Route, backLabel: 'Voltar para Aprender' },
+  // As Oficinas ao vivo vêm logo depois de Cursos (a regra da frente das Oficinas).
   {
     href: '/oficinas',
     label: 'Oficinas',
@@ -96,13 +98,15 @@ export const NAV_ITEMS: NavItem[] = [
       { href: '/comunidade', label: 'Nossa turma', icon: Users },
       { href: '/mural-dos-criadores', label: 'Mural dos Criadores', icon: Sparkles },
       { href: '/clube-dos-criadores', label: 'Clube dos Criadores', icon: MessagesSquare },
-      { href: '/ranking', label: 'Ranking', icon: Trophy },
     ],
     // O perfil de OUTRA criança (`/crianca/<id>`) chega do Mural, do Clube e do Ranking.
     // Os Recados ficam fora dos filhos de propósito: já têm o sino no rodapé do menu.
     inner: ['/recados', '/crianca'],
     backLabel: 'Voltar à Comunidade',
   },
+  // Trilhas por faixa (U1, prancha GK-Ranking): o Ranking virou item do menu, entre Comunidade e Meu
+  // espaço. Some quando o ranking está desligado para a criança (`visibleNavItems`).
+  { href: '/ranking', label: 'Ranking', icon: ChartColumn, backLabel: 'Voltar ao ranking' },
   {
     href: '/perfil',
     label: 'Meu espaço',
@@ -118,9 +122,20 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => !item.desktopOnly)
 
-/** O serviço do jogo decide se este perfil pode ver a entrada. */
-export function visibleNavItems(items: NavItem[], arquipelagoLiberado: boolean): NavItem[] {
-  return items.filter((item) => item.href !== '/arquipelago' || arquipelagoLiberado)
+/**
+ * As entradas que dependem de quem está na sessão: o serviço do jogo decide o Arquipélago, e o
+ * Ranking some quando o ranking está desligado para a criança (a escolha dos pais, o padrão da
+ * faixa ou fora do acesso da conta; ver `rankingShownFor`).
+ */
+export function visibleNavItems(
+  items: NavItem[],
+  { arquipelagoLiberado, rankingShown }: { arquipelagoLiberado: boolean; rankingShown: boolean },
+): NavItem[] {
+  return items.filter(
+    (item) =>
+      (item.href !== '/arquipelago' || arquipelagoLiberado) &&
+      (item.href !== '/ranking' || rankingShown),
+  )
 }
 
 /**
@@ -145,8 +160,8 @@ export const HELP_NAV: NavItem = {
 export function navMatch(item: NavItem): string[] {
   return [
     ...(item.children ?? []).map((child) => child.href).filter((href) => href !== item.href),
-    // Bibliotecas de atividades (P1-11) ficam dentro de Cursos.
-    ...(item.href === '/cursos' ? ['/maestrias', '/bibliotecas'] : []),
+    // Os cursos e as bibliotecas de atividades (P1-11) abrem a partir das trilhas.
+    ...(item.href === '/trilhas' ? ['/cursos', '/maestrias', '/bibliotecas', '/atividades'] : []),
   ]
 }
 
@@ -238,4 +253,82 @@ export function backToSection(pathname: string): { href: string; label: string }
     if (inside) return { href: item.href, label: item.backLabel }
   }
   return null
+}
+
+// ── Lote K: o menu do tablet da escola (sessão do crachá) ──────────────────────────────────────
+
+/** De onde vem a sessão que monta o menu: a criança em casa ou o aluno no tablet da escola. */
+export type KidsSessionKind = 'student' | 'school'
+
+/**
+ * O menu do tablet da escola (K2): só o que a escola oferece no tablet. Sem Criar livre, Oficinas,
+ * Arquipélago, Comunidade nem Meu espaço (a sessão do crachá não alcança nada disso na borda). As
+ * aulas da Jornada abrem pela atividade, então Cursos também fica de fora.
+ */
+export const SCHOOL_TABLET_NAV_ITEMS: NavItem[] = [
+  { href: '/escola', label: 'Início', icon: Home, backLabel: 'Voltar ao início' },
+  {
+    href: '/escola/atividades',
+    label: 'Atividades',
+    icon: ListChecks,
+    backLabel: 'Voltar às atividades',
+  },
+  {
+    href: '/escola/mural',
+    label: 'Mural da escola',
+    icon: Users,
+    backLabel: 'Voltar ao mural da escola',
+  },
+]
+
+/** O rodapé do menu do tablet: os Recados com a professora e o Sair (K4 e K6). */
+export const SCHOOL_TABLET_FOOTER_ITEMS: NavItem[] = [
+  {
+    href: '/escola/recados',
+    label: 'Recados',
+    icon: MessageCircle,
+    backLabel: 'Voltar aos recados',
+  },
+  { href: '/escola/sair', label: 'Sair', icon: LogOut, backLabel: 'Voltar' },
+]
+
+/**
+ * Trilhas por faixa (U3, prancha GE-Tablet): o Ranking da turma no menu do tablet, só quando a escola
+ * ligou o ranking da turma e o aluno aparece nele.
+ */
+export const SCHOOL_TABLET_RANKING_ITEM: NavItem = {
+  href: '/escola/ranking',
+  label: 'Ranking da turma',
+  icon: ChartColumn,
+  backLabel: 'Voltar ao ranking da turma',
+}
+
+/**
+ * O menu de cada sessão: o da criança em casa (o de sempre) ou o reduzido do tablet da escola (com o
+ * Ranking da turma quando `rankingShown`).
+ */
+export function navItemsForSession(
+  kind: KidsSessionKind,
+  options: { rankingShown?: boolean } = {},
+): {
+  items: NavItem[]
+  footer: NavItem[]
+} {
+  return kind === 'school'
+    ? {
+        items: options.rankingShown
+          ? [...SCHOOL_TABLET_NAV_ITEMS, SCHOOL_TABLET_RANKING_ITEM]
+          : SCHOOL_TABLET_NAV_ITEMS,
+        footer: SCHOOL_TABLET_FOOTER_ITEMS,
+      }
+    : { items: NAV_ITEMS, footer: [HELP_NAV] }
+}
+
+/** O item aceso no menu do tablet (o Início só no endereço exato). */
+export function schoolTabletNavActive(pathname: string, href: string): boolean {
+  if (href === '/escola') return pathname === '/escola'
+  return (
+    underPrefix(pathname, href) ||
+    (href === '/escola/atividades' && underPrefix(pathname, '/escola/aula'))
+  )
 }

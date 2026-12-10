@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   indicatorActivation,
   indicatorCount,
@@ -13,6 +14,7 @@ import {
   entitlements,
   gamificationProfiles,
   kidsJourneyEarned,
+  learnerBandSnapshots,
   learningConversationMessages,
   learningConversations,
   learningCourseRatings,
@@ -144,7 +146,7 @@ export class DrizzleLearningIndicatorsRepository {
         scope: 'meus_cursos',
         parentActivation: { newParents: null, activated: null, rate: null },
         weeklyUsage: [],
-        journeyLevels: [],
+        bandCounts: [],
         activitySteps: [],
         courseRatings: [],
         biggestDrops: [],
@@ -167,7 +169,7 @@ export class DrizzleLearningIndicatorsRepository {
     const ids = input.excludeAccountIds
     const now = sql`${input.now.toISOString()}::timestamptz`
 
-    const [activation, usage, levels, steps, ratings, lessonRows, starters, topics, asked] =
+    const [activation, usage, bandRows, steps, ratings, lessonRows, starters, topics, asked] =
       await Promise.all([
         // Adultos cujo PRIMEIRO acesso a curso da Família começou no período (quem já tinha e
         // ganhou de novo não é novo); ativou quem abriu ou concluiu uma aula de curso da Família em
@@ -213,10 +215,10 @@ export class DrizzleLearningIndicatorsRepository {
           group by 1`),
         !platformWide
           ? none
-          : this.db.execute<{ level: string; children: number }>(sql`
-          select level, count(*)::int as children from ${kidsJourneyEarned} k
-          where true ${withoutTestAccounts(sql`k.account_id`, ids)}
-          group by level`),
+          : this.db.execute<{ band: AgeBand; children: number }>(sql`
+          select s.band, count(*)::int as children from ${learnerBandSnapshots} s
+          where s.band is not null ${withoutTestPeople(sql`s.profile_id`, ids)}
+          group by s.band`),
         !platformWide
           ? none
           : this.db.execute<{ state: string; attempts: number; people: number }>(sql`
@@ -312,8 +314,8 @@ export class DrizzleLearningIndicatorsRepository {
             }
           })
         : [],
-      journeyLevels: [...levels].map((row) => ({
-        level: String(row.level),
+      bandCounts: [...bandRows].map((row) => ({
+        band: row.band,
         children: indicatorCount(Number(row.children)),
       })),
       activitySteps: [...steps].map((row) => ({

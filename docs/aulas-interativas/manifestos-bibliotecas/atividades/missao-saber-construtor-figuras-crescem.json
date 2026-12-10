@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-construtor-figuras-crescem",
+  "contentVersion": 3,
+  "content": {
+    "title": "Figuras que crescem",
+    "description": "Relacione a posição da figura ao número de quadradinhos que a formam.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Aplicar uma regra visual de crescimento a uma figura que ainda não foi mostrada.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Aplicar uma regra visual de crescimento a uma figura que ainda não foi mostrada.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["dividir", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF03MA07",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a desenhar ou agrupar os quadradinhos, se isso ajudar. A resposta pode ser construída com apoio visual.",
+      "Conversa opcional: Como você contou sem precisar apontar um quadradinho de cada vez?",
+      "Para criar depois, se quiser: Desenhe duas figuras novas dessa família no Pinta ou em papel e mostre como cresce cada lado."
+    ],
+    "professionalGuidance": [
+      "A regra n por n está explícita. Observe como a criança relaciona lados e quantidade de quadradinhos, em vez de apenas memorizar os valores.",
+      "Conversa opcional: Como você contou sem precisar apontar um quadradinho de cada vez?",
+      "Extensão de criação: Desenhe duas figuras novas dessa família no Pinta ou em papel e mostre como cresce cada lado."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 7,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+          "Você pode desenhar a próxima figura antes de responder.",
+          "Conte por linhas, mantendo a mesma quantidade em cada uma."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Encontre a regra",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4?",
+                "hints": [
+                  "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+                  "Você pode desenhar a próxima figura antes de responder.",
+                  "Conte por linhas, mantendo a mesma quantidade em cada uma."
+                ],
+                "kind": "pattern",
+                "config": {
+                  "representation": "squares",
+                  "ruleDescription": "Cada figura é um quadrado com o número da posição em cada lado.",
+                  "terms": [
+                    {
+                      "input": 1,
+                      "value": "1"
+                    },
+                    {
+                      "input": 2,
+                      "value": "4"
+                    },
+                    {
+                      "input": 3,
+                      "value": "9"
+                    }
+                  ],
+                  "targetInput": 4,
+                  "answerLabel": "Quantidade de quadradinhos na posição 4",
+                  "answerKind": "integer",
+                  "choices": []
+                },
+                "solution": {
+                  "mode": "squares",
+                  "fixedPieces": 0,
+                  "explanation": "Quatro linhas com quatro quadradinhos em cada linha formam 16. A posição determina o tamanho de cada lado."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                  "sourceActivityId": "L09.figuras-crescentes",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 7,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+          "Você pode desenhar a próxima figura antes de responder.",
+          "Conte por linhas, mantendo a mesma quantidade em cada uma."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Encontre a regra",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4?",
+                "hints": [
+                  "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+                  "Você pode desenhar a próxima figura antes de responder.",
+                  "Conte por linhas, mantendo a mesma quantidade em cada uma."
+                ],
+                "kind": "pattern",
+                "config": {
+                  "representation": "squares",
+                  "ruleDescription": "Cada figura é um quadrado com o número da posição em cada lado.",
+                  "terms": [
+                    {
+                      "input": 1,
+                      "value": "1"
+                    },
+                    {
+                      "input": 2,
+                      "value": "4"
+                    },
+                    {
+                      "input": 3,
+                      "value": "9"
+                    }
+                  ],
+                  "targetInput": 4,
+                  "answerLabel": "Quantidade de quadradinhos na posição 4",
+                  "answerKind": "integer",
+                  "choices": []
+                },
+                "solution": {
+                  "mode": "squares",
+                  "fixedPieces": 0,
+                  "explanation": "Quatro linhas com quatro quadradinhos em cada linha formam 16. A posição determina o tamanho de cada lado."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                  "sourceActivityId": "L09.figuras-crescentes",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 4,
+        "to": 5
+      },
+      "suggestedAges": {
+        "from": 9,
+        "to": 10
+      },
+      "primaryArea": "ma-padroes-igualdade",
+      "secondaryAreas": ["ma-formas-transformacoes"],
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Crescimento de figuras",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "A regra n linhas com n quadradinhos já é dada e a posição pedida é próxima. Basta aplicá-la à configuração retangular; não se exige deduzir a expressão geral n².",
+          "objective": "Determinar a quantidade de quadradinhos de uma figura quadrada a partir de uma regra explícita de linhas e colunas.",
+          "prerequisites": [
+            "Relacionar linhas e colunas à contagem de uma configuração retangular."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    }
+  }
+}

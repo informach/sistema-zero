@@ -5,6 +5,7 @@ import { IdentityUuidSchema, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/c
 import {
   LearningEventDeliveryLifecycleSchema,
   type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
   LearningSubjectSchema,
 } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
@@ -112,11 +113,12 @@ function captureInspection(
       !record.profile
     )
       throw new ContentNotFoundError('Perfil não encontrado.')
-    identity = {
+    identity = LearningStorageIdentitySchema.parse({
       kind: 'learner_profile',
       profileId: record.profileId,
       creatorAccountSnapshotId: record.profile.creatorAccountSnapshotId,
-    }
+      ...(record.profile.provenance ? { provenance: record.profile.provenance } : {}),
+    })
     generationCreatedAt = record.profile.createdAt
   }
   let last = observed,

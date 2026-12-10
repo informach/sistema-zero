@@ -1,0 +1,27 @@
+{
+  "replicas": 2,
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "packages/multiplayer/Dockerfile",
+    "watchPatterns": [
+      "/packages/multiplayer/**",
+      "/packages/multiplayer-client/**",
+      "/packages/multiplayer-sim/**",
+      "/packages/studio/**",
+      "/packages/core/**",
+      "/bun.lock",
+      "/package.json",
+      "/.dockerignore",
+      "/.railway/**"
+    ]
+  },
+  "deploy": {
+    "preDeployCommand": ["bun run --filter @sistemazero/multiplayer db:migrate"],
+    "startCommand": "bun run --filter @sistemazero/multiplayer start",
+    "healthcheckPath": "/readyz",
+    "healthcheckTimeout": 120,
+    "overlapSeconds": 30,
+    "drainingSeconds": 60,
+    "restartPolicyMaxRetries": 3
+  }
+}

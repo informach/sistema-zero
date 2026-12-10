@@ -57,7 +57,7 @@ const learning = {
     { weekStart: '2026-11-23', activeChildren: null, minutes: null },
     { weekStart: '2026-11-30', activeChildren: 12, minutes: 340 },
   ],
-  journeyLevels: [{ level: 'coder', children: 12 }],
+  bandCounts: [{ band: 'construtor', children: 12 }],
   activitySteps: [{ state: 'completed', attempts: 15 }],
   courseRatings: [],
   biggestDrops: [
@@ -300,7 +300,7 @@ describe('Indicadores', () => {
           scope: 'meus_cursos',
           parentActivation: { newParents: null, activated: null, rate: null },
           weeklyUsage: [],
-          journeyLevels: [],
+          bandCounts: [],
           activitySteps: [],
         },
       },

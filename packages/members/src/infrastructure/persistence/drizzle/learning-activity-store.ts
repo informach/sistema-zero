@@ -11,8 +11,8 @@ import type {
   RecordLearningMaterialDownload,
   SaveLearningActivityProgress,
 } from '../../../domain/ports/learning-activity-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
-import { upsertLessonFact } from './lesson-fact-key-transition'
 import {
   learningAttempts,
   lessonBlockProgress,
@@ -25,14 +25,14 @@ import { assertLearningBlockRevision } from './section-progress-store'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Coordinates = {
   userId: string
-  accountId: string
+  accountId: string | null
   subjectKind: 'learner_profile' | 'adult_account'
 }
 const owned = (owner: Coordinates) =>
   and(
     eq(lessonBlockProgress.subjectKind, owner.subjectKind),
     eq(lessonBlockProgress.userId, owner.userId),
-    eq(lessonBlockProgress.accountId, owner.accountId),
+    creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
   )
 function progressView(row: typeof lessonBlockProgress.$inferSelect): LearningBlockProgress {
   return {
@@ -71,7 +71,7 @@ export async function readLearningProgress(
         and(
           eq(lessonNavigation.subjectKind, owner.subjectKind),
           eq(lessonNavigation.userId, owner.userId),
-          eq(lessonNavigation.accountId, owner.accountId),
+          creatorAccountMatches(lessonNavigation.accountId, owner.accountId),
           eq(lessonNavigation.lessonId, lessonId),
         ),
       )
@@ -105,26 +105,24 @@ export async function writeLearningNavigation(
     sections = legacyLessonSections(lessonId, '', blocks)
   }
   if (!sections?.some((s) => s.id === sectionId)) throw new LearningConflictError()
-  await upsertLessonFact(tx, (fact) =>
-    fact
-      .insert(lessonNavigation)
-      .values({ ...owner, lessonId, sectionId, updatedAt: at })
-      .onConflictDoUpdate({
-        target: [lessonNavigation.subjectKind, lessonNavigation.userId, lessonNavigation.lessonId],
-        // A abertura pode chegar depois de uma navegação explícita. Conserva a posição
-        // válida sob o mesmo lock; só repara uma seção que saiu da publicação.
-        set: {
-          sectionId: opening
-            ? sql`case when ${inArray(
-                lessonNavigation.sectionId,
-                sections.map((s) => s.id),
-              )} then ${lessonNavigation.sectionId} else ${sectionId}::uuid end`
-            : sectionId,
-          updatedAt: at,
-        },
-        setWhere: eq(lessonNavigation.accountId, owner.accountId),
-      }),
-  )
+  await tx
+    .insert(lessonNavigation)
+    .values({ ...owner, lessonId, sectionId, updatedAt: at })
+    .onConflictDoUpdate({
+      target: [lessonNavigation.subjectKind, lessonNavigation.userId, lessonNavigation.lessonId],
+      // A abertura pode chegar depois de uma navegação explícita. Conserva a posição
+      // válida sob o mesmo lock; só repara uma seção que saiu da publicação.
+      set: {
+        sectionId: opening
+          ? sql`case when ${inArray(
+              lessonNavigation.sectionId,
+              sections.map((s) => s.id),
+            )} then ${lessonNavigation.sectionId} else ${sectionId}::uuid end`
+          : sectionId,
+        updatedAt: at,
+      },
+      setWhere: creatorAccountMatches(lessonNavigation.accountId, owner.accountId),
+    })
 }
 export async function writeLearningProgress(
   tx: Transaction,
@@ -150,37 +148,35 @@ export async function writeLearningProgress(
         : null
     if (sequence !== input.expectedExperienceSequence) throw new LearningConflictError()
   }
-  const [row] = await upsertLessonFact(tx, (fact) =>
-    fact
-      .insert(lessonBlockProgress)
-      .values({
-        ...input.progress,
+  const [row] = await tx
+    .insert(lessonBlockProgress)
+    .values({
+      ...input.progress,
+      answers,
+      userId: owner.userId,
+      subjectKind: owner.subjectKind,
+      accountId: owner.accountId,
+      lessonId: input.lessonId,
+      updatedAt: new Date(p.updatedAt),
+    })
+    .onConflictDoUpdate({
+      target: [
+        lessonBlockProgress.subjectKind,
+        lessonBlockProgress.userId,
+        lessonBlockProgress.blockId,
+      ],
+      set: {
+        revision: p.revision,
+        positionSeconds: p.positionSeconds,
         answers,
-        userId: owner.userId,
-        subjectKind: owner.subjectKind,
-        accountId: owner.accountId,
-        lessonId: input.lessonId,
+        hintsUsed: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then greatest(${lessonBlockProgress.hintsUsed}, ${p.hintsUsed}) else ${p.hintsUsed} end`,
         updatedAt: new Date(p.updatedAt),
-      })
-      .onConflictDoUpdate({
-        target: [
-          lessonBlockProgress.subjectKind,
-          lessonBlockProgress.userId,
-          lessonBlockProgress.blockId,
-        ],
-        set: {
-          revision: p.revision,
-          positionSeconds: p.positionSeconds,
-          answers,
-          hintsUsed: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then greatest(${lessonBlockProgress.hintsUsed}, ${p.hintsUsed}) else ${p.hintsUsed} end`,
-          updatedAt: new Date(p.updatedAt),
-          result: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then ${lessonBlockProgress.result} else null end`,
-          attemptsCount: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then ${lessonBlockProgress.attemptsCount} else 0 end`,
-        },
-        setWhere: eq(lessonBlockProgress.accountId, owner.accountId),
-      })
-      .returning(),
-  )
+        result: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then ${lessonBlockProgress.result} else null end`,
+        attemptsCount: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then ${lessonBlockProgress.attemptsCount} else 0 end`,
+      },
+      setWhere: creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
+    })
+    .returning()
   if (!row) throw new LessonNotFoundError()
   return progressView(row)
 }
@@ -199,39 +195,37 @@ export async function writeLearningMaterialDownload(
     ? answers.downloadedMaterialItemIds.filter((id): id is string => typeof id === 'string')
     : []
   if (downloaded.includes(input.itemId) && current) return progressView(current)
-  const [row] = await upsertLessonFact(tx, (fact) =>
-    fact
-      .insert(lessonBlockProgress)
-      .values({
-        userId: owner.userId,
-        subjectKind: owner.subjectKind,
-        accountId: owner.accountId,
-        lessonId: input.lessonId,
-        blockId: input.blockId,
+  const [row] = await tx
+    .insert(lessonBlockProgress)
+    .values({
+      userId: owner.userId,
+      subjectKind: owner.subjectKind,
+      accountId: owner.accountId,
+      lessonId: input.lessonId,
+      blockId: input.blockId,
+      revision: input.revision,
+      answers: { ...answers, downloadedMaterialItemIds: [...downloaded, input.itemId] },
+      positionSeconds: current?.revision === input.revision ? current.positionSeconds : null,
+      hintsUsed: current?.revision === input.revision ? current.hintsUsed : 0,
+      attemptsCount: current?.revision === input.revision ? current.attemptsCount : 0,
+      result: current?.revision === input.revision ? current.result : null,
+      updatedAt: input.at,
+    })
+    .onConflictDoUpdate({
+      target: [
+        lessonBlockProgress.subjectKind,
+        lessonBlockProgress.userId,
+        lessonBlockProgress.blockId,
+      ],
+      set: {
         revision: input.revision,
         answers: { ...answers, downloadedMaterialItemIds: [...downloaded, input.itemId] },
-        positionSeconds: current?.revision === input.revision ? current.positionSeconds : null,
-        hintsUsed: current?.revision === input.revision ? current.hintsUsed : 0,
-        attemptsCount: current?.revision === input.revision ? current.attemptsCount : 0,
-        result: current?.revision === input.revision ? current.result : null,
         updatedAt: input.at,
-      })
-      .onConflictDoUpdate({
-        target: [
-          lessonBlockProgress.subjectKind,
-          lessonBlockProgress.userId,
-          lessonBlockProgress.blockId,
-        ],
-        set: {
-          revision: input.revision,
-          answers: { ...answers, downloadedMaterialItemIds: [...downloaded, input.itemId] },
-          updatedAt: input.at,
-          result: current?.revision === input.revision ? current?.result : null,
-        },
-        setWhere: eq(lessonBlockProgress.accountId, owner.accountId),
-      })
-      .returning(),
-  )
+        result: current?.revision === input.revision ? current?.result : null,
+      },
+      setWhere: creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
+    })
+    .returning()
   if (!row) throw new LessonNotFoundError()
   return progressView(row)
 }
@@ -257,7 +251,7 @@ export async function writeLearningAttempt(
           eq(learningAttempts.lessonId, lessonId),
           eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
-          eq(learningAttempts.accountId, owner.accountId),
+          creatorAccountMatches(learningAttempts.accountId, owner.accountId),
           eq(learningAttempts.blockId, attempt.blockId),
         ),
       )
@@ -270,50 +264,48 @@ export async function writeLearningAttempt(
     if (!row) throw new LearningConflictError()
     return progressView(row)
   }
-  const [row] = await upsertLessonFact(tx, (fact) =>
-    fact
-      .insert(lessonBlockProgress)
-      .values({
-        ...owner,
-        lessonId,
-        blockId: attempt.blockId,
+  const [row] = await tx
+    .insert(lessonBlockProgress)
+    .values({
+      ...owner,
+      lessonId,
+      blockId: attempt.blockId,
+      revision: attempt.revision,
+      positionSeconds: null,
+      answers: attempt.answers,
+      hintsUsed: attempt.hintsUsed,
+      attemptsCount: 1,
+      result: attempt.result,
+      updatedAt: new Date(attempt.createdAt),
+    })
+    .onConflictDoUpdate({
+      target: [
+        lessonBlockProgress.subjectKind,
+        lessonBlockProgress.userId,
+        lessonBlockProgress.blockId,
+      ],
+      set: {
         revision: attempt.revision,
-        positionSeconds: null,
-        answers: attempt.answers,
-        hintsUsed: attempt.hintsUsed,
-        attemptsCount: 1,
-        result: attempt.result,
+        // ⚠️⚠️ Este `case when` protege a SESSÃO DA CENA de ser atropelada por uma
+        // tentativa: a criança mexe na cena (o controlador grava `sceneSequence` e o
+        // checkpoint) e uma conferência que chegue depois não pode apagar isso.
+        //
+        // A condição comparava `answers->>'experienceVersion' = '3'`, chave do modelo
+        // ANTERIOR. Com a reescrita das experiências ela deixou de existir, então o `case`
+        // era SEMPRE falso e toda tentativa passou a sobrescrever a sessão guardada — a
+        // proteção virou letra morta em silêncio. O `saveProgress` acima já tinha sido
+        // migrado para `sceneSequence`; este ficou para trás.
+        //
+        // ⚠️ As DUAS pontas leem a mesma chave de propósito. Mexeu numa, mexa na outra.
+        answers: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} and ${lessonBlockProgress.answers}->>'sceneSequence' is not null then ${lessonBlockProgress.answers} else ${JSON.stringify(attempt.answers)}::jsonb end`,
+        hintsUsed: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} then greatest(${lessonBlockProgress.hintsUsed}, ${attempt.hintsUsed}) else ${attempt.hintsUsed} end`,
+        attemptsCount: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} then ${lessonBlockProgress.attemptsCount} + 1 else 1 end`,
+        result: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} and ${lessonBlockProgress.result}->>'passed' = 'true' then ${lessonBlockProgress.result} else ${JSON.stringify(attempt.result)}::jsonb end`,
         updatedAt: new Date(attempt.createdAt),
-      })
-      .onConflictDoUpdate({
-        target: [
-          lessonBlockProgress.subjectKind,
-          lessonBlockProgress.userId,
-          lessonBlockProgress.blockId,
-        ],
-        set: {
-          revision: attempt.revision,
-          // ⚠️⚠️ Este `case when` protege a SESSÃO DA CENA de ser atropelada por uma
-          // tentativa: a criança mexe na cena (o controlador grava `sceneSequence` e o
-          // checkpoint) e uma conferência que chegue depois não pode apagar isso.
-          //
-          // A condição comparava `answers->>'experienceVersion' = '3'`, chave do modelo
-          // ANTERIOR. Com a reescrita das experiências ela deixou de existir, então o `case`
-          // era SEMPRE falso e toda tentativa passou a sobrescrever a sessão guardada — a
-          // proteção virou letra morta em silêncio. O `saveProgress` acima já tinha sido
-          // migrado para `sceneSequence`; este ficou para trás.
-          //
-          // ⚠️ As DUAS pontas leem a mesma chave de propósito. Mexeu numa, mexa na outra.
-          answers: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} and ${lessonBlockProgress.answers}->>'sceneSequence' is not null then ${lessonBlockProgress.answers} else ${JSON.stringify(attempt.answers)}::jsonb end`,
-          hintsUsed: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} then greatest(${lessonBlockProgress.hintsUsed}, ${attempt.hintsUsed}) else ${attempt.hintsUsed} end`,
-          attemptsCount: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} then ${lessonBlockProgress.attemptsCount} + 1 else 1 end`,
-          result: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} and ${lessonBlockProgress.result}->>'passed' = 'true' then ${lessonBlockProgress.result} else ${JSON.stringify(attempt.result)}::jsonb end`,
-          updatedAt: new Date(attempt.createdAt),
-        },
-        setWhere: eq(lessonBlockProgress.accountId, owner.accountId),
-      })
-      .returning(),
-  )
+      },
+      setWhere: creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
+    })
+    .returning()
   if (!row) throw new LessonNotFoundError()
   return progressView(row)
 }
@@ -330,7 +322,7 @@ export async function readLearningAttempts(
         and(
           eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
-          eq(learningAttempts.accountId, owner.accountId),
+          creatorAccountMatches(learningAttempts.accountId, owner.accountId),
           eq(learningAttempts.lessonId, lessonId),
         ),
       )
@@ -352,7 +344,7 @@ export async function readLearningAttempt(
         eq(learningAttempts.id, id),
         eq(learningAttempts.subjectKind, owner.subjectKind),
         eq(learningAttempts.userId, owner.userId),
-        eq(learningAttempts.accountId, owner.accountId),
+        creatorAccountMatches(learningAttempts.accountId, owner.accountId),
         eq(learningAttempts.lessonId, lessonId),
       ),
     )

@@ -191,6 +191,8 @@ export interface LessonCopy {
     guardado: string
     offline: string
     erro: string
+    /** Virada, lote V6: a pausa da virada. Curto e calmo: o trabalho está neste aparelho. */
+    migrando: string
     mudouProjeto: string
     mudouDesenho: string
     mudouModelo: string
@@ -501,6 +503,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     guardado: 'Guardado na sua conta',
     offline: 'Sem internet. Está guardado neste aparelho',
     erro: 'Não deu para guardar na conta agora',
+    migrando: 'Estamos organizando as criações. Está guardado neste aparelho',
     mudouProjeto:
       'Você mudou o projeto depois de enviar. Clique em Enviar de novo para a equipe ver a versão nova.',
     mudouDesenho:

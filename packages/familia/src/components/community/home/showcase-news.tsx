@@ -11,7 +11,6 @@ import Link from 'next/link'
 import type { HubPage, HubThreadView } from '@/lib/types'
 import { shell } from '@/server/shell'
 import { CourseCover } from '../courses/course-cover'
-import { StageLine } from '../journey/stage'
 import { SectionHeader } from '../page'
 
 const SHOWN = 3
@@ -60,7 +59,7 @@ export async function ShowcaseNews({ viewerId }: { viewerId: string | null }) {
           title="Jogos novos de quem cria com você"
           action={
             <Link
-              href="/criar/mural"
+              href="/comunidade/mural"
               prefetch={false}
               className="sz-link inline-flex min-h-[2.4rem] items-center"
             >
@@ -94,7 +93,6 @@ export async function ShowcaseNews({ viewerId }: { viewerId: string | null }) {
                       {showcaseUpdatedLabel(game)}
                     </span>
                   ) : null}
-                  {game.authorJourney ? <StageLine badge={game.authorJourney} /> : null}
                   <div className="mt-auto pt-2.5">
                     {game.playId ? (
                       <a
@@ -110,7 +108,7 @@ export async function ShowcaseNews({ viewerId }: { viewerId: string | null }) {
                     ) : (
                       // Post sem link jogável (antigo ou do fluxo da aula): o jogo mora só no Mural.
                       <Link
-                        href="/criar/mural"
+                        href="/comunidade/mural"
                         prefetch={false}
                         aria-label={`Ver ${game.title} no Mural`}
                         className="sz-btn-outline sz-btn-sm"

@@ -1,9 +1,13 @@
 import './configureProtectedSchemas'
 
 import { StudioPythonActivitySchema } from '@sistemazero/core/studio/python-activity'
+import { BRIDGE_DEADLINE_MS } from '@sistemazero/multiplayer-client/bridge'
 import { isPythonCanvasExtension, type PythonCanvasExtension } from './canvasExtension'
 import { createPythonConsoleBuffer } from './consoleBuffer'
 import { createPythonInterpreter, PYODIDE_VERSION, PYTHON_VERSION } from './interpreter'
+import { createPythonMultiplayerIdleDispatcher } from './multiplayer/idleDispatcher'
+import { prepareTurtleWorkerOwner } from './multiplayer/turtleWorkerOwner'
+import { closePythonBootstrapPorts, readPythonWorkerBootstrap } from './multiplayer/workerBootstrap'
 import {
   PYTHON_CONSOLE_LIMITS,
   PYTHON_GRAPHICS_REPLY_LIMITS,
@@ -75,7 +79,9 @@ function scheduleOutput() {
     flushTimer = setTimeout(flush, PYTHON_CONSOLE_LIMITS.flushIntervalMs)
 }
 function failure(error: unknown) {
+  if (hasFailed()) return
   phase = 'failed'
+  endMultiplayer()
   flush()
   sendSaved()
   send({
@@ -85,6 +91,28 @@ function failure(error: unknown) {
   })
 }
 
+let multiplayer: ReturnType<typeof prepareTurtleWorkerOwner> | undefined
+let idle: ReturnType<typeof createPythonMultiplayerIdleDispatcher> | undefined
+const multiplayerScope = new AbortController()
+let multiplayerPaused = false,
+  idleBlocked = false,
+  idleSequence = 0
+let retiredIdleId: string | undefined
+let pendingIdle:
+  | { id: string; timer: ReturnType<typeof setTimeout>; resolve(accepted: boolean): void }
+  | undefined
+function endMultiplayer() {
+  idle?.dispose()
+  const pending = pendingIdle
+  pendingIdle = undefined
+  if (pending) {
+    retiredIdleId = pending.id
+    clearTimeout(pending.timer)
+    pending.resolve(false)
+  }
+  multiplayer?.dispose()
+  multiplayerScope.abort()
+}
 let bootStarted = false
 
 /** Module evaluation is inert; the private bootstrap configures its reader before starting once. */
@@ -161,12 +189,101 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
         send({ type: 'mission-result', requestId, observation })
       },
     })
+    idle = createPythonMultiplayerIdleDispatcher({
+      canRun: () =>
+        phase === 'completed' &&
+        !!multiplayer &&
+        !multiplayerScope.signal.aborted &&
+        !multiplayerPaused &&
+        !idleBlocked &&
+        !pendingIdle,
+      async flush() {
+        const id = `multiplayer-${++idleSequence}`
+        // Parent owns execution ordering. It grants only after excluding REPL/mission/input.
+        const accepted = await new Promise<boolean>((resolve, reject) => {
+          const timer = setTimeout(() => {
+            pendingIdle = undefined
+            reject(new Error('O anfitrião não respondeu aos eventos da partida.'))
+          }, BRIDGE_DEADLINE_MS)
+          pendingIdle = { id, timer, resolve }
+          send({ type: 'multiplayer-idle-request', requestId: id })
+        })
+        if (!accepted || hasFailed() || multiplayerScope.signal.aborted)
+          return { ok: true, text: '' }
+        if (phase !== 'completed') throw new Error('A vez dos eventos da partida não está livre.')
+        phase = 'running'
+        try {
+          const result = await interpreter.flushMultiplayer()
+          flush()
+          sendSaved()
+          if (!hasFailed()) {
+            phase = result.ok ? 'completed' : 'failed'
+            if (!result.ok) endMultiplayer()
+            send({ type: 'result', requestId: id, ...result })
+          }
+          return result
+        } finally {
+          if (!hasFailed()) phase = 'completed'
+        }
+      },
+      onFailure(result) {
+        failure(result instanceof Error ? result : new Error(result.traceback ?? result.text))
+      },
+    })
+    function wakeIdle() {
+      idleBlocked = false
+      if (multiplayer && !multiplayerScope.signal.aborted) idle?.notify()
+    }
     addEventListener('message', async (event: MessageEvent<unknown>) => {
-      if (phase === 'failed') return
+      if (phase === 'failed') {
+        closePythonBootstrapPorts(event.ports)
+        return
+      }
       const message = event.data
       try {
         if (!message || typeof message !== 'object' || !('type' in message))
           throw new Error('Comando Python inválido.')
+        if (event.ports.length && message.type !== 'prepare') {
+          closePythonBootstrapPorts(event.ports)
+          throw new Error('Portas fora da preparação privada da partida.')
+        }
+        if (message.type === 'multiplayer-end') {
+          endMultiplayer()
+          return
+        }
+        if (message.type === 'multiplayer-pause') {
+          if (!('paused' in message) || typeof message.paused !== 'boolean' || !multiplayer)
+            throw new Error('Pausa da partida inválida.')
+          multiplayerPaused = message.paused
+          interpreter.setMultiplayerPaused(message.paused)
+          if (!message.paused) {
+            idleBlocked = false
+            idle?.notify()
+          }
+          return
+        }
+        if (message.type === 'multiplayer-idle-grant') {
+          if (
+            multiplayerScope.signal.aborted &&
+            'requestId' in message &&
+            message.requestId === retiredIdleId
+          )
+            return
+          if (
+            !pendingIdle ||
+            !('requestId' in message) ||
+            message.requestId !== pendingIdle.id ||
+            !('accepted' in message) ||
+            typeof message.accepted !== 'boolean'
+          )
+            throw new Error('A confirmação dos eventos da partida não corresponde à espera.')
+          const pending = pendingIdle
+          pendingIdle = undefined
+          clearTimeout(pending.timer)
+          idleBlocked = !message.accepted
+          pending.resolve(message.accepted)
+          return
+        }
         if (message.type === 'flush-saved') {
           clearTimeout(savedTimer)
           savedTimer = undefined
@@ -254,10 +371,35 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
           hasActivity = activity !== undefined
           if ('mission' in message && message.mission !== undefined && message.mission !== true)
             throw new Error('Modo de observação Python inválido.')
+          const snapshot = readPythonWireSnapshot(message.snapshot)
+          const bootstrap = readPythonWorkerBootstrap(
+            'multiplayer' in message ? message.multiplayer : undefined,
+            event.ports,
+            {
+              projectId: snapshot.projectId,
+              revision: snapshot.revision,
+              runtimeManifestSha256: snapshot.configuration.runtime.manifestSha256,
+            },
+          )
+          if (bootstrap) {
+            multiplayer = prepareTurtleWorkerOwner({
+              ...bootstrap,
+              signal: multiplayerScope.signal,
+              onError: failure,
+              onEventsPending() {
+                idle?.notify()
+              },
+              onClosed() {
+                idle?.dispose()
+                send({ type: 'multiplayer-ended' })
+              },
+            })
+          }
           await interpreter.prepare(
-            readPythonWireSnapshot(message.snapshot),
+            snapshot,
             activity,
             'mission' in message && message.mission === true,
+            multiplayer,
           )
           if (hasFailed()) return
           phase = 'prepared'
@@ -281,7 +423,10 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
           if (phase === 'completed') {
             phase = 'running'
             await interpreter.flushMission()
-            if (!hasFailed()) phase = 'completed'
+            if (!hasFailed()) {
+              phase = 'completed'
+              wakeIdle()
+            }
           }
           return
         }
@@ -299,6 +444,7 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
             await interpreter.checkActivity()
             if (hasFailed()) return
             phase = 'completed'
+            wakeIdle()
           }
           // A running Turtle program observes this flag from its own Python flow.
           // Never call the interpreter while execute.callPromising is suspended.
@@ -312,19 +458,23 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
           sendSaved()
           if (hasFailed()) return
           phase = result.ok ? 'completed' : 'failed'
+          if (!result.ok) endMultiplayer()
           send({ type: 'result', requestId: id, ...result })
           if (result.ok && interpreter.hasPendingMission) {
             phase = 'running'
             await interpreter.flushMission()
             if (hasFailed()) return
             phase = 'completed'
+            wakeIdle()
           }
           if (result.ok && activityRequest && !activityFinished) {
             phase = 'running'
             await interpreter.checkActivity()
             if (hasFailed()) return
             phase = 'completed'
+            wakeIdle()
           }
+          wakeIdle()
           return
         }
         if (
@@ -341,10 +491,12 @@ export async function startPythonWorker(options: { canvas?: PythonCanvasExtensio
           if (hasFailed()) return
           phase = 'completed'
           send({ type: 'result', requestId: id, ...result })
+          wakeIdle()
           return
         }
         throw new Error('O interpretador está ocupado ou o comando não está disponível.')
       } catch (error) {
+        closePythonBootstrapPorts(event.ports)
         failure(error)
       }
     })

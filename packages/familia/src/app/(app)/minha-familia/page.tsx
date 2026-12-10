@@ -11,7 +11,10 @@ import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
-import { parentDirectoryGroups } from './parent-directory-presentation'
+import {
+  parentDirectoryEnrichmentTargets,
+  parentDirectoryGroups,
+} from './parent-directory-presentation'
 import { childHref } from './parent-routes'
 import { ParentsClient } from './parents-client'
 
@@ -44,12 +47,13 @@ export default async function ParentsPage({
     status: allowanceRes.status,
     maxProfiles: allowanceRes.body?.maxProfiles,
   })
-  const ids = profiles.map((profile) => profile.id)
+  // As crianças dos dois formatos (a convertida para a guarda nova, 07/12/2026, também).
+  const { photoIds, grantIds } = parentDirectoryEnrichmentTargets(profiles, guarded)
   // As autorizações de cada criança: o aviso de vencimento segue o estado REAL da família desde o
   // primeiro quadro, não só o painel que o responsável abrir.
   const [avatars, access] = await Promise.all([
-    ids.length ? listChildAvatarsReadonly(ids).catch(() => null) : null,
-    listFamilyGrantsReadonly(ids),
+    photoIds.length ? listChildAvatarsReadonly(photoIds).catch(() => null) : null,
+    listFamilyGrantsReadonly(grantIds),
   ])
   const photos = Object.fromEntries(
     Object.entries(avatars?.status === 200 ? (avatars.body?.avatars ?? {}) : {}).map(

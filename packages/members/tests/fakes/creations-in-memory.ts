@@ -285,7 +285,11 @@ export class InMemoryCreationsRepository implements CreationsRepository {
     const k = key(input.userId, input.tool, input.itemId, this.audience)
     const existing = this.rows.get(k)
     if (!existing) return { ok: false }
-    if (input.pintaLessonProof && this.deletingAccounts.has(existing.accountId))
+    if (
+      input.pintaLessonProof &&
+      existing.accountId !== null &&
+      this.deletingAccounts.has(existing.accountId)
+    )
       return { ok: false, reason: 'account-deleting' as const }
     const lessonSeal = authorizePintaLessonSeal(existing, {
       ...input,

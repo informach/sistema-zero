@@ -83,7 +83,7 @@ import {
 import { PanelLook } from '../ui/Panel'
 import { useToast } from '../ui/Toast'
 import { CoachMarks } from './CoachMarks'
-import { PintaEditorProvider, useEditor } from './editorContext'
+import { PintaEditorProvider, PintaToolCurationProvider, useEditor } from './editorContext'
 import { LayerPanel } from './LayerPanel'
 import { MapSetEditor, RegionalSetEditor } from './MapSetEditor'
 import { PaletteBar } from './PaletteBar'
@@ -913,10 +913,9 @@ export function EditorScreen({
             editor: stores.editor,
             workshopEditor: stores.workshopEditor,
             session: stores.session,
-            allowTools: adapter.allowTools,
           }
         : null,
-    [stores, adapter.allowTools],
+    [stores],
   )
   if (!stores) return null
   const region = stores.regional
@@ -973,10 +972,15 @@ export function EditorScreen({
       </div>
     </>
   )
-  return editorContext ? (
-    <PintaEditorProvider value={editorContext}>{screen}</PintaEditorProvider>
-  ) : (
-    screen
+  // A curadoria vale em todo editor, inclusive no cenário grande e no mapa projetado.
+  return (
+    <PintaToolCurationProvider value={adapter.allowTools}>
+      {editorContext ? (
+        <PintaEditorProvider value={editorContext}>{screen}</PintaEditorProvider>
+      ) : (
+        screen
+      )}
+    </PintaToolCurationProvider>
   )
 }
 

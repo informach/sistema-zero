@@ -11,3 +11,8 @@ export interface AdultRemovalCaseRepository {
   cancel(request: CancelAdultRemovalCaseRequest): Promise<AdultRemovalCaseReceipt>
   read(request: ReadAdultRemovalCaseRequest): Promise<AdultRemovalCaseReceipt>
 }
+
+/** A criança não pode ficar sem responsável: o único responsável ativo não é removido. */
+export interface AdultRemovalSoleGuardianCheck {
+  assertNotSoleGuardian(accountId: string): Promise<void>
+}

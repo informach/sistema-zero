@@ -2,7 +2,6 @@ import type {
   InstitutionIdentityCommand,
   InstitutionIdentityReceipt,
 } from '@sistemazero/core/institutions'
-import type { EnrollmentPlanInput } from './enrollment'
 import type { GatewayResult } from './invitation'
 
 export type IdentityIntentPayload =
@@ -19,7 +18,6 @@ export type IdentityIntentPayload =
       profileId: string
       childName: string
       expectedAuthorizationText: string
-      plan: EnrollmentPlanInput | null
       authorization: { version: string; text: string; at: string; actorId: string } | null
     }
 

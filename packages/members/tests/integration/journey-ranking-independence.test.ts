@@ -2,16 +2,11 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { buildApp } from '../helpers'
 
-test('ranking pendente não derruba a Jornada real nem altera XP, moedas ou conquistas', async () => {
+test('ranking pendente não derruba o perfil nem altera XP, moedas ou conquistas', async () => {
   const h = buildApp()
   const profileId = randomUUID()
   const creator = randomUUID()
   h.kidsJourneySnapshots.owners.set(profileId, creator)
-  h.kidsJourneySnapshots.earned.set(profileId, {
-    level: 'coder',
-    capabilities: ['studio'],
-    courseAccess: { entry: [], expanded: [], reward: [] },
-  })
   const headers = {
     'x-auth-user-id': profileId,
     'x-auth-account-id': creator,
@@ -22,7 +17,7 @@ test('ranking pendente não derruba a Jornada real nem altera XP, moedas ou conq
   )
   expect(plain.status).toBe(200)
   const baseline = await plain.json()
-  expect(baseline.kidsJourney.earned.level).toBe('coder')
+  expect(baseline).not.toHaveProperty('level')
   const eventsBefore = JSON.stringify(h.gamification.events)
   const requested = await h.app.handle(
     new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', { headers }),

@@ -23,6 +23,8 @@ const modules = [
   'raylib',
   'cenario',
   'sz_audio',
+  // Provider of the Multiplayer `sz` namespace (never an importable module of the child).
+  'multiplayer',
 ] as const
 const shadowableModules = [
   'random',
@@ -96,6 +98,9 @@ export function pythonOfficialModules(
 /** The same decision from the project's paths (tools that read a game folder, not a document). */
 export function pythonOfficialModulesFor(context: PythonModuleContext) {
   const shadowed = new Set<string>(shadowedAmong(context, modules))
+  // `multiplayer` is only the provider of the `sz` namespace, never imported: a child's own
+  // multiplayer.py (a likely name in a multiplayer game) shadows nothing.
+  shadowed.delete('multiplayer')
   // formas_do_pinta builds the shape with `import turtle`: the child's own turtle.py would be it.
   if (shadowed.has('turtle')) shadowed.add('formas_do_pinta')
   const installed = (id: string) => context.extensionIds.includes(id)
@@ -111,7 +116,8 @@ export function pythonOfficialModulesFor(context: PythonModuleContext) {
           installed(PYGAME_EXTENSION.id) ||
           (context.pintaScenesCanvas !== undefined && installed(context.pintaScenesCanvas))) &&
         ((module !== 'pyray' && module !== 'raylib' && module !== 'cenario') ||
-          RAYLIB_EXTENSION_IDS.some((id) => installed(id))),
+          RAYLIB_EXTENSION_IDS.some((id) => installed(id))) &&
+        (module !== 'multiplayer' || installed('multiplayer')),
     ),
   )
 }

@@ -43,7 +43,16 @@ describe('CreationCleanupService', () => {
     await service.claim(['futuro', 'pensa', 'pensa'])
     await service.claim(['futuro'])
     await service.claim(['gallery', 'futuro', 'gallery'])
+    await service.claim(['subject-erasure', 'pensa', 'gallery', 'pinta', 'studio-seal'])
 
-    expect(seen).toEqual([[], [], ['pensa'], ['pensa'], [], ['gallery']])
+    expect(seen).toEqual([
+      [],
+      [],
+      ['pensa'],
+      ['pensa'],
+      [],
+      ['gallery'],
+      ['pensa', 'gallery', 'pinta', 'studio-seal', 'subject-erasure'],
+    ])
   })
 })

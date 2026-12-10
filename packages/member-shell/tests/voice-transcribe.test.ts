@@ -537,10 +537,6 @@ describe('POST /api/voice/transcribe', () => {
   })
 
   test('cada recusa antes da transcrição, sem chamar o provedor', async () => {
-    const pais: SessionUser = {
-      ...crianca,
-      kids: { kind: 'parent', sessionId: SESSION, authenticatedAt: 1_700_000_000 },
-    }
     const suporte = { ...crianca, act: { sub: 'admin', mode: 'write' } } as unknown as SessionUser
     const { kids: _kids, ...semKids } = crianca
     const suporteReal = {
@@ -552,7 +548,6 @@ describe('POST /api/voice/transcribe', () => {
     const outraCrianca = { status: 200, body: { profile: perfil({ id: 'outra' }) } }
     const casos: Array<[string, ReturnType<typeof montar>, Request, number, string]> = [
       ['sem sessão', montar({ sessao: null }), pedido(), 401, 'UNAUTHORIZED'],
-      ['sessão dos pais', montar({ sessao: pais }), pedido(), 403, 'STUDENT_SESSION_REQUIRED'],
       // A sessão de suporte REAL não tem `kids` (o `claimsToUser` recusa os dois juntos).
       [
         'suporte em modo de escrita',

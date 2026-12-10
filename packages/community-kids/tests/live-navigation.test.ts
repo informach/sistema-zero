@@ -9,19 +9,30 @@ import {
 import { isFocusRoutePath } from '../src/lib/focus-route'
 
 describe('Oficinas navigation', () => {
-  test('desktop follows Explorar and mobile includes the game', () => {
-    expect(NAV_ITEMS[NAV_ITEMS.findIndex((item) => item.href === '/cursos') + 1]?.href).toBe(
+  test('desktop follows Trilhas and mobile includes the game', () => {
+    expect(NAV_ITEMS[NAV_ITEMS.findIndex((item) => item.href === '/trilhas') + 1]?.href).toBe(
       '/oficinas',
     )
-    expect(MOBILE_NAV_ITEMS).toHaveLength(6)
+    // Trilhas por faixa (U1): o Ranking entrou (some com o ranking desligado).
+    expect(MOBILE_NAV_ITEMS).toHaveLength(7)
     expect(MOBILE_NAV_ITEMS.find((item) => item.href === '/arquipelago')?.mobileLabel).toBe('Jogo')
     expect(MOBILE_NAV_ITEMS.some((item) => item.href === '/oficinas')).toBe(false)
     expect(backToSection('/oficinas/aulas/a')).toMatchObject({ href: '/oficinas' })
   })
   test('the game appears on both menus only when the service allows it', () => {
     for (const items of [NAV_ITEMS, MOBILE_NAV_ITEMS]) {
-      expect(visibleNavItems(items, false).some((item) => item.href === '/arquipelago')).toBe(false)
-      expect(visibleNavItems(items, true).some((item) => item.href === '/arquipelago')).toBe(true)
+      const off = visibleNavItems(items, { arquipelagoLiberado: false, rankingShown: true })
+      const on = visibleNavItems(items, { arquipelagoLiberado: true, rankingShown: true })
+      expect(off.some((item) => item.href === '/arquipelago')).toBe(false)
+      expect(on.some((item) => item.href === '/arquipelago')).toBe(true)
+    }
+  })
+  test('the Ranking leaves both menus when the ranking is off for the child', () => {
+    for (const items of [NAV_ITEMS, MOBILE_NAV_ITEMS]) {
+      const off = visibleNavItems(items, { arquipelagoLiberado: false, rankingShown: false })
+      const on = visibleNavItems(items, { arquipelagoLiberado: false, rankingShown: true })
+      expect(off.some((item) => item.href === '/ranking')).toBe(false)
+      expect(on.some((item) => item.href === '/ranking')).toBe(true)
     }
   })
   test('only the classroom collapses the menu', () => {

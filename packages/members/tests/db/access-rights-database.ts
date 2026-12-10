@@ -1,17 +1,17 @@
 import { randomUUID } from 'node:crypto'
-import path from 'node:path'
-import { readMigrationFiles } from 'drizzle-orm/migrator'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { migrateMembersTestDatabase } from './members-test-migrations'
 
 /**
  * Banco descartável para as provas de direitos (P1-03): conexão local identificada, banco novo
  * por bateria e as migrations reais do Members (o histórico anterior às concessões comando a
  * comando, como na bateria dos direitos; o resto pelo migrador oficial, duas vezes).
+ * Cada migration aplicada à mão roda numa transação, como no migrador oficial: a 0285 usa
+ * `LOCK TABLE`, que o Postgres só aceita dentro de uma.
  */
 export const accessRightsDatabaseUrl = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !accessRightsDatabaseUrl)
@@ -28,7 +28,15 @@ function identifiedDatabaseUrl(raw: string) {
 }
 if (accessRightsDatabaseUrl) identifiedDatabaseUrl(accessRightsDatabaseUrl)
 
-export async function openAccessRightsDatabase(baseDatabaseUrl = accessRightsDatabaseUrl): Promise<{
+export async function openAccessRightsDatabase(
+  baseDatabaseUrl = accessRightsDatabaseUrl,
+  /**
+   * Prova de upgrade: o SQL publicado até antes da migration `beforeTag` (a tag do journal), a
+   * preparação `run` e depois o resto pelo migrador oficial. A tag fixa a migration que a prova
+   * cobre: uma migration nova no fim do journal não muda o ponto da preparação.
+   */
+  upgrade?: { beforeTag: string; run: (connection: DbConnection) => Promise<void> },
+): Promise<{
   connection: DbConnection
   /** URL do banco novo (o probe da P1-05 sobe o Members completo apontando para ele). */
   url: string
@@ -51,30 +59,7 @@ export async function openAccessRightsDatabase(baseDatabaseUrl = accessRightsDat
     }
   }
   try {
-    const options = {
-      migrationsFolder: path.join(
-        import.meta.dir,
-        '../../src/infrastructure/persistence/drizzle/migrations',
-      ),
-      migrationsTable: 'members_migrations',
-      migrationsSchema: 'drizzle',
-    }
-    await connection.sql`create schema drizzle`
-    await connection.sql`create table drizzle.members_migrations (id serial primary key, hash text not null, created_at bigint)`
-    const history = readMigrationFiles(options)
-    const boundary = history.findIndex((migration) =>
-      migration.sql.some((statement) =>
-        statement.includes('CREATE TABLE "members"."access_grants"'),
-      ),
-    )
-    if (boundary < 0) throw new Error('Migration de concessões não encontrada.')
-    for (const migration of history.slice(0, boundary)) {
-      for (const statement of migration.sql)
-        if (statement.trim()) await connection.sql.unsafe(statement)
-      await connection.sql`insert into drizzle.members_migrations (hash, created_at) values (${migration.hash}, ${migration.folderMillis})`
-    }
-    await migrate(connection.db, options)
-    await migrate(connection.db, options)
+    await migrateMembersTestDatabase(connection, upgrade)
   } catch (error) {
     await close()
     throw error

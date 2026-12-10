@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LearningStorageIdentitySchema } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import {
   canonicalSubjectDomainOrigin,
@@ -10,13 +11,17 @@ import {
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
-import { OwnParentLearningContext } from '../../../domain/learning/own-parent-learning-context'
 import { GuardianSubjectContext } from '../../../domain/parent-controls/guardian-subject-context'
+import {
+  INSTITUTIONAL_ADMISSION_DOMAINS,
+  InstitutionalFamilyAdmissionContext,
+} from '../../../domain/school-access/institutional-family-admission-context'
 import {
   insertCreationSubjectGenerationOn,
   readCreationSubjectGenerationOn,
 } from './creation-subject-generation-sql'
 import type { Database } from './db'
+import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
@@ -36,26 +41,35 @@ type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type SubjectDomainAuthority =
   | LearningCreationContext
   | GuardianSubjectContext
-  | OwnParentLearningContext
+  | InstitutionalFamilyAdmissionContext
 function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
   if (
     !(
       context instanceof LearningCreationContext ||
       context instanceof GuardianSubjectContext ||
-      context instanceof OwnParentLearningContext
+      context instanceof InstitutionalFamilyAdmissionContext
     )
   )
     throw new SubjectDomainOriginIntegrityError()
   context.assertCurrent()
   const source = context.originSourceKind
+  // A admissão do perfil assumido da escola (C3) só prepara os cinco domínios do crachá.
   if (
-    (source === 'guardian_subject_context_v1' && domain !== 'parent_controls') ||
-    (source === 'own_parent_lesson_creation_v1' && domain !== 'creations') ||
-    (source === 'own_parent_learning_v1' &&
-      !['curriculum', 'learning', 'certificates', 'gamification'].includes(domain))
+    context instanceof InstitutionalFamilyAdmissionContext &&
+    !(INSTITUTIONAL_ADMISSION_DOMAINS as readonly string[]).includes(domain)
   )
     throw new SubjectDomainOriginIntegrityError()
-  return { identity: context.identity, authCreatedAtUTC6: context.authCreatedAtUTC6, domain }
+  if (
+    (source === 'school_learning_scope_v1' &&
+      !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(domain)) ||
+    (source === 'guardian_subject_context_v1' && domain !== 'parent_controls')
+  )
+    throw new SubjectDomainOriginIntegrityError()
+  return {
+    identity: LearningStorageIdentitySchema.parse(context.identity),
+    authCreatedAtUTC6: context.authCreatedAtUTC6,
+    domain,
+  }
 }
 const columns = {
   origin: subjectDomainOrigins,
@@ -70,9 +84,12 @@ const columns = {
   >`to_char(${subjectDomainReviewReceipts.acceptedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
   anchorBirth: sql<string>`to_char(${creationSubjectGenerations.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
   anchorOrigin: creationSubjectGenerations.creatorAccountSnapshotId,
-  anchorHashValid: sql<boolean>`${creationSubjectGenerations.generationHash}=encode(sha256(convert_to(jsonb_build_array(
+  anchorInstitutionHash: creationSubjectGenerations.institutionOriginSha256,
+  anchorHashValid: sql<boolean>`${creationSubjectGenerations.generationHash}=encode(sha256(convert_to(case when ${creationSubjectGenerations.creatorAccountSnapshotId} is null then jsonb_build_array(
+    'creation-subject-generation-institution-v1',${creationSubjectGenerations.subjectKind},${creationSubjectGenerations.subjectId},
+    ${creationSubjectGenerations.institutionOriginSha256},to_char(${creationSubjectGenerations.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')) else jsonb_build_array(
     'creation-subject-generation-v1',${creationSubjectGenerations.subjectKind},${creationSubjectGenerations.subjectId},
-    ${creationSubjectGenerations.creatorAccountSnapshotId},to_char(${creationSubjectGenerations.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))::text,'UTF8')),'hex')`,
+    ${creationSubjectGenerations.creatorAccountSnapshotId},to_char(${creationSubjectGenerations.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')) end::text,'UTF8')),'hex')`,
 }
 function query(tx: Tx) {
   return tx
@@ -93,18 +110,29 @@ function query(tx: Tx) {
 type Row = Awaited<ReturnType<ReturnType<typeof query>['execute']>>[number]
 function decode(row: Row): SubjectDomainOrigin {
   const value = row.origin,
-    identity =
+    identity = LearningStorageIdentitySchema.parse(
       value.subjectKind === 'adult_account'
         ? { kind: 'adult_account' as const, accountId: value.subjectId }
         : {
             kind: 'learner_profile' as const,
             profileId: value.subjectId,
             creatorAccountSnapshotId: value.creatorAccountSnapshotId,
+            ...(value.creatorAccountSnapshotId === null
+              ? {
+                  provenance: {
+                    kind: 'institution',
+                    institutionId: value.originInstitutionId,
+                    registrationId: value.originRegistrationId,
+                  },
+                }
+              : {}),
           },
+    ),
     key = { identity, authCreatedAtUTC6: row.birth, domain: value.domain }
   if (
     row.anchorHashValid !== true ||
     row.anchorOrigin !== value.creatorAccountSnapshotId ||
+    row.anchorInstitutionHash !== value.institutionOriginSha256 ||
     row.anchorBirth !== row.birth
   )
     throw new SubjectDomainOriginIntegrityError()
@@ -176,20 +204,43 @@ export async function readSubjectDomainOriginOn(
   domain: SubjectDomain,
   budget: LearningStorageSqlBudget,
 ) {
-  const key = scope(context, domain),
+  return readSubjectDomainOriginByKeyOn(tx, scope(context, domain), {
+    before: async () => {
+      await budget(context.validUntil)
+      context.assertCurrent()
+    },
+    after: () => {
+      context.assertCurrent()
+    },
+  })
+}
+/**
+ * Revisão do C3b: o mesmo leitor pela chave inteira (sujeito, origem e geração) que o chamador já
+ * qualificou sob a própria autoridade (a sessão do perfil na leitura da aula, a transação do
+ * gravador). Só lê; não cria nem adota nada.
+ */
+export async function readSubjectDomainOriginByKeyOn(
+  tx: Tx,
+  input: { identity: unknown; authCreatedAtUTC6: string; domain: SubjectDomain },
+  window: { before: () => Promise<void>; after: () => void },
+) {
+  const key = {
+      identity: LearningStorageIdentitySchema.parse(input.identity),
+      authCreatedAtUTC6: input.authCreatedAtUTC6,
+      domain: input.domain,
+    },
     owner = learningSubjectCoordinates(key.identity)
-  await budget(context.validUntil)
-  context.assertCurrent()
+  await window.before()
   const rows = await query(tx)
     .where(
       and(
         eq(subjectDomainOrigins.subjectKind, key.identity.kind),
         eq(subjectDomainOrigins.subjectId, owner.userId),
-        eq(subjectDomainOrigins.domain, domain),
+        eq(subjectDomainOrigins.domain, key.domain),
       ),
     )
     .limit(2)
-  context.assertCurrent()
+  window.after()
   const [row, extra] = rows
   if (!row) return null
   if (extra) throw new SubjectDomainOriginIntegrityError()
@@ -269,6 +320,16 @@ export async function initializeEmptySubjectDomainOn(
       subjectKind: key.identity.kind,
       subjectId: owner.userId,
       creatorAccountSnapshotId: owner.accountId,
+      ...(key.identity.kind === 'learner_profile' && key.identity.creatorAccountSnapshotId === null
+        ? (() => {
+            const origin = institutionalProfileProvenance(key.identity, key.authCreatedAtUTC6)
+            return {
+              originInstitutionId: origin.originInstitutionId,
+              originRegistrationId: origin.originRegistrationId,
+              institutionOriginSha256: origin.institutionOriginSha256,
+            }
+          })()
+        : {}),
       authCreatedAt: key.authCreatedAtUTC6,
       domain,
       receiptRef: proposed.receiptRef,

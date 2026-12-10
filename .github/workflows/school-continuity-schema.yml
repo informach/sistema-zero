@@ -1,0 +1,46 @@
+name: Escola — geração oficial da proveniência
+on:
+  push:
+    branches: [feat/escola-continuity-20261205]
+    paths:
+      - packages/members/src/infrastructure/persistence/drizzle/schema.ts
+      - packages/members/src/infrastructure/persistence/drizzle/*.schema.ts
+      - .github/workflows/school-continuity-schema.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: escola-proveniencia-generation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Gerar incremento pelo script oficial, sem conexão com ambientes
+        run: bun run --cwd packages/members db:generate --name school_storage_origin
+      - name: Criar scaffold oficial da cerca física quando ainda não existe
+        run: |
+          if test -f packages/members/src/infrastructure/persistence/drizzle/creation-profile-origin.schema.ts && ! node --input-type=module -e "import fs from 'node:fs'; const journal=JSON.parse(fs.readFileSync('packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json','utf8')); process.exit(journal.entries.some(entry=>entry.tag.endsWith('_school_legacy_creation_fence')) ? 0 : 1)"; then
+            bun run --cwd packages/members db:generate --custom --name school_legacy_creation_fence
+          fi
+      - name: Registrar origem e delta
+        run: |
+          mkdir -p .cache/escola-proveniencia
+          git rev-parse HEAD > .cache/escola-proveniencia/base-sha.txt
+          git diff --stat > .cache/escola-proveniencia/diff.txt
+          git status --short >> .cache/escola-proveniencia/diff.txt
+          cat .cache/escola-proveniencia/diff.txt
+          { git diff --name-only -- packages/members/src/infrastructure/persistence/drizzle/migrations; git ls-files --others --exclude-standard -- packages/members/src/infrastructure/persistence/drizzle/migrations; } | sort -u > .cache/escola-proveniencia/generated-files.txt
+          test -s .cache/escola-proveniencia/generated-files.txt
+          tar -czf .cache/escola-proveniencia/generated.tgz -T .cache/escola-proveniencia/generated-files.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escola-proveniencia-generated
+          path: .cache/escola-proveniencia
+          if-no-files-found: error

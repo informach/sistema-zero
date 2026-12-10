@@ -2,16 +2,18 @@ import type { AccessDecision, ResourceRef } from '@sistemazero/core/access-right
 import type { CommerceAccessSource } from '@sistemazero/core/commerce'
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningOwnReadReceipt,
   LearningOwnReadReceiptSchema,
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { courseMatchesAudience, courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   type LearningCoursePeriod,
@@ -22,20 +24,18 @@ import { captureLearningStorageWindow } from '../../domain/learning/learning-sto
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningLiveLessonReader } from '../../domain/ports/learning-live-lesson-reader.port'
-import type { OwnParentSessionAuthority } from '../../domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AccessDecisionService } from '../access-rights/access-decision.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
-import type { AccessView, CourseAccessReason, CourseCurriculumView } from '../mappers/views'
+import type { AccessView, CourseAccessReason } from '../mappers/views'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningExecutionActor } from './learning-lesson-authorization'
 import { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
 
 export interface LearningCourseRequest {
-  actor: LearningExecutionActor & { parentSessionId?: string; sessionExpiresAt?: string }
+  actor: LearningExecutionActor & { sessionExpiresAt?: string }
   storage: LearningStorageProvider
 }
 interface AuthorizedCourseBase {
@@ -43,7 +43,6 @@ interface AuthorizedCourseBase {
   access: AccessView
   period: LearningCoursePeriod | null
   accessReason?: CourseAccessReason
-  curriculum?: CourseCurriculumView
   window: { checkedAt: string; validUntil: string }
   readReceipt: LearningOwnReadReceipt | null
   assertCurrent(): number
@@ -68,11 +67,9 @@ export class LearningCourseAuthorization {
       recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
       decisions: Pick<AccessDecisionService, 'decide'>
       rights: Pick<AccessRightsRepository, 'evidence'>
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       regular: OwnRegularSessionAuthority
-      parent: OwnParentSessionAuthority
       clock: () => Date
     },
   ) {}
@@ -106,13 +103,17 @@ export class LearningCourseAuthorization {
       reference.kind === 'slug'
         ? await this.deps.courses.findCourseBySlug(reference.slug)
         : await this.deps.courses.findCourseById(IdentityUuidSchema.parse(reference.courseId))
-    if (!course || !isCourseAccessible(course.status) || (audience && audience !== course.audience))
+    if (
+      !course ||
+      !isCourseAccessible(course.status) ||
+      (audience && !courseMatchesAudience(course, audience))
+    )
       throw new CourseNotFoundError()
     assertCurrent()
     // Study tokens deliberately retain the team's role. Only a regular SID requests
     // content preview; a Study must keep its profile and prove current access below.
     if (actor.privileged && actor.regularSessionId !== undefined) {
-      if (actor.userId !== actor.accountId || actor.parentSessionId) throw new AccessDeniedError()
+      if (actor.userId !== actor.accountId) throw new AccessDeniedError()
       const sessionId = IdentityUuidSchema.parse(actor.regularSessionId),
         proof = await this.deps.preview.read({
           purpose: 'learning_preview',
@@ -159,8 +160,9 @@ export class LearningCourseAuthorization {
         assertCurrent,
       }
     }
+    // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
+    if (actor.session && !courseServesSession(course, actor.session)) throw new AccessDeniedError()
     const own = await new LearningOwnIdentityService({
-        parent: this.deps.parent,
         regular: this.deps.regular,
         clock: this.deps.clock,
       }).resolve(request),
@@ -172,7 +174,6 @@ export class LearningCourseAuthorization {
       period: LearningCoursePeriod | null,
       commerceAccessSource: CommerceAccessSource | null = null,
       accessReason: CourseAccessReason | undefined,
-      curriculum: CourseCurriculumView | undefined,
       liveLessonIds: ReadonlySet<string> | null = null
     if (context.kind === 'adult_account') {
       if (
@@ -183,14 +184,20 @@ export class LearningCourseAuthorization {
         throw new AccessDeniedError()
       if (own.role && isTeamRole(own.role))
         throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
-      if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
-      if (course.audience === 'kids' && !isParentsCourse(course)) throw new AccessDeniedError()
+      // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
+      if (
+        course.audience === 'kids' &&
+        !isParentsCourse(course) &&
+        course.origin !== 'shared_journey'
+      )
+        throw new AccessDeniedError()
       const legacy = await this.deps.legacy.requireById(
           actor.accountId,
           course.id,
           false,
           actor.userId,
           'course',
+          actor.session,
         ),
         state = legacy.entitlement.toSnapshot()
       if (legacy.course.id !== course.id || legacy.course.version !== course.version)
@@ -218,42 +225,57 @@ export class LearningCourseAuthorization {
         subscriptionId: state.subscriptionId,
       }
       accessReason = legacy.accessReason
-      curriculum = legacy.curriculum
     } else {
       if (
-        actor.parentSessionId ||
         actor.userId !== context.scope.identity.profileId ||
         actor.accountId !== context.scope.actor.userId ||
         course.audience !== 'kids' ||
         isParentsCourse(course)
       )
         throw new AccessDeniedError()
-      if (course.modality === 'recorded') {
-        const legacy = await this.deps.recorded.read(context, course),
-          source = legacy.entitlement.toSnapshot()
+      // Curso gravado marcado "pode ser usado em turma ao vivo" (08/12/2026): sem matrícula ou
+      // licença do curso, vale a régua do ao vivo (licença positiva E vaga), que abre só as aulas
+      // dos encontros (`liveLessonIds`), nunca o curso inteiro.
+      const legacy =
+        course.modality === 'recorded'
+          ? await this.deps.recorded.read(context, course).catch((error: unknown) => {
+              if (error instanceof AccessDeniedError && recordedCourseLiveCohortEligible(course))
+                return null
+              throw error
+            })
+          : null
+      if (legacy) {
         deadline = Math.min(deadline, Date.parse(legacy.validUntil))
         assertCurrent()
-        access = {
-          accessType: source.accessType,
-          expiresAt: source.expiresAt?.toISOString() ?? null,
-        }
-        period =
-          source.expiresAt || source.snapshot.accessPolicy?.mode === 'lifetime'
-            ? {
-                startsAt: source.snapshot.accessStartsAt ?? source.grantedAt.toISOString(),
-                endsAt: source.expiresAt?.toISOString() ?? null,
+        if (legacy.license) {
+          access = {
+            accessType: legacy.license.resource.kind === 'journey' ? 'journey' : 'course',
+            expiresAt: legacy.license.period.endsAt,
+          }
+          period = legacy.license.period
+        } else {
+          const source = legacy.entitlement.toSnapshot()
+          access = {
+            accessType: source.accessType,
+            expiresAt: source.expiresAt?.toISOString() ?? null,
+          }
+          period =
+            source.expiresAt || source.snapshot.accessPolicy?.mode === 'lifetime'
+              ? {
+                  startsAt: source.snapshot.accessStartsAt ?? source.grantedAt.toISOString(),
+                  endsAt: source.expiresAt?.toISOString() ?? null,
+                }
+              : null
+          commerceAccessSource = legacy.teamAccess
+            ? null
+            : {
+                entitlementId: source.id,
+                sourceKind: source.sourceKind,
+                sourceId: source.sourceId,
+                subscriptionId: source.subscriptionId,
               }
-            : null
-        commerceAccessSource = legacy.teamAccess
-          ? null
-          : {
-              entitlementId: source.id,
-              sourceKind: source.sourceKind,
-              sourceId: source.sourceId,
-              subscriptionId: source.subscriptionId,
-            }
+        }
         accessReason = legacy.accessReason
-        curriculum = legacy.curriculum
       } else {
         const resources: ResourceRef[] = [{ kind: 'course', courseId: course.id }]
         let positive: {
@@ -296,16 +318,15 @@ export class LearningCourseAuthorization {
           accessType: positive.resource.kind === 'journey' ? 'journey' : 'course',
           expiresAt: period.endsAt,
         }
-        if (course.modality === 'live') {
-          const seats = await this.deps.live.open({
-            profileId: actor.userId,
-            courseId: course.id,
-            now: new Date(assertCurrent()),
-          })
-          if (!seats.length) throw new AccessDeniedError()
-          liveLessonIds = new Set(seats.map((seat) => seat.lessonId))
-          deadline = Math.min(deadline, ...seats.map((seat) => seat.endsAt.getTime()))
-        }
+        // Ao vivo, ou gravado marcado sem matrícula: a vaga decide quais aulas abrem.
+        const seats = await this.deps.live.open({
+          profileId: actor.userId,
+          courseId: course.id,
+          now: new Date(assertCurrent()),
+        })
+        if (!seats.length) throw new AccessDeniedError()
+        liveLessonIds = new Set(seats.map((seat) => seat.lessonId))
+        deadline = Math.min(deadline, ...seats.map((seat) => seat.endsAt.getTime()))
       }
     }
     assertCurrent()
@@ -318,13 +339,13 @@ export class LearningCourseAuthorization {
             validUntil: new Date(deadline).toISOString(),
           })
         : null,
-      course,
+      // Aberto só pela vaga: as aulas abrem pela data do encontro, sem a trava sequencial.
+      course: liveLessonIds ? { ...course, sequentialLock: false } : course,
       access,
       period,
       commerceAccessSource,
       liveLessonIds,
       accessReason,
-      curriculum,
       window: {
         checkedAt: new Date(started).toISOString(),
         validUntil: new Date(deadline).toISOString(),

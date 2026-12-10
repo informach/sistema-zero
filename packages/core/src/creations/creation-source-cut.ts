@@ -109,10 +109,20 @@ export const CreationCutReconcileSchema = z
     (command) =>
       new Set(command.items.map((item) => JSON.stringify(item.key))).size === command.items.length,
   )
+/**
+ * Virada, lote V7a: os itens que o selo registra como pulados (o sujeito fora da importação, com o
+ * motivo, no livro `creation_source_cut_skips`). Só o sujeito pulado pode ficar com chave pendente.
+ */
+export const CreationCutSkipsSchema = z
+  .strictObject({ items: count, unresolved: count, root: Sha256Schema })
+  .refine((skips) => skips.unresolved <= skips.items)
+export type CreationCutSkips = z.infer<typeof CreationCutSkipsSchema>
 export const CreationCutSealSchema = z.strictObject({
   ...operation,
   action: z.literal('seal_manifest'),
   expectedChainHash: Sha256Schema,
+  /** Lote V7a: os pulados da prévia do selo; o selo recalcula e recusa se mudou. */
+  expectedSkips: CreationCutSkipsSchema.optional(),
 })
 export const CreationCutAbortSchema = z.strictObject({
   ...operation,
@@ -175,8 +185,25 @@ export const CreationSourceActivateSchema = z.strictObject({
   objectsRoot: Sha256Schema,
   drainReceiptHash: Sha256Schema,
   retirementRoot: Sha256Schema,
+  /**
+   * Virada, lote V7a: os sujeitos pulados ativos, com histórico V1, que o operador aceitou
+   * expressamente (a raiz da lista da prévia). Sem ela, a ativação recusa enquanto houver algum.
+   * Só para a staging: em produção, cada um é resolvido antes.
+   */
+  acceptedSkipsRoot: Sha256Schema.optional(),
 })
 export type CreationSourceActivate = z.infer<typeof CreationSourceActivateSchema>
+/**
+ * Virada, lote V7a: a volta da ativação (canonical para frozen), só com a prova SQL de nenhuma
+ * escrita nativa desde a ativação. O corte volta de `activated` para `manifest_sealed`.
+ */
+export const CreationSourceDeactivateSchema = z.strictObject({
+  ...operation,
+  action: z.literal('deactivate'),
+  activationOperationId: IdentityUuidSchema,
+  expectedChainHash: Sha256Schema,
+})
+export type CreationSourceDeactivate = z.infer<typeof CreationSourceDeactivateSchema>
 export const CreationCutCommandSchema = z.discriminatedUnion('action', [
   CreationCutBeginSchema,
   CreationCutCaptureSchema,
@@ -186,6 +213,7 @@ export const CreationCutCommandSchema = z.discriminatedUnion('action', [
   CreationCutImportAdmissionSchema,
   CreationCutImportCommitSchema,
   CreationSourceActivateSchema,
+  CreationSourceDeactivateSchema,
 ])
 export type CreationCutCommand = z.infer<typeof CreationCutCommandSchema>
 
@@ -202,15 +230,25 @@ export const CreationCutViewSchema = z
     pageCount: count,
     itemCount: count,
     unresolvedCount: count,
+    /** Lote V7a: só depois do selo. Pendência só de sujeito pulado. */
+    skipped: CreationCutSkipsSchema.optional(),
     createdAt: z.iso.datetime({ precision: 6 }),
     updatedAt: z.iso.datetime({ precision: 6 }),
   })
   .superRefine((view, ctx) => {
+    const skipped = view.skipped
     if (
       (view.endReached && view.pageCount === 0) ||
       view.unresolvedCount > view.itemCount ||
+      (skipped !== undefined &&
+        (skipped.items > view.itemCount ||
+          (view.state !== 'manifest_sealed' &&
+            view.state !== 'activated' &&
+            view.state !== 'aborted'))) ||
       ((view.state === 'manifest_sealed' || view.state === 'activated') &&
-        (!view.endReached || view.manifestHash === null || view.unresolvedCount !== 0)) ||
+        (!view.endReached ||
+          view.manifestHash === null ||
+          view.unresolvedCount !== (skipped?.unresolved ?? 0))) ||
       (view.state === 'capturing' && view.endReached) ||
       (view.state === 'captured' && !view.endReached)
     )
@@ -269,6 +307,7 @@ export const CREATION_CUT_OPERATION_KINDS = [
   'import_admission',
   'import_commit',
   'activate',
+  'deactivate',
 ] as const
 
 /** New namespace; V1 request/record hashes are unchanged. */

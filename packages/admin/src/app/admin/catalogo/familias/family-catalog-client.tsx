@@ -36,9 +36,9 @@ import { FamilyPriceRevisions } from './family-price-revisions'
 
 function coverage(benefits: FamilyOfferBenefits): string {
   if (benefits.familyProfileCapacity && benefits.digitalCatalog)
-    return `Dois adultos e até ${benefits.familyProfileCapacity} crianças. Todo o catálogo digital publicado durante a vigência: cursos, bibliotecas, Jornada, ferramentas, Arquipélago, comunidade, Clube e Mural. Oficinas à parte.`
+    return `Dois adultos e até ${benefits.familyProfileCapacity} crianças. Todo o catálogo digital publicado durante a vigência: cursos e trilhas, bibliotecas, ferramentas, Arquipélago, comunidade, Clube e Mural. Oficinas à parte.`
   if (benefits.familyProfileCapacity)
-    return `Até ${benefits.familyProfileCapacity} perfis. Jornada, criação livre, Clube/Mural e Arquipélago incluídos. Bibliotecas e oficinas à parte.`
+    return `Até ${benefits.familyProfileCapacity} perfis. Trilhas, criação livre, Clube/Mural e Arquipélago incluídos. Bibliotecas e oficinas à parte.`
   if (benefits.additionalProfileCapacity)
     return 'Uma criança a mais na assinatura, com a mesma periodicidade e o mesmo término.'
   if (benefits.libraryProfileCapacity)

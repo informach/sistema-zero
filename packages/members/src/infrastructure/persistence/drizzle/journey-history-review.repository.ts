@@ -11,24 +11,90 @@ import {
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import {
+  JourneyHistoryIntegrityError,
+  JourneyHistoryInventoryLimitError,
+  JourneyHistoryReviewBusyError,
+  JourneyHistoryReviewChangedError,
   JourneyHistoryReviewContext,
   JourneyHistoryReviewError,
   type JourneyReviewApplySchema,
+  type JourneyReviewDomain,
   JourneyReviewDomainSchema,
   type JourneyReviewSelectionSchema,
 } from '../../../domain/gamification/journey-history-review'
-import type { JourneyHistoryReviewRepository } from '../../../domain/ports/journey-history-review.port'
+import type {
+  JourneyHistoryReviewRepository,
+  JourneyReviewApplyOptions,
+  JourneyReviewPreviewOptions,
+} from '../../../domain/ports/journey-history-review.port'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
-import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
-import { withConversationHistoryAuthority } from './conversation-history-context'
+import {
+  lockCanonicalLearnerProfile,
+  lockCanonicalLearnerProfileIfPresent,
+} from './canonical-learner-profile'
+import {
+  type ConversationHistoryTransaction,
+  withConversationHistoryAuthority,
+} from './conversation-history-context'
 import {
   insertCreationSubjectGenerationOn,
   readCreationSubjectGenerationOn,
 } from './creation-subject-generation-sql'
 import type { Database } from './db'
+import { hasGamificationValueSql } from './gamification-value'
+import { learningAudience } from './learning-subject-coordinates'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './schema'
 import { readSubjectDomainInventoryOn, SUBJECT_DOMAIN_INVENTORY } from './subject-domain-inventory'
-import { parseSubjectDomainReviewRecord } from './subject-domain-origin-records'
+import {
+  parseSubjectDomainReviewRecord,
+  SubjectDomainInventoryLimitError,
+  SubjectDomainOriginIntegrityError,
+} from './subject-domain-origin-records'
+import { sqlFailureMatches } from './transient-sql-failure'
+
+/**
+ * Só no domínio `gamification` (os outros devolvem `undefined`): o sujeito tem XP com valor, moeda
+ * ou missão resgatada no próprio público, com a mesma chave do inventário (`user_id` e `audience`).
+ * Na aplicação roda depois do LOCK das tabelas do domínio, então vale o mesmo instante do snapshot.
+ */
+async function readGamificationValueOn(
+  tx: Pick<Database, 'execute'>,
+  context: JourneyHistoryReviewContext,
+  domain: JourneyReviewDomain,
+  before: () => Promise<void>,
+) {
+  if (domain !== 'gamification') return undefined
+  const user = context.subjectId,
+    audience = learningAudience(context.identity.kind)
+  await before()
+  const [row] = await tx.execute<{ value: boolean }>(
+    sql`select ${hasGamificationValueSql(user, audience)} as value`,
+  )
+  return row?.value === true
+}
+
+/**
+ * Lote V3 (opt-in): dentro da transação, antes de o embrulho trocar todo erro que não é de
+ * domínio por indisponível, o inventário acima do limite e a corrupção viram erros de domínio
+ * distintos. Sem a opção, nada muda.
+ */
+function labelInventoryFailures<T>(
+  options: JourneyReviewPreviewOptions,
+  work: (tx: ConversationHistoryTransaction) => Promise<T>,
+) {
+  if (!options.labelInventoryFailures) return work
+  return async (tx: ConversationHistoryTransaction) => {
+    try {
+      return await work(tx)
+    } catch (cause) {
+      if (cause instanceof SubjectDomainInventoryLimitError)
+        throw new JourneyHistoryInventoryLimitError()
+      if (cause instanceof SubjectDomainOriginIntegrityError)
+        throw new JourneyHistoryIntegrityError()
+      throw cause
+    }
+  }
+}
 
 /** Operação administrativa explícita; não modifica nenhuma linha de atividade/arquivo. */
 export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryReviewRepository {
@@ -43,6 +109,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
   async preview(
     context: JourneyHistoryReviewContext,
     selection: z.infer<typeof JourneyReviewSelectionSchema>,
+    options: JourneyReviewPreviewOptions = {},
   ) {
     this.assertContext(context)
     return withConversationHistoryAuthority(
@@ -50,7 +117,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
       context.operatorWindow(),
       this.clock,
       false,
-      async (tx) => {
+      labelInventoryFailures(options, async (tx) => {
         const snapshots = []
         const before = async () => {
           context.assertCurrent()
@@ -59,6 +126,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
           snapshots.push(
             context.checkSnapshot(
               await readSubjectDomainInventoryOn(tx, context.key(domain), before),
+              await readGamificationValueOn(tx, context, domain, before),
             ),
           )
         context.assertCurrent()
@@ -69,12 +137,13 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
             snapshotHash: sha256Hex(canonicalJson(snapshot)),
           })),
         }
-      },
+      }),
     )
   }
   async apply(
     context: JourneyHistoryReviewContext,
     command: z.infer<typeof JourneyReviewApplySchema>,
+    options: JourneyReviewApplyOptions = {},
   ) {
     this.assertContext(context)
     if (
@@ -89,12 +158,20 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
       context.operatorWindow(),
       this.clock,
       true,
-      async (tx) => {
+      labelInventoryFailures(options, async (tx) => {
+        const lockTimeoutMs = options.lockTimeoutMs
         const before = async () => {
           const remaining = context.deadline - context.assertCurrent()
-          await tx.execute(
-            sql`select set_config('statement_timeout', ${`${Math.max(1, remaining)}ms`}, true)`,
-          )
+          if (lockTimeoutMs === undefined)
+            await tx.execute(
+              sql`select set_config('statement_timeout', ${`${Math.max(1, remaining)}ms`}, true)`,
+            )
+          // Lote V3: espera curta por trava, como a materialização V2 (os gravadores seguem vivos).
+          else
+            await tx.execute(
+              sql`select set_config('statement_timeout', ${`${Math.max(1, remaining)}ms`}, true),
+                set_config('lock_timeout', ${`${Math.max(1, Math.min(lockTimeoutMs, remaining))}ms`}, true)`,
+            )
           context.assertCurrent()
         }
         await before()
@@ -154,14 +231,15 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
         }
         if (context.identity.kind === 'learner_profile') {
           await before()
-          await lockCanonicalLearnerProfile(
-            tx,
-            {
-              profileId: context.identity.profileId,
-              creatorAccountSnapshotId: context.creatorAccountId,
-            },
-            new Date(context.assertCurrent()),
-          )
+          const profile = {
+            profileId: context.identity.profileId,
+            creatorAccountSnapshotId: context.creatorAccountId,
+          }
+          // Lote V3: tranca e confere a linha canônica quando existe; nunca cria (a purga legada
+          // recusa conta com perfil canônico, e a linha é assunto da materialização e da V7).
+          if (options.learnerProfile === 'lock_if_present')
+            await lockCanonicalLearnerProfileIfPresent(tx, profile, before)
+          else await lockCanonicalLearnerProfile(tx, profile, new Date(context.assertCurrent()))
         }
         await before()
         await tx.execute(
@@ -171,19 +249,35 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${context.subjectId}`},0))`,
         )
+        if (options.beforeTableLock) await options.beforeTableLock(tx, before)
         // Bloqueia também os writers antigos que ainda não tomam o advisory do sujeito.
         const tables = [
           ...new Set(
             command.domains.flatMap((d) => SUBJECT_DOMAIN_INVENTORY[d].map((s) => s.table)),
           ),
         ].sort()
+        const lockTables = sql`lock table ${sql.join(
+          tables.map((table) => sql`${sql.identifier('members')}.${sql.identifier(table)}`),
+          sql`, `,
+        )} in share mode`
         await before()
-        await tx.execute(
-          sql`lock table ${sql.join(
-            tables.map((table) => sql`${sql.identifier('members')}.${sql.identifier(table)}`),
-            sql`, `,
-          )} in share mode`,
-        )
+        if (lockTimeoutMs === undefined) await tx.execute(lockTables)
+        else {
+          // Lote V3: o LOCK TABLE de várias tabelas aplica a espera a cada uma e segura as já
+          // concedidas; o prazo do comando inteiro também é a espera curta.
+          const remaining = context.deadline - context.assertCurrent()
+          await tx.execute(
+            sql`select set_config('statement_timeout', ${`${Math.max(1, Math.min(lockTimeoutMs, remaining))}ms`}, true)`,
+          )
+          try {
+            await tx.execute(lockTables)
+          } catch (cause) {
+            if (sqlFailureMatches(cause, ['57014', '55P03', '40P01']))
+              throw new JourneyHistoryReviewBusyError()
+            throw cause
+          }
+        }
+        options.onTablesLocked?.()
         await before()
         const origins = await tx
           .select({ id: subjectDomainOrigins.receiptRef })
@@ -195,17 +289,18 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
               inArray(subjectDomainOrigins.domain, command.domains),
             ),
           )
-        if (origins.length) throw new JourneyHistoryReviewError()
+        if (origins.length) throw new JourneyHistoryReviewChangedError()
         const snapshots = []
         for (const domain of command.domains) {
           const snapshot = context.checkSnapshot(
             await readSubjectDomainInventoryOn(tx, context.key(domain), before),
+            await readGamificationValueOn(tx, context, domain, before),
           )
           if (
             sha256Hex(canonicalJson(snapshot)) !==
             command.expectedSnapshots.find((v) => v.domain === domain)?.snapshotHash
           )
-            throw new JourneyHistoryReviewError()
+            throw new JourneyHistoryReviewChangedError()
           snapshots.push(snapshot)
         }
         const anchor = await readCreationSubjectGenerationOn(tx, context.identity, before)
@@ -366,12 +461,15 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
             before,
           )
           if (canonicalJson(current) !== canonicalJson(snapshot))
-            throw new JourneyHistoryReviewError()
+            throw new JourneyHistoryReviewChangedError()
         }
         context.assertCurrent()
         return { state: 'applied' as const, receipts }
-      },
+      }),
       [context.creatorAccountId],
+      options.lockTimeoutMs === undefined
+        ? undefined
+        : { timeoutMs: options.lockTimeoutMs, busy: () => new JourneyHistoryReviewBusyError() },
     )
   }
 }

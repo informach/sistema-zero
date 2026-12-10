@@ -488,3 +488,112 @@ describe('publicar no mural escolhido (lote 17)', () => {
     })
   })
 })
+
+describe('extensão ainda em construção (Multiplayer, decisão de 06/12/2026)', () => {
+  function withMultiplayer(f: ReturnType<typeof fixture>) {
+    f.state.project.installedExtensions = [
+      { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+      { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+    ]
+  }
+
+  test('o Estúdio livre e a aula recusam publicar, sem tocar no hub', async () => {
+    for (const publish of ['publishFree', 'publishLesson'] as const) {
+      const f = fixture()
+      withMultiplayer(f)
+      const response = await f[publish]()
+      expect(response.status).toBe(409)
+      const body = (await response.json()) as { error: { code: string; message: string } }
+      expect(body.error.code).toBe('STUDIO_UNRELEASED_EXTENSION')
+      expect(body.error.message).toContain('ainda está em construção')
+      expect(f.calls).toEqual([])
+    }
+  })
+
+  test('sem a extensão, a mesma publicação segue como antes', async () => {
+    const f = fixture()
+    f.state.project.installedExtensions = [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }]
+    expect((await f.publishFree()).status).toBe(200)
+  })
+})
+
+describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
+  const MP3 = 'data:audio/mpeg;base64,CCCC'
+  const sound = (name: string, extra: Record<string, unknown> = {}) => ({
+    id: name,
+    name,
+    kind: 'audio',
+    source: 'upload',
+    dataUrl: MP3,
+    ...extra,
+  })
+
+  test('o Estúdio livre e a aula recusam publicar a voz (a marca do microfone), sem tocar no hub', async () => {
+    for (const asset of [
+      sound('fala-1', { capture: 'microphone' }),
+      sound('oi-gato', { capture: 'microphone' }),
+    ])
+      for (const publish of ['publishFree', 'publishLesson'] as const) {
+        const f = fixture()
+        f.state.project.assets = [sound('musica'), asset]
+        const response = await f[publish]()
+        expect(response.status).toBe(409)
+        const body = (await response.json()) as { error: { code: string; message: string } }
+        expect(body.error).toEqual({
+          code: 'STUDIO_RECORDED_VOICE',
+          message:
+            'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+        })
+        expect(f.calls).toEqual([])
+      }
+  })
+
+  test('sem as falas gravadas, a mesma publicação segue como antes', async () => {
+    const f = fixture()
+    f.state.project.assets = [sound('musica')]
+    expect((await f.publishFree()).status).toBe(200)
+  })
+
+  test('o som `fala-1` enviado do computador, sem a marca, publica normalmente (criança e adulto)', async () => {
+    for (const audience of ['kids', 'adult'] as const) {
+      const f = fixture(audience)
+      f.state.project.assets = [sound('fala-1')]
+      expect((await f.publishFree()).status).toBe(200)
+    }
+  })
+})
+
+describe('a Cena Viva liberada (C7b-a): vai ao Mural sem fala, nunca com a voz da criança', () => {
+  const cena = [{ id: 'cena-viva', version: '0.1.0', installedAt: 1 }]
+  const fala = {
+    id: 'fala-1',
+    name: 'fala-1',
+    kind: 'audio',
+    source: 'upload',
+    dataUrl: 'data:audio/webm;base64,CCCC',
+    capture: 'microphone',
+  }
+
+  test('sem fala gravada, o Estúdio livre e a aula publicam o projeto da Cena Viva', async () => {
+    for (const publish of ['publishFree', 'publishLesson'] as const) {
+      const f = fixture()
+      f.state.project.installedExtensions = cena
+      const response = await f[publish]()
+      expect(response.status).toBe(200)
+      expect(f.calls.length).toBeGreaterThan(0)
+    }
+  })
+
+  test('com a fala gravada, recusa com STUDIO_RECORDED_VOICE, sem tocar no hub', async () => {
+    for (const publish of ['publishFree', 'publishLesson'] as const) {
+      const f = fixture()
+      f.state.project.installedExtensions = cena
+      f.state.project.assets = [fala]
+      const response = await f[publish]()
+      expect(response.status).toBe(409)
+      const body = (await response.json()) as { error: { code: string } }
+      expect(body.error.code).toBe('STUDIO_RECORDED_VOICE')
+      expect(f.calls).toEqual([])
+    }
+  })
+})

@@ -26,10 +26,15 @@ export interface CreationHistoryPlanRepository {
   ): Promise<{ plan: CreationHistoryPlan; state: 'recorded' | 'replayed' }>
   read(authority: CreationHistoryAuthorityInput, id: string): Promise<CreationHistoryPlan>
 }
+/** Virada, lote V4: só o classificador automático aceita o perfil arquivado (decisão de 06/12). */
+export interface CreationHistoryClassifyOptions {
+  archivedProfiles?: 'allow'
+}
 export interface CreationHistoryClassificationRepository {
   classify(
     authority: CreationHistoryAuthorityInput,
     command: ClassifyCreationHistory,
+    options?: CreationHistoryClassifyOptions,
   ): Promise<{ decision: CreationHistoryDecisionView; state: 'recorded' | 'replayed' }>
 }
 export interface CreationHistoryPreviewReader {

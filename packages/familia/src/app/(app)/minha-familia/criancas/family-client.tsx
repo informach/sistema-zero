@@ -1,16 +1,19 @@
 'use client'
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import {
   canAddProfile,
   type ProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import Link from 'next/link'
+import { mainEnrollment } from '@/lib/child-school'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
 import { AddChildCard, ChildCard } from '../_components/child-card'
 import { GuardedChildCard } from '../_components/guarded-child-card'
+import { PendingRemovals } from '../_components/learner-removal'
 import { SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
@@ -28,6 +31,7 @@ export function FamilyClient({
   profileAllowance,
   avatarPhotoByProfile,
   access,
+  schoolByProfile = {},
   studentDestination,
   semAreaDaCrianca = false,
   extraProfile = null,
@@ -39,6 +43,8 @@ export function FamilyClient({
   avatarPhotoByProfile: Record<string, string | null>
   /** Autorizações de cada filho lidas no servidor; `null` = a consulta falhou. */
   access: Record<string, StudyGrantView[] | null>
+  /** Lote F: a escola de cada filho (o selo); `null` = sem escola ou sem leitura. */
+  schoolByProfile?: Record<string, SchoolFamilyChildView | null>
   /** A aula do link que trouxe o responsável: segue até a página do filho. */
   studentDestination?: string
   /** Quem comprou só um curso para pais: sem área da criança para abrir. */
@@ -46,7 +52,10 @@ export function FamilyClient({
   /** O perfil extra que a família pode incluir agora (lote 15); `null` = não pode ou não se sabe. */
   extraProfile?: ExtraProfileOffer | null
 }) {
-  const stats = useChildrenStats(profiles.length > 0)
+  // A criança da guarda nova tem números para quem acompanha o progresso dela.
+  const follows = (profile: GuardedProfileSummary) =>
+    profile.guardian.permissions.includes('read_progress')
+  const stats = useChildrenStats(profiles.length > 0 || guardedProfiles.some(follows))
   // A guardian directory cannot establish consumption of this account's legacy paid allowance.
   const usesLegacyAllowance = guardedProfiles.length === 0
   const canCreateProfile = usesLegacyAllowance && canAddProfile(profileAllowance, profiles.length)
@@ -75,6 +84,7 @@ export function FamilyClient({
           </div>
         }
       />
+      <PendingRemovals />
       <ParentSection title="Seus filhos" id="children-title">
         <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {profiles.map((profile) => (
@@ -83,6 +93,7 @@ export function FamilyClient({
               profile={profile}
               photoUrl={avatarPhotoByProfile[profile.id] ?? null}
               grants={access[profile.id]}
+              school={mainEnrollment(schoolByProfile[profile.id])}
               stats={stats}
               studentDestination={studentDestination}
             />
@@ -91,7 +102,11 @@ export function FamilyClient({
             <GuardedChildCard
               key={profile.profileId}
               profile={profile}
+              school={mainEnrollment(schoolByProfile[profile.profileId])}
               studentDestination={studentDestination}
+              photoUrl={avatarPhotoByProfile[profile.profileId] ?? null}
+              grants={access[profile.profileId]}
+              stats={follows(profile) ? stats : undefined}
             />
           ))}
           {canCreateProfile ? <AddChildCard note={addNote} /> : null}

@@ -1,5 +1,10 @@
 import { z } from 'zod'
+import {
+  STUDIO_SEALED_PARTS_VERSION,
+  StudioSealedManifestSchema,
+} from '../creations/studio-sealed-storage'
 import { awaitWithSignal } from '../http/await-with-signal'
+import { hasRegionalPintaReference } from '../studio/pinta-regional-reference'
 
 /** Existing cloud snapshot limits, applied to the aggregate rather than each part separately. */
 export const GALLERY_STUDIO_SOURCE_LIMITS = {
@@ -52,6 +57,39 @@ export function galleryStudioStorageBaseURL(value: string, allowLoopbackHttp = f
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
+/**
+ * The parts manifest the copy holds: the free Studio's `sz-studio-parts` v1, or the sealed v2 that
+ * the lesson's Studio drafts write (C1/C3b; the copies of the school's lesson gallery, D3). The v2
+ * goes through the same schema that sealed it (`StudioSealedManifestSchema`), and its declared
+ * materials must match the assets after they are read.
+ */
+function partsManifest(raw: Record<string, unknown>): {
+  program: Record<string, unknown>
+  hashes: string[]
+  materials?: 'legacy' | 'pinta-region-5'
+} {
+  if (raw.version === STUDIO_SEALED_PARTS_VERSION) {
+    const sealed = StudioSealedManifestSchema.safeParse(raw)
+    if (!sealed.success) throw new Error('Formato de projeto inválido.')
+    return {
+      program: sealed.data.program,
+      hashes: sealed.data.assets,
+      materials: sealed.data.requirements.materials,
+    }
+  }
+  if (
+    raw.version !== 1 ||
+    !record(raw.program) ||
+    !Array.isArray(raw.assets) ||
+    raw.assets.length > GALLERY_STUDIO_SOURCE_LIMITS.parts ||
+    !raw.assets.every(
+      (value): value is string => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value),
+    )
+  )
+    throw new Error('Formato de projeto inválido.')
+  return { program: raw.program, hashes: raw.assets }
+}
+
 /** Exact JSON bytes are hashed before decoding. The caller owns locations and decompression.
  * A part reader must never derive storage locations from a learner's manifest. */
 export async function materializeStudioGallerySnapshot(options: {
@@ -79,17 +117,8 @@ export async function materializeStudioGallerySnapshot(options: {
     admit(main)
     const raw = decode(main)
     if (!record(raw) || raw.format !== 'sz-studio-parts') return raw
-    if (
-      raw.version !== 1 ||
-      !record(raw.program) ||
-      !Array.isArray(raw.assets) ||
-      raw.assets.length > GALLERY_STUDIO_SOURCE_LIMITS.parts ||
-      !raw.assets.every(
-        (value): value is string => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value),
-      )
-    )
-      throw new Error('Formato de projeto inválido.')
-    const hashes = raw.assets
+    const manifest = partsManifest(raw)
+    const hashes = manifest.hashes
     const assets: unknown[] = new Array(hashes.length)
     const pending = new Map<string, Promise<unknown>>()
     let cursor = 0
@@ -131,7 +160,12 @@ export async function materializeStudioGallerySnapshot(options: {
       signal,
     )
     signal.throwIfAborted()
-    return { ...raw.program, assets }
+    if (
+      manifest.materials !== undefined &&
+      (assets.some(hasRegionalPintaReference) ? 'pinta-region-5' : 'legacy') !== manifest.materials
+    )
+      throw new Error('Os materiais da cópia não conferem com o projeto.')
+    return { ...manifest.program, assets }
   } finally {
     lifetime.abort()
   }

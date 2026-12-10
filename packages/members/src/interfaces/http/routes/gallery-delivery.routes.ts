@@ -4,6 +4,7 @@ import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { LearningGalleryExecution } from '../../../application/learning/learning-gallery-execution'
+import { SchoolGalleryDeliveryClosedError } from '../../../domain/school-access/school-access.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 import type { LearnerSubjectFactory } from '../learner-subject'
 import { learningExecutionRequest } from '../learning-execution-request'
@@ -44,14 +45,19 @@ export function galleryDeliveryRoutes(deps: {
     })
     .post(
       '/lessons/:lessonId/blocks/:blockId/gallery-prepare',
-      ({ headers, params, body, request }) =>
-        deps.gallery.prepare(
+      ({ headers, params, body, request }) => {
+        // C2b: a galeria escolhe trabalhos da ferramenta livre, que o crachá não tem. Recusa
+        // explícita, antes de resolver qualquer ator de conta.
+        if (headers['x-auth-kids-context'] === 'school')
+          throw new SchoolGalleryDeliveryClosedError()
+        return deps.gallery.prepare(
           learningExecutionRequest(headers, deps.learnerSubject),
           params.lessonId,
           params.blockId,
           body,
           { signal: request.signal },
-        ),
+        )
+      },
       { params: Params, body: Input },
     )
     .post(

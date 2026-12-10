@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-construtor-conferir-regra",
+  "contentVersion": 3,
+  "content": {
+    "title": "Descobrir e conferir a regra",
+    "description": "Organize um método para investigar uma sequência e verificar sua previsão.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Organizar observação, representação de regra, previsão e conferência.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Organizar observação, representação de regra, previsão e conferência.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Organize os passos de um método para descobrir um termo distante de uma sequência. Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Peça que a criança explique por que colocou um cartão antes do outro. Uma dica pode apoiar a revisão, sem apagar a tentativa.",
+      "Conversa opcional: Por que vale conferir a regra com um exemplo que você já conhece?",
+      "Para criar depois, se quiser: Crie uma sequência com uma regra escrita e convide alguém a investigar um novo caso."
+    ],
+    "professionalGuidance": [
+      "Use a ordem como apoio para discutir o método. Uma ordenação correta não prova que a criança aplica a estratégia em todos os problemas.",
+      "Conversa opcional: Por que vale conferir a regra com um exemplo que você já conhece?",
+      "Extensão de criação: Crie uma sequência com uma regra escrita e convide alguém a investigar um novo caso."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 7,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Observe os exemplos antes de escrever uma regra.",
+          "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+          "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Organize os passos",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Organize os passos de um método para descobrir um termo distante de uma sequência.",
+                "hints": [
+                  "Observe os exemplos antes de escrever uma regra.",
+                  "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+                  "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+                ],
+                "kind": "ordering",
+                "config": {
+                  "steps": [
+                    {
+                      "id": "aplicar",
+                      "label": "Aplicar a regra e conferir com um termo conhecido"
+                    },
+                    {
+                      "id": "regra",
+                      "label": "Escrever a regra da sequência"
+                    },
+                    {
+                      "id": "observar",
+                      "label": "Olhar os primeiros termos e ver o que muda"
+                    },
+                    {
+                      "id": "passos",
+                      "label": "Contar quantos passos faltam até a posição pedida"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mode": "exact",
+                  "order": ["observar", "regra", "passos", "aplicar"],
+                  "explanation": "Neste método, a observação ajuda a propor uma regra. Depois você calcula a posição e confere com um termo conhecido."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/content/skills/padroes-iniciais.ts",
+                  "sourceActivityId": "padroes-iniciais-3-9",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 7,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Observe os exemplos antes de escrever uma regra.",
+          "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+          "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Organize os passos",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Organize os passos de um método para descobrir um termo distante de uma sequência.",
+                "hints": [
+                  "Observe os exemplos antes de escrever uma regra.",
+                  "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+                  "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+                ],
+                "kind": "ordering",
+                "config": {
+                  "steps": [
+                    {
+                      "id": "aplicar",
+                      "label": "Aplicar a regra e conferir com um termo conhecido"
+                    },
+                    {
+                      "id": "regra",
+                      "label": "Escrever a regra da sequência"
+                    },
+                    {
+                      "id": "observar",
+                      "label": "Olhar os primeiros termos e ver o que muda"
+                    },
+                    {
+                      "id": "passos",
+                      "label": "Contar quantos passos faltam até a posição pedida"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mode": "exact",
+                  "order": ["observar", "regra", "passos", "aplicar"],
+                  "explanation": "Neste método, a observação ajuda a propor uma regra. Depois você calcula a posição e confere com um termo conhecido."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/content/skills/padroes-iniciais.ts",
+                  "sourceActivityId": "padroes-iniciais-3-9",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 3,
+        "to": 5
+      },
+      "suggestedAges": {
+        "from": 9,
+        "to": 10
+      },
+      "primaryArea": "pc-algoritmos-sequencia",
+      "secondaryAreas": ["ma-padroes-igualdade"],
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Métodos para investigar sequências",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "A tarefa efetiva é ordenar quatro cartões de um método já escrito. O tema envolve termos distantes, mas nenhum termo precisa ser calculado nem a regra precisa ser criada pela pessoa nesta atividade.",
+          "objective": "Organizar observação, representação da regra, contagem de passos e conferência de uma previsão.",
+          "prerequisites": [
+            "Reconhecer que uma regra precisa ser identificada antes de ser usada."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    }
+  }
+}

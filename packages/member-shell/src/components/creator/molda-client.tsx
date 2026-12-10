@@ -16,7 +16,12 @@ import { RefreshCw } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
-import { type CreationsCloud, createCreationsCloud } from '../../lib/creations-cloud'
+import {
+  creationSourceFromServer,
+  creationsCloudFor,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
+import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import {
@@ -58,6 +63,7 @@ const MOLDA_CLOUD_IDLE_MS = 5_000
 export function MoldaClient({
   viewerId,
   audience = 'kids',
+  creationSource,
   studioAvailable,
   cenariosAvailable = false,
   toolAccess = null,
@@ -66,6 +72,8 @@ export function MoldaClient({
   initialModel,
 }: {
   viewerId: string | null
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
   studioAvailable: boolean
   /** A oficina de cenários abre para esta pessoa (o members decide): a galeria ganha o atalho. */
@@ -164,6 +172,7 @@ export function MoldaClient({
     [accessKey],
   )
 
+  const source = creationSourceFromServer(creationSource)
   const loadMolda = useCallback(async () => {
     const revision = ++loadRevision.current
     const resetPaletteBridge = () => {
@@ -192,7 +201,7 @@ export function MoldaClient({
         // An absent account scope means local use, never a downgrade to the legacy palette API.
         const pintaCloud =
           viewerId && account
-            ? createCreationsCloud({
+            ? creationsCloudFor(source, {
                 tool: 'pinta',
                 pintaPaletteWriteEnabled: true,
                 audience,
@@ -233,7 +242,7 @@ export function MoldaClient({
       if (viewerId) {
         // `viewerId` vai em toda chamada (`x-sz-viewer`): o BFF recusa se a sessão já
         // trocou de perfil (irmão que entrou no meio de um upload em voo).
-        const nextCloud = createCreationsCloud({
+        const nextCloud = creationsCloudFor(source, {
           tool: 'molda',
           maxFormatVersion: MOLDA_MAX_READ_VERSION,
           viewerId,
@@ -266,7 +275,7 @@ export function MoldaClient({
       resetPaletteBridge()
       setLoadError(true)
     }
-  }, [viewerId, localNamespace, audience])
+  }, [viewerId, localNamespace, audience, source])
 
   useEffect(() => {
     void loadMolda()

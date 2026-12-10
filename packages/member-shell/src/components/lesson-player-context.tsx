@@ -10,6 +10,7 @@ import type {
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
 import { createContext, type ReactNode, useContext } from 'react'
+import type { CreationSource } from '../lib/canonical-creations-cloud'
 import type { LessonDraftCloud } from '../lib/lesson-draft-cloud'
 import type { LiveLessonWorkspace } from '../lib/live/lesson-slot'
 import type { DialoguePose } from '../lib/types'
@@ -29,6 +30,12 @@ export type LessonVideoControls = {
  * blocos exibem a prévia sem watermark ou persistência de posição.
  */
 export interface LessonPlayerContextValue {
+  /**
+   * Virada, lote V6: onde as criações do sujeito moram, pela leitura da aula
+   * (`lessonDraftSource`). `canonical`: o seletor da galeria lista do armazenamento canônico.
+   * Ausente = o de sempre (V1).
+   */
+  creationSource?: CreationSource
   /** Personagem dos diálogos e instruções, fornecido pela comunidade que apresenta a aula. */
   dialogueMascot?: (pose: DialoguePose) => ReactNode
   /**
@@ -84,6 +91,18 @@ export interface LessonPlayerContextValue {
    */
   voiceInput?: boolean
   /**
+   * O gravador das falas da Cena Viva no Estúdio da aula (07/12/2026): a chave "Falas gravadas" dos
+   * pais ligada, decidida no servidor do Kids. Ausente = sem gravador (o adulto, o Admin, a escola).
+   * A publicação continua recusando o projeto com fala gravada.
+   */
+  recordedSpeech?: boolean
+  /**
+   * A Cena Viva da faixa no Estúdio da aula (C7b-a): `faisca` abre uma aula da Cena Viva no jeito
+   * de quem ainda não lê (só Blocos), `explorador` mostra as palavras ao lado das figuras. Só o Kids
+   * passa, pela faixa efetiva da criança; ausente = o editor de sempre (o adulto, o Admin, a escola).
+   */
+  cenaViva?: import('../lib/cena-viva-band').StudioCenaVivaMode
+  /**
    * Os murais em que a criança publica (Famílias e Escolas, lote 17): o Compartilhar do bloco
    * Estúdio da aula mostra "Onde publicar" com dois ou mais. Só o player do Kids passa; sem ela, o
    * diálogo e o pedido são os de antes (o adulto, o Admin, a oficina ao vivo).
@@ -94,6 +113,11 @@ export interface LessonPlayerContextValue {
    * cursos para pais do Kids (14/11/2026) é a Ajuda da área dos pais.
    */
   helpThread?: { href: (threadId: string) => string; label: string }
+  /**
+   * `false` tira o "Preciso de ajuda" da aula: o app não tem onde mostrar a resposta (o app Escola,
+   * A4, que não tem Recados). Ausente = o botão de sempre.
+   */
+  helpRequests?: boolean
   /**
    * P1-14: o "Preciso de ajuda" da CRIANÇA passa pelo roteamento (`/api/members/help-requests`):
    * o servidor decide quem responde; com vínculo e sem principal válida o pedido fica guardado
@@ -111,6 +135,52 @@ export interface LessonPlayerContextValue {
    * Ausente = link.
    */
   helpLinks?: boolean
+  /**
+   * C2 (tablet da escola): a criança está fazendo algo que a janela não vê (o vídeo é um iframe).
+   * O `LessonSections` chama a cada andamento, pausa e play do vídeo; o tablet renova a sessão do
+   * crachá com isso. Ausente = nada.
+   */
+  onLearnerActivity?: () => void
+  /**
+   * C2 (tablet da escola): a entrega que esta sessão não alcança. O bloco mostra o texto no lugar do
+   * botão de enviar. C2b: o desenho do Pinta abriu ao crachá. D3: a galeria também (`lessonGallery`);
+   * o texto da galeria fica só para quem não guarda os trabalhos da aula (o perfil da família no
+   * tablet, o perfil da escola ainda em preparo em casa). Ausente = as entregas de sempre.
+   */
+  deliveryUnavailable?: { pinta?: string; gallery?: string }
+  /**
+   * D3 (tablet da escola e casa do perfil que veio da escola): a galeria da aula escolhe entre os
+   * trabalhos DESTA aula (o rascunho guardado de cada editor do Estúdio ou do Pinta da aula, na
+   * nuvem `lessonDrafts`), nunca as criações livres. `url` é onde a entrega vai; ausente, o caminho
+   * de sempre da aula (o documento do tablet desvia ao BFF do crachá). Ausente = a galeria de
+   * sempre (as criações guardadas na conta).
+   */
+  lessonGallery?: { url?: (lessonId: string, blockId: string) => string }
+  /**
+   * Revisão do C3b: onde o bloco do Pinta envia o desenho da aula. Ausente = a rota de sempre
+   * (`/api/members/lessons/:aula/blocks/:bloco/pinta-document-delivery`). Em casa, o perfil que a
+   * família assumiu da escola envia pelo BFF do objeto canônico; quem decide é o servidor, na
+   * leitura da aula (`lessonDraftSource: 'canonical'`).
+   */
+  pintaDeliveryUrl?: (lessonId: string, blockId: string) => string
+  /**
+   * C2b (tablet da escola): a publicação além da entrega da aula (mural, galeria pública, links de
+   * jogar) não abre a esta sessão. O bloco do Estúdio não monta o "Compartilhar" e mostra o texto
+   * onde ele estaria. Ausente = a publicação de sempre.
+   */
+  publicationUnavailable?: string
+  /**
+   * C4 (tablet da escola): mandar o jogo da aula para o mural da escola. O bloco do Estúdio com
+   * vitrine mostra "Mandar para o mural da escola" no lugar do texto de `publicationUnavailable`; a
+   * professora aprova antes de o jogo aparecer. Ausente = o texto de sempre.
+   */
+  schoolWall?: SchoolWallPlayerAdapter
+  /**
+   * C3 (tablet da escola): o aluno entrou com o perfil da família, que não guarda os rascunhos da
+   * aula no tablet. O bloco do Estúdio, do Pinta e do Molda (fora da galeria) mostra o texto no
+   * lugar do editor: nada começa para depois se perder. Ausente = os editores de sempre.
+   */
+  editorUnavailable?: string
   /** Posição salva do vídeo (segundos) para retomar de onde parou. */
   initialPositionSeconds: number | null
   /** A cada `timeupdate` do vídeo (o consumidor faz o throttle de persistência). */
@@ -157,6 +227,11 @@ export interface LessonPlayerContextValue {
    * guarda o que a parte gravada montou para abrir a parte seguinte com isso. Sem ele, nada muda.
    */
   onStudioProjectChange?: (blockId: string, project: unknown) => void
+}
+
+/** C4: quem manda o jogo da aula ao mural da escola (o tablet; o servidor decide e confere). */
+export interface SchoolWallPlayerAdapter {
+  submit(input: { lessonId: string; blockId: string }): Promise<{ ok: boolean; message: string }>
 }
 
 const LessonPlayerContext = createContext<LessonPlayerContextValue | null>(null)

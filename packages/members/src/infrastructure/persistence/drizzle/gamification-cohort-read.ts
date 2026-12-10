@@ -24,13 +24,14 @@ import type { Database } from './db'
 import { readCohortLicenseSupportOn } from './gamification-cohort-license.sql'
 import { rankingXpSourceOn } from './gamification-ranking-xp.sql'
 import { shownInRanking } from './general-gamification-access.sql'
+import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import { gamificationProfiles, leagueMembership } from './schema'
 
 export type CohortReadTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type CohortPhysicalKey = Readonly<{
   physicalAudience: 'kids' | 'adult'
   userId: string
-  accountId: string
+  accountId: string | null
 }>
 export type CohortDomainOrigin = Readonly<{
   key: CohortPhysicalKey
@@ -48,7 +49,7 @@ export interface CohortDomainOriginsReader {
 const keyText = (key: CohortPhysicalKey) => `${key.physicalAudience}:${key.userId}:${key.accountId}`
 type PhysicalRow = {
   userId: string
-  accountId: string
+  accountId: string | null
   id: string
   profileAccountId: string | null
   profileId: string | null
@@ -178,18 +179,22 @@ export async function captureGamificationCohortOn(
     }
     const selected = candidates.slice(-rows.length)
     await beforeSql()
-    const invalid = await tx.execute(sql`with wanted(kind,id,origin,birth) as (values ${sql.join(
-      selected.map(({ target }) => {
-        const identity = target.identity
-        return sql`(${identity.kind}::text,${identity.kind === 'adult_account' ? identity.accountId : identity.profileId}::uuid,${identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId}::uuid,${target.generationCreatedAt}::text)`
-      }),
-      sql`, `,
-    )}) select 1 from wanted w left join members.creation_subject_generations g on g.subject_kind=w.kind and g.subject_id=w.id
+    const invalid =
+      await tx.execute(sql`with wanted(kind,id,origin,birth,institution_hash) as (values ${sql.join(
+        selected.map(({ target }) => {
+          const identity = target.identity
+          return sql`(${identity.kind}::text,${identity.kind === 'adult_account' ? identity.accountId : identity.profileId}::uuid,${identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId}::uuid,${target.generationCreatedAt}::text,${identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null ? institutionalProfileProvenance(identity, target.generationCreatedAt).institutionOriginSha256 : null}::text)`
+        }),
+        sql`, `,
+      )}) select 1 from wanted w left join members.creation_subject_generations g on g.subject_kind=w.kind and g.subject_id=w.id
       left join members.canonical_learner_profiles p on w.kind='learner_profile' and p.profile_id=w.id
       where g.subject_id is null or g.creator_account_snapshot_id is distinct from w.origin
       or (w.kind='learner_profile' and (p.profile_id is null or p.creator_account_snapshot_id is distinct from w.origin))
       or to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') is distinct from w.birth
-      or g.generation_hash is distinct from encode(sha256(convert_to(jsonb_build_array('creation-subject-generation-v1',g.subject_kind,g.subject_id,g.creator_account_snapshot_id,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))::text,'UTF8')),'hex') limit 1`)
+      or (w.origin is null and (w.kind<>'learner_profile' or g.institution_origin_sha256 is distinct from w.institution_hash or p.institution_origin_sha256 is distinct from w.institution_hash))
+      or g.generation_hash is distinct from encode(sha256(convert_to(case when g.creator_account_snapshot_id is null then
+        jsonb_build_array('creation-subject-generation-institution-v1',g.subject_kind,g.subject_id,g.institution_origin_sha256,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))
+        else jsonb_build_array('creation-subject-generation-v1',g.subject_kind,g.subject_id,g.creator_account_snapshot_id,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')) end::text,'UTF8')),'hex') limit 1`)
     if (invalid.length) throw new LearningSubjectClassificationRequiredError()
     const last = rows.at(-1)
     if (!last || (after !== null && last.userId <= after)) return window.fail()

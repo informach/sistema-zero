@@ -13,26 +13,39 @@ import { createCertificateRoutes } from './routes/certificate'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
 import { createCurrentOwnedLessonAccess } from './routes/current-owned-lesson-creations'
-import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createLearnerProfileRoutes } from './routes/learner-profile'
 import { createLiveRoutes } from './routes/live'
+import { createNativeCreationRoutes } from './routes/native-creations'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
 import { createPintaPaletteWrites } from './routes/pinta-palette-writes'
 import { createPintaRecoveryHelpRoutes } from './routes/pinta-recovery-help'
 import { createPrivateNarrationRoutes } from './routes/private-narration'
+import { createSchoolLearningRoutes } from './routes/school-learning'
+import {
+  createSchoolLessonCreationRoutes,
+  createSchoolOriginLessonCreationRoutes,
+} from './routes/school-lesson-creations'
+import { createSchoolOriginGalleryDeliveryRoutes } from './routes/school-origin-gallery-delivery'
+import { createSchoolOriginPintaDeliveryRoutes } from './routes/school-origin-pinta-delivery'
+import { createSchoolTabletRoutes } from './routes/school-tablet'
+import { createSchoolWallRoutes } from './routes/school-wall'
 import { createStudioRoutes } from './routes/studio'
 import { createStudioAiReconcileRoutes } from './routes/studio-ai-reconcile'
 import { createStudioBuilderRoutes } from './routes/studio-builder'
 import { createStudioBuilderExecutorRoutes } from './routes/studio-builder-executor'
 import { createStudioOpenRouterRoutes } from './routes/studio-openrouter'
-import { createStudioPythonLanguageRoutes } from './routes/studio-python-language'
+import {
+  createSchoolPythonLanguageRoutes,
+  createStudioPythonLanguageRoutes,
+} from './routes/studio-python-language'
 import { createStudioSealedWrites } from './routes/studio-sealed-writes'
 import { createStudioZappyRoutes } from './routes/studio-zappy'
 import { createStudyAccessRoutes } from './routes/study-access'
 import { createVoiceRoutes } from './routes/voice'
+import { createCanonicalPintaCausalDoor } from './server/canonical-pinta-causal-door'
 import {
   createAuthClient,
   createHubClient,
@@ -41,12 +54,31 @@ import {
   createProfilesClient,
   type MembersAudience,
 } from './server/clients'
+import { createFamilyLearnerList } from './server/family-learner-list'
 import { createFamilyPlanAccountReads } from './server/family-plan-reads'
-import { createFamilyPlanReads } from './server/family-plans'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
+import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from './server/r2'
+import { createSchoolTabletModule } from './server/school-tablet'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
+
+/** Virada, lote V6: as rotas causais da porta canônica, com nomes próprios no shell. */
+function canonicalPintaCausalRoutes(routes: ReturnType<typeof createPintaCausalRoutes>) {
+  return {
+    canonicalPintaCausalGraph: routes.pintaCausalGraph,
+    canonicalPintaCausalGraphItem: routes.pintaCausalGraphItem,
+    canonicalPintaCausalArchive: routes.pintaCausalArchive,
+    canonicalPintaCausalGallery: routes.pintaCausalGallery,
+    canonicalPintaCausalArchiveItem: routes.pintaCausalArchiveItem,
+    canonicalPintaCausalReserve: routes.pintaCausalReserve,
+    canonicalPintaCausalStatus: routes.pintaCausalStatus,
+    canonicalPintaCausalVerify: routes.pintaCausalVerify,
+    canonicalPintaCausalCommit: routes.pintaCausalCommit,
+    canonicalPintaCausalAbort: routes.pintaCausalAbort,
+    canonicalPintaCausalBackfill: routes.pintaCausalBackfill,
+  }
+}
 
 export interface ShellConfig {
   /**
@@ -69,7 +101,7 @@ export interface ShellConfig {
    * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
    */
   parentCourseSales?: boolean
-  /** A conexão do Estúdio com o OpenRouter neste app (#32: o Família); ausente = a do Kids. */
+  /** A conexão do Estúdio com o OpenRouter neste app; ausente = os caminhos do Família (#32). */
   studioOpenRouterPaths?: { callback: string; returnTo: string }
 }
 
@@ -95,18 +127,19 @@ export function createShell(cfg: ShellConfig) {
   const session = createSessionModule(cookies, paletteCookie, cfg.audience)
   const gateway = createGatewayModule(session, { app: cfg.app })
   const study = createStudyAccessClient(cfg.cookieBase, gateway)
+  // Lote K (Sistema Zero Escola): o tablet da escola, com cookies próprios fora da sessão do app.
+  // Só o Kids reexporta as rotas (`/api/escola/*`); nos outros apps elas nem existem.
+  const schoolTablet = createSchoolTabletModule(cfg.cookieBase)
   const auth = createAuthClient(gateway)
   const members = createMembersClient(gateway, { audience: cfg.audience })
   const payments = createPaymentsClient(gateway)
   const profiles = createProfilesClient(gateway)
   const hub = createHubClient(gateway, { audience: cfg.audience })
   const media = createMediaModule({ session, gateway })
-  // A Conta e a tela Planos (lote 15): os planos da conta pelo funil e as leituras diretas (o plano
-  // da família, as ofertas do plano pelo código e a da Comunidade Kids) para as páginas do Kids.
-  const familyPlans = {
-    ...createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience }),
-    ...createFamilyPlanAccountReads({ gateway }),
-  }
+  // As leituras diretas do plano da família (o plano, as ofertas do plano pelo código e a da
+  // Comunidade Kids). A troca de plano pela sessão do responsável no Kids saiu (corte da área dos
+  // pais, camada 3).
+  const familyPlans = createFamilyPlanAccountReads({ gateway })
   const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
@@ -131,10 +164,29 @@ export function createShell(cfg: ShellConfig) {
           }
         : {}),
     }),
-    ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),
+    ...createSchoolTabletRoutes({ tablet: schoolTablet }),
+    // C1: os rascunhos da aula da sessão do crachá (transporte privado até o Members).
+    ...createSchoolLessonCreationRoutes({ tablet: schoolTablet, gateway }),
+    // C3b: os rascunhos da aula em casa do perfil assumido da escola (o mesmo escritor canônico).
+    ...createSchoolOriginLessonCreationRoutes({ session, refresh: gateway, gateway }),
+    // Virada, lote V5: os transportes canônicos de todo sujeito (os rascunhos da aula e as
+    // ferramentas livres), escuros antes da V7: o Members recusa fora de `canonical` (o perfil da
+    // escola segue a regra dele nos rascunhos da aula).
+    ...createNativeCreationRoutes({ session, refresh: gateway, gateway }),
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico.
+    ...createSchoolOriginPintaDeliveryRoutes({ session, refresh: gateway, gateway }),
+    // D3: a galeria da aula em casa desse perfil, com os trabalhos da própria aula.
+    ...createSchoolOriginGalleryDeliveryRoutes({ session, refresh: gateway, gateway }),
+    // C2: o player comum da aula no tablet, pelos caminhos nativos que a borda abre ao crachá.
+    // C2b: com o transporte privado da entrega do desenho do Pinta (HMAC). D3: e o da galeria.
+    ...createSchoolLearningRoutes({ tablet: schoolTablet, gateway }),
+    // C2b: a análise da linguagem Python da aula no tablet (só o contexto da aula).
+    ...createSchoolPythonLanguageRoutes({ tablet: schoolTablet }),
+    // C4: o mural da escola no tablet (o serviço das escolas decide; o BFF lê e confere os bytes).
+    ...createSchoolWallRoutes({ tablet: schoolTablet, gateway }),
     ...createShellRoutes({
       session,
       gateway,
@@ -144,10 +196,15 @@ export function createShell(cfg: ShellConfig) {
       profiles,
       media,
       paletteCookie,
+      ...(cfg.audience === 'kids' ? { schoolTablet } : {}),
     }),
     ...createHubRoutes({ hub, members, media, session, audience: cfg.audience }),
     ...createHelpdeskRoutes({ gateway, session, audience: cfg.audience }),
-    ...createArquipelagoRoutes({ gateway, profiles }),
+    ...createArquipelagoRoutes({
+      gateway,
+      profiles,
+      learners: createFamilyLearnerList({ session, gateway }),
+    }),
     ...createArquipelagoClubeRoutes({ gateway, hub, media, session, audience: cfg.audience }),
     ...createStudioRoutes({ hub, members, media, audience: cfg.audience }),
     ...createStudioPythonLanguageRoutes(media, { members, audience: cfg.audience }),
@@ -176,6 +233,25 @@ export function createShell(cfg: ShellConfig) {
       }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
+    // Virada, lote V6: as mesmas rotas causais sobre o grafo canônico do sujeito
+    // (`/api/criacoes/livres/pinta/causal/*`), escuras antes da V7.
+    ...canonicalPintaCausalRoutes(
+      createPintaCausalRoutes({
+        gateway,
+        session,
+        door: createCanonicalPintaCausalDoor({
+          session,
+          refresh: gateway,
+          gateway,
+          storage: {
+            open: r2GetObjectUgc,
+            create: r2CreateObjectUgc,
+            presignPut: r2PresignPutUgc,
+            presignGet: r2PresignGetUgc,
+          },
+        }),
+      }),
+    ),
     ...createStudioSealedWrites({ gateway, session }),
     ...createPintaRecoveryHelpRoutes({ gateway, session }),
     ...createCenariosRoutes({ gateway, session }),
@@ -194,6 +270,7 @@ export function createShell(cfg: ShellConfig) {
     session,
     gateway,
     study,
+    schoolTablet,
     auth,
     members,
     payments,

@@ -5,6 +5,7 @@ import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { LearningCertificate } from '../../../domain/ports/learning-certificate-repository.port'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { certificatesIssued, courses } from './schema'
 
 export type CertificateStorageRow = typeof certificatesIssued.$inferSelect & {
@@ -97,10 +98,13 @@ export async function readCertificateFact(
 
 /** Conflitos de série/ID permanecem visíveis para a política de repetição qualificada da aplicação. */
 export async function insertCertificateFact(
-  store: Pick<Database, 'insert'>,
+  store: Pick<Database, 'insert' | 'select'>,
   record: CertificateRecord & { subjectKind?: LearningStorageIdentity['kind'] | null },
 ): Promise<void> {
-  const query = store.insert(certificatesIssued).values(record)
+  const query = store.insert(certificatesIssued).values({
+    ...record,
+    ...(await institutionalProfileOriginOn(store, record.userId, record.accountId)),
+  })
   if (record.subjectKind) {
     await query.onConflictDoNothing({
       target: [

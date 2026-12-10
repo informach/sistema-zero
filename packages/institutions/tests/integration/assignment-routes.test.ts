@@ -244,25 +244,23 @@ describe('criar, ver, mudar, passar e encerrar pelo espaço', () => {
     expect((await call(t.server, 'GET', `${base}?state=todas`, gestao)).status).toBe(400)
   })
 
-  test('PLAN_ALREADY_OPEN, INSTITUTION_UNAVAILABLE e o 403 da coordenação no detalhe', async () => {
+  test('E1: a clínica antiga responde 403 (o plano combinado saiu); INSTITUTION_UNAVAILABLE', async () => {
     const t = montar()
     const theo = t.db.enroll(t.clinic, { childName: 'Theo', professionalUserId: PESSOA })
-    const profissional = espaco(t.clinic, 'clinica', 'profissional')
     const base = `/institutions/space/${t.clinic}/assignments`
-    const body = { lessonSetId: SET, profileIds: [theo.profileId], objective: 'Treinar passos' }
-    const draft = await call(t.server, 'POST', base, profissional, { ...body, pass: false })
-    expect(draft.status).toBe(201)
-    const id = (draft.body?.assignment as { id: string }).id
-    const twice = await call(t.server, 'POST', base, profissional, { ...body, pass: true })
-    expect([twice.status, code(twice)]).toEqual([409, 'PLAN_ALREADY_OPEN'])
-    const passed = await call(t.server, 'POST', `${base}/${id}/pass`, profissional, {})
-    expect(passed.status).toBe(200)
-
-    const coordenacao = espaco(t.clinic, 'clinica', 'coordenacao')
-    const list = await call(t.server, 'GET', base, coordenacao)
-    expect((list.body?.items as { restricted: boolean }[])[0]?.restricted).toBe(true)
-    const refused = await call(t.server, 'GET', `${base}/${id}`, coordenacao)
-    expect([refused.status, message(refused)]).toEqual([403, ASSIGNMENT_FORBIDDEN_MESSAGES.facts])
+    for (const role of ['profissional', 'coordenacao']) {
+      const headers = espaco(t.clinic, 'clinica', role)
+      const created = await call(t.server, 'POST', base, headers, {
+        lessonSetId: SET,
+        profileIds: [theo.profileId],
+        objective: 'Treinar passos',
+        pass: false,
+      })
+      expect([created.status, code(created)]).toEqual([403, 'FORBIDDEN'])
+      const list = await call(t.server, 'GET', base, headers)
+      expect([list.status, code(list)]).toEqual([403, 'FORBIDDEN'])
+    }
+    expect(t.db.assignments).toEqual([])
 
     const caio = t.db.enroll(t.paused, { childName: 'Caio' })
     const pausedRes = await call(

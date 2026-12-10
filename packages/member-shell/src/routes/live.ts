@@ -355,5 +355,11 @@ export function createLiveRoutes({
       gatewayFetch: gateway.gatewayFetch,
       session: resolveSession,
     }),
+    // Oficinas da escola E-9: a sala da educadora no app Escola (conduzir e ajudar no projeto).
+    schoolLive: createLiveRouteHandler({
+      scope: 'school',
+      gatewayFetch: gateway.gatewayFetch,
+      session: resolveSession,
+    }),
   }
 }

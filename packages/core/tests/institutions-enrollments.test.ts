@@ -5,38 +5,22 @@ import {
   CHILD_NAME_MIN,
   childBirthDateIssue,
   ENROLLMENT_AUTHORIZATION_VERSION,
-  ENROLLMENT_CONFIRM_OUTCOMES,
-  ENROLLMENT_PLAN_SOURCES,
   enrollmentAuthorization,
-  INSTITUTION_CODE_PUBLIC_STATES,
-  INSTITUTION_CONTRACT_MODES,
   INSTITUTION_ENROLLMENT_ENDED_BY,
   INSTITUTION_ENROLLMENT_OPEN_STATUSES,
   INSTITUTION_ENROLLMENT_STATUSES,
-  INSTITUTION_STATUSES,
-  type InstitutionContractMode,
-  institutionCodePublicState,
-  institutionCodeStateMessage,
   institutionPhrase,
-  institutionSellsCodePlan,
-  isEnrollmentPlanSource,
   isInstitutionEnrollmentStatus,
   normalizeChildName,
   shortPersonName,
 } from '../src/institutions'
 
-// O código da instituição e a inscrição da família (Famílias e Escolas, lote 14): o vocabulário
-// do contrato `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seção 9.3).
+// A inscrição da família (Famílias e Escolas, lote 14): o vocabulário do contrato
+// `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seção 9.3). E1 (04/12/2026): o código da
+// instituição, a origem do plano e as respostas do funil saíram.
 
 describe('listas da inscrição', () => {
   test('os estados e as listas são os do contrato', () => {
-    expect([...INSTITUTION_CODE_PUBLIC_STATES]).toEqual([
-      'disponivel',
-      'preparando',
-      'pausada',
-      'encerrada',
-      'sem-plano',
-    ])
     expect([...INSTITUTION_ENROLLMENT_STATUSES]).toEqual([
       'aguardando_pagamento',
       'aguardando_crianca',
@@ -50,14 +34,6 @@ describe('listas da inscrição', () => {
       'confirmada',
     ])
     expect([...INSTITUTION_ENROLLMENT_ENDED_BY]).toEqual(['familia', 'instituicao', 'equipe'])
-    // Lote 16: a cortesia (o aceite do plano de cortesia; o funil nunca a manda).
-    expect([...ENROLLMENT_PLAN_SOURCES]).toEqual(['pagamento', 'plano-existente', 'cortesia'])
-    expect([...ENROLLMENT_CONFIRM_OUTCOMES]).toEqual([
-      'confirmada',
-      'aguardando_crianca',
-      'ja_confirmada',
-      'ignorada',
-    ])
     expect(ENROLLMENT_AUTHORIZATION_VERSION).toBe('inscricao-2026-12-v1')
   })
 
@@ -72,79 +48,11 @@ describe('listas da inscrição', () => {
     )
     expect(isInstitutionEnrollmentStatus('pendente')).toBe(false)
     expect(isInstitutionEnrollmentStatus(undefined)).toBe(false)
-    expect(isEnrollmentPlanSource('pagamento')).toBe(true)
-    expect(isEnrollmentPlanSource('presente')).toBe(false)
   })
 
   test('os ids que viram CHECK no banco não têm curinga de LIKE nem aspas', () => {
-    for (const value of [
-      ...INSTITUTION_ENROLLMENT_STATUSES,
-      ...INSTITUTION_ENROLLMENT_ENDED_BY,
-      ...ENROLLMENT_PLAN_SOURCES,
-    ])
+    for (const value of [...INSTITUTION_ENROLLMENT_STATUSES, ...INSTITUTION_ENROLLMENT_ENDED_BY])
       expect(/^[a-z][a-z_-]*$/.test(value)).toBe(true)
-  })
-})
-
-describe('a situação do código', () => {
-  const withCode: InstitutionContractMode[] = ['codigo']
-  const withoutCode: InstitutionContractMode[] = ['grade', 'vagas']
-
-  test('preparando, pausada e encerrada vêm da situação, com ou sem o modo do código', () => {
-    for (const status of ['preparando', 'pausada', 'encerrada'] as const) {
-      expect(institutionCodePublicState({ status, contractModes: withCode })).toBe(status)
-      expect(institutionCodePublicState({ status, contractModes: withoutCode })).toBe(status)
-      expect(institutionSellsCodePlan({ status, contractModes: withCode })).toBe(false)
-    }
-  })
-
-  test('em uso: disponível com `codigo`, sem plano sem ele', () => {
-    expect(institutionCodePublicState({ status: 'em_uso', contractModes: withCode })).toBe(
-      'disponivel',
-    )
-    expect(
-      institutionCodePublicState({ status: 'em_uso', contractModes: ['grade', 'codigo'] }),
-    ).toBe('disponivel')
-    expect(institutionCodePublicState({ status: 'em_uso', contractModes: withoutCode })).toBe(
-      'sem-plano',
-    )
-    expect(institutionCodePublicState({ status: 'em_uso', contractModes: [] })).toBe('sem-plano')
-  })
-
-  test('vende o plano pelo código exatamente quando o código está disponível', () => {
-    const modes: InstitutionContractMode[][] = [
-      [],
-      withCode,
-      withoutCode,
-      [...INSTITUTION_CONTRACT_MODES],
-    ]
-    for (const status of INSTITUTION_STATUSES)
-      for (const contractModes of modes)
-        expect(institutionSellsCodePlan({ status, contractModes })).toBe(
-          institutionCodePublicState({ status, contractModes }) === 'disponivel',
-        )
-  })
-
-  test('a frase de cada situação, com o artigo da instituição', () => {
-    expect(institutionCodeStateMessage('preparando', 'Clínica Girassol')).toBe(
-      'As inscrições pelo código da Clínica Girassol ainda não começaram. A Clínica Girassol avisa quando começarem.',
-    )
-    expect(institutionCodeStateMessage('preparando', 'Colégio Aurora')).toBe(
-      'As inscrições pelo código do Colégio Aurora ainda não começaram. O Colégio Aurora avisa quando começarem.',
-    )
-    expect(institutionCodeStateMessage('preparando', 'Girassol')).toBe(
-      'As inscrições pelo código de Girassol ainda não começaram. Girassol avisa quando começarem.',
-    )
-    // "Fale com" sem artigo, de propósito.
-    expect(institutionCodeStateMessage('pausada', 'Clínica Girassol')).toBe(
-      'As inscrições pelo código da Clínica Girassol estão pausadas. Fale com Clínica Girassol para saber quando voltam.',
-    )
-    expect(institutionCodeStateMessage('encerrada', 'Clínica Girassol')).toBe(
-      'Este código não vale mais.',
-    )
-    expect(institutionCodeStateMessage('sem-plano', 'Clínica Girassol')).toBe(
-      'Este código não dá acesso ao plano da família. Fale com quem passou o código para você.',
-    )
   })
 })
 

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "selectionRef": "owner-decision-mp12-20261203-v1",
+  "offers": [
+    {
+      "id": "d71dc4af-0bce-4d2e-bd4f-74cf953a32a4",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      }
+    },
+    {
+      "id": "f48054ac-8e52-4fe2-8f8f-bbf30d13eefa",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      }
+    },
+    {
+      "id": "f5e1f4c3-4cb4-4edf-b55c-0f8c0ef5f2ba",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      }
+    },
+    {
+      "id": "fc7899c7-46b0-43e3-893d-f8d99608c62a",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": true
+      }
+    },
+    {
+      "id": "3e2147ad-a410-40e6-af76-701ab38700a8",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "f170a741-1048-4cdd-9f97-d0f89c5b13c0",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "40a7a00b-5ef9-49a2-a12f-46cdba7c53c5",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "2b2bd142-2fa0-4435-b136-46abe3c363a2",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "e0eee52a-1155-46e1-b437-294b0aad3540",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "3382c2fd-66a5-495c-abaf-2a75b75b893f",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "770001ae-fa18-4fbb-9444-a5a45bbe4f8a",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "529924a1-f86f-45c5-9efa-576528795f8e",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "6613b4c3-00a2-4673-83f1-ed69d2df5e3d",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "b8fa30a5-912e-4ff8-a557-d2f29c338c22",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": true,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "e835e7a8-9829-4ce5-9a6b-97e855967899",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": false,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "d8973464-5632-4b91-9fef-508d6b12f5a8",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": false,
+        "multiplayer": false
+      }
+    },
+    {
+      "id": "5447734f-d36a-4428-88bd-a4448dd3ebea",
+      "benefits": {
+        "version": 1,
+        "singlePlayer": false,
+        "multiplayer": false
+      }
+    }
+  ],
+  "institutionEntitlements": []
+}

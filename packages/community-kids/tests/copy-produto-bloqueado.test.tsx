@@ -1,9 +1,4 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import {
-  initialKidsJourneyPolicy,
-  type KidsJourneyView,
-  projectKidsJourney,
-} from '@sistemazero/core/journey'
 import { cleanup, render, screen } from '@testing-library/react'
 import { KidsLockedClube } from '../src/components/kids/kids-locked-clube'
 import { KidsLockedMolda } from '../src/components/kids/kids-locked-molda'
@@ -18,14 +13,13 @@ import {
   lockedProductText,
 } from '../src/components/kids/kids-locked-product'
 import { KidsLockedStudio } from '../src/components/kids/kids-locked-studio'
-import { toolEarnedInJourney, toolOpensAtLevel } from '../src/lib/tool-opens-at'
-import { facts } from './fixtures/canonical-journey-map'
+import { toolInBand, toolOpensAtBand } from '../src/lib/tool-opens-at'
 import { linhasVisiveis, listarFontes, varrerCopy } from './helpers/copy-scan'
-import { kidsStaffPreview } from './kids-journey-fixtures'
+import { kidsTools, kidsToolsInBand, staffTools } from './learner-tools-fixtures'
 
 /**
  * A tela do produto bloqueado prometia "fica tudo liberado" com a assinatura (20/10/2026). Era
- * falso: na Comunidade as ferramentas abrem por posto da Jornada, e só o Clube e o Mural abrem
+ * falso: na Comunidade as ferramentas chegam com a faixa etária, e só o Clube e o Mural abrem
  * direto com a assinatura. Este guarda reprova a promessa em qualquer texto de tela do app e
  * trava a copy aprovada das seis telas, o botão e o UTM do link de continuidade.
  */
@@ -48,83 +42,39 @@ describe('nenhuma tela promete "tudo liberado"', () => {
   })
 })
 
-/** A jornada publicada (seed) sem nenhum posto conquistado. */
-function seedJourney(): KidsJourneyView {
-  return projectKidsJourney({
-    policy: initialKidsJourneyPolicy(),
-    policyVersion: 2,
-    catalog: facts,
-    milestones: [],
-    earned: {
-      level: 'noob',
-      capabilities: [],
-      courseAccess: { entry: [], expanded: [], reward: [] },
-    },
-  })
-}
-
-describe('o posto vem da política, nunca digitado', () => {
-  test('cada ferramenta abre no posto que a política publicada diz', () => {
-    const journey = seedJourney()
-    expect(journey.readiness.horizon).not.toBeNull()
-    expect(toolOpensAtLevel('estudio-completo', journey)).toBe('coder')
-    expect(toolOpensAtLevel('pinta', journey)).toBe('coder')
-    // O Pensa precisa também da IA: o posto que cobre as duas.
-    expect(toolOpensAtLevel('pensa', journey)).toBe('hacker')
-    expect(toolOpensAtLevel('molda', journey)).toBe('explorer')
+describe('a faixa vem da política das faixas, nunca digitada', () => {
+  test('cada ferramenta chega na faixa que a política padrão diz', () => {
+    const faisca = kidsToolsInBand('faisca')
+    expect(toolOpensAtBand('estudio-completo', faisca)).toBeNull()
+    expect(toolInBand('estudio-completo', faisca)).toBe(true)
+    // O Pensa precisa também do Zappy: os dois chegam no Construtor.
+    expect(toolOpensAtBand('pensa', faisca)).toBe('construtor')
+    expect(toolOpensAtBand('pensa', kidsToolsInBand('explorador'))).toBe('construtor')
   })
 
-  test('o que a criança já conquistou não muda a resposta', () => {
-    const journey = seedJourney()
-    const withStudio = {
-      ...journey,
-      earned: { ...journey.earned, capabilities: ['studio' as const, 'pinta' as const] },
-    }
-    expect(toolOpensAtLevel('pinta', withStudio)).toBe('coder')
-  })
-
-  test('sem política ativa ou na prévia da equipe, nenhum posto é citado', () => {
-    const journey = seedJourney()
-    expect(toolOpensAtLevel('pinta', null)).toBeNull()
-    expect(toolOpensAtLevel('pinta', kidsStaffPreview)).toBeNull()
-    expect(toolOpensAtLevel('pinta', { ...journey, mode: 'paused' })).toBeNull()
-    expect(
-      toolOpensAtLevel('pinta', { ...journey, readiness: { ...journey.readiness, horizon: null } }),
-    ).toBeNull()
+  test('sem as ferramentas, sem faixa conhecida ou na equipe, nenhuma faixa é citada', () => {
+    expect(toolOpensAtBand('pensa', null)).toBeNull()
+    expect(toolOpensAtBand('pensa', kidsToolsInBand(null))).toBeNull()
+    expect(toolOpensAtBand('pensa', staffTools)).toBeNull()
+    expect(toolInBand('pensa', null)).toBe(false)
   })
 })
 
-describe('quem já chegou ao posto e a assinatura acabou', () => {
-  test('a Jornada que já entregou a ferramenta conta como conquistada', () => {
-    const journey = seedJourney()
-    expect(toolEarnedInJourney('pinta', journey)).toBe(false)
-    const withPinta = {
-      ...journey,
-      earned: { ...journey.earned, capabilities: ['studio' as const, 'pinta' as const] },
-    }
-    expect(toolEarnedInJourney('pinta', withPinta)).toBe(true)
-    // O Pensa pede também a IA.
-    const withPensa = {
-      ...journey,
-      earned: { ...journey.earned, capabilities: ['pensa' as const] },
-    }
-    expect(toolEarnedInJourney('pensa', withPensa)).toBe(false)
-    expect(toolEarnedInJourney('pinta', null)).toBe(false)
-    expect(toolEarnedInJourney('pinta', kidsStaffPreview)).toBe(false)
+describe('quem já tem a ferramenta e a assinatura acabou', () => {
+  test('a ferramenta já faz parte das ferramentas dela', () => {
+    expect(toolInBand('pinta', kidsTools(['studio', 'pinta']))).toBe(true)
+    // O Pensa sem o Zappy não abre.
+    expect(toolInBand('pensa', kidsTools(['pensa']))).toBe(false)
   })
 
   test('a frase diz que a ferramenta volta a abrir com a assinatura', () => {
-    expect(lockedProductText('pinta', 'coder', true)).toBe(
-      'Você já chegou ao posto Construtor(a). Com a assinatura, o Pinta volta a abrir para você. Chame o seu responsável para ver com você como entrar na Comunidade.',
+    expect(lockedProductText('pinta', null, true)).toBe(
+      'O Pinta já faz parte das suas ferramentas. Com a assinatura, ele volta a abrir para você. Chame o seu responsável para ver com você como entrar na Comunidade.',
     )
-    // Sem posto conhecido, só a volta.
-    expect(lockedProductText('molda', null, true)).toBe(
-      'Com a assinatura, o Molda volta a abrir para você. Chame o seu responsável para ver com você como entrar na Comunidade.',
-    )
-    render(<KidsLockedPinta opensAt="coder" earned />)
+    render(<KidsLockedPinta earned />)
     expect(
       screen.getByText(
-        'Você já chegou ao posto Construtor(a). Com a assinatura, o Pinta volta a abrir para você. Chame o seu responsável para ver com você como entrar na Comunidade.',
+        'O Pinta já faz parte das suas ferramentas. Com a assinatura, ele volta a abrir para você. Chame o seu responsável para ver com você como entrar na Comunidade.',
       ),
     ).toBeTruthy()
   })
@@ -132,10 +82,10 @@ describe('quem já chegou ao posto e a assinatura acabou', () => {
 
 describe('a copy aprovada das seis telas', () => {
   const TELAS: { id: LockedProductId; render: () => ReturnType<typeof render> }[] = [
-    { id: 'estudio', render: () => render(<KidsLockedStudio opensAt="coder" />) },
-    { id: 'pinta', render: () => render(<KidsLockedPinta opensAt="coder" />) },
-    { id: 'pensa', render: () => render(<KidsLockedPensa opensAt="hacker" />) },
-    { id: 'molda', render: () => render(<KidsLockedMolda opensAt="explorer" />) },
+    { id: 'estudio', render: () => render(<KidsLockedStudio />) },
+    { id: 'pinta', render: () => render(<KidsLockedPinta />) },
+    { id: 'pensa', render: () => render(<KidsLockedPensa opensAt="construtor" />) },
+    { id: 'molda', render: () => render(<KidsLockedMolda opensAt="construtor" />) },
     { id: 'clube', render: () => render(<KidsLockedClube />) },
     { id: 'mural', render: () => render(<KidsLockedMural />) },
   ]
@@ -162,16 +112,13 @@ describe('a copy aprovada das seis telas', () => {
     expect(container.textContent).not.toMatch(PROMESSA)
   })
 
-  test('as ferramentas citam o posto pelo nome de exibição do nível', () => {
-    expect(lockedProductText('pinta', 'coder')).toBe(
-      'Na Comunidade, cada posto da Jornada abre ferramentas novas. O Pinta abre no posto Construtor(a). Chame o seu responsável para ver com você como entrar na Comunidade.',
+  test('as ferramentas citam a faixa pelo nome', () => {
+    expect(lockedProductText('pensa', 'construtor')).toBe(
+      'Na Comunidade, cada faixa traz ferramentas novas. O Pensa chega na faixa Construtor. Chame o seu responsável para ver com você como entrar na Comunidade.',
     )
-    expect(lockedProductText('molda', 'explorer')).toContain(
-      'O Molda abre no posto Explorador(a) de Mundos.',
-    )
-    // Sem posto conhecido, a frase do posto sai inteira.
+    // Sem faixa à frente que traga a ferramenta, a frase da faixa sai inteira.
     expect(lockedProductText('pensa', null)).toBe(
-      'Na Comunidade, cada posto da Jornada abre ferramentas novas. Chame o seu responsável para ver com você como entrar na Comunidade.',
+      'Na Comunidade, cada faixa traz ferramentas novas. Chame o seu responsável para ver com você como entrar na Comunidade.',
     )
   })
 
@@ -191,9 +138,8 @@ describe('a copy aprovada das seis telas', () => {
       LOCKED_PRODUCT_ASK,
       ...(Object.keys(LOCKED_PRODUCTS) as LockedProductId[]).flatMap((id) => [
         `O ${LOCKED_PRODUCTS[id].name} faz parte da Comunidade dos Criadores`,
-        lockedProductText(id, 'coder'),
+        lockedProductText(id, 'construtor'),
         lockedProductText(id, null),
-        lockedProductText(id, 'coder', true),
         lockedProductText(id, null, true),
       ]),
     ]
@@ -205,11 +151,11 @@ describe('a copy aprovada das seis telas', () => {
     }
   })
 
-  test('o componente aceita o produto sem posto', () => {
+  test('o componente aceita o produto sem faixa', () => {
     render(<KidsLockedProduct product="estudio" title="Estúdio Completo" intro="x" preview={[]} />)
     expect(
       screen.getByText(
-        'Na Comunidade, cada posto da Jornada abre ferramentas novas. Chame o seu responsável para ver com você como entrar na Comunidade.',
+        'Na Comunidade, cada faixa traz ferramentas novas. Chame o seu responsável para ver com você como entrar na Comunidade.',
       ),
     ).toBeTruthy()
   })
@@ -217,7 +163,7 @@ describe('a copy aprovada das seis telas', () => {
 
 describe('o Pensa bloqueado mostra o que o Pensa faz de verdade', () => {
   test('a prévia são os três passos, sem a promessa antiga de desenhar telas', () => {
-    const { container } = render(<KidsLockedPensa opensAt="hacker" />)
+    const { container } = render(<KidsLockedPensa opensAt="construtor" />)
     const itens = [...container.querySelectorAll('li')].map((item) => item.textContent)
     expect(itens).toEqual([
       '1Conte a ideia do jogo, escrevendo ou falando',
@@ -226,8 +172,8 @@ describe('o Pensa bloqueado mostra o que o Pensa faz de verdade', () => {
     ])
     expect(container.textContent).not.toMatch(/telas e o fluxo/)
   })
-  test('quem já conquistou o Pensa lê que nada se perde, sem prometer jogos que talvez não existam', () => {
-    render(<KidsLockedPensa opensAt="hacker" earned />)
+  test('quem já tem o Pensa nas ferramentas lê que nada se perde, sem prometer jogos que talvez não existam', () => {
+    render(<KidsLockedPensa earned />)
     expect(screen.getByText(/Nada do que você planejou aqui se perde/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/Os seus jogos e os planos estão guardados/)
   })

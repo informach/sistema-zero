@@ -359,12 +359,6 @@ export class CreationHistoryUnavailableError extends DomainError {
     super('Não foi possível conferir este histórico agora. Tente novamente.')
   }
 }
-export class CreationSourceFrozenError extends DomainError {
-  readonly code = 'CREATION_SOURCE_FROZEN'
-  constructor() {
-    super('O armazenamento antigo está pausado para regularização.')
-  }
-}
 
 export function creationHistorySummaryHash(input: unknown) {
   return creationHistoryValueHash('summary', CreationHistorySummarySchema.parse(input))

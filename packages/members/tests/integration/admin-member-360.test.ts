@@ -12,7 +12,7 @@ const get = (app: App, path: string, headers: Record<string, string> = {}) =>
   app.handle(new Request(`http://localhost${path}`, { headers }))
 
 describe('Members HTTP — admin: gamificação do aluno (ficha 360)', () => {
-  test('perfil Kids admitido sem atividade → zeros + nível noob + catálogo de badges', async () => {
+  test('perfil Kids admitido sem atividade → zeros, sem posto, e o catálogo de badges', async () => {
     const { app, gamification, kidsJourneySnapshots } = buildApp()
     // Admission has a canonical owner even before the first XP activity; account != profile.
     kidsJourneySnapshots.owners.set(A, '22222222-2222-4222-8222-222222222222')
@@ -21,7 +21,8 @@ describe('Members HTTP — admin: gamificação do aluno (ficha 360)', () => {
     expect(res.status).toBe(200)
     const body = await readJson(res)
     expect(body.xp).toBe(0)
-    expect(body.level.slug).toBe('noob')
+    // Lote FK: o posto da Jornada saiu da ficha.
+    expect(body).not.toHaveProperty('level')
     expect(body.coins.balance).toBe(0)
     expect(Array.isArray(body.badges)).toBe(true)
     // Visão admin: nunca marca passe de equipe (estado REAL do aluno).

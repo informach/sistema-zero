@@ -140,11 +140,16 @@ test('every Ubuntu job prepares signed sources before its first apt or Playwrigh
     expect(job.split(command).length, name).toBe(2)
   }
   expect(prepared).toEqual([
-    'ci',
+    'ci-estudio',
+    'ci-pacotes',
+    'ci-banco',
+    'ci-multiplayer',
     'arquipelago',
+    'virada-browser',
     'community-kids-e2e',
     'studio-e2e-chromium',
     'studio-e2e-firefox',
+    'studio-e2e-firefox-webgl',
     'molda-cenarios-e2e',
   ])
   expect(workflow).not.toContain('sudo sed -i')

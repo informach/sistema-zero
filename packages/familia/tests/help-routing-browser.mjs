@@ -40,7 +40,12 @@ await runFamiliaComponentBrowser(
     sessionId,
     async api(request, url, send) {
       if (request.method === 'POST') posts.push({ path: url.pathname, body: await bodyOf(request) })
-      if (url.pathname === `/api/familia/children/${teo}/recados`)
+      // Ambos os leitores concorrentes precisam recusar o mesmo filho. O segundo não pode
+      // produzir 503 enquanto a prova exige 404 do acesso ao filho.
+      if (
+        url.pathname === `/api/familia/children/${teo}/recados` ||
+        url.pathname === `/api/familia/children/${teo}/pedidos-de-ajuda`
+      )
         return send({ error: { code: 'CONTENT_NOT_FOUND', message: 'x' } }, 404)
       if (url.pathname === `/api/familia/children/${lua}/recados`)
         return send({

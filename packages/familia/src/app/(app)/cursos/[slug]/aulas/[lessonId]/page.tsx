@@ -1,8 +1,8 @@
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
-import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
+import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
 import { ArrowRight, Lock } from 'lucide-react'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
 import { courseReads } from '@/server/course-reads'
@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 
 /**
  * O recado de aula fechada (423 do members) no Estúdio à noite: o cadeado num ladrilho, o porquê e
- * o caminho de volta no botão amarelo. Serve à trava sequencial e à da Jornada do Criador.
+ * o caminho de volta no botão amarelo. Serve à trava sequencial das aulas.
  */
 function LockedNotice({
   kicker,
@@ -63,18 +63,16 @@ export default async function LessonPage({
     getSession(),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
-  if (courseRes.status === 423) {
-    const lock = creatorCourseLockFromBody(courseRes.body, 'adult')
-    return (
-      <LockedNotice
-        kicker="Jornada do Criador"
-        title={lock.title}
-        message={lock.message}
-        href={lock.href}
-        cta={lock.cta}
-      />
+  // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada (a aula pelo mapa).
+  const moved =
+    (lessonRes.status === 409 ? movedCourseFromBody(lessonRes.body) : null) ??
+    (courseRes.status === 409 ? movedCourseFromBody(courseRes.body) : null)
+  if (moved)
+    redirect(
+      moved.lessonId
+        ? `/cursos/${moved.courseSlug}/aulas/${moved.lessonId}`
+        : `/cursos/${moved.courseSlug}`,
     )
-  }
   if (courseRes.status !== 200 || !courseRes.body) throw new Error('Falha ao carregar o curso')
   const course = courseRes.body
 

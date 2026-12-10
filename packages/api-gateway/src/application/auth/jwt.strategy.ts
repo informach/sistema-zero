@@ -128,7 +128,13 @@ export function createJwtStrategy(opts: JwtStrategyOptions): AuthStrategy {
         }
         if (payload.kids !== undefined) {
           const kids = parseKidsSessionClaim(payload.kids)
-          if (!kids)
+          // E5: a sessão do crachá da escola nunca convive com perfil da família nem com suporte.
+          // O suporte na área da criança é o inverso: sempre com o perfil e o ator do suporte.
+          if (
+            !kids ||
+            (kids.kind === 'school' && (payload.pfl !== undefined || payload.act !== undefined)) ||
+            (kids.kind === 'support' && (payload.pfl === undefined || payload.act === undefined))
+          )
             return {
               ok: false,
               status: 401,

@@ -26,12 +26,4 @@ test('point library access uses the existing activity JWT/current-status/princip
       id,
     ),
   ).toBe(true)
-  expect(
-    kidsMayAccess(
-      { kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1 },
-      path,
-      'GET',
-      id,
-    ),
-  ).toBe(false)
 })

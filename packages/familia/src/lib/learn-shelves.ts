@@ -1,4 +1,5 @@
-import type { PublishedTrack } from '@sistemazero/core/editorial'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { LearnerTrackItemView, LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
@@ -53,11 +54,6 @@ export function withParentCourses(
   return [...courses, ...parents.filter((course) => !ids.has(course.courseId))]
 }
 
-/** Os cursos das trilhas 2D/3D: o curso para pais não é da escada de criação de jogos. */
-export function trackCourses(courses: readonly LearnCourse[]): LearnCourse[] {
-  return courses.filter((course) => !course.forParents)
-}
-
 /** A prateleira "Para pais": os cursos para pais, na ordem do catálogo. */
 export function parentShelf(courses: readonly LearnCourse[]): LearnCourse[] {
   return courses.filter((course) => course.forParents === true)
@@ -66,11 +62,14 @@ export function parentShelf(courses: readonly LearnCourse[]): LearnCourse[] {
 /** Um curso salvo em "Minha lista" (`GET /members/courses/saved`, contrato do core). */
 export type SavedCourseRef = Pick<SavedCourseView, 'courseId'>
 
-/** As abas do Aprender, na URL como `?aba=`. Sem aba (ou desconhecida) = todas as trilhas. */
-export type LearnTab = 'todas' | 'trilha-2d' | 'trilha-3d' | 'minha-lista'
+/**
+ * As abas do Aprender (prancha Fam-Aprender), na URL como `?aba=`: todas as trilhas e Minha lista.
+ * Sem aba (ou desconhecida) = todas.
+ */
+export type LearnTab = 'todas' | 'minha-lista'
 
 export function readLearnTab(value: string | null | undefined): LearnTab {
-  return value === 'trilha-2d' || value === 'trilha-3d' || value === 'minha-lista' ? value : 'todas'
+  return value === 'minha-lista' ? value : 'todas'
 }
 
 /**
@@ -81,7 +80,6 @@ export function continueWatching(courses: readonly LearnCourse[]): LearnCourse[]
   return courses.filter(
     (course) =>
       course.hasAccess &&
-      course.careerLock?.locked !== true &&
       ((course.progress?.completedLessons ?? 0) > 0 || !!course.continueLessonId) &&
       !isCourseDone(course),
   )
@@ -103,55 +101,106 @@ export function savedShelf(
 }
 
 /** O estado que o cartão da prateleira mostra. */
-export type ShelfCourseState = 'locked' | 'journey-locked' | 'done' | 'progress' | 'start'
+export type ShelfCourseState = 'locked' | 'done' | 'progress' | 'start'
 
 export function shelfCourseState(course: LearnCourse): ShelfCourseState {
   if (!course.hasAccess) return 'locked'
-  if (course.careerLock?.locked === true) return 'journey-locked'
   if (isCourseDone(course)) return 'done'
   if ((course.progress?.completedLessons ?? 0) > 0 || course.continueLessonId) return 'progress'
   return 'start'
 }
 
-/** Uma trilha editorial pronta para a prateleira: os cursos já casados com o catálogo. */
-export type EditorialShelf = {
+/** Uma trilha no cartão de "Trilhas para você" (prancha Fam-Aprender). */
+export type BandTrackCard = {
   id: string
   name: string
   objective: string
-  featured: boolean
-  courses: LearnCourse[]
+  areaSlug: string | null
+  /** `null` = trilha livre (para todas as idades). */
+  ageBand: AgeBand | null
+  done: number
+  total: number
+  /** O que a trilha tem (para dizer "cursos", "atividades" ou "itens"). */
+  kinds: readonly LearnerTrackItemView['kind'][]
 }
 
 /**
- * As trilhas editoriais do Aprender (proposta Família: "Trilhas referenciam cursos; um curso
- * mantém ID, conteúdo, matrícula, autoria e progresso próprios"). Cada curso da trilha é o MESMO
- * do catálogo, casado pelo `courseId` e na ordem sugerida pela autoria; curso que o catálogo
- * desta pessoa não mostra fica de fora ("vitrine mostra somente o que pode ser utilizado"), e
- * trilha sem curso não vira prateleira. Destacadas primeiro, sem mudar a ordem entre as demais.
+ * Como chamar os itens de uma trilha: "curso(s)" quando todos são cursos, "atividade(s)" quando
+ * todos são atividades e "item(ns)" quando a trilha mistura os dois.
  */
-export function editorialShelves(
-  tracks: readonly PublishedTrack[],
-  courses: readonly LearnCourse[],
-): EditorialShelf[] {
-  const byId = new Map(courses.map((course) => [course.courseId, course]))
-  const shelves = tracks.flatMap((track) => {
-    const matched = track.courses.flatMap((ref) => {
-      const course = byId.get(ref.courseId)
-      return course ? [course] : []
-    })
-    if (matched.length === 0) return []
+export function trackItemsNoun(
+  kinds: readonly LearnerTrackItemView['kind'][],
+  count: number,
+): string {
+  const one = count === 1
+  const all = new Set(kinds)
+  if (all.size === 1 && all.has('activity')) return one ? 'atividade' : 'atividades'
+  if (all.size > 1) return one ? 'item' : 'itens'
+  return one ? 'curso' : 'cursos'
+}
+
+/**
+ * As trilhas do adulto (trilhas por faixa, U2): as da faixa Realizador e as livres, da leitura de
+ * trilhas do members, uma vez cada e na ordem dela. A trilha sem item não vira cartão.
+ */
+export function bandTrackCards(view: LearnerTracksView | null): BandTrackCard[] {
+  if (!view) return []
+  const seen = new Set<string>()
+  return [...view.official, ...view.free].flatMap((track) => {
+    if (track.total === 0 || seen.has(track.id)) return []
+    seen.add(track.id)
     return [
       {
         id: track.id,
         name: track.name,
         objective: track.objective,
-        featured: track.featured,
-        courses: matched,
+        areaSlug: track.areaSlug,
+        ageBand: track.ageBand,
+        done: track.done,
+        total: track.total,
+        kinds: track.items.map((item) => item.kind),
       },
     ]
   })
-  return [
-    ...shelves.filter((shelf) => shelf.featured),
-    ...shelves.filter((shelf) => !shelf.featured),
-  ]
+}
+
+/** O que o "Continuar" do Início lê de cada curso de Meus cursos. */
+export interface ContinueCourseInput {
+  courseSlug: string
+  continueLessonId: string | null
+  progress: { completedLessons: number; totalLessons: number }
+}
+
+function continueState(course: ContinueCourseInput): 'continue' | 'start' | null {
+  const { completedLessons, totalLessons } = course.progress
+  if (totalLessons === 0 || completedLessons >= totalLessons) return null
+  return course.continueLessonId !== null || completedLessons > 0 ? 'continue' : 'start'
+}
+
+/**
+ * O próximo curso do Início (lote FC1, 07/12/2026: sem a Jornada). Segue a ORDEM DAS TRILHAS do
+ * adulto (as da faixa Realizador e as livres, na ordem da leitura do members): o primeiro item
+ * curso ainda não feito que a pessoa tem. Sem trilha (ou sem curso dela entre os da pessoa), o
+ * continuar de sempre: o primeiro curso em andamento, senão o primeiro a começar. Curso concluído
+ * ou sem aulas não é alvo.
+ */
+export function nextTrackCourse<T extends ContinueCourseInput>(
+  view: LearnerTracksView | null,
+  courses: readonly T[],
+): T | null {
+  if (view) {
+    const bySlug = new Map(courses.map((course) => [course.courseSlug, course]))
+    for (const track of [...view.official, ...view.free]) {
+      for (const item of track.items) {
+        if (item.done || item.kind !== 'course' || !item.slug) continue
+        const course = bySlug.get(item.slug)
+        if (course && continueState(course)) return course
+      }
+    }
+  }
+  return (
+    courses.find((course) => continueState(course) === 'continue') ??
+    courses.find((course) => continueState(course) === 'start') ??
+    null
+  )
 }

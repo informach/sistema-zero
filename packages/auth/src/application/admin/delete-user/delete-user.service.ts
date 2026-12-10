@@ -24,20 +24,47 @@ export class DeleteUserService {
     private readonly logger: Logger,
   ) {}
 
-  /** Bloqueia a conta e captura todos os donos de dados antes da purga externa. */
-  async prepare(command: DeleteUserCommand): Promise<{ profileIds: string[]; completed?: true }> {
+  /**
+   * Os guards comuns da preparação e da conferência: o ator, o alvo (ou o recibo de uma exclusão
+   * já concluída) e o papel protegido.
+   */
+  private async deletionTarget(
+    command: DeleteUserCommand,
+  ): Promise<{ completed: { profileIds: string[]; completed: true } } | { userId: string }> {
     this.assertActorAllowed(command)
     const user = await this.users.findById(command.targetId)
     if (!user) {
       const receipt = await this.users.findDeletionReceipt(command.targetId)
       if (!receipt) throw new UserNotFoundError()
-      return { ...receipt, completed: true }
+      return { completed: { ...receipt, completed: true } }
     }
     this.assertTargetAllowed(user.role)
-    const prepared = await this.users.prepareDeletion(user.id)
+    return { userId: user.id }
+  }
+
+  /**
+   * Virada, lote V3b ("exclusão sem trava"): o que `prepare` responderia, só lendo. A mesma recusa
+   * (com o mesmo status e código), o mesmo `completed` e a mesma lista de perfis, sem bloquear a
+   * conta nem gravar a intenção. O painel confere antes de bloquear.
+   */
+  async eligibility(
+    command: DeleteUserCommand,
+  ): Promise<{ profileIds: string[]; completed?: true }> {
+    const target = await this.deletionTarget(command)
+    if ('completed' in target) return target.completed
+    const eligible = await this.users.readDeletionEligibility(target.userId)
+    if (!eligible) throw new UserNotFoundError()
+    return eligible
+  }
+
+  /** Bloqueia a conta e captura todos os donos de dados antes da purga externa. */
+  async prepare(command: DeleteUserCommand): Promise<{ profileIds: string[]; completed?: true }> {
+    const target = await this.deletionTarget(command)
+    if ('completed' in target) return target.completed
+    const prepared = await this.users.prepareDeletion(target.userId)
     if (!prepared) throw new UserNotFoundError()
     this.logger.info('admin.user.deletion_prepared', {
-      userId: user.id,
+      userId: target.userId,
       profileCount: prepared.profileIds.length,
       by: command.actor.id,
     })

@@ -1,0 +1,314 @@
+[
+  {
+    "label": "início",
+    "workers": 1,
+    "memoryBytes": 16978513,
+    "pageHeapBytes": 5191304,
+    "stats": {
+      "status": "running",
+      "generation": 1,
+      "tick": 153,
+      "finished": false,
+      "winner": null,
+      "players": [1, 2],
+      "pendingJoins": [],
+      "liveKernelInstances": 3,
+      "failure": null,
+      "queues": {
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "commands": 0,
+        "pendingActions": 0,
+        "downlinkMessages": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "downlinkBytes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "network": {
+        "sent": 304,
+        "delivered": 304,
+        "lost": 0,
+        "duplicated": 0,
+        "reordered": 0,
+        "staleInputs": 0,
+        "refused": 0
+      },
+      "journal": {
+        "frames": 0,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "label": "depois de 25 recomeços",
+    "workers": 1,
+    "memoryBytes": 17302816,
+    "pageHeapBytes": 5699656,
+    "stats": {
+      "status": "running",
+      "generation": 26,
+      "tick": 112,
+      "finished": false,
+      "winner": null,
+      "players": [1, 2],
+      "pendingJoins": [],
+      "liveKernelInstances": 3,
+      "failure": null,
+      "queues": {
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "commands": 0,
+        "pendingActions": 0,
+        "downlinkMessages": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "downlinkBytes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "network": {
+        "sent": 222,
+        "delivered": 222,
+        "lost": 0,
+        "duplicated": 0,
+        "reordered": 0,
+        "staleInputs": 0,
+        "refused": 0
+      },
+      "journal": {
+        "frames": 0,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "label": "depois de 50 recomeços",
+    "workers": 1,
+    "memoryBytes": 17419176,
+    "pageHeapBytes": 5934772,
+    "stats": {
+      "status": "running",
+      "generation": 51,
+      "tick": 35,
+      "finished": false,
+      "winner": null,
+      "players": [1, 2],
+      "pendingJoins": [],
+      "liveKernelInstances": 3,
+      "failure": null,
+      "queues": {
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "commands": 0,
+        "pendingActions": 0,
+        "downlinkMessages": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "downlinkBytes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "network": {
+        "sent": 68,
+        "delivered": 68,
+        "lost": 0,
+        "duplicated": 0,
+        "reordered": 0,
+        "staleInputs": 0,
+        "refused": 0
+      },
+      "journal": {
+        "frames": 0,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "label": "depois de 75 recomeços",
+    "workers": 1,
+    "memoryBytes": 17563293,
+    "pageHeapBytes": 5931848,
+    "stats": {
+      "status": "running",
+      "generation": 76,
+      "tick": 113,
+      "finished": false,
+      "winner": null,
+      "players": [1, 2],
+      "pendingJoins": [],
+      "liveKernelInstances": 3,
+      "failure": null,
+      "queues": {
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "commands": 0,
+        "pendingActions": 0,
+        "downlinkMessages": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "downlinkBytes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "network": {
+        "sent": 224,
+        "delivered": 224,
+        "lost": 0,
+        "duplicated": 0,
+        "reordered": 0,
+        "staleInputs": 0,
+        "refused": 0
+      },
+      "journal": {
+        "frames": 0,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "label": "depois de 100 recomeços",
+    "workers": 1,
+    "memoryBytes": 17601823,
+    "pageHeapBytes": 6104652,
+    "stats": {
+      "status": "running",
+      "generation": 101,
+      "tick": 112,
+      "finished": false,
+      "winner": null,
+      "players": [1, 2],
+      "pendingJoins": [],
+      "liveKernelInstances": 3,
+      "failure": null,
+      "queues": {
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "commands": 0,
+        "pendingActions": 0,
+        "downlinkMessages": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "downlinkBytes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "network": {
+        "sent": 222,
+        "delivered": 222,
+        "lost": 0,
+        "duplicated": 0,
+        "reordered": 0,
+        "staleInputs": 0,
+        "refused": 0
+      },
+      "journal": {
+        "frames": 0,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "label": "depois de 10 encerramentos",
+    "workers": 1,
+    "memoryBytes": 17262513,
+    "pageHeapBytes": 5967420,
+    "stats": {
+      "status": "running",
+      "generation": 1,
+      "tick": 53,
+      "finished": false,
+      "winner": null,
+      "players": [1, 2],
+      "pendingJoins": [],
+      "liveKernelInstances": 3,
+      "failure": null,
+      "queues": {
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "commands": 0,
+        "pendingActions": 0,
+        "downlinkMessages": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "downlinkBytes": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "network": {
+        "sent": 104,
+        "delivered": 104,
+        "lost": 0,
+        "duplicated": 0,
+        "reordered": 0,
+        "staleInputs": 0,
+        "refused": 0
+      },
+      "journal": {
+        "frames": 0,
+        "truncated": false
+      }
+    }
+  }
+]

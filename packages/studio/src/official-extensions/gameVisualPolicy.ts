@@ -12,11 +12,12 @@ export function isGameExtensionId(id: string): boolean {
     'game-3d-advanced',
     'world-3d',
     'jogo-de-treino',
+    'cena-viva',
   ].includes(id)
 }
 
 export function isGameExtensionBlock(type: string): boolean {
-  return /^sz_(?:g2d|gk|g3d|g3k|w3d|jt)_/.test(type)
+  return /^sz_(?:g2d|gk|g3d|g3k|w3d|jt|cv)_|^sz_frame_cv_/.test(type)
 }
 
 /** Pure policy shared by the palette and the catalog's progression checks. */

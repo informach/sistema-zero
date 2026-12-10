@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "mode": "cooperative",
+  "enabledModes": ["cooperative"],
+  "minimumPlayers": 2,
+  "engine": {
+    "engineId": "game-2d",
+    "language": "javascript",
+    "engineVersion": "2.1.0",
+    "adapterVersion": "1.0.0",
+    "engineHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "protocolVersion": 1
+  },
+  "rulesHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "kernelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "protocolVersion": 2,
+  "limitsVersion": 1
+}

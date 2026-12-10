@@ -100,7 +100,7 @@ export class DrizzleParentAgeDeclarationRepository implements ParentAgeDeclarati
           this.clock(),
           false,
         )
-        if (authority?.guardian.role !== 'principal') return { value: null, validUntil: Infinity }
+        if (!authority) return { value: null, validUntil: Infinity }
         const facts = await readCurrentAgeFacts(
           tx,
           { kind: 'profile', profileId },
@@ -162,7 +162,7 @@ export class DrizzleParentAgeDeclarationRepository implements ParentAgeDeclarati
             now,
             false,
           )
-          if (authority?.guardian.role !== 'principal') return null
+          if (!authority) return null
           limitUntil(authority.validUntil)
           await lockOperation(tx, actor.actorId, command.requestId)
           const [previous] = await tx

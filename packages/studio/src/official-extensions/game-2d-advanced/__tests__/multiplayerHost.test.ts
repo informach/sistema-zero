@@ -1,0 +1,275 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import {
+  GAME_KIT_MULTIPLAYER_HOOKS,
+  gameKitMultiplayerRuntime,
+  gameKitMultiplayerRuntimeSource,
+} from '../multiplayerRuntime'
+import { composeGameKitEngineSource, gameKitRuntime, gameKitRuntimeSource } from '../runtime'
+import { gameKitMultiplayerHostRuntime } from '../runtime/multiplayerHost'
+import type { GameKitEntity, GameKitNativePresentation } from '../runtimeContract'
+import { type CanvasSpy, installCanvasSpy, loadRuntime, startPlaying } from './kitHarness'
+
+/** O motor real, nas duas variantes. Nenhum motor simulado. */
+let spy: CanvasSpy & { restore: () => void }
+beforeAll(() => {
+  spy = installCanvasSpy()
+})
+afterAll(() => spy.restore())
+
+function multiplayer() {
+  let native: GameKitNativePresentation | null = null
+  let registrations = 0
+  const h = loadRuntime(
+    {
+      __SZ_MULTIPLAYER_ENGINE_BOOTSTRAP: Object.freeze({
+        registerGameKit(value: GameKitNativePresentation) {
+          native = value
+          registrations++
+        },
+      }),
+    },
+    gameKitMultiplayerRuntime,
+  )
+  // Os casos negativos falham se a porta não existir, em vez de contar a ausência como recusa.
+  if (!native) throw new Error('a variante Multiplayer não entregou a porta nativa')
+  return { h, native: native as GameKitNativePresentation, registrations: () => registrations }
+}
+
+const pose = { x: 40, y: 60, w: 24, h: 30, angle: 15 }
+
+describe('motor individual do Jogo 2D Avançado', () => {
+  test('conserva os mesmos bytes: todo gancho some sem a porta', () => {
+    expect(composeGameKitEngineSource('')).toBe(gameKitRuntimeSource)
+    for (const marker of ['registerGameKit', '_multiplayer', '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP'])
+      expect(gameKitRuntimeSource.includes(marker)).toBe(false)
+    // A variante é exatamente o individual mais os ganchos e a porta, cada um uma vez.
+    let reduced = gameKitMultiplayerRuntimeSource
+    for (const fragment of [
+      ...Object.values(GAME_KIT_MULTIPLAYER_HOOKS),
+      gameKitMultiplayerHostRuntime,
+    ]) {
+      expect(reduced.split(fragment).length - 1).toBe(1)
+      reduced = reduced.replace(fragment, '')
+    }
+    expect(reduced).toBe(gameKitRuntimeSource)
+  })
+
+  test('a porta exige os seus ganchos', () => {
+    expect(() => composeGameKitEngineSource(gameKitMultiplayerHostRuntime)).toThrow()
+  })
+
+  test('com o registrador presente, o motor individual não entrega nada', () => {
+    let calls = 0
+    loadRuntime({
+      __SZ_MULTIPLAYER_ENGINE_BOOTSTRAP: Object.freeze({
+        registerGameKit() {
+          calls++
+        },
+      }),
+    })
+    expect(calls).toBe(0)
+  })
+})
+
+describe('porta nativa privada do Jogo 2D Avançado', () => {
+  test('sem o registrador oficial, a variante não expõe nada', () => {
+    const h = loadRuntime({}, gameKitMultiplayerRuntime)
+    expect(typeof h.window.SZGameKit).toBe('object')
+    expect(Object.keys(h.window).includes('mp')).toBe(false)
+  })
+
+  test('registra uma vez e não acrescenta métodos ao SZGameKit', () => {
+    const { h, registrations, native } = multiplayer()
+    expect(registrations()).toBe(1)
+    expect(Object.isFrozen(native)).toBe(true)
+    const individual = loadRuntime().api
+    expect(Object.keys(h.api).sort()).toEqual(Object.keys(individual).sort())
+  })
+
+  test('recusa objeto parecido e personagem congelado; o recomeço sem fábrica não perde o personagem', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h)
+    const lookalike = { x: 1, y: 1, w: 10, h: 10, vx: 0, vy: 0, _angle: 0 }
+    expect(() => native.bind(lookalike as GameKitEntity)).toThrow(/criado pelo motor/)
+    const frozen = Object.freeze(h.api.createCharacter({ w: 10, h: 10 }))
+    expect(() => native.bind(frozen)).toThrow(/permitir a ligação/)
+    // Criado antes do runProject e mantido pelo recomeço sem fábrica: continua religável.
+    const early = h.api.createCharacter({ w: 10, h: 10 })
+    h.api.runProject(() => {})
+    const kept = native.bind(early)
+    h.api.restartGame()
+    expect(() => kept.apply(pose)).toThrow()
+    native.bind(early).release()
+    const fresh = h.api.createCharacter({ w: 10, h: 10 })
+    const binding = native.bind(fresh)
+    expect(() => native.bind(fresh)).toThrow(/já está ligado/)
+    binding.release()
+  })
+
+  test('a pose confirmada vence a física e as escritas locais, com um aviso só', async () => {
+    const warnings: unknown[] = []
+    const originalWarn = console.warn
+    // A porta captura o console ao ser instalada, antes do código da criança.
+    console.warn = (message: unknown) => {
+      warnings.push(message)
+    }
+    try {
+      const { h, native } = multiplayer()
+      await startPlaying(h)
+      const hero = h.api.createCharacter({ w: 16, h: 16 })
+      const binding = native.bind(hero)
+      binding.apply(pose)
+      expect([hero.x, hero.y, hero.w, hero.h, hero._angle]).toEqual([40, 60, 24, 30, 15])
+      h.api.placeCharacter(hero, 300, 300)
+      hero.x = 999
+      hero.vx = 50
+      expect([hero.x, hero.y, hero.vx]).toEqual([40, 60, 0])
+      expect(
+        warnings.filter((w) => String(w).includes('Este personagem é compartilhado')).length,
+      ).toBe(1)
+      binding.release()
+      hero.x = 7
+      expect(hero.x).toBe(7)
+      expect(() => binding.apply(pose)).toThrow()
+    } finally {
+      console.warn = originalWarn
+    }
+  })
+
+  test('a pose inválida é recusada sem mexer no personagem', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h)
+    const hero = h.api.createCharacter({ w: 16, h: 16 })
+    const binding = native.bind(hero)
+    binding.apply(pose)
+    expect(() => binding.apply({ ...pose, w: 0 })).toThrow()
+    expect(() => binding.apply({ ...pose, x: Number.NaN })).toThrow()
+    expect(hero.w).toBe(24)
+  })
+
+  test('a câmera da participação acompanha o vínculo e devolve a intenção do projeto', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h, 400, 300)
+    const hero = h.api.createCharacter({ w: 20, h: 20 })
+    const binding = native.bind(hero)
+    binding.apply({ x: 500, y: 400, w: 20, h: 20, angle: 0 })
+    const api = h.api as unknown as { cameraX(): number; cameraY(): number }
+    const stop = native.follow(binding)
+    // O centro do herói menos meia tela, mesmo com a câmera do projeto desligada.
+    expect([api.cameraX(), api.cameraY()]).toEqual([310, 260])
+    h.nextFrame(16)
+    expect([api.cameraX(), api.cameraY()]).toEqual([310, 260])
+    stop()
+    expect([api.cameraX(), api.cameraY()]).toEqual([0, 0])
+    expect(() => native.follow({ apply() {}, release() {}, retire() {} })).toThrow()
+  })
+
+  test('acompanhar sem mundo definido mantém as bordas no palco; com mundo, respeita os limites', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h, 400, 300)
+    const api = h.api as unknown as {
+      cameraX(): number
+      cameraFollow(target: GameKitEntity, worldW: number, worldH: number): void
+      keepOnScreen(target: GameKitEntity): void
+    }
+    const hero = h.api.createCharacter({ w: 20, h: 20 })
+    const binding = native.bind(hero)
+    binding.apply({ x: 500, y: 400, w: 20, h: 20, angle: 0 })
+    native.follow(binding)
+    // Um inimigo comum continua preso ao palco, nunca a um mundo de tamanho zero.
+    const enemy = h.api.createCharacter({ w: 30, h: 30 })
+    h.api.placeCharacter(enemy, 120, 90)
+    api.keepOnScreen(enemy)
+    expect([enemy.x, enemy.y]).toEqual([120, 90])
+    // Com o mundo do projeto (2000 × 600), a câmera não mostra o vazio fora dele.
+    api.cameraFollow(enemy, 2000, 600)
+    binding.apply({ x: 10, y: 10, w: 20, h: 20, angle: 0 })
+    expect(api.cameraX()).toBe(0)
+    binding.apply({ x: 1990, y: 10, w: 20, h: 20, angle: 0 })
+    expect(api.cameraX()).toBe(1600)
+  })
+
+  test('as fases do quadro rodam na ordem e um erro encerra só a apresentação', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h)
+    const order: string[] = []
+    h.api.onDraw(() => order.push('mundo-da-crianca'))
+    const stop = native.present(
+      () => order.push('prepare'),
+      () => order.push('paint'),
+      () => order.push('hud'),
+      () => order.push('erro'),
+    )
+    h.nextFrame(16)
+    expect(order).toEqual(['prepare', 'mundo-da-crianca', 'paint', 'hud'])
+    stop()
+    order.length = 0
+    h.nextFrame(32)
+    expect(order).toEqual(['mundo-da-crianca'])
+    native.present(
+      () => {
+        throw new Error('quebrou')
+      },
+      () => order.push('paint'),
+      () => order.push('hud'),
+      (error) => order.push(`erro:${(error as Error).message}`),
+    )
+    order.length = 0
+    h.nextFrame(48)
+    h.nextFrame(64)
+    expect(order).toEqual(['erro:quebrou', 'mundo-da-crianca', 'mundo-da-crianca'])
+  })
+
+  test('retirar esconde o personagem; recomeçar encerra os vínculos da execução', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h)
+    const hero = h.api.createCharacter({ w: 16, h: 16, color: '#123456' })
+    h.api.onDraw(() => h.api.drawCharacter(hero))
+    const binding = native.bind(hero)
+    binding.apply({ ...pose, angle: 0 })
+    spy.clear()
+    h.nextFrame(16)
+    const drawnBefore = spy.rects.length
+    binding.retire()
+    spy.clear()
+    h.nextFrame(32)
+    expect(spy.rects.length).toBeLessThan(drawnBefore)
+
+    let closed = 0
+    const next = h.api.createCharacter({ w: 16, h: 16 })
+    h.api.onDraw(() => h.api.drawCharacter(next))
+    const second = native.bind(next, () => closed++)
+    h.api.restartGame()
+    expect(closed).toBe(1)
+    expect(() => second.apply(pose)).toThrow()
+    // Recomeçar solta (não retira): o personagem volta a ser local, visível e religável.
+    next.x = 11
+    expect(next.x).toBe(11)
+    native.bind(next).release()
+  })
+
+  test('descartar libera todos os vínculos e recusa novos', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h)
+    const hero = h.api.createCharacter({ w: 16, h: 16 })
+    let closed = 0
+    native.bind(hero, () => closed++)
+    native.dispose()
+    expect(closed).toBe(1)
+    hero.x = 3
+    expect(hero.x).toBe(3)
+    expect(() => native.bind(h.api.createCharacter({ w: 16, h: 16 }))).toThrow()
+    expect(native.stageSize()).toBeNull()
+  })
+
+  test('o palco lógico vem da configuração do projeto', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h, 480, 270)
+    expect(native.stageSize()).toEqual({ width: 480, height: 270 })
+  })
+})
+
+test('a variante Multiplayer não entra no motor que o jogo individual carrega', () => {
+  expect(gameKitRuntime.includes('registerGameKit')).toBe(false)
+  expect(gameKitMultiplayerRuntime.includes('registerGameKit')).toBe(true)
+})

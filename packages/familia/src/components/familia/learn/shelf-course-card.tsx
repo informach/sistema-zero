@@ -1,6 +1,5 @@
 'use client'
 
-import { creatorCourseLockPresentation } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { Check, Lock } from 'lucide-react'
 import Link from 'next/link'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
@@ -28,9 +27,7 @@ export function ShelfCourseCard({
   const state = shelfCourseState(course)
   const progress = course.progress
   const locked = state === 'locked' ? lockedCourseLink(course) : null
-  const journey =
-    state === 'journey-locked' ? creatorCourseLockPresentation(course.curriculum, 'adult') : null
-  const href = locked?.href ?? journey?.href ?? `/cursos/${encodeURIComponent(course.courseSlug)}`
+  const href = locked?.href ?? `/cursos/${encodeURIComponent(course.courseSlug)}`
 
   const cover = (
     <div className="relative aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-(--topo)">
@@ -41,10 +38,10 @@ export function ShelfCourseCard({
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgb(10_16_32/0.82))]"
       />
-      {state === 'locked' || state === 'journey-locked' ? (
+      {state === 'locked' ? (
         <span className="sz-chip sz-chip-escuro absolute top-3 right-3">
           <Lock aria-hidden />
-          {state === 'locked' ? 'Bloqueado' : 'Travado'}
+          Bloqueado
         </span>
       ) : state === 'done' ? (
         <span className="sz-chip sz-chip-ok absolute top-3 right-3">
@@ -94,8 +91,6 @@ export function ShelfCourseCard({
           </>
         ) : state === 'locked' && locked ? (
           <span>Ainda não faz parte do seu acesso. {locked.note}</span>
-        ) : state === 'journey-locked' && journey ? (
-          <span>{journey.message}</span>
         ) : state === 'done' ? (
           <span>Você concluiu este curso. Pode rever quando quiser.</span>
         ) : (

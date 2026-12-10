@@ -48,10 +48,11 @@ afterAll(() => {
 
 describe('POST /api/onboarding/events', () => {
   it('registra evento válido sem identificadores ou nome da criança', async () => {
+    session = childSession
     const response = await POST(
       eventRequest({
-        version: 'v3',
-        audience: 'parent',
+        version: 'v2',
+        audience: 'child',
         action: 'welcome_opened',
         step: 'welcome',
       }),
@@ -60,23 +61,23 @@ describe('POST /api/onboarding/events', () => {
     expect(response.status).toBe(204)
     expect(info).toHaveBeenCalledTimes(1)
     const log = info.mock.calls.flat().join(' ')
-    expect(log).not.toContain(accountSession.id)
-    expect(log).not.toContain(accountSession.firstName)
+    expect(log).not.toContain(childSession.id)
+    expect(log).not.toContain('Criança')
   })
 
-  it('aceita o acesso preparado no guia v3 dos pais', async () => {
-    const response = await POST(
-      eventRequest({
-        version: 'v3',
-        audience: 'parent',
-        action: 'access_prepared',
-        step: 'access',
-      }),
-    )
-
-    expect(response.status).toBe(204)
-    expect(info).toHaveBeenCalledTimes(1)
-    expect(info.mock.calls.flat().join(' ')).toContain('access_prepared')
+  it('o guia antigo dos pais (v3, `parent`) não é mais aceito', async () => {
+    for (const current of [accountSession, childSession]) {
+      session = current
+      await POST(
+        eventRequest({
+          version: 'v3',
+          audience: 'parent',
+          action: 'access_prepared',
+          step: 'access',
+        }),
+      )
+    }
+    expect(info).not.toHaveBeenCalled()
   })
 
   it('recusa audiência incompatível com a sessão', async () => {

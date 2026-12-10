@@ -1,6 +1,5 @@
 /** Purpose service is real; Auth and report facts are explicit unit doubles. */
 import { expect, test } from 'bun:test'
-import { projectKidsJourney } from '@sistemazero/core/journey'
 import {
   canonicalParentReportAuthorization,
   type ParentReportAuthorization,
@@ -11,7 +10,6 @@ import {
   type ParentReportAcceptanceCommand,
 } from '@sistemazero/core/parent-report-delivery/acceptance'
 import { sha256Hex } from '@sistemazero/core/security'
-import { kidsJourneyInput } from '../../../core/tests/fixtures/kids-journey'
 import { parentReportAcceptanceFixture } from '../../../core/tests/fixtures/parent-report-acceptance'
 import { AuthorizeParentReportAcceptanceService } from '../../src/application/parent-report/authorize-parent-report-acceptance.service'
 import { buildParentReportCommand } from '../../src/application/parent-report/parent-report-command'
@@ -48,10 +46,6 @@ function fixture() {
     authorityCalls = 0
   const facts: GuardianDashboardFacts = {
     profileId: child.identity.profileId,
-    journey: {
-      journey: projectKidsJourney(kidsJourneyInput({ policyVersion: 1 })),
-      milestones: [],
-    },
     gamification: null,
     badgesCount: 0,
     coursesInProgress: 0,

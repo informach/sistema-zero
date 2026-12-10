@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { withoutCoursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { appSpecificDistribution } from '../../../domain/course/course-distribution'
 import { curriculumParkingPositions } from '../../../domain/course/curriculum-order'
@@ -46,12 +47,34 @@ function withoutDistribution<T extends object>(row: T): T {
   const {
     origin: _origin,
     destination: _destination,
+    // Trilhas por faixa (T5): as marcações também são de cada banco e de cada aplicativo (a área e
+    // o curso de apoio podem nem existir no destino). A cópia nasce sem faixa; a equipe marca lá.
+    ageBand: _ageBand,
+    allAges: _allAges,
+    primaryAreaSlug: _primaryAreaSlug,
+    supportCourseId: _supportCourseId,
+    // Lote FC1: a posição antiga na Jornada fica no banco como histórico e não viaja.
+    careerSlot: _careerSlot,
+    journeyRole: _journeyRole,
+    metadata,
     ...content
   } = row as T & {
     origin?: unknown
     destination?: unknown
+    ageBand?: unknown
+    allAges?: unknown
+    primaryAreaSlug?: unknown
+    supportCourseId?: unknown
+    careerSlot?: unknown
+    journeyRole?: unknown
+    metadata?: Record<string, unknown> | null
   }
-  return content as T
+  return {
+    ...content,
+    ...(metadata !== undefined
+      ? { metadata: withoutCoursePedagogicalClassifications(metadata) }
+      : {}),
+  } as T
 }
 
 /** Current published tree, with archived identities retained only for matching/history. */

@@ -55,7 +55,7 @@ export class PythonProjectCheckerService {
 
   async grade(input: {
     userId: string
-    accountId: string
+    accountId: string | null
     project: unknown
     checks: readonly SectionPythonProjectCheck[]
     signal?: AbortSignal
@@ -129,7 +129,13 @@ export class PythonProjectCheckerService {
       snapshot: metadata,
       projectId: project.id,
       owner: createHash('sha256')
-        .update(canonicalJson([accountId, userId]))
+        .update(
+          canonicalJson(
+            accountId === null
+              ? ['institutional-profile-python-check-v1', userId]
+              : [accountId, userId],
+          ),
+        )
         .digest('hex'),
       executionId: randomUUID(),
       requestId: randomUUID(),

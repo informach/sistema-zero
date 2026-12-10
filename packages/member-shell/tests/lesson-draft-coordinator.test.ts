@@ -197,6 +197,29 @@ test('o perfil mudou na outra aba: recusa sem nova tentativa, mesmo batendo com 
   expect(error.message).toBe('O perfil mudou. Abra a aula de novo.')
 })
 
+test('revisão do C3b: o VIEWER_CHANGED da nuvem de casa do perfil da escola também é troca de perfil', async () => {
+  const failing = channel(async () => {
+    throw Object.assign(new Error('VIEWER_CHANGED'), { code: 'VIEWER_CHANGED' })
+  })
+  const cloud = createLessonDraftCoordinator({ studio: failing, pinta: failing })
+  cloud.registerEditor(
+    'lesson',
+    'pinta',
+    'block',
+    editor(
+      async () => {},
+      async () => true,
+    ),
+  )
+  const error = await cloud
+    .withSavedDrafts('lesson', async () => {}, { confirm: ['block'] })
+    .catch((e) => e)
+  expect(error).toBeInstanceOf(LessonDraftSaveError)
+  expect(error.viewerChanged).toBe(true)
+  expect(error.code).toBe('VIEWER_CHANGED')
+  expect(error.message).toBe('O perfil mudou. Abra a aula de novo.')
+})
+
 test('um salvamento travado vence o prazo: só a parte com envio em dia recusa', async () => {
   const cloud = createLessonDraftCoordinator({
     studio: channel(async () => {}),

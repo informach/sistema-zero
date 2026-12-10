@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
@@ -12,6 +11,7 @@ import {
 } from '@sistemazero/core/learning'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
+import { pintaLessonSourceKey } from '../../domain/creations/pinta-lesson-seal'
 import { gallerySubmissionReceipt } from '../../domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
@@ -37,6 +37,7 @@ class PintaAlreadyCommitted extends DomainError {
 }
 
 /** The existing generation/retention protocol, for a drawing made inside its lesson. */
+
 export class PintaLessonDeliveryService {
   constructor(
     private readonly courses: CourseRepository,
@@ -122,8 +123,13 @@ export class PintaLessonDeliveryService {
       creation.formatVersion !== 8 ||
       creation.parts.length !== 0 ||
       creation.studioSealReceipt ||
-      creation.storageRef !==
-        pintaLessonDraftSealedKey(owner.userId, blockId, creation.revision, ownerAudience)
+      !pintaLessonSourceKey(
+        creation.storageRef,
+        owner.userId,
+        blockId,
+        creation.revision,
+        ownerAudience,
+      )
     )
       throw new ValidationError(
         'Guarde o desenho completo na sua conta antes de enviar. Se ele mudou, confira a versão e tente novamente.',

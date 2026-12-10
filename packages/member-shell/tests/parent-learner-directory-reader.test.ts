@@ -19,11 +19,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: {
-    kind: 'parent',
-    sessionId: '33333333-3333-4333-8333-333333333333',
-    authenticatedAt: 1_800_000_000,
-  },
+  regularSessionId: '33333333-3333-4333-8333-333333333333',
 }
 function entry(index: number) {
   return ParentLearnerDirectoryEntrySchema.parse({
@@ -100,11 +96,7 @@ describe('leitor SSR parental', () => {
     currentParent = {
       ...parent,
       id: '77777777-7777-4777-8777-777777777777',
-      kids: {
-        kind: 'parent',
-        sessionId: '88888888-8888-4888-8888-888888888888',
-        authenticatedAt: 1_800_000_000,
-      },
+      regularSessionId: '88888888-8888-4888-8888-888888888888',
     }
     expect(await reader.list()).toEqual({ kind: 'ok', value: [second] })
     expect(paths).toEqual(['/auth/parents/learners', '/auth/parents/learners'])
@@ -114,7 +106,7 @@ describe('leitor SSR parental', () => {
   test('nega ausência, suporte, sessão infantil/híbrida e erro de verificação antes da rede', async () => {
     for (const user of [
       null,
-      { ...parent, kids: undefined },
+      { ...parent, regularSessionId: undefined },
       { ...parent, activeProfile: { accountId: parent.id } },
       { ...parent, act: { sub: parent.id, mode: 'readonly' as const } },
     ]) {

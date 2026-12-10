@@ -1,0 +1,127 @@
+import { z } from 'zod'
+import { parseJournalKeys } from '../storage/journal-cipher'
+
+/**
+ * Env do serviço Multiplayer. Fail-fast no boot. Em produção (e na staging, que também roda com
+ * NODE_ENV=production) o token interno da borda é obrigatório. O banco é só `MP_DATABASE_URL`:
+ * não há fallback para o banco de outro serviço.
+ */
+/**
+ * Variável vazia, ou com o valor `pendente`, conta como ausente (a convenção do `ai`): a variável já
+ * pode existir no Railway, declarada em `.railway/variables.ts`, antes do valor real (a retomada
+ * fica desligada até lá).
+ */
+const pendingAsAbsent = <T extends z.ZodType<string>>(schema: T) =>
+  z.preprocess((value) => {
+    const trimmed = typeof value === 'string' ? value.trim() : value
+    return trimmed === '' || (typeof trimmed === 'string' && trimmed.toLowerCase() === 'pendente')
+      ? undefined
+      : trimmed
+  }, schema.optional())
+
+const EnvSchema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    APP_ENV: z.enum(['staging', 'production']).optional(),
+    PORT: z.coerce.number().int().positive().default(3019),
+    HOST: z.string().min(1).default('::'),
+    MP_DATABASE_URL: z.string().min(1, 'MP_DATABASE_URL é obrigatória'),
+    DATABASE_POOL_MAX: z.coerce.number().int().positive().max(50).default(10),
+    INTERNAL_API_TOKEN: z.string().trim().min(16).optional(),
+    /**
+     * A base dos endereços assinados das cópias seladas dos projetos salvos (o bucket UGC do R2
+     * atrás do BFF; a mesma origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a
+     * origem "projeto salvo" fica recusada. https; http só em loopback fora da produção.
+     */
+    MP_SAVED_PROJECT_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
+    /**
+     * Retomada (6.5, MP-23): o bucket PRIVADO do R2 dos checkpoints e do diário (separado dos
+     * artefatos públicos), com a conta e a credencial do serviço. Os quatro juntos, ou nenhum: sem
+     * eles, nada é durável e a sala sem dono fecha. Fora da produção, `MP_CHECKPOINT_DIR` usa um
+     * diretório local.
+     */
+    MP_CHECKPOINT_R2_BUCKET: pendingAsAbsent(z.string().min(3).max(63)),
+    R2_ACCOUNT_ID: pendingAsAbsent(z.string().min(1)),
+    R2_ACCESS_KEY_ID: pendingAsAbsent(z.string().min(1)),
+    R2_SECRET_ACCESS_KEY: pendingAsAbsent(z.string().min(1)),
+    MP_CHECKPOINT_DIR: z.string().trim().min(1).optional(),
+    /**
+     * O anel de chaves do diário e dos checkpoints: `id:base64` (32 bytes) separados por vírgula;
+     * a primeira cifra e as outras ainda decifram. Só do diário: nada derivado de outro segredo.
+     */
+    MP_JOURNAL_KEYS: pendingAsAbsent(
+      z.string().refine(
+        (value) => {
+          try {
+            parseJournalKeys(value)
+            return true
+          } catch {
+            return false
+          }
+        },
+        { message: 'use id:base64 de 32 bytes, separados por vírgula, sem id repetido' },
+      ),
+    ),
+    /**
+     * Várias réplicas (6.6, MP-24): o Redis da presença dos nós (o do Railway, por referência) e o
+     * prefixo das chaves. Sem ele, o serviço roda como réplica única (nenhum outro nó é rota).
+     */
+    MP_REDIS_URL: pendingAsAbsent(z.string().regex(/^rediss?:\/\/\S+$/, 'use redis://…')),
+    MP_REDIS_NAMESPACE: z
+      .string()
+      .regex(/^[a-z0-9_-]{1,64}$/)
+      .default('mp'),
+    /** O segredo da assinatura dos anúncios dos nós (32+ caracteres, só deste uso). */
+    MP_NODE_REGISTRY_KEY: pendingAsAbsent(z.string().min(32)),
+    /**
+     * O endereço interno que este nó anuncia: `auto` (o único IP privado do contêiner, o da rede
+     * privada do Railway) ou `http://<IP privado>:<porta>`.
+     */
+    MP_NODE_ADDRESS: pendingAsAbsent(z.string().min(1).max(128)),
+    /** A release que este nó roda (padrão: o deploy do Railway). */
+    MP_RELEASE: pendingAsAbsent(z.string().min(1).max(128)),
+    RAILWAY_DEPLOYMENT_ID: z.string().trim().min(1).max(128).optional(),
+    /** Quanto as salas sem durabilidade seguem na drenagem antes de fechar (ms). */
+    MP_DRAIN_GRACE_MS: z.coerce.number().int().min(0).max(600_000).default(20_000),
+  })
+  .refine((env) => !env.MP_REDIS_URL || Boolean(env.MP_NODE_REGISTRY_KEY && env.MP_NODE_ADDRESS), {
+    message: 'O Redis dos nós exige MP_NODE_REGISTRY_KEY e MP_NODE_ADDRESS',
+    path: ['MP_REDIS_URL'],
+  })
+  .refine((env) => !env.MP_CHECKPOINT_R2_BUCKET || Boolean(env.MP_JOURNAL_KEYS), {
+    message: 'O bucket dos checkpoints exige MP_JOURNAL_KEYS',
+    path: ['MP_JOURNAL_KEYS'],
+  })
+  .refine(
+    (env) =>
+      !env.MP_CHECKPOINT_R2_BUCKET ||
+      Boolean(env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY),
+    {
+      message:
+        'O bucket dos checkpoints exige R2_ACCOUNT_ID, R2_ACCESS_KEY_ID e R2_SECRET_ACCESS_KEY',
+      path: ['MP_CHECKPOINT_R2_BUCKET'],
+    },
+  )
+  .refine((env) => env.NODE_ENV !== 'production' || !env.MP_CHECKPOINT_DIR, {
+    message: 'Em produção os checkpoints ficam no R2, nunca em diretório local',
+    path: ['MP_CHECKPOINT_DIR'],
+  })
+  .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.INTERNAL_API_TOKEN), {
+    message: 'Em produção é obrigatório: INTERNAL_API_TOKEN',
+    path: ['INTERNAL_API_TOKEN'],
+  })
+  .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.APP_ENV), {
+    message: 'Em produção é obrigatório: APP_ENV',
+    path: ['APP_ENV'],
+  })
+
+export type Env = z.infer<typeof EnvSchema>
+
+export function loadEnv(source: Record<string, string | undefined> = process.env): Env {
+  const parsed = EnvSchema.safeParse(source)
+  if (!parsed.success) {
+    const fields = parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+    throw new Error(`Configuração inválida do Multiplayer: ${fields.join('; ')}`)
+  }
+  return parsed.data
+}

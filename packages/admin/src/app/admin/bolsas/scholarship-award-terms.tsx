@@ -5,7 +5,7 @@ export function AwardTerms({ award }: { award: ScholarshipAwardAdminView }) {
   const { scope, renewal } = award
   const benefits = scope.benefits
   const included = [
-    benefits.journey ? 'Todos os cursos da Jornada do Criador' : null,
+    benefits.journey ? 'Todos os cursos das trilhas' : null,
     benefits.globalCommunity ? 'Clube e Mural, conforme os vínculos do perfil' : null,
     benefits.freeTools ? 'Ferramentas de criação livre' : null,
     benefits.game ? 'Arquipélago Vagalume' : null,

@@ -1,8 +1,14 @@
+import { type AgeBand, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import type {
   GuardianAuthorizationRequest,
   ParentProfileActor,
   ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
+import {
+  PARENT_CHILD_SCHOOL_UNAVAILABLE,
+  type ParentChildSchoolView,
+  SCHOOL_AI_CHAT_REASON_LABELS,
+} from '@sistemazero/core/institutions'
 import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
@@ -16,6 +22,7 @@ import type {
 } from '../../domain/ports/parent-controls-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
+import type { SchoolZappyService } from '../school-access/school-zappy.service'
 
 /** Quem pede uma conversa com IA, como as portas de IA o conhecem. */
 export interface AiChatActor {
@@ -36,7 +43,47 @@ export class ParentControlsService {
     private readonly repository: ParentControlsRepository,
     private readonly clock: () => Date,
     private readonly authority?: GuardianAuthorizationAuthority,
+    /**
+     * E6: a regra do Zappy da escola (a criança com vaga numa escola). Sem ela, só os pais. Lote F:
+     * `parentView` dá aos pais a vaga da escola do filho (opcional: sem ela, os pais não leem).
+     */
+    private readonly school?: Pick<SchoolZappyService, 'control'> &
+      Partial<Pick<SchoolZappyService, 'parentView'>>,
+    /**
+     * Trilhas por faixa (G1): a faixa da criança pela IDADE, para o padrão do ranking (Faísca e sem
+     * idade conhecida desligado; a turma não liga, decisão de 07/12/2026).
+     */
+    private readonly bands?: { ageBandOf(profileId: string): Promise<AgeBand | null> },
+    /**
+     * Proteção do menor (07/12/2026): o Zappy está hoje nas ferramentas da criança (a faixa com a
+     * régua da idade, o guardado e a Jornada; o `ToolAccessService`)?
+     */
+    private readonly tools?: { zappyInTools(profileId: string): Promise<boolean> },
   ) {}
+
+  /**
+   * O Zappy está nas ferramentas da criança hoje (a aba Limites diz quando ele ainda não aparece)?
+   * Só o booleano: a faixa da idade não sai daqui. `null` = não deu para ler agora (a tela não
+   * afirma nada). Só depois de `read`/`save` autorizarem os pais para este perfil. As chaves dos pais
+   * e a regra da escola ficam de fora: elas aparecem na própria tela.
+   */
+  async zappyInTools(profileId: string): Promise<boolean | null> {
+    if (!this.tools) return null
+    try {
+      return await this.tools.zappyInTools(profileId)
+    } catch {
+      return null
+    }
+  }
+
+  /**
+   * O padrão do ranking pela faixa da idade da criança, quando os pais não escolheram (a tela de
+   * limites mostra o estado que vale). Só depois de `read`/`save` autorizarem os pais para este
+   * perfil. Diz só ligado ou desligado: a faixa da idade não sai daqui.
+   */
+  async rankingDefault(profileId: string): Promise<boolean> {
+    return rankingVisibleByDefault((await this.bands?.ageBandOf(profileId)) ?? null)
+  }
 
   /** Leitura exige autorização para os controles, independente de quem paga. */
   async read(actor: ParentProfileActor, profileId: string): Promise<ParentControls> {
@@ -44,6 +91,28 @@ export class ParentControlsService {
     const result = (await this.repository.get(request.profileId)) ?? DEFAULT_PARENT_CONTROLS
     this.assertCurrent(request)
     return result
+  }
+
+  /**
+   * Lote F (Família com escola): as chaves e a vaga da escola do filho numa leitura só. A vaga só é
+   * lida depois de a autorização dos pais passar (a mesma de `read`); sem vaga, `school` é `null`.
+   * Falha ao ler a vaga não derruba as chaves e nunca vira "sem escola" (revisão do lote F): vira
+   * `PARENT_CHILD_SCHOOL_UNAVAILABLE` (desligada, `indisponivel`, `seatUnavailable`), como a porta do
+   * Zappy, que falha fechada.
+   */
+  async readWithSchool(
+    actor: ParentProfileActor,
+    profileId: string,
+  ): Promise<{ controls: ParentControls; school: ParentChildSchoolView | null }> {
+    const request = await this.authorize(actor, profileId, 'manage_consents')
+    const controls = (await this.repository.get(request.profileId)) ?? DEFAULT_PARENT_CONTROLS
+    this.assertCurrent(request)
+    const school = this.school?.parentView
+      ? await this.school
+          .parentView(request.profileId)
+          .catch((): ParentChildSchoolView => ({ ...PARENT_CHILD_SCHOOL_UNAVAILABLE }))
+      : null
+    return { controls, school }
   }
 
   async save(
@@ -83,8 +152,31 @@ export class ParentControlsService {
    * contas antigas, e os pais dele também podem desligar.
    */
   async aiChatAllowed(actor: AiChatActor): Promise<boolean> {
-    if (actor.privileged || actor.audience === 'adult') return true
-    return (await this.forChild(actor.userId)).aiChat
+    return (await this.aiChatRefusal(actor)) === null
+  }
+
+  /**
+   * A frase da recusa da conversa com IA, ou `null` quando vale. Primeiro os pais, depois a regra da
+   * escola (E6): a escola só desliga, e os pais nunca ligam além dela. Falha ao ler a regra da escola
+   * vira recusa com a frase de indisponível.
+   */
+  async aiChatRefusal(actor: AiChatActor): Promise<string | null> {
+    return (await this.aiChatBlock(actor))?.message ?? null
+  }
+
+  /**
+   * Quem desligou a conversa com IA (`parent` ou `school`) e a frase, ou `null` quando vale. A
+   * mesma ordem de `aiChatRefusal`; serve às portas que respondem o escopo da recusa (o consumo).
+   */
+  async aiChatBlock(
+    actor: AiChatActor,
+  ): Promise<{ by: 'parent' | 'school'; message: string } | null> {
+    if (actor.privileged || actor.audience === 'adult') return null
+    if (!(await this.forChild(actor.userId)).aiChat)
+      return { by: 'parent', message: AI_CHAT_OFF_MESSAGE }
+    const school = this.school ? await this.school.control(actor.userId) : null
+    if (!school || school.aiChat) return null
+    return { by: 'school', message: SCHOOL_AI_CHAT_REASON_LABELS[school.reason ?? 'indisponivel'] }
   }
 
   /** Cada operação consulta Auth novamente; não há reserva por progresso ou cache de guarda. */

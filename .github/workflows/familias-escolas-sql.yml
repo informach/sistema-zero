@@ -107,13 +107,8 @@ jobs:
             STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
             ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
             KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
-            ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
             KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
-            CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
             CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
-            MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
-            MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
-            MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
             PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
             PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
             PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
@@ -199,7 +194,7 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: sistemazero
         ports:
-        - ${{ matrix.port }}:5432
+        - 5432/tcp
         options: --health-cmd "pg_isready -U postgres -d sistemazero" --health-interval 10s --health-timeout 5s --health-retries 5
     steps:
     - uses: actions/checkout@v5
@@ -215,14 +210,19 @@ jobs:
     - name: Criar bancos descartáveis dos contratos canônicos
       env:
         PGPASSWORD: postgres
-        SQL_PORT: ${{ matrix.port }}
+        SQL_PORT: ${{ job.services.postgres.ports[5432] }}
         SQL_DATABASES: ${{ matrix.databases }}
       run: |-
         for database_name in $SQL_DATABASES; do
           psql -h 127.0.0.1 -p "$SQL_PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 \
             -c "CREATE DATABASE \"$database_name\""
         done
+    - name: Vincular contratos à porta livre do PostgreSQL
+      env:
+        SQL_PORT: ${{ job.services.postgres.ports[5432] }}
+        SQL_DECLARED_PORT: ${{ matrix.port }}
+        SQL_DATABASE_ENV: ${{ toJSON(matrix.database_env) }}
+      run: node scripts/ci/postgres-service-environment.mjs
     - name: Executar uma suíte SQL no PostgreSQL real
       working-directory: ${{ matrix.package }}
-      env: ${{ matrix.database_env }}
       run: ${{ matrix.command }}

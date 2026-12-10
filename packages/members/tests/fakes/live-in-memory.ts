@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { CourseModality } from '@sistemazero/core/course/modality'
+import { type CourseModality, cohortCourseSource } from '@sistemazero/core/course/modality'
 import type { LiveStudioConfig } from '@sistemazero/core/live'
 import { LiveAccessError, LiveNotFoundError } from '../../src/domain/live/live.errors'
 import type { LiveOperationWindow } from '../../src/domain/live/live-operation-window'
@@ -180,6 +180,40 @@ export class InMemoryLiveRepository implements LiveRepository {
       .map((item) => structuredClone(item))
   }
 
+  async schoolCohortsTaughtBy(institutionIds: readonly string[], userId: string) {
+    return [...this.cohorts.values()]
+      .filter(
+        (item) =>
+          item.cohort.owner?.kind === 'institution' &&
+          institutionIds.includes(item.cohort.owner.institutionId) &&
+          item.cohort.teacherIds.includes(userId) &&
+          item.cohort.status !== 'draft',
+      )
+      .sort((a, b) => a.cohort.id.localeCompare(b.cohort.id))
+      .slice(0, 50)
+      .map((item) => structuredClone(item))
+  }
+
+  async teacherBusy(
+    userIds: readonly string[],
+    ranges: readonly { startsAt: string; endsAt: string }[],
+    excludeCohortId: string,
+  ) {
+    return [...this.cohorts.values()].some(
+      (item) =>
+        item.cohort.id !== excludeCohortId &&
+        (item.cohort.status === 'draft' || item.cohort.status === 'open') &&
+        item.cohort.teacherIds.some((id) => userIds.includes(id)) &&
+        item.sessions.some((session) =>
+          ranges.some(
+            (range) =>
+              Date.parse(session.startsAt) < Date.parse(range.endsAt) &&
+              Date.parse(session.endsAt) > Date.parse(range.startsAt),
+          ),
+        ),
+    )
+  }
+
   async cohortsWithExpiredHolds(now: Date) {
     return [...this.cohorts.values()]
       .filter(
@@ -192,6 +226,27 @@ export class InMemoryLiveRepository implements LiveRepository {
           ) ||
           (item.cohort.group?.status === 'held' &&
             Date.parse(item.cohort.group.expiresAt) <= now.getTime()),
+      )
+      .map((item) => item.cohort.id)
+      .slice(0, 100)
+  }
+  async cohortsForming() {
+    return [...this.cohorts.values()]
+      .filter(
+        (item) =>
+          item.cohort.status === 'open' &&
+          !!item.cohort.sale?.minimumPaidSeats &&
+          (item.cohort.formation?.state ?? 'forming') === 'forming',
+      )
+      .map((item) => item.cohort.id)
+      .slice(0, 100)
+  }
+  async cohortsCanceledSince(since: Date) {
+    return [...this.cohorts.values()]
+      .filter(
+        (item) =>
+          item.cohort.formation?.state === 'canceled' &&
+          Date.parse(item.cohort.formation.decidedAt ?? '') >= since.getTime(),
       )
       .map((item) => item.cohort.id)
       .slice(0, 100)
@@ -306,6 +361,8 @@ export class InMemoryLiveCourses implements LiveCoursePort {
       sections?: number
       audience?: 'adult' | 'kids'
       modality?: CourseModality
+      /** Curso gravado marcado "pode ser usado em turma ao vivo". */
+      liveCohortEligible?: boolean
       status?: LiveCourseRecord['status']
       title?: string
     } = {},
@@ -325,6 +382,10 @@ export class InMemoryLiveCourses implements LiveCoursePort {
       coverImageUrl: null,
       status: input.status ?? 'published',
       modality: input.modality ?? 'live',
+      cohortSource: cohortCourseSource({
+        modality: input.modality ?? 'live',
+        metadata: { liveCohortEligible: input.liveCohortEligible === true },
+      }),
       lessons: lessons.map(({ id: lessonId, title }) => ({ id: lessonId, title })),
     }
     this.courses.set(id, course)
@@ -374,7 +435,7 @@ export class InMemoryLiveCourses implements LiveCoursePort {
     return structuredClone(
       [...this.courses.values()].filter(
         (course) =>
-          course.modality === 'live' &&
+          course.cohortSource !== null &&
           course.status !== 'archived' &&
           (!filter.ids || filter.ids.includes(course.id)) &&
           (!filter.audience || course.audience === filter.audience),

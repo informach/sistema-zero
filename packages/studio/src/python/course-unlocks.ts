@@ -1,5 +1,6 @@
 import { PYTHON_PROGRAMMING_CODECS } from './blocks/catalog'
 import { describePythonCatalog } from './blocks/selection'
+import { PYTHON_MULTIPLAYER_CODECS } from './extensions/multiplayer/catalog'
 import { PYTHON_PGZERO_CODECS } from './extensions/pgzero/catalog'
 import { PYTHON_PYGAME_CODECS } from './extensions/pygame/catalog'
 import { PYTHON_RAYLIB_2D_CODECS } from './extensions/raylib2d/catalog'
@@ -13,6 +14,7 @@ const CATALOG = describePythonCatalog([
   ...PYTHON_PYGAME_CODECS,
   ...PYTHON_RAYLIB_2D_CODECS,
   ...PYTHON_RAYLIB_3D_CODECS,
+  ...PYTHON_MULTIPLAYER_CODECS,
   ...PYTHON_PROGRAMMING_CODECS,
 ])
 /** What an author can pick: hidden codecs are the other shape of a visible block. */

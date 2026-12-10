@@ -195,3 +195,57 @@ describe('gatewayFetchDual', () => {
     }
   })
 })
+
+describe('gatewayFetchHmac: retry-after', () => {
+  test('virada, lote V1: o retry-after do 503 da fonte pausada chega ao BFF, como nas outras chamadas', async () => {
+    const migrating = {
+      error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+    }
+    globalThis.fetch = Object.assign(
+      async () => Response.json(migrating, { status: 503, headers: { 'retry-after': '30' } }),
+      { preconnect: realFetch.preconnect },
+    )
+    try {
+      const gateway = createGatewayModule({} as never)
+      expect(
+        await gateway.gatewayFetchHmac('/members/internal/creations/studio/seal/reserve', {
+          method: 'POST',
+          body: {},
+        }),
+      ).toEqual({ status: 503, body: migrating, retryAfter: '30' })
+    } finally {
+      globalThis.fetch = realFetch
+    }
+  })
+})
+
+describe('gatewayFetchOnce', () => {
+  test('a prova vai uma vez: o 401 do Auth volta cru, sem girar o refresh nem repetir', async () => {
+    const part = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url')
+    const access = `${part({ alg: 'none' })}.${part({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 600 })}.x`
+    let calls = 0
+    let refreshes = 0
+    globalThis.fetch = Object.assign(
+      async () => {
+        calls++
+        return Response.json({ error: { code: 'INVALID_CREDENTIALS' } }, { status: 401 })
+      },
+      { preconnect: realFetch.preconnect },
+    )
+    const gateway = createGatewayModule({
+      getAccessToken: async () => access,
+      getRefreshToken: async () => {
+        refreshes++
+        return 'refresh'
+      },
+    } as never)
+    const result = await gateway.gatewayFetchOnce('/auth/session/step-up', {
+      method: 'POST',
+      body: { password: 'errada' },
+    })
+    expect(result.status).toBe(401)
+    expect(calls).toBe(1)
+    expect(refreshes).toBe(0)
+    globalThis.fetch = realFetch
+  })
+})

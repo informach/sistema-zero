@@ -28,7 +28,13 @@ export function voiceInputEventRow(
   }
 }
 
+/**
+ * O perfil da família (com a conta dona). ⚠️ E5: o perfil provisório da escola não tem conta e nunca
+ * vira `ProfileAggregate`; os leitores por id filtram `ownedProfilePredicate()` antes de chegar aqui.
+ */
 export function profileFromRow(row: Row): ProfileAggregate {
+  if (row.accountUserId === null)
+    throw new Error('O perfil provisório da escola não pertence a uma conta.')
   return ProfileAggregate.restore({
     id: row.id,
     accountUserId: row.accountUserId,

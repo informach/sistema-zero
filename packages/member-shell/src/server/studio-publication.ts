@@ -2,6 +2,7 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { readJsonBodyWithLimit } from '@sistemazero/core/http'
+import { SchoolLearningScopeRequestSchema } from '@sistemazero/core/learning-identity'
 import {
   isStudioClassicPublication,
   isStudioProjectId,
@@ -22,6 +23,11 @@ import {
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
 import type {
   StudioPublicationRuntimeDecision,
   StudioRuntimeCandidate,
@@ -55,10 +61,22 @@ export class StudioPublicationError extends Error {
     readonly status: number,
     message: string,
     /** Specific public error code; callers fall back to their generic publication code. */
-    readonly code?: typeof STUDIO_RUNTIME_PUBLISH_NOT_ALLOWED | typeof STUDIO_PINTA_READER_OUTDATED,
+    readonly code?:
+      | typeof STUDIO_RUNTIME_PUBLISH_NOT_ALLOWED
+      | typeof STUDIO_PINTA_READER_OUTDATED
+      | typeof STUDIO_RECORDED_VOICE,
   ) {
     super(message)
   }
+}
+
+/**
+ * Proteção do menor (07/12/2026): a fala gravada pela criança nunca fica pública. A mesma recusa
+ * (409, `STUDIO_RECORDED_VOICE`) vale para publicar, comparar, reativar uma versão e jogar.
+ */
+export function assertStudioProjectWithoutRecordedVoice(project: unknown): void {
+  if (studioProjectHasRecordedVoice(project))
+    throw new StudioPublicationError(409, STUDIO_RECORDED_VOICE_REFUSAL, STUDIO_RECORDED_VOICE)
 }
 
 /** Capture this requirement before stripping private recipe/provenance for publication. */
@@ -98,6 +116,8 @@ export function studioPublicProject(
   project: EditableStudioProject,
   proof?: PintaRegionalProjectAdmissions,
 ): EditableStudioProject {
+  // A versão pública nunca leva a voz da criança (cobre as revisões clássica e Python).
+  assertStudioProjectWithoutRecordedVoice(project)
   if (proof) assertRegionalProjectAssetProof(project.assets, proof)
   else assertLegacyStudioProjectMaterials(project)
   const assets = project.assets?.map(
@@ -126,7 +146,24 @@ export async function prepareStudioPublicProject(raw: unknown): Promise<Editable
   return studioPublicProject(project, proof)
 }
 
-export function studioPublicationOwner(userId: string, accountId: string): string {
+export function studioPublicationOwner(
+  userId: string,
+  accountId: string | null,
+  school?: { profileId: string; institutionId: string; sessionId: string },
+): string {
+  if (accountId === null) {
+    const principal = SchoolLearningScopeRequestSchema.safeParse({
+      purpose: 'school_learning_scope_v1',
+      ...school,
+    })
+    if (!principal.success || principal.data.profileId !== userId)
+      throw new StudioPublicationError(400, 'A sessão escolar precisa ser conferida.')
+    return createHash('sha256')
+      .update(
+        JSON.stringify(['studio-school-publication-v1', principal.data.institutionId, userId]),
+      )
+      .digest('hex')
+  }
   return createHash('sha256')
     .update(JSON.stringify(['studio-publication-v1', accountId, userId]))
     .digest('hex')
@@ -351,7 +388,14 @@ export async function publishStudioPythonRevision(options: {
     revision: snapshot.revision,
   })
   if (
-    studioPublicationOwner(decision.actor.userId, decision.actor.accountId) !== options.owner ||
+    studioPublicationOwner(
+      decision.actor.userId,
+      decision.actor.accountId,
+      // C2b: a vista do tablet (só a sessão) nunca publica; sem o perfil, a conferência recusa.
+      'school' in decision.actor && decision.actor.school.purpose === 'school_learning_scope_v1'
+        ? decision.actor.school
+        : undefined,
+    ) !== options.owner ||
     decision.operation !== 'execute' ||
     decision.projectId !== project.id ||
     decision.revision !== snapshot.revision ||

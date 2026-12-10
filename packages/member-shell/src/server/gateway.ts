@@ -1,5 +1,6 @@
 import 'server-only'
 import { canonicalHmacMessage, type RegularSessionApp, signHmac } from '@sistemazero/core/security'
+import { decodeJwt } from 'jose'
 import { headers } from 'next/headers'
 import { getEnv } from '../lib/env'
 import type { ImpersonationMode } from '../lib/types'
@@ -34,6 +35,12 @@ export interface CallOpts {
    * outro lado: o "Verificar esta parte" com objetivos que RODAM o jogo (até ~150 s).
    */
   timeoutMs?: number
+  /**
+   * Cabeçalhos a mais da chamada (hoje só a `idempotency-key` da criação de sala). Nunca
+   * substituem a identidade nem a prova: `authorization` e a assinatura entram depois. A chave de
+   * idempotência entra na assinatura HMAC, como a borda confere.
+   */
+  headers?: Readonly<Record<string, string>>
 }
 
 /** Módulo de chamadas ao gateway de um app (ver `createGatewayModule`). */
@@ -75,6 +82,7 @@ async function rawFetch(
     }
   }
   const reqHeaders: Record<string, string> = {
+    ...opts.headers,
     'content-type': 'application/json',
     ...(await clientForwardHeaders()),
   }
@@ -86,7 +94,12 @@ async function rawFetch(
     const timestamp = Math.floor(Date.now() / 1000)
     const signature = signHmac(
       env.MEMBER_SHELL_HMAC_SECRET,
-      canonicalHmacMessage({ method: opts.method ?? 'GET', path: url.pathname, body: rawBody }),
+      canonicalHmacMessage({
+        method: opts.method ?? 'GET',
+        path: url.pathname,
+        idempotencyKey: opts.headers?.['idempotency-key'] ?? null,
+        body: rawBody,
+      }),
       timestamp,
     )
     reqHeaders['x-consumer-id'] = 'member-shell'
@@ -152,6 +165,25 @@ export async function publicAuthPost<T>(path: string, body: unknown): Promise<Ga
 }
 
 /**
+ * Lote K (Sistema Zero Escola): chamada ao gateway com um Bearer DADO (o token do tablet da escola,
+ * que mora no cookie próprio do tablet, fora da sessão do app). Sem refresh, sem prova `x-sz-session`
+ * e sem a conferência do Auth aqui: quem chama confere a sessão do crachá antes (`school-tablet.ts`)
+ * e a borda introspecta a sessão no Auth a cada pedido.
+ */
+export async function bearerGatewayFetch<T = unknown>(
+  path: string,
+  opts: CallOpts,
+  access: string,
+): Promise<GatewayResponse<T>> {
+  const res = await rawFetch(path, opts, access)
+  return {
+    status: res.status,
+    body: await readJson<T>(res),
+    ...(res.headers.get('retry-after') ? { retryAfter: res.headers.get('retry-after')! } : {}),
+  }
+}
+
+/**
  * Módulo de chamadas ao gateway parametrizado pelo módulo de SESSÃO do app (os
  * cookies de onde sai o Bearer e onde a rotação regrava os tokens).
  */
@@ -162,6 +194,16 @@ export async function publicAuthPost<T>(path: string, body: unknown): Promise<Ga
  */
 export interface GatewayModuleOptions {
   app?: RegularSessionApp
+}
+
+/** O access vence em até 30 s (ou não tem `exp`): renovar antes de mandar uma prova. */
+function accessNearExpiry(token: string): boolean {
+  try {
+    const { exp } = decodeJwt(token)
+    return typeof exp !== 'number' || exp * 1000 <= Date.now() + 30_000
+  } catch {
+    return true
+  }
 }
 
 export function createGatewayModule(session: SessionModule, options: GatewayModuleOptions = {}) {
@@ -271,6 +313,26 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
       const renewed = await tryRefresh()
       if (renewed) res = await authenticatedFetch(path, opts, renewed)
     }
+    return {
+      status: res.status,
+      body: await readJson<T>(res),
+      ...(res.headers.get('retry-after') ? { retryAfter: res.headers.get('retry-after')! } : {}),
+    }
+  }
+
+  /**
+   * Chamada que leva uma PROVA (senha ou código da confirmação de login): vai UMA vez. O access
+   * vencido ou perto de vencer é renovado ANTES, sem a prova; o 401 do Auth (prova errada) volta
+   * cru, sem rotação nem repetição. Com o `gatewayFetch`, cada erro contava duas vezes no limite de
+   * tentativas e um refresh recusado deslogava (revisão de segurança, 08/12/2026).
+   */
+  async function gatewayFetchOnce<T = unknown>(
+    path: string,
+    opts: CallOpts = {},
+  ): Promise<GatewayResponse<T>> {
+    let access = await session.getAccessToken()
+    if (!access || accessNearExpiry(access)) access = (await tryRefresh()) ?? access
+    const res = await authenticatedFetch(path, opts, access)
     return {
       status: res.status,
       body: await readJson<T>(res),
@@ -403,7 +465,14 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
           ...(opts.signal ? [opts.signal] : []),
         ]),
       })
-      return { status: response.status, body: await readJson<T>(response) }
+      // Como as outras chamadas: o `retry-after` segue (virada, lote V1: a fonte pausada).
+      return {
+        status: response.status,
+        body: await readJson<T>(response),
+        ...(response.headers.get('retry-after')
+          ? { retryAfter: response.headers.get('retry-after')! }
+          : {}),
+      }
     } catch {
       return {
         status: 503,
@@ -471,6 +540,7 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
     refreshSession,
     tryRefresh,
     gatewayFetch,
+    gatewayFetchOnce,
     gatewayFetchDual,
     gatewayFetchWithRefreshProof,
     gatewayFetchReadonly,

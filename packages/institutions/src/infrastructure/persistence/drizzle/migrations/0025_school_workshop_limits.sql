@@ -1,0 +1,4 @@
+ALTER TABLE "institutions"."contract_modules" DROP CONSTRAINT "contract_modules_module_check";--> statement-breakpoint
+ALTER TABLE "institutions"."contract_modules" ADD COLUMN "workshop_limits" jsonb;--> statement-breakpoint
+ALTER TABLE "institutions"."contract_modules" ADD CONSTRAINT "contract_modules_workshop_limits_check" CHECK (("institutions"."contract_modules"."module" = 'oficinas') = ("institutions"."contract_modules"."workshop_limits" is not null and jsonb_typeof("institutions"."contract_modules"."workshop_limits") = 'object'));--> statement-breakpoint
+ALTER TABLE "institutions"."contract_modules" ADD CONSTRAINT "contract_modules_module_check" CHECK ("institutions"."contract_modules"."module" in ('biblioteca_escolar','oficinas'));

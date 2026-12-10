@@ -8,8 +8,8 @@ import {
   CAIXA_TABS,
   COMUNIDADE_TABS,
   CURSOS_TABS,
+  FAIXAS_TABS,
   FAMILIAS_TABS,
-  JORNADA_TABS,
   OFERTAS_TABS,
   ORIGEM_TABS,
   POLITICAS_TABS,
@@ -24,7 +24,7 @@ import { useSessionRole } from './session-role'
 /**
  * As abas de um item do menu (Vendas, Ofertas e preços, Famílias…): links de verdade, com a
  * aba da rota atual marcada. A aba casa a rota exata ou um caminho abaixo dela; a aba mais
- * longa que também casa vence (/admin/membros/ranking acende "Nível e XP", não "Alunos").
+ * longa que também casa vence (/admin/membros/ranking acende "XP e liga", não "Alunos").
  * Abas restritas a um papel ou a uma comunidade só aparecem para quem pode e no filtro certo.
  */
 export function SectionTabs({ tabs, label }: { tabs: readonly SectionTab[]; label: string }) {
@@ -70,11 +70,11 @@ export function FamiliasTabs() {
 }
 
 export function CursosTabs() {
-  return <SectionTabs tabs={CURSOS_TABS} label="Cursos e trilhas" />
+  return <SectionTabs tabs={CURSOS_TABS} label="Cursos" />
 }
 
-export function JornadaTabs() {
-  return <SectionTabs tabs={JORNADA_TABS} label="Jornada" />
+export function FaixasTabs() {
+  return <SectionTabs tabs={FAIXAS_TABS} label="Faixas e trilhas" />
 }
 
 export function ComunidadeTabs() {

@@ -1,0 +1,1223 @@
+[
+  {
+    "id": "gavetas-1",
+    "version": 1,
+    "title": "Quando uma repetição é certa",
+    "skillId": "gavetas",
+    "objective": "Compare objetos e grupos para distinguir possibilidade de garantia.",
+    "introduction": "Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "gavetas-1-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:repeticao",
+        "prompt": "Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida?",
+        "explanation": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.",
+        "hints": [
+          "Lembre a ideia: Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "Aplicando a esta questão: Tente colocar um marcador por caixa.",
+          "Resolução guiada: Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "Todas as caixas têm um",
+          "Uma caixa tem pelo menos dois",
+          "Uma caixa tem exatamente cinco"
+        ],
+        "answer": "Uma caixa tem pelo menos dois",
+        "misconceptions": {
+          "Todas as caixas têm um": "Pode haver caixas vazias; a regra não exige distribuir uma peça em cada caixa. Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.",
+          "Uma caixa tem exatamente cinco": "Juntar as cinco em uma caixa é possível, mas não obrigatório. Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição."
+        }
+      },
+      {
+        "id": "gavetas-1-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:repeticao",
+        "prompt": "Qual é o menor número de pessoas suficiente para garantir que pelo menos duas nasceram no mesmo mês?",
+        "explanation": "Doze pessoas poderiam ocupar meses distintos. A décima terceira repete um dos 12 meses.",
+        "hints": [
+          "Lembre a ideia: Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "Aplicando a esta questão: Há doze grupos possíveis, independentemente do dia.",
+          "Resolução guiada: Doze pessoas poderiam ocupar meses distintos. A décima terceira repete um dos 12 meses."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["24", "13", "12"],
+        "answer": "13",
+        "misconceptions": {
+          "12": "Doze pessoas podem nascer em doze meses distintos, sem repetir. Doze pessoas poderiam ocupar meses distintos. A décima terceira repete um dos 12 meses.",
+          "24": "Vinte e quatro bastam, mas não são o menor número que garante a repetição. Doze pessoas poderiam ocupar meses distintos. A décima terceira repete um dos 12 meses."
+        }
+      },
+      {
+        "id": "gavetas-1-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:limiar",
+        "prompt": "Com 3 cores disponíveis, qual é o menor número de peças suficiente para garantir pelo menos 4 da mesma cor?",
+        "explanation": "Podemos ter 3 de cada cor, totalizando 9, sem chegar a 4. A décima peça força quatro de alguma cor.",
+        "hints": [
+          "Lembre a ideia: Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "Aplicando a esta questão: Quantas cabem se cada cor aparecer no máximo três vezes?",
+          "Resolução guiada: Podemos ter 3 de cada cor, totalizando 9, sem chegar a 4. A décima peça força quatro de alguma cor."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["12", "10", "9"],
+        "answer": "10",
+        "misconceptions": {
+          "9": "Nove peças podem ser distribuídas três de cada cor, sem chegar a quatro. Podemos ter 3 de cada cor, totalizando 9, sem chegar a 4. A décima peça força quatro de alguma cor.",
+          "12": "Doze bastam, mas é possível garantir quatro de uma cor com menos peças. Podemos ter 3 de cada cor, totalizando 9, sem chegar a 4. A décima peça força quatro de alguma cor."
+        }
+      },
+      {
+        "id": "gavetas-1-4",
+        "skillId": "gavetas",
+        "familyId": "gavetas:distribuicao",
+        "prompt": "Sete bolas são colocadas em três caixas. Qual é o maior número de bolas que podemos garantir que alguma caixa terá, no mínimo?",
+        "explanation": "Com no máximo 2 em cada caixa, cabem só 6. A sétima garante pelo menos 3 em uma caixa.",
+        "hints": [
+          "Lembre a ideia: Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "Aplicando a esta questão: Teste a distribuição mais equilibrada possível.",
+          "Resolução guiada: Com no máximo 2 em cada caixa, cabem só 6. A sétima garante pelo menos 3 em uma caixa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["2", "3", "4"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "Duas são garantidas, mas o total força um limite mínimo mais forte. Com no máximo 2 em cada caixa, cabem só 6. A sétima garante pelo menos 3 em uma caixa.",
+          "4": "Quatro não são garantidas: a distribuição 3, 2, 2 é possível. Com no máximo 2 em cada caixa, cabem só 6. A sétima garante pelo menos 3 em uma caixa."
+        }
+      },
+      {
+        "id": "gavetas-1-5",
+        "skillId": "gavetas",
+        "familyId": "gavetas:repeticao",
+        "prompt": "Uma gaveta tem meias de duas cores. Sem olhar, qual é o menor número de retiradas suficiente para garantir duas meias da mesma cor?",
+        "explanation": "As duas primeiras podem ter cores distintas. A terceira repete necessariamente uma das duas cores.",
+        "hints": [
+          "Lembre a ideia: Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "Aplicando a esta questão: Considere o pior caso para as primeiras retiradas.",
+          "Resolução guiada: As duas primeiras podem ter cores distintas. A terceira repete necessariamente uma das duas cores."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["2", "4", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "As duas primeiras meias podem ter cores diferentes. As duas primeiras podem ter cores distintas. A terceira repete necessariamente uma das duas cores.",
+          "4": "Quatro bastam, mas uma retirada a menos já garante a dupla. As duas primeiras podem ter cores distintas. A terceira repete necessariamente uma das duas cores."
+        }
+      },
+      {
+        "id": "gavetas-1-6",
+        "skillId": "gavetas",
+        "familyId": "gavetas:capacidade",
+        "prompt": "Quatro caixas podem receber no máximo 3 peças cada sem violar uma regra. Quantas peças, no máximo, podem ser guardadas?",
+        "explanation": "Quatro caixas com três peças cada totalizam 4 × 3 = 12 peças.",
+        "hints": [
+          "Lembre a ideia: Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "Aplicando a esta questão: Some a capacidade de todas as caixas.",
+          "Resolução guiada: Quatro caixas com três peças cada totalizam 4 × 3 = 12 peças."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["7", "12", "16"],
+        "answer": "12",
+        "misconceptions": {
+          "7": "Somar caixas e capacidade não calcula a capacidade total. Quatro caixas com três peças cada totalizam 4 × 3 = 12 peças.",
+          "16": "Dezesseis exigiriam quatro em cada caixa, acima do limite. Quatro caixas com três peças cada totalizam 4 × 3 = 12 peças."
+        }
+      }
+    ]
+  },
+  {
+    "id": "gavetas-2",
+    "version": 2,
+    "title": "Inventar os grupos certos",
+    "skillId": "gavetas",
+    "objective": "Agrupe objetos por uma propriedade que torne o resultado inevitável.",
+    "introduction": "Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["gavetas-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "gavetas-2-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:pares-complementares",
+        "prompt": "Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9?",
+        "explanation": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.",
+        "hints": [
+          "Lembre a ideia: Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "Aplicando a esta questão: Use cada par como uma caixa.",
+          "Resolução guiada: Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["4", "5", "8"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Quatro escolhas podem pegar um cartão de cada par sem completar nenhum. Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.",
+          "8": "Oito bastam, mas o problema pede o menor número suficiente. Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo."
+        }
+      },
+      {
+        "id": "gavetas-2-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:restos",
+        "prompt": "Escolhemos números inteiros distintos. Qual é o menor número de escolhas suficiente para garantir dois com o mesmo resto na divisão por 3?",
+        "explanation": "Há três restos possíveis: 0, 1 e 2. Quatro números forçam a repetição de um resto.",
+        "hints": [
+          "Lembre a ideia: Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "Aplicando a esta questão: Quais restos a divisão por três permite?",
+          "Resolução guiada: Há três restos possíveis: 0, 1 e 2. Quatro números forçam a repetição de um resto."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["3", "4", "6"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "Três números podem ocupar os três restos distintos. Há três restos possíveis: 0, 1 e 2. Quatro números forçam a repetição de um resto.",
+          "6": "Seis bastam, mas o menor número suficiente é menor. Há três restos possíveis: 0, 1 e 2. Quatro números forçam a repetição de um resto."
+        }
+      },
+      {
+        "id": "gavetas-2-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:contraexemplo",
+        "prompt": "Dos cartões 1 a 10, qual conjunto de cinco ainda evita pares de soma 11?",
+        "explanation": "No conjunto 1, 2, 3, 4, 5, as duas maiores escolhas somam 9, então nenhum par soma 11. O conjunto 1, 2, 3, 4, 10 contém 1 + 10 = 11; o conjunto 2, 3, 4, 5, 9 contém 2 + 9 = 11.",
+        "hints": [
+          "Lembre a ideia: Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "Aplicando a esta questão: Procure pares que somem exatamente onze.",
+          "Resolução guiada: No conjunto 1, 2, 3, 4, 5, as duas maiores escolhas somam 9, então nenhum par soma 11. O conjunto 1, 2, 3, 4, 10 contém 1 + 10 = 11; o conjunto 2, 3, 4, 5, 9 contém 2 + 9 = 11."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["1, 2, 3, 4, 5", "2, 3, 4, 5, 9", "1, 2, 3, 4, 10"],
+        "answer": "1, 2, 3, 4, 5",
+        "misconceptions": {
+          "1, 2, 3, 4, 10": "Esse conjunto contém um e dez, que somam onze. No conjunto 1, 2, 3, 4, 5, as duas maiores escolhas somam 9, então nenhum par soma 11. O conjunto 1, 2, 3, 4, 10 contém 1 + 10 = 11; o conjunto 2, 3, 4, 5, 9 contém 2 + 9 = 11.",
+          "2, 3, 4, 5, 9": "Esse conjunto contém dois e nove, que somam onze. No conjunto 1, 2, 3, 4, 5, as duas maiores escolhas somam 9, então nenhum par soma 11. O conjunto 1, 2, 3, 4, 10 contém 1 + 10 = 11; o conjunto 2, 3, 4, 5, 9 contém 2 + 9 = 11."
+        }
+      },
+      {
+        "id": "gavetas-2-4",
+        "skillId": "gavetas",
+        "familyId": "gavetas:paridade",
+        "prompt": "Entre 9 números inteiros escolhidos, qual é a maior quantidade mínima que podemos garantir que tenha a mesma paridade?",
+        "explanation": "Existem dois grupos: pares e ímpares. Com no máximo 4 em cada caberiam só 8; o nono garante 5.",
+        "hints": [
+          "Lembre a ideia: Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "Aplicando a esta questão: Divida a coleção em apenas dois grupos.",
+          "Resolução guiada: Existem dois grupos: pares e ímpares. Com no máximo 4 em cada caberiam só 8; o nono garante 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["4", "9", "5"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Quatro são garantidos, mas nove números em dois grupos forçam uma garantia mais forte. Existem dois grupos: pares e ímpares. Com no máximo 4 em cada caberiam só 8; o nono garante 5.",
+          "9": "Todos podem ter a mesma paridade, mas isso não é obrigatório. Existem dois grupos: pares e ímpares. Com no máximo 4 em cada caberiam só 8; o nono garante 5."
+        }
+      },
+      {
+        "id": "gavetas-2-5",
+        "skillId": "gavetas",
+        "familyId": "gavetas:limiar",
+        "prompt": "Uma estante tem 5 prateleiras. Qual é o menor número de livros suficiente para garantir que alguma prateleira tenha pelo menos 3?",
+        "explanation": "Dez livros podem ficar dois por prateleira. O décimo primeiro obriga alguma a ter três.",
+        "hints": [
+          "Lembre a ideia: Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "Aplicando a esta questão: Construa primeiro a distribuição que evita três.",
+          "Resolução guiada: Dez livros podem ficar dois por prateleira. O décimo primeiro obriga alguma a ter três."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["10", "11", "15"],
+        "answer": "11",
+        "misconceptions": {
+          "10": "Dez livros podem ficar dois em cada prateleira. Dez livros podem ficar dois por prateleira. O décimo primeiro obriga alguma a ter três.",
+          "15": "Quinze bastam, mas não são o menor número suficiente. Dez livros podem ficar dois por prateleira. O décimo primeiro obriga alguma a ter três."
+        }
+      },
+      {
+        "id": "gavetas-2-6",
+        "skillId": "gavetas",
+        "familyId": "gavetas:pares-complementares",
+        "prompt": "De 1 a 12, agrupamos pares de soma 13. Qual é o maior número de cartões que podemos escolher sem completar nenhum par?",
+        "explanation": "Há seis pares. Escolher um de cada permite seis cartões; o sétimo completa algum par.",
+        "hints": [
+          "Lembre a ideia: Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "Aplicando a esta questão: Cada par pode contribuir com no máximo um cartão.",
+          "Resolução guiada: Há seis pares. Escolher um de cada permite seis cartões; o sétimo completa algum par."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["7", "5", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Cinco ainda permitem acrescentar um cartão de um par não escolhido. Há seis pares. Escolher um de cada permite seis cartões; o sétimo completa algum par.",
+          "7": "Sete cartões em seis pares necessariamente completam um par. Há seis pares. Escolher um de cada permite seis cartões; o sétimo completa algum par."
+        }
+      }
+    ]
+  },
+  {
+    "id": "gavetas-3",
+    "version": 2,
+    "title": "Quando repetir é inevitável",
+    "skillId": "gavetas",
+    "objective": "Identificar objetos, categorias e a primeira repetição garantida.",
+    "introduction": "A repetição fica garantida quando há mais objetos do que categorias disponíveis.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["gavetas-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "gavetas-3-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-simples",
+        "prompt": "13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
+        "explanation": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia simples.",
+          "Confira cada etapa: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["3", "1", "2"],
+        "answer": "2",
+        "misconceptions": {
+          "1": "Essa alternativa usa apenas parte dos dados. Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+          "3": "Essa alternativa troca a relação pedida por outra. Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média."
+        }
+      },
+      {
+        "id": "gavetas-3-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-de-par",
+        "prompt": "Qual é o menor número de meias que precisam ser retiradas no escuro de uma gaveta com 3 cores para garantir duas da mesma cor?",
+        "explanation": "No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia de par.",
+          "Confira cada etapa: No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["6", "3", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "Essa alternativa usa apenas parte dos dados. No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor.",
+          "6": "Essa alternativa troca a relação pedida por outra. No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor."
+        }
+      },
+      {
+        "id": "gavetas-3-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:classes-de-resto",
+        "prompt": "Ao dividir números inteiros por 4, quantas classes de resto existem? São essas classes que garantem uma repetição ao escolher 5 números inteiros.",
+        "explanation": "Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: classes de resto.",
+          "Confira cada etapa: Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["5", "4", "3"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "Essa alternativa troca a relação pedida por outra. Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um.",
+          "5": "Essa alternativa usa apenas parte dos dados. Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um."
+        }
+      },
+      {
+        "id": "gavetas-3-4",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:limite-sem-repeticao",
+        "prompt": "Há 6 categorias. Qual é o maior número de objetos que pode ser escolhido sem repetir categoria?",
+        "explanation": "Sem repetição, cabe no máximo um objeto em cada categoria.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: limite sem repeticao.",
+          "Confira cada etapa: Sem repetição, cabe no máximo um objeto em cada categoria."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["5", "12", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Essa alternativa usa apenas parte dos dados. Sem repetição, cabe no máximo um objeto em cada categoria.",
+          "12": "Essa alternativa troca a relação pedida por outra. Sem repetição, cabe no máximo um objeto em cada categoria."
+        }
+      },
+      {
+        "id": "gavetas-3-5",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:distribuicao-equilibrada",
+        "prompt": "29 sementes serão colocadas em 7 vasos. Se a distribuição for tão equilibrada quanto possível, qual é o maior número em um vaso?",
+        "explanation": "O maior grupo em uma distribuição equilibrada é o teto da divisão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: distribuicao equilibrada.",
+          "Confira cada etapa: O maior grupo em uma distribuição equilibrada é o teto da divisão."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["7", "4", "5"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Essa alternativa usa apenas parte dos dados. O maior grupo em uma distribuição equilibrada é o teto da divisão.",
+          "7": "Essa alternativa troca a relação pedida por outra. O maior grupo em uma distribuição equilibrada é o teto da divisão."
+        }
+      },
+      {
+        "id": "gavetas-3-6",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-de-tres",
+        "prompt": "Há 4 símbolos possíveis. Qual é o menor número de fichas que garante pelo menos três com o mesmo símbolo?",
+        "explanation": "Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia de tres.",
+          "Confira cada etapa: Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["9", "12", "8"],
+        "answer": "9",
+        "misconceptions": {
+          "8": "Essa alternativa usa apenas parte dos dados. Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição.",
+          "12": "Essa alternativa troca a relação pedida por outra. Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição."
+        }
+      },
+      {
+        "id": "gavetas-3-7",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:minimo-para-cota",
+        "prompt": "Em 9 grupos, qual é o menor número de participantes que garante que algum grupo tenha pelo menos 4 pessoas?",
+        "explanation": "Podemos manter no máximo uma pessoa a menos que a cota em cada grupo; somamos uma para forçar a garantia.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: minimo para cota.",
+          "Confira cada etapa: Podemos manter no máximo uma pessoa a menos que a cota em cada grupo; somamos uma para forçar a garantia."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 28,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 27,
+            "feedback": "Com esse total ainda é possível que nenhum grupo alcance a cota. Falta uma pessoa para forçar a garantia."
+          }
+        ]
+      },
+      {
+        "id": "gavetas-3-8",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:teto-da-media",
+        "prompt": "52 arquivos foram organizados em 10 pastas. Qual é o menor valor possível para a quantidade de arquivos na pasta mais cheia?",
+        "explanation": "A pasta mais cheia tem pelo menos o teto da média total por pasta.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: teto da media.",
+          "Confira cada etapa: A pasta mais cheia tem pelo menos o teto da média total por pasta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Esse é o valor da média arredondado para baixo. Como a divisão não é exata, alguma pasta precisa passar dele."
+          }
+        ]
+      },
+      {
+        "id": "gavetas-3-9",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:metodo-organizado",
+        "prompt": "Organize uma prova de garantia pelo pior caso.",
+        "explanation": "O pior caso estabelece o limite e o objeto seguinte força a garantia.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Identificar objetos e categorias → Distribuir o máximo sem atingir a cota → Adicionar um objeto que força a cota → Mostrar um exemplo que prova a minimalidade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Distribuir o máximo sem atingir a cota"
+          },
+          {
+            "id": "solve",
+            "label": "Adicionar um objeto que força a cota"
+          },
+          {
+            "id": "verify",
+            "label": "Mostrar um exemplo que prova a minimalidade"
+          },
+          {
+            "id": "understand",
+            "label": "Identificar objetos e categorias"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [
+            ["understand", "represent"],
+            ["represent", "solve"],
+            ["represent", "verify"]
+          ]
+        }
+      },
+      {
+        "id": "gavetas-3-10",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:argumentacao-1",
+        "prompt": "Explique por que uma repetição fica inevitável quando há mais objetos do que categorias.",
+        "explanation": "Uma boa justificativa liga a ideia “A repetição fica garantida quando há mais objetos do que categorias disponíveis.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente o pior caso antes de forçar a cota.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Com três cores de etiqueta, é possível distribuir três objetos usando uma cor para cada um. O quarto objeto precisa receber uma das três cores já usadas. Assim, quatro objetos em três categorias garantem uma repetição."
+      }
+    ]
+  },
+  {
+    "id": "gavetas-4",
+    "version": 2,
+    "title": "Garantias no pior caso",
+    "skillId": "gavetas",
+    "objective": "Construir o pior caso antes de forçar uma cota.",
+    "introduction": "Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["gavetas-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "gavetas-4-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-simples",
+        "prompt": "25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
+        "explanation": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia simples.",
+          "Confira cada etapa: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["3", "5", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "Essa alternativa usa apenas parte dos dados. Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+          "5": "Essa alternativa troca a relação pedida por outra. Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média."
+        }
+      },
+      {
+        "id": "gavetas-4-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-de-par",
+        "prompt": "Qual é o menor número de meias que precisam ser retiradas no escuro de uma gaveta com 4 cores para garantir duas da mesma cor?",
+        "explanation": "No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia de par.",
+          "Confira cada etapa: No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["8", "5", "4"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Essa alternativa usa apenas parte dos dados. No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor.",
+          "8": "Essa alternativa troca a relação pedida por outra. No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor."
+        }
+      },
+      {
+        "id": "gavetas-4-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:classes-de-resto",
+        "prompt": "Ao dividir números inteiros por 6, quantas classes de resto existem? São essas classes que garantem uma repetição ao escolher 7 números inteiros.",
+        "explanation": "Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: classes de resto.",
+          "Confira cada etapa: Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["5", "6", "7"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Essa alternativa troca a relação pedida por outra. Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um.",
+          "7": "Essa alternativa usa apenas parte dos dados. Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um."
+        }
+      },
+      {
+        "id": "gavetas-4-4",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:limite-sem-repeticao",
+        "prompt": "Há 8 categorias. Qual é o maior número de objetos que pode ser escolhido sem repetir categoria?",
+        "explanation": "Sem repetição, cabe no máximo um objeto em cada categoria.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: limite sem repeticao.",
+          "Confira cada etapa: Sem repetição, cabe no máximo um objeto em cada categoria."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["16", "8", "7"],
+        "answer": "8",
+        "misconceptions": {
+          "7": "Essa alternativa usa apenas parte dos dados. Sem repetição, cabe no máximo um objeto em cada categoria.",
+          "16": "Essa alternativa troca a relação pedida por outra. Sem repetição, cabe no máximo um objeto em cada categoria."
+        }
+      },
+      {
+        "id": "gavetas-4-5",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:distribuicao-equilibrada",
+        "prompt": "43 sementes serão colocadas em 8 vasos. Se a distribuição for tão equilibrada quanto possível, qual é o maior número em um vaso?",
+        "explanation": "O maior grupo em uma distribuição equilibrada é o teto da divisão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: distribuicao equilibrada.",
+          "Confira cada etapa: O maior grupo em uma distribuição equilibrada é o teto da divisão."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["8", "5", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Essa alternativa usa apenas parte dos dados. O maior grupo em uma distribuição equilibrada é o teto da divisão.",
+          "8": "Essa alternativa troca a relação pedida por outra. O maior grupo em uma distribuição equilibrada é o teto da divisão."
+        }
+      },
+      {
+        "id": "gavetas-4-6",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-de-tres",
+        "prompt": "Há 5 símbolos possíveis. Qual é o menor número de fichas que garante pelo menos três com o mesmo símbolo?",
+        "explanation": "Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia de tres.",
+          "Confira cada etapa: Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["11", "10", "15"],
+        "answer": "11",
+        "misconceptions": {
+          "10": "Essa alternativa usa apenas parte dos dados. Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição.",
+          "15": "Essa alternativa troca a relação pedida por outra. Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição."
+        }
+      },
+      {
+        "id": "gavetas-4-7",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:minimo-para-cota",
+        "prompt": "Em 12 grupos, qual é o menor número de participantes que garante que algum grupo tenha pelo menos 5 pessoas?",
+        "explanation": "Podemos manter no máximo uma pessoa a menos que a cota em cada grupo; somamos uma para forçar a garantia.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: minimo para cota.",
+          "Confira cada etapa: Podemos manter no máximo uma pessoa a menos que a cota em cada grupo; somamos uma para forçar a garantia."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 49,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 48,
+            "feedback": "Com esse total ainda é possível que nenhum grupo alcance a cota. Falta uma pessoa para forçar a garantia."
+          }
+        ]
+      },
+      {
+        "id": "gavetas-4-8",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:teto-da-media",
+        "prompt": "77 arquivos foram organizados em 12 pastas. Qual é o menor valor possível para a quantidade de arquivos na pasta mais cheia?",
+        "explanation": "A pasta mais cheia tem pelo menos o teto da média total por pasta.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: teto da media.",
+          "Confira cada etapa: A pasta mais cheia tem pelo menos o teto da média total por pasta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Esse é o valor da média arredondado para baixo. Como a divisão não é exata, alguma pasta precisa passar dele."
+          }
+        ]
+      },
+      {
+        "id": "gavetas-4-9",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize uma prova de garantia pelo pior caso.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "gavetas-4-10",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:argumentacao-2",
+        "prompt": "Justifique o pior caso usado para garantir três objetos da mesma categoria.",
+        "explanation": "Uma boa justificativa liga a ideia “Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente o pior caso antes de forçar a cota.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Para evitar três objetos da mesma cor entre quatro cores, o pior caso coloca dois em cada cor, totalizando 8. O nono objeto entra em alguma dessas cores e eleva sua quantidade para 3. Logo, 9 garante a cota."
+      }
+    ]
+  },
+  {
+    "id": "gavetas-5",
+    "version": 2,
+    "title": "Distribuições e limites",
+    "skillId": "gavetas",
+    "objective": "Aplicar teto da média e classes de resto em garantias.",
+    "introduction": "O teto da média fornece uma garantia; um exemplo extremo mostra por que um número menor não basta.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["gavetas-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "gavetas-5-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-simples",
+        "prompt": "37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
+        "explanation": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia simples.",
+          "Confira cada etapa: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["6", "4", "5"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Essa alternativa usa apenas parte dos dados. Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+          "6": "Essa alternativa troca a relação pedida por outra. Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média."
+        }
+      },
+      {
+        "id": "gavetas-5-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-de-par",
+        "prompt": "Qual é o menor número de meias que precisam ser retiradas no escuro de uma gaveta com 5 cores para garantir duas da mesma cor?",
+        "explanation": "No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia de par.",
+          "Confira cada etapa: No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["6", "5", "10"],
+        "answer": "6",
+        "misconceptions": {
+          "5": "Essa alternativa usa apenas parte dos dados. No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor.",
+          "10": "Essa alternativa troca a relação pedida por outra. No pior caso sai uma de cada cor; a retirada seguinte repete alguma cor."
+        }
+      },
+      {
+        "id": "gavetas-5-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:classes-de-resto",
+        "prompt": "Ao dividir números inteiros por 8, quantas classes de resto existem? São essas classes que garantem uma repetição ao escolher 9 números inteiros.",
+        "explanation": "Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: classes de resto.",
+          "Confira cada etapa: Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["7", "8", "9"],
+        "answer": "8",
+        "misconceptions": {
+          "7": "Essa alternativa troca a relação pedida por outra. Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um.",
+          "9": "Essa alternativa usa apenas parte dos dados. Os possíveis restos formam as gavetas; há uma classe para cada resto de zero até divisor menos um."
+        }
+      },
+      {
+        "id": "gavetas-5-4",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:limite-sem-repeticao",
+        "prompt": "Há 10 categorias. Qual é o maior número de objetos que pode ser escolhido sem repetir categoria?",
+        "explanation": "Sem repetição, cabe no máximo um objeto em cada categoria.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: limite sem repeticao.",
+          "Confira cada etapa: Sem repetição, cabe no máximo um objeto em cada categoria."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["9", "20", "10"],
+        "answer": "10",
+        "misconceptions": {
+          "9": "Essa alternativa usa apenas parte dos dados. Sem repetição, cabe no máximo um objeto em cada categoria.",
+          "20": "Essa alternativa troca a relação pedida por outra. Sem repetição, cabe no máximo um objeto em cada categoria."
+        }
+      },
+      {
+        "id": "gavetas-5-5",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:distribuicao-equilibrada",
+        "prompt": "61 sementes serão colocadas em 10 vasos. Se a distribuição for tão equilibrada quanto possível, qual é o maior número em um vaso?",
+        "explanation": "O maior grupo em uma distribuição equilibrada é o teto da divisão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: distribuicao equilibrada.",
+          "Confira cada etapa: O maior grupo em uma distribuição equilibrada é o teto da divisão."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["6", "10", "7"],
+        "answer": "7",
+        "misconceptions": {
+          "6": "Essa alternativa usa apenas parte dos dados. O maior grupo em uma distribuição equilibrada é o teto da divisão.",
+          "10": "Essa alternativa troca a relação pedida por outra. O maior grupo em uma distribuição equilibrada é o teto da divisão."
+        }
+      },
+      {
+        "id": "gavetas-5-6",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-de-tres",
+        "prompt": "Há 6 símbolos possíveis. Qual é o menor número de fichas que garante pelo menos três com o mesmo símbolo?",
+        "explanation": "Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: garantia de tres.",
+          "Confira cada etapa: Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["18", "13", "12"],
+        "answer": "13",
+        "misconceptions": {
+          "12": "Essa alternativa usa apenas parte dos dados. Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição.",
+          "18": "Essa alternativa troca a relação pedida por outra. Ainda é possível ter duas de cada símbolo; uma ficha a mais força a terceira repetição."
+        }
+      },
+      {
+        "id": "gavetas-5-7",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:minimo-para-cota",
+        "prompt": "Em 15 grupos, qual é o menor número de participantes que garante que algum grupo tenha pelo menos 6 pessoas?",
+        "explanation": "Podemos manter no máximo uma pessoa a menos que a cota em cada grupo; somamos uma para forçar a garantia.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: minimo para cota.",
+          "Confira cada etapa: Podemos manter no máximo uma pessoa a menos que a cota em cada grupo; somamos uma para forçar a garantia."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 76,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 75,
+            "feedback": "Com esse total ainda é possível que nenhum grupo alcance a cota. Falta uma pessoa para forçar a garantia."
+          }
+        ]
+      },
+      {
+        "id": "gavetas-5-8",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:teto-da-media",
+        "prompt": "103 arquivos foram organizados em 15 pastas. Qual é o menor valor possível para a quantidade de arquivos na pasta mais cheia?",
+        "explanation": "A pasta mais cheia tem pelo menos o teto da média total por pasta.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: teto da media.",
+          "Confira cada etapa: A pasta mais cheia tem pelo menos o teto da média total por pasta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Esse é o valor da média arredondado para baixo. Como a divisão não é exata, alguma pasta precisa passar dele."
+          }
+        ]
+      },
+      {
+        "id": "gavetas-5-9",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma prova de garantia pelo pior caso.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "gavetas-5-10",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:argumentacao-3",
+        "prompt": "Explique como um exemplo extremo mostra que uma garantia é mínima.",
+        "explanation": "Uma boa justificativa liga a ideia “O teto da média fornece uma garantia; um exemplo extremo mostra por que um número menor não basta.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente o pior caso antes de forçar a cota.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "No caso de quatro cores e cota três, oito objetos ainda podem ser distribuídos como 2,2,2,2 sem atingir a cota. Com nove, a repetição tripla é inevitável. Esse exemplo mostra que 9 é suficiente e que nenhum número menor oferece a mesma garantia."
+      }
+    ]
+  },
+  {
+    "id": "gavetas-recuperacao-1",
+    "version": 1,
+    "title": "Princípio das gavetas: novo encontro 1",
+    "skillId": "gavetas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "gavetas-recuperacao-1-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-simples",
+        "prompt": "Cartões recebem uma de 7 cores. Qual é o menor número de cartões que garante pelo menos dois da mesma cor?",
+        "explanation": "Sete podem ter cores diferentes; o oitavo repete uma cor.",
+        "hints": [
+          "Pense no maior total ainda sem atingir a quantidade desejada em nenhuma caixa.",
+          "Depois desse pior caso, um objeto extra força a repetição.",
+          "Sete podem ter cores diferentes; o oitavo repete uma cor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "gavetas-recuperacao-1-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:teto-da-media",
+        "prompt": "Distribuem-se 38 livros por 6 prateleiras. Alguma prateleira terá pelo menos quantos livros, na melhor garantia possível?",
+        "explanation": "Se todas tivessem no máximo 6, caberiam só 36; alguma tem ao menos 7.",
+        "hints": [
+          "Se todas as caixas tivessem pouco, qual seria o total máximo?",
+          "Divida o total pelo número de caixas e arredonde para cima.",
+          "Se todas tivessem no máximo 6, caberiam só 36; alguma tem ao menos 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "gavetas-recuperacao-1-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:classes-de-resto",
+        "prompt": "Qual é o menor número de inteiros escolhidos que garante dois com o mesmo resto na divisão por 8?",
+        "explanation": "Há 8 restos possíveis; 9 inteiros forçam coincidência.",
+        "hints": [
+          "Os restos possíveis funcionam como caixas.",
+          "Ao dividir por d, há d restos: de zero até d − 1.",
+          "Há 8 restos possíveis; 9 inteiros forçam coincidência."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "gavetas-recuperacao-2",
+    "version": 1,
+    "title": "Princípio das gavetas: novo encontro 2",
+    "skillId": "gavetas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "gavetas-recuperacao-2-1",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:garantia-simples",
+        "prompt": "Há 5 tipos de adesivo. Qual é o menor número de adesivos que garante pelo menos três do mesmo tipo?",
+        "explanation": "É possível ter 2 de cada tipo, total 10. O 11º força um terceiro.",
+        "hints": [
+          "Pense no maior total ainda sem atingir a quantidade desejada em nenhuma caixa.",
+          "Depois desse pior caso, um objeto extra força a repetição.",
+          "É possível ter 2 de cada tipo, total 10. O 11º força um terceiro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "gavetas-recuperacao-2-2",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:teto-da-media",
+        "prompt": "Dezessete pessoas entram em 4 salas. Qual é o maior número k para o qual se pode garantir pelo menos k pessoas em alguma sala?",
+        "explanation": "4 por sala somariam 16; uma sala tem pelo menos 5.",
+        "hints": [
+          "Se todas as caixas tivessem pouco, qual seria o total máximo?",
+          "Divida o total pelo número de caixas e arredonde para cima.",
+          "4 por sala somariam 16; uma sala tem pelo menos 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "gavetas-recuperacao-2-3",
+        "skillId": "gavetas",
+        "familyId": "gavetas:learn:classes-de-resto",
+        "prompt": "Os números de uma lista deixam apenas os restos 0, 2 ou 4 ao dividir por 6. Qual é o menor número de elementos da lista que garante dois com o mesmo resto?",
+        "explanation": "Só três classes são permitidas; quatro números forçam uma repetição.",
+        "hints": [
+          "Os restos possíveis funcionam como caixas.",
+          "Use somente as três classes de resto permitidas pela lista.",
+          "Só três classes são permitidas; quatro números forçam uma repetição."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

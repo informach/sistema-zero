@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "scope": "Python namespace and shared SDK backend, not runtime release",
+  "mp30Completed": false,
+  "qualification": {
+    "run": 47479195376,
+    "source": "0cd7eed26ed3dba0e87fe421eb6e9aedfd64391a",
+    "status": "success",
+    "files": 24,
+    "tests": 223,
+    "assertions": 6811,
+    "failed": 0,
+    "skipped": 0,
+    "types": ["core", "multiplayer-sim", "multiplayer-client", "studio"],
+    "biomeFiles": 21495
+  },
+  "browserQualification": {
+    "run": 47478759495,
+    "source": "29505550872baa02b36ec61358ea36c2bb7c1557",
+    "overall": "failure",
+    "failure": "Old test fixture returned array.push number under void|Promise<void>; fixed in final type qualification.",
+    "browserJobs": "success",
+    "chromium": 25,
+    "firefox": 20,
+    "webkit": 21,
+    "skippedFirefox": 1,
+    "pythonRuntimeProof": false
+  },
+  "cpython": {
+    "version": "3.14.2",
+    "namespaceUnitTests": 19,
+    "crossProcessRealSdkKernelProof": true,
+    "pyodideProof": false
+  },
+  "bootstrap": {
+    "characters": 448601,
+    "unchangedBudget": 450000,
+    "generatedBy": "official runner scripts, imported patch"
+  },
+  "sources": {
+    "packages/multiplayer-client/src/authoring/index.ts": "1d0c0a59c260aae76211a06234f8ec85e845c7d0",
+    "packages/multiplayer-client/src/authoring/session.ts": "f50174da2d41536bfd4ae6df38d0ccde9effe8bd",
+    "packages/multiplayer-client/src/authoring/state.ts": "7c4472b2d66edd95b028f3e3fd783c9155278e1f",
+    "packages/multiplayer-client/tests/support/authoring-session-fixture.ts": "6895d894de031143ab73814aa59552f7c77b41aa",
+    "packages/studio/e2e/multiplayer-native-game2d-host.spec.ts": "2683a8458f3a5e84f4aca0297e991dc02829d22a",
+    "packages/studio/e2e/multiplayer-simulator.spec.ts": "acfb69f0914048b4348db0d77362bfe5d1e7f58d",
+    "packages/studio/src/official-extensions/multiplayer/compiler/compiler.test.ts": "73f79f72b30dc243badce500c4bfebb4353f1b5c",
+    "packages/studio/src/official-extensions/multiplayer/preview/game2dBootstrap.generated.json": "940f494bf2963ff9d98f33af5265fae392020476",
+    "packages/studio/src/python/extensions/multiplayer/__tests__/harness.ts": "1df15aef30f94f227ad19ec11e827aa0a5a0400b",
+    "packages/studio/src/runtime/python/multiplayer/__tests__/authoring_bridge.py": "6881d05cd9c5a70e98e5acb16f59581aa048eb58",
+    "packages/studio/src/runtime/python/multiplayer/__tests__/authoring_test.py": "e9eb58c5e8eb60fb4116ce2e417cc852b2fd644e",
+    "packages/studio/src/runtime/python/multiplayer/authoring.py": "403b0f01b2b383d9771f2200a3a186e37b27be08",
+    "packages/studio/src/runtime/python/multiplayer/backend.test.ts": "675357dc810f78d8272b67b13b19a8d8214d5846",
+    "packages/studio/src/runtime/python/multiplayer/backend.ts": "977129d13deb49ef987158671e4be012f162d1f9",
+    "packages/studio/src/runtime/python/multiplayer/module.test.ts": "93d7c7cbfc7fbbaa42bcd991157890af2db10bbf",
+    "packages/studio/tests/pythonToolchain.ts": "12c9636205fabea1541b0715b2257f01da22f28f"
+  }
+}

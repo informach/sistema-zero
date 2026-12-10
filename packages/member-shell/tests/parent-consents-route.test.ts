@@ -18,7 +18,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1_800_000_000 },
+  regularSessionId: sessionId,
 }
 const review: ParentConsentReview = {
   selection: { profileId, purpose: 'live_camera', context: { kind: 'platform' } },
@@ -95,7 +95,7 @@ describe('parent consent BFF', () => {
   test('requires actual parent context and forbids both support modes and hybrid profile sessions', async () => {
     for (const user of [
       null,
-      { ...parent, kids: undefined },
+      { ...parent, regularSessionId: undefined },
       { ...parent, status: 'blocked' },
       {
         ...parent,
@@ -269,11 +269,7 @@ describe('parent consent BFF', () => {
       {
         ...parent,
         id: parentId.toUpperCase(),
-        kids: {
-          kind: 'parent',
-          sessionId: sessionId.toUpperCase(),
-          authenticatedAt: 1_800_000_000,
-        },
+        regularSessionId: sessionId.toUpperCase(),
       },
       receipt,
       201,

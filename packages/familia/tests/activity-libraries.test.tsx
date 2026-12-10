@@ -5,6 +5,7 @@ import type {
 } from '@sistemazero/core/activity-guidance'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { act } from 'react'
+import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import { GuideContent } from '../src/components/familia/learn/libraries/guide-panel'
 import { LibrariesClient } from '../src/components/familia/learn/libraries/libraries-client'
 import {
@@ -157,6 +158,45 @@ describe('o guia de mediação', () => {
     expect(screen.queryByLabelText('Ficha da atividade') === null).toBe(true)
   })
 
+  test('mostra o guia inline e a prática do desafio sem pressupor projeto ou Estúdio', () => {
+    render(
+      <GuideContent
+        guide={{
+          ...guide,
+          homeGuidance: ['Deixe a criança experimentar e contar como escolheu a ordem.'],
+          playtestProcedure: [],
+          variants: [
+            {
+              variantId: VARIANT,
+              title: 'Organizar uma criação',
+              modality: 'interactive',
+              format: 'solve',
+              tool: null,
+              devices: ['desktop', 'tablet'],
+              estimatedMinutes: 10,
+              authorialContribution: 'Planejar e revisar uma sequência de ações.',
+              requiredChanges: [],
+              prerequisites: [],
+              supports: [],
+              alternatives: [],
+              steps: [{ title: 'Organizar os passos', kind: 'interactive' }],
+            },
+          ],
+        }}
+      />,
+    )
+    expect(screen.getByText('Como mediar este desafio')).toBeTruthy()
+    expect(
+      screen.getByText('Deixe a criança experimentar e contar como escolheu a ordem.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(/Resolver um desafio · Desafio interativo · cerca de 10 min/),
+    ).toBeTruthy()
+    expect(screen.getByText('O que a criança pratica')).toBeTruthy()
+    expect(screen.getByText('Planejar e revisar uma sequência de ações.')).toBeTruthy()
+    expect(screen.queryByText('O que a criança constrói') === null).toBe(true)
+  })
+
   test('com ficha: nível com a referência BNCC, idade como sugestão, áreas e códigos separados', () => {
     render(
       <GuideContent
@@ -286,6 +326,80 @@ afterEach(() => {
 })
 
 describe('a aba das bibliotecas de um filho', () => {
+  test('pela faixa do filho, no servidor: da faixa (com as livres), os desafios e todas', async () => {
+    install({})
+    const base = globalThis.fetch
+    const item = (id: string, title: string, ageBand: string | null) => ({
+      activityId: id,
+      revisionId: REVISION,
+      number: 1,
+      title,
+      publishedAt: '2026-12-01T12:00:00.000Z',
+      variants: [{ id: VARIANT, title: 'Completar a regra' }],
+      levels: null,
+      ageBand,
+      learningArea: 'matematica',
+    })
+    const all = [
+      item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', 'Loja de balas', 'explorador'),
+      item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', 'Loja de figurinhas', 'construtor'),
+      item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3', 'Sem faixa', null),
+    ]
+    const asked: string[] = []
+    globalThis.fetch = Object.assign(
+      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const path = String(input)
+        // Só a faixa do filho escolhido (o resumo dele), nunca o de todos os filhos.
+        if (path === '/api/familia/children-stats') throw new Error('não deveria ler todos')
+        if (path === `/api/familia/children/${THEO.id}/dashboard`)
+          return Response.json(parentDashboardFixture(THEO.id))
+        if (path.includes('libraryId=')) {
+          const query = new URL(path, 'http://familia.test').searchParams
+          const band = query.get('band'),
+            mode = query.get('bandMode')
+          asked.push(`${band ?? '-'}:${mode ?? '-'}`)
+          // O servidor filtra: "faixa" = a faixa e as livres; "desafio" = só a faixa pedida.
+          const items = all.filter((activity) =>
+            !band
+              ? true
+              : mode === 'faixa'
+                ? activity.ageBand === band || activity.ageBand === null
+                : activity.ageBand === band,
+          )
+          return Response.json({
+            kind: 'activities',
+            libraryId: LIBRARY,
+            page: { items, nextCursor: null, hasMore: false },
+          })
+        }
+        return base(input, init)
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+    render(
+      <LibrariesClient
+        viewerId={VIEWER}
+        kids={[THEO]}
+        child={THEO}
+        areaNames={{ matematica: 'Matemática' }}
+      />,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
+    expect(await screen.findByText('Loja de balas')).toBeTruthy()
+    expect(screen.getByText('Matemática · Explorador')).toBeTruthy()
+    expect(screen.getByText('Sem faixa')).toBeTruthy()
+    expect(screen.queryByText('Loja de figurinhas') === null).toBe(true)
+    expect(screen.getByRole('group', { name: 'Quais atividades mostrar' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Desafios' }))
+    expect(await screen.findByText('Loja de figurinhas')).toBeTruthy()
+    expect(screen.getByText('Desafio')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Todas as atividades' }))
+    expect(await screen.findByText('Loja de balas')).toBeTruthy()
+    expect(screen.getByText('Loja de figurinhas')).toBeTruthy()
+    // A primeira leitura já veio filtrada (esperou a faixa): a lista nunca encolhe.
+    expect(asked).toEqual(['explorador:faixa', 'construtor:desafio', '-:-'])
+  })
+
   test('abre a biblioteca, lê o guia e sugere sem escolher a variante', async () => {
     install({})
     render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)

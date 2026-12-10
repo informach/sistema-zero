@@ -1,3 +1,5 @@
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { resolveStudioProjectCapabilities } from '@sistemazero/core/studio/project-capabilities'
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import type { PythonProjectDocument } from '../../core/editableProject'
@@ -36,13 +38,37 @@ export function pythonRaylibSwapRival(
  * the code still imports it, or swapping Raylib 3D for Raylib 2D while the code calls a 3D
  * function (it would fail with Raylib 2D). The panel prepares the analysis from this answer.
  */
+/**
+ * O complemento Multiplayer não fica no catálogo da loja (`PYTHON_EXTENSIONS`): ele só entra
+ * junto de um motor (composição da MP-02) e quando a release o declara (capacidades abaixo).
+ */
+export const PYTHON_MULTIPLAYER_EXTENSION = Object.freeze({
+  id: 'multiplayer',
+  version: MULTIPLAYER_AUTHORING_VERSION,
+})
+function isPythonMultiplayer(extension: { id: string; version: string }) {
+  return (
+    extension.id === PYTHON_MULTIPLAYER_EXTENSION.id &&
+    extension.version === PYTHON_MULTIPLAYER_EXTENSION.version
+  )
+}
+
 export function pythonExtensionCodeCheck(
   installed: readonly { id: string }[],
   extension: { id: string },
   action: 'install' | 'remove',
   activePintaScene?: ReturnType<typeof supportsPythonPintaScenes>,
-): 'turtle' | 'pgzero' | 'pygame' | 'raylib-remove' | 'raylib-to-2d' | 'pinta-removal' | null {
+):
+  | 'turtle'
+  | 'pgzero'
+  | 'pygame'
+  | 'multiplayer'
+  | 'raylib-remove'
+  | 'raylib-to-2d'
+  | 'pinta-removal'
+  | null {
   if (action === 'remove') {
+    if (extension.id === 'multiplayer') return 'multiplayer'
     if (extension.id === TURTLE_EXTENSION.id) return 'turtle'
     if (extension.id === PGZERO_EXTENSION.id) return 'pgzero'
     if (extension.id === PYGAME_EXTENSION.id) return 'pygame'
@@ -80,7 +106,8 @@ export function pythonExtensionInstallIssue(
   if (
     !PYTHON_EXTENSIONS.some(
       (item) => item.id === extension.id && item.version === extension.version,
-    )
+    ) &&
+    !isPythonMultiplayer(extension)
   )
     return 'Esta extensão Python ainda não está disponível.'
   const swapped = pythonRaylibSwapRival(project.installedExtensions, extension)
@@ -96,6 +123,15 @@ export function pythonExtensionInstallIssue(
     const name = (id: string) => PYTHON_EXTENSIONS.find((item) => item.id === id)?.name ?? id
     return `${name(canvasRival.id)} e ${name(extension.id)} usam a mesma tela: remova ${name(canvasRival.id)} antes de instalar ${name(extension.id)}.`
   }
+  // A tela compartilhada vem antes da regra de composição: é a instrução que a criança entende,
+  // e a composição não deve citar o Multiplayer (oculto) para quem nem o instalou.
+  const composition = inspectExtensionRoles([
+    ...project.installedExtensions
+      .filter((item) => item.id !== extension.id && item.id !== swapped?.id)
+      .map((item) => item.id),
+    extension.id,
+  ])
+  if (!composition.ok) return composition.diagnostics.map((issue) => issue.message).join(' ')
   if (!environment) return 'O ambiente Python ainda não está disponível nesta página.'
   if (allowedIds && !allowedIds.includes(extension.id))
     return 'Esta ferramenta não está liberada nesta tarefa.'
@@ -132,6 +168,7 @@ export function pythonExtensionInstallIssue(
 }
 
 function extensionName(id: string) {
+  if (id === PYTHON_MULTIPLAYER_EXTENSION.id) return 'Multiplayer'
   return PYTHON_EXTENSIONS.find((item) => item.id === id)?.name ?? id
 }
 
@@ -192,6 +229,15 @@ export async function changePythonExtension(options: {
       )
       if (issue) throw new Error(issue)
     }
+    if (action === 'remove') {
+      const composition = inspectExtensionRoles(
+        expected.installedExtensions
+          .filter((item) => item.id !== extension.id)
+          .map((item) => item.id),
+      )
+      if (!composition.ok)
+        throw new Error(composition.diagnostics.map((issue) => issue.message).join(' '))
+    }
     // Host policy callbacks may synchronously replace the project or its writer.
     if (
       retired ||
@@ -220,6 +266,7 @@ export async function changePythonExtension(options: {
       check === 'turtle' ||
       check === 'pgzero' ||
       check === 'pygame' ||
+      check === 'multiplayer' ||
       check === 'pinta-removal'
     ) {
       if (!options.analysis || !(removalPolicy ?? initialPolicy).environment)
@@ -232,39 +279,52 @@ export async function changePythonExtension(options: {
       current()
       const label = extensionName(check === 'pinta-removal' ? RAYLIB_2D_EXTENSION.id : extension.id)
       const modules =
-        check === 'turtle'
-          ? ['turtle', 'formas_do_pinta']
-          : check === 'pgzero'
-            ? [
-                'pgzero',
-                'pgzrun',
-                'pygame',
-                ...(activePintaScene === extension.id ? ['pinta'] : []),
-              ]
-            : check === 'pinta-removal'
-              ? ['pinta']
-              : ['pygame', 'pinta']
+        check === 'multiplayer'
+          ? ['sistema_zero', 'sistema_zero.multiplayer', 'sz']
+          : check === 'turtle'
+            ? ['turtle', 'formas_do_pinta']
+            : check === 'pgzero'
+              ? [
+                  'pgzero',
+                  'pgzrun',
+                  'pygame',
+                  ...(activePintaScene === extension.id ? ['pinta'] : []),
+                ]
+              : check === 'pinta-removal'
+                ? ['pinta']
+                : ['pygame', 'pinta']
       let references: Awaited<ReturnType<typeof inspectPythonReferences>>
       try {
         const implicit =
-          check === 'pgzero'
-            ? await import('./pgzero/catalog').then(({ PGZERO_BUILTINS }) => ({
+          check === 'multiplayer'
+            ? {
+                // `sz` é fornecido pelo complemento sem import e reservado em todo arquivo
+                // que o compilador lê: qualquer uso impede a remoção.
                 provided: {
-                  provider: 'pgzero',
-                  names: [...PGZERO_BUILTINS.keys()],
-                  handlers: [
-                    'draw',
-                    'update',
-                    'on_key_down',
-                    'on_key_up',
-                    'on_mouse_down',
-                    'on_mouse_up',
-                    'on_mouse_move',
-                    'on_music_end',
-                  ],
+                  provider: 'multiplayer',
+                  names: ['sz'],
+                  handlers: [],
+                  everywhere: true as const,
                 },
-              }))
-            : {}
+              }
+            : check === 'pgzero'
+              ? await import('./pgzero/catalog').then(({ PGZERO_BUILTINS }) => ({
+                  provided: {
+                    provider: 'pgzero',
+                    names: [...PGZERO_BUILTINS.keys()],
+                    handlers: [
+                      'draw',
+                      'update',
+                      'on_key_down',
+                      'on_key_up',
+                      'on_mouse_down',
+                      'on_mouse_up',
+                      'on_mouse_move',
+                      'on_music_end',
+                    ],
+                  },
+                }))
+              : {}
         current()
         references = await inspectPythonReferences(expected, options.analysis, current, {
           modules,

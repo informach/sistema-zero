@@ -153,6 +153,30 @@ describe('buscar e converter os desenhos', () => {
     ])
   })
 
+  test('revisão do C2b: a vaga cuja cópia não veio fica vazia com o aviso; as outras abrem', async () => {
+    const out = await loadLessonArt(
+      async () => ({
+        slots: [
+          { name: 'minha-chave', mode: 'add', replaces: null, asset: wire },
+          { name: 'meu-farol', mode: 'replace', replaces: 'farol', asset: null, unavailable: true },
+          { name: 'meu-mar', mode: 'add', replaces: null, asset: null },
+        ],
+      }),
+      async () => ({ dataUrl: DESENHO, width: 64, height: 64 }),
+    )
+    expect(out.failed).toBe(true)
+    expect(out.slots).toEqual([
+      {
+        name: 'minha-chave',
+        mode: 'add',
+        replaces: null,
+        image: { dataUrl: DESENHO, width: 64, height: 64 },
+      },
+      { name: 'meu-farol', mode: 'replace', replaces: 'farol', image: null },
+      { name: 'meu-mar', mode: 'add', replaces: null, image: null },
+    ])
+  })
+
   test('leitura que falha não derruba nada: sem vagas e com o aviso', async () => {
     const out = await loadLessonArt(async () => {
       throw { status: 503, code: 'X', message: 'fora' }

@@ -36,7 +36,7 @@ describe('P1-09: modelo da tela de bolsas', () => {
     }
     expect(programInput({ ...base, preset: 'plan' }).renewal).toEqual({ kind: 'none' })
     expect(scopeLabel(programInput({ ...base, preset: 'plan' }).scope)).toBe(
-      'Jornada, ferramentas · até 2 perfis · 6 meses',
+      'Trilhas, ferramentas · até 2 perfis · 6 meses',
     )
   })
 

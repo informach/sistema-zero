@@ -209,15 +209,12 @@ export const OBSERVATION_LABELS = {
 export const SCOPE_LABELS = { artifact: 'No projeto', creator_action: 'Ação da criança' } as const
 export const VERIFICATION_LABELS = {
   native_check: 'Conferência automática',
+  interactive_check: 'Conferência da resposta interativa',
   editorial_observation: 'Observação da equipe',
 } as const
 
-export type DeepMutable<T> =
-  T extends ReadonlyArray<infer U>
-    ? DeepMutable<U>[]
-    : T extends object
-      ? { -readonly [K in keyof T]: DeepMutable<T[K]> }
-      : T
+/** Preserva a forma das tuplas (como as dependências entre dois passos) e dos arrays. */
+export type DeepMutable<T> = T extends object ? { -readonly [K in keyof T]: DeepMutable<T[K]> } : T
 export type EditableDraft = DeepMutable<ActivityDraftContent>
 export type EditableVariant = EditableDraft['variants'][number]
 export type EditableStep = EditableVariant['steps'][number]
@@ -285,13 +282,14 @@ export function removeCriterion(draft: EditableDraft, criterionId: string): Edit
   })
 }
 
-export function newVariant(): EditableVariant {
+export function newVariant(modality: 'project' | 'interactive' = 'project'): EditableVariant {
   return {
     id: newRequestId(),
     title: '',
     audience: 'home',
     devices: ['desktop'],
-    format: null,
+    format: modality === 'interactive' ? 'solve' : null,
+    ...(modality === 'interactive' ? { modality } : {}),
     authorialContribution: '',
     requiredChanges: [],
     baseline: null,

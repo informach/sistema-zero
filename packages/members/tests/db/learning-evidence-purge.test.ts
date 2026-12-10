@@ -52,13 +52,17 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
     // O journal do drizzle mora no schema `drizzle`: sem apagá-lo junto, a volta
     // seguinte encontra `members_migrations` e recusa recriar a tabela.
     await sql.unsafe('drop schema if exists drizzle cascade')
+    // Uma transação por migration, como o migrador oficial: a 0285 trava as tabelas com
+    // `LOCK ... NOWAIT`, que o Postgres só aceita dentro de um bloco de transação.
     for (const migration of readMigrationFiles({
       migrationsFolder: resolve(
         import.meta.dir,
         '../../src/infrastructure/persistence/drizzle/migrations',
       ),
     }))
-      for (const statement of migration.sql) if (statement.trim()) await sql.unsafe(statement)
+      await sql.begin(async (tx) => {
+        for (const statement of migration.sql) if (statement.trim()) await tx.unsafe(statement)
+      })
   }, 60_000)
   afterAll(async () => {
     await connection?.close()

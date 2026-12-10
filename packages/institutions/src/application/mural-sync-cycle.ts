@@ -10,8 +10,8 @@ export interface MuralSyncCycleHandle {
 }
 
 /**
- * O ciclo da sincronização do mural (lote 17, seção 2.4 do contrato), no molde do
- * `courtesy-cycle.ts`: a primeira volta 30 s depois do boot e depois a cada `intervalMs` (5 min
+ * O ciclo da sincronização do mural (lote 17, seção 2.4 do contrato), no molde do antigo
+ * `courtesy-cycle.ts` (saiu no E1): a primeira volta 30 s depois do boot e depois a cada `intervalMs` (5 min
  * por padrão, `MURAL_SYNC_INTERVAL_MS`; `0` desliga). Cada volta é
  * `InstitutionMuralService.runCycle`, sob o lock de SESSÃO entre réplicas: empurra ao hub toda
  * instituição fora de `preparando` com o pedido de sincronização pendente (o empurrão depois de

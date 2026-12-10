@@ -166,6 +166,12 @@ export interface ProjectAsset {
    * o da vaga, e quem muda o desenho é o Pinta da aula.
    */
   source: 'upload' | 'library' | 'lesson-art'
+  /**
+   * `microphone` (07/12/2026): o som que a criança gravou no gravador do Estúdio (as falas da
+   * Cena Viva). Só em `kind: 'audio'`. A marca segue o som quando a criança o renomeia, e os
+   * servidores recusam tornar público um projeto com ela (`core/studio/recorded-voice`).
+   */
+  capture?: 'microphone'
   /** Quando veio da biblioteca embutida (starter pack) ou da pessoal (`personal:<id>`). */
   libId?: string
   /**
@@ -649,6 +655,8 @@ export function sanitizeProjectAssets(
       kind,
       dataUrl: a.dataUrl,
       source,
+      // A marca da fala gravada (só em som): é o único sinal da voz da criança que o servidor lê.
+      ...(kind === 'audio' && a.capture === 'microphone' ? { capture: 'microphone' as const } : {}),
       ...(pintaImage ? { pintaImage } : {}),
       ...(regional ? { regional } : {}),
     }

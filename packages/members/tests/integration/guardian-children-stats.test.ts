@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { projectKidsJourney } from '@sistemazero/core/journey'
-import { kidsJourneyInput } from '../../../core/tests/fixtures/kids-journey'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { parentDashboardFixture } from '../../../core/tests/fixtures/parent-dashboard'
 import { GetGuardianChildrenStatsService } from '../../src/application/children-stats/get-guardian-children-stats.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
@@ -9,14 +8,23 @@ import { ParentAuthorityUnavailableError } from '../../src/domain/parent-control
 import type { GuardianDashboardFacts } from '../../src/domain/ports/guardian-dashboard-reader.port'
 import { buildApp } from '../helpers'
 
+/** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
+const CHILD_TRACKS = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [],
+  challenges: null,
+  free: [],
+  allAges: [],
+  review: [],
+} satisfies LearnerTracksView
+
 const token = 'guardian-children-stats-test-token'
 const actor = { userId: randomUUID(), sessionId: randomUUID() }
 const headers = {
   'x-internal-token': token,
   'x-auth-user-id': actor.userId,
   'x-auth-user-status': 'active',
-  'x-auth-kids-context': 'parent',
-  'x-auth-kids-session-id': actor.sessionId,
+  'x-auth-regular-session-id': actor.sessionId,
 }
 
 test('rota antiga sem fonte parental atual é indisponível, nunca financeiro vazio autorizado', async () => {
@@ -56,15 +64,12 @@ function fixture() {
           }
         },
       },
+      tracks: { forChild: async () => CHILD_TRACKS },
       reader: {
         async read(authorization): Promise<GuardianDashboardFacts> {
           afterRead()
           return {
             profileId: authorization.profileId,
-            journey: {
-              journey: projectKidsJourney(kidsJourneyInput({ policyVersion: 1 })),
-              milestones: [],
-            },
             gamification: null,
             badgesCount: 3,
             coursesInProgress: 2,
@@ -150,7 +155,8 @@ test('sessão infantil, híbrida, suporte e repetição não alcançam fonte par
   }
   const ctx = fixture()
   expect((await ctx.read(`${actor.userId},${actor.userId}`)).status).toBe(400)
-  expect((await ctx.read(actor.userId, {}, 'adult')).status).toBe(403)
+  // A área adulta é recusada pela própria rota (o acompanhamento parental é só do público infantil).
+  expect((await ctx.read(actor.userId, {}, 'adult')).status).toBe(400)
   expect((await ctx.read(`${actor.userId},wrong`)).status).toBe(400)
   expect(ctx.calls).toHaveLength(0)
 })

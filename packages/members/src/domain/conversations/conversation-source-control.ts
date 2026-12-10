@@ -60,3 +60,11 @@ export class ConversationSourceUnavailableError extends DomainError {
     super('Os recados estão temporariamente indisponíveis para alterações. Tente novamente.')
   }
 }
+/**
+ * Virada, lote V3b: a purga legada da conta apaga `teacher_threads`. O gatilho por comando
+ * (`guard_legacy_conversation_source`, 0194/0213) só deixa passar no `legacy`, ou no `canonical`
+ * com a intenção da remoção adulta, que a purga nunca grava. Sem a linha de controle, também recusa.
+ */
+export function legacyConversationPurgeRefused(mode: string | null): boolean {
+  return mode !== 'legacy'
+}

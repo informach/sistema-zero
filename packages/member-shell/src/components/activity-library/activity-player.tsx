@@ -26,6 +26,7 @@ import {
 import { createMeasurementQueue, createStepTimer } from '../../lib/activity-measurement'
 import type { TrainingRound } from '../../lib/training-round'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
+import { ActivityInteractiveWorkspace } from './activity-interactive-workspace'
 import {
   type ActivityPlayerApi,
   ActivityRequestError,
@@ -114,6 +115,8 @@ function missingText(
       return criterion ? `Conte se conseguiu: ${criterion}` : 'Conte como foi a atividade.'
     case 'authorized_confirmation':
       return 'Um profissional precisa confirmar esta parte.'
+    case 'interactive_response':
+      return 'Resolva a atividade e confira sua resposta.'
   }
 }
 
@@ -209,7 +212,13 @@ export function ActivityPlayer({
   const [withSupport, setWithSupport] = useState(false)
   const [reflection, setReflection] = useState('')
   const [chosenStatements, setChosenStatements] = useState<readonly string[]>([])
+  const [interactionDirty, setInteractionDirty] = useState(false)
+  const [versionConflict, setVersionConflict] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
   const attempt = view.attempt
+  const interactive = view.content.modality === 'interactive'
+  const phaseLabel = (phase: Phase) =>
+    interactive && phase === 'build' ? 'Resolver' : PHASE_LABEL[phase]
   const open = OPEN.includes(attempt.state)
   const firstPending = view.steps.find((step) => !step.done)?.stepId ?? view.steps[0]?.stepId ?? ''
   const [current, setCurrent] = useState(firstPending)
@@ -228,9 +237,11 @@ export function ActivityPlayer({
     try {
       const next = await work()
       setView(next)
+      setVersionConflict(false)
       if (success) setMessage({ tone: 'info', text: success })
       return next
     } catch (error) {
+      if (error instanceof ActivityRequestError && error.status === 409) setVersionConflict(true)
       setMessage({
         tone: 'error',
         text:
@@ -251,9 +262,11 @@ export function ActivityPlayer({
     [view.missing],
   )
   const chip =
-    open && attempt.state !== 'paused' && readyToPlay
+    !interactive && open && attempt.state !== 'paused' && readyToPlay
       ? 'Pronta para jogar'
-      : STATE_LABEL[attempt.state]
+      : interactive && (attempt.state === 'created' || attempt.state === 'in_progress')
+        ? 'Em andamento'
+        : STATE_LABEL[attempt.state]
 
   const onRevision = useCallback((stepId: string, revision: SavedProject) => {
     setSaved((all) => ({ ...all, [stepId]: revision }))
@@ -326,7 +339,13 @@ export function ActivityPlayer({
     steps: view.content.steps.flatMap((item, index) => {
       const entry = view.steps.find((candidate) => candidate.stepId === item.id)
       return PHASE_OF[entry?.stage ?? 'create'] === phase
-        ? [{ item, index, done: entry?.done ?? false }]
+        ? [
+            {
+              item,
+              index,
+              done: entry?.done === true && !(interactionDirty && item.id === current),
+            },
+          ]
         : []
     }),
   })).filter((group) => group.steps.length > 0)
@@ -341,11 +360,13 @@ export function ActivityPlayer({
   const stepMissing = view.missing.find((item) => item.stepId === current)
   const guidance = !open
     ? null
-    : stepMissing
-      ? missingText(view, stepMissing)
-      : progress?.done
-        ? 'Esta etapa já está feita.'
-        : null
+    : interactionDirty
+      ? 'Confira a resposta que você mudou.'
+      : stepMissing
+        ? missingText(view, stepMissing)
+        : progress?.done
+          ? 'Esta etapa já está feita.'
+          : null
   const statements = workspace?.kind === 'reflection' ? (workspace.statements ?? []) : []
   const reflectionStatement = [
     ...statements.filter((item) => chosenStatements.includes(item)),
@@ -361,7 +382,14 @@ export function ActivityPlayer({
     <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
       <header className="flex flex-wrap items-center gap-3">
         <div className="flex flex-col">
-          <h1 id="atividade-titulo" className="text-2xl font-semibold">
+          <h1
+            id="atividade-titulo"
+            className={
+              interactive
+                ? 'sz-display text-3xl font-bold leading-tight sm:text-4xl'
+                : 'text-2xl font-semibold'
+            }
+          >
             {view.activityTitle}
           </h1>
           {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
@@ -377,7 +405,8 @@ export function ActivityPlayer({
           {open ? (
             <Button
               variant="outline"
-              disabled={busy}
+              className={interactive ? 'min-h-11 rounded-full px-4' : undefined}
+              disabled={busy || (interactionDirty && attempt.state !== 'paused')}
               onClick={() =>
                 run(() =>
                   attempt.state === 'paused'
@@ -410,6 +439,28 @@ export function ActivityPlayer({
           {message.text}
         </p>
       ) : null}
+      {interactive && versionConflict ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-4">
+          <p className="min-w-0 flex-1 text-sm">
+            O andamento mudou em outra tela. Atualize para continuar. Se mudou a resposta aqui, use
+            a opção de carregar a resposta guardada no desafio.
+          </p>
+          <Button
+            className="min-h-11 rounded-full px-4"
+            variant="outline"
+            disabled={busy || interactionDirty}
+            onClick={async () => {
+              const next = await run(() => api.get(attempt.id))
+              if (next) {
+                setReloadKey((value) => value + 1)
+                setInteractionDirty(false)
+              }
+            }}
+          >
+            Atualizar andamento
+          </Button>
+        </div>
+      ) : null}
 
       <nav aria-label="Etapas da atividade" className="flex flex-col gap-2">
         <ol className="flex flex-wrap gap-2">
@@ -422,10 +473,11 @@ export function ActivityPlayer({
                 <button
                   type="button"
                   aria-current={group === currentPhase ? 'step' : undefined}
-                  className="min-h-11 rounded-full border border-border px-4 py-2 text-left text-sm aria-[current=step]:font-semibold"
+                  disabled={busy || interactionDirty}
+                  className="min-h-11 rounded-full border border-border bg-card px-4 py-2 text-left text-sm aria-[current=step]:border-primary aria-[current=step]:bg-primary aria-[current=step]:font-semibold aria-[current=step]:text-primary-foreground disabled:opacity-60"
                   onClick={() => target && setCurrent(target.item.id)}
                 >
-                  {index + 1}. {PHASE_LABEL[group.phase]}
+                  {index + 1}. {phaseLabel(group.phase)}
                   {only ? `: ${only.item.title}` : ''}
                   {done ? ' (feito)' : ''}
                 </button>
@@ -436,13 +488,14 @@ export function ActivityPlayer({
         {currentPhase && currentPhase.steps.length > 1 ? (
           <ol
             className="flex flex-wrap gap-2"
-            aria-label={`Passos de ${PHASE_LABEL[currentPhase.phase]}`}
+            aria-label={`Passos de ${phaseLabel(currentPhase.phase)}`}
           >
             {currentPhase.steps.map((entry, index) => (
               <li key={entry.item.id}>
                 <button
                   type="button"
                   aria-current={entry.item.id === current ? 'step' : undefined}
+                  disabled={busy || interactionDirty}
                   className="min-h-11 rounded-full px-3 py-2 text-left text-sm underline-offset-4 aria-[current=step]:font-semibold aria-[current=step]:underline"
                   onClick={() => setCurrent(entry.item.id)}
                 >
@@ -456,9 +509,17 @@ export function ActivityPlayer({
       </nav>
 
       {step && progress ? (
-        <div className="flex flex-col gap-3 rounded-3xl border border-border p-4">
-          <h2 className="text-lg font-semibold">{step.title}</h2>
-          {guidance ? (
+        <div
+          className={
+            interactive
+              ? 'kids-carta flex min-w-0 flex-col gap-5 rounded-3xl bg-card p-4 text-card-foreground sm:p-7'
+              : 'flex flex-col gap-3 rounded-3xl border border-border p-4'
+          }
+        >
+          <h2 className={interactive ? 'sz-display text-2xl font-bold' : 'text-lg font-semibold'}>
+            {step.title}
+          </h2>
+          {guidance && workspace?.kind !== 'interactive' ? (
             <div
               className="flex flex-wrap items-center gap-3 rounded-2xl bg-muted/40 p-3"
               data-activity-guidance
@@ -473,14 +534,39 @@ export function ActivityPlayer({
               <ZappyOuvirButton textos={[guidance]} rotulo="Ouvir o que falta" />
             </div>
           ) : null}
-          <a
-            className="text-sm underline"
-            href={api.materialUrl(attempt.id, step.learnerDocument.materialId)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Ver as instruções desta etapa
-          </a>
+          {step.learnerDocument ? (
+            <a
+              className="text-sm underline"
+              href={api.materialUrl(attempt.id, step.learnerDocument.materialId)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ver as instruções desta etapa
+            </a>
+          ) : null}
+
+          {workspace?.kind === 'interactive' ? (
+            <ActivityInteractiveWorkspace
+              key={`${attempt.id}:${step.id}:${reloadKey}`}
+              attemptId={attempt.id}
+              stepId={step.id}
+              expectedVersion={attempt.version}
+              interaction={workspace.interaction}
+              response={view.interactions?.find((item) => item.stepId === step.id)}
+              api={api}
+              readOnly={!open || attempt.state === 'paused'}
+              feedbackMode={
+                view.content.interactionPolicy?.mode === 'assessment' &&
+                attempt.state !== 'completed'
+                  ? 'after_finish'
+                  : 'immediate'
+              }
+              busy={busy}
+              onView={setView}
+              onBusy={setBusy}
+              onDirty={setInteractionDirty}
+            />
+          ) : null}
 
           {workspace?.kind === 'project' ? (
             <>
@@ -623,7 +709,9 @@ export function ActivityPlayer({
               <label className="flex flex-col gap-1 text-sm">
                 {statements.length
                   ? 'Ou conte com as suas palavras (pode ser curto)'
-                  : 'Conte o que você criou e o que mudou (pode ser curto)'}
+                  : interactive
+                    ? 'Conte como você pensou (pode ser curto)'
+                    : 'Conte o que você criou e o que mudou (pode ser curto)'}
                 <textarea
                   className="min-h-24 rounded-2xl border border-border p-3"
                   maxLength={
@@ -693,7 +781,9 @@ export function ActivityPlayer({
       ) : null}
 
       {open ? (
-        <footer className="flex flex-col gap-2 rounded-3xl border border-border p-4">
+        <footer
+          className={`flex flex-col gap-3 rounded-3xl border border-border p-4 ${interactive ? 'bg-card sm:p-6' : ''}`}
+        >
           {view.missing.length ? (
             <>
               <h2 className="text-base font-semibold">Ainda falta</h2>
@@ -704,11 +794,18 @@ export function ActivityPlayer({
               </ul>
             </>
           ) : (
-            <p className="text-sm">Tudo pronto. Você pode concluir a atividade.</p>
+            <p className="text-sm">
+              {interactionDirty
+                ? 'Guarde a resposta que você mudou antes de concluir.'
+                : 'Tudo pronto. Você pode concluir a atividade.'}
+            </p>
           )}
           <div className="flex flex-wrap gap-2">
             <Button
-              disabled={busy || view.missing.length > 0}
+              className={interactive ? 'min-h-12 rounded-full px-5' : undefined}
+              disabled={
+                busy || interactionDirty || attempt.state === 'paused' || view.missing.length > 0
+              }
               onClick={() =>
                 run(() => api.complete(attempt.id, attempt.version), 'Atividade concluída.')
               }
@@ -717,7 +814,8 @@ export function ActivityPlayer({
             </Button>
             <Button
               variant="outline"
-              disabled={busy}
+              className={interactive ? 'min-h-11 rounded-full px-4' : undefined}
+              disabled={busy || interactionDirty}
               onClick={async () => {
                 const next = await run(() => api.restart(attempt.id, attempt.version))
                 if (next) onRestarted?.(next.attempt.id)
@@ -730,7 +828,9 @@ export function ActivityPlayer({
       ) : (
         <p role="status" className="rounded-3xl border border-border p-4 text-sm">
           {attempt.state === 'completed'
-            ? 'Você concluiu esta atividade. O projeto continua guardado.'
+            ? interactive
+              ? 'Você concluiu esta atividade. Suas respostas continuam guardadas.'
+              : 'Você concluiu esta atividade. O projeto continua guardado.'
             : attempt.state === 'closed_pending_validation'
               ? 'Esta atividade ficou guardada esperando a confirmação de um profissional.'
               : 'Esta tentativa foi encerrada. O que você fez continua guardado.'}

@@ -6,6 +6,7 @@ import {
   ASSIGNMENT_STATE_ISSUES,
   type AssignmentAccess,
   type AssignmentDetailView,
+  type AssignmentKind,
   type AssignmentLessonProgress,
   type AssignmentListState,
   type AssignmentOptionsView,
@@ -16,7 +17,6 @@ import {
   assignmentAccessFor,
   assignmentDone,
   assignmentGradingAllowed,
-  assignmentKindFor,
   assignmentLateResult,
   assignmentLateWindowOpen,
   assignmentPassCheck,
@@ -59,12 +59,10 @@ import {
   type AssignmentSystemRepository,
   type AssignmentTenantRepository,
   assignmentRetryDelayMs,
-  type ChildReach,
   type DraftChanges,
   LessonSetUnavailableError,
   lessonSetFrom,
   lessonSetsFrom,
-  PlanAlreadyOpenError,
   snapshotOf,
 } from '../domain/assignment'
 import { InstitutionNotFoundError } from '../domain/institution'
@@ -88,8 +86,10 @@ const MESSAGES = {
   linkUpstream:
     'Não foi possível conferir o seu vínculo com a instituição agora. Tente de novo em instantes.',
   passedTask: 'Esta tarefa já foi passada.',
-  passedPlan: 'Este plano já foi combinado.',
 } as const
+
+/** E1: o serviço só grava tarefa (o plano combinado da clínica e da parceira saiu). */
+const TASK: AssignmentKind = 'tarefa'
 
 /** O resumo de uma volta do ciclo (sem ids de perfil: vai ao log). */
 export interface AssignmentCycleRun {
@@ -121,12 +121,7 @@ interface ActorContext {
 
 function scopeFilter(access: AssignmentAccess, actor: AssignmentActor): AssignmentScopeFilter {
   if (access.scope === 'proprias') return { scope: 'proprias', userId: actor.userId }
-  if (access.scope === 'atendidas') return { scope: 'atendidas', userId: actor.userId }
   return { scope: 'todas' }
-}
-
-function childReach(access: AssignmentAccess, actor: AssignmentActor): ChildReach {
-  return { professionalUserId: access.scope === 'atendidas' ? actor.userId : null }
 }
 
 function dateOrNull(value: string | null): Date | null {
@@ -142,7 +137,7 @@ function endedCutoff(a: AssignmentRecord, fallback: Date): Date {
 
 /**
  * As crianças que a vista mostra (4.3): as ativas e, na escola, quem saiu com o resultado já
- * gravado ("saiu da escola"); na clínica e na parceira, quem saiu some da vista.
+ * gravado ("saiu da escola"). (Na clínica e na parceira antigas, quem saiu sumia da vista.)
  */
 function visibleRecipients(
   aggregate: AssignmentAggregate,
@@ -424,19 +419,16 @@ export class InstitutionAssignmentService {
       })
       throw new UpstreamUnavailableError(MESSAGES.lessonSetsUpstream)
     }
-    const children = await ctx.repo.assignableChildren(
-      childReach(ctx.access, actor),
-      ASSIGNMENT_CHILDREN_LIST_MAX,
-    )
+    const children = await ctx.repo.assignableChildren(ASSIGNMENT_CHILDREN_LIST_MAX)
     return {
-      kind: assignmentKindFor(ctx.institution.kind),
+      kind: TASK,
       lessonSets,
       children,
       gradingAllowed: assignmentGradingAllowed(ctx.institution),
     }
   }
 
-  /** As 100 mais novas do alcance (a coordenação da clínica e da parceira, na forma restrita). */
+  /** As 100 mais novas do alcance (o professor, as que passou). */
   async list(
     institutionId: string,
     actor: AssignmentActor,
@@ -467,7 +459,7 @@ export class InstitutionAssignmentService {
     await this.assertLinkInForce(institutionId, actor)
     this.assertInUse(ctx.institution)
     const now = this.clock()
-    const kind = assignmentKindFor(ctx.institution.kind)
+    const kind = TASK
     const parsed = parseAssignmentInput(body, {
       kind,
       gradingAllowed: assignmentGradingAllowed(ctx.institution),
@@ -495,28 +487,25 @@ export class InstitutionAssignmentService {
     if (input.grading && input.profileIds.length > 0)
       await this.assertGradable(institutionId, snapshot, input.profileIds)
 
-    const outcome = await ctx.repo.create(
-      {
-        kind,
-        requestId: input.requestId,
-        createdBy: actor.userId,
-        createdByName: actor.name,
-        createdByRole: actor.role,
-        snapshot,
-        profileIds: input.profileIds,
-        pass: input.pass,
-        startsAt: input.startsAt,
-        dueAt: input.dueAt,
-        acceptLate: input.acceptLate,
-        grading: input.grading,
-        objective: input.objective,
-        weeklyLessons: input.weeklyLessons,
-        reviewOn: input.reviewOn,
-        focusSkills: input.focusSkills,
-        now,
-      },
-      childReach(ctx.access, actor),
-    )
+    const outcome = await ctx.repo.create({
+      kind,
+      requestId: input.requestId,
+      createdBy: actor.userId,
+      createdByName: actor.name,
+      createdByRole: actor.role,
+      snapshot,
+      profileIds: input.profileIds,
+      pass: input.pass,
+      startsAt: input.startsAt,
+      dueAt: input.dueAt,
+      acceptLate: input.acceptLate,
+      grading: input.grading,
+      objective: input.objective,
+      weeklyLessons: input.weeklyLessons,
+      reviewOn: input.reviewOn,
+      focusSkills: input.focusSkills,
+      now,
+    })
     switch (outcome.outcome) {
       case 'created':
         this.deps.logger.info('institutions.assignment.created', {
@@ -532,8 +521,6 @@ export class InstitutionAssignmentService {
         }
       case 'request-exists':
         return repeated(outcome.assignment)
-      case 'plan-open':
-        throw new PlanAlreadyOpenError()
       case 'child-out-of-reach':
         throw new AssignmentInvalidError(ASSIGNMENT_INPUT_ISSUES.childOutOfReach)
     }
@@ -685,20 +672,11 @@ export class InstitutionAssignmentService {
         (changes.grading === true || changes.snapshot || changes.profileIds)
       )
         await this.assertGradable(institutionId, changes.snapshot ?? a, profiles)
-      const outcome = await ctx.repo.updateDraft(
-        assignmentId,
-        changes,
-        childReach(ctx.access, actor),
-      )
-      if (outcome.outcome === 'plan-open') throw new PlanAlreadyOpenError()
+      const outcome = await ctx.repo.updateDraft(assignmentId, changes)
       if (outcome.outcome === 'child-out-of-reach')
         throw new AssignmentInvalidError(ASSIGNMENT_INPUT_ISSUES.childOutOfReach)
       if (outcome.outcome === 'not-draft')
-        throw new AssignmentStateError(
-          a.kind === 'plano'
-            ? ASSIGNMENT_STATE_ISSUES.planAfterAgree
-            : ASSIGNMENT_STATE_ISSUES.afterPass,
-        )
+        throw new AssignmentStateError(ASSIGNMENT_STATE_ISSUES.afterPass)
       return {
         assignment: assignmentView(
           outcome.assignment,
@@ -723,9 +701,7 @@ export class InstitutionAssignmentService {
       // O ciclo gravou o resultado no meio, ou alguém encerrou.
       const fresh = await ctx.repo.find(assignmentId)
       if (fresh?.assignment.status === 'encerrada')
-        throw new AssignmentStateError(
-          a.kind === 'plano' ? ASSIGNMENT_STATE_ISSUES.planEnded : ASSIGNMENT_STATE_ISSUES.ended,
-        )
+        throw new AssignmentStateError(ASSIGNMENT_STATE_ISSUES.ended)
       throw new AssignmentStateError(ASSIGNMENT_STATE_ISSUES.resultsRecorded)
     }
     return { assignment: assignmentView(updated, count, now) }
@@ -763,11 +739,7 @@ export class InstitutionAssignmentService {
       throw new AssignmentGradingNotAllowedError(ASSIGNMENT_GRADING_NOT_ALLOWED_MESSAGE)
     const snapshot = await this.usableSnapshot(a.lessonSetId)
     if (a.grading) await this.assertGradable(institutionId, snapshot, a.draftProfileIds)
-    const outcome = await ctx.repo.pass(
-      assignmentId,
-      { snapshot, startsAt: check.startsAt, now },
-      childReach(ctx.access, actor),
-    )
+    const outcome = await ctx.repo.pass(assignmentId, { snapshot, startsAt: check.startsAt, now })
     if (outcome.outcome === 'child-out-of-reach')
       throw new AssignmentInvalidError(ASSIGNMENT_INPUT_ISSUES.childOutOfReach)
     if (outcome.outcome === 'not-draft') {
@@ -783,11 +755,8 @@ export class InstitutionAssignmentService {
   }
 
   private notDraftError(a: AssignmentRecord): AssignmentStateError {
-    if (a.status === 'encerrada')
-      return new AssignmentStateError(
-        a.kind === 'plano' ? ASSIGNMENT_STATE_ISSUES.planEnded : ASSIGNMENT_STATE_ISSUES.ended,
-      )
-    return new AssignmentStateError(a.kind === 'plano' ? MESSAGES.passedPlan : MESSAGES.passedTask)
+    if (a.status === 'encerrada') return new AssignmentStateError(ASSIGNMENT_STATE_ISSUES.ended)
+    return new AssignmentStateError(MESSAGES.passedTask)
   }
 
   /**

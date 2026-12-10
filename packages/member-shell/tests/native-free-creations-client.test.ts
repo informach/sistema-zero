@@ -383,7 +383,7 @@ test('twelve literal methods use the real HMAC transport for both subjects; rece
   }
 })
 
-test('input and original session are captured before await, browser authority fields and support/parent sessions never dispatch', async () => {
+test('input and original session are captured before await, browser authority fields and support/school sessions never dispatch', async () => {
   const f = fixture(),
     client = f.client(),
     entered = Promise.withResolvers<void>(),
@@ -408,9 +408,11 @@ test('input and original session are captured before await, browser authority fi
   f.user.id = randomUUID()
   f.user.activeProfile = { accountId: randomUUID() }
   f.user.kids = {
-    kind: 'parent',
+    kind: 'school',
     sessionId: randomUUID(),
-    authenticatedAt: Math.floor(base / 1000),
+    deviceId: randomUUID(),
+    institutionId: randomUUID(),
+    badgeId: randomUUID(),
   }
   release.resolve()
   const result = await pending

@@ -19,13 +19,20 @@ import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 export function lessonCreationProtocolFixture(
   tool: LessonCreationTool = 'lesson-pinta',
   operation: LessonCreationSelection['operation'] = 'reserve',
-  shared?: { id: string; kind: 'adult_account' | 'learner_profile' },
+  shared?: {
+    id: string
+    kind: 'adult_account' | 'learner_profile'
+    /** O bloco de um rascunho que já existe (o padrão é um bloco novo). */
+    blockId?: string
+    /** O instante do pedido (o padrão é 2027-04-01T12:00:00Z). */
+    start?: number
+  },
 ) {
-  const start = Date.parse('2027-04-01T12:00:00.000Z')
+  const start = shared?.start ?? Date.parse('2027-04-01T12:00:00.000Z')
   let now = start
   const clock = () => new Date(now),
     source = freeToolActorFixture({ clock, kind: shared?.kind, subjectId: shared?.id }),
-    blockId = randomUUID(),
+    blockId = shared?.blockId ?? randomUUID(),
     lessonId = randomUUID(),
     courseId = randomUUID(),
     request: LessonCreationRequest = LessonCreationRequestSchema.parse({

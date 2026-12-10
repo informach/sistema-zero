@@ -31,7 +31,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from './guardian-authorization.repository'
-import { readCurrentParentSession, readGuardianSession } from './parent-session-state'
+import { readCurrentParentSession } from './parent-session-state'
 import {
   auditLogs,
   familyAccounts,
@@ -757,14 +757,8 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     profileId: string | null,
     now: Date,
   ): Promise<boolean> {
-    if (claim.kind === 'parent') {
-      if (profileId !== null) return false
-      // Valida a claim `kids.parent` de um JWT: só a família adulta do Kids a sustenta. A sessão
-      // regular também porta o responsável, mas nunca empresta validade a uma claim Kids.
-      const parent = await readGuardianSession(this.db, accountUserId, claim.sessionId, now)
-      return parent?.carrier === 'kids_parent' && parent.authenticatedAt === claim.authenticatedAt
-    }
-    if (!profileId) return false
+    // E5: a sessão do crachá da escola tem leitor próprio (`DrizzleSchoolAccessRepository`).
+    if (claim.kind !== 'student' || !profileId) return false
     const session = await readCurrentStudentSession(this.db, accountUserId, claim.sessionId, now)
     if (
       !session ||
@@ -1222,7 +1216,8 @@ type CustodyProfile = {
   id: string
   familyId: string | null
   custodyKind: string | null
-  accountUserId: string
+  /** E5: nulo só no perfil provisório da escola, que nunca casa com um aparelho da família. */
+  accountUserId: string | null
 }
 
 function deviceMatchesProfile(device: BoundDevice, profile: CustodyProfile, authorizer: string) {

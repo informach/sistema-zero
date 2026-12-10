@@ -35,6 +35,24 @@ Relatório e provas: `docs/implantacao/admin-melhoria/revisao-2026-12-04.md` na 
 
 Guia operacional deste package. Leia antes de editar.
 
+## Exclusão definitiva do perfil da criança: o par helpdesk (lote 7, 06/12/2026)
+
+- **Rota:** `POST /helpdesk/internal/learner-removal/peer`, S2S direto do Auth com o
+  `INTERNAL_API_TOKEN`. Recusa `authorization` e `x-auth-*`. Só existe com `AUTH_BASE_URL` e
+  `AUTH_INTERNAL_TOKEN`.
+- **O que some:** os chamados da criança (`requester_kind='learner_profile'`) que não são
+  denúncia. Mensagens, comandos, notificações e o resto caem em cascata.
+- **O que fica, contado em `held`:**
+  - `safety_reports`: o relato de segurança e a denúncia de conteúdo do Mural (P1-14, decisão de
+    06/12/2026);
+  - `adult_tickets_about_profile`: o chamado de um adulto sobre a criança, que é do adulto.
+- **Decisão (06/12/2026):** todo relato da criança nasce `safety` (`protectedTicketDraft`) e fica
+  guardado como denúncia. Na prática, o par só conta e guarda.
+- **Recibo:** `learner_removal_peer_receipts` (migration `0029_sudden_wolf_cub`), política
+  `helpdesk-learner-v1`.
+- **Testes:** `tests/integration/drizzle-learner-removal-peer.test.ts` (Postgres real, com
+  `HELPDESK_TEST_DATABASE_URL`) e `tests/unit/learner-removal-peer-routes.test.ts`.
+
 ## Canais próprios e casos protegidos (P1-14, 02/12/2026)
 
 Migration `0021_abnormal_veda`: `tickets.purpose` (`support|financial|privacy|safety`),

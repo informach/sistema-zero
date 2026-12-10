@@ -1,0 +1,7 @@
+# Titular do mini checkout na entrega financeira
+
+Revisão complementar do bloco 4 de Members. O mini checkout já conhece a conta autenticada; o contrato aceito ainda resolve seu comprador pelo e-mail após pagamento. É necessário reproduzir a reassociação de e-mail antes de considerar isso um achado e, se confirmado, conservar o UUID autenticado no plano durável e no vínculo imutável do comprador.
+
+1. [x] Reproduzir com mini checkout, despacho pendente e entrega financeira real do Funil, simulando o e-mail antigo agora associado a outra conta. O teste vermelho confirmou grant para a conta diferente. Sem escrever em Auth real ou Payments real.
+2. [x] Congelar o UUID da conta no plano produzido pelo servidor autenticado e no contexto imutável aceito antes do primeiro RPC financeiro. O vínculo do comprador só ocorre depois da correlação e da conferência financeira, conservando a constraint de ordem existente; a identidade vem desse contexto, sem resolver novamente pelo e-mail. Não copiar o comprador mutável de leads, não criar conta nem inventar uma titularidade histórica. Planos públicos continuam sem esse campo. Contradição deve impedir o despacho; guard SQL também deve recusar outro comprador, inclusive escritor antigo.
+3. [x] Conferir retry, resposta perdida, conta original, falha de binding, compra pública e SQL descartável. Revisar e registrar evidência antes de continuar a composição financeira em Members.

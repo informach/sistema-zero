@@ -33,14 +33,30 @@ bun run --filter @sistemazero/<servico> db:generate | db:migrate         # Drizz
 Tipos globais são divididos em quatro runners independentes pelo
 `scripts/ci/typecheck-workspaces.mjs`, com um compilador por runner e heap8GB.
 A descoberta inclui todo workspace com script typecheck, mesmo sem duração
-medida. Os custos só balanceiam. O check obrigatório `ci` espera todos os grupos
-e falha explicitamente se algum falhar/cancelar/pular; não transformar isso em
-skip bem-sucedido. Demais suítes/deploy/concurrency permanecem obrigatórios.
+medida. Os custos só balanceiam. As suítes rodam em seis partes paralelas, que
+começam junto com o typecheck: `ci-estudio` (só a suíte do Estúdio, com a CPU do
+runner inteira), `ci-pacotes` (pacotes web e serviços, gravador e kits do Estúdio),
+`ci-banco` (PostgreSQL real, na ordem original), `ci-multiplayer` (kernel, cliente e
+paridade), `ci-sandbox` (imagem do Studio Pro e objetivos Python/3D sem rede) e
+`ci-demais` (lint, barreira de manutenção, arquivos gerados, Molda, aulas). O Estúdio e o
+Multiplayer leem o kernel certificado (`.cache/multiplayer-sim`, pelo `qualified-kernel.ts`,
+direto ou pelas fixtures de `multiplayer-client/tests/support`), então as duas esperam o job
+`multiplayer-kernel` e baixam o artefato; teste novo que leia o kernel vai para uma delas. O check
+obrigatório `ci` só agrega: precisa do typecheck, do kernel e de todas as partes e
+falha explicitamente se algum falhar/cancelar/pular; não transformar isso em skip
+bem-sucedido. Passo novo vai para a parte dos passos de que depende e também entra em
+`scripts/ci/ci-paralelo-passos.json`: `scripts/ci/ci-paralelo.test.ts` reprova passo
+sumido, repetido, fora da parte das suas dependências ou com outro Python.
+Demais suítes/deploy/concurrency permanecem obrigatórios.
 
 Roda em push na `staging` e em PR para a `main`: `biome ci`, `bun test` e `typecheck` de todos os
 pacotes, mais e2e Playwright (Kids, Estúdio em Chromium/Firefox/WebKit, Molda Cenários e outros).
 `scripts/ci/test-service-packages.mjs` roda as suítes de dois em dois pacotes; Estúdio, Molda,
-`agent-runtime` e `marketing-desktop` têm passos próprios. Conferências de arquivos gerados
+`agent-runtime` e `marketing-desktop` têm passos próprios. O **CI focado**
+(`.github/workflows/ci-focado.yml`) roda sozinho em push nas branches `qa/**`. Ele cobre só o que a
+mudança alcança: o lint, os tipos e os testes dos pacotes mexidos desde a staging e dos que dependem
+deles, e o banco do members. Leva minutos. Não substitui o completo, que roda no push da staging.
+Mudança que alcança mais de 10 pacotes pede `gh workflow run ci.yml --ref <branch>`. Conferências de arquivos gerados
 reprovam o CI quando alguém esquece de regenerar, por exemplo:
 
 ```bash
@@ -88,6 +104,7 @@ bun run --cwd packages/pinta check:region-phaser
 - **Arquipélago:** o jogo 3D é um pacote compilado à parte (`arquipelago`), carregado pela página
   da plataforma; a única dependência que a plataforma pode importar dele é
   `arquipelago-contracts`.
+- **App Escola** (`packages/escola`, porta 3018, só no staging): BFF Next.js do member-shell para a equipe da escola (login `app=escola`, menu por função); ver o `CLAUDE.md` do pacote.
 
 ## Ambientes e entrega
 

@@ -1,3 +1,4 @@
+import { canonicalJson } from '@sistemazero/core/creations'
 import { LearningShowcaseSourceSchema } from '@sistemazero/core/learning-identity'
 import { and, eq } from 'drizzle-orm'
 import { LearningPublicationClassificationRequiredError } from '../../../domain/hub-errors'
@@ -16,6 +17,10 @@ function subjectOf(authority: LearningPublicationAuthority) {
     subjectId: identity.kind === 'learner_profile' ? identity.profileId : identity.accountId,
     creatorAccountSnapshotId:
       identity.kind === 'learner_profile' ? identity.creatorAccountSnapshotId : identity.accountId,
+    subjectProvenance:
+      identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null
+        ? identity.provenance
+        : null,
     learnerProfileCreatedAt: source.learnerProfileCreatedAt,
     courseId: source.payload.courseId,
   }
@@ -39,6 +44,7 @@ export async function requireLearningPublicationSubject(
     row.subjectId !== expected.subjectId ||
     row.creatorAccountSnapshotId !== expected.creatorAccountSnapshotId ||
     row.learnerProfileCreatedAt !== expected.learnerProfileCreatedAt ||
+    canonicalJson(row.subjectProvenance) !== canonicalJson(expected.subjectProvenance) ||
     row.courseId !== expected.courseId
   )
     throw new LearningPublicationClassificationRequiredError()

@@ -1,0 +1,21 @@
+# Imagem do serviço @sistemazero/multiplayer (salas das partidas).
+# IMPORTANTE: o contexto de build é a RAIZ do monorepo (não esta pasta), pois o Bun precisa do
+# workspace inteiro para instalar as dependências (core, multiplayer-client, multiplayer-sim).
+FROM oven/bun:1.3.11
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+# Copia o workspace (o .dockerignore exclui node_modules/.git/.env etc.).
+COPY . .
+
+# Instala exatamente o que está no lockfile, sem scripts de instalação.
+RUN bun install --frozen-lockfile --ignore-scripts
+
+# Documental: o app escuta em env.PORT (o Railway injeta $PORT em runtime).
+EXPOSE 3019
+
+# Roda como usuário sem privilégios (a imagem oven/bun já provê o usuário `bun`).
+USER bun
+
+CMD ["bun", "run", "--filter", "@sistemazero/multiplayer", "start"]

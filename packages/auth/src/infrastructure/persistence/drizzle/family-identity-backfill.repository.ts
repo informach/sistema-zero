@@ -12,6 +12,7 @@ import {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
+import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import {
   familyIdentityBackfillItems as items,
   profiles,
@@ -116,9 +117,13 @@ export class DrizzleFamilyIdentityBackfillRepository {
         .select({ profileId: profiles.id, ownerId: profiles.accountUserId })
         .from(profiles)
         .where(
-          command.selection.kind === 'profiles'
-            ? inArray(profiles.id, command.selection.profileIds)
-            : undefined,
+          // E5: o perfil provisório da escola (sem conta) não entra na migração das famílias.
+          and(
+            ownedProfilePredicate(),
+            command.selection.kind === 'profiles'
+              ? inArray(profiles.id, command.selection.profileIds)
+              : undefined,
+          ),
         )
         .orderBy(asc(profiles.id))
         .limit(MAX_COHORT + 1)
@@ -144,7 +149,7 @@ export class DrizzleFamilyIdentityBackfillRepository {
           cohort.slice(offset, offset + 500).map((item) => ({
             runId: command.runId,
             profileId: item.profileId,
-            expectedAccountUserId: item.ownerId,
+            expectedAccountUserId: requireProfileOwner(item.ownerId),
             state: 'pending' as const,
           })),
         )

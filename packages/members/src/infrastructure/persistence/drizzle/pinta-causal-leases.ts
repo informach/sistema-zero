@@ -5,12 +5,13 @@ import {
   creationStoreSubject,
   LEGACY_CREATION_STORE,
 } from './creation-sql-store'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import type { Tx } from './pinta-causal-store'
 
 export async function expirePintaUnits(
   tx: Tx,
-  scope: { userId: string; accountId: string; audience: CourseAudience },
+  scope: { userId: string; accountId: string | null; audience: CourseAudience },
   now: Date,
   individual = false,
   selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
@@ -25,7 +26,7 @@ export async function expirePintaUnits(
       and(
         creationStoreSubject(selection, 'units'),
         eq(u.userId, scope.userId),
-        eq(u.accountId, scope.accountId),
+        creatorAccountMatches(u.accountId, scope.accountId),
         eq(u.audience, scope.audience),
         inArray(u.state, ['collecting', 'reserved']),
         lte(u.expiresAt, now),
@@ -46,7 +47,7 @@ export async function expirePintaUnits(
       and(
         creationStoreSubject(selection, 'creations'),
         eq(c.userId, scope.userId),
-        eq(c.accountId, scope.accountId),
+        creatorAccountMatches(c.accountId, scope.accountId),
         eq(c.audience, scope.audience),
         eq(c.tool, 'pinta'),
         inArray(c.pendingUnit, released),

@@ -37,6 +37,8 @@ const PATTERNS: Record<AdminLiveMethod, readonly string[]> = {
     // Revisão explícita do plano (só a administração, conferida no gateway e no members).
     `${SESSION}/content-plan`,
     `workspaces/${UUID}/(?:assistance|cancel-assistance|attach|return|cursor)`,
+    // A troca excepcional de um lugar da turma exclusiva depois do início (só a administração).
+    `cohorts/${UUID}/group/slots/${UUID}/recover`,
   ],
   PATCH: [`cohorts/${UUID}`],
 }

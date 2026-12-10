@@ -18,6 +18,7 @@ import {
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
 import type { ProfilesClient } from '../server/clients'
+import type { FamilyLearnerList } from '../server/family-learner-list'
 import { clientForwardHeaders, type GatewayModule, type GatewayResponse } from '../server/gateway'
 import { readJsonBodyWithLimit } from '../server/read-json-body'
 import {
@@ -109,6 +110,11 @@ const privado = (resposta: NextResponse) => {
 export function createArquipelagoRoutes(deps: {
   gateway: GatewayModule
   profiles: Pick<ProfilesClient, 'list' | 'siblings'>
+  /**
+   * As crianças da família nos dois formatos (`createFamilyLearnerList`). Sem ela, a lista antiga
+   * da conta, que não traz a criança convertida para a guarda nova (07/12/2026).
+   */
+  learners?: FamilyLearnerList
 }) {
   const { gateway } = deps
   const chamar = (
@@ -156,8 +162,13 @@ export function createArquipelagoRoutes(deps: {
   const perfisProntos = async (): Promise<
     { ok: true; perfis: { id: string; name?: unknown }[] } | { ok: false; resposta: NextResponse }
   > => {
-    const lista = await deps.profiles.list()
-    if (lista.status !== 200 || !Array.isArray(lista.body?.profiles)) {
+    const lista = deps.learners ? await deps.learners() : await deps.profiles.list()
+    if (
+      lista.status !== 200 ||
+      !lista.body ||
+      !('profiles' in lista.body) ||
+      !Array.isArray(lista.body.profiles)
+    ) {
       return {
         ok: false,
         resposta: repasse({ ...lista, body: lista.status === 200 ? null : lista.body }),

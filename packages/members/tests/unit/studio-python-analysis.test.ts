@@ -113,3 +113,18 @@ test('analysis HTTP rejects untrusted transport, support, foreign context, execu
     'assist',
   ])
 })
+
+test('C2b: a sessão do crachá só analisa a aula; o contexto ao vivo (e qualquer outro) recusa antes do serviço', async () => {
+  const f = await fixture()
+  const before = structuredClone(f.records.records.get(f.claimed.id))
+  const response = await f.request(f.authorization, {
+    'x-auth-kids-context': 'school',
+    'x-auth-kids-session-id': crypto.randomUUID(),
+    'x-auth-kids-institution-id': crypto.randomUUID(),
+  })
+  expect(response.status).toBe(403)
+  expect(await response.json()).toMatchObject({
+    error: { message: 'No tablet da escola a análise Python atende só a aula.' },
+  })
+  expect(f.records.records.get(f.claimed.id)).toEqual(before)
+})

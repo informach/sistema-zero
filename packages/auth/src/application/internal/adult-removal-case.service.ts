@@ -6,12 +6,21 @@ import {
   type ReadAdultRemovalCaseRequest,
   ReadAdultRemovalCaseRequestSchema,
 } from '@sistemazero/core/account-removal/case'
-import type { AdultRemovalCaseRepository } from '../../domain/ports/adult-removal-case.port'
+import type {
+  AdultRemovalCaseRepository,
+  AdultRemovalSoleGuardianCheck,
+} from '../../domain/ports/adult-removal-case.port'
 
 export class AdultRemovalCaseService {
-  constructor(private readonly repository: AdultRemovalCaseRepository) {}
-  capture(request: CaptureAdultRemovalCaseRequest) {
-    return this.repository.capture(CaptureAdultRemovalCaseRequestSchema.parse(request))
+  constructor(
+    private readonly repository: AdultRemovalCaseRepository,
+    /** Sem ela (dublês antigos), a regra do responsável único não é conferida aqui. */
+    private readonly soleGuardian?: AdultRemovalSoleGuardianCheck,
+  ) {}
+  async capture(request: CaptureAdultRemovalCaseRequest) {
+    const parsed = CaptureAdultRemovalCaseRequestSchema.parse(request)
+    await this.soleGuardian?.assertNotSoleGuardian(parsed.command.target.accountId)
+    return this.repository.capture(parsed)
   }
   cancel(request: CancelAdultRemovalCaseRequest) {
     return this.repository.cancel(CancelAdultRemovalCaseRequestSchema.parse(request))

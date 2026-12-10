@@ -3,6 +3,7 @@ import { ChannelNotFoundError, UserBannedError, UserMutedError } from '../../../
 import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
 import { HubSubjectClassificationRequiredError } from '../../../domain/identity/hub-general-context'
 import type { GeneralHubWork } from './general-subject-context'
+import { sameStoredHubSubjectOrigin } from './hub-subject-storage'
 import { channels, mutesBans } from './schema'
 
 /** O caller conserva a trava do sujeito até o efeito: aplicar restrição e participar não se intercalam. */
@@ -27,13 +28,7 @@ export async function readActiveGeneralRestriction(
   if (rows.some((row) => row.subjectKind === null))
     throw new HubSubjectClassificationRequiredError()
   const known = rows.filter((row) => row.subjectKind === scope.subject.subjectKind)
-  if (
-    known.some(
-      (row) =>
-        row.creatorAccountSnapshotId !== scope.subject.creatorAccountSnapshotId ||
-        row.subjectCreatedAt !== scope.subject.subjectCreatedAt,
-    )
-  )
+  if (known.some((row) => !sameStoredHubSubjectOrigin(row, scope.subject)))
     throw new HubSubjectClassificationRequiredError()
   return known.find((row) => row.kind === 'ban') ?? known[0] ?? null
 }

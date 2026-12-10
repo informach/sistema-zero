@@ -4,7 +4,6 @@ import type {
   ComprasDosMembros,
   CurriculoDeBlocos,
   JogadorDosMembros,
-  JornadaDosMembros,
   ObjetivoDoDesafio,
   QuartoDosMembros,
   SaldoDosMembros,
@@ -22,7 +21,6 @@ export interface PerguntaDoJogador {
 
 /** Leituras do serviço do jogo no Members (rotas internas, token próprio). */
 export interface PortaDosMembros {
-  lerJornada(signal?: AbortSignal): Promise<JornadaDosMembros>
   lerJogador(pergunta: PerguntaDoJogador, signal?: AbortSignal): Promise<JogadorDosMembros>
   lerCurriculo(audience: PublicoDosMembros, signal?: AbortSignal): Promise<CurriculoDeBlocos>
   /** As moedas Zappy de quem joga (o cartão da galeria mostra antes de comprar). */

@@ -11,6 +11,86 @@ const invalidInput = () =>
     { status: 400 },
   )
 
+const learningFields = {
+  revision: z.string().min(1).max(32),
+  answers: z.custom<import('@sistemazero/core/learning').LearningAnswers>(isLearningAnswers),
+  hintsUsed: z.number().int().min(0).max(10),
+}
+/**
+ * Os corpos que as rotas da aula aceitam (o player da família e, no C2, o do tablet da escola, em
+ * `school-learning.ts`). O Members confere de novo; aqui só a forma e o tamanho.
+ */
+export const learningSchemas = {
+  'studio-submission': z.strictObject({
+    operationId: z.uuid(),
+    revision: z.string().min(1).max(256),
+    project: z.unknown(),
+    message: z.string().max(1000).optional(),
+    messageSpoken: z.boolean().optional(),
+    fingerprint: z
+      .string()
+      .regex(/^v[12]:[a-f0-9]{64}$/)
+      .optional(),
+  }),
+  'pinta-submission': z.strictObject({
+    operationId: z.uuid(),
+    revision: z.string().min(1).max(256),
+    asset: z.unknown(),
+    message: z.string().max(1000).optional(),
+    messageSpoken: z.boolean().optional(),
+    fingerprint: z
+      .string()
+      .regex(/^v1:[a-f0-9]{64}$/)
+      .optional(),
+  }),
+  'molda-submission': z.strictObject({
+    operationId: z.uuid(),
+    revision: z.string().min(1).max(256),
+    scene: z.unknown(),
+    message: z.string().max(1000).optional(),
+    messageSpoken: z.boolean().optional(),
+    fingerprint: z
+      .string()
+      .regex(/^v1:[a-f0-9]{64}$/)
+      .optional(),
+  }),
+  'project-check': z
+    .object({
+      revision: z.uuid(),
+      project: z.unknown(),
+      liveContext: SectionProjectLiveContextSchema.optional(),
+    })
+    .strict(),
+  'action-check': z.object({ revision: z.uuid(), operationId: z.uuid() }).strict(),
+  // A criança abriu a parte: o executor já liga o contêiner dela (23/11/2026).
+  'project-check-warm': z.object({ revision: z.uuid() }).strict(),
+  navigation: z.object({ sectionId: z.uuid(), opening: z.boolean().optional() }).strict(),
+  'section-help': z
+    .object({
+      sectionId: z.uuid(),
+      body: z.string().trim().min(1).max(8000),
+      requestId: z.uuid().optional(),
+      // O texto veio da fala transcrita (botão "Falar" do Kids): a equipe vê o chip "falado".
+      spoken: z.boolean().optional(),
+      // O segundo do vídeo da parte quando a pessoa perguntou (a triagem agrupa por minuto).
+      videoSecond: z.number().int().min(0).max(86400).optional(),
+    })
+    .strict(),
+  'learning-progress': z
+    .object({ ...learningFields, positionSeconds: z.number().int().min(0).max(86400).nullable() })
+    .strict(),
+  'learning-attempts': z.object({ ...learningFields, id: z.uuid() }).strict(),
+  'quiz-attempts': z.strictObject({
+    operationId: z.uuid(),
+    revision: z.string().min(1).max(256),
+    questionId: z.string().min(1).max(64).optional(),
+    answers: z
+      .record(z.string().min(1).max(64), z.array(z.string().min(1).max(64)).max(20))
+      .refine((answers) => Object.keys(answers).length <= 100),
+  }),
+}
+export type LearningBodyEndpoint = keyof typeof learningSchemas
+
 export function createLearningRoutes({
   session,
   gateway,
@@ -18,80 +98,6 @@ export function createLearningRoutes({
   session: Pick<SessionModule, 'getSession'>
   gateway: { gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
 }) {
-  const learningFields = {
-    revision: z.string().min(1).max(32),
-    answers: z.custom<import('@sistemazero/core/learning').LearningAnswers>(isLearningAnswers),
-    hintsUsed: z.number().int().min(0).max(10),
-  }
-  const learningSchemas = {
-    'studio-submission': z.strictObject({
-      operationId: z.uuid(),
-      revision: z.string().min(1).max(256),
-      project: z.unknown(),
-      message: z.string().max(1000).optional(),
-      messageSpoken: z.boolean().optional(),
-      fingerprint: z
-        .string()
-        .regex(/^v[12]:[a-f0-9]{64}$/)
-        .optional(),
-    }),
-    'pinta-submission': z.strictObject({
-      operationId: z.uuid(),
-      revision: z.string().min(1).max(256),
-      asset: z.unknown(),
-      message: z.string().max(1000).optional(),
-      messageSpoken: z.boolean().optional(),
-      fingerprint: z
-        .string()
-        .regex(/^v1:[a-f0-9]{64}$/)
-        .optional(),
-    }),
-    'molda-submission': z.strictObject({
-      operationId: z.uuid(),
-      revision: z.string().min(1).max(256),
-      scene: z.unknown(),
-      message: z.string().max(1000).optional(),
-      messageSpoken: z.boolean().optional(),
-      fingerprint: z
-        .string()
-        .regex(/^v1:[a-f0-9]{64}$/)
-        .optional(),
-    }),
-    'project-check': z
-      .object({
-        revision: z.uuid(),
-        project: z.unknown(),
-        liveContext: SectionProjectLiveContextSchema.optional(),
-      })
-      .strict(),
-    'action-check': z.object({ revision: z.uuid(), operationId: z.uuid() }).strict(),
-    // A criança abriu a parte: o executor já liga o contêiner dela (23/11/2026).
-    'project-check-warm': z.object({ revision: z.uuid() }).strict(),
-    navigation: z.object({ sectionId: z.uuid(), opening: z.boolean().optional() }).strict(),
-    'section-help': z
-      .object({
-        sectionId: z.uuid(),
-        body: z.string().trim().min(1).max(8000),
-        requestId: z.uuid().optional(),
-        // O texto veio da fala transcrita (botão "Falar" do Kids): a equipe vê o chip "falado".
-        spoken: z.boolean().optional(),
-        // O segundo do vídeo da parte quando a pessoa perguntou (a triagem agrupa por minuto).
-        videoSecond: z.number().int().min(0).max(86400).optional(),
-      })
-      .strict(),
-    'learning-progress': z
-      .object({ ...learningFields, positionSeconds: z.number().int().min(0).max(86400).nullable() })
-      .strict(),
-    'learning-attempts': z.object({ ...learningFields, id: z.uuid() }).strict(),
-    'quiz-attempts': z.strictObject({
-      operationId: z.uuid(),
-      revision: z.string().min(1).max(256),
-      questionId: z.string().min(1).max(64).optional(),
-      answers: z
-        .record(z.string().min(1).max(64), z.array(z.string().min(1).max(64)).max(20))
-        .refine((answers) => Object.keys(answers).length <= 100),
-    }),
-  }
   async function authorizeViewer(req: Request, write: boolean): Promise<NextResponse | null> {
     const user = await session.getSession()
     if (!user)

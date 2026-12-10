@@ -1,11 +1,15 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
 import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
+import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import type { Course } from '../../src/domain/course/course'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { silentLogger } from '../fakes/in-memory'
 
 function fixture() {
   const base = Date.parse('2027-01-10T15:00:00Z'),
@@ -18,7 +22,7 @@ function fixture() {
   let now = base
   const clock = () => new Date(now),
     owners: string[] = [],
-    factOwners: string[] = [],
+    factOwners: (string | null)[] = [],
     observed: boolean[] = [],
     course: Course = {
       id: randomUUID(),
@@ -32,8 +36,6 @@ function fixture() {
       audience: 'kids',
       level: 'iniciante',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'reward',
       sequentialLock: true,
       videoBeforeActivity: false,
       workloadHours: 1,
@@ -117,15 +119,11 @@ function fixture() {
         },
         findById: async () => entitlement,
       },
-      journey: {
-        courseState: async (owner) => {
-          factOwners.push(owner.accountId)
-          return {
-            locks: new Map(),
-            courseContexts: new Map(),
-            curriculum: undefined,
-            milestones: new Map(),
-          }
+      // Lote FC1: o registro do perfil (a linha da admissão) no lugar do currículo da Jornada.
+      kidsRegistry: {
+        owners: async (ids) => {
+          factOwners.push(creator)
+          return ids.includes(profileId) ? [{ userId: profileId, accountId: creator }] : []
         },
       },
       shadow: {
@@ -154,6 +152,87 @@ function fixture() {
     service: () => new LearnerLegacyRecordedAccessService(deps),
   }
 }
+
+test('perfil assumido usa a vaga efetiva, sem herdar matrícula da conta mesmo com o plano cheio', async () => {
+  for (const allocated of [true, false]) {
+    const f = fixture(),
+      read = f.deps.origin.read
+    f.deps.origin.read = async (request) => {
+      const proof = await read(request)
+      return proof.state === 'resolved'
+        ? {
+            ...proof,
+            financialOrigin: { kind: 'profile_allocation', accountId: null, familyId: f.familyId },
+          }
+        : proof
+    }
+    const sourceId = randomUUID(),
+      institutionId = randomUUID(),
+      grantId = randomUUID()
+    const evidence: GrantEvidence = {
+      grant: {
+        id: grantId,
+        beneficiary: { kind: 'institution', institutionId },
+        source: { kind: 'institution_contract', id: sourceId, version: 1 },
+        resource: { kind: 'journey', audience: 'kids' },
+        actions: ['read'],
+        startsAt: new Date(f.base - 1000).toISOString(),
+        endsAt: null,
+        policyVersion: 'school-v1',
+        status: 'active',
+      },
+      source: { kind: 'institution_contract', id: sourceId, version: 1, state: 'confirmed' },
+      allocation: {
+        grantId,
+        profileId: allocated ? f.profileId : randomUUID(),
+        owner: { kind: 'institution', institutionId },
+        state: 'active',
+        version: 1,
+        startsAt: new Date(f.base - 1000).toISOString(),
+        endsAt: null,
+      },
+    }
+    const rights = { evidence: async () => [evidence], recordDecision: async () => {} }
+    f.deps.positive = {
+      rights,
+      inventory: { profileEvidence: async () => [evidence] },
+      decisions: new AccessDecisionService({
+        rights,
+        identity: {
+          scope: async () => ({
+            profileId: f.profileId,
+            admission: 'ready',
+            actorAllowed: true,
+            authorizationVersion: 3,
+            validUntil: new Date(f.base + 1000).toISOString(),
+          }),
+        },
+        policy: {
+          policy: async () => ({
+            state: 'available',
+            actions: ['read'],
+            validUntil: new Date(f.base + 1000).toISOString(),
+          }),
+        },
+        clock: f.deps.clock,
+        id: randomUUID,
+        logger: silentLogger,
+      }),
+    }
+    f.course.origin = 'shared_journey'
+    if (allocated) {
+      const result = await f.service().read(f.context, f.course)
+      expect(result.entitlement).toBeNull()
+      expect(result.license?.resource.kind).toBe('journey')
+      expect(result.license?.decision.sourceGrantIds).toEqual([grantId])
+    } else
+      await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+    const collection = await f.service().collection(f.context)
+    expect(Boolean(collection.profileLicense?.(f.course))).toBe(allocated)
+    await collection.verify([])
+    expect(f.owners).toEqual([])
+  }
+})
 test('admin factual na Study acessa curso e coleção sem matrícula, conservando o perfil e a janela', async () => {
   const f = fixture()
   const read = f.deps.origin.read
@@ -171,7 +250,7 @@ test('admin factual na Study acessa curso e coleção sem matrícula, conservand
     kind: 'learner_profile',
     scope: { identity: { profileId: f.profileId } },
   })
-  expect(result.entitlement.expiresAt).toBeNull()
+  expect(result.entitlement?.expiresAt).toBeNull()
   expect(result.context.executionWindow?.validUntil).toBe(new Date(f.base + 1000).toISOString())
   const collection = await f.service().collection(f.context)
   expect(collection.active.some((item) => item.accessType === 'all_kids_courses')).toBe(true)
@@ -192,30 +271,6 @@ test('criador A, Study B e titular V1 C distintos preservam matrícula verdadeir
       f.creator === f.financialOwner ||
       f.authorizer === f.financialOwner,
   ).toBe(false)
-})
-
-test('papel do pagador, ator trocado e prova vencida não concedem acesso de equipe', async () => {
-  for (const invalid of ['payer', 'expired'] as const) {
-    const f = fixture()
-    const read = f.deps.origin.read
-    f.deps.origin.read = async (request) => {
-      const proof = await read(request)
-      if (invalid === 'expired') f.advance(2001)
-      return proof.state === 'resolved'
-        ? {
-            ...proof,
-            teamAccess: {
-              accountId: invalid === 'payer' ? f.financialOwner : f.authorizer,
-              role: 'admin',
-              userVersion: 2,
-            },
-          }
-        : proof
-    }
-    await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
-      LearningIdentityUnavailableError,
-    )
-  }
 })
 test('família/origem nula conhecida não assume criador nem autorizador como matrícula', async () => {
   for (const field of ['family', 'owner'] as const) {
@@ -300,10 +355,10 @@ test('indisponibilidade e transporte que consome a janela não viram ausência d
     LearningIdentityUnavailableError,
   )
 })
-test('revogação durante leitura da Jornada não devolve matrícula ativa antiga', async () => {
+test('revogação durante a leitura do registro não devolve matrícula ativa antiga', async () => {
   const f = fixture(),
-    read = f.deps.journey.courseState
-  f.deps.journey.courseState = async (...args) => {
+    read = f.deps.kidsRegistry.owners
+  f.deps.kidsRegistry.owners = async (...args) => {
     const result = await read(...args)
     f.entitlement.revoke(new Date(f.base))
     return result
@@ -313,8 +368,8 @@ test('revogação durante leitura da Jornada não devolve matrícula ativa antig
 })
 test('espera que ultrapassa a prova de origem ou altera o catálogo não autoriza o curso', async () => {
   const f = fixture(),
-    read = f.deps.journey.courseState
-  f.deps.journey.courseState = async (...args) => {
+    read = f.deps.kidsRegistry.owners
+  f.deps.kidsRegistry.owners = async (...args) => {
     const result = await read(...args)
     f.advance(1000)
     return result
@@ -323,9 +378,21 @@ test('espera que ultrapassa a prova de origem ou altera o catálogo não autoriz
     LearningIdentityUnavailableError,
   )
   f.advance(0)
-  f.deps.journey.courseState = read
+  f.deps.kidsRegistry.owners = read
   f.deps.courses.findCourseById = async () => ({ ...f.course, version: 2 })
   await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
     LearningIdentityUnavailableError,
+  )
+})
+test('lote FC1: o perfil precisa estar admitido na conta criadora atestada (sem a Jornada)', async () => {
+  const f = fixture()
+  f.deps.kidsRegistry.owners = async (ids) =>
+    ids.map((userId) => ({ userId, accountId: randomUUID() }))
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+    KidsJourneyUnavailableError,
+  )
+  f.deps.kidsRegistry.owners = async () => []
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+    KidsJourneyUnavailableError,
   )
 })

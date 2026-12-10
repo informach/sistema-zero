@@ -1,6 +1,28 @@
 import { prefixoDoEspaco } from '../../../domain/cenarios/cenarios'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
 import { InvalidStateTransitionError } from '../../../domain/shared/errors'
+import { canonicalSubjectCreationPrefix } from '../../../infrastructure/persistence/drizzle/creation-subject-erasure'
+
+/**
+ * Virada, lote V2: as pastas canônicas das criações da conta purgada, pela régua das chaves
+ * (`canonicalCreationObjectKey`): `subject-creations/v1/learner_profile/creations/<id>/` de cada
+ * perfil (inclusive o perfil-padrão legado com o id da conta) e
+ * `subject-creations/v1/adult_account/creations/adult/<conta>/` do adulto. A pasta da aula
+ * (`subject-lesson-creations/v1/...`) depende da âncora do sujeito: ela sai pela retirada de cada
+ * sujeito (`creation_subject_erasures`), que a purga também agenda.
+ */
+export function accountCanonicalCreationPrefixes(accountId: string, userIds: readonly string[]) {
+  return [
+    ...userIds.map((profileId) =>
+      canonicalSubjectCreationPrefix({
+        kind: 'learner_profile',
+        profileId,
+        creatorAccountSnapshotId: null,
+      }),
+    ),
+    canonicalSubjectCreationPrefix({ kind: 'adult_account', accountId }),
+  ]
+}
 
 export interface PurgeUserDataCommand {
   /** Conta (id do auth user) sendo excluída. */
@@ -32,6 +54,8 @@ export class PurgeUserDataService {
         id: this.newId(),
         prefixes: [
           ...userIds.flatMap((ownerId) => [`creations/${ownerId}/`, `creations/adult/${ownerId}/`]),
+          // Virada, lote V2: as pastas canônicas da conta e dos perfis.
+          ...accountCanonicalCreationPrefixes(userId, userIds),
           // Molda Cenários: modelos e capas da conta (o espaço dela tem o id da conta).
           prefixoDoEspaco(userId),
         ],

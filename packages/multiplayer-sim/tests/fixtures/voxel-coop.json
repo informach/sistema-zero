@@ -1,0 +1,4342 @@
+{
+  "version": 1,
+  "abiVersion": 1,
+  "protocolVersion": 1,
+  "limitsVersion": 1,
+  "compilerVersion": "1.0.0",
+  "dimension": "3d",
+  "mode": "cooperative",
+  "enabledModes": ["cooperative"],
+  "phases": [
+    {
+      "id": "play",
+      "mode": "cooperative",
+      "turnDurationTicks": null,
+      "joinPolicy": "safe-checkpoint",
+      "nextPhaseId": null,
+      "transition": {
+        "kind": "literal",
+        "value": false
+      }
+    }
+  ],
+  "initialPhaseId": "play",
+  "entities": [
+    {
+      "id": "hand",
+      "owner": "player",
+      "bodyKind": "none",
+      "controller": "none",
+      "maxInstances": 4,
+      "fields": [
+        {
+          "id": "card",
+          "scope": "owner",
+          "valueType": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": 0,
+                "label": "Carta 1"
+              },
+              {
+                "id": 1,
+                "label": "Carta 2"
+              },
+              {
+                "id": 2,
+                "label": "Carta 3"
+              },
+              {
+                "id": 3,
+                "label": "Carta 4"
+              }
+            ]
+          },
+          "initialValue": {
+            "kind": "choice",
+            "id": 0
+          }
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 1,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      },
+      "colliders": []
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-0",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-1",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-2",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-3",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-4",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-5",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-6",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-7",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-8",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-9",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-10",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-11",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-12",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-13",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-14",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-15",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-16",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-17",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-18",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-19",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-20",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-21",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-22",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-23",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-24",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-25",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-26",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-27",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-28",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-29",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-30",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6.5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-15",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7.5],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-31",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -7],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-01",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -6],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-02",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-03",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -4],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-04",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -3],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-05",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -2],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-06",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, -1],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-07",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-08",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 1],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-09",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 2],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-10",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 3],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-11",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 4],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-12",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 5],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-13",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 6],
+          "rotation": [0, 0, 0, 1]
+        },
+        {
+          "id": "collider-14",
+          "assetId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+          "position": [0, 0, 7],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 1
+      }
+    },
+    {
+      "id": "probe",
+      "owner": "world",
+      "bodyKind": "dynamic",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliders": [
+        {
+          "id": "shape",
+          "assetId": "probe-shape",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 1,
+        "friction": 0.8,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 0,
+        "jumpSpeed": 0,
+        "maxSpeed": 20
+      }
+    }
+  ],
+  "globals": [
+    {
+      "id": "deck-count",
+      "scope": "server",
+      "valueType": {
+        "kind": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "initialValue": 52
+    }
+  ],
+  "teams": [
+    {
+      "id": "family",
+      "players": [1, 2, 3, 4],
+      "initialScore": 0
+    }
+  ],
+  "objectives": [
+    {
+      "id": "removed",
+      "target": 1,
+      "initialProgress": 0
+    }
+  ],
+  "actions": [
+    {
+      "id": "deal",
+      "trigger": "phase-entered",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "for-players",
+          "iteratorId": "seat",
+          "maxIterations": 4,
+          "body": [
+            {
+              "kind": "set-entity",
+              "target": {
+                "kind": "player",
+                "definitionId": "hand",
+                "player": {
+                  "kind": "player",
+                  "source": "iterator",
+                  "iteratorId": "seat"
+                }
+              },
+              "fieldId": "card",
+              "value": {
+                "kind": "reveal",
+                "value": {
+                  "kind": "choose",
+                  "stream": "private",
+                  "choices": [0, 1, 2, 3]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remove-object",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [
+        {
+          "id": "target",
+          "valueType": {
+            "kind": "entity-ref",
+            "definitionId": "probe",
+            "ownership": "any"
+          }
+        }
+      ],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "despawn",
+          "target": {
+            "kind": "argument",
+            "argumentId": "target"
+          }
+        },
+        {
+          "kind": "objective",
+          "objectiveId": "removed",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "kind": "score",
+          "teamId": "family",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ],
+  "initialState": {
+    "entities": [
+      {
+        "entityId": 1,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 1,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 2,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 2,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 3,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 3,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 4,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 4,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 1000,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-0",
+        "ownerSlot": null,
+        "position": [-15.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1001,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-1",
+        "ownerSlot": null,
+        "position": [-14.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1002,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-2",
+        "ownerSlot": null,
+        "position": [-13.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1003,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-3",
+        "ownerSlot": null,
+        "position": [-12.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1004,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-4",
+        "ownerSlot": null,
+        "position": [-11.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1005,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-5",
+        "ownerSlot": null,
+        "position": [-10.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1006,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-6",
+        "ownerSlot": null,
+        "position": [-9.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1007,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-7",
+        "ownerSlot": null,
+        "position": [-8.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1008,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-8",
+        "ownerSlot": null,
+        "position": [-7.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1009,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-9",
+        "ownerSlot": null,
+        "position": [-6.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1010,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-10",
+        "ownerSlot": null,
+        "position": [-5.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1011,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-11",
+        "ownerSlot": null,
+        "position": [-4.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1012,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-12",
+        "ownerSlot": null,
+        "position": [-3.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1013,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-13",
+        "ownerSlot": null,
+        "position": [-2.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1014,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-14",
+        "ownerSlot": null,
+        "position": [-1.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1015,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-15",
+        "ownerSlot": null,
+        "position": [-0.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1016,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-16",
+        "ownerSlot": null,
+        "position": [0.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1017,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-17",
+        "ownerSlot": null,
+        "position": [1.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1018,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-18",
+        "ownerSlot": null,
+        "position": [2.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1019,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-19",
+        "ownerSlot": null,
+        "position": [3.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1020,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-20",
+        "ownerSlot": null,
+        "position": [4.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1021,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-21",
+        "ownerSlot": null,
+        "position": [5.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1022,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-22",
+        "ownerSlot": null,
+        "position": [6.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1023,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-23",
+        "ownerSlot": null,
+        "position": [7.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1024,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-24",
+        "ownerSlot": null,
+        "position": [8.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1025,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-25",
+        "ownerSlot": null,
+        "position": [9.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1026,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-26",
+        "ownerSlot": null,
+        "position": [10.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1027,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-27",
+        "ownerSlot": null,
+        "position": [11.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1028,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-28",
+        "ownerSlot": null,
+        "position": [12.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1029,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-29",
+        "ownerSlot": null,
+        "position": [13.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1030,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-30",
+        "ownerSlot": null,
+        "position": [14.5, -0.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 1031,
+        "generation": 1,
+        "definitionId": "map-1d1039a25542fe2c75fc63e066742eb052d72925-chunk-31",
+        "ownerSlot": null,
+        "position": [15.5, -0.5, -0.5],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 42,
+        "generation": 1,
+        "definitionId": "probe",
+        "ownerSlot": null,
+        "position": [0.5, 3, 3.5],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      }
+    ],
+    "globals": []
+  },
+  "assets": [
+    {
+      "kind": "box",
+      "id": "map-1d1039a25542fe2c75fc63e066742eb052d72925-shape-0",
+      "halfExtents": [0.5, 0.5, 0.5]
+    },
+    {
+      "kind": "sphere",
+      "id": "probe-shape",
+      "radius": 0.3
+    }
+  ]
+}

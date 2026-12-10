@@ -6,7 +6,7 @@ const base = {
   scope: 'tudo',
   parentActivation: { newParents: null, activated: null, rate: null },
   weeklyUsage: [{ weekStart: '2026-11-30', activeChildren: null, minutes: null }],
-  journeyLevels: [],
+  bandCounts: [],
   activitySteps: [],
   courseRatings: [],
   biggestDrops: [],

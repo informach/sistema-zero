@@ -405,7 +405,7 @@ function cumpre(facts: StudioPythonStructureFacts, raw: unknown): boolean {
  */
 const TARTARUGA_FALSA = `
 import json, math, sys, types
-source = sys.stdin.read()
+source = sys.stdin.buffer.read().decode('utf-8')
 log = {"segments": 0, "dots": 0, "circles": 0}
 class Turtle:
     def __init__(self, *a, **k):

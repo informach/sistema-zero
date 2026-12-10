@@ -16,7 +16,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1800000000 },
+  regularSessionId: sessionId,
 }
 const report = ParentCourseProgressSchema.parse({
   profileId,
@@ -61,7 +61,7 @@ test('relatório transporta somente rota parental e conserva perfil/curso qualif
 test('sessão e documento são conferidos antes da rede; indisponibilidade real da sessão vira503', async () => {
   for (const user of [
     null,
-    { ...parent, kids: undefined },
+    { ...parent, regularSessionId: undefined },
     { ...parent, act: { sub: userId, mode: 'readonly' as const } },
     { ...parent, activeProfile: { accountId: userId } },
   ]) {

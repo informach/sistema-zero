@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { buildWorkspaceStateFromIR, unregisterBlocks } from '#blockly'
-import { createEmptyProject } from '#core'
+import { createEmptyProject, type Project } from '#core'
 import { behaviorStatements, type SZIR } from '#ir'
 import { findExtension } from '#official-extensions'
 import {
@@ -55,6 +55,7 @@ describe('extensionsAdapter', () => {
       'game-3d-advanced',
       'world-3d',
       'jogo-de-treino',
+      'cena-viva',
     ]
     for (const id of ids) {
       const extension = findExtension(id)
@@ -289,5 +290,24 @@ describe('extensionsAdapter', () => {
     // vazar definições para outros arquivos de teste (mock.module não isola).
     const ext = findExtension('game-2d')
     if (ext) unregisterBlocks(ext.blockly.blocks.map((b) => b.type as string))
+  })
+})
+
+describe('remover a Cena Viva de um projeto sem IR', () => {
+  it('tira os chapéus e os dados do palco', () => {
+    const project = {
+      ...createEmptyProject('p', 'Cena'),
+      ir: null,
+      blocksState: {
+        blocks: {
+          languageVersion: 0,
+          blocks: [{ type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:gato' } }],
+        },
+        szCenaViva: { palco: '2d', inicio: 'pronta:praia', casas: [] },
+      },
+    } as unknown as Project
+    const { blocksState } = removeExtensionArtifacts(project, 'cena-viva')
+    expect(JSON.stringify(blocksState)).not.toContain('szCenaViva')
+    expect(JSON.stringify(blocksState)).not.toContain('sz_frame_cv_comecar')
   })
 })

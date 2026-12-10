@@ -15,7 +15,7 @@ import type { Database } from './db'
 
 export interface PintaCausalActor {
   userId: string
-  accountId: string
+  accountId: string | null
   audience: CourseAudience
 }
 
@@ -85,6 +85,10 @@ export async function bumpPintaEpoch(
       requiresCausalRead: sql`${floors.requiresCausalRead} or ${protect}`,
     },
   }
+  const legacyValues = () => {
+    if (actor.accountId === null) throw new LearningStorageUnavailableError()
+    return { ...values, accountId: actor.accountId }
+  }
   // O ramo estreita o builder concreto; ambos preservam a mesma projeção SQL de uma coluna.
   const rows =
     selection.kind === 'canonical'
@@ -95,7 +99,7 @@ export async function bumpPintaEpoch(
           .returning({ epoch: selection.tables.floors.graphEpoch })
       : await db
           .insert(selection.tables.floors)
-          .values(values)
+          .values(legacyValues())
           .onConflictDoUpdate(conflict)
           .returning({ epoch: selection.tables.floors.graphEpoch })
   const row = rows[0]

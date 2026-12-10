@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
   type LearningStorageContext,
@@ -8,7 +9,6 @@ import {
 import {
   and,
   count,
-  countDistinct,
   desc,
   eq,
   gt,
@@ -17,11 +17,11 @@ import {
   isNotNull,
   isNull,
   lt,
+  notInArray,
   or,
   sql,
   sum,
 } from 'drizzle-orm'
-import { alias } from 'drizzle-orm/pg-core'
 import type { CourseAudience, CourseLevel, CourseTrack } from '../../../domain/course/course'
 import type { BadgeSlug } from '../../../domain/gamification/badges'
 import {
@@ -49,16 +49,16 @@ import {
   showcaseBadgeSlugs,
   streakBadgeSlugs,
   studioMasteryBadgeSlugs,
+  trackBadgeSlugs,
+  wentBeyondBadgeSlugs,
 } from '../../../domain/gamification/gamification'
 import {
-  courseTier,
-  emptyQualifyingByTier,
-  type QualifyingByTier,
-} from '../../../domain/gamification/levels'
-import { type MissionGoalType, weeklyPeriodKey } from '../../../domain/gamification/missions'
+  monthBoundsUtc,
+  monthlyPeriodKey,
+  weeklyPeriodKey,
+} from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
-import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import {
   type AwardInput,
   type AwardResult,
@@ -70,7 +70,6 @@ import {
   type GamificationRankingEntry,
   type GamificationRankingPage,
   type GamificationRepository,
-  type JourneyCourseState,
   type LeagueMembershipRecord,
   type ListGamificationRankingInput,
   MAX_STREAK_FREEZES,
@@ -89,9 +88,9 @@ import {
   entitlementInAudience,
   shownInRanking,
 } from './general-gamification-access.sql'
-import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
+import { learnerBandSnapshots } from './learner-band.schema'
 import { lockLearningOwner } from './learning-owner-lock'
-import { hasForeignRewardAudience } from './learning-reward-namespace'
 import { withLearningStorageWrite } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { contentMissionOpportunities } from './mission-opportunities'
@@ -110,6 +109,7 @@ import {
 } from './schema'
 import { DrizzleStudioUnlockRepository } from './studio-unlock.repository'
 import { eligibleStudioGrants, studioGrantSourceInAudience } from './studio-unlock-eligibility'
+import { trackRewardFollowUps } from './track-rewards.reader'
 
 type CoinSourceTypeValue = (typeof coinEvents.sourceType.enumValues)[number]
 
@@ -123,7 +123,22 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpSourceType, CoinSourceTypeValue>> = {
   pensa_stage_complete: 'pensa_stage_complete',
   pensa_cycle_complete: 'pensa_cycle_complete',
   studio_publish_day: 'studio_publish_day',
+  // Trilhas por faixa (G2): moedas de rotina, no teto diário.
+  activity_complete: 'activity_complete',
+  track_complete: 'track_complete',
+  challenge_bonus: 'challenge_bonus',
+  challenge_extra: 'challenge_extra',
 }
+
+/** O que pode disparar prêmios de trilha: a conclusão de um item e o conteúdo pago de um curso. */
+const TRACK_FOLLOW_UP_TRIGGERS: ReadonlySet<string> = new Set([
+  'course_complete',
+  'activity_complete',
+  'lesson_complete',
+  'quiz_passed',
+  'studio_passed',
+  'unit_complete',
+])
 
 type AwardTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -183,9 +198,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`}, 0))`,
     )
     await beforeSql()
-    if (await hasForeignRewardAudience(tx, owner.userId, captured.audience, captured.events))
-      throw new LearningSubjectClassificationRequiredError('reward_namespace_conflict')
-    await beforeSql()
     const before = await readGamificationProfile(tx, owner.userId, captured.audience)
     if (before && before.accountId !== owner.accountId) throw new LearnerProfileConflictError()
     const result = await this.awardLockedOperation(captured, beforeSql)(tx)
@@ -202,7 +214,12 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       // Same ownership/account fence and lock order as learning, journey and purge.
       // A delivery after deletion is terminally acknowledged without recreating data.
       try {
-        await lockLearningOwner(tx, { userId: input.userId, accountId: input.accountId })
+        await lockLearningOwner(tx, {
+          userId: input.userId,
+          accountId: input.accountId,
+          // O prêmio de curso adulto é do sujeito adulto: a remoção adulta concluída fecha.
+          ...(input.audience === 'adult' ? { subjectKind: 'adult_account' as const } : {}),
+        })
       } catch (error) {
         if (!(error instanceof ForbiddenError)) throw error
         return {
@@ -220,8 +237,33 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     }
   }
 
-  /** Shared SQL primitive. Both entrances hold their own authenticated ownership locks first. */
+  /**
+   * Shared SQL primitive. Both entrances hold their own authenticated ownership locks first.
+   * Trilhas por faixa (G2): quando o award conclui um curso ou uma atividade, ou paga conteúdo de um
+   * curso já feito como desafio, os prêmios de trilha (trilha completa, desafio e o complemento do
+   * desafio) entram na MESMA transação, num segundo award com o mesmo dono e o mesmo instante. Eles
+   * não disparam outro: nenhum conclui item nem é conteúdo de curso.
+   */
   private awardLockedOperation(input: AwardInput, beforeSql: () => Promise<void> = async () => {}) {
+    const once = this.awardOnceOperation(input, beforeSql)
+    return async (tx: AwardTransaction): Promise<AwardResult> => {
+      const first = await once(tx)
+      if (!first.newEvents.some((event) => TRACK_FOLLOW_UP_TRIGGERS.has(event.sourceType)))
+        return first
+      const followUps = await trackRewardFollowUps(tx, {
+        userId: input.userId,
+        audience: input.audience,
+        newEvents: first.newEvents,
+        beforeSql,
+      })
+      if (followUps.length === 0) return first
+      const { standalonePublicationId: _publication, ...rest } = input
+      const second = await this.awardOnceOperation({ ...rest, events: followUps }, beforeSql)(tx)
+      return mergeAwardResults(first, second)
+    }
+  }
+
+  private awardOnceOperation(input: AwardInput, beforeSql: () => Promise<void> = async () => {}) {
     return async (tx: AwardTransaction) => {
       // Serializa o award POR ALUNO: dois completes simultâneos não correm no
       // read-then-upsert do perfil. Namespace 'gamification:' distinto do lock
@@ -240,10 +282,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       const requestedMarcoIds = input.events
         .filter((e) => e.sourceType === 'course_complete' || e.sourceType === 'course_showcased')
         .map((e) => e.sourceId)
-      const tierByCourseId = new Map<
-        string,
-        { level: CourseLevel; track: CourseTrack; careerSlot: number | null }
-      >()
+      const tierByCourseId = new Map<string, { level: CourseLevel; track: CourseTrack }>()
       // Curso AO VIVO nunca gera marco da Jornada (14/10/2026): `course_complete` e
       // `course_showcased` de um curso `live` são descartados AQUI, numa régua só para todos os
       // caminhos (conclusão de aula, certificado e o webhook do Mural). O curso ao vivo concluído
@@ -256,7 +295,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             id: courses.id,
             level: courses.level,
             track: courses.track,
-            careerSlot: courses.careerSlot,
             modality: courses.modality,
           })
           .from(courses)
@@ -266,11 +304,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             liveCourseIds.add(r.id)
             continue
           }
-          tierByCourseId.set(r.id, {
-            level: r.level,
-            track: r.track,
-            careerSlot: r.careerSlot,
-          })
+          tierByCourseId.set(r.id, { level: r.level, track: r.track })
         }
       }
       await beforeSql()
@@ -305,17 +339,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         ]),
       ]
 
-      // Account/owner and gamification locks are already held before every read above.
-      // Add the shared Kids policy only for recorded-course milestones; ordinary XP,
-      // Adult and filtered live milestones remain independent of Kids policy.
-      await beforeSql()
-      const reconcileKidsJourney =
-        input.audience === 'kids' && courseMarcoIds.length > 0
-          ? await beginLockedKidsJourneyMilestone(tx, {
-              userId: input.userId,
-              accountId: input.accountId,
-            })
-          : null
+      // Trilhas por faixa (T7b): o marco do curso não mexe mais na Jornada (nem o posto, nem as
+      // capacidades, nem os cursos liberados por ela); a Jornada fica como histórico.
 
       // Ledger idempotente: só os eventos realmente NOVOS voltam do RETURNING.
       await beforeSql()
@@ -333,12 +358,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
                   amount: e.amount,
                   sourceLevel: tierByCourseId.get(e.sourceId)?.level ?? null,
                   sourceTrack: tierByCourseId.get(e.sourceId)?.track ?? null,
-                  sourceCareerSlot: tierByCourseId.get(e.sourceId)?.careerSlot ?? null,
                   createdAt: input.now,
                 })),
               )
-              // Sem alvo (Jornada única, J2b-1): vale com a chave antiga e com a que inclui o
-              // público no J2b-2. A recusa de outro público continua antes do insert.
+              // Sem alvo (Jornada única): a chave inclui o público desde a J2b-2b, e o mesmo
+              // curso rende XP ao adulto e ao perfil de UUID igual, cada um no seu público.
               .onConflictDoNothing()
               .returning({
                 sourceType: xpEvents.sourceType,
@@ -354,13 +378,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         const grants = await eligibleStudioGrants(tx, input.userId, input.audience, curriculumIds)
         await beforeSql()
         await new DrizzleStudioUnlockRepository(tx).saveGrants(input.userId, input.audience, grants)
-      }
-
-      // Same TX and shared version as the milestone, including a deduplicated replay.
-      // Live milestones were filtered above and must not create Kids journey concessions.
-      if (reconcileKidsJourney && courseMarcoIds.length > 0) {
-        await beforeSql()
-        await reconcileKidsJourney()
       }
 
       // Todas as badges são DERIVADAS do estado (ledger/streak) — sem candidatas
@@ -498,6 +515,17 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       }
       if (newEvents.some((e) => e.sourceType === 'live_course_complete')) {
         for (const slug of liveCourseBadgeSlugs(await countByType('live_course_complete'))) {
+          badgeCandidates.add(slug)
+        }
+      }
+      // Trilhas por faixa (G2): trilhas completas e "Foi além" (itens feitos como desafio).
+      if (newEvents.some((e) => e.sourceType === 'track_complete')) {
+        for (const slug of trackBadgeSlugs(await countByType('track_complete'))) {
+          badgeCandidates.add(slug)
+        }
+      }
+      if (newEvents.some((e) => e.sourceType === 'challenge_bonus')) {
+        for (const slug of wentBeyondBadgeSlugs(await countByType('challenge_bonus'))) {
           badgeCandidates.add(slug)
         }
       }
@@ -702,6 +730,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         await tx
           .insert(gamificationProfiles)
           .values({
+            ...(await institutionalProfileOriginOn(tx, input.userId, input.accountId)),
             id: randomUUID(),
             userId: input.userId,
             accountId: input.accountId,
@@ -941,62 +970,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return rows
   }
 
-  async listQualifyingJourneySlots(
-    userId: string,
-    audience: CourseAudience,
-  ): Promise<QualifyingByTier> {
-    // INTERSEÇÃO dos marcos `course_complete` ∩ `course_showcased` (mesmo curso, mesma
-    // vitrine). O degrau (dificuldade × eixo) vem do SNAPSHOT congelado no ledger
-    // (`source_level`/`source_track`) — o curso ao vivo é só FALLBACK p/ linhas legadas
-    // sem snapshot; o track legado sem curso cai em `'2d'` (literal final do coalesce,
-    // deliberado: re-taggear um curso 3D no admin corrige os marcos legados sozinho).
-    // Assim o RANK NUNCA REGRIDE quando o curso é re-nivelado depois. O self-join
-    // cruza os dois marcos pelo mesmo curso e o agrupamento devolve cada posição
-    // qualificada uma vez. `courses` é LEFT join: curso APAGADO ainda conta pelo snapshot.
-    const showcased = alias(xpEvents, 'sc')
-    const level = sql<CourseLevel>`coalesce(${showcased.sourceLevel}, ${xpEvents.sourceLevel}, ${courses.level})`
-    const track = sql<CourseTrack>`coalesce(${showcased.sourceTrack}, ${xpEvents.sourceTrack}, ${courses.track}, '2d')`
-    const careerSlot = sql<
-      number | null
-    >`coalesce(${showcased.sourceCareerSlot}, ${xpEvents.sourceCareerSlot}, ${courses.careerSlot})`
-    await this.beforeSql()
-    const rows = await this.db
-      .select({ level, track, careerSlot })
-      .from(xpEvents)
-      .leftJoin(courses, eq(courses.id, xpEvents.sourceId))
-      .innerJoin(
-        showcased,
-        and(
-          eq(showcased.userId, xpEvents.userId),
-          eq(showcased.audience, xpEvents.audience),
-          eq(showcased.sourceType, 'course_showcased'),
-          eq(showcased.sourceId, xpEvents.sourceId),
-        ),
-      )
-      .where(
-        and(
-          eq(xpEvents.userId, userId),
-          eq(xpEvents.audience, audience),
-          eq(xpEvents.sourceType, 'course_complete'),
-        ),
-      )
-      .groupBy(level, track, careerSlot)
-    const result = emptyQualifyingByTier()
-    // `level` nunca é null na prática (todo marco pós-deploy tem snapshot); o guard
-    // descarta uma linha residual sem dificuldade (curso apagado + snapshot legado null).
-    for (const row of rows) {
-      // `lenda` é FORA da jornada (também teria careerSlot null) → nunca conta.
-      if (!row.level || row.level === 'lenda' || !row.track || row.careerSlot === null) continue
-      const tier = courseTier(row.level, row.track)
-      // Par que não é degrau da jornada (só existe `primeiros-passos-2d`) não conta.
-      if (!tier) continue
-      const slots = result[tier]
-      const slot = Number(row.careerSlot)
-      if (!slots.includes(slot)) slots.push(slot)
-    }
-    return result
-  }
-
   async listCourseMilestones(
     userId: string,
     audience: CourseAudience,
@@ -1021,80 +994,10 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return milestones
   }
 
-  /** Uma consulta, um snapshot: a trava e os selos nunca observam versões diferentes do ledger. */
-  async listJourneyCourseState(
-    userId: string,
-    audience: CourseAudience,
-  ): Promise<JourneyCourseState> {
-    const rows = await this.db
-      .select({
-        sourceId: xpEvents.sourceId,
-        sourceType: xpEvents.sourceType,
-        sourceLevel: xpEvents.sourceLevel,
-        sourceTrack: xpEvents.sourceTrack,
-        sourceCareerSlot: xpEvents.sourceCareerSlot,
-        courseLevel: courses.level,
-        courseTrack: courses.track,
-        courseJourneySlot: courses.careerSlot,
-      })
-      .from(xpEvents)
-      .leftJoin(courses, eq(courses.id, xpEvents.sourceId))
-      .where(
-        and(
-          eq(xpEvents.userId, userId),
-          eq(xpEvents.audience, audience),
-          inArray(xpEvents.sourceType, ['course_complete', 'course_showcased']),
-        ),
-      )
-
-    type JourneyEventRow = (typeof rows)[number]
-    const byCourse = new Map<
-      string,
-      {
-        milestones: CourseMilestones
-        complete?: JourneyEventRow
-        showcased?: JourneyEventRow
-      }
-    >()
-    for (const row of rows) {
-      const current = byCourse.get(row.sourceId) ?? {
-        milestones: { completed: false, showcased: false },
-      }
-      if (row.sourceType === 'course_complete') {
-        current.milestones.completed = true
-        current.complete = row
-      } else if (row.sourceType === 'course_showcased') {
-        current.milestones.showcased = true
-        current.showcased = row
-      }
-      byCourse.set(row.sourceId, current)
-    }
-
-    const qualified = emptyQualifyingByTier()
-    const milestones = new Map<string, CourseMilestones>()
-    for (const [courseId, state] of byCourse) {
-      milestones.set(courseId, state.milestones)
-      const { complete, showcased } = state
-      if (!complete || !showcased) continue
-      const level = showcased.sourceLevel ?? complete.sourceLevel ?? complete.courseLevel
-      const track = showcased.sourceTrack ?? complete.sourceTrack ?? complete.courseTrack ?? '2d'
-      const careerSlot =
-        showcased.sourceCareerSlot ?? complete.sourceCareerSlot ?? complete.courseJourneySlot
-      if (!level || level === 'lenda' || careerSlot === null) continue
-      const tier = courseTier(level, track)
-      if (!tier) continue
-      const slot = Number(careerSlot)
-      if (!qualified[tier].includes(slot)) qualified[tier].push(slot)
-    }
-
-    return { qualified, milestones }
-  }
-
   /**
    * Recorded Kids courses with a position need completion + Mural; bonus Kids and Adult
    * need completion. Live courses need their own live_course_complete, without Mural.
-   * ⚠️ `courses` entra por INNER join (≠ do `listQualifyingJourneySlots`, que usa LEFT):
-   * aqui o dado vem do curso VIVO, então curso apagado simplesmente não contribui —
+   * ⚠️ `courses` entra por INNER join: aqui o dado vem do curso VIVO, então curso apagado simplesmente não contribui —
    * quem impede a perda é o snapshot em `studio_block_grants`. Bônus e `lenda` CONTAM
    * (todo curso pode ensinar ferramenta; só a JORNADA os ignora).
    */
@@ -1129,66 +1032,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     )
   }
 
-  async listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
-    audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>> {
-    // MESMA interseção `course_complete` ∩ `course_showcased` do single-profile, só que
-    // agrupada TAMBÉM por `user_id` (um GROUP BY a mais) e filtrada por `IN (ids)` — 1
-    // query serve a página inteira do fórum. Degrau vem do SNAPSHOT do ledger
-    // (fallback curso ao vivo p/ legado), como no `listQualifyingJourneySlots`.
-    const result = new Map<string, QualifyingByTier>()
-    if (profileIds.length === 0) return result
-    const showcased = alias(xpEvents, 'sc')
-    const level = sql<CourseLevel>`coalesce(${showcased.sourceLevel}, ${xpEvents.sourceLevel}, ${courses.level})`
-    const track = sql<CourseTrack>`coalesce(${showcased.sourceTrack}, ${xpEvents.sourceTrack}, ${courses.track}, '2d')`
-    const careerSlot = sql<
-      number | null
-    >`coalesce(${showcased.sourceCareerSlot}, ${xpEvents.sourceCareerSlot}, ${courses.careerSlot})`
-    const rows = await this.db
-      .select({
-        userId: xpEvents.userId,
-        level,
-        track,
-        careerSlot,
-      })
-      .from(xpEvents)
-      .leftJoin(courses, eq(courses.id, xpEvents.sourceId))
-      .innerJoin(
-        showcased,
-        and(
-          eq(showcased.userId, xpEvents.userId),
-          eq(showcased.audience, xpEvents.audience),
-          eq(showcased.sourceType, 'course_showcased'),
-          eq(showcased.sourceId, xpEvents.sourceId),
-        ),
-      )
-      .where(
-        and(
-          inArray(xpEvents.userId, profileIds),
-          eq(xpEvents.audience, audience),
-          eq(xpEvents.sourceType, 'course_complete'),
-        ),
-      )
-      .groupBy(xpEvents.userId, level, track, careerSlot)
-    for (const row of rows) {
-      // `lenda` é FORA da jornada (também teria careerSlot null) → nunca conta.
-      if (!row.level || row.level === 'lenda' || !row.track || row.careerSlot === null) continue
-      let q = result.get(row.userId)
-      if (!q) {
-        q = emptyQualifyingByTier()
-        result.set(row.userId, q)
-      }
-      const tier = courseTier(row.level, row.track)
-      // Par que não é degrau da jornada (só existe `primeiros-passos-2d`) não conta.
-      if (!tier) continue
-      const slots = q[tier]
-      const slot = Number(row.careerSlot)
-      if (!slots.includes(slot)) slots.push(slot)
-    }
-    return result
-  }
-
   async getRanking(
     userId: string,
     accountId: string,
@@ -1202,66 +1045,34 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     // divergem entre si (ex.: position > totalStudents). O default READ COMMITTED tira
     // um snapshot por statement (não dava a garantia do comentário); REPEATABLE READ
     // sim. É barato aqui (read-only, curto).
-    return this.db.transaction(
-      async (tx) => {
-        // A CONTA tem acesso à audiência? (matrícula de curso OU chave-mestra → pertence
-        // à coorte). Sem isso o perfil não está na vitrine → `null` (o service omite).
-        const [member] = await tx
-          .select({ u: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
-          .limit(1)
-        if (!member) return null
+    // A CONTA tem acesso à audiência? Sem isso o perfil não está na vitrine → `null`.
+    const [member] = await this.db
+      .select({ u: entitlements.userId })
+      .from(entitlements)
+      .leftJoin(courses, joinCourseInAudience)
+      .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
+      .limit(1)
+    if (!member) return null
+    // Trilhas por faixa (G1): a posição é a do ranking do mês, dentro da faixa do perfil (a mesma
+    // consulta da lista). Sem XP no mês, ou fora do ranking (a chave dos pais), sem posição.
+    const page = await this.monthlyBandRanking(userId, audience, now)
+    const entry = page.entries[0]
+    return entry ? { position: entry.position, totalStudents: page.totalParticipants } : null
+  }
 
-        // Coorte (estilo Netflix) = PERFIS (linhas de gamification_profiles, não-equipe)
-        // da audiência cuja CONTA (account_id) tem acesso à audiência.
-        const accountsWithEntitlement = tx
-          .select({ accountId: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(grantsActiveAudienceAccess)
-        const cohort = and(
-          eq(gamificationProfiles.audience, audience),
-          eq(gamificationProfiles.privileged, false),
-          gt(gamificationProfiles.xp, 0),
-          inArray(gamificationProfiles.accountId, accountsWithEntitlement),
-          shownInRanking(gamificationProfiles.userId, audience),
-        )
-
-        // XP do PERFIL requester (0 se ainda não pontuou). O perfil que os pais tiraram do
-        // ranking não tem posição (nem para ele, nem no perfil público, nem na área dos pais).
-        const [profile] = await tx
-          .select({ xp: gamificationProfiles.xp })
-          .from(gamificationProfiles)
-          .where(
-            and(
-              eq(gamificationProfiles.userId, userId),
-              eq(gamificationProfiles.audience, audience),
-              shownInRanking(gamificationProfiles.userId, audience),
-            ),
-          )
-          .limit(1)
-        const myXp = profile?.xp ?? 0
-
-        // O diretório de Alunos já cobre quem ainda não começou. Ranking é placar:
-        // sem XP positivo, o perfil ainda não participa e não recebe posição sintética.
-        if (myXp <= 0) return null
-
-        const [totalRow] = await tx
-          .select({ c: countDistinct(gamificationProfiles.userId) })
-          .from(gamificationProfiles)
-          .where(cohort)
-        // Competition ranking ("1224"): só XP ESTRITAMENTE maior conta (empate divide).
-        const [aheadRow] = await tx
-          .select({ c: countDistinct(gamificationProfiles.userId) })
-          .from(gamificationProfiles)
-          .where(and(cohort, gt(gamificationProfiles.xp, myXp)))
-
-        return { position: (aheadRow?.c ?? 0) + 1, totalStudents: totalRow?.c ?? 0 }
-      },
-      { isolationLevel: 'repeatable read' },
-    )
+  /** O ranking do mês na faixa do perfil, só com a linha dele (posição antes do filtro). */
+  private async monthlyBandRanking(userId: string, audience: CourseAudience, now: Date) {
+    const bands = await this.bandsOf([userId], audience)
+    const band = bands === undefined ? undefined : (bands.get(userId) ?? null)
+    return this.listRanking({
+      audience,
+      now,
+      limit: 1,
+      offset: 0,
+      userIds: [userId],
+      period: monthBoundsUtc(monthlyPeriodKey(localDateSaoPaulo(now))),
+      ...(band === undefined ? {} : { band }),
+    })
   }
 
   async listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage> {
@@ -1286,11 +1097,32 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           .from(entitlements)
           .leftJoin(courses, joinCourseInAudience)
           .where(grantsActiveAudienceAccess)
+        // Trilhas por faixa (G1): só a faixa pedida, pelo retrato guardado (sem faixa = sem retrato
+        // ou retrato sem faixa).
+        const bandFilter =
+          input.band === undefined
+            ? undefined
+            : input.band === null
+              ? notInArray(
+                  gamificationProfiles.userId,
+                  tx
+                    .select({ profileId: learnerBandSnapshots.profileId })
+                    .from(learnerBandSnapshots)
+                    .where(isNotNull(learnerBandSnapshots.band)),
+                )
+              : inArray(
+                  gamificationProfiles.userId,
+                  tx
+                    .select({ profileId: learnerBandSnapshots.profileId })
+                    .from(learnerBandSnapshots)
+                    .where(eq(learnerBandSnapshots.band, input.band)),
+                )
         const eligibleProfiles = and(
           eq(gamificationProfiles.audience, input.audience),
           eq(gamificationProfiles.privileged, false),
           inArray(gamificationProfiles.accountId, accountsWithEntitlement),
           shownInRanking(gamificationProfiles.userId, input.audience),
+          bandFilter,
         )
 
         const currentRanking = tx
@@ -1316,21 +1148,60 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           input.audience,
           replaySnapshot,
         )
-        const snapshotRanking = xpAfterSnapshot
+        // Trilhas por faixa (G1): o ranking do mês soma o XP do período no ledger. No replay, só os
+        // eventos que a fotografia MVCC da primeira página já via.
+        const periodXp = input.period
+          ? tx
+              .select({
+                userId: xpEvents.userId,
+                amount: sql<number>`coalesce(sum(${xpEvents.amount}), 0)::int`.as('period_amount'),
+              })
+              .from(xpEvents)
+              .where(
+                and(
+                  eq(xpEvents.audience, input.audience),
+                  gte(xpEvents.createdAt, input.period.from),
+                  lt(xpEvents.createdAt, input.period.to),
+                  replaySnapshot
+                    ? sql<boolean>`pg_visible_in_snapshot(${xpEvents.transactionId}, ${replaySnapshot}::pg_snapshot)`
+                    : undefined,
+                ),
+              )
+              .groupBy(xpEvents.userId)
+              .as('period_xp')
+          : null
+        const periodRanking = periodXp
           ? tx
               .select({
                 userId: gamificationProfiles.userId,
                 accountId: gamificationProfiles.accountId,
-                position: sql<number>`(rank() over (order by ${snapshotXp} desc))::int`.as(
+                position: sql<number>`(rank() over (order by ${periodXp.amount} desc))::int`.as(
                   'position',
                 ),
-                xp: snapshotXp.as('xp'),
+                xp: sql<number>`${periodXp.amount}`.as('xp'),
                 lastActivityDate: gamificationProfiles.lastActivityDate,
               })
               .from(gamificationProfiles)
-              .leftJoin(xpAfterSnapshot, eq(xpAfterSnapshot.userId, gamificationProfiles.userId))
-              .where(and(eligibleProfiles, gt(snapshotXp, 0)))
-          : currentRanking
+              .innerJoin(periodXp, eq(periodXp.userId, gamificationProfiles.userId))
+              .where(and(eligibleProfiles, gt(periodXp.amount, 0)))
+          : null
+        const snapshotRanking = periodRanking
+          ? periodRanking
+          : xpAfterSnapshot
+            ? tx
+                .select({
+                  userId: gamificationProfiles.userId,
+                  accountId: gamificationProfiles.accountId,
+                  position: sql<number>`(rank() over (order by ${snapshotXp} desc))::int`.as(
+                    'position',
+                  ),
+                  xp: snapshotXp.as('xp'),
+                  lastActivityDate: gamificationProfiles.lastActivityDate,
+                })
+                .from(gamificationProfiles)
+                .leftJoin(xpAfterSnapshot, eq(xpAfterSnapshot.userId, gamificationProfiles.userId))
+                .where(and(eligibleProfiles, gt(snapshotXp, 0)))
+            : currentRanking
 
         const ranked = tx.$with('gamification_ranking').as(snapshotRanking)
         const filterIds = input.userIds === undefined ? undefined : [...new Set(input.userIds)]
@@ -1456,10 +1327,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   }
 
   /**
-   * Posições no ranking p/ VÁRIOS perfis da MESMA conta numa só passada (área dos pais):
-   * resolve a coorte da audiência UMA vez e ranqueia cada perfil em memória — evita o
-   * fan-out de N transações `getRanking` (cada uma re-derivando a mesma coorte). Map
-   * vazio = conta sem matrícula na audiência.
+   * Posições no ranking p/ VÁRIOS perfis da MESMA conta (área dos pais): a do mês na faixa
+   * de cada perfil, uma leitura por faixa. Map vazio = conta sem matrícula na audiência.
    */
   async rankProfiles(
     accountId: string,
@@ -1470,49 +1339,54 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     if (profileIds.length === 0) return new Map()
     const joinCourseInAudience = entitlementInAudience(audience)
     const grantsActiveAudienceAccess = activeAudienceAccessPredicate(audience, now)
+    const [member] = await this.db
+      .select({ u: entitlements.userId })
+      .from(entitlements)
+      .leftJoin(courses, joinCourseInAudience)
+      .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
+      .limit(1)
+    if (!member) return new Map<string, number>()
+    // Trilhas por faixa (G1): cada filho na posição do ranking do mês da faixa dele. Uma leitura
+    // por faixa (não por filho): a posição sai antes do filtro por `userIds`, então os irmãos da
+    // mesma faixa saem da mesma consulta com as posições de todo mundo.
+    const ids = [...new Set(profileIds)]
+    const bands = await this.bandsOf(ids, audience)
+    const groups = new Map<AgeBand | null | undefined, string[]>()
+    for (const id of ids) {
+      const band = bands === undefined ? undefined : (bands.get(id) ?? null)
+      groups.set(band, [...(groups.get(band) ?? []), id])
+    }
+    const period = monthBoundsUtc(monthlyPeriodKey(localDateSaoPaulo(now)))
+    const out = new Map<string, number>()
+    for (const [band, userIds] of groups) {
+      const page = await this.listRanking({
+        audience,
+        now,
+        limit: userIds.length,
+        offset: 0,
+        userIds,
+        period,
+        ...(band === undefined ? {} : { band }),
+      })
+      for (const entry of page.entries) out.set(entry.userId, entry.position)
+    }
+    return out
+  }
 
-    return this.db.transaction(
-      async (tx) => {
-        const [member] = await tx
-          .select({ u: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
-          .limit(1)
-        if (!member) return new Map<string, number>()
-
-        const accountsWithEntitlement = tx
-          .select({ accountId: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(grantsActiveAudienceAccess)
-        // XP de TODA a coorte (não-equipe) numa query; ranqueia cada filho em memória.
-        const rows = await tx
-          .select({ userId: gamificationProfiles.userId, xp: gamificationProfiles.xp })
-          .from(gamificationProfiles)
-          .where(
-            and(
-              eq(gamificationProfiles.audience, audience),
-              eq(gamificationProfiles.privileged, false),
-              gt(gamificationProfiles.xp, 0),
-              inArray(gamificationProfiles.accountId, accountsWithEntitlement),
-              shownInRanking(gamificationProfiles.userId, audience),
-            ),
-          )
-        const cohortXp = rows.map((r) => r.xp)
-        const xpByUser = new Map(rows.map((r) => [r.userId, r.xp]))
-        const out = new Map<string, number>()
-        for (const profileId of profileIds) {
-          const myXp = xpByUser.get(profileId)
-          if (myXp === undefined || myXp <= 0) continue
-          // Competition ranking ("1224") — mesma regra do `getRanking`.
-          const ahead = cohortXp.filter((xp) => xp > myXp).length
-          out.set(profileId, ahead + 1)
-        }
-        return out
-      },
-      { isolationLevel: 'repeatable read' },
-    )
+  /** A faixa guardada de cada perfil do Kids (sem retrato = sem faixa); no adulto, `undefined`. */
+  private async bandsOf(
+    profileIds: readonly string[],
+    audience: CourseAudience,
+  ): Promise<Map<string, AgeBand | null> | undefined> {
+    if (audience !== 'kids') return undefined
+    const rows =
+      profileIds.length === 0
+        ? []
+        : await this.db
+            .select({ profileId: learnerBandSnapshots.profileId, band: learnerBandSnapshots.band })
+            .from(learnerBandSnapshots)
+            .where(inArray(learnerBandSnapshots.profileId, [...profileIds]))
+    return new Map(rows.map((row) => [row.profileId, row.band]))
   }
 
   async hasActiveAudienceAccess(
@@ -1538,7 +1412,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   async countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number> {
@@ -1589,7 +1463,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 
   async setVacation(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,
@@ -1604,7 +1478,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     weekKey: string,
   ): Promise<LeagueMembershipRecord | null> {
     const [row] = await this.db
-      .select({ weekKey: leagueMembership.weekKey, tier: leagueMembership.tier })
+      .select({
+        weekKey: leagueMembership.weekKey,
+        tier: leagueMembership.tier,
+        band: leagueMembership.band,
+      })
       .from(leagueMembership)
       .where(
         and(
@@ -1617,6 +1495,28 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return row ?? null
   }
 
+  async leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>> {
+    if (userIds.length === 0) return new Map()
+    const rows = await this.db
+      .select({ userId: leagueMembership.userId, tier: leagueMembership.tier })
+      .from(leagueMembership)
+      .where(
+        and(
+          eq(leagueMembership.audience, audience),
+          eq(leagueMembership.weekKey, weekKey),
+          inArray(leagueMembership.userId, [...userIds]),
+          // Quem está fora do ranking (a chave dos pais, mesmo no meio da semana, ou o padrão da
+          // faixa) fica sem a cor da divisão: a inscrição da semana continua, a cor não aparece.
+          shownInRanking(leagueMembership.userId, audience),
+        ),
+      )
+    return new Map(rows.map((row) => [row.userId, row.tier]))
+  }
+
   async getMostRecentLeagueMembership(
     userId: string,
     audience: CourseAudience,
@@ -1624,7 +1524,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   ): Promise<LeagueMembershipRecord | null> {
     // weekKey = `w:YYYY-MM-DD` → ordem lexicográfica == cronológica (data ISO fixa).
     const [row] = await this.db
-      .select({ weekKey: leagueMembership.weekKey, tier: leagueMembership.tier })
+      .select({
+        weekKey: leagueMembership.weekKey,
+        tier: leagueMembership.tier,
+        band: leagueMembership.band,
+      })
       .from(leagueMembership)
       .where(
         and(
@@ -1645,10 +1549,20 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    band: AgeBand | null = null,
   ): Promise<void> {
     await this.db
       .insert(leagueMembership)
-      .values({ id: randomUUID(), userId, accountId, audience, weekKey, tier, createdAt: now })
+      .values({
+        id: randomUUID(),
+        userId,
+        accountId,
+        audience,
+        weekKey,
+        tier,
+        band,
+        createdAt: now,
+      })
       .onConflictDoNothing({
         target: [leagueMembership.userId, leagueMembership.audience, leagueMembership.weekKey],
       })
@@ -1659,6 +1573,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    band?: AgeBand | null,
   ): Promise<string[]> {
     const accountsWithEntitlement = this.db
       .select({ accountId: entitlements.userId })
@@ -1680,6 +1595,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           eq(leagueMembership.audience, audience),
           eq(leagueMembership.weekKey, weekKey),
           eq(leagueMembership.tier, tier),
+          band === undefined
+            ? undefined
+            : band === null
+              ? isNull(leagueMembership.band)
+              : eq(leagueMembership.band, band),
           inArray(leagueMembership.accountId, accountsWithEntitlement),
           // A chave dos pais só tira o perfil da liga da semana CORRENTE: a semana já fechada,
           // refeita sob demanda pelo `ensureTier`, não muda quando os pais mexem depois.
@@ -2055,9 +1975,9 @@ export async function claimMissionInTransaction(
 
 /** Upsert legado compartilhado; origem e lifecycle são qualificados pelo chamador. */
 export async function setVacationOn(
-  tx: Pick<Database, 'insert'>,
+  tx: Pick<Database, 'insert' | 'select'>,
   userId: string,
-  accountId: string,
+  accountId: string | null,
   audience: CourseAudience,
   from: string | null,
   to: string | null,
@@ -2067,12 +1987,13 @@ export async function setVacationOn(
   // O perfil pode não existir ainda (criança que nunca pontuou querendo agendar férias):
   // upsert garante a linha. `accountId` imutável (só no INSERT).
   await beforeSql()
-  await tx
+  const saved = await tx
     .insert(gamificationProfiles)
     .values({
       id: randomUUID(),
       userId,
       accountId,
+      ...(await institutionalProfileOriginOn(tx, userId, accountId)),
       audience,
       xp: 0,
       streakCurrent: 0,
@@ -2087,5 +2008,99 @@ export async function setVacationOn(
     .onConflictDoUpdate({
       target: [gamificationProfiles.userId, gamificationProfiles.audience],
       set: { vacationFrom: from, vacationTo: to, updatedAt: now },
+      where: sql`${gamificationProfiles.accountId} is not distinct from ${accountId}::uuid`,
     })
+    .returning({ id: gamificationProfiles.id })
+  if (!saved.length) throw new ForbiddenError('A origem deste perfil mudou.')
+}
+
+/**
+ * Trilhas por faixa (G2): o presente da faixa nova (moedas sem XP, fora do teto diário: não mexe no
+ * ganho do dia). Uma vez por faixa pelo ledger; devolve as moedas que entraram agora (0 quando o
+ * presente já tinha sido dado). Origem e lifecycle qualificados pelo chamador, sob o lock do award.
+ */
+export async function grantBandGiftOn(
+  tx: Pick<Database, 'insert' | 'select'>,
+  input: {
+    userId: string
+    accountId: string
+    sourceId: string
+    amount: number
+    now: Date
+  },
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<number> {
+  await beforeSql()
+  const [profile] = await tx
+    .select({ coinBalance: gamificationProfiles.coinBalance })
+    .from(gamificationProfiles)
+    .where(
+      and(eq(gamificationProfiles.userId, input.userId), eq(gamificationProfiles.audience, 'kids')),
+    )
+    .limit(1)
+  const balanceAfter = (profile?.coinBalance ?? 0) + input.amount
+  await beforeSql()
+  const granted = await tx
+    .insert(coinEvents)
+    .values({
+      id: randomUUID(),
+      userId: input.userId,
+      audience: 'kids',
+      sourceType: 'band_gift',
+      sourceId: input.sourceId,
+      amount: input.amount,
+      balanceAfter,
+      createdAt: input.now,
+    })
+    .onConflictDoNothing({
+      target: [coinEvents.userId, coinEvents.audience, coinEvents.sourceType, coinEvents.sourceId],
+    })
+    .returning({ amount: coinEvents.amount })
+  if (!granted.length) return 0
+  // A criança que nunca pontuou ganha o perfil com o presente; `accountId` só no INSERT.
+  await beforeSql()
+  const saved = await tx
+    .insert(gamificationProfiles)
+    .values({
+      id: randomUUID(),
+      userId: input.userId,
+      accountId: input.accountId,
+      ...(await institutionalProfileOriginOn(tx, input.userId, input.accountId)),
+      audience: 'kids',
+      xp: 0,
+      streakCurrent: 0,
+      streakBest: 0,
+      lastActivityDate: null,
+      privileged: false,
+      coinBalance: input.amount,
+      lifetimeCoinsEarned: input.amount,
+      createdAt: input.now,
+      updatedAt: input.now,
+    })
+    .onConflictDoUpdate({
+      target: [gamificationProfiles.userId, gamificationProfiles.audience],
+      set: {
+        coinBalance: sql`${gamificationProfiles.coinBalance} + ${input.amount}`,
+        lifetimeCoinsEarned: sql`${gamificationProfiles.lifetimeCoinsEarned} + ${input.amount}`,
+        updatedAt: sql`greatest(${gamificationProfiles.updatedAt}, ${input.now.toISOString()}::timestamptz)`,
+      },
+      where: sql`${gamificationProfiles.accountId} is not distinct from ${input.accountId}::uuid`,
+    })
+    .returning({ id: gamificationProfiles.id })
+  if (!saved.length) throw new ForbiddenError('A origem deste perfil mudou.')
+  return input.amount
+}
+
+/** Dois awards da mesma operação (o de trilha depois do principal) numa resposta só. */
+function mergeAwardResults(first: AwardResult, second: AwardResult): AwardResult {
+  return {
+    xpAwarded: first.xpAwarded + second.xpAwarded,
+    totalXp: second.totalXp,
+    streak: { ...second.streak, extended: first.streak.extended || second.streak.extended },
+    newEvents: [...first.newEvents, ...second.newEvents],
+    badgesUnlocked: [...first.badgesUnlocked, ...second.badgesUnlocked],
+    coinsAwarded: first.coinsAwarded + second.coinsAwarded,
+    coinBalance: second.coinBalance,
+    coinsCapped: first.coinsCapped || second.coinsCapped,
+  }
 }

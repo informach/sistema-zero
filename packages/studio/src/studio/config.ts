@@ -12,6 +12,7 @@ import { sanitizeFetchOrigins } from '../preview/csp'
 import { DEFAULT_HEARTBEAT_TIMEOUT_MS, DEFAULT_LOOP_BUDGET_MS } from '../preview/limits'
 import { type PythonLearningLevel, resolvePythonLearningLevel } from '../python/learning'
 import type { StudioLimits } from '../state/projectStore'
+import type { StudioExtensionPresentation } from './extension-presentation'
 
 /** @deprecated Compatibility only; configure StudioTutorConfig for the Studio assistant UI. */
 export interface StudioAIConfig {
@@ -62,6 +63,22 @@ export interface StudioFeatures {
    * aula nunca é apagado e as versões ocupariam espaço para sempre (revisão do lote 7).
    */
   projectHistory?: boolean
+  /**
+   * O editor no jeito da faixa Faísca (proposta Cena Viva, 06/12/2026), para quem ainda não lê:
+   * só as gavetas da extensão de blocos com figura, com ícone; sem Pesquisar, Áreas do projeto,
+   * Mais blocos, barra de baixo, Ponte e Zappy; encaixe mais fácil (raio 48), segurar para ouvir,
+   * tocar para encaixar e o aviso para deitar o tablet. Ficam Rodar, Parar, Desfazer e
+   * Compartilhar. Sem o passeio de primeiros passos (é todo em texto e aponta para as Áreas e a
+   * barra de baixo, que não existem aqui). Default: false. ⚠️ Fixado na montagem do editor de
+   * blocos (opções do Blockly). A plataforma liga junto `allowedModes: ['blocks']` e só num
+   * projeto da Cena Viva (`member-shell/lib/cena-viva-band.ts`).
+   */
+  faisca?: boolean
+  /**
+   * Palavras ao lado das figuras dos blocos com figura (faixa Explorador): a palavra acompanha a
+   * escolha ("feliz", "sumir"). Default: false.
+   */
+  blockWords?: boolean
 }
 
 /** Timeout default de processos não-interativos do terminal/dev-server (ms). */
@@ -108,6 +125,8 @@ export interface LearningConfig {
   grantedBlockIds?: readonly string[]
   /** IDs de extensões que podem ser oferecidas para instalação. */
   allowExtensions?: readonly string[]
+  /** Oferta/apresentação JavaScript, sem alterar acesso ou conteúdo de projetos existentes. */
+  extensionPresentation?: StudioExtensionPresentation
   /** Nomes de categoria sempre visíveis. */
   allowCategories?: readonly string[]
   /** Se o aluno pode revelar o avançado (toggle nas configurações). */
@@ -121,6 +140,7 @@ export interface LearningConfigInput {
   allowBlocks?: readonly string[]
   grantedBlockIds?: readonly string[]
   allowExtensions?: readonly string[]
+  extensionPresentation?: StudioExtensionPresentation
   allowCategories?: readonly string[]
   allowLevelReveal?: boolean
 }
@@ -138,6 +158,7 @@ export function resolveLearning(input?: LearningConfigInput): LearningConfig {
     allowBlocks: input?.allowBlocks,
     grantedBlockIds: input?.grantedBlockIds,
     allowExtensions: input?.allowExtensions,
+    extensionPresentation: input?.extensionPresentation,
     allowCategories: input?.allowCategories,
     allowLevelReveal: input?.allowLevelReveal ?? true,
   }
@@ -159,6 +180,10 @@ export interface ResolvedStudioConfig {
   firstStepsTour: boolean
   /** O Histórico do projeto do Pro (ver `StudioFeatures.projectHistory`). */
   projectHistory: boolean
+  /** O editor no jeito da faixa Faísca (ver `StudioFeatures.faisca`). */
+  faisca: boolean
+  /** Palavras ao lado das figuras (ver `StudioFeatures.blockWords`). */
+  blockWords: boolean
   aiConfig: { provider?: AIProvider; model?: string; allowUserKey: boolean }
   allowedModes: readonly IDEMode[]
   previewSecurity: PreviewSecurityPolicy
@@ -200,8 +225,10 @@ export function resolveStudioConfig(
     terminal: professional ? (features?.terminal ?? true) : (features?.terminal ?? false),
     ai: ai !== false,
     professional,
-    firstStepsTour: features?.firstStepsTour ?? false,
+    firstStepsTour: (features?.firstStepsTour ?? false) && !(features?.faisca ?? false),
     projectHistory: features?.projectHistory ?? true,
+    faisca: features?.faisca ?? false,
+    blockWords: features?.blockWords ?? false,
     aiConfig: {
       provider: aiObject.provider,
       model: aiObject.model,
@@ -224,6 +251,8 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   professional: false,
   firstStepsTour: false,
   projectHistory: false,
+  faisca: false,
+  blockWords: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,

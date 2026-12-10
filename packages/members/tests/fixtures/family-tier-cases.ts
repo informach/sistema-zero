@@ -72,8 +72,6 @@ function course(slug: string, audience: CourseAudience): Course {
     audience,
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'reward',
     sequentialLock: false,
     videoBeforeActivity: false,
     workloadHours: 1,

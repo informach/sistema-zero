@@ -16,7 +16,6 @@ import {
   type NumberedCreationProof,
   NumberedCreationProofSchema,
 } from '@sistemazero/core/creations/numbered-intent'
-import type { PintaCausalViewer } from '@sistemazero/core/creations/pinta-causal'
 import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type PintaPaletteBase,
@@ -24,6 +23,10 @@ import {
   type PintaPaletteTicket,
   pintaPaletteBlobKey,
 } from '@sistemazero/core/creations/pinta-palette-writer'
+import {
+  type CanonicalCreationViewer,
+  CanonicalCreationViewerSchema,
+} from '@sistemazero/core/creations/storage-owner'
 import {
   resolveCreationPartKey,
   StudioSealedPartRefSchema,
@@ -94,6 +97,10 @@ import {
 } from './canonical-numbered-objects'
 import { aliveCommittedCreations, readCreationDraftStateRows } from './creation-draft-state-store'
 import {
+  refuseLegacyCreationWriteWhenCanonical,
+  withLegacyCreationWrite,
+} from './creation-source-control'
+import {
   type CreationSqlStoreSelection,
   canonicalCreationSqlStore,
   canonicalLessonCreationSqlStore,
@@ -119,6 +126,7 @@ import {
   withLearningStorageWrite,
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { assertLegacyCreationProfileOrigin } from './legacy-creation-profile-origin'
 import {
   acceptLessonCreationIntent,
   finishLessonCreationIntent,
@@ -131,6 +139,8 @@ import {
   trackLessonCreationTicket,
 } from './lesson-creation-objects'
 import {
+  assertCanonicalCreationRead,
+  assertCanonicalCreationWrite,
   assertCurrentOwnedLessonCurriculum,
   assertLessonCreationSource,
   assertLessonCreationSqlContext,
@@ -167,7 +177,6 @@ import {
   proveStudioSealedParts,
   publishStudioGeneration,
   requireLegacyStudioWriter,
-  type StudioSealOwner,
   studioGeneration,
   studioHead,
 } from './studio-sealed-write-state'
@@ -199,7 +208,7 @@ async function inventoryFloor(
 
 export async function raiseInventoryFloor(
   db: Pick<Database, 'insert'>,
-  input: { userId: string; accountId: string; tool: CreationTool },
+  input: { userId: string; accountId: string | null; tool: CreationTool },
   audience: CourseAudience,
   version: number,
   selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
@@ -221,7 +230,7 @@ export async function raiseInventoryFloor(
   })
 }
 
-type Row = typeof creations.$inferSelect
+type Row = Omit<typeof creations.$inferSelect, 'accountId'> & { accountId: string | null }
 
 function reservedReader(row: Row): number | undefined {
   const receipt = row.pendingInventoryReader
@@ -577,10 +586,13 @@ class CreationSqlStore implements CreationsRepository {
 
   private coordinates(
     userId: string,
-    accountId?: string,
+    accountId?: string | null,
     audience: CourseAudience = this.audience,
   ) {
-    if (this.scope.kind === 'legacy') return
+    if (this.scope.kind === 'legacy') {
+      if (accountId === null) throw new LearningConflictError()
+      return
+    }
     const identity =
       this.scope.context.kind === 'adult_account'
         ? { kind: 'adult_account' as const, accountId: this.scope.context.accountId }
@@ -592,6 +604,23 @@ class CreationSqlStore implements CreationsRepository {
       learningAudience(identity.kind) !== audience
     )
       throw new LearningConflictError()
+  }
+  private storageViewer(userId: string, accountId: string | null): CanonicalCreationViewer {
+    this.coordinates(userId, accountId)
+    if (accountId !== null)
+      return CanonicalCreationViewerSchema.parse({ userId, accountId, audience: this.audience })
+    const scope = this.scope
+    if (scope.kind !== 'subject' || !scope.canonical) throw new LearningConflictError()
+    const identity = scope.qualified.identity
+    if (identity.kind !== 'learner_profile' || identity.creatorAccountSnapshotId !== null)
+      throw new LearningConflictError()
+    return CanonicalCreationViewerSchema.parse({
+      userId,
+      accountId: null,
+      audience: this.audience,
+      provenance: identity.provenance,
+      authCreatedAtUTC6: scope.qualified.authCreatedAtUTC6,
+    })
   }
 
   private numbered(tool: CreationTool, itemId: string) {
@@ -683,7 +712,17 @@ class CreationSqlStore implements CreationsRepository {
         scope.clock,
         async (tx, identity, originalBudget) => {
           const budget = this.currentBudget(originalBudget)
-          if (this.lessonOrigin()) await assertLessonCreationSource(tx, budget)
+          if (
+            scope.canonical &&
+            (this.lessonOrigin() ||
+              (scope.qualified.identity.kind === 'learner_profile' &&
+                scope.qualified.identity.creatorAccountSnapshotId === null))
+          )
+            await assertLessonCreationSource(tx, budget, false, scope.qualified)
+          // Virada, lote V5 (Bloqueio A fechado): a leitura do store canônico livre da família e
+          // do adulto só com a fonte em `canonical` (o institucional fica na regra acima).
+          else if (scope.canonical)
+            await assertCanonicalCreationRead(tx, () => budget(), scope.qualified)
           if (scope.qualified)
             await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
           await budget()
@@ -696,29 +735,66 @@ class CreationSqlStore implements CreationsRepository {
       ),
     )
   }
+  /**
+   * Virada, lote V1: o store antigo (o escopo legado e o rascunho da aula do adulto no V1) passa
+   * pelo embrulho único dos gravadores V1: a recusa dos gatilhos (fonte pausada ou virada, perfil
+   * removido) vira erro tipado depois do rollback. O store canônico não toca as tabelas V1.
+   */
+  private guarded<T>(run: () => Promise<T>): Promise<T> {
+    return this.selection.kind === 'legacy' ? withLegacyCreationWrite(this.db, run) : run()
+  }
   private inspect<T>(
     work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
   ): Promise<T> {
     const scope = this.scope
-    if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    if (scope.kind === 'legacy')
+      return this.guarded(() => this.db.transaction((tx) => work(tx, async () => {})))
+    return this.inspectSubject(scope, work)
+  }
+  /**
+   * Revisão do lote V1: o embrulho dos gravadores V1 fica DENTRO de `withPrivateLearningStorage`,
+   * que troca qualquer erro que não seja de domínio (o PZ003 do 0219 incluso) por
+   * `LEARNING_STORAGE_UNAVAILABLE`. Do lado de fora, o rascunho da aula do adulto no V1 nunca
+   * recebia o 503 da pausa nem o 409 de reabrir. Os erros tipados são de domínio e atravessam.
+   */
+  private inspectSubject<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+  ): Promise<T> {
     return withPrivateLearningStorage(() =>
-      withLearningStorageRead(
-        this.db,
-        scope.context,
-        scope.clock,
-        async (tx, identity, originalBudget) => {
-          const budget = this.currentBudget(originalBudget)
-          if (this.lessonOrigin()) await assertLessonCreationSource(tx, budget)
-          if (scope.qualified)
-            await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
-          await budget()
-          await this.provenance(tx, identity)
-          const result = await work(tx, budget)
-          if (scope.qualified) scope.qualified.assertCurrent()
-          await this.finishCurrentOwned(tx, budget)
-          return result
-        },
-      ),
+      this.guarded(() => this.inspectSubjectOnce(scope, work)),
+    )
+  }
+  private inspectSubjectOnce<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+  ): Promise<T> {
+    return withLearningStorageRead(
+      this.db,
+      scope.context,
+      scope.clock,
+      async (tx, identity, originalBudget) => {
+        const budget = this.currentBudget(originalBudget)
+        if (
+          scope.canonical &&
+          (this.lessonOrigin() ||
+            (scope.qualified.identity.kind === 'learner_profile' &&
+              scope.qualified.identity.creatorAccountSnapshotId === null))
+        )
+          await assertLessonCreationSource(tx, budget, false, scope.qualified)
+        // Virada, lote V5 (Bloqueio A fechado): a leitura do store canônico livre da família e do
+        // adulto só com a fonte em `canonical` (o institucional fica na regra acima).
+        else if (scope.canonical)
+          await assertCanonicalCreationRead(tx, () => budget(), scope.qualified)
+        if (scope.qualified)
+          await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
+        await budget()
+        await this.provenance(tx, identity)
+        const result = await work(tx, budget)
+        if (scope.qualified) scope.qualified.assertCurrent()
+        await this.finishCurrentOwned(tx, budget)
+        return result
+      },
     )
   }
   private write<T>(
@@ -731,32 +807,67 @@ class CreationSqlStore implements CreationsRepository {
     ) => Promise<void>,
   ): Promise<T> {
     const scope = this.scope
-    if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    // Virada, lote V8: com a fonte em `canonical`, toda escrita V1 recusa antes do trabalho
+    // (`refuseLegacyCreationWriteWhenCanonical`); o gatilho 0219 segue a cerca.
+    if (scope.kind === 'legacy')
+      return this.guarded(() =>
+        this.db.transaction(async (tx) => {
+          await refuseLegacyCreationWriteWhenCanonical(tx)
+          return work(tx, async () => {})
+        }),
+      )
     if (!scope.canonical && scope.qualified && !scope.ownedLesson) throw new LearningConflictError()
+    // Revisão do lote V1: o embrulho fica DENTRO do privado (ver `inspectSubject`).
     return withPrivateLearningStorage(() =>
-      withLearningStorageWrite(
-        this.db,
-        scope.context,
-        scope.clock,
-        async (tx, identity, _at, originalBudget) => {
-          const budget = this.currentBudget(originalBudget)
-          if (scope.qualified)
-            await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
-          if (!scope.canonical && scope.ownedLesson)
-            await assertCurrentOwnedLessonCurriculum(tx, scope.ownedLesson, budget)
-          const lesson = this.lessonOrigin()
-          if (lesson) await assertLessonCreationSqlContext(tx, lesson, budget)
-          await budget()
-          await this.provenance(tx, identity)
-          const result = await work(tx, budget)
-          await after?.(tx, identity, result, budget)
-          await budget()
-          await this.provenance(tx, identity)
-          if (scope.qualified) scope.qualified.assertCurrent()
-          await this.finishCurrentOwned(tx, budget)
-          return result
-        },
-      ),
+      this.guarded(() => this.writeSubject(scope, work, after)),
+    )
+  }
+  private writeSubject<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+    after?: (
+      tx: CreationTransaction,
+      identity: LearningStorageIdentity,
+      result: T,
+      budget: LearningStorageSqlBudget,
+    ) => Promise<void>,
+  ): Promise<T> {
+    return withLearningStorageWrite(
+      this.db,
+      scope.context,
+      scope.clock,
+      async (tx, identity, _at, originalBudget) => {
+        const budget = this.currentBudget(originalBudget)
+        // Virada, lote V8: o rascunho da aula do adulto no V1 (e todo escopo de sujeito no store
+        // antigo) recusa em `canonical` antes de qualquer trabalho, como o escopo legado.
+        if (this.selection.kind === 'legacy')
+          await refuseLegacyCreationWriteWhenCanonical(tx, () => budget())
+        if (scope.qualified)
+          await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
+        if (!scope.canonical && scope.ownedLesson)
+          await assertCurrentOwnedLessonCurriculum(tx, scope.ownedLesson, budget)
+        const lesson = this.lessonOrigin()
+        if (lesson) await assertLessonCreationSqlContext(tx, lesson, budget)
+        else if (
+          scope.canonical &&
+          scope.qualified.identity.kind === 'learner_profile' &&
+          scope.qualified.identity.creatorAccountSnapshotId === null
+        )
+          await assertLessonCreationSource(tx, budget, true, scope.qualified)
+        // Virada, lotes V1 e V5 (Bloqueio A): a família e o adulto só gravam no canônico com a
+        // fonte global em `canonical` (o institucional fica na regra acima).
+        else if (scope.canonical)
+          await assertCanonicalCreationWrite(tx, () => budget(), scope.qualified)
+        await budget()
+        await this.provenance(tx, identity)
+        const result = await work(tx, budget)
+        await after?.(tx, identity, result, budget)
+        await budget()
+        await this.provenance(tx, identity)
+        if (scope.qualified) scope.qualified.assertCurrent()
+        await this.finishCurrentOwned(tx, budget)
+        return result
+      },
     )
   }
   /** Flush deferred work BEFORE the final original-window check, while rollback is possible. */
@@ -779,11 +890,12 @@ class CreationSqlStore implements CreationsRepository {
   }
   private async accountClosed(
     tx: CreationTransaction,
-    accountId: string,
+    accountId: string | null,
     budget: LearningStorageSqlBudget,
   ): Promise<boolean> {
     await budget()
     if (this.scope.kind === 'legacy') {
+      if (accountId === null) throw new LearningConflictError()
       const [row] = await tx
         .select({ id: accountDeletionFences.accountId })
         .from(accountDeletionFences)
@@ -806,7 +918,7 @@ class CreationSqlStore implements CreationsRepository {
   }
   private async paletteAccount(
     tx: CreationTransaction,
-    accountId: string,
+    accountId: string | null,
     budget: LearningStorageSqlBudget,
   ) {
     if (await this.accountClosed(tx, accountId, budget))
@@ -814,7 +926,7 @@ class CreationSqlStore implements CreationsRepository {
   }
   private async studioAccount(
     tx: CreationTransaction,
-    accountId: string,
+    accountId: string | null,
     budget: LearningStorageSqlBudget,
   ) {
     if (await this.accountClosed(tx, accountId, budget))
@@ -1008,7 +1120,11 @@ class CreationSqlStore implements CreationsRepository {
     })
   }
 
-  async getPaletteHead(actor: PintaCausalViewer) {
+  async getPaletteHead(actor: {
+    userId: string
+    accountId: string | null
+    audience: CourseAudience
+  }) {
     this.coordinates(actor.userId, actor.accountId, actor.audience)
     return this.inspect(async (tx, budget) => {
       await budget()
@@ -1042,7 +1158,7 @@ class CreationSqlStore implements CreationsRepository {
   }
 
   private readStudioState<T>(
-    owner: StudioSealOwner,
+    owner: { userId: string; accountId: string | null; audience: CourseAudience; itemId: string },
     read: (row: Row | undefined, generation: string | null) => T,
   ): Promise<T> {
     this.coordinates(owner.userId, owner.accountId, owner.audience)
@@ -1065,13 +1181,23 @@ class CreationSqlStore implements CreationsRepository {
     })
   }
 
-  getStudioSealHead(owner: StudioSealOwner) {
+  getStudioSealHead(owner: {
+    userId: string
+    accountId: string | null
+    audience: CourseAudience
+    itemId: string
+  }) {
     return this.readStudioState(owner, (row, generation) => ({
       studioHead: studioHead(row, generation),
     }))
   }
 
-  getStudioSealTicket(owner: StudioSealOwner, nonce: string, revision: number, now: Date) {
+  getStudioSealTicket(
+    owner: { userId: string; accountId: string | null; audience: CourseAudience; itemId: string },
+    nonce: string,
+    revision: number,
+    now: Date,
+  ) {
     return this.readStudioState(owner, (row, generation) => {
       if (!row) throw new StudioSealedWriteError('ticket-invalid')
       const head = studioHead(row, generation)
@@ -1105,7 +1231,12 @@ class CreationSqlStore implements CreationsRepository {
     })
   }
 
-  async getPaletteTicket(actor: PintaCausalViewer, nonce: string, revision: number, now: Date) {
+  async getPaletteTicket(
+    actor: { userId: string; accountId: string | null; audience: CourseAudience },
+    nonce: string,
+    revision: number,
+    now: Date,
+  ) {
     this.coordinates(actor.userId, actor.accountId, actor.audience)
     return this.inspect(async (tx, budget) => {
       await budget()
@@ -1324,6 +1455,10 @@ class CreationSqlStore implements CreationsRepository {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
         )
+        // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500;
+        // desde o lote V8, só fora de `canonical`).
+        if (this.selection.kind === 'legacy')
+          await assertLegacyCreationProfileOrigin(tx, input.userId, this.audience, budget)
         await budget()
         await assertIndividualPinta(
           tx,
@@ -1367,7 +1502,7 @@ class CreationSqlStore implements CreationsRepository {
           .limit(1)
           .for('update')
 
-        const actor = { userId: input.userId, accountId: input.accountId, audience: this.audience }
+        const actor = this.storageViewer(input.userId, input.accountId)
         const studioOwner = { ...actor, itemId: input.itemId }
         const studioAuthority =
           input.tool === 'studio'
@@ -1699,7 +1834,7 @@ class CreationSqlStore implements CreationsRepository {
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
     numberedProof?: NumberedCreationProof
-    paletteProof?: PintaPaletteCommitProof & { accountId: string }
+    paletteProof?: PintaPaletteCommitProof & { accountId: string | null }
     studioProof?: StudioSealedCommitProof
     pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
@@ -1810,6 +1945,10 @@ class CreationSqlStore implements CreationsRepository {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
       )
+      // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500;
+      // desde o lote V8, só fora de `canonical`).
+      if (this.selection.kind === 'legacy')
+        await assertLegacyCreationProfileOrigin(tx, input.userId, this.audience, budget)
       await budget()
       const [row] = await tx
         .select()
@@ -1832,7 +1971,10 @@ class CreationSqlStore implements CreationsRepository {
       const studioProof = input.studioProof
       const studioScope = { ...owner, itemId: input.itemId }
       const studioOwner = studioProof
-        ? { ...studioScope, accountId: studioProof.ticket.scope.accountId }
+        ? {
+            ...this.storageViewer(input.userId, studioProof.ticket.scope.accountId),
+            itemId: input.itemId,
+          }
         : undefined
       const studioAuthority =
         input.tool === 'studio'
@@ -2300,8 +2442,8 @@ class CreationSqlStore implements CreationsRepository {
     baseRevision: number,
     now: Date,
     maxFormatVersion = 1,
-    paletteWrite?: PintaPaletteBase & { accountId: string },
-    studioSeal?: StudioSealedBase & { accountId: string },
+    paletteWrite?: PintaPaletteBase & { accountId: string | null },
+    studioSeal?: StudioSealedBase & { accountId: string | null },
   ): ReturnType<CreationsRepository['softDelete']> {
     this.assertCanonicalTool(tool, itemId)
     if (
@@ -2351,7 +2493,7 @@ class CreationSqlStore implements CreationsRepository {
       const owner = { userId, audience: this.audience } as const
       const studioScope = { ...owner, itemId }
       const studioOwner = studioSeal
-        ? { ...studioScope, accountId: studioSeal.accountId }
+        ? { ...this.storageViewer(userId, studioSeal.accountId), itemId }
         : undefined
       const studioAuthority =
         tool === 'studio'

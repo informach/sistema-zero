@@ -2,6 +2,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { CurrentLearningActorUnavailableError } from '@sistemazero/core/learning-identity/current-actor'
 import { and, eq, sql } from 'drizzle-orm'
 import type { AuthorizedLearningCourse } from '../../src/application/learning/learning-course-authorization'
@@ -16,13 +17,14 @@ import {
   assignDailyMissions,
   CLUBE_ACCESS_REF,
   MISSIONS_BY_SLUG,
+  missionSourceTypes,
 } from '../../src/domain/gamification/missions'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
-import type { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
   withLearningStorageRead,
   withLearningStorageWrite,
@@ -45,7 +47,6 @@ import {
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const base = Date.parse('2027-01-10T15:00:00.000Z'),
   clock = () => new Date(base),
@@ -72,7 +73,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      journey = await publishKidsSeedForTest(db())
+      journey = new DrizzleKidsJourneyRepository(db())
       await db().insert(courses).values({
         id: courseId,
         slug: courseSlug,
@@ -210,12 +211,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         createdAt: clock(),
       })
       const authorized = (context: ReturnType<typeof s.context>): AuthorizedLearningCourse => {
-        const window = context.storage.executionWindow
+        const storage = AccountSessionLearningStorageContextSchema.parse(context.storage)
+        const window = storage.executionWindow
         if (!window) throw new Error('Janela da fixture ausente.')
         // Dublê explícito do port de autorização de curso; licença/consumo/recompensa abaixo são SQL reais.
         return {
           mode: 'study',
-          context: context.storage,
+          context: storage,
           course,
           access: { accessType: 'course', expiresAt: null },
           period: null,
@@ -252,7 +254,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
       throw new Error('A espera SQL não foi observada.')
     }
-    test('B atual/Cnull lê a Jornada e XP de A; adulto de UUID igual não atravessa o namespace', async () => {
+    test('B atual/Cnull lê o XP de A; adulto de UUID igual não atravessa o namespace', async () => {
       const id = randomUUID(),
         s = await child({ profileId: id, creator: id })
       await mark(s)
@@ -267,11 +269,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         updatedAt: clock(),
       })
       await db().insert(accountDeletionFences).values({ accountId: id, createdAt: clock() })
-      expect(await repo().me(s.context())).toMatchObject({
-        xp: 10,
-        coins: { balance: 0 },
-        kidsJourney: { earned: { level: 'noob' } },
-      })
+      const me = await repo().me(s.context())
+      expect(me).toMatchObject({ xp: 10, coins: { balance: 0 } })
+      // Lote FK: sem o posto da Jornada.
+      expect(me).not.toHaveProperty('kidsJourney')
+      expect(me).not.toHaveProperty('level')
       const adult = learningCreationContextFixture({
         kind: 'adult_account',
         accountId: id,
@@ -378,7 +380,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (item) => !item.requiresAccess && item.target === 1,
         )
       if (!mission) throw new Error('Missão universal esperada.')
-      await mark(s, mission.goalType)
+      await mark(s, missionSourceTypes(mission.goalType)[0])
       const result = await Promise.all([
         repo().claimMission(s.context(), true, mission.slug),
         repo().claimMission(s.context(), true, mission.slug),
@@ -410,7 +412,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (item) => !item.requiresAccess && item.target === 1,
         )
       if (!mission) throw new Error('Missão universal esperada.')
-      await mark(s, mission.goalType)
+      await mark(s, missionSourceTypes(mission.goalType)[0])
       await database.connection
         .sql`create function members.reject_g3_reward() returns trigger language plpgsql as $$ begin if new.source_type='mission_reward' then raise exception 'g3_reward_fault'; end if; return new; end $$`
       await database.connection

@@ -1,4 +1,5 @@
 import { javaScriptProject } from '../core/editableProject'
+import { withoutProjectSession } from '../core/projectSession'
 import type { ProjectTree } from '../core/proProject'
 import type { ProEngineInventory } from '../modes/pro/proEngineCopies'
 import { proHistoryRecorder } from './proHistoryRecorder'
@@ -70,7 +71,7 @@ export async function updateProEngineCopies(
   options.onPublish?.(published.tree)
   if (adapter) {
     try {
-      await adapter.save(published)
+      await adapter.save(withoutProjectSession(published))
     } catch (cause) {
       const live = store.getState().project
       if (

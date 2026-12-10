@@ -20,7 +20,7 @@ import { accountDeletionFences } from './schema'
 
 export const PALETTE_UPLOAD_TTL_MS = 10 * 60_000
 
-type PaletteOwner = Pick<PintaCausalViewer, 'userId' | 'audience'> & { accountId?: string }
+type PaletteOwner = Pick<PintaCausalViewer, 'userId' | 'audience'> & { accountId?: string | null }
 type Row = {
   id: string
   revision: number
@@ -50,7 +50,7 @@ export async function paletteGeneration(
     .select({ generation: floors.paletteGeneration, accountId: floors.accountId })
     .from(floors)
     .where(ownerScope(owner, selection))
-  if (owner.accountId && scope && owner.accountId !== scope.accountId)
+  if (owner.accountId !== undefined && scope && owner.accountId !== scope.accountId)
     throw new PintaPaletteWriteError('ticket-invalid')
   return scope?.generation ?? null
 }
@@ -125,7 +125,7 @@ export async function ensurePaletteAccount(db: Pick<Database, 'select'>, account
 
 export async function publishPaletteGeneration(
   db: Pick<Database, 'insert'>,
-  actor: PintaCausalViewer,
+  actor: Pick<PintaCausalViewer, 'userId' | 'audience'> & { accountId: string | null },
   generation: string,
   selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
   budget: LearningStorageSqlBudget = async () => {},

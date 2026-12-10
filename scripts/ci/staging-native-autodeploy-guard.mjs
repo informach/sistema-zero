@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { stagingJourney, uuidPattern } from '../release/kids-journey-bootstrap.mjs'
+import { STAGING_GATED_SERVICES, stagingGateState } from '../../.railway/staging-gates.mjs'
+import { stagingJourney, uuidPattern } from '../release/kids-journey-targets.mjs'
 import { railwayReadQuery } from './railway-read-query.mjs'
 import { configuredServiceIds } from './staging-deploy-baseline.mjs'
 
@@ -16,8 +17,26 @@ export class NativeAutodeployGuardError extends Error {
   }
 }
 
-/** O inventário vem do mesmo mapa do deploy; Institutions é posterior ao baseline histórico. */
-export function stagingNativeServiceIds(workflow, env = {}) {
+/** As definições de `.railway/staging-services/` (a IaC do staging lê a mesma pasta). */
+export function stagingIacDefinitions() {
+  return readdirSync(new URL('../../.railway/staging-services/', import.meta.url))
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => file.slice(0, -5))
+}
+
+/**
+ * O inventário vem do mesmo mapa do deploy; Institutions é posterior ao baseline histórico. O app
+ * Escola (A1 do Sistema Zero Escola, só no staging) segue a IaC: quando a definição dele está na IaC
+ * do staging, o id é obrigatório (`escola-ausente`), porque o `config apply` pode publicá-lo. Com a
+ * definição atrás do portão (`.railway/staging-gates.mjs`) e a variável vazia, ele não está na IaC
+ * nem na onda, e não há o que conferir. O Multiplayer (lote 6.1) segue a mesma regra
+ * (`multiplayer-ausente`, `multiplayer-invalido`).
+ */
+export function stagingNativeServiceIds(
+  workflow,
+  env = {},
+  iac = { definitions: stagingIacDefinitions(), gates: STAGING_GATED_SERVICES },
+) {
   let services
   try {
     services = configuredServiceIds(workflow, env)
@@ -33,8 +52,29 @@ export function stagingNativeServiceIds(workflow, env = {}) {
       throw new NativeAutodeployGuardError('institutions-ausente')
     services.institutions = institutionId
   }
+  for (const [name, variable] of STAGING_ONLY_GATED) {
+    let inIac
+    try {
+      inIac = iac.definitions.includes(name) && stagingGateState(name, env, iac.gates) !== 'inativo'
+    } catch {
+      throw new NativeAutodeployGuardError(`${name}-invalido`)
+    }
+    const id = env[variable]
+    if (inIac || id) {
+      if (!id) throw new NativeAutodeployGuardError(`${name}-ausente`)
+      if (!uuidPattern.test(id) || services[name])
+        throw new NativeAutodeployGuardError(`${name}-invalido`)
+      services[name] = id
+    }
+  }
   return services
 }
+
+/** Serviços só do staging que nascem atrás de portão: o Escola (A1) e o Multiplayer (lote 6.1). */
+const STAGING_ONLY_GATED = [
+  ['escola', 'ESCOLA_SERVICE_ID'],
+  ['multiplayer', 'MULTIPLAYER_SERVICE_ID'],
+]
 
 /** Só consulta o toggle real. Source/checkSuites não comprovam que autodeploy está desligado. */
 export async function requireStagingNativeDisabled(input, options = {}) {

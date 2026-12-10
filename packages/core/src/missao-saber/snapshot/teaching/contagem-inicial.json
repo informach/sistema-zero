@@ -1,0 +1,1393 @@
+[
+  {
+    "id": "contagem-inicial-1",
+    "version": 1,
+    "title": "Contar sem esquecer e sem repetir",
+    "skillId": "contagem-inicial",
+    "objective": "Contar objetos com uma ordem e contar de 2 em 2, de 5 em 5 e de 10 em 10.",
+    "introduction": "Para não errar a contagem, escolha uma ordem e siga sempre ela. Contar em grupos de 2, 5 ou 10 é mais rápido do que contar de 1 em 1.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contagem-inicial-1-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Em uma caixa há 6 pares de meias. Quantas meias há na caixa?",
+        "explanation": "Cada par tem 2 meias: 2, 4, 6, 8, 10, 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. Cada par tem 2 meias: 2, 4, 6, 8, 10, 12."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é o número de pares; cada par tem 2 meias."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-1-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Lia contou os dedos de 4 mãos. Qual é a forma mais rápida de saber o total?",
+        "explanation": "Cada mão tem 5 dedos; 4 mãos dão 20 dedos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Contar de 2 em 2 até 8",
+          "Contar de 1 em 1 até 4",
+          "Contar de 5 em 5: 5, 10, 15, 20"
+        ],
+        "answer": "Contar de 5 em 5: 5, 10, 15, 20",
+        "misconceptions": {
+          "Contar de 1 em 1 até 4": "Contar até 4 conta as mãos, não os dedos. Cada mão tem 5 dedos; 4 mãos dão 20 dedos.",
+          "Contar de 2 em 2 até 8": "Contar de 2 em 2 até 8 daria 8 dedos, mas cada mão tem 5. Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+        }
+      },
+      {
+        "id": "contagem-inicial-1-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Em uma estante há 3 prateleiras com 10 livros em cada uma. Quantos livros há na estante?",
+        "explanation": "10, 20, 30: três grupos de 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. 10, 20, 30: três grupos de 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "Somou 3 com 10; são 3 grupos de 10 livros."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-1-4",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-organizado",
+        "prompt": "Pedro quer contar as cadeiras de uma sala sem se perder. O que ele deve fazer?",
+        "explanation": "Uma ordem fixa evita pular ou repetir cadeiras.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. Uma ordem fixa evita pular ou repetir cadeiras."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Contar as cadeiras que estão mais perto primeiro",
+          "Contar bem rápido para não esquecer",
+          "Contar fileira por fileira, sempre na mesma ordem"
+        ],
+        "answer": "Contar fileira por fileira, sempre na mesma ordem",
+        "misconceptions": {
+          "Contar as cadeiras que estão mais perto primeiro": "Começar pelas mais perto mistura as fileiras e alguma cadeira pode ficar de fora. Uma ordem fixa evita pular ou repetir cadeiras.",
+          "Contar bem rápido para não esquecer": "Contar rápido sem ordem é o jeito mais fácil de errar. Uma ordem fixa evita pular ou repetir cadeiras."
+        }
+      },
+      {
+        "id": "contagem-inicial-1-5",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Um triciclo tem 3 rodas. Quantas rodas têm 5 triciclos?",
+        "explanation": "3, 6, 9, 12, 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. 3, 6, 9, 12, 15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 3 com 5; são 5 grupos de 3 rodas."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-1-6",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Ana contou as pernas de 4 cachorros e chegou a 16. Como ela pode conferir?",
+        "explanation": "Cada cachorro tem 4 pernas; 4 grupos de 4 são 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Contar os cachorros de novo: 1, 2, 3, 4",
+          "Contar de 2 em 2: 2, 4, 6, 8",
+          "Contar de 4 em 4: 4, 8, 12, 16"
+        ],
+        "answer": "Contar de 4 em 4: 4, 8, 12, 16",
+        "misconceptions": {
+          "Contar os cachorros de novo: 1, 2, 3, 4": "Contar os cachorros confere quantos animais há, não quantas pernas. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16.",
+          "Contar de 2 em 2: 2, 4, 6, 8": "2, 4, 6, 8 são as pernas de 4 pessoas; cachorro tem 4 pernas, então os grupos são de 4. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+        }
+      },
+      {
+        "id": "contagem-inicial-1-7",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-organizado",
+        "prompt": "Em uma fila há 8 crianças. Entre cada duas crianças vizinhas há um espaço. Quantos espaços há na fila?",
+        "explanation": "8 crianças formam 7 espaços entre vizinhas: sempre um a menos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. 8 crianças formam 7 espaços entre vizinhas: sempre um a menos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Os espaços ficam entre as crianças; são um a menos do que elas."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-1-8",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Em uma caixa há 2 dúzias de ovos. Quantos ovos são?",
+        "explanation": "Uma dúzia são 12; duas dúzias são 12 + 12 = 24.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
+          "Veja como se resolve. Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["24", "12", "20"],
+        "answer": "24",
+        "misconceptions": {
+          "12": "12 é uma dúzia só. Uma dúzia são 12; duas dúzias são 12 + 12 = 24.",
+          "20": "Uma dúzia tem 12, não 10. Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contagem-inicial-2",
+    "version": 1,
+    "title": "Grupos e sobras",
+    "skillId": "contagem-inicial",
+    "objective": "Repartir uma quantidade em grupos iguais e descobrir quantos grupos se formam e o que sobra.",
+    "introduction": "Repartir é fazer grupos do mesmo tamanho. Às vezes sobra alguma coisa que não completa um grupo. A sobra é sempre menor que o tamanho do grupo.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-inicial-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contagem-inicial-2-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Bia tem 17 figurinhas e quer colar 5 em cada página. Quantas páginas ela completa?",
+        "explanation": "5, 10, 15: três páginas completas, e sobram 2 figurinhas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. 5, 10, 15: três páginas completas, e sobram 2 figurinhas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "A quarta página ficaria com só 2 figurinhas; ela não fica completa."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-2-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Em uma turma de 23 alunos, a professora forma grupos de 4. Quantos alunos ficam sem grupo completo?",
+        "explanation": "5 grupos de 4 usam 20 alunos; sobram 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. 5 grupos de 4 usam 20 alunos; sobram 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "0", "5"],
+        "answer": "3",
+        "misconceptions": {
+          "0": "23 não é múltiplo de 4, então sobram alunos. 5 grupos de 4 usam 20 alunos; sobram 3.",
+          "5": "5 é o número de grupos completos, não a sobra. 5 grupos de 4 usam 20 alunos; sobram 3."
+        }
+      },
+      {
+        "id": "contagem-inicial-2-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Uma caixa tem 30 lápis. Quantos estojos de 6 lápis podem ser feitos?",
+        "explanation": "6, 12, 18, 24, 30: cinco estojos, sem sobra.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. 6, 12, 18, 24, 30: cinco estojos, sem sobra."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 é o que sobra ao tirar um estojo; a pergunta pede quantos estojos."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-2-4",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Ao repartir bolinhas em saquinhos de 7, a sobra pode ser no máximo:",
+        "explanation": "Se sobrassem 7, daria para encher mais um saquinho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. Se sobrassem 7, daria para encher mais um saquinho."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "7", "8"],
+        "answer": "6",
+        "misconceptions": {
+          "7": "Com 7 sobrando, fecha-se mais um saquinho. Se sobrassem 7, daria para encher mais um saquinho.",
+          "8": "A sobra nunca chega ao tamanho do grupo. Se sobrassem 7, daria para encher mais um saquinho."
+        }
+      },
+      {
+        "id": "contagem-inicial-2-5",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Léo tem 26 balas e faz saquinhos de 8. Quantas balas sobram?",
+        "explanation": "3 saquinhos usam 24 balas; 26 − 24 = 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. 3 saquinhos usam 24 balas; 26 − 24 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o número de saquinhos; a pergunta pede as balas que sobram."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-2-6",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Marina tem 20 flores para 4 vasos iguais. Quantas flores vão em cada vaso?",
+        "explanation": "20 repartidas em 4 grupos iguais: 5 em cada.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. 20 repartidas em 4 grupos iguais: 5 em cada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16", "4", "5"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "4 é o número de vasos. 20 repartidas em 4 grupos iguais: 5 em cada.",
+          "16": "16 seria tirar 4 flores das 20, não repartir. 20 repartidas em 4 grupos iguais: 5 em cada."
+        }
+      },
+      {
+        "id": "contagem-inicial-2-7",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Um ônibus leva 9 crianças por viagem. Quantas viagens são necessárias para levar 40 crianças?",
+        "explanation": "4 viagens levam 36; as 4 que faltam precisam de uma quinta viagem.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. 4 viagens levam 36; as 4 que faltam precisam de uma quinta viagem."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 viagens levam só 36 crianças; faltam 4, que precisam de mais uma viagem."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-2-8",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "João repartiu 18 bolinhas em grupos de 3 e depois em grupos de 6. Em qual caso formou mais grupos?",
+        "explanation": "Grupos de 3: 6 grupos. Grupos de 6: 3 grupos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
+          "Veja como se resolve. Grupos de 3: 6 grupos. Grupos de 6: 3 grupos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Com grupos de 6, porque 6 é maior que 3",
+          "Deu o mesmo número de grupos",
+          "Com grupos de 3, porque grupos menores dão mais grupos"
+        ],
+        "answer": "Com grupos de 3, porque grupos menores dão mais grupos",
+        "misconceptions": {
+          "Com grupos de 6, porque 6 é maior que 3": "Grupo maior gasta mais bolinhas, então formam-se menos grupos. Grupos de 3: 6 grupos. Grupos de 6: 3 grupos.",
+          "Deu o mesmo número de grupos": "6 grupos e 3 grupos são diferentes. Grupos de 3: 6 grupos. Grupos de 6: 3 grupos."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contagem-inicial-3",
+    "version": 1,
+    "title": "De quantas maneiras?",
+    "skillId": "contagem-inicial",
+    "objective": "Contar combinações simples com uma lista ou uma tabela.",
+    "introduction": "Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra. Uma tabela ajuda a não esquecer nenhuma.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-inicial-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contagem-inicial-3-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Rui tem 2 camisetas (azul e verde) e 3 bermudas (preta, cinza e branca). De quantas maneiras ele pode se vestir?",
+        "explanation": "Cada camiseta combina com as 3 bermudas: 3 + 3 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. Cada camiseta combina com as 3 bermudas: 3 + 3 = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou 2 com 3; cada camiseta combina com cada bermuda."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-3-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Uma lanchonete tem 3 sabores de suco e 2 tipos de pão. Quantos lanches diferentes de suco com pão dá para montar?",
+        "explanation": "3 sucos × 2 pães = 6 lanches.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. 3 sucos × 2 pães = 6 lanches."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5", "6", "3"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 é só o número de sucos. 3 sucos × 2 pães = 6 lanches.",
+          "5": "5 soma os sabores com os pães; é preciso combinar. 3 sucos × 2 pães = 6 lanches."
+        }
+      },
+      {
+        "id": "contagem-inicial-3-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Com as cores vermelho, azul e amarelo, quantas bandeiras de duas listras de cores diferentes dá para fazer? A ordem das listras importa.",
+        "explanation": "Para a primeira listra há 3 cores; para a segunda sobram 2: 3 × 2 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. Para a primeira listra há 3 cores; para a segunda sobram 2: 3 × 2 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 contaria listras da mesma cor; as duas devem ser diferentes."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-3-4",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Três amigos, Ana, Bia e Caio, vão apertar as mãos uma vez cada dupla. Quantos apertos de mão acontecem?",
+        "explanation": "Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "2", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "Faltou uma dupla: são 3 duplas diferentes. Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas.",
+          "6": "6 conta cada aperto duas vezes; Ana com Bia é o mesmo aperto que Bia com Ana. Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas."
+        }
+      },
+      {
+        "id": "contagem-inicial-3-5",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Um cofre abre com uma letra (A ou B) seguida de um número (1, 2, 3 ou 4). Quantas senhas diferentes existem?",
+        "explanation": "Cada letra combina com 4 números: 4 + 4 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. Cada letra combina com 4 números: 4 + 4 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Somou 2 com 4; cada letra combina com cada número."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-3-6",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Para contar todas as duplas de sorvete com 4 sabores, sem repetir sabor e sem importar a ordem, o melhor jeito é:",
+        "explanation": "Fixando um sabor de cada vez, sem repetir duplas já contadas, o 1º sabor combina com os outros 3, o 2º com 2 novos e o 3º com 1 novo: 3 + 2 + 1 = 6 duplas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. Fixando um sabor de cada vez, sem repetir duplas já contadas, o 1º sabor combina com os outros 3, o 2º com 2 novos e o 3º com 1 novo: 3 + 2 + 1 = 6 duplas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Contar os 4 sabores, um de cada vez",
+          "Fixar um sabor por vez e listar com quem ele combina",
+          "Multiplicar 4 por 4 e achar 16 duplas"
+        ],
+        "answer": "Fixar um sabor por vez e listar com quem ele combina",
+        "misconceptions": {
+          "Contar os 4 sabores, um de cada vez": "Contar os sabores dá 4, mas a pergunta é sobre duplas de sabores. Fixando um sabor de cada vez, sem repetir duplas já contadas, o 1º sabor combina com os outros 3, o 2º com 2 novos e o 3º com 1 novo: 3 + 2 + 1 = 6 duplas.",
+          "Multiplicar 4 por 4 e achar 16 duplas": "4 × 4 conta duplas repetidas, como uva com limão e limão com uva, e duplas do mesmo sabor. Fixando um sabor de cada vez, sem repetir duplas já contadas, o 1º sabor combina com os outros 3, o 2º com 2 novos e o 3º com 1 novo: 3 + 2 + 1 = 6 duplas."
+        }
+      },
+      {
+        "id": "contagem-inicial-3-7",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Em um jogo, cada jogador escolhe um animal (gato, cão ou peixe) e uma cor (azul ou rosa). Quantas escolhas diferentes existem?",
+        "explanation": "3 animais × 2 cores = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. 3 animais × 2 cores = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou 3 com 2; cada animal combina com cada cor."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-3-8",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Com os algarismos 1, 2 e 3, sem repetir, quantos números de dois algarismos dá para formar?",
+        "explanation": "12, 13, 21, 23, 31, 32.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
+          "Veja como se resolve. 12, 13, 21, 23, 31, 32."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "6", "9"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "Faltaram números: para cada primeiro algarismo há 2 opções. 12, 13, 21, 23, 31, 32.",
+          "9": "9 inclui 11, 22 e 33, que repetem algarismo. 12, 13, 21, 23, 31, 32."
+        }
+      },
+      {
+        "id": "contagem-inicial-3-9",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para contar uma coleção grande sem errar.",
+        "explanation": "Primeiro se sabe o que contar, depois como percorrer; os grupos aceleram a conta e a conferência fecha o trabalho.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é decidir o que vai ser contado.",
+          "A ordem completa é: decidir o que vai ser contado, depois escolher uma ordem para percorrer tudo, depois contar em grupos iguais, como de 5 em 5 ou de 10 em 10, depois conferir se nada foi pulado nem repetido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escolher uma ordem para percorrer tudo"
+          },
+          {
+            "id": "solve",
+            "label": "Contar em grupos iguais, como de 5 em 5 ou de 10 em 10"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir se nada foi pulado nem repetido"
+          },
+          {
+            "id": "understand",
+            "label": "Decidir o que vai ser contado"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-inicial-3-10",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:argumentacao-1",
+        "prompt": "Explique por que 8 crianças em fila formam só 7 espaços entre elas. Pode usar um desenho com bolinhas e traços.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a organização da contagem.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Se eu desenho 8 bolinhas em fila e ponho um traço entre cada duas vizinhas, o primeiro traço fica entre a 1ª e a 2ª e o último entre a 7ª e a 8ª. São 7 traços. O espaço sempre precisa de duas crianças, uma de cada lado, então dá um a menos."
+      }
+    ]
+  },
+  {
+    "id": "contagem-inicial-4",
+    "version": 1,
+    "title": "Contar o que a figura esconde",
+    "skillId": "contagem-inicial",
+    "objective": "Contar peças, faces e partes de figuras descritas, inclusive as que não aparecem de frente.",
+    "introduction": "Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas. Contar por partes ajuda a não esquecer nada.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contagem-inicial-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contagem-inicial-4-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Um quadrado grande foi dividido em 4 quadradinhos iguais, como uma janela. Quantos quadrados há na figura ao todo, contando o grande?",
+        "explanation": "4 quadradinhos mais o quadrado grande: 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. 4 quadradinhos mais o quadrado grande: 5."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "Faltou contar o quadrado grande, que também é um quadrado."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-4-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Um dado tem 6 faces. Quando ele está sobre a mesa, quantas faces dá para ver no máximo de uma vez?",
+        "explanation": "Olhando de um canto vemos a de cima e duas de lado; as outras ficam escondidas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. Olhando de um canto vemos a de cima e duas de lado; as outras ficam escondidas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "3", "5"],
+        "answer": "3",
+        "misconceptions": {
+          "5": "Além da de baixo, ficam escondidas a de trás e um dos lados: só 3 aparecem. Olhando de um canto vemos a de cima e duas de lado; as outras ficam escondidas.",
+          "6": "As faces de baixo e de trás não aparecem. Olhando de um canto vemos a de cima e duas de lado; as outras ficam escondidas."
+        }
+      },
+      {
+        "id": "contagem-inicial-4-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Uma pilha tem 3 cubos embaixo, 2 no meio e 1 em cima. Quantos cubos há na pilha?",
+        "explanation": "3 + 2 + 1 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. 3 + 2 + 1 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é só a camada de baixo; a pilha tem três camadas."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-4-4",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Um cubo de madeira é pintado de vermelho por fora. Quantas faces pintadas ele tem?",
+        "explanation": "Um cubo tem 6 faces: cima, baixo e 4 lados.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. Um cubo tem 6 faces: cima, baixo e 4 lados."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "8", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "4": "4 são só os lados; faltam cima e baixo. Um cubo tem 6 faces: cima, baixo e 4 lados.",
+          "8": "8 é o número de cantos, não de faces. Um cubo tem 6 faces: cima, baixo e 4 lados."
+        }
+      },
+      {
+        "id": "contagem-inicial-4-5",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Um triângulo e um quadrado foram desenhados lado a lado, sem se encostar. Quantos lados há ao todo nas duas figuras?",
+        "explanation": "3 lados do triângulo mais 4 do quadrado: 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. 3 lados do triângulo mais 4 do quadrado: 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o número de figuras; a pergunta pede os lados."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-4-6",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Uma fileira de 4 quadrados iguais foi montada com palitos, cada quadrado colado no vizinho. Quantos palitos foram usados?",
+        "explanation": "O primeiro quadrado usa 4 palitos; cada quadrado seguinte usa só 3, porque divide um lado: 4 + 3 + 3 + 3 = 13.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. O primeiro quadrado usa 4 palitos; cada quadrado seguinte usa só 3, porque divide um lado: 4 + 3 + 3 + 3 = 13."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "13", "16"],
+        "answer": "13",
+        "misconceptions": {
+          "12": "12 esquece que o primeiro quadrado precisa de 4 palitos. O primeiro quadrado usa 4 palitos; cada quadrado seguinte usa só 3, porque divide um lado: 4 + 3 + 3 + 3 = 13.",
+          "16": "16 conta os lados compartilhados duas vezes. O primeiro quadrado usa 4 palitos; cada quadrado seguinte usa só 3, porque divide um lado: 4 + 3 + 3 + 3 = 13."
+        }
+      },
+      {
+        "id": "contagem-inicial-4-7",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Em uma malha de 3 por 3 quadradinhos, quantos quadrados de 2 por 2 dá para encontrar?",
+        "explanation": "Um quadrado 2 por 2 pode começar em 2 colunas e 2 linhas: 2 × 2 = 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. Um quadrado 2 por 2 pode começar em 2 colunas e 2 linhas: 2 × 2 = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é o número de quadradinhos de 1 por 1."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-4-8",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:figuras",
+        "prompt": "Uma torre tem 10 cubos empilhados um sobre o outro. Quantas faces de cubo ficam escondidas por estarem encostadas em outro cubo?",
+        "explanation": "Entre dois cubos vizinhos ficam 2 faces encostadas. Há 9 encontros: 9 × 2 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas.",
+          "Veja como se resolve. Entre dois cubos vizinhos ficam 2 faces encostadas. Há 9 encontros: 9 × 2 = 18."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "10", "18"],
+        "answer": "18",
+        "misconceptions": {
+          "10": "10 é o número de cubos; cada encontro esconde 2 faces. Entre dois cubos vizinhos ficam 2 faces encostadas. Há 9 encontros: 9 × 2 = 18.",
+          "20": "20 contaria 10 encontros, mas 10 cubos têm 9 encontros. Entre dois cubos vizinhos ficam 2 faces encostadas. Há 9 encontros: 9 × 2 = 18."
+        }
+      },
+      {
+        "id": "contagem-inicial-4-9",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Contar o que a figura esconde”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-inicial-4-10",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:argumentacao-2",
+        "prompt": "Um colega diz que 2 camisetas e 3 bermudas dão 5 roupas. Mostre com uma lista por que são 6.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a organização da contagem.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Com a camiseta azul dá para usar a bermuda preta, a cinza ou a branca: 3 roupas. Com a verde, mais 3. Ao todo 3 + 3 = 6. Somar 2 com 3 conta as peças, não as roupas montadas."
+      }
+    ]
+  },
+  {
+    "id": "contagem-inicial-5",
+    "version": 1,
+    "title": "Contar para decidir",
+    "skillId": "contagem-inicial",
+    "objective": "Escolher a contagem certa em situações do dia a dia e explicar o resultado.",
+    "introduction": "Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras. Depois vem a conta. Conferir com um desenho evita erro.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["contagem-inicial-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "contagem-inicial-5-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Ao longo de uma rua de 40 metros serão plantadas árvores de 10 em 10 metros, com uma árvore em cada ponta. Quantas árvores serão plantadas?",
+        "explanation": "Nas posições 0, 10, 20, 30 e 40 metros: 5 árvores.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. Nas posições 0, 10, 20, 30 e 40 metros: 5 árvores."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o número de espaços; com árvore nas duas pontas, são 5 árvores."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-5-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Um livro tem páginas numeradas de 1 a 12. Quantos algarismos foram escritos ao todo?",
+        "explanation": "As páginas 1 a 9 usam 1 algarismo cada (9); as páginas 10, 11 e 12 usam 2 cada (6): 9 + 6 = 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. As páginas 1 a 9 usam 1 algarismo cada (9); as páginas 10, 11 e 12 usam 2 cada (6): 9 + 6 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["24", "15", "12"],
+        "answer": "15",
+        "misconceptions": {
+          "12": "12 é o número de páginas; as páginas 10, 11 e 12 têm dois algarismos. As páginas 1 a 9 usam 1 algarismo cada (9); as páginas 10, 11 e 12 usam 2 cada (6): 9 + 6 = 15.",
+          "24": "24 daria dois algarismos para todas as páginas, mas de 1 a 9 é só um. As páginas 1 a 9 usam 1 algarismo cada (9); as páginas 10, 11 e 12 usam 2 cada (6): 9 + 6 = 15."
+        }
+      },
+      {
+        "id": "contagem-inicial-5-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Em um auditório há 6 fileiras com 8 cadeiras cada. 40 pessoas sentaram. Quantas cadeiras ficaram vazias?",
+        "explanation": "6 × 8 = 48 cadeiras; 48 − 40 = 8 vazias.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. 6 × 8 = 48 cadeiras; 48 − 40 = 8 vazias."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 48,
+            "feedback": "48 é o total de cadeiras; a pergunta pede as vazias."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-5-4",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Numa festa, cada criança ganha 2 balões. Havia 30 balões e sobraram 4. Quantas crianças havia?",
+        "explanation": "Foram usados 30 − 4 = 26 balões; 26 balões são 13 pares.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. Foram usados 30 − 4 = 26 balões; 26 balões são 13 pares."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["15", "26", "13"],
+        "answer": "13",
+        "misconceptions": {
+          "15": "15 seria se todos os 30 balões fossem usados. Foram usados 30 − 4 = 26 balões; 26 balões são 13 pares.",
+          "26": "26 é o número de balões usados, não de crianças. Foram usados 30 − 4 = 26 balões; 26 balões são 13 pares."
+        }
+      },
+      {
+        "id": "contagem-inicial-5-5",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Uma escada tem 12 degraus. Duda sobe de 2 em 2 degraus. Quantos passos ela dá para chegar ao topo?",
+        "explanation": "12 ÷ 2 = 6 passos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. 12 ÷ 2 = 6 passos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é o número de degraus; cada passo vence 2 degraus."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-5-6",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Um mês começou numa segunda-feira e tem 30 dias. Quantas segundas-feiras ele tem?",
+        "explanation": "Segundas nos dias 1, 8, 15, 22 e 29: 5 segundas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. Segundas nos dias 1, 8, 15, 22 e 29: 5 segundas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "5", "6"],
+        "answer": "5",
+        "misconceptions": {
+          "4": "Esqueceu a segunda do dia 29. Segundas nos dias 1, 8, 15, 22 e 29: 5 segundas.",
+          "6": "A sexta segunda seria o dia 36, que não existe. Segundas nos dias 1, 8, 15, 22 e 29: 5 segundas."
+        }
+      },
+      {
+        "id": "contagem-inicial-5-7",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Numa corrida, Téo chegou em 4º lugar e havia 5 pessoas atrás dele. Quantas pessoas correram?",
+        "explanation": "3 pessoas na frente, Téo e 5 atrás: 3 + 1 + 5 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. 3 pessoas na frente, Téo e 5 atrás: 3 + 1 + 5 = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Esqueceu de contar o próprio Téo."
+          }
+        ]
+      },
+      {
+        "id": "contagem-inicial-5-8",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:decidir",
+        "prompt": "Quando um problema pede 'quantas maneiras' em vez de 'quantos objetos', o que muda na contagem?",
+        "explanation": "Maneiras se contam combinando escolhas, não contando coisas soltas; uma tabela ou lista ajuda a não esquecer nenhuma combinação.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
+          "Veja como se resolve. Maneiras se contam combinando escolhas, não contando coisas soltas; uma tabela ou lista ajuda a não esquecer nenhuma combinação."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "É preciso sempre somar as opções",
+          "Nada muda; é só contar os objetos",
+          "Cada combinação de escolhas conta uma vez"
+        ],
+        "answer": "Cada combinação de escolhas conta uma vez",
+        "misconceptions": {
+          "Nada muda; é só contar os objetos": "Contar objetos e contar combinações são perguntas diferentes. Maneiras se contam combinando escolhas, não contando coisas soltas; uma tabela ou lista ajuda a não esquecer nenhuma combinação.",
+          "É preciso sempre somar as opções": "Somar as opções só vale quando se escolhe uma coisa ou outra, não uma e outra. Maneiras se contam combinando escolhas, não contando coisas soltas; uma tabela ou lista ajuda a não esquecer nenhuma combinação."
+        }
+      },
+      {
+        "id": "contagem-inicial-5-9",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Contar para decidir”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contagem-inicial-5-10",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:argumentacao-3",
+        "prompt": "Explique como você tem certeza de que contou todas as duplas possíveis entre 4 amigos.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a organização da contagem.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Chamo os amigos de A, B, C e D. A faz dupla com B, C e D. B já foi com A, então sobram C e D. C já foi com A e B, sobra D. D já foi com todos. São 3 + 2 + 1 = 6 duplas e nenhuma repetida, porque cada vez eu só combino com quem ainda não apareceu."
+      }
+    ]
+  },
+  {
+    "id": "contagem-inicial-recuperacao-1",
+    "version": 1,
+    "title": "Contar com organização: novo encontro 1",
+    "skillId": "contagem-inicial",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contagem-inicial-recuperacao-1-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Há 7 bicicletas, cada uma com 2 rodas. Quantas rodas há?",
+        "explanation": "7 grupos de 2 rodas dão 14.",
+        "hints": [
+          "Conte um grupo e veja quantos grupos há.",
+          "Multiplique o tamanho do grupo pela quantidade de grupos.",
+          "7 grupos de 2 rodas dão 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-inicial-recuperacao-1-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Vinte e sete figurinhas são repartidas igualmente por 3 crianças. Quantas cada uma recebe?",
+        "explanation": "27 ÷ 3 = 9.",
+        "hints": [
+          "Todos devem receber a mesma quantidade.",
+          "Divida o total pelo número de grupos.",
+          "27 ÷ 3 = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-inicial-recuperacao-1-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Há 3 tipos de pão e 3 recheios. Quantos sanduíches diferentes usam um pão e um recheio?",
+        "explanation": "Para cada um dos 3 pães há 3 recheios: 9.",
+        "hints": [
+          "Cada opção da primeira lista combina com cada opção da segunda.",
+          "Faça uma lista para cada primeira escolha.",
+          "Para cada um dos 3 pães há 3 recheios: 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "contagem-inicial-recuperacao-2",
+    "version": 1,
+    "title": "Contar com organização: novo encontro 2",
+    "skillId": "contagem-inicial",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contagem-inicial-recuperacao-2-1",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:contar-em-grupos",
+        "prompt": "Uma bandeja tem 5 fileiras de 4 pães. Quantos pães há?",
+        "explanation": "5 × 4 = 20 pães.",
+        "hints": [
+          "Conte um grupo e veja quantos grupos há.",
+          "Multiplique o tamanho do grupo pela quantidade de grupos.",
+          "5 × 4 = 20 pães."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-inicial-recuperacao-2-2",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:repartir",
+        "prompt": "Quarenta botões enchem igualmente 8 saquinhos. Quantos botões vão em cada um?",
+        "explanation": "40 ÷ 8 = 5.",
+        "hints": [
+          "Todos devem receber a mesma quantidade.",
+          "Divida o total pelo número de grupos.",
+          "40 ÷ 8 = 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contagem-inicial-recuperacao-2-3",
+        "skillId": "contagem-inicial",
+        "familyId": "contagem-inicial:learn:combinar",
+        "prompt": "Um convite pode ter 4 cores de papel e 2 desenhos. Quantos modelos usam uma cor e um desenho?",
+        "explanation": "Quatro cores com dois desenhos dão 8 modelos.",
+        "hints": [
+          "Cada opção da primeira lista combina com cada opção da segunda.",
+          "Faça uma lista para cada primeira escolha.",
+          "Quatro cores com dois desenhos dão 8 modelos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

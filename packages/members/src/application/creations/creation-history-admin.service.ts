@@ -1,13 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
-  type HistoryIdentityInspectionRequest,
-  HistoryIdentityInspectionRequestSchema,
-} from '@sistemazero/core/learning-identity'
-import { captureHistoryIdentitySource } from '../../domain/conversations/history-identity-source'
-import {
   CaptureCreationHistorySchema,
   ClassifyCreationHistorySchema,
-  CreationHistoryUnavailableError,
   FreezeCreationSourceSchema,
 } from '../../domain/creations/creation-history'
 import type {
@@ -17,8 +11,12 @@ import type {
   CreationSourceRepository,
 } from '../../domain/ports/creation-history-repository.port'
 import type { HistoryIdentitySource } from '../../domain/ports/history-identity-source.port'
+import {
+  type CreationHistoryActor,
+  inspectCreationHistoryAuthority,
+} from './creation-history-authority'
 
-type Actor = HistoryIdentityInspectionRequest['actor']
+type Actor = CreationHistoryActor
 
 /** Operador vem da borda autenticada; corpo nunca transporta prova, SID de criança ou licença. */
 export class CreationHistoryAdminService {
@@ -33,43 +31,8 @@ export class CreationHistoryAdminService {
     },
   ) {}
 
-  private async inspect(actor: Actor, ids: readonly string[], startedAt?: number) {
-    const started = startedAt ?? this.deps.clock().getTime(),
-      request = HistoryIdentityInspectionRequestSchema.parse({ actor, ids })
-    let highWater = started
-    const clock = () => {
-      const at = this.deps.clock(),
-        now = at.getTime()
-      if (
-        !Number.isFinite(started) ||
-        !Number.isFinite(now) ||
-        now < highWater ||
-        now >= started + 2000
-      )
-        throw new CreationHistoryUnavailableError()
-      highWater = now
-      return at
-    }
-    clock()
-    try {
-      const inspection = await this.deps.source.inspect(request),
-        current = captureHistoryIdentitySource(inspection, request, clock)
-      const assertCurrent = () => {
-        try {
-          current.assertCurrent()
-          clock()
-        } catch {
-          throw new CreationHistoryUnavailableError()
-        }
-      }
-      assertCurrent()
-      return {
-        authority: { inspection: current.inspection, expectedRequest: request, startedAt: started },
-        assertCurrent,
-      }
-    } catch {
-      throw new CreationHistoryUnavailableError()
-    }
+  private inspect(actor: Actor, ids: readonly string[], startedAt?: number) {
+    return inspectCreationHistoryAuthority(this.deps, actor, ids, startedAt)
   }
 
   async capture(actor: Actor, input: unknown) {

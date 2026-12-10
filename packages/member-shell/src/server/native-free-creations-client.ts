@@ -8,6 +8,7 @@ import {
   type PintaPaletteHead,
   PintaPaletteHeadSchema,
 } from '@sistemazero/core/creations/pinta-palette-writer'
+import type { CanonicalCreationViewer } from '@sistemazero/core/creations/storage-owner'
 import {
   type StudioSealedHead,
   StudioSealedHeadSchema,
@@ -16,6 +17,11 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
+import {
+  creationSourceRetryAfterSeconds,
+  isCreationSourceMigrating,
+  upstreamRetryAfter,
+} from './creation-source-migrating'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
 import {
@@ -35,6 +41,10 @@ export class NativeFreeClientError extends Error {
       paletteHead?: PintaPaletteHead
       studioHead?: StudioSealedHead
       reason?: 'head-changed' | 'ticket-invalid' | 'protocol-required' | 'account-deleting'
+      /** Virada, lote V5: o `retry-after` da pausa da fonte (503 `CREATION_SOURCE_MIGRATING`). */
+      retryAfter?: string
+      /** Virada, lote V6: de onde veio a recusa de reabrir (o cliente troca de transporte). */
+      creationSource?: 'canonical_subject' | 'legacy'
     }>,
   ) {
     super('Não foi possível concluir esta operação da criação.')
@@ -128,6 +138,7 @@ const errorBody = z.object({
         .max(128)
         .optional(),
       paletteHead: PintaPaletteHeadSchema.optional(),
+      creationSource: z.enum(['canonical_subject', 'legacy']).optional(),
     })
     .optional(),
   studioHead: StudioSealedHeadSchema.optional(),
@@ -153,6 +164,14 @@ const knownErrors: Readonly<Record<string, number>> = {
   CREATION_SUBJECT_GENERATION_CONFLICT: 409,
   CREATION_OBJECT_NOT_PROMOTABLE: 409,
   TOO_MANY_REQUESTS: 429,
+  // Virada, lote V5: a régua da fonte nos transportes canônicos (escuros antes da V7). `legacy`
+  // pede para reabrir pelo V1; `frozen` é a pausa; o perfil removido não grava.
+  CREATION_REOPEN_REQUIRED: 409,
+  CREATION_SOURCE_MIGRATING: 503,
+  LEARNER_PROFILE_REMOVED: 410,
+  // Virada, lote V6: a lista canônica do Pinta num perfil causal (`protocol-required`): o seletor
+  // da galeria passa à leitura causal, como no V1.
+  PINTA_CAUSAL_CONFLICT: 409,
 }
 function remoteError(response: GatewayResponse): never {
   const parsed = errorBody.safeParse(response.body)
@@ -161,6 +180,11 @@ function remoteError(response: GatewayResponse): never {
       ...parsed.data.details,
       ...(parsed.data.studioHead ? { studioHead: parsed.data.studioHead } : {}),
       ...(parsed.data.reason ? { reason: parsed.data.reason } : {}),
+      ...(isCreationSourceMigrating(response)
+        ? {
+            retryAfter: String(creationSourceRetryAfterSeconds(upstreamRetryAfter(response))),
+          }
+        : {}),
     })
   throw new NativeFreeClientUnavailableError()
 }
@@ -179,7 +203,7 @@ function selection(
 ): FreeToolSelection {
   return { resource: { kind: 'free_tool', tool }, catalogAudience: audience, operation }
 }
-type Scope = { userId: string; accountId: string; audience: 'kids' | 'adult'; itemId: string }
+type Scope = CanonicalCreationViewer & { itemId: string }
 function checkScope(scope: Scope, receipt: FreeToolAccessReadReceipt, itemId: string) {
   const identity = receipt.identity
   requireFact(
@@ -192,6 +216,13 @@ function checkScope(scope: Scope, receipt: FreeToolAccessReadReceipt, itemId: st
       scope.audience === (identity.kind === 'learner_profile' ? 'kids' : 'adult') &&
       scope.itemId === itemId,
   )
+  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
+    requireFact(
+      scope.accountId === null &&
+        'provenance' in scope &&
+        canonicalJson(scope.provenance) === canonicalJson(identity.provenance) &&
+        scope.authCreatedAtUTC6 === receipt.generationCreatedAt,
+    )
 }
 
 /** One factory per trusted BFF request/session. No browser actor, refresh or legacy fallback. */

@@ -27,6 +27,7 @@ export default async function AdultProPage({
   const services = await getAdultCreatorServices()
   return (
     <StudioProClient
+      creationSource={state.creationSource}
       audience="adult"
       {...services}
       viewerId={state.session.id}
@@ -34,8 +35,8 @@ export default async function AdultProPage({
       taskId={query.missao && /^[0-9a-f-]{36}$/i.test(query.missao) ? query.missao : null}
       // Num quadro por cima do jogo (lacunas, 01/11/2026): ao sair, avisa o jogo.
       incorporadoNoArquipelago={query.embed === 'arquipelago'}
-      pintaOwned={state.access.pinta === true && state.journey.capabilities.includes('pinta')}
-      moldaOwned={state.access.molda === true && state.journey.capabilities.includes('molda')}
+      pintaOwned={state.access.pinta === true && state.tools.capabilities.includes('pinta')}
+      moldaOwned={state.access.molda === true && state.tools.capabilities.includes('molda')}
     />
   )
 }

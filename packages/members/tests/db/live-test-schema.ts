@@ -10,6 +10,7 @@ export async function prepareLiveTestSchema(database: ReturnType<typeof postgres
       ['live_replay_positions', '0104_live_replay_positions.sql'],
       ['live_materials', '0105_live_materials_recording_commands.sql'],
       ['live_learning_progress', '0106_live_learning.sql'],
+      ['live_home_copy_retirements', '0288_illegal_lady_deathstrike.sql'],
     ] as const) {
       const [existing] = await sql`select to_regclass(${`members.${table}`}) as name`
       if (existing?.name) continue

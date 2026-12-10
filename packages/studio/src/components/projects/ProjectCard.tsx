@@ -182,7 +182,15 @@ export const ProjectCard = memo(function ProjectCard({
       return
     }
     const { useProjectStore } = await import('../../state/projectStore')
-    await useProjectStore.getState().renameProject(summary.id, next)
+    try {
+      await useProjectStore.getState().renameProject(summary.id, next)
+    } catch (error) {
+      // Nada foi gravado (um projeto de uma versão mais nova, por exemplo): o nome antigo volta.
+      console.error('[studio] renomear', error)
+      setDraft(summary.name)
+      setNotice(t('projects.rename.failed'))
+      return
+    }
     onChanged(summary.id)
   }
 

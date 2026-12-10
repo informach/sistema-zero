@@ -46,6 +46,19 @@ export function resolveTier(prevTier: LeagueTier, rank: number, cohortSize: numb
   return prevTier
 }
 
+/**
+ * Colocação 1-based de `userId` na coorte pelo XP da semana, em COMPETITION ranking ("1224": quem
+ * empata divide a posição). É a régua de quem sobe e de quem cai (`resolveTier`) e a do placar.
+ */
+export function leaguePosition(userId: string, xpByUser: ReadonlyMap<string, number>): number {
+  const mine = xpByUser.get(userId) ?? 0
+  let ahead = 0
+  for (const [id, xp] of xpByUser) {
+    if (id !== userId && xp > mine) ahead++
+  }
+  return ahead + 1
+}
+
 export function isLeagueTier(value: string): value is LeagueTier {
   return (LEAGUE_TIERS as readonly string[]).includes(value)
 }

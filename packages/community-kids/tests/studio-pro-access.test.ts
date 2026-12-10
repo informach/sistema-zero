@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { studioGate } from '@/server/studio-gate'
 import { resolveStudioProAccess } from '@/server/studio-pro-access'
-import { kidsStaffPreview, kidsView } from './kids-journey-fixtures'
+import { kidsTools, staffTools } from './learner-tools-fixtures'
 
 const profileSession = {
   id: 'profile-1',
@@ -14,7 +14,7 @@ test('the shared Pro page admits either known language; the JS dependency endpoi
     const input = {
       session: profileSession,
       studioAccess: true,
-      journey: kidsView(['studio', 'pro']),
+      tools: kidsTools(['studio', 'pro']),
       blocks,
     }
     expect(resolveStudioProAccess({ ...input, language: 'any' }).allowed).toBe(true)
@@ -27,7 +27,7 @@ test('the shared Pro page admits either known language; the JS dependency endpoi
       resolveStudioProAccess({
         session: profileSession,
         studioAccess: true,
-        journey: kidsView(['studio', 'pro']),
+        tools: kidsTools(['studio', 'pro']),
         blocks,
         language: 'any',
       }).allowed,
@@ -42,7 +42,7 @@ describe('resolveStudioProAccess', () => {
           language: 'javascript',
           session: profileSession,
           studioAccess: true,
-          journey: kidsView(['studio', 'pro']),
+          tools: kidsTools(['studio', 'pro']),
           blocks,
         }),
       ).toEqual({
@@ -54,7 +54,7 @@ describe('resolveStudioProAccess', () => {
         language: 'javascript',
         session: profileSession,
         studioAccess: true,
-        journey: kidsView(['studio', 'pro']),
+        tools: kidsTools(['studio', 'pro']),
         blocks: ['sz_js_array_push'],
       }).allowed,
     ).toBe(true)
@@ -66,7 +66,7 @@ describe('resolveStudioProAccess', () => {
         blocks: ['sz_js_array_push'],
         session: { role: 'student' },
         studioAccess: true,
-        journey: kidsView(['studio', 'pro']),
+        tools: kidsTools(['studio', 'pro']),
       }),
     ).toEqual({ allowed: false, code: 'PROFILE_SESSION_REQUIRED' })
   })
@@ -78,7 +78,7 @@ describe('resolveStudioProAccess', () => {
         blocks: ['sz_js_array_push'],
         session: profileSession,
         studioAccess: false,
-        journey: kidsView(['studio', 'pro']),
+        tools: kidsTools(['studio', 'pro']),
       }),
     ).toEqual({ allowed: false, code: 'STUDIO_ACCESS_REQUIRED' })
 
@@ -88,7 +88,7 @@ describe('resolveStudioProAccess', () => {
         blocks: ['sz_js_array_push'],
         session: profileSession,
         studioAccess: true,
-        journey: kidsView([], 'god'),
+        tools: kidsTools([]),
       }),
     ).toEqual({ allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' })
   })
@@ -100,7 +100,7 @@ describe('resolveStudioProAccess', () => {
         blocks: ['sz_js_array_push'],
         session: profileSession,
         studioAccess: true,
-        journey: kidsView(['studio', 'pro']),
+        tools: kidsTools(['studio', 'pro']),
       }),
     ).toEqual({ allowed: true })
   })
@@ -113,7 +113,7 @@ test('Pro policy unavailable is explicit even for a previously capable child', (
       blocks: ['sz_js_array_push'],
       session: profileSession,
       studioAccess: true,
-      journey: null,
+      tools: null,
     }),
   ).toEqual({ allowed: false, code: 'JOURNEY_UNAVAILABLE' })
 })
@@ -124,7 +124,7 @@ test('unavailable curriculum is not interpreted as an empty achievement list', (
       language: 'javascript',
       session: profileSession,
       studioAccess: true,
-      journey: kidsView(['studio', 'pro']),
+      tools: kidsTools(['studio', 'pro']),
       blocks: null,
     }),
   ).toEqual({
@@ -150,20 +150,20 @@ test('team preview opens Pro in a profile of the staff account, matching the fre
         blocks: [],
         session: { ...staffProfileSession, role },
         studioAccess: true,
-        journey: kidsStaffPreview,
+        tools: staffTools,
       }),
     ).toEqual({ allowed: true })
 })
 
 test('the account session never opens Pro, not even for the team', () => {
-  for (const journey of [kidsStaffPreview, null])
+  for (const tools of [staffTools, null])
     expect(
       resolveStudioProAccess({
         language: 'javascript',
         blocks: ['sz_js_array_push'],
         session: { role: 'staff' },
         studioAccess: true,
-        journey,
+        tools,
       }),
     ).toEqual({ allowed: false, code: 'PROFILE_SESSION_REQUIRED' })
   expect(
@@ -172,19 +172,19 @@ test('the account session never opens Pro, not even for the team', () => {
       blocks: ['sz_js_array_push'],
       session: null,
       studioAccess: true,
-      journey: kidsStaffPreview,
+      tools: staffTools,
     }),
   ).toEqual({ allowed: false, code: 'PROFILE_SESSION_REQUIRED' })
 })
 
-test('a preview reaching a non-team profile is refused; children keep their journey rule', () => {
+test('the team catalog reaching a non-team profile is refused; children keep their band rule', () => {
   expect(
     resolveStudioProAccess({
       language: 'javascript',
       blocks: ['sz_js_array_push'],
       session: profileSession,
       studioAccess: true,
-      journey: kidsStaffPreview,
+      tools: staffTools,
     }),
   ).toEqual({ allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' })
   // Child without the Pro capability (Studio only) stays out of Pro.
@@ -194,7 +194,7 @@ test('a preview reaching a non-team profile is refused; children keep their jour
       blocks: ['sz_js_array_push'],
       session: profileSession,
       studioAccess: true,
-      journey: kidsView(['studio', 'bridge']),
+      tools: kidsTools(['studio', 'bridge']),
     }),
   ).toEqual({ allowed: false, code: 'STUDIO_PRO_TIER_REQUIRED' })
   // The team preview still needs the product gate like everyone else.
@@ -204,20 +204,20 @@ test('a preview reaching a non-team profile is refused; children keep their jour
       blocks: ['sz_js_array_push'],
       session: staffProfileSession,
       studioAccess: false,
-      journey: kidsStaffPreview,
+      tools: staffTools,
     }),
   ).toEqual({ allowed: false, code: 'STUDIO_ACCESS_REQUIRED' })
 })
 
 test('what the free Studio offers as Pro is exactly what the Pro route accepts', () => {
   const cases = [
-    { session: staffProfileSession, journey: kidsStaffPreview },
-    { session: profileSession, journey: kidsView(['studio', 'pro'], 'god') },
-    { session: profileSession, journey: kidsView(['studio', 'bridge']) },
-    { session: profileSession, journey: kidsView(['studio']) },
+    { session: staffProfileSession, tools: staffTools },
+    { session: profileSession, tools: kidsTools(['studio', 'pro']) },
+    { session: profileSession, tools: kidsTools(['studio', 'bridge']) },
+    { session: profileSession, tools: kidsTools(['studio']) },
   ]
-  for (const { session, journey } of cases) {
-    const offer = studioGate(journey, { status: 200, body: { blocks: ['sz_g2d_setup_stage'] } })
+  for (const { session, tools } of cases) {
+    const offer = studioGate(tools, { status: 200, body: { blocks: ['sz_g2d_setup_stage'] } })
     expect(offer.kind).toBe('open')
     const offered = offer.kind === 'open' && offer.tier.canCreateProProject
     expect(
@@ -226,7 +226,7 @@ test('what the free Studio offers as Pro is exactly what the Pro route accepts',
         blocks: ['sz_js_array_push'],
         session,
         studioAccess: true,
-        journey,
+        tools,
       }).allowed,
     ).toBe(offered)
   }

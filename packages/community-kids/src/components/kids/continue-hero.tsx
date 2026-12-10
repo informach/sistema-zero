@@ -1,7 +1,10 @@
-import { courseJourneyState, nextJourneyCourse } from '@sistemazero/core/journey'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { ContinueHeroLink } from '@/components/kids/continue-hero-link'
 import { KidsHero } from '@/components/kids/kids-hero'
+import { pickContinueCourse } from '@/lib/course-state'
 import type { MyCourseView } from '@/lib/types'
+
+export { pickContinueCourse }
 
 interface CourseActivityView {
   continueLessonId: string | null
@@ -17,11 +20,6 @@ export function hasAnyCourseActivity(courses: readonly CourseActivityView[]): bo
   return courses.some(courseHasActivity)
 }
 
-/** Mesma prioridade pedagógica usada pelo restante da jornada. */
-export function pickContinueCourse(courses: MyCourseView[]): MyCourseView | null {
-  return nextJourneyCourse(courses)
-}
-
 /**
  * Card-herói "Continuar de onde parei" (estilo Duolingo): azul da marca em largura
  * total, progresso grande e CTA 3D direto pra aula-alvo. Abre a home E o Criar.
@@ -35,37 +33,30 @@ export function pickContinueCourse(courses: MyCourseView[]): MyCourseView | null
  * formato 5:3 de cantos redondos da imagem, e o botão é a pílula BRANCA com o rótulo
  * azul (`sz-btn-inverso`), porque sobre o azul o botão da marca sumiria.
  */
-export function ContinueHero({ courses }: { courses: MyCourseView[] }) {
-  const course = pickContinueCourse(courses)
+export function ContinueHero({
+  courses,
+  tracks,
+}: {
+  courses: MyCourseView[]
+  /** As trilhas da criança (o "Continuar" segue a trilha principal); `null` sem a leitura. */
+  tracks: LearnerTracksView | null
+}) {
+  const course = pickContinueCourse(courses, tracks)
   if (!course) return null
 
-  const publishing = courseJourneyState(course) === 'publish'
   const courseHref = `/cursos/${encodeURIComponent(course.courseSlug)}`
-  const href = publishing
-    ? `${courseHref}?de=inicio#publicar`
-    : course.continueLessonId
-      ? `${courseHref}/aulas/${encodeURIComponent(course.continueLessonId)}`
-      : // Sem aula-alvo o herói cai na página do curso: marca a origem p/ a setinha
-        // de lá voltar PRA HOME (ver `lib/course-return.ts`).
-        `${courseHref}?de=inicio`
+  const href = course.continueLessonId
+    ? `${courseHref}/aulas/${encodeURIComponent(course.continueLessonId)}`
+    : // Sem aula-alvo o herói cai na página do curso: marca a origem p/ a setinha
+      // de lá voltar PRA HOME (ver `lib/course-return.ts`).
+      `${courseHref}?de=inicio`
   const started = courseHasActivity(course)
 
   return (
     <KidsHero
       variant="alto"
-      eyebrow={
-        publishing
-          ? 'Seu próximo passo: publicar'
-          : started
-            ? 'Continue sua criação'
-            : 'Sua primeira criação começa aqui'
-      }
+      eyebrow={started ? 'Continue sua criação' : 'Sua primeira criação começa aqui'}
       title={course.title}
-      description={
-        publishing
-          ? 'Você concluiu este curso. Publique o projeto no Mural para registrar essa conquista na jornada.'
-          : undefined
-      }
       footer={
         <div className="flex items-center gap-3">
           <div
@@ -87,13 +78,7 @@ export function ContinueHero({ courses }: { courses: MyCourseView[] }) {
           </span>
         </div>
       }
-      actions={
-        <ContinueHeroLink
-          href={href}
-          started={started}
-          label={publishing ? 'Preparar publicação' : undefined}
-        />
-      }
+      actions={<ContinueHeroLink href={href} started={started} />}
       art={
         course.coverImageUrl ? (
           <div className="w-full max-w-[22.5rem] overflow-hidden rounded-2xl md:w-[22.5rem]">

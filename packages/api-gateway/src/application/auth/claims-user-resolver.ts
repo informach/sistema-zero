@@ -49,13 +49,18 @@ export function createClaimsUserResolver(): UserResolver {
         ? parseRegularSessionAuthTime(claims.auth_time)
         : null
       const student = kids?.kind === 'student'
-      // Corte da área dos pais do Kids (proposta Família, fase 2): a sessão adulta do Kids
-      // (`kids.parent`) não vale mais na borda, e uma claim `kids` ilegível nunca vira sessão de
-      // outro produto (as outras sessões Kids seguem). O responsável entra pela sessão regular, a do
-      // app Família.
-      if (claims.kids !== undefined && (!kids || kids.kind === 'parent')) return null
+      // Corte da área dos pais do Kids (proposta Família, fase 2): a claim `kids` ilegível, inclusive
+      // a `kids.parent` antiga (que o Core não lê mais), nunca vira sessão de outro produto. O
+      // responsável entra pela sessão regular, a do app Família.
+      if (claims.kids !== undefined && !kids) return null
+      // E5: a sessão do crachá da escola é do aluno sem conta: sem e-mail, nome, `pfl` nem `act`.
+      const school = kids?.kind === 'school'
+      // Suporte na área da criança: o token é da criança (sem e-mail nem nome do adulto), sempre
+      // com `pfl` e com o ator do suporte em modo leitura (conferidos abaixo).
+      const support = kids?.kind === 'support'
       if (!id || !role || !status) return null
-      if (!student && (!email || !firstName || !lastName)) return null
+      if (!student && !school && !support && (!email || !firstName || !lastName)) return null
+      if (school && (claims.pfl !== undefined || claims.act !== undefined)) return null
 
       // Sessão de perfil: `pfl.accountId` = conta do responsável (vira x-auth-account-id);
       // `pfl.name` = nome da criança (vira x-auth-profile-name — nome de exibição confiável).
@@ -75,6 +80,8 @@ export function createClaimsUserResolver(): UserResolver {
         act && typeof act === 'object' ? str((act as Record<string, unknown>).sub) : undefined
       const impersonationMode =
         impersonatorId && (act as Record<string, unknown>).mode === 'write' ? 'write' : 'readonly'
+      if (support && (!accountId || !impersonatorId || impersonationMode !== 'readonly'))
+        return null
 
       // Vínculos com instituições (claim `inst`): só o que está no formato, no máximo 10. O
       // aluno também leva (o mural da escola, no lote 17, usa o vínculo da criança).
@@ -112,7 +119,7 @@ export function createClaimsUserResolver(): UserResolver {
         status,
         ...(kids ? { kidsContext: kids.kind } : {}),
         ...(kids ? { kidsSessionId: kids.sessionId } : {}),
-        ...(kids?.kind === 'parent' ? { kidsAuthTime: kids.authenticatedAt } : {}),
+        ...(kids?.kind === 'school' ? { kidsInstitutionId: kids.institutionId } : {}),
         ...(str(claims.phone) ? { phone: str(claims.phone) } : {}),
         ...(str(claims.signupSource) ? { signupSource: str(claims.signupSource) } : {}),
         ...(accountId ? { accountId } : {}),

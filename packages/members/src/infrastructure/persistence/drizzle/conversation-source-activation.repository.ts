@@ -86,7 +86,13 @@ export class DrizzleConversationSourceActivationRepository
               command.plans.map((plan) => plan.planId),
             ),
           )
-        return [...new Set(rows.map((row) => row.accountId))].sort()
+        const accounts: string[] = []
+        for (const row of rows) {
+          // This reviewed-history protocol cannot classify a new institutional conversation.
+          if (row.accountId === null) throw new ConversationSourceConflictError()
+          accounts.push(row.accountId)
+        }
+        return [...new Set(accounts)].sort()
       },
     )
     return withConversationHistoryAuthority(
@@ -123,7 +129,11 @@ export class DrizzleConversationSourceActivationRepository
               eq(learningConversations.id, conversationHistoryItems.conversationId),
             )
             .where(eq(conversationHistoryItems.planId, plan.planId))
-          if (targets.some((target) => !accounts.includes(target.accountId)))
+          if (
+            targets.some(
+              (target) => target.accountId === null || !accounts.includes(target.accountId),
+            )
+          )
             throw new ConversationSourceConflictError()
           const report = await reconcileConversationHistoryInTransaction(
             tx,

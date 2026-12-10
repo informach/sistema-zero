@@ -18,7 +18,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1_800_000_000 },
+  regularSessionId: sessionId,
 }
 const details: ParentProfileDetails = {
   profileId,
@@ -64,7 +64,7 @@ describe('canonical parent profile details BFF', () => {
   test('requires the guardian own document session; support and profile sessions never reach Auth', async () => {
     for (const user of [
       null,
-      { ...parent, kids: undefined },
+      { ...parent, regularSessionId: undefined },
       { ...parent, act: { sub: profileId, mode: 'readonly' as const } },
       { ...parent, act: { sub: profileId, mode: 'write' as const } },
       { ...parent, activeProfile: { accountId: parentId } },

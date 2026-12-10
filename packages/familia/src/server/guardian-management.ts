@@ -8,6 +8,7 @@ import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/rout
 import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
 import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent-games'
 import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
+import { createParentLearnerRemovalRoutes } from '@sistemazero/member-shell/routes/parent-learner-removal'
 import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
 import { shell } from './shell'
 
@@ -26,6 +27,11 @@ export const familyProfileCreation = createFamilyProfileCreationRoutes({
 export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)
 /** Cadastro canônico: só o responsável principal, sessão atual, login recente e versões (CAS). */
 export const familyProfileDetails = createParentProfileDetailsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Exclusão definitiva do perfil da criança: o principal pede; 7 dias para desistir. */
+export const learnerRemoval = createParentLearnerRemovalRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )

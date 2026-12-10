@@ -153,11 +153,33 @@ const goldenCatalogs = {
     // Parque dos Brinquedos.
     sha256: '5dc441d78502fc7ce2234d49e0c0ddc602dbd3de2f0d2b72887baed4e5043540',
   },
+  // MP-29: o complemento ainda não tem exemplos (os modelos de partida vêm com o conteúdo).
+  multiplayer: {
+    count: 0,
+    sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+  },
   'jogo-de-treino': {
     count: 6,
     // 04/12/2026: Grupos iguais, Dá dez, Trem dos padrões, Caixas que decidem, Caminho do robô e
     // Conto ou não conto? (um por jeito de montar: conta, padrão, decisão, caminho e história).
     sha256: '4ade54953c92688d1ef610205c086b1eecd884d0e4aa73fdaa1be8ff2c97ab17',
+  },
+  'cena-viva': {
+    count: 8,
+    // 08/12/2026: os quatro exemplos de estados visuais entram depois dos quatro anteriores,
+    // que conservam conteúdo e ordem. Os hashes são da saída validada e sanitizada do loader.
+    names: [
+      'Um programa na Cena Viva',
+      'Dança dos sinos',
+      'Acende e apaga',
+      'Minha historinha',
+      'Pula com a luz',
+      'A luz manda parar',
+      'Monte seu céu',
+      'Chame o amigo',
+    ],
+    sha256: 'da4c6da489c499ad473d4714cdb28a09b381927e513264227ac8565655f18351',
+    previousSha256: '40697c0b17a4733d501926b220140f9b25e88f03c8b5e152ad521d306878e50b',
   },
 } as const
 
@@ -171,6 +193,14 @@ describe('catálogos lazy das extensões oficiais', () => {
 
       const examples = await loadExtensionExamples(extension)
       expect(examples).toHaveLength(golden.count + (sceneExample ? 1 : 0))
+      if (extension.manifest.id === 'cena-viva') {
+        const cenaViva = goldenCatalogs['cena-viva']
+        expect(examples.map((example) => example.name)).toEqual([...cenaViva.names])
+        const previousSha256 = createHash('sha256')
+          .update(JSON.stringify(examples.slice(0, 4)))
+          .digest('hex')
+        expect(previousSha256).toBe(cenaViva.previousSha256)
+      }
       // A adição da cena não pode alterar nenhum exemplo publicado nem sua ordem.
       const previous = sceneExample
         ? examples.filter((e) => !e.name.startsWith('A Vila e a Floresta'))

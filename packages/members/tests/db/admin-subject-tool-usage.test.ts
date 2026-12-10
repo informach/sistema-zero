@@ -56,6 +56,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('uso administrativo por sujeito — fa
       const userId = owner.kind === 'adult_account' ? owner.accountId : owner.profileId,
         accountId =
           owner.kind === 'adult_account' ? owner.accountId : owner.creatorAccountSnapshotId
+      if (accountId === null) throw new Error('Esta prova de histórico V1 exige criador real.')
       await db.transaction(async (tx) => {
         if (opts.bound !== false)
           await bindNewLearningCreation(tx, owner, { tool: 'pinta', itemId }, f.clock())

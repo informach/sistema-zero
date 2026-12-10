@@ -5,7 +5,6 @@ import { RespostaSessaoTempoSchema } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -69,7 +68,6 @@ test.skipIf(!url)(
         new DrizzleRepositorioDeDesafios(conexao.db),
         null,
         new LeiturasDosMembros(null),
-        new ConferenciaDoMapa(null, createLogger({ level: 'error' })),
       ),
       desafios: desafiosDesligados(POLITICA),
       cliente: { dir: '.', servirMapas: false },

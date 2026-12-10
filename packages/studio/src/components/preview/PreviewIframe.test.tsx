@@ -381,8 +381,8 @@ describe('PreviewIframe', () => {
     await waitFor(() => expect(getPreviewSrcDoc()).toContain('Documento B'), { timeout: 3000 })
     // O B prende a si mesmo: nem batimento nem load.
     await act(async () => Bun.sleep(3_600))
-    expect(document.querySelector('[data-sz-preview-gap]')).toBeNull()
-    expect(screen.queryByTitle('Pré-visualização')).toBe(antes)
+    expect(document.querySelector('[data-sz-preview-gap]') === null).toBe(true)
+    expect(screen.queryByTitle('Pré-visualização') === antes).toBe(true)
   }, 10_000)
 
   // Revisão do lote 2 (21/11/2026): o caso real do resgate é o anterior que FALOU e calou (preso),

@@ -4,11 +4,9 @@ import { ChevronRight, LogOut, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { stageBadgeOf, stageName, stageSpokenLabel, stageTinyLabel } from '@/lib/journey-stage'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName, getUserInitials } from '@/lib/user-display'
 import { useAdultGamification } from './gamification-provider'
-import { StageLine, StageRing } from './journey/stage'
 import { FOOTER_ITEMS, type NavItem, PROFILE_LINKS, visibleCommunityNav } from './nav'
 import { UnreadBadge, UnreadDot, unreadLabel } from './recados-badge'
 
@@ -72,11 +70,8 @@ export function UserMenu({
   const ref = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const panelId = useId()
-  const gamification = useAdultGamification()
-  const progress = gamification?.progress
+  const progress = useAdultGamification()?.progress
   const name = getUserDisplayName(user.firstName, user.lastName, user.email)
-  // A etapa da jornada (19/10/2026): o anel da cor em volta da foto e o nome da etapa no menu.
-  const stage = stageBadgeOf(progress?.journey)
 
   useEffect(() => {
     if (!open) return
@@ -132,7 +127,7 @@ export function UserMenu({
           ref={trigger}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          aria-label={`Menu do perfil de ${name}${stage ? `, ${stageSpokenLabel(stage)}` : ''}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
+          aria-label={`Menu do perfil de ${name}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
@@ -141,12 +136,10 @@ export function UserMenu({
           )}
         >
           <span className="relative flex shrink-0">
-            <StageRing badge={stage} dark>
-              <PersonAvatar
-                user={user}
-                className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
-              />
-            </StageRing>
+            <PersonAvatar
+              user={user}
+              className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
+            />
             <UnreadDot count={unread} />
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
@@ -154,7 +147,7 @@ export function UserMenu({
               {name}
             </strong>
             <span className="truncate text-(--legenda-clara) text-[calc(0.85*var(--sz-community-rem,1rem))]">
-              {stage ? `${stageTinyLabel(stage)} · ${stageName(stage)}` : 'Meu perfil'}
+              Meu perfil
             </span>
           </span>
           <ChevronRight
@@ -170,25 +163,21 @@ export function UserMenu({
           ref={trigger}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          aria-label={`Menu do perfil de ${name}${stage ? `, ${stageSpokenLabel(stage)}` : ''}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
+          aria-label={`Menu do perfil de ${name}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
             'block rounded-full transition-opacity hover:opacity-90',
-            // A foto mora na barra clara do topo (celular e sala ao vivo). Com a jornada, o anel da
-            // etapa é a borda (aberto, um contorno azul em volta); sem ela, a borda azul de sempre.
-            !stage && 'border-2',
-            !stage && (open ? 'border-foreground' : 'border-(--menu-ativo)'),
-            stage && open && 'outline-2 outline-(--menu-ativo) outline-offset-2',
+            // A foto mora na barra clara do topo (celular e sala ao vivo), com a borda azul.
+            'border-2',
+            open ? 'border-foreground' : 'border-(--menu-ativo)',
           )}
         >
           <span className="relative flex shrink-0">
-            <StageRing badge={stage}>
-              <PersonAvatar
-                user={user}
-                className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
-              />
-            </StageRing>
+            <PersonAvatar
+              user={user}
+              className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
+            />
             <UnreadDot count={unread} />
           </span>
         </button>
@@ -206,12 +195,10 @@ export function UserMenu({
           )}
         >
           <div className="flex items-center gap-3.5 border-border border-b px-5 py-4">
-            <StageRing badge={stage}>
-              <PersonAvatar
-                user={user}
-                className="size-[calc(3.2*var(--sz-community-rem,1rem))] text-[calc(1*var(--sz-community-rem,1rem))]"
-              />
-            </StageRing>
+            <PersonAvatar
+              user={user}
+              className="size-[calc(3.2*var(--sz-community-rem,1rem))] text-[calc(1*var(--sz-community-rem,1rem))]"
+            />
             <div className="flex min-w-0 flex-col">
               <p className="truncate font-bold text-[calc(1.05*var(--sz-community-rem,1rem))]">
                 {name}
@@ -219,7 +206,6 @@ export function UserMenu({
               <p className="truncate text-[calc(0.85*var(--sz-community-rem,1rem))] text-muted-foreground">
                 {user.email}
               </p>
-              {stage ? <StageLine badge={stage} className="mt-0.5" /> : null}
             </div>
           </div>
           <Link

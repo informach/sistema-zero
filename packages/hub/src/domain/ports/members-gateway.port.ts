@@ -1,4 +1,5 @@
 import type { FamilyTier } from '@sistemazero/core/family-tier'
+import type { ShowcasePublicationNotification } from '@sistemazero/core/hub-showcase-delivery'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 
@@ -67,15 +68,7 @@ export interface ShowcaseEligibilityResult {
  * HTTP em `infrastructure/gateways/members-http.gateway.ts`.
  */
 /** Argumentos da notificação "aluno publicou no Mural" (alimenta o nível do aluno). */
-export interface ShowcasePublishedArgs {
-  /** PERFIL de criança (dono da gamificação) — `x-auth-user-id`. */
-  userId: string
-  /** CONTA do responsável (dona do perfil de gamificação) — `x-auth-account-id ?? userId`. */
-  accountId: string
-  /** Curso cujo projeto foi publicado (do `getShowcaseEligibility`). */
-  courseId: string
-  audience: 'adult' | 'kids'
-}
+export type ShowcasePublishedArgs = ShowcasePublicationNotification
 
 /** Argumentos da notificação "aluno publicou no DESAFIO do mês" (XP + badge). */
 export interface ChallengeEntryArgs {

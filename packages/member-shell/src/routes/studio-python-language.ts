@@ -26,8 +26,11 @@ import { z } from 'zod'
 import { type Env, getEnv } from '../lib/env'
 import type { SessionUser } from '../lib/types'
 import type { MembersClient } from '../server/clients'
+import type { GatewayResponse } from '../server/gateway'
 import type { MediaModule } from '../server/media'
 import { validatePythonAnalysisDecision } from '../server/python-analysis-decision'
+import type { SchoolTabletModule } from '../server/school-tablet'
+import type { SchoolTabletClaims } from '../server/session'
 
 const authorizationBody = z.strictObject({ authorization: StudioPythonAnalysisAuthorizationSchema })
 const commandBody = authorizationBody.extend({ command: z.unknown() })
@@ -59,23 +62,141 @@ const unavailable = () =>
     503,
   )
 
+type PythonLanguageOptions = {
+  audience?: 'kids' | 'adult'
+  /** Host-owned boundary. Omitted keeps the Member Shell's existing contextual routes. */
+  contextKinds?: readonly StudioPythonAnalysisAuthorization['context']['kind'][]
+  environment?: () => Pick<
+    Env,
+    'STUDIO_PYTHON_LANGUAGE_URL' | 'STUDIO_PYTHON_LANGUAGE_TOKEN' | 'NODE_ENV'
+  >
+  request?: (...args: Parameters<typeof globalThis.fetch>) => ReturnType<typeof globalThis.fetch>
+}
+
+/**
+ * Who asks for the analysis. The owner scopes the language container; `authorize` asks Members
+ * for a fresh decision and `validate` checks it against this principal. Never browser input.
+ */
+interface PythonLanguagePrincipal {
+  owner: string
+  authorize?: (
+    authorization: StudioPythonAnalysisAuthorization,
+    signal: AbortSignal,
+  ) => Promise<Pick<GatewayResponse<unknown>, 'status' | 'body'>>
+  validate(
+    raw: unknown,
+    authorization: StudioPythonAnalysisAuthorization,
+  ): ReturnType<typeof validatePythonAnalysisDecision>
+}
+
 export function createStudioPythonLanguageRoutes(
   media: Pick<MediaModule, 'requireUploadSession'>,
-  options: {
-    audience?: 'kids' | 'adult'
-    /** Host-owned boundary. Omitted keeps the Member Shell's existing contextual routes. */
-    contextKinds?: readonly StudioPythonAnalysisAuthorization['context']['kind'][]
-    environment?: () => Pick<
-      Env,
-      'STUDIO_PYTHON_LANGUAGE_URL' | 'STUDIO_PYTHON_LANGUAGE_TOKEN' | 'NODE_ENV'
-    >
-    request?: (...args: Parameters<typeof globalThis.fetch>) => ReturnType<typeof globalThis.fetch>
+  options: PythonLanguageOptions & {
     members?: Pick<MembersClient, 'authorizePythonAnalysis'>
   } = {},
 ) {
-  async function route(request: Request, sessionId?: string, start = false) {
+  const members = options.members
+  return createPythonLanguageRoutes(async (request) => {
     const user = await media.requireUploadSession(request)
     if (user instanceof NextResponse) return user
+    return {
+      owner: pythonLanguageOwner(user),
+      ...(members
+        ? {
+            authorize: (authorization, signal) =>
+              members.authorizePythonAnalysis(authorization, { signal }),
+          }
+        : {}),
+      validate: (raw, authorization) =>
+        validatePythonAnalysisDecision(raw, authorization, {
+          userId: user.id,
+          accountId: user.activeProfile?.accountId ?? user.id,
+        }),
+    }
+  }, options)
+}
+
+/** C2b: the container scope of the school badge (school, profile and badge session). */
+export function schoolPythonLanguageOwner(session: SchoolTabletClaims) {
+  return createHash('sha256')
+    .update(
+      JSON.stringify([
+        'python-language-school-v1',
+        session.institutionId,
+        session.profileId,
+        session.sessionId,
+      ]),
+    )
+    .digest('hex')
+}
+
+/**
+ * C2b (Sistema Zero Escola): the Python language analysis of the lesson on the school tablet
+ * (`/api/escola/python-language*`). The badge session of now plus the page proof (`x-sz-session`),
+ * only the `lesson` context, the decision from Members through the badge's edge path and checked
+ * here against the full school actor (profile, school and session). The decision never reaches the
+ * page: only the container's answer does.
+ */
+export function createSchoolPythonLanguageRoutes(
+  deps: {
+    tablet: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
+  } & PythonLanguageOptions,
+) {
+  const { tablet, ...options } = deps
+  const routes = createPythonLanguageRoutes(
+    async (request) => {
+      const session = await tablet.readSession()
+      if (!session) return json({ error: { code: 'SCHOOL_SESSION_REQUIRED' } }, 401) as NextResponse
+      if (request.headers.get('x-sz-session') !== session.sessionId)
+        return json({ error: { code: 'SESSION_CHANGED' } }, 409) as NextResponse
+      return {
+        owner: schoolPythonLanguageOwner(session),
+        authorize: async (authorization, signal) => {
+          const response = await tablet.gatewayFetch('/members/studio/python-analysis', {
+            method: 'POST',
+            body: authorization,
+            signal,
+          })
+          // A sessão do crachá que acabou é 401; outra recusa da borda vai sem o corpo privado.
+          if (response.status === 401)
+            return { status: 401, body: { error: { code: 'SCHOOL_SESSION_REQUIRED' } } }
+          if (response.status !== 200)
+            return {
+              status: response.status === 403 ? 403 : response.status === 409 ? 409 : 503,
+              body: { error: { code: 'PYTHON_ANALYSIS_UNAVAILABLE' } },
+            }
+          return response
+        },
+        validate: (raw, authorization) =>
+          validatePythonAnalysisDecision(raw, authorization, {
+            userId: session.profileId,
+            accountId: null,
+            school: {
+              purpose: 'school_learning_scope_v1',
+              profileId: session.profileId,
+              institutionId: session.institutionId,
+              sessionId: session.sessionId,
+            },
+            lessonProjectViewerId: session.sessionId,
+          }),
+      }
+    },
+    { ...options, contextKinds: ['lesson'] },
+  )
+  return {
+    schoolPythonLanguage: routes.studioPythonLanguage,
+    schoolPythonLanguageStart: routes.studioPythonLanguageStart,
+    schoolPythonLanguageSession: routes.studioPythonLanguageSession,
+  }
+}
+
+function createPythonLanguageRoutes(
+  principalFor: (request: Request) => Promise<PythonLanguagePrincipal | NextResponse>,
+  options: PythonLanguageOptions,
+) {
+  async function route(request: Request, sessionId?: string, start = false) {
+    const principal = await principalFor(request)
+    if (principal instanceof NextResponse) return principal
     const env = (options.environment ?? getEnv)()
     if (!env.STUDIO_PYTHON_LANGUAGE_URL || !env.STUDIO_PYTHON_LANGUAGE_TOKEN) return unavailable()
     if (sessionId !== undefined && !/^[a-f0-9]{32}$/.test(sessionId))
@@ -97,7 +218,7 @@ export function createStudioPythonLanguageRoutes(
     )
       return unavailable()
     if (base.username || base.password || base.search || base.hash) return unavailable()
-    const url = `${base.href.replace(/\/$/, '')}/v1/python-language/${pythonLanguageOwner(user)}/${sessionId ?? 'open'}${start ? '/start' : ''}`
+    const url = `${base.href.replace(/\/$/, '')}/v1/python-language/${principal.owner}/${sessionId ?? 'open'}${start ? '/start' : ''}`
     let body: string | undefined
     let binding: string | undefined
     let commandKind: string | undefined
@@ -128,21 +249,16 @@ export function createStudioPythonLanguageRoutes(
         const command = 'command' in input ? parsePythonLanguageCommand(input.command) : undefined
         commandKind = command?.kind
         if (command?.kind === 'cancel' || command?.kind === 'dispose') {
-          binding = await studioPythonAnalysisBinding(pythonLanguageOwner(user), authorization)
+          binding = await studioPythonAnalysisBinding(principal.owner, authorization)
           body = JSON.stringify(command)
         } else {
-          if (!options.members) return unavailable()
-          const response = await options.members.authorizePythonAnalysis(authorization, {
-            signal: request.signal,
-          })
+          if (!principal.authorize) return unavailable()
+          const response = await principal.authorize(authorization, request.signal)
           if (response.status !== 200) return json(response.body, response.status)
-          const decision = await validatePythonAnalysisDecision(response.body, authorization, {
-            userId: user.id,
-            accountId: user.activeProfile?.accountId ?? user.id,
-          })
+          const decision = await principal.validate(response.body, authorization)
           if (!decision) return unavailable()
           request.signal.throwIfAborted()
-          binding = await studioPythonAnalysisBinding(pythonLanguageOwner(user), authorization)
+          binding = await studioPythonAnalysisBinding(principal.owner, authorization)
           if (start) body = JSON.stringify({ binding })
           else if (command) body = JSON.stringify(command)
           else {

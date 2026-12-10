@@ -147,6 +147,9 @@ export class DrizzleAdminSubjectToolUsageReader implements AdminSubjectToolUsage
                 and(
                   eq(learningCreations.subjectKind, identity.kind),
                   eq(learningCreations.userId, owner.userId),
+                  // Virada, lote V4: a cópia importada no escuro não marca o canônico preparado.
+                  // Lote M: a cópia da junção do perfil da escola é escrita nativa de F.
+                  inArray(learningCreations.provenance, ['native_intent', 'profile_merge']),
                 ),
               )
             for (const row of prepared)

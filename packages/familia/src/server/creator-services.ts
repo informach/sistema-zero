@@ -6,7 +6,7 @@ import { getCreativeToolsState } from './creative-tools'
 import { shell } from './shell'
 export const getAdultCreatorServices = cache(async () => {
   const state = await getCreativeToolsState()
-  const enabled = state.kind === 'ready' && state.journey.capabilities.includes('ai')
+  const enabled = state.kind === 'ready' && state.tools.capabilities.includes('ai')
   const [credits, preferences] = enabled
     ? await Promise.all([
         shell.members.getAiCreditsReadonly().catch(() => null),

@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from 'node:crypto'
+import { randomInt } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS } from '@sistemazero/core/security'
 
@@ -6,13 +6,6 @@ export const STUDY_CODE_TTL_MS = 10 * 60 * 1000
 export const STUDY_DEVICE_TTL_MS = 365 * 24 * 60 * 60 * 1000
 /** A janela do login recente do responsável mora no Core (régua única com os serviços). */
 export const PARENT_AUTH_MAX_AGE_SECONDS = GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS
-/**
- * A sessão ADULTA do Kids (`kids.parent`) tem prazo ABSOLUTO: o refresh não desliza além
- * disso, e a família da sessão nasce com este deadline. O responsável costuma entregar o
- * computador à criança; 30 dias de área dos pais aberta naquele navegador era demais.
- * ⚠️ Só vale para o Kids: login dos outros produtos segue o `REFRESH_TOKEN_TTL_DAYS`.
- */
-export const PARENT_SESSION_MAX_AGE_MS = 12 * 60 * 60 * 1000
 /**
  * Retenção das autorizações ENCERRADAS ou VENCIDAS: depois de 90 dias a purga as apaga.
  * O painel mostra "Encerrado"/"Vencido" no período recente; mais que isso só ocupa espaço
@@ -42,22 +35,6 @@ export function studyAccessExpiresAt(days: number, now = new Date()): Date {
   // O dia do produto é São Paulo (UTC-3); não depende do fuso do servidor ou do aparelho.
   const local = new Date(now.getTime() - 3 * 3_600_000)
   return new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + 1, 3))
-}
-
-/**
- * Contexto e deadline da sessão ADULTA antiga do Kids. Nenhum login a emite desde o corte da
- * área dos pais (proposta Família, fase 2): fica só para os testes conferirem que as famílias que
- * sobraram continuam passando pela mesma régua, até a limpeza que retira o tipo `parent`.
- */
-export function newParentKidsSession(now = new Date()) {
-  return {
-    kids: {
-      kind: 'parent' as const,
-      sessionId: randomUUID(),
-      authenticatedAt: Math.floor(now.getTime() / 1000),
-    },
-    familyExpiresAt: new Date(now.getTime() + PARENT_SESSION_MAX_AGE_MS),
-  }
 }
 
 /** O responsável entrou há no máximo 15 minutos? (ações que mudam acesso ou dados sensíveis) */

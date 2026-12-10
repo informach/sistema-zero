@@ -23,6 +23,7 @@ import { canonicalJson } from '../../../domain/shared/stable-json'
 import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   canonicalLearnerProfiles,
@@ -224,6 +225,11 @@ export class DrizzleSystemTeamBroadcastDelivery {
             subjectKind: 'learner_profile',
             subjectId: target.profileId,
             creatorAccountSnapshotId: snapshot.creatorAccountSnapshotId,
+            ...(await institutionalProfileOriginOn(
+              tx,
+              target.profileId,
+              snapshot.creatorAccountSnapshotId,
+            )),
             audience: 'kids',
             scopeKey: 'profile',
             contextType: 'general',

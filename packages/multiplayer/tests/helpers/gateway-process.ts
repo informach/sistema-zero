@@ -1,0 +1,136 @@
+import { createHmac } from 'node:crypto'
+import { createServer } from 'node:net'
+import { resolve } from 'node:path'
+import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import { INTERNAL_TOKEN } from './rooms-app'
+
+/**
+ * A borda de verdade para as provas de ponta a ponta: o `api-gateway` em outro processo, com o
+ * `gateway.config.ts` real e o Multiplayer ligado pelas variáveis do portão. O consumidor
+ * `member-shell` (a prova HMAC do BFF) usa o segredo de teste abaixo.
+ */
+export const GATEWAY_ORIGIN = 'https://kids.staging.sistemazero.test'
+export const JWT_SECRET = 'segredo-hs256-de-teste-da-borda-do-multiplayer'
+export const MEMBER_SHELL_SECRET = 'segredo-hmac-do-member-shell-de-teste-0001'
+const ISSUER = 'sz-mp-borda'
+const AUDIENCE = 'sz-mp-borda'
+
+export async function availablePort(): Promise<number> {
+  const listener = createServer()
+  await new Promise<void>((done, reject) => {
+    listener.once('error', reject)
+    listener.listen(0, '127.0.0.1', () => done())
+  })
+  const address = listener.address()
+  await new Promise<void>((done) => listener.close(() => done()))
+  if (!address || typeof address === 'string') throw new Error('Sem porta de teste.')
+  return address.port
+}
+
+/** JWT HS256 como o Auth emite (sessão regular de conta, sem perfil, suporte ou Kids). */
+export function jwtFor(actor: MultiplayerActor): string {
+  const now = Math.floor(Date.now() / 1000)
+  const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')
+  const payload = Buffer.from(
+    JSON.stringify({
+      sub: actor.subjectId,
+      email: `${actor.subjectId}@equipe.test`,
+      firstName: 'Pessoa',
+      lastName: 'Teste',
+      role: actor.role,
+      status: 'active',
+      iss: ISSUER,
+      aud: AUDIENCE,
+      iat: now,
+      exp: now + 600,
+    }),
+  ).toString('base64url')
+  const signature = createHmac('sha256', JWT_SECRET)
+    .update(`${header}.${payload}`)
+    .digest('base64url')
+  return `${header}.${payload}.${signature}`
+}
+
+/**
+ * A prova do BFF (consumidor `member-shell`), assinada como o `member-shell` assina: método,
+ * caminho, a chave de idempotência (quando vai) e o corpo exato.
+ */
+export function memberShellProof(input: {
+  method: string
+  path: string
+  body: string
+  idempotencyKey?: string
+}): Record<string, string> {
+  const timestamp = Math.floor(Date.now() / 1000)
+  const signature = signHmac(
+    MEMBER_SHELL_SECRET,
+    canonicalHmacMessage({
+      method: input.method,
+      path: input.path,
+      idempotencyKey: input.idempotencyKey ?? null,
+      body: input.body,
+    }),
+    timestamp,
+  )
+  return { 'x-consumer-id': 'member-shell', 'x-signature': `t=${timestamp},v1=${signature}` }
+}
+
+export interface GatewayProcess {
+  url: string
+  stop(): Promise<void>
+}
+
+export async function startGateway(serviceEndpoint: string): Promise<GatewayProcess> {
+  const port = await availablePort()
+  const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
+    cwd: resolve(import.meta.dir, '../../../api-gateway'),
+    // Só o que a config real exige para subir (como o teste de boot do gateway) e o Multiplayer.
+    env: {
+      NODE_ENV: 'test',
+      GATEWAY_CONSUMER_ID: 'gateway',
+      GATEWAY_HMAC_SECRET: 'gateway-test-secret-with-32-characters',
+      FUNNEL_HMAC_SECRET: 'funnel-test-secret-with-32-characters',
+      FUNNEL_INTERNAL_TOKEN: 'funnel-test-token-with-32-characters',
+      MEMBER_SHELL_HMAC_SECRET: MEMBER_SHELL_SECRET,
+      LOG_LEVEL: 'error',
+      PORT: String(port),
+      SHUTDOWN_DRAIN_MS: '0',
+      JWT_HS256_SECRET: JWT_SECRET,
+      JWT_ALGORITHMS: 'HS256',
+      JWT_ISSUER: ISSUER,
+      JWT_AUDIENCE: AUDIENCE,
+      MULTIPLAYER_URL: serviceEndpoint,
+      MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
+      MULTIPLAYER_SOCKET_ORIGINS: GATEWAY_ORIGIN,
+    },
+    stdout: 'ignore',
+    stderr: 'pipe',
+  })
+  // O texto do stderr fica pronto quando o processo termina (só é lido na falha do boot).
+  const stderrText = new Response(child.stderr).text()
+  const failure = async (message: string) => {
+    child.kill()
+    await child.exited
+    return new Error(`${message}: ${await stderrText}`)
+  }
+  const url = `http://127.0.0.1:${port}`
+  const deadline = Date.now() + 60_000
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) throw await failure(`a borda não subiu (${child.exitCode})`)
+    const ready = await fetch(`${url}/health`).then(
+      (response) => response.ok,
+      () => false,
+    )
+    if (ready) break
+    await Bun.sleep(100)
+  }
+  if (Date.now() >= deadline) throw await failure('a borda não respondeu')
+  return {
+    url,
+    async stop() {
+      child.kill('SIGTERM')
+      await child.exited
+    },
+  }
+}

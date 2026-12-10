@@ -22,7 +22,6 @@ import {
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 describe.skipIf(!accessRightsDatabaseUrl)('G1/G2: persona própria no PostgreSQL', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
@@ -32,7 +31,6 @@ describe.skipIf(!accessRightsDatabaseUrl)('G1/G2: persona própria no PostgreSQL
   const repository = (readClock = clock) => new DrizzleNativeOwnPersonaRepository(db(), readClock)
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
-    await publishKidsSeedForTest(db())
   }, 60000)
   afterAll(async () => {
     await database?.close()

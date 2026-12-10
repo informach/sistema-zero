@@ -2,14 +2,14 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { UserRole } from '@sistemazero/core/identity'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
-import type { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
+import type { KidsProfileRegistry } from '../../src/application/gamification/get-gamification.service'
 import { LearnerCoursesService } from '../../src/application/learning/learner-courses.service'
 import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
 import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
 import type { Course } from '../../src/domain/course/course'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 
 function setup() {
@@ -24,10 +24,10 @@ function setup() {
     now: number
     originCalls: number
     regularCalls: number
-    parentCalls: number
     entitlementCalls: string[]
     factsCalls: number
-    journeyCalls: number
+    registryCalls: number
+    registered: boolean
     role: UserRole
     expireInFacts: boolean
     teamAccess: boolean
@@ -35,10 +35,10 @@ function setup() {
     now: base,
     originCalls: 0,
     regularCalls: 0,
-    parentCalls: 0,
     entitlementCalls: [],
     factsCalls: 0,
-    journeyCalls: 0,
+    registryCalls: 0,
+    registered: true,
     role: 'customer',
     expireInFacts: false,
     teamAccess: false,
@@ -56,8 +56,6 @@ function setup() {
     audience: 'kids',
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'reward',
     sequentialLock: true,
     videoBeforeActivity: false,
     workloadHours: 1,
@@ -147,25 +145,17 @@ function setup() {
         slugs: string[],
         learner: 'child' | 'parents' = 'child',
       ) => courses.filter((item) => slugs.includes(item.slug) && item.learner === learner),
+      // Jornada única (J7): sem conversão do histórico, nenhuma cópia muda de endereço.
+      adultJourneyReading: async () => ({ converted: false, aliases: new Map<string, string>() }),
     },
-    journey: Pick<KidsJourneyQueryService, 'courseState'> = {
-      courseState: async (_input, ids) => {
-        state.journeyCalls++
-        return {
-          curriculum: undefined,
-          courseContexts: new Map(),
-          locks: new Map(ids.map((id) => [id, { locked: false }])),
-          milestones: new Map(),
-        }
+    // Lote FC1: o registro dos perfis Kids (a linha da admissão) no lugar do currículo da Jornada.
+    kidsRegistry: KidsProfileRegistry = {
+      owners: async (ids) => {
+        state.registryCalls++
+        return state.registered && ids.includes(profileId)
+          ? [{ userId: profileId, accountId: creator }]
+          : []
       },
-    },
-    adultJourney: Pick<AdultJourneyService, 'courseState'> = {
-      courseState: async (_id, ids) => ({
-        curriculum: undefined,
-        courseContexts: new Map(),
-        locks: new Map(ids.map((id) => [id, { locked: false }])),
-        milestones: new Map(),
-      }),
     },
     recorded = new LearnerLegacyRecordedAccessService({
       clock,
@@ -195,7 +185,7 @@ function setup() {
           }
         },
       },
-      journey,
+      kidsRegistry,
       shadow: { observeRecordedCourse: () => {} },
     }),
     own = new LearningOwnIdentityService({
@@ -214,19 +204,6 @@ function setup() {
           }
         },
       },
-      parent: {
-        read: async (body) => {
-          state.parentCalls++
-          return {
-            state: 'resolved',
-            request: body,
-            accountId: body.actor.userId,
-            authorizationVersion: 1,
-            checkedAt: clock().toISOString(),
-            validUntil: new Date(base + 2000).toISOString(),
-          }
-        },
-      },
     })
   let factsContext: LearningStorageContext | null = null
   const service = new LearnerCoursesService({
@@ -235,8 +212,7 @@ function setup() {
     recorded,
     entitlements,
     courses: catalogue,
-    journey,
-    adultJourney,
+    kidsRegistry,
     facts: {
       read: async (scope, ids) => {
         state.factsCalls++
@@ -287,10 +263,9 @@ test('coleção resolve origem C uma vez, conserva criador A e Study B e lê fat
   expect(view.viewMode).toBe('study')
   expect(view.courses).toHaveLength(2)
   expect(f.state.originCalls).toBe(1)
-  expect(f.state.journeyCalls).toBe(1)
+  expect(f.state.registryCalls).toBe(1)
   expect(f.state.factsCalls).toBe(1)
   expect(f.state.regularCalls).toBe(0)
-  expect(f.state.parentCalls).toBe(0)
   expect(f.state.entitlementCalls).toEqual([f.owner, f.owner])
   expect(f.factsContext()).toMatchObject({
     kind: 'learner_profile',
@@ -324,7 +299,7 @@ test('coleção administrativa na Study lista cursos reais com fatos do perfil e
     view.courses.every((course) => 'accessReason' in course && course.accessReason === 'staff'),
   ).toBe(true)
   expect(f.state.entitlementCalls).toHaveLength(0)
-  expect(f.state.journeyCalls).toBe(0)
+  expect(f.state.registryCalls).toBe(0)
   expect(f.state.factsCalls).toBe(1)
   expect(f.factsContext()).toMatchObject({
     kind: 'learner_profile',
@@ -354,7 +329,7 @@ test('equipe atual recebe só metadados, sem consultar matrícula, Jornada ou fa
   expect(f.state.regularCalls).toBe(1)
   expect(f.state.entitlementCalls).toHaveLength(0)
   expect(f.state.factsCalls).toBe(0)
-  expect(f.state.journeyCalls).toBe(0)
+  expect(f.state.registryCalls).toBe(0)
   f.state.role = 'customer'
   const ordinary = await f.service.list(
     { ...request, actor: { ...request.actor, privileged: true } },
@@ -362,7 +337,7 @@ test('equipe atual recebe só metadados, sem consultar matrícula, Jornada ou fa
   )
   expect(ordinary).toEqual({ viewMode: 'study', courses: [] })
 })
-test('responsável sem perfil consulta seus cursos parentais por OwnParent, sem promover sessão a Study ou cobrar em C', async () => {
+test('responsável sem perfil consulta seus cursos parentais pela sessão regular, sem promover sessão a Study ou cobrar em C', async () => {
   const f = setup(),
     accountId = randomUUID(),
     parent = f.courses[0]
@@ -373,7 +348,7 @@ test('responsável sem perfil consulta seus cursos parentais por OwnParent, sem 
       actor: {
         userId: accountId,
         accountId,
-        parentSessionId: f.sessionId,
+        regularSessionId: f.sessionId,
         sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
         privileged: false,
       },
@@ -382,9 +357,21 @@ test('responsável sem perfil consulta seus cursos parentais por OwnParent, sem 
     view = await f.service.list(request, 'kids', 'parents')
   expect(view.viewMode).toBe('study')
   expect(view.courses).toHaveLength(1)
-  expect(f.state.parentCalls).toBe(1)
-  expect(f.state.regularCalls).toBe(0)
+  expect(f.state.regularCalls).toBe(1)
   expect(f.state.originCalls).toBe(0)
   expect(f.state.entitlementCalls).toEqual([accountId, accountId])
   expect(f.factsContext()).toMatchObject({ kind: 'adult_account', accountId })
+})
+test('lote FC1: a coleção da criança confere o registro do perfil na conta criadora, sem a Jornada', async () => {
+  const f = setup()
+  f.state.registered = false
+  expect(await f.service.list(f.request, 'kids').catch((error: unknown) => error)).toBeInstanceOf(
+    KidsJourneyUnavailableError,
+  )
+  expect(f.state.registryCalls).toBe(1)
+  expect(f.state.factsCalls).toBe(0)
+  f.state.registered = true
+  const view = await f.service.list(f.request, 'kids')
+  expect(view.viewMode).toBe('study')
+  for (const course of view.courses) expect('curriculum' in course).toBe(false)
 })

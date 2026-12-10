@@ -13,7 +13,8 @@ import { momentText } from '@/lib/family-subscribe'
 
 type Group = LiveGroupHoldView & {
   started: boolean
-  slots: LiveGroupSlotState[]
+  /** `reopenedUntil`: o lugar que a equipe reabriu depois do início (convite até o encontro seguinte). */
+  slots: (LiveGroupSlotState & { reopenedUntil?: string | null })[]
   /** Até quando a desistência vale (7 dias do pagamento, antes do primeiro encontro). */
   withdrawUntil?: string | null
   withdrawnAt?: string | null
@@ -207,6 +208,22 @@ export function WorkshopGroups({ viewerId }: Readonly<{ viewerId: string }>) {
                         onFocus={(event) => event.currentTarget.select()}
                       />
                     </label>
+                  ) : null}
+                  {group.started && slot.reopenedUntil && slot.state !== 'accepted' ? (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-sm">
+                        A equipe liberou este lugar. Você pode convidar outra família até{' '}
+                        {momentText(slot.reopenedUntil)}.
+                      </p>
+                      <Button
+                        variant="outline"
+                        className="self-start"
+                        disabled={busy !== null}
+                        onClick={() => void act(group, slot.slotId, 'invite')}
+                      >
+                        {slot.state === 'invited' ? 'Gerar outro convite' : 'Gerar convite'}
+                      </Button>
+                    </div>
                   ) : null}
                   {group.started ? null : (
                     <div className="flex flex-wrap gap-2">

@@ -10,6 +10,7 @@ import { useProRun, useProRunApi } from '../../state/proRun'
 import { type ClassicDockTab, useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
 import { ConsolePanel } from '../console/ConsolePanel'
 import { SectionErrorFallback } from './ErrorViews'
@@ -20,6 +21,11 @@ type OpenTab = Exclude<ClassicDockTab, 'closed'>
 // de abertura do modo Blocos tem teto). Os painéis cuidam de si: a moldura de erro e o "fechar a
 // gaveta desliga".
 const DevtoolsTabs = lazy(() => import('../devtools/DevtoolsTabs'))
+// O laboratório do Multiplayer (só a equipe) traz o compilador de regras e a sala local: baixa
+// só quando a aba abre.
+const EditorMultiplayerPanel = lazy(
+  () => import('../../official-extensions/multiplayer/editorHost/EditorMultiplayerPanel'),
+)
 
 /**
  * A gaveta de baixo do Estúdio clássico (blocos e Ponte, JavaScript e Python; redesenho de
@@ -47,6 +53,11 @@ export function ClassicDock({
   const highlight = useHighlightStoreApi()
   const proRun = useProRunApi()
   const python = useProjectStore((s) => Boolean(s.project && isPythonProject(s.project)))
+  // A aba "Quatro jogadores" só existe no laboratório da equipe e com o Multiplayer instalado.
+  const multiplayerLab = useStudioMultiplayerLab()
+  const multiplayerInstalled = useProjectStore((s) =>
+    Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
+  )
   const selected = useUIStore((s) => s.classicDock)
   const setSelected = useUIStore((s) => s.setClassicDock)
   // No Python as Mensagens são também o "Experimentar comandos": o erro de um comando digitado
@@ -87,6 +98,7 @@ export function ClassicDock({
     'investigate',
     'performance',
     'tests',
+    ...(multiplayerLab && multiplayerInstalled ? (['multiplayer'] as const) : []),
   ]
   const tabMode = variant === 'tab'
   // No estreito a aba "Mensagens" está sempre aberta: a escolhida, ou a primeira.
@@ -301,6 +313,25 @@ export function ClassicDock({
           <Suspense fallback={null}>
             <DevtoolsTabs id={id} active={active} open={open} />
           </Suspense>
+        ) : null}
+        {active === 'multiplayer' ? (
+          <div
+            id={`${id}-multiplayer`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-multiplayer`}
+            className="h-full overflow-auto p-3"
+          >
+            <ErrorBoundary
+              label="multiplayer"
+              fallback={(props) => (
+                <SectionErrorFallback {...props} title={t('pro.dock.multiplayer')} />
+              )}
+            >
+              <Suspense fallback={null}>
+                <EditorMultiplayerPanel />
+              </Suspense>
+            </ErrorBoundary>
+          </div>
         ) : null}
         {config.console ? (
           <div

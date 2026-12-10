@@ -1,3 +1,4 @@
+import { type CreationSource, createSubjectLessonDraftCloud } from './canonical-creations-cloud'
 import type { FetchLike } from './creations-cloud'
 import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
 import type { LessonDraftChannel, LessonDraftRemote } from './lesson-draft-cloud'
@@ -17,6 +18,12 @@ export function createAdultLessonDraftScope(options: {
   fetch?: FetchLike
   createCloud?: typeof createLessonDraftCloud
   marks?: Partial<Record<'studio' | 'pinta' | 'molda', SyncedMarks>>
+  /**
+   * Virada, lote V6: a fonte que a leitura da aula disse (`lessonDraftSource`). `canonical`: o
+   * transporte de todo sujeito; `migrating`: a nuvem da pausa; ausente: a nuvem V1 de sempre. As
+   * marcas e a origem da montagem são as mesmas nos três.
+   */
+  source?: CreationSource
 }) {
   let active = true
   const assertCurrent = () => {
@@ -47,12 +54,30 @@ export function createAdultLessonDraftScope(options: {
     headers.set('x-sz-session', options.sessionId)
     return (options.fetch ?? fetch)(input, { ...init, headers })
   }
-  const raw = (options.createCloud ?? createLessonDraftCloud)({
+  const scopedMarks = { studio: marks('studio'), pinta: marks('pinta'), molda: marks('molda') }
+  const subject = {
+    lessonId: options.lessonId,
     viewerId: options.viewerId,
-    audience: 'adult',
+    audience: 'adult' as const,
     fetch: sourceFetch,
-    marks: { studio: marks('studio'), pinta: marks('pinta'), molda: marks('molda') },
-  })
+    marks: scopedMarks,
+  }
+  const raw: KidsLessonDraftCloud = options.createCloud
+    ? options.createCloud({
+        viewerId: options.viewerId,
+        audience: 'adult',
+        fetch: sourceFetch,
+        marks: scopedMarks,
+      })
+    : options.source === 'canonical' || options.source === 'migrating'
+      ? // Lote V6 (revisão): a nuvem que segue a fonte, nos dois sentidos.
+        createSubjectLessonDraftCloud({ ...subject, source: options.source })
+      : createLessonDraftCloud({
+          viewerId: options.viewerId,
+          audience: 'adult',
+          fetch: sourceFetch,
+          marks: scopedMarks,
+        })
   const remote = (value: LessonDraftRemote): LessonDraftRemote => ({
     ...value,
     async load(assets) {

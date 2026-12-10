@@ -18,6 +18,7 @@ import { CreatorLessonBlocks } from '@sistemazero/member-shell/components/lesson
 import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { ZappyAnimated } from '@sistemazero/member-shell/components/lesson-ui/mascot-animated'
 import { createAdultLessonDraftScope } from '@sistemazero/member-shell/lib/adult-lesson-draft-scope'
+import { creationSourceFromServer } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import type { KidsLessonDraftCloud } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import type {
@@ -65,7 +66,9 @@ interface Props {
 export function LessonPlayer(props: Props) {
   const { viewerId, viewerSessionId, lessonDraftsEnabled } = props
   const lessonId = props.lesson.id
-  const owner = `${viewerId}:${viewerSessionId}:${lessonId}`
+  // Virada, lote V6: a fonte que a leitura da aula disse (o servidor decide).
+  const draftSource = creationSourceFromServer(props.lesson.lessonDraftSource)
+  const owner = `${viewerId}:${viewerSessionId}:${lessonId}:${draftSource}`
   const enabled = Boolean(lessonDraftsEnabled && viewerId && viewerSessionId)
   const [entry, setEntry] = useState<{
     owner: string
@@ -77,16 +80,21 @@ export function LessonPlayer(props: Props) {
       setEntry(null)
       return
     }
-    const scope = createAdultLessonDraftScope({ viewerId, sessionId: viewerSessionId, lessonId })
+    const scope = createAdultLessonDraftScope({
+      viewerId,
+      sessionId: viewerSessionId,
+      lessonId,
+      source: draftSource,
+    })
     setEntry({
-      owner: `${viewerId}:${viewerSessionId}:${lessonId}`,
+      owner: `${viewerId}:${viewerSessionId}:${lessonId}:${draftSource}`,
       epoch: crypto.randomUUID(),
       scope,
     })
     return () => {
       void scope.close()
     }
-  }, [lessonDraftsEnabled, viewerId, viewerSessionId, lessonId])
+  }, [lessonDraftsEnabled, viewerId, viewerSessionId, lessonId, draftSource])
   // Não montar o editor sem sua fila para depois trocar a persistência que ele já semeou.
   if (enabled && (!entry || entry.owner !== owner)) return <Spinner />
   return (
@@ -188,11 +196,12 @@ function ResumedLessonPlayer({
       setCelebration({
         progress: course.progress,
         progressAfter: result,
+        // Lote FC1: igual para todos os cursos (a régua do `#publicar` do detalhe): o curso com o
+        // projeto do Mural, concluído agora e ainda sem publicação.
         publicationPending:
-          !course.curriculum &&
-          typeof course.careerSlot === 'number' &&
           result.percent === 100 &&
-          course.milestones?.showcased === false,
+          course.milestones?.showcased === false &&
+          Boolean(course.showcaseLessonId),
         gamification: result.gamification ?? null,
       })
     } catch (error) {
@@ -209,9 +218,8 @@ function ResumedLessonPlayer({
     lessonDrafts,
     sectionPosition?.index,
     course.progress,
-    course.curriculum,
-    course.careerSlot,
     course.milestones?.showcased,
+    course.showcaseLessonId,
     gamification,
   ])
 
@@ -234,6 +242,10 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       lessonDrafts,
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(lesson.lessonDraftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(lesson.lessonDraftSource) }),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -243,6 +255,7 @@ function ResumedLessonPlayer({
     }),
     [
       lesson.id,
+      lesson.lessonDraftSource,
       lesson.positionSeconds,
       learning.progress,
       learning.onProgress,

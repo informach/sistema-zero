@@ -1,19 +1,28 @@
 import { z } from 'zod'
+import { AgeBandSchema } from '../age-bands'
+import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
+import {
+  LearnerPedagogicalClassificationsSchema,
+  PedagogicalClassificationsSchema,
+  toLearnerPedagogicalClassifications,
+} from '../learning-difficulty'
+import { SocioemotionalSkillSchema } from '../socioemotional'
 
 /**
  * Ficha da atividade (proposta Família, Etapa 3; estudo "Jogos que a criança constrói", seção 6).
  *
- * A autoria permite níveis, faixa etária sugerida e áreas. O nível é preso ao conceito da BNCC,
- * não à idade: 0 é a Educação Infantil e 1 a 9 são os anos do Ensino Fundamental. A criança vê o
- * número; responsáveis e professores também veem a referência ("2º ano") e os códigos.
- * Nenhum nível trava e a idade é só sugestão: nada aqui decide acesso, licença ou começo.
+ * `levels` é a referência curricular histórica: 0 é a Educação Infantil, 1 a 9 são os anos do
+ * Ensino Fundamental e 10 a 12 os do Ensino Médio. Não é dificuldade. O campo permanece para
+ * preservar revisões, manifestos e clientes antigos. A dificuldade relativa à faixa e ao tema
+ * mora em `pedagogicalClassifications`, sem derivação do ano, da idade ou dos apoios.
+ * Nenhuma das marcações decide acesso, licença, promoção da pessoa ou começo.
  *
  * ⚠️ Revisões publicadas guardam os ids das áreas: o catálogo só cresce, nunca retira nem
  * renomeia um id (a revisão antiga deixaria de ser lida).
  */
 
 export const ACTIVITY_LEVEL_MIN = 0
-export const ACTIVITY_LEVEL_MAX = 9
+export const ACTIVITY_LEVEL_MAX = 12
 export const ACTIVITY_LEVELS = [
   { level: 0, bnccReference: 'Educação Infantil' },
   { level: 1, bnccReference: '1º ano' },
@@ -25,6 +34,9 @@ export const ACTIVITY_LEVELS = [
   { level: 7, bnccReference: '7º ano' },
   { level: 8, bnccReference: '8º ano' },
   { level: 9, bnccReference: '9º ano' },
+  { level: 10, bnccReference: '1º ano do Ensino Médio' },
+  { level: 11, bnccReference: '2º ano do Ensino Médio' },
+  { level: 12, bnccReference: '3º ano do Ensino Médio' },
 ] as const
 export const ActivityLevelSchema = z.number().int().min(ACTIVITY_LEVEL_MIN).max(ACTIVITY_LEVEL_MAX)
 export type ActivityLevel = z.infer<typeof ActivityLevelSchema>
@@ -116,6 +128,24 @@ export type ActivityAreaId = z.infer<typeof ActivityAreaIdSchema>
 export const ACTIVITY_SECONDARY_AREAS_MAX = 2
 
 /**
+ * Trilhas por faixa (T5): a faixa da atividade, a área da trilha (o slug permanente das áreas da
+ * autoria, diferente das áreas de conhecimento acima) e as competências socioemocionais. Opcionais:
+ * as revisões publicadas antes continuam válidas (sem faixa, a atividade só entra em trilha quando a
+ * equipe der uma).
+ */
+const ActivityBandFields = {
+  ageBand: AgeBandSchema.optional(),
+  pedagogicalClassifications: PedagogicalClassificationsSchema.optional(),
+  learningArea: LearningAreaSlugSchema.optional(),
+  socioSkills: z
+    .array(SocioemotionalSkillSchema)
+    .max(6)
+    .refine((skills) => new Set(skills).size === skills.length, 'Cada competência aparece uma vez.')
+    .readonly()
+    .optional(),
+}
+
+/**
  * A ficha. Área principal e até duas secundárias, que podem ser de outra disciplina (um caminho
  * na malha com laço é Matemática e Computação ao mesmo tempo). Opcional no conteúdo: revisões
  * publicadas antes da ficha continuam válidas, sem nível.
@@ -126,6 +156,7 @@ export const ActivityRecordSchema = z
     suggestedAges: ActivitySuggestedAgesSchema.nullable(),
     primaryArea: ActivityAreaIdSchema,
     secondaryAreas: z.array(ActivityAreaIdSchema).max(ACTIVITY_SECONDARY_AREAS_MAX).readonly(),
+    ...ActivityBandFields,
   })
   .superRefine((record, ctx) => {
     const seen = new Set<string>([record.primaryArea])
@@ -152,6 +183,7 @@ export const ActivityDraftRecordSchema = z
     suggestedAges: ActivitySuggestedAgesSchema.nullable(),
     primaryArea: ActivityAreaIdSchema.nullable(),
     secondaryAreas: z.array(ActivityAreaIdSchema).max(ACTIVITY_SECONDARY_AREAS_MAX).readonly(),
+    ...ActivityBandFields,
   })
   .readonly()
 export type ActivityDraftRecord = z.infer<typeof ActivityDraftRecordSchema>
@@ -173,7 +205,7 @@ export function activityLevelReference(level: ActivityLevel) {
   return entry.bnccReference
 }
 
-/** "Nível 2" ou "Níveis 0 a 1": o que a criança e o adulto leem. */
+/** Rótulo histórico para leitores legados; telas novas usam referência curricular ou dificuldade. */
 export function activityLevelsLabel(range: ActivityLevelRange) {
   return range.from === range.to ? `Nível ${range.from}` : `Níveis ${range.from} a ${range.to}`
 }
@@ -194,6 +226,7 @@ export function activitySuggestedAgesLabel(ages: ActivitySuggestedAges) {
  * sugestão e as áreas pelo nome. Nada que decida acesso.
  */
 export const ActivityRecordViewSchema = z.strictObject({
+  pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
   levels: z.strictObject({
     from: ActivityLevelSchema,
     to: ActivityLevelSchema,
@@ -217,6 +250,10 @@ export const ActivityRecordViewSchema = z.strictObject({
 export type ActivityRecordView = z.infer<typeof ActivityRecordViewSchema>
 
 export function toActivityRecordView(record: ActivityRecord): ActivityRecordView {
+  const classifications = toLearnerPedagogicalClassifications(
+    record.pedagogicalClassifications,
+    record.ageBand ?? null,
+  )
   const area = (id: ActivityAreaId, primary: boolean) => {
     const item = activityArea(id)
     return {
@@ -228,6 +265,7 @@ export function toActivityRecordView(record: ActivityRecord): ActivityRecordView
     }
   }
   return ActivityRecordViewSchema.parse({
+    ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
     levels: {
       from: record.levels.from,
       to: record.levels.to,

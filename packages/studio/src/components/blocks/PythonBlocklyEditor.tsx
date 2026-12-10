@@ -65,10 +65,9 @@ import { attachPythonLiteralTint, tintPythonLiterals } from '../../python/blocks
 import { nodes } from '../../python/blocks/nodes'
 import { pythonPaletteBlockState } from '../../python/blocks/paletteBlocks'
 import {
-  PYTHON_PALETTE_GROUPS,
-  pythonCategoryColour,
-  pythonCategoryLabel,
-} from '../../python/blocks/paletteGroups'
+  pythonPaletteEntryLabel,
+  pythonToolboxCategories,
+} from '../../python/blocks/paletteToolbox'
 import {
   createPythonProgramNavigation,
   type PythonProgramNavigationState,
@@ -187,7 +186,7 @@ function pythonSearchItems(
   const registry = new Map(codecs.map((codec) => [codec.id, codec]))
   const groups = new Map<string, Blockly.utils.toolbox.BlockInfo[]>()
   for (const entry of searchPythonPalette(palette, query)) {
-    const label = [entry.path[0], pythonCategoryLabel(entry.owner, entry.path[1]!)].join(' › ')
+    const label = pythonPaletteEntryLabel(entry)
     const list = groups.get(label) ?? []
     list.push(paletteBlockInfo(entry.id, registry, codecs))
     groups.set(label, list)
@@ -201,47 +200,13 @@ function toolbox(
   search: boolean,
 ): Blockly.utils.toolbox.ToolboxInfo {
   const registry = new Map(codecs.map((codec) => [codec.id, codec]))
-  const groups = new Map<string, Blockly.utils.toolbox.StaticCategoryInfo>()
-  const categories = new Map<string, Blockly.utils.toolbox.StaticCategoryInfo>()
-  for (const entry of palette.entries) {
-    const groupName = entry.path[0]!
-    const category = entry.path[1]!
-    let group = groups.get(groupName)
-    if (!group) {
-      group = {
-        kind: 'category',
-        name: groupName,
-        contents: [],
-        id: undefined,
-        colour: PYTHON_PALETTE_GROUPS[entry.owner].colour,
-        categorystyle: undefined,
-        cssconfig: undefined,
-        hidden: undefined,
-      }
-      groups.set(groupName, group)
-    }
-    const key = entry.path.join(' › ')
-    let target = categories.get(key)
-    if (!target) {
-      target = {
-        kind: 'category',
-        name: pythonCategoryLabel(entry.owner, category),
-        colour: pythonCategoryColour(entry.owner, category),
-        contents: [],
-        id: undefined,
-        categorystyle: undefined,
-        cssconfig: undefined,
-        hidden: undefined,
-      }
-      categories.set(key, target)
-      group.contents.push(target)
-    }
-    target.contents.push(paletteBlockInfo(entry.id, registry, codecs))
-  }
+  const groups = pythonToolboxCategories(palette.entries, (entry) =>
+    paletteBlockInfo(entry.id, registry, codecs),
+  )
   // Blockly decides category mode from the entries, even for categoryToolbox.
   // Keep that mode when curation leaves no insertable blocks.
-  if (!groups.size)
-    groups.set('empty', {
+  if (!groups.length)
+    groups.push({
       kind: 'category',
       name: 'Nenhum bloco disponível nesta tarefa',
       contents: [],
@@ -269,7 +234,7 @@ function toolbox(
       })),
     },
   ] as unknown as Blockly.utils.toolbox.StaticCategoryInfo[]
-  return { kind: 'categoryToolbox', contents: [...top, ...groups.values()] }
+  return { kind: 'categoryToolbox', contents: [...top, ...groups] }
 }
 
 const COMMIT_DEBOUNCE_MS = 350

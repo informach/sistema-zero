@@ -12,7 +12,13 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
+import type { StudioCenaVivaMode } from '@sistemazero/member-shell/lib/cena-viva-band'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
+import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
@@ -34,8 +40,8 @@ import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
-import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
+import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type {
   CourseDetailView,
   CourseProgressView,
@@ -66,6 +72,10 @@ interface Props {
   lessonDraftsEnabled?: boolean
   /** A criança pode falar em vez de escrever para a equipe (14/10/2026). */
   voiceInput?: boolean
+  /** O gravador das falas da Cena Viva no Estúdio da aula (a chave dos pais, 07/12/2026). */
+  recordedSpeech?: boolean
+  /** A Cena Viva da faixa no Estúdio da aula (Faísca e Explorador, C7b-a). */
+  cenaViva?: StudioCenaVivaMode
 }
 
 /**
@@ -93,6 +103,8 @@ function ResumedLessonPlayer({
   shareUrl,
   lessonDraftsEnabled = false,
   voiceInput = false,
+  recordedSpeech = false,
+  cenaViva,
 }: Props) {
   const router = useRouter()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
@@ -101,12 +113,29 @@ function ResumedLessonPlayer({
   const learning = useLessonLearning(lesson, viewerId)
   // Uma nuvem por perfil e por aba (ver `lessonDraftCloudFor`): sobrevive à troca de fase e ao
   // StrictMode. No servidor não há nuvem (e o bloco não desenha nada sem ela).
+  // C3b: o perfil que a família assumiu da escola guarda no escritor canônico, o mesmo do tablet
+  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula. Revisão do C3b:
+  // antes da admissão (`school_origin_preparing`) nenhum escritor guardaria, então não há nuvem.
+  const draftSource = lesson.lessonDraftSource
+  // Galeria da aula em casa (09/12/2026): o perfil de origem da escola com a fonte em `canonical`
+  // usa a galeria de sempre (o servidor diz, na leitura da aula).
+  const schoolOriginCreationSource = lesson.creationSource
   const lessonDrafts = useMemo(
     () =>
-      lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? lessonDraftCloudFor(viewerId)
+      lessonDraftsEnabled &&
+      viewerId &&
+      typeof window !== 'undefined' &&
+      draftSource !== 'school_origin_preparing'
+        ? draftSource === 'canonical'
+          ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
+          : // Virada, lote V6: `canonical_subject` (o transporte de todo sujeito), `migrating` (a
+            // nuvem da pausa) ou nada (a nuvem V1 de sempre, `lessonDraftCloudFor`).
+            lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+              lessonId: lesson.id,
+              viewerId,
+            })
         : null,
-    [lessonDraftsEnabled, viewerId],
+    [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
 
   // A aula termina em festa, e a festa é o Zappy animado. O runtime do Rive são
@@ -191,11 +220,12 @@ function ResumedLessonPlayer({
       setCelebration({
         progress: course.progress,
         progressAfter: res,
+        // Lote FC1: igual para todos os cursos (a régua do `#publicar` do detalhe): o curso com o
+        // projeto do Mural, concluído agora e ainda sem publicação.
         publicationPending:
-          !course.curriculum &&
-          typeof course.careerSlot === 'number' &&
           res.percent === 100 &&
-          course.milestones?.showcased === false,
+          course.milestones?.showcased === false &&
+          Boolean(course.showcaseLessonId),
         gamification: res?.gamification ?? null,
       })
       // A celebração usa a resposta. O layout guarda a atualização até ela fechar ou a rota
@@ -210,9 +240,8 @@ function ResumedLessonPlayer({
     lesson.sections,
     secao?.index,
     course.progress,
-    course.careerSlot,
-    course.curriculum,
     course.milestones?.showcased,
+    course.showcaseLessonId,
     lessonDrafts,
     lessonCompleted,
   ])
@@ -226,6 +255,8 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      recordedSpeech,
+      cenaViva,
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -236,6 +267,16 @@ function ResumedLessonPlayer({
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
+      // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
+      // (revisão do C3b) e a galeria é a da aula (D3); antes da admissão, o editor não abre.
+      // Galeria da aula em casa (09/12/2026): com a fonte em `canonical`, a galeria de sempre,
+      // listando do canônico (`creationSource` vem daqui; o valor `canonical` da escola não muda
+      // a fonte abaixo).
+      ...schoolOriginLessonPlayer(draftSource, schoolOriginCreationSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       // O Zappy do aviso "Primeiro, assista ao vídeo" (curso com a opção ligada). Mudo: é um
       // estado que fica na tela, não um acontecimento.
@@ -262,8 +303,12 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      recordedSpeech,
+      cenaViva,
       refreshLesson,
       lessonDrafts,
+      draftSource,
+      schoolOriginCreationSource,
       streakHidden,
     ],
   )

@@ -1,6 +1,4 @@
-import type { FamilyPlanProductSku } from '@sistemazero/core/family-tier'
 import type {
-  EnrollmentPlanSource,
   InstitutionContractMode,
   InstitutionEnrollmentEndedBy,
   InstitutionEnrollmentStatus,
@@ -9,25 +7,10 @@ import type {
   InstitutionStatus,
 } from '@sistemazero/core/institutions'
 
-// A inscrição da família pelo código da instituição (Famílias e Escolas, lote 14). Contrato das
-// rotas, dos tipos e dos erros em `docs/familias-e-escolas/contratos/lote-14-codigo.md`; os tipos
-// que viajam (views e corpos) moram em `@sistemazero/core/institutions`.
-
-/** Código desconhecido, desativado ou de formato impossível. */
-export class InstitutionCodeNotFoundError extends Error {
-  constructor() {
-    super('Não encontramos este código.')
-    this.name = 'InstitutionCodeNotFoundError'
-  }
-}
-
-/** O código existe, mas a instituição não está inscrevendo pelo código (a frase do estado). */
-export class InstitutionCodeUnavailableError extends Error {
-  constructor(message = 'As inscrições por este código não estão abertas agora.') {
-    super(message)
-    this.name = 'InstitutionCodeUnavailableError'
-  }
-}
+// A inscrição da família na instituição (Famílias e Escolas, lote 14). Contrato das rotas, dos
+// tipos e dos erros em `docs/familias-e-escolas/contratos/lote-14-codigo.md`; os tipos que viajam
+// (views e corpos) moram em `@sistemazero/core/institutions`. E1 (04/12/2026): o código, a
+// inscrição pelo código e o plano gravado na confirmação saíram (o serviço é só das escolas).
 
 /** Uma regra da inscrição recusou o pedido (a frase diz o que fazer). */
 export class EnrollmentInvalidError extends Error {
@@ -69,23 +52,7 @@ export class EnrollmentUnavailableError extends Error {
   }
 }
 
-/** Corpo fora do contrato (as rotas internas): 400 `VALIDATION_ERROR`, sem ecoar o pedido. */
-export class EnrollmentRequestError extends Error {
-  constructor() {
-    super('Requisição inválida')
-    this.name = 'EnrollmentRequestError'
-  }
-}
-
-/** Uma inscrição ABERTA da mesma criança já existe na instituição (o único parcial do banco). */
-export class EnrollmentConflictError extends Error {
-  constructor() {
-    super('Já existe uma inscrição aberta desta criança nesta instituição')
-    this.name = 'EnrollmentConflictError'
-  }
-}
-
-/** A instituição do código, como a inscrição precisa dela. */
+/** A instituição da inscrição, como a inscrição precisa dela. */
 export interface EnrollmentInstitution {
   id: string
   name: string
@@ -96,17 +63,10 @@ export interface EnrollmentInstitution {
   muralOn: boolean
 }
 
-/** O código que a família usou, com a instituição dele. */
-export interface CodeWithInstitution {
-  code: { id: string; code: string; status: 'active' | 'disabled' }
-  institution: EnrollmentInstitution
-}
-
 /** A inscrição no banco. */
 export interface EnrollmentRecord {
   id: string
   institutionId: string
-  codeId: string
   accountId: string
   profileId: string | null
   childName: string
@@ -129,60 +89,10 @@ export interface EnrollmentRecord {
   muralConsentAt: string | null
 }
 
-/** A inscrição com o código e a instituição (para a view e para as regras). */
+/** A inscrição com a instituição (para a view e para as regras). */
 export interface EnrollmentWithContext {
   enrollment: EnrollmentRecord
-  code: { code: string; status: 'active' | 'disabled' }
   institution: EnrollmentInstitution
-}
-
-/** Uma pessoa da equipe com papel `profissional`, do convite aceito. */
-export interface ProfessionalRecord {
-  /** O id do convite aceito (o `ref` que a família manda). */
-  invitationId: string
-  userId: string
-  /** O nome da conta no aceite (`accepted_name`). */
-  name: string | null
-}
-
-export interface NewEnrollment {
-  codeId: string
-  accountId: string
-  profileId: string | null
-  childName: string
-  childBirthDate: string | null
-  childRef: string
-  grade: InstitutionGrade | null
-  professionalUserId: string | null
-  professionalName: string | null
-  authorizationVersion: string
-  authorizationText: string
-  authorizedAt: Date
-}
-
-/**
- * O que a família pode mudar numa inscrição que ainda espera o pagamento. O código vem junto: a
- * instituição pode ter mais de um, e o da inscrição passa a ser o do pedido novo (senão, com o
- * antigo desativado, a família nunca mais pagaria). O nome também: o do auth, se o perfil foi
- * renomeado, ou o digitado agora, que é o mesmo que entra no texto da autorização.
- */
-export interface PendingEnrollmentPatch {
-  codeId: string
-  childName: string
-  grade: InstitutionGrade | null
-  professionalUserId: string | null
-  professionalName: string | null
-  authorizationVersion: string
-  authorizationText: string
-  authorizedAt: Date
-}
-
-/** A linha do plano gravada na confirmação (a instituição não lê). */
-export interface EnrollmentPlanInput {
-  source: EnrollmentPlanSource
-  sku: FamilyPlanProductSku
-  offerSlug: string | null
-  leadId: string | null
 }
 
 /**
@@ -191,48 +101,16 @@ export interface EnrollmentPlanInput {
  * inscrições), não de isolamento. Sem ele, vaza.
  */
 export interface EnrollmentRepository {
-  /** O código pelo texto normalizado (ativo ou desativado), com a instituição. */
-  findCode(code: string): Promise<CodeWithInstitution | null>
   /** A inscrição da conta (de outra conta → `null`). */
   findForAccount(enrollmentId: string, accountId: string): Promise<EnrollmentWithContext | null>
   /** As inscrições da conta, mais novas primeiro. */
   listForAccount(accountId: string, limit: number): Promise<EnrollmentWithContext[]>
-  /** As ABERTAS da conta numa instituição, mais novas primeiro. */
-  listOpenForAccountAt(accountId: string, institutionId: string): Promise<EnrollmentWithContext[]>
   /** A aberta da mesma criança nesta instituição (o único parcial), se houver. */
   findOpenByChild(
     institutionId: string,
     accountId: string,
     childRef: string,
   ): Promise<EnrollmentRecord | null>
-  /** Por id, sem filtro de conta (o S2S do funil confere a conta depois). */
-  findWithContext(enrollmentId: string): Promise<EnrollmentWithContext | null>
-  /**
-   * O preço do código (lote 15): as inscrições `confirmada` ou `aguardando_crianca` DESTA conta
-   * (filtro de autorização), com a instituição, em ordem de confirmação (a mais antiga primeiro).
-   * Quem chama confere se a instituição vende o plano pelo código.
-   */
-  listCodePlanCandidates(accountId: string, limit: number): Promise<EnrollmentWithContext[]>
-  /**
-   * Confirma (passo 5a): `aguardando_pagamento` ou `aguardando_crianca` → `confirmada`, com o
-   * perfil, o vínculo, `child_ref = profile:<id>` e o nascimento apagado, mais a linha do plano, na
-   * mesma transação. `null` quando a inscrição não estava num desses estados (quem chama relê).
-   * Lança `EnrollmentConflictError` se outra inscrição aberta já usa a mesma criança.
-   */
-  confirm(input: {
-    enrollmentId: string
-    profileId: string
-    authLinkId: string
-    plan: EnrollmentPlanInput
-  }): Promise<EnrollmentRecord | null>
-  /**
-   * Passo 5b: `aguardando_pagamento` → `aguardando_crianca` (o plano foi confirmado, mas a criança
-   * não pôde ser cadastrada), com o nascimento apagado e a linha do plano. `null` quando não estava
-   * esperando o pagamento.
-   */
-  waitForChild(enrollmentId: string, plan: EnrollmentPlanInput): Promise<EnrollmentRecord | null>
-  /** Garante a linha do plano (idempotente; `pagamento` vence `plano-existente`). */
-  ensurePlan(enrollmentId: string, plan: EnrollmentPlanInput): Promise<void>
 }
 
 /**
@@ -241,27 +119,6 @@ export interface EnrollmentRepository {
  */
 export interface EnrollmentTenantRepository {
   readonly institutionId: string
-  /** Os convites aceitos com papel `profissional`. */
-  professionals(): Promise<ProfessionalRecord[]>
-  /** O convite aceito com papel `profissional` (de outra instituição → `null`). */
-  findProfessional(invitationId: string): Promise<ProfessionalRecord | null>
-  /** Lança `EnrollmentConflictError` quando a criança já tem uma aberta aqui. */
-  createEnrollment(input: NewEnrollment): Promise<EnrollmentRecord>
-  /** Atualiza a pendente da conta. `null` quando não estava mais pendente. */
-  updatePending(
-    enrollmentId: string,
-    accountId: string,
-    patch: PendingEnrollmentPatch,
-  ): Promise<EnrollmentRecord | null>
-  /**
-   * `aguardando_crianca` → `confirmada` com a criança escolhida. `null` quando não estava mais
-   * esperando; lança `EnrollmentConflictError` se a criança já tem outra aberta aqui.
-   */
-  chooseChild(
-    enrollmentId: string,
-    accountId: string,
-    child: { profileId: string; name: string; authLinkId: string },
-  ): Promise<EnrollmentRecord | null>
   /** Pendente → `cancelada` (pela família). `null` quando não estava pendente. */
   cancel(enrollmentId: string, accountId: string, at: Date): Promise<EnrollmentRecord | null>
   /**

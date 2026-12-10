@@ -9,12 +9,17 @@ import {
   ActivityLibraryViewSchema,
   type ActivityMaterialRecord,
 } from '@sistemazero/core/activity-library'
+import type {
+  ActivityManifest,
+  ActivityManifestApplyView,
+} from '@sistemazero/core/activity-manifests'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { Tabs } from '@sistemazero/ui/tabs'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { activityRequest } from '@/lib/activity-library'
 import { DraftWorkspace } from './draft-workspace'
 import { LibrariesList } from './libraries-list'
 import { LibraryDetail } from './library-detail'
@@ -99,6 +104,40 @@ export function ActivityLibrariesClient({
         ActivityLibraryActivitySummarySchema,
       )
   }
+  async function imported(result: ActivityManifestApplyView, kind: ActivityManifest['kind']) {
+    if (!active()) return
+    const updated = ActivityLibraryViewSchema.parse(
+      await activityRequest<unknown>(`/libraries/${result.libraryId}`),
+    )
+    if (!active()) return
+    libraries.upsert(updated)
+    // Keep loaded pages and cursors. Imported points are bounded by the manifest's 50-item cap.
+    if (libraryId === result.libraryId) {
+      for (let offset = 0; offset < result.items.length; offset += 5) {
+        const summaries = await Promise.all(
+          result.items
+            .slice(offset, offset + 5)
+            .map(async (item) =>
+              ActivityLibraryActivitySummarySchema.parse(
+                await activityRequest<unknown>(
+                  `/libraries/${result.libraryId}/activities/${item.activityId}`,
+                ),
+              ),
+            ),
+        )
+        if (!active()) return
+        for (const summary of summaries) activities.upsert(summary)
+      }
+    }
+    if (!active()) return
+    const first = kind === 'activity' ? result.items[0] : undefined
+    setView({
+      kind: 'library',
+      libraryId: result.libraryId,
+      draftId: first?.draftId ?? null,
+      ...(first ? { activityId: first.activityId } : {}),
+    })
+  }
   const materialContinuation = {
     hasMore: materials.page?.hasMore ?? false,
     loading: materials.loading,
@@ -144,6 +183,7 @@ export function ActivityLibrariesClient({
                 setView({ kind: 'library', libraryId: created.id, draftId: null })
               }
             }}
+            onImported={imported}
           />
           <PageContinuation
             hasMore={libraries.page.hasMore}
@@ -199,6 +239,7 @@ export function ActivityLibrariesClient({
           onLibraryChanged={(updated) => {
             if (active()) libraries.upsert(updated)
           }}
+          onImported={imported}
         />
         <PageContinuation
           hasMore={activities.page?.hasMore ?? false}
@@ -214,7 +255,7 @@ export function ActivityLibrariesClient({
     <div className="space-y-6">
       <AdminHeader
         title={library && view.kind === 'library' ? library.title : 'Bibliotecas de atividades'}
-        description="Atividades com projeto base, solução e revisão de outra pessoa da equipe."
+        description="Projetos e desafios interativos, com orientações e revisão de outra pessoa da equipe."
         community={false}
       />
       {canWrite ? null : <ReadOnlyNotice />}

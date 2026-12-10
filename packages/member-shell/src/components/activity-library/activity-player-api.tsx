@@ -2,6 +2,7 @@ import {
   type ActivityMeasurement,
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
+  type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
 import {
   type GuardianActivityDemo,
@@ -135,6 +136,8 @@ export function createActivityPlayerApi(base: string) {
       post(`${attempt(attemptId)}/participation-records`, { operationId: operationId(), ...input }),
     complete: (attemptId: string, expectedVersion: number) =>
       post(`${attempt(attemptId)}/complete`, { operationId: operationId(), expectedVersion }),
+    interact: (attemptId: string, input: RecordActivityInteractionCommand) =>
+      post(`${attempt(attemptId)}/interactions`, input),
     loadProject: (attemptId: string, stepId: string) =>
       loadProjectAt(`${attempt(attemptId)}/projetos/${stepId}`),
     saveProject: (

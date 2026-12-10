@@ -5,6 +5,7 @@ import {
   gameKit3DModelItemName,
 } from '../official-extensions/game-3d-advanced/modelIR'
 import { GAME_RULES_DEFERRED_TYPES, gameRulesItemName } from '../official-extensions/game3dRules/ir'
+import { multiplayerLocalVariables } from '../official-extensions/multiplayer/classicIR'
 import type { JSStatement } from './schema'
 
 export type ProgrammingBodyTiming = 'immediate' | 'deferred' | 'invocable'
@@ -112,6 +113,8 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     // Jogo de Treino: o motor chama as áreas (a regra, a cada rodada) e os "Quando…" depois.
     'jt:game',
     'jt:event',
+    // Cena Viva: cada "Quando…" roda quando o acontecimento chega.
+    'cv:scene',
 
     // Jogo 2D: eventos e raízes contínuas registram; varreduras chamam agora.
     'g2d:onStart',
@@ -200,8 +203,12 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     'w3d:onExplosion',
     'w3d:onDayNight',
     'w3d:onUpdate',
+    'mp:on',
   ]),
   ...callbackEntries('sync-callback', [
+    // Cena Viva: Repetir, Se e Repetir até gravam seus corpos na hora; o motor os executa depois.
+    'cv:command',
+    'mp:call',
     'g2d:withCooldown',
     'forEach',
     'traverseEach',
@@ -274,6 +281,14 @@ function childStatementBodies(
       }
       continue
     }
+    // Os programas da Cena Viva (`cv:scene`): o corpo de cada chapéu "Quando…".
+    if (key === 'scripts' && statement.type === 'cv:scene' && Array.isArray(value)) {
+      value.forEach((script, index) => {
+        if (script && typeof script === 'object' && Array.isArray(script.body))
+          bodies.push({ path: ['scripts', index, 'body'], body: script.body })
+      })
+      continue
+    }
     if (key === 'cases' && Array.isArray(value)) {
       value.forEach((branch, index) => {
         if (branch && typeof branch === 'object' && Array.isArray(branch.body)) {
@@ -295,6 +310,8 @@ function localVariablesForChild(
   if (ruleItem) return first === 'body' ? [ruleItem] : []
   const animItem = gameKit3DModelItemName(statement)
   if (animItem) return first === 'body' ? [animItem] : []
+  const multiplayerItem = multiplayerLocalVariables(statement, first)
+  if (multiplayerItem) return multiplayerItem
   switch (statement.type) {
     case 'g2d:sceneEvent':
     case 'gk:sceneEvent':

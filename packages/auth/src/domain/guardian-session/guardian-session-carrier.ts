@@ -27,7 +27,6 @@ export function guardianSessionFromClaims(claims: {
 }): GuardianSessionCarrier | null {
   return resolveGuardianSessionCarrier({
     kidsPresent: claims.kids !== undefined,
-    kidsParent: claims.kids?.kind === 'parent' ? claims.kids : null,
     regularSessionId: claims.sid,
     regularAuthenticatedAt: claims.authTime,
     profile: claims.pfl !== undefined,

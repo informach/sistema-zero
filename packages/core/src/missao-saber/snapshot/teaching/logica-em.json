@@ -1,0 +1,1401 @@
+[
+  {
+    "id": "logica-em-1",
+    "version": 1,
+    "title": "Conectivos e valores",
+    "skillId": "logica-em",
+    "objective": "Calcular o valor lógico de proposições compostas com e, ou, não e se-então.",
+    "introduction": "'A e B' só é verdadeira quando as duas são. 'A ou B' só é falsa quando as duas são falsas. 'Se A, então B' só é falsa quando A é verdadeira e B é falsa. 'Não A' troca o valor.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "logica-em-1-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "Sabendo que A é verdadeira e B é falsa, a proposição 'A e B' é:",
+        "explanation": "'E' exige as duas verdadeiras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. 'E' exige as duas verdadeiras."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Verdadeira", "Falsa", "Depende do contexto"],
+        "answer": "Falsa",
+        "misconceptions": {
+          "Verdadeira": "Uma parte falsa já torna a conjunção falsa. 'E' exige as duas verdadeiras.",
+          "Depende do contexto": "O valor é determinado pelos valores de A e B. 'E' exige as duas verdadeiras."
+        }
+      },
+      {
+        "id": "logica-em-1-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "Com A falsa e B falsa, 'se A, então B' é:",
+        "explanation": "A implicação só é falsa com hipótese verdadeira e conclusão falsa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. A implicação só é falsa com hipótese verdadeira e conclusão falsa."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Indeterminada", "Falsa", "Verdadeira"],
+        "answer": "Verdadeira",
+        "misconceptions": {
+          "Falsa": "Hipótese falsa torna a implicação verdadeira. A implicação só é falsa com hipótese verdadeira e conclusão falsa.",
+          "Indeterminada": "A tabela-verdade define o valor em todos os casos. A implicação só é falsa com hipótese verdadeira e conclusão falsa."
+        }
+      },
+      {
+        "id": "logica-em-1-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "Numa tabela-verdade com as proposições A, B e C, quantas linhas há?",
+        "explanation": "Cada proposição tem 2 valores: 2 × 2 × 2 = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. Cada proposição tem 2 valores: 2 × 2 × 2 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 soma 2 três vezes; as combinações se multiplicam."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-1-4",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "A negação de 'A e B' é equivalente a:",
+        "explanation": "Lei de De Morgan.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. Lei de De Morgan."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["'Não A e não B'", "'A ou B'", "'Não A ou não B'"],
+        "answer": "'Não A ou não B'",
+        "misconceptions": {
+          "'Não A e não B'": "Basta uma das duas ser falsa para 'A e B' ser falsa. Lei de De Morgan.",
+          "'A ou B'": "'A ou B' não nega nada. Lei de De Morgan."
+        }
+      },
+      {
+        "id": "logica-em-1-5",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "Na tabela-verdade de 'A ou B', em quantas das 4 linhas a proposição é verdadeira?",
+        "explanation": "Só é falsa quando as duas são falsas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. Só é falsa quando as duas são falsas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 seria o 'ou exclusivo'; o 'ou' inclusivo também vale quando as duas são verdadeiras."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-1-6",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "'Se chover, levo guarda-chuva' é equivalente a:",
+        "explanation": "A → B equivale a (não A) ou B.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. A → B equivale a (não A) ou B."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "'Não chove ou levo guarda-chuva'",
+          "'Se levo guarda-chuva, chove'",
+          "'Chove e levo guarda-chuva'"
+        ],
+        "answer": "'Não chove ou levo guarda-chuva'",
+        "misconceptions": {
+          "'Chove e levo guarda-chuva'": "A conjunção afirma que chove, o que a frase não diz. A → B equivale a (não A) ou B.",
+          "'Se levo guarda-chuva, chove'": "Essa é a recíproca. A → B equivale a (não A) ou B."
+        }
+      },
+      {
+        "id": "logica-em-1-7",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "Na tabela-verdade de 'se A, então B', em quantas das 4 linhas a proposição é falsa?",
+        "explanation": "Só quando A é verdadeira e B é falsa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. Só quando A é verdadeira e B é falsa."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Hipótese falsa sempre torna a implicação verdadeira; só uma linha é falsa."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-1-8",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "'A ou não A' é:",
+        "explanation": "Uma das duas partes é sempre verdadeira.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. 'A e B' só é verdadeira quando as duas são.",
+          "Confira cada etapa. Uma das duas partes é sempre verdadeira."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Verdadeira só quando A é verdadeira",
+          "Sempre verdadeira (uma tautologia)",
+          "Sempre falsa"
+        ],
+        "answer": "Sempre verdadeira (uma tautologia)",
+        "misconceptions": {
+          "Sempre falsa": "'A e não A' é que é sempre falsa. Uma das duas partes é sempre verdadeira.",
+          "Verdadeira só quando A é verdadeira": "Quando A é falsa, 'não A' é verdadeira. Uma das duas partes é sempre verdadeira."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-em-2",
+    "version": 1,
+    "title": "Todos, algum, nenhum",
+    "skillId": "logica-em",
+    "objective": "Negar frases com quantificadores e reconhecer conclusões válidas.",
+    "introduction": "A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'. Uma conclusão é válida quando não há caso em que as premissas sejam verdadeiras e a conclusão falsa.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-em-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "logica-em-2-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "A negação de 'todos os alunos passaram' é:",
+        "explanation": "Para desmentir 'todos', basta um que não passou.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. Para desmentir 'todos', basta um que não passou."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Não existe aluno que passou", "Algum aluno não passou", "Nenhum aluno passou"],
+        "answer": "Algum aluno não passou",
+        "misconceptions": {
+          "Nenhum aluno passou": "'Nenhum' é muito mais forte que a negação. Para desmentir 'todos', basta um que não passou.",
+          "Não existe aluno que passou": "Isso também é o mesmo que 'nenhum passou'. Para desmentir 'todos', basta um que não passou."
+        }
+      },
+      {
+        "id": "logica-em-2-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "A negação de 'existe um número par primo' é:",
+        "explanation": "Negar 'existe' é afirmar que não existe nenhum.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. Negar 'existe' é afirmar que não existe nenhum."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Nenhum número par é primo",
+          "Existe um número par que não é primo",
+          "Todo número primo é par"
+        ],
+        "answer": "Nenhum número par é primo",
+        "misconceptions": {
+          "Existe um número par que não é primo": "Isso não contradiz a frase original. Negar 'existe' é afirmar que não existe nenhum.",
+          "Todo número primo é par": "Essa frase nem é a negação; ela até implicaria que existe primo par. Negar 'existe' é afirmar que não existe nenhum."
+        }
+      },
+      {
+        "id": "logica-em-2-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "Todos os gatos são mamíferos. Alguns mamíferos voam. Logo:",
+        "explanation": "Os mamíferos que voam podem não ser gatos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. Os mamíferos que voam podem não ser gatos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Nenhum gato voa, porque só alguns mamíferos voam",
+          "Alguns gatos voam, porque gatos são mamíferos",
+          "Não se pode concluir nada sobre gatos voarem"
+        ],
+        "answer": "Não se pode concluir nada sobre gatos voarem",
+        "misconceptions": {
+          "Alguns gatos voam, porque gatos são mamíferos": "Os mamíferos que voam podem ser só morcegos; ser mamífero não dá ao gato uma propriedade que só uma parte dos mamíferos tem. Os mamíferos que voam podem não ser gatos.",
+          "Nenhum gato voa, porque só alguns mamíferos voam": "As premissas não garantem isso: nada impede que algum gato esteja entre os mamíferos que voam. Os mamíferos que voam podem não ser gatos."
+        }
+      },
+      {
+        "id": "logica-em-2-4",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "Numa turma de 30 alunos, 18 jogam futebol e 20 jogam vôlei. No mínimo quantos jogam os dois?",
+        "explanation": "18 + 20 − 30 = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. 18 + 20 − 30 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "18 é o máximo possível, não o mínimo."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-2-5",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "'Nenhum peixe anda' é equivalente a:",
+        "explanation": "'Nenhum é' equivale a 'todo não é'.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. 'Nenhum é' equivale a 'todo não é'."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Algum peixe não anda", "Algum peixe anda", "Não existe peixe que anda"],
+        "answer": "Não existe peixe que anda",
+        "misconceptions": {
+          "Algum peixe não anda": "Isso é mais fraco que 'nenhum'. 'Nenhum é' equivale a 'todo não é'.",
+          "Algum peixe anda": "Isso é a negação da frase. 'Nenhum é' equivale a 'todo não é'."
+        }
+      },
+      {
+        "id": "logica-em-2-6",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "Todo quadrado é losango. Todo losango é paralelogramo. Logo:",
+        "explanation": "Inclusões encadeadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. Inclusões encadeadas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Algum losango não é paralelogramo",
+          "Todo quadrado é paralelogramo",
+          "Todo paralelogramo é quadrado"
+        ],
+        "answer": "Todo quadrado é paralelogramo",
+        "misconceptions": {
+          "Todo paralelogramo é quadrado": "A inclusão vai no outro sentido. Inclusões encadeadas.",
+          "Algum losango não é paralelogramo": "Contradiz a segunda premissa. Inclusões encadeadas."
+        }
+      },
+      {
+        "id": "logica-em-2-7",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "Numa pesquisa, 70% gostam de café e 60% gostam de chá. No mínimo, que porcentagem gosta dos dois?",
+        "explanation": "70 + 60 − 100 = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. 70 + 60 − 100 = 30."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60% é o máximo, se todos que gostam de chá gostarem de café."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-2-8",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "Para mostrar que 'todo número ímpar maior que 1 é primo' é falsa, basta:",
+        "explanation": "Um contraexemplo derruba o 'todo'.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A negação de 'todos são' é 'algum não é'; a de 'algum é' é 'nenhum é'.",
+          "Confira cada etapa. Um contraexemplo derruba o 'todo'."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Mostrar um primo que não é ímpar, como 2",
+          "Mostrar um ímpar maior que 1 que não é primo, como 9",
+          "Mostrar um ímpar maior que 1 que é primo, como 7"
+        ],
+        "answer": "Mostrar um ímpar maior que 1 que não é primo, como 9",
+        "misconceptions": {
+          "Mostrar um ímpar maior que 1 que é primo, como 7": "Um exemplo que confirma a frase não prova nem refuta o 'todo'; para derrubá-lo, é preciso um caso que a contrarie. Um contraexemplo derruba o 'todo'.",
+          "Mostrar um primo que não é ímpar, como 2": "2 é par, e a frase só fala de ímpares; um primo par não a contraria. Um contraexemplo derruba o 'todo'."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-em-3",
+    "version": 1,
+    "title": "Quem diz a verdade?",
+    "skillId": "logica-em",
+    "objective": "Resolver problemas de verdadeiros e mentirosos testando hipóteses e buscando contradições.",
+    "introduction": "Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição. Suponha que alguém é cavaleiro e veja se surge contradição; se surgir, ele é patife.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-em-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "logica-em-3-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "A diz: 'eu sou patife'. O que se conclui?",
+        "explanation": "Um cavaleiro não mentiria dizendo que é patife; um patife não diria a verdade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Um cavaleiro não mentiria dizendo que é patife; um patife não diria a verdade."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Nenhum habitante da ilha pode dizer isso",
+          "A é patife, pois admite que mente",
+          "A é cavaleiro, pois foi sincero"
+        ],
+        "answer": "Nenhum habitante da ilha pode dizer isso",
+        "misconceptions": {
+          "A é patife, pois admite que mente": "Se A fosse patife, a frase 'eu sou patife' seria verdadeira, e patifes nunca dizem verdades. Um cavaleiro não mentiria dizendo que é patife; um patife não diria a verdade.",
+          "A é cavaleiro, pois foi sincero": "Se A fosse cavaleiro, a frase seria falsa, e cavaleiros nunca mentem. Um cavaleiro não mentiria dizendo que é patife; um patife não diria a verdade."
+        }
+      },
+      {
+        "id": "logica-em-3-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "A diz: 'B é patife'. B diz: 'nós dois somos cavaleiros'. Então:",
+        "explanation": "Se B fosse cavaleiro, A também seria, mas A diz que B é patife: contradição. Logo B é patife, e A disse a verdade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Se B fosse cavaleiro, A também seria, mas A diz que B é patife: contradição. Logo B é patife, e A disse a verdade."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["A é cavaleiro e B é patife", "Os dois são cavaleiros", "Os dois são patifes"],
+        "answer": "A é cavaleiro e B é patife",
+        "misconceptions": {
+          "Os dois são cavaleiros": "Se os dois fossem cavaleiros, A teria mentido sobre B. Se B fosse cavaleiro, A também seria, mas A diz que B é patife: contradição. Logo B é patife, e A disse a verdade.",
+          "Os dois são patifes": "Se A fosse patife, B seria cavaleiro, e a frase de B tornaria A cavaleiro. Se B fosse cavaleiro, A também seria, mas A diz que B é patife: contradição. Logo B é patife, e A disse a verdade."
+        }
+      },
+      {
+        "id": "logica-em-3-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "Exatamente uma de quatro pessoas quebrou um vaso, e só uma delas diz a verdade. Ana: 'foi a Bia'. Bia: 'foi o Dudu'. Caio: 'não fui eu'. Dudu: 'a Bia mentiu'. Quem quebrou o vaso?",
+        "explanation": "Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Bia", "Caio", "Dudu"],
+        "answer": "Caio",
+        "misconceptions": {
+          "Bia": "Se fosse a Bia, Ana, Caio e Dudu diriam a verdade: três verdades. Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele.",
+          "Dudu": "Se fosse o Dudu, Bia diria a verdade e Caio também: duas verdades. Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele."
+        }
+      },
+      {
+        "id": "logica-em-3-4",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "Três amigos: um sempre mente, dois sempre dizem a verdade. Ana: 'Bia mente'. Bia: 'Caio mente'. Caio: 'Ana diz a verdade'. Quem mente?",
+        "explanation": "Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Caio", "Bia", "Ana"],
+        "answer": "Bia",
+        "misconceptions": {
+          "Ana": "Se Ana mentisse, Bia diria a verdade e Caio mentiria: dois mentirosos. Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos.",
+          "Caio": "Se Caio mentisse, Ana mentiria também: dois mentirosos. Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos."
+        }
+      },
+      {
+        "id": "logica-em-3-5",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "Numa sala há 10 pessoas, cada uma cavaleiro ou patife. Cada uma diz: 'todas as outras nove são patifes'. Quantos patifes há?",
+        "explanation": "Dois cavaleiros não podem existir, porque cada um chamaria o outro de patife. Sem nenhum cavaleiro, a frase de cada patife seria verdadeira. Então há exatamente um cavaleiro, e os outros 9 são patifes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Dois cavaleiros não podem existir, porque cada um chamaria o outro de patife. Sem nenhum cavaleiro, a frase de cada patife seria verdadeira. Então há exatamente um cavaleiro, e os outros 9 são patifes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "Com 10 patifes, a frase de cada um seria verdadeira, e patifes mentem."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-3-6",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "Há duas portas, e só uma leva à saída; cada uma tem um guarda. Um guarda sempre diz a verdade e o outro sempre mente, mas não se sabe quem é quem. Qual pergunta, feita a qualquer um deles, revela a porta certa?",
+        "explanation": "Os dois apontam a porta errada: o verdadeiro relata a mentira do outro; o mentiroso mente sobre a verdade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Os dois apontam a porta errada: o verdadeiro relata a mentira do outro; o mentiroso mente sobre a verdade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "'Qual porta o outro guarda diria que é a saída?' e escolher essa",
+          "'Qual porta o outro guarda diria que é a saída?' e escolher a oposta",
+          "'Qual é a saída?' e escolher a porta indicada"
+        ],
+        "answer": "'Qual porta o outro guarda diria que é a saída?' e escolher a oposta",
+        "misconceptions": {
+          "'Qual é a saída?' e escolher a porta indicada": "Se quem responde for o mentiroso, ele aponta a porta errada, e não se sabe quem é quem; a resposta direta não serve. Os dois apontam a porta errada: o verdadeiro relata a mentira do outro; o mentiroso mente sobre a verdade.",
+          "'Qual porta o outro guarda diria que é a saída?' e escolher essa": "Os dois apontam a porta errada: o sincero relata a mentira do outro, e o mentiroso mente sobre o que o sincero diria. Por isso se escolhe a oposta. Os dois apontam a porta errada: o verdadeiro relata a mentira do outro; o mentiroso mente sobre a verdade."
+        }
+      },
+      {
+        "id": "logica-em-3-7",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "Numa ilha, A diz: 'exatamente um de nós três é patife'. B diz: 'exatamente dois de nós três são patifes'. C diz: 'nós três somos patifes'. Quantos patifes há?",
+        "explanation": "As três frases se excluem, então no máximo uma é verdadeira e há pelo menos 2 patifes. Três patifes tornariam a frase de C verdadeira. Logo há 2 patifes: B é o cavaleiro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. As três frases se excluem, então no máximo uma é verdadeira e há pelo menos 2 patifes. Três patifes tornariam a frase de C verdadeira. Logo há 2 patifes: B é o cavaleiro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Com três patifes, a frase de C seria verdadeira."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-3-8",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verdade-mentira",
+        "prompt": "Numa ilha, A diz: 'se eu sou cavaleiro, então B é cavaleiro'. O que se conclui?",
+        "explanation": "Se A fosse patife, a implicação seria verdadeira (hipótese falsa), e patifes não dizem verdades. Logo A é cavaleiro e a implicação é verdadeira: B é cavaleiro.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
+          "Confira cada etapa. Se A fosse patife, a implicação seria verdadeira (hipótese falsa), e patifes não dizem verdades. Logo A é cavaleiro e a implicação é verdadeira: B é cavaleiro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["B é patife e A é cavaleiro", "A é patife", "A e B são cavaleiros"],
+        "answer": "A e B são cavaleiros",
+        "misconceptions": {
+          "A é patife": "Um patife não pode dizer uma implicação verdadeira, e com A patife ela seria verdadeira. Se A fosse patife, a implicação seria verdadeira (hipótese falsa), e patifes não dizem verdades. Logo A é cavaleiro e a implicação é verdadeira: B é cavaleiro.",
+          "B é patife e A é cavaleiro": "Com A cavaleiro, a frase dele obriga B a ser cavaleiro. Se A fosse patife, a implicação seria verdadeira (hipótese falsa), e patifes não dizem verdades. Logo A é cavaleiro e a implicação é verdadeira: B é cavaleiro."
+        }
+      },
+      {
+        "id": "logica-em-3-9",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:metodo-organizado",
+        "prompt": "Organize os passos para resolver um problema de cavaleiros e patifes.",
+        "explanation": "Cada frase é uma restrição; uma hipótese testada até a contradição reduz as possibilidades pela metade.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Escrever cada frase como uma condição sobre quem é o quê → Supor que um dos personagens é cavaleiro → Deduzir as consequências para os outros → Descartar a hipótese se surgir contradição e testar a oposta."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Supor que um dos personagens é cavaleiro"
+          },
+          {
+            "id": "solve",
+            "label": "Deduzir as consequências para os outros"
+          },
+          {
+            "id": "verify",
+            "label": "Descartar a hipótese se surgir contradição e testar a oposta"
+          },
+          {
+            "id": "understand",
+            "label": "Escrever cada frase como uma condição sobre quem é o quê"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-em-3-10",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:argumentacao-1",
+        "prompt": "Explique por que ninguém numa ilha de cavaleiros e patifes pode dizer 'eu sou patife'.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a forma do argumento.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se quem fala fosse cavaleiro, estaria dizendo algo falso ao se chamar de patife, e cavaleiros não mentem. Se fosse patife, a frase 'eu sou patife' seria verdadeira, e patifes não dizem verdades. As duas possibilidades levam a contradição, então essa frase não pode ser dita por ninguém da ilha."
+      }
+    ]
+  },
+  {
+    "id": "logica-em-4",
+    "version": 1,
+    "title": "Deduzir em etapas",
+    "skillId": "logica-em",
+    "objective": "Organizar informações em tabelas de dupla entrada e deduzir por eliminação.",
+    "introduction": "Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais. Quando travar, teste uma hipótese.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-em-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "logica-em-4-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Três amigos, Ana, Bruno e Caio, têm um gato, um cão e um peixe, um animal cada. Ana não tem o gato. Bruno tem o peixe. Quem tem o gato?",
+        "explanation": "Bruno tem o peixe; Ana não tem o gato; sobra Caio.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. Bruno tem o peixe; Ana não tem o gato; sobra Caio."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Ana", "Caio", "Bruno"],
+        "answer": "Caio",
+        "misconceptions": {
+          "Ana": "O enunciado diz que Ana não tem o gato. Bruno tem o peixe; Ana não tem o gato; sobra Caio.",
+          "Bruno": "Bruno tem o peixe. Bruno tem o peixe; Ana não tem o gato; sobra Caio."
+        }
+      },
+      {
+        "id": "logica-em-4-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Quatro pessoas sentam em fila. Ana não está nas pontas. Bia está à direita de Ana, imediatamente. Caio está numa ponta. Dudu não está ao lado de Caio. Em que posição (1 a 4, da esquerda para a direita) está Ana?",
+        "explanation": "Se Ana estivesse em 3, Bia ficaria em 4, Caio em 1 e Dudu em 2, ao lado de Caio: proibido. Então Ana está em 2 e Bia em 3; Caio e Dudu ocupam as pontas, sem ficar lado a lado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. Se Ana estivesse em 3, Bia ficaria em 4, Caio em 1 e Dudu em 2, ao lado de Caio: proibido. Então Ana está em 2 e Bia em 3; Caio e Dudu ocupam as pontas, sem ficar lado a lado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Com Ana em 3, Dudu acaba ao lado de Caio."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-4-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Numa corrida, Ana chegou antes de Bia, Caio chegou depois de Dudu, e Bia chegou antes de Dudu. Quem chegou por último?",
+        "explanation": "Ana < Bia < Dudu < Caio.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. Ana < Bia < Dudu < Caio."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Caio", "Dudu", "Bia"],
+        "answer": "Caio",
+        "misconceptions": {
+          "Dudu": "Caio chegou depois de Dudu. Ana < Bia < Dudu < Caio.",
+          "Bia": "Bia chegou antes de Dudu. Ana < Bia < Dudu < Caio."
+        }
+      },
+      {
+        "id": "logica-em-4-4",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Cinco caixas numeradas de 1 a 5 têm pesos diferentes. A 3 é mais pesada que a 1 e a 5; a 2 é mais leve que a 1; a 4 é a mais pesada de todas. Quantas caixas são com certeza mais leves que a 3?",
+        "explanation": "1 e 5 são mais leves que a 3, e a 2 é mais leve que a 1: 1, 2 e 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. 1 e 5 são mais leves que a 3, e a 2 é mais leve que a 1: 1, 2 e 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Esqueceu a 2, que é mais leve que a 1 e portanto que a 3."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-4-5",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Três caixas têm rótulos 'bolas', 'cubos' e 'misturado', todos errados. Tirando um objeto de qual caixa se descobre o conteúdo de todas?",
+        "explanation": "Como o rótulo está errado, ela tem só bolas ou só cubos; o objeto revela qual, e as outras duas se deduzem.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. Como o rótulo está errado, ela tem só bolas ou só cubos; o objeto revela qual, e as outras duas se deduzem."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Não há como descobrir com um só objeto",
+          "Da caixa rotulada 'misturado'",
+          "Da caixa rotulada 'bolas'"
+        ],
+        "answer": "Da caixa rotulada 'misturado'",
+        "misconceptions": {
+          "Da caixa rotulada 'bolas'": "Um objeto dela não distingue 'só cubos' de 'misturado'. Como o rótulo está errado, ela tem só bolas ou só cubos; o objeto revela qual, e as outras duas se deduzem.",
+          "Não há como descobrir com um só objeto": "Com a caixa certa, um objeto basta. Como o rótulo está errado, ela tem só bolas ou só cubos; o objeto revela qual, e as outras duas se deduzem."
+        }
+      },
+      {
+        "id": "logica-em-4-6",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Numa família, a soma das idades de pai e filho é 50. Daqui a 5 anos o pai terá o triplo da idade do filho. Quantos anos tem o filho hoje?",
+        "explanation": "p + f = 50 e p + 5 = 3(f + 5): 50 − f + 5 = 3f + 15, f = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. p + f = 50 e p + 5 = 3(f + 5): 50 − f + 5 = 3f + 15, f = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 é a idade do filho daqui a 5 anos."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-4-7",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Numa estante, o livro vermelho está à esquerda do azul, o verde está à direita do azul e o amarelo está entre o vermelho e o azul. Qual é a ordem da esquerda para a direita?",
+        "explanation": "Vermelho antes do azul, amarelo entre eles, verde depois do azul.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. Vermelho antes do azul, amarelo entre eles, verde depois do azul."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Vermelho, amarelo, azul, verde",
+          "Vermelho, azul, amarelo, verde",
+          "Amarelo, vermelho, azul, verde"
+        ],
+        "answer": "Vermelho, amarelo, azul, verde",
+        "misconceptions": {
+          "Amarelo, vermelho, azul, verde": "O amarelo fica entre o vermelho e o azul. Vermelho antes do azul, amarelo entre eles, verde depois do azul.",
+          "Vermelho, azul, amarelo, verde": "O amarelo precisa estar antes do azul. Vermelho antes do azul, amarelo entre eles, verde depois do azul."
+        }
+      },
+      {
+        "id": "logica-em-4-8",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:deducao",
+        "prompt": "Numa tabela de dedução, quando nenhuma casa pode mais ser decidida só por eliminação, o próximo passo é:",
+        "explanation": "Uma hipótese que gera contradição é descartada, e isso libera novas eliminações.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
+          "Confira cada etapa. Uma hipótese que gera contradição é descartada, e isso libera novas eliminações."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Escolher a opção mais provável e tomá-la como certa",
+          "Recomeçar a tabela do zero, com outra ordem",
+          "Testar uma hipótese e ver se leva a contradição"
+        ],
+        "answer": "Testar uma hipótese e ver se leva a contradição",
+        "misconceptions": {
+          "Escolher a opção mais provável e tomá-la como certa": "Tomar a mais provável como certa não garante nada; é preciso testar a hipótese até ela se confirmar ou gerar contradição. Uma hipótese que gera contradição é descartada, e isso libera novas eliminações.",
+          "Recomeçar a tabela do zero, com outra ordem": "O que já foi deduzido continua válido; recomeçar só repete o caminho e trava no mesmo ponto. Uma hipótese que gera contradição é descartada, e isso libera novas eliminações."
+        }
+      },
+      {
+        "id": "logica-em-4-9",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Deduzir em etapas”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-em-4-10",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:argumentacao-2",
+        "prompt": "Explique a diferença entre um argumento válido e um argumento com conclusão verdadeira, usando: 'todo pássaro voa; o pinguim é um pássaro; logo, o pinguim voa'.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a forma do argumento.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "'Todo pássaro voa; o pinguim é pássaro; logo o pinguim voa' tem forma válida: se as premissas fossem verdadeiras, a conclusão seria obrigatória. Mas a premissa 'todo pássaro voa' é falsa, e é isso que permite a conclusão falsa: num argumento válido, premissas verdadeiras garantiriam conclusão verdadeira. Validade é sobre a ligação entre premissas e conclusão, não sobre a verdade de cada frase."
+      }
+    ]
+  },
+  {
+    "id": "logica-em-5",
+    "version": 1,
+    "title": "Argumentos válidos",
+    "skillId": "logica-em",
+    "objective": "Distinguir argumentos válidos de falácias comuns e construir deduções corretas.",
+    "introduction": "Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não. Falácias comuns: afirmar o consequente, negar o antecedente, generalizar a partir de poucos casos.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["logica-em-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "logica-em-5-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "'Se estudo, passo. Passei. Logo, estudei.' Esse argumento:",
+        "explanation": "Passar pode ter outra causa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. Passar pode ter outra causa."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "É inválido: nega o antecedente",
+          "É inválido: afirma o consequente",
+          "É válido"
+        ],
+        "answer": "É inválido: afirma o consequente",
+        "misconceptions": {
+          "É válido": "A conclusão não decorre das premissas. Passar pode ter outra causa.",
+          "É inválido: nega o antecedente": "Negar o antecedente seria 'não estudei, logo não passei'. Passar pode ter outra causa."
+        }
+      },
+      {
+        "id": "logica-em-5-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "'Se estudo, passo. Não passei. Logo, não estudei.' Esse argumento:",
+        "explanation": "De A → B e não B segue não A.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. De A → B e não B segue não A."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "É inválido: generaliza",
+          "É válido (contrapositiva)",
+          "É inválido: afirma o consequente"
+        ],
+        "answer": "É válido (contrapositiva)",
+        "misconceptions": {
+          "É inválido: afirma o consequente": "Não afirma o consequente; nega-o. De A → B e não B segue não A.",
+          "É inválido: generaliza": "Não há generalização aqui. De A → B e não B segue não A."
+        }
+      },
+      {
+        "id": "logica-em-5-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "'Todo pássaro voa. O pinguim é um pássaro. Logo, o pinguim voa.' Esse argumento é:",
+        "explanation": "A forma é correta; o problema é a premissa 'todo pássaro voa'.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. A forma é correta; o problema é a premissa 'todo pássaro voa'."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Inválido",
+          "Válido e com conclusão verdadeira",
+          "Válido, mas com uma premissa falsa"
+        ],
+        "answer": "Válido, mas com uma premissa falsa",
+        "misconceptions": {
+          "Inválido": "A conclusão decorre das premissas; é a forma válida. A forma é correta; o problema é a premissa 'todo pássaro voa'.",
+          "Válido e com conclusão verdadeira": "A conclusão é falsa (pinguins não voam); num argumento válido isso só acontece porque alguma premissa é falsa. A forma é correta; o problema é a premissa 'todo pássaro voa'."
+        }
+      },
+      {
+        "id": "logica-em-5-4",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "Das quatro formas 'de A → B e A, concluir B', 'de A → B e B, concluir A', 'de A → B e não A, concluir não B' e 'de A → B e não B, concluir não A', quantas são válidas?",
+        "explanation": "Válidas: a primeira (modus ponens) e a última (modus tollens).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. Válidas: a primeira (modus ponens) e a última (modus tollens)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "Afirmar o consequente e negar o antecedente são falácias."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-5-5",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "'Três pessoas que conheço de São Paulo torcem pelo mesmo time; logo, todo paulistano torce por esse time.' A falha é:",
+        "explanation": "Três casos não representam milhões.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. Três casos não representam milhões."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Generalizar a partir de poucos casos",
+          "Nenhuma, pois o raciocínio é válido",
+          "Negar o antecedente de uma implicação"
+        ],
+        "answer": "Generalizar a partir de poucos casos",
+        "misconceptions": {
+          "Negar o antecedente de uma implicação": "Não há um 'se..., então...' sendo usado ao contrário; o argumento parte de exemplos para uma regra geral. Três casos não representam milhões.",
+          "Nenhuma, pois o raciocínio é válido": "A conclusão não decorre de três exemplos: um só paulistano que torça por outro time já a derruba. Três casos não representam milhões."
+        }
+      },
+      {
+        "id": "logica-em-5-6",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "Das premissas 'A ou B' e 'não A', conclui-se:",
+        "explanation": "Silogismo disjuntivo: se uma das duas é verdadeira e não é A, é B.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. Silogismo disjuntivo: se uma das duas é verdadeira e não é A, é B."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["B", "Nada", "Não B"],
+        "answer": "B",
+        "misconceptions": {
+          "Não B": "Não B contradiria 'A ou B' com não A. Silogismo disjuntivo: se uma das duas é verdadeira e não é A, é B.",
+          "Nada": "A conclusão B é forçada. Silogismo disjuntivo: se uma das duas é verdadeira e não é A, é B."
+        }
+      },
+      {
+        "id": "logica-em-5-7",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "Numa lista, 'se A então B', 'se B então C' e 'A' são verdadeiras. Das proposições B, C, não C e não A, quantas são com certeza verdadeiras?",
+        "explanation": "A dá B, B dá C: B e C verdadeiras; não C e não A são falsas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. A dá B, B dá C: B e C verdadeiras; não C e não A são falsas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "De B segue C também: são duas."
+          }
+        ]
+      },
+      {
+        "id": "logica-em-5-8",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "Por que um argumento válido pode ter conclusão falsa?",
+        "explanation": "Validade diz respeito à forma. Válido com premissas verdadeiras garante conclusão verdadeira; com premissa falsa, a conclusão pode ser falsa mesmo com raciocínio correto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um argumento é válido quando a conclusão decorre das premissas, sejam elas verdadeiras ou não.",
+          "Confira cada etapa. Validade diz respeito à forma. Válido com premissas verdadeiras garante conclusão verdadeira; com premissa falsa, a conclusão pode ser falsa mesmo com raciocínio correto."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Porque um argumento válido pode ter erro de raciocínio",
+          "Não pode; ser válido garante conclusão verdadeira",
+          "Porque validade é sobre a forma, e uma premissa pode ser falsa"
+        ],
+        "answer": "Porque validade é sobre a forma, e uma premissa pode ser falsa",
+        "misconceptions": {
+          "Não pode; ser válido garante conclusão verdadeira": "O exemplo do pinguim mostra que pode: a forma é válida, mas a premissa 'todo pássaro voa' é falsa. Validade diz respeito à forma. Válido com premissas verdadeiras garante conclusão verdadeira; com premissa falsa, a conclusão pode ser falsa mesmo com raciocínio correto.",
+          "Porque um argumento válido pode ter erro de raciocínio": "Válido quer dizer justamente que o raciocínio não tem falha; o que pode estar errado é alguma premissa. Validade diz respeito à forma. Válido com premissas verdadeiras garante conclusão verdadeira; com premissa falsa, a conclusão pode ser falsa mesmo com raciocínio correto."
+        }
+      },
+      {
+        "id": "logica-em-5-9",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Argumentos válidos”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-em-5-10",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:argumentacao-3",
+        "prompt": "Explique por que 'se estudo, passo; passei; logo estudei' é um raciocínio falho.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a forma do argumento.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A regra diz que estudar leva a passar, mas não diz que passar só acontece estudando. Alguém pode ter passado por sorte ou por já saber o conteúdo. Concluir 'estudei' a partir de 'passei' é afirmar o consequente, uma falácia: a implicação não funciona de trás para frente."
+      }
+    ]
+  },
+  {
+    "id": "logica-em-recuperacao-1",
+    "version": 1,
+    "title": "Lógica e dedução: novo encontro 1",
+    "skillId": "logica-em",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "logica-em-recuperacao-1-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "P é falsa e Q é verdadeira. Qual é o valor lógico de (P ou Q) e não P?",
+        "explanation": "P ou Q é verdadeiro e não P também é verdadeiro.",
+        "hints": [
+          "Uma implicação só é falsa com condição verdadeira e conclusão falsa.",
+          "O 'ou' inclusivo aceita que ambos os lados sejam verdadeiros.",
+          "P ou Q é verdadeiro e não P também é verdadeiro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Falso", "Verdadeiro", "Indeterminado"],
+        "answer": "Verdadeiro",
+        "misconceptions": {
+          "Falso": "Esta alternativa não corresponde às condições da pergunta. P ou Q é verdadeiro e não P também é verdadeiro.",
+          "Indeterminado": "Confira esta alternativa usando a relação pedida. P ou Q é verdadeiro e não P também é verdadeiro."
+        }
+      },
+      {
+        "id": "logica-em-recuperacao-1-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "Qual é a negação de 'Para todo x real, existe y real tal que y > x'?",
+        "explanation": "A negação de ∀x ∃y P é ∃x ∀y não P.",
+        "hints": [
+          "Negar uma frase com quantificadores troca 'todo' por 'existe' e vice-versa.",
+          "Negue também a propriedade final.",
+          "A negação de ∀x ∃y P é ∃x ∀y não P."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Existe x real tal que todo y real satisfaz y ≤ x",
+          "Para todo x real, existe y real que satisfaz y ≤ x",
+          "Existe x real e existe y real que satisfazem y > x"
+        ],
+        "answer": "Existe x real tal que todo y real satisfaz y ≤ x",
+        "misconceptions": {
+          "Para todo x real, existe y real que satisfaz y ≤ x": "Esta alternativa não corresponde às condições da pergunta. A negação de ∀x ∃y P é ∃x ∀y não P.",
+          "Existe x real e existe y real que satisfazem y > x": "Confira esta alternativa usando a relação pedida. A negação de ∀x ∃y P é ∃x ∀y não P."
+        }
+      },
+      {
+        "id": "logica-em-recuperacao-1-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "Se estudo, aprendo. Aprendi. Logo, estudei. Qual é o problema lógico?",
+        "explanation": "Aprender pode ter outras causas; a premissa não afirma a volta da implicação.",
+        "hints": [
+          "Validade exige que a conclusão siga das premissas.",
+          "Uma conclusão verdadeira por acaso não torna a forma do argumento válida.",
+          "Aprender pode ter outras causas; a premissa não afirma a volta da implicação."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Usou corretamente a contrapositiva",
+          "Negou o antecedente",
+          "Afirmou o consequente"
+        ],
+        "answer": "Afirmou o consequente",
+        "misconceptions": {
+          "Usou corretamente a contrapositiva": "Esta alternativa não corresponde às condições da pergunta. Aprender pode ter outras causas; a premissa não afirma a volta da implicação.",
+          "Negou o antecedente": "Confira esta alternativa usando a relação pedida. Aprender pode ter outras causas; a premissa não afirma a volta da implicação."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-em-recuperacao-2",
+    "version": 1,
+    "title": "Lógica e dedução: novo encontro 2",
+    "skillId": "logica-em",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "logica-em-recuperacao-2-1",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:conectivos",
+        "prompt": "P é verdadeira e Q é falsa. Qual é o valor lógico de P ⇒ Q?",
+        "explanation": "Essa é exatamente a combinação que torna uma implicação falsa.",
+        "hints": [
+          "Uma implicação só é falsa com condição verdadeira e conclusão falsa.",
+          "O 'ou' inclusivo aceita que ambos os lados sejam verdadeiros.",
+          "Essa é exatamente a combinação que torna uma implicação falsa."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Verdadeiro", "Falso", "Indeterminado"],
+        "answer": "Falso",
+        "misconceptions": {
+          "Verdadeiro": "Esta alternativa não corresponde às condições da pergunta. Essa é exatamente a combinação que torna uma implicação falsa.",
+          "Indeterminado": "Confira esta alternativa usando a relação pedida. Essa é exatamente a combinação que torna uma implicação falsa."
+        }
+      },
+      {
+        "id": "logica-em-recuperacao-2-2",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:quantificadores",
+        "prompt": "A frase 'Existe um inteiro maior que todos os outros inteiros' é verdadeira?",
+        "explanation": "Para qualquer candidato n, o inteiro n + 1 é maior.",
+        "hints": [
+          "Negar uma frase com quantificadores troca 'todo' por 'existe' e vice-versa.",
+          "Negue também a propriedade final.",
+          "Para qualquer candidato n, o inteiro n + 1 é maior."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Não", "Sim, é o zero", "Sim, mas não se conhece esse inteiro"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, é o zero": "Esta alternativa não corresponde às condições da pergunta. Para qualquer candidato n, o inteiro n + 1 é maior.",
+          "Sim, mas não se conhece esse inteiro": "Confira esta alternativa usando a relação pedida. Para qualquer candidato n, o inteiro n + 1 é maior."
+        }
+      },
+      {
+        "id": "logica-em-recuperacao-2-3",
+        "skillId": "logica-em",
+        "familyId": "logica-em:learn:validade",
+        "prompt": "Todos os A são B; nenhum B é C. Pode existir algo que seja A e C?",
+        "explanation": "Se fosse A, seria B; mas B e C são disjuntos.",
+        "hints": [
+          "Validade exige que a conclusão siga das premissas.",
+          "Uma conclusão verdadeira por acaso não torna a forma do argumento válida.",
+          "Se fosse A, seria B; mas B e C são disjuntos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Não", "Sim, todo C é A", "Sim, necessariamente existe"],
+        "answer": "Não",
+        "misconceptions": {
+          "Sim, necessariamente existe": "Esta alternativa não corresponde às condições da pergunta. Se fosse A, seria B; mas B e C são disjuntos.",
+          "Sim, todo C é A": "Confira esta alternativa usando a relação pedida. Se fosse A, seria B; mas B e C são disjuntos."
+        }
+      }
+    ]
+  }
+]

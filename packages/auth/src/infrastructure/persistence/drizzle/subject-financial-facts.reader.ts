@@ -1,3 +1,7 @@
+import {
+  LearnerStorageIdentitySchema,
+  sameLearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import type {
   SubjectFinancialFactsResult,
   SubjectFinancialFactsTarget,
@@ -49,7 +53,13 @@ export async function readSubjectFinancialFactsOn(
   const [record] = await readLearnerProfileLifecycleFacts(tx, [identity.profileId]),
     profile = record?.profile
   if (!profile) return { state: 'not_current', reason: 'absent' }
-  if (profile.creatorAccountSnapshotId !== identity.creatorAccountSnapshotId)
+  const actualIdentity = LearnerStorageIdentitySchema.parse({
+    kind: 'learner_profile',
+    profileId: identity.profileId,
+    creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+    ...(profile.provenance ? { provenance: profile.provenance } : {}),
+  })
+  if (!sameLearningStorageIdentity(actualIdentity, identity))
     return { state: 'not_current', reason: 'origin_changed' }
   if (profile.createdAt !== generationCreatedAt)
     return { state: 'not_current', reason: 'generation_changed' }
@@ -64,6 +74,14 @@ export async function readSubjectFinancialFactsOn(
     profileId: identity.profileId,
     profile: { ...profile, registrationKind: registration.kind },
   }
+  // V1 cannot describe a positive profile allocation. Never advertise the guardian's legacy
+  // account as the financial source of an originally institutional subject.
+  if (profile.creatorAccountSnapshotId === null)
+    return {
+      state: 'observed',
+      lifecycle,
+      financialOrigin: { state: 'unqualified', reason: 'financial_source_unproven' },
+    }
   if (registration.kind === 'unproven')
     return {
       state: 'observed',

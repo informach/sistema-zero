@@ -1,15 +1,12 @@
 'use client'
 
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
-import {
-  type StudioRemixCapability,
-  studioRemixCovered,
-} from '@sistemazero/member-shell/lib/studio-tier'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsSpaceSkeleton } from '@/components/kids/kids-space-skeleton'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { type RemixLock, type RemixTier, remixLockOf } from '@/lib/remix-lock'
 import type {
   HubChannelView,
   HubCommentView,
@@ -36,7 +33,7 @@ export type SpaceViewMode = 'forum' | 'wall'
  * allowlist acumulada do degrau. `null` na prop = sem remix (sem posse, Faísca ou
  * rank indisponível) — o botão nem renderiza.
  */
-export type RemixTier = StudioRemixCapability
+export type { RemixTier } from '@/lib/remix-lock'
 
 // Slugs/ids vêm do servidor (slug/UUID), mas codificamos por consistência/segurança.
 const enc = encodeURIComponent
@@ -180,11 +177,8 @@ export function KidsSpaceViewClient({
   // e as ferramentas vêm dos CURSOS concluídos (não de um nível), então o selo só diz que
   // falta ferramenta. É só APRESENTAÇÃO: a checagem do clique roda sobre o snapshot baixado.
   const remixLockFor = useCallback(
-    (t: HubThreadView): boolean =>
-      canRemix &&
-      remixTier !== null &&
-      !!t.studioMeta &&
-      !studioRemixCovered(remixTier, t.studioMeta),
+    (t: HubThreadView): RemixLock | null =>
+      canRemix && remixTier !== null && t.studioMeta ? remixLockOf(remixTier, t.studioMeta) : null,
     [remixTier, canRemix],
   )
 

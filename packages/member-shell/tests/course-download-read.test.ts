@@ -81,16 +81,14 @@ test('mesmo UUID sem namespace ou SID original não transfere leitura entre alun
       () => base,
     ),
   ).toThrow()
-  const parent: SessionUser = {
-    ...user,
-    regularSessionId: undefined,
-    kids: { kind: 'parent', sessionId: sid, authenticatedAt: 1 },
-  }
-  expect(() => captureCourseDownloadRead(input, parent, base, () => base)).toThrow()
-  captureCourseDownloadRead(
-    { ...input, authority: { ...input.authority, sessionKind: 'parent' } },
-    parent,
-    base,
-    () => base,
-  ).assertCurrent()
+  // A leitura da sessão adulta do Kids (`parent`) saiu no corte da área dos pais (camada 3): o
+  // recibo `parent` não vale mais para a sessão regular.
+  expect(() =>
+    captureCourseDownloadRead(
+      { ...input, authority: { ...input.authority, sessionKind: 'parent' } },
+      user,
+      base,
+      () => base,
+    ),
+  ).toThrow()
 })

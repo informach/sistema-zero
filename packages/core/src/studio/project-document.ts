@@ -14,6 +14,7 @@ import {
 } from './project-format'
 import { StudioProjectIdSchema } from './project-identity'
 import { copyStudioProjectJson } from './project-json'
+import { StudioProjectMultiplayerSchema } from './project-multiplayer'
 import { parseStudioProAssistanceMeta, type StudioProAssistanceMeta } from './project-pro-metadata'
 import type { StudioRuntimeRelease } from './runtime-catalog'
 import { StudioStudentTestsSchema } from './student-tests'
@@ -158,6 +159,8 @@ const common = {
   assets: z.array(requiredPayload).optional(),
   coverAssetName: z.string().optional(),
   bridgeCodeAhead: z.literal(true).optional(),
+  /** A configuração e a última compilação do Multiplayer (`project-multiplayer.ts`). */
+  multiplayer: StudioProjectMultiplayerSchema.optional(),
 }
 
 const javascriptClassicSchema = z.strictObject({

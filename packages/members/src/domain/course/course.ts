@@ -1,7 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { CourseJourneyRole } from '@sistemazero/core/journey'
 import type { CourseDestination, CourseOrigin } from './course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from './lesson-block'
 
@@ -24,14 +23,13 @@ export type CourseAudience = (typeof COURSE_AUDIENCES)[number]
 
 /**
  * Nível pedagógico (dificuldade) do curso. Default `iniciante`. Definido pelo
- * professor no admin; as 3 dificuldades alimentam o NÍVEL DO ALUNO
- * (domain/gamification/levels.ts): um curso concluído E publicado no Mural conta
- * para o nível conforme esta dificuldade.
+ * professor no admin. O NÍVEL DO ALUNO que ele alimentava (o posto da Jornada) saiu nos
+ * lotes FK e FC2; a dificuldade segue no catálogo e no retrato dos marcos do ledger.
  *
  * `lenda` é uma categoria À PARTE, FORA da jornada: cursos bônus "de formatura"
  * que aparecem só na trilha da Lenda (kids). NÃO vira degrau (level×track), NÃO
- * conta para o nível, NÃO recebe trava de curso-base — cursos `lenda` têm sempre
- * `careerSlot = null`. Por isso não entra em `JourneyCourseLevel`/`courseTier`.
+ * conta para o nível, NÃO recebe trava de curso-base. Lote FC1 (07/12/2026): a posição na Jornada
+ * (`career_slot`/`journey_role`) saiu do domínio; as colunas ficam no banco como histórico.
  */
 export const COURSE_LEVELS = [
   // Degrau de ENTRADA da jornada (14/08): 1 posicao so, o curso que a Faisca faz.
@@ -43,15 +41,6 @@ export const COURSE_LEVELS = [
   'lenda',
 ] as const
 export type CourseLevel = (typeof COURSE_LEVELS)[number]
-
-/** Níveis que MAPEIAM para um degrau da jornada (as 3 dificuldades; exclui `lenda`). */
-export type JourneyCourseLevel = Exclude<CourseLevel, 'lenda'>
-export const JOURNEY_COURSE_LEVELS = [
-  'primeiros-passos',
-  'iniciante',
-  'intermediario',
-  'avancado',
-] as const
 
 /**
  * Eixo 2D/3D do curso (ortogonal à dificuldade). O par (level, track) é o DEGRAU
@@ -87,13 +76,6 @@ export interface Course {
   level: CourseLevel
   /** Eixo 2D/3D (par com `level` = degrau pedagógico). Default `2d`. */
   track: CourseTrack
-  /**
-   * Posição obrigatória na etapa da Jornada do Criador. `1` é o curso-base;
-   * `null` identifica curso bônus/fora da jornada.
-   */
-  careerSlot: number | null
-  /** Posição obrigatória, recompensa da etapa ou curso extra aberto por matrícula. */
-  journeyRole: CourseJourneyRole
   /**
    * Trava sequencial (estilo Duolingo): quando `true`, uma aula só fica acessível
    * depois que TODAS as aulas publicadas anteriores (ordem do curso) estão

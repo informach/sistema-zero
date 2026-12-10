@@ -2,14 +2,17 @@ import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
+import { ResolvedSchoolLearningScopeSchema } from './school-scope'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export * from './conversation-delivery-lifecycle'
 export * from './history-inspection'
+export * from './institutional-provenance'
 export * from './learning-event-delivery-lifecycle'
 export * from './learning-subject'
 export * from './lesson-history'
 export * from './profile-lifecycle'
+export * from './school-scope'
 export * from './storage-identity'
 
 /** The private caller derives these IDs from the authenticated student session. */
@@ -24,6 +27,8 @@ export const ResolvedLearnerStorageScopeSchema = z
     /** Auth attests the current study actor; meaningful only within this scope's window. */
     verifiedActor: VerifiedActorSchema.readonly(),
     identity: LearnerStorageIdentitySchema,
+    /** Immutable Auth birth, mandatory for an institutional origin. Never inferred from custody. */
+    authCreatedAtUTC6: z.iso.datetime({ precision: 6 }).optional(),
     authorizationVersion: VersionSchema,
     checkedAt: InstantSchema,
     validUntil: InstantSchema,
@@ -38,6 +43,8 @@ export const ResolvedLearnerStorageScopeSchema = z
       scope.verifiedActor.sessionId !== scope.actor.sessionId ||
       scope.verifiedActor.effectiveProfileId !== scope.actor.profileId ||
       scope.verifiedActor.authorizationVersion !== scope.authorizationVersion ||
+      (scope.identity.creatorAccountSnapshotId === null && !scope.authCreatedAtUTC6) ||
+      (scope.authCreatedAtUTC6 !== undefined && Date.parse(scope.authCreatedAtUTC6) > start) ||
       end <= start ||
       end > start + 2000
     )
@@ -65,7 +72,8 @@ export const LearningExecutionWindowSchema = z
   })
   .readonly()
 
-export const LearningStorageContextSchema = z
+/** Account-authenticated study and adult sessions. A school badge is a different principal. */
+export const AccountSessionLearningStorageContextSchema = z
   .discriminatedUnion('kind', [
     z.strictObject({
       kind: z.literal('adult_account'),
@@ -78,6 +86,20 @@ export const LearningStorageContextSchema = z
       executionWindow: LearningExecutionWindowSchema.optional(),
     }),
   ])
+  .readonly()
+export type AccountSessionLearningStorageContext = z.infer<
+  typeof AccountSessionLearningStorageContextSchema
+>
+export const SchoolLearningStorageContextSchema = z
+  .strictObject({
+    kind: z.literal('learner_profile'),
+    scope: ResolvedSchoolLearningScopeSchema.readonly(),
+    executionWindow: LearningExecutionWindowSchema.optional(),
+  })
+  .readonly()
+export type SchoolLearningStorageContext = z.infer<typeof SchoolLearningStorageContextSchema>
+export const LearningStorageContextSchema = z
+  .union([AccountSessionLearningStorageContextSchema, SchoolLearningStorageContextSchema])
   .readonly()
 export type LearningStorageContext = z.infer<typeof LearningStorageContextSchema>
 export * from './course-actor'

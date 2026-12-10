@@ -1,4 +1,3 @@
-import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type {
   ResolvedStaffConversationAuthorization,
@@ -52,6 +51,9 @@ export async function withStaffConversationContext<T>(
             .where(eq(canonicalLearnerProfiles.profileId, subject.profileId))
           if (!profile) throw new LearningSubjectClassificationRequiredError()
           if (profile.deletedAt) throw new LearnerProfileConflictError()
+          // The account-only conversation contract stays closed until its institutional cutover.
+          if (profile.creatorAccountSnapshotId === null)
+            throw new StaffConversationAuthorityUnavailableError()
           identity = {
             kind: 'learner_profile',
             profileId: profile.profileId,

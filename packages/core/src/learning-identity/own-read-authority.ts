@@ -10,7 +10,7 @@ export const LearningOwnReadAuthoritySchema = z
       z.strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema }),
       z.strictObject({ kind: z.literal('learner_profile'), profileId: IdentityUuidSchema }),
     ]),
-    sessionKind: z.enum(['regular', 'parent', 'study']),
+    sessionKind: z.enum(['regular', 'study']),
     jwtExpiresAt: InstantSchema,
   })
   .superRefine((value, ctx) => {

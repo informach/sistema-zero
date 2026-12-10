@@ -1,6 +1,8 @@
 import { isGalleryBlock } from '@sistemazero/core/learning'
 import type { CourseAudience } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import type { CourseSession } from '../../domain/course/course-distribution'
+import { courseMatchesAudience } from '../../domain/course/course-distribution'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import {
   LESSON_CREATION_BLOCK_KIND,
@@ -68,10 +70,17 @@ export class LessonDraftAccessService {
     blockId: string
     /** Context/grant decisions must re-read current lesson and section access. */
     fresh?: boolean
+    /**
+     * Jornada única (J4c): o tipo do sujeito da sessão (o curso canônico serve adulto e criança).
+     * Sem ele, vale a regra antiga do curso.
+     */
+    subjectKind?: 'learner_profile' | 'adult_account'
+    /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
+    session?: CourseSession
   }): Promise<void> {
     if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(input.blockId))
       throw new ValidationError('Identificador de bloco inválido')
-    const cacheKey = `${input.audience ?? 'kids'}:${input.userId}:${input.tool}:${input.blockId}`
+    const cacheKey = `${input.audience ?? 'kids'}:${input.subjectKind ?? 'course'}:${input.userId}:${input.tool}:${input.blockId}`
     const now = this.clock()
     if (!input.fresh && (this.allowedUntil.get(input.accountId)?.get(cacheKey) ?? 0) > now) return
     // Uma revogação que chega no meio das consultas abaixo não pode ser desfeita pelo fim delas.
@@ -92,10 +101,25 @@ export class LessonDraftAccessService {
       input.privileged,
       input.userId,
       { lessonId: lesson.id },
+      input.session,
     )
-    const subjectKind = legacyLessonFactKind(course)
+    // Junção das duas frentes: o curso serve o público pela Jornada única (J4c, curso canônico
+    // `shared_journey` também no adulto) ou pelo tipo do curso (Família: curso dos pais é da conta
+    // adulta). O tipo do sujeito vem da sessão (J4c); a prévia da equipe mantém o tipo do curso até a
+    // J2b-3 (vínculos antigos da equipe). Rascunho de conta adulta só com o próprio usuário.
+    // A Jornada só ESTENDE o canônico ao adulto: no Kids vale o tipo do curso, então o curso dos
+    // pais (vitrine Kids, aluno `parents`) nunca guarda rascunho de perfil infantil, nem com a
+    // sessão de perfil nem com o UUID do perfil igual ao da conta.
+    const audience = input.audience ?? 'kids'
+    const courseKind = legacyLessonFactKind(course)
+    const sessionKind = input.privileged || !input.subjectKind ? null : input.subjectKind
+    const subjectKind = sessionKind ?? courseKind
+    const servesAudience =
+      lessonFactAudience(courseKind) === audience ||
+      (audience === 'adult' && courseMatchesAudience(course, audience))
     if (
-      lessonFactAudience(subjectKind) !== (input.audience ?? 'kids') ||
+      !servesAudience ||
+      (sessionKind !== null && lessonFactAudience(sessionKind) !== audience) ||
       (subjectKind === 'adult_account' && input.userId !== input.accountId)
     )
       throw new LessonNotFoundError()

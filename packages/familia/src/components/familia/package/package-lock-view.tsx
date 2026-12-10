@@ -141,7 +141,7 @@ export function PackageLockView({
             {muralShortcut ? (
               // "Não enviar a pessoa à assinatura para exercer esse direito."
               <Link
-                href="/criar/mural"
+                href="/comunidade/mural"
                 prefetch={false}
                 className="sz-card-sm flex items-center gap-3 p-5 text-foreground no-underline hover:border-(--link)"
               >

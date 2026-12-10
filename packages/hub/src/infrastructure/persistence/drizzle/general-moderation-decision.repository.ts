@@ -52,6 +52,7 @@ import {
   requireGeneralContentSubject,
   withGeneralHubOperation,
 } from './general-subject-context'
+import { hubSubjectStorageFields, sameStoredHubSubjectOrigin } from './hub-subject-storage'
 import {
   appeals,
   channels,
@@ -637,13 +638,7 @@ export class DrizzleGeneralModerationDecisionRepository
         if (rows.some((row) => row.subjectKind === null))
           throw new HubSubjectClassificationRequiredError()
         const known = rows.filter((row) => row.subjectKind === target.subject.subjectKind)
-        if (
-          known.some(
-            (row) =>
-              row.creatorAccountSnapshotId !== target.subject.creatorAccountSnapshotId ||
-              row.subjectCreatedAt !== target.subject.subjectCreatedAt,
-          )
-        )
+        if (known.some((row) => !sameStoredHubSubjectOrigin(row, target.subject)))
           throw new HubSubjectClassificationRequiredError()
         const own = and(
           eq(mutesBans.userId, requested),
@@ -676,9 +671,7 @@ export class DrizzleGeneralModerationDecisionRepository
               reason: command.reason,
               createdBy: scope.subject.subjectId,
               createdAt: at,
-              subjectKind: target.subject.subjectKind,
-              creatorAccountSnapshotId: target.subject.creatorAccountSnapshotId,
-              subjectCreatedAt: target.subject.subjectCreatedAt,
+              ...hubSubjectStorageFields(target.subject),
             })
             .returning()
           if (!row) throw new ConcurrencyConflictError()

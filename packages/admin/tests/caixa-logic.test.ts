@@ -94,7 +94,7 @@ describe('buildCaixa', () => {
     const caixa = buildCaixa({
       sources: [
         source('estudio', 'projetos', [item({ key: 'projetos:estudio:a' })], { total: 9 }),
-        source('maestrias', 'projetos', [], { state: 'error' }),
+        source('lenda', 'projetos', [], { state: 'error' }),
         source('recados', 'recados', [
           item({ key: 'recados:conversa:b', queue: 'recados', origin: 'recado' }),
         ]),
@@ -117,7 +117,7 @@ describe('buildCaixa', () => {
     ])
     expect(caixa.total).toBe(10)
     expect(caixa.totalPartial).toBe(true)
-    expect(caixa.sources.find((s) => s.id === 'maestrias')?.state).toBe('error')
+    expect(caixa.sources.find((s) => s.id === 'lenda')?.state).toBe('error')
   })
 
   test('fonte que veio cheia sem total marca a fila com "pode haver mais"', () => {

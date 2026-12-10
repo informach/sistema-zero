@@ -15,9 +15,10 @@ describe('arte Morada nas comunidades', () => {
       expect(route).toContain('shell.routes.moradaFile')
     }
   })
-  test('só os oito troféus possuem fontes antigas preservadas', () => {
+  // Os oito troféus antigos e os dois das trilhas por faixa (G2) têm a fonte guardada no repositório.
+  test('só os dez troféus possuem fontes preservadas', () => {
     const models = readdirSync(resolve(root, 'art/trofeus/items')).filter((f) => f.endsWith('.glb'))
-    expect(models).toHaveLength(8)
+    expect(models).toHaveLength(10)
     for (const model of models)
       expect(MORADA_CATALOG.pieces[`trophy/${model.slice(0, -4)}`]).toBeDefined()
     expect(models).not.toContain('estante-trofeus.glb')

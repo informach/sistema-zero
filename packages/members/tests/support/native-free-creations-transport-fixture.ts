@@ -11,6 +11,7 @@ import { StudioSealedCommitProofSchema } from '@sistemazero/core/creations/studi
 import { DomainError } from '@sistemazero/core/errors'
 import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
 import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
+import type { CreationSourceMode } from '../../src/domain/ports/creation-source-mode.port'
 import type { NativeFreeCreationsRoutesDeps } from '../../src/interfaces/http/routes/native-free-creations.routes'
 
 export const NATIVE_FREE_ID = '11111111-1111-4111-8111-111111111111'
@@ -134,8 +135,16 @@ export function nativeFreeTransportFixture() {
             }
           : { kind: 'adult_account', accountId: request.actor.accountId },
     })
+  // Virada, lote V5: o transporte fica escuro fora de `canonical`; a fixture começa virada.
+  const source = { mode: 'canonical' as CreationSourceMode, reads: 0 }
   const deps: NativeFreeCreationsRoutesDeps = {
     internalToken: 'free-transport-test-token',
+    source: {
+      mode: async () => {
+        source.reads += 1
+        return source.mode
+      },
+    },
     access: {
       inspect: async (input) => {
         calls.push({ operation: 'inspect', args: [input] })
@@ -183,7 +192,7 @@ export function nativeFreeTransportFixture() {
       studioTicket: stop('studio-ticket'),
     },
   }
-  return { deps, calls, receipt, receiptFor }
+  return { deps, calls, receipt, receiptFor, source }
 }
 
 class TransportDispatchRecorded extends DomainError {

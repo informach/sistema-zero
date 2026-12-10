@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gameKit3DPromptContext } from '../ai'
 import { gameKit3DManifest } from '../manifest'
+import {
+  GAME_KIT_3D_MULTIPLAYER_VARIANTS,
+  gameKit3DMultiplayerRuntimeForVariant,
+} from '../multiplayerRuntime'
 import { gameKit3DRuntime } from '../runtime'
 import { gameKit3DCameraRuntimeSource } from '../runtimeCamera'
 import { gameKit3DGameplayRuntimeSource } from '../runtimeGameplay'
@@ -75,6 +79,10 @@ describe('Guarda dos template literals do kit 3D', () => {
 
     const gameplay = readFileSync(join(DIR, 'runtimeGameplay.ts'), 'utf8')
     expect(rawBackticksInside(gameplay, 'gameKit3DGameplayRuntimeSource =')).toEqual([])
+
+    // A porta do Multiplayer só entra na variante da partida, mas é o mesmo tipo de literal.
+    const multiplayer = readFileSync(join(DIR, 'multiplayerHost.ts'), 'utf8')
+    expect(rawBackticksInside(multiplayer, 'gameKit3DMultiplayerHostRuntime =')).toEqual([])
   })
 
   it('ai.ts: idem (o contexto da IA também é um literal só)', () => {
@@ -112,5 +120,9 @@ describe('Guarda dos template literals do kit 3D', () => {
   it('o runtime é avaliável como corpo de função (crase quebraria o parse)', () => {
     const body = gameKit3DRuntime.replace(/^import \* as THREE from 'three';\n/, '')
     expect(() => new Function('THREE', 'window', body)).not.toThrow()
+    const multiplayer = gameKit3DMultiplayerRuntimeForVariant(
+      GAME_KIT_3D_MULTIPLAYER_VARIANTS[0]!,
+    ).replace(/^import \* as THREE from 'three';\n/, '')
+    expect(() => new Function('THREE', 'window', multiplayer)).not.toThrow()
   })
 })

@@ -1,0 +1,650 @@
+{
+  "source": "sz.rules.action(id=\"coletar\", trigger=\"tick\", allowedRoles=[], phaseIds=[], arguments=[], when={\"kind\":\"literal\",\"value\":True}, effects=[])\nsz.rules.define_shared(id=\"placar\", scope=\"owner\", valueType={\"kind\":\"number\",\"minimum\":0,\"maximum\":100}, initialValue=0)\n",
+  "roots": [",^LOt#L%7B[{m,eEop%i"],
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "sz_py_multiplayer_define_action_rule",
+          "id": ",^LOt#L%7B[{m,eEop%i",
+          "x": 0,
+          "y": 0,
+          "extraState": {
+            "version": 1,
+            "layout": {
+              "fields": [],
+              "inputs": [
+                {
+                  "name": "id",
+                  "label": "nome da ação",
+                  "role": "value"
+                },
+                {
+                  "name": "trigger",
+                  "label": "quando",
+                  "role": "value"
+                },
+                {
+                  "name": "allowedRoles",
+                  "label": "quem pode pedir",
+                  "role": "value"
+                },
+                {
+                  "name": "phaseIds",
+                  "label": "fases",
+                  "role": "value"
+                },
+                {
+                  "name": "arguments",
+                  "label": "valores pedidos",
+                  "role": "value"
+                },
+                {
+                  "name": "when",
+                  "label": "se",
+                  "role": "value"
+                },
+                {
+                  "name": "effects",
+                  "label": "fazer",
+                  "role": "value"
+                }
+              ],
+              "extra": {
+                "style": "path",
+                "order": "id,trigger,allowedRoles,phaseIds,arguments,when,effects"
+              }
+            },
+            "origin": {
+              "nodeId": "2",
+              "range": {
+                "start": 0,
+                "end": 139
+              }
+            }
+          },
+          "inputs": {
+            "id": {
+              "block": {
+                "type": "sz_py_text",
+                "id": "iFs;f5*~Kt;5~/yl(klF",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [
+                      {
+                        "name": "TEXT",
+                        "label": "texto",
+                        "value": "coletar"
+                      }
+                    ],
+                    "inputs": []
+                  },
+                  "origin": {
+                    "nodeId": "11",
+                    "range": {
+                      "start": 19,
+                      "end": 28
+                    }
+                  }
+                },
+                "fields": {
+                  "TEXT": "coletar"
+                }
+              }
+            },
+            "trigger": {
+              "block": {
+                "type": "sz_py_text",
+                "id": "o{?]@mfA3J@rq/[Cp,Nq",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [
+                      {
+                        "name": "TEXT",
+                        "label": "texto",
+                        "value": "tick"
+                      }
+                    ],
+                    "inputs": []
+                  },
+                  "origin": {
+                    "nodeId": "13",
+                    "range": {
+                      "start": 38,
+                      "end": 44
+                    }
+                  }
+                },
+                "fields": {
+                  "TEXT": "tick"
+                }
+              }
+            },
+            "allowedRoles": {
+              "block": {
+                "type": "sz_py_list",
+                "id": "):Ve$_~3B-+Sf3IDW3K0",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [],
+                    "inputs": [],
+                    "extra": {
+                      "context": "Load",
+                      "elts:count": 0
+                    }
+                  },
+                  "origin": {
+                    "nodeId": "15",
+                    "range": {
+                      "start": 59,
+                      "end": 61
+                    }
+                  }
+                }
+              }
+            },
+            "phaseIds": {
+              "block": {
+                "type": "sz_py_list",
+                "id": "W+%J.B3-{]s:ZHsEN?x*",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [],
+                    "inputs": [],
+                    "extra": {
+                      "context": "Load",
+                      "elts:count": 0
+                    }
+                  },
+                  "origin": {
+                    "nodeId": "18",
+                    "range": {
+                      "start": 72,
+                      "end": 74
+                    }
+                  }
+                }
+              }
+            },
+            "arguments": {
+              "block": {
+                "type": "sz_py_list",
+                "id": ".-c}R6Tj=Msob{Aj(V]P",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [],
+                    "inputs": [],
+                    "extra": {
+                      "context": "Load",
+                      "elts:count": 0
+                    }
+                  },
+                  "origin": {
+                    "nodeId": "21",
+                    "range": {
+                      "start": 86,
+                      "end": 88
+                    }
+                  }
+                }
+              }
+            },
+            "when": {
+              "block": {
+                "type": "sz_py_multiplayer_rule_literal",
+                "id": "o?MMY586^z,jzVR!RnT`",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [],
+                    "inputs": [
+                      {
+                        "name": "VALUE",
+                        "label": "valor",
+                        "role": "value"
+                      }
+                    ]
+                  },
+                  "origin": {
+                    "nodeId": "24",
+                    "range": {
+                      "start": 95,
+                      "end": 126
+                    }
+                  }
+                },
+                "inputs": {
+                  "VALUE": {
+                    "block": {
+                      "type": "sz_py_boolean",
+                      "id": ":w[.d5LaaL*q(BiZ|NaM",
+                      "extraState": {
+                        "version": 1,
+                        "layout": {
+                          "fields": [
+                            {
+                              "name": "BOOL",
+                              "label": "",
+                              "value": "True",
+                              "options": [["verdadeiro", "True"], ["falso", "False"]]
+                            }
+                          ],
+                          "inputs": []
+                        },
+                        "origin": {
+                          "nodeId": "28",
+                          "range": {
+                            "start": 121,
+                            "end": 125
+                          }
+                        }
+                      },
+                      "fields": {
+                        "BOOL": "True"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "effects": {
+              "block": {
+                "type": "sz_py_list",
+                "id": "C`d?Nfh8yce,ouV=~FW5",
+                "extraState": {
+                  "version": 1,
+                  "layout": {
+                    "fields": [],
+                    "inputs": [],
+                    "extra": {
+                      "context": "Load",
+                      "elts:count": 0
+                    }
+                  },
+                  "origin": {
+                    "nodeId": "30",
+                    "range": {
+                      "start": 136,
+                      "end": 138
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "next": {
+            "block": {
+              "type": "sz_py_multiplayer_define_shared",
+              "id": "g;|Aq}Luc^c=QoCn$cb`",
+              "extraState": {
+                "version": 1,
+                "layout": {
+                  "fields": [],
+                  "inputs": [
+                    {
+                      "name": "id",
+                      "label": "nome",
+                      "role": "value"
+                    },
+                    {
+                      "name": "scope",
+                      "label": "visto por",
+                      "role": "value"
+                    },
+                    {
+                      "name": "valueType",
+                      "label": "tipo",
+                      "role": "value"
+                    },
+                    {
+                      "name": "initialValue",
+                      "label": "começa com",
+                      "role": "value"
+                    }
+                  ],
+                  "extra": {
+                    "style": "path",
+                    "order": "id,scope,valueType,initialValue"
+                  }
+                },
+                "origin": {
+                  "nodeId": "32",
+                  "range": {
+                    "start": 140,
+                    "end": 261
+                  }
+                }
+              },
+              "inputs": {
+                "id": {
+                  "block": {
+                    "type": "sz_py_text",
+                    "id": "qR]]30(Fd{]E8nu-;@NC",
+                    "extraState": {
+                      "version": 1,
+                      "layout": {
+                        "fields": [
+                          {
+                            "name": "TEXT",
+                            "label": "texto",
+                            "value": "placar"
+                          }
+                        ],
+                        "inputs": []
+                      },
+                      "origin": {
+                        "nodeId": "41",
+                        "range": {
+                          "start": 166,
+                          "end": 174
+                        }
+                      }
+                    },
+                    "fields": {
+                      "TEXT": "placar"
+                    }
+                  }
+                },
+                "scope": {
+                  "block": {
+                    "type": "sz_py_text",
+                    "id": "8.sNh2JR0UPQnCuIy~78",
+                    "extraState": {
+                      "version": 1,
+                      "layout": {
+                        "fields": [
+                          {
+                            "name": "TEXT",
+                            "label": "texto",
+                            "value": "owner"
+                          }
+                        ],
+                        "inputs": []
+                      },
+                      "origin": {
+                        "nodeId": "43",
+                        "range": {
+                          "start": 182,
+                          "end": 189
+                        }
+                      }
+                    },
+                    "fields": {
+                      "TEXT": "owner"
+                    }
+                  }
+                },
+                "valueType": {
+                  "block": {
+                    "type": "sz_py_dictionary",
+                    "id": "V$d!AEdmU$@O?E6^rm,d",
+                    "inline": false,
+                    "extraState": {
+                      "version": 1,
+                      "layout": {
+                        "fields": [],
+                        "inputs": [
+                          {
+                            "name": "key:0",
+                            "label": "chave",
+                            "role": "value"
+                          },
+                          {
+                            "name": "value:0",
+                            "label": "valor",
+                            "role": "value"
+                          },
+                          {
+                            "name": "key:1",
+                            "label": "chave",
+                            "role": "value"
+                          },
+                          {
+                            "name": "value:1",
+                            "label": "valor",
+                            "role": "value"
+                          },
+                          {
+                            "name": "key:2",
+                            "label": "chave",
+                            "role": "value"
+                          },
+                          {
+                            "name": "value:2",
+                            "label": "valor",
+                            "role": "value"
+                          }
+                        ],
+                        "extra": {
+                          "count": 3
+                        }
+                      },
+                      "origin": {
+                        "nodeId": "45",
+                        "range": {
+                          "start": 201,
+                          "end": 244
+                        }
+                      }
+                    },
+                    "inputs": {
+                      "key:0": {
+                        "block": {
+                          "type": "sz_py_text",
+                          "id": "Lr`D~4Wj1@nI19o0QrL%",
+                          "extraState": {
+                            "version": 1,
+                            "layout": {
+                              "fields": [
+                                {
+                                  "name": "TEXT",
+                                  "label": "texto",
+                                  "value": "kind"
+                                }
+                              ],
+                              "inputs": []
+                            },
+                            "origin": {
+                              "nodeId": "46",
+                              "range": {
+                                "start": 202,
+                                "end": 208
+                              }
+                            }
+                          },
+                          "fields": {
+                            "TEXT": "kind"
+                          }
+                        }
+                      },
+                      "value:0": {
+                        "block": {
+                          "type": "sz_py_text",
+                          "id": "tQx$@{c3JB4oWNY!ou,a",
+                          "extraState": {
+                            "version": 1,
+                            "layout": {
+                              "fields": [
+                                {
+                                  "name": "TEXT",
+                                  "label": "texto",
+                                  "value": "number"
+                                }
+                              ],
+                              "inputs": []
+                            },
+                            "origin": {
+                              "nodeId": "49",
+                              "range": {
+                                "start": 209,
+                                "end": 217
+                              }
+                            }
+                          },
+                          "fields": {
+                            "TEXT": "number"
+                          }
+                        }
+                      },
+                      "key:1": {
+                        "block": {
+                          "type": "sz_py_text",
+                          "id": "6fTqIHua|N_1!v3;W}Sl",
+                          "extraState": {
+                            "version": 1,
+                            "layout": {
+                              "fields": [
+                                {
+                                  "name": "TEXT",
+                                  "label": "texto",
+                                  "value": "minimum"
+                                }
+                              ],
+                              "inputs": []
+                            },
+                            "origin": {
+                              "nodeId": "47",
+                              "range": {
+                                "start": 218,
+                                "end": 227
+                              }
+                            }
+                          },
+                          "fields": {
+                            "TEXT": "minimum"
+                          }
+                        }
+                      },
+                      "value:1": {
+                        "block": {
+                          "type": "sz_py_integer",
+                          "id": "tgiJDvBv_v-MQ~|}J=Hq",
+                          "extraState": {
+                            "version": 1,
+                            "layout": {
+                              "fields": [
+                                {
+                                  "name": "NUMBER",
+                                  "label": "número",
+                                  "value": "0"
+                                }
+                              ],
+                              "inputs": []
+                            },
+                            "origin": {
+                              "nodeId": "50",
+                              "range": {
+                                "start": 228,
+                                "end": 229
+                              }
+                            }
+                          },
+                          "fields": {
+                            "NUMBER": "0"
+                          }
+                        }
+                      },
+                      "key:2": {
+                        "block": {
+                          "type": "sz_py_text",
+                          "id": "E~tU(`Q}JCuTKw@9Uw{3",
+                          "extraState": {
+                            "version": 1,
+                            "layout": {
+                              "fields": [
+                                {
+                                  "name": "TEXT",
+                                  "label": "texto",
+                                  "value": "maximum"
+                                }
+                              ],
+                              "inputs": []
+                            },
+                            "origin": {
+                              "nodeId": "48",
+                              "range": {
+                                "start": 230,
+                                "end": 239
+                              }
+                            }
+                          },
+                          "fields": {
+                            "TEXT": "maximum"
+                          }
+                        }
+                      },
+                      "value:2": {
+                        "block": {
+                          "type": "sz_py_integer",
+                          "id": "plg9aKO^=1?EM5?SYpnJ",
+                          "extraState": {
+                            "version": 1,
+                            "layout": {
+                              "fields": [
+                                {
+                                  "name": "NUMBER",
+                                  "label": "número",
+                                  "value": "100"
+                                }
+                              ],
+                              "inputs": []
+                            },
+                            "origin": {
+                              "nodeId": "51",
+                              "range": {
+                                "start": 240,
+                                "end": 243
+                              }
+                            }
+                          },
+                          "fields": {
+                            "NUMBER": "100"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "initialValue": {
+                  "block": {
+                    "type": "sz_py_integer",
+                    "id": "}6!%H`#=1Gkn;8S7#21Y",
+                    "extraState": {
+                      "version": 1,
+                      "layout": {
+                        "fields": [
+                          {
+                            "name": "NUMBER",
+                            "label": "número",
+                            "value": "0"
+                          }
+                        ],
+                        "inputs": []
+                      },
+                      "origin": {
+                        "nodeId": "53",
+                        "range": {
+                          "start": 259,
+                          "end": 260
+                        }
+                      }
+                    },
+                    "fields": {
+                      "NUMBER": "0"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

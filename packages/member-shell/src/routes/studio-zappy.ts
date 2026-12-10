@@ -18,8 +18,8 @@ import { studioTutorContextHint } from '@sistemazero/studio/tutor-mode'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
-import { isKidsStaffPreview, kidsJourneyAccess } from '../lib/kids-journey-access'
 import { learnerIdentity } from '../lib/learner-identity'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
 import { RequestBodyTooLargeError, readBoundedJson } from '../lib/read-bounded-json'
 import { isPrivilegedRole } from '../lib/studio-tier'
 import type { AiCreditsView } from '../lib/types'
@@ -31,7 +31,7 @@ import { redactPensaText } from '../server/pensa/privacy'
 import { validatePythonAnalysisDecision } from '../server/python-analysis-decision'
 import type { SessionModule } from '../server/session'
 import { createStudioAiTransport } from '../server/studio-ai-transport'
-import { adultStudioTier, kidsStudioTier } from '../server/studio-unlocks'
+import { studioTierFromTools } from '../server/studio-unlocks'
 import { getStudioZappyAccessForRequest, isStudioZappyAllowed } from '../server/zappy-access'
 import {
   answerPreparedStudioZappy,
@@ -419,9 +419,6 @@ export function createStudioZappyRoutes(deps: {
       if (!parsed.success || parsed.data.projectId !== parsed.data.context.projectId) {
         return error('INVALID_INPUT', 400)
       }
-      // Product and published policy are independent reads. Kids curriculum is requested only
-      // after the view distinguishes a learner from an explicit read-only team preview.
-      const privileged = isPrivilegedRole(user.role)
       const context: ZappyContextInput = parsed.data.context
       const python = context.environment?.programmingLanguage === 'python'
       if (
@@ -505,47 +502,36 @@ export function createStudioZappyRoutes(deps: {
           return error('ZAPPY_UNAVAILABLE', 503)
         }
       }
-      const [studioAccess, gamification, unlocks] = await Promise.all([
+      const [studioAccess, gamification] = await Promise.all([
         python ? true : hasStudioAccess(members),
         members.getGamification(),
-        python || audience === 'kids' || privileged ? null : members.getStudioUnlocks(),
       ])
       if (!studioAccess) return error('FORBIDDEN', 403)
       const safeQuestion = redactZappySensitiveText(parsed.data.question)
 
       // Capabilities and curriculum come from Members, never from client rank/role claims.
       if (gamification.status !== 200) return error('ZAPPY_UNAVAILABLE', 503)
-      const kids = audience === 'kids' ? kidsJourneyAccess(gamification.body) : null
-      if (audience === 'kids' && !kids) return error('ZAPPY_UNAVAILABLE', 503)
-      // Reuse the published view rather than reading policy twice.
+      // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
+      const tools = learnerToolsForSession(gamification.body, user)
+      if (!tools) return error('ZAPPY_UNAVAILABLE', 503)
       if (
         audience === 'adult'
-          ? !learnerIdentity(user, 'adult') ||
-            !gamification.body?.journey?.capabilities.includes('ai')
-          : !isStudioZappyAllowed(user, kids, gamification.body)
+          ? !learnerIdentity(user, 'adult') || !hasTool(tools, 'ai')
+          : !isStudioZappyAllowed(user, tools, gamification.body)
       )
         return error('ZAPPY_NOT_ENABLED', 403)
       // O tutor oferece os MESMOS blocos que a paleta: os conquistados nos cursos (a equipe
       // tem o passe livre e não precisa deles). Falhou: indisponível, nunca "sem blocos".
+      // O passe livre da paleta é da equipe, decidido pelo Members (Trilhas por faixa, T8).
+      const fullPalette = tools.catalog === 'all'
       let unlockedBlocks: readonly string[] = []
-      const fullPalette =
-        audience === 'adult' ? privileged : Boolean(kids && isKidsStaffPreview(kids))
       if (!python && !fullPalette) {
         // This GET may reconcile curriculum grants. Never call it for staff preview.
-        const curriculum =
-          audience === 'adult' ? unlocks : await members.getStudioUnlocks().catch(() => null)
+        const curriculum = await members.getStudioUnlocks().catch(() => null)
         if (curriculum?.status !== 200 || !curriculum.body) return error('ZAPPY_UNAVAILABLE', 503)
         unlockedBlocks = curriculum.body.blocks
       }
-      if (audience === 'adult' && !gamification.body?.journey)
-        return error('ZAPPY_UNAVAILABLE', 503)
-      const tier =
-        audience === 'adult' && gamification.body?.journey
-          ? adultStudioTier(gamification.body.journey, user.role, unlockedBlocks)
-          : kids
-            ? kidsStudioTier(kids, unlockedBlocks)
-            : null
-      if (!tier) return error('ZAPPY_UNAVAILABLE', 503)
+      const tier = studioTierFromTools(tools, unlockedBlocks)
       if (context.kind === 'pro' && context.mode !== 'code') return error('INVALID_INPUT', 400)
       if (!python && !fullPalette && !hasStudioLanguageAchievement('javascript', unlockedBlocks))
         return error('ZAPPY_NOT_ENABLED', 403)

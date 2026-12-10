@@ -74,7 +74,7 @@ test('publicação de aula adulta valida curso, autor e parede adulta; tentativa
   expect(ctx.members.showcaseNotifications.every((event) => event.audience === 'adult')).toBe(true)
 })
 
-test('criação livre adulta exige licença e jornada adulta; jogo e marcos de plays ficam no público certo', async () => {
+test('criação livre adulta exige licença e a ferramenta da faixa Realizador; jogo e marcos de plays ficam no público certo', async () => {
   const ctx = await setup()
   const userId = randomUUID()
   const body = { ...adultBody(), title: 'Minha nave' }

@@ -67,8 +67,7 @@ async function setRanking(ctx: Ctx, profileId: string, accountId: string, rankin
         'content-type': 'application/json',
         'x-internal-token': TOKEN,
         'x-auth-user-id': accountId,
-        'x-auth-kids-context': 'parent',
-        'x-auth-kids-session-id': '11111111-1111-4111-8111-111111111111',
+        'x-auth-regular-session-id': '11111111-1111-4111-8111-111111111111',
       },
       body: JSON.stringify({ ranking }),
     }),
@@ -126,11 +125,20 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     await award(ctx, sibling, account, 60)
     await award(ctx, other, otherAccount, 30)
     // O perfil já estava na liga desta semana antes de os pais desligarem.
+    // A coorte da liga é por faixa (G1): os perfis do fake são do Construtor.
     for (const [userId, accountId] of [
       [hidden, account],
       [sibling, account],
     ] as const)
-      await ctx.gamification.createLeagueMembership(userId, accountId, 'kids', WEEK, 'bronze', NOW)
+      await ctx.gamification.createLeagueMembership(
+        userId,
+        accountId,
+        'kids',
+        WEEK,
+        'bronze',
+        NOW,
+        'construtor',
+      )
     await setRanking(ctx, hidden, account, false)
 
     const ranking = await json(await get(ctx, RANKING, childHeaders(other, otherAccount)))

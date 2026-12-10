@@ -200,19 +200,12 @@ export interface MemberDetail {
 
 // ── Ficha 360 do aluno (espelha as views admin do @sistemazero/members) ───────
 
-/** Nível/rank do aluno (noob…god). Rótulo/cor são apresentação (no app). */
-export interface StudentLevelView {
-  slug: string
-  next: string | null
-}
-
 /** Gamificação do aprendiz numa vitrine (ficha admin) — subconjunto do `gamification/me`. */
 export interface MemberGamificationView {
   xp: number
   coins: { balance: number }
   streak: { current: number; best: number; activeToday: boolean }
   badges: { slug: string; unlockedAt: string | null }[]
-  level: StudentLevelView
 }
 
 // ── Uso de IA (quota por conta — página "Uso de IA") ─────────────────────────
@@ -444,7 +437,6 @@ export function courseTierLabel(level: string, track?: string): string {
 }
 
 export interface CourseView {
-  creatorPlanning?: { requiredLessonCount: number | null }
   id: string
   slug: string
   title: string
@@ -469,10 +461,6 @@ export interface CourseView {
   level: CourseLevel
   /** Eixo 2D/3D (par com `level` = degrau). Opcional p/ tolerar members antigo. */
   track?: CourseTrack
-  /** Posição na etapa da jornada; `null` = curso bônus. */
-  careerSlot: number | null
-  /** Papel do curso na etapa: posição, recompensa ou extra por matrícula. */
-  journeyRole?: 'positioned' | 'reward' | 'extra'
   /** Trava sequencial das aulas (estilo Duolingo) ligada para este curso. */
   sequentialLock: boolean
   /**
@@ -489,13 +477,16 @@ export interface CourseView {
    * members antigo.
    */
   studioUnlockBlocks?: string[]
+  /** Curso gravado que pode ser usado em turma ao vivo (o members antigo não manda). */
+  liveCohortEligible?: boolean
   /** Slug do curso de ORIGEM quando este é um clone; `null`/ausente senão. */
   clonedFrom?: string | null
   /**
-   * Na listagem, para toda posição obrigatória Kids: existe aula publicada com
-   * bloco de Estúdio de vitrine? Ausente = verificação não disponível.
+   * Jornada única (J6): de onde vem o curso (Jornada compartilhada, cópia antiga ou específico de
+   * um app) e para qual app ele vai. Ausentes em Members antigo.
    */
-  hasShowcaseBlock?: boolean
+  origin?: 'shared_journey' | 'journey_copy' | 'app_specific'
+  destination?: 'kids' | 'familia' | 'escola' | null
   /** Concorrência otimista: enviar de volta no PATCH do curso (o members exige). */
   version: number
   createdAt: string

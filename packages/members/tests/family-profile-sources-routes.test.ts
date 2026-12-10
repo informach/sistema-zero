@@ -14,8 +14,7 @@ const headers: Record<string, string> = {
   'x-internal-token': token,
   'x-auth-user-id': userId,
   'x-auth-user-status': 'active',
-  'x-auth-kids-context': 'parent',
-  'x-auth-kids-session-id': sessionId,
+  'x-auth-regular-session-id': sessionId,
 }
 
 function app(internalToken: string | undefined = token) {

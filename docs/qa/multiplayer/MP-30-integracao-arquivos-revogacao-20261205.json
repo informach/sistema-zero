@@ -1,0 +1,16 @@
+{
+  "sourceBlobs": {
+    "packages/member-shell/tests/proposta/p1-02-native-free-files.test.ts": "bd79b7fa1da1316bb9e6c1ca72f109b95017f7e6"
+  },
+  "sqlRun": 47493185822,
+  "sqlSource": "81f1f719bd4c033b5452709b5870e6b6c3f16db0",
+  "sql": {
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "assertions": 19
+  },
+  "typesRun": 47493864742,
+  "typesSource": "c94f2cb5e3f50b236d460bf935152809b329fc0f",
+  "state": "fixture correction qualified; global CI still required"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "LOCAL_COMPONENT_ACCEPTED_NOT_RUNTIME_INSTALLED",
+  "qualification": 47511126984,
+  "source": "d03a88b1d3b8254b5892349342648f389b8c0deb",
+  "finalQualification": 47511520353,
+  "finalSource": "5cd2d429da0a0c847b24938096139b7a1f22bfe1",
+  "exactSourcePaths": [
+    "packages/studio/src/runtime/python/multiplayer/nativeChannel.test.ts",
+    "packages/studio/src/runtime/python/multiplayer/nativeChannel.ts",
+    "packages/studio/src/runtime/python/multiplayer/nativeProtocol.test.ts",
+    "packages/studio/src/runtime/python/multiplayer/nativeProtocol.ts",
+    "packages/studio/scripts/tests/python-native-channel.test.ts",
+    "packages/studio/src/runtime/python/multiplayer/turtleFrameOwner.ts",
+    "packages/studio/src/runtime/python/multiplayer/turtleFrameOwner.test.ts",
+    "packages/studio/src/runtime/python/turtle/nativeAdoption.ts",
+    "packages/studio/src/official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge.ts",
+    "packages/studio/src/official-extensions/multiplayer/adapters/pythonTurtleNativeControls.test.ts",
+    "packages/studio/src/runtime/python/interpreter.py",
+    "packages/studio/src/runtime/python/multiplayer/__tests__/interpreter_owner_test.py"
+  ],
+  "productionSourcesEqualAcrossQualifications": true,
+  "finalDifference": "Only turtleFrameOwner.test.ts: two additional adversarial cases",
+  "tests": {
+    "sdkNativeOwnerGroupBun": 47,
+    "turtleRegressionsBun": 136,
+    "finalOwnerBun": 9,
+    "finalOwnerAssertions": 41,
+    "nativeLeaseBun": 6,
+    "codecBun": 5,
+    "interpreterOwnerCPython": 19,
+    "visualAdoptionCases": 12,
+    "browserEngines": 3,
+    "fullStudioTypes": true,
+    "officialGeneratedChecks": 6,
+    "globalBiomeFiles": 22682
+  },
+  "negativeControls": {
+    "interpreterPreviousFailed": 4,
+    "admissionGenerationPreviousFailed": 1
+  },
+  "limits": [
+    "Actual Frame/Worker bootstrap has no import of these helpers yet",
+    "Python engine controller and Pyodide admission remain pending",
+    "Bun renderer tests use recordingCanvas",
+    "Visual cases prove renderer adoption, not an installed Python SDK",
+    "No shared database or deploy"
+  ]
+}

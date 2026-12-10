@@ -1,3 +1,4 @@
+import { cohortCourseSource } from '@sistemazero/core/course/modality'
 import type {
   LiveCohort,
   LiveEnrollment,
@@ -23,6 +24,7 @@ import type {
 } from '../../../domain/ports/live-repository.port'
 import type { Database } from './db'
 import { courseModality } from './live-course.repository'
+import { queueLiveHomeCopyRetirements } from './live-home-copy-retirement.repository'
 import {
   accountDeletionFences,
   courses,
@@ -222,8 +224,9 @@ export class DrizzleLiveRepository implements LiveRepository {
     return row?.positionSeconds ?? 0
   }
   /**
-   * The course row is locked in the same transaction and its modality re-checked: changing a
-   * course's modality checks "no cohort" under that same lock, so the two never cross.
+   * The course row is locked in the same transaction and its cohort source re-checked (live, or
+   * recorded marked "pode ser usado em turma ao vivo"): changing the modality or dropping the mark
+   * checks "no cohort" under that same lock, so the two never cross.
    */
   async createCohort(aggregate: LiveCohortAggregate) {
     await this.db.transaction(async (tx) => {
@@ -235,8 +238,19 @@ export class DrizzleLiveRepository implements LiveRepository {
           .where(eq(courses.id, courseId))
           .for('update')
         if (!course) throw new LiveNotFoundError()
-        if (courseModality(course) !== 'live')
-          throw new LiveConflictError('Este curso não é mais ao vivo. Atualize a página.')
+        const source = cohortCourseSource({
+          modality: courseModality(course),
+          metadata: course.metadata,
+        })
+        const expected = aggregate.cohort.courseSource ?? 'live'
+        if (source !== expected)
+          throw new LiveConflictError(
+            expected === 'live'
+              ? 'Este curso não é mais ao vivo. Atualize a página.'
+              : source === null
+                ? 'Este curso não pode mais ter turma. Atualize a página.'
+                : 'Este curso mudou de modalidade. Atualize a página.',
+          )
       }
       await tx.insert(liveCohorts).values({
         id: aggregate.cohort.id,
@@ -474,6 +488,34 @@ export class DrizzleLiveRepository implements LiveRepository {
     return [...new Set([...rows, ...groups].map((row) => row.cohortId))].slice(0, 100)
   }
 
+  async cohortsForming() {
+    const rows = await this.db
+      .select({ cohortId: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->>'status' = 'open' and ${liveCohorts.document}->'sale'->>'minimumPaidSeats' is not null and coalesce(${liveCohorts.document}->'formation'->>'state', 'forming') = 'forming'`,
+      )
+      // Ordem estável: a busca seguinte não repete sempre as mesmas 100 deixando as outras.
+      .orderBy(sql`${liveCohorts.document}->>'createdAt'`, liveCohorts.id)
+      .limit(100)
+    return rows.map((row) => row.cohortId)
+  }
+
+  async cohortsCanceledSince(since: Date) {
+    const rows = await this.db
+      .select({ cohortId: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->'formation'->>'state' = 'canceled' and (${liveCohorts.document}->'formation'->>'decidedAt')::timestamptz >= ${since.toISOString()}::timestamptz`,
+      )
+      .orderBy(
+        sql`(${liveCohorts.document}->'formation'->>'decidedAt')::timestamptz`,
+        liveCohorts.id,
+      )
+      .limit(100)
+    return rows.map((row) => row.cohortId)
+  }
+
   async cohortsWithGroupOf(accountId: string) {
     const rows = await this.db
       .select({ id: liveCohorts.id })
@@ -482,6 +524,55 @@ export class DrizzleLiveRepository implements LiveRepository {
       .limit(50)
     const found = await Promise.all(rows.map((row) => this.findCohort(row.id)))
     return found.flatMap((item) => (item ? [item] : []))
+  }
+
+  async schoolCohortsTaughtBy(institutionIds: readonly string[], userId: string) {
+    if (!institutionIds.length) return []
+    const schools = sql.join(
+      institutionIds.map((id) => sql`${id}`),
+      sql`, `,
+    )
+    const rows = await this.db
+      .select({ id: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->'owner'->>'kind' = 'institution' and ${liveCohorts.document}->'owner'->>'institutionId' in (${schools}) and ${liveCohorts.document}->'teacherIds' @> ${JSON.stringify([userId])}::jsonb and ${liveCohorts.document}->>'status' <> 'draft'`,
+      )
+      .orderBy(liveCohorts.id)
+      .limit(50)
+    const found = await Promise.all(rows.map((row) => this.findCohort(row.id)))
+    return found.flatMap((item) => (item ? [item] : []))
+  }
+
+  async teacherBusy(
+    userIds: readonly string[],
+    ranges: readonly { startsAt: string; endsAt: string }[],
+    excludeCohortId: string,
+  ) {
+    if (!userIds.length || !ranges.length) return false
+    const teaches = sql.join(
+      userIds.map(
+        (userId) =>
+          sql`${liveCohorts.document}->'teacherIds' @> ${JSON.stringify([userId])}::jsonb`,
+      ),
+      sql` or `,
+    )
+    const crosses = sql.join(
+      ranges.map(
+        (range) =>
+          sql`((${liveSessions.document}->>'startsAt')::timestamptz < ${range.endsAt}::timestamptz and (${liveSessions.document}->>'endsAt')::timestamptz > ${range.startsAt}::timestamptz)`,
+      ),
+      sql` or `,
+    )
+    const [row] = await this.db
+      .select({ id: liveSessions.id })
+      .from(liveSessions)
+      .innerJoin(liveCohorts, eq(liveCohorts.id, liveSessions.cohortId))
+      .where(
+        sql`${liveCohorts.id} <> ${excludeCohortId} and ${liveCohorts.document}->>'status' in ('draft', 'open') and (${teaches}) and (${crosses})`,
+      )
+      .limit(1)
+    return Boolean(row)
   }
 
   async transaction<T>(
@@ -562,6 +653,16 @@ export async function persistLiveAggregateOn(
       .insert(liveEnrollments)
       .values(row)
       .onConflictDoUpdate({ target: liveEnrollments.id, set: row })
+    // Item 10: a vaga saiu; as cópias do projeto de casa dela vão para a fila de retirada.
+    const previous = before?.enrollments.find((item) => item.id === document.id)
+    if (
+      document.status === 'revoked' &&
+      previous?.status !== 'revoked' &&
+      document.homeCopies?.length
+    ) {
+      await beforeLiveSql(tx, window)
+      await queueLiveHomeCopyRetirements(tx, [document.id], 'revoked', new Date())
+    }
   }
   for (const grant of aggregate.grants) {
     if (

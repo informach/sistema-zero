@@ -266,6 +266,13 @@ const EnvSchema = z
       .positive()
       .default(60 * 60 * 1000),
     PARENT_REPORT_BATCH_LIMIT: z.coerce.number().int().positive().default(200),
+    // Trilhas por faixa (T4): a varredura que relê os retratos da faixa de antes de hoje.
+    LEARNER_BAND_SWEEP_INTERVAL_MS: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(30 * 60 * 1000),
+    LEARNER_BAND_SWEEP_LIMIT: z.coerce.number().int().positive().max(5000).default(1000),
     // URL pública do app kids (CTA "Ver na plataforma" do e-mail → /perfis).
     KIDS_COMMUNITY_URL: z.string().url().optional(),
     // URL pública do app adulto (21/10/2026): links dos avisos do Desafio adulto. Ausente, os

@@ -137,4 +137,89 @@ describe('openTutorCategory', () => {
     expect(openTutorCategory(workspace, 'unknown', 'Jogo 2D')).toBe(true)
     expect(selected).toEqual([topLevel])
   })
+
+  it('limita a seção dinâmica ao ramo indicado pelo tutor', () => {
+    const wrong = { getName: () => 'Na sua tela' }
+    const right = { getName: () => 'Na sua tela' }
+    const expanded: string[] = []
+    const selected: TutorToolboxItem[] = []
+    const items: TutorToolboxItem[] = [
+      { getName: () => 'Outro motor', getChildToolboxItems: () => [wrong] },
+      {
+        getName: () => 'Multiplayer',
+        getChildToolboxItems: () => [
+          {
+            getName: () => 'Sala e jogadores',
+            getChildToolboxItems: () => [right],
+            setExpanded: () => expanded.push('Sala e jogadores'),
+          },
+        ],
+        setExpanded: () => expanded.push('Multiplayer'),
+      },
+    ]
+    const workspace = {
+      getToolbox: () => ({
+        getToolboxItems: () => items,
+        setSelectedItem: (item: TutorToolboxItem) => selected.push(item),
+      }),
+    }
+    expect(openTutorCategory(workspace, 'dynamic', 'Multiplayer', 'Na sua tela')).toBe(true)
+    expect(selected).toEqual([right])
+    expect(expanded).toEqual(['Multiplayer', 'Sala e jogadores'])
+  })
+
+  it('não escolhe uma seção homônima quando o rótulo não identifica um ramo único', () => {
+    const selected: TutorToolboxItem[] = []
+    const workspace = {
+      getToolbox: () => ({
+        getToolboxItems: () => [{ getName: () => 'Na sua tela' }, { getName: () => 'Na sua tela' }],
+        setSelectedItem: (item: TutorToolboxItem) => selected.push(item),
+      }),
+    }
+    expect(openTutorCategory(workspace, 'dynamic', 'Na sua tela')).toBe(false)
+    expect(selected).toEqual([])
+  })
+
+  it('não procura uma seção fora de uma categoria ausente', () => {
+    const selected: TutorToolboxItem[] = []
+    const workspace = {
+      getToolbox: () => ({
+        getToolboxItems: () => [{ getName: () => 'Na sua tela' }],
+        setSelectedItem: (item: TutorToolboxItem) => selected.push(item),
+      }),
+    }
+    expect(openTutorCategory(workspace, 'dynamic', 'Multiplayer', 'Na sua tela')).toBe(false)
+    expect(selected).toEqual([])
+  })
+
+  it('o fallback por nome também ignora a categoria de busca', () => {
+    const selected: TutorToolboxItem[] = []
+    const workspace = {
+      getToolbox: () => ({
+        getToolboxItems: () => [{ getName: () => 'Som', szSearch: true }],
+        setSelectedItem: (item: TutorToolboxItem) => selected.push(item),
+      }),
+    }
+    expect(openTutorCategory(workspace, 'dynamic', 'Som')).toBe(false)
+    expect(selected).toEqual([])
+  })
+
+  it('mantém aberta a seção ao pedir outro bloco que já está nela', () => {
+    const leaf = category('Na sua tela', 'sz_py_multiplayer_my_player')
+    let selected: TutorToolboxItem | null = null
+    const selections: TutorToolboxItem[] = []
+    const workspace = {
+      getToolbox: () => ({
+        getToolboxItems: () => [leaf],
+        getSelectedItem: () => selected,
+        setSelectedItem: (item: TutorToolboxItem) => {
+          selections.push(item)
+          selected = item
+        },
+      }),
+    }
+    expect(openTutorCategory(workspace, 'sz_py_multiplayer_my_player', 'Multiplayer')).toBe(true)
+    expect(openTutorCategory(workspace, 'sz_py_multiplayer_my_player', 'Multiplayer')).toBe(true)
+    expect(selections).toEqual([leaf])
+  })
 })

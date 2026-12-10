@@ -1,7 +1,5 @@
 import { randomInt } from 'node:crypto'
 import {
-  contractModesFor,
-  type InstitutionCodeView,
   type InstitutionContractMode,
   type InstitutionDetailView,
   type InstitutionKind,
@@ -9,16 +7,16 @@ import {
   type InstitutionStatus,
   type InstitutionView,
   institutionMuralDefaultOn,
-  isInstitutionContractMode,
+  isCreatableInstitutionContractMode,
+  isCreatableInstitutionKind,
   isInstitutionKind,
   isInstitutionStatus,
   normalizeCnpj,
-  normalizeInstitutionCode,
   normalizeInstitutionName,
+  normalizeSchoolUnitName,
   normalizeStaffEntryReason,
 } from '@sistemazero/core/institutions'
 import {
-  InstitutionCodeTakenError,
   InstitutionNotFoundError,
   type InstitutionPatch,
   InstitutionValidationError,
@@ -37,16 +35,17 @@ export interface UpdateInstitutionInput {
   name?: string
   status?: string
   contractModes?: string[]
+  /** E2: o nome da unidade ("Unidade Centro"); `null` ou vazio apaga. */
+  unitName?: string | null
 }
 
 /** Sem letras e números que se confundem lidos em voz alta (0/O, 1/I/L). */
-const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
+const SUFFIX_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 const SLUG_ATTEMPTS = 8
-const CODE_ATTEMPTS = 5
 
 function randomSuffix(length: number): string {
   let out = ''
-  for (let i = 0; i < length; i++) out += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]
+  for (let i = 0; i < length; i++) out += SUFFIX_ALPHABET[randomInt(SUFFIX_ALPHABET.length)]
   return out
 }
 
@@ -63,35 +62,35 @@ export function slugFromName(name: string): string {
   return slug.length >= 3 ? slug : `instituicao-${slug}`.replace(/-+$/g, '')
 }
 
-/** Proposta de código a partir do nome: a primeira palavra útil e quatro caracteres sorteados. */
-export function codeFromName(name: string): string {
-  const words = name
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toUpperCase()
-    .split(/[^A-Z0-9]+/)
-    .filter(
-      (w) => w.length >= 3 && !['CLINICA', 'ESCOLA', 'COLEGIO', 'PROJETO', 'ATELIE'].includes(w),
-    )
-  const base = (words[0] ?? 'ESPACO').slice(0, 20)
-  return `${base}-${randomSuffix(4)}`
-}
+/** E1: o Sistema Zero atende só escolas (a clínica e a parceira antigas ficam como histórico). */
+const ONLY_SCHOOLS = 'O Sistema Zero atende só escolas.'
 
+/**
+ * Os modos de contratação que a escola pode ter (E1: só a grade). A instituição antiga que não é
+ * escola não muda de modo.
+ */
 function contractModes(kind: InstitutionKind, raw: string[]): InstitutionContractMode[] {
+  if (!isCreatableInstitutionKind(kind)) throw new InstitutionValidationError(ONLY_SCHOOLS)
   const modes = [...new Set(raw)]
   if (modes.length === 0)
     throw new InstitutionValidationError('Escolha como a instituição contrata.')
-  const allowed = contractModesFor(kind)
+  const out: InstitutionContractMode[] = []
   for (const mode of modes) {
-    if (!isInstitutionContractMode(mode) || !allowed.includes(mode)) {
-      throw new InstitutionValidationError(
-        mode === 'grade'
-          ? 'A grade paga pela escola só existe para escolas.'
-          : 'Modo de contratação inválido.',
-      )
-    }
+    if (!isCreatableInstitutionContractMode(mode))
+      throw new InstitutionValidationError('A escola contrata pela grade.')
+    out.push(mode)
   }
-  return modes as InstitutionContractMode[]
+  return out
+}
+
+/** E2: o nome da unidade, só na escola. Vazio ou `null` apaga. */
+function unitName(kind: InstitutionKind, raw: string | null): string | null {
+  if (!isCreatableInstitutionKind(kind)) throw new InstitutionValidationError(ONLY_SCHOOLS)
+  if (raw === null || !raw.trim()) return null
+  const name = normalizeSchoolUnitName(raw)
+  if (!name)
+    throw new InstitutionValidationError('O nome da unidade precisa ter de 2 a 120 caracteres.')
+  return name
 }
 
 export interface InstitutionAdminOptions {
@@ -111,6 +110,7 @@ export class InstitutionAdminService {
 
   async create(input: CreateInstitutionInput, actor: StaffActor): Promise<InstitutionView> {
     if (!isInstitutionKind(input.kind)) throw new InstitutionValidationError('Tipo inválido.')
+    if (!isCreatableInstitutionKind(input.kind)) throw new InstitutionValidationError(ONLY_SCHOOLS)
     const name = normalizeInstitutionName(input.name)
     if (!name) throw new InstitutionValidationError('O nome precisa ter de 2 a 160 caracteres.')
     const modes = contractModes(input.kind, input.contractModes)
@@ -129,7 +129,7 @@ export class InstitutionAdminService {
         contractModes: modes,
         document,
         createdBy: actor.id,
-        // Lote 17 (regra 10): escola e parceira com o mural ligado; a clínica, desligada.
+        // Lote 17 (regra 10): a escola nasce com o mural ligado.
         muralOn: institutionMuralDefaultOn(input.kind),
       })
       if (created) return created
@@ -162,10 +162,12 @@ export class InstitutionAdminService {
         throw new InstitutionValidationError('Situação inválida.')
       patch.status = input.status as InstitutionStatus
     }
-    if (input.contractModes !== undefined) {
+    if (input.contractModes !== undefined || input.unitName !== undefined) {
       const current = await this.repo.findInstitution(id)
       if (!current) throw new InstitutionNotFoundError()
-      patch.contractModes = contractModes(current.kind, input.contractModes)
+      if (input.contractModes !== undefined)
+        patch.contractModes = contractModes(current.kind, input.contractModes)
+      if (input.unitName !== undefined) patch.unitName = unitName(current.kind, input.unitName)
     }
     const updated = await this.repo.updateInstitution(id, patch)
     if (!updated) throw new InstitutionNotFoundError()
@@ -173,37 +175,6 @@ export class InstitutionAdminService {
     // depois do commit (falhou: o ciclo tenta de novo).
     if (patch.name !== undefined || patch.status !== undefined) await this.opts.syncMural?.(id)
     return updated
-  }
-
-  /** Cria o código da instituição: o escolhido pela equipe ou um proposto a partir do nome. */
-  async createCode(
-    id: string,
-    raw: string | undefined,
-    actor: StaffActor,
-  ): Promise<InstitutionCodeView> {
-    if (raw !== undefined && raw.trim() !== '') {
-      const code = normalizeInstitutionCode(raw)
-      if (!code) {
-        throw new InstitutionValidationError(
-          'O código precisa ter de 4 a 32 letras, números ou hífens, sem hífen nas pontas.',
-        )
-      }
-      const created = await this.repo.createCode(id, code, actor.id)
-      if (!created) throw new InstitutionNotFoundError()
-      return created
-    }
-    const institution = await this.repo.findInstitution(id)
-    if (!institution) throw new InstitutionNotFoundError()
-    for (let attempt = 0; attempt < CODE_ATTEMPTS; attempt++) {
-      try {
-        const created = await this.repo.createCode(id, codeFromName(institution.name), actor.id)
-        if (!created) throw new InstitutionNotFoundError()
-        return created
-      } catch (error) {
-        if (!(error instanceof InstitutionCodeTakenError)) throw error
-      }
-    }
-    throw new InstitutionCodeTakenError()
   }
 
   /** Registra que alguém da equipe entrou no espaço da instituição, sempre com o motivo. */

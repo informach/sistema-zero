@@ -1,8 +1,10 @@
 import type { ExtensionToolboxCategory } from '../extensions/toolboxTypes'
+import { cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
 import { gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import { gameKitToolboxCategory } from '../official-extensions/game-2d-advanced/blocks'
 import { gameThreeDToolboxCategory } from '../official-extensions/game-3d/blocks'
 import { gameKit3DToolboxCategory } from '../official-extensions/game-3d-advanced/blocks'
+import { multiplayerToolboxCategory } from '../official-extensions/multiplayer/blocks'
 import { trainingGameToolboxCategory } from '../official-extensions/training-game/blocks'
 import { world3DToolboxCategory } from '../official-extensions/world-3d/blocks'
 import { ADVANCED_BLOCKS } from './blocks/advanced'
@@ -19,7 +21,7 @@ import { SVG_BLOCKS, SVG_GROUPS } from './blocks/svg'
 import type { BlockDefinition } from './blocks/types'
 import { VALUE_BLOCKS } from './blocks/values'
 import { CATEGORY_DISPLAY_NAMES } from './categoryNames'
-import { EXTENSION_AREA_FRAME_TYPES } from './extensionAreas'
+import { EXTENSION_SINGLE_AREA_FRAME_TYPES } from './extensionAreas'
 import {
   isEventProgrammingDefinition,
   PROGRAMMING_CONDITION_VALUE_TYPES,
@@ -99,7 +101,7 @@ function assignGrouped(
 }
 
 // 🗂️ Áreas do projeto — sempre visíveis, fora do catálogo, mas a criança as vê.
-for (const type of [...PROJECT_AREA_FRAME_TYPES, ...EXTENSION_AREA_FRAME_TYPES]) {
+for (const type of [...PROJECT_AREA_FRAME_TYPES, ...EXTENSION_SINGLE_AREA_FRAME_TYPES]) {
   assign(type, ['🗂️ Áreas do projeto'])
 }
 
@@ -171,7 +173,9 @@ for (const category of [
   gameThreeDToolboxCategory,
   gameKit3DToolboxCategory,
   world3DToolboxCategory,
+  multiplayerToolboxCategory,
   trainingGameToolboxCategory,
+  cenaVivaToolboxCategory,
 ]) {
   assignExtension(category, [])
 }

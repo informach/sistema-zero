@@ -1,0 +1,376 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { createServer } from 'node:net'
+import {
+  type ConfirmedSnapshot,
+  canonicalRulesBytes,
+  type MultiplayerManifest,
+  type PublicationBinding,
+  parseMultiplayerManifest,
+  validateRules,
+} from '@sistemazero/core/multiplayer'
+import {
+  ROOM_SERVER_MESSAGES,
+  type RoomInfoMessage,
+  type RoomRefusedMessage,
+} from '@sistemazero/multiplayer-client/room-protocol'
+import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
+import { signUpgradeProof } from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
+import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
+import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
+import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
+import type {
+  RoomOriginResolution,
+  RoomOriginResolver,
+} from '../../src/domain/ports/room-origin-resolver.port'
+import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { UPGRADE_PROOF_HEADERS } from '../../src/infrastructure/socket/socket-admission'
+import { journalRing } from './journal-keys'
+import { createMultiplayerRig, type MultiplayerRig } from './rig'
+import { publicationBinding, teamActor } from './room-service'
+
+export const INTERNAL_TOKEN = 'token-interno-de-teste-sala-0001'
+export const TEST_ORIGIN = 'https://kids.staging.sistemazero.test'
+
+/**
+ * Os cabeçalhos que a borda põe no upgrade (MP-20), assinados com a função da própria borda. Os
+ * testes da sala falam direto com o serviço fazendo o papel da borda; a passagem pela borda de
+ * verdade está em `tests/integration/gateway-wss.test.ts`.
+ */
+export function gatewayProofHeaders(ticket: string, at = Date.now()): Record<string, string> {
+  const [payload = ''] = ticket.split('.')
+  const { jti } = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { jti: string }
+  return {
+    [UPGRADE_PROOF_HEADERS.ticket]: ticket,
+    [UPGRADE_PROOF_HEADERS.origin]: TEST_ORIGIN,
+    [UPGRADE_PROOF_HEADERS.at]: String(at),
+    [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof(
+      { jti, origin: TEST_ORIGIN, at },
+      INTERNAL_TOKEN,
+    ),
+  }
+}
+
+type SdkRoom = Awaited<
+  ReturnType<ReturnType<typeof createTransportClient>['consumeSeatReservation']>
+>
+
+export function rulesHashOf(rules: unknown): string {
+  const parsed = validateRules(rules)
+  if (!parsed.ok) throw new Error('regras de teste inválidas')
+  return createHash('sha256').update(canonicalRulesBytes(parsed.value)).digest('hex')
+}
+
+export function manifestFor(
+  rules: unknown,
+  kernelHash: string,
+  minimumPlayers = 2,
+): MultiplayerManifest {
+  const parsed = validateRules(rules)
+  if (!parsed.ok) throw new Error('regras de teste inválidas')
+  const manifest = parseMultiplayerManifest({
+    formatVersion: 1,
+    mode: parsed.value.mode,
+    enabledModes: [parsed.value.mode],
+    minimumPlayers,
+    engine: {
+      engineId: parsed.value.dimension === '3d' ? 'game-3d' : 'game-2d',
+      language: 'javascript',
+      engineVersion: '1.0.0',
+      adapterVersion: '1.0.0',
+      engineHash: 'c'.repeat(64),
+      protocolVersion: 1,
+    },
+    rulesHash: rulesHashOf(rules),
+    kernelHash,
+    protocolVersion: 1,
+    limitsVersion: 1,
+  })
+  if (!manifest.ok) throw new Error('manifesto de teste inválido')
+  return manifest.value
+}
+
+/** Publicações de TESTE com manifesto próprio (a fonte confiável de verdade chega na 6.4). */
+export class ManifestPublications implements RoomOriginResolver {
+  readonly #items = new Map<
+    string,
+    { binding: PublicationBinding; manifest: MultiplayerManifest }
+  >()
+  register(manifest: MultiplayerManifest, overrides: Partial<PublicationBinding> = {}) {
+    const binding = publicationBinding(overrides)
+    this.#items.set(binding.publicationId, { binding, manifest })
+    return binding
+  }
+  async resolve(input: {
+    origin: { kind: string; publicationId?: string }
+  }): Promise<RoomOriginResolution> {
+    const item =
+      input.origin.kind === 'publication' && input.origin.publicationId
+        ? this.#items.get(input.origin.publicationId)
+        : undefined
+    if (!item) return { ok: false, reason: 'PUBLICATION_HIDDEN' }
+    return {
+      ok: true,
+      room: {
+        origin: { kind: 'publication', binding: item.binding },
+        ownershipReceiptHash: 'd'.repeat(64),
+        manifest: item.manifest,
+      },
+    }
+  }
+}
+
+/** Regras de TESTE por hash: o serviço confere o hash canônico antes de usar. */
+export class RegisteredArtifacts implements RoomArtifactSource {
+  readonly #byHash = new Map<string, unknown>()
+  register(hash: string, rules: unknown) {
+    this.#byHash.set(hash, rules)
+  }
+  async rules(input: { rulesHash: string }) {
+    return this.#byHash.has(input.rulesHash)
+      ? { ok: true as const, rules: this.#byHash.get(input.rulesHash) }
+      : { ok: false as const }
+  }
+}
+
+async function availablePort(): Promise<number> {
+  const listener = createServer()
+  await new Promise<void>((resolve, reject) => {
+    listener.once('error', reject)
+    listener.listen(0, '127.0.0.1', () => resolve())
+  })
+  const address = listener.address()
+  await new Promise<void>((resolve) => listener.close(() => resolve()))
+  if (!address || typeof address === 'string') throw new Error('Sem porta de teste.')
+  return address.port
+}
+
+export interface RoomsHarness {
+  rig: MultiplayerRig
+  app: MultiplayerApplication
+  endpoint: string
+  kernelHash: string
+  publications: ManifestPublications
+  artifacts: RegisteredArtifacts
+  dispose(): Promise<void>
+}
+
+export async function startRooms(
+  options: {
+    artifacts?: RoomArtifactSource | null
+    /** A fonte da origem (o padrão são as publicações de teste deste ajudante). */
+    origins?: RoomOriginResolver
+    /**
+     * Liga a fonte real do projeto salvo (a cópia selada atrás dos endereços assinados), como a
+     * composição de produção: sem as publicações e regras de teste deste ajudante.
+     */
+    savedProjectStorageBaseUrl?: string
+    wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
+    kernel?: { entry?: string; maxProcesses?: number; maxRoomsPerProcess?: number }
+    /**
+     * O banco de outro harness (retomada, 6.5: dois processos do serviço no mesmo banco). Quem
+     * criou o rig é quem o descarta.
+     */
+    rig?: MultiplayerRig
+    /** O armazenamento privado da retomada (o mesmo para os dois processos). */
+    checkpoints?: CheckpointBlobStore
+    /** O anel de chaves do diário (`MP_JOURNAL_KEYS`); o padrão é uma chave de teste. */
+    journalKeys?: string
+  } = {},
+): Promise<RoomsHarness> {
+  const shared = options.rig
+  const rig = shared ?? (await createMultiplayerRig({ isolatedDatabase: true }))
+  const kernel = await loadCommittedKernel()
+  const publications = new ManifestPublications()
+  const artifacts = new RegisteredArtifacts()
+  const port = await availablePort()
+  const app = createApplication(
+    {
+      NODE_ENV: 'test',
+      PORT: port,
+      HOST: '127.0.0.1',
+      MP_DATABASE_URL: rig.db.databaseUrl,
+      DATABASE_POOL_MAX: 4,
+      INTERNAL_API_TOKEN: INTERNAL_TOKEN,
+      MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
+      // Réplica única (sem Redis): só os padrões do env das réplicas (6.6).
+      MP_REDIS_NAMESPACE: 'mp',
+      MP_DRAIN_GRACE_MS: 20_000,
+      ...(options.savedProjectStorageBaseUrl
+        ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
+        : {}),
+    },
+    {
+      ...(options.savedProjectStorageBaseUrl
+        ? {}
+        : {
+            origins: options.origins ?? publications,
+            artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
+          }),
+      clock: rig.clock.now,
+      wrapRuntimeStore: options.wrapRuntimeStore,
+      kernel: options.kernel,
+      checkpoints: options.checkpoints,
+    },
+  )
+  try {
+    await app.start()
+  } catch (error) {
+    if (!shared) await rig.dispose()
+    throw error
+  }
+  return {
+    rig,
+    app,
+    endpoint: `http://127.0.0.1:${port}`,
+    kernelHash: kernel.hash,
+    publications,
+    artifacts,
+    async dispose() {
+      try {
+        await app.stop()
+      } finally {
+        if (!shared) await rig.dispose()
+      }
+    },
+  }
+}
+
+export interface HttpResult<T> {
+  status: number
+  body: T & { error?: { code: string } }
+}
+
+export async function post<T = Record<string, unknown>>(
+  harness: RoomsHarness,
+  path: string,
+  actor: MultiplayerActor,
+  body: unknown,
+  extra: Record<string, string> = {},
+): Promise<HttpResult<T>> {
+  const response = await fetch(`${harness.endpoint}${path}`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': actor.subjectId,
+      'x-auth-user-role': actor.role,
+      'x-auth-user-status': 'active',
+      ...extra,
+    },
+    body: JSON.stringify(body),
+  })
+  return { status: response.status, body: (await response.json()) as HttpResult<T>['body'] }
+}
+
+/** Um jogador de verdade: identidade da borda, reserva, socket do SDK e o que a sala mandou. */
+export class Player {
+  room: SdkRoom | null = null
+  info: RoomInfoMessage | null = null
+  snapshots: ConfirmedSnapshot[] = []
+  /** Quando cada estado chegou (relógio do processo do teste). */
+  snapshotTimes: number[] = []
+  refused: RoomRefusedMessage[] = []
+  acks: string[] = []
+  closedWith: number | null = null
+  slot: number | null = null
+
+  /** O mesmo `actor` em outro harness é a mesma pessoa voltando (retomada, 6.5). */
+  constructor(
+    private readonly harness: RoomsHarness,
+    readonly actor: MultiplayerActor = teamActor(),
+  ) {}
+
+  async reserve(roomId: string, generation: number) {
+    const seat = await post<{ seat: { playerSlot: number; reservationId: string } }>(
+      this.harness,
+      `/v1/rooms/${roomId}/seats`,
+      this.actor,
+      { generation },
+    )
+    return seat
+  }
+
+  async join(roomId: string, generation: number) {
+    const seat = await this.reserve(roomId, generation)
+    if (seat.status !== 201) throw new Error(`reserva recusada: ${seat.body.error?.code}`)
+    this.slot = seat.body.seat.playerSlot
+    await this.connect(roomId, generation, seat.body.seat.reservationId)
+    return this
+  }
+
+  async connect(roomId: string, generation: number, reservationId: string) {
+    const connected = await post<{ seat: unknown; upgradeTicket: string }>(
+      this.harness,
+      `/v1/rooms/${roomId}/connect`,
+      this.actor,
+      { generation, reservationId },
+    )
+    if (connected.status !== 201) throw new Error(`conexão recusada: ${connected.body.error?.code}`)
+    const client = createTransportClient(this.harness.endpoint, {
+      headers: gatewayProofHeaders(connected.body.upgradeTicket),
+    })
+    const room = await client.consumeSeatReservation(
+      connected.body.seat as Parameters<typeof client.consumeSeatReservation>[0],
+    )
+    room.reconnection.enabled = false
+    room.onMessage(ROOM_SERVER_MESSAGES.room, (info: RoomInfoMessage) => {
+      this.info = info
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
+      this.snapshots.push(snapshot)
+      this.snapshotTimes.push(performance.now())
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.refused, (refused: RoomRefusedMessage) => {
+      this.refused.push(refused)
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.ack, (ack: { operationId: string }) => {
+      this.acks.push(ack.operationId)
+    })
+    room.onLeave((code: number) => {
+      this.closedWith = code
+    })
+    this.room = room
+    this.closedWith = null
+    return this
+  }
+
+  send(type: string, payload?: unknown) {
+    this.room!.send(type, payload ?? {})
+  }
+
+  get latest(): ConfirmedSnapshot | null {
+    return this.snapshots.at(-1) ?? null
+  }
+}
+
+export async function until(
+  check: () => boolean,
+  message: string,
+  timeoutMs = 10_000,
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (check()) return
+    await Bun.sleep(20)
+  }
+  throw new Error(`Esperava: ${message}`)
+}
+
+/** Espera uma conferência assíncrona (banco, por exemplo) ficar verdadeira. */
+export async function untilAsync(
+  check: () => Promise<boolean>,
+  message: string,
+  timeoutMs = 10_000,
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (await check()) return
+    await Bun.sleep(50)
+  }
+  throw new Error(`Esperava: ${message}`)
+}
+
+export const uuidN = (n: number) => `c0000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+export { randomUUID }

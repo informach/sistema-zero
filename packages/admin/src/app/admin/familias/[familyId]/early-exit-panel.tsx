@@ -5,6 +5,7 @@ import {
   type FamilyEarlyExitOverview,
   FamilyEarlyExitOverviewSchema,
   type FamilyEarlyExitView,
+  type FamilyWorkshopRefundView,
 } from '@sistemazero/core/commerce/family-order'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
@@ -37,6 +38,55 @@ const REFUND_STATE: Record<FamilyEarlyExitView['lines'][number]['refundState'], 
   succeeded: 'Devolvido',
   rejected: 'Não realizada pelo provedor',
   needs_review: 'Para a equipe financeira',
+}
+
+const WORKSHOP_REFUND_STATE: Record<
+  FamilyWorkshopRefundView['state'],
+  { label: string; variant: 'success' | 'muted' | 'warning' }
+> = {
+  requested: { label: 'Pedido registrado', variant: 'warning' },
+  refunding: { label: 'Devolução em andamento', variant: 'warning' },
+  refunded: { label: 'Devolvido', variant: 'success' },
+  review: { label: 'Precisa da equipe financeira: estorne em Pagamentos', variant: 'warning' },
+}
+
+/**
+ * As devoluções de oficina da família: a turma cancelada por não formar e a desistência da turma
+ * exclusiva. O cartão não tem devolução parcial automática no Payments: essas ficam em revisão e a
+ * equipe financeira faz o estorno do pagamento pelo Admin.
+ */
+function WorkshopRefunds({ refunds }: { refunds: readonly FamilyWorkshopRefundView[] }) {
+  if (!refunds.length) return null
+  return (
+    <div className="space-y-2 border-t border-border pt-4">
+      <h3 className="font-semibold">Devoluções de oficina</h3>
+      <ul className="space-y-2">
+        {refunds.map((refund) => {
+          const state = WORKSHOP_REFUND_STATE[refund.state]
+          return (
+            <li
+              key={`${refund.kind}:${refund.orderId}:${refund.componentId}`}
+              className="space-y-1 rounded-lg border border-border p-3 text-sm"
+            >
+              <p className="font-semibold">
+                {refund.kind === 'cancellation'
+                  ? 'Turma cancelada por não juntar o mínimo'
+                  : 'Desistência da turma exclusiva'}{' '}
+                · {formatCents(refund.totalCents)}
+              </p>
+              <Badge variant={state.variant}>{state.label}</Badge>
+              <p className="text-muted-foreground">
+                Devolvido {formatCents(refund.refundedCents)} · atualizado em{' '}
+                {formatDate(refund.updatedAt)}
+                {refund.paymentIds.length ? ` · pagamento ${refund.paymentIds.join(', ')}` : ''}
+              </p>
+              {refund.note ? <p>{refund.note}</p> : null}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
 }
 
 function daysText(memory: { unusedDays: number; purchasedDays: number }) {
@@ -196,6 +246,7 @@ export function EarlyExitPanel({ familyId, canWrite }: { familyId: string; canWr
               </ul>
             </div>
           ) : null}
+          <WorkshopRefunds refunds={state.data.workshopRefunds ?? []} />
         </>
       )}
       {target ? (

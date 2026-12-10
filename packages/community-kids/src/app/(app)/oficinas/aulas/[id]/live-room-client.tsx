@@ -17,7 +17,12 @@ import {
   LiveLessonSkeleton,
   useLiveLesson,
 } from '@sistemazero/member-shell/components/live/use-live-lesson'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import type { LiveLessonSlotProps } from '@sistemazero/member-shell/lib/live/lesson-slot'
+import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { Spinner } from '@sistemazero/ui/spinner'
@@ -29,7 +34,7 @@ import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
-import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
+import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type { LessonCompleteResult, LessonDetailView } from '@/lib/types'
 
 interface Viewer {
@@ -37,6 +42,12 @@ interface Viewer {
   viewerWatermark: string | null
   lessonDraftsEnabled: boolean
   voiceInput: boolean
+  /**
+   * E-7: o "Preciso de ajuda" só na sessão de estudo da criança (em casa, com a conta da família).
+   * No tablet da escola (crachá) o pedido não tem caminho, e no encontro presencial a educadora
+   * está na sala: o botão não aparece.
+   */
+  helpRequests: boolean
   /** A aula lida pela página no servidor (o primeiro quadro já com a aula). */
   initialLesson?: LessonDetailView | null
 }
@@ -49,6 +60,7 @@ export function LiveRoomClient({
   viewerWatermark,
   lessonDraftsEnabled,
   voiceInput,
+  helpRequests,
   initialLesson,
 }: { sessionId: string; initialRoom?: LiveRoomView | null } & Viewer) {
   // Estável: a sala memoriza a aula pelo slot, e um `renderLesson` novo a refaria inteira.
@@ -56,10 +68,17 @@ export function LiveRoomClient({
     (slot: LiveLessonSlotProps) => (
       <KidsLiveLesson
         slot={slot}
-        viewer={{ viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, initialLesson }}
+        viewer={{
+          viewerId,
+          viewerWatermark,
+          lessonDraftsEnabled,
+          voiceInput,
+          helpRequests,
+          initialLesson,
+        }}
       />
     ),
-    [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, initialLesson],
+    [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, helpRequests, initialLesson],
   )
   return (
     <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />
@@ -109,16 +128,33 @@ function KidsLiveLessonPlayer({
   reload(): void
   onSectionChange(posicao: { sectionId: string }): void
 }) {
-  const { viewerId, viewerWatermark, voiceInput, lessonDraftsEnabled } = viewer
+  const { viewerId, viewerWatermark, voiceInput, lessonDraftsEnabled, helpRequests } = viewer
   // Junta os pedidos e espera a atividade ampliada fechar; aqui atualizar é RELER a aula.
   const refreshLesson = useLessonRefresh(reload)
   const learning = useLessonLearning(lesson, viewerId)
+  // C3b: o perfil que a família assumiu da escola guarda no escritor canônico, o mesmo do tablet
+  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula. Revisão do C3b:
+  // antes da admissão (`school_origin_preparing`) nenhum escritor guardaria, então não há nuvem.
+  const draftSource = lesson.lessonDraftSource
+  // Galeria da aula em casa (09/12/2026): o perfil de origem da escola com a fonte em `canonical`
+  // usa a galeria de sempre (o servidor diz, na leitura da aula).
+  const schoolOriginCreationSource = lesson.creationSource
   const lessonDrafts = useMemo(
     () =>
-      lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? lessonDraftCloudFor(viewerId)
+      lessonDraftsEnabled &&
+      viewerId &&
+      typeof window !== 'undefined' &&
+      draftSource !== 'school_origin_preparing'
+        ? draftSource === 'canonical'
+          ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
+          : // Virada, lote V6: `canonical_subject` (o transporte de todo sujeito), `migrating` (a
+            // nuvem da pausa) ou nada (a nuvem V1 de sempre, `lessonDraftCloudFor`).
+            lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+              lessonId: lesson.id,
+              viewerId,
+            })
         : null,
-    [lessonDraftsEnabled, viewerId],
+    [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
   const requirements = lessonCompletionRequirements({
     ...lesson,
@@ -161,10 +197,18 @@ function KidsLiveLessonPlayer({
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
+      // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
+      // (revisão do C3b) e a galeria é a da aula (D3); antes da admissão, o editor não abre.
+      // Galeria da aula em casa (09/12/2026): com a fonte em `canonical`, a galeria de sempre.
+      ...schoolOriginLessonPlayer(draftSource, schoolOriginCreationSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       // ⭐ O bloco Estúdio é o projeto AO VIVO (com a ajuda da professora) e publica no Mural.
       liveWorkspace: slot.liveWorkspace ? { ...slot.liveWorkspace, publishToMural: true } : null,
       // A dúvida da criança vai à equipe do encontro (o servidor confere a vaga atual).
-      ...(slot.occurrenceId && !slot.teacher
+      ...(slot.occurrenceId && !slot.teacher && helpRequests
         ? {
             helpRouting: true,
             helpOrigin: { kind: 'workshop_occurrence' as const, occurrenceId: slot.occurrenceId },
@@ -193,8 +237,11 @@ function KidsLiveLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      helpRequests,
       refreshLesson,
       lessonDrafts,
+      draftSource,
+      schoolOriginCreationSource,
     ],
   )
   const completionAction = lesson.completed ? (

@@ -1,4 +1,4 @@
-import { adultMoldaToolAccess } from '@sistemazero/member-shell/lib/adult-molda-tool-access'
+import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { NextResponse } from 'next/server'
 import { getCreativeToolsState } from '@/server/creative-tools'
@@ -29,8 +29,8 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
     ferramenta === 'estudio'
       ? state.studioAvailable
       : ferramenta === 'pinta'
-        ? state.access.pinta === true && state.journey.capabilities.includes('pinta')
-        : state.access.molda === true && state.journey.capabilities.includes('molda')
+        ? state.access.pinta === true && state.tools.capabilities.includes('pinta')
+        : state.access.molda === true && state.tools.capabilities.includes('molda')
   const studioConfig =
     ferramenta === 'estudio' && disponivel
       ? {
@@ -38,8 +38,8 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
           tier: state.tier,
           showExamples: isPrivilegedRole(state.session.role),
           showPythonCreation: state.showPythonCreation,
-          pintaOwned: state.access.pinta === true && state.journey.capabilities.includes('pinta'),
-          moldaOwned: state.access.molda === true && state.journey.capabilities.includes('molda'),
+          pintaOwned: state.access.pinta === true && state.tools.capabilities.includes('pinta'),
+          moldaOwned: state.access.molda === true && state.tools.capabilities.includes('molda'),
           ...(await getAdultCreatorServices()),
         }
       : null
@@ -49,7 +49,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
       ...(disponivel ? { viewerId: state.session.id } : {}),
       ...(disponivel && ferramenta !== 'estudio' ? { studioAvailable: state.studioAvailable } : {}),
       ...(ferramenta === 'molda' && disponivel
-        ? { toolAccess: adultMoldaToolAccess(state.journey) ?? null }
+        ? { toolAccess: moldaToolAccessFromTools(state.tools) ?? null }
         : {}),
       ...(studioConfig ? { studioConfig } : {}),
     },

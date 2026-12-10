@@ -15,6 +15,7 @@ import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { lockInstitutionalSubjectOn } from './institutional-subject-origin'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   learningConversations as conversations,
@@ -66,23 +67,33 @@ export class DrizzleSystemTeamConversationReadRepository
           throw new ContentNotFoundError('Conversa não encontrada.')
         for (const row of initial) assertTarget(row)
         for (const id of [
-          ...new Set([staffId, ...initial.map((row) => row.creatorAccountSnapshotId)]),
+          ...new Set([
+            staffId,
+            ...initial.flatMap((row) =>
+              row.creatorAccountSnapshotId === null ? [] : [row.creatorAccountSnapshotId],
+            ),
+          ]),
         ].sort()) {
           current.assertCurrent()
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${id}`},0))`,
           )
         }
-        const profiles = new Map<string, string>()
+        const profiles = new Map<string, string | null>()
         for (const row of initial.filter((row) => row.subjectKind === 'learner_profile')) {
           const creator = profiles.get(row.subjectId)
-          if (creator && creator !== row.creatorAccountSnapshotId) throw new LearningConflictError()
+          if (profiles.has(row.subjectId) && creator !== row.creatorAccountSnapshotId)
+            throw new LearningConflictError()
           profiles.set(row.subjectId, row.creatorAccountSnapshotId)
         }
         for (const [profileId, creatorAccountSnapshotId] of [...profiles].sort(([a], [b]) =>
           a.localeCompare(b),
         )) {
           current.assertCurrent()
+          if (creatorAccountSnapshotId === null) {
+            await lockInstitutionalSubjectOn(tx, profileId)
+            continue
+          }
           await lockExistingCanonicalLearnerProfile(tx, {
             profileId,
             creatorAccountSnapshotId,

@@ -1,7 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { CourseJourneyRole } from '@sistemazero/core/journey'
 import type { ArtSlotCourseBlock } from '@sistemazero/core/learning'
 import type {
   Course,
@@ -14,6 +13,7 @@ import type {
   LessonBlock,
   Module,
 } from '../course/course'
+import type { CourseDistributionChoice } from '../course/course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from '../course/lesson-block'
 import type { StudioChainCandidate } from '../studio/chain-environment'
 
@@ -22,6 +22,12 @@ import type { StudioChainCandidate } from '../studio/chain-environment'
 export interface CourseFields {
   /** Versão devolvida pelo GET/POST anterior; obrigatória no PATCH para evitar lost updates. */
   version?: number
+  /**
+   * Jornada única (J6): curso da Jornada compartilhada ou específico de um app. AUSENTE: no
+   * CREATE vale a regra do público ("Para quem" criança no Kids vai para o Kids, o resto para o
+   * Família); no UPDATE preserva a atual.
+   */
+  distribution?: CourseDistributionChoice
   slug: string
   title: string
   subtitle: string | null
@@ -42,6 +48,12 @@ export interface CourseFields {
    * currículo do Estúdio em silêncio. `null`/`[]` LIMPA de propósito.
    */
   studioUnlockBlocks?: string[] | null
+  /**
+   * Curso GRAVADO que pode ser usado em turma ao vivo (proposta Família, 08/12/2026), em
+   * `metadata.liveCohortEligible`. AUSENTE preserva; só vale no gravado (o ao vivo já é de turma).
+   * Desmarcar com turma do curso é recusado sob a trava do curso.
+   */
+  liveCohortEligible?: boolean
   status: CourseStatus
   /**
    * Audiência da plataforma. `null` = "não informado": no CREATE vira `adult`;
@@ -74,10 +86,6 @@ export interface CourseFields {
    * no CREATE vira `2d`; no UPDATE **preserva o atual** (régua do `audience`).
    */
   track: CourseTrack | null
-  /** Ausente no PATCH preserva; `null` remove da jornada; número define o slot. */
-  careerSlot?: number | null
-  /** Ausente no PATCH preserva, salvo mudança explícita do slot. */
-  journeyRole?: CourseJourneyRole
   /**
    * Gravado ou ao vivo (14/10/2026). `null` = "não informado": no CREATE vira `recorded`; no
    * UPDATE **preserva a atual** (régua do `audience`). Trocar exige um curso SEM turma.
@@ -148,8 +156,8 @@ export interface ContentAdminRepository {
   createCourse(fields: CourseFields): Promise<Course>
   /**
    * CLONA a árvore completa (curso → módulos → aulas → blocos → anexos) numa
-   * TRANSAÇÃO, para a plataforma destino: o clone nasce `draft`, `careerSlot`
-   * null (a operadora etiqueta depois), `metadata.clonedFrom` = slug de origem;
+   * TRANSAÇÃO, para a plataforma destino: o clone nasce `draft`,
+   * `metadata.clonedFrom` = slug de origem;
    * sortOrders e `is_published` das aulas copiados; anexos apontam os MESMOS
    * storageRefs do R2 (objetos nunca são apagados por cascade — seguro). NÃO
    * copia dado de aluno (conclusões/entregas/ratings/threads). `null` = curso
@@ -162,7 +170,17 @@ export interface ContentAdminRepository {
    * Trocar a `modality` de um curso que já tem turma das oficinas (`live_cohorts` com o
    * `courseId` no documento) → `CourseModalityLockedError`, conferido sob a trava do curso.
    */
-  updateCourse(course: Course): Promise<boolean>
+  /**
+   * `distribution` presente troca a origem e o destino (J6). Sair da Jornada compartilhada é
+   * recusado, sob a trava da fonte curricular, quando o curso está no currículo publicado, é o
+   * canônico de uma equivalência ou foi gerado pela Jornada.
+   */
+  updateCourse(course: Course, distribution?: CourseDistributionChoice): Promise<boolean>
+  /**
+   * Jornada única (J2b-2): o curso já tem fatos de aula gravados (conclusão, posição do vídeo,
+   * entrega, opinião antiga ou download de material)? Com eles, o público não muda.
+   */
+  courseHasLearnerFacts(courseId: string): Promise<boolean>
   deleteCourse(id: string): Promise<boolean>
   /**
    * Aulas publicadas do curso (guard: curso `published` exige ≥1 aula publicada).
@@ -173,13 +191,6 @@ export interface ContentAdminRepository {
     courseId: string,
     opts?: { excludeLessonId?: string; excludeModuleId?: string },
   ): Promise<number>
-  /**
-   * Dos cursos pedidos, quais têm ≥1 aula PUBLICADA com bloco de Estúdio de
-   * vitrine (`showcase.enabled`)? Sem ela o aluno nunca publica no Mural — um
-   * curso obrigatório assim nunca qualifica sua posição na jornada (o painel
-   * usa isso para avisar o operador).
-   */
-  listCourseIdsWithShowcaseBlock(courseIds: string[]): Promise<string[]>
   /**
    * Títulos das aulas PUBLICADAS do curso com bloco de Estúdio ou Pinta (ferramentas que só abrem
    * na sessão de uma criança). Um curso só vira "Para pais" sem nenhuma.

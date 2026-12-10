@@ -1,12 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import type { MoradaHouse } from '@sistemazero/core/morada'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import type {
   MoradaHouseRecord,
   MoradaHouseRepository,
 } from '../../../domain/ports/morada-house-repository.port'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { moradaHouses } from './schema'
 
 export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
@@ -25,7 +26,7 @@ export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
   }
   async compareAndSwap(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     expectedRevision: number,
     house: MoradaHouse,
@@ -39,6 +40,7 @@ export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
           id: randomUUID(),
           userId,
           accountId,
+          ...(await institutionalProfileOriginOn(this.db, userId, accountId)),
           audience,
           house,
           revision: 1,
@@ -52,14 +54,14 @@ export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
     await this.beforeSql()
     const [row] = await this.db
       .update(moradaHouses)
-      // O perfil e o público identificam os dados, como na leitura. A conta vem do
-      // contexto autenticado e corrige o metadado legado que às vezes guardava o perfil.
-      .set({ house, accountId, revision: expectedRevision + 1, updatedAt: now })
+      // The creation origin is immutable, including after a school profile is claimed.
+      .set({ house, revision: expectedRevision + 1, updatedAt: now })
       .where(
         and(
           eq(moradaHouses.userId, userId),
           eq(moradaHouses.audience, audience),
           eq(moradaHouses.revision, expectedRevision),
+          sql`${moradaHouses.accountId} is not distinct from ${accountId}::uuid`,
         ),
       )
       .returning({ house: moradaHouses.house, revision: moradaHouses.revision })

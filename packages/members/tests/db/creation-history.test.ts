@@ -7,10 +7,10 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
+import { CreationSourceMigratingError } from '../../src/domain/creations/creation.errors'
 import {
   CreationHistoryConflictError,
   CreationHistoryUnavailableError,
-  CreationSourceFrozenError,
 } from '../../src/domain/creations/creation-history'
 import type { CreationHistoryAuthorityInput } from '../../src/domain/ports/creation-history-repository.port'
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
@@ -172,7 +172,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('histórico de criações: fonte e pau
           tx.execute(sql`delete from members.creations where false`),
         ),
       )
-      expect(denied).toBeInstanceOf(CreationSourceFrozenError)
+      expect(denied).toBeInstanceOf(CreationSourceMigratingError)
       expect(denied).not.toHaveProperty('cause')
       expect(await db.select().from(creationSourceOperations)).toHaveLength(1)
     } finally {

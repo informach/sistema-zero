@@ -30,6 +30,7 @@ import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { createLearnerSubjectFactory } from '../../src/interfaces/http/learner-subject'
 import { accessRightsInternalRoutes } from '../../src/interfaces/http/routes/access-rights-internal.routes'
 import { activityGuidanceRoutes } from '../../src/interfaces/http/routes/activity-guidance.routes'
+import { activityLearningRoutes } from '../../src/interfaces/http/routes/activity-learning.routes'
 import { activityPlayerRoutes } from '../../src/interfaces/http/routes/activity-player.routes'
 import { openAccessRightsDatabase } from '../db/access-rights-database'
 import { activityLibraryFixture } from './activity-library-fixture'
@@ -224,19 +225,44 @@ export async function openActivityPlayerHarness(
     evaluator: options.evaluator ?? evaluator,
     // Jornada: o acesso de curso é o das aulas (coberto pelas provas delas); aqui um dublê rotulado.
     courses: {
-      findOutline: async (courseId) => [
-        {
-          lessons: (journeyCourses.get(courseId) ?? []).map((id) => ({ id })),
-        } as never,
-      ],
+      findOutline: async (courseId) => {
+        const id = randomUUID()
+        return [
+          {
+            id,
+            courseId,
+            title: 'Módulo da fixture',
+            summary: null,
+            sortOrder: 0,
+            lessons: (journeyCourses.get(courseId) ?? []).map((lessonId, index) => ({
+              id: lessonId,
+              moduleId: id,
+              courseId,
+              slug: `aula-${index}`,
+              title: `Aula ${index}`,
+              sortOrder: index,
+              estimatedMinutes: null,
+              isPublished: true,
+            })),
+          },
+        ]
+      },
     },
-    structures: {
-      getStructure: async () => ({ revision: 'estrutura-1', sections: [] }),
-    },
-    courseAccess: {
-      requireById: async (_account, courseId) => {
+    structures: { getStructure: async () => ({ revision: 'estrutura-1', sections: [] }) },
+    journeyAuthority: {
+      authorize: async (input, courseId) => {
         if (!journeyCourses.has(courseId)) throw new Error('Curso sem acesso')
-        return {} as never
+        const context = await input.subject.storage.resolve()
+        if (context.kind !== 'learner_profile')
+          throw new Error('A fixture exige uma sessão de estudo.')
+        const deadline = Date.parse(context.scope.validUntil)
+        return {
+          context,
+          assertCurrent: () => {
+            if (clock().getTime() >= deadline) throw new Error('A janela da fixture venceu.')
+            return clock().getTime()
+          },
+        }
       },
     },
     guardianAuthority: createGuardianAuthorizationHttpGateway({
@@ -252,6 +278,7 @@ export async function openActivityPlayerHarness(
       return body
     })
     .use(activityPlayerRoutes(player.httpDeps.activityPlayer))
+    .use(activityLearningRoutes(player.httpDeps.activityLearning))
     .use(activityGuidanceRoutes(player.httpDeps.activityGuidance))
 
   /** Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. */
@@ -328,10 +355,10 @@ export async function openActivityPlayerHarness(
   const parentHeaders = (parent: Parent): Record<string, string> => ({
     'x-internal-token': P111_INTERNAL_TOKEN,
     'x-auth-user-status': 'active',
-    'x-auth-kids-context': 'parent',
     'x-auth-user-id': parent.userId,
     'x-auth-session-expires-at': new Date(clock().getTime() + 60_000).toISOString(),
-    'x-auth-kids-session-id': parent.sessionId,
+    // O responsável age pela sessão regular do Família (a adulta do Kids saiu na camada 3).
+    'x-auth-regular-session-id': parent.sessionId,
     'content-type': 'application/json',
   })
 
@@ -346,6 +373,25 @@ export async function openActivityPlayerHarness(
       error?: { code: string; message: string }
     }
   }> {
+    // P1-11 F2: como o BFF, o commit do projeto da tentativa leva a licença do pedido da chave.
+    // Os testes que mandam o próprio `permit` (ou nenhum hash) passam direto.
+    if (
+      method === 'POST' &&
+      /^\/members\/activity-attempts\/[0-9a-f-]{36}\/projects\/[0-9a-f-]{36}$/.test(path) &&
+      body &&
+      typeof body === 'object' &&
+      !('permit' in body) &&
+      typeof (body as { sha256?: unknown }).sha256 === 'string'
+    ) {
+      const key = await app.handle(
+        new Request(`http://members.test${path}/key/${(body as { sha256: string }).sha256}`, {
+          method: 'GET',
+          headers,
+        }),
+      )
+      const permit = key.status === 200 ? ((await key.json()) as Record<string, unknown>) : null
+      if (permit && typeof permit.permitId === 'string') body = { ...body, permit }
+    }
     const response = await app.handle(
       new Request(`http://members.test${path}`, {
         method,

@@ -589,6 +589,20 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(noMeta.thread.studioMeta).toBeNull()
   })
 
+  test('studio: extensão ainda em construção (Multiplayer) não vira post', async () => {
+    const refused = await publishStudioRequest(
+      ctx.app,
+      jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
+        headers: child(randomUUID()),
+        body: studioBody({
+          studioMeta: { pro: false, extensions: ['game-2d', 'multiplayer'] },
+        }),
+      }),
+    )
+    expect(refused.status).toBe(400)
+    expect(JSON.stringify(await refused.json())).toContain('ainda está em construção')
+  })
+
   test('studio-play: só valida playId enquanto o post está visível', async () => {
     let playId = '55555555-5555-5555-5555-555555555555'
     const create = await publishStudioRequest(
@@ -792,6 +806,59 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(thread.playId).not.toBe('66666666-6666-6666-6666-666666666666')
   })
 
+  test('C4: standalone na sessão de perfil confere a posse do PERFIL (o perfil da escola não herda a conta)', async () => {
+    const accountId = randomUUID(),
+      learnerId = randomUUID()
+    ownsStudio(accountId)
+    const headers = { ...child(learnerId), 'x-auth-account-id': accountId }
+    const publish = () =>
+      publishStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers,
+          body: standaloneBody(),
+        }),
+      )
+    const ok = await publish()
+    expect(ok.status).toBe(200)
+    expect(ctx.members.profileCalls.includes(learnerId)).toBe(true)
+    // A leitura do perfil fora do ar fecha (nunca cai na conta).
+    ctx.members.failingProfiles.add(learnerId)
+    expect((await publish()).status).toBe(403)
+    ctx.members.failingProfiles.delete(learnerId)
+    // O perfil legado (o id é o da conta) segue publicando pela conta.
+    const legacy = await publishStudioRequest(
+      ctx.app,
+      jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+        headers: child(accountId),
+        body: standaloneBody(),
+      }),
+    )
+    expect(legacy.status).toBe(200)
+  })
+
+  test('revisão do C4: a publicação simples de um perfil Kids não depende da chave dos pais do Clube', async () => {
+    const accountId = randomUUID(),
+      learnerId = randomUUID()
+    ownsStudio(accountId)
+    // A leitura da chave dos pais está fora do ar para este perfil: o Estúdio sem desafio não a pede.
+    ctx.members.failingClubeReads.add(learnerId)
+    try {
+      const res = await publishStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers: { ...child(learnerId), 'x-auth-account-id': accountId },
+          body: standaloneBody(),
+        }),
+      )
+      expect(res.status).toBe(200)
+      // O carry-over do S01 continua: a posse foi conferida no perfil.
+      expect(ctx.members.profileCalls.includes(learnerId)).toBe(true)
+    } finally {
+      ctx.members.failingClubeReads.delete(learnerId)
+    }
+  })
+
   test('standalone: visitante com Estúdio separado ainda precisa assinar para publicar no Mural', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(
@@ -964,8 +1031,9 @@ describe('vitrine (Mural dos Criadores)', () => {
           headers: { 'x-internal-token': INTERNAL },
         }),
       )
-    // Achados 1 e 2 do Hub: a publicação do Estúdio livre grava o vínculo do autor, e o `/jogar`
-    // devolve o apelido público do perfil ('Sofia' na fonte), não mais o "Criador(a)" genérico.
+    // Desde os achados 1 e 2 do Hub (aec64adb11), a publicação do Estúdio livre grava o vínculo do
+    // sujeito na mesma transação do tópico: com o vínculo, o `/jogar` devolve o apelido público do
+    // perfil ('Sofia' na fonte), nunca o nome do snapshot.
     const named = { visible: true, authorDisplayName: 'Sofia' }
     expect(ctx.members.publicIdentities.get(accountId)?.publicNickname).toBe('Sofia')
     expect(await (await resolve('?count=1')).json()).toEqual(named)

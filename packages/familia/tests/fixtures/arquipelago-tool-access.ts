@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test'
+import type { CreatorCapability, LearnerToolsView } from '@sistemazero/core/creator-tools'
 
 let avatarSession: { id: string; act?: object } | null = null
 
@@ -8,7 +9,7 @@ let state:
       kind: 'ready'
       session: { id: string; role?: string; act?: object }
       access: { pinta: boolean; molda: boolean }
-      journey: { capabilities: string[] }
+      tools: LearnerToolsView & { capabilities: CreatorCapability[] }
       studioAvailable: boolean
       tier: object
       showPythonCreation: boolean
@@ -33,7 +34,7 @@ test('avatar adulto exige sessão, independe dos produtos criativos e recusa sup
   expect(await (await requisitar('avatar')).json()).toEqual({ situacao: 'bloqueada' })
   avatarSession = null
 })
-test('respeita produto, jornada, paleta e indisponibilidade da comunidade adulta', async () => {
+test('respeita produto, ferramentas da faixa, paleta e indisponibilidade da comunidade adulta', async () => {
   expect((await requisitar('pinta')).status).toBe(503)
   expect((await requisitar('inexistente')).status).toBe(404)
   state = { kind: 'readonly' }
@@ -42,7 +43,7 @@ test('respeita produto, jornada, paleta e indisponibilidade da comunidade adulta
     kind: 'ready',
     session: { id: 'adulto' },
     access: { pinta: true, molda: true },
-    journey: { capabilities: ['pinta'] },
+    tools: { band: 'realizador', capabilities: ['pinta'], upcoming: [], catalog: 'earned' },
     studioAvailable: false,
     tier: { freeStudio: true },
     showPythonCreation: false,
@@ -53,7 +54,7 @@ test('respeita produto, jornada, paleta e indisponibilidade da comunidade adulta
     studioAvailable: false,
   })
   expect(await (await requisitar('molda')).json()).toEqual({ situacao: 'bloqueada' })
-  state.journey.capabilities.push('molda')
+  state.tools.capabilities.push('molda', 'molda-intermediate', 'molda-professional')
   expect(await (await requisitar('molda')).json()).toEqual({
     situacao: 'disponivel',
     viewerId: 'adulto',

@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { buildWorkspaceStateFromIR } from '#blockly'
 import { type InstalledExtension, isCategoryAllowed, type LearningProfile } from '#core'
@@ -7,6 +7,7 @@ import {
   type ExtensionDefinition,
   type ExtensionExample,
   extensionMinLevel,
+  isOfferedInExtensionStore,
   loadExtensionDocs,
   loadExtensionExampleCatalogs,
 } from '#extensions'
@@ -19,6 +20,7 @@ import {
   type CoreExampleSummary,
   loadCoreExample,
 } from '../../examples/coreCatalog'
+import { findExtensionConflict } from '../../extensions/compatibility'
 import {
   countExtensionBlocksInProject,
   installExtension,
@@ -29,7 +31,13 @@ import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useSettingsStore } from '../../state/settingsStore'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioExamplesVisible } from '../../studio/examples-visibility'
+import {
+  isJavaScriptExtensionOffered,
+  javaScriptExtensionPresentationGroups,
+} from '../../studio/extension-presentation'
 import { useT } from '../../studio/i18n'
+import { useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
+import { unavailableJavaScriptStarterBlocks } from '../../studio/starter-blocks'
 import { renderLessonMarkdown } from '../layout/lessonMarkdown'
 
 export interface ExtensionsPanelProps {
@@ -41,9 +49,10 @@ const EMPTY_INSTALLED_EXTENSIONS: InstalledExtension[] = []
 
 export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProps): JSX.Element {
   const t = useT()
-  const { hasProject, installedExtensions } = useProjectStore(
+  const { hasProject, projectId, installedExtensions } = useProjectStore(
     useShallow((s) => ({
       hasProject: Boolean(s.project),
+      projectId: s.project?.id ?? null,
       installedExtensions: s.project?.installedExtensions ?? EMPTY_INSTALLED_EXTENSIONS,
     })),
   )
@@ -52,6 +61,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
   // Exemplos prontos são material de teste do admin (podem estar desatualizados):
   // só aparecem quando o host libera (playground). Ver examples-visibility.ts.
   const showExamples = useStudioExamplesVisible()
+  const multiplayerLab = useStudioMultiplayerLab()
   const [pendingRemoval, setPendingRemoval] = useState<{ id: string; count: number } | null>(null)
   // "📖 Saiba mais": o resumo do manifest abre na hora; extensões grandes
   // substituem pelo manual lazy. UM aberto por vez mantém o modal curto.
@@ -68,6 +78,8 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
   const [examplesAttempt, setExamplesAttempt] = useState(0)
   const [coreExampleLoading, setCoreExampleLoading] = useState<string | null>(null)
   const [coreExampleError, setCoreExampleError] = useState(false)
+  const [exampleRefusal, setExampleRefusal] = useState<string | null>(null)
+  const [moreFor, setMoreFor] = useState<string | null>(null)
 
   // Nível de aprendizado (mesma fonte da paleta no BlocklyPanel): não adianta
   // OFERECER p/ instalar uma extensão cujos blocos o nível atual nem mostra —
@@ -75,6 +87,8 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
   // pareceria um bug. Some da lista de instalar; se por algum motivo já estiver
   // instalada (aula/legado), continua visível p/ poder REMOVER.
   const learning = useStudioConfig().learning
+  const currentLearning = useRef(learning)
+  currentLearning.current = learning
   const revealAdvanced = useSettingsStore((s) => s.revealAdvanced)
   const profile = useMemo<LearningProfile>(
     () => ({
@@ -136,8 +150,38 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
       </Modal>
     )
   const installedIds = new Set(installedExtensions.map((e) => e.id))
+  const candidates = OFFICIAL_CATALOG.filter((ext) =>
+    isOfferedInExtensionStore(ext, {
+      installed: installedIds.has(ext.manifest.id),
+      unlistedAllowed: multiplayerLab && ext.manifest.id === 'multiplayer',
+      allowedForProfile:
+        (learning.allowExtensions === undefined ||
+          learning.allowExtensions.includes(ext.manifest.id)) &&
+        isCategoryAllowed(ext.blockly.toolboxCategory.name, extensionMinLevel(ext), profile),
+    }),
+  )
+  const groups = javaScriptExtensionPresentationGroups(
+    candidates.map((ext) => ext.manifest.id),
+    learning.extensionPresentation,
+    [...installedIds],
+  )
+  const presentationKey = JSON.stringify([projectId, learning.extensionPresentation])
+  const showMore =
+    learning.extensionPresentation?.detail === 'expanded' || moreFor === presentationKey
+  const visibleIds = new Set(showMore ? groups.allIds : groups.initialIds)
 
-  const handleInstall = (ext: ExtensionDefinition) => installExtension(ext, projectStoreApi)
+  const handleInstall = (ext: ExtensionDefinition) => {
+    if (
+      !groups.offeredIds.includes(ext.manifest.id) ||
+      !isJavaScriptExtensionOffered(
+        ext.manifest.id,
+        learning.allowExtensions,
+        learning.extensionPresentation,
+      )
+    )
+      return
+    installExtension(ext, projectStoreApi)
+  }
 
   const handleRemoveClick = (extId: string) => {
     const project = javaScriptProject(projectStoreApi.getState().project)
@@ -187,10 +231,37 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
     const isInstalled = project.installedExtensions.some(
       (extension) => extension.id === ext.manifest.id,
     )
+    if (
+      (!isInstalled && !groups.offeredIds.includes(ext.manifest.id)) ||
+      (learning.allowExtensions !== undefined &&
+        !learning.allowExtensions.includes(ext.manifest.id))
+    )
+      return
+    if (
+      !isInstalled &&
+      findExtensionConflict(
+        { id: ext.manifest.id, conflictsWith: ext.conflictsWith },
+        project.installedExtensions.map((installed) => ({
+          id: installed.id,
+          conflictsWith: OFFICIAL_CATALOG.find(
+            (candidate) => candidate.manifest.id === installed.id,
+          )?.conflictsWith,
+        })),
+      )
+    ) {
+      setExampleRefusal('Este modelo usa outro motor. Crie um projeto novo para experimentá-lo.')
+      return
+    }
+    const blocksState = buildWorkspaceStateFromIR(example.ir)
+    if (unavailableJavaScriptStarterBlocks(blocksState, learning.grantedBlockIds).length > 0) {
+      setExampleRefusal('Este modelo usa blocos que você ainda não conquistou.')
+      return
+    }
+    setExampleRefusal(null)
     if (!isInstalled) registerExtension(ext)
     applyProjectState({
       ir: example.ir,
-      blocksState: buildWorkspaceStateFromIR(example.ir),
+      blocksState,
       installedExtensions: isInstalled
         ? project.installedExtensions
         : [
@@ -225,9 +296,18 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
     try {
       const example = await loadCoreExample(summary.name)
       if (projectStoreApi.getState().project !== project) return
+      const blocksState = buildWorkspaceStateFromIR(example.ir, example.workspaceOptions)
+      if (
+        unavailableJavaScriptStarterBlocks(blocksState, currentLearning.current.grantedBlockIds)
+          .length > 0
+      ) {
+        setExampleRefusal('Este modelo usa blocos que você ainda não conquistou.')
+        return
+      }
+      setExampleRefusal(null)
       applyProjectState({
         ir: example.ir,
-        blocksState: buildWorkspaceStateFromIR(example.ir, example.workspaceOptions),
+        blocksState,
         installedExtensions: project.installedExtensions,
         files: generateProjectFiles({ ir: example.ir, projectName: project.name }),
       })
@@ -265,6 +345,11 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
         }
       >
         <p className="mb-3 text-xs italic text-sz-fg-mute">{t('extensions.officialOnly')}</p>
+        {exampleRefusal ? (
+          <p role="alert" className="mb-3 text-sm text-sz-error">
+            {exampleRefusal}
+          </p>
+        ) : null}
         {showExamples && examplesStatus === 'loading' && (
           <p role="status" aria-live="polite" className="mb-3 text-xs text-sz-fg-soft">
             {t('extensions.examplesLoading')}
@@ -286,150 +371,153 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
           </div>
         )}
         <ul className="space-y-3">
-          {OFFICIAL_CATALOG.filter(
-            (ext) =>
-              installedIds.has(ext.manifest.id) ||
-              ((learning.allowExtensions === undefined ||
-                learning.allowExtensions.includes(ext.manifest.id)) &&
-                isCategoryAllowed(
-                  ext.blockly.toolboxCategory.name,
-                  extensionMinLevel(ext),
-                  profile,
-                )),
-          ).map((ext) => {
-            const installed = installedIds.has(ext.manifest.id)
-            const conflictId = ext.conflictsWith?.find((id) => installedIds.has(id))
-            const conflictName = OFFICIAL_CATALOG.find((item) => item.manifest.id === conflictId)
-              ?.manifest.name
-            const docsOpen = docsOpenId === ext.manifest.id
-            const loadedDocs = docsByExtension[ext.manifest.id]
-            const docsError = docsErrors[ext.manifest.id] === true
-            const docsLoading = Boolean(ext.documentation) && loadedDocs === undefined && !docsError
-            const docsToRender = loadedDocs ?? ext.manifest.docs
-            return (
-              <li
-                key={ext.manifest.id}
-                className="rounded-md border border-sz-border bg-sz-panel-soft p-3"
-              >
-                {/* Linha única: identidade à esquerda, ação à direita (card enxuto). */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <strong className="truncate text-sm text-sz-fg">{ext.manifest.name}</strong>
-                    <span className="shrink-0 text-xs text-sz-fg-mute">
-                      v{ext.manifest.version}
-                    </span>
-                    {installed && <Badge tone="success">{t('extensions.installed')}</Badge>}
-                  </div>
-                  <div className="shrink-0">
-                    {installed ? (
-                      <Button
-                        variant="danger"
-                        size="sm"
-                        onClick={() => handleRemoveClick(ext.manifest.id)}
-                      >
-                        {t('extensions.remove')}
-                      </Button>
-                    ) : (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        disabled={Boolean(conflictId)}
-                        title={
-                          conflictName
-                            ? `Remova ${conflictName} antes de instalar ${ext.manifest.name}.`
-                            : undefined
-                        }
-                        onClick={() => handleInstall(ext)}
-                      >
-                        {t('extensions.install')}
-                      </Button>
-                    )}
-                  </div>
-                </div>
-                {!installed && conflictName && (
-                  <p className="mt-2 text-xs text-sz-warning">
-                    Para instalar {ext.manifest.name}, remova {conflictName}: as duas extensões
-                    controlam a mesma tela.
-                  </p>
-                )}
-                <p className="mt-1 line-clamp-2 text-xs text-sz-fg-soft">
-                  {ext.manifest.description}
-                </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                  <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
-                    {t('extensions.permissions')}:
-                  </span>
-                  {ext.manifest.permissions.map((p) => (
-                    <Badge key={p} tone="accent">
-                      {p}
-                    </Badge>
-                  ))}
-                  {(ext.manifest.docs.trim().length > 0 || ext.documentation) && (
-                    <button
-                      type="button"
-                      aria-expanded={docsOpen}
-                      className="ml-auto shrink-0 text-xs font-medium text-sz-accent hover:underline"
-                      onClick={() => setDocsOpenId(docsOpen ? null : ext.manifest.id)}
-                    >
-                      {docsOpen ? t('extensions.docsHide') : t('extensions.docsShow')}
-                    </button>
-                  )}
-                </div>
-                {docsOpen && (
-                  <div className="mt-2 flex max-h-[40vh] flex-col gap-2 overflow-y-auto rounded border border-sz-border bg-sz-panel p-3 text-xs text-sz-fg-soft">
-                    <div
-                      // biome-ignore lint/security/noDangerouslySetInnerHtml: HTML saneado por renderLessonMarkdown (escape-first + subconjunto seguro)
-                      dangerouslySetInnerHTML={{ __html: renderLessonMarkdown(docsToRender) }}
-                    />
-                    {docsLoading && (
-                      <p role="status" className="text-sz-fg-mute">
-                        {t('extensions.docsLoading')}
-                      </p>
-                    )}
-                    {docsError && (
-                      <div
-                        role="alert"
-                        className="flex items-center justify-between gap-2 text-sz-error"
-                      >
-                        <span>{t('extensions.docsError')}</span>
+          {candidates
+            .filter((ext) => visibleIds.has(ext.manifest.id))
+            .map((ext) => {
+              const installed = installedIds.has(ext.manifest.id)
+              const conflictId = ext.conflictsWith?.find((id) => installedIds.has(id))
+              const conflictName = OFFICIAL_CATALOG.find((item) => item.manifest.id === conflictId)
+                ?.manifest.name
+              const docsOpen = docsOpenId === ext.manifest.id
+              const loadedDocs = docsByExtension[ext.manifest.id]
+              const docsError = docsErrors[ext.manifest.id] === true
+              const docsLoading =
+                Boolean(ext.documentation) && loadedDocs === undefined && !docsError
+              const docsToRender = loadedDocs ?? ext.manifest.docs
+              return (
+                <li
+                  key={ext.manifest.id}
+                  className="rounded-md border border-sz-border bg-sz-panel-soft p-3"
+                >
+                  {/* Linha única: identidade à esquerda, ação à direita (card enxuto). */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                      <strong className="truncate text-sm text-sz-fg">{ext.manifest.name}</strong>
+                      <span className="shrink-0 text-xs text-sz-fg-mute">
+                        v{ext.manifest.version}
+                      </span>
+                      {installed && <Badge tone="success">{t('extensions.installed')}</Badge>}
+                    </div>
+                    <div className="shrink-0">
+                      {installed ? (
                         <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => handleRemoveClick(ext.manifest.id)}
+                        >
+                          {t('extensions.remove')}
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          disabled={Boolean(conflictId)}
+                          title={
+                            conflictName
+                              ? `Remova ${conflictName} antes de instalar ${ext.manifest.name}.`
+                              : undefined
+                          }
+                          onClick={() => handleInstall(ext)}
+                        >
+                          {t('extensions.install')}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                  {!installed && conflictName && (
+                    <p className="mt-2 text-xs text-sz-warning">
+                      Para instalar {ext.manifest.name}, remova {conflictName}: as duas extensões
+                      controlam a mesma tela.
+                    </p>
+                  )}
+                  <p className="mt-1 line-clamp-2 text-xs text-sz-fg-soft">
+                    {ext.manifest.description}
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                    <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
+                      {t('extensions.permissions')}:
+                    </span>
+                    {ext.manifest.permissions.map((p) => (
+                      <Badge key={p} tone="accent">
+                        {p}
+                      </Badge>
+                    ))}
+                    {(ext.manifest.docs.trim().length > 0 || ext.documentation) && (
+                      <button
+                        type="button"
+                        aria-expanded={docsOpen}
+                        className="ml-auto shrink-0 text-xs font-medium text-sz-accent hover:underline"
+                        onClick={() => setDocsOpenId(docsOpen ? null : ext.manifest.id)}
+                      >
+                        {docsOpen ? t('extensions.docsHide') : t('extensions.docsShow')}
+                      </button>
+                    )}
+                  </div>
+                  {docsOpen && (
+                    <div className="mt-2 flex max-h-[40vh] flex-col gap-2 overflow-y-auto rounded border border-sz-border bg-sz-panel p-3 text-xs text-sz-fg-soft">
+                      <div
+                        // biome-ignore lint/security/noDangerouslySetInnerHtml: HTML saneado por renderLessonMarkdown (escape-first + subconjunto seguro)
+                        dangerouslySetInnerHTML={{ __html: renderLessonMarkdown(docsToRender) }}
+                      />
+                      {docsLoading && (
+                        <p role="status" className="text-sz-fg-mute">
+                          {t('extensions.docsLoading')}
+                        </p>
+                      )}
+                      {docsError && (
+                        <div
+                          role="alert"
+                          className="flex items-center justify-between gap-2 text-sz-error"
+                        >
+                          <span>{t('extensions.docsError')}</span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setDocsErrors((current) => ({
+                                ...current,
+                                [ext.manifest.id]: false,
+                              }))
+                              setDocsAttempt((attempt) => attempt + 1)
+                            }}
+                          >
+                            {t('extensions.docsRetry')}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {showExamples && (examplesByExtension[ext.manifest.id]?.length ?? 0) > 0 && (
+                    <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-sz-border pt-2">
+                      <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
+                        {t('extensions.loadExample')}:
+                      </span>
+                      {examplesByExtension[ext.manifest.id]?.map((example, i) => (
+                        <Button
+                          key={example.name}
                           variant="ghost"
                           size="sm"
-                          onClick={() => {
-                            setDocsErrors((current) => ({
-                              ...current,
-                              [ext.manifest.id]: false,
-                            }))
-                            setDocsAttempt((attempt) => attempt + 1)
-                          }}
+                          onClick={() => handleLoadExample(ext, i)}
                         >
-                          {t('extensions.docsRetry')}
+                          {example.name}
                         </Button>
-                      </div>
-                    )}
-                  </div>
-                )}
-                {showExamples && (examplesByExtension[ext.manifest.id]?.length ?? 0) > 0 && (
-                  <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-sz-border pt-2">
-                    <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
-                      {t('extensions.loadExample')}:
-                    </span>
-                    {examplesByExtension[ext.manifest.id]?.map((example, i) => (
-                      <Button
-                        key={example.name}
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleLoadExample(ext, i)}
-                      >
-                        {example.name}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-              </li>
-            )
-          })}
+                      ))}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
         </ul>
+        {learning.extensionPresentation && groups.additionalIds.length > 0 && !showMore ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setMoreFor(presentationKey)}
+            aria-expanded={false}
+          >
+            Mais criações
+          </Button>
+        ) : null}
 
         {showExamples && CORE_EXAMPLE_SUMMARIES.length > 0 && (
           <div className="mt-5">

@@ -167,12 +167,10 @@ describe('trava da publicação no curso', () => {
     const seeded = seedSampleCourse(ctx.courses, 'curso-sem-esteira', 'draft')
     const { service } = setup()
     const course = ctx.courses.courses.find((candidate) => candidate.id === seeded.courseId)!
-    const updated = await new CourseAdminService(
-      ctx.courses,
-      ctx.courses,
-      async () => false,
-      service,
-    ).update(course.id, { ...course, salesPageUrl: null, status: 'published' })
+    const updated = await new CourseAdminService(ctx.courses, ctx.courses, service).update(
+      course.id,
+      { ...course, salesPageUrl: null, status: 'published' },
+    )
     expect(updated.status).toBe('published')
   })
 
@@ -187,7 +185,7 @@ describe('trava da publicação no curso', () => {
       target: { kind: 'course', id: seeded.courseId },
     })
     const course = ctx.courses.courses.find((candidate) => candidate.id === seeded.courseId)!
-    const admin = new CourseAdminService(ctx.courses, ctx.courses, async () => false, service)
+    const admin = new CourseAdminService(ctx.courses, ctx.courses, service)
     const fields = { ...course, salesPageUrl: null, status: 'published' as const }
     await expect(admin.update(course.id, fields)).rejects.toMatchObject({
       code: 'EDITORIAL_NOT_QUALIFIED',

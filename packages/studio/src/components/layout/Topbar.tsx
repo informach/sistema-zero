@@ -1,3 +1,11 @@
+import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import type { JSX } from 'react'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -164,7 +172,22 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const share = useStudioShare()
   const tutor = useStudioTutor()
   // Motivo p/ desabilitar o Compartilhar (ex.: "envie ao professor primeiro"); null = ok.
-  const shareDisabledReason = useStudioShareDisabledReason()
+  const hostShareDisabledReason = useStudioShareDisabledReason()
+  // Extensão ainda em construção (Multiplayer, 06/12/2026): o servidor recusa publicar; o botão
+  // já diz por quê, antes de a equipe preencher o diálogo.
+  const usesUnreleasedExtension = useProjectStore((s) =>
+    studioProjectUsesUnreleasedExtension(s.project),
+  )
+  // Fala gravada pela criança (proteção do menor, 07/12/2026): o servidor recusa tornar público; o
+  // botão já diz por quê e volta sozinho quando as falas gravadas saem do projeto.
+  const hasRecordedVoice = useProjectStore((s) => studioProjectHasRecordedVoice(s.project))
+  const shareDisabledReason =
+    hostShareDisabledReason ??
+    (usesUnreleasedExtension
+      ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
+      : hasRecordedVoice
+        ? STUDIO_RECORDED_VOICE_REFUSAL
+        : null)
   // "Trazer o que eu enviei" (Estúdio da aula) — null = host não passou o callback.
   const onCloudSync = useStudioCloudSync()
   // Botão do menu lateral + selo "Guardado na sua conta" do host (community-kids); null fora dele.
@@ -373,7 +396,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const behaviors: Partial<Record<StudioMenuItemId, MenuItemBehavior>> = {}
 
   // Abaixo de `STUDIO_BAR_UNDO_MIN_PX` desfazer e refazer não cabem na barra: moram no "⋯".
-  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX
+  // Faísca: o Desfazer fica sempre à vista (a faixa não tem o menu ⋯).
+  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX && !config.faisca
   if (undoRedo && undoInMenu) {
     for (const item of undoRedoMenuItems(undoRedo, t)) {
       behaviors[item.id] = {
@@ -592,7 +616,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
         ) : null}
 
         <div className="sz-bar__end">
-          {projectKind !== 'pro' && availableModes.length > 0 ? (
+          {/* Faísca: sem Ponte (só Blocos) e sem Zappy, que a faixa não tem; sem o menu ⋯. */}
+          {projectKind !== 'pro' && availableModes.length > 0 && !config.faisca ? (
             <ModeSegment
               modes={availableModes}
               active={projectMode}
@@ -600,7 +625,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
               iconOnly={iconOnly}
             />
           ) : null}
-          {tutor.config ? (
+          {tutor.config && !config.faisca ? (
             <button
               type="button"
               aria-label={tutor.open ? 'Fechar Zappy' : 'Abrir Zappy'}
@@ -615,7 +640,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             </button>
           ) : null}
           {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
-          {sections.length > 0 ? (
+          {sections.length > 0 && !config.faisca ? (
             <Menu
               trigger={<IconMore size={18} />}
               label={t('topbar.more')}

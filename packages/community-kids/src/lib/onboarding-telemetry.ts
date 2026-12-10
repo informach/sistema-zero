@@ -1,31 +1,19 @@
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { GUIDE_VERSION, PARENT_ACCESS_GUIDE_VERSION } from '@/lib/guide'
+import { GUIDE_VERSION } from '@/lib/guide'
 
-export const ONBOARDING_AUDIENCES = ['parent', 'child'] as const
+/** Só a criança: o guia dos pais saiu do Kids (camada 3 do corte da área dos pais). */
+export const ONBOARDING_AUDIENCES = ['child'] as const
+/** As ações e os passos do guia da criança (os do guia dos pais saíram na camada 3b do corte). */
 export const ONBOARDING_ACTIONS = [
   'welcome_opened',
   'welcome_completed',
   'welcome_dismissed',
-  'tour_skipped',
   'guide_reopened',
   'step_completed',
   'step_deferred',
   'cta_clicked',
-  'profile_created',
-  'tour_completed',
-  /** A família passou a ter uma autorização viva enquanto o responsável estava na tela. */
-  'access_prepared',
 ] as const
-/** `course`: o guia de quem comprou só um curso para pais (15/11/2026). */
-export const ONBOARDING_STEPS = [
-  'welcome',
-  'avatar',
-  'start',
-  'profile',
-  'tile',
-  'access',
-  'course',
-] as const
+export const ONBOARDING_STEPS = ['welcome', 'avatar', 'start'] as const
 
 export type OnboardingAudience = (typeof ONBOARDING_AUDIENCES)[number]
 export type OnboardingAction = (typeof ONBOARDING_ACTIONS)[number]
@@ -41,7 +29,7 @@ export interface OnboardingEvent {
 export function trackOnboardingEvent(event: OnboardingEvent): void {
   if (typeof window === 'undefined') return
   const body = JSON.stringify({
-    version: event.audience === 'parent' ? PARENT_ACCESS_GUIDE_VERSION : GUIDE_VERSION,
+    version: GUIDE_VERSION,
     ...event,
   })
   void fetch('/api/onboarding/events', {

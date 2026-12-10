@@ -4,37 +4,45 @@ import type {
   GuardianCoverageResponse,
   LearnerAccessDecisionRequest,
 } from '@sistemazero/core/access-rights'
+import {
+  MISSAO_SABER_SKILL_NAMESPACE,
+  missaoSaberSkillLabel,
+} from '@sistemazero/core/activity-learning'
 import type { Logger } from '@sistemazero/core/logging'
-import type { CheckAccessService } from './application/access/check-access.service'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import {
   ActivityAttemptService,
   type ActivityObjectiveEvaluator,
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
+import { ActivityLearningService } from './application/activity-attempts/activity-learning.service'
 import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityDemoNoticeService } from './application/activity-guidance/activity-demo-notice.service'
 import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
+import type { JourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
 import { SharedLearningService } from './application/shared-learning/shared-learning.service'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
+import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
 import { DrizzleActivityDemoNoticeRepository } from './infrastructure/persistence/drizzle/activity-demo-notice.repository'
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityDemoRepository } from './infrastructure/persistence/drizzle/activity-demos.repository'
+import { DrizzleActivityLearningRepository } from './infrastructure/persistence/drizzle/activity-learning.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleActivityMeasurementRepository } from './infrastructure/persistence/drizzle/activity-measurements.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
 import type { ActivityGuidanceRoutesDeps } from './interfaces/http/routes/activity-guidance.routes'
+import type { activityLearningRoutes } from './interfaces/http/routes/activity-learning.routes'
 import type { ActivityPlayerRoutesDeps } from './interfaces/http/routes/activity-player.routes'
 
 /**
@@ -60,7 +68,7 @@ export function createActivityPlayer(input: {
   evaluator: ActivityObjectiveEvaluator | null
   courses: Pick<CourseRepository, 'findOutline'>
   structures: Pick<LearningRepository, 'getStructure'>
-  courseAccess: Pick<CheckAccessService, 'requireById'>
+  journeyAuthority: JourneyCourseAuthority
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
 }): {
@@ -68,6 +76,7 @@ export function createActivityPlayer(input: {
   noticeEnabled: boolean
   runNoticeCycle: () => Promise<unknown>
   httpDeps: {
+    activityLearning: Parameters<typeof activityLearningRoutes>[0]
     activityPlayer: ActivityPlayerRoutesDeps
     activityGuidance: ActivityGuidanceRoutesDeps
   }
@@ -107,12 +116,14 @@ export function createActivityPlayer(input: {
     confirmers: NO_CONFIRMER_IN_F1,
     clock: input.clock,
     logger: input.logger,
+    // P1-11 F2: licença por arquivo no pedido da chave; o commit só aceita a emitida.
+    objects: new DrizzleActivityAttemptObjectsRepository(input.db, input.clock),
   })
   const journeys = new JourneyExecutionService({
     repository,
     courses: input.courses,
     structures: input.structures,
-    access: input.courseAccess,
+    authority: input.journeyAuthority,
     attempts,
     clock: input.clock,
   })
@@ -153,6 +164,21 @@ export function createActivityPlayer(input: {
     noticeEnabled: notices !== null,
     runNoticeCycle: () => notices?.runCycle() ?? Promise.resolve(null),
     httpDeps: {
+      activityLearning: {
+        learning: new ActivityLearningService({
+          attempts,
+          repository,
+          learning: new DrizzleActivityLearningRepository((namespace, skill) =>
+            namespace === MISSAO_SABER_SKILL_NAMESPACE
+              ? (missaoSaberSkillLabel(skill) ?? skill)
+              : skill,
+          ),
+          guardian: input.guardianAuthority,
+          clock: input.clock,
+        }),
+        learnerSubject: input.learnerSubject,
+        internalToken: input.env.INTERNAL_API_TOKEN,
+      },
       activityGuidance: {
         guidance,
         demos,

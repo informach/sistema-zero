@@ -1,11 +1,261 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## L0: preferências do perfil na sessão de crachá (08/12/2026)
+
+O ramo escolar de `kidsMayAccess` permite apenas GET/PUT de `/members/preferences`, na rota JWT
+existente, com status ativo, introspecção do crachá no Auth, identidade injetada e limite por
+principal preservados. O Members seleciona a fonte escolar e confere o sujeito de novo.
+Essa abertura de transporte guarda somente a cor/apresentação; não concede recursos, IA,
+licenças ou direitos. Outros métodos, sufixos e recursos continuam negados. A sessão de suporte
+continua apenas em leitura. Prova focal: `tests/unit/school-preferences-routes.test.ts`.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+`src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,
+JWT de conta ativa: `auth-profile-merge-candidates`, `-start`, `-read`, `-consent`; e
+`auth-admin-profile-merge-revert`, só o superadmin, com trilha) em `gateway.config.ts`, e
+`profileMergeInstitutionsRoutes` (`auth-internal-profile-merge-purpose`, só o HMAC do
+`institutions`) dentro das rotas do serviço das escolas, na lista do consumidor
+(`PROFILE_MERGE_CONSUMER_ROUTE_IDS`). O Kids não alcança nenhuma (o `kidsMayAccess` sem mudança).
+O começo e o consentimento têm 30 s; o resgate do bilhete (`auth-school-tickets-redeem`) também
+passou a 30 s (revisão do lote M), porque o resgate com trabalho da escola começa a junção e o Auth
+espera a prévia dos três pares por até 8 s antes de responder com `previewing`; a conferência fica
+no padrão de 15 s.
+Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
+
+## A virada das criações pela administração (08/12/2026, lote V7b-admin)
+
+- `src/infrastructure/config/creation-source-cut-admin-routes.ts` (importado no `gateway.config.ts`):
+  `/members/admin/creation-source-cut/{inventory,status,steps/:step/preview,steps/:step/apply}`, só
+  `TEAM_ADMIN_ROLES`, auditoria nas escritas, 120 s e 4 MiB na aplicação. ⚠️ A rota privada dos bytes
+  (`/members/internal/creation-source-cut/objects`) nunca entra na borda. Testes:
+  `creation-source-cut-admin-routes-config.test.ts` e `creation-source-cut-objects-config.test.ts`.
+
+## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
+
+`src/infrastructure/config/multiplayer-routes.ts` (`multiplayerGatewayFromEnv`, no `gateway.config.ts`):
+só existe com `MULTIPLAYER_URL` (portão `RAILWAY_MULTIPLAYER_SERVICE_ID`; as três variáveis do
+api-gateway moram em `.railway/staging-gates.mjs`). Sem `MULTIPLAYER_INTERNAL_TOKEN` (≥16, o
+`INTERNAL_API_TOKEN` do serviço) ou sem `MULTIPLAYER_SOCKET_ORIGINS` (origens https exatas, vírgula),
+a borda inteira do Multiplayer fica desligada com aviso.
+- **HTTP:** `POST /multiplayer/v1/rooms`, `…/rooms/:roomId/{seats,connect,close}` → `/v1/...` do serviço.
+  Desde a 6.4, criar exige o JWT E a prova HMAC do `member-shell` (`mode: 'all'`), com corpo até
+  256 KiB (a cópia assinada do projeto salvo); `GET …/rooms/:roomId/artifact` é o jogo da sala.
+  JWT + `authorize.roles = TEAM_ROLES` (trava da CONSTRUÇÃO, decisão de 07/12: só a equipe, só na
+  staging; a regra de quem joga é só a `HostingPolicy` do serviço), token interno, `retries: 0`,
+  corpo ≤ 4 KiB. O `kidsMayAccess` já nega `/multiplayer/*` (não está na lista do aluno nem do crachá).
+- **Socket:** `GET /multiplayer/v1/socket/:nodeBinding/:roomId?ticket=…` é upgrade REAL no Bun.serve
+  (`interfaces/ws/multiplayer.routes.ts`, registrado ANTES do catch-all HTTP; sem upgrade → 426).
+  Config em `sockets[]` (`socketRouteConfigSchema`, estrito). Ordem da autorização
+  (`application/multiplayer/authorize-upgrade.ts`): caminho (`nodeBinding` opaco
+  `[A-Za-z0-9_-]{1,64}`, sala UUID; nunca vira endereço) → origem exata (403) →
+  limite por IP → bilhete (401) → limite por pessoa → sockets simultâneos por pessoa (429). O
+  limitador fora do ar, ou sem resposta em `limiterTimeoutMs` (2 s), RECUSA (503, falha fechada),
+  ao contrário das rotas HTTP. Em dreno, a rota recusa (503); depois do `closeAll`, nem o upgrade
+  que já esperava o limitador vira túnel. Falha inesperada no upgrade vira 503 com log
+  `gateway.socket_failed` (só o nome do erro) e nunca sobe ao `onError` global; o `beforeSend` do
+  Sentry reduz todo evento do caminho do socket (ou com `ticket=`) ao evento protegido.
+- **Bilhete** (`application/multiplayer/upgrade-ticket.ts`): emitido pelo serviço na rota `connect`
+  (logo, nunca sem JWT + RBAC), HMAC com chave derivada do token interno, claims estritas, ≤ 30 s.
+  A borda NÃO consome o `jti` (só o processo dono, em transação). Ao processo dono vão só
+  `x-mp-upgrade-{ticket,origin,at,proof}` (prova HMAC ligada a `jti` + origem + instante); cookie,
+  `authorization`, `x-auth-*`, `x-internal-token` e a query do cliente nunca passam. O `sessionId`
+  do caminho do Colyseus vem só do bilhete.
+- **Destino (6.6, MP-24):** com o upgrade autorizado, a borda pergunta ao serviço (qualquer réplica,
+  pelo upstream; `POST /internal/v1/socket-route` com o token interno e só `binding`/sala/geração do
+  bilhete) onde está o processo dono (`infrastructure/ws/multiplayer-node-resolver.ts`). O serviço
+  confere o banco (dono e geração) e o registro assinado dos nós. `{ self: true }` = o próprio
+  upstream; `{ route: { address } }` só vale como `http://<IP privado>:<porta>` (loopback só fora
+  da produção; nome de host nunca). 409 (geração velha, sala mudou de dono) e 503 (registro fora,
+  nó desconhecido, resposta fora da régua) recusam ANTES do túnel, com o motivo só no log
+  `gateway.socket_route_refused`. Nada é guardado entre upgrades (nenhuma rota fantasma), prazo 2 s.
+- **Túnel** (`infrastructure/ws/multiplayer-tunnel.ts`): bytes sem mudar, quadro ≤ `maxFrameBytes`
+  (1009; o `maxPayloadLength` do Bun é 2× o teto, para o túnel fechar tipado), balde de mensagens
+  (4429), fila de envio > 256 KiB (4103), processo dono fora/lento/fechou com código desconhecido
+  (4503), sem motivo de fechamento repassado. Os códigos são os de `room-protocol` do
+  `multiplayer-client` (conferido por teste no pacote do Multiplayer). Nada de log com query.
+- ⚠️ **Bun 1.3.11:** a promessa de `server.stop()` nunca resolve depois de um WebSocket
+  (`pendingWebSockets` não volta a zero). O `stop()` da aplicação fecha os túneis, chama
+  `server.stop()` sem esperar (falha só vira `gateway.stop_failed`) e espera `pendingRequests` zerar
+  até o teto (`stopRequestsTimeoutMs`, 10 s; o que sobrar vai para `gateway.stop_requests_pending`). Nos testes, o `stop` de um
+  servidor com WebSocket também não pode ser esperado.
+- Testes: `tests/multiplayer-wss.test.ts` (gateway escutando + processo dono WebSocket real em outra
+  porta, sem `fetch` no lugar do handshake) e, no pacote do Multiplayer,
+  `tests/integration/gateway-wss.test.ts` (duas réplicas do gateway em processos, serviço real, SDK).
+
+## Transportes canônicos das criações (virada, lote V5, 07/12/2026)
+
+`src/infrastructure/config/canonical-creations-routes.ts` (`canonicalCreationsGatewayRoutes`, no
+`gateway.config.ts`): as 24 rotas do NativeFree (`native-free-creations-routes.ts`), o grafo causal
+canônico do Pinta (`/members/internal/free-creations/{learner,adult}/pinta/*`) e os rascunhos da aula de
+todo sujeito (`/members/internal/lesson-creations/<ferramenta>/:blockId/*`). Só `POST`, só HMAC com
+`allowedConsumers: ['member-shell']`, sem JWT (não há papel a conferir), o teto igual ao do Members, o
+limite pelo sujeito do corpo (os rascunhos pelo `subjectId`). Escuras antes da V7: o Members recusa
+fora de `canonical`. Teste: `tests/unit/canonical-creations-routes.test.ts`.
+
+## As Maestrias e os editores da Jornada Kids saíram (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram `members-masteries-*`, `members-admin-studio-mastery-review-runtime` e os sete
+`members-admin-kids-journey-*` (e `tests/unit/mastery-config.test.ts` e `kids-journey-config.test.ts`).
+A prova de que sumiram está em `tests/unit/config.test.ts` ("lote FK"). A admissão interna
+`/members/internal/kids-journey/*` (o Auth chama direto) não passa pela borda.
+
+## Pausa planejada não abre o disjuntor (06/12/2026, virada das criações, lote V1)
+
+Com a fonte antiga das criações pausada, o Members responde 503 `CREATION_SOURCE_MIGRATING` com
+`retry-after` e o marcador `x-sz-planned-pause: creation-source` (`PLANNED_PAUSE_HEADER` e
+`isPlannedPauseResponse` em `@sistemazero/core/http`). O `ProxyEngine` trata esse 503 como resposta
+de propósito: conta como sucesso no disjuntor e na saúde passiva e não entra no retry de
+502/503/504. Só os valores da lista do core valem; um 503 sem o marcador, ou com outro valor, segue
+falha. O marcador está em `INTERNAL_TRUST_HEADERS`: sai da entrada do cliente (e do log). Teste:
+`tests/unit/planned-pause-breaker.test.ts` (25 pausas não abrem; 25 503 comuns abrem).
+No `finalize`, o `gateway.access` da pausa planejada sai em `warn` (não `error`), e o refund do
+rate limit continua valendo para ela, como para todo 5xx: a nova tentativa do cliente depois do
+`retry-after` não gasta a cota dele. As métricas seguem contando o 503. Teste:
+`tests/unit/finalize.test.ts`.
+
+## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
+
+`members-internal-school-lesson-delivery-gallery-{prepare,commit}` e
+`members-internal-school-origin-lesson-delivery-gallery-{prepare,commit}`
+(`SCHOOL_LESSON_DELIVERY_KINDS` em `school-lesson-creations-routes.ts`): as mesmas guardas da entrega
+do Pinta (só HMAC do `member-shell`, limite por perfil do corpo, 55 s no confirmar). Nenhuma sessão do
+Kids alcança. Testes: `school-lesson-creations-routes` e `school-origin-lesson-deliveries-routes`.
+
+## O mural da escola (06/12/2026, Sistema Zero Escola C4)
+
+`src/infrastructure/config/school-wall-routes.ts`, incluído em `institutions-routes.ts`: as cinco
+rotas do crachá (`/institutions/school-student/wall*`, que o `kids-access-policy.ts` abre ao crachá
+por regex exata), as quatro da equipe (`/institutions/space/:institutionId/school/wall*`, decidir com
+auditoria) e as sete internas (`/hub/internal/school-wall/*`, com a conta `count` da revisão do C4,
+e `/members/internal/school-wall/*`),
+só para o consumidor HMAC `institutions` (`SCHOOL_WALL_CONSUMER_ROUTE_IDS`). Prova caminho por
+caminho em `tests/unit/school-wall-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`,
+seção C4.
+
+D2 e a revisão dele: o ambiente Python do jogo do mural fica na borda de sempre
+(`schoolWallRuntimeGatewayRoutes` em `gateway.config.ts`), só HMAC do `member-shell`, em duas rotas
+com o limite de quem joga: `/members/internal/school-wall/runtime/student` (`viewer.sessionId`) e
+`/runtime/staff` (`viewer.userId`), `SCHOOL_WALL_RUNTIME_VIEWER_LIMIT` por minuto. Nunca pelo envio:
+a turma inteira joga o mesmo envio. O teste passa pelo limitador de verdade.
+
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, Sistema Zero Escola C3b)
+
+`school-origin-lesson-creations-routes.ts`: as 18 rotas exatas
+`members-internal-school-origin-lesson-creations-<ferramenta>-<operação>`
+(`/members/internal/school-origin/lesson-creations/<ferramenta>/:blockId/<operação>`), só HMAC do
+`member-shell`, limite por `actor.actor.profileId`; nenhuma sessão do Kids alcança. As rotas preparadas
+das ferramentas livres (`native-free-creations-routes.ts`) seguem fora do registro. Teste:
+`school-origin-lesson-creations-routes`. Revisão do C3b: a entrega do desenho do Pinta em casa
+desse perfil, `members-internal-school-origin-lesson-delivery-pinta-{prepare,commit}`
+(`school-origin-lesson-deliveries-routes.ts`), só HMAC do `member-shell`, limite por
+`actor.actor.profileId`; a galeria não tem rota. Teste: `school-origin-lesson-deliveries-routes`.
+
+## Python e entrega do Pinta do crachá (05/12/2026, Sistema Zero Escola C2b)
+
+O ramo `school` do `kidsMayAccess` abre `POST .../blocks/:blockId/studio-runtime`,
+`POST .../sections/:sectionId/project-check/warm` e `POST /members/studio/python-analysis` (as rotas
+de sempre, JWT, limite por principal, que no crachá é o perfil). A entrega do desenho do Pinta usa
+`members-internal-school-lesson-delivery-pinta-{prepare,commit}` (`school-lesson-creations-routes.ts`):
+só HMAC do `member-shell`, limite por `actor.school.profileId`; nenhuma sessão do Kids alcança. A
+galeria e a publicação seguem fora. Testes: `school-licenses-routes` e `school-lesson-creations-routes`.
+
+## O player comum para a sessão do crachá (05/12/2026, Sistema Zero Escola C2)
+
+O ramo `school` do `kidsMayAccess` abre os caminhos NATIVOS do player, um a um
+(`SCHOOL_PLAYER_ROUTES` em `kids-access-policy.ts`), cada um com o seu método: curso (slug ou id,
+nunca `saved`), aula, conclusão, navegação, progresso e tentativa das partes, quiz, objetivos,
+contexto e entrega do Estúdio e do Molda, leituras do Pinta, continuação e vagas de arte. As rotas
+da aula do E6 saíram (`school-licenses-routes.ts`). Fora: certificado, mural, ajuda, ação na
+plataforma, aquecimento, ambiente Python, entregas do Pinta e da galeria, anexos, e-book, opinião,
+progresso, Minha lista e a posição do curso. Caminho novo só entra depois da prova no Members.
+Teste: `tests/unit/school-licenses-routes.test.ts`.
+Revisão do C2: o crachá alcança também `GET .../blocks/:blockId/pinta-model`. Rota interna nova
+`institutions-internal-school-student-lesson-assignment` (`school-lesson-assignment-routes.ts`,
+montada com o serviço das escolas): só o HMAC do `members` (`allowedConsumers`; o consumidor
+`members` não tem lista própria), teto alto por principal. Teste:
+`tests/unit/school-lesson-assignment-routes.test.ts`.
+
+## Rascunhos da aula do tablet: transporte privado (05/12/2026, Sistema Zero Escola C1)
+
+`src/infrastructure/config/school-lesson-creations-routes.ts`: 18 rotas exatas
+`POST /members/internal/school-student/lesson-creations/<lesson-studio|lesson-pinta|lesson-molda>/:blockId/<read|download|reserve|intent|confirm|remove>`,
+só HMAC do `member-shell`, limite por `actor.school.profileId` do corpo. Nenhuma abre por JWT nem pela
+política do Kids. Teste: `tests/unit/school-lesson-creations-routes.test.ts`.
+
+
+## A escola do filho para a família (05/12/2026, Sistema Zero Escola F)
+
+- `institutions-family-school` (GET, conta ativa, sem trilha) e `institutions-family-school-sync`
+  (POST, conta ativa, com trilha, 1 KB) em `institutions-routes.ts`; o Kids não alcança.
+- Revisão: `auth-internal-guardian-authorization` (POST `/auth/internal/guardian-authorization`, só o
+  HMAC do `institutions`, `authTransforms`, 4 KB, 300/min) na lista
+  `INSTITUTIONS_CONSUMER_ROUTE_IDS`: a guarda de agora de quem acompanha o perfil sem ser o dono. O
+  HMAC não injeta `x-auth-*` (a rota do auth recusa qualquer um). Teste: `institutions-config`.
+
+## O tablet da escola no Kids (05/12/2026, Sistema Zero Escola K)
+
+O ramo `school` do `kidsMayAccess` abre mais uma rota para a sessão do crachá:
+`members-school-student-activity-attempt` (`POST /members/school-student/activities/:id/attempt`, em
+`school-licenses-routes.ts`). A rota interna `institutions-internal-school-student-recipient`
+(`POST /institutions/internal/school-student/recipient`) é só do HMAC do `members`. O "Chamar a
+professora" usa a rota de recados que o crachá já alcançava (`kind: 'ajuda'` no corpo). Teste: o
+caso K de `tests/unit/school-licenses-routes.test.ts`.
+
+## As telas do professor do app Escola (05/12/2026, Sistema Zero Escola A3)
+
+Em `institutions-routes.ts`: `institutions-space-school-class-students` (GET do espaço) e as quatro
+leituras do Members para quem dá aula, `members-school-journey` (GET), `members-school-lessons` (POST,
+4 KB), `members-school-library` e `members-school-formation` (GET), com JWT de conta ativa, token
+interno do Members, 15 s e 60 por minuto. O Kids não alcança nenhuma (`/members/school(/|$)` negado).
+Teste: o caso A3 de `tests/unit/institutions-config.test.ts`.
+
+## As telas da gestão do app Escola (05/12/2026, Sistema Zero Escola A2)
+
+Em `institutions-routes.ts`: `institutions-space-school-people` (GET) e
+`institutions-space-school-invitation-create|resend|revoke` (escrita do espaço, com trilha) para o G6;
+`members-school-curriculum-refs` (POST, JWT de conta ativa, token interno do Members) para o G12. O
+`kidsMayAccess` nega `/members/school(/|$)` (o `/members/school-student` do crachá segue à parte).
+Teste: o caso A2 de `tests/unit/institutions-config.test.ts`.
+
+## Vagas e aula da escola (05/12/2026, Sistema Zero Escola E6)
+
+`src/infrastructure/config/school-licenses-routes.ts`: as internas das vagas no Members (HMAC só do
+`institutions`, na lista `INSTITUTIONS_CONSUMER_ROUTE_IDS`), as três rotas da aula no tablet
+(`/members/school-student/lessons/:lessonId[/position|/complete]`, montadas com o módulo das
+instituições) e o `PUT` da BNCC no Admin (sempre). `kidsMayAccess`: a sessão do crachá alcança só
+essas três rotas do Members, cada uma com o seu método; a criança da família e o responsável nunca
+alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.test.ts`.
+
+## Sessão do crachá da escola (04/12/2026, Sistema Zero Escola E5)
+
+- **Claim `kids.school`** (`sessionId`, `deviceId`, `institutionId`, `badgeId`): o resolvedor monta o
+  usuário sem conta nem e-mail (`kidsContext: 'school'`, `kidsInstitutionId`); com `pfl` ou `act`, o
+  token não vale (também no `jwt.strategy`). Cabeçalho novo de identidade
+  `x-auth-kids-institution-id` (removido da entrada, redigido no log), só com a sessão da escola.
+- **`kidsMayAccess`:** a `school` vai para um ramo próprio, antes de tudo: só
+  `GET /institutions/school-student/activities` e, com uuid, `POST …/:id/open`, `GET …/:id/thread` e
+  `POST …/:id/messages`. Nada de Members, Hub, Auth, pais, compra ou espaço da escola. A aula e o
+  mural abrem com o E6. A sessão é conferida no Auth a cada pedido (`/auth/kids/session/validate`).
+- **Rotas no módulo das instituições** (`institutions-routes.ts`): o espaço
+  (`institutions-space-school-class-{tickets,badges}`, `-devices-list`, `-device-code`,
+  `-device-revoke`), o aluno (`institutions-school-student-*`, JWT), o tablet e o bilhete no Auth
+  (`auth-school-*`, públicas com `passthrough`, sem token interno; 600/min por IP no tablet porque a
+  sala usa a mesma internet, 20/min no preparar, 30/min no bilhete) e as internas
+  (`auth-internal-school-*`, HMAC só do `institutions`, em `INSTITUTIONS_CONSUMER_ROUTE_IDS`).
+- Teste: `tests/unit/school-session.test.ts` (política caminho por caminho, introspecção, resolvedor,
+  cabeçalhos, moldes e colisões).
+
 ## Corte da área dos pais do Kids, fase 2, camada 1 (proposta Família, 06/12/2026)
 
 - `claims-user-resolver.ts` não resolve usuário para token com `kids.parent` nem para claim `kids`
   ilegível (antes a ilegível virava sessão "sem Kids", com app Família). Aluno e escola seguem.
-- O Auth não emite mais `kids.parent`. Os ramos `parent` de `kids-access-policy.ts` e
-  `header-rules.ts` ficaram inalcançáveis; saem na limpeza das camadas seguintes.
+- O Auth não emite mais `kids.parent`.
+- **Camada 3 (06/12/2026):** o tipo saiu do Core (`KidsSessionClaim` = `student | school`), então a
+  claim `kids.parent` é ilegível: `jwt.strategy.ts` responde 401 `INVALID_TOKEN` e o resolvedor devolve
+  `null`. Saíram o ramo `parent` de `kids-access-policy.ts`, o `kidsAuthTime` do `AuthenticatedUser` e
+  a injeção de `x-auth-kids-auth-time` (`header-rules.ts`). O header continua na lista de identidade:
+  é removido da entrada.
 
 ## Descoberta de perfis para consentimento (revisão117,05/12/2026)
 
@@ -184,6 +434,14 @@ escreve com `audit`; rascunho e revisão com corpo de 1 MB, mesmo valor do Membe
 `published` só para `funnel`). O consumidor `admin-bff` só entra na config com
 `ADMIN_HMAC_SECRET` (opcional; o mesmo valor no Admin). A leitura infantil não tem rota até a
 P1-11. Teste: `tests/unit/activity-library-routes-config.test.ts`.
+
+Manifestos V1 (08/12/2026): `POST activity-manifests/preview` permite equipe;
+`POST activity-manifests/apply` exige administração, conta ativa e auditoria. O teto
+`ACTIVITY_MANIFEST_COMMAND_MAX_BYTES` do Core é compartilhado com Members e BFF (arquivo
+até 2 MiB, mais 64 KiB para o comando; até 50 atividades). As duas rotas têm prazo de 45 s
+e `retries: 0`; o Admin repete o mesmo `operationId` quando falta a resposta. A exportação
+`GET activity-libraries/:libraryId/manifest` e `GET library-activities/:activityId/manifest`
+é da equipe, sem escrita. Nenhuma dessas rotas é acessível pelo Kids.
 
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
@@ -1044,3 +1302,15 @@ member-shell. O worker já chamava a rota nativa do Members; sem este registro
 a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
 JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
 os tombstones privados activity-demo-private, que precisam impedir PUT tardio.
+
+## Suporte na área da criança (08/12/2026)
+
+- Claim `kids.support` (`{ kind: 'support', sessionId }`): o token é da criança (`pfl`), sempre
+  com o ator do suporte (`act`) em leitura; sem um deles, `jwt.strategy` e o
+  `claims-user-resolver` recusam. `x-auth-kids-context: support`.
+- `kidsMayAccess`: o contexto `support` só faz GET nas rotas da criança (nenhuma escrita; sair é
+  o logout público). A introspecção (`/auth/kids/session/validate`) confere a cada pedido a
+  família, o operador, a guarda e a autorização `support_access`.
+- Rotas `auth-support-children` (GET) e `auth-support-child-view` (POST); a entrada é controle
+  permitido em leitura no `impersonation-write` (a sessão que ela emite é sempre de leitura).
+- Desenho e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.

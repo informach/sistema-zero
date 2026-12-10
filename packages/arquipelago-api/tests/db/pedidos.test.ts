@@ -8,7 +8,6 @@ import {
 import { createLogger } from '@sistemazero/core/logging'
 import { DesafioBloqueadoError } from '../../src/application/erros'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -101,12 +100,7 @@ test.skipIf(!url)(
       tokenInterno: 'pedidos-local',
       servico: new ServicoDoJogo(saves, politica),
       cartas: new ServicoDasCartas(politica, leituras),
-      equipe: new ServicoDaEquipe(
-        new DesafiosEmMemoria(),
-        null,
-        leituras,
-        new ConferenciaDoMapa(null, logger),
-      ),
+      equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), null, leituras),
       desafios: desafiosDesligados(politica),
       pedidos: servico({ creditar: async () => ({ situacao: 'creditado' }) }),
       cliente: { dir: '.', servirMapas: false },

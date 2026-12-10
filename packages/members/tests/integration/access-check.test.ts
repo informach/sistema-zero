@@ -217,7 +217,10 @@ describe('lote 17: a chave dos pais do Clube no access-check', () => {
     await parentControlsRepo.save(ligado, { clube: true }, accountId, now)
     const clubeOf = async (profileId: string) => {
       const res = await app.handle(
-        post({ userId: accountId, courseRefs: [], profileId }, { 'x-internal-token': TOKEN }),
+        post(
+          { userId: accountId, courseRefs: ['clube-dos-criadores'], profileId },
+          { 'x-internal-token': TOKEN },
+        ),
       )
       expect(res.status).toBe(200)
       return ((await res.json()) as { clube?: boolean }).clube
@@ -248,7 +251,12 @@ describe('lote 17: a chave dos pais do Clube no access-check', () => {
     const { app } = buildApp({ internalToken: TOKEN })
     const res = await app.handle(
       post(
-        { userId: randomUUID(), courseRefs: [], profileId: randomUUID(), outraCoisa: 1 },
+        {
+          userId: randomUUID(),
+          courseRefs: ['clube-dos-criadores'],
+          profileId: randomUUID(),
+          outraCoisa: 1,
+        },
         { 'x-internal-token': TOKEN },
       ),
     )
@@ -273,10 +281,27 @@ describe('lote 17: a chave dos pais do Clube no access-check', () => {
     parentControlsRepo.failReads = true
     const res = await app.handle(
       post(
-        { userId: randomUUID(), courseRefs: [], profileId: randomUUID() },
+        { userId: randomUUID(), courseRefs: ['clube-dos-criadores'], profileId: randomUUID() },
         { 'x-internal-token': TOKEN },
       ),
     )
     expect(res.status).toBeGreaterThanOrEqual(500)
+  })
+
+  test('revisão do C4: sem a ref do Clube, a posse simples do perfil não lê nem depende da chave', async () => {
+    const { app, entitlements, parentControlsRepo } = buildApp({ internalToken: TOKEN })
+    const accountId = randomUUID()
+    grantCommunity(entitlements, { userId: accountId, communityKey: 'estudio-completo' })
+    parentControlsRepo.failReads = true
+    const res = await app.handle(
+      post(
+        { userId: accountId, courseRefs: ['estudio-completo'], profileId: randomUUID() },
+        { 'x-internal-token': TOKEN },
+      ),
+    )
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as Record<string, unknown>
+    expect(body.communities).toEqual(['estudio-completo'])
+    expect('clube' in body).toBe(false)
   })
 })

@@ -12,6 +12,8 @@ import {
 } from '../codecs/programming/irToCode'
 import { canvasStatementToCode, isCanvasStatement } from '../codecs/web/canvasStatementToCode'
 import { programmingChildBodyEntries } from '../ir/programmingExecution'
+import { cenaChildStatements, cenaStatementToCode } from '../official-extensions/cena-viva/codec'
+import { isCenaStatement } from '../official-extensions/cena-viva/ir'
 import {
   collectGameTwoDActionIdentifiers,
   gameTwoDActionToCode,
@@ -44,6 +46,13 @@ import {
   gameRulesStatementToCode,
 } from '../official-extensions/game3dRules/codec'
 import { isGameRulesStatement } from '../official-extensions/game3dRules/ir'
+import {
+  collectMultiplayerExpressionIdentifiers,
+  collectMultiplayerIdentifiers,
+  isHoistedMultiplayerStatement,
+  multiplayerStatementToCode,
+} from '../official-extensions/multiplayer/classicCodec'
+import { isMultiplayerStatement } from '../official-extensions/multiplayer/classicIR'
 import { sceneToCode } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression, isSceneStatement } from '../official-extensions/scene-2d/ir'
 import { trainingStatementToCode } from '../official-extensions/training-game/codec'
@@ -325,7 +334,9 @@ function injectedCanvas3DImports(
 }
 
 const isImportStatement = (statement: JSStatement): boolean =>
-  statement.type === 'importStar' || statement.type === 'importNamed'
+  statement.type === 'importStar' ||
+  statement.type === 'importNamed' ||
+  isHoistedMultiplayerStatement(statement)
 
 /** The compiler and private objective bindings use exactly the same allocation input. */
 function prepareLegacyStatements(source: JSStatement[]): JSStatement[] {
@@ -608,8 +619,16 @@ function lifecycleEnvelope(
   const beginRun = projectRunContext
     ? `\n  const ${projectRunContext} = window.__SZProjectLifecycle.begin(${restart ?? ''});`
     : ''
+  if (contract.companions?.length && !projectRunContext) {
+    throw new Error('O complemento precisa de um contexto descartável da execução.')
+  }
+  const attachCompanions = (contract.companions ?? [])
+    .map(
+      (companion) => `\n  ${companion.globalName}.${companion.attachMethod}(${projectRunContext});`,
+    )
+    .join('')
   return {
-    open: `${call}(function __szProjectRun() {${beginRun}`,
+    open: `${call}(function __szProjectRun() {${beginRun}${attachCompanions}`,
     close,
     ...(contract.bootMethod ? { boot: `${contract.globalName}.${contract.bootMethod}();` } : {}),
   }
@@ -870,6 +889,12 @@ function compileStatementCode(
       styleAccess,
     })
   }
+  if (isCenaStatement(stmt))
+    return cenaStatementToCode(stmt, {
+      pad,
+      body: (body, extra) =>
+        compileStatements(body, indent + extra, identifiers, childMapContext(mapContext, base + 1)),
+    })
   if (isTrainingStatement(stmt))
     return trainingStatementToCode(stmt, {
       pad,
@@ -885,6 +910,15 @@ function compileStatementCode(
       body: (body) =>
         compileStatements(body, indent + 1, identifiers, childMapContext(mapContext, base + 1)),
     })
+  }
+  if (isMultiplayerStatement(stmt)) {
+    return multiplayerStatementToCode(stmt, {
+      pad,
+      id: (name) => identifiers.get(name),
+      expression: (value) => compileExpr(value, 0, identifiers, recAt(base)),
+      body: (body) =>
+        compileStatements(body, indent + 1, identifiers, childMapContext(mapContext, base + 1)),
+    }) as string
   }
   if (isRoutedExtensionStatement(stmt)) {
     if (stmt.type.startsWith('g2d:')) return gameTwoDStatementToCode()
@@ -4552,18 +4586,27 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
     if ('body' in stmt) for (const child of stmt.body) collectStatementIdentifiers(child, names)
     return
   }
+  const cenaChildren = cenaChildStatements(stmt)
+  if (cenaChildren) {
+    for (const child of cenaChildren) collectStatementIdentifiers(child, names)
+    return
+  }
   if (isTrainingStatement(stmt)) {
     const children =
       stmt.type === 'jt:game'
         ? [...stmt.jtLook, ...stmt.jtRule, ...stmt.jtRounds]
         : stmt.type === 'jt:event'
-          ? stmt.body
+          ? (stmt.body ?? [])
           : []
     if (stmt.type !== 'jt:game') for (const arg of stmt.args) collectExprIdentifiers(arg, names)
     for (const child of children) collectStatementIdentifiers(child, names)
     return
   }
   if (collectGameRulesIdentifiers(stmt, names, collectExprIdentifiers, collectStatementIdentifiers))
+    return
+  if (
+    collectMultiplayerIdentifiers(stmt, names, collectExprIdentifiers, collectStatementIdentifiers)
+  )
     return
   if (stmt.type.startsWith('g2d:')) {
     gameTwoDStatementIdentifiers()
@@ -8193,6 +8236,7 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
 
 function collectExprIdentifiers(expr: JSExpr, names: Set<string>): void {
   if (collectGameRulesExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
+  if (collectMultiplayerExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
   if (collectGameKit3DGameplayExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
   if (isSceneExpression(expr)) {
     for (const arg of expr.args) collectExprIdentifiers(arg, names)

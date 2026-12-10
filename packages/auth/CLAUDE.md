@@ -1,5 +1,233 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.
+- **`profile_merge_runs`** (migrations `0058_profile_merge_runs`, gerada, e
+  `0059_profile_merge_runs_one_live`, à mão): a junção com o estado, a prévia de cada par e o hash,
+  o consentimento (quem, a sessão, quando, o hash da prévia e a escolha de cada item), os passos
+  (`steps`: recibo e "antes" de cada um) e o arrendamento do trabalhador (`lease_until` e
+  `lease_token`). Uma junção que prende o perfil por vez: os dois índices únicos parciais (um por
+  papel) e o gatilho `profile_merge_runs_one_live` da 0059 (S de uma e F de outra também não). Prendem
+  `previewing`, `preview`, `consented`, `running`, `reverting` e `failed`
+  (`PROFILE_MERGE_HOLDING_STATES`): a `failed` segura o par até a equipe pedir a volta de novo.
+- **Coortes** (`DrizzleProfileMergeRepository`): `linked_archived` (o vínculo em `link_existing`
+  com F e S arquivado; a autoridade é a de F) e `taken_provisional` pela página do filho;
+  `school_ticket` pelo resgate do bilhete. ⚠️ Na coorte b, S e F são da MESMA conta (e da mesma
+  família quando os dois têm) e quem junta é o DONO de S (a conta dona no perfil legado, a guarda
+  principal no da família), no começo e de novo no consentimento, além de organizar as atividades
+  dos dois: um responsável companheiro nunca leva o perfil para outra família. O nascimento dos dois
+  precisa bater quando os dois têm; F não pode já estar ligado a outra matrícula da escola; S já
+  juntado (`done`) não junta de novo.
+- **A prévia abandonada:** a `preview` vencida vira `expired` e a `previewing` parada há mais de
+  2 min vira `unavailable` (`peer_unavailable`), sob as travas do par no começo, no consentimento, no
+  resgate do bilhete e na varredura de cada volta do trabalhador (`expireStaleProfileMergeRuns`).
+- **O resgate:** `link_existing` com trabalho e a junção ligada (`SchoolAccessService.useProfileMerges`)
+  começa a junção e devolve `{ mode, profileId, replay, merge }`; desligada, segue
+  `SCHOOL_PROVISIONAL_HAS_WORK`. O bilhete só é resgatado no passo `auth_link`. Enquanto uma junção
+  prende S, assumir o provisório responde "já usado". A conferência do bilhete diz
+  `profileMergeAvailable: true` só com a junção ligada (a tela do Família muda a frase só então).
+- **O começo espera a prévia por até 8 s** (`previewWaitMs`): depois responde com a junção em
+  `previewing` e a prévia termina sozinha (o Família consulta o andamento). A prévia de cada par tem
+  20 s (`previewTimeoutMs` do gateway do par); `apply` e `revert`, 120 s.
+- **Passos** (`ProfileMergeService`, o trabalhador a cada 15 s e o empurrão logo depois do
+  consentimento ou do pedido da equipe, na MESMA fila da volta periódica: com uma volta em
+  andamento, o empurrão corre logo depois dela). Cada pegada sorteia um `lease_token`; o
+  arrendamento (5 min) é renovado a cada passo, e `recordStep`, `finish`, `startReverting` e
+  `failStep` só gravam com o token e o estado (outro trabalhador → `lost`, nada gravado). A volta
+  relê os passos do banco. `auth_fence` arquiva S e encerra as sessões do crachá (`perfil_ligado`);
+  os pares pelo `createProfileMergePeerHttpGateway` (S2S direto, o token interno de cada um);
+  `auth_link` move o vínculo, o crachá e o bilhete (as travas na ordem do resgate). ⚠️ Os passos do
+  Auth gravam o passo na MESMA transação da mudança (uma queda no meio não deixa passo feito sem
+  registro). Recusa definitiva de um par (`PROFILE_MERGE_CHANGED`) ou cinco falhas seguidas levam à
+  volta; o passo incerto de um par entra na volta. Na volta, cinco falhas deixam a junção `failed`;
+  a equipe retoma pela mesma rota da volta. A volta da cerca só reativa S se a conta dona tiver
+  lugar no teto de perfis (`allowance`, o Members); sem lugar, S fica arquivado (recibo
+  `profile_limit`).
+- **A exclusão:** a exclusão da criança vai à revisão com uma junção que prende o perfil (no
+  `claimDue` e no `finalize`) e apaga as junções terminadas dele (`unavailable`, `expired`, `done`,
+  `reverted`) antes do perfil, na mesma transação (a FK é RESTRICT). A cascata da conta legada recusa
+  (`AccountRemovalRequiredError`) com uma junção que prende um perfil da conta e apaga as terminadas.
+- ⚠️ A cerca arquiva S e encerra as sessões do crachá (a renovação da sessão de perfil em casa já
+  recusa o perfil arquivado), mas o access JWT do Kids de S (até 900 s) segue assinado até vencer: o
+  Auth não tem lista de revogação. Fechar essa janela cabe a quem recebe a escrita (o Members
+  recusar o perfil arquivado).
+- **Rotas:** `GET /auth/parents/profiles/:id/merge-candidates` (a junção de outro adulto aparece com
+  o estado e `runId: null`; a coorte b só para o dono de S), `POST /auth/parents/profile-merges`,
+  `GET /auth/parents/profile-merges/:runId` (só quem começou), `POST .../:runId/consent` (login
+  recente, no SQL), `POST /auth/admin/profile-merges/:runId/revert` (só o superadmin; `done` ou
+  `failed`) e `POST /auth/internal/profile-merge-purpose` (os pares; `requireInternalFactSource`).
+- **`PROFILE_MERGE_ENABLED`** (desligada): ligada, exige `MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`,
+  `HUB_INTERNAL_TOKEN`, `INSTITUTIONS_BASE_URL` e `INSTITUTIONS_INTERNAL_TOKEN` (env) e não sobe sem.
+- Provas: `tests/unit/profile-merge.service.test.ts`, `profile-merge-peer-gateway`, os casos do lote
+  M em `school-access`; Postgres real: `tests/db/profile-merge.test.ts` (as coortes, a mesma conta e
+  o dono de S, a prévia abandonada, `failed`, o arrendamento, o gatilho e a exclusão).
+
+## A coorte da Jornada Kids saiu (07/12/2026, trilhas por faixa, lote FC2)
+
+- Saíram `POST /auth/internal/kids-journey/profile-cohort` (`profile-cohort.routes.ts`),
+  `ReadProfileCohortService`, `DrizzleProfileCohortRepository`, a porta, o schema da consulta e os
+  testes só deles. O único chamador era o bootstrap da Jornada Kids do Members, que saiu no mesmo
+  lote: a admissão do perfil (`/members/internal/kids-journey/*`) grava só o registro, sem a
+  política publicada, e o recibo continua com `policyVersion` inteiro positivo (1).
+
+## Exclusão definitiva do perfil da criança, lote 2 (06/12/2026)
+
+Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`.
+
+- **Operação:** tabela `learner_removal_operations` (migration 0057, sem FK para o perfil: é o
+  registro mínimo que fica). Só uma operação viva por criança.
+- **Repositório:** `learner-removal.repository.ts`.
+  - `request`: o responsável PRINCIPAL (`readGuardianAuthority('manage_consents')`, papel
+    `principal`), com login recente (`withCurrentParentCommand(requireRecent)`).
+    - Recusa a criança com vínculo escolar ativo (`LEARNER_REMOVAL_SCHOOL_LINKED`).
+    - Arquiva o perfil (a cerca), revoga as licenças e os códigos de estudo e agenda o apagamento
+      para daqui a 7 dias.
+  - `cancel`: só o principal, só `scheduled` e só no prazo; devolve o perfil a `active`.
+  - `read`: qualquer guarda ativa.
+  - `purpose`: lido pelos pares com janela de 2 s. Confirma só depois do prazo e com a operação
+    viva.
+- **Por que `archived` é a cerca:** a criança canônica não pode ser arquivada por outro caminho
+  (`archiveOwned` só aceita perfil legado), e os esquemas do core aceitam só `active` ou
+  `archived`. Não houve enum novo.
+- **Rotas:**
+  - `GET` e `POST /auth/parents/profiles/:id/removal`;
+  - `POST /auth/parents/profiles/:id/removal/:operationId/cancel` (no gateway);
+  - `POST /auth/internal/learner-removal-purpose` (S2S).
+- **Chave `LEARNER_REMOVAL_ENABLED`:** desligada por padrão. Só liga com o trabalhador e os pares
+  (lotes 3 e 4); sem eles, o perfil ficaria arquivado sem ninguém apagar.
+- **Trabalhador (lote 4):** `LearnerRemovalWorker`, um ciclo por minuto.
+  - Pega as operações vencidas com lease de 2 minutos.
+  - **Histórico escolar antes de tudo:** com vínculo escolar (mesmo encerrado), perfil da escola,
+    ingresso, crachá ou sessão escolar no Auth, a operação vai a `review` na hora de pegar, antes
+    de qualquer par apagar (`schoolHistory`). A equipe confere com a escola.
+  - **Perfil-padrão legado com o UUID de uma conta** (`auth.users` com o mesmo id): também vai a
+    `review` antes dos pares (`sharesAccountId`). Nos outros serviços, o que é do adulto tem a mesma
+    chave (inclusive `creations/<id>/` no R2) e não se distingue.
+  - **Pares fixos:** `LEARNER_REMOVAL_REQUIRED_PEERS` do core (members, hub, helpdesk, arquipelago),
+    nessa ordem. Não há variável de lista. Com `LEARNER_REMOVAL_ENABLED=true`, o Auth NÃO sobe sem
+    a URL e o token de todos: `MEMBERS_BASE_URL`/`MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`/
+    `HUB_INTERNAL_TOKEN`, `HELPDESK_BASE_URL`/`HELPDESK_INTERNAL_TOKEN` e `ARQUIPELAGO_BASE_URL`/
+    `ARQUIPELAGO_INTERNAL_TOKEN` (cada token é o `INTERNAL_API_TOKEN` do serviço). Motivo: um
+    par esquecido deixaria dados para trás depois da finalização, sem volta.
+  - Chama os pares que ainda não devolveram recibo e guarda cada recibo em `receipts`.
+  - Na falha, espera de 1 minuto, dobrando, até 1 hora.
+- **Finalização:** com todos os recibos, apaga, nesta ordem:
+  - o histórico de mudanças e a admissão (as duas apontam para a tentativa com RESTRICT; sem
+    isso, todo perfil criado pelo fluxo da família travava a finalização para sempre);
+  - tentativas de admissão;
+  - guarda;
+  - convites;
+  - consentimentos;
+  - intenções;
+  - autoridades;
+  - declarações;
+  - o perfil (o resto cai em cascata).
+
+  As cadeias com FK RESTRICT saem do fim para o começo. Vai para `review`, sem apagar o perfil,
+  quando há recibo com algo retido ou vínculo escolar no Auth.
+- **Lição dos testes:** dentro de `expect(...).rejects`, a transação recusada do Drizzle travava
+  neste ambiente. Os testes de banco conferem com `.catch`.
+## Admissão do perfil assumido da escola (05/12/2026, lote C3)
+
+O claim da fila `profile_admissions` (`DrizzleProfileAdmissionRepository`) lê a origem da matrícula
+original e o nascimento (`readLearnerStorageProvenance`) e põe `institution` no job. Com ela, o
+gateway chama `/members/internal/kids-journey/admission/institutional` (contrato no core
+`profile-admission/institutional-admission`) e só aceita o recibo que repete o pedido inteiro
+(`institutionalProfileAdmissionReceiptMatches`). ⚠️ Nunca mandar o perfil de origem escolar pela
+rota da conta (`/admission`): o Members gravaria a Jornada na conta da família. Provas:
+`tests/unit/members-profile-journey-gateway.test.ts`, `profile-admission-worker` e o caso C3 de
+`tests/db/school-access.test.ts`.
+
+## Aluno da escola, bilhete, tablet e crachá (04/12/2026, Sistema Zero Escola E5)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas no core
+(`@sistemazero/core/institutions`, `school-access.ts`; claim `school` em `core/security`).
+- **Migration `0055_e5_escola_acesso`** (gerada): `profiles.account_user_id` passa a aceitar NULL só
+  com `custody_kind = 'institutional_provisional'` (CHECK `profiles_owner_custody_ck`), e seis tabelas
+  novas: `institution_learner_profiles` (a matrícula como chave e o perfil de agora do aluno),
+  `institution_access_tickets`, `institution_devices`, `institution_device_codes`,
+  `institution_badges` e `institution_school_sessions`. Só hashes (sha256 com prefixo por tipo).
+  ⚠️ CHECK com coluna que pode ser NULL é escrito com `is not null and` (NULL passa num CHECK).
+- **⚠️ O perfil provisório não tem conta.** `profileFromRow` recusa linha sem conta; `findById`,
+  `listByIds`, `listActiveByIds`, a busca da equipe, o backfill da família e o estudo
+  filtram `ownedProfilePredicate()` (`owned-profile.ts`). Leitor novo de `profiles` por id precisa
+  do mesmo filtro ou tratar `accountUserId: string | null`.
+- **Rotas** (`school-access.routes.ts`, `SchoolAccessService`, `DrizzleSchoolAccessRepository`):
+  `/auth/internal/school/*` (token interno obrigatório, `x-consumer-id: institutions`, nenhum
+  `x-auth-*`): `profiles` (idempotente pelo cadastro; outro nome ou nascimento corrige o provisório
+  ainda sem família), `profiles/resolve`, `tickets`, `badges`, `learners/revoke`, `device-codes`,
+  `devices/list`, `devices/revoke`. O tablet: `POST /auth/school/device/register|device|
+  device/disconnect|badge|enter|session/renew|session/exit` (token do aparelho no corpo; renovar com
+  o Bearer). O Família: `POST /auth/school/tickets/check|redeem` (Bearer da sessão REGULAR própria,
+  app Família; a adulta do Kids e a do Escola não passam; resgatar pede login de até 15 minutos).
+- **Sessão do crachá:** `issueSchoolAccessToken` (sem conta, `sub` = perfil, `kids.school`, prazo de
+  10 minutos); `issueAccessToken` recusa a claim `school`. `validateKidsSession` desvia a `school` para
+  `DrizzleSchoolAccessRepository.validateSession` (sessão aberta e no prazo, tablet ativo da escola,
+  crachá em uso, perfil de agora do aluno, perfil ativo). Um aluno por tablet e um tablet por aluno.
+- **Resgate atômico** (trava conta, aluno, bilhete): ligar o perfil da família (o vínculo passa para
+  ele, o provisório é arquivado, o crachá segue e a sessão aberta acaba) ou assumir o provisório (vira
+  perfil legado da conta, custódia NULL, admissão Kids pendente com `profile_admissions`). Repetir pelo
+  mesmo adulto devolve o mesmo resultado; outro adulto recebe 409 `SCHOOL_TICKET_USED`.
+- **Tentativas** na `study_attempts` (chaves próprias): crachá errado por TABLET, código de tablet por
+  IP, bilhete por conta (10 a cada 10 minutos, só a falha conta); nascimento errado conta no bilhete e
+  trava na 5ª vez. ⚠️ A vaga é RESERVADA antes de conferir (`reserveAttempt`: INSERT ... ON CONFLICT
+  DO UPDATE ... RETURNING, contar e ler numa instrução só) e devolvida (`releaseAttempt`, na mesma
+  janela) quando a conferência não foi um código errado (`SchoolAccessService.limited`). Ler o total
+  e contar depois, em instruções separadas, deixa 40 pedidos ao mesmo tempo conferirem 40 códigos.
+- **O perfil que veio da escola e o teto do plano (revisão do E5):** assumir o provisório nunca
+  consulta o `maxProfiles` (a família só com a escola, F7, assume com teto 0). Depois de assumido, ele
+  CONTA no teto de `createWithinLimit` como qualquer filho da conta, com a matrícula em curso ou não.
+  ⚠️ Não tirar da contagem: a família assumiria o aluno e ainda criaria perfis próprios até o teto,
+  todos com o acesso pago da conta. A admissão dele é só a `profile_admissions` (Jornada no Members,
+  que só grava os postos ganhos): nenhuma intenção nem tentativa da admissão por fonte, então nenhuma
+  alocação da vaga da família. ⚠️ Limite: com o plano já cheio, o modelo antigo do Members dá a esse
+  filho o acesso pago da CONTA (o teto vale só na criação). Fecha com a alocação por perfil (E6
+  `institution_contract`, ou a reserva de acesso da coordenação).
+- **Fim da matrícula** (`institution_learner_profiles.ended_at`, migration
+  `0056_e5_revisao_fim_da_matricula`): `revokeLearner` grava o fim e arquiva o provisório ainda sem
+  família; `ensureLearnerProfile`, `issueTickets` e `issueBadges` reabrem (`reopenLearner`: o mesmo
+  perfil volta, sem duplicar). Purga (`deleteExpired(before, learnersEndedBefore, now)`, corte de
+  `SCHOOL_LEARNER_RETENTION_MS`, os 90 dias do core): o provisório que ficou sem conta perde o nome e
+  o nascimento e os bilhetes, crachás e sessões do aluno saem. ⚠️ O perfil e o vínculo NÃO são
+  apagados (o serviço das escolas guarda o `profile_id`); o hash do pedido vira 64 zeros e a próxima
+  ativação devolve o cadastro de agora.
+- **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
+  SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista. A vaga reservada antes
+  de conferir: mais de 10 tablets preparados no mesmo instante do mesmo IP podem receber 429.
+- **⚠️ Ligar só sem trabalho da escola (revisão final):** em `link_existing`, dentro da transação do
+  resgate (aluno e bilhete travados), o Auth pergunta ao Members se o provisório já tem trabalho
+  (`POST /members/internal/kids-journey/school-provisional-work`, credencial da admissão,
+  `createMembersSchoolProvisionalWorkGateway`, prazo de até 1,5 s). Com trabalho: 409
+  `SCHOOL_PROVISIONAL_HAS_WORK`, nada muda (provisório ativo, matrícula, crachá, bilhete e sessão),
+  e o Família oferece usar o perfil da escola (`take_provisional`). Falha da leitura: 503
+  `SCHOOL_ACCESS_UNAVAILABLE`, nunca "sem trabalho". Juntar os dois perfis fica para depois do corte
+  global da fonte das criações. Provas: `tests/unit/school-access.test.ts`,
+  `members-school-provisional-work-gateway` e o caso "revisão final" de `tests/db/school-access.test.ts`.
+- **Quem o resgate aceita** em `link_existing`: o adulto com `organize_activities` na guarda de agora
+  (`guardianAuthority.authorize`, a ponte do dono antigo incluída). O Família oferece no bilhete os
+  perfis sob guarda com essa permissão, e o serviço das escolas segue a mesma regra na correção da
+  matrícula, perguntando a `/auth/internal/guardian-authorization` pela borda (lote F, revisão).
+- **A origem escolar não troca de escola (revisão final):** `DrizzleSchoolLearningScopeRepository`
+  lê a origem pelo `provisional_profile_id` e responde `denied` quando a escola dela não é a do
+  crachá (o perfil de A que a família ligou em B não aprende pelo crachá de B). Prova: o caso
+  "crachá de outra escola" de `tests/db/school-access.test.ts`.
+- **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
+  `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
+  (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.
+- **⚠️ O crachá e a conta (revisão final):** `GET /auth/me` é público na borda (a política do Kids
+  não roda) e lia a conta pelo `sub`. O perfil-padrão antigo tem o id da conta, então o crachá dele
+  entregava a ficha do responsável. `auth.routes.ts` recusa `kids.kind === 'school'` com 403
+  `KIDS_CONTEXT_FORBIDDEN` no `GET /auth/me` e no `requireBearer` (`PATCH /auth/me`,
+  `/auth/me/password`). As outras
+  rotas públicas com Bearer já recusavam: desktop e operações da equipe (`claims.kids`), step-up,
+  aparelhos do Kids e bilhete (`guardianSessionFromClaims` nulo para `school`), autoedição do aluno
+  (só `student`). Rota pública nova que leia a conta pelo `sub` precisa da mesma recusa. Prova:
+  `tests/integration/http-server.test.ts` ("a sessão do crachá da escola nunca lê nem escreve a
+  conta").
+- Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test"; inclui as
+  corridas das tentativas, o teto do plano, o arquivamento, a volta e a purga) e
+  `tests/unit/school-access.test.ts`.
 ## Diretório privado dos responsáveis atuais (revisão117,05/12/2026)
 
 `POST /auth/internal/parents/guarded-profiles/page` reutiliza OwnParentSession e
@@ -91,15 +319,14 @@ Migration `0053_special_scrambler` (gerada; só três tabelas novas, sem índice
 ## Sessão do responsável: dois portadores e confirmação de identidade (03/12/2026)
 
 A área dos responsáveis está saindo do Kids para o app adulto "Família". O adulto passa a agir
-com a **sessão regular** dele; a sessão adulta do Kids continua valendo até ser aposentada. A
+com a **sessão regular** dele; a sessão adulta do Kids saiu (camada 3 do corte, 06/12/2026). A
 **guarda não mudou**: o que cada adulto pode fazer por cada criança segue em `profile_guardians`,
 `guardian_authorities` e custódia. O tipo de sessão e quem pagou nunca concedem nada; o portador
 só prova QUEM age e QUANDO se autenticou.
 
 - **Dois portadores, uma definição.** `resolveGuardianSessionCarrier` mora no **core**
   (`@sistemazero/core/security`, `guardian-session-carrier.ts`, desde 04/12/2026) e é a única
-  regra: perfil, suporte e desktop nunca portam; o contexto Kids só porta quando é do responsável
-  e nunca convive com o SID regular. O `domain/guardian-session/guardian-session-carrier.ts` do
+  regra: perfil, suporte, desktop e qualquer contexto Kids nunca portam; só a sessão regular porta. O `domain/guardian-session/guardian-session-carrier.ts` do
   Auth só reexporta a regra e guarda o leitor das claims. Members (`resolveParentActor`) e
   arquipelago-api (`lerResponsavel`) leem os headers do Gateway pela mesma função. Três leitores
   no Auth usam essa regra e nenhum caminho guarda cópia dela:
@@ -118,10 +345,10 @@ só prova QUEM age e QUANDO se autenticou.
   O prazo é o menor entre a família e o último refresh vivo. Durante a rotação do refresh a
   família fica um instante sem refresh vivo e o portador falha fechado (repetir a chamada).
   Essas expressões só podem entrar em consulta que une `refresh_token_families` a `users`.
-- **Portador Kids** = a regra de sempre (claim `kids.parent` estrita, presa ao id da família,
-  12 h). A claim Kids de um JWT só é sustentada pela família Kids (`validateSession` exige
-  `carrier === 'kids_parent'`). As três leituras de autoridade passaram a recusar também a conta
-  com recibo de exclusão, como `readCurrentParentSession` já fazia.
+- **Portador Kids (`kids_parent`): saiu na camada 3 do corte (06/12/2026).** `validateSession` só
+  valida o aluno; uma família antiga com `kids_context` `parent` é revogada na próxima renovação. As
+  três leituras de autoridade recusam também a conta com recibo de exclusão, como
+  `readCurrentParentSession` já fazia.
 - **`refresh_token_families.authenticated_at`** (migration `0051`, nullable, sem backfill): última
   autenticação REAL do dono na sessão regular. Nasce em "agora" no login por senha, no login por
   código e no cadastro público (produtos que não são o Kids); só a criação da família a grava
@@ -211,7 +438,7 @@ iguais aos do responsável. BFF/UI Kids seguem recusando suporte. Guia consentim
 ## Declaração etária parental de perfil existente (02/12/2026, aceite pendente)
 
 ParentAgeDeclarationService/repository/rotas/DI próprios, GET+POST privado por
-principal+organize_activities/SID atual/login recente para gravar, incluindo
+guarda nominal atual+organize_activities/SID atual/login recente para gravar, incluindo
 perfil pendente. Não depende de comprador/criador; sem admissão/licença/social
 automáticos. Ledger existente, sem DDL. Hash de comando normalizado sem SID/hora,
 replay histórico sob autoridade atual antes de CAS/política; humano/revogado não
@@ -235,7 +462,18 @@ SQL dirigido11/137; HTTP145/620. Guia diretorio-parental.md. Páginas/progresso 
 ## Remoção adulta V2: corte operacional e ordem de locks
 
 ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorização
-de ativação. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+de ativação. Com a execução pausada (sem o worker), `POST /auth/admin/adult-removal/operations`
+recusa a confirmação com `ADULT_REMOVAL_PAUSED` (409) antes do serviço (07/12/2026): antes, ela
+bloqueava a conta na hora e a operação ficava parada sem quem a executasse. O Admin desabilita o
+botão e explica; preflight, análise e cancelamento seguem disponíveis.
+Responsável único (07/12/2026, decisão da direção): `AdultRemovalCaseService.capture` e
+`AdultRemovalOperationService.confirm` recusam com `ADULT_REMOVAL_SOLE_GUARDIAN` (409) o adulto que é
+o único responsável ativo (outro responsável ativo com a conta ativa) de alguma criança ativa
+(`DrizzleAdultRemovalSoleGuardianCheck`). A regra fica nos serviços, antes do repositório: os
+testes de banco dos repositórios seguem o protocolo puro; a prova da regra está em
+`tests/db/family-identity.test.ts` e `tests/adult-removal-sole-guardian-service.test.ts`. A família
+resolve antes pela exclusão da criança ou convidando outro responsável. ⚠️ No `bun test`, o
+`expect(...).rejects` com essa chamada travou até o tempo do teste; use o `rejectionOf` do arquivo. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
 Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
 Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
 detachment; ACK anterior continua válido após login ausente. RED SQL de lock
@@ -559,19 +797,21 @@ O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem po
 - `tests/db/family-identity.test.ts` usa DB aleatório próprio e migrações reais; `FAMILY_IDENTITY_TEST_REQUIRED=1` torna a prova obrigatória na CI SQL. Nunca usar URL de produção.
 
 
-## A idade dos perfis para a área da instituição (29/11/2026, Famílias e Escolas, lote 19)
+## A faixa etária pela data de nascimento (trilhas por faixa, 07/12/2026)
 
-- **`POST /auth/internal/profiles/ages`** (`internal.routes.ts`, ao lado do `/ownership`,
-  `requireInternalToken`, `private, no-store`): corpo `{ profileIds }` pela régua
-  `parseProfileAgesRequest` do core (1 a 60 uuids sem repetir; senão 400 `VALIDATION_ERROR` "Peça de
-  1 a 60 perfis."). Lê com o `deps.profiles.listActiveByIds` de sempre (pela PK); a idade é
-  `ageOnDay(birthDate, saoPauloDayKey(agora))` do core. Arquivado, inexistente ou sem nascimento →
-  `age: null`. Resposta `{ ages: [{ profileId, age }] }` na ordem pedida. ⚠️ Nunca a data, o nome, a
-  conta ou o apelido. Sem migration e sem índice novo.
-- Na borda, só o consumidor `institutions` (módulo opcional das instituições do gateway,
-  `auth-internal-profiles-ages`, 300/min por principal). Contrato:
-  `docs/familias-e-escolas/contratos/lote-19-area.md`, seção 7. Teste: bloco "idades dos perfis"
-  em `tests/integration/http-server.test.ts`.
+- **`POST /auth/internal/profiles/age-bands`** (`internal-profile-age-bands.routes.ts`, montada sob
+  `/auth/internal`, `private, no-store`): S2S DIRETO do members (sem o gateway). Guarda das leituras
+  de fato: `requireInternalFactSource` (token configurado e conferido, sem `authorization`/`x-auth-*`,
+  sem o atalho de dev) e `x-consumer-id === 'members'`; senão 401. Corpo `{ profileIds }` (1 a 100
+  uuids, `ProfileAgeBandsRequestSchema` do core, validado UMA vez no serviço; inválido → 400). Lê com
+  `profiles.listActiveByIds` e responde `{ today, bands: [{ profileId, band }] }`
+  (`profileAgeBandFact` de `@sistemazero/core/age-bands`, dia de São Paulo). ⚠️ Nunca a data, o nome,
+  a conta, nem o dia da próxima mudança (junto com a faixa, ele revelaria a data). Perfil arquivado,
+  inexistente, sem data, com admissão pendente ou provisório da escola (sem conta dona) → `band: null`,
+  sem distinção. Serviço: `ReadProfileAgeBandsService`. Testes: `tests/unit/profile-age-bands.test.ts`
+  e o bloco "faixa etária interna" de `tests/integration/http-server.test.ts`.
+- A antiga `POST /auth/internal/profiles/ages` (idade em anos para a área das instituições, lote 19)
+  foi APAGADA no E1b (`2078a5c2a6`) e não volta: a faixa é o dado que os serviços precisam.
 
 ## O perfil da criança inscrita pelo código (29/11/2026, Famílias e Escolas, lote 14)
 
@@ -792,23 +1032,26 @@ completa (inclusive sem XP e arquivados), sem lock crossDB/2PC.
 `POST /auth/internal/profiles/ownership` é S2S protegido por token interno. Recebe `accountId`
 e `profileId` (UUID ou null), valida conta ativa e perfil ativo pertencente à conta, devolve
 somente `{ valid, name?, fullName? }` sem cache (`fullName` desde o lote 14, só com perfil). Null
-verifica a conta para uma vaga ainda sem perfil.
+verifica a conta para uma vaga ainda sem perfil. **Desde 07/12/2026**, com `familyAdult: true` no
+corpo (só o live do Members manda; o Institutions segue com a dona), o perfil também vale para
+OUTRO adulto da família da criança (o segundo responsável), pela régua da seleção da compra
+(`DrizzleFamilyCommerceAuthorityRepository.canSelectProfile`: pertença vigente com
+`manage_family`, conta ativa, família em estado de estudo, criança ativa, admitida e sob guarda da
+família). Vale para a reserva da vaga avulsa, a inscrição pela equipe e a escolha da criança na
+vaga (live do Members). Testes: `tests/integration/http-server.test.ts` e
+`tests/db/family-commerce-authority.test.ts`.
 
 ## Acesso infantil por aparelho — correções do review (10/10/2026)
 
 - ⚠️ **Desde 06/12/2026 (corte da área dos pais, fase 2, camada 1) nenhum login emite mais esta
   sessão:** login, código e cadastro abrem sempre a sessão REGULAR, e o `platform: 'kids'` do corpo é
   aceito e ignorado (o `RequestOtp`/esqueci-senha ainda o usam para a base do link). O Gateway recusa o
-  token com `kids.parent`. O código que confere as famílias antigas fica até a limpeza (camadas
-  seguintes); `newParentKidsSession` só serve aos testes.
-- **Sessão adulta do Kids** (`kids.parent`, ANTES login com `platform: 'kids'` por senha ou OTP): família de
-  refresh com prazo ABSOLUTO de 12 h (`PARENT_SESSION_MAX_AGE_MS`, `newParentKidsSession`); o refresh
-  não desliza. Outros produtos seguem `REFRESH_TOKEN_TTL_DAYS`.
+  token com `kids.parent`. Na camada 3 (06/12/2026) o tipo saiu do Core e do Auth
+  (`newParentKidsSession`, `PARENT_SESSION_MAX_AGE_MS`, o ramo `parent` do `validateSession` e o
+  `kids_parent` do portador).
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/
   desligar `publicProfileEnabled` (só quando o valor MUDA). Mesmo erro `PARENT_REAUTH_REQUIRED` (403).
-  As rotas de perfis leem o contexto pelos headers do Gateway `x-auth-kids-context` /
-  `x-auth-kids-auth-time` (`KIDS_IDENTITY_HEADERS` do core); hora ilegível vale como login antigo.
-  Desde 03/12/2026 a sessão REGULAR própria também recebe a exigência (ver "Sessão do
+  Desde a camada 3 do corte só a sessão REGULAR própria recebe a exigência (ver "Sessão do
   responsável: dois portadores" no topo); sem responsável declarado (perfil, suporte, desktop,
   chamada sem SID) segue sem ela.
 - **Token do ALUNO mínimo:** sem `email`/`firstName`/`lastName`/`phone`/`signupSource` (o nome da
@@ -1335,6 +1578,13 @@ Espelha o padrão do payments (3 camadas, `infrastructure/observability/sentry.t
   chamada via gateway — financeiro/fiscal são RETIDOS. Rotas no gateway:
   `auth-admin-user-deletion-prepare` e `auth-admin-user-delete` (superadmin +
   `authInternalTransforms` + `audit`).
+  **Conferência só de leitura (virada, lote V3b):** `GET …/:id/deletion/eligibility`
+  (`DeleteUserService.eligibility`, `DrizzleUserRepository.readDeletionEligibility`, gateway
+  `auth-admin-user-deletion-eligibility`, superadmin) responde o que o prepare responderia, sem
+  trava, sem bloquear e sem gravar: os mesmos guards (`deletionTarget`), a mesma recusa
+  (`assertLegacyAccountCascadeAllowed`), o `completed` do recibo e a mesma lista de perfis
+  (`readDeletionProfileIds`, que o prepare também usa). O painel confere aqui antes do Members e
+  do prepare. Teste: `tests/db/user-deletion-eligibility.test.ts` e `tests/unit/delete-user.test.ts`.
 - **Criação pelo painel (`POST /auth/admin/users`, fluxo CONVITE):**
   `CreateUserService` cria a conta **`active`** com **senha aleatória** de 32 bytes
   hasheada (impossível de usar; `active` é obrigatório — o token de senha exige
@@ -1441,3 +1691,38 @@ de dois segundos, incluindo espera do pool. Não redirecionar ao principal da
 família. Gateway permite apenas Members, nunca JWT ou identidade do navegador.
 A finalização de remoção valida cleanup V5 de Members por owner/operação/hash,
 e conserva os dois pares originais; recibos históricos continuam válidos.
+
+## Irmãos na sessão de estudo (07/12/2026)
+
+`GET /auth/profile-session/siblings` também atende a sessão de estudo (`x-auth-kids-context:
+student`, sem conta): `ListSiblingsService.executeForStudent` lê `listFamilySiblings`, os outros
+perfis ativos e prontos da mesma família ativa, com o apelido público (o mesmo `displayName` da
+sessão de perfil antiga). A criança fora da guarda nova recebe a lista vazia. Motivo: depois da
+passagem das famílias legadas para o modelo novo, a criança entra pelo código do Família, e os
+nomes dos irmãos no Arquipélago (recordes, visitas) vinham vazios. Prova SQL em
+`tests/db/family-identity.test.ts`.
+
+
+## Suporte na área da criança (08/12/2026)
+
+Decisão e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.
+
+- A sessão de suporte da conta de um responsável (impersonação, sem contexto Kids nem perfil) usa
+  `GET /auth/support/children` e `POST /auth/support/children/:id/view` (`SupportChildViewService`).
+  A entrada exige guarda atual `read_progress` e a autorização `support_access` vigente
+  (`DrizzleSupportChildViewRepository.allowed`) e emite uma família comum com
+  `kids_context = { kind: 'support', sessionId }`, o operador em `impersonator_user_id`,
+  `impersonation_writable = false`, a criança como perfil ativo e prazo de no máximo 30 minutos
+  (nunca além da família de suporte de origem). Sem tabela nova.
+- `validateSession` roda a cada verificação de JWT (`validateKidsSession`), na renovação
+  (`RefreshService.kidsSessionValid`), no escopo de aprendizagem (`learner-storage.repository`,
+  `supportCaseId` = a própria sessão) e no controle de acesso (`access-identity`, só `read`).
+- ⚠️ A conferência do escopo é UMA só: `readSupportStudyScope` (`support-study-scope.ts`), no
+  formato de `readCurrentStudyAuthorization`. Leitor que só conhece a sessão de estudo
+  (`readCurrentStudentSession`) recusa o suporte: foi o que deixou a lista de cursos da criança em
+  403 na staging (a origem das aulas V1/V2, `readLearnerLegacyOriginContext`, agora a usa). Leitor
+  novo que o suporte precise atravessar recebe o validador e chama essa função.
+- ⚠️ Nenhuma sessão Kids troca de modo (`ChangeImpersonationModeService` recusa `kidsContext`):
+  trocar emitiria uma sessão de perfil sem o contexto, fora do teto e da autorização (achado da
+  revisão). O logout de "todas as sessões" pela sessão de suporte só encerra a si mesma.
+- O emissor (`jose-token-issuer.ts`) só aceita `kids.support` com `pfl` e `act` em leitura.

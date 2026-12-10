@@ -15,7 +15,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1_800_000_000 },
+  regularSessionId: sessionId,
 }
 const entry = ParentLearnerDirectoryEntrySchema.parse({
   kind: 'guarded_profile',
@@ -92,7 +92,7 @@ describe('BFF do diretório parental explícito', () => {
   test('exige a sessão própria do documento antes de consultar a fonte', async () => {
     for (const user of [
       null,
-      { ...parent, kids: undefined },
+      { ...parent, regularSessionId: undefined },
       { ...parent, activeProfile: { accountId: parentId } },
       { ...parent, act: { sub: parentId, mode: 'readonly' as const } },
     ]) {
@@ -106,16 +106,11 @@ describe('BFF do diretório parental explícito', () => {
     expect(calls).toHaveLength(0)
   })
 
-  test('a sessão regular do Família porta o responsável com o próprio sid no documento', async () => {
-    const regularSid = '66666666-aaaa-4666-8666-666666666666'
-    const adult: SessionUser = { ...parent, kids: undefined, regularSessionId: regularSid }
-    const { routes, calls } = fixture(adult)
-    expect((await routes.list.GET(request('', regularSid))).status).toBe(200)
-    expect(calls).toHaveLength(1)
-    const stale = fixture(adult)
-    expect((await stale.routes.list.GET(request('', sessionId))).status).toBe(409)
-    expect(stale.calls).toHaveLength(0)
-    const mixed = fixture({ ...parent, regularSessionId: regularSid })
+  test('a sessão regular com contexto Kids (aluno) não porta o responsável', async () => {
+    const mixed = fixture({
+      ...parent,
+      kids: { kind: 'student', sessionId, deviceId: profileId, grantId: otherProfileId },
+    })
     expect((await mixed.routes.list.GET(request())).status).toBe(403)
     expect(mixed.calls).toHaveLength(0)
   })

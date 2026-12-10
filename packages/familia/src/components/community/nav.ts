@@ -31,9 +31,10 @@ export interface NavItem {
  * Família, no computador e no celular. Conta e Ajuda ficam sempre à mão."). No computador formam o
  * menu lateral; no celular, as cinco abas de baixo (`community-nav.tsx`), sem "Mais".
  * - Aprender acende também no detalhe do curso e nas aulas (`/cursos/<curso>`) e nas oficinas.
- * - Criar jogos reúne a Jornada, as Ferramentas e o Mural (`/criar/*`) e acende dentro de cada
- *   ferramenta e no progresso da Jornada.
- * - Comunidade acende nos desafios e no perfil público de quem cria.
+ * - Criar (trilhas por faixa, U2: era "Criar jogos") é a página das ferramentas e acende dentro de
+ *   cada ferramenta e no progresso.
+ * - Comunidade reúne as conversas e o Mural (`/comunidade/mural`) e acende nos desafios e no perfil
+ *   público de quem cria.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: FAMILIA_ROUTES.inicio, label: 'Início', icon: Home },
@@ -51,8 +52,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   {
     href: FAMILIA_ROUTES.criar,
-    label: 'Criar jogos',
-    shortLabel: 'Criar',
+    label: 'Criar',
     icon: Puzzle,
     match: ['/estudio', '/pinta', '/molda', '/pensa', '/progresso'],
   },

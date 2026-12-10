@@ -15,6 +15,11 @@ describe('contrato interno de ciclo de vida das extensões oficiais', () => {
     for (const extension of OFFICIAL_CATALOG) {
       const contract = extension.runtime.lifecycle
       const bootstrapScript = await loadExtensionBootstrapScript(extension)
+      if (contract.target === 'multiplayer') {
+        expect(contract.extensionId).toBe('multiplayer')
+        expect(exposesMethod(bootstrapScript, contract.attachMethod)).toBe(true)
+        continue
+      }
       expect(contract.extensionId, extension.manifest.id).toBe(extension.manifest.id)
       expect(contract.globalName, extension.manifest.id).toBeTruthy()
       expect(contract.runMethod, extension.manifest.id).toBeTruthy()

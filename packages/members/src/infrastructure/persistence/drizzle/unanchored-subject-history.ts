@@ -6,6 +6,25 @@ import { sql } from 'drizzle-orm'
 import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 
+/** An originally institutional subject cannot silently adopt files written by a V1 account path. */
+export async function hasLegacyInstitutionalCreationHistoryOn(
+  tx: Pick<Database, 'execute'>,
+  profileId: string,
+  beforeSql: () => Promise<void>,
+) {
+  await beforeSql()
+  const [row] = await tx.execute<{ present: boolean }>(sql`select exists (
+    select 1 from members.creations where user_id=${profileId}::uuid and audience='kids'
+    union all select 1 from members.creation_inventory_floors where user_id=${profileId}::uuid and audience='kids'
+    union all select 1 from members.studio_sealed_heads where user_id=${profileId}::uuid and audience='kids'
+    union all select 1 from members.studio_sealed_objects where user_id=${profileId}::uuid and audience='kids'
+    union all select 1 from members.pinta_causal_units where user_id=${profileId}::uuid and audience='kids'
+    union all select 1 from members.pinta_causal_objects where user_id=${profileId}::uuid and audience='kids'
+  ) as present`)
+  if (!row || typeof row.present !== 'boolean') throw new Error('Origem de arquivos indisponível.')
+  return row.present
+}
+
 /** Só recusa adoção: não atribui namespace, geração, licença ou conteúdo antigo ao sujeito atual.
  * O escritor detém A → perfil → quota; leitores usam o próprio snapshot e nunca inserem222. */
 export async function hasUnanchoredSubjectHistoryOn(

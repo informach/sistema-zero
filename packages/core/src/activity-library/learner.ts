@@ -1,6 +1,16 @@
 import { z } from 'zod'
+import {
+  LearnerActivityInteractionSchema,
+  toLearnerActivityInteraction,
+} from '../activity-interactions'
+import { AgeBandSchema } from '../age-bands'
 import { IdentityUuidSchema } from '../identity'
 import {
+  LearnerPedagogicalClassificationsSchema,
+  toLearnerPedagogicalClassifications,
+} from '../learning-difficulty'
+import {
+  ActivityModalitySchema,
   ActivityPublicationContentSchema,
   ActivityStepSchema,
   ActivityVariantSchema,
@@ -11,6 +21,19 @@ import { ActivityVariantStudioSchema } from './studio-config'
 
 const variant = ActivityVariantSchema.unwrap().shape
 const step = ActivityStepSchema.unwrap().shape
+const workspaces = step.workspace.unwrap().options
+/** Explicit allowlist: the editorial interaction contains a private solution. */
+export const LearnerActivityWorkspaceSchema = z
+  .discriminatedUnion('kind', [
+    workspaces[0],
+    workspaces[1],
+    z.strictObject({
+      kind: z.literal('interactive'),
+      interaction: LearnerActivityInteractionSchema,
+    }),
+    workspaces[3],
+  ])
+  .readonly()
 
 /** The student response is a separate allowlist, not an editorial document with fields hidden in CSS. */
 export const LearnerActivityContentSchema = z
@@ -18,11 +41,16 @@ export const LearnerActivityContentSchema = z
     title: z.string().trim().min(1).max(160),
     variantId: IdentityUuidSchema,
     variantTitle: variant.title,
+    modality: ActivityModalitySchema.optional(),
+    interactionPolicy: variant.interactionPolicy,
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
-    /** Nível da ficha, só o número (sem idade): nunca trava nem decide começo. */
+    /** Referência curricular histórica, mantida para clientes anteriores; não é dificuldade. */
     levels: ActivityLevelRangeSchema.nullable(),
+    /** A faixa de referência do conteúdo; não descreve a faixa ou a capacidade da pessoa. */
+    ageBand: AgeBandSchema.nullable().optional(),
+    pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
     startingInstructions: z.string().trim().min(1).max(4_000),
     objectives: z
       .array(
@@ -45,7 +73,7 @@ export const LearnerActivityContentSchema = z
       .min(1)
       .max(40)
       .readonly(),
-    baseline: ActivityProjectRefSchema,
+    baseline: ActivityProjectRefSchema.nullable(),
     /** O Estúdio da variante (paleta, extensões, montador); ausente = o Estúdio de sempre. */
     studio: ActivityVariantStudioSchema.optional(),
     steps: z
@@ -55,13 +83,13 @@ export const LearnerActivityContentSchema = z
             id: step.id,
             title: step.title,
             learnerDocument: step.learnerDocument,
-            workspace: step.workspace,
+            workspace: LearnerActivityWorkspaceSchema,
             criterionIds: step.criterionIds,
             assets: step.assets,
           })
           .readonly(),
       )
-      .min(2)
+      .min(1)
       .max(64)
       .readonly(),
   })
@@ -72,19 +100,32 @@ export type LearnerActivityContent = z.infer<typeof LearnerActivityContentSchema
 export function toLearnerActivityContent(
   input: unknown,
   variantId: string,
+  options: Readonly<{ revealAssessmentHints?: boolean }> = {},
 ): LearnerActivityContent | null {
   const content = ActivityPublicationContentSchema.parse(input),
     selectedId = IdentityUuidSchema.parse(variantId)
   const selected = content.variants.find((item) => item.id === selectedId)
   if (!selected) return null
+  const classifications = toLearnerPedagogicalClassifications(
+    content.record?.pedagogicalClassifications,
+    content.record?.ageBand ?? null,
+  )
   return LearnerActivityContentSchema.parse({
     title: content.title,
     variantId: selected.id,
     variantTitle: selected.title,
+    ...(selected.modality ? { modality: selected.modality } : {}),
+    ...(selected.interactionPolicy ? { interactionPolicy: selected.interactionPolicy } : {}),
     devices: selected.devices,
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,
     levels: content.record?.levels ?? null,
+    ...(classifications.length > 0
+      ? {
+          ageBand: content.record?.ageBand ?? null,
+          pedagogicalClassifications: classifications,
+        }
+      : {}),
     startingInstructions: content.startingInstructions,
     objectives: content.objectives.map(({ id, observableResult }) => ({ id, observableResult })),
     criteria: content.criteria.map(({ id, statement }) => ({ id, statement })),
@@ -95,7 +136,19 @@ export function toLearnerActivityContent(
         id,
         title,
         learnerDocument,
-        workspace,
+        workspace:
+          workspace.kind === 'interactive'
+            ? {
+                kind: 'interactive',
+                interaction: {
+                  ...toLearnerActivityInteraction(workspace.interaction),
+                  ...(selected.interactionPolicy?.mode === 'assessment' &&
+                  !options.revealAssessmentHints
+                    ? { hints: [] }
+                    : {}),
+                },
+              }
+            : workspace,
         criterionIds,
         assets,
       }),

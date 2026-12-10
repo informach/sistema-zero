@@ -48,8 +48,6 @@ function courseTree(fixture: PythonLessonFixture, version = 7) {
     title: fixture.title,
     audience: 'kids',
     modality: fixture.modality,
-    careerSlot: null,
-    journeyRole: 'reward',
     status: 'draft',
     version,
     modules: [
@@ -430,25 +428,23 @@ test('an acknowledged seat with a foreign identity retains its ID and fails with
 })
 
 test('course ownership guard refuses an existing curriculum or a foreign lesson before editing', async () => {
-  for (const changed of ['slug', 'careerSlot', 'lesson', 'status']) {
+  for (const changed of ['slug', 'lesson', 'status']) {
     const fixture = ownedFixture()
     const tree = courseTree(fixture)
     const body =
       changed === 'slug'
         ? { ...tree, slug: 'curso-existente' }
-        : changed === 'careerSlot'
-          ? { ...tree, careerSlot: 1 }
-          : changed === 'status'
-            ? { ...tree, status: 'published' }
-            : {
-                ...tree,
-                modules: [
-                  {
-                    ...tree.modules[0],
-                    lessons: [{ ...tree.modules[0]?.lessons[0], moduleId: randomUUID() }],
-                  },
-                ],
-              }
+        : changed === 'status'
+          ? { ...tree, status: 'published' }
+          : {
+              ...tree,
+              modules: [
+                {
+                  ...tree.modules[0],
+                  lessons: [{ ...tree.modules[0]?.lessons[0], moduleId: randomUUID() }],
+                },
+              ],
+            }
     const { request, calls } = server([{ status: 200, body }])
     await expect(
       readOwnedPythonLesson({

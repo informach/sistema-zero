@@ -2,7 +2,6 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq } from 'drizzle-orm'
-import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { xpEvents } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -18,7 +17,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: colisão factual de premiaçã
   afterAll(async () => {
     await database?.close()
   })
-  test('evento adulto existente não confirma nem deduplica silenciosamente o marco infantil de UUID/curso iguais', async () => {
+  test('J2b-2b: o evento adulto de UUID e curso iguais não impede nem substitui o marco infantil', async () => {
     const db = database.connection.db,
       profileId = randomUUID(),
       creator = randomUUID(),
@@ -67,14 +66,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: colisão factual de premiaçã
       () => null,
       (error: unknown) => error,
     )
-    expect(result).toBeInstanceOf(LearningSubjectClassificationRequiredError)
-    expect(result).toMatchObject({ reason: 'reward_namespace_conflict' })
+    // A chave do XP tem o público: o marco infantil é gravado à parte do evento adulto.
+    expect(result).toBeNull()
     expect(
       await db
         .select()
         .from(xpEvents)
         .where(and(eq(xpEvents.userId, profileId), eq(xpEvents.audience, 'kids'))),
-    ).toHaveLength(0)
+    ).toHaveLength(1)
     expect(
       await db
         .select()

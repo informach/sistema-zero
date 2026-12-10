@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -142,7 +142,7 @@ describe('os auxiliares do redirecionamento', () => {
 })
 
 describe('a "Área dos pais" do menu da criança', () => {
-  test('encerra a sessão da criança e abre o login do Família', async () => {
+  test('abre a Minha família do Família em outra aba, sem encerrar a sessão da criança', async () => {
     const { UserMenu } = await import('../src/components/kids/user-menu')
     const originalFetch = globalThis.fetch
     const calls: string[] = []
@@ -153,7 +153,6 @@ describe('a "Área dos pais" do menu da criança', () => {
       }),
       { preconnect: originalFetch.preconnect },
     ) as typeof fetch
-    const replace = spyOn(window.location, 'replace').mockImplementation(() => {})
     try {
       render(
         <UserMenu
@@ -167,15 +166,17 @@ describe('a "Área dos pais" do menu da criança', () => {
             avatarUrl: null,
             activeProfile: { accountId: '22222222-2222-4222-8222-222222222222', name: 'André' },
           }}
-          parentAreaHref={`${FAMILIA}/login`}
+          parentAreaHref={`${FAMILIA}/minha-familia`}
         />,
       )
       fireEvent.click(screen.getByRole('button', { name: 'Conta' }))
-      fireEvent.click(screen.getByRole('button', { name: 'Área dos pais' }))
-      await waitFor(() => expect(replace).toHaveBeenCalledWith(`${FAMILIA}/login`))
-      expect(calls.some((url) => url.endsWith('/api/study/leave'))).toBe(true)
+      const link = screen.getByRole('link', { name: /Área dos pais/ })
+      expect(link.getAttribute('href')).toBe(`${FAMILIA}/minha-familia`)
+      expect(link.getAttribute('target')).toBe('_blank')
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      fireEvent.click(link)
+      expect(calls.some((url) => url.endsWith('/api/study/leave'))).toBe(false)
     } finally {
-      replace.mockRestore()
       globalThis.fetch = originalFetch
     }
   })

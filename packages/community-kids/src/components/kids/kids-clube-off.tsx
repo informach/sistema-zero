@@ -18,8 +18,8 @@ export function KidsClubeOffByParent() {
       chipIcon={MessageCircleOff}
       title="Clube dos Criadores"
       actions={
-        <Link href="/cursos" className="sz-btn-gradient">
-          <BookOpen className="size-4" aria-hidden /> Ver os meus cursos
+        <Link href="/trilhas" className="sz-btn-gradient">
+          <BookOpen className="size-4" aria-hidden /> Ver as minhas trilhas
         </Link>
       }
     >

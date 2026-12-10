@@ -7,6 +7,7 @@ import { listChildAvatarsReadonly } from '@/server/members'
 import { readParentDashboard } from '@/server/parent-dashboard'
 import { readParentLearner } from '@/server/parent-learner-directory'
 import { listReadonly } from '@/server/profiles'
+import { readChildSchoolReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { childTabOf, familyHref } from '../../parent-routes'
 import { ChildClient } from './child-client'
@@ -33,9 +34,13 @@ export default async function ChildPage({
   if (entry.kind !== 'ok') return <ProfilesUnavailable />
   if (entry.value.kind === 'guarded_profile') {
     const profile = entry.value.profile
-    const dashboard = profile.guardian.permissions.includes('read_progress')
-      ? await readParentDashboard(profile.profileId)
-      : null
+    // Lote F: a escola do filho (a aba Escola); sem matrícula ativa ou sem leitura, a aba não aparece.
+    const [dashboard, school] = await Promise.all([
+      profile.guardian.permissions.includes('read_progress')
+        ? readParentDashboard(profile.profileId)
+        : null,
+      readChildSchoolReadonly(profile.profileId),
+    ])
     return (
       <GuardedChildClient
         key={profile.profileId}
@@ -43,6 +48,7 @@ export default async function ChildPage({
         parentName={session.firstName}
         profile={profile}
         dashboard={dashboard}
+        school={school?.enrollments.length ? school : null}
         initialTab={childTabOf(query.aba)}
         studentDestination={studentDestination}
       />
@@ -54,7 +60,10 @@ export default async function ChildPage({
   const profile = profiles.find((item) => item.id === id)
   // Criança de outra família (ou removida): de volta à Família, sem dizer se o perfil existe.
   if (!profile) redirect(familyHref(studentDestination))
-  const avatars = await listChildAvatarsReadonly([profile.id]).catch(() => null)
+  const [avatars, school] = await Promise.all([
+    listChildAvatarsReadonly([profile.id]).catch(() => null),
+    readChildSchoolReadonly(profile.id),
+  ])
   const photoUrl =
     avatars?.status === 200 ? (avatars.body?.avatars?.[profile.id]?.photoUrl ?? null) : null
   return (
@@ -63,6 +72,7 @@ export default async function ChildPage({
       parentName={session.firstName}
       profile={profile}
       photoUrl={photoUrl}
+      school={school?.enrollments.length ? school : null}
       initialTab={childTabOf(query.aba)}
       voiceAvailable={isVoiceInputConfigured()}
       studentDestination={studentDestination}

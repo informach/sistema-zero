@@ -1,5 +1,116 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Suporte na área da criança: o Hub só para olhar (09/12/2026, sem migration)
+
+- A sessão de suporte que olha a área de uma criança (`x-auth-kids-context: support`, com o operador
+  e fora do modo escrita, `isSupportChildView` em `interfaces/http/auth.ts`) lê como a criança:
+  `resolveLearningActor` devolve o ator da criança e `assertKidsProfileSession` (`GET /hub/my-walls`)
+  aceita. A sessão, a guarda e a autorização `support_access` são do Auth (as mesmas fontes do
+  resolvedor de atores).
+- ⚠️ A trava `assertSupportReadOnly` roda no `onRequest` global (antes da leitura e da validação do
+  corpo): qualquer método que não seja GET ou HEAD com o contexto `support`, e o `support` em modo
+  escrita, recebe 403 `ACCESS_DENIED`. Não depende só da borda, que também só deixa o suporte ler.
+- Teste: `tests/integration/support-child-view.test.ts`.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migration 0041)
+
+`POST /hub/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`, o token
+interno, só o Auth). `ProfileMergeHubPeerService` relê o propósito no Auth. O repositório
+(`DrizzleProfileMergeHubRepository`) move `school_wall_posts` de S para F com a revisão, a impressão
+digital, a situação e a decisão da professora; o jogo vivo no mesmo bloco nos dois é item
+(`hub:wall_post:<escola>.<bloco>`; "Escola" troca os dois de dono passando pela situação
+`substituido` dentro da transação, por causa do índice único dos vivos). A autoria no mural comum vai
+com o sujeito de F e o hash do sujeito recalculado (`sha256(canonicalJson(...))`): tópicos,
+comentários e só os vínculos de sujeito deles (`general_content_subjects` com `target_kind` em
+`thread`/`comment`, `learning_publication_subjects` com `thread`). ⚠️ Os vínculos de anexo, denúncia e
+recurso e as reservas de publicação ficam em S com o dono deles (`attachments.owner_id`,
+`reports.reporter_id`, `appeals.author_id`, `studio_publication_reservations.author_id`): o leitor do
+anexo exige o mesmo dono nos dois. Reações, leitura, silenciamentos, participação, moderação vista,
+denúncias, recursos, anexos e reservas ficam em S, só contados (`kept`). Itens para escolher acima de
+`PROFILE_MERGE_ITEM_MAX`: 409 `PROFILE_MERGE_TOO_MANY_ITEMS` (nunca um corte calado).
+- **Repetição:** a aplicação e a volta pegam a trava da junção (`hub-profile-merge-run:<runId>`) e
+  depois as do sujeito, e releem o recibo com `for update`: o mesmo pedido (também em paralelo)
+  devolve o recibo gravado (`replay: true`); outro consentimento é `PROFILE_MERGE_CHANGED`.
+- **O livro** (`profile_merge_receipts`, 0041, gerada; linhas em `profile-merge-ledger.ts`): cada
+  linha com a entidade (`wall:<id>`, `wall_swap:<escola>.<bloco>`, `thread:<id>`, `comment:<id>`), a
+  chave, a de antes e a de depois. A volta anda por entidade, do fim para o começo: volta inteira só
+  quando todas as linhas ainda têm o dono que a junção deixou (compara só as colunas de dono,
+  `PROFILE_MERGE_OWNERSHIP`) e devolve só essas colunas (a edição depois da junção fica); senão fica
+  inteira em F (`preserved`). A troca "Escola" volta junta num ponto de salvamento, com a situação de
+  agora de cada jogo; um conflito de unicidade (F mandou outro jogo vivo no mesmo bloco) deixa o par
+  onde está.
+- **Apagamento:** o par da exclusão da criança (política `hub-learner-v2`) e a purga da conta
+  (`DrizzleUserDataPurgeRepository`) apagam as linhas do livro em que o perfil é S ou F.
+- Provas: `tests/unit/profile-merge-peer.service.test.ts`, `tests/unit/profile-merge-ledger.test.ts`;
+  Postgres real: `tests/db/profile-merge.test.ts` e o caso do livro em
+  `tests/db/learner-removal-peer.test.ts`.
+
+## Mostra adulta pela faixa Realizador (07/12/2026, lote FA)
+
+- `getAdultCreatorState` (`GET /members/internal/adult-creator-state`) valida as capacidades pelo
+  vocabulário inteiro (`CreatorCapabilitySchema`, com `pinta-complete`): são as ferramentas da faixa
+  Realizador ∪ o que a conta já tinha ganhado, não mais a Jornada adulta. A identidade continua
+  estrita (`{ publicEnabled }`). Publicar projeto sem a ferramenta: "Sua conta ainda não tem a
+  ferramenta deste projeto". Teste: `tests/unit/members-gateway.test.ts`.
+
+## Exclusão definitiva do perfil da criança: o par Hub (lote 6, 06/12/2026)
+
+- **Rota:** `POST /hub/internal/learner-removal/peer` (`learner-removal-peer.routes.ts`), S2S do
+  Auth com o token interno. Recusa `authorization` e `x-auth-*`.
+- **Serviço:** `LearnerRemovalPeerService` relê o propósito no Auth antes da transação. O
+  repositório (`learner-removal-peer.repository.ts`, política `hub-learner-v2`) apaga numa
+  transação, com orçamento de tempo até o fim da janela de 2 s do propósito.
+- **Trava:** `hub-learning-subject:learner_profile:<P>`.
+- **O que some:** posts e jogos da criança (em cascata: comentários de outros, anexos e entregas),
+  os comentários dela em posts de outros (o `comment_count` acompanha), reações, leituras,
+  silenciamentos, recursos, eventos de publicação, vínculos (menos os de denúncia), participação
+  e envios ao mural da escola.
+- **O que fica, sem apagar:** denúncias e decisões/ações de moderação, contadas em `held`
+  (evidência, P1-14).
+- **Perfil-padrão legado com o UUID da conta de quem pediu:** só sai o que tem vínculo
+  `learner_profile`; o resto vai a `retained` e a operação vai à revisão.
+- **Recibo:** `learner_removal_peer_receipts`. Repetir devolve o mesmo recibo.
+- **Anexos no R2:** `learner_attachment_cleanups` (migration `0039_loving_raider`) guarda o prefixo
+  `hub/<P>/`.
+  - O member-shell drena pelo `creation-cleanup`, com as rotas
+    `/hub/internal/learner-attachment-cleanups/{claim,complete,fail}` (HMAC `member-shell`).
+  - O `attempts` é o arrendamento: confirmar ou falhar uma tentativa velha não vale.
+- **Anexos de OUTRAS pessoas nos jogos e comentários da criança:** as linhas caem em cascata com o
+  jogo; antes disso, a chave exata (`hub/<dono>/<uuid>.<ext>`) vai para `attachment_object_cleanups`
+  (migration `0040_fine_brood`). O member-shell drena por
+  `/hub/internal/attachment-object-cleanups/{claim,complete,fail}` (HMAC `member-shell`) e apaga o
+  objeto no R2 UGC. O recibo conta em `queued.other_attachments`.
+- **Testes:** `tests/db/learner-removal-peer.test.ts` (Postgres real) e
+  `tests/unit/learner-removal-peer-routes.test.ts`.
+
+## Mural da escola: envio e aprovação (06/12/2026, Sistema Zero Escola C4)
+
+`hub.school_wall_posts` (migration `0037_school_wall_posts`) guarda o envio do aluno e a decisão da
+equipe. Um envio vivo por jogo (escola, perfil e bloco; índice parcial nas situações vivas); a
+versão nova vira `substituido` na anterior; o mesmo `requestId` devolve o mesmo envio. Rotas
+`POST /hub/internal/school-wall/{submit,query,count,decide,withdraw}` (`school-wall.routes.ts`), só
+do consumidor HMAC `institutions`, sem `authorization` nem `x-auth-*`. Revisão do C4: o cursor torto
+é 400 (`isSchoolWallCursor` do core, no serviço e no repositório); `latestPerGame` traz só o envio
+mais novo de cada jogo (a aba "Meus"); `/count` é a conta exata por autor com o mesmo filtro da
+consulta (o P1 e o número da aba do P2). O hub não decide quem vê: toda
+consulta e decisão filtra pela escola e pela lista `authors` que o serviço das escolas manda.
+Aprovar e não aprovar prendem a revisão e a impressão (`SCHOOL_WALL_SOURCE_CHANGED`). A publicação
+do Estúdio livre (`showcase.service.ts`, `checkAccess`) passa o `profileId` na sessão de perfil Kids.
+Sem a ref do Clube (publicação sem desafio), o Members não lê a chave dos pais (revisão do C4).
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
+## ⚠️ CHECK em tabela existente: NOT VALID e VALIDATE depois (revisão final da Escola, 06/12/2026)
+
+`ADD CONSTRAINT ... CHECK` numa tabela que já existe varre a tabela inteira sob ACCESS EXCLUSIVE, no
+preDeploy (o `db:migrate` roda todas as pendentes numa transação só). Em `reactions` e `read_state`
+isso para o Hub. Regra: a CHECK entra `NOT VALID` e uma migration custom seguinte
+(`db:generate --custom`) faz `SET LOCAL lock_timeout` e `VALIDATE CONSTRAINT` (SHARE UPDATE
+EXCLUSIVE: leituras e escritas seguem). Assim são a 0034 e a 0035 (`subject_provenance`,
+`showcase_deliveries_origin_ck`) com a `0038_school_hub_origin_validate`. ⚠️ Na mesma rodada do
+`db:migrate`, a VALIDATE ainda roda dentro da transação que já tem as travas da 0035: o ganho vale
+quando a 0038 sobe num deploy depois do Hub com a 0035 a 0037. Provas: `tests/unit/migration-safety.test.ts`
+(da 0034 em diante, a remota incluída) e o caso "revisão final" de `tests/db/school-wall.test.ts` (`convalidated`).
+
 ## Mural da família: paginação e identidade atuais (FAM-90, 05/12/2026)
 
 `GET /hub/showcase/family` aceita `limit` de 1 a 48 e `after` JSON fechado. A sessão é
@@ -944,3 +1055,16 @@ backoff permitem retomar após falha/reinício. Não apagar pendências ao rever
 injetados pelo gateway. Não recebe o dono por query. O status não substitui o ledger de Members.
 Entregas anteriores ao outbox não foram retroativamente inventadas: conciliação histórica
 exige referências reais. Ver `../../docs/plans/creator-journey-rollout.md`.
+
+## Remoção adulta: o conteúdo do adulto (política hub v4, 07/12/2026)
+
+`adult-removal-native-erasure.ts` (`eraseAdultHubNativeContent`), chamado pelo par antes das
+contagens. Só o que tem o vínculo persistido do sujeito adulto: os tópicos saem, ou ficam no lugar
+como "Conteúdo removido" (sem texto, sem capa, autor `REMOVED_AUTHOR_ID`, o UUID nulo) quando outra
+pessoa respondeu; o mesmo nos comentários com resposta; os jogos publicados saem com os arquivos em
+`studio_artifact_cleanups`; os anexos saem com a chave exata em `attachment_object_cleanups`; as
+reservas são aposentadas só pelo autor adulto (pela conta, a regra pegaria a publicação de uma
+criança da família). O que fica no lugar perde o vínculo adulto. No Core, a v4 guarda denúncias,
+recursos e moderação como `staff_record` e os antigos sem classificação como `ambiguous_preserved`;
+o conflito de vínculo continua travando. Prova SQL em `tests/db/adult-removal-native-inventory.test.ts`.
+

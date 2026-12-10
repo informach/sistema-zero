@@ -5,10 +5,10 @@ import {
   type GuardianAuthorizationRequest,
 } from '@sistemazero/core/family-identity'
 import {
+  AccountSessionLearningStorageContextSchema,
   ConversationDeliveryLifecycleRequestSchema,
   ConversationDeliveryLifecycleSchema,
   canonicalConversationDeliveryLifecycle,
-  LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { REGULAR_SESSION_HEADER, sha256Hex } from '@sistemazero/core/security'
 import {
@@ -191,7 +191,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
         storage: {
           resolve: async () =>
             headers['x-auth-kids-context'] === 'student'
-              ? LearningStorageContextSchema.parse({
+              ? AccountSessionLearningStorageContextSchema.parse({
                   kind: 'learner_profile',
                   scope: {
                     state: 'resolved',
@@ -219,7 +219,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
                     validUntil: new Date(Date.now() + 1_000).toISOString(),
                   },
                 })
-              : LearningStorageContextSchema.parse({
+              : AccountSessionLearningStorageContextSchema.parse({
                   kind: 'adult_account',
                   accountId: headers['x-auth-user-id'],
                 }),
@@ -357,8 +357,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
                 headers: {
                   'x-internal-token': TOKEN,
                   'x-auth-user-id': userId,
-                  'x-auth-kids-context': 'parent',
-                  'x-auth-kids-session-id': sessionId,
+                  'x-auth-regular-session-id': sessionId,
                   'x-auth-user-status': 'active',
                 },
               },

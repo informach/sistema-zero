@@ -6,7 +6,6 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { BrowserSessionService } from '../../src/application/browser/browser-session.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
-import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleBrowserSessionRepository } from '../../src/infrastructure/persistence/drizzle/browser-session.repository'
@@ -128,12 +127,10 @@ describe.skipIf(!url)('browser sessions: canonical revocation and concurrent BFF
       .where(eq(refreshTokenFamilies.id, stored.familyId))
     await expect(service.access(sc.credential)).rejects.toThrow()
   })
-  test('customer, Kids, impersonation, expired and rotated refreshes cannot create browser sessions', async () => {
+  test('customer, impersonation, expired and rotated refreshes cannot create browser sessions', async () => {
     const customer = await fixture('customer')
     await expect(service.exchange(customer.login.refreshToken)).rejects.toThrow()
     const f = await fixture()
-    const kids = await tokens.issueForUser(f.user, newParentKidsSession())
-    await expect(service.exchange(kids.refreshToken)).rejects.toThrow()
     const impersonated = await tokens.issueForUser(f.user, {
       impersonation: { actorId: randomUUID(), act: { sub: randomUUID() } },
     })

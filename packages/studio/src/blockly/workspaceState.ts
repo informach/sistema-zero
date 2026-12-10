@@ -18,6 +18,7 @@ import {
   canvas3DContextHasSymbol,
   createCanvas3DStatementContextIndex,
 } from '../ir/programmingReferences'
+import { cenaStatementToBlock } from '../official-extensions/cena-viva/codec'
 import {
   gameTwoDActionExpressionToBlock,
   gameTwoDActionToBlock,
@@ -42,6 +43,10 @@ import {
   gameRulesExpressionToBlock,
   gameRulesStatementToBlock,
 } from '../official-extensions/game3dRules/codec'
+import {
+  multiplayerExpressionToBlock,
+  multiplayerStatementToBlock,
+} from '../official-extensions/multiplayer/classicCodec'
 import { sceneToBlock } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression, isSceneStatement } from '../official-extensions/scene-2d/ir'
 import {
@@ -60,7 +65,8 @@ import {
   getBlockContract,
 } from './blockContracts'
 import { isGuidedDomAttributeName, isGuidedDomProperty } from './domSafety'
-import { extensionAreaChildren, inExtensionArea } from './extensionAreas'
+import { type ExtensionRootSplit, extensionAreaChildren, inExtensionArea } from './extensionAreas'
+import { hatToBlock, layoutHatStacks } from './extensionHatBlocks'
 import { paletteShadowType } from './paletteEntries'
 
 const ELEMENT_EVENT_BLOCK_TYPES: Partial<Record<EventKind, string>> = {
@@ -209,13 +215,26 @@ export function buildWorkspaceStateFromIR(
   // não para o ⚙️ Ao iniciar. Projeto sem a extensão não tem esse statement: nada muda.
   const startStatements: JSStatement[] = []
   const extensionAreaStatements: Array<[string, JSStatement[]]> = []
-  // O buildIR emite as áreas depois do Ao iniciar. Só podemos separar o statement final:
-  // mover um jogo anterior para o fim inverteria a ordem e até qual jogo fica ativo.
-  // Os demais ficam como código avançado no lugar original, sem perder comportamento.
+  // Os chapéus de uma extensão (Cena Viva) voltam como pilhas soltas no canvas, cada uma com os
+  // campos dela, e os dados do palco voltam para a chave do serializador da extensão.
+  const hatSplits: Extract<ExtensionRootSplit, { kind: 'hats' }>[] = []
+  // O buildIR emite as raízes de extensão depois do Ao iniciar, um statement por conjunto. Só
+  // separamos esses statements FINAIS (um por conjunto): mover um jogo anterior para o fim
+  // inverteria a ordem e até qual jogo fica ativo. Os demais ficam como código avançado no lugar
+  // original, sem perder comportamento.
+  const trailing = new Map<number, ExtensionRootSplit>()
+  const taken = new Set<unknown>()
+  for (let index = normalized.behavior.start.length - 1; index >= 0; index--) {
+    const statement = normalized.behavior.start[index]
+    const split = statement ? extensionAreaChildren(statement) : null
+    if (!split || taken.has(split.set)) break
+    taken.add(split.set)
+    trailing.set(index, split)
+  }
   for (const [index, statement] of normalized.behavior.start.entries()) {
-    const split =
-      index === normalized.behavior.start.length - 1 ? extensionAreaChildren(statement) : null
+    const split = trailing.get(index)
     if (!split) startStatements.push(statement)
+    else if (split.kind === 'hats') hatSplits.push(split)
     else {
       for (const [index, frame] of split.set.frames.entries())
         extensionAreaStatements.push([frame, split.children[index] ?? []])
@@ -226,6 +245,7 @@ export function buildWorkspaceStateFromIR(
   let eventChildren: SerializedBlocklyBlock[]
   let loopChildren: SerializedBlocklyBlock[]
   let extensionAreaChildrenBlocks: Array<[string, SerializedBlocklyBlock[]]>
+  let hatBlocks: SerializedBlocklyBlock[] = []
   try {
     moldChildren = statementsToBlocks(moldStatements, true)
     startChildren = statementsToBlocks(startStatements, true)
@@ -233,6 +253,9 @@ export function buildWorkspaceStateFromIR(
       frame,
       inExtensionArea(frame, () => statementsToBlocks(statements, true)),
     ])
+    hatBlocks = hatSplits.flatMap((split) =>
+      split.hats.map((hat) => hatToBlock(hat, split.set, statementsToBlocks)),
+    )
     eventChildren = statementsToBlocks(normalized.behavior.events, true)
     loopChildren = statementsToBlocks(normalized.behavior.loops, true)
   } finally {
@@ -274,8 +297,19 @@ export function buildWorkspaceStateFromIR(
       ),
     )
   }
+  // Os chapéus ficam abaixo da última fileira de áreas usada, em fileiras de duas pilhas.
+  const usedRows = frameSpecs
+    .filter(([frame, children]) => children.length > 0 || extensionFrames.has(frame))
+    .map(([, , , row]) => row)
+  const hatsTop = startY + rowGap * (usedRows.length > 0 ? Math.max(...usedRows) + 1 : 0)
+  blocks.push(...layoutHatStacks(hatBlocks, startX, hatsTop))
 
-  return { blocks: { languageVersion: 0, blocks } }
+  const data = Object.fromEntries(
+    hatSplits.flatMap((split) =>
+      split.set.data && split.data !== undefined ? [[split.set.data.key, split.data]] : [],
+    ),
+  )
+  return { ...data, blocks: { languageVersion: 0, blocks } }
 }
 
 /**
@@ -763,12 +797,17 @@ function statementToBlockInner(stmt: JSStatement): SerializedBlocklyBlock | null
     raw: rawJSBlock,
   })
   if (trainingBlock) return trainingBlock
-  const rulesBlock = gameRulesStatementToBlock(stmt, {
+  const cenaBlock = cenaStatementToBlock(stmt, { statements: statementsToBlocks, raw: rawJSBlock })
+  if (cenaBlock) return cenaBlock
+  const extensionTools = {
     block,
     expression: exprToValueBlock,
     statements: statementsToBlocks,
     raw: rawJSBlock,
-  })
+  }
+  const rulesBlock =
+    gameRulesStatementToBlock(stmt, extensionTools) ??
+    multiplayerStatementToBlock(stmt, extensionTools)
   if (rulesBlock) return rulesBlock
   if (stmt.type.startsWith('g2d:')) return gameTwoDStatementToBlock()
   if (stmt.type.startsWith('g3d:')) return gameThreeDStatementToBlock()
@@ -7226,6 +7265,8 @@ function exprToValueBlockInner(expr: JSExpr): SerializedBlocklyBlock | null {
   if (trainingBlock) return trainingBlock
   const rulesBlock = gameRulesExpressionToBlock(expr, block, exprToValueBlock)
   if (rulesBlock !== undefined) return rulesBlock
+  const multiplayerBlock = multiplayerExpressionToBlock(expr, block, exprToValueBlock)
+  if (multiplayerBlock !== undefined) return multiplayerBlock
   const gameplayBlock = gameKit3DGameplayExpressionToBlock(expr, block, exprToValueBlock)
   if (gameplayBlock !== undefined) return gameplayBlock
   const classicBlock = classicGameTwoDExpressionToBlock(expr, block, exprToValueBlock)

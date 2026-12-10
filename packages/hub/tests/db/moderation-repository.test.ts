@@ -143,7 +143,8 @@ describe.skipIf(!testDatabaseUrl)('moderação no Postgres real', () => {
     const workerA = new DrizzleShowcaseDeliveryRepository(conn.db)
     const workerB = new DrizzleShowcaseDeliveryRepository(conn.db)
     const publication = input.coursePublication
-    if (!publication) throw new Error('Missing course publication fixture')
+    if (!publication || publication.accountId === null)
+      throw new Error('This legacy publication fixture requires an account.')
     expect(
       await workerA.findStatus(publication.userId, publication.accountId, publication.courseId),
     ).toBe('pending')

@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { GuideBalloon, GuideReopenButton, GuideWelcomeDialog } from '@/components/kids/parent-guide'
+import { GuideBalloon, GuideReopenButton, GuideWelcomeDialog } from '@/components/kids/guide-ui'
 import {
   childGuideAvatarDismissedKey,
   childGuideStartDismissedKey,

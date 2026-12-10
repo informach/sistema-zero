@@ -1,6 +1,5 @@
 import type { CheckAccessService } from './application/access/check-access.service'
 import type { AccessDecisionService } from './application/access-rights/access-decision.service'
-import type { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from './application/learning/learner-activity.service'
 import type { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { LearnerLessonStateService } from './application/learning/learner-lesson-state.service'
@@ -14,13 +13,18 @@ import { LearningExecutionService } from './application/learning/learning-execut
 import { LearningLessonAuthorization } from './application/learning/learning-lesson-authorization'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
 import type { SectionProgressionService } from './application/learning/section-progression.service'
+import type { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
+import { SchoolLessonAuthorization } from './application/school-access/school-lesson-authorization'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { LearningEventDeliveryLifecycleSource } from './domain/ports/learning-event-delivery-lifecycle.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
-import type { OwnParentSessionAuthority } from './domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
+import type { SchoolLessonAssignmentSource } from './domain/ports/school-lesson-assignment.port'
+import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
+import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
+import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
@@ -37,18 +41,25 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleLearningStudioBindingRepository } from './infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/persistence/drizzle/learning-submission-delivery.repository'
+import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 
 export function createLearningExecution(input: {
   db: Database
   clock: () => Date
+  schoolSeats?: SchoolSeatAuthority
+  /** C2: the badge's explicit admission before the first write (reads never admit). */
+  schoolAdmission?: Pick<SchoolLearningAdmissionService, 'prepare'>
+  /**
+   * C2 review: the teacher's assignment, confirmed server to server by the schools service, is
+   * the only thing that lifts the sequence lock of a badge lesson. Absent = the lock stays.
+   */
+  schoolAssignments?: SchoolLessonAssignmentSource
   courses: CourseRepository
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
   lifecycle: LearningEventDeliveryLifecycleSource
   decisions: Pick<AccessDecisionService, 'decide'>
-  journey: Pick<KidsJourneyQueryService, 'courseState'>
   preview: StaffLearningPreviewAuthority
-  parent: OwnParentSessionAuthority
   regular: OwnRegularSessionAuthority
   runtimePolicy?: StudioRuntimePolicy
   sections: LearnerSectionProgressionService
@@ -60,13 +71,23 @@ export function createLearningExecution(input: {
   const facts = new DrizzleLearningSectionFactsReader(db, clock),
     progress = new DrizzleLearningCourseProgressReader(db, clock)
   return new LearningExecutionService({
+    schoolAuthorization: input.schoolSeats
+      ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
+      : undefined,
+    schoolAdmission: input.schoolAdmission,
+    schoolAssignments: input.schoolAssignments,
+    // Revisão do C3: o tablet diz se o perfil da família guarda rascunhos pela fonte global.
+    creationSource: new DrizzleCreationSourceModeReader(db),
+    // Revisão do C3b: em casa, o perfil assumido da escola só recebe o escritor canônico já admitido.
+    schoolOriginAdmission: new DrizzleSchoolOriginAdmissionReader(db, clock),
+    // Virada, lote V5: a família e o adulto dizem onde guardam os rascunhos da aula pela fonte.
+    creationSourceGate: new DrizzleCreationSourceGateReader(db),
     authorization: new LearningLessonAuthorization({
-      own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
+      own: new LearningOwnIdentityService({ regular: input.regular, clock }),
       courses: input.courses,
       legacy: input.legacyAccess,
       recorded: input.recorded,
       decisions: input.decisions,
-      journey: input.journey,
       live: new DrizzleLearningLiveLessonReader(db),
       preview: input.preview,
       clock,

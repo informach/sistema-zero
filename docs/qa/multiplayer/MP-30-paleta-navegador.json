@@ -1,0 +1,1241 @@
+{
+  "date": "2026-12-02",
+  "scope": "Toolbox Blockly isolada com construtor, codecs, tema Kids e tutor reais; sem instalação, SDK ou execução online",
+  "baseCommit": "6a52e4447af9e56a0471166ba3bad056c651b755",
+  "viewports": ["1440x1000 vertical", "620x900 horizontal"],
+  "engines": [
+    {
+      "engineName": "chromium",
+      "checked": [
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_when_started",
+            "sz_py_multiplayer_when_player_joined",
+            "sz_py_multiplayer_when_player_left",
+            "sz_py_multiplayer_my_player",
+            "sz_py_multiplayer_player_count",
+            "sz_py_multiplayer_is_connected"
+          ]
+        },
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Em todos os jogadores",
+          "blocks": [
+            "sz_py_multiplayer_for_each_player",
+            "sz_py_multiplayer_rules_for_each_player",
+            "sz_py_multiplayer_rule_iterator_player"
+          ]
+        },
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_my_player",
+            "sz_py_multiplayer_rules_player_count",
+            "sz_py_multiplayer_rules_is_connected"
+          ]
+        },
+        {
+          "category": "🌐 Mundo compartilhado",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_when_shared_changed",
+            "sz_py_multiplayer_shared_value",
+            "sz_py_multiplayer_request_action",
+            "sz_py_multiplayer_bind_player"
+          ]
+        },
+        {
+          "category": "🌐 Mundo compartilhado",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_define_shared",
+            "sz_py_multiplayer_define_action_rule",
+            "sz_py_multiplayer_rules_set_shared",
+            "sz_py_multiplayer_rules_spawn_shared",
+            "sz_py_multiplayer_rules_shared_value",
+            "sz_py_multiplayer_rules_bind_player",
+            "sz_py_multiplayer_rule_literal",
+            "sz_py_multiplayer_rule_binary",
+            "sz_py_multiplayer_rule_not"
+          ]
+        },
+        {
+          "category": "🤝 Cooperação",
+          "section": "Na sua tela",
+          "blocks": ["sz_py_multiplayer_when_objective_completed", "sz_py_multiplayer_team_score"]
+        },
+        {
+          "category": "🤝 Cooperação",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_define_objective",
+            "sz_py_multiplayer_rules_set_team",
+            "sz_py_multiplayer_rules_set_team_score",
+            "sz_py_multiplayer_rules_team_score"
+          ]
+        },
+        {
+          "category": "🔄 Turnos",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_is_my_turn",
+            "sz_py_multiplayer_current_player",
+            "sz_py_multiplayer_submit_turn"
+          ]
+        },
+        {
+          "category": "🔄 Turnos",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_start_round",
+            "sz_py_multiplayer_rules_pass_turn",
+            "sz_py_multiplayer_rules_end_round",
+            "sz_py_multiplayer_rules_is_my_turn",
+            "sz_py_multiplayer_rules_current_player"
+          ]
+        },
+        {
+          "category": "⚡ Ação e competição",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_round_result",
+            "sz_py_multiplayer_follow_player",
+            "sz_py_multiplayer_use_player_controls"
+          ]
+        },
+        {
+          "category": "⚡ Ação e competição",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_confirm_point",
+            "sz_py_multiplayer_rules_declare_winner",
+            "sz_py_multiplayer_rules_use_player_controls"
+          ]
+        }
+      ],
+      "tutor": [
+        {
+          "id": "sz_py_multiplayer_when_started",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_when_player_joined",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_when_player_left",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_my_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_player_count",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_is_connected",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_for_each_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_for_each_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_iterator_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_my_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_player_count",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_is_connected",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_when_shared_changed",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_shared_value",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_request_action",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_bind_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_define_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_define_action_rule",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_spawn_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_shared_value",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_bind_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_literal",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_binary",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_not",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_when_objective_completed",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_team_score",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_define_objective",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_team",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_team_score",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_team_score",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_is_my_turn",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_current_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_submit_turn",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_start_round",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_pass_turn",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_end_round",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_is_my_turn",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_current_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_round_result",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_follow_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_use_player_controls",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_confirm_point",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_declare_winner",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_use_player_controls",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        }
+      ],
+      "search": [
+        {
+          "id": "sz_py_multiplayer_my_player",
+          "path": "👥 Multiplayer › 👥 Sala e jogadores › Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_my_player",
+          "path": "👥 Multiplayer › 👥 Sala e jogadores › Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_use_player_controls",
+          "path": "👥 Multiplayer › ⚡ Ação e competição › Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_use_player_controls",
+          "path": "👥 Multiplayer › ⚡ Ação e competição › Regras do servidor"
+        }
+      ],
+      "horizontal": {
+        "selected": "Regras do servidor",
+        "top": 150,
+        "bottom": 245,
+        "viewport": 900
+      },
+      "errors": [],
+      "verticalTree": "- tree:\n  - treeitem \"👥 Multiplayer\" [expanded] [level=1]:\n    - text: 👥 Multiplayer\n    - group:\n      - treeitem \"👥 Sala e jogadores\" [expanded] [level=2]:\n        - text: 👥 Sala e jogadores\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Em todos os jogadores\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🌐 Mundo compartilhado\" [expanded] [level=2]:\n        - text: 🌐 Mundo compartilhado\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🤝 Cooperação\" [expanded] [level=2]:\n        - text: 🤝 Cooperação\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🔄 Turnos\" [expanded] [level=2]:\n        - text: 🔄 Turnos\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"⚡ Ação e competição\" [expanded] [level=2]:\n        - text: ⚡ Ação e competição\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3] [selected]\n  - treeitem \"🕹️ Pygame-ce\" [level=1]\n  - treeitem \"🐍 Programação\" [level=1]"
+    },
+    {
+      "engineName": "firefox",
+      "checked": [
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_when_started",
+            "sz_py_multiplayer_when_player_joined",
+            "sz_py_multiplayer_when_player_left",
+            "sz_py_multiplayer_my_player",
+            "sz_py_multiplayer_player_count",
+            "sz_py_multiplayer_is_connected"
+          ]
+        },
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Em todos os jogadores",
+          "blocks": [
+            "sz_py_multiplayer_for_each_player",
+            "sz_py_multiplayer_rules_for_each_player",
+            "sz_py_multiplayer_rule_iterator_player"
+          ]
+        },
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_my_player",
+            "sz_py_multiplayer_rules_player_count",
+            "sz_py_multiplayer_rules_is_connected"
+          ]
+        },
+        {
+          "category": "🌐 Mundo compartilhado",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_when_shared_changed",
+            "sz_py_multiplayer_shared_value",
+            "sz_py_multiplayer_request_action",
+            "sz_py_multiplayer_bind_player"
+          ]
+        },
+        {
+          "category": "🌐 Mundo compartilhado",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_define_shared",
+            "sz_py_multiplayer_define_action_rule",
+            "sz_py_multiplayer_rules_set_shared",
+            "sz_py_multiplayer_rules_spawn_shared",
+            "sz_py_multiplayer_rules_shared_value",
+            "sz_py_multiplayer_rules_bind_player",
+            "sz_py_multiplayer_rule_literal",
+            "sz_py_multiplayer_rule_binary",
+            "sz_py_multiplayer_rule_not"
+          ]
+        },
+        {
+          "category": "🤝 Cooperação",
+          "section": "Na sua tela",
+          "blocks": ["sz_py_multiplayer_when_objective_completed", "sz_py_multiplayer_team_score"]
+        },
+        {
+          "category": "🤝 Cooperação",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_define_objective",
+            "sz_py_multiplayer_rules_set_team",
+            "sz_py_multiplayer_rules_set_team_score",
+            "sz_py_multiplayer_rules_team_score"
+          ]
+        },
+        {
+          "category": "🔄 Turnos",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_is_my_turn",
+            "sz_py_multiplayer_current_player",
+            "sz_py_multiplayer_submit_turn"
+          ]
+        },
+        {
+          "category": "🔄 Turnos",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_start_round",
+            "sz_py_multiplayer_rules_pass_turn",
+            "sz_py_multiplayer_rules_end_round",
+            "sz_py_multiplayer_rules_is_my_turn",
+            "sz_py_multiplayer_rules_current_player"
+          ]
+        },
+        {
+          "category": "⚡ Ação e competição",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_round_result",
+            "sz_py_multiplayer_follow_player",
+            "sz_py_multiplayer_use_player_controls"
+          ]
+        },
+        {
+          "category": "⚡ Ação e competição",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_confirm_point",
+            "sz_py_multiplayer_rules_declare_winner",
+            "sz_py_multiplayer_rules_use_player_controls"
+          ]
+        }
+      ],
+      "tutor": [
+        {
+          "id": "sz_py_multiplayer_when_started",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_when_player_joined",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_when_player_left",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_my_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_player_count",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_is_connected",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_for_each_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_for_each_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_iterator_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_my_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_player_count",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_is_connected",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_when_shared_changed",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_shared_value",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_request_action",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_bind_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_define_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_define_action_rule",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_spawn_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_shared_value",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_bind_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_literal",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_binary",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_not",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_when_objective_completed",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_team_score",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_define_objective",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_team",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_team_score",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_team_score",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_is_my_turn",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_current_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_submit_turn",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_start_round",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_pass_turn",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_end_round",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_is_my_turn",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_current_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_round_result",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_follow_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_use_player_controls",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_confirm_point",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_declare_winner",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_use_player_controls",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        }
+      ],
+      "search": [
+        {
+          "id": "sz_py_multiplayer_my_player",
+          "path": "👥 Multiplayer › 👥 Sala e jogadores › Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_my_player",
+          "path": "👥 Multiplayer › 👥 Sala e jogadores › Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_use_player_controls",
+          "path": "👥 Multiplayer › ⚡ Ação e competição › Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_use_player_controls",
+          "path": "👥 Multiplayer › ⚡ Ação e competição › Regras do servidor"
+        }
+      ],
+      "horizontal": {
+        "selected": "Regras do servidor",
+        "top": 150,
+        "bottom": 245,
+        "viewport": 900
+      },
+      "errors": [],
+      "verticalTree": "- tree:\n  - treeitem \"👥 Multiplayer\" [expanded] [level=1]:\n    - text: 👥 Multiplayer\n    - group:\n      - treeitem \"👥 Sala e jogadores\" [expanded] [level=2]:\n        - text: 👥 Sala e jogadores\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Em todos os jogadores\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🌐 Mundo compartilhado\" [expanded] [level=2]:\n        - text: 🌐 Mundo compartilhado\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🤝 Cooperação\" [expanded] [level=2]:\n        - text: 🤝 Cooperação\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🔄 Turnos\" [expanded] [level=2]:\n        - text: 🔄 Turnos\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"⚡ Ação e competição\" [expanded] [level=2]:\n        - text: ⚡ Ação e competição\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3] [selected]\n  - treeitem \"🕹️ Pygame-ce\" [level=1]\n  - treeitem \"🐍 Programação\" [level=1]"
+    },
+    {
+      "engineName": "webkit",
+      "checked": [
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_when_started",
+            "sz_py_multiplayer_when_player_joined",
+            "sz_py_multiplayer_when_player_left",
+            "sz_py_multiplayer_my_player",
+            "sz_py_multiplayer_player_count",
+            "sz_py_multiplayer_is_connected"
+          ]
+        },
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Em todos os jogadores",
+          "blocks": [
+            "sz_py_multiplayer_for_each_player",
+            "sz_py_multiplayer_rules_for_each_player",
+            "sz_py_multiplayer_rule_iterator_player"
+          ]
+        },
+        {
+          "category": "👥 Sala e jogadores",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_my_player",
+            "sz_py_multiplayer_rules_player_count",
+            "sz_py_multiplayer_rules_is_connected"
+          ]
+        },
+        {
+          "category": "🌐 Mundo compartilhado",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_when_shared_changed",
+            "sz_py_multiplayer_shared_value",
+            "sz_py_multiplayer_request_action",
+            "sz_py_multiplayer_bind_player"
+          ]
+        },
+        {
+          "category": "🌐 Mundo compartilhado",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_define_shared",
+            "sz_py_multiplayer_define_action_rule",
+            "sz_py_multiplayer_rules_set_shared",
+            "sz_py_multiplayer_rules_spawn_shared",
+            "sz_py_multiplayer_rules_shared_value",
+            "sz_py_multiplayer_rules_bind_player",
+            "sz_py_multiplayer_rule_literal",
+            "sz_py_multiplayer_rule_binary",
+            "sz_py_multiplayer_rule_not"
+          ]
+        },
+        {
+          "category": "🤝 Cooperação",
+          "section": "Na sua tela",
+          "blocks": ["sz_py_multiplayer_when_objective_completed", "sz_py_multiplayer_team_score"]
+        },
+        {
+          "category": "🤝 Cooperação",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_define_objective",
+            "sz_py_multiplayer_rules_set_team",
+            "sz_py_multiplayer_rules_set_team_score",
+            "sz_py_multiplayer_rules_team_score"
+          ]
+        },
+        {
+          "category": "🔄 Turnos",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_is_my_turn",
+            "sz_py_multiplayer_current_player",
+            "sz_py_multiplayer_submit_turn"
+          ]
+        },
+        {
+          "category": "🔄 Turnos",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_start_round",
+            "sz_py_multiplayer_rules_pass_turn",
+            "sz_py_multiplayer_rules_end_round",
+            "sz_py_multiplayer_rules_is_my_turn",
+            "sz_py_multiplayer_rules_current_player"
+          ]
+        },
+        {
+          "category": "⚡ Ação e competição",
+          "section": "Na sua tela",
+          "blocks": [
+            "sz_py_multiplayer_round_result",
+            "sz_py_multiplayer_follow_player",
+            "sz_py_multiplayer_use_player_controls"
+          ]
+        },
+        {
+          "category": "⚡ Ação e competição",
+          "section": "Regras do servidor",
+          "blocks": [
+            "sz_py_multiplayer_rules_confirm_point",
+            "sz_py_multiplayer_rules_declare_winner",
+            "sz_py_multiplayer_rules_use_player_controls"
+          ]
+        }
+      ],
+      "tutor": [
+        {
+          "id": "sz_py_multiplayer_when_started",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_when_player_joined",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_when_player_left",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_my_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_player_count",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_is_connected",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_for_each_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_for_each_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_iterator_player",
+          "opened": true,
+          "selected": "Em todos os jogadores",
+          "expected": "Em todos os jogadores"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_my_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_player_count",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_is_connected",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_when_shared_changed",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_shared_value",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_request_action",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_bind_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_define_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_define_action_rule",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_spawn_shared",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_shared_value",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_bind_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_literal",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_binary",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rule_not",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_when_objective_completed",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_team_score",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_define_objective",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_team",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_set_team_score",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_team_score",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_is_my_turn",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_current_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_submit_turn",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_start_round",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_pass_turn",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_end_round",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_is_my_turn",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_current_player",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_round_result",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_follow_player",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_use_player_controls",
+          "opened": true,
+          "selected": "Na sua tela",
+          "expected": "Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_confirm_point",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_declare_winner",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_use_player_controls",
+          "opened": true,
+          "selected": "Regras do servidor",
+          "expected": "Regras do servidor"
+        }
+      ],
+      "search": [
+        {
+          "id": "sz_py_multiplayer_my_player",
+          "path": "👥 Multiplayer › 👥 Sala e jogadores › Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_my_player",
+          "path": "👥 Multiplayer › 👥 Sala e jogadores › Regras do servidor"
+        },
+        {
+          "id": "sz_py_multiplayer_use_player_controls",
+          "path": "👥 Multiplayer › ⚡ Ação e competição › Na sua tela"
+        },
+        {
+          "id": "sz_py_multiplayer_rules_use_player_controls",
+          "path": "👥 Multiplayer › ⚡ Ação e competição › Regras do servidor"
+        }
+      ],
+      "horizontal": {
+        "selected": "Regras do servidor",
+        "top": 144,
+        "bottom": 237,
+        "viewport": 900
+      },
+      "errors": [],
+      "verticalTree": "- tree:\n  - treeitem \"👥 Multiplayer\" [expanded] [level=1]:\n    - text: 👥 Multiplayer\n    - group:\n      - treeitem \"👥 Sala e jogadores\" [expanded] [level=2]:\n        - text: 👥 Sala e jogadores\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Em todos os jogadores\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🌐 Mundo compartilhado\" [expanded] [level=2]:\n        - text: 🌐 Mundo compartilhado\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🤝 Cooperação\" [expanded] [level=2]:\n        - text: 🤝 Cooperação\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"🔄 Turnos\" [expanded] [level=2]:\n        - text: 🔄 Turnos\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3]\n      - treeitem \"⚡ Ação e competição\" [expanded] [level=2]:\n        - text: ⚡ Ação e competição\n        - group:\n          - treeitem \"Na sua tela\" [level=3]\n          - treeitem \"Regras do servidor\" [level=3] [selected]\n  - treeitem \"🕹️ Pygame-ce\" [level=1]\n  - treeitem \"🐍 Programação\" [level=1]"
+    }
+  ]
+}

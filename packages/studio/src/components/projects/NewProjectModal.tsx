@@ -1,7 +1,12 @@
+import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Button, cn, Modal } from '#ui'
 import type { PythonProjectCreationEnvironment } from '../../core/freeProjectOptions'
+import {
+  javaScriptExtensionPresentationGroups,
+  type StudioExtensionPresentation,
+} from '../../studio/extension-presentation'
 import { useT } from '../../studio/i18n'
 import type { ProTemplate } from '../code/pro-templates'
 
@@ -44,6 +49,14 @@ export type NewProjectCreateOptions =
       /** Turtle ou Pygame Zero: o editor do Python instala ao abrir o projeto novo. */
       startingExtensionId?: string
     }
+  | {
+      /**
+       * A nova criação da Cena Viva (faixas Faísca e Explorador, `CenaVivaStartDialog`): JavaScript
+       * com blocos, a extensão instalada e o palco escolhido nos dados do projeto.
+       */
+      kind: 'cena-viva'
+      palco: '2d' | '3d'
+    }
 
 export interface NewProjectModalProps {
   open: boolean
@@ -73,6 +86,7 @@ export interface NewProjectModalProps {
   javascriptStartingExtensions?: readonly string[]
   /** O ponto de partida já marcado ao abrir (o host costumava instalar estas extensões). */
   defaultStartingExtensions?: readonly string[]
+  extensionPresentation?: StudioExtensionPresentation
 }
 
 type Language = 'javascript' | 'python'
@@ -87,6 +101,18 @@ interface StartingPoint {
 }
 
 const JS_STARTING_POINTS: Readonly<Record<string, Omit<StartingPoint, 'extensionIds'>>> = {
+  'cena-viva': {
+    id: 'cena-viva',
+    title: 'Cena Viva',
+    hint: 'Escolha um palco e crie os programas dos personagens.',
+    emoji: '🎭',
+  },
+  'jogo-de-treino': {
+    id: 'jogo-de-treino',
+    title: 'Jogo de Treino',
+    hint: 'Um começo vazio para criar desafios e respostas.',
+    emoji: '🧩',
+  },
   'game-2d': {
     id: 'game-2d',
     title: 'Jogo 2D',
@@ -97,6 +123,24 @@ const JS_STARTING_POINTS: Readonly<Record<string, Omit<StartingPoint, 'extension
     id: 'game-3d',
     title: 'Jogo 3D',
     hint: 'Já vem com os blocos de mundos e objetos em 3D.',
+    emoji: '🧊',
+  },
+  'world-3d': {
+    id: 'world-3d',
+    title: 'Mundo 3D',
+    hint: 'Um começo vazio para montar e explorar um mundo.',
+    emoji: '🌍',
+  },
+  'game-2d-advanced': {
+    id: 'game-2d-advanced',
+    title: 'Jogo 2D Avançado',
+    hint: 'Um começo vazio com este motor de jogos 2D.',
+    emoji: '🎮',
+  },
+  'game-3d-advanced': {
+    id: 'game-3d-advanced',
+    title: 'Jogo 3D Avançado',
+    hint: 'Um começo vazio com este motor de jogos 3D.',
     emoji: '🧊',
   },
 }
@@ -148,12 +192,15 @@ export function NewProjectModal({
   existingNames,
   javascriptStartingExtensions = [],
   defaultStartingExtensions = [],
+  extensionPresentation,
 }: NewProjectModalProps): JSX.Element | null {
   const t = useT()
   const [name, setName] = useState(defaultName)
   const [language, setLanguage] = useState<Language | null>(null)
   const [way, setWay] = useState<Way>('blocks')
   const [start, setStart] = useState('blank')
+  const [palco, setPalco] = useState<'2d' | '3d'>('2d')
+  const [moreCreations, setMoreCreations] = useState(false)
   const [templateId, setTemplateId] = useState(templates[0]?.id ?? '')
   const [submitting, setSubmitting] = useState(false)
   const [creationError, setCreationError] = useState<string | null>(null)
@@ -162,10 +209,19 @@ export function NewProjectModal({
   const inputRef = useRef<HTMLInputElement | null>(null)
   const pythonOffered = pythonEnvironments.length > 0 || Boolean(pythonDiscovery)
 
-  const jsPreset = () =>
-    Object.keys(JS_STARTING_POINTS).find(
-      (id) => defaultStartingExtensions.includes(id) && javascriptStartingExtensions.includes(id),
-    ) ?? 'blank'
+  const jsGroups = javaScriptExtensionPresentationGroups(
+    javascriptStartingExtensions,
+    extensionPresentation,
+  )
+  const jsPreset = () => {
+    // Ampliar a apresentação revela escolhas; não troca o motor recomendado.
+    const eligible = jsGroups.initialIds
+    return (
+      eligible.find((id) => defaultStartingExtensions.includes(id)) ??
+      (extensionPresentation ? jsGroups.initialIds[0] : undefined) ??
+      'blank'
+    )
+  }
   // Reseta os campos SÓ na transição fechado→aberto, e DURANTE a renderização (estado ajustado
   // quando a prop muda), nunca num efeito: o primeiro quadro com a janela já sai na linguagem certa.
   // Num efeito, esse quadro mostrava a escolha de linguagem por um instante, e na lista (janela
@@ -188,6 +244,8 @@ export function NewProjectModal({
       const pythonClassic = pythonEnvironments.some(({ kind }) => kind === 'classic')
       setWay(only === 'python' && !pythonClassic && professionalAvailable ? 'code' : 'blocks')
       setStart(only === 'javascript' ? jsPreset() : 'blank')
+      setMoreCreations(false)
+      setPalco('2d')
       setTemplateId(templates[0]?.id ?? '')
       setCreationError(null)
       setCategory('all')
@@ -204,11 +262,25 @@ export function NewProjectModal({
 
   const jsPoints: StartingPoint[] = [
     BLANK,
-    ...javascriptStartingExtensions.flatMap((id) => {
+    ...jsGroups.offeredIds.flatMap((id) => {
       const point = JS_STARTING_POINTS[id]
       return point ? [{ ...point, extensionIds: [id] }] : []
     }),
   ]
+  const jsInitialPoints = extensionPresentation
+    ? jsPoints.filter((item) => jsGroups.initialIds.includes(item.id))
+    : jsPoints
+  if (jsInitialPoints.length === 0) jsInitialPoints.push(BLANK)
+  const jsAdditionalPoints = jsPoints.filter(
+    (item) => !jsInitialPoints.some((initial) => initial.id === item.id),
+  )
+  // Uma preferência pode chegar depois de o modal abrir. A escolha já feita continua visível,
+  // inclusive "Em branco"; receber a nova apresentação nunca troca o motor silenciosamente.
+  const allJsVisible =
+    !extensionPresentation ||
+    extensionPresentation.detail === 'expanded' ||
+    moreCreations ||
+    jsAdditionalPoints.some((item) => item.id === start)
   const pythonKind = way === 'code' ? 'pro' : 'classic'
   const pythonEnvironment = pythonEnvironments.find(({ kind }) => kind === pythonKind)
   // Turtle e Pygame Zero só aparecem com a extensão liberada no nível (as concessões vêm com o
@@ -221,8 +293,15 @@ export function NewProjectModal({
             !item.extensionIds[0] || !pythonGrants || pythonGrants.includes(item.extensionIds[0]),
         )
       : [BLANK]
-  const points = language === 'python' ? pythonPoints : jsPoints
-  const point = points.find((item) => item.id === start) ?? BLANK
+  const points =
+    language === 'python'
+      ? pythonPoints
+      : allJsVisible
+        ? [...jsInitialPoints, ...jsAdditionalPoints]
+        : jsInitialPoints
+  const availablePoints = language === 'python' ? pythonPoints : jsPoints
+  const point = availablePoints.find((item) => item.id === start) ?? BLANK
+  const startingPointAvailable = availablePoints.some((item) => item.id === start)
   const codeOffered =
     professionalAvailable &&
     (language === 'python'
@@ -246,10 +325,16 @@ export function NewProjectModal({
             }
           : way === 'code'
             ? { kind: 'pro', templateId }
-            : { kind: 'classic', extensionIds: point.extensionIds }
+            : point.id === 'cena-viva'
+              ? { kind: 'cena-viva', palco }
+              : { kind: 'classic', extensionIds: point.extensionIds }
       await onCreate(name.trim() || defaultName, opts)
-    } catch {
-      setCreationError('Não foi possível criar o projeto. Confira a conexão e tente novamente.')
+    } catch (error) {
+      setCreationError(
+        isStudioCreationRefusal(error) && error instanceof Error
+          ? error.message
+          : 'Não foi possível criar o projeto. Confira a conexão e tente novamente.',
+      )
     } finally {
       creating.current = false
       setSubmitting(false)
@@ -274,8 +359,9 @@ export function NewProjectModal({
       ? (pythonKind !== 'pro' || professionalAvailable) && Boolean(pythonEnvironment)
       : language === 'javascript' &&
         javascriptAvailable &&
-        (way === 'blocks' ||
-          (professionalAvailable &&
+        ((way === 'blocks' && startingPointAvailable) ||
+          (way === 'code' &&
+            professionalAvailable &&
             templates.some((template) => template.id === templateId) &&
             visibleTemplates.some((template) => template.id === templateId)))
   const canSubmit = Boolean(trimmed) && !duplicate && selectedAvailable
@@ -424,7 +510,7 @@ export function NewProjectModal({
             }
             onChange={() => {
               setWay('blocks')
-              setStart('blank')
+              setStart(language === 'javascript' && extensionPresentation ? jsPreset() : 'blank')
             }}
             emoji="🧩"
             title={t('projects.newModal.way.blocks')}
@@ -444,7 +530,10 @@ export function NewProjectModal({
         </ChoiceGroup>
       ) : null}
 
-      {language !== null && (way === 'blocks' || language === 'python') && points.length > 1 ? (
+      {language !== null &&
+      (way === 'blocks' || language === 'python') &&
+      (points.length > 1 ||
+        (language === 'javascript' && extensionPresentation && points[0]?.id !== 'blank')) ? (
         <ChoiceGroup legend={t('projects.newModal.start')} disabled={submitting}>
           {points.map((item) => (
             <ChoiceCard
@@ -457,6 +546,47 @@ export function NewProjectModal({
               hint={item.hint}
             />
           ))}
+        </ChoiceGroup>
+      ) : null}
+
+      {language === 'javascript' &&
+      way === 'blocks' &&
+      extensionPresentation &&
+      jsAdditionalPoints.length > 0 &&
+      !allJsVisible ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setMoreCreations(true)}
+          disabled={submitting}
+          aria-expanded={false}
+        >
+          Mais criações
+        </Button>
+      ) : null}
+      {language === 'javascript' && way === 'blocks' && !startingPointAvailable ? (
+        <p role="status" className="mt-2 text-sm text-sz-fg-soft">
+          Esta criação deixou de ser oferecida. Escolha outro ponto de partida.
+        </p>
+      ) : null}
+      {language === 'javascript' && way === 'blocks' && point.id === 'cena-viva' ? (
+        <ChoiceGroup legend="Onde vai ser o seu jogo?" disabled={submitting} row>
+          <ChoiceCard
+            name="project-stage"
+            checked={palco === '2d'}
+            onChange={() => setPalco('2d')}
+            emoji="🎭"
+            title="No palco 2D"
+            hint="Personagens e cenários em um palco."
+          />
+          <ChoiceCard
+            name="project-stage"
+            checked={palco === '3d'}
+            onChange={() => setPalco('3d')}
+            emoji="🧊"
+            title="Na mesa 3D"
+            hint="Personagens sobre uma mesa."
+          />
         </ChoiceGroup>
       ) : null}
 

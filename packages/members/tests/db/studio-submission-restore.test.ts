@@ -12,7 +12,7 @@ import { prepareTestDatabase } from './test-database'
 /**
  * A restauração de entregas apagadas (incidente 08/2026), contra Postgres real: o que
  * importa provar é o SQL — `ON CONFLICT DO NOTHING` sem alvo, que cobre a
- * chave antiga e a com o tipo do sujeito (nunca sobrescreve a entrega viva), `lesson_id`/`course_id` lidos do BLOCO, o `account_id`
+ * chave com o tipo do sujeito (nunca sobrescreve a entrega viva), `lesson_id`/`course_id` lidos do BLOCO, o `account_id`
  * herdado de outra entrega da criança e o dry-run que não escreve.
  */
 
@@ -153,12 +153,12 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
         `alter table members.studio_submissions add column if not exists ${col}`,
       )
     }
+    // A chave única real desde o contrato (J2b-2, 0255): o tipo do sujeito com o usuário e o bloco.
+    // Num banco compartilhado montado antes, as chaves antigas saem.
+    await conn.sql.unsafe('drop index if exists members.studio_submissions_user_block_uq')
+    await conn.sql.unsafe('drop index if exists members.studio_submissions_subject_key_uq')
     await conn.sql.unsafe(
-      'create unique index if not exists studio_submissions_user_block_uq on members.studio_submissions (user_id, block_id)',
-    )
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, que o `ON CONFLICT` usa.
-    await conn.sql.unsafe(
-      'create unique index if not exists studio_submissions_subject_key_uq on members.studio_submissions (subject_kind, user_id, block_id)',
+      'create unique index if not exists studio_submissions_user_subject_block_uq on members.studio_submissions (user_id, subject_kind, block_id)',
     )
   })
 

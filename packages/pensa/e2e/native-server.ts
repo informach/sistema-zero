@@ -58,12 +58,16 @@ const members = {
     status: 200,
     body: await fixture.deps.credits.execute(fixture.actor.accountId, true),
   }),
+  // A gamificação da sessão é fronteira do teste: o Pensa só lê dela as ferramentas, que vêm da
+  // mesma fonte que o time do Pensa usa na fixture (sem chaves dos pais nem regra da escola).
   getGamification: async () => ({
     status: 200,
-    body: await fixture.deps.getGamification.execute(user.id, fixture.actor.accountId, {
-      audience: 'kids',
-      privileged: fixture.actor.privileged,
-    }),
+    body: {
+      xp: 0,
+      streak: { current: 0, best: 0, activeToday: false },
+      badges: [],
+      tools: fixture.sessionTools,
+    },
   }),
   zappyKnowledgeSearch: async () => ({ status: 200, body: { hits: [] } }),
   getMyCourseReadonly: async () => {

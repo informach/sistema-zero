@@ -1,3 +1,8 @@
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import {
+  EXTENSION_WORKSPACE_DATA_KEYS,
+  isStorableExtensionWorkspaceData,
+} from '../blockly/extensionDataKeys'
 import { projectMetadataSnapshot } from '../core/projectMetadata'
 /** Validação compartilhada de projetos. Sem React, Blockly, disco ou efeitos de gravação. */
 
@@ -55,10 +60,6 @@ import {
   retainProjectTools,
 } from '../core/projectDocument'
 import { assertScene3DAssets } from '../core/scene3d/validacao'
-import {
-  type ExtensionCompatibilityEntry,
-  findExtensionConflict,
-} from '../extensions/compatibility'
 import { isCampaignStageExtraState } from '../official-extensions/game-2d-advanced/campaignSchema'
 import { STUDENT_BASELINE_PERMISSIONS } from '../preview/permissionGuard'
 import { CANVAS3D_BLOCK_TYPES } from '../three/canvas3dContract'
@@ -516,39 +517,78 @@ const BASELINE_PERMISSIONS = new Set<string>(STUDENT_BASELINE_PERMISSIONS)
 function declaresOnlyBaselinePermissions(id: string): boolean {
   const ext = findExtension(id)
   if (!ext) return false
-  return ext.manifest.permissions.every((p) => BASELINE_PERMISSIONS.has(p))
+  return ext.manifest.permissions.every(
+    (p) => BASELINE_PERMISSIONS.has(p) || EDITOR_CONSENTED_PERMISSIONS.has(p),
+  )
 }
+
+/**
+ * Permissões que valem só no EDITOR e já têm consentimento próprio, então abrir o projeto não
+ * liga nada sensível. `microphone`: o gravador das falas da Cena Viva só aparece com a
+ * autorização dos responsáveis (`recordedSpeechAllowed`, que vem desligada) e a prévia nunca
+ * recebe o microfone (`frame-permissions.ts` não o delega; o `permissionGuard` não o lista).
+ */
+const EDITOR_CONSENTED_PERMISSIONS = new Set<string>(['microphone'])
 
 /** Valida `installedExtensions` vindos de um JSON não confiável. */
 export function sanitizeImportedExtensions(raw: unknown): InstalledExtension[] {
-  if (!Array.isArray(raw)) return []
+  if (raw == null) return []
+  if (!Array.isArray(raw) || raw.length > MAX_INSTALLED_EXTENSIONS) {
+    throw new ProjectDocumentError(
+      'invalid-document',
+      'A declaração de extensões é inválida. O arquivo original foi preservado.',
+      '$.installedExtensions',
+    )
+  }
   const out: InstalledExtension[] = []
-  const accepted: ExtensionCompatibilityEntry[] = []
   const seen = new Set<string>()
   for (const item of raw) {
-    if (out.length >= MAX_INSTALLED_EXTENSIONS) break
-    if (!item || typeof item !== 'object') continue
-    const e = item as Record<string, unknown>
-    if (typeof e.id !== 'string' || typeof e.version !== 'string') continue
-    if (seen.has(e.id)) continue
-    const extension = findExtension(e.id)
-    if (!extension) continue
-    // Fail-closed do consentimento: descarta extensões que declarem permissão
-    // fora da baseline (ex.: uma futura extensão `network`). Abrir o .json de um
-    // estranho não pode conceder capacidades sensíveis sem o aluno consentir.
-    if (!declaresOnlyBaselinePermissions(e.id)) continue
-    const compatibility = { id: e.id, conflictsWith: extension.conflictsWith }
-    if (findExtensionConflict(compatibility, accepted)) continue
-    seen.add(e.id)
-    accepted.push(compatibility)
+    if (
+      !isDocumentRecord(item) ||
+      typeof item.id !== 'string' ||
+      typeof item.version !== 'string' ||
+      !item.id ||
+      item.id.length > 128 ||
+      !item.version ||
+      item.version.length > 64 ||
+      seen.has(item.id)
+    ) {
+      throw new ProjectDocumentError(
+        'invalid-document',
+        'Há uma extensão inválida ou repetida. O arquivo original foi preservado.',
+        '$.installedExtensions',
+      )
+    }
+    const id = item.id
+    const version = item.version
+    seen.add(id)
     out.push({
-      id: e.id,
-      version: e.version,
+      id,
+      version,
       installedAt:
-        typeof e.installedAt === 'number' && Number.isFinite(e.installedAt)
-          ? e.installedAt
+        typeof item.installedAt === 'number' && Number.isFinite(item.installedAt)
+          ? item.installedAt
           : Date.now(),
     })
+  }
+  const composition = inspectExtensionRoles(out.map((entry) => entry.id))
+  if (!composition.ok) {
+    const diagnostic = composition.diagnostics[0]
+    throw new ProjectDocumentError(
+      'invalid-document',
+      `${diagnostic?.message ?? 'A composição das extensões é inválida.'} O arquivo original foi preservado.`,
+      '$.installedExtensions',
+    )
+  }
+  for (const e of out) {
+    const extension = findExtension(e.id)
+    if (!extension || !declaresOnlyBaselinePermissions(e.id)) {
+      throw new ProjectDocumentError(
+        'migration-pending',
+        'Uma extensão precisa estar disponível e autorizada antes de abrir o projeto. O arquivo original foi preservado.',
+        '$.installedExtensions',
+      )
+    }
   }
   return out
 }
@@ -739,9 +779,17 @@ function describeBlocklyValidationFailure(
   }
   const rootKeys = Object.keys(raw)
   const extraRoot = rootKeys.find(
-    (k) => k !== 'blocks' && k !== 'variables' && k !== BEHAVIOR_AREAS_STATE_KEY,
+    (k) =>
+      k !== 'blocks' &&
+      k !== 'variables' &&
+      k !== BEHAVIOR_AREAS_STATE_KEY &&
+      !EXTENSION_WORKSPACE_DATA_KEYS.has(k),
   )
   if (extraRoot) return `chave de raiz inesperada: "${extraRoot}"`
+  const badData = rootKeys.find(
+    (k) => EXTENSION_WORKSPACE_DATA_KEYS.has(k) && !isStorableExtensionWorkspaceData(raw[k]),
+  )
+  if (badData) return `dados de extensão fora do formato: "${badData}"`
   if (!hasValidBehaviorAreasStateVersion(raw)) {
     return `versão das áreas de comportamento inesperada: ${JSON.stringify(raw[BEHAVIOR_AREAS_STATE_KEY])} (suportadas ${BEHAVIOR_AREAS_MIN_MIGRATABLE_STATE_VERSION}–${BEHAVIOR_AREAS_STATE_VERSION})`
   }
@@ -952,7 +1000,16 @@ function isEmptyWorkspaceState(raw: unknown): boolean {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !isPlainRecord(raw)) return false
   // Sem a seção `blocks` não há bloco nenhum; só as chaves que o Blockly/nós
   // carimbamos por fora podem sobrar. Chave estranha volta a ser motivo de aviso.
-  if (!Object.keys(raw).every((key) => key === 'variables' || key === BEHAVIOR_AREAS_STATE_KEY)) {
+  // Os dados de uma extensão de chapéus (o palco da Cena Viva arrumado antes do primeiro
+  // "Quando") também: o palco viaja na IR, e o modo o reconstrói de lá.
+  if (
+    !Object.keys(raw).every(
+      (key) =>
+        key === 'variables' ||
+        key === BEHAVIOR_AREAS_STATE_KEY ||
+        (EXTENSION_WORKSPACE_DATA_KEYS.has(key) && isStorableExtensionWorkspaceData(raw[key])),
+    )
+  ) {
     return false
   }
   if (!hasValidBehaviorAreasStateVersion(raw)) return false
@@ -1177,11 +1234,23 @@ function isSupportedBlocklyWorkspaceState(
   const rootKeys = Object.keys(raw)
   if (
     rootKeys.some(
-      (key) => key !== 'blocks' && key !== 'variables' && key !== BEHAVIOR_AREAS_STATE_KEY,
+      (key) =>
+        key !== 'blocks' &&
+        key !== 'variables' &&
+        key !== BEHAVIOR_AREAS_STATE_KEY &&
+        !EXTENSION_WORKSPACE_DATA_KEYS.has(key),
     )
   ) {
     return false
   }
+  // Os dados de uma extensão de chapéus (o palco da Cena Viva): objeto plano e pequeno.
+  if (
+    rootKeys.some(
+      (key) =>
+        EXTENSION_WORKSPACE_DATA_KEYS.has(key) && !isStorableExtensionWorkspaceData(raw[key]),
+    )
+  )
+    return false
   if (!hasValidBehaviorAreasStateVersion(raw)) return false
 
   const blocksSection = raw.blocks

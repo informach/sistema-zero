@@ -1,3 +1,4 @@
+import { AGE_BANDS, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import {
   CODE_PLAN_OFFER_SLUG_PREFIX,
   CODE_PLAN_PRODUCT_SKU,
@@ -5,9 +6,22 @@ import {
   FAMILY_TIER_NEUTRAL_PRODUCT_SKUS,
   INSTITUTION_SOURCE_PREFIX,
 } from '@sistemazero/core/family-tier'
-import { and, eq, gt, isNotNull, isNull, ne, notInArray, notLike, or, sql } from 'drizzle-orm'
+import {
+  and,
+  eq,
+  gt,
+  inArray,
+  isNotNull,
+  isNull,
+  ne,
+  notInArray,
+  notLike,
+  or,
+  sql,
+} from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { CourseAudience } from '../../../domain/course/course'
+import { learnerBandSnapshots } from './learner-band.schema'
 import {
   courses,
   entitlements,
@@ -95,18 +109,35 @@ export function accountHasFullPlan(accountId: typeof entitlements.userId, now: D
   )})`
 }
 
+/** As faixas em que a criança aparece no ranking quando os pais não escolheram (fora a Faísca). */
+const RANKING_DEFAULT_BANDS = AGE_BANDS.filter((band) => rankingVisibleByDefault(band))
+
 /**
- * A chave dos pais "Deixar <nome> aparecer no ranking" (29/11/2026, Famílias e Escolas, lote 12):
- * o perfil Kids com `parent_controls.ranking = false` sai do ranking e da liga GERAIS (não aparece
- * na lista de ninguém e não ocupa posição). Sem linha vale o padrão (aparece). Só no Kids: o
- * perfil-padrão das contas antigas tem o id da própria conta, e a chave dele não pode tirar o
- * adulto do ranking adulto. Subconsulta sem correlação: as colunas de dentro são de
- * `parent_controls`, então o nome sem a tabela também se resolve nela.
+ * O padrão do ranking da criança quando os pais não escolheram: a faixa pela IDADE do retrato
+ * (`learner_band_snapshots.age_band`) liga por padrão. Nunca a faixa efetiva: a turma decide com
+ * quem a criança disputa, não se ela aparece (decisão de 07/12/2026, proteção do menor). Sem retrato
+ * ou sem idade conhecida, desligado. A régua é a mesma de `rankingVisibleByDefault` do core.
+ */
+export function rankingDefaultOn(
+  profileId: typeof gamificationProfiles.userId | typeof leagueMembership.userId,
+) {
+  return sql<boolean>`(${profileId} in (select ${learnerBandSnapshots.profileId} from ${learnerBandSnapshots} where ${inArray(learnerBandSnapshots.ageBand, RANKING_DEFAULT_BANDS)}))`
+}
+
+/**
+ * A chave dos pais "Deixar <nome> aparecer no ranking" (lote 12) com o padrão pela faixa da idade
+ * (trilhas por faixa, G1; a idade desde 07/12/2026): o perfil Kids aparece no ranking e na liga
+ * GERAIS quando os pais ligaram (`ranking = true`) ou, sem escolha (`null` ou sem linha), quando a
+ * faixa da idade do retrato guardado liga por padrão (`rankingDefaultOn`); `ranking = false` sempre
+ * tira. A regra é a mesma da `parentRankingShown` do core. Só no Kids: o perfil-padrão das contas
+ * antigas tem o id da própria conta, e a chave dele não pode tirar o adulto do ranking adulto.
+ * Subconsultas sem correlação: as colunas de dentro são de cada tabela, então o nome sem a tabela
+ * também se resolve nela.
  */
 export function shownInRanking(
   profileId: typeof gamificationProfiles.userId | typeof leagueMembership.userId,
   audience: CourseAudience,
 ) {
   if (audience !== 'kids') return undefined
-  return sql<boolean>`${profileId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking} = false)`
+  return sql<boolean>`(${profileId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking} = false) and (${profileId} in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking} = true) or ${rankingDefaultOn(profileId)}))`
 }

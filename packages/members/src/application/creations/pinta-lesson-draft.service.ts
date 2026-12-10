@@ -8,6 +8,7 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { z } from 'zod'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import { toCreationSummary } from '../../domain/creations/creation'
 import {
   CreationClientOutdatedError,
@@ -16,6 +17,10 @@ import {
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { LearningActor } from '../learning/learning.service'
+
+/** Jornada única (J7): com a sessão atestada, o app dela também decide o curso do rascunho. */
+type DraftActor = LearningActor & { accountId: string; session?: CourseSession }
+
 import type { CommitCreationUploadService, CreationCommitOutcome } from './creations.service'
 import type { LessonDraftAccessService } from './lesson-draft-access.service'
 
@@ -29,7 +34,7 @@ export class PintaLessonDraftService {
     private readonly commitUpload: CommitCreationUploadService,
   ) {}
 
-  private async authorize(actor: LearningActor, blockId: string, signal: AbortSignal) {
+  private async authorize(actor: DraftActor, blockId: string, signal: AbortSignal) {
     if (![actor.userId, actor.accountId, blockId].every((id) => z.uuid().safeParse(id).success))
       throw new ValidationError('A atividade ou o perfil é inválido.')
     await awaitWithSignal(
@@ -48,7 +53,7 @@ export class PintaLessonDraftService {
   }
 
   async prepare(
-    actor: LearningActor,
+    actor: DraftActor,
     blockId: string,
     revision: number,
     signal: AbortSignal,
@@ -110,7 +115,7 @@ export class PintaLessonDraftService {
   }
 
   async commit(
-    actor: LearningActor,
+    actor: DraftActor,
     blockId: string,
     raw: unknown,
     signal: AbortSignal,

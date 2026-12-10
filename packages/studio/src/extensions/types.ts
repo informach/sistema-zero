@@ -3,7 +3,18 @@ import type { SZIRV2 } from '#ir'
 import type { BlockDefinition } from '../blockly/blocks/types'
 import type { ExtensionToolboxCategory } from './toolboxTypes'
 
-export type ExtensionPermission = 'canvas' | 'keyboard' | 'mouse' | 'audio' | 'storage' | 'network'
+/**
+ * `microphone`: a extensão grava a voz da criança NO EDITOR (as falas gravadas da Cena Viva), só
+ * quando o host libera; o documento da prévia nunca recebe o microfone.
+ */
+export type ExtensionPermission =
+  | 'canvas'
+  | 'keyboard'
+  | 'mouse'
+  | 'audio'
+  | 'storage'
+  | 'network'
+  | 'microphone'
 
 export interface ProjectRunScheduler {
   onFrame(callback: (deltaSeconds: number) => void): () => void
@@ -49,6 +60,7 @@ export type ProjectLifecycleTarget =
   | 'game-3d-advanced'
   | 'world-3d'
   | 'jogo-de-treino'
+  | 'cena-viva'
 
 /** Descreve como o gerador conversa com o adapter implementado no iframe. */
 export interface RuntimeLifecycleContract {
@@ -64,6 +76,15 @@ export interface RuntimeLifecycleContract {
   pauseMethod?: string
   resumeMethod?: string
   disposeMethod?: string
+  companions?: readonly RuntimeCompanionLifecycleContract[]
+}
+
+/** Complemento não possui fábrica de palco, boot de motor ou controle de câmera. */
+export interface RuntimeCompanionLifecycleContract {
+  target: 'multiplayer'
+  extensionId: 'multiplayer'
+  globalName: string
+  attachMethod: string
 }
 
 /**
@@ -82,6 +103,7 @@ export function extensionMinLevel(ext: Pick<ExtensionDefinition, 'minLevel'>): B
 export interface ExtensionManifest {
   /** Identificador único (kebab-case). Ex.: 'game-2d'. */
   id: string
+  role?: 'primary' | 'companion'
   name: string
   version: string
   description: string
@@ -150,9 +172,15 @@ export interface ExtensionBootstrapContext {
 
 export type ExtensionRuntimeDefinition = {
   /** Contrato interno do ciclo de vida; obrigatório em toda extensão oficial. */
-  lifecycle: RuntimeLifecycleContract
+  lifecycle: RuntimeLifecycleContract | RuntimeCompanionLifecycleContract
   /** Módulos ESM exigidos pelo bootstrap. */
   esmImports?: Record<string, string>
+  /**
+   * Módulos ESM que só uma VARIANTE do bootstrap pede (chave = `bootstrapVariant`), somados aos
+   * `esmImports`. Assim a variante leve não vira script de módulo nem abre o importmap à toa: a
+   * Cena Viva só pede o three quando o projeto usa o palco 3D. Lido por `extensionEsmImports`.
+   */
+  esmImportsByVariant?: Readonly<Record<string, Record<string, string>>>
 } & (
   | {
       /** Compatibilidade para fixtures/runtimes pequenos já residentes. */
@@ -189,6 +217,11 @@ export interface ExtensionDefinition {
   examples: ExtensionExamplesProvider
   /** Extensões oficiais que não podem coexistir no mesmo projeto. */
   conflictsWith?: readonly string[]
+  /**
+   * `unlisted`: fica no catálogo (blocos, conversão, projetos que já a usam) mas não é
+   * oferecida na loja de extensões. Ausente = `listed`.
+   */
+  catalogVisibility?: 'listed' | 'unlisted'
   /**
    * Degrau mínimo de aprendizado para a categoria da extensão aparecer na paleta
    * (divulgação progressiva). Ausente ⇒ `DEFAULT_EXTENSION_MIN_LEVEL`. Use

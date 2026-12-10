@@ -2,6 +2,11 @@
 
 import type { GuardianActivityDemo } from '@sistemazero/core/activity-guidance'
 import {
+  type ActivityInteractionState,
+  createActivityInteractionState,
+} from '@sistemazero/core/activity-interactions'
+import { ActivityInteractionFields } from '@sistemazero/member-shell/components/activity-library/activity-interaction-fields'
+import {
   ActivityRequestError,
   createGuardianDemoApi,
   type SavedProject,
@@ -67,9 +72,9 @@ export function materialFileName(title: string, mime: string) {
 
 /**
  * "Experimentar como adulto" (proposta Família, Etapa 3): a demonstração é do responsável, na
- * própria conta. Abre a versão para casa da atividade, com o material da criança e o Estúdio
- * real; cada salvamento guarda a revisão dele. Não há conferência, jogada registrada, conclusão
- * nem progresso: nada aqui conta como trabalho da criança. O servidor decide tudo.
+ * própria conta. Abre a versão para casa: o Estúdio salva revisões do adulto; desafios interativos
+ * permitem explorar localmente, sem salvar respostas. Não há conferência, jogada registrada,
+ * conclusão nem progresso: nada aqui conta como trabalho da criança. O servidor decide o acesso.
  */
 type DemoProps = Readonly<{
   viewerId: string
@@ -95,6 +100,10 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   const [failure, setFailure] = useState<string | null>(null)
   const [current, setCurrent] = useState<string | null>(null)
   const [saved, setSaved] = useState<Record<string, SavedProject>>({})
+  // Adult exploration is local to this document, never an interaction in a child's attempt.
+  const [interactiveWork, setInteractiveWork] = useState<Record<string, ActivityInteractionState>>(
+    {},
+  )
   const [conflict, setConflict] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [closed, setClosed] = useState(false)
@@ -114,6 +123,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       setClosed(true)
       setDemo(null)
       setSaved({})
+      setInteractiveWork({})
       setPlayProject(null)
       setPlayFailure(null)
       setMessage(null)
@@ -132,6 +142,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       if (!currentRequest() || sequence !== refreshSequence.current) return
       setFailure(null)
       setSaved({})
+      setInteractiveWork({})
       setPlayProject(null)
       setPlayRetry((value) => value + 1)
       setDemo(opened)
@@ -156,6 +167,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
 
   const step = demo?.content.steps.find((item) => item.id === current)
   const workspace = step?.workspace
+  const learnerDocument = step?.learnerDocument
   const demoId = demo?.demoId ?? null
   const projectStepId =
     workspace?.kind === 'project'
@@ -376,16 +388,29 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
 
       {demo.capabilities.state === 'continuity' ? (
         <p role="status" className="sz-card-sm p-3 text-sm">
-          {demo.capabilities.canEdit
-            ? `Seu acesso terminou. Você pode continuar editando este trabalho até ${demoDate(demo.capabilities.editUntil)}.`
-            : 'O prazo para editar terminou. Seu trabalho está disponível somente para consulta.'}{' '}
-          Você pode consultar e baixar o que salvou até {demoDate(demo.capabilities.readUntil)}.
+          {demo.content.modality === 'interactive' ? (
+            <>
+              {demo.capabilities.canEdit && demo.capabilities.canExecute
+                ? `Seu acesso terminou. Você pode continuar explorando este desafio até ${demoDate(demo.capabilities.editUntil)}.`
+                : 'O prazo para explorar terminou. O desafio está disponível somente para consulta.'}{' '}
+              Você pode consultar esta demonstração até {demoDate(demo.capabilities.readUntil)}.
+            </>
+          ) : (
+            <>
+              {demo.capabilities.canEdit
+                ? `Seu acesso terminou. Você pode continuar editando este trabalho até ${demoDate(demo.capabilities.editUntil)}.`
+                : 'O prazo para editar terminou. Seu trabalho está disponível somente para consulta.'}{' '}
+              Você pode consultar e baixar o que salvou até {demoDate(demo.capabilities.readUntil)}.
+            </>
+          )}
         </p>
       ) : null}
 
       {demo.revisionCurrent ? null : (
         <p role="status" className="sz-card-sm p-3 text-sm">
-          Esta atividade ganhou uma versão nova. Você continua nesta, com o que já salvou.
+          {demo.content.modality === 'interactive'
+            ? 'Esta atividade ganhou uma versão nova. Você está explorando a versão que abriu.'
+            : 'Esta atividade ganhou uma versão nova. Você continua nesta, com o que já salvou.'}
         </p>
       )}
       {conflict ? (
@@ -426,15 +451,58 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       {step ? (
         <div className="sz-card flex flex-col gap-3 p-5">
           <h3 className="sz-h4">{step.title}</h3>
-          <button
-            type="button"
-            className="self-start text-sm underline"
-            disabled={downloading || !demo.capabilities.canRead}
-            aria-busy={downloading}
-            onClick={() => void downloadMaterial(step.learnerDocument.materialId, step.title)}
-          >
-            {downloading ? 'Baixando as instruções...' : 'Baixar as instruções desta etapa'}
-          </button>
+          {learnerDocument ? (
+            <button
+              type="button"
+              className="self-start text-sm underline"
+              disabled={downloading || !demo.capabilities.canRead}
+              aria-busy={downloading}
+              onClick={() => void downloadMaterial(learnerDocument.materialId, step.title)}
+            >
+              {downloading ? 'Baixando as instruções...' : 'Baixar as instruções desta etapa'}
+            </button>
+          ) : null}
+
+          {workspace?.kind === 'interactive' ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-base leading-relaxed">{workspace.interaction.prompt}</p>
+              {workspace.interaction.hints.length ? (
+                <details className="sz-card-sm p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold">
+                    Uma ajuda para explorar
+                  </summary>
+                  <ul className="mt-3 list-disc space-y-2 pl-5">
+                    {workspace.interaction.hints.map((hint, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: dicas editoriais são texto estático e podem repetir.
+                      <li key={index}>{hint}</li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+              <ActivityInteractionFields
+                id={`demo-${demo.demoId}-${step.id}`}
+                interaction={workspace.interaction}
+                state={
+                  interactiveWork[step.id] ?? createActivityInteractionState(workspace.interaction)
+                }
+                disabled={!demo.capabilities.canEdit || !demo.capabilities.canExecute}
+                onChange={(state) => {
+                  if (
+                    closedSession.current ||
+                    !captureRequest()() ||
+                    !demo.capabilities.canEdit ||
+                    !demo.capabilities.canExecute
+                  )
+                    return
+                  setInteractiveWork((all) => ({ ...all, [step.id]: state }))
+                }}
+              />
+              <p className="text-sm text-muted-foreground">
+                Esta demonstração permite explorar as opções. As respostas não são conferidas nem
+                salvas; suas escolhas ficam apenas nesta tela.
+              </p>
+            </div>
+          ) : null}
 
           {workspace?.kind === 'project' ? (
             workspace.tool === 'studio' && source ? (
@@ -501,8 +569,11 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
 
           {workspace?.kind === 'reflection' ? (
             <p className="text-sm">
-              Nesta etapa, {child.name} conta o que criou e o que mudou. Na experiência do adulto
-              não há nada para registrar.
+              Nesta etapa, {child.name}{' '}
+              {demo.content.modality === 'interactive'
+                ? 'conta como pensou para resolver o desafio'
+                : 'conta o que criou e o que mudou'}
+              . Na experiência do adulto não há nada para registrar.
             </p>
           ) : null}
         </div>

@@ -8,8 +8,6 @@ import {
   CurriculoDeBlocosSchema,
   type JogadorDosMembros,
   JogadorDosMembrosSchema,
-  type JornadaDosMembros,
-  JornadaDosMembrosSchema,
   type QuartoDosMembros,
   QuartoDosMembrosSchema,
   type SaldoDosMembros,
@@ -46,13 +44,6 @@ const CasasCobertasSchema = z.strictObject({ cobertos: z.array(z.uuid()).max(20)
 /** Adaptador HTTP das rotas internas `/members/internal/arquipelago/*` (nunca pelo gateway). */
 export class MembrosHttp implements PortaDosMembros, LeitorDoDireito {
   constructor(private readonly config: { url: string; token: string; fetch?: typeof fetch }) {}
-
-  async lerJornada(signal?: AbortSignal): Promise<JornadaDosMembros> {
-    return validar(
-      JornadaDosMembrosSchema,
-      await this.ler('/members/internal/arquipelago/jornada', signal),
-    )
-  }
 
   async lerJogador(pergunta: PerguntaDoJogador, signal?: AbortSignal): Promise<JogadorDosMembros> {
     const q = new URLSearchParams({

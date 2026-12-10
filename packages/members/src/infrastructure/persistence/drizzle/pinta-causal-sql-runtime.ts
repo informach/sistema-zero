@@ -2,7 +2,10 @@ import { eq, sql } from 'drizzle-orm'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
-import { withLegacyCreationMutation } from './creation-source-control'
+import {
+  refuseLegacyCreationWriteWhenCanonical,
+  withLegacyCreationMutation,
+} from './creation-source-control'
 import { assertCreationStoreOwner, type CreationSqlStoreSelection } from './creation-sql-store'
 import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
@@ -13,6 +16,11 @@ import {
   withLearningStorageWrite,
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { assertLegacyCreationProfileOrigin } from './legacy-creation-profile-origin'
+import {
+  assertCanonicalCreationRead,
+  assertCanonicalCreationWrite,
+} from './lesson-creation-sql-context'
 import type { PintaCausalActor } from './pinta-causal-scope'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { accountDeletionFences } from './schema'
@@ -25,6 +33,7 @@ export interface PintaSqlRuntime {
 
 /** Algoritmo legado preservado até o corte; não é a autoridade de um perfil canônico. */
 export async function lockLegacyPinta(tx: PintaSqlTransaction, a: PintaCausalActor) {
+  if (a.accountId === null) throw new LearningIdentityUnavailableError()
   await tx.execute(
     sql`select pg_advisory_xact_lock_shared(hashtextextended(${`members-account:${a.accountId}`},0))`,
   )
@@ -37,6 +46,9 @@ export async function lockLegacyPinta(tx: PintaSqlTransaction, a: PintaCausalAct
     .from(accountDeletionFences)
     .where(eq(accountDeletionFences.accountId, a.accountId))
   if (fence) throw new PintaCausalError('account-deleting')
+  // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500;
+  // desde o lote V8, só fora de `canonical`).
+  await assertLegacyCreationProfileOrigin(tx, a.userId, a.audience)
 }
 
 /** A aplicação atestou a sessão; o store nunca chama Auth sob lock ou infere kind por audience. */
@@ -52,6 +64,10 @@ export async function withPintaSqlStore<T>(
   if (selection.kind === 'legacy') {
     if (context !== null) throw new LearningIdentityUnavailableError()
     return withLegacyCreationMutation(db, async (tx) => {
+      // Virada, lote V8: com a fonte em `canonical`, a escrita no grafo V1 recusa antes de tudo
+      // (409 de reabrir com `canonical_subject`; o BFF diz `source-canonical` e a fila causal passa
+      // ao endereço canônico). A leitura do grafo V1 segue: as tabelas V1 ficam só de leitura.
+      if (write) await refuseLegacyCreationWriteWhenCanonical(tx)
       await lockLegacyPinta(tx, actor)
       // Compatibilidade somente do store legado: não havia janela Auth neste contrato antigo.
       return work(tx, { selection, budget: async () => {} })
@@ -76,6 +92,11 @@ export async function withPintaSqlStore<T>(
       }
     }
     await qualifyCreationSubjectGeneration(tx, context, write, budget)
+    // Virada, lotes V1 e V5 (Bloqueio A): o grafo canônico da família e do adulto só grava e só lê
+    // com a fonte global em `canonical`; o perfil institucional segue a regra de sempre (volta sem
+    // ler).
+    if (write) await assertCanonicalCreationWrite(tx, budget, context)
+    else await assertCanonicalCreationRead(tx, budget, context)
     await budget()
     await assertCanonicalCreationProvenance(tx, selection.identity)
     if (write) {

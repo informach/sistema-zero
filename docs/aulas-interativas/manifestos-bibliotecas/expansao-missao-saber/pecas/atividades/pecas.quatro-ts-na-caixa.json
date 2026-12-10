@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber.pecas",
+  "key": "pecas.quatro-ts-na-caixa",
+  "contentVersion": 3,
+  "content": {
+    "title": "4 Ts na caixa",
+    "description": "Guarde os quatro Ts dentro da caixa, sem nada para fora.",
+    "objectives": [
+      {
+        "key": "montar",
+        "observableResult": "Combinar, girar e reposicionar as peças para preencher o alvo, revendo os encaixes.",
+        "criterionKeys": ["encaixe"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "encaixe",
+        "statement": "Montar o alvo com todas as peças sem sobreposição ou peças para fora.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF08MA18",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
+    "startingInstructions": "Guarde os quatro Ts dentro da caixa, sem nada para fora.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a escolher uma peça de cada vez e dizer onde pretende colocá-la. Ajude na leitura e nos controles quando necessário.",
+      "Quando uma tentativa não encaixar, pergunte o que ela pode girar ou reposicionar. Registre o apoio sem transformá-lo em desconto.",
+      "Você pode explorar a mesma ideia com formas de papel ou blocos disponíveis em casa. A montagem salva permite fazer pausas."
+    ],
+    "professionalGuidance": [
+      "Observe as tentativas de decomposição, rotação e recomposição. O encaixe conferido descreve esta tarefa; não é um diagnóstico nem um retrato geral da criança.",
+      "A faixa e os anos são uma adaptação editorial das faixas a–d da fonte. A faixa d significa 8º ano em diante; revise mediação, linguagem e referências antes de publicar.",
+      "A correção aceita qualquer montagem geometricamente válida. A montagem de referência e a estratégia permanecem na autoria da equipe."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Montar em família",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Guarde os quatro Ts dentro da caixa, sem nada para fora.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "quatro-ts-na-caixa",
+                    "nome": "4 Ts na caixa",
+                    "conhecidoComo": "Jogo dos 4 Ts",
+                    "faixa": "d",
+                    "objetivo": "Guarde os quatro Ts dentro da caixa, sem nada para fora.",
+                    "tipo": "livre-plano",
+                    "pecas": [
+                      {
+                        "id": "t-1",
+                        "nome": "T 1",
+                        "cor": "#2FBF6B",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      },
+                      {
+                        "id": "t-2",
+                        "nome": "T 2",
+                        "cor": "#8B5CF6",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      },
+                      {
+                        "id": "t-3",
+                        "nome": "T 3",
+                        "cor": "#FFC23C",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      },
+                      {
+                        "id": "t-4",
+                        "nome": "T 4",
+                        "cor": "#FF8A3D",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      }
+                    ],
+                    "alvo": [[[0, 0], [5.8, 0], [5.8, 5.8], [0, 5.8]]],
+                    "modo": "caber",
+                    "giro": 3,
+                    "espelho": false
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "t-4": {
+                        "x": 2.5,
+                        "y": -2.3,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "t-2": {
+                        "x": 2.5,
+                        "y": -5.8,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "t-1": {
+                        "x": 1.5,
+                        "y": -9.3,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "t-3": {
+                        "x": 1.5,
+                        "y": -13.8,
+                        "angulo": 180,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "Retos, eles não cabem. Inclinados, cada T abraça a haste do vizinho e os quatro giram em volta do centro, como um cata-vento.",
+                  "referenceArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "t-1": {
+                        "x": 4.501,
+                        "y": 2.894,
+                        "angulo": 18,
+                        "espelho": false
+                      },
+                      "t-2": {
+                        "x": 2.906,
+                        "y": 4.501,
+                        "angulo": 108,
+                        "espelho": false
+                      },
+                      "t-3": {
+                        "x": 1.299,
+                        "y": 2.906,
+                        "angulo": 198,
+                        "espelho": false
+                      },
+                      "t-4": {
+                        "x": 2.894,
+                        "y": 1.299,
+                        "angulo": 288,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "quatro-ts-na-caixa",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:quatro-ts-na-caixa",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "quatro-ts-na-caixa"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Montar com mediação",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Guarde os quatro Ts dentro da caixa, sem nada para fora.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "quatro-ts-na-caixa",
+                    "nome": "4 Ts na caixa",
+                    "conhecidoComo": "Jogo dos 4 Ts",
+                    "faixa": "d",
+                    "objetivo": "Guarde os quatro Ts dentro da caixa, sem nada para fora.",
+                    "tipo": "livre-plano",
+                    "pecas": [
+                      {
+                        "id": "t-1",
+                        "nome": "T 1",
+                        "cor": "#2FBF6B",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      },
+                      {
+                        "id": "t-2",
+                        "nome": "T 2",
+                        "cor": "#8B5CF6",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      },
+                      {
+                        "id": "t-3",
+                        "nome": "T 3",
+                        "cor": "#FFC23C",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      },
+                      {
+                        "id": "t-4",
+                        "nome": "T 4",
+                        "cor": "#FF8A3D",
+                        "partes": [
+                          [[-1.5, 0.5], [1.5, 0.5], [1.5, 1.5], [-1.5, 1.5]],
+                          [[-0.5, -2.5], [0.5, -2.5], [0.5, 0.5], [-0.5, 0.5]]
+                        ]
+                      }
+                    ],
+                    "alvo": [[[0, 0], [5.8, 0], [5.8, 5.8], [0, 5.8]]],
+                    "modo": "caber",
+                    "giro": 3,
+                    "espelho": false
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "t-4": {
+                        "x": 2.5,
+                        "y": -2.3,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "t-2": {
+                        "x": 2.5,
+                        "y": -5.8,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "t-1": {
+                        "x": 1.5,
+                        "y": -9.3,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "t-3": {
+                        "x": 1.5,
+                        "y": -13.8,
+                        "angulo": 180,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "Retos, eles não cabem. Inclinados, cada T abraça a haste do vizinho e os quatro giram em volta do centro, como um cata-vento.",
+                  "referenceArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "t-1": {
+                        "x": 4.501,
+                        "y": 2.894,
+                        "angulo": 18,
+                        "espelho": false
+                      },
+                      "t-2": {
+                        "x": 2.906,
+                        "y": 4.501,
+                        "angulo": 108,
+                        "espelho": false
+                      },
+                      "t-3": {
+                        "x": 1.299,
+                        "y": 2.906,
+                        "angulo": 198,
+                        "espelho": false
+                      },
+                      "t-4": {
+                        "x": 2.894,
+                        "y": 1.299,
+                        "angulo": 288,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "quatro-ts-na-caixa",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:quatro-ts-na-caixa",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "quatro-ts-na-caixa"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 8,
+        "to": 12
+      },
+      "suggestedAges": {
+        "from": 13,
+        "to": 17
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "arquiteto",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "arquiteto",
+          "topic": "Composição de figuras planas",
+          "difficulty": {
+            "from": "advanced",
+            "to": "advanced"
+          },
+          "status": "reviewed",
+          "rationale": "A tarefa exige superar o alinhamento às bordas e coordenar ângulos de todas as peças para atender simultaneamente às restrições de caber e não sobrepor. Não é obrigatório cobrir toda a área da caixa.",
+          "objective": "Posicionar quatro peças em T dentro de uma caixa, usando orientações oblíquas sem sobreposição.",
+          "prerequisites": [
+            "Distinguir peça, alvo, espaço vazio e sobreposição.",
+            "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+          ],
+          "supports": [
+            "Usar botões ou teclado como alternativa ao arrasto.",
+            "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+            "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+            "Salvar a montagem e fazer pausas."
+          ],
+          "rubricVersion": 1
+        }
+      ],
+      "learningArea": "matematica"
+    },
+    "learning": {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "sourceKey": "pecas:quatro-ts-na-caixa",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 8,
+        "to": 12
+      }
+    }
+  }
+}

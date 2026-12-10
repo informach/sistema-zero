@@ -126,7 +126,7 @@ describe('rota api/embaixador: só a conta adulta própria', () => {
     const cases: [unknown, number][] = [
       [null, 401],
       [{ ...account, activeProfile: { accountId: 'u1' } }, 403],
-      [{ ...account, kids: { kind: 'parent', sessionId: 's', authenticatedAt: 1 } }, 403],
+      [{ ...account, kids: { kind: 'student', sessionId: 's', deviceId: 'd', grantId: 'g' } }, 403],
     ]
     for (const [session, status] of cases) {
       getSession.mockResolvedValue(session)
@@ -163,6 +163,6 @@ describe('rota api/embaixador: só a conta adulta própria', () => {
       isOwnAdultAccountSession({ ...account, act: { sub: 'admin-1', mode: 'readonly' } }),
     ).toBe(false)
     expect(isOwnAdultAccountSession({ ...account, activeProfile: { accountId: 'u1' } })).toBe(false)
-    expect(isOwnAdultAccountSession({ ...account, kids: { kind: 'parent' } })).toBe(false)
+    expect(isOwnAdultAccountSession({ ...account, kids: { kind: 'student' } })).toBe(false)
   })
 })

@@ -1,0 +1,481 @@
+import { describe, expect, test } from 'bun:test'
+import type { RoomService } from '../../src/application/rooms/room.service'
+import { RoomRefusal } from '../../src/domain/room-refusal'
+import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
+import { loadEnv } from '../../src/infrastructure/config/env'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { createHttpApi, type HttpApiDeps } from '../../src/interfaces/http/api'
+import { actorFromGateway } from '../../src/interfaces/http/identity'
+
+const USER = '0d6c1c0e-2f4b-4a51-8a8e-6c7a1b2c3d4e'
+const TOKEN = 'token-interno-de-teste-0001'
+const gateway = (extra: Record<string, string> = {}) =>
+  new Headers({
+    'x-internal-token': TOKEN,
+    'x-auth-user-id': USER,
+    'x-auth-user-role': 'admin',
+    'x-auth-user-status': 'active',
+    'content-type': 'application/json',
+    ...extra,
+  })
+
+function api(rooms: Partial<RoomService>, extra: Partial<HttpApiDeps> = {}) {
+  return createHttpApi({
+    rooms: rooms as RoomService,
+    internalToken: TOKEN,
+    ready: async () => true,
+    ...extra,
+  })
+}
+
+describe('identidade da borda', () => {
+  test('sem id, papel ou situação a chamada não tem identidade', () => {
+    for (const missing of ['x-auth-user-id', 'x-auth-user-role', 'x-auth-user-status']) {
+      const headers = gateway()
+      headers.delete(missing)
+      expect(() => actorFromGateway(headers)).toThrow('Autenticação necessária')
+    }
+  })
+  test('conta inativa é recusada e sessão em nome de outro fica marcada', () => {
+    expect(() => actorFromGateway(gateway({ 'x-auth-user-status': 'blocked' }))).toThrow(
+      'Conta inativa',
+    )
+    for (const header of [
+      'x-auth-impersonator-id',
+      'x-auth-kids-context',
+      'x-auth-desktop-device-id',
+    ])
+      expect(actorFromGateway(gateway({ [header]: 'x' })).delegatedSession).toBe(true)
+    expect(actorFromGateway(gateway()).delegatedSession).toBe(false)
+  })
+  test('na sessão de perfil, a conta é a do responsável e o lugar é do perfil', () => {
+    const guardian = '9b8c7d6e-5f4a-4b3c-9d2e-1f0a9b8c7d6e'
+    const actor = actorFromGateway(gateway({ 'x-auth-account-id': guardian }))
+    expect(actor).toEqual({
+      subjectId: USER,
+      accountId: guardian,
+      role: 'admin',
+      delegatedSession: true,
+    })
+    expect(() => actorFromGateway(gateway({ 'x-auth-account-id': 'nao-e-uuid' }))).toThrow(
+      'Autenticação necessária',
+    )
+  })
+})
+
+describe('regra da construção', () => {
+  const policy = new ConstructionTeamPolicy()
+  const actor = (role: string, delegatedSession = false) => ({
+    subjectId: USER,
+    accountId: USER,
+    role,
+    delegatedSession,
+  })
+  test('a equipe abre sala e entra; o resto não', async () => {
+    for (const role of ['superadmin', 'admin', 'staff']) {
+      expect((await policy.authorizeRoom({ actor: actor(role) })).allowed).toBe(true)
+      expect((await policy.authorizeSeat({ actor: actor(role) })).allowed).toBe(true)
+    }
+    for (const role of ['member', 'parent', 'teacher', 'student', '']) {
+      expect(await policy.authorizeRoom({ actor: actor(role) })).toEqual({
+        allowed: false,
+        reason: 'HOSTING_UNAVAILABLE',
+      })
+      expect(await policy.authorizeSeat({ actor: actor(role) })).toEqual({
+        allowed: false,
+        reason: 'SPACE_FORBIDDEN',
+      })
+    }
+    expect((await policy.authorizeRoom({ actor: actor('admin', true) })).allowed).toBe(false)
+  })
+})
+
+describe('HTTP das salas', () => {
+  test('sem o token interno da borda nada chega ao serviço', async () => {
+    let called = false
+    const handle = api({
+      create: async () => {
+        called = true
+        throw new Error('não deveria chegar')
+      },
+    })
+    const headers = gateway()
+    headers.delete('x-internal-token')
+    const response = await handle(
+      new Request('http://mp/v1/rooms', { method: 'POST', headers, body: '{}' }),
+    )
+    expect(response.status).toBe(401)
+    const wrong = gateway({ 'x-internal-token': 'outro-token-qualquer-000' })
+    expect(
+      (await handle(new Request('http://mp/v1/rooms', { method: 'POST', headers: wrong }))).status,
+    ).toBe(401)
+    expect(called).toBe(false)
+  })
+
+  test('a identidade vem só da borda, nunca do corpo', async () => {
+    let seen: unknown
+    const handle = api({
+      create: async (actor, input) => {
+        seen = { actor, input }
+        return {
+          roomId: 'r',
+          generation: 1,
+          authorSlot: 1,
+          revision: 'r1',
+          status: 'reserved',
+          reservedUntil: '2026-12-07T12:00:30.000Z',
+        }
+      },
+    })
+    const response = await handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+        body: JSON.stringify({
+          origin: { kind: 'publication', publicationId: 'p' },
+          subjectId: 'outra-pessoa',
+          role: 'superadmin',
+        }),
+      }),
+    )
+    expect(response.status).toBe(201)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual({
+      actor: { subjectId: USER, accountId: USER, role: 'admin', delegatedSession: false },
+      input: {
+        origin: { kind: 'publication', publicationId: 'p' },
+        idempotencyKey: 'chave-de-teste-00001',
+      },
+    })
+  })
+
+  test('a criação leva o sinal de quem pediu: a borda que desiste cancela a leitura e a transação', async () => {
+    let seen: AbortSignal | undefined
+    const handle = api({
+      create: async (_actor, _input, options) => {
+        seen = options?.signal
+        return {
+          roomId: 'r',
+          generation: 1,
+          authorSlot: 1,
+          revision: 'r1',
+          status: 'reserved',
+          reservedUntil: '2026-12-07T12:00:30.000Z',
+        }
+      },
+    })
+    const controller = new AbortController()
+    const request = new Request('http://mp/v1/rooms', {
+      method: 'POST',
+      headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+      body: JSON.stringify({ origin: { kind: 'publication', publicationId: 'p' } }),
+      signal: controller.signal,
+    })
+    expect((await handle(request)).status).toBe(201)
+    expect(seen).toBeDefined()
+    expect(seen?.aborted).toBe(false)
+    controller.abort()
+    expect(seen?.aborted).toBe(true)
+  })
+
+  test('a recusa tipada sai com o código do contrato e o status dele, sem detalhe interno', async () => {
+    const handle = api({
+      reserveSeat: async () => {
+        throw new RoomRefusal('PLAYER_LIMIT')
+      },
+      close: async () => {
+        throw new Error('postgres://segredo@host/db caiu')
+      },
+    })
+    const room = '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f'
+    const seat = await handle(
+      new Request(`http://mp/v1/rooms/${room}/seats`, {
+        method: 'POST',
+        headers: gateway(),
+        body: JSON.stringify({ generation: 1 }),
+      }),
+    )
+    expect(seat.status).toBe(409)
+    expect(await seat.json()).toEqual({ error: { code: 'PLAYER_LIMIT' } })
+    const close = await handle(
+      new Request(`http://mp/v1/rooms/${room}/close`, {
+        method: 'POST',
+        headers: gateway(),
+        body: JSON.stringify({ generation: 1 }),
+      }),
+    )
+    expect(close.status).toBe(503)
+    expect(await close.text()).not.toContain('postgres')
+  })
+
+  test('corpo grande ou que não é objeto é recusado antes do serviço', async () => {
+    const room = '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f'
+    let created = 0
+    const handle = api({
+      create: async () => {
+        created++
+        throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
+      },
+    })
+    // Lugar, conexão e fim leem até 4 KiB; só a criação (a cópia assinada do projeto) lê mais.
+    const seat = await handle(
+      new Request(`http://mp/v1/rooms/${room}/seats`, {
+        method: 'POST',
+        headers: gateway(),
+        body: JSON.stringify({ generation: 1, pad: 'x'.repeat(5000) }),
+      }),
+    )
+    expect(seat.status).toBe(422)
+    const signedPlan = await handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+        body: JSON.stringify({ origin: { kind: 'saved-project', pad: 'x'.repeat(60_000) } }),
+      }),
+    )
+    expect(signedPlan.status).toBe(503)
+    expect(created).toBe(1)
+    const big = await handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway(),
+        body: JSON.stringify({ origin: { pad: 'x'.repeat(300 * 1024) } }),
+      }),
+    )
+    expect(big.status).toBe(422)
+    expect(created).toBe(1)
+    const list = await handle(
+      new Request('http://mp/v1/rooms', { method: 'POST', headers: gateway(), body: '[1]' }),
+    )
+    expect(list.status).toBe(422)
+  })
+
+  test('o jogo da sala sai só por GET, com a identidade da borda, para quem tem lugar', async () => {
+    const room = '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f'
+    const seen: unknown[] = []
+    const handle = api(
+      {},
+      {
+        artifact: async (actor, roomId) => {
+          seen.push([actor.subjectId, roomId])
+          if (actor.role !== 'admin') throw new RoomRefusal('SPACE_FORBIDDEN')
+          return { project: { id: 'p' }, rules: { r: 1 }, declarationRules: { d: 1 } }
+        },
+      },
+    )
+    const ok = await handle(
+      new Request(`http://mp/v1/rooms/${room}/artifact`, { headers: gateway() }),
+    )
+    expect(ok.status).toBe(200)
+    expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    expect(await ok.json()).toEqual({
+      project: { id: 'p' },
+      rules: { r: 1 },
+      declarationRules: { d: 1 },
+    })
+    expect(seen).toEqual([[USER, room]])
+    const refused = await handle(
+      new Request(`http://mp/v1/rooms/${room}/artifact`, {
+        headers: gateway({ 'x-auth-user-role': 'staff' }),
+      }),
+    )
+    expect(refused.status).toBe(403)
+    const posted = await handle(
+      new Request(`http://mp/v1/rooms/${room}/artifact`, {
+        method: 'POST',
+        headers: gateway(),
+        body: '{}',
+      }),
+    )
+    expect(posted.status).toBe(405)
+    const anonymous = gateway()
+    anonymous.delete('x-internal-token')
+    expect(
+      (await handle(new Request(`http://mp/v1/rooms/${room}/artifact`, { headers: anonymous })))
+        .status,
+    ).toBe(401)
+  })
+
+  test('toda rota da API está no roteador do servidor das salas, com o método dela', () => {
+    // O roteador do Colyseus só repassa o que está registrado: sem isso, a rota responde 404 no
+    // serviço de verdade, mesmo com a API pronta (achado no ponta a ponta da 6.4).
+    const expected: Array<readonly [string, 'POST' | 'GET']> = [
+      ['/healthz', 'GET'],
+      ['/readyz', 'GET'],
+      ['/v1/rooms', 'POST'],
+      ['/v1/rooms/:roomId/seats', 'POST'],
+      ['/v1/rooms/:roomId/close', 'POST'],
+      ['/v1/rooms/:roomId/connect', 'POST'],
+      ['/v1/rooms/:roomId/artifact', 'GET'],
+      ['/internal/v1/socket-route', 'POST'],
+      ['/internal/v1/node', 'GET'],
+      ['/internal/v1/drain', 'POST'],
+      ['/internal/v1/rooms/:roomId/recover', 'POST'],
+      ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
+    ]
+    expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
+  })
+
+  test('6.6: rotas entre os nós só com o token interno; sem token configurado, nada', async () => {
+    const internal = {
+      recover: async () => ({ status: 'restored', generation: 2, cursor: 0 }),
+      shutdown: async () => {},
+      drain: async () => ({ nodeId: 'n' }),
+      status: async () => ({ node: 'n' }),
+    }
+    const handle = api({}, { internal })
+    const room = '3b2e8f2a-5d6c-4e7f-9a8b-1c2d3e4f5a6b'
+    const post = (
+      path: string,
+      body: unknown,
+      headers = new Headers({ 'x-internal-token': TOKEN }),
+    ) =>
+      handle(
+        new Request(`http://mp${path}`, { method: 'POST', headers, body: JSON.stringify(body) }),
+      )
+    for (const path of [
+      '/internal/v1/socket-route',
+      '/internal/v1/drain',
+      `/internal/v1/rooms/${room}/recover`,
+      `/internal/v1/rooms/${room}/shutdown`,
+    ]) {
+      expect((await post(path, {}, new Headers())).status).toBe(401)
+      expect((await post(path, {}, new Headers({ 'x-internal-token': 'errado' }))).status).toBe(401)
+    }
+    expect((await handle(new Request('http://mp/internal/v1/node'))).status).toBe(401)
+    const unset = createHttpApi({
+      rooms: {} as RoomService,
+      internalToken: undefined,
+      ready: async () => true,
+      internal,
+    })
+    expect(
+      (await unset(new Request('http://mp/internal/v1/node', { headers: new Headers() }))).status,
+    ).toBe(503)
+    // Réplica única (sem roteamento): o socket é sempre deste processo.
+    const routed = await post('/internal/v1/socket-route', {
+      binding: 'proc_a',
+      roomId: room,
+      generation: 1,
+    })
+    expect(await routed.json()).toEqual({ self: true })
+    expect(
+      await (await post(`/internal/v1/rooms/${room}/recover`, { generation: 1 })).json(),
+    ).toEqual({ status: 'restored', generation: 2, cursor: 0 })
+  })
+
+  test('6.6: drenando, o nó não abre sala nem troca reserva por bilhete; repasse não repassa de novo', async () => {
+    let created = 0
+    const handle = api(
+      {
+        create: async () => {
+          created++
+          return {} as Awaited<ReturnType<RoomService['create']>>
+        },
+      },
+      {
+        accepting: () => false,
+        connect: async () => ({ seat: {}, upgradeTicket: 't' }),
+        routing: {
+          owner: async () => ({
+            ok: true,
+            owner: {
+              node: 'b',
+              binding: 'proc_b',
+              address: 'http://10.0.0.2:3019',
+              release: 'r',
+              kernelHash: 'a'.repeat(64),
+              formats: { checkpoint: 1, journal: 1 },
+              state: 'ready',
+              rooms: 0,
+              capacity: 1,
+              expiresAt: 1,
+            },
+          }),
+          forward: async () => new Response('{"repassado":true}', { status: 201 }),
+          socketRoute: async () => ({ ok: true, route: 'self' }),
+        },
+      },
+    )
+    const create = await handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway({ 'idempotency-key': 'chave-de-idempotencia-0001' }),
+        body: JSON.stringify({ origin: { kind: 'saved-project' } }),
+      }),
+    )
+    expect(create.status).toBe(503)
+    expect(created).toBe(0)
+    const room = '3b2e8f2a-5d6c-4e7f-9a8b-1c2d3e4f5a6b'
+    const connect = (headers: Headers) =>
+      handle(
+        new Request(`http://mp/v1/rooms/${room}/connect`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ generation: 1, reservationId: room }),
+        }),
+      )
+    // O dono é outro nó: o pedido segue para ele (a drenagem deste não importa).
+    expect(await (await connect(gateway())).json()).toEqual({ repassado: true })
+    // Um pedido que já veio repassado nunca dá segundo salto.
+    expect((await connect(gateway({ 'x-mp-forwarded': '1' }))).status).toBe(503)
+  })
+
+  test('corpo que para no meio, abaixo do teto, é recusado no prazo da leitura', async () => {
+    let created = 0
+    const handle = api(
+      {
+        create: async () => {
+          created++
+          throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
+        },
+      },
+      { bodyDeadlineMs: 200 },
+    )
+    let sent = 0
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (sent >= 16 * 1024) return new Promise(() => {})
+        sent += 8 * 1024
+        controller.enqueue(new Uint8Array(8 * 1024).fill(32))
+      },
+    })
+    // O corpo em fluxo exige `duplex` (fora dos tipos do RequestInit do Bun).
+    const init: RequestInit & { duplex: 'half' } = {
+      method: 'POST',
+      headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+      body,
+      duplex: 'half',
+    }
+    const started = performance.now()
+    const response = await handle(new Request('http://mp/v1/rooms', init))
+    expect(response.status).toBe(422)
+    expect(performance.now() - started).toBeLessThan(2_000)
+    expect(created).toBe(0)
+  })
+
+  test('saúde responde sem identidade; rota desconhecida e método errado não', async () => {
+    const handle = api({})
+    expect((await handle(new Request('http://mp/healthz'))).status).toBe(200)
+    expect((await handle(new Request('http://mp/readyz'))).status).toBe(200)
+    expect((await handle(new Request('http://mp/v1/matchmake'))).status).toBe(404)
+    expect((await handle(new Request('http://mp/v1/rooms'))).status).toBe(405)
+  })
+})
+
+describe('configuração', () => {
+  test('em produção o token interno e o ambiente são obrigatórios; o banco é só o do serviço', () => {
+    expect(() => loadEnv({ NODE_ENV: 'production', MP_DATABASE_URL: 'postgres://x' })).toThrow(
+      'INTERNAL_API_TOKEN',
+    )
+    expect(() => loadEnv({ DATABASE_URL: 'postgres://outro-servico' })).toThrow('MP_DATABASE_URL')
+    expect(
+      loadEnv({
+        NODE_ENV: 'production',
+        APP_ENV: 'staging',
+        MP_DATABASE_URL: 'postgres://x',
+        INTERNAL_API_TOKEN: TOKEN,
+      }).PORT,
+    ).toBe(3019)
+  })
+})

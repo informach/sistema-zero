@@ -1,5 +1,580 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- `routes/multiplayer.ts` (`shell.routes.multiplayer`): só a equipe (`isPrivilegedRole`; os outros
+  veem 404 sem borda). Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
+  (`getCreationDownload('studio', id, STUDIO_SEALED_STORAGE_READER)`), confere com
+  `signCreationDownload`, assina os endereços e chama `gatewayFetchDual` (JWT + prova HMAC). As
+  regras nunca passam pelo BFF. Entrar devolve lugar, bilhete e `MULTIPLAYER_SOCKET_URL` (sem ela,
+  503).
+- **Fonte canônica (6.4b, 08/12/2026).** Com `creationSource: canonical_subject` na baixa V1, ou
+  com o V1 respondendo 404 (projeto criado depois da virada), o BFF lê a revisão selada de agora
+  pelo transporte canônico do sujeito da sessão (`createNativeFreeCreationsClient(...).download`
+  com `STUDIO_SEALED_STORAGE_READER`, a mesma leitura do editor) e confere com
+  `signNativeCreationDownload` (recibo da leitura, chaves `subject-creations/v1/<tipo>/` do
+  sujeito atestado, recibo selado). A origem vai com o `audience` do sujeito (`adult` para a conta
+  adulta, `kids` para o perfil), não o do app. Fonte incerta fecha: o canônico que recusa
+  (`CREATION_REOPEN_REQUIRED`, `CREATION_SOURCE_MIGRATING`, fora do ar) depois do aviso
+  `canonical_subject` dá 503, nunca a cópia V1; depois do 404 do V1, vale o 404. Sessão sem ator
+  da entrega (suporte, crachá) não lê o canônico (403). `SAVED_PROJECT_SOURCE_PENDING` não sai
+  mais.
+- Revisão da 6.4b (10/12/2026): a sessão sem ator da entrega (suporte, inclusive em modo de
+  escrita, crachá, sem SID regular) recebe 403 antes de qualquer leitura, nos dois caminhos (antes,
+  em `legacy`/`migrating`, o suporte abria a cópia V1). A pausa da virada no canônico
+  (`CREATION_SOURCE_MIGRATING`) dá 503 com o código e o `retry-after` da virada nos dois caminhos,
+  nunca o 404 do V1. As recusas da pessoa ou da cópia (401, 403, 410, 429 e 409
+  `STUDIO_STORAGE_PROTOCOL_REQUIRED`) seguem com o status e o código do Members
+  (`CANONICAL_REFUSALS_AS_GIVEN`); só o resto vira 503 `SERVICE_UNAVAILABLE`. `NativeCreationReferenceError` (`server/native-creation-download.ts`) distingue a cópia
+  que não confere (409) da leitura que expirou (503).
+- `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
+- A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
+- `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
+  `studio-full-client` só com `multiplayerLab`. A `idempotency-key` é a do PEDIDO, que o Estúdio
+  repete depois de uma falha; nunca sorteie uma por tentativa.
+- Revisão da 6.4: o BFF só abre a cópia V1 com `creationSource` explícito `legacy` ou `migrating`
+  (o Members diz a fonte sempre na baixa com `STUDIO_SEALED_STORAGE_READER`); sem a fonte, 503. A
+  chave da borda é a do pedido presa à cópia (`creationKey`: revisão e selo). O corpo é lido em
+  pedaços até 4 KiB.
+
+## L0: transporte das preferências de apresentação (08/12/2026)
+
+- `routes/profile-preferences.ts` mantém GET/PUT e o endereço existente. Resposta completa:
+  `{palette, creatorTools}`, onde `creatorTools` é o envelope v1 do Core, com mapa parcial por
+  ferramenta. O PUT é união estrita `{palette}` ou `{tool, preference}`; null remove só o tool.
+  Não enviar o documento inteiro, perfil, idade, capacidades ou autorização no corpo.
+- Sessão ativa, `x-sz-viewer`, bloqueio de readonly e a proteção de origem do PUT continuam
+  obrigatórios. O schema compartilhado recusa campos extras e apoios inválidos antes do gateway.
+  A preferência não concede IA, som ou outro recurso; o host aplica a autorização atual.
+- O cookie da cor continua refletindo somente o snapshot confirmado pelo Members, inclusive
+  quando a escrita foi de ferramenta. Não inferir cor nula da preferência solicitada.
+  `tests/profile-preferences-route.test.ts` cobre os dois comandos, o espelho e os mesmos gates.
+- No crachá, usar explicitamente `/api/escola/membros/preferences` (GET/PUT), com `viewerId` igual
+  ao SID escolar e `sessionFetch`: **ambos** `x-sz-viewer` e `x-sz-session` devem repetir o SID.
+  A fábrica `createSchoolProfilePreferencesRoutes` usa apenas `schoolTablet`, sem fallback para
+  sessão familiar e sem tocar seu cookie de cor. O atalho é próprio; o catchall escolar não muda.
+  O host mantém `readOnly` nos previews/atividades somente-leitura. A sessão válida de crachá pode
+  guardar sua própria apresentação, sem ganhar recursos, licenças ou permissões.
+
+## L0: escolha de apresentação no cliente (08/12/2026)
+
+- `components/creator/use-creator-tool-preference.tsx`: uma preferência confirmada por pessoa e
+  ferramenta (`studio`, `pinta`, `molda`, `molda-cenarios`, `pensa`). Lê ao montar; só `save()`
+  escreve. Nunca grava defaults automaticamente, nem converte falha de leitura em escolha vazia
+  persistida. `preference` muda somente com o snapshot válido do GET ou com PUT 200 confirmado.
+- Transporte em `lib/creator-tool-preferences-client.ts`: `sessionFetch`, `x-sz-viewer` e
+  `cache: no-store`. O caminho padrão é `/api/members/preferences`. O host de uma sessão escolar
+  autorizada pode passar explicitamente `/api/escola/membros/preferences`; nesse contexto,
+  `viewerId` é o id da sessão do crachá e a meta do documento fornece o mesmo `x-sz-session`.
+  Não detectar escola por erro e não alternar endpoints como tentativa de recuperação.
+- Perfil, ferramenta, modo somente leitura e endpoint compõem o escopo. A troca cancela pedidos
+  e descarta respostas antigas, inclusive A → B → A. O valor da pessoa anterior não aparece no
+  primeiro render do novo escopo. Formato futuro recusado ou sessão trocada exige atualizar a
+  página; resposta PUT sem confirmação exige nova leitura, mantendo o último valor confirmado.
+- `creator-tool-preference-picker.tsx`: rascunho local, controles nativos e confirmação explícita.
+  Ampliar opções preserva `presetRef` e apoios. Referência anterior não é regravada; desconhecida
+  conserva a escolha guardada e informa o fallback. `readOnly` bloqueia escrita também no hook.
+- **Limite deste lote:** o contrato e a persistência cobrem as cinco ferramentas; a curadoria de
+  motores é do Estúdio. Pinta, Molda, Cenários e Pensa não ganham seletores sem efeito. `allowTools`,
+  `toolAccess` e `ferramentas` são autorizações/curadorias existentes, não preferências de detalhe.
+  Recortes de famílias e novos controles de apoio ficam nos lotes L1/L2. Narração, entrada por
+  voz e IA continuam subordinadas aos gates atuais; uma preferência nunca os concede.
+- Teste isolado: `tests/creator-tool-preferences-client.test.ts`, com a fixture de navegador em
+  `tests/fixtures/creator-tool-preferences.fixture.tsx`. Cobre os cinco tools, confirmação, erros,
+  reset, respostas tardias, troca de perfil, sessão escolar explícita e ausência de fallback.
+
+## Virada, lote V8: o V1 selado em `canonical` (08/12/2026, nada mudou aqui)
+
+- Com a fonte em `canonical`, toda escrita V1 do Members recusa com 409 `CREATION_REOPEN_REQUIRED` e
+  `details.creationSource: 'canonical_subject'` antes de qualquer outra resposta (base vencida, cota,
+  partes, a recusa do perfil de origem da escola). O BFF V1 (`routes/creations.ts`,
+  `studio-sealed-writes.ts`, `pinta-palette-writes.ts`, `pinta-causal.ts` com `source-canonical`,
+  `pinta-lesson-draft.ts` e a fachada do adulto) repassa a indicação, e a porta da V6
+  (`creationsCloudFor`, a fila causal, o Estúdio selado) passa ao transporte canônico. ⚠️ Rota V1
+  nova no BFF repassa o corpo da recusa (`details`) sem trocar o código.
+- O recado `CREATION_PROFILE_SCHOOL_ORIGIN` só aparece fora de `canonical`. A galeria de sempre do
+  perfil de origem da escola abre no Members em `canonical`. Desde 09/12 ("Galeria da aula em
+  casa"), a leitura da aula dele em casa traz `creationSource: 'canonical_subject'` nesse modo
+  (`LessonDetailView.creationSource` em `lib/types.ts`) e o player de casa do Kids troca a galeria
+  da aula (D3) pela galeria de sempre (sem `lessonGallery`, com `creationSource: 'canonical'` no
+  contexto). O tablet segue no D3. Nenhum componente do member-shell mudou. Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V8" e "Galeria da aula em casa".
+
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+- `lib/canonical-creations-cloud.ts`: o fio canônico de `createCreationsCloud` (`CreationsWire`), a
+  fábrica `creationsCloudFor(source, opções)`, `creationSourceFromServer` e
+  `lessonDraftCloudForSource` (os rascunhos da aula). Use a fábrica em todo cliente novo das
+  criações; `createCreationsCloud` direto ignora a fonte.
+- A fonte vem do servidor: `lessonDraftSource` na leitura da aula (`canonical_subject`,
+  `migrating`), `creationSource` em `/members/access`, na lista e na baixa V1, e
+  `details.creationSource` na recusa `CREATION_REOPEN_REQUIRED`. Em `legacy`, nada muda. O perfil de
+  origem da escola em casa recebe também `creationSource` na leitura da aula (só em `canonical`,
+  09/12), porque o `lessonDraftSource: 'canonical'` dele não diz o modo.
+- BFF novo: `/api/criacoes/livres/studio/:id/seal/:op`, a paleta nos endereços do item reservado e
+  `/api/criacoes/livres/pinta/causal/*` (a porta canônica de `routes/pinta-causal.ts`).
+- As marcas `sz:creations-synced:*` são as mesmas nos dois lados. Detalhes, testes e riscos:
+  `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
+## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026)
+
+- `routes/native-creations.ts` (`createNativeCreationRoutes`, no `createShell`): os rascunhos da aula
+  no armazenamento canônico para todo sujeito (`createCanonicalLessonCreationRoutes`, a mesma família
+  do C1 e do C3b, com o `subjectId` da sessão) e as ferramentas livres canônicas (listar, baixar,
+  apagar e o envio numerado de Pinta e Molda, sobre os `server/native-*`). Atalhos
+  `src/app/api/criacoes/**` no Kids, no Família e no Escola.
+- A sessão de agora: o perfil do Kids (de qualquer origem) ou a conta adulta, com `x-sz-session` e
+  `x-sz-viewer`. Escuras antes da V7: o Members recusa fora de `canonical` (409
+  `CREATION_REOPEN_REQUIRED`; a pausa 503 `CREATION_SOURCE_MIGRATING` com `retry-after`, que o BFF
+  repassa). O cliente privado do NativeFree agora passa esses códigos e o `LEARNER_PROFILE_REMOVED`.
+- `LessonDraftSubject` aceita `{ accountId }` (o espaço `creations/adult/`).
+- ⚠️ **`lessonDraftSource` da família e do adulto:** só `migrating` (a pausa), que o player de hoje
+  trata como a nuvem de sempre. Em `legacy` e em `canonical` o servidor não manda nada: o player de
+  hoje leva `canonical` ao transporte da casa da escola (`schoolOriginLessonDraftCloudFor`,
+  `schoolOriginLessonPlayer`), o que quebraria os rascunhos e as entregas de toda criança da
+  família. A V6 traz um valor distinto (`canonical_subject`) junto com o cliente.
+- Nenhum cliente chama estas rotas ainda: a V6 porta os clientes. Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
+- Teste: `tests/native-creations-routes.test.ts`.
+
+## Virada, lote V4: os bytes da importação do histórico, no escuro (07/12/2026)
+
+- **`server/creation-history-import-files.ts`** (`copyCreationHistoryImportObjects`). Pega os
+  objetos planejados da pré-cópia no Members (`/members/internal/creation-source-cut/objects/claim`,
+  contrato em `@sistemazero/core/creations/creation-history-import-wire`), copia a chave V1 para a
+  canônica, lê o destino, abre o gzip, confere o JSON e manda a medida (`/measure`, com o
+  `planHash` da entrada). O Members só aceita bytes idênticos. Nunca apaga nada.
+- ⚠️ **Nunca sobrescreve, nem numa corrida.** Grava com `r2CreateObjectUgc` (`If-None-Match: *`:
+  o R2 recusa com 412). Destino igual: só mede; diferente (uma chave reaproveitada com a cópia da
+  linha antiga): conta em `conflicts` e não mede. O Members pula o sujeito cercado ou apagado no
+  claim e na medida.
+- **Transporte privado.** A rota fica fora do gateway público (token interno). Nenhuma rota viva
+  chama o módulo. Desde o lote V7a, `server/creation-history-copy-run.ts` é a entrada de UMA passada:
+  o operador a roda pelo `railway ssh` no community-kids (ou no community), que tem o R2 das
+  criações (`scripts/criacoes/copiar-bytes.ts`, na raiz; o empacotamento usa `conditions: ['react-server']`).
+  Ela confere o ambiente, o serviço e o R2, aceita só o endereço `*.railway.internal` do Members e
+  devolve contagens. Teste: `tests/creation-history-copy-run.test.ts`.
+- **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
+
+## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
+
+- **Regra** (`lib/cena-viva-band.ts`, leve, serve a servidor e cliente): `cenaVivaModeForBand(band)`
+  dá `faisca` ou `explorador` (faixa efetiva; nas outras e sem faixa, `null`).
+  `cenaVivaEditorSetup(mode, project)` diz como o editor abre: o jeito da Faísca
+  (`features.faisca`, só Blocos: `blocksOnly`) SÓ num projeto que declara a Cena Viva; as palavras
+  do Explorador (`features.blockWords`) sempre na faixa (só os blocos com figura as mostram).
+- **Tier** (`studioTierFromTools`): com a Cena Viva em `allowedExtensions` (pelos blocos dela, a
+  regra de sempre: a lista de blocos decide a extensão) e a faixa Faísca ou Explorador,
+  `initialExtensions: ['cena-viva']` e `cenaViva` (opcional no `StudioTier`). Os modos do tier não
+  mudam: o "só Blocos" vale no editor do projeto da Cena Viva (nada liberado é retirado dos outros
+  projetos). Construtor em diante: a Cena Viva fica na loja para quem ganhou os blocos, nunca
+  inicial.
+- **Estúdio livre** (`studio-full-editor.tsx`): `features.faisca`/`blockWords` e
+  `allowedModes: ['blocks']` pelo `cenaVivaEditorSetup`. O passeio de primeiros passos segue ligado
+  pelo host; o Estúdio o desliga sozinho no jeito da Faísca. `studio-full-client.tsx` passa
+  `cenaVivaCreation={tier.cenaViva}` à lista: o "Novo projeto" escolhe o palco (o Estúdio cria).
+- **Aula** (`studio-block.tsx`): `LessonPlayerContextValue.cenaViva` (só o Kids passa) e a mesma
+  regra sobre o projeto aberto (`seed`). Testes: `tests/cena-viva-band.test.ts` e
+  `tests/studio-unlocks.test.ts`.
+- A Cena Viva saiu de `STUDIO_UNRELEASED_EXTENSION_IDS` (core): as recusas por extensão em
+  construção não valem mais para ela; a trava da voz gravada continua (ver abaixo).
+- **Revisão do C7b-a:**
+  - `StudioTier.cenaVivaOtherGames` (com `cenaViva`): blocos de outros jogos (do núcleo, de outra
+    extensão, Python, ou a equipe); a lista dá "Outro jogo" à Faísca.
+  - `authorizeJavaScriptCreation` lança `StudioCreationRefusedError` (core) no 403 e nas opções sem
+    o direito; a falha de rede ou do servidor passa como veio. A escolha do palco diz a frase de
+    cada uma. Teste: `tests/studio-javascript-creation.test.ts`.
+  - O ponto de partida publicado de uma atividade (`routes/activity-player.ts`, `kind !== 'saved'`)
+    com fala gravada é recusado com `STUDIO_RECORDED_VOICE` e a frase de quem só vê. A confirmação
+    do material no Admin não lê o conteúdo (só mede os bytes, e o material não declara que é um
+    projeto): a barreira é a entrega. Teste: `tests/activity-unreleased-extension.test.ts`.
+  - Prova da liberação: `tests/studio-wall-publish.test.ts` publica um projeto da Cena Viva sem fala
+    (200) e recusa com fala (`STUDIO_RECORDED_VOICE`), no Estúdio livre e na aula.
+
+
+## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)
+
+- `GamificationMeView.rankingDefault` (só no Kids): o padrão do ranking pela faixa da IDADE, pronto
+  do members. As telas não deduzem o padrão da `ageBand` (que pode ser a da turma).
+
+## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
+
+Regra do core (`core/studio/recorded-voice`): projeto com som marcado `capture: 'microphone'` não
+vira público (o nome do som não conta). Recusa 409 `STUDIO_RECORDED_VOICE`. A frase depende de quem
+lê: quem publica recebe `STUDIO_RECORDED_VOICE_REFUSAL` ("a sua voz"); quem só vê o jogo (o
+visitante do `/jogar`, o remix, o colega e a professora no mural) recebe
+`STUDIO_RECORDED_VOICE_VIEWER_REFUSAL` ("Este jogo não pode ser aberto aqui.").
+
+- **Publicar** (`routes/studio.ts`): `studioPublish` (aula) e `studioPublishStandalone` (Estúdio
+  livre e o envio ao Mural pela oficina ao vivo) conferem ao lado da extensão em construção, antes
+  do hub (`recordedVoice()`).
+- **Projeção pública** (`server/studio-publication.ts`): `studioPublicProject` chama
+  `assertStudioProjectWithoutRecordedVoice` (`StudioPublicationError` 409 com o código). Cobre as
+  revisões clássica e Python e a comparação do status (lá o erro só deixa `unchanged` indefinido).
+- **Reativar uma versão** (`studioPublication`, `activate` com `disabled: false`): lê a fonte da
+  revisão (`operation: 'source'`) e confere. A fonte que não vem ou não abre como projeto também
+  recusa (409 "Não deu para conferir esta versão, então ela não foi reativada."). Desativar não lê.
+- **Jogar e remixar** (`studioPlay`): segunda barreira sobre o projeto que vai mesmo para a página
+  (a versão ativa do serviço de versões ou o retrato antigo), com a frase de quem vê
+  (`recordedVoice('viewer')`).
+- **Mural da escola** (`server/school-wall-files.ts`): `readSchoolWallProject` lança
+  `SchoolWallRecordedVoiceError` (`SCHOOL_WALL_RECORDED_VOICE`, 409) depois de conferir a
+  impressão. Cobre mandar, jogar, o ambiente Python e o Pro no Kids e no Escola. Quem responde
+  escolhe a frase: `fileFailure(req, cause, 'author')` só no mandar; jogar, ambiente e Pro usam a
+  frase de quem vê, como o `lib/school-wall-runtime-host.ts` e o Escola.
+- **Ficam livres** (não são públicos): entrega à professora, galeria da aula e a oficina ao vivo.
+- **Telas:** o `SchoolWallSend` do `studio-block.tsx` mostra a frase quando o projeto de agora tem
+  fala (estado `hasRecordedVoice`, do `seed` e do `onChange`); o Compartilhar é a `Topbar` do Estúdio.
+- **O gravador (a chave dos pais):** `LessonPlayerContextValue.recordedSpeech` (o Kids decide no
+  servidor) vira `recordedSpeechAllowed` no `StudioLesson`; `StudioFullClient` e `StudioFullEditor`
+  recebem `recordedSpeechAllowed` e repassam ao `StudioEditor`; `ArquipelagoStudioConfig` ganhou o
+  campo opcional (conferido como booleano no `arquipelago-host.tsx`).
+- Testes: `studio-wall-publish` (com o `fala-1` sem marca publicando, criança e adulto),
+  `studio-publication` (projeção, reativar, jogar; o validador é carregado num `beforeAll`),
+  `studio-python-publish`
+  (livre, aula e oficina), `school-wall-bff`, `school-wall-runtime-bff` e `school-wall-runtime-host`.
+
+## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)
+
+- **Worker de limpeza** (`routes/creation-cleanup.ts`). A limpeza da CONTA (job sem `scope`) apaga
+  as pastas do job e também as canônicas da conta e dos perfis (`accountCleanupPrefixes`):
+  `subject-creations/v1/learner_profile/creations/<perfil>/` de cada id e
+  `subject-creations/v1/adult_account/creations/adult/<conta>/`. São as formas que o escopo
+  `subject-erasure` já confere. O Members já manda essas pastas no job novo; o worker as soma
+  também ao job enfileirado antes. Só ids no formato UUID do Members. A pasta da aula depende da
+  âncora e sai pela retirada de cada sujeito (`subject-erasure`), que a purga também agenda. A
+  limpeza de um plano (`pensa`) e a da galeria seguem só com as pastas delas. A ressalva do perfil
+  com o UUID da conta (peça 1) fica como estava.
+- **Os crons de retirada fora do `legacy`.** O Members para quieto a retirada do Pinta causal e do
+  Estúdio selado (nada arrendado, um aviso por passada). O worker não muda: recebe 204 ou o
+  próximo job.
+- **A restauração do Pensa na pausa.** Ela grava no armazenamento antigo (a reserva da revisão no
+  `restore_prepare` e o jogo no `restore_commit`). Com a fonte pausada, o Members devolve 503
+  `CREATION_SOURCE_MIGRATING`. O BFF (`server/pensa/protection.ts`, `routes/pensa.ts`) repassa o
+  código e o `retry-after`, como as outras rotas das criações desde o lote V1; a frase continua a do
+  passo. O cliente (`sendPensaWithSourcePause` em `lib/pensa-restore-pending.ts`, usado pelo
+  transporte de `components/creator/pensa-client.tsx`) espera o `retry-after` (de 1 a 30 s, 30 s sem
+  ele) e manda o mesmo pedido de novo, até duas vezes. Nenhum texto novo.
+  - A pausa no `restore_prepare`: nada foi gravado, e a repetição termina.
+  - ⚠️ A pausa entre o `restore_prepare` e o `restore_commit`: `copyAndCommit` aborta a operação em
+    espera (o abort não grava no V1, então passa na pausa). Ela fica cancelada e não vence sozinha;
+    a repetição com o mesmo `requestId` recebe 409 ("Este pedido já foi usado.") e o Pensa começa
+    outro pedido. A cópia de proteção já feita fica guardada.
+  - A cópia (`POST /checkpoints`) não grava no V1 (só `SELECT ... FOR UPDATE` no jogo): a espera para
+    ela é só defensiva.
+  - A marca da restauração deste aparelho só nasce da resposta que confirma.
+- **Testes:** `tests/creation-cleanup-routes.test.ts`, `tests/pensa-protection.test.ts` (com o
+  abort da pausa no `restore_commit`), `tests/pensa-routes.test.ts` e `tests/pensa-source-pause.test.ts`.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- `lib/types.ts`: as vistas de curso (`CatalogCourseView`, `MyCourseView`, `CourseDetailView`,
+  `CourseCollectionPreviewEntry`) não têm mais `curriculum`, `careerSlot`, `journeyRole` nem
+  `careerLock`; saíram `JourneyCourseLockView` e `StudentLevelSlug`. Ficam `milestones` e
+  `showcaseLessonId`.
+- `components/lesson-ui/celebration.tsx`: o texto da publicação pendente diz "Publique o projeto no
+  Mural para a turma jogar." (sem a Jornada). Quem decide `publicationPending` são os apps, com a
+  régua igual para todos os cursos (concluído agora, sem publicação e com `showcaseLessonId`).
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- Saíram as Maestrias (`routes/masteries.ts`, `components/mastery-submission.tsx`, `lib/mastery.ts`,
+  os getters em `server/clients.ts`, as fixtures de `qa/`) e `lib/creator-journey-presentation.ts`.
+- `lib/kids-journey-access.ts` virou `lib/ai-chat-controls.ts`: ficam só `parentAllowsAiChat`,
+  `schoolAllowsAiChat` e `aiChatAllowed`; o adaptador da Jornada (`kidsJourneyAccess`,
+  `hasKidsCapability`) saiu. Ferramentas: `lib/learner-tools.ts`.
+- Contratos (`lib/types.ts`) sem o posto: `level`/`kidsJourney`/`kidsPreview` no `/me`, `level` no
+  perfil público, `levelSlug`/`journeyUnavailable` no ranking e na liga, `level` nos avatares (fica
+  `division`) e `authorLevel` no Clube/Mural (`hub-redact` só anexa a foto). `StudentLevelSlug`
+  sobra para a trava do curso (lote FC).
+- Pensa: `rank` dos participantes vai `null` (o campo fica no contrato do core porque os retratos
+  guardados têm texto). A troca muda a impressão dos recursos uma vez: o plano antigo de uma criança
+  pede "Revise o plano com os acessos atuais".
+
+## O host do Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
+
+- `lerJornada` do `components/arquipelago-host.tsx` devolve a posição máxima
+  (`POSICOES_DA_JORNADA`) sem ler nada: o jogo é só da equipe e vê tudo aberto.
+
+## As ferramentas de criação pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
+
+- **Fonte única no shell:** `lib/learner-tools.ts`. `learnerTools(body)` lê o `tools` do
+  `/gamification/me` (e de cada participante do time do Pensa) com o `LearnerToolsViewSchema` do
+  core; ausente ou malformado = `null` = indisponível (503/"tente de novo"), nunca "sem ferramentas".
+  `hasTool`, `moldaOpenBands`, `moldaToolAccessFromTools`, `cenariosToolAccessFromTools`,
+  `pintaAllowToolsFromTools` (o Pinta essencial) e `opensAtPhrase` ("Abrem na faixa X").
+- `studioTierFromTools(tools, blocks)` (`server/studio-unlocks.ts`) substitui `kidsStudioTier` e
+  `adultStudioTier`: o mesmo nível do Estúdio para criança e adulto. O catálogo inteiro só com
+  `tools.catalog === 'all'`, que o Members manda só para a equipe. ⚠️ Nunca deduza a equipe pelo
+  papel da sessão para abrir a paleta: no Kids a pré-visualização da equipe acontece num perfil.
+- Migrados: `readKidsCapabilities` (copia a lista antes de esperar o Members), Zappy
+  (`zappy-access.ts`, rota `studio-zappy`), construtor (`studio-builder`), publicação Pro e
+  descrição/publicação adulta (`routes/studio.ts`), `hasAdultCapability`, Pensa (`routes/pensa.ts`,
+  `server/pensa/context.ts`). `lib/adult-molda-tool-access.ts` e `adultCenariosToolAccess` saíram.
+- `lib/kids-journey-access.ts` continua só para as telas de currículo da Jornada e para as chaves
+  dos pais/escola (`aiChatAllowed`) até o lote U1; nenhuma conferência de ferramenta o usa.
+
+## O escopo `school` da sala ao vivo (06/12/2026, oficinas da escola E-9)
+
+`liveUpstreamPath('school', …)` (`lib/live-route-policy.ts`) e `routes.schoolLive`: a educadora do app
+Escola usa as rotas da sala de sempre, conduz (`sessions/:id/control`, `demonstration`) e ajuda no
+projeto pelas rotas da escola (`school/workspaces/:id/{assistance,cancel-assistance,attach,return,
+cursor}`, que vão a `/members/live/school/...`). A ajuda do Admin (`workspaces/:id/assistance`) não
+passa por este escopo. Quem decide é o Members (`qualifySchoolEducator`, a delegação de agora). Teste:
+`tests/live-route-policy.test.ts`.
+
+## O parser dos blocos da aula não pode sumir com um bloco válido (06/12/2026, C5)
+
+⚠️ `lib/lesson-block-content.ts` (`parseLessonBlock`) devolve `null` para o conteúdo que não
+reconhece, e o bloco some da aula EM SILÊNCIO (em casa e no tablet), com a aula pedindo a entrega
+sem o editor. Já aconteceu duas vezes: o Estúdio com Python (`4527689de4`) e o Pinta com o modelo
+completo da professora (`pinta-lesson-model`, a forma que o Admin publica; `6942a6db25`). As formas
+publicáveis do Pinta são as do core (`isLearningManifest`): o modelo (fora da galeria), o desenho
+legado (`id`, `name`, `kind`) e `null` só na galeria (desenhada antes, por `LessonGalleryDelivery`).
+Formato novo de bloco entra aqui pela régua do core, com teste (`tests/lesson-block-content-pinta.test.ts`).
+Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `escola-casa-browser.mjs`).
+
+## A galeria da aula na escola (06/12/2026, lote D3)
+
+- `server/school-gallery-delivery.ts` (`createSchoolGalleryDelivery`): prepara pelo HMAC, confere o
+  plano contra o pedido e o perfil (cada item é o bloco escolhido na revisão escolhida; as origens
+  derivadas com `schoolLessonObjectKey`, os destinos com `galleryCopyItemPrefix`; em casa, a conta
+  criadora nula), copia, lê os bytes de cada CÓPIA (o documento do Pinta com
+  `readVerifiedPintaLessonGzip`; o manifesto selado, as partes, os materiais, o programa e a
+  impressão do Estúdio) e confirma só com o que conferiu (`verified`). Sem resposta do confirmar,
+  503 `GALLERY_DELIVERY_UNCERTAIN`. Nenhum endereço assinado sai do BFF.
+- Tablet: `POST .../gallery-delivery` em `routes/school-learning.ts` vai a esse módulo (o 403 saiu).
+  Casa: `routes/school-origin-gallery-delivery.ts` (`/api/aulas/:aula/entregas/galeria/:bloco` no
+  Kids), só a sessão do perfil, com `x-sz-session` e `x-sz-viewer`.
+- Player: `lessonGallery` no contexto troca a galeria de sempre por
+  `components/lesson-gallery-works.tsx`, que lista os trabalhos desta aula (`lib/lesson-gallery-works.ts`,
+  a régua do core) pela nuvem `lessonDrafts` (`peek`, depois de `withSavedDrafts`), sem o recado.
+  `LessonDraftRemote.name` (opcional) vem do índice da nuvem da escola.
+- Testes: `school-gallery-delivery-bff`, `school-learning-c2b-bff`, `kids-bff-policy` e, no Kids,
+  `school-lesson-gallery`.
+- Revisão do D3: cada item da cópia grava `contentFingerprint`; `checkPlan` exige que seja a do
+  trabalho, e `verified` leva a impressão calculada nos bytes de cada cópia. A lista só deixa escolher
+  o que o Members aceita (`lessonGalleryWorkDeliverable` em `lib/lesson-gallery-works.ts`: a impressão
+  e, no Pinta, formato 8 com `pintaLessonStorage`), guarda a revisão escolhida (a que muda sai da
+  escolha), diz quantos faltam e não cai inteira com o rascunho de um editor de outra versão
+  (`LessonDraftOutdatedError` só naquele trabalho). `lib/gallery-snapshot.ts` ganhou
+  `readGalleryPintaCopy` (o documento da aula do Pinta pelo codec nativo ou o desenho de sempre), que
+  o visualizador da equipe no Admin usa. Testes: `gallery-snapshot`, `school-gallery-delivery-bff` e,
+  no Kids, `school-lesson-gallery`.
+
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+- `server/school-wall-files.ts` abre o Clássico, o Python (versão 3, Clássico e árvore do Pro) e o
+  Pro com a mesma régua e devolve `source` (autor, aula e bloco). O programa do manifesto com a
+  extensão em construção (`studioProjectUsesUnreleasedExtension`, hoje o Multiplayer escondido) é
+  `SCHOOL_WALL_UNRELEASED_EXTENSION` (409, `STUDIO_UNRELEASED_EXTENSION_REFUSAL`), em mandar e
+  jogar.
+- `server/school-wall-runtime.ts`: `schoolWallPythonRun` (o primeiro início faz o caminho inteiro;
+  os reinícios usam a leitura conferida guardada por 5 minutos, por quem joga e pelo envio, e só
+  pedem a `POST /members/internal/school-wall/runtime/{student,staff}` pelo HMAC, que confere a
+  fonte de agora; a decisão é conferida inteira contra o jogo lido e quem joga),
+  `schoolWallTabletDecision` (a vista do tablet, `school_tablet_session_v1`),
+  `schoolWallProArtifact` (o compilador do Pro sobre o projeto lido no servidor, `executionId`
+  `school-wall-…`, com o artefato guardado por envio, impressão e origem e a compilação dividida)
+  e `withSchoolWallDeadline` (o prazo da cadeia inteira, 504 `SCHOOL_WALL_TIMEOUT`). Os prazos do
+  BFF e da página ficam em `lib/school-wall-runtime-limits.ts` (o da página sempre acima). O app
+  Escola usa os mesmos (revisão do D2).
+- `routes/school-wall.ts`: `schoolWallRuntime` (`/ambiente`) e `schoolWallPro` (`/pro`), sempre
+  com o envio confirmado de novo no serviço das escolas; jogar devolve `version`.
+- `lib/school-wall-runtime-host.ts` e `components/studio/school-wall-player.tsx`: o player do mural
+  do tablet e do Escola. O host manda só o envio (corpo vazio); sem `runtime`, o Python e o Pro não
+  rodam (nunca pelo player do JavaScript). O `send` do host precisa ser estável (`useCallback`).
+- `schoolWallRuntimeFailureText` (no host): a frase que o K5 e o P2 mostram quando o jogo não
+  abre (o prazo e a regra da extensão); o `onError` do `SchoolWallPlayer` recebe a falha.
+- Testes: `school-wall-runtime-bff.test.ts`, `school-wall-runtime-host.test.ts` e o fixture de
+  `school-wall-send.test.ts`.
+
+## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
+
+- `routes/school-wall.ts` (`createSchoolWallRoutes`, montado no `createShell`): o BFF do mural do
+  tablet (`schoolWall`, `schoolWallPost`, `schoolWallPlay`, `schoolWallSubmit`,
+  `schoolWallWithdraw`). Toda chamada pede a sessão do crachá e o `x-sz-session` igual.
+- `server/school-wall-files.ts` (`readSchoolWallProject`): deriva os endereços do perfil, da geração,
+  do bloco e da revisão, lê o manifesto selado e as partes no servidor e confere a impressão (desde
+  o D2, também Python e Pro). Nenhum endereço assinado vai ao navegador.
+  O app Escola usa o mesmo leitor (`@sistemazero/member-shell/server/school-wall-files`).
+- `components/studio/school-wall-send.tsx`: o botão do bloco do Estúdio com vitrine quando o player
+  traz `schoolWall` (`LessonPlayerContextValue`); confirma o rascunho antes (`withSavedDrafts`).
+  Revisão do C4: depois de mandar, o botão fica como "Mandar de novo"; o BFF recusa o cursor torto
+  da lista (400).
+- `components/studio/school-wall-player.tsx`: o jogo do mural para a equipe no Escola, com a régua
+  do host do Estúdio (o documento recusado vira `onError`). Carregar com `next/dynamic`.
+
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+`routes/school-lesson-creations.ts` virou uma fábrica sobre uma autoridade (`createLessonDraftFileRoutes`):
+o tablet segue em `createSchoolLessonCreationRoutes`, e a casa é `createSchoolOriginLessonCreationRoutes`
+(`shell.routes.schoolOriginLessonDraft*`; no Kids, `/api/aulas/:lessonId/rascunhos/:tool/:blockId` e
+`/baixar`, `/reservar`, `/confirmar`). Só a sessão do perfil (`readLearningDeliverySession`), com
+`x-sz-session` e `x-sz-viewer` em toda chamada; os auxiliares de `server/school-lesson-creation-files.ts`
+recebem o `LessonDraftSubject` (`schoolOrigin: true` exige a conta criadora nula no tíquete e na fonte).
+Cliente: `createSchoolOriginLessonDraftCloud`/`schoolOriginLessonDraftCloudFor` em
+`lib/school-lesson-draft-transport.ts` (o mesmo `LessonDraftCloud`, marcas em
+`sz:creations-synced:canonical-lesson-*`). `LessonDetailView.lessonDraftSource` diz quando usar.
+Testes: `school-origin-lesson-creations-bff.test.ts` e `school-origin-lesson-draft-transport.test.ts`.
+**Revisão do C3b.** O BFF de casa diz `VIEWER_CHANGED` e lê a sessão dentro do tratamento de erro
+(503 `SESSION_UNAVAILABLE`); o `DraftTransport` tem `refusals` (o recado próprio de `UNAUTHORIZED` e de
+`CREATION_PROFILE_NOT_ADMITTED`), e o coordenador trata `VIEWER_CHANGED` como troca de perfil. A
+entrega do Pinta em casa: `routes/school-origin-pinta-delivery.ts`
+(`shell.routes.schoolOriginPintaDelivery`) sobre `createSchoolPintaDelivery().deliverAs` (o mesmo
+protocolo do tablet, com `schoolOrigin: true`); o bloco do Pinta envia por
+`LessonPlayerContextValue.pintaDeliveryUrl` quando o player passa. Teste:
+`school-origin-pinta-delivery-bff.test.ts`.
+
+## O perfil da família no tablet da escola (05/12/2026, lote C3)
+
+`LessonPlayerContextValue.editorUnavailable`: com o texto, o `LessonSections` mostra o texto no lugar
+do bloco do Estúdio, do Pinta e do Molda fora da galeria (`isSchoolTabletLessonEditor` do core). O
+Kids liga quando a leitura da aula do crachá diz `tabletLessonDrafts: 'family_profile'` (tipo em
+`lib/types.ts`). Prova: `community-kids/tests/school-lesson-player.test.tsx`.
+
+## Python e entrega do Pinta no tablet da escola (05/12/2026, lote C2b)
+
+- `routes/school-learning.ts` ganhou `POST .../blocks/:blockId/studio-runtime` e
+  `POST .../sections/:sectionId/project-check/warm`. A decisão do ambiente é conferida contra a
+  sessão do crachá (perfil, escola, sessão, aula, bloco e o projeto guardado pela sessão) e vai à
+  página com o ator `school_tablet_session_v1` (só a sessão; o core tem o tipo). Diferença é 502.
+- `POST .../pinta-document-delivery` vai ao `server/school-pinta-delivery.ts`: prepara pelo HMAC,
+  confere o plano, deriva a origem com `schoolLessonObjectKey`, copia, assina e confirma. As leituras
+  do Pinta (`pinta-submission`, `pinta-carryover`, `art-slots`) trocam a cópia entregue do perfil pelo
+  desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
+  professora (`pinta-model`) vai com o `downloadUrl` assinado pelo hash (achado do C2: sem ele o
+  bloco do Pinta semeado pelo modelo não abria no tablet).
+- `POST .../gallery-delivery` respondia 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF (até o
+  D3; agora vai à galeria da aula, ver acima).
+- `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
+  (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e
+  `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia
+  `/api/studio/python-language*` para lá quando o documento é do tablet.
+- Contexto do player: `publicationUnavailable` (o Estúdio não monta o "Compartilhar" e mostra o
+  texto).
+- Testes: `school-learning-c2b-bff.test.ts`, `school-learning-bff`, `session-fetch-lesson-api`.
+- **Revisão do C2b.** A leitura do desenho entregue descomprime com o `gunzip` assíncrono, no teto
+  de `SCHOOL_PINTA_READS_AT_ONCE` (2) cópias por vez no processo, e falha por vaga: a vaga cuja cópia
+  falta ou não abre volta `asset: null, unavailable: true` (o `loadLessonArt` liga o aviso e abre as
+  outras). ⚠️ Nada de `gunzipSync` nesse caminho. O confirmar da entrega tem prazo próprio
+  (`SCHOOL_PINTA_COMMIT_BUDGET_MS`, 60 s, contado do começo dele); sem resposta depois de enviado, o
+  BFF responde 503 `PINTA_DELIVERY_UNCERTAIN`, e o bloco do Pinta repete o MESMO pedido
+  (`lib/pinta-delivery-send.ts`, até 3 vezes). O selo `pintaLessonStorage` do remoto do Pinta do
+  crachá vem só do servidor (a leitura do C1 no Members), nunca suposto. Testes:
+  `school-learning-c2b-bff`, `lesson-art`, `pinta-delivery-send`, `school-lesson-creations-bff` e
+  `school-lesson-draft-transport`.
+
+## O player comum no tablet da escola (05/12/2026, lote C2)
+
+`routes/school-learning.ts` (`shell.routes.schoolLearning`, no Kids `/api/escola/membros/*`): só os
+caminhos do player que a borda abre ao crachá, com a sessão do crachá e a prova da página
+(`x-sz-session` ou `x-sz-viewer`) em toda chamada, o corpo pelos `learningSchemas` de
+`routes/learning.ts` e a recusa só com código e frase. O player não muda de endereço: o documento do
+tablet declara `<meta name="sz-lesson-api" content="/api/escola/membros">`, e o `sessionFetch` desvia
+SÓ `/api/members/lessons/...` e `/api/members/courses/...` para lá (`SCHOOL_LESSON_API_BASE`). O resto
+de `/api/members` vai ao BFF do Kids, que recusa a página do tablet. ⚠️ Chamada nova do player com
+`fetch` cru não passa pelo desvio: use `apiSend`/`apiGet` ou o `sessionFetch`. Contexto do player:
+`onLearnerActivity` e `deliveryUnavailable`. Testes: `school-learning-bff`,
+`session-fetch-lesson-api`.
+Revisão do C2: o BFF abre também `GET .../blocks/:blockId/pinta-model` e passa da recusa só os
+detalhes que o cliente comum lê (`currentRevision`, `requiredVersion`, `hashes` até 64). A nuvem do
+crachá guarda as marcas de sincronia só na memória, por sessão (sem `localStorage`, sem
+`profileId`), e expõe `unsaved()` para o "Sair" do tablet. `LessonDetailView.tabletCompletion` só
+vem na leitura do crachá.
+
+## Rascunhos da aula no tablet da escola (05/12/2026, lote C1)
+
+BFF `routes/school-lesson-creations.ts` (`shell.routes.schoolLessonDraft*`; no Kids,
+`/api/escola/aulas/:lessonId/rascunhos/:tool/:blockId` e `/baixar`, `/reservar`, `/confirmar`): sessão
+do crachá e `x-sz-session` em TODA chamada (leituras também); o Members recebe só as claims do crachá
+pelo HMAC. `server/school-lesson-creation-files.ts` hasheia o pedido, confere o tíquete
+(`lesson-creation-intent-v1`) contra o perfil, assina só endereços derivados da fonte (PUT criado uma
+vez com tamanho e SHA-256 do gzip), lê os bytes antes de confirmar (Estúdio: manifesto selado e
+partes; Pinta: documento completo selado do envio para o definitivo; Molda: cena) e confere a
+impressão digital. Nunca apaga arquivo incerto. Cliente: `lib/school-lesson-draft-transport.ts`
+(`createSchoolLessonDraftCloud`, `schoolLessonDraftCloudFor`), o mesmo contrato `LessonDraftCloud`
+dos blocos; o player do tablet (C2) o monta. Testes: `tests/school-lesson-creations-bff.test.ts` e
+`tests/school-lesson-draft-transport.test.ts`.
+Revisão: o tíquete tem 30 s de folga só no `acceptedAt` (relógio do BFF atrás do Members). Um 401/403
+do upstream que não é `ACCESS_DENIED`/`SCHOOL_SEAT_REQUIRED` vira 502, e o cliente só mostra "outro
+aluno no tablet" para `SESSION_CHANGED`/`SCHOOL_SESSION_REQUIRED`. Base vencida: no máximo 2 novas
+subidas por salvamento.
+
+
+## O tablet da escola (05/12/2026, Sistema Zero Escola K)
+
+- `verifySchoolAccessToken` (`server/session.ts`) é a ÚNICA porta que aceita a claim `school` (o
+  crachá). `claimsToUser` continua recusando: a sessão do crachá não vira `SessionUser` em app
+  nenhum. Não abra a claim `school` em outro lugar.
+- `createSchoolTabletModule` (`server/school-tablet.ts`, exposto como `shell.schoolTablet`): os
+  cookies próprios `<base>_tablet`, `<base>_escola` e `<base>_escola_apelido`
+  (`lib/school-tablet.ts`) e as chamadas à borda com o Bearer do tablet (`bearerGatewayFetch` em
+  `server/gateway.ts`, sem refresh). `routes/school-tablet.ts` tem as rotas `school*` que só o Kids
+  reexporta (`/api/escola/*`); as mutações exigem `x-sz-session` igual à sessão do crachá.
+- O proxy pula a prova da sessão do Kids em `/api/escola/*`, e `kidsMayUseBff` deixa a área para os
+  handlers. Teste: `tests/school-tablet-bff.test.ts` e o caso novo de `tests/kids-proxy-entrada.test.ts`.
+
+## A aula no app Escola (05/12/2026, Sistema Zero Escola A4)
+
+O Escola monta a aula com as mesmas peças que o Família (`LessonResume`, `LessonSections`,
+`CreatorLessonBlocks`, `LessonOutlineContent`, `LessonCelebration`) e reexporta as mesmas rotas de
+aula (`shell.routes.*`, o teste `escola/tests/aula-rotas.test.ts` confere byte a byte com o Família).
+Chave nova no `LessonPlayerContextValue`: `helpRequests: false` tira o "Preciso de ajuda" (o app não
+tem onde mostrar a resposta; ausente, segue como sempre). O Escola também liga `helpLinks: false` e
+`enableStudioShare={false}`. Teste: `tests/lesson-help-requests.test.tsx`.
+
+Revisão da A4 (05/12/2026):
+
+- O Escola só reexporta as rotas que o player da aula chama do navegador lá (47 atalhos mais o Pro
+  da aula). Fora: publicar no Mural, o jogo publicado, as limpezas S2S, o Estúdio livre (tutor Zappy
+  e créditos incluídos), a medida dos mundos, o pedido de ajuda do Pinta, a voz e o `section-help`.
+  Rota nova do member-shell que a aula passe a chamar entra no Escola e no `aula-rotas.test.ts`.
+- O registro do download do bloco de material (`recordMaterialDownload`, S2S) leva `session`: o app e
+  os vínculos (claim `inst`) do token que o BFF verificou (`learningCourseDeliveryContext`, em
+  `server/learning-course-delivery-session.ts`). O Members decide onde o curso vale como nos caminhos
+  com a sessão: a trilha do Escola e o canônico da Jornada no Família passam a gravar o download. A
+  sessão sem app (o desktop de marketing) não manda nada. Teste:
+  `tests/material-download-protection.test.ts`.
+- `certificatePdfKey(id, {workloadHours, config, verifyBase})`: a base da verificação (o QR) entra na
+  impressão da chave. O PDF montado sem QR nunca serve o pedido com QR (o bucket é o mesmo para o
+  Família e o Escola). `createCertificateRoutes({ verifyBase })` é injetável só para o teste. No
+  Escola a `APP_PUBLIC_URL` é a base do Família (que serve `/validar`). Teste:
+  `tests/certificate-pdf.test.ts`.
+
+## O app da sessão no `SessionUser` (05/12/2026, Sistema Zero Escola A1)
+
+`claimsToUser` (`server/session.ts`) preenche `user.app` pela régua `resolveSessionApp` do core: a
+sessão do Kids e a de perfil são `kids`; a regular é `escola` com a claim `app` do Auth (J4b) e
+`familia` sem ela (token antigo também); o desktop de marketing fica sem. O app Escola
+(`packages/escola`) recusa a sessão que não for `escola`. É só para a tela: quem decide os dados
+segue sendo a borda (`x-auth-app`). Teste: `tests/session-app-claim.test.ts`.
+
+Revisão da A1 (05/12/2026):
+
+- `createMemberProxy({ loginNext: true })`: fora do Kids, a página protegida sem sessão vai ao
+  `/login?next=<caminho e busca>` pelo mesmo `loginRedirect` do Kids (a raiz não vira `next`). O
+  Escola liga; o Família segue no `/login` puro. Quem lê o `next` confere de novo (no Escola,
+  `safeEscolaNext`). Teste: `tests/proxy-login-next.test.ts`.
+- `scripts/boot-check.mjs` recebe o app em `--app=@sistemazero/<app>` (o CMD do Dockerfile) e o
+  usa na recusa da env. Sem o argumento, ou fora do formato, vale `@sistemazero/familia` (o Kids
+  ainda não passa o seu). Teste: `tests/boot-check.test.ts`.
+- O portão do Escola lê a sessão por `session.verifyAccessTokenLocally` (exp incluso), não pelo
+  `getSession`, que aceita o token vencido para exibição.
+
+## Regra do Zappy da escola (05/12/2026, Sistema Zero Escola E6)
+
+A gamificação traz `schoolControls` (a criança com vaga numa escola). `aiChatAllowed(body)` =
+`parentAllowsAiChat` E `schoolAllowsAiChat` (`lib/kids-journey-access.ts`); `isStudioZappyAllowed` e
+`readKidsCapabilities` usam ela. A escola só desliga. Porta nova de IA usa `aiChatAllowed`, nunca só a
+chave dos pais. O tipo `ParentControls` ganhou `shareJourneyCompletionsWithSchool` ("Feita antes",
+desligado por padrão; o PUT dos controles aceita pela régua do core). Revisão: o consumo de IA
+recusado pela escola chega com `scope:'school'` e `message` (a frase do Members);
+`consumeAiQuota[Strict]` devolve os dois e `aiQuotaMessage('school', message)` diz que foi a escola.
 ## Prazo único dos reparos estruturados (revisão121,05/12/2026)
 
 `createPensaLlmBudget` prende tempo monotônico e cancelamento desde a operação
@@ -128,6 +703,24 @@ nunca concede acesso. O "Joguei esta versão" segue para jogos sem a extensão. 
 adulto não passa `onRoundPlayed`. Testes: `tests/training-round.test.ts` e, no Kids,
 `activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de `activity-player.test.tsx`.
 
+## Controles públicos dos desafios interativos (08/12/2026)
+
+`ActivityInteractionFields` (`components/activity-library/activity-interaction-fields.tsx`) é a
+peça visual compartilhada por tentativa e demonstração do adulto: recebe `interaction` público,
+`state`, `disabled` e `onChange`, sem solução ou acesso ao avaliador. Ordenação, comandos de
+percurso e padrões usam os tokens/componentes do Sistema Zero e controles acessíveis por teclado.
+Prompt/dicas e persistência ficam no consumidor. `traceActivityGridPath` só desenha a trajetória;
+não concede conclusão. A tentativa envia respostas ao servidor; a demonstração do Família mantém
+escolhas locais, sem chamar interações da criança. Não importar `/activity-interactions/evaluate`
+ou `/activity-interactions/pilot` em componentes do cliente.
+
+O BFF `routes/activity-player.ts` aceita `POST /api/bibliotecas/tentativas/:attemptId/interactions`
+pela ação da tentativa já existente. Confere `RecordActivityInteractionCommandSchema` estrito,
+sessão da criança e permissão de escrita; preserva a versão/operação e os conflitos do Members.
+O corpo segue limitado a 16 KiB. Resultado, identidade e solução enviados pelo navegador são
+recusados antes da rede; a resposta de sucesso passa por `ActivityPlayerViewSchema`. Não usa R2.
+Teste: `tests/activity-interaction-routes.test.ts`.
+
 ## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player
@@ -202,6 +795,8 @@ Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /h
 
 ## Trilhas editoriais publicadas (proposta Família, Etapa 3, 05/12/2026)
 
+⚠️ **Histórico (07/12/2026, trilhas por faixa, lote FE):** a vitrine `GET /members/tracks`, o `listPublishedTracksReadonly` e o `publishedTrackListSchema` saíram; as trilhas vêm de `bandTracksReadonly` (as trilhas por faixa). O texto abaixo descreve o que existia.
+
 Cliente do members (`src/server/clients.ts`): `listPublishedTracksReadonly()` →
 `GET /members/tracks?audience=<público do app>` (`gatewayFetchReadonly`, Server Components). O
 corpo é conferido com `publishedTrackListSchema` (`@sistemazero/core/editorial`); status diferente
@@ -219,14 +814,19 @@ dos apps (`/api/members/courses/saved`, `/api/members/courses/[slug]/saved`) sã
 (o Família já tem os dois). Teste:
 `tests/saved-courses-routes.test.ts`.
 
-## Entrada infantil fecha a sessão parental local (04/12/2026, conferência Família 1.7)
+## Corte da área dos pais do Kids, camada 3 (06/12/2026)
 
-`studyPrepare.POST` confere a sessão atual e, se for `kids.parent`, exige confirmação do logout
-antes de preparar o aparelho. A sessão regular do Família é outra família de refresh: fechá-la
-não encerra a parental antiga do Kids. Auth indisponível ou logout inconclusivo recusa a entrada;
-sessão infantil e autorização do aparelho são preservadas. O resultado `sessionEnded` permite ao
-Kids avisar as outras abas pela notificação existente. `studyEnter` ainda encerra uma sessão
-parental criada entre preparar e escolher o perfil. Prova BFF: `tests/kids-study-bff.test.ts`.
+O tipo de sessão adulta do Kids (`kids.parent`, portador `kids_parent`) saiu do Core, e com ele:
+- `studyPrepare.POST` não encerra mais sessão parental (responde `{ ok: true }`, sem `sessionEnded`);
+- `readParentSession`/`parentSessionOf` só portam a sessão regular do Família;
+- `kidsMayUseBff` só conhece a criança (o responsável não usa o BFF do Kids);
+- `requireUploadSession` perdeu a opção `parentCourseDownload`; `learningCourseDeliveryActor` não monta
+  mais o ator `parent_account`; no público `kids` a conta de compra (`routes/commerce.ts`) é sempre nula;
+- apagados: `routes/family-plans.ts` (troca e cancelamento de plano no Kids), `server/family-plans.ts`
+  (`readFamilyPlanOptions`) e `routes/guardian-signup.ts`. `shell.familyPlans` é só
+  `createFamilyPlanAccountReads`. As seções abaixo que descrevem esses arquivos são histórico.
+- Fica para a etapa 3b: o ator `parent_account` no Core e os ramos `x-auth-kids-context: parent` nos
+  serviços (members, arquipelago-api), que o Gateway não manda mais.
 
 ## O que subiu do Kids com a área dos pais (04/12/2026, proposta Família 1.6)
 
@@ -236,8 +836,14 @@ A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps us
   régua `readParentSession` 403 `PARENT_SESSION_REQUIRED`).
 - `routes/session-step-up.ts` (`createSessionStepUpRoutes`, export `./routes/session-step-up`): o
   "confirmar a identidade" da sessão regular do Família (senha OU código, `strict`) →
-  `POST /auth/session/step-up[/request]`, que grava os tokens novos da mesma família de sessão.
-  Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
+  `POST /auth/session/step-up[/request]`. O Auth devolve só o access novo da mesma família
+  (`AuthSessionAccessToken`, sem `refreshToken`) e a rota regrava só ele (`setAccessCookie`).
+  ⚠️ Até 08/12/2026 ela exigia `refreshToken` e toda confirmação certa virava 503: nenhuma ação
+  com login recente funcionava no Família (excluir criança, código de aparelho...). Teste
+  `tests/session-step-up-routes.test.ts`. A prova vai por `gatewayFetchOnce` (uma vez, sem
+  refresh-on-401: com o `gatewayFetch` cada senha/código errado contava duas vezes e um refresh
+  recusado deslogava; o access perto de vencer é renovado antes, sem a prova; teste em
+  `tests/gateway-hmac.test.ts`). Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
 - `lib/study-request.ts` (cliente de `/api/study/*`, `/api/familia/*` e `/api/parents/*` com
   `sessionFetch` e frase própria por código; `CONNECTION_MESSAGE`), `lib/study-access.ts`
   (`requestedStudyDestination`, o `?aluno=` das duas áreas), `lib/profile-allowance.ts`
@@ -418,7 +1024,8 @@ Proposta aprovada no Canvas (https://claude.ai/artifact/KgEuLQmA4iunrKCwzbkAY5).
   "Ministrante · <formação>" e o registro), 7,5 pt. No layout sem imagem, a carga vai na linha do "Emitido em".
 - `routes/certificate.ts`: `CERTIFICATE_LAYOUT_VERSION = 3` e `certificatePdfKey(id, {workloadHours, config})`
   = `certificates/<id>.v3.<sha256 16>.pdf`: mudar a carga do curso ou as assinaturas no Admin refaz o PDF
-  guardado (os antigos seguem a carga do curso).
+  guardado (os antigos seguem a carga do curso). Desde a revisão da A4 a impressão leva também a base
+  da verificação (`verifyBase`, o QR): o PDF sem QR nunca serve o pedido com QR.
 - Tipos: `CertificateView.workloadHours?`, `CertificateValidationView.workloadHours?`/`instructor?`
   (opcionais: members antigo), `CertificateSignature.role?`/`credentials?`; `isCertificateBlock` confere os dois.
 - As páginas `/validar/[id]` do community e do community-kids mostram carga horária, quem ministrou e
@@ -575,14 +1182,11 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a
 área dos pais do Kids: no app adulto as origens novas e as rotas respondem 404. Quem cota, trava e
 recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui só se repassa.
-- **Mini checkout (`routes/commerce.ts`):** origens `{kind: 'family-plan', offerRef, changeId?}`
-  (a oferta precisa ser do grupo, `familyPlanGroupOf`) e `{kind: 'extra-profile', slot}` (a oferta é
-  sempre `EXTRA_PROFILE_OFFER_SLUG` com o SKU do perfil extra). As duas entram ANTES do último ramo
-  do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
-  (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
-  grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
-  origens (pedido em outra origem é ignorado). Com a origem no adulto, 404
-  antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
+- **Mini checkout (`routes/commerce.ts`):** ⚠️ desde a camada 3b do corte (07/12/2026) as origens
+  `family-plan` e `extra-profile` (e o lugar `pais-planos`) saíram do BFF: a tela Planos era só do
+  Kids. Continuam no contrato do core e no funil, mas o BFF as recusa com 404 antes até do
+  `recover`, como a `institution-enrollment` (`isSellableOrigin`). `lib/family-plans.ts` ficou só
+  com `readPlanChange` (o `planChange` que o funil ainda devolve) e `upstreamError`.
   `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
 - **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
   (`FamilyPlanCheckoutChange`, lido por `readPlanChange` de `lib/family-plans.ts`). Com ele o
@@ -879,11 +1483,12 @@ Canvas `pais-checkout` (assinatura) e `pais-checkout-curso` (curso). Tudo em
   compra usa `bodyClassName="p-0"` (prop nova do `Dialog` do ui) e 900px.
 - **BFF (`routes/commerce.ts`)**: origem nova `{kind:'offer', offerRef}` (só a principal do produto,
   lida em `/catalog/products/by-sku/:sku`, ou oferta `content.pageSellable`; catálogo fora = 503);
-  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`pais-inicio|pais-cursos|
-  pais-curso-fechado`; adulto sem o `pais-`; aula = `aula`) e repassado ao funil; `offerRef` no corpo
+  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`inicio|cursos|curso-fechado`; aula =
+  `aula`; os `pais-*` do Kids saíram na camada 3b) e repassado ao funil; `offerRef` no corpo
   troca de plano só para a irmã do alternador (`siblingOffers`, mesmo produto); `inspect` devolve
   `plans`; ação `quote` vai ao funil (o BFF nunca cota no catálogo). As promoções trazem `offer` e
-  `plans`, e o destaque padrão da Comunidade Kids usa a copy do Canvas e `/ilustra/criando.webp`.
+  `plans`. O destaque padrão da Comunidade usa o nome da oferta (a copy do Kids saiu com a área dos
+  pais).
 - Testes: `tests/commerce-purchase-form.test.tsx`, `tests/commerce-routes.test.ts` (seção Lote 5) e
   a fixture `tests/fixtures/commerce-card.fixture.tsx` (destaque, curso, Pix, Pronto).
 - **Revisão do Lote 5 (25/11/2026):**
@@ -1860,15 +2465,14 @@ padrão de tudo abaixo continua sendo o Kids, byte por byte.
   que lê tokens do `globals.css` de lá (`community/tests/adult-cosmetics.test.ts` trava as classes
   e os tokens). Sem o avatar carregado, o painel adulto diz "Carregando" em vez das peças.
 
-## A etapa da jornada adulta nas listas (19/10/2026)
+## A etapa da jornada adulta nas listas (19/10/2026; removida no lote FA, 07/12/2026)
 
-- `AdultJourneyBadgeView {position, total, title}` (`lib/types.ts`): `journey?` em
-  `RankingEntryView`/`LeagueEntryView` e `authorJourney?` nos tópicos/comentários do hub. `total`
-  inclui a Lenda (a última posição, `title: null`).
-- **Hub adulto:** `attachAdultPublicIdentities` recebe `{displayName, photoUrl?, journey?}` por
-  autor e grava `authorDisplayName`, `authorAvatarUrl` e `authorJourney` SÓ de quem mostra o
-  perfil; quem não mostra sai com `authorAvatarUrl`/`authorJourney` `null`, mesmo que um registro
-  antigo do Hub trouxesse a foto. `getAdultPublicIdentities` devolve foto e etapa.
+- O `AdultJourneyBadgeView` saiu (lote FA): o adulto é da faixa Realizador e não tem etapa.
+  `RankingEntryView`/`LeagueEntryView` não têm mais `journey`, os tópicos/comentários do hub não têm
+  `authorJourney` e o `GamificationMeView`/`PublicProfileGameView`/time do Pensa não têm `journey`.
+- **Hub adulto:** `attachAdultPublicIdentities` recebe `{nickname, photoUrl?}` por autor e grava
+  `authorDisplayName` e `authorAvatarUrl` SÓ de quem mostra o perfil; quem não mostra sai com
+  `authorAvatarUrl` `null`, mesmo que um registro antigo do Hub trouxesse a foto.
 - `courseId` obrigatório em `CatalogCourseView`/`MyCourseView`: identidade canônica usada pelas jornadas Kids e adulta.
 
 ## Estúdio JS/Python e audiência do host (18/10/2026)
@@ -2256,6 +2860,9 @@ não prescrevem cliques, blocos ou código. ZERO orienta a experiência e não �
 - Proteção e restore preservam prepare/copy/verify/commit. Aguardar todas as cópias em voo
   antes de abort/limpeza. Commit revalida recursos e tokens; depois, resolver view nova,
   sem reutilizar observação anterior ao restore.
+- Na pausa da fonte das criações (503 `CREATION_SOURCE_MIGRATING`), o BFF repassa o
+  `retry-after` e o cliente repete o mesmo pedido depois da espera. A pausa no meio da restauração
+  cancela a operação: aí a repetição recebe 409 (lote V2, seção no topo).
 - Narração usa referências tipadas de definição/draft/missão/mensagem, nunca texto livre
   do browser. Preservar voz opcional, autorização, cotas, cancelamento e privacidade.
 - O cron de limpeza existente também retoma recompensas pendentes; falha de prêmio é
@@ -3278,6 +3885,8 @@ desce para o IndexedDB do A. Clients em `server/clients.ts` (`listCreations`,
 cada prefixo do R2 UGC relendo a primeira página até confirmar vazio e confirma/falha o job. A
 rota fica fora do proxy de sessão/anti-CSRF e deve ser acionada pelo scheduler a cada 5 min; a
 fila só libera o job após o TTL do PUT + margem. Produção do kids falha no boot sem o segredo.
+Desde o lote V2 da virada, a limpeza da conta também apaga as pastas canônicas (ver a seção no
+topo).
 
 ## Bloco de aula do PINTA (`pinta`, 15/08/2026)
 
@@ -5401,3 +6010,29 @@ recibo. Codecs/formato Studio+partes, Molda e Pinta8 selado são preservados.
 Kids Pinta S2S agora leva subjectKind factual da sessão/perfil; ticket não o escolhe.
 Guards de aula não liberam editor FREE nem ativam canonical global. V1 e gate30/90
 adultlesson são distintos; a fachada não fabrica histórico/binding em GET.
+
+## As crianças da família nos dois formatos (07/12/2026)
+
+- `server/family-learner-list.ts` (`createFamilyLearnerList({ session, gateway })`): a lista das
+  crianças vista pelo responsável, do diretório dos responsáveis (`/auth/parents/learners`), com o
+  perfil antigo e o da guarda nova. A criança da guarda nova só entra para quem tem
+  `read_progress` (uma recusa do Members derrubaria o lote dos irmãos).
+- Usam a lista: `childrenStats`, `familyAvatars` (rotas do shell) e os cartões do jogo
+  (`createArquipelagoRoutes({ learners })`, que sem ela cai na lista antiga).
+- Motivo: depois da passagem das famílias legadas para o modelo novo, `profiles.list()` (a leitura
+  antiga, `canUseLegacySession`) não traz mais a criança convertida.
+
+
+## Suporte na área da criança (08/12/2026)
+
+- `server/session.ts` aceita `kids.support` só com `pfl` e `act` em leitura; o proxy deixa essa
+  sessão passar pelo portão das páginas da criança; `server/media.ts` deixa ler e recusa mutação.
+- `routes/support-child-view.ts` (`createSupportChildViewRoutes`, export
+  `./routes/support-child-view`): `GET /api/support/children` e
+  `POST /api/support/children/:id/view`, só para a sessão de suporte da conta (claim `act`, sem
+  contexto Kids nem perfil). A entrada troca os cookies pela sessão da criança e encerra a sessão
+  de suporte da conta (para voltar, o suporte entra de novo pelo Admin).
+- ⚠️ `authImpersonationMode` recusa sessão com `kids` (a área da criança vista pelo suporte nunca
+  troca de modo; achado da revisão de segurança).
+- Lacunas conhecidas: downloads de material, Pensa, player de atividades e perfil da criança
+  recusam o suporte (só aceitam `kids.kind === 'student'`).

@@ -9,8 +9,9 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ActivityLevelBadge } from '@/components/kids/activity-level-badge'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
+import { activityAttemptHref, activityOrigin } from '@/lib/activity-return'
 
 type Sheet = {
   activityId: string
@@ -39,10 +40,12 @@ export function ActivitySheet(props: {
   revisionId: string
   libraryId: string
   initialVariantId?: string | null
+  from?: string
 }) {
   const router = useRouter()
   const sequence = useRef(0)
-  const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}:${props.initialVariantId ?? ''}`
+  const origin = activityOrigin(props.from)
+  const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}:${props.initialVariantId ?? ''}:${origin ?? ''}`
   const current = useRef<{
     scope: string
     epoch: number
@@ -190,7 +193,7 @@ export function ActivitySheet(props: {
       if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
-      router.push(`/bibliotecas/tentativa/${body.attempt.id}`)
+      router.push(activityAttemptHref(body.attempt.id, origin))
     } catch (error) {
       if (isCurrent())
         setMutation({
@@ -203,7 +206,10 @@ export function ActivitySheet(props: {
 
   return (
     <article className="flex flex-col gap-4">
-      {content.levels ? <ActivityLevelBadge levels={content.levels} /> : null}
+      <PedagogicalDifficultyBadges
+        classifications={content.pedagogicalClassifications}
+        ageBand={content.ageBand}
+      />
       <h2 className="text-2xl font-semibold">{content.title}</h2>
       {sheet.withdrawn ? (
         <p role="status" className="rounded-2xl border border-border p-3 text-sm">
@@ -258,7 +264,7 @@ export function ActivitySheet(props: {
       ) : null}
       <div className="flex flex-wrap gap-2">
         {open ? (
-          <Button onClick={() => router.push(`/bibliotecas/tentativa/${open.attemptId}`)}>
+          <Button onClick={() => router.push(activityAttemptHref(open.attemptId, origin))}>
             Continuar de onde parei
           </Button>
         ) : license && !sheet.withdrawn ? (

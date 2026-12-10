@@ -40,19 +40,20 @@ export const gameKit3DCameraRuntimeSource = `
       orbit = st;
       if (canvasEl && canvasEl.addEventListener) {
         canvasEl.addEventListener('pointerdown', function (ev) {
+          if (_hostPaused) return;
           resumeAudio();
           st.dragging = true;
           st.px = ev.clientX || 0;
           st.py = ev.clientY || 0;
         });
         canvasEl.addEventListener('wheel', function (ev) {
-          if (camMode.kind !== 'orbit') return;
+          if (_hostPaused || camMode.kind !== 'orbit') return;
           st.dist += ev.deltaY > 0 ? 2 : -2;
           if (st.dist < 3) st.dist = 3;
           if (st.dist > config.world * 2) st.dist = config.world * 2;
         });
         window.addEventListener('pointermove', function (ev) {
-          if (!st.dragging || camMode.kind !== 'orbit') return;
+          if (_hostPaused || !st.dragging || camMode.kind !== 'orbit') return;
           var cx = ev.clientX || 0;
           var cy = ev.clientY || 0;
           st.az -= (cx - st.px) * 0.01;
@@ -280,12 +281,12 @@ export const gameKit3DCameraRuntimeSource = `
     if (canvasEl && canvasEl.addEventListener) {
       canvasEl.style.touchAction = 'none';
       canvasEl.addEventListener('click', function () {
-        if (camMode.kind === 'fps' && canvasEl.requestPointerLock) {
+        if (!_hostPaused && camMode.kind === 'fps' && canvasEl.requestPointerLock) {
           try { canvasEl.requestPointerLock(); } catch (err) {}
         }
       });
       canvasEl.addEventListener('pointerdown', function (ev) {
-        if (camMode.kind !== 'fps' || ev.pointerType === 'mouse') return;
+        if (_hostPaused || camMode.kind !== 'fps' || ev.pointerType === 'mouse') return;
         _fpsTouchId = ev.pointerId;
         _fpsTouchX = ev.clientX;
         _fpsTouchY = ev.clientY;
@@ -297,12 +298,12 @@ export const gameKit3DCameraRuntimeSource = `
       });
     }
     window.addEventListener('mousemove', function (ev) {
-      if (camMode.kind !== 'fps') return;
+      if (_hostPaused || camMode.kind !== 'fps') return;
       if (typeof document !== 'undefined' && document.pointerLockElement !== canvasEl) return;
       rotateFpsLook(ev.movementX || 0, ev.movementY || 0);
     });
     window.addEventListener('pointermove', function (ev) {
-      if (_fpsTouchId === null || ev.pointerId !== _fpsTouchId) return;
+      if (_hostPaused || _fpsTouchId === null || ev.pointerId !== _fpsTouchId) return;
       var dx = ev.clientX - _fpsTouchX;
       var dy = ev.clientY - _fpsTouchY;
       _fpsTouchX = ev.clientX;
@@ -333,6 +334,8 @@ export const gameKit3DCameraRuntimeSource = `
     // tremida e o offset persistiria virando deriva. Nos modos .set()
     // (orbit/topo/fps) é inócuo — a posição é reescrita antes do applyShake.
     rules.beforeFrame(camera);
+    // Quem hospeda segue o próprio objeto: o modo da criança fica como está e volta ao soltar.
+    if (hostCameraFrame(dt)) return;
     if (camMode.kind === 'fps') {
       var f = camMode.target;
       if (!sameCamEntity(f, camMode.targetGen)) {

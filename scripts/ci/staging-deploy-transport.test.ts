@@ -51,6 +51,20 @@ test('GitHub metadata read resumes the exact attempt after a transient 502', asy
   expect(waits).toEqual([250])
 })
 
+test('GitHub rate limit cancels queued parallel starts without another HTTP request', async () => {
+  const requested: string[] = []
+  const api = createGitHubApi(repository, 'synthetic-test-token', async (url: string) => {
+    requested.push(url)
+    if (url === repositoryUrl) return metadata()
+    return response({ private: 'not-evidence' }, '', 429)
+  })
+  const results = await Promise.allSettled([api.getRun(201), api.getRun(202), api.getRun(203)])
+  expect(results.every((result) => result.status === 'rejected')).toBe(true)
+  expect(requested).toHaveLength(2)
+  expect(requested[0]).toBe(repositoryUrl)
+  expect(requested[1]).toBe(`${prefix}runs/201`)
+})
+
 test('GitHub transient retry exhaustion refuses the baseline with final diagnostics and no response body', async () => {
   const statuses = [502, 503, 504],
     waits: number[] = [],

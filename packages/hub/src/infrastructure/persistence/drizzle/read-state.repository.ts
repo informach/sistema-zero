@@ -1,10 +1,15 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm'
+import { and, eq, inArray, isNotNull } from 'drizzle-orm'
 import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
 import { HubSubjectClassificationRequiredError } from '../../../domain/identity/hub-general-context'
 import type { ReadStateRepository } from '../../../domain/ports/read-state-repository.port'
 import type { Database } from './db'
 import { withGeneralHubOperation } from './general-subject-context'
+import {
+  hubSubjectOriginPredicate,
+  hubSubjectStorageFields,
+  sameStoredHubSubjectOrigin,
+} from './hub-subject-storage'
 import { readState } from './schema'
 
 export class DrizzleReadStateRepository implements ReadStateRepository {
@@ -25,20 +30,13 @@ export class DrizzleReadStateRepository implements ReadStateRepository {
           channelId,
           lastSeenAt: now,
           updatedAt: now,
-          subjectKind: subject.subjectKind,
-          creatorAccountSnapshotId: subject.creatorAccountSnapshotId,
-          subjectCreatedAt: subject.subjectCreatedAt,
+          ...hubSubjectStorageFields(subject),
         })
         .onConflictDoUpdate({
           target: [readState.subjectKind, readState.userId, readState.channelId],
           targetWhere: isNotNull(readState.subjectKind),
           set: { lastSeenAt: now, updatedAt: now },
-          setWhere: and(
-            eq(readState.creatorAccountSnapshotId, subject.creatorAccountSnapshotId),
-            subject.subjectCreatedAt === null
-              ? isNull(readState.subjectCreatedAt)
-              : eq(readState.subjectCreatedAt, subject.subjectCreatedAt),
-          ),
+          setWhere: hubSubjectOriginPredicate(readState, subject),
         })
         .returning({ id: readState.id })
       if (!row) throw new HubSubjectClassificationRequiredError()
@@ -64,10 +62,7 @@ export class DrizzleReadStateRepository implements ReadStateRepository {
           ),
         )
       for (const row of rows) {
-        if (
-          row.creatorAccountSnapshotId !== subject.creatorAccountSnapshotId ||
-          row.subjectCreatedAt !== subject.subjectCreatedAt
-        )
+        if (!sameStoredHubSubjectOrigin(row, subject))
           throw new HubSubjectClassificationRequiredError()
         map.set(row.channelId, row.lastSeenAt)
       }

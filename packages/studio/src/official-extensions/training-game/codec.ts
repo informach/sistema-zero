@@ -118,7 +118,7 @@ export function trainingStatementToCode(node: TrainingStatement, tools: Training
   }
   const args = node.args.map(tools.expression)
   if (node.type === 'jt:event') {
-    const inner = tools.body(node.body, 1)
+    const inner = tools.body(node.body ?? [], 1)
     args.push(`function () {\n${inner}${inner ? '\n' : ''}${pad}}`)
   }
   return `${pad}${TRAINING_GLOBAL}.${node.method}(${args.join(', ')});`
@@ -192,7 +192,7 @@ export function trainingStatementToBlock(
   const block = callToBlock(node, entry, tools)
   if (!block) return undefined
   if (node.type === 'jt:event') {
-    const first = chain(tools.statements(node.body))
+    const first = chain(tools.statements(node.body ?? []))
     if (first) block.inputs = { ...block.inputs, BODY: { block: first } }
   }
   return block

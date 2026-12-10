@@ -23,6 +23,7 @@ import {
   schema as membersSchema,
 } from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import { createNativeFreeCreations } from '../../../members/src/native-free-creations.composition'
+import { withCreationSourceMode } from '../../../members/tests/support/creation-source-mode-fixture'
 import { insertFreeToolLicenseFixture } from '../../../members/tests/support/free-tool-license-fixture'
 import { createNativeFreeCreationsProbeHttp } from '../../../members/tests/support/native-free-creations-probe-http'
 import { assetToJson, createModelAsset } from '../../../molda/src/assets/index'
@@ -122,188 +123,197 @@ describe.skipIf(!configured)('P1-02: composição privada e arquivos próprios c
         port: 0,
         fetch: (request) => http.handle(request),
       })
-    try {
-      if (server.port === undefined) throw new Error('Porta real ausente.')
-      const send = (operation: string, input: unknown) =>
-          fetch(
-            `http://127.0.0.1:${server.port}/members/internal/free-creations/learner/${operation}`,
-            {
-              method: 'POST',
-              headers: {
-                'content-type': 'application/json',
-                'x-internal-token': token,
-                'x-consumer-id': 'member-shell',
-              },
-              body: JSON.stringify({ actor, input }),
-            },
-          ),
-        client = createNativeFreeCreationsClient(
-          {
-            // Gateway dispatch is a transport double; controller/Auth/SQL and codecs are real.
-            gatewayFetchHmac: async <T>(
-              path: string,
-              opts: import('../../src/server/gateway').CallOpts = {},
-            ) => {
-              const response = await fetch(new URL(path, server.url), {
-                method: opts.method,
+    // Virada, lote V5: o transporte das ferramentas livres fica escuro fora de `canonical` (a
+    // régua da rota e o Bloqueio A no gravador); a prova roda com a fonte virada neste banco
+    // descartável e volta ao modo de antes no fim, mesmo se falhar.
+    await withCreationSourceMode({ sql: s.membersSql }, 'canonical', async () => {
+      try {
+        if (server.port === undefined) throw new Error('Porta real ausente.')
+        const send = (operation: string, input: unknown) =>
+            fetch(
+              `http://127.0.0.1:${server.port}/members/internal/free-creations/learner/${operation}`,
+              {
+                method: 'POST',
                 headers: {
                   'content-type': 'application/json',
                   'x-internal-token': token,
                   'x-consumer-id': 'member-shell',
                 },
-                body: JSON.stringify(opts.body),
-                signal: opts.signal,
-              })
-              return { status: response.status, body: (await response.json()) as T }
+                body: JSON.stringify({ actor, input }),
+              },
+            ),
+          client = createNativeFreeCreationsClient(
+            {
+              // Gateway dispatch is a transport double; controller/Auth/SQL and codecs are real.
+              gatewayFetchHmac: async <T>(
+                path: string,
+                opts: import('../../src/server/gateway').CallOpts = {},
+              ) => {
+                const response = await fetch(new URL(path, server.url), {
+                  method: opts.method,
+                  headers: {
+                    'content-type': 'application/json',
+                    'x-internal-token': token,
+                    'x-consumer-id': 'member-shell',
+                  },
+                  body: JSON.stringify(opts.body),
+                  signal: opts.signal,
+                })
+                return { status: response.status, body: (await response.json()) as T }
+              },
+            },
+            user,
+          ),
+          at = Date.now(),
+          itemId = randomUUID(),
+          model = { ...createModelAsset({ name: 'modelo-real', now: at }), id: itemId },
+          text = JSON.stringify(assetToJson(model)),
+          bytes = gzipSync(text),
+          acceptance = { operationId: randomUUID(), gzipSha256: digest(bytes), parts: [] },
+          request: NumberedCreationRequest = {
+            acceptance,
+            tool: 'molda',
+            itemId,
+            baseRevision: 0,
+            name: model.name,
+            kind: model.kind,
+            itemUpdatedAt: new Date(at).toISOString(),
+            bytes: bytes.length,
+            formatVersion: 1,
+            maxReadFormatVersion: null,
+            thumbSha256: digest(canonicalJson(null)),
+            contentFingerprint: null,
+            parts: [],
+            limits: {
+              maxItemBytes: CREATION_LIMITS.maxItemBytes,
+              maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
+              maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
             },
           },
-          user,
-        ),
-        at = Date.now(),
-        itemId = randomUUID(),
-        model = { ...createModelAsset({ name: 'modelo-real', now: at }), id: itemId },
-        text = JSON.stringify(assetToJson(model)),
-        bytes = gzipSync(text),
-        acceptance = { operationId: randomUUID(), gzipSha256: digest(bytes), parts: [] },
-        request: NumberedCreationRequest = {
-          acceptance,
-          tool: 'molda',
-          itemId,
-          baseRevision: 0,
-          name: model.name,
-          kind: model.kind,
-          itemUpdatedAt: new Date(at).toISOString(),
-          bytes: bytes.length,
-          formatVersion: 1,
-          maxReadFormatVersion: null,
-          thumbSha256: digest(canonicalJson(null)),
-          contentFingerprint: null,
-          parts: [],
-          limits: {
-            maxItemBytes: CREATION_LIMITS.maxItemBytes,
-            maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
-            maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
+          selection: { tool: 'molda'; itemId: string; catalogAudience: 'kids' } = {
+            tool: 'molda',
+            itemId,
+            catalogAudience: 'kids',
           },
-        },
-        selection: { tool: 'molda'; itemId: string; catalogAudience: 'kids' } = {
-          tool: 'molda',
-          itemId,
-          catalogAudience: 'kids',
-        },
-        reserved = await client.reserve({
-          ...selection,
-          name: model.name,
-          kind: model.kind,
-          itemUpdatedAt: request.itemUpdatedAt,
-          bytes: bytes.length,
-          formatVersion: 1,
-          baseRevision: 0,
-          numberedIntent: acceptance,
-        })
-      expect(reserved.value.revision).toBe(1)
-      expect(JSON.stringify(reserved)).toBe('{}')
-      const intent = captureNativeNumberedReservation({
-        ...reserved.privateRead(),
-        expected: request,
-        catalogAudience: 'kids',
-      })
-      expect(intent.ticket.identity).toEqual({
-        kind: 'learner_profile',
-        profileId,
-        creatorAccountSnapshotId: home.principalId,
-      })
-      const put = await signNativeNumberedUpload({
-        intent,
-        presignPut: async (input) => {
-          expect(input.key).toBe(intent.ticket.storageKey)
-          expect(input.criarUmaVez).toBe(true)
-          expect(input.checksumSha256).toBe(digest(bytes))
-          return 'https://storage.example.test/owned-fixture'
-        },
-      })
-      expect(put.headers['if-none-match']).toBe('*')
-      // Browser→storage is simulated with the exact gzip. No real R2 object is created.
-      await db
-        .update(entitlements)
-        .set({ status: 'revoked', revokedAt: clock() })
-        .where(eq(entitlements.id, licenseId))
-      expect(
-        (
-          await send('reserve', {
+          reserved = await client.reserve({
             ...selection,
-            itemId: randomUUID(),
             name: model.name,
             kind: model.kind,
             itemUpdatedAt: request.itemUpdatedAt,
             bytes: bytes.length,
             formatVersion: 1,
             baseRevision: 0,
-            numberedIntent: { ...acceptance, operationId: randomUUID() },
+            numberedIntent: acceptance,
           })
-        ).status,
-      ).toBe(403)
-      const lookup = await client.numberedIntent({
-        ...selection,
-        operationId: acceptance.operationId,
-      })
-      expect(lookup.value.state).toBe('pending')
-      const accepted = captureNativeNumberedIntent({
-          ...lookup.privateRead(),
-          expected: {
-            tool: 'molda',
-            itemId,
-            operationId: acceptance.operationId,
-            catalogAudience: 'kids',
-            ticketHash: intent.ticketHash,
-          },
-        }),
-        proof = await verifyNativeNumberedUpload({
-          intent: accepted,
-          signal: new AbortController().signal,
-          open: async (key) => {
-            expect(key).toBe(intent.ticket.storageKey)
-            return {
-              contentLength: bytes.length,
-              contentType: 'application/gzip',
-              body: new ReadableStream<Uint8Array>({
-                start(controller) {
-                  controller.enqueue(new Uint8Array(bytes))
-                  controller.close()
-                },
-              }),
-            }
+        expect(reserved.value.revision).toBe(1)
+        expect(JSON.stringify(reserved)).toBe('{}')
+        const intent = captureNativeNumberedReservation({
+          ...reserved.privateRead(),
+          expected: request,
+          catalogAudience: 'kids',
+        })
+        expect(intent.ticket.identity).toEqual({
+          kind: 'learner_profile',
+          profileId,
+          creatorAccountSnapshotId: home.principalId,
+        })
+        const put = await signNativeNumberedUpload({
+          intent,
+          presignPut: async (input) => {
+            expect(input.key).toBe(intent.ticket.storageKey)
+            expect(input.criarUmaVez).toBe(true)
+            expect(input.checksumSha256).toBe(digest(bytes))
+            return 'https://storage.example.test/owned-fixture'
           },
         })
-      expect(proof.jsonSha256).toBe(digest(text))
-      const confirmInput = { ...selection, revision: intent.ticket.revision, numberedProof: proof },
-        confirmed = await client.confirm(confirmInput)
-      expect(confirmed.value.item.revision).toBe(1)
-      const result = readNativeNumberedConfirmation({
-        ...confirmed.privateRead(),
-        intent: accepted,
-        proof,
-        catalogAudience: 'kids',
-      })
-      expect(result.item).toMatchObject({ itemId, name: model.name, revision: 1 })
-      expect(JSON.stringify(result)).not.toContain('readReceipt')
-      expect((await send('confirm', confirmInput)).status).toBe(200)
-      const [saved] = await db
-        .select()
-        .from(learningCreations)
-        .where(eq(learningCreations.itemId, itemId))
-      expect(saved).toMatchObject({
-        userId: profileId,
-        accountId: home.principalId,
-        revision: 1,
-        storageRef: intent.ticket.storageKey,
-      })
-      await s.db
-        .update(refreshTokenFamilies)
-        .set({ revokedAt: clock(), updatedAt: clock() })
-        .where(eq(refreshTokenFamilies.id, study.sessionId))
-      expect((await send('confirm', confirmInput)).status).toBe(403)
-    } finally {
-      await server.stop(true)
-    }
+        expect(put.headers['if-none-match']).toBe('*')
+        // Browser→storage is simulated with the exact gzip. No real R2 object is created.
+        await db
+          .update(entitlements)
+          .set({ status: 'revoked', revokedAt: clock() })
+          .where(eq(entitlements.id, licenseId))
+        expect(
+          (
+            await send('reserve', {
+              ...selection,
+              itemId: randomUUID(),
+              name: model.name,
+              kind: model.kind,
+              itemUpdatedAt: request.itemUpdatedAt,
+              bytes: bytes.length,
+              formatVersion: 1,
+              baseRevision: 0,
+              numberedIntent: { ...acceptance, operationId: randomUUID() },
+            })
+          ).status,
+        ).toBe(403)
+        const lookup = await client.numberedIntent({
+          ...selection,
+          operationId: acceptance.operationId,
+        })
+        expect(lookup.value.state).toBe('pending')
+        const accepted = captureNativeNumberedIntent({
+            ...lookup.privateRead(),
+            expected: {
+              tool: 'molda',
+              itemId,
+              operationId: acceptance.operationId,
+              catalogAudience: 'kids',
+              ticketHash: intent.ticketHash,
+            },
+          }),
+          proof = await verifyNativeNumberedUpload({
+            intent: accepted,
+            signal: new AbortController().signal,
+            open: async (key) => {
+              expect(key).toBe(intent.ticket.storageKey)
+              return {
+                contentLength: bytes.length,
+                contentType: 'application/gzip',
+                body: new ReadableStream<Uint8Array>({
+                  start(controller) {
+                    controller.enqueue(new Uint8Array(bytes))
+                    controller.close()
+                  },
+                }),
+              }
+            },
+          })
+        expect(proof.jsonSha256).toBe(digest(text))
+        const confirmInput = {
+            ...selection,
+            revision: intent.ticket.revision,
+            numberedProof: proof,
+          },
+          confirmed = await client.confirm(confirmInput)
+        expect(confirmed.value.item.revision).toBe(1)
+        const result = readNativeNumberedConfirmation({
+          ...confirmed.privateRead(),
+          intent: accepted,
+          proof,
+          catalogAudience: 'kids',
+        })
+        expect(result.item).toMatchObject({ itemId, name: model.name, revision: 1 })
+        expect(JSON.stringify(result)).not.toContain('readReceipt')
+        expect((await send('confirm', confirmInput)).status).toBe(200)
+        const [saved] = await db
+          .select()
+          .from(learningCreations)
+          .where(eq(learningCreations.itemId, itemId))
+        expect(saved).toMatchObject({
+          userId: profileId,
+          accountId: home.principalId,
+          revision: 1,
+          storageRef: intent.ticket.storageKey,
+        })
+        await s.db
+          .update(refreshTokenFamilies)
+          .set({ revokedAt: clock(), updatedAt: clock() })
+          .where(eq(refreshTokenFamilies.id, study.sessionId))
+        expect((await send('confirm', confirmInput)).status).toBe(403)
+      } finally {
+        await server.stop(true)
+      }
+    })
   }, 60_000)
 })

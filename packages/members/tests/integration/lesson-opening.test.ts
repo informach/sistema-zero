@@ -7,6 +7,7 @@ test('aula informa a matrícula que abriu o curso; prévia privilegiada não vir
   const ctx = buildApp(),
     userId = randomUUID()
   const course = seedSampleCourse(ctx.courses, `source-${userId}`, 'published', 'kids')
+  ctx.kidsJourneySnapshots.owners.set(userId, userId) // a fixture usa a conta como perfil admitido
   const entitlement = grantLifetime(ctx.entitlements, { userId, courseRef: course.slug })
   const response = await ctx.app.handle(
     new Request(`http://localhost/members/courses/${course.slug}/lessons/${course.lessonIds[0]}`, {

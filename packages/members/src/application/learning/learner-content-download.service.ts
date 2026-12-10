@@ -5,7 +5,7 @@ import { isPdfAttachment } from '@sistemazero/core/learning'
 import {
   type LearningOwnReadReceipt,
   LearningOwnReadReceiptSchema,
-  LearningStorageContextSchema,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import {
   AttachmentNotFoundError,
@@ -128,10 +128,10 @@ export class LearnerContentDownloadService {
             }
           : {
               userId: original.accountId,
-              sessionId: actor.parentSessionId ?? actor.regularSessionId,
+              sessionId: actor.regularSessionId,
               subject: original.accountId,
               kind: 'adult_account',
-              sessionKind: actor.parentSessionId ? 'parent' : 'regular',
+              sessionKind: 'regular',
             },
       subject =
         receipt.authority.subject.kind === 'learner_profile'

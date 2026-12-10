@@ -1,0 +1,323 @@
+/**
+ * A sala ONLINE do laboratório (Etapa 6.4, só a equipe): a mesma aba "Quatro jogadores", agora
+ * com a sala de verdade pela borda. Quem abre cria a sala do projeto salvo na conta e recebe o
+ * código; as outras pessoas da equipe entram com o código. Cada pessoa joga na própria tela, com a
+ * execução online (a mesma interface da sala local), e o jogo é o que o servidor conferiu.
+ *
+ * Revoga ao trocar de projeto ou de fontes, ao entrar noutra sala, ao perder o direito (o servidor
+ * acaba a sessão) e ao sair. Nada vai para o documento do projeto.
+ */
+import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
+import type {
+  HostAdmission,
+  HostCloseReason,
+  HostSession,
+} from '@sistemazero/multiplayer-client/host'
+import type { RoomInfoMessage } from '@sistemazero/multiplayer-client/room-protocol'
+import { OnlineRoomRefusal, type StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
+
+export { OnlineRoomRefusal }
+
+export type OnlineLabPhase = 'idle' | 'opening' | 'lobby' | 'playing' | 'closed' | 'failed'
+
+export interface OnlineLabRoom {
+  readonly roomId: string
+  readonly generation: number
+  readonly code: string
+}
+
+export interface OnlineLabState {
+  readonly phase: OnlineLabPhase
+  readonly room: OnlineLabRoom | null
+  readonly info: RoomInfoMessage | null
+  readonly isHost: boolean
+  readonly reconnecting: boolean
+  readonly problem: { readonly code: string; readonly detail?: string } | null
+}
+
+export interface OnlineRoomArtifact {
+  readonly project: unknown
+  readonly rules: unknown
+  readonly declarationRules: unknown
+}
+
+export interface OnlineLabDeps {
+  readonly online: StudioMultiplayerOnline
+  /** A sessão do host do navegador (`createHostSession` com a entrada pela borda). */
+  openSession(input: {
+    readonly admit: (signal: AbortSignal) => Promise<HostAdmission>
+    readonly signal: AbortSignal
+  }): Promise<HostSession>
+  readonly currentProject: () => { readonly id: string } | null
+  readonly subscribeProject: (listener: () => void) => () => void
+  /** A chave das fontes do projeto aberto (`projectSourceKey`). */
+  readonly projectKey: (project: { readonly id: string }) => string
+  /** Monta a tela do jogo da sala com a execução online; devolve como revogar a apresentação. */
+  present(input: {
+    readonly roomId: string
+    readonly session: HostSession
+    readonly artifact: OnlineRoomArtifact
+    readonly signal: AbortSignal
+  }): Promise<{ close(reason: BridgeCloseReason): Promise<void> }>
+  /** Tira a tela (a execução já foi revogada). */
+  readonly unmount: () => void
+  readonly onChange: (state: OnlineLabState) => void
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** O código da sala: o id e a geração (a reserva confere a geração). */
+export const roomCode = {
+  format(room: { roomId: string; generation: number }): string {
+    return `${room.roomId}.${room.generation}`
+  },
+  parse(text: string): { roomId: string; generation: number } | null {
+    const match = /^([0-9a-f-]{36})\.([1-9][0-9]{0,9})$/.exec(text.trim().toLowerCase())
+    if (!match?.[1] || !match[2] || !UUID.test(match[1])) return null
+    return { roomId: match[1], generation: Number(match[2]) }
+  },
+}
+
+const codeOf = (error: unknown) =>
+  error instanceof OnlineRoomRefusal
+    ? error.code
+    : error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+      ? error.code
+      : 'failed'
+
+export interface OnlineLabSession {
+  readonly state: OnlineLabState
+  open(): Promise<void>
+  join(code: string): Promise<void>
+  ready(): void
+  start(): void
+  pause(): void
+  resume(): void
+  restart(): void
+  leave(): Promise<void>
+}
+
+export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
+  let state: OnlineLabState = {
+    phase: 'idle',
+    room: null,
+    info: null,
+    isHost: false,
+    reconnecting: false,
+    problem: null,
+  }
+  /** O que vale enquanto a pessoa está numa sala; trocar de sala troca tudo junto. */
+  let current: {
+    session: HostSession
+    room: OnlineLabRoom
+    lifetime: AbortController
+    projectId: string | null
+    projectKey: string | null
+    stopProject: () => void
+    stopSession: () => void
+    artifact: Promise<OnlineRoomArtifact> | null
+    presentation: { close(reason: BridgeCloseReason): Promise<void> } | null
+    presentedSimulation: string | null
+    leaving: boolean
+  } | null = null
+  let opening: AbortController | null = null
+  /**
+   * O pedido de criação que ainda não trouxe sala: repetir o mesmo pedido (a resposta perdida num
+   * 504, outro clique) leva a mesma chave e o servidor devolve a sala que já criou. Sala recebida
+   * ou outro projeto, pedido novo.
+   */
+  let pendingCreate: { projectId: string; idempotencyKey: string } | null = null
+
+  function set(next: Partial<OnlineLabState>) {
+    state = { ...state, ...next }
+    deps.onChange(state)
+  }
+
+  async function teardown(phase: 'closed' | 'failed', problem: OnlineLabState['problem']) {
+    const active = current
+    current = null
+    opening?.abort()
+    opening = null
+    if (active) {
+      active.leaving = true
+      active.stopProject()
+      active.stopSession()
+      active.lifetime.abort()
+      const presentation = active.presentation
+      active.presentation = null
+      await presentation?.close('replaced').catch((error) => console.error('[multiplayer]', error))
+      await active.session.close().catch((error) => console.error('[multiplayer]', error))
+      deps.unmount()
+    }
+    set({ phase, room: null, info: null, isHost: false, reconnecting: false, problem })
+  }
+
+  async function present(active: NonNullable<typeof current>, simulationId: string) {
+    const previous = active.presentation
+    active.presentation = null
+    active.presentedSimulation = simulationId
+    await previous?.close('replaced').catch((error) => console.error('[multiplayer]', error))
+    try {
+      active.artifact ??= deps.online.artifact({
+        roomId: active.room.roomId,
+        signal: active.lifetime.signal,
+      })
+      const artifact = await active.artifact
+      if (current !== active || active.presentedSimulation !== simulationId) return
+      const presentation = await deps.present({
+        roomId: active.room.roomId,
+        session: active.session,
+        artifact,
+        signal: active.lifetime.signal,
+      })
+      if (current !== active || active.presentedSimulation !== simulationId) {
+        await presentation.close('replaced')
+        return
+      }
+      active.presentation = presentation
+      set({ phase: 'playing' })
+    } catch (error) {
+      if (current !== active) return
+      await teardown('failed', {
+        code: codeOf(error),
+        detail: error instanceof Error ? error.message : String(error),
+      })
+    }
+  }
+
+  function observe(active: NonNullable<typeof current>) {
+    const { session } = active
+    const info = session.info
+    const isHost = info ? info.hostSlot !== null && info.hostSlot === info.you.slot : false
+    set({
+      info,
+      isHost,
+      reconnecting: session.status === 'reconnecting',
+      ...(active.presentation ? {} : { phase: 'lobby' as const }),
+    })
+    const latest = session.latest
+    if (latest && latest.simulationId !== active.presentedSimulation)
+      void present(active, latest.simulationId)
+  }
+
+  async function enter(room: { roomId: string; generation: number }) {
+    // Outra entrada ainda abrindo perde a vez: a sessão dela, se chegar, fecha sem virar a atual.
+    opening?.abort()
+    opening = null
+    if (current) await teardown('closed', null)
+    const lifetime = new AbortController()
+    opening = lifetime
+    const project = deps.currentProject()
+    set({ phase: 'opening', problem: null, room: { ...room, code: roomCode.format(room) } })
+    let session: HostSession
+    try {
+      session = await deps.openSession({
+        admit: (signal) =>
+          deps.online.admit({ roomId: room.roomId, generation: room.generation, signal }),
+        signal: lifetime.signal,
+      })
+    } catch (error) {
+      if (opening === lifetime) opening = null
+      if (lifetime.signal.aborted) return
+      set({ phase: 'failed', room: null, problem: { code: codeOf(error) } })
+      return
+    }
+    if (opening === lifetime) opening = null
+    if (lifetime.signal.aborted) {
+      await session.close()
+      return
+    }
+    const active: NonNullable<typeof current> = {
+      session,
+      room: { ...room, code: roomCode.format(room) },
+      lifetime,
+      projectId: project?.id ?? null,
+      projectKey: project ? deps.projectKey(project) : null,
+      stopProject: () => {},
+      stopSession: () => {},
+      artifact: null,
+      presentation: null,
+      presentedSimulation: null,
+      leaving: false,
+    }
+    current = active
+    // Trocar de projeto ou de fontes revoga: a tela é do projeto que estava aberto ao entrar.
+    active.stopProject = deps.subscribeProject(() => {
+      if (current !== active) return
+      const now = deps.currentProject()
+      if (!now || now.id !== active.projectId || deps.projectKey(now) !== active.projectKey)
+        void teardown('failed', { code: 'changed' })
+    })
+    active.stopSession = session.subscribe(() => {
+      if (current === active) observe(active)
+    })
+    void session.closed.then((reason: HostCloseReason) => {
+      if (current !== active || active.leaving) return
+      void teardown(
+        reason === 'left' ? 'closed' : 'failed',
+        reason === 'left' ? null : { code: reason },
+      )
+    })
+    observe(active)
+  }
+
+  return {
+    get state() {
+      return state
+    },
+    async open() {
+      const project = deps.currentProject()
+      if (!project) return
+      const controller = new AbortController()
+      opening?.abort()
+      opening = controller
+      set({ phase: 'opening', problem: null })
+      let request = pendingCreate
+      if (!request || request.projectId !== project.id) {
+        request = { projectId: project.id, idempotencyKey: `sala-${crypto.randomUUID()}` }
+        pendingCreate = request
+      }
+      let room: { roomId: string; generation: number }
+      try {
+        room = await deps.online.createRoom({
+          projectId: request.projectId,
+          idempotencyKey: request.idempotencyKey,
+          signal: controller.signal,
+        })
+        if (pendingCreate === request) pendingCreate = null
+      } catch (error) {
+        if (controller.signal.aborted) return
+        set({ phase: 'failed', room: null, problem: { code: codeOf(error) } })
+        return
+      }
+      if (controller.signal.aborted) return
+      await enter(room)
+    },
+    async join(code: string) {
+      const room = roomCode.parse(code)
+      if (!room) {
+        set({ phase: 'failed', problem: { code: 'code' } })
+        return
+      }
+      await enter(room)
+    },
+    ready() {
+      current?.session.control('ready')
+    },
+    start() {
+      if (current && state.isHost) current.session.control('start')
+    },
+    pause() {
+      if (current && state.isHost) current.session.control('pause')
+    },
+    resume() {
+      if (current && state.isHost) current.session.control('resume')
+    },
+    restart() {
+      if (current && state.isHost) current.session.control('restart')
+    },
+    async leave() {
+      await teardown('closed', null)
+    },
+  }
+}

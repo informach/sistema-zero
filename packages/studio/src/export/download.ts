@@ -1,4 +1,5 @@
 import type { EditableStudioProject as Project } from '../core/editableProject'
+import { withoutProjectSession } from '../core/projectSession'
 
 /**
  * Dispara o download de um Blob no navegador via `<a download>`. Único ponto do
@@ -38,6 +39,8 @@ function safeFileBase(name: string): string {
  * Estúdio"), para a criança levar o projeto da aula para o Estúdio Completo.
  */
 export function downloadProjectAsJSON(project: Project): void {
-  const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify(withoutProjectSession(project), null, 2)], {
+    type: 'application/json',
+  })
   triggerDownload(blob, `${safeFileBase(project.name)}.szproject.json`)
 }

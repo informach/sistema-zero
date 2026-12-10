@@ -51,11 +51,17 @@ export class ArquipelagoRuntimeService {
       studioProjectContinuityIssue(subject, studioRuntimeSubject(inicial)) !== null
     )
       throw new AccessDeniedError('O projeto aberto não é do ambiente deste desafio.')
+    // As extensões do ambiente são as do inicial. Uma a mais é recusada aqui, antes da política:
+    // lá a regra de composição do Multiplayer (uma extensão principal só) responderia primeiro, como
+    // pedido inválido, a uma extensão que este desafio simplesmente não concede.
+    const concedidas = inicial.installedExtensions.map(({ id }) => id)
+    if (subject.installedExtensions.some(({ id }) => !concedidas.includes(id)))
+      throw new AccessDeniedError('Uma extensão deste projeto não está autorizada neste contexto.')
     const resolvido = this.politica.authorize({
       project: subject,
       operation,
       curation: CURADORIA_DO_DESAFIO_PYTHON,
-      grantedExtensionIds: inicial.installedExtensions.map(({ id }) => id),
+      grantedExtensionIds: concedidas,
       grantedCapabilities: [...CAPACIDADES_DO_DESAFIO],
     })
     const emitidoEm = this.relogio()

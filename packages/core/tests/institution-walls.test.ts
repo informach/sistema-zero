@@ -517,13 +517,13 @@ describe('os textos do mural (seção 13)', () => {
   test('o cartão "Quem cuida deste mural"', () => {
     expect(wallCareTexts('escola')).toEqual({
       title: 'Quem cuida deste mural',
-      text: 'A equipe do Sistema Zero e a escola cuidam do que aparece aqui. Publicar um jogo no mural da escola conta para a sua Jornada.',
+      text: 'A equipe do Sistema Zero e a escola cuidam do que aparece aqui.',
     })
     expect(wallCareTexts('clinica').text).toBe(
-      'A equipe do Sistema Zero e a clínica cuidam do que aparece aqui. Publicar um jogo no mural da clínica conta para a sua Jornada.',
+      'A equipe do Sistema Zero e a clínica cuidam do que aparece aqui.',
     )
     expect(wallCareTexts('parceira').text).toBe(
-      'A equipe do Sistema Zero e o projeto cuidam do que aparece aqui. Publicar um jogo no mural do projeto conta para a sua Jornada.',
+      'A equipe do Sistema Zero e o projeto cuidam do que aparece aqui.',
     )
   })
 
@@ -688,12 +688,9 @@ describe('o selo "Novo" (7 dias)', () => {
 describe('a vista da inscrição com o mural da clínica', () => {
   const enrollment: InstitutionEnrollmentView = {
     id: '00000000-0000-4000-8000-0000000000e1',
-    code: 'GIRASSOL-CRIAR',
     institutionName: 'Clínica Girassol',
     institutionKind: 'clinica',
     status: 'confirmada',
-    payable: false,
-    institutionSellsCodePlan: true,
     child: { profileId: PERFIL_1, name: 'Theo' },
     grade: null,
     professionalName: null,

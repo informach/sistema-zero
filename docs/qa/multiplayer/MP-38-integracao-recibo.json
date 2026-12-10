@@ -1,0 +1,194 @@
+{
+  "task": "MP-38",
+  "scope": "local",
+  "incomingHead": "21e93a098",
+  "incorporatedThrough": "48caff90a",
+  "newIncomingCommits": 22,
+  "alreadyIntegratedEquivalentCommits": 2,
+  "branch": "feat/multiplayer-completo-20261129",
+  "verification": {
+    "suite": {
+      "files": 1073,
+      "groups": 337,
+      "singleCleanRun": false,
+      "pass": 13515,
+      "skip": 7,
+      "fail": 0,
+      "errors": 0,
+      "prefixGroups": 239,
+      "firstResumeGroups": 20,
+      "finalResumeGroups": 78,
+      "reason": "Compiler suites now own separate processes. Prefix production sources and cases unchanged; affected groups repeated. The stale world map-budget fixture was corrected to exercise the common compiler, and that entire file and its suffix were repeated.",
+      "logsSha256": {
+        "mp38-full-suite.log": "4ed93f484cf727eedf1ee40b2af8184218bcfb5fc861dc8e9ae56b411df394dd",
+        "mp38-full-suite-resumed.log": "ddec989adefe5fae5c3a83e8b3a6d82128f8ff4cb536088167bb98490ed4e5a1",
+        "mp38-full-suite-final-tail.log": "d64f3ff5cdaddcb0cb6114160ed2e9ccf4b6117a5d7783f5e2d0a165ea7b3214"
+      }
+    },
+    "globalTypes": {
+      "studio": 0,
+      "core": 0
+    },
+    "changesAfterGlobalTypes": "Only the stale map-budget test and test runner process isolation/resume organization; no product source changed.",
+    "generation": [
+      {
+        "check": "check:world-3d-examples",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:project-run-context",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:pro-engine-copies",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:pro-runtime-declarations",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:scene3d-runtime",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:game-3d-examples",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:game-3d-scene-example",
+        "package": "packages/studio",
+        "exitCode": 0
+      },
+      {
+        "check": "check:validation-profile",
+        "package": "packages/studio-runtime",
+        "exitCode": 0
+      }
+    ],
+    "validationProfile": "82310d3213859c94bc71f1d4b3ce508488ee48ad2692fcd0cfe3da9c90b4fe50",
+    "officialRunnerCombinations": 15,
+    "runnerSourceHashesMatch": true,
+    "previousMotorReplayComparison": {
+      "previous": "MP-37-integracao-harness.json",
+      "combinationsCompared": 12,
+      "stateAndPresentationHashesUnchanged": true
+    },
+    "browserFunctional": {
+      "pass": 6,
+      "fail": 0
+    },
+    "browserCycles": {
+      "pass": 3,
+      "fail": 0,
+      "browsers": {
+        "chromium": {
+          "cycles": 100,
+          "iframesAfterDispose": 0,
+          "jsHeapStart": 9070268,
+          "jsHeapEnd": 20703120,
+          "baseline": {
+            "postProcessing": false,
+            "geometries": [8, 8, 8, 35],
+            "textures": [5, 5, 5, 5]
+          }
+        },
+        "firefox": {
+          "cycles": 100,
+          "iframesAfterDispose": 0,
+          "jsHeapStart": null,
+          "jsHeapEnd": null,
+          "baseline": {
+            "postProcessing": false,
+            "geometries": [8, 8, 8, 35],
+            "textures": [5, 5, 5, 5]
+          }
+        },
+        "webkit": {
+          "cycles": 100,
+          "iframesAfterDispose": 0,
+          "jsHeapStart": null,
+          "jsHeapEnd": null,
+          "baseline": {
+            "postProcessing": false,
+            "geometries": [8, 8, 8, 35],
+            "textures": [5, 5, 5, 5]
+          }
+        }
+      }
+    },
+    "bunWorldCycles": {
+      "cycles": 100,
+      "pass": 1,
+      "fail": 0,
+      "seconds": 315.34,
+      "heapBudgetMiB": 16,
+      "exactHeapDeltaRecorded": false
+    }
+  },
+  "normalizedSourceSha256": {
+    "packages/studio/scripts/test-isolated.mjs": "77be573b0909b6e52548d84d5b97268f35c8d6cbb8c9f5c31e3f2023c68ee605",
+    "packages/studio/src/official-extensions/multiplayer/__tests__/harness.ts": "1e3e50ae6e3c175896d89302cf8e8cfb5496bc70cf0832e2285d5afbca473a03",
+    "packages/studio/src/official-extensions/multiplayer/__tests__/world3dMap.ts": "3e8d22fffebc74e4228fc59fcefb6f6fbe1713518d17bbd1bfc5066c7d864b80",
+    "packages/studio/src/official-extensions/multiplayer/adapter-runtime-contract.ts": "8b8fad2946e155c3cc6da52a29927bf963f1ebe8c9779c30b2e65f534a3d25a5",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/world3d/rules.ts": "3e911144e0b5795bc816da5c508e870f5069177c65ff78a7f41a98db81cc5c0a",
+    "packages/studio/src/official-extensions/multiplayer/adapters/replicaAdapter.ts": "bcfb78e525f70acd4cb89fa451b737261124e578588c811cbda2cb79414c643a",
+    "packages/studio/src/official-extensions/multiplayer/adapters/world3dKernel.test.ts": "dd24d87558f01e73fca822d8962fe3f4711b7c4bd71002d4737159bb0a26f01e",
+    "packages/studio/src/official-extensions/multiplayer/adapters/world3dRuntimeBridge.test.ts": "e7d7ef378009ef646f9f7916a2a86b7f8a5d5adc8ae947cb3e34f76c253044af",
+    "packages/studio/src/official-extensions/multiplayer/adapters/world3dRuntimeBridge.ts": "25054171ec1bad7fc6a47ede9755740d9d7a4c36bce75d10d9b9f5fa4bc92439",
+    "packages/studio/src/official-extensions/multiplayer/compiler/compiler.test.ts": "b2cff1015192d23df8d5f4f6a94004a941369362cc95a34c0ec42eb609da2110",
+    "packages/studio/src/official-extensions/multiplayer/compiler/index.ts": "85abc839cead113b507dace99771c269435250a7a295a4735c47ecccf96f8344",
+    "packages/studio/src/official-extensions/multiplayer/compiler/world3d.test.ts": "e975dbdc69096225c0adf3b26b2a55d3c6031f7ddedb6cd44d7ee39adaec567b",
+    "packages/studio/src/official-extensions/multiplayer/roundtrip.test.ts": "7fdc3508eaf22f4edbe6ec2ce88d276fa7dc6c751f9761ef710683e1ed97060f",
+    "packages/studio/src/official-extensions/runtimePayloadBudget.test.ts": "856e7f406dd4958431239cb4f3199b9c7652dbd6f3765197838e5cb49be87c17",
+    "packages/studio/src/official-extensions/world-3d/__tests__/hostApi.test.ts": "797d28bb294797314be1164ef59934cffb252abb5990a9613897b86d98971a6a",
+    "packages/studio/src/official-extensions/world-3d/multiplayerMap.ts": "46f111ac9733d7fd48de2125cebe9a60b05635b914374f92f8443a8d358b5ec4",
+    "packages/studio/src/official-extensions/world-3d/runtime.ts": "a67c7c8231341c1e83a3ab4385d9276f79c8e63d35dd686980ffad6035f1f21c",
+    "packages/studio/src/official-extensions/world-3d/runtimeHost.ts": "4abcffae63e37ae4f960404620e38f2194e27548bb2a020f69a4b75248c95bac",
+    "packages/studio/tests/multiplayer/adapter-harness.test.ts": "65c8a52b1d276da708d24d70020e9001cbd41785c60c7579bd3380a969028e8b",
+    "packages/studio/tests/multiplayer/adapter-harness.ts": "2e15230866a11c9904ffdf4f8f0d3a46e5131441f982f2a2ad7cf91b6b73f7ef",
+    "packages/studio/tests/multiplayer/contract.ts": "1bec7357827c89edd5186fe4b92618dc2072df5bc3d337b4c170b104d9e24e3b",
+    "packages/studio/tests/multiplayer/fixtures.ts": "24a017ac88dc594dba25420e38915ddaeca19ca1314e17dc5ec95d68c34a3f4b",
+    "packages/studio/tests/multiplayer/harness-core.ts": "36319abddb1cdef650400e6ba88d3b924f5edbb6580ba75e39c799575bab9518",
+    "packages/studio/tests/multiplayer/mp38-integration-review.test.ts": "a608e8f5a3585c5b1e06bf7ad2ee85d43d8e91cdc1eda5d4571768eb8102dcba",
+    "packages/studio/tests/multiplayer/world3dPresentation.ts": "3095e65a69744737f173ad512c5744bd32f0fa1589d7cb5d11cacd42c01c2036",
+    "packages/studio/tests/multiplayer/world3dProject.ts": "3ea9b14ac438a90a12a9b9f3a3f6e65a346392b2e7a0778beab72812751ad3a6"
+  },
+  "evidenceSha256": {
+    "MP-38-integracao-chromium-ciclos.json": "a4ea952fad2953e0ebf883fbef1e8852cd1058c54458df4d5a575cebb5d55a1b",
+    "MP-38-integracao-chromium-claro.png": "ca1b0f97dfadcb8d2ea189c6ec88c83fbc54a4f93d85ddc6359fe58c6c4a8824",
+    "MP-38-integracao-chromium-escuro.png": "a7f57fa4035981a30acde07bd81015144862004bbadb84e9b4c4655f17471605",
+    "MP-38-integracao-chromium-pixels.json": "e42e03d9c87877d50709babb963acb859ae0d858f80216b8a36325c069cde2e4",
+    "MP-38-integracao-firefox-ciclos.json": "5fa68c9d786ed9c4af39cb5f96f01dc478382be9dc07d38ef066bc5bc11ee6f6",
+    "MP-38-integracao-firefox-claro.png": "40d03bc131aa62f9ba3ef13e8bae5b4a0daf4e59159d7c9f3bb56375142e22f8",
+    "MP-38-integracao-firefox-escuro.png": "630080cd1c89eeb584893d4ad45f839b07eb0ee73c247624d49b688d9cc5796e",
+    "MP-38-integracao-firefox-pixels.json": "06baf60e9ccae50e8d4aaa81b1faa5397742bdfbfe5e9a2d2f73f60b3abc5d0e",
+    "MP-38-integracao-harness.json": "a2ce4f608f6ddf01e17f291dd3dc3250373ffc051e6a4e4a48d779ac7b446453",
+    "MP-38-integracao-payload.json": "ccf7c61b105e75dd29dcb228ffd5c07442c47a947399547f671ec739994371a3",
+    "MP-38-integracao-suite.json": "e137b72f272f0bf01ed183cfc94025c207dc05ea69b8f78953adc4feda6d675d",
+    "MP-38-integracao-webkit-ciclos.json": "5fa68c9d786ed9c4af39cb5f96f01dc478382be9dc07d38ef066bc5bc11ee6f6",
+    "MP-38-integracao-webkit-claro.png": "8541d22225c51eeebccd56bee80cfe499140b5b90856c594140dfa627262d6b0",
+    "MP-38-integracao-webkit-escuro.png": "3c7cffa8f5df064d7420a8772508b0a680f4431dadffb942bf62e9b45ea55bb6",
+    "MP-38-integracao-webkit-pixels.json": "9ac27991f26bb4027eca70914392383caa54e115f01d6ea540ba554ba50574fa"
+  },
+  "delivery": {
+    "push": false,
+    "merge": false,
+    "deploy": false,
+    "sharedDatabaseAccess": false
+  },
+  "remaining": [
+    "Server authority and immutable map policy (MP-18)",
+    "SDK and isolated preview/capture (MP-21/22/31)",
+    "Host-only capability access",
+    "Reconnect and hosting entitlement expiry",
+    "Retained publication, Pro/export, signed online qualification and physical devices",
+    "Flooded water and Molda scenes unsupported by kernel; 65x65 terrain precision"
+  ]
+}

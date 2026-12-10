@@ -1,0 +1,3 @@
+ALTER TABLE "members"."entitlement_admin_actions" ADD COLUMN "record_version" integer DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."entitlement_admin_actions" ADD COLUMN "requested_expires_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "members"."entitlement_admin_actions" ADD CONSTRAINT "entitlement_admin_action_record_version" CHECK ("members"."entitlement_admin_actions"."record_version" in (1,2));

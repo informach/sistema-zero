@@ -35,7 +35,13 @@ export const VerifiedActorSchema = z
   .superRefine((actor, ctx) => {
     if (actor.kind === 'learner' && actor.effectiveProfileId === null)
       ctx.addIssue({ code: 'custom', path: ['effectiveProfileId'], message: 'Perfil obrigatório.' })
-    if (actor.kind !== 'adult' && actor.supportCaseId !== null)
+    // Suporte na área da criança (08/12/2026): o aprendiz visto pela sessão de suporte leva o
+    // `supportCaseId` igual à própria sessão (a família `kids.support`). Serviço nunca é suporte.
+    if (
+      actor.supportCaseId !== null &&
+      (actor.kind === 'service' ||
+        (actor.kind === 'learner' && actor.supportCaseId !== actor.sessionId))
+    )
       ctx.addIssue({
         code: 'custom',
         path: ['supportCaseId'],

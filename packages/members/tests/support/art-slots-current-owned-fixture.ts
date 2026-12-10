@@ -6,7 +6,6 @@ import { CurrentLearningActorDeniedError } from '@sistemazero/core/learning-iden
 import { Elysia } from 'elysia'
 import { CurrentOwnedLessonService } from '../../src/application/creations/current-owned-lesson.service'
 import { LessonCreationAccessService } from '../../src/application/creations/lesson-creation-access.service'
-import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../src/domain/ports/current-learning-actor-authority.port'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { currentOwnedLessonRoutes } from '../../src/interfaces/http/routes/current-owned-lesson.routes'
@@ -57,16 +56,6 @@ export function buildApp(
       courses: env.courses,
       lessons: env.learningExecution,
       sections: env.learnerSections,
-      parent: {
-        read: async () => {
-          throw new LearningIdentityUnavailableError()
-        },
-      },
-      lifecycle: {
-        read: async () => {
-          throw new LearningIdentityUnavailableError()
-        },
-      },
     }),
     store = new InMemoryCreationsRepository('adult', env.creations.rows),
     service = new CurrentOwnedLessonService({ actors, access, clock, store: () => store }),

@@ -160,216 +160,76 @@ describe('Members HTTP — autoria: cursos', () => {
     expect(onlyKids.items[0].slug).toBe('curso-kids')
   })
 
-  test('listagem marca hasShowcaseBlock em todas as posições obrigatórias kids', async () => {
+  test('lote FC1: a lista e o curso não têm mais posição, papel nem hasShowcaseBlock', async () => {
     const { app } = buildApp()
-    const base = await createCourse(app, { slug: 'base-2d', audience: 'kids', careerSlot: 1 })
-    await createCourse(app, { slug: 'bonus-kids', audience: 'kids' })
-    await createCourse(app, { slug: 'posicao-2', audience: 'kids', careerSlot: 2 })
-
-    type Item = { slug: string; hasShowcaseBlock?: boolean }
-    const listBySlug = async () => {
-      const list = await readJson(await get(app, '/members/admin/courses?audience=kids'))
-      return new Map((list.items as Item[]).map((c) => [c.slug, c]))
-    }
-
-    // Curso-base sem bloco de vitrine → false (alimenta o aviso); bônus → sem o campo.
-    let bySlug = await listBySlug()
-    expect(bySlug.get('base-2d')?.hasShowcaseBlock).toBe(false)
-    expect(bySlug.get('posicao-2')?.hasShowcaseBlock).toBe(false)
-    expect(bySlug.get('bonus-kids')).not.toHaveProperty('hasShowcaseBlock')
-
-    // Módulo + aula PUBLICADA + bloco de Estúdio com `showcase.enabled` → true.
-    const mod = await readJson(
-      await send(app, `/members/admin/courses/${base.id}/modules`, 'POST', {
-        title: 'Módulo 1',
-        summary: null,
-      }),
-    )
-    const lesson = await readJson(
-      await send(app, `/members/admin/modules/${mod.id}/lessons`, 'POST', {
-        slug: 'aula-final',
-        title: 'Aula final',
-        estimatedMinutes: null,
-        isPublished: true,
-      }),
-    )
-    const block = await publishBlock(app, lesson.id, {
-      content: {
-        kind: 'studio',
-        initialProject: { formatVersion: 2, name: 'Jogo', files: { 'index.html': '' } },
-        showcase: { enabled: true, title: 'Meu jogo' },
-      },
-    })
-    expect(block.status).toBe(200)
-
-    bySlug = await listBySlug()
-    expect(bySlug.get('base-2d')?.hasShowcaseBlock).toBe(true)
+    const created = await createCourse(app, { slug: 'curso-kids', audience: 'kids' })
+    for (const field of ['careerSlot', 'journeyRole', 'hasShowcaseBlock', 'creatorPlanning'])
+      expect(field in created).toBe(false)
+    const list = await readJson(await get(app, '/members/admin/courses?audience=kids'))
+    for (const field of ['careerSlot', 'journeyRole', 'hasShowcaseBlock', 'creatorPlanning'])
+      expect(field in list.items[0]).toBe(false)
   })
 
-  test('careerSlot: só Kids, aceita até a posição 8, preserva e pode ser removido', async () => {
-    const { app } = buildApp()
-
-    const adult = await send(app, '/members/admin/courses', 'POST', {
+  test('lote FC1: o Admin anterior que ainda manda careerSlot/journeyRole não posiciona o curso', async () => {
+    const { app, courses } = buildApp()
+    const created = await send(app, '/members/admin/courses', 'POST', {
       ...COURSE,
+      slug: 'base-kids',
+      audience: 'kids',
       careerSlot: 1,
-    })
-    expect(adult.status).toBe(400)
-
-    const created = await createCourse(app, {
-      slug: 'base-kids',
-      audience: 'kids',
-      level: 'iniciante',
-      track: '2d',
-      careerSlot: 1,
-    })
-    expect(created.careerSlot).toBe(1)
-
-    const preserved = await patchCourse(app, created.id, {
-      ...COURSE,
-      slug: 'base-kids',
-      audience: 'kids',
-      level: 'iniciante',
-      track: '2d',
-    })
-    expect((await readJson(preserved)).careerSlot).toBe(1)
-
-    // A posição 8 vale em todo degrau que não é o de ENTRADA (coberto no teste seguinte).
-    const acceptsEight = await patchCourse(app, created.id, {
-      ...COURSE,
-      slug: 'base-kids',
-      audience: 'kids',
-      level: 'intermediario',
-      track: '2d',
-      careerSlot: 8,
-    })
-    expect((await readJson(acceptsEight)).careerSlot).toBe(8)
-
-    const removed = await patchCourse(app, created.id, {
-      ...COURSE,
-      slug: 'base-kids',
-      audience: 'kids',
-      careerSlot: null,
-    })
-    expect((await readJson(removed)).careerSlot).toBeNull()
-  })
-
-  test('papel do curso distingue posição, recompensa e extra sem posição', async () => {
-    const { app } = buildApp()
-    const extra = await createCourse(app, {
-      slug: 'cade-todo-mundo',
-      audience: 'kids',
-      level: 'primeiros-passos',
-      track: '2d',
-      journeyRole: 'extra',
-      careerSlot: null,
-    })
-    expect(extra.journeyRole).toBe('extra')
-
-    const preserved = await patchCourse(app, extra.id, {
-      ...COURSE,
-      slug: 'cade-todo-mundo',
-      audience: 'kids',
-      level: 'primeiros-passos',
-      track: '2d',
-      careerSlot: null,
-    })
-    expect((await readJson(preserved)).journeyRole).toBe('extra')
-
-    const invalidExtra = await send(app, '/members/admin/courses', 'POST', {
-      ...COURSE,
-      slug: 'extra-com-slot',
-      audience: 'kids',
-      journeyRole: 'extra',
-      careerSlot: 1,
-    })
-    expect(invalidExtra.status).toBe(400)
-    const invalidPosition = await send(app, '/members/admin/courses', 'POST', {
-      ...COURSE,
-      slug: 'posicao-sem-slot',
-      audience: 'kids',
       journeyRole: 'positioned',
-      careerSlot: null,
     })
-    expect(invalidPosition.status).toBe(400)
-
-    const changed = await patchCourse(app, extra.id, {
+    expect(created.status).toBe(201)
+    const body = await readJson(created)
+    expect('careerSlot' in body).toBe(false)
+    const patched = await patchCourse(app, body.id, {
       ...COURSE,
-      slug: 'cade-todo-mundo',
+      slug: 'base-kids',
+      audience: 'kids',
+      careerSlot: null,
+      journeyRole: 'reward',
+    })
+    expect(patched.status).toBe(200)
+    const stored = courses.courses.find((course) => course.id === body.id)
+    expect(stored && 'careerSlot' in stored).toBe(false)
+    expect(stored && 'journeyRole' in stored).toBe(false)
+  })
+
+  test('⭐ Primeiros Passos só existe no eixo 2D (criar e editar)', async () => {
+    // O select do admin nunca oferece o par; isto barra o pedido feito à mão.
+    const { app } = buildApp()
+    const res = await send(app, '/members/admin/courses', 'POST', {
+      ...COURSE,
+      slug: 'entrada-3d',
+      audience: 'kids',
+      level: 'primeiros-passos',
+      track: '3d',
+    })
+    expect(res.status).toBe(400)
+    expect((await readJson(res)).error.message).toBe('Primeiros Passos existe somente no eixo 2D')
+    const entrada = await createCourse(app, {
+      slug: 'entrada-2d',
       audience: 'kids',
       level: 'primeiros-passos',
       track: '2d',
-      journeyRole: 'reward',
-      careerSlot: null,
     })
-    expect((await readJson(changed)).journeyRole).toBe('reward')
-  })
-
-  test('⭐ o teto de posições é POR DEGRAU: 1 na ENTRADA, 8 em todos os demais', async () => {
-    const { app } = buildApp()
-    const base = { ...COURSE, audience: 'kids' as const }
-
-    const casos: [string, string, string, number, number][] = [
-      // slug, level, track, slot, status esperado (201 = criado)
-      ['entrada-ok', 'primeiros-passos', '2d', 1, 201],
-      ['entrada-demais', 'primeiros-passos', '2d', 2, 400],
-      ['ini2d-ok', 'iniciante', '2d', 7, 201],
-      // ⭐ A posição 8 do Iniciante 2D VOLTOU (15/08): ela existiu, sumiu na `0063` quando o
-      // curso-base saiu para o degrau de entrada, e a usuária desfez o encolhimento.
-      ['ini2d-oitava', 'iniciante', '2d', 8, 201],
-      ['ini2d-demais', 'iniciante', '2d', 9, 400],
-      ['ini3d-ok', 'iniciante', '3d', 8, 201],
-      ['av3d-ok', 'avancado', '3d', 8, 201],
-    ]
-    for (const [slug, level, track, careerSlot, esperado] of casos) {
-      const res = await send(app, '/members/admin/courses', 'POST', {
-        ...base,
-        slug,
-        title: slug,
-        level,
-        track,
-        careerSlot,
-      })
-      expect(res.status, `${level}-${track} posição ${careerSlot}`).toBe(esperado)
-    }
-  })
-
-  test('⭐ Primeiros Passos só existe no eixo 2D, com ou sem posição', async () => {
-    // O par `primeiros-passos` + `3d` não gera degrau nenhum: o curso ficaria sempre aberto
-    // e fora de toda trilha. O select do admin nunca o oferece; isto barra o PATCH à mão.
-    const { app } = buildApp()
-    for (const careerSlot of [1, null]) {
-      const res = await send(app, '/members/admin/courses', 'POST', {
-        ...COURSE,
-        slug: `entrada-3d-${careerSlot ?? 'bonus'}`,
-        audience: 'kids',
-        level: 'primeiros-passos',
-        track: '3d',
-        careerSlot,
-      })
-      expect(res.status, `posição ${careerSlot}`).toBe(400)
-    }
-  })
-
-  test('careerSlot duplicado na mesma etapa → 409 amigável', async () => {
-    const { app } = buildApp()
-    await createCourse(app, { slug: 'base-a', audience: 'kids', careerSlot: 1 })
-    const conflict = await send(app, '/members/admin/courses', 'POST', {
+    const moved = await patchCourse(app, entrada.id, {
       ...COURSE,
-      slug: 'base-b',
+      slug: 'entrada-2d',
       audience: 'kids',
-      careerSlot: 1,
+      level: 'primeiros-passos',
+      track: '3d',
     })
-    expect(conflict.status).toBe(409)
-    expect((await readJson(conflict)).error.code).toBe('CAREER_SLOT_CONFLICT')
+    expect(moved.status).toBe(400)
   })
 })
 
-describe('Members HTTP — autoria: vitrine do curso-base (NO_SHOWCASE_BLOCK, 24/07)', () => {
-  /** Módulo + aula (publicada ou rascunho) + opcionalmente o bloco de Estúdio de vitrine. */
+describe('Members HTTP — autoria: a trava do Mural saiu (lote FC1)', () => {
+  /** Módulo + aula publicada + opcionalmente o bloco de Estúdio de vitrine. */
   async function addLesson(
     app: App,
     courseId: string,
-    opts: { isPublished: boolean; showcase: boolean },
+    opts: { showcase: boolean },
   ): Promise<{ lessonId: string; blockId: string | null }> {
     const mod = await readJson(
       await send(app, `/members/admin/courses/${courseId}/modules`, 'POST', {
@@ -379,10 +239,10 @@ describe('Members HTTP — autoria: vitrine do curso-base (NO_SHOWCASE_BLOCK, 24
     )
     const lesson = await readJson(
       await send(app, `/members/admin/modules/${mod.id}/lessons`, 'POST', {
-        slug: `aula-${opts.isPublished ? 'pub' : 'draft'}-${opts.showcase ? 'vitrine' : 'comum'}`,
+        slug: `aula-${opts.showcase ? 'vitrine' : 'comum'}`,
         title: 'Aula',
         estimatedMinutes: null,
-        isPublished: opts.isPublished,
+        isPublished: true,
       }),
     )
     let blockId: string | null = null
@@ -398,141 +258,41 @@ describe('Members HTTP — autoria: vitrine do curso-base (NO_SHOWCASE_BLOCK, 24
       )
       blockId = block.document.blocks.at(-1).id
     }
-    if (opts.isPublished) expect((await publishDraft(app, lesson.id)).status).toBe(200)
-    else if (opts.showcase) expect((await publishDraft(app, lesson.id, false)).status).toBe(200)
+    expect((await publishDraft(app, lesson.id)).status).toBe(200)
     return { lessonId: lesson.id, blockId }
   }
 
-  test('publicar curso-base kids SEM vitrine → 409 NO_SHOWCASE_BLOCK', async () => {
+  test('curso Kids publica sem aula de vitrine', async () => {
     const { app } = buildApp()
-    const base = await createCourse(app, {
-      slug: 'base-sem-vitrine',
-      audience: 'kids',
-      careerSlot: 1,
-    })
-    await addLesson(app, base.id, { isPublished: true, showcase: false })
-    const res = await patchCourse(app, base.id, {
+    const course = await createCourse(app, { slug: 'kids-sem-vitrine', audience: 'kids' })
+    await addLesson(app, course.id, { showcase: false })
+    const res = await patchCourse(app, course.id, {
       ...COURSE,
-      slug: 'base-sem-vitrine',
+      slug: 'kids-sem-vitrine',
       audience: 'kids',
-      careerSlot: 1,
-      status: 'published',
-    })
-    expect(res.status).toBe(409)
-    expect((await readJson(res)).error.code).toBe('NO_SHOWCASE_BLOCK')
-  })
-
-  test('com bloco de vitrine em aula publicada → publica 200', async () => {
-    const { app } = buildApp()
-    const base = await createCourse(app, { slug: 'base-ok', audience: 'kids', careerSlot: 1 })
-    await addLesson(app, base.id, { isPublished: true, showcase: true })
-    const res = await patchCourse(app, base.id, {
-      ...COURSE,
-      slug: 'base-ok',
-      audience: 'kids',
-      careerSlot: 1,
       status: 'published',
     })
     expect(res.status).toBe(200)
     expect((await readJson(res)).status).toBe('published')
   })
 
-  test('vitrine SÓ em aula rascunho não conta → 409', async () => {
+  test('a última vitrine de um curso Kids publicado pode sair', async () => {
     const { app } = buildApp()
-    const base = await createCourse(app, { slug: 'base-draft', audience: 'kids', careerSlot: 1 })
-    await addLesson(app, base.id, { isPublished: true, showcase: false }) // satisfaz NO_PUBLISHED_LESSON
-    await addLesson(app, base.id, { isPublished: false, showcase: true }) // vitrine escondida
-    const res = await patchCourse(app, base.id, {
-      ...COURSE,
-      slug: 'base-draft',
-      audience: 'kids',
-      careerSlot: 1,
-      status: 'published',
-    })
-    expect(res.status).toBe(409)
-    expect((await readJson(res)).error.code).toBe('NO_SHOWCASE_BLOCK')
-  })
-
-  test('adult e kids bônus publicam sem vitrine; toda posição obrigatória exige vitrine', async () => {
-    const { app } = buildApp()
-    for (const [slug, over] of [
-      ['adulto', {}],
-      ['kids-bonus', { audience: 'kids' }],
-      ['kids-slot2', { audience: 'kids', careerSlot: 2 }],
-    ] as const) {
-      const course = await createCourse(app, { slug, ...over })
-      await addLesson(app, course.id, { isPublished: true, showcase: false })
-      const res = await patchCourse(app, course.id, {
-        ...COURSE,
-        slug,
-        ...over,
-        status: 'published',
-      })
-      expect(res.status).toBe(slug === 'kids-slot2' ? 409 : 200)
-    }
-  })
-
-  test('dar slot 1 a curso kids JÁ publicado sem vitrine → 409 (2º caminho da armadilha)', async () => {
-    const { app } = buildApp()
-    const course = await createCourse(app, { slug: 'kids-vira-base', audience: 'kids' })
-    await addLesson(app, course.id, { isPublished: true, showcase: false })
+    const course = await createCourse(app, { slug: 'kids-vitrine', audience: 'kids' })
+    const { lessonId, blockId } = await addLesson(app, course.id, { showcase: true })
     expect(
       (
         await patchCourse(app, course.id, {
           ...COURSE,
-          slug: 'kids-vira-base',
+          slug: 'kids-vitrine',
           audience: 'kids',
-          status: 'published',
-        })
-      ).status,
-    ).toBe(200)
-    const res = await patchCourse(app, course.id, {
-      ...COURSE,
-      slug: 'kids-vira-base',
-      audience: 'kids',
-      careerSlot: 1,
-      status: 'published',
-    })
-    expect(res.status).toBe(409)
-    expect((await readJson(res)).error.code).toBe('NO_SHOWCASE_BLOCK')
-  })
-
-  test('última vitrine é protegida; curso legado incompleto continua editável', async () => {
-    const { app, courses } = buildApp()
-    const base = await createCourse(app, { slug: 'base-presa', audience: 'kids', careerSlot: 1 })
-    const { lessonId, blockId } = await addLesson(app, base.id, {
-      isPublished: true,
-      showcase: true,
-    })
-    expect(
-      (
-        await patchCourse(app, base.id, {
-          ...COURSE,
-          slug: 'base-presa',
-          audience: 'kids',
-          careerSlot: 1,
           status: 'published',
         })
       ).status,
     ).toBe(200)
     if (!blockId) throw new Error('Missing showcase')
     await changeDraft(app, lessonId, { type: 'remove-block', blockId })
-    const remove = await publishDraft(app, lessonId)
-    expect(remove.status).toBe(409)
-    expect((await readJson(remove)).error.code).toBe('NO_SHOWCASE_BLOCK')
-    // Simula catálogo legado inválido, sem usar o comando agora protegido.
-    courses.blocks = courses.blocks.filter((block) => block.id !== blockId)
-    // Preso — mas um PATCH de título que MANTÉM published+slot1 não é transição → 200.
-    const res = await patchCourse(app, base.id, {
-      ...COURSE,
-      slug: 'base-presa',
-      audience: 'kids',
-      careerSlot: 1,
-      status: 'published',
-      title: 'Título corrigido',
-    })
-    expect(res.status).toBe(200)
-    expect((await readJson(res)).title).toBe('Título corrigido')
+    expect((await publishDraft(app, lessonId)).status).toBe(200)
   })
 })
 

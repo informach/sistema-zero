@@ -1,7 +1,7 @@
 // Synthetic, loopback-only QA stack. Run from the repository root with bun --no-env-file.
 // No payments, messaging or AI provider is configured; no remote records are modified.
 import { randomUUID } from 'node:crypto'
-import { appendFile, mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import postgres from 'postgres'
@@ -61,7 +61,6 @@ const artifactDirectory = resolve(
 await mkdir(artifactDirectory, { recursive: true })
 console.log(`Owned QA artifacts: ${artifactDirectory}`)
 const manifestPath = resolve(artifactDirectory, 'manifest.json')
-const cliLog = resolve(artifactDirectory, 'bootstrap.log')
 const lifetime = new AbortController()
 const startup = Promise.withResolvers()
 const apps = []
@@ -196,89 +195,6 @@ for (const signal of ['SIGINT', 'SIGTERM'])
       },
     )
   })
-async function boundedText(stream, maximum = 256 * 1024) {
-  const reader = stream.getReader(),
-    chunks = []
-  let length = 0
-  try {
-    for (;;) {
-      const next = await reader.read()
-      if (next.done) break
-      length += next.value.byteLength
-      if (length > maximum) throw new Error('Bootstrap CLI output exceeded its QA limit')
-      chunks.push(next.value)
-    }
-    return Buffer.concat(chunks).toString('utf8')
-  } finally {
-    reader.releaseLock()
-  }
-}
-async function bootstrapCli(command, ...args) {
-  lifetime.signal.throwIfAborted()
-  const child = Bun.spawn(
-    [
-      process.execPath,
-      '--no-env-file',
-      'scripts/bootstrap-kids-journey.ts',
-      command,
-      ...args,
-      '--confirm-rollout-order',
-    ],
-    {
-      cwd: resolve('packages/members'),
-      stdin: 'ignore',
-      stdout: 'pipe',
-      stderr: 'pipe',
-      env: {
-        PATH: process.env.PATH,
-        SystemRoot: process.env.SystemRoot,
-        TEMP: process.env.TEMP,
-        TMP: process.env.TMP,
-        NODE_ENV: 'test',
-        DATABASE_URL: database,
-        AUTH_BASE_URL: 'http://127.0.0.1:43102',
-        AUTH_INTERNAL_TOKEN: secret,
-        AUTH_REQUEST_TIMEOUT_MS: '8000',
-      },
-    },
-  )
-  const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(180_000)])
-  const abort = () => child.kill()
-  signal.addEventListener('abort', abort, { once: true })
-  let output
-  try {
-    const text = boundedText(child.stdout).catch((error) => {
-      child.kill()
-      throw error
-    })
-    const errors = boundedText(child.stderr).catch((error) => {
-      child.kill()
-      throw error
-    })
-    const results = await Promise.allSettled([text, errors, child.exited])
-    const failed = results
-      .filter((result) => result.status === 'rejected')
-      .map((result) => result.reason)
-    if (failed.length) throw new AggregateError(failed, 'Bootstrap CLI I/O failed')
-    output = {
-      command,
-      args,
-      exit: results[2].value,
-      stdout: results[0].value,
-      stderr: results[1].value,
-    }
-    await appendFile(cliLog, JSON.stringify(output) + '\n')
-    signal.throwIfAborted()
-    if (output.exit !== 0) throw new Error(`Bootstrap CLI ${command} failed; see ${cliLog}`)
-    return output.stdout
-      .trim()
-      .split(/\r?\n/)
-      .filter((line) => line.startsWith('{'))
-      .map((line) => JSON.parse(line))
-  } finally {
-    signal.removeEventListener('abort', abort)
-  }
-}
 try {
   await persistManifest()
   const admin = postgres('postgres://postgres@127.0.0.1:55433/postgres', {
@@ -446,10 +362,7 @@ try {
     console.log('Local QA Python policy loaded:', pythonQaConfig.runtime.manifestSha256)
   }
   Object.assign(process.env, base)
-  // initialize is operator-only and may run before Members boot; advance requires real Auth cohort HTTP.
-  const initialized = (await bootstrapCli('initialize'))[0]
-  if (!initialized || !['initializing', 'already-published'].includes(initialized.status))
-    throw new Error('Canonical bootstrap did not return an explicit policy state')
+  // Lote FC2: a admissão Kids não depende mais da política da Jornada (sem bootstrap aqui).
   for (const [create, load, port] of [
     [membersApp, membersEnv, '43104'],
     [authApp, authEnv, '43102'],
@@ -462,34 +375,6 @@ try {
     lifetime.signal.throwIfAborted()
     await app.start()
   }
-  if (initialized.status === 'initializing') {
-    if (!/^[a-f0-9-]{36}$/.test(initialized.preparationId ?? ''))
-      throw new Error('Missing seed preparation identity')
-    let phase
-    for (let batch = 0; batch < 100; batch++) {
-      const records = await bootstrapCli(
-        'advance',
-        '--preparation',
-        initialized.preparationId,
-        '--steps',
-        '20',
-      )
-      phase = records.at(-1)?.phase
-      if (phase === 'ready') break
-      if (!['capturing', 'preparing'].includes(phase))
-        throw new Error(`Seed preparation cannot continue: ${phase}`)
-    }
-    if (phase !== 'ready')
-      throw new Error(
-        'Bounded QA bootstrap did not finish; preserve artifacts and resume explicitly',
-      )
-    const published = (await bootstrapCli('publish', '--preparation', initialized.preparationId))[0]
-    if (!published || !['published', 'already-published'].includes(published.status))
-      throw new Error('Canonical seed publication failed')
-  }
-  const [policy] = await sql`select version,phase from members.kids_journey_policy`
-  if (policy?.phase !== 'published' || policy.version < 1)
-    throw new Error('Persisted Kids policy is not published')
   async function request(path, token, body) {
     lifetime.signal.throwIfAborted()
     const response = await fetch(`http://127.0.0.1:43100${path}`, {
@@ -577,7 +462,6 @@ try {
     userId,
     childId,
     profileOrigin,
-    policyVersion: policy.version,
     profileCreationRequestId:
       profileOrigin === 'real-auth-create-and-admit'
         ? '88888888-aaaa-4888-8888-888888888888'
@@ -586,18 +470,13 @@ try {
     manifestPath,
   }
   await persistManifest()
-  if (process.env.STUDIO_QA_SEED_KIDS_49 === '1') {
-    // Optional explicit QA curriculum facts, awarded through the production milestone/grant hook.
-    const { seedKidsPublicQa49 } = await import('./qa-public-chain/seed-kids-49.mjs')
-    manifest.kidsSeed49 = await seedKidsPublicQa49({ database, userId: childId, accountId: userId })
-  }
   await sql.end()
   sql = undefined
   manifest = { ...manifest, state: 'ready', readyAt: new Date().toISOString() }
   await persistManifest()
   startup.resolve()
   console.log(
-    `Local QA stack ready; canonical Kids policy and real Auth admission verified. Manifest: ${manifestPath}`,
+    `Local QA stack ready; real Auth admission and the Kids profile registry verified. Manifest: ${manifestPath}`,
   )
 } catch (error) {
   startup.resolve()

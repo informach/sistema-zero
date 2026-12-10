@@ -13,12 +13,15 @@ import {
   GuardianActivitySuggestionSchema,
 } from '@sistemazero/core/activity-guidance'
 import { activityLevelsLabel, activityLevelsReference } from '@sistemazero/core/activity-library'
+import { type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
+import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import Link from 'next/link'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import {
   demoHref,
   type LibraryChild,
@@ -47,7 +50,29 @@ const suggestionKey = (item: GuardianActivitySuggestion) => item.suggestionId
  * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
  * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
  */
-type Props = { viewerId: string; kids: LibraryChild[]; child: LibraryChild }
+type Props = {
+  viewerId: string
+  kids: LibraryChild[]
+  child: LibraryChild
+  /** Os nomes das áreas das trilhas (slug → nome), para as etiquetas das atividades. */
+  areaNames?: Readonly<Record<string, string>>
+}
+
+/** Trilhas por faixa (U2, prancha Fam-Sugerir): o filtro das atividades pela faixa do filho. */
+type BandFilter = 'faixa' | 'desafio' | 'todas'
+
+/**
+ * O filtro que o servidor aplica: "Da faixa" = a faixa e as livres; "Desafios" = só a faixa
+ * seguinte; "Todas as atividades" = sem filtro (`null`, também sem faixa seguinte).
+ */
+export function bandQuery(
+  band: AgeBand,
+  filter: BandFilter,
+): { band: AgeBand; mode: 'faixa' | 'desafio' } | null {
+  if (filter === 'faixa') return { band, mode: 'faixa' }
+  const next = filter === 'desafio' ? nextAgeBand(band) : null
+  return next ? { band: next, mode: 'desafio' } : null
+}
 export function LibrariesClient(props: Props) {
   const scope = `${props.viewerId}:${props.child.id}`
   const epoch = useRef({ scope })
@@ -60,8 +85,10 @@ function ViewerLibrariesClient({
   viewerId,
   kids,
   child,
+  areaNames = {},
   isCurrent,
 }: Props & { isCurrent(): boolean }) {
+  const names = useBandNames()
   const active = useRef(true)
   const current = useCallback(() => active.current && isCurrent(), [isCurrent])
   useLayoutEffect(() => {
@@ -71,6 +98,32 @@ function ViewerLibrariesClient({
     }
   }, [])
   const base = `/api/familia/children/${child.id}/bibliotecas`
+  // A faixa do filho (só a dele, do resumo dos pais): o filtro e a etiqueta "Desafio" (a faixa
+  // seguinte). As atividades esperam a faixa, para a lista não encolher quando ela chegar.
+  const [band, setBand] = useState<AgeBand | null | 'loading'>('loading')
+  const bandRead = useRef<Promise<AgeBand | null> | null>(null)
+  const readBand = useCallback(() => {
+    bandRead.current ??= libraryFetch(
+      `/api/familia/children/${child.id}/dashboard`,
+      ParentDashboardSchema,
+      {
+        viewerId,
+      },
+    ).then(
+      (dashboard) => dashboard.band.band,
+      () => null,
+    )
+    return bandRead.current
+  }, [child.id, viewerId])
+  useLayoutEffect(() => {
+    void readBand().then((known) => {
+      if (current()) setBand(known)
+    })
+  }, [readBand, current])
+  const knownBand = band === 'loading' ? null : band
+  const challengeBand = knownBand ? nextAgeBand(knownBand) : null
+  const [filter, setFilter] = useState<BandFilter>('faixa')
+  const shownFilter: BandFilter = knownBand ? filter : 'todas'
   const [library, setLibrary] = useState<Library | null>(null)
   const [guideOf, setGuideOf] = useState<string | null>(null)
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
@@ -116,6 +169,12 @@ function ViewerLibrariesClient({
       if (!libraryId) return { items: [], hasMore: false, nextCursor: null }
       const query = cataloguePageQuery(cursor)
       query.set('libraryId', libraryId)
+      const known = await readBand()
+      const wanted = known ? bandQuery(known, filter) : null
+      if (wanted) {
+        query.set('band', wanted.band)
+        query.set('bandMode', wanted.mode)
+      }
       const result = await libraryFetch(`${base}?${query}`, GuardianCataloguePageSchema, {
         signal,
         viewerId,
@@ -124,10 +183,10 @@ function ViewerLibrariesClient({
         throw new Error('Não deu para ler as atividades agora.')
       return result.page
     },
-    [base, libraryId, viewerId],
+    [base, libraryId, viewerId, readBand, filter],
   )
   const activities = useCataloguePage<Activity>(
-    `${child.id}:${libraryId}`,
+    `${child.id}:${libraryId}:${filter}`,
     loadActivities,
     activityKey,
   )
@@ -272,12 +331,49 @@ function ViewerLibrariesClient({
           {!activities.page && !activities.error ? (
             <p role="status">Abrindo as atividades...</p>
           ) : null}
+          {knownBand ? (
+            <div
+              role="group"
+              aria-label="Quais atividades mostrar"
+              className="flex flex-wrap gap-2"
+            >
+              {(
+                [
+                  ['faixa', `Da faixa de ${child.name}`],
+                  ...(challengeBand ? [['desafio', 'Desafios'] as const] : []),
+                  ['todas', 'Todas as atividades'],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={shownFilter === value}
+                  onClick={() => setFilter(value)}
+                  className={cn(
+                    'inline-flex min-h-[2.4rem] items-center rounded-full px-4 font-bold text-[0.9rem]',
+                    shownFilter === value
+                      ? 'bg-primary text-primary-foreground'
+                      : 'border-2 border-border bg-card text-foreground',
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <ul className="flex flex-col gap-3">
             {activities.page?.items.map((activity) => {
+              const challenge = challengeBand !== null && activity.ageBand === challengeBand
               const open = openSuggestionFor(suggestions, activity.activityId)
               const guideOpen = guideOf === activity.activityId
               return (
-                <li key={activity.activityId} className="sz-card flex flex-col gap-3 p-5">
+                <li
+                  key={activity.activityId}
+                  className={cn(
+                    'sz-card flex flex-col gap-3 p-5',
+                    challenge && 'border-2 border-[#c98c00] border-dashed bg-[#fffaf0]',
+                  )}
+                >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
                       <span className="sz-kicker">Atividade {activity.number}</span>
@@ -288,6 +384,25 @@ function ViewerLibrariesClient({
                         </span>
                       ) : null}
                       <h3 className="sz-h4">{activity.title}</h3>
+                      {activity.ageBand || challenge ? (
+                        <span className="flex flex-wrap gap-2">
+                          {challenge ? (
+                            <span className="rounded-full bg-(--sz-kids-amarelo,#ffc02e) px-2.5 py-0.5 font-extrabold text-[#0f1a33] text-xs">
+                              Desafio
+                            </span>
+                          ) : null}
+                          {activity.ageBand ? (
+                            <span className="rounded-full bg-(--acao-tint) px-2.5 py-0.5 font-bold text-xs">
+                              {[
+                                activity.learningArea ? areaNames[activity.learningArea] : null,
+                                names.label(activity.ageBand),
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </span>
+                          ) : null}
+                        </span>
+                      ) : null}
                       <p className="text-muted-foreground text-sm">
                         {open
                           ? `Sugerida para ${child.name} · ${suggestionProgressLabel(open.progress)}`
@@ -338,7 +453,13 @@ function ViewerLibrariesClient({
             })}
           </ul>
           {activities.page && !activities.page.items.length && !activities.page.hasMore ? (
-            <p role="status">Nenhuma atividade publicada nesta biblioteca ainda.</p>
+            <p role="status">
+              {shownFilter === 'todas'
+                ? 'Nenhuma atividade publicada nesta biblioteca ainda.'
+                : shownFilter === 'desafio'
+                  ? 'Nenhum desafio da faixa seguinte nesta biblioteca. Veja em Todas as atividades.'
+                  : `Nenhuma atividade da faixa de ${child.name} nesta biblioteca. Veja em Todas as atividades.`}
+            </p>
           ) : null}
           {activities.page?.hasMore ? (
             <button

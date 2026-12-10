@@ -32,6 +32,8 @@ const studioProject = (name: string) => ({
 const REVISION = '12345678901234567890123456789012'
 function setup() {
   const env = buildApp()
+  // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
+  env.kidsJourneySnapshots.owners.set(USER, USER)
   const course = seedSampleCourse(env.courses)
   const lessonId = course.lessonIds[0]
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug })

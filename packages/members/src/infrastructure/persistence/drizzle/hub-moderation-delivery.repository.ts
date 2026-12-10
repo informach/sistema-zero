@@ -21,6 +21,7 @@ import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import { lockCanonicalSubject } from './canonical-subject-lock'
 import type { Database } from './db'
 import { hubModerationDeliveryReceipts as receipts } from './hub-moderation-delivery.schema'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { awardLearningEvents } from './learning-award'
 import { canonicalLearnerProfiles } from './schema'
 import { appendAcceptedMuralMessage } from './staff-conversation.repository'
@@ -124,6 +125,9 @@ export class DrizzleHubModerationDeliveryRepository implements HubModerationDeli
             throw new HubModerationDeliveryConflictError()
           return previous
         }
+        if (subject.subjectKind !== 'learner_profile' || subject.subjectCreatedAt === null)
+          throw new HubModerationDeliveryConflictError()
+        const birth = subject.subjectCreatedAt
         await lockCanonicalSubject(tx, identity, budget)
         let ended = scope.subjectEnded
         if (!ended) {
@@ -140,7 +144,14 @@ export class DrizzleHubModerationDeliveryRepository implements HubModerationDeli
             throw new HubModerationDeliveryConflictError()
           ended = Boolean(profile?.deletedAt)
           if (!ended)
-            await lockCanonicalLearnerProfile(tx, identity, new Date(scope.assertCurrent()), budget)
+            await lockCanonicalLearnerProfile(
+              tx,
+              identity.creatorAccountSnapshotId === null
+                ? { ...identity, authCreatedAtUTC6: birth }
+                : identity,
+              new Date(scope.assertCurrent()),
+              budget,
+            )
         }
         const at = new Date(scope.assertCurrent())
         if (!ended) {
@@ -182,6 +193,7 @@ export class DrizzleHubModerationDeliveryRepository implements HubModerationDeli
             subjectKind: 'learner_profile',
             subjectId: subject.subjectId,
             creatorAccountSnapshotId: subject.creatorAccountSnapshotId,
+            ...(await institutionalSubjectOriginOn(tx, identity)),
             subjectCreatedAt: subject.subjectCreatedAt,
             receipt,
             receiptHash: sha256Hex(JSON.stringify(receipt)),

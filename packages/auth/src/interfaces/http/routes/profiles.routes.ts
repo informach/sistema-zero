@@ -11,6 +11,7 @@ import type { SelectProfileService } from '../../../application/profiles/select-
 import type { UpdateProfileDetailsService } from '../../../application/profiles/update-profile.service'
 import { VOICE_INPUT_PARENT_ONLY_MESSAGE } from '../../../application/profiles/voice-input.policy'
 import { SchoolSessionProfileError } from '../../../domain/session/session-app.errors'
+import { KidsContextForbiddenError } from '../../../domain/study-access/errors'
 import {
   type AuthContext,
   isPrivilegedRole,
@@ -62,9 +63,12 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
   const clientIp = (ctx: AuthContext): string =>
     resolveClientIp(ctx, deps.trustProxy, deps.trustedProxyHops)
 
-  // Prova de origem (gateway) + ator ativo. Devolve a identidade efetiva do token.
+  // Prova de origem (gateway) + ator ativo. Devolve a identidade efetiva do token. A sessão do
+  // crachá da escola (E5) não tem conta: o `x-auth-user-id` dela é o perfil do aluno, nunca a dona
+  // dos perfis. Nenhuma rota de perfil a aceita.
   const ensureOrigin = (headers: Record<string, string | undefined>) => {
     requireInternalToken(headers, deps.internalToken)
+    if (resolveGatewayKidsContext(headers)?.kind === 'school') throw new KidsContextForbiddenError()
     const actor = resolveGatewayActor(headers)
     if (!actor) throw new UnauthorizedError('Identidade do gateway ausente')
     if (actor.status !== 'active') throw new ForbiddenError('Conta sem acesso (status)')
@@ -109,8 +113,8 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
     return actor.id
   }
 
-  // Sessão do RESPONSÁVEL (a adulta do Kids ou a regular própria do adulto, o portador único
-  // de `resolveGatewayGuardianSession`): a autenticação tem até 15 min? Na sessão regular a
+  // Sessão do RESPONSÁVEL (a regular própria do adulto, o portador único de
+  // `resolveGatewayGuardianSession`): a autenticação tem até 15 min? A
   // hora vem de `x-auth-session-auth-time`; ausente ou ilegível vale como login antigo e a
   // pessoa confirma a identidade em `POST /auth/session/step-up`. `undefined` só onde não há
   // responsável declarado: sessão de perfil (a criança edita o próprio perfil), suporte,
@@ -119,8 +123,13 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
   // das ações de aparelho.
   const parentAuthRecent = (headers: Record<string, string | undefined>) =>
     resolveGatewayGuardianAuthRecent(headers)
+  // Qualquer header `x-auth-kids-*` vale como contexto Kids (também o `parent` antigo, que o Core
+  // não lê mais): a seleção e a saída de perfil antigas falham fechadas.
   const kidsContext = (headers: Record<string, string | undefined>) =>
-    resolveGatewayKidsContext(headers)?.kind ?? null
+    resolveGatewayKidsContext(headers)?.kind ??
+    (Object.keys(headers).some((key) => key.toLowerCase().startsWith('x-auth-kids-'))
+      ? 'unknown'
+      : null)
   // Sessão de SUPORTE: o gateway injeta o ATOR (claim `act.sub`) em `x-auth-impersonator-id`.
   // A equipe pode desligar a fala da criança, nunca ligar (consentimento é dos pais); o id
   // do ator real assina a mudança na trilha do consentimento. `null` = os responsáveis.
@@ -238,13 +247,20 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
         },
         { body: t.Optional(SelectProfileSessionBody), params: ProfileIdParams },
       )
-      // Os irmãos da criança (Arquipélago, fase3-12): SÓ na sessão de perfil, só id e nome dos
-      // outros perfis ativos e prontos da mesma conta. Fora da sessão de perfil, 403.
+      // Os irmãos da criança (Arquipélago, fase3-12): na sessão de perfil antiga (os outros perfis
+      // prontos da mesma conta) ou na sessão de estudo (os da mesma família). Só id e nome; fora
+      // da sessão da criança, 403.
       .get('/profile-session/siblings', ({ headers }) => {
         const actor = ensureOrigin(headers)
+        // O suporte na área da criança vê só a criança autorizada, nunca os irmãos.
+        if (resolveGatewayKidsContext(headers)?.kind === 'support')
+          throw new ForbiddenError('Os irmãos só aparecem na sessão da criança')
         const accountUserId = headers['x-auth-account-id']?.trim()
-        if (!accountUserId) throw new ForbiddenError('Os irmãos só aparecem na sessão de perfil')
-        return deps.listSiblings.execute(accountUserId, actor.id)
+        if (accountUserId) return deps.listSiblings.execute(accountUserId, actor.id)
+        // A sessão de estudo da criança (o código do Família): os irmãos da mesma família.
+        if (resolveGatewayKidsContext(headers)?.kind === 'student')
+          return deps.listSiblings.executeForStudent(actor.id)
+        throw new ForbiddenError('Os irmãos só aparecem na sessão da criança')
       })
       // Sair do perfil para a área dos pais — gateado pela SENHA do responsável.
       .post(

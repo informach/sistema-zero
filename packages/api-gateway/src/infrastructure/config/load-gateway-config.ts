@@ -177,6 +177,30 @@ function validateReferences(
     )
   }
 
+  // MP-20: socket aponta para um serviço e grupo existentes, e nenhum prefixo de socket fica
+  // debaixo de uma rota HTTP (o pipeline HTTP nunca pode responder pelo socket).
+  const seenSocketIds = new Set<string>()
+  for (const socket of config.sockets) {
+    if (seenSocketIds.has(socket.id) || seenRouteIds.has(socket.id))
+      problems.push(`socket com id duplicado: "${socket.id}"`)
+    seenSocketIds.add(socket.id)
+    const service = config.services[socket.service]
+    if (!service) problems.push(`socket "${socket.id}": serviço "${socket.service}" não existe`)
+    else if (!service.upstreamGroups[socket.upstreamGroup])
+      problems.push(
+        `socket "${socket.id}": upstreamGroup "${socket.upstreamGroup}" não existe no serviço "${socket.service}"`,
+      )
+    for (const route of config.routes) {
+      const pattern = route.pathPattern.replace(/\/\*$/, '')
+      if (
+        socket.pathPrefix === pattern ||
+        socket.pathPrefix.startsWith(`${pattern}/`) ||
+        pattern.startsWith(`${socket.pathPrefix}/`)
+      )
+        problems.push(`socket "${socket.id}": o caminho colide com a rota HTTP "${route.id}"`)
+    }
+  }
+
   if (problems.length > 0) {
     throw new Error(
       `Config do gateway inconsistente:\n${problems.map((p) => `  - ${p}`).join('\n')}`,

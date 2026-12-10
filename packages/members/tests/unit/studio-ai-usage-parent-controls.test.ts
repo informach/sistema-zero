@@ -38,7 +38,7 @@ function build(aiChat: boolean) {
         service,
         internalToken: TOKEN,
         accessCheck,
-        parentControls: { aiChatAllowed: async () => aiChat },
+        parentControls: { aiChatRefusal: async () => (aiChat ? null : AI_CHAT_OFF_MESSAGE) },
       }),
     )
   return { app, calls }

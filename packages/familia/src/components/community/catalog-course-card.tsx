@@ -1,7 +1,6 @@
-import { CourseCurriculumContext } from '@sistemazero/member-shell/components/course-curriculum-context'
-import { creatorCourseLockPresentation } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { ArrowRight, Check, Lock } from 'lucide-react'
 import Link from 'next/link'
+import { CourseAccessNote } from '@/components/community/course-access-note'
 import type { LockedCourseLink } from '@/lib/continuity'
 import { courseKicker, isCourseDone } from '@/lib/course-levels'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
@@ -28,8 +27,6 @@ export function CatalogCourseCard({ course, progress, locked }: CatalogCourseCar
     course.hasAccess &&
     !done &&
     ((progress?.completedLessons ?? 0) > 0 || !!course.continueLessonId)
-  const journeyLocked = course.hasAccess && course.careerLock?.locked === true
-  const journeyLock = creatorCourseLockPresentation(course.curriculum, 'adult')
 
   return (
     <article className="sz-card flex h-full flex-col overflow-hidden sm:flex-row">
@@ -47,20 +44,11 @@ export function CatalogCourseCard({ course, progress, locked }: CatalogCourseCar
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-5 md:p-6">
         <span className="sz-kicker">{courseKicker(course)}</span>
         <h3 className="sz-h3">{course.title}</h3>
-        <CourseCurriculumContext
-          placement={course.curriculum}
-          accessReason={course.accessReason}
-          skin="adult"
-          compact
+        <CourseAccessNote
+          reason={course.accessReason}
+          className="text-[0.85rem] text-muted-foreground"
         />
-        {journeyLocked ? (
-          <>
-            <p className="text-muted-foreground">{journeyLock.message}</p>
-            <Link href={journeyLock.href} className="sz-btn-outline sz-btn-sm mt-auto self-start">
-              {journeyLock.cta}
-            </Link>
-          </>
-        ) : !course.hasAccess ? (
+        {!course.hasAccess ? (
           <>
             <span className="text-[0.85rem] text-muted-foreground">
               Ainda não faz parte do seu acesso.

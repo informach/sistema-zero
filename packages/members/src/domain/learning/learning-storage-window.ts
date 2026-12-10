@@ -1,4 +1,5 @@
 import {
+  type AccountSessionLearningStorageContext,
   type LearningStorageContext,
   LearningStorageContextSchema,
   LearningStorageIdentitySchema,
@@ -6,10 +7,22 @@ import {
 import { LearningIdentityUnavailableError } from './learning-identity.errors'
 
 /** A captured identity/window, not a content license. No dependency calls or clock renewal. */
+type CapturedStorageWindow = ReturnType<typeof captureStorageWindow>
+export function captureLearningStorageWindow(
+  contextInput: AccountSessionLearningStorageContext,
+  clock: () => Date,
+): Omit<CapturedStorageWindow, 'context'> & { context: AccountSessionLearningStorageContext }
+export function captureLearningStorageWindow(
+  contextInput: LearningStorageContext,
+  clock: () => Date,
+): CapturedStorageWindow
 export function captureLearningStorageWindow(
   contextInput: LearningStorageContext,
   clock: () => Date,
 ) {
+  return captureStorageWindow(contextInput, clock)
+}
+function captureStorageWindow(contextInput: LearningStorageContext, clock: () => Date) {
   const context = LearningStorageContextSchema.parse(contextInput),
     started = clock().getTime()
   const identity = LearningStorageIdentitySchema.parse(
@@ -40,5 +53,18 @@ export function captureLearningStorageWindow(
     last = end
     return end
   }
-  return { context, identity, started: new Date(started), deadline, assertCurrent }
+  const authCreatedAtUTC6 =
+    context.kind === 'learner_profile'
+      ? 'generationCreatedAt' in context.scope
+        ? context.scope.generationCreatedAt
+        : context.scope.authCreatedAtUTC6
+      : undefined
+  return {
+    context,
+    identity,
+    authCreatedAtUTC6,
+    started: new Date(started),
+    deadline,
+    assertCurrent,
+  }
 }

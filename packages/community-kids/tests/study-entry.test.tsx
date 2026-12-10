@@ -39,25 +39,29 @@ afterEach(() => {
 })
 
 describe('entrada da criança', () => {
-  test('preparação que encerrou a sessão parental avisa as outras abas do Kids', async () => {
+  test('a preparação só prepara o aparelho: não avisa as outras abas de troca de sessão', async () => {
+    // O responsável não tem mais sessão no Kids (corte da área dos pais, camada 3): o preparo não
+    // encerra sessão nenhuma.
     const key = 'sz:kids:session-change'
     const before = localStorage.getItem(key)
-    install(() => Response.json({ ok: true, sessionEnded: true }))
-    try {
-      render(<StudentEntry profiles={profiles} />)
-      await waitFor(() => expect(localStorage.getItem(key) !== before).toBe(true))
-      expect(screen.getByRole('button', { name: /André/ }).hasAttribute('disabled')).toBe(false)
-    } finally {
-      if (before === null) localStorage.removeItem(key)
-      else localStorage.setItem(key, before)
-    }
-  })
-
-  test('encerramento parental inconclusivo mantém os perfis bloqueados para entrada', async () => {
     const paths: string[] = []
     install((path) => {
       paths.push(path)
-      return Response.json({ error: { code: 'SESSION_REVOKE_FAILED' } }, { status: 503 })
+      return Response.json({ ok: true })
+    })
+    render(<StudentEntry profiles={profiles} />)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /André/ }).hasAttribute('disabled')).toBe(false),
+    )
+    expect(paths).toEqual(['/api/study/prepare'])
+    expect(localStorage.getItem(key)).toBe(before)
+  })
+
+  test('preparação que falha mantém os perfis bloqueados para entrada', async () => {
+    const paths: string[] = []
+    install((path) => {
+      paths.push(path)
+      return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
     })
     render(<StudentEntry profiles={profiles} />)
     expect(await screen.findByText(/Não conseguimos preparar o acesso/)).toBeTruthy()

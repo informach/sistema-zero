@@ -17,6 +17,10 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
+  STUDIO_UNRELEASED_EXTENSION_IDS,
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+} from '@sistemazero/core/studio/unreleased-extensions'
+import {
   AccessUnavailableError,
   ChannelNotFoundError,
   PostingNotAllowedError,
@@ -49,12 +53,17 @@ import {
   captureLearningPublicationAuthority,
   type LearningPublicationAuthority,
   learningPublicationIdentityKey,
+  learningPublicationNotification,
   learningPublicationOriginAccountId,
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
 import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
-import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
+import type {
+  AccessResolutionService,
+  AccountCommunityAccess,
+  Actor,
+} from '../access/access-resolution.service'
 import { AdultAuthorNames } from '../adult-author-names'
 import { type ThreadView, toThreadView } from '../mappers/thread-views'
 import { PublicAuthorIdentities } from '../public-author-identities'
@@ -101,6 +110,10 @@ const MAX_STUDIO_META_EXTENSIONS = 8
  */
 function sanitizeStudioMeta(meta: ThreadStudioMeta | null | undefined): ThreadStudioMeta | null {
   if (!meta) return null
+  // Segunda barreira (a recusa principal é no BFF): extensão ainda em construção (Multiplayer,
+  // 06/12/2026) não vira post. Conferido antes do teto, sobre a lista inteira que chegou.
+  if (meta.extensions.some((id) => STUDIO_UNRELEASED_EXTENSION_IDS.includes(id.trim())))
+    throw new ValidationError(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   const extensions = [...new Set(meta.extensions.map((id) => id.trim()).filter(Boolean))].slice(
     0,
     MAX_STUDIO_META_EXTENSIONS,
@@ -686,23 +699,29 @@ export class ShowcaseService {
    */
   private async assertNotVisitorOnly(
     actor: Actor,
+    space: Space,
     audience: 'adult' | 'kids' = 'kids',
   ): Promise<void> {
     if (audience === 'adult') return
     if (actor.privileged) return
-    let access: Awaited<ReturnType<MembersGateway['checkAccess']>>
+    let access: AccountCommunityAccess
     try {
-      access = await this.members.checkAccess(
-        actor.accountId,
-        [],
+      access = await this.access.accountCommunityAccess(
+        await this.accessActor(actor),
         [MURAL_VISITOR_REF, MURAL_FULL_REF],
+        space,
       )
     } catch {
       throw new AccessUnavailableError()
     }
+    if (access.allocationRequired) {
+      if (access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) !== true)
+        throw new PostingNotAllowedError('O acesso deste perfil não permite publicar neste mural')
+      return
+    }
     if (
-      access.communities.includes(MURAL_VISITOR_REF) &&
-      !access.communities.includes(MURAL_FULL_REF) &&
+      access.communities.has(MURAL_VISITOR_REF) &&
+      !access.communities.has(MURAL_FULL_REF) &&
       !access.hasMasterKids
     )
       throw new PostingNotAllowedError(
@@ -776,7 +795,7 @@ export class ShowcaseService {
     if (space.audience !== audience)
       throw new PostingNotAllowedError('O projeto e o destino precisam pertencer ao mesmo público')
     if (space.wallKind === 'criadores') {
-      if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, audience)
+      if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, space, audience)
       await this.assertPublicationConsent(actor)
       return {
         space,
@@ -914,12 +933,9 @@ export class ShowcaseService {
     // penduraria o "Publicar no Mural" por segundos se o members estivesse lento/fora (o
     // método tem retries internos). O nível do aluno é consistência eventual — o marco
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
-    void this.members.notifyShowcasePublished({
-      userId: actor.userId,
-      accountId: publicationAccountId,
-      courseId: elig.courseId,
-      audience: elig.audience,
-    })
+    void this.members.notifyShowcasePublished(
+      learningPublicationNotification(current.authority, thread),
+    )
     return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
   }
 
@@ -1177,12 +1193,9 @@ export class ShowcaseService {
     // penduraria o "Publicar no Mural" por segundos se o members estivesse lento/fora (o
     // método tem retries internos). O nível do aluno é consistência eventual — o marco
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
-    void this.members.notifyShowcasePublished({
-      userId: actor.userId,
-      accountId: publicationAccountId,
-      courseId: elig.courseId,
-      audience: elig.audience,
-    })
+    void this.members.notifyShowcasePublished(
+      learningPublicationNotification(current.authority, thread),
+    )
     return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
   }
 
@@ -1245,7 +1258,14 @@ export class ShowcaseService {
       ownsClub = true
     } else {
       try {
-        const access = await this.members.checkAccess(actor.accountId, refs, refs)
+        // C4 (o consumidor que faltava do S01): na sessão de perfil Kids, a posse do Estúdio é a
+        // do PERFIL no Members (o perfil que veio da escola não herda a conta cheia da família).
+        // O perfil legado (o id é o da conta) e o adulto seguem pela conta, como antes.
+        const profileId =
+          audience === 'kids' && actor.kidsContext === true && actor.userId !== actor.accountId
+            ? actor.userId
+            : undefined
+        const access = await this.members.checkAccess(actor.accountId, refs, refs, profileId)
         const has = (ref: string) =>
           access.granted.includes(ref) ||
           access.communities.includes(ref) ||
@@ -1265,7 +1285,7 @@ export class ShowcaseService {
         !capabilities?.includes('studio') ||
         (cmd.studioMeta?.pro && !capabilities.includes('pro'))
       )
-        throw new PostingNotAllowedError('A jornada adulta ainda não libera este projeto')
+        throw new PostingNotAllowedError('Sua conta ainda não tem a ferramenta deste projeto')
     }
     // Destino (lote 17): a oficina ao vivo só vai ao Mural dos Criadores e não passa pela guarda
     // dele (a vaga da oficina é por criança); o resto, o Mural dos Criadores (com a guarda) ou o

@@ -70,7 +70,8 @@ export function useLessonDraftState(
         prev &&
         prev.status === next.status &&
         prev.message === next.message &&
-        Boolean(prev.outdated) === Boolean(next.outdated)
+        Boolean(prev.outdated) === Boolean(next.outdated) &&
+        Boolean(prev.migrating) === Boolean(next.migrating)
           ? prev
           : next,
       )
@@ -97,17 +98,20 @@ export function LessonDraftStatus({
   if (!state || state.status === 'idle' || state.status === 'unsupported') return null
   const vista = state.outdated
     ? { Icone: TriangleAlert, texto: rascunho.paginaDesatualizada, tom: 'aviso' }
-    : state.status === 'saving'
-      ? { Icone: CloudUpload, texto: rascunho.guardando, tom: 'neutro' }
-      : state.status === 'saved'
-        ? { Icone: Cloud, texto: rascunho.guardado, tom: 'ok' }
-        : state.status === 'offline'
-          ? { Icone: CloudOff, texto: rascunho.offline, tom: 'aviso' }
-          : { Icone: TriangleAlert, texto: state.message ?? rascunho.erro, tom: 'aviso' }
+    : // Virada, lote V6: a pausa da virada; o trabalho espera neste aparelho, sem erro.
+      state.migrating
+      ? { Icone: Cloud, texto: rascunho.migrando, tom: 'neutro' }
+      : state.status === 'saving'
+        ? { Icone: CloudUpload, texto: rascunho.guardando, tom: 'neutro' }
+        : state.status === 'saved'
+          ? { Icone: Cloud, texto: rascunho.guardado, tom: 'ok' }
+          : state.status === 'offline'
+            ? { Icone: CloudOff, texto: rascunho.offline, tom: 'aviso' }
+            : { Icone: TriangleAlert, texto: state.message ?? rascunho.erro, tom: 'aviso' }
   return (
     <span
       className="sz-lesson-draft-status inline-flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
-      data-state={state.outdated ? 'outdated' : state.status}
+      data-state={state.outdated ? 'outdated' : state.migrating ? 'migrating' : state.status}
       data-tom={vista.tom}
       // Só o que muda de verdade é anunciado: "guardando ↔ guardado" a cada autosave seria ruído.
       role={vista.tom === 'aviso' ? 'status' : undefined}

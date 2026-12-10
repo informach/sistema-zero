@@ -65,7 +65,7 @@ function call(
   )
 }
 
-const NEW = { kind: 'clinica', name: 'Clínica Girassol', contractModes: ['codigo'] }
+const NEW = { kind: 'escola', name: 'Escola Girassol', contractModes: ['grade'] }
 
 describe('rotas da equipe', () => {
   test('sem o token interno, 401 (antes de olhar o corpo)', async () => {
@@ -104,15 +104,8 @@ describe('rotas da equipe', () => {
       body: NEW,
     })
     expect(staffCreate.status).toBe(403)
-    const staffCode = await call(
-      server,
-      'POST',
-      `/institutions/admin/institutions/${institution.id}/codes`,
-      { headers: headers('staff'), body: {} },
-    )
-    expect(staffCode.status).toBe(403)
 
-    const list = await call(server, 'GET', '/institutions/admin/institutions?kind=clinica', {
+    const list = await call(server, 'GET', '/institutions/admin/institutions?kind=escola', {
       headers: headers('staff'),
     })
     expect(list.status).toBe(200)
@@ -129,8 +122,8 @@ describe('rotas da equipe', () => {
     expect(body.entry.actorName).toBe('Júlia da Equipe')
   })
 
-  test('validação com envelope fixo, 404 e 409', async () => {
-    const { server, repo } = app()
+  test('validação com envelope fixo e 404; E1: só escola com a grade; o código saiu', async () => {
+    const { server } = app()
     const invalid = await call(server, 'POST', '/institutions/admin/institutions', {
       body: { kind: 'hospital', name: 'X', contractModes: [] },
     })
@@ -149,26 +142,33 @@ describe('rotas da equipe', () => {
     )
     expect(missing.status).toBe(404)
 
+    // E1: clínica, parceira e os modos que não são a grade nem passam da borda do serviço.
+    for (const body of [
+      { kind: 'clinica', name: 'Clínica Girassol', contractModes: ['codigo'] },
+      { kind: 'parceira', name: 'Ateliê Curumim', contractModes: ['vagas'] },
+      { kind: 'escola', name: 'Escola Ipê', contractModes: ['grade', 'codigo'] },
+    ]) {
+      const refused = await call(server, 'POST', '/institutions/admin/institutions', { body })
+      expect(refused.status).toBe(400)
+    }
+
     const created = await call(server, 'POST', '/institutions/admin/institutions', { body: NEW })
     const { institution } = (await created.json()) as { institution: { id: string } }
-    repo.takenCodes.add('GIRASSOL-CRIAR')
-    const taken = await call(
+    const code = await call(
       server,
       'POST',
       `/institutions/admin/institutions/${institution.id}/codes`,
       { body: { code: 'girassol-criar' } },
     )
-    expect(taken.status).toBe(409)
+    expect(code.status).toBe(404)
 
-    const grade = await call(
+    const modes = await call(
       server,
       'PATCH',
       `/institutions/admin/institutions/${institution.id}`,
-      {
-        body: { contractModes: ['grade'] },
-      },
+      { body: { contractModes: ['codigo'] } },
     )
-    expect(grade.status).toBe(400)
+    expect(modes.status).toBe(400)
   })
 
   test('saúde aberta; métricas só com token', async () => {

@@ -1,24 +1,23 @@
+import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { CourseAudience } from '../../domain/course/course'
 import { effectiveStreak, localDateSaoPaulo } from '../../domain/gamification/gamification'
-import {
-  computeStudentLevel,
-  emptyQualifyingByTier,
-  type StudentLevelSlug,
-} from '../../domain/gamification/levels'
 import {
   type GamificationRepository,
   MAX_STREAK_FREEZES,
 } from '../../domain/ports/gamification-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
-import type { KidsJourneyProfilesService } from '../kids-journey/kids-journey-profiles.service'
 
 /** Uma linha da LISTAGEM de crianças do painel (batch por página do auth). */
 export interface ProfileOverviewView {
   profileId: string
   xp: number
-  levelSlug: StudentLevelSlug | null
-  journeyUnavailable?: true
+  /**
+   * Lote FK (07/12/2026): a faixa no lugar do posto da Jornada. Da criança, a do retrato guardado
+   * (`learner_band_snapshots`, sem perguntar às fontes); `null` sem retrato ou sem faixa (sem data de
+   * nascimento e sem turma). O adulto é sempre Realizador.
+   */
+  ageBand: AgeBand | null
   /** Streak de EXIBIÇÃO (projeta freeze grátis do mês + férias — o cru mentia). */
   streakCurrent: number
   /** Data civil SP (`YYYY-MM-DD`) da última atividade que rendeu XP; null = nunca. */
@@ -27,20 +26,24 @@ export interface ProfileOverviewView {
   pendingSubmissions: number
 }
 
+/** A faixa do retrato guardado de cada perfil (só os que têm retrato voltam no mapa). */
+export type SnapshotBandReader = (
+  profileIds: readonly string[],
+) => Promise<ReadonlyMap<string, AgeBand | null>>
+
 /**
  * Enriquecimento em LOTE dos perfis de uma página da listagem de CRIANÇAS do
- * painel (os ids vêm da busca no auth): nível/XP/ofensiva/última atividade +
+ * painel (os ids vêm da busca no auth): faixa/XP/ofensiva/última atividade +
  * pendências de entrega — 3 idas ao banco para a página inteira, nunca N+1.
- * TODO id pedido volta no array (sem atividade → estatísticas zero; sem registro Kids →
- * posto indisponível explícito), na
+ * TODO id pedido volta no array (sem atividade → estatísticas zero; sem retrato → faixa nula), na
  * ordem pedida — régua das rotas em lote (`/members/avatars`).
  */
 export class GetProfilesOverviewService {
   constructor(
-    private readonly gamification: GamificationRepository,
-    private readonly studioSubmissions: StudioSubmissionRepository,
+    private readonly gamification: Pick<GamificationRepository, 'listByUserIds'>,
+    private readonly studioSubmissions: Pick<StudioSubmissionRepository, 'countPendingByUsers'>,
     private readonly clock: () => Date,
-    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'>,
+    private readonly bands: SnapshotBandReader,
   ) {}
 
   async execute(
@@ -52,13 +55,10 @@ export class GetProfilesOverviewService {
     ]
     if (ids.length === 0) return { profiles: [] }
 
-    const [records, qualifying, pending, kids] = await Promise.all([
+    const [records, pending, bands] = await Promise.all([
       this.gamification.listByUserIds(ids, audience),
-      audience === 'adult'
-        ? this.gamification.listQualifyingJourneySlotsForProfiles(ids, 'adult')
-        : null,
       this.studioSubmissions.countPendingByUsers(ids, audience),
-      audience === 'kids' ? this.kidsProfiles.getMany(ids) : null,
+      audience === 'kids' ? this.bands(ids) : null,
     ])
     const byId = new Map(records.map((r) => [r.userId, r]))
     const today = localDateSaoPaulo(this.clock())
@@ -69,10 +69,7 @@ export class GetProfilesOverviewService {
         return {
           profileId,
           xp: rec?.xp ?? 0,
-          levelSlug: kids
-            ? (kids.get(profileId)?.earned.level ?? null)
-            : computeStudentLevel(qualifying?.get(profileId) ?? emptyQualifyingByTier()).slug,
-          ...(kids && !kids.has(profileId) ? { journeyUnavailable: true as const } : {}),
+          ageBand: bands ? (bands.get(profileId) ?? null) : ADULT_AGE_BAND,
           // Streak de EXIBIÇÃO — a mesma projeção do dashboard dos pais (freeze
           // grátis do mês + férias); o `streakCurrent` cru mostraria "vivo" um
           // streak que já quebrou.

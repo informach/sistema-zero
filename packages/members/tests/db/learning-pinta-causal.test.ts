@@ -30,6 +30,7 @@ import {
   learningPintaCausalObjects,
   learningPintaCausalUnits,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { useCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -63,6 +64,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
+    // Virada, lote V5: o grafo canônico da família e do adulto só grava e lê com a fonte virada.
+    if (!baseline) await useCreationSourceMode(database.connection, 'canonical')
   }, 60000)
   afterAll(async () => {
     await database?.close()
@@ -244,7 +247,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
     const profile = child(),
       { binding } = await prepared(profile),
       identity = profile.identity
-    if (identity.kind !== 'learner_profile') throw new Error('Perfil esperado.')
+    if (identity.kind !== 'learner_profile' || identity.creatorAccountSnapshotId === null)
+      throw new Error('Perfil com conta esperado nesta fixture.')
     const recreated = learningCreationContextFixture({
       kind: 'learner_profile',
       profileId: identity.profileId,

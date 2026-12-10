@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import { ILHA_IDS, ilha, type PostoDaJornada } from './ilhas'
-import { ProblemaDoMapaSchema } from './membros'
 import { RECEITAS } from './receitas-moradores'
 import { RevisaoHumanaSchema } from './revisao-humana'
 
@@ -336,10 +335,6 @@ export const DesafiosDaEquipeSchema = z.strictObject({ desafios: z.array(ResumoD
 export const ConflitoDeRevisaoSchema = z.object({ atual: DesafioDaEquipeSchema })
 export const ProblemasDePublicacaoSchema = z.object({ problemas: z.array(ProblemaDoDesafioSchema) })
 export const CoberturaDosCartoesSchema = z.object({
-  mapa: z.object({
-    situacao: z.enum(['desligada', 'pendente', 'ok', 'com-problemas', 'indisponivel']),
-    problemas: z.array(ProblemaDoMapaSchema).optional(),
-  }),
   cartas: z.array(
     z.object({
       id: z.string(),

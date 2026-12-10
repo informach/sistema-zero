@@ -377,16 +377,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: criações livres por sujeito 
         .select()
         .from(creations)
         .where(and(eq(creations.userId, f.creator), eq(creations.audience, 'adult')))
-      // Objetos/índice anteriores são retidos pela política 046003; não fingir que o peer os apagou.
-      expect(adultRows).toHaveLength(order === 'escritor-primeiro' ? 1 : 0)
-      expect(purged.value.retained.creations).toBe(order === 'escritor-primeiro' ? 1 : 0)
-      if (order === 'escritor-primeiro')
-        expect(adultRows[0]).toMatchObject({
-          revision: 0,
-          pendingRevision: 1,
-          storageRef: null,
-          pendingName: input.name,
-        })
+      // Política v6 (07/12/2026): a criação do adulto gravada antes da purga sai com ela; depois
+      // da purga, o escritor é recusado. Nos dois casos, nada do adulto fica.
+      expect(adultRows).toHaveLength(0)
+      expect(purged.value.retained.creations).toBe(0)
+      expect(purged.value.deleted.creations).toBe(order === 'escritor-primeiro' ? 1 : 0)
       expect(await failure(() => repo().reserve(adult(f.creator), command()))).toBeInstanceOf(
         ForbiddenError,
       )
@@ -431,12 +426,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: criações livres por sujeito 
       }),
     ).toMatchObject({ ok: true, alreadyCommitted: false })
     const rows = await db().select().from(creations).where(eq(creations.userId, f.creator))
-    expect(rows).toHaveLength(2)
-    expect(rows.find((row) => row.audience === 'adult')).toMatchObject({
-      revision: 0,
-      pendingRevision: reserved.revision,
-      storageRef: null,
-    })
+    // Política v6: a reserva do adulto saiu com a purga; o intento da criança de UUID igual ficou.
+    expect(rows).toHaveLength(1)
+    expect(rows.find((row) => row.audience === 'adult')).toBeUndefined()
     expect(rows.find((row) => row.audience === 'kids')).toMatchObject({
       accountId: f.creator,
       revision: childReserved.revision,

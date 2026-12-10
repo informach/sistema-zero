@@ -62,6 +62,8 @@ function setup(
   const draftAudience = opts.parents ? 'adult' : audience
   const lessonId = course.lessonIds[0] as string
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug, ...opts.matricula })
+  // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
+  if (audience === 'kids') env.kidsJourneySnapshots.owners.set(USER, USER)
   env.courses.blocks = env.courses.blocks.filter((b) => b.lessonId !== lessonId)
   const projeto = randomUUID()
   const fecho = randomUUID()

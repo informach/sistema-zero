@@ -10,6 +10,10 @@ import {
   HelpRoutingCycleService,
   HelpRoutingStaffService,
 } from './application/support-routing/help-routing-staff.service'
+import {
+  type SchoolWorkshopHelpScope,
+  SchoolWorkshopHelpService,
+} from './application/support-routing/school-workshop-help.service'
 import { ConversationDeliveryLifecycleUnavailableError } from './domain/conversations/conversation-delivery-lifecycle'
 import { StaffConversationAuthorityUnavailableError } from './domain/conversations/staff-conversation-authorization'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
@@ -18,6 +22,7 @@ import { createProfileAffiliationHttpDirectory } from './infrastructure/gateways
 import { createStaffConversationAuthorityHttpGateway } from './infrastructure/gateways/staff-conversation-authority-http.gateway'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
 import { DrizzleGuardianConversationReader } from './infrastructure/persistence/drizzle/guardian-conversation.reader'
+import { DrizzleSchoolWorkshopHelpConversations } from './infrastructure/persistence/drizzle/school-workshop-help.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleSupportRoutingRepository } from './infrastructure/persistence/drizzle/support-routing.repository'
 import { DrizzleSystemTeamConversationTargetReader } from './infrastructure/persistence/drizzle/system-team-conversation-target.reader'
@@ -46,6 +51,8 @@ export function createSupportRouting(input: {
   logger: Logger
   lessons: HelpLessonOriginReader
   workshops?: HelpWorkshopOriginReader
+  /** E-7: as turmas da escola que a educadora pode ver agora (o serviço das oficinas). */
+  schoolWorkshops?: SchoolWorkshopHelpScope
   activities?: Pick<ActivityLearnerService, 'read'>
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
@@ -102,6 +109,12 @@ export function createSupportRouting(input: {
             },
           },
   })
+  const schoolWorkshopHelp = input.schoolWorkshops
+    ? new SchoolWorkshopHelpService({
+        live: input.schoolWorkshops,
+        conversations: new DrizzleSchoolWorkshopHelpConversations(input.db, clock),
+      })
+    : undefined
   const cycleService = new HelpRoutingCycleService({
     repository,
     requests: helpRequests,
@@ -141,6 +154,14 @@ export function createSupportRouting(input: {
         internalToken: env.INTERNAL_API_TOKEN,
         requireAdminEnabled: env.REQUIRE_ADMIN,
       },
+      ...(schoolWorkshopHelp
+        ? {
+            schoolWorkshopHelp: {
+              help: schoolWorkshopHelp,
+              internalToken: env.INTERNAL_API_TOKEN,
+            },
+          }
+        : {}),
     },
     start() {
       if (timer) return

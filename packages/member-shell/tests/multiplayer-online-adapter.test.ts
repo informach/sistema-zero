@@ -1,0 +1,145 @@
+import { describe, expect, test } from 'bun:test'
+import { createHostSession } from '@sistemazero/multiplayer-client/host'
+import {
+  createMultiplayerOnlineAdapter,
+  MultiplayerOnlineError,
+} from '../src/lib/multiplayer-online'
+
+const ROOM = 'a0000000-0000-4000-8000-0000000000aa'
+
+function fake(replies: Record<string, { status: number; body: unknown }>) {
+  const calls: { url: string; init: RequestInit }[] = []
+  const request = async (url: string, init: RequestInit) => {
+    calls.push({ url, init })
+    const reply = replies[`${init.method ?? 'GET'} ${url}`] ?? { status: 404, body: null }
+    return new Response(JSON.stringify(reply.body), { status: reply.status })
+  }
+  return { request, calls }
+}
+
+const signal = () => new AbortController().signal
+
+describe('adaptador da sala online do laboratório (BFF do app)', () => {
+  test('criar manda só o projeto, com a chave do pedido (a mesma na repetição), e devolve sala e geração', async () => {
+    const f = fake({
+      'POST /api/multiplayer/salas': {
+        status: 201,
+        body: { room: { roomId: ROOM, generation: 1, authorSlot: 1 } },
+      },
+    })
+    const online = createMultiplayerOnlineAdapter(f.request)
+    const idempotencyKey = 'sala-a0000000-0000-4000-8000-000000000001'
+    for (let attempt = 0; attempt < 2; attempt++)
+      expect(
+        await online.createRoom({ projectId: 'p1', idempotencyKey, signal: signal() }),
+      ).toEqual({ roomId: ROOM, generation: 1 })
+    expect(f.calls).toHaveLength(2)
+    for (const call of f.calls) {
+      expect(JSON.parse(String(call.init.body))).toEqual({
+        origin: { kind: 'saved-project', projectId: 'p1' },
+      })
+      expect(new Headers(call.init.headers).get('idempotency-key')).toBe(idempotencyKey)
+    }
+  })
+
+  test('a recusa do BFF vira o código; resposta fora do formato não vira admissão', async () => {
+    const f = fake({
+      [`POST /api/multiplayer/salas/${ROOM}/entrada`]: {
+        status: 409,
+        body: { error: { code: 'PLAYER_LIMIT' } },
+      },
+    })
+    const online = createMultiplayerOnlineAdapter(f.request)
+    const refused = await online
+      .admit({ roomId: ROOM, generation: 1, signal: signal() })
+      .catch((error) => error)
+    expect(refused).toBeInstanceOf(MultiplayerOnlineError)
+    expect(refused.code).toBe('PLAYER_LIMIT')
+    const odd = fake({
+      [`POST /api/multiplayer/salas/${ROOM}/entrada`]: {
+        status: 201,
+        body: { seat: { sessionId: 's' }, upgradeTicket: 't' },
+      },
+    })
+    const bad = await createMultiplayerOnlineAdapter(odd.request)
+      .admit({ roomId: ROOM, generation: 1, signal: signal() })
+      .catch((error) => error)
+    expect(bad.code).toBe('UPSTREAM_INCOMPATIBLE')
+  })
+
+  test('com o host do navegador: o direito que acaba no BFF encerra a sessão sem insistir', async () => {
+    const admitted = {
+      status: 201,
+      body: {
+        seat: { name: 'mp-authoritative', sessionId: 's', roomId: ROOM, processId: 'p' },
+        upgradeTicket: 'bilhete',
+        socketUrl: 'https://borda.example',
+      },
+    }
+    for (const refusal of [
+      // Quem saiu da equipe: o BFF responde 404 sem chamar a borda.
+      { status: 404, body: { error: { code: 'NOT_FOUND' } } },
+      // A política do serviço, repassada pelo BFF.
+      { status: 403, body: { error: { code: 'SPACE_FORBIDDEN' } } },
+      { status: 403, body: { error: { code: 'HOSTING_UNAVAILABLE' } } },
+      // A borda sem o código do contrato.
+      { status: 403, body: null },
+    ]) {
+      const replies = [admitted, refusal]
+      const calls: string[] = []
+      const online = createMultiplayerOnlineAdapter(async (url) => {
+        calls.push(url)
+        const reply = replies[Math.min(calls.length - 1, replies.length - 1)]!
+        return new Response(JSON.stringify(reply.body), { status: reply.status })
+      })
+      const leaves: ((code: number) => void)[] = []
+      const session = await createHostSession({
+        admit: (s) => online.admit({ roomId: ROOM, generation: 1, signal: s }),
+        join: async () => ({
+          send() {},
+          onMessage() {},
+          onLeave(callback) {
+            leaves.push(callback)
+          },
+          async leave() {},
+          terminate() {},
+        }),
+        reconnectDelaysMs: [1, 1, 1, 1, 1],
+        sleep: async () => {},
+      })
+      leaves[0]?.(1006)
+      expect({ refusal, reason: await session.closed }).toEqual({ refusal, reason: 'access-ended' })
+      expect({ refusal, admissions: calls.length }).toEqual({ refusal, admissions: 2 })
+    }
+  })
+
+  test('a admissão leva só a reserva, o bilhete e o endereço do socket', async () => {
+    const f = fake({
+      [`POST /api/multiplayer/salas/${ROOM}/entrada`]: {
+        status: 201,
+        body: {
+          seat: {
+            name: 'mp-authoritative',
+            sessionId: 's',
+            roomId: ROOM,
+            processId: 'p',
+            extra: 1,
+          },
+          upgradeTicket: 'bilhete',
+          socketUrl: 'https://borda.example',
+        },
+      },
+    })
+    expect(
+      await createMultiplayerOnlineAdapter(f.request).admit({
+        roomId: ROOM,
+        generation: 1,
+        signal: signal(),
+      }),
+    ).toEqual({
+      seat: { name: 'mp-authoritative', sessionId: 's', roomId: ROOM, processId: 'p' },
+      upgradeTicket: 'bilhete',
+      socketUrl: 'https://borda.example',
+    })
+  })
+})

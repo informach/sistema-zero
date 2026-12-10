@@ -1,6 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import {
+  type LearnerRemovalPeerRequest,
+  learnerRemovalPeerReceiptHash,
+  learnerRemovalPurposeHash,
+} from '@sistemazero/core/account-removal/learner'
 import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
 import type { FamilyMemberPermission, VerifiedActor } from '@sistemazero/core/family-identity'
 import type {
@@ -8,6 +13,7 @@ import type {
   GuardianshipPolicyDocument,
 } from '@sistemazero/core/guardianship'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { createLogger } from '@sistemazero/core/logging'
 import {
   type CancelFamilyProfileReservationCommand,
   type FamilyProfileReservationCommand,
@@ -20,7 +26,11 @@ import {
   FamilyProfileRequestPageSchema,
   FamilyProfileRequestResolutionSchema,
 } from '@sistemazero/core/profile-admission/requests'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import {
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+  sha256Hex,
+} from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
@@ -28,6 +38,7 @@ import postgres from 'postgres'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ReadLearnerStorageService } from '../../src/application/internal/read-learner-storage.service'
+import { LearnerRemovalWorker } from '../../src/application/maintenance/learner-removal-worker'
 import { FamilyAdmissionService } from '../../src/application/profiles/family-admission.service'
 import { FamilyProfileCreationService } from '../../src/application/profiles/family-profile-creation.service'
 import { FamilyProfileRequestService } from '../../src/application/profiles/family-profile-request.service'
@@ -48,6 +59,7 @@ import { DrizzleFamilyProfileDirectory } from '../../src/infrastructure/persiste
 import { DrizzleFamilyProfileRequestRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-request.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from '../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
@@ -60,12 +72,14 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianCreationDeclarations,
+  learnerRemovalOperations,
   profileAdmissionAttempts,
   profileAdmissions,
   profileCreationIntents,
   profileGuardians,
   profiles,
   refreshTokenFamilies,
+  refreshTokens,
   studyDevices,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -211,6 +225,29 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     agePolicies.set(doc.id, (await age.review(actor, draftAge.id)).document)
     return { actor, repository, document: (await repository.review(actor, doc.id)).document }
   }
+  /** Sessão regular própria do responsável: família sem contexto, refresh vivo e login de agora. */
+  async function regularFamily(sessionId: string, userId: string) {
+    await db()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId,
+        authenticatedAt: now,
+        expiresAt: new Date(now.getTime() + 3600_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    await db()
+      .db.insert(refreshTokens)
+      .values({
+        id: randomUUID(),
+        userId,
+        familyId: sessionId,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(now.getTime() + 3600_000),
+        createdAt: now,
+      })
+  }
   async function home(document: GuardianshipPolicyDocument) {
     const age = agePolicies.get(document.id),
       method = age?.methods.find((method) => method.kind === 'declared_age')
@@ -218,20 +255,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     const actorId = await user(),
       sessionId = randomUUID(),
       familyId = randomUUID()
-    await db()
-      .db.insert(refreshTokenFamilies)
-      .values({
-        id: sessionId,
-        userId: actorId,
-        kidsContext: {
-          kind: 'parent',
-          sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
-        },
-        expiresAt: new Date(now.getTime() + 3600_000),
-        createdAt: now,
-        updatedAt: now,
-      })
+    await regularFamily(sessionId, actorId)
     const actor: VerifiedActor = {
       actorId,
       sessionId,
@@ -425,20 +449,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     })
     expect(JSON.stringify(result)).not.toContain(h.command.child.name)
     expect(JSON.stringify(result)).not.toContain(h.command.child.birthDate)
-    await db()
-      .db.insert(refreshTokenFamilies)
-      .values({
-        id: sessionId,
-        userId: h.actor.actorId,
-        kidsContext: {
-          kind: 'parent',
-          sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
-        },
-        expiresAt: new Date(now.getTime() + 3600_000),
-        createdAt: now,
-        updatedAt: now,
-      })
+    await regularFamily(sessionId, h.actor.actorId)
     const reentered = { ...h.actor, sessionId }
     expect(await requests.read(reentered, ref)).toEqual(result)
     expect(
@@ -900,6 +911,70 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       state: 'admitted',
     })
     expect((await h.currentAttempt()).id).not.toBe(before.id)
+  })
+
+  test('exclusão definitiva: o perfil criado pelo fluxo da família sai, com a admissão e as tentativas', async () => {
+    const h = await admission()
+    await h.next()
+    const profileId = h.prepared.profileId
+    const operationId = randomUUID(),
+      requestedAt = new Date(now.getTime() - 8 * 86_400_000)
+    const record = {
+      operationId,
+      target: { kind: 'learner_profile' as const, profileId },
+      requestedBy: h.actor.actorId,
+      requestedAt: requestedAt.toISOString(),
+      eraseAfter: new Date(requestedAt.getTime() + 7 * 86_400_000).toISOString(),
+    }
+    await db()
+      .db.insert(learnerRemovalOperations)
+      .values({
+        id: operationId,
+        profileId,
+        requestedBy: h.actor.actorId,
+        state: 'scheduled',
+        requestedAt,
+        eraseAfter: new Date(record.eraseAfter),
+        purposeHash: learnerRemovalPurposeHash(record),
+        confirmationRecord: record,
+      })
+    const peer = {
+      namespace: 'members' as const,
+      async purge(request: LearnerRemovalPeerRequest) {
+        const base = {
+          namespace: 'members' as const,
+          operationId: request.operationId,
+          target: request.target,
+          state: 'peer_purged' as const,
+          purposeHash: request.expectedPurposeHash,
+          policy: 'members-learner-v2',
+          completedAt: now.toISOString(),
+          deleted: {},
+          queued: {},
+          retained: {},
+        }
+        return { ...base, receiptHash: learnerRemovalPeerReceiptHash(base) }
+      },
+    }
+    const worker = new LearnerRemovalWorker(
+      new DrizzleLearnerRemovalRepository(db().db, () => now),
+      [peer],
+      createLogger({ level: 'error' }),
+    )
+    expect((await worker.runCycle(50))[operationId]).toBe('finalized')
+    expect(await db().db.select().from(profiles).where(eq(profiles.id, profileId))).toEqual([])
+    expect(
+      await db()
+        .db.select()
+        .from(profileAdmissionAttempts)
+        .where(eq(profileAdmissionAttempts.profileId, profileId)),
+    ).toEqual([])
+    expect(
+      await db()
+        .db.select()
+        .from(profileAdmissions)
+        .where(eq(profileAdmissions.profileId, profileId)),
+    ).toEqual([])
   })
 
   test('cancelamento de needs_action encerra job e tentativa sem apagar criança', async () => {
@@ -1814,13 +1889,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       .where(eq(familyMembers.familyId, h.command.familyId))
     await db()
       .db.update(refreshTokenFamilies)
-      .set({
-        kidsContext: {
-          kind: 'parent',
-          sessionId: h.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000) - 900,
-        },
-      })
+      .set({ authenticatedAt: new Date(now.getTime() - 900_000) })
       .where(eq(refreshTokenFamilies.id, h.actor.sessionId))
     expect(await code(() => h.repository.prepare(h.actor, h.command))).toBe(
       'PARENT_REAUTH_REQUIRED',
@@ -2080,9 +2149,8 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         'x-auth-user-id': actor.actorId,
         'x-auth-user-role': 'customer',
         'x-auth-user-status': 'active',
-        [KIDS_IDENTITY_HEADERS.context]: 'parent',
-        [KIDS_IDENTITY_HEADERS.authTime]: String(Math.floor(now.getTime() / 1000)),
-        [KIDS_IDENTITY_HEADERS.sessionId]: actor.sessionId,
+        [REGULAR_SESSION_HEADER]: actor.sessionId,
+        [REGULAR_SESSION_AUTH_TIME_HEADER]: String(Math.floor(now.getTime() / 1000)),
         'content-type': 'application/json',
         ...extra,
       }
@@ -2196,7 +2264,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       expect(forbiddenBody.status).toBe(400)
       expect((await request('GET', '?kind=create&limit=51')).status).toBe(400)
       const missing = await request('GET', `/create/${ref.requestId}`, undefined, {
-        [KIDS_IDENTITY_HEADERS.sessionId]: randomUUID(),
+        [REGULAR_SESSION_HEADER]: randomUUID(),
       })
       expect(missing.status).toBe(401)
       expect(missing.headers.get('cache-control')).toBe('private, no-store')

@@ -104,3 +104,29 @@ describe('curadoria da caixa de ferramentas', () => {
     })
   })
 })
+
+describe('o Pinta essencial da faixa (trilhas por faixa, T8)', async () => {
+  const { isMapToolAvailable, isToolInLevel } = await import(
+    '../components/editor/mapTools/mapLevels'
+  )
+  const { mapToolsFor } = await import('../components/editor/TilemapPanels')
+  const preset = PINTA_TOOL_PRESETS.essencialDaFaixa
+
+  it('contém o essencial das aulas', () => {
+    for (const id of PINTA_TOOL_PRESETS.essencial) expect(preset).toContain(id)
+  })
+
+  it('no mapa, as duas camadas têm caixa no nível inicial (nunca uma caixa vazia)', () => {
+    for (const mode of ['tiles', 'objects'] as const) {
+      const visiveis = mapToolsFor(mode).filter((tool) =>
+        isMapToolAvailable('start', preset, tool.id),
+      )
+      expect({ mode, vazia: visiveis.length === 0 }).toEqual({ mode, vazia: false })
+    }
+  })
+
+  it('o nível inicial do mapa inteiro cabe no essencial da faixa', () => {
+    for (const tool of [...mapToolsFor('tiles'), ...mapToolsFor('objects')])
+      if (isToolInLevel('start', tool.id)) expect(preset as readonly string[]).toContain(tool.id)
+  })
+})

@@ -126,6 +126,9 @@ export const ROOM_ITEM_INFO: Record<string, RoomItemInfo> = {
     h: 1,
     stackable: true,
   },
+  // Trilhas por faixa (07/12/2026): a 1ª trilha completa e o 10º desafio feito.
+  'trofeu-trilha': { labelPt: 'Troféu da Trilha', emoji: '🚩', w: 1, h: 1, stackable: true },
+  'trofeu-foi-alem': { labelPt: 'Troféu Foi Além', emoji: '⛰️', w: 1, h: 1, stackable: true },
   // 🏆 Estante de Troféus (24/07) — vem de graça com o 1º troféu (não tem badge própria).
   'estante-trofeus': { labelPt: 'Estante de Troféus', emoji: '🏅', w: 3, h: 2, surface: 6 },
 }
@@ -146,6 +149,8 @@ export const TROPHY_HINT: Record<string, string> = {
   'trofeu-console': 'Cumpra os objetivos do Estúdio em 3 aulas!',
   'trofeu-estrela-do-mural': 'Tenha um jogo seu jogado 100 vezes!',
   'trofeu-oficina-completa': 'Complete todas as aulas de uma oficina ao vivo!',
+  'trofeu-trilha': 'Complete a sua primeira trilha!',
+  'trofeu-foi-alem': 'Faça 10 desafios da próxima faixa!',
   'estante-trofeus': 'Ganhe o seu primeiro troféu e a estante vem junto!',
 }
 
@@ -204,6 +209,8 @@ export const TROPHY_BADGE_SLUGS: ReadonlySet<string> = new Set([
   'studio-master-3',
   'plays-100',
   'live-course-complete',
+  'track-complete',
+  'went-beyond-10',
 ])
 
 interface RoomThemeInfo {

@@ -13,13 +13,28 @@ import {
 /** Provas privadas sintéticas para SQL: passam pelo capturador real, não são prova Auth. */
 export function hubGeneralIdentityFixture(
   same: string = randomUUID(),
-  generation = '2026-01-01T00:00:00.123456Z',
+  /** Junção: `{ allocated }` (Escola) ou a geração da conta como texto (acordos da comunidade). */
+  second: { allocated?: boolean; generation?: string } | string = {},
 ) {
+  const options = typeof second === 'string' ? { generation: second } : second
+  const generation = options.generation ?? '2026-01-01T00:00:00.123456Z'
   let time = Date.now()
   const started = time,
     creator = randomUUID(),
     authorizer = randomUUID(),
     familyId = randomUUID()
+  const childIdentity = options.allocated
+    ? {
+        kind: 'learner_profile' as const,
+        profileId: same,
+        creatorAccountSnapshotId: null,
+        provenance: {
+          kind: 'institution' as const,
+          institutionId: randomUUID(),
+          registrationId: randomUUID(),
+        },
+      }
+    : { kind: 'learner_profile' as const, profileId: same, creatorAccountSnapshotId: creator }
   const clock = () => new Date(time)
   function subject(
     kind: 'adult_account' | 'learner_profile',
@@ -60,7 +75,10 @@ export function hubGeneralIdentityFixture(
               profileId: same,
               profile: {
                 profileId: same,
-                creatorAccountSnapshotId: creator,
+                creatorAccountSnapshotId: childIdentity.creatorAccountSnapshotId,
+                ...(childIdentity.creatorAccountSnapshotId === null
+                  ? { provenance: childIdentity.provenance }
+                  : {}),
                 status: 'active',
                 admissionState: 'ready',
                 detailsVersion: 1,
@@ -112,7 +130,8 @@ export function hubGeneralIdentityFixture(
                 supportCaseId: null,
                 authorizationVersion: 1,
               },
-              identity: { kind, profileId: same, creatorAccountSnapshotId: creator },
+              identity: childIdentity,
+              ...(options.allocated ? { authCreatedAtUTC6: generation } : {}),
               authorizationVersion: 1,
               checkedAt,
               validUntil,
@@ -120,10 +139,14 @@ export function hubGeneralIdentityFixture(
             origin: {
               state: 'resolved',
               request: { purpose: 'learner_legacy_access_origin_v2', actor },
-              identity: { kind, profileId: same, creatorAccountSnapshotId: creator },
+              identity: childIdentity,
               authorizationVersion: 1,
               family: { familyId, legacyAccountId: null },
-              financialOrigin: { kind: 'family_legacy', familyId, accountId: null },
+              financialOrigin: {
+                kind: options.allocated ? 'profile_allocation' : 'family_legacy',
+                familyId,
+                accountId: null,
+              },
               checkedAt,
               validUntil,
             },

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
-import { stagingJourney, uuidPattern } from '../release/kids-journey-bootstrap.mjs'
+import { stagingJourney, uuidPattern } from '../release/kids-journey-targets.mjs'
 import { railwayReadQuery } from './railway-read-query.mjs'
 
 export const ARQUIPELAGO_SERVICE_ID = 'ee19a264-7708-471a-adf9-c9db1cfdb9a2'

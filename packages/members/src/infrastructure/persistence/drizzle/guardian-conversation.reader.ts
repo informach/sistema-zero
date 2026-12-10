@@ -1,5 +1,5 @@
 import type { LearnerStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, desc, eq, inArray, ne } from 'drizzle-orm'
+import { and, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { LearningConversationCursor } from '../../../domain/conversations/learning-conversation'
 import type { GuardianActionAuthorization } from '../../../domain/guardians/guardian-action-authorization'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
@@ -63,7 +63,7 @@ export class DrizzleGuardianConversationReader implements GuardianConversationRe
         .where(
           and(
             ownership,
-            ne(learningConversations.creatorAccountSnapshotId, identity.creatorAccountSnapshotId),
+            sql`${learningConversations.creatorAccountSnapshotId} is distinct from ${identity.creatorAccountSnapshotId}::uuid`,
           ),
         )
         .limit(1)

@@ -1,3 +1,4 @@
+import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
 import { sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
@@ -27,6 +28,7 @@ export function generalSubjectColumns() {
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>(),
     creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
     subjectCreatedAt: text('subject_created_at'),
+    subjectProvenance: jsonb('subject_provenance').$type<InstitutionalLearningProvenance>(),
   }
 }
 export function generalSubjectConstraint(
@@ -35,12 +37,22 @@ export function generalSubjectConstraint(
     subjectKind: AnyPgColumn
     creatorAccountSnapshotId: AnyPgColumn
     subjectCreatedAt: AnyPgColumn
+    subjectProvenance: AnyPgColumn
   },
   userId: AnyPgColumn,
 ) {
   return check(
     name,
-    sql`(${columns.subjectKind} is null and ${columns.creatorAccountSnapshotId} is null and ${columns.subjectCreatedAt} is null) or (${columns.subjectKind}='adult_account' and ${columns.creatorAccountSnapshotId}=${userId} and ${columns.creatorAccountSnapshotId} is not null and ${columns.subjectCreatedAt} is null) or (${columns.subjectKind}='learner_profile' and ${columns.creatorAccountSnapshotId} is not null and ${columns.subjectCreatedAt} is not null and ${columns.subjectCreatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$')`,
+    sql`(((${columns.subjectKind} is null and ${columns.creatorAccountSnapshotId} is null and ${columns.subjectCreatedAt} is null and ${columns.subjectProvenance} is null)
+      or (${columns.subjectKind}='adult_account' and ${columns.creatorAccountSnapshotId}=${userId} and ${columns.creatorAccountSnapshotId} is not null and ${columns.subjectCreatedAt} is null and ${columns.subjectProvenance} is null)
+      or (${columns.subjectKind}='learner_profile' and ${columns.subjectCreatedAt} is not null and ${columns.subjectCreatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$'
+        and ((${columns.creatorAccountSnapshotId} is not null and ${columns.subjectProvenance} is null)
+          or (${columns.creatorAccountSnapshotId} is null and ${columns.subjectProvenance} is not null
+            and jsonb_typeof(${columns.subjectProvenance})='object'
+            and ${columns.subjectProvenance}->>'kind'='institution'
+            and (${columns.subjectProvenance}->>'institutionId') ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+            and (${columns.subjectProvenance}->>'registrationId') ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+            and (${columns.subjectProvenance}-'kind'-'institutionId'-'registrationId')='{}'::jsonb)))) is true)`,
   )
 }
 export const generalContentSubjects = hub.table(
@@ -52,8 +64,9 @@ export const generalContentSubjects = hub.table(
     targetId: uuid('target_id').notNull(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
     subjectCreatedAt: text('subject_created_at'),
+    subjectProvenance: jsonb('subject_provenance').$type<InstitutionalLearningProvenance>(),
     subjectHash: text('subject_hash').notNull(),
     acceptedAt: timestamp('accepted_at', { withTimezone: true, precision: 6 }).notNull(),
   },
@@ -73,8 +86,9 @@ export const generalModerationSeen = hub.table(
   {
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
     subjectCreatedAt: text('subject_created_at'),
+    subjectProvenance: jsonb('subject_provenance').$type<InstitutionalLearningProvenance>(),
     seenAt: timestamp('seen_at', { withTimezone: true }).notNull(),
   },
   (t) => [

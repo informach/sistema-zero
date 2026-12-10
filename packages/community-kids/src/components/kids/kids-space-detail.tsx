@@ -24,6 +24,7 @@ import {
 import { memo, type ReactNode, useCallback, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
+import type { RemixLock } from '@/lib/remix-lock'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
 import { KidsBackButton } from './back-button'
 import { KidsLogo } from './kids-logo'
@@ -129,7 +130,7 @@ function PlayLinkActions({
   title,
   coverImageUrl = null,
   onRemix = null,
-  remixLock = false,
+  remixLock = null,
   className,
 }: {
   playUrl: string
@@ -138,11 +139,11 @@ function PlayLinkActions({
   /** "Fazer a minha versão" (remix) — presente SÓ com posse do Estúdio + rank com Estúdio livre. */
   onRemix?: (() => void) | null
   /**
-   * O jogo usa ferramenta que a criança ainda não conquistou nos cursos → o botão ganha o
-   * cadeado. O clique continua vivo e mostra o recado gentil (o handler checa antes de
+   * O jogo usa ferramenta que a criança ainda não tem → o botão ganha o cadeado (e a faixa em que
+   * o código chega). O clique continua vivo e mostra o recado gentil (o handler checa antes de
    * importar).
    */
-  remixLock?: boolean
+  remixLock?: RemixLock | null
   className?: string
 }) {
   const [cardOpen, setCardOpen] = useState(false)
@@ -210,12 +211,15 @@ function PlayLinkActions({
             className="sz-btn-gradient sz-btn-suave h-auto min-h-11 w-full gap-2 py-2 text-muted-foreground"
           >
             <Lock className="size-4 shrink-0" aria-hidden /> Fazer a minha versão
+            {remixLock.bandName ? ` · na faixa ${remixLock.bandName}` : null}
             {/* O cadeado é só ícone: sem este texto, quem usa leitor de tela ouviria um botão igual
                 ao liberado. `title` não serve (não é anunciado com segurança e não aparece no
                 toque); o clique continua vivo e mostra o recado. */}
             <span className="sr-only">
               {' '}
-              (trancado: conclua mais cursos para ter as ferramentas deste jogo)
+              {remixLock.bandName
+                ? '(trancado: o código deste jogo chega nessa faixa)'
+                : '(trancado: as ferramentas deste jogo chegam nas trilhas)'}
             </span>
           </button>
         ) : (
@@ -246,14 +250,14 @@ export function ShowcaseCard({
   viewerId,
   onOpen,
   onRemix = null,
-  remixLock = false,
+  remixLock = null,
 }: {
   thread: HubThreadView
   viewerId: string
   onOpen: () => void
   onRemix?: ((thread: HubThreadView) => void) | null
   /** Cadeado do remix: o jogo usa ferramentas que os cursos ainda não deram — ver `PlayLinkActions`. */
-  remixLock?: boolean
+  remixLock?: RemixLock | null
 }) {
   const playUrl = playPathFor(thread)
   const plays = thread.playsCount ?? 0
@@ -466,7 +470,7 @@ export function ThreadDetail({
   onReport,
   authorLabel,
   onRemix = null,
-  remixLock = false,
+  remixLock = null,
   canReply,
   canInteract = true,
 }: {
@@ -493,7 +497,7 @@ export function ThreadDetail({
   authorLabel: (item: AuthorItem) => ReactNode
   onRemix?: ((thread: HubThreadView) => void) | null
   /** Cadeado do remix: o jogo usa ferramentas que os cursos ainda não deram — ver `PlayLinkActions`. */
-  remixLock?: boolean
+  remixLock?: RemixLock | null
 }) {
   // memo: o corpo do tópico não muda quando um comentário recebe reação.
   const threadBody = useMemo(() => renderUgcMarkdown(thread.body), [thread.body])

@@ -1,0 +1,3613 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.missao-saber.acervo",
+  "key": "missao-saber-avaliacoes-explorador",
+  "contentVersion": 3,
+  "library": {
+    "slug": "missao-saber-avaliacoes-explorador",
+    "title": "Percursos de avaliação · Explorador",
+    "description": "Diagnósticos pedagógicos e simulados autorais das trilhas olímpicas para a faixa Explorador. Itens reservados, com devolutiva após encerrar. Importação cria rascunhos para revisão; não publica nem amplia acesso.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "key": "bank.diagnostic.mirim-1",
+      "contentVersion": 203,
+      "content": {
+        "title": "Diagnóstico · Contar e explicar",
+        "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Mapear estratégias de entrada sem conceder domínio antecipado.",
+            "criterionKeys": [
+              "resposta.bank.diagnostic.mirim-1-1",
+              "resposta.bank.diagnostic.mirim-1-2",
+              "resposta.bank.diagnostic.mirim-1-3",
+              "resposta.bank.diagnostic.mirim-1-4",
+              "resposta.bank.diagnostic.mirim-1-5",
+              "resposta.bank.diagnostic.mirim-1-6",
+              "resposta.bank.diagnostic.mirim-1-7",
+              "resposta.bank.diagnostic.mirim-1-8",
+              "resposta.bank.diagnostic.mirim-1-9",
+              "resposta.bank.diagnostic.mirim-1-10",
+              "resposta.bank.diagnostic.mirim-1-11",
+              "resposta.bank.diagnostic.mirim-1-12"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-1",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-2",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-3",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-4",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-5",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-6",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-7",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-8",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-9",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-10",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-11",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.diagnostic.mirim-1-12",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Combine um momento tranquilo e ajude apenas na leitura ou no acesso quando necessário. As dicas e as devolutivas aparecem depois de encerrar.",
+          "Uma atividade já conhecida conta como prática; o resultado não é diagnóstico clínico nem mede o valor da criança."
+        ],
+        "professionalGuidance": [
+          "Habilidade de referência: Contar e comparar. Mapear estratégias de entrada sem conceder domínio antecipado.",
+          "Mantenha os itens reservados fora das sessões de prática. Leia o histórico de exposição antes de interpretar novidade e progresso.",
+          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 18,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+            ],
+            "steps": [
+              {
+                "key": "bank.diagnostic.mirim-1-1",
+                "title": "1. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rui tem 2 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ele tem?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: pacotes e soltas.",
+                      "Confira cada etapa: 2 dezenas e 3 unidades: 23."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-535fa30d7e25dd8a49f15367",
+                          "label": "23"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-e29c9c180c6279b0b02abd6a",
+                          "label": "32"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-535fa30d7e25dd8a49f15367",
+                      "feedbackByChoiceId": {
+                        "opcao-ef2d127de37b942baad06145": "Somou pacotes e soltas, mas cada pacote tem 10 figurinhas. 2 dezenas e 3 unidades: 23.",
+                        "opcao-e29c9c180c6279b0b02abd6a": "Trocou as dezenas com as unidades. 2 dezenas e 3 unidades: 23."
+                      },
+                      "explanation": "2 dezenas e 3 unidades: 23."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-1",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:pacotes-e-soltas",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-1"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-1"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-2",
+                "title": "2. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um desenho tem 3 quadrados e 2 triângulos, todos separados. Quantos lados há ao todo?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: lados das figuras.",
+                      "Confira cada etapa: 3 × 4 + 2 × 3 = 18."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-4ec9599fc203d176a301536c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4ec9599fc203d176a301536c",
+                      "feedbackByChoiceId": {
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Contou 4 lados também para os triângulos, que têm 3. 3 × 4 + 2 × 3 = 18.",
+                        "opcao-ef2d127de37b942baad06145": "Esse é o número de figuras, não de lados. 3 × 4 + 2 × 3 = 18."
+                      },
+                      "explanation": "3 × 4 + 2 × 3 = 18."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-2",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:lados-das-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-2"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-2"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-3",
+                "title": "3. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual número falta: 4, 9, __, 19?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: numero que falta.",
+                      "Confira cada etapa: A sequência cresce de 5 em 5: 9 + 5 = 14."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-8527a891e224136950ff32ca",
+                          "label": "14"
+                        },
+                        {
+                          "id": "opcao-e629fa6598d732768f7c726b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "opcao-4a44dc15364204a80fe80e90",
+                          "label": "10"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-8527a891e224136950ff32ca",
+                      "feedbackByChoiceId": {
+                        "opcao-e629fa6598d732768f7c726b": "Não confere: o pulo entre os números é sempre o mesmo. A sequência cresce de 5 em 5: 9 + 5 = 14.",
+                        "opcao-4a44dc15364204a80fe80e90": "Somou 1, mas o pulo é de 5. A sequência cresce de 5 em 5: 9 + 5 = 14."
+                      },
+                      "explanation": "A sequência cresce de 5 em 5: 9 + 5 = 14."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-3",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:numero-que-falta",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-3"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-3"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-4",
+                "title": "4. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um brinquedo custa 6 reais. Nina paga com uma nota de 10 reais. Qual é o troco?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: troco.",
+                      "Confira cada etapa: De 6 até 10 faltam 4."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-cf134fcecae315d7327200a2",
+                          "label": "6 reais"
+                        },
+                        {
+                          "id": "opcao-e2841ce9676c48ddcf8e6a7b",
+                          "label": "4 reais"
+                        },
+                        {
+                          "id": "opcao-6fc137ed55e04d2ddbbbd96e",
+                          "label": "16 reais"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e2841ce9676c48ddcf8e6a7b",
+                      "feedbackByChoiceId": {
+                        "opcao-cf134fcecae315d7327200a2": "Esse é o preço, não o troco. De 6 até 10 faltam 4.",
+                        "opcao-6fc137ed55e04d2ddbbbd96e": "Somou o preço com a nota; o troco é o que sobra. De 6 até 10 faltam 4."
+                      },
+                      "explanation": "De 6 até 10 faltam 4."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-4",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:troco",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-4"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-4"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-5",
+                "title": "5. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa mesa há 2 pratos e em cada prato há 6 biscoitos. Quantos biscoitos há na mesa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: grupos desenhados.",
+                      "Confira cada etapa: 2 pratos com 6 em cada: 12."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        },
+                        {
+                          "id": "opcao-4ec9599fc203d176a301536c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "label": "8"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-6b51d431df5d7f141cbececc",
+                      "feedbackByChoiceId": {
+                        "opcao-4ec9599fc203d176a301536c": "Contou um prato a mais. 2 pratos com 6 em cada: 12.",
+                        "opcao-2c624232cdd221771294dfbb": "Somou pratos com biscoitos; cada prato tem vários biscoitos. 2 pratos com 6 em cada: 12."
+                      },
+                      "explanation": "2 pratos com 6 em cada: 12."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-5",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:grupos-desenhados",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-5"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-5"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-6",
+                "title": "6. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nina tem 12 adesivos e Téo tem 10. Quantos adesivos Nina tem a mais?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos a mais.",
+                      "Confira cada etapa: Do 10 até o 12 faltam 2: 12 − 10 = 2."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-d4735e3a265e16eee03f5971",
+                          "label": "2"
+                        },
+                        {
+                          "id": "opcao-785f3ec7eb32f30b90cd0fcf",
+                          "label": "22"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-d4735e3a265e16eee03f5971",
+                      "feedbackByChoiceId": {
+                        "opcao-785f3ec7eb32f30b90cd0fcf": "Somou os adesivos; a pergunta é quantos a mais. Do 10 até o 12 faltam 2: 12 − 10 = 2.",
+                        "opcao-4e07408562bedb8b60ce05c1": "Contou um a mais: confira contando do menor até o maior. Do 10 até o 12 faltam 2: 12 − 10 = 2."
+                      },
+                      "explanation": "Do 10 até o 12 faltam 2: 12 − 10 = 2."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-6",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quantos-a-mais",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-6"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-6"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-7",
+                "title": "7. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma formiga anda 6 casas para a direita e depois 5 casas para a esquerda. A quantas casas à direita do começo ela está?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: direita e esquerda.",
+                      "Confira cada etapa: Andar para a esquerda volta: 6 − 5 = 1."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4fc82b26aecb47d2868c4efb",
+                          "label": "11"
+                        },
+                        {
+                          "id": "opcao-6b86b273ff34fce19d6b804e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-6b86b273ff34fce19d6b804e",
+                      "feedbackByChoiceId": {
+                        "opcao-4fc82b26aecb47d2868c4efb": "Somou; andar para a esquerda faz voltar. Andar para a esquerda volta: 6 − 5 = 1.",
+                        "opcao-e7f6c011776e8db7cd330b54": "Esqueceu os passos para a esquerda. Andar para a esquerda volta: 6 − 5 = 1."
+                      },
+                      "explanation": "Andar para a esquerda volta: 6 − 5 = 1."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-7",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:direita-e-esquerda",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-7"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-7"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-8",
+                "title": "8. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colar repete sempre um pedaço de 4 contas. Em cada pedaço, só a última conta é dourada. O colar tem 32 contas. Quantas são douradas?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos no padrao.",
+                      "Confira cada etapa: O colar tem 8 pedaços de 4 contas, cada um com 1 dourada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "label": "8"
+                        },
+                        {
+                          "id": "opcao-c2356069e9d1e79ca9243781",
+                          "label": "24"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2c624232cdd221771294dfbb",
+                      "feedbackByChoiceId": {
+                        "opcao-c2356069e9d1e79ca9243781": "Essas são as contas que não são douradas. O colar tem 8 pedaços de 4 contas, cada um com 1 dourada.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "Esse é o tamanho do pedaço que se repete. O colar tem 8 pedaços de 4 contas, cada um com 1 dourada."
+                      },
+                      "explanation": "O colar tem 8 pedaços de 4 contas, cada um com 1 dourada."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-8",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:quantos-no-padrao",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-8"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-8"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-9",
+                "title": "9. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "2 tijolos iguais de 20 centímetros foram colocados em fila. Qual é o comprimento da fila?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: comprimento em fila.",
+                      "Confira cada etapa: 20 × 2 = 40."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-dcff14c970a0aa8c671392f9",
+                          "label": "40 centímetros"
+                        },
+                        {
+                          "id": "opcao-371b8c70633ff3db170e3d27",
+                          "label": "22 centímetros"
+                        },
+                        {
+                          "id": "opcao-b0afdc8b773784da581731e1",
+                          "label": "20 centímetros"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-dcff14c970a0aa8c671392f9",
+                      "feedbackByChoiceId": {
+                        "opcao-371b8c70633ff3db170e3d27": "Somou o número de tijolos com o tamanho; são vários tijolos iguais. 20 × 2 = 40.",
+                        "opcao-b0afdc8b773784da581731e1": "Esse é o tamanho de um tijolo só. 20 × 2 = 40."
+                      },
+                      "explanation": "20 × 2 = 40."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-9",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:comprimento-em-fila",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-9"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-9"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-10",
+                "title": "10. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "20 balas foram repartidas igualmente entre 3 crianças. Quantas balas cada criança recebeu, sem partir nenhuma?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: repartir com sobra.",
+                      "Confira cada etapa: 3 × 6 = 18; sobram 2, que não dão para todas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4523540f1504cd17100c4835",
+                          "label": "17"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "label": "7"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "feedbackByChoiceId": {
+                        "opcao-4523540f1504cd17100c4835": "Tirou o número de crianças do total, em vez de repartir. 3 × 6 = 18; sobram 2, que não dão para todas.",
+                        "opcao-7902699be42c8a8e46fbbb45": "Com uma a mais para cada, faltariam balas. 3 × 6 = 18; sobram 2, que não dão para todas."
+                      },
+                      "explanation": "3 × 6 = 18; sobram 2, que não dão para todas."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-10",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:repartir-com-sobra",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-10"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-10"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-11",
+                "title": "11. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa havia 34 lápis. A professora tirou 6. Quantos lápis ficaram na caixa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quanto sobrou.",
+                      "Confira cada etapa: Tirar diminui: 34 − 6 = 28."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-59e19706d51d39f66711c265",
+                          "label": "28"
+                        },
+                        {
+                          "id": "opcao-d59eced1ded07f84c145592f",
+                          "label": "40"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-59e19706d51d39f66711c265",
+                      "feedbackByChoiceId": {
+                        "opcao-d59eced1ded07f84c145592f": "Tirar lápis diminui; é conta de menos. Tirar diminui: 34 − 6 = 28.",
+                        "opcao-e7f6c011776e8db7cd330b54": "Esses são os lápis que saíram, não os que ficaram. Tirar diminui: 34 − 6 = 28."
+                      },
+                      "explanation": "Tirar diminui: 34 − 6 = 28."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-11",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quanto-sobrou",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-11"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-11"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-12",
+                "title": "12. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada figura usa 4 palitos. Com 24 palitos iguais, quantas figuras separadas dá para fazer?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: palitos e figuras.",
+                      "Confira cada etapa: 24 ÷ 4 = 6."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "feedbackByChoiceId": {
+                        "opcao-4b227777d4dd1fc61c6f884f": "Esse é o número de palitos de cada figura. 24 ÷ 4 = 6.",
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Tirou os palitos de uma figura só, em vez de dividir. 24 ÷ 4 = 6."
+                      },
+                      "explanation": "24 ÷ 4 = 6."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-12",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:palitos-e-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-12"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-12"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 18,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+            ],
+            "steps": [
+              {
+                "key": "bank.diagnostic.mirim-1-1",
+                "title": "1. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rui tem 2 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ele tem?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: pacotes e soltas.",
+                      "Confira cada etapa: 2 dezenas e 3 unidades: 23."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-535fa30d7e25dd8a49f15367",
+                          "label": "23"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-e29c9c180c6279b0b02abd6a",
+                          "label": "32"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-535fa30d7e25dd8a49f15367",
+                      "feedbackByChoiceId": {
+                        "opcao-ef2d127de37b942baad06145": "Somou pacotes e soltas, mas cada pacote tem 10 figurinhas. 2 dezenas e 3 unidades: 23.",
+                        "opcao-e29c9c180c6279b0b02abd6a": "Trocou as dezenas com as unidades. 2 dezenas e 3 unidades: 23."
+                      },
+                      "explanation": "2 dezenas e 3 unidades: 23."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-1",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:pacotes-e-soltas",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-1"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-1"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-2",
+                "title": "2. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um desenho tem 3 quadrados e 2 triângulos, todos separados. Quantos lados há ao todo?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: lados das figuras.",
+                      "Confira cada etapa: 3 × 4 + 2 × 3 = 18."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-4ec9599fc203d176a301536c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4ec9599fc203d176a301536c",
+                      "feedbackByChoiceId": {
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Contou 4 lados também para os triângulos, que têm 3. 3 × 4 + 2 × 3 = 18.",
+                        "opcao-ef2d127de37b942baad06145": "Esse é o número de figuras, não de lados. 3 × 4 + 2 × 3 = 18."
+                      },
+                      "explanation": "3 × 4 + 2 × 3 = 18."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-2",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:lados-das-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-2"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-2"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-3",
+                "title": "3. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual número falta: 4, 9, __, 19?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: numero que falta.",
+                      "Confira cada etapa: A sequência cresce de 5 em 5: 9 + 5 = 14."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-8527a891e224136950ff32ca",
+                          "label": "14"
+                        },
+                        {
+                          "id": "opcao-e629fa6598d732768f7c726b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "opcao-4a44dc15364204a80fe80e90",
+                          "label": "10"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-8527a891e224136950ff32ca",
+                      "feedbackByChoiceId": {
+                        "opcao-e629fa6598d732768f7c726b": "Não confere: o pulo entre os números é sempre o mesmo. A sequência cresce de 5 em 5: 9 + 5 = 14.",
+                        "opcao-4a44dc15364204a80fe80e90": "Somou 1, mas o pulo é de 5. A sequência cresce de 5 em 5: 9 + 5 = 14."
+                      },
+                      "explanation": "A sequência cresce de 5 em 5: 9 + 5 = 14."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-3",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:numero-que-falta",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-3"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-3"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-4",
+                "title": "4. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um brinquedo custa 6 reais. Nina paga com uma nota de 10 reais. Qual é o troco?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: troco.",
+                      "Confira cada etapa: De 6 até 10 faltam 4."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-cf134fcecae315d7327200a2",
+                          "label": "6 reais"
+                        },
+                        {
+                          "id": "opcao-e2841ce9676c48ddcf8e6a7b",
+                          "label": "4 reais"
+                        },
+                        {
+                          "id": "opcao-6fc137ed55e04d2ddbbbd96e",
+                          "label": "16 reais"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e2841ce9676c48ddcf8e6a7b",
+                      "feedbackByChoiceId": {
+                        "opcao-cf134fcecae315d7327200a2": "Esse é o preço, não o troco. De 6 até 10 faltam 4.",
+                        "opcao-6fc137ed55e04d2ddbbbd96e": "Somou o preço com a nota; o troco é o que sobra. De 6 até 10 faltam 4."
+                      },
+                      "explanation": "De 6 até 10 faltam 4."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-4",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:troco",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-4"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-4"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-5",
+                "title": "5. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa mesa há 2 pratos e em cada prato há 6 biscoitos. Quantos biscoitos há na mesa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: grupos desenhados.",
+                      "Confira cada etapa: 2 pratos com 6 em cada: 12."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        },
+                        {
+                          "id": "opcao-4ec9599fc203d176a301536c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "label": "8"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-6b51d431df5d7f141cbececc",
+                      "feedbackByChoiceId": {
+                        "opcao-4ec9599fc203d176a301536c": "Contou um prato a mais. 2 pratos com 6 em cada: 12.",
+                        "opcao-2c624232cdd221771294dfbb": "Somou pratos com biscoitos; cada prato tem vários biscoitos. 2 pratos com 6 em cada: 12."
+                      },
+                      "explanation": "2 pratos com 6 em cada: 12."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-5",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:grupos-desenhados",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-5"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-5"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-6",
+                "title": "6. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nina tem 12 adesivos e Téo tem 10. Quantos adesivos Nina tem a mais?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos a mais.",
+                      "Confira cada etapa: Do 10 até o 12 faltam 2: 12 − 10 = 2."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-d4735e3a265e16eee03f5971",
+                          "label": "2"
+                        },
+                        {
+                          "id": "opcao-785f3ec7eb32f30b90cd0fcf",
+                          "label": "22"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-d4735e3a265e16eee03f5971",
+                      "feedbackByChoiceId": {
+                        "opcao-785f3ec7eb32f30b90cd0fcf": "Somou os adesivos; a pergunta é quantos a mais. Do 10 até o 12 faltam 2: 12 − 10 = 2.",
+                        "opcao-4e07408562bedb8b60ce05c1": "Contou um a mais: confira contando do menor até o maior. Do 10 até o 12 faltam 2: 12 − 10 = 2."
+                      },
+                      "explanation": "Do 10 até o 12 faltam 2: 12 − 10 = 2."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-6",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quantos-a-mais",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-6"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-6"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-7",
+                "title": "7. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma formiga anda 6 casas para a direita e depois 5 casas para a esquerda. A quantas casas à direita do começo ela está?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: direita e esquerda.",
+                      "Confira cada etapa: Andar para a esquerda volta: 6 − 5 = 1."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4fc82b26aecb47d2868c4efb",
+                          "label": "11"
+                        },
+                        {
+                          "id": "opcao-6b86b273ff34fce19d6b804e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-6b86b273ff34fce19d6b804e",
+                      "feedbackByChoiceId": {
+                        "opcao-4fc82b26aecb47d2868c4efb": "Somou; andar para a esquerda faz voltar. Andar para a esquerda volta: 6 − 5 = 1.",
+                        "opcao-e7f6c011776e8db7cd330b54": "Esqueceu os passos para a esquerda. Andar para a esquerda volta: 6 − 5 = 1."
+                      },
+                      "explanation": "Andar para a esquerda volta: 6 − 5 = 1."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-7",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:direita-e-esquerda",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-7"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-7"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-8",
+                "title": "8. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colar repete sempre um pedaço de 4 contas. Em cada pedaço, só a última conta é dourada. O colar tem 32 contas. Quantas são douradas?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos no padrao.",
+                      "Confira cada etapa: O colar tem 8 pedaços de 4 contas, cada um com 1 dourada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "label": "8"
+                        },
+                        {
+                          "id": "opcao-c2356069e9d1e79ca9243781",
+                          "label": "24"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2c624232cdd221771294dfbb",
+                      "feedbackByChoiceId": {
+                        "opcao-c2356069e9d1e79ca9243781": "Essas são as contas que não são douradas. O colar tem 8 pedaços de 4 contas, cada um com 1 dourada.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "Esse é o tamanho do pedaço que se repete. O colar tem 8 pedaços de 4 contas, cada um com 1 dourada."
+                      },
+                      "explanation": "O colar tem 8 pedaços de 4 contas, cada um com 1 dourada."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-8",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:quantos-no-padrao",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-8"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-8"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-9",
+                "title": "9. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "2 tijolos iguais de 20 centímetros foram colocados em fila. Qual é o comprimento da fila?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: comprimento em fila.",
+                      "Confira cada etapa: 20 × 2 = 40."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-dcff14c970a0aa8c671392f9",
+                          "label": "40 centímetros"
+                        },
+                        {
+                          "id": "opcao-371b8c70633ff3db170e3d27",
+                          "label": "22 centímetros"
+                        },
+                        {
+                          "id": "opcao-b0afdc8b773784da581731e1",
+                          "label": "20 centímetros"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-dcff14c970a0aa8c671392f9",
+                      "feedbackByChoiceId": {
+                        "opcao-371b8c70633ff3db170e3d27": "Somou o número de tijolos com o tamanho; são vários tijolos iguais. 20 × 2 = 40.",
+                        "opcao-b0afdc8b773784da581731e1": "Esse é o tamanho de um tijolo só. 20 × 2 = 40."
+                      },
+                      "explanation": "20 × 2 = 40."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-9",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:comprimento-em-fila",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-9"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-9"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-10",
+                "title": "10. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "20 balas foram repartidas igualmente entre 3 crianças. Quantas balas cada criança recebeu, sem partir nenhuma?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: repartir com sobra.",
+                      "Confira cada etapa: 3 × 6 = 18; sobram 2, que não dão para todas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4523540f1504cd17100c4835",
+                          "label": "17"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "label": "7"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "feedbackByChoiceId": {
+                        "opcao-4523540f1504cd17100c4835": "Tirou o número de crianças do total, em vez de repartir. 3 × 6 = 18; sobram 2, que não dão para todas.",
+                        "opcao-7902699be42c8a8e46fbbb45": "Com uma a mais para cada, faltariam balas. 3 × 6 = 18; sobram 2, que não dão para todas."
+                      },
+                      "explanation": "3 × 6 = 18; sobram 2, que não dão para todas."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-10",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:repartir-com-sobra",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-10"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-10"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-11",
+                "title": "11. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa havia 34 lápis. A professora tirou 6. Quantos lápis ficaram na caixa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quanto sobrou.",
+                      "Confira cada etapa: Tirar diminui: 34 − 6 = 28."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-59e19706d51d39f66711c265",
+                          "label": "28"
+                        },
+                        {
+                          "id": "opcao-d59eced1ded07f84c145592f",
+                          "label": "40"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-59e19706d51d39f66711c265",
+                      "feedbackByChoiceId": {
+                        "opcao-d59eced1ded07f84c145592f": "Tirar lápis diminui; é conta de menos. Tirar diminui: 34 − 6 = 28.",
+                        "opcao-e7f6c011776e8db7cd330b54": "Esses são os lápis que saíram, não os que ficaram. Tirar diminui: 34 − 6 = 28."
+                      },
+                      "explanation": "Tirar diminui: 34 − 6 = 28."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-11",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quanto-sobrou",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-11"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-11"],
+                "assets": []
+              },
+              {
+                "key": "bank.diagnostic.mirim-1-12",
+                "title": "12. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada figura usa 4 palitos. Com 24 palitos iguais, quantas figuras separadas dá para fazer?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: palitos e figuras.",
+                      "Confira cada etapa: 24 ÷ 4 = 6."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "feedbackByChoiceId": {
+                        "opcao-4b227777d4dd1fc61c6f884f": "Esse é o número de palitos de cada figura. 24 ÷ 4 = 6.",
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Tirou os palitos de uma figura só, em vez de dividir. 24 ÷ 4 = 6."
+                      },
+                      "explanation": "24 ÷ 4 = 6."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:diagnostic:mirim-1-12",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:palitos-e-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:diagnostic:mirim-1-12"
+                },
+                "criterionKeys": ["resposta.bank.diagnostic.mirim-1-12"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem e comparação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Compor um número natural a partir de dezenas agrupadas e unidades soltas. Item 6: Comparar duas coleções e determinar quantos elementos há a mais. Item 11: Determinar a quantidade restante depois de uma retirada de objetos.",
+              "objective": "Resolver as questões deste recorte de contagem e comparação, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar quantidades de quadrados e triângulos com seus números de lados e agregar os dois totais. Item 7: Combinar deslocamentos em sentidos opostos e registrar a posição relativa final.",
+              "objective": "Resolver as questões deste recorte de formas e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências iniciais",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
+              "objective": "Resolver as questões deste recorte de sequências iniciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas e valores",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Calcular o troco numa situação de compra e pagamento em reais. Item 9: Somar parcelas iguais de comprimento por uma multiplicação simples.",
+              "objective": "Resolver as questões deste recorte de medidas e valores, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Operações em situações concretas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Contar objetos organizados em grupos iguais por multiplicação ou adição repetida. Item 10: Resolver repartição equitativa com resto, reconhecendo a restrição de não dividir os objetos. Item 12: Encontrar quantos grupos de palitos de tamanho informado podem ser formados.",
+              "objective": "Resolver as questões deste recorte de operações em situações concretas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.missao-saber.acervo",
+          "sourceKey": "bank:diagnostic:mirim-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "contar-e-comparar",
+            "formas-e-posicoes",
+            "sequencias-iniciais",
+            "medir-e-comparar",
+            "problemas-com-desenho"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["mirim-1"],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "key": "bank.exam.mirim-1",
+      "contentVersion": 303,
+      "content": {
+        "title": "Avaliação formativa · Contar e explicar",
+        "description": "Observar transferência para problemas inéditos depois do percurso.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Observar transferência para problemas inéditos depois do percurso.",
+            "criterionKeys": [
+              "resposta.bank.exam.mirim-1-1",
+              "resposta.bank.exam.mirim-1-2",
+              "resposta.bank.exam.mirim-1-3",
+              "resposta.bank.exam.mirim-1-4",
+              "resposta.bank.exam.mirim-1-5",
+              "resposta.bank.exam.mirim-1-6",
+              "resposta.bank.exam.mirim-1-7",
+              "resposta.bank.exam.mirim-1-8",
+              "resposta.bank.exam.mirim-1-9",
+              "resposta.bank.exam.mirim-1-10",
+              "resposta.bank.exam.mirim-1-11",
+              "resposta.bank.exam.mirim-1-12"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta.bank.exam.mirim-1-1",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-2",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-3",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-4",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-5",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-6",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-7",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-8",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-9",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-10",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-11",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "resposta.bank.exam.mirim-1-12",
+            "statement": "Registrar a resposta para a devolutiva ao encerrar o percurso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Combine um momento tranquilo e ajude apenas na leitura ou no acesso quando necessário. As dicas e as devolutivas aparecem depois de encerrar.",
+          "Uma atividade já conhecida conta como prática; o resultado não é diagnóstico clínico nem mede o valor da criança."
+        ],
+        "professionalGuidance": [
+          "Habilidade de referência: Contar e comparar. Observar transferência para problemas inéditos depois do percurso.",
+          "Mantenha os itens reservados fora das sessões de prática. Leia o histórico de exposição antes de interpretar novidade e progresso.",
+          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+            ],
+            "steps": [
+              {
+                "key": "bank.exam.mirim-1-1",
+                "title": "1. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rui tem 5 pacotes com 10 figurinhas e mais 7 figurinhas soltas. Quantas figurinhas ele tem?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: pacotes e soltas.",
+                      "Confira cada etapa: 5 dezenas e 7 unidades: 57."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-c837649cce43f2729138e72c",
+                          "label": "57"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        },
+                        {
+                          "id": "opcao-f369cb89fc627e668987007d",
+                          "label": "75"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-c837649cce43f2729138e72c",
+                      "feedbackByChoiceId": {
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. 5 dezenas e 7 unidades: 57.",
+                        "opcao-f369cb89fc627e668987007d": "Essa alternativa troca a relação pedida por outra. 5 dezenas e 7 unidades: 57."
+                      },
+                      "explanation": "5 dezenas e 7 unidades: 57."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-1",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:pacotes-e-soltas",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-1"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-1"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-2",
+                "title": "2. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um desenho tem 2 quadrados e 3 triângulos, todos separados. Quantos lados há ao todo?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: lados das figuras.",
+                      "Confira cada etapa: 2 × 4 + 3 × 3 = 17."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-4523540f1504cd17100c4835",
+                          "label": "17"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4523540f1504cd17100c4835",
+                      "feedbackByChoiceId": {
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Essa alternativa troca a relação pedida por outra. 2 × 4 + 3 × 3 = 17.",
+                        "opcao-ef2d127de37b942baad06145": "Essa alternativa usa apenas parte dos dados. 2 × 4 + 3 × 3 = 17."
+                      },
+                      "explanation": "2 × 4 + 3 × 3 = 17."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-2",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:lados-das-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-2"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-2"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-3",
+                "title": "3. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual número falta: 9, 14, __, 24?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: numero que falta.",
+                      "Confira cada etapa: A sequência cresce de 5 em 5: 14 + 5 = 19."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-e629fa6598d732768f7c726b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "opcao-9400f1b21cb527d7fa3d3eab",
+                          "label": "19"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-9400f1b21cb527d7fa3d3eab",
+                      "feedbackByChoiceId": {
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Essa alternativa usa apenas parte dos dados. A sequência cresce de 5 em 5: 14 + 5 = 19.",
+                        "opcao-e629fa6598d732768f7c726b": "Essa alternativa troca a relação pedida por outra. A sequência cresce de 5 em 5: 14 + 5 = 19."
+                      },
+                      "explanation": "A sequência cresce de 5 em 5: 14 + 5 = 19."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-3",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:numero-que-falta",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-3"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-3"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-4",
+                "title": "4. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um brinquedo custa 4 reais. Nina paga com uma nota de 20 reais. Qual é o troco?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: troco.",
+                      "Confira cada etapa: De 4 até 20 faltam 16."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-e2841ce9676c48ddcf8e6a7b",
+                          "label": "4 reais"
+                        },
+                        {
+                          "id": "opcao-1f10f8f64070c9a295c65e9b",
+                          "label": "24 reais"
+                        },
+                        {
+                          "id": "opcao-6fc137ed55e04d2ddbbbd96e",
+                          "label": "16 reais"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-6fc137ed55e04d2ddbbbd96e",
+                      "feedbackByChoiceId": {
+                        "opcao-e2841ce9676c48ddcf8e6a7b": "Essa alternativa troca a relação pedida por outra. De 4 até 20 faltam 16.",
+                        "opcao-1f10f8f64070c9a295c65e9b": "Essa alternativa usa apenas parte dos dados. De 4 até 20 faltam 16."
+                      },
+                      "explanation": "De 4 até 20 faltam 16."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-4",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:troco",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-4"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-4"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-5",
+                "title": "5. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa mesa há 3 pratos e em cada prato há 3 biscoitos. Quantos biscoitos há na mesa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: grupos desenhados.",
+                      "Confira cada etapa: 3 pratos com 3 em cada: 9."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        },
+                        {
+                          "id": "opcao-19581e27de7ced00ff1ce50b",
+                          "label": "9"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-19581e27de7ced00ff1ce50b",
+                      "feedbackByChoiceId": {
+                        "opcao-e7f6c011776e8db7cd330b54": "Essa alternativa usa apenas parte dos dados. 3 pratos com 3 em cada: 9.",
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa troca a relação pedida por outra. 3 pratos com 3 em cada: 9."
+                      },
+                      "explanation": "3 pratos com 3 em cada: 9."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-5",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:grupos-desenhados",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-5"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-5"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-6",
+                "title": "6. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nina tem 18 adesivos e Téo tem 15. Quantos adesivos Nina tem a mais?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos a mais.",
+                      "Confira cada etapa: Do 15 até o 18 faltam 3: 18 − 15 = 3."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-c6f3ac57944a531490cd3990",
+                          "label": "33"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
+                      "feedbackByChoiceId": {
+                        "opcao-c6f3ac57944a531490cd3990": "Essa alternativa usa apenas parte dos dados. Do 15 até o 18 faltam 3: 18 − 15 = 3.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "Essa alternativa troca a relação pedida por outra. Do 15 até o 18 faltam 3: 18 − 15 = 3."
+                      },
+                      "explanation": "Do 15 até o 18 faltam 3: 18 − 15 = 3."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-6",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quantos-a-mais",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-6"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-6"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-7",
+                "title": "7. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma formiga anda 7 casas para a direita e depois 4 casas para a esquerda. A quantas casas à direita do começo ela está?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: direita e esquerda.",
+                      "Confira cada etapa: Andar para a esquerda volta: 7 − 4 = 3."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-4fc82b26aecb47d2868c4efb",
+                          "label": "11"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
+                      "feedbackByChoiceId": {
+                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa troca a relação pedida por outra. Andar para a esquerda volta: 7 − 4 = 3.",
+                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa usa apenas parte dos dados. Andar para a esquerda volta: 7 − 4 = 3."
+                      },
+                      "explanation": "Andar para a esquerda volta: 7 − 4 = 3."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-7",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:direita-e-esquerda",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-7"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-7"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-8",
+                "title": "8. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colar repete sempre um pedaço de 3 contas. Em cada pedaço, só a última conta é dourada. O colar tem 18 contas. Quantas são douradas?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos no padrao.",
+                      "Confira cada etapa: O colar tem 6 pedaços de 3 contas, cada um com 1 dourada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "feedbackByChoiceId": {
+                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa troca a relação pedida por outra. O colar tem 6 pedaços de 3 contas, cada um com 1 dourada.",
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. O colar tem 6 pedaços de 3 contas, cada um com 1 dourada."
+                      },
+                      "explanation": "O colar tem 6 pedaços de 3 contas, cada um com 1 dourada."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-8",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:quantos-no-padrao",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-8"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-8"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-9",
+                "title": "9. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "4 tijolos iguais de 25 centímetros foram colocados em fila. Qual é o comprimento da fila?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: comprimento em fila.",
+                      "Confira cada etapa: 25 × 4 = 100."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-949cbb48d6ced8d9d3601e1e",
+                          "label": "100 centímetros"
+                        },
+                        {
+                          "id": "opcao-237bd4d90debe3b5cc8dcb40",
+                          "label": "25 centímetros"
+                        },
+                        {
+                          "id": "opcao-59c6e61da315dd4c3da041d6",
+                          "label": "29 centímetros"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-949cbb48d6ced8d9d3601e1e",
+                      "feedbackByChoiceId": {
+                        "opcao-237bd4d90debe3b5cc8dcb40": "Essa alternativa troca a relação pedida por outra. 25 × 4 = 100.",
+                        "opcao-59c6e61da315dd4c3da041d6": "Essa alternativa usa apenas parte dos dados. 25 × 4 = 100."
+                      },
+                      "explanation": "25 × 4 = 100."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-9",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:comprimento-em-fila",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-9"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-9"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-10",
+                "title": "10. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "19 balas foram repartidas igualmente entre 5 crianças. Quantas balas cada criança recebeu, sem partir nenhuma?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: repartir com sobra.",
+                      "Confira cada etapa: 5 × 3 = 15; sobram 4, que não dão para todas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-8527a891e224136950ff32ca",
+                          "label": "14"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
+                      "feedbackByChoiceId": {
+                        "opcao-8527a891e224136950ff32ca": "Essa alternativa troca a relação pedida por outra. 5 × 3 = 15; sobram 4, que não dão para todas.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "Essa alternativa usa apenas parte dos dados. 5 × 3 = 15; sobram 4, que não dão para todas."
+                      },
+                      "explanation": "5 × 3 = 15; sobram 4, que não dão para todas."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-10",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:repartir-com-sobra",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-10"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-10"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-11",
+                "title": "11. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa havia 35 lápis. A professora tirou 9. Quantos lápis ficaram na caixa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quanto sobrou.",
+                      "Confira cada etapa: Tirar diminui: 35 − 9 = 26."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-5f9c4ab08cac7457e9111a30",
+                          "label": "26"
+                        },
+                        {
+                          "id": "opcao-71ee45a3c0db9a9865f7313d",
+                          "label": "44"
+                        },
+                        {
+                          "id": "opcao-19581e27de7ced00ff1ce50b",
+                          "label": "9"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5f9c4ab08cac7457e9111a30",
+                      "feedbackByChoiceId": {
+                        "opcao-71ee45a3c0db9a9865f7313d": "Essa alternativa usa apenas parte dos dados. Tirar diminui: 35 − 9 = 26.",
+                        "opcao-19581e27de7ced00ff1ce50b": "Essa alternativa troca a relação pedida por outra. Tirar diminui: 35 − 9 = 26."
+                      },
+                      "explanation": "Tirar diminui: 35 − 9 = 26."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-11",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quanto-sobrou",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-11"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-11"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-12",
+                "title": "12. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada figura usa 3 palitos. Com 15 palitos iguais, quantas figuras separadas dá para fazer?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: palitos e figuras.",
+                      "Confira cada etapa: 15 ÷ 3 = 5."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-ef2d127de37b942baad06145",
+                      "feedbackByChoiceId": {
+                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa usa apenas parte dos dados. 15 ÷ 3 = 5.",
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa troca a relação pedida por outra. 15 ÷ 3 = 5."
+                      },
+                      "explanation": "15 ÷ 3 = 5."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-12",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:palitos-e-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-12"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-12"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+            ],
+            "steps": [
+              {
+                "key": "bank.exam.mirim-1-1",
+                "title": "1. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rui tem 5 pacotes com 10 figurinhas e mais 7 figurinhas soltas. Quantas figurinhas ele tem?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: pacotes e soltas.",
+                      "Confira cada etapa: 5 dezenas e 7 unidades: 57."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-c837649cce43f2729138e72c",
+                          "label": "57"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        },
+                        {
+                          "id": "opcao-f369cb89fc627e668987007d",
+                          "label": "75"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-c837649cce43f2729138e72c",
+                      "feedbackByChoiceId": {
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. 5 dezenas e 7 unidades: 57.",
+                        "opcao-f369cb89fc627e668987007d": "Essa alternativa troca a relação pedida por outra. 5 dezenas e 7 unidades: 57."
+                      },
+                      "explanation": "5 dezenas e 7 unidades: 57."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-1",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:pacotes-e-soltas",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-1"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-1"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-2",
+                "title": "2. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um desenho tem 2 quadrados e 3 triângulos, todos separados. Quantos lados há ao todo?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: lados das figuras.",
+                      "Confira cada etapa: 2 × 4 + 3 × 3 = 17."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-4523540f1504cd17100c4835",
+                          "label": "17"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4523540f1504cd17100c4835",
+                      "feedbackByChoiceId": {
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Essa alternativa troca a relação pedida por outra. 2 × 4 + 3 × 3 = 17.",
+                        "opcao-ef2d127de37b942baad06145": "Essa alternativa usa apenas parte dos dados. 2 × 4 + 3 × 3 = 17."
+                      },
+                      "explanation": "2 × 4 + 3 × 3 = 17."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-2",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:lados-das-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-2"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-2"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-3",
+                "title": "3. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual número falta: 9, 14, __, 24?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: numero que falta.",
+                      "Confira cada etapa: A sequência cresce de 5 em 5: 14 + 5 = 19."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-e629fa6598d732768f7c726b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "opcao-9400f1b21cb527d7fa3d3eab",
+                          "label": "19"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-9400f1b21cb527d7fa3d3eab",
+                      "feedbackByChoiceId": {
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "Essa alternativa usa apenas parte dos dados. A sequência cresce de 5 em 5: 14 + 5 = 19.",
+                        "opcao-e629fa6598d732768f7c726b": "Essa alternativa troca a relação pedida por outra. A sequência cresce de 5 em 5: 14 + 5 = 19."
+                      },
+                      "explanation": "A sequência cresce de 5 em 5: 14 + 5 = 19."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-3",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:numero-que-falta",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-3"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-3"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-4",
+                "title": "4. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um brinquedo custa 4 reais. Nina paga com uma nota de 20 reais. Qual é o troco?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: troco.",
+                      "Confira cada etapa: De 4 até 20 faltam 16."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-e2841ce9676c48ddcf8e6a7b",
+                          "label": "4 reais"
+                        },
+                        {
+                          "id": "opcao-1f10f8f64070c9a295c65e9b",
+                          "label": "24 reais"
+                        },
+                        {
+                          "id": "opcao-6fc137ed55e04d2ddbbbd96e",
+                          "label": "16 reais"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-6fc137ed55e04d2ddbbbd96e",
+                      "feedbackByChoiceId": {
+                        "opcao-e2841ce9676c48ddcf8e6a7b": "Essa alternativa troca a relação pedida por outra. De 4 até 20 faltam 16.",
+                        "opcao-1f10f8f64070c9a295c65e9b": "Essa alternativa usa apenas parte dos dados. De 4 até 20 faltam 16."
+                      },
+                      "explanation": "De 4 até 20 faltam 16."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-4",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:troco",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-4"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-4"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-5",
+                "title": "5. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa mesa há 3 pratos e em cada prato há 3 biscoitos. Quantos biscoitos há na mesa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: grupos desenhados.",
+                      "Confira cada etapa: 3 pratos com 3 em cada: 9."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        },
+                        {
+                          "id": "opcao-19581e27de7ced00ff1ce50b",
+                          "label": "9"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-19581e27de7ced00ff1ce50b",
+                      "feedbackByChoiceId": {
+                        "opcao-e7f6c011776e8db7cd330b54": "Essa alternativa usa apenas parte dos dados. 3 pratos com 3 em cada: 9.",
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa troca a relação pedida por outra. 3 pratos com 3 em cada: 9."
+                      },
+                      "explanation": "3 pratos com 3 em cada: 9."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-5",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:grupos-desenhados",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-5"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-5"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-6",
+                "title": "6. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nina tem 18 adesivos e Téo tem 15. Quantos adesivos Nina tem a mais?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos a mais.",
+                      "Confira cada etapa: Do 15 até o 18 faltam 3: 18 − 15 = 3."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-c6f3ac57944a531490cd3990",
+                          "label": "33"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
+                      "feedbackByChoiceId": {
+                        "opcao-c6f3ac57944a531490cd3990": "Essa alternativa usa apenas parte dos dados. Do 15 até o 18 faltam 3: 18 − 15 = 3.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "Essa alternativa troca a relação pedida por outra. Do 15 até o 18 faltam 3: 18 − 15 = 3."
+                      },
+                      "explanation": "Do 15 até o 18 faltam 3: 18 − 15 = 3."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-6",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quantos-a-mais",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-6"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-6"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-7",
+                "title": "7. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma formiga anda 7 casas para a direita e depois 4 casas para a esquerda. A quantas casas à direita do começo ela está?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: direita e esquerda.",
+                      "Confira cada etapa: Andar para a esquerda volta: 7 − 4 = 3."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-4fc82b26aecb47d2868c4efb",
+                          "label": "11"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
+                      "feedbackByChoiceId": {
+                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa troca a relação pedida por outra. Andar para a esquerda volta: 7 − 4 = 3.",
+                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa usa apenas parte dos dados. Andar para a esquerda volta: 7 − 4 = 3."
+                      },
+                      "explanation": "Andar para a esquerda volta: 7 − 4 = 3."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-7",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:direita-e-esquerda",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-7"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-7"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-8",
+                "title": "8. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colar repete sempre um pedaço de 3 contas. Em cada pedaço, só a última conta é dourada. O colar tem 18 contas. Quantas são douradas?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quantos no padrao.",
+                      "Confira cada etapa: O colar tem 6 pedaços de 3 contas, cada um com 1 dourada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "feedbackByChoiceId": {
+                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa troca a relação pedida por outra. O colar tem 6 pedaços de 3 contas, cada um com 1 dourada.",
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. O colar tem 6 pedaços de 3 contas, cada um com 1 dourada."
+                      },
+                      "explanation": "O colar tem 6 pedaços de 3 contas, cada um com 1 dourada."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-8",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "sequencias-iniciais",
+                  "problemFamilyKey": "sequencias-iniciais:assess:quantos-no-padrao",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-8"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-8"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-9",
+                "title": "9. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "4 tijolos iguais de 25 centímetros foram colocados em fila. Qual é o comprimento da fila?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: comprimento em fila.",
+                      "Confira cada etapa: 25 × 4 = 100."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-949cbb48d6ced8d9d3601e1e",
+                          "label": "100 centímetros"
+                        },
+                        {
+                          "id": "opcao-237bd4d90debe3b5cc8dcb40",
+                          "label": "25 centímetros"
+                        },
+                        {
+                          "id": "opcao-59c6e61da315dd4c3da041d6",
+                          "label": "29 centímetros"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-949cbb48d6ced8d9d3601e1e",
+                      "feedbackByChoiceId": {
+                        "opcao-237bd4d90debe3b5cc8dcb40": "Essa alternativa troca a relação pedida por outra. 25 × 4 = 100.",
+                        "opcao-59c6e61da315dd4c3da041d6": "Essa alternativa usa apenas parte dos dados. 25 × 4 = 100."
+                      },
+                      "explanation": "25 × 4 = 100."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-9",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "medir-e-comparar",
+                  "problemFamilyKey": "medir-e-comparar:assess:comprimento-em-fila",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-9"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-9"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-10",
+                "title": "10. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "19 balas foram repartidas igualmente entre 5 crianças. Quantas balas cada criança recebeu, sem partir nenhuma?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: repartir com sobra.",
+                      "Confira cada etapa: 5 × 3 = 15; sobram 4, que não dão para todas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-8527a891e224136950ff32ca",
+                          "label": "14"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4e07408562bedb8b60ce05c1",
+                      "feedbackByChoiceId": {
+                        "opcao-8527a891e224136950ff32ca": "Essa alternativa troca a relação pedida por outra. 5 × 3 = 15; sobram 4, que não dão para todas.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "Essa alternativa usa apenas parte dos dados. 5 × 3 = 15; sobram 4, que não dão para todas."
+                      },
+                      "explanation": "5 × 3 = 15; sobram 4, que não dão para todas."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-10",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "problemas-com-desenho",
+                  "problemFamilyKey": "problemas-com-desenho:assess:repartir-com-sobra",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-10"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-10"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-11",
+                "title": "11. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa havia 35 lápis. A professora tirou 9. Quantos lápis ficaram na caixa?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: quanto sobrou.",
+                      "Confira cada etapa: Tirar diminui: 35 − 9 = 26."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-5f9c4ab08cac7457e9111a30",
+                          "label": "26"
+                        },
+                        {
+                          "id": "opcao-71ee45a3c0db9a9865f7313d",
+                          "label": "44"
+                        },
+                        {
+                          "id": "opcao-19581e27de7ced00ff1ce50b",
+                          "label": "9"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5f9c4ab08cac7457e9111a30",
+                      "feedbackByChoiceId": {
+                        "opcao-71ee45a3c0db9a9865f7313d": "Essa alternativa usa apenas parte dos dados. Tirar diminui: 35 − 9 = 26.",
+                        "opcao-19581e27de7ced00ff1ce50b": "Essa alternativa troca a relação pedida por outra. Tirar diminui: 35 − 9 = 26."
+                      },
+                      "explanation": "Tirar diminui: 35 − 9 = 26."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-11",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contar-e-comparar",
+                  "problemFamilyKey": "contar-e-comparar:assess:quanto-sobrou",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-11"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-11"],
+                "assets": []
+              },
+              {
+                "key": "bank.exam.mirim-1-12",
+                "title": "12. Escolha e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada figura usa 3 palitos. Com 15 palitos iguais, quantas figuras separadas dá para fazer?",
+                    "hints": [
+                      "Separe os dados da pergunta antes de calcular.",
+                      "Procure a relação central desta família: palitos e figuras.",
+                      "Confira cada etapa: 15 ÷ 3 = 5."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-ef2d127de37b942baad06145",
+                      "feedbackByChoiceId": {
+                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa usa apenas parte dos dados. 15 ÷ 3 = 5.",
+                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa troca a relação pedida por outra. 15 ÷ 3 = 5."
+                      },
+                      "explanation": "15 ÷ 3 = 5."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/content/catalog.ts",
+                      "sourceActivityId": "bank:exam:mirim-1-12",
+                      "sourceVersion": 3,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "formas-e-posicoes",
+                  "problemFamilyKey": "formas-e-posicoes:assess:palitos-e-figuras",
+                  "purpose": "assessment",
+                  "domain": "mirim",
+                  "sourceItemId": "bank:exam:mirim-1-12"
+                },
+                "criterionKeys": ["resposta.bank.exam.mirim-1-12"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem e comparação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Compor um número natural a partir de dezenas agrupadas e unidades soltas. Item 6: Comparar duas coleções e determinar quantos elementos há a mais. Item 11: Determinar a quantidade restante depois de uma retirada de objetos.",
+              "objective": "Resolver as questões deste recorte de contagem e comparação, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar quantidades de quadrados e triângulos com seus números de lados e agregar os dois totais. Item 7: Combinar deslocamentos em sentidos opostos e registrar a posição relativa final.",
+              "objective": "Resolver as questões deste recorte de formas e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências iniciais",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
+              "objective": "Resolver as questões deste recorte de sequências iniciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas e valores",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Calcular o troco numa situação de compra e pagamento em reais. Item 9: Somar parcelas iguais de comprimento por uma multiplicação simples.",
+              "objective": "Resolver as questões deste recorte de medidas e valores, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Operações em situações concretas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Contar objetos organizados em grupos iguais por multiplicação ou adição repetida. Item 10: Resolver repartição equitativa com resto, reconhecendo a restrição de não dividir os objetos. Item 12: Encontrar quantos grupos de palitos de tamanho informado podem ser formados.",
+              "objective": "Resolver as questões deste recorte de operações em situações concretas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.missao-saber.acervo",
+          "sourceKey": "bank:exam:mirim-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "contar-e-comparar",
+            "formas-e-posicoes",
+            "sequencias-iniciais",
+            "medir-e-comparar",
+            "problemas-com-desenho"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["mirim-1"],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,9 +6,9 @@ import {
 import { eq, sql } from 'drizzle-orm'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
-import type {
-  KidsJourneyOwner,
-  KidsJourneyPolicyRecord,
+import {
+  KIDS_PROFILE_REGISTRY_VERSION,
+  type KidsJourneyOwner,
 } from '../../../domain/ports/kids-journey-repository.port'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import { lockCanonicalSubject } from './canonical-subject-lock'
@@ -23,27 +23,15 @@ import { hasUnanchoredSubjectHistoryOn } from './unanchored-subject-history'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
-type Pedagogy = {
-  lockPolicy(tx: Tx, exclusive: boolean, beforeSql: Budget): Promise<void>
-  readPolicy(
-    tx: Tx,
-    allowInitializing: boolean,
-    beforeSql: Budget,
-  ): Promise<KidsJourneyPolicyRecord>
-  reconcileProfile(
-    tx: Tx,
-    owner: KidsJourneyOwner,
-    policy: KidsJourneyPolicyRecord,
-    beforeSql: Budget,
-  ): Promise<void>
-}
+/** Grava o registro do perfil (lote FC2: sem a política da Jornada Kids). */
+type RegisterKidsProfile = (tx: Tx, owner: KidsJourneyOwner, beforeSql: Budget) => Promise<void>
 
 /** Só o chamador S2S Auth autenticado entrega este propósito durável. Não é uma sessão Study. */
 export async function materializeLearnerV2(
   db: Database,
   input: LearnerMaterializationV2Command,
   clock: () => Date,
-  pedagogy: Pedagogy,
+  registerProfile: RegisterKidsProfile,
 ): Promise<{ policyVersion: number } | null> {
   const command = LearnerMaterializationV2CommandSchema.parse(input),
     requestHash = learnerMaterializationV2RequestHash(command),
@@ -138,24 +126,15 @@ export async function materializeLearnerV2(
           createdAt: current(),
         })
       }
-      await beforeSql()
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`},0))`,
-      )
-      await pedagogy.lockPolicy(tx, false, beforeSql)
-      const policy = await pedagogy.readPolicy(tx, true, beforeSql)
-      if (policy.phase !== 'published') {
-        current()
-        return null
-      }
-      await pedagogy.reconcileProfile(tx, owner, policy, beforeSql)
+      // A trava da gamificação do perfil entra dentro do registro (a mesma ordem de antes).
+      await registerProfile(tx, owner, beforeSql)
       await beforeSql()
       await tx
         .update(learnerMaterializationOperations)
-        .set({ firstPolicyVersion: policy.version, completedAt: current() })
+        .set({ firstPolicyVersion: KIDS_PROFILE_REGISTRY_VERSION, completedAt: current() })
         .where(eq(learnerMaterializationOperations.id, command.operationId))
       current()
-      return { policyVersion: policy.version }
+      return { policyVersion: KIDS_PROFILE_REGISTRY_VERSION }
     }),
   )
 }

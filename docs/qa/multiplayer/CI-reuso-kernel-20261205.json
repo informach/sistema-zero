@@ -1,0 +1,51 @@
+{
+  "run": 47493867495,
+  "source": "c848259d1a551b622e157c0a0bd2d2a5b9f8f5e8",
+  "state": "qualified kernel reuse; full canonical CI pending",
+  "sourceBlobs": {
+    ".github/workflows/ci.yml": "9c454ad43f9918652ec21cf0c5aefab427979346",
+    "scripts/multiplayer/test-foundation.ts": "6bccb3a2c639b2b61d182161846bf5135b125104",
+    "scripts/ci/multiplayer-foundation-workflow.test.ts": "a0364fb2c2d9a93cb91ac28f044d1d4848c4408f",
+    "scripts/ci/multiplayer-kernel.test.ts": "ff71c017bd3aa069187b346fad8cf74790886783"
+  },
+  "bun": {
+    "pass": 617,
+    "fail": 0,
+    "skip": 0,
+    "assertions": 84231
+  },
+  "scenarios": [
+    {
+      "dimension": "2d",
+      "scenario": "race",
+      "ticks": 10000,
+      "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+      "kernelHash": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6"
+    },
+    {
+      "dimension": "3d",
+      "scenario": "race",
+      "ticks": 10000,
+      "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+      "kernelHash": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6"
+    },
+    {
+      "dimension": "3d",
+      "scenario": "voxel",
+      "ticks": 10000,
+      "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+      "kernelHash": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6"
+    },
+    {
+      "dimension": "3d",
+      "scenario": "hybrid",
+      "ticks": 10000,
+      "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+      "kernelHash": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6"
+    }
+  ],
+  "nativeRustTests": 23,
+  "baselineCanonicalSeconds": 742,
+  "isolatedQualificationSeconds": 910,
+  "wallTimeImprovementProven": false
+}

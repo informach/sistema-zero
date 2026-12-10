@@ -16,6 +16,7 @@ import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { studioSectionCompletionIssues } from '@sistemazero/studio/server-project-checks'
 import type { LessonWithContent } from '../../domain/course/course'
 import { LessonComingSoonError, LessonNotFoundError } from '../../domain/course/course.errors'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import { deterministicSourceId } from '../../domain/gamification/source-id'
 import {
@@ -39,8 +40,17 @@ import type { SectionProgressionService } from './section-progression.service'
 export interface LearningActor extends LearningOwner {
   privileged: boolean
 }
-/** Quem chama este serviço: o tipo do sujeito sai do curso da aula (ver `requireLesson`). */
-export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'>
+/**
+ * Quem chama este serviço. Jornada única (J4c): o tipo do sujeito vem da sessão (`subjectKind`,
+ * que as rotas tiram de `resolveLearnerSubjectKind`); o curso canônico serve adulto e criança.
+ * Sem ele (chamada direta, sem sessão), vale a regra antiga do curso.
+ */
+export type LearningServiceActor = Pick<LearningActor, 'userId' | 'privileged'> & {
+  accountId: string
+} & Partial<Pick<LearningActor, 'subjectKind'>> & {
+    /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
+    session?: CourseSession
+  }
 export class LearningService {
   constructor(
     private readonly repository: LearningRepository,
@@ -55,9 +65,9 @@ export class LearningService {
   ) {}
 
   /**
-   * A aula autorizada e o dono dos fatos dela. Caminho antigo: o tipo do sujeito sai do curso
-   * (`legacyLessonFactKind`), como nos outros serviços antigos e no preenchimento da 0243; o
-   * cabeçalho da sessão não decide (a prévia da equipe numa aula Kids grava como antes).
+   * A aula autorizada e o dono dos fatos dela. Jornada única (J4c): o tipo do sujeito é o da
+   * sessão; a prévia da equipe numa aula Kids grava como adulto, o tipo real de quem estuda. Sem
+   * o tipo da sessão, vale o do curso (`legacyLessonFactKind`), a regra do preenchimento da 0243.
    */
   private async requireLesson(actor: LearningServiceActor, lessonId: string, signal?: AbortSignal) {
     const owned = <Value>(operation: () => Promise<Value>) =>
@@ -65,9 +75,14 @@ export class LearningService {
     const lesson = await owned(() => this.courses.findLessonWithContent(lessonId))
     if (!lesson?.isPublished) throw new LessonNotFoundError()
     const { course } = await owned(() =>
-      this.access.requireById(actor.accountId, lesson.courseId, actor.privileged, actor.userId, {
-        lessonId,
-      }),
+      this.access.requireById(
+        actor.accountId,
+        lesson.courseId,
+        actor.privileged,
+        actor.userId,
+        { lessonId },
+        actor.session,
+      ),
     )
     if (hasComingSoonBlock(lesson.blocks)) throw new LessonComingSoonError()
     const [completedLessonIds, outline] = await owned(() =>
@@ -89,7 +104,10 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
-      subjectKind: legacyLessonFactKind(course),
+      // A prévia da equipe mantém o tipo do curso até a J2b-3: a equipe pode ter vínculos antigos
+      // do tipo do curso, e o vínculo ainda é de um tipo só por UUID e aula.
+      subjectKind:
+        actor.privileged || !actor.subjectKind ? legacyLessonFactKind(course) : actor.subjectKind,
     }
     return { lesson, owner }
   }
@@ -163,6 +181,7 @@ export class LearningService {
     if (!course) throw new LessonNotFoundError()
     return {
       audience: course.audience,
+      sharedJourney: course.origin === 'shared_journey',
       courseId: lesson.courseId,
       lessonId,
       title: `${lesson.title} · ${section.title}`.slice(0, 300),
@@ -202,8 +221,11 @@ export class LearningService {
           )
         : undefined,
       helpContext: origin.helpContext,
-      ...actor,
-      audience: origin.audience,
+      userId: actor.userId,
+      accountId: actor.accountId,
+      // Jornada única (J4c): no canônico da Jornada (Kids com criança), quem pede ajuda por aqui é
+      // o adulto; o curso para pais segue no público Kids, como antes.
+      audience: origin.sharedJourney ? 'adult' : origin.audience,
       contextType: 'lesson_section',
       contextRef: `${lessonId}:${sectionId}`,
       lessonId,
@@ -298,6 +320,9 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
+      // Jornada única (J4c): a mesma sessão do resto da aula (tipo do sujeito e destino).
+      subjectKind: actor.subjectKind,
+      session: actor.session,
     }
     const { lesson, owner } = await this.requireLesson(capturedActor, lessonId, signal)
     await this.gate.assertSection(subject, lesson, sectionId, { signal })
@@ -325,6 +350,9 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
+      // Jornada única (J4c): a mesma sessão do resto da aula (tipo do sujeito e destino).
+      subjectKind: actor.subjectKind,
+      session: actor.session,
     }
     const liveContext = options.liveContext
       ? SectionProjectLiveContextSchema.parse(options.liveContext)

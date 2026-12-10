@@ -297,6 +297,27 @@ async function successfulJobs(run, deps) {
   return deploy[0]
 }
 
+/** Read-only history reads overlap; the caller reduces results and failures in the original order. */
+async function readHistory(items, read) {
+  const results = new Array(items.length)
+  let next = 0
+  let stopped = false
+  await Promise.all(
+    Array.from({ length: Math.min(4, items.length) }, async () => {
+      while (!stopped && next < items.length) {
+        const index = next++
+        try {
+          results[index] = { ok: true, value: await read(items[index]) }
+        } catch (error) {
+          results[index] = { ok: false, error }
+          stopped = true
+        }
+      }
+    }),
+  )
+  return results.slice(0, next)
+}
+
 export async function resolveBefore(context, deps) {
   if (context.eventName === 'workflow_dispatch') {
     if (context.beforeInput !== undefined && typeof context.beforeInput !== 'string')
@@ -341,7 +362,7 @@ export async function resolveBefore(context, deps) {
   }
   let completed = Date.parse(originalDeploy.completed_at)
   const runs = await pages('runs', deps.listRuns, 'runs')
-  for (const value of runs) {
+  const candidates = await readHistory(runs, async (value) => {
     const run = runRecord(value)
     if (
       run.id === context.currentRunId ||
@@ -351,15 +372,21 @@ export async function resolveBefore(context, deps) {
       run.status !== 'completed' ||
       run.conclusion !== 'success'
     )
-      continue
+      return null
     if (
       !(await ancestry(deps, run.head_sha, context.currentSha)) ||
       !(await ancestry(deps, context.activationSha, run.head_sha)) ||
       !(await ancestry(deps, bootstrap.headSha, run.head_sha))
     )
-      continue
+      return null
     const deploy = await successfulJobs(run, deps)
-    if (!deploy) continue
+    return deploy ? { run, deploy } : null
+  })
+  for (const outcome of candidates) {
+    if (!outcome.ok) throw outcome.error
+    const candidate = outcome.value
+    if (!candidate) continue
+    const { run, deploy } = candidate
     const time = Date.parse(deploy.completed_at)
     if (time === completed && run.head_sha !== best.before)
       fail('ambiguous successful wave ordering')
@@ -389,6 +416,25 @@ export function createGitHubApi(
   const repositoryUrl = `https://api.github.com/repos/${repository}`
   const base = `${repositoryUrl}/actions/`
   let requestCount = 0
+  let readStarts = Promise.resolve()
+  let lastReadStart = -Infinity
+  let rateLimitFailure
+  // At most ten GET starts/second, shared by pages, workers and retries. A rate-limit
+  // refusal cancels queued starts; immutable evidence never justifies hammering GitHub.
+  function readSlot() {
+    const granted = readStarts.then(async () => {
+      if (rateLimitFailure) throw rateLimitFailure
+      let wait = lastReadStart + 100 - performance.now()
+      while (wait > 0) {
+        await new Promise((done) => setTimeout(done, Math.ceil(wait)))
+        wait = lastReadStart + 100 - performance.now()
+      }
+      if (rateLimitFailure) throw rateLimitFailure
+      lastReadStart = performance.now()
+    })
+    readStarts = granted.catch(() => {})
+    return granted
+  }
   function diagnostic(response, context) {
     const number = (name) => {
       const value = response.headers.get(name)
@@ -411,6 +457,7 @@ export function createGitHubApi(
     // URL on transient provider errors; evidence, pagination and auth still fail closed.
     const delays = [250, 1000]
     for (let attempt = 0; attempt < 3; attempt++) {
+      await readSlot()
       requestCount++
       let response
       try {
@@ -439,8 +486,15 @@ export function createGitHubApi(
         await sleep(delays[attempt])
         continue
       }
-      if (!response.ok)
-        fail(`GitHub request HTTP ${response.status}`, 'github-http', diagnostic(response, context))
+      if (!response.ok) {
+        const error = new StagingBaselineError(
+          `GitHub request HTTP ${response.status}`,
+          'github-http',
+          diagnostic(response, context),
+        )
+        if ([401, 403, 429].includes(response.status)) rateLimitFailure = error
+        throw error
+      }
       let data
       try {
         data = await response.json()

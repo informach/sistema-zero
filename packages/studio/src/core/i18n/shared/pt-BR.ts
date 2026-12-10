@@ -272,6 +272,7 @@ export const ptBR: Record<string, string> = {
   'projects.preserved.restoredPartial': 'Cópia restaurada, mas com partes de fora',
   'projects.preserved.noBackup': 'Não deu para montar uma cópia; baixe o que foi preservado',
   'projects.preserved.failed': 'Não deu certo; nada foi apagado',
+  'projects.rename.failed': 'O nome não mudou. Atualize a página e tente de novo',
   'projects.duplicate': 'Duplicar',
   'projects.rename': 'Renomear',
   'projects.delete': 'Excluir',
@@ -618,8 +619,8 @@ export const ptBR: Record<string, string> = {
   'share.cover.tooBig': 'Essa imagem é muito grande. Tente uma menor.',
   'share.needAll': 'Preencha o título, o resumo e a capa para publicar.',
   // Desafio do mês (game jam) — checkbox opcional; só aparece com adapter.challenge.
-  'share.challenge.label': 'Participar do Desafio do mês: {title}',
-  'share.challenge.hint': 'Seu jogo entra na prateleira do desafio no Mural. Boa sorte!',
+  'share.challenge.label': 'Participar do Tema do mês: {title}',
+  'share.challenge.hint': 'Seu jogo entra na prateleira do tema no Mural. Boa sorte!',
   'share.ai.capped': 'Você já pediu algumas ideias. Agora é só deixar o texto do seu jeito. 😊',
   'share.ai.quota.day': 'As ideias de hoje acabaram! Escreva você mesmo a descrição. ✍️',
   'share.ai.quota.month': 'As ideias deste mês acabaram! Escreva você mesmo a descrição. ✍️',

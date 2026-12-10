@@ -43,6 +43,8 @@ export function createCourseExecutionHttpFixture(input: {
   downloads?: MembersRoutesDeps['courseExecution']['downloads']
   /** "Minha lista": o serviço real com identidade própria sintética e repositório em memória. */
   saved: MembersRoutesDeps['courseExecution']['saved']
+  /** C2: the badge course projection (`LearnerCourseService.schoolDetail`). */
+  schoolDetail?: MembersRoutesDeps['courseExecution']['courses']['schoolDetail']
 }): MembersRoutesDeps['courseExecution'] {
   const { legacy, courses, certificates, clock } = input
   async function own(request: LearningCourseRequest) {
@@ -55,8 +57,7 @@ export function createCourseExecutionHttpFixture(input: {
         context.kind === 'learner_profile'
           ? context.scope.identity.creatorAccountSnapshotId
           : context.accountId,
-      sessionKind =
-        context.kind === 'learner_profile' ? 'study' : actor.parentSessionId ? 'parent' : 'regular',
+      sessionKind = context.kind === 'learner_profile' ? 'study' : 'regular',
       readReceipt = LearningOwnReadReceiptSchema.parse({
         authority: {
           actor: {
@@ -65,7 +66,7 @@ export function createCourseExecutionHttpFixture(input: {
             sessionId:
               context.kind === 'learner_profile'
                 ? context.scope.actor.sessionId
-                : (actor.parentSessionId ?? actor.regularSessionId),
+                : actor.regularSessionId,
           },
           subject:
             context.kind === 'learner_profile'
@@ -116,8 +117,6 @@ export function createCourseExecutionHttpFixture(input: {
               audience: course.audience,
               level: course.level,
               track: course.track,
-              careerSlot: course.careerSlot,
-              journeyRole: course.journeyRole,
               salesPageUrl: null,
               createdAt: course.createdAt.toISOString(),
             })),
@@ -143,6 +142,12 @@ export function createCourseExecutionHttpFixture(input: {
     materialActors: input.materialActors,
     saved: input.saved,
     courses: {
+      // C2: the badge projection is a separate school source; tests inject it explicitly.
+      schoolDetail:
+        input.schoolDetail ??
+        (async () => {
+          throw new ForbiddenError('O curso escolar está indisponível.')
+        }),
       detail: async (request, slug, audience) => {
         if (request.actor.privileged) {
           const course = await courses.findCourseBySlug(slug)

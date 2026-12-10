@@ -1,0 +1,492 @@
+/**
+ * A camada de quem hospeda no renderizador Pygame Zero (MP-40). Fica fora da tela do jogo da
+ * criança: é pintada numa superfície própria por cima dela, então o `screen.surface.get_at`, a
+ * captura (capa e miniatura) e os quadros contados do programa nunca a veem. O Python não sabe
+ * dela; o conteúdo vem só dos lotes validados do anfitrião.
+ *
+ * Um lote é aplicado inteiro ou nada: se o resultado passar do orçamento, a camada fica como
+ * estava e o erro volta ao anfitrião. Depois do descarte nada é aplicado nem avisado.
+ *
+ * A animação é só desta tela: a pose mostrada desliza até a nova em pouco tempo (`glide`) ou pula
+ * (`snap`, teleporte); o que vale para a partida é sempre a pose que o anfitrião mandou.
+ */
+import {
+  isPgzeroPresentationKey,
+  PGZERO_PRESENTATION_LIMITS as LIMITS,
+  type PgzeroPresentationBatch,
+  PgzeroPresentationError,
+  type PgzeroPresentationInput,
+  type PgzeroPresentationOperation,
+} from './presentationProtocol'
+
+export type PgzeroHostActor = Omit<Extract<PgzeroPresentationOperation, { op: 'actor' }>, 'op'>
+type View = { zoom: 1 | 2; x: number; y: number }
+type Pose = { x: number; y: number; angle: number }
+
+export interface PgzeroHostPresentationCounts {
+  readonly layer: number
+  readonly actors: number
+  /** Atores ainda deslizando até a pose nova. */
+  readonly gliding: number
+  /** Quem ouve a entrada da partida (a ponte da execução atual). */
+  readonly listeners: number
+}
+
+/** O que a camada mostra agora (só para quem hospeda: o Python nunca recebe isto). */
+export interface PgzeroHostPresentationContents {
+  readonly layer: number
+  readonly actors: readonly Readonly<PgzeroHostActor>[]
+  readonly hud: readonly string[]
+  readonly notice: string | null
+  readonly view: Readonly<View>
+}
+
+/** Uma imagem que o jogo da criança já carregou, para a aparência de um ator. */
+export interface PgzeroHostImage {
+  readonly source: CanvasImageSource
+  readonly width: number
+  readonly height: number
+}
+
+export type PgzeroHostInputListener = (input: PgzeroPresentationInput) => void
+
+export interface PgzeroHostPresentation {
+  /** Aplica um lote já validado. Uma camada menor que a atual é de uma ponte antiga: `stale`. */
+  apply(batch: PgzeroPresentationBatch): 'applied' | 'stale'
+  /** Alguma camada foi aberta e ainda não foi descartada. */
+  live(): boolean
+  counts(): PgzeroHostPresentationCounts
+  inspect(): PgzeroHostPresentationContents
+  /**
+   * Desenha a camada inteira numa superfície do tamanho do jogo (`width` × `height` pixels do
+   * jogo, já escalada). `cssScale` é quantos pixels da página mostram um pixel do jogo: o texto
+   * cresce quando a tela encolhe, para não ficar menor que o legível. Devolve `true` se algum
+   * ator ainda desliza (vale pintar de novo).
+   */
+  draw(
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+    now: number,
+    cssScale?: number,
+  ): boolean
+  /** O placar e o aviso, em texto (para leitores de tela). */
+  text(): string
+  /**
+   * Uma tecla da janela; só sai para o anfitrião com uma camada viva e sem repetição. `code` é a
+   * tecla física: a soltura sai com o mesmo nome da pressão, mesmo que o Shift mude o `key`.
+   */
+  key(code: string, key: string, down: boolean, repeat: boolean): void
+  /**
+   * O toque/ponteiro na tela do jogo, em pixels do jogo a partir do centro. A pressão sai na hora,
+   * o arrasto no máximo 30 vezes por segundo (o último ponto vence) e a soltura sempre sai.
+   */
+  pointer(x: number, y: number, down: boolean): void
+  /** Solta as teclas e o ponteiro presos (perda de foco, aba escondida, parada). */
+  release(): void
+  subscribeInput(listener: PgzeroHostInputListener): () => void
+  dispose(): void
+}
+
+export interface PgzeroHostPresentationOptions {
+  /** A camada mudou: pinte de novo. */
+  onChange(): void
+  /** A imagem já carregada pelo jogo da criança naquele caminho, se houver. */
+  image?(path: string): PgzeroHostImage | null
+  now?(): number
+  setTimer?(run: () => void, ms: number): unknown
+  clearTimer?(timer: unknown): void
+}
+
+const HELD_KEYS = 16
+/** Quanto a pose mostrada leva para chegar à nova (só animação local). */
+export const PGZERO_GLIDE_MS = 100
+/** O arrasto sai no máximo 30 vezes por segundo. */
+export const PGZERO_POINTER_INTERVAL_MS = 1000 / 30
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+/** O giro mais curto de `from` a `to`, em graus (−180 a 180). */
+const turn = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180
+/** O traço do contorno de cada padrão: com a imagem, o padrão segue visível sem depender da cor. */
+const OUTLINE_DASH: Readonly<Record<string, readonly number[]>> = {
+  solid: [],
+  stripes: [6, 3],
+  dots: [2, 3],
+  checks: [4, 4],
+}
+
+export function createPgzeroHostPresentation(
+  options: PgzeroHostPresentationOptions,
+): PgzeroHostPresentation {
+  const now = options.now ?? (() => performance.now())
+  const setTimer = options.setTimer ?? ((run, ms) => setTimeout(run, ms))
+  const clearTimer =
+    options.clearTimer ?? ((timer) => clearTimeout(timer as ReturnType<typeof setTimeout>))
+  let layer = 0
+  let disposed = false
+  let actors = new Map<number, PgzeroHostActor>()
+  /** De onde a pose mostrada partiu e quando (só os que deslizam). */
+  let glides = new Map<number, { from: Pose; start: number }>()
+  let hud: readonly string[] = []
+  let notice: string | null = null
+  let view: View = { zoom: 1, x: 0, y: 0 }
+  const listeners = new Set<PgzeroHostInputListener>()
+  /** Tecla física → o nome com que a pressão saiu. */
+  const held = new Map<string, string>()
+  let pointerDown = false
+  let pointerAt = Number.NEGATIVE_INFINITY
+  let pendingPointer: { x: number; y: number } | null = null
+  let pointerTimer: unknown
+
+  function emit(input: PgzeroPresentationInput) {
+    for (const listener of [...listeners]) {
+      try {
+        listener(input)
+      } catch (error) {
+        console.error('[pgzero] observador de entrada da partida falhou', error)
+      }
+    }
+  }
+
+  function releaseHeld() {
+    const pressed = [...held.values()]
+    held.clear()
+    for (const key of pressed) emit({ kind: 'key', key, down: false })
+    if (pointerDown) {
+      pointerDown = false
+      cancelPointerTimer()
+      emit({ kind: 'pointer', x: 0, y: 0, down: false })
+    }
+  }
+
+  function cancelPointerTimer() {
+    if (pointerTimer !== undefined) clearTimer(pointerTimer)
+    pointerTimer = undefined
+    pendingPointer = null
+  }
+
+  function poseOf(id: number, actor: PgzeroHostActor, at: number): Pose {
+    const glide = glides.get(id)
+    if (!glide) return { x: actor.x, y: actor.y, angle: actor.angle }
+    const t = Math.min(1, (at - glide.start) / PGZERO_GLIDE_MS)
+    if (t >= 1) {
+      glides.delete(id)
+      return { x: actor.x, y: actor.y, angle: actor.angle }
+    }
+    return {
+      x: lerp(glide.from.x, actor.x, t),
+      y: lerp(glide.from.y, actor.y, t),
+      angle: glide.from.angle + turn(glide.from.angle, actor.angle) * t,
+    }
+  }
+
+  function patternPath(ctx: CanvasRenderingContext2D, actor: PgzeroHostActor) {
+    const w = actor.w
+    const h = actor.h
+    ctx.beginPath()
+    if (actor.pattern === 'stripes') {
+      for (let x = -w - h; x < w + h; x += 8) {
+        ctx.moveTo(x, -h / 2)
+        ctx.lineTo(x + h, h / 2)
+      }
+    } else if (actor.pattern === 'dots') {
+      for (let x = -w / 2 + 4; x < w / 2; x += 8)
+        for (let y = -h / 2 + 4; y < h / 2; y += 8) {
+          ctx.moveTo(x + 1.5, y)
+          ctx.arc(x, y, 1.5, 0, Math.PI * 2)
+        }
+    } else if (actor.pattern === 'checks') {
+      for (let x = -w / 2; x < w / 2; x += 8)
+        for (let y = -h / 2; y < h / 2; y += 8)
+          if ((Math.round((x + w / 2) / 8) + Math.round((y + h / 2) / 8)) % 2 === 0)
+            ctx.rect(x, y, 4, 4)
+    }
+  }
+
+  function bodyPath(ctx: CanvasRenderingContext2D, actor: PgzeroHostActor) {
+    ctx.beginPath()
+    if (actor.shape === 'circle') ctx.ellipse(0, 0, actor.w / 2, actor.h / 2, 0, 0, Math.PI * 2)
+    else ctx.rect(-actor.w / 2, -actor.h / 2, actor.w, actor.h)
+  }
+
+  function drawActor(ctx: CanvasRenderingContext2D, actor: PgzeroHostActor, pose: Pose) {
+    ctx.save()
+    try {
+      ctx.translate(pose.x, pose.y)
+      if (actor.ring) {
+        ctx.strokeStyle = actor.ring
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.ellipse(0, 0, actor.w / 2 + 5, actor.h / 2 + 5, 0, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+      // Na tela do jogo o y desce: o giro anti-horário vira negativo aqui, como no Actor.
+      ctx.rotate((-pose.angle * Math.PI) / 180)
+      const picture = actor.image ? (options.image?.(actor.image) ?? null) : null
+      if (picture) {
+        // Só aparência: a imagem cabe no tamanho do collider, seja qual for o tamanho dela. Com
+        // a mesma imagem para todos, o contorno na cor e no traço da vaga diz de quem é a nave.
+        ctx.drawImage(picture.source, -actor.w / 2, -actor.h / 2, actor.w, actor.h)
+        bodyPath(ctx, actor)
+        ctx.setLineDash([...(OUTLINE_DASH[actor.pattern] ?? [])])
+        ctx.strokeStyle = actor.color
+        ctx.lineWidth = 3
+        ctx.stroke()
+        ctx.setLineDash([])
+      } else {
+        bodyPath(ctx, actor)
+        ctx.fillStyle = actor.color
+        ctx.fill()
+        if (actor.pattern !== 'solid') {
+          ctx.save()
+          bodyPath(ctx, actor)
+          ctx.clip()
+          patternPath(ctx, actor)
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)'
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.55)'
+          ctx.lineWidth = 2
+          if (actor.pattern === 'stripes') ctx.stroke()
+          else ctx.fill()
+          ctx.restore()
+        }
+        bodyPath(ctx, actor)
+        ctx.strokeStyle = '#0f172a'
+        ctx.lineWidth = 1.5
+        ctx.stroke()
+      }
+    } finally {
+      ctx.restore()
+    }
+  }
+
+  return {
+    apply(batch) {
+      if (disposed) throw new PgzeroPresentationError('A apresentação da partida foi encerrada.')
+      if (batch.layer < layer) return 'stale'
+      const fresh = batch.layer > layer
+      const at = now()
+      const nextActors = new Map(fresh ? [] : actors)
+      const nextGlides = new Map(fresh ? [] : glides)
+      let nextHud = fresh ? [] : hud
+      let nextNotice = fresh ? null : notice
+      let nextView: View = fresh ? { zoom: 1, x: 0, y: 0 } : view
+      for (const operation of batch.operations) {
+        switch (operation.op) {
+          case 'actor': {
+            const { op: _op, ...actor } = operation
+            const before = nextActors.get(actor.id)
+            if (before && actor.move === 'glide') {
+              // Parte de onde está agora na tela (no meio de um deslize, dali mesmo).
+              const from = poseOf(actor.id, before, at)
+              if (from.x !== actor.x || from.y !== actor.y || from.angle !== actor.angle)
+                nextGlides.set(actor.id, { from, start: at })
+            } else nextGlides.delete(actor.id)
+            nextActors.set(actor.id, actor)
+            break
+          }
+          case 'actor-remove':
+            nextActors.delete(operation.id)
+            nextGlides.delete(operation.id)
+            break
+          case 'hud':
+            nextHud = operation.lines
+            break
+          case 'notice':
+            nextNotice = operation.text
+            break
+          case 'view':
+            nextView = { zoom: operation.zoom, x: operation.x, y: operation.y }
+            break
+        }
+      }
+      if (nextActors.size > LIMITS.actors)
+        throw new PgzeroPresentationError('A partida passou do limite de atores desta tela.')
+      layer = batch.layer
+      actors = nextActors
+      glides = nextGlides
+      hud = nextHud
+      notice = nextNotice
+      view = nextView
+      options.onChange()
+      return 'applied'
+    },
+    live: () => !disposed && layer > 0,
+    counts: () => ({
+      layer,
+      actors: actors.size,
+      gliding: glides.size,
+      listeners: listeners.size,
+    }),
+    inspect: () => ({
+      layer,
+      actors: [...actors.values()].map((actor) => ({ ...actor })),
+      hud: [...hud],
+      notice,
+      view: { ...view },
+    }),
+    draw(ctx, width, height, at, cssScale = 1) {
+      if (disposed || !layer) return false
+      // Nunca menor que 12 (nomes) e 14 (placar) pixels da página.
+      const scale = Number.isFinite(cssScale) && cssScale > 0 ? cssScale : 1
+      const labelSize = Math.max(12, Math.round(12 / scale))
+      const hudSize = Math.max(14, Math.round(14 / scale))
+      const labelBox = labelSize + 2
+      const hudLine = Math.round(hudSize * 1.43)
+      ctx.save()
+      try {
+        ctx.translate(width / 2, height / 2)
+        if (view.zoom !== 1) ctx.scale(view.zoom, view.zoom)
+        ctx.translate(-view.x, -view.y)
+        const ordered = [...actors.values()].sort((a, b) => a.id - b.id)
+        const poses = new Map<number, Pose>()
+        for (const actor of ordered) {
+          if (!actor.visible) continue
+          const pose = poseOf(actor.id, actor, at)
+          poses.set(actor.id, pose)
+          drawActor(ctx, actor, pose)
+        }
+        // Posições próximas não podem esconder a identidade da pessoa atrás de outro nome.
+        // A ordem por id mantém a mesma disposição ao reaplicar o mesmo estado.
+        ctx.font = `600 ${labelSize}px system-ui, sans-serif`
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'top'
+        const labels: { left: number; right: number; top: number; bottom: number }[] = []
+        for (const actor of ordered) {
+          const pose = poses.get(actor.id)
+          if (!pose || !actor.label) continue
+          const half = ctx.measureText(actor.label).width / 2 + 3
+          const left = pose.x - half
+          const right = pose.x + half
+          let top = pose.y + actor.h / 2 + 6
+          for (let row = 0; row < labels.length; row++) {
+            const collisions = labels.filter(
+              (box) =>
+                left < box.right &&
+                right > box.left &&
+                top < box.bottom &&
+                top + labelBox > box.top,
+            )
+            if (!collisions.length) break
+            top = Math.max(...collisions.map((box) => box.bottom)) + 2
+          }
+          labels.push({ left, right, top, bottom: top + labelBox })
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)'
+          ctx.fillRect(left, top, right - left, labelBox)
+          ctx.fillStyle = '#0f172a'
+          ctx.fillText(actor.label, pose.x, top)
+        }
+      } finally {
+        ctx.restore()
+      }
+      ctx.save()
+      try {
+        ctx.font = `600 ${hudSize}px system-ui, sans-serif`
+        ctx.textAlign = 'left'
+        ctx.textBaseline = 'top'
+        if (hud.length) {
+          const boxWidth = Math.min(
+            width - 16,
+            Math.max(...hud.map((line) => ctx.measureText(line).width)) + 16,
+          )
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.82)'
+          ctx.fillRect(8, 8, boxWidth, hud.length * hudLine + 10)
+          ctx.fillStyle = '#ffffff'
+          for (const [index, line] of hud.entries())
+            ctx.fillText(line, 16, 14 + index * hudLine, width - 32)
+        }
+        if (notice) {
+          const noticeWidth = Math.min(width - 16, ctx.measureText(notice).width + 24)
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'
+          const boxHeight = hudSize + 18
+          ctx.fillRect((width - noticeWidth) / 2, height - 12 - boxHeight, noticeWidth, boxHeight)
+          ctx.fillStyle = '#ffffff'
+          ctx.textAlign = 'center'
+          ctx.fillText(notice, width / 2, height - 3 - boxHeight, width - 32)
+        }
+      } finally {
+        ctx.restore()
+      }
+      return glides.size > 0
+    },
+    text: () =>
+      disposed || !layer
+        ? ''
+        : [...hud, ...(notice && !hud.includes(notice) ? [notice] : [])].join('. '),
+    key(code, key, down, repeat) {
+      if (disposed || repeat) return
+      if (down) {
+        // Só o que cabe no protocolo: o resto (ç, é, teclas mortas) fica só com o jogo da criança.
+        if (!layer || held.has(code) || held.size >= HELD_KEYS || !isPgzeroPresentationKey(key))
+          return
+        held.set(code, key)
+        emit({ kind: 'key', key, down: true })
+        return
+      }
+      const pressed = held.get(code)
+      if (pressed === undefined) return
+      held.delete(code)
+      emit({ kind: 'key', key: pressed, down: false })
+    },
+    pointer(rawX, rawY, down) {
+      if (disposed) return
+      const x = Math.max(-LIMITS.coordinate, Math.min(LIMITS.coordinate, rawX)) + 0
+      const y = Math.max(-LIMITS.coordinate, Math.min(LIMITS.coordinate, rawY)) + 0
+      if (!down) {
+        if (!pointerDown) return
+        pointerDown = false
+        cancelPointerTimer()
+        emit({ kind: 'pointer', x, y, down: false })
+        return
+      }
+      if (!pointerDown) {
+        if (!layer) return
+        pointerDown = true
+        pointerAt = now()
+        cancelPointerTimer()
+        emit({ kind: 'pointer', x, y, down: true })
+        return
+      }
+      const wait = pointerAt + PGZERO_POINTER_INTERVAL_MS - now()
+      if (wait <= 0) {
+        pointerAt = now()
+        cancelPointerTimer()
+        emit({ kind: 'pointer', x, y, down: true })
+        return
+      }
+      pendingPointer = { x, y }
+      if (pointerTimer === undefined)
+        pointerTimer = setTimer(() => {
+          pointerTimer = undefined
+          const pending = pendingPointer
+          pendingPointer = null
+          if (disposed || !pointerDown || !pending) return
+          pointerAt = now()
+          emit({ kind: 'pointer', x: pending.x, y: pending.y, down: true })
+        }, wait)
+    },
+    release() {
+      if (!disposed) releaseHeld()
+    },
+    subscribeInput(listener) {
+      if (disposed) return () => {}
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+    dispose() {
+      if (disposed) return
+      // A última coisa que sai: as solturas do que estava apertado (nada fica preso do outro lado).
+      releaseHeld()
+      disposed = true
+      cancelPointerTimer()
+      listeners.clear()
+      held.clear()
+      pointerDown = false
+      actors = new Map()
+      glides = new Map()
+      hud = []
+      notice = null
+    },
+  }
+}

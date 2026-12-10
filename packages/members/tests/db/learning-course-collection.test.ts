@@ -115,6 +115,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         courseId = courseIds[0]
       if (!first || !resume || !other || !courseId) throw new Error('Fixture incompleta.')
       await db.insert(lessonCompletions).values({
+        subjectKind: 'learner_profile',
         id: randomUUID(),
         userId: profileId,
         courseId,
@@ -122,6 +123,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         completedAt: clock(),
       })
       await db.insert(lessonNavigation).values({
+        subjectKind: 'learner_profile',
         userId: profileId,
         accountId: creator,
         lessonId: resume,

@@ -1,4 +1,7 @@
 import { expect, test } from 'bun:test'
+import { PYTHON_PROGRAMMING_CODECS } from './catalog'
+import { pythonCategoryLabel } from './paletteGroups'
+import { pythonPaletteEntryLabel, pythonToolboxCategories } from './paletteToolbox'
 import {
   describePythonCatalog,
   PYTHON_STARTER_BLOCK_IDS,
@@ -168,4 +171,58 @@ test('every shadow the palette shows is a declared dependency of its block', asy
     // Not vacuous: the palette really nests shadows (a sound inside a call inside a print).
     expect(checked).toBeGreaterThan(100)
   }
+})
+
+test('a section stays presentation: it reaches the catalog and nests one level in the toolbox', () => {
+  const base = PYTHON_PROGRAMMING_CODECS.filter((codec) =>
+    ['sz_py_print', 'sz_py_text', 'sz_py_input'].includes(codec.id),
+  )
+  const codecs = base.map((codec) =>
+    codec.id === 'sz_py_text' ? codec : { ...codec, section: 'Na sua tela' },
+  )
+  const entries = describePythonCatalog(codecs)
+  const print = entries.find((entry) => entry.id === 'sz_py_print')!
+  const text = entries.find((entry) => entry.id === 'sz_py_text')!
+  expect(print.section).toBe('Na sua tela')
+  expect(print.path).toHaveLength(2)
+  // Without a section the entry is exactly as before.
+  expect('section' in text).toBe(false)
+  expect(describePythonCatalog(base).map((entry) => JSON.stringify(entry))).toContain(
+    JSON.stringify(text),
+  )
+  const selection = { entries, explicitIds: [], dependencyIds: [] }
+  expect(
+    searchPythonPalette(selection, 'na sua tela')
+      .map((entry) => entry.id)
+      .sort(),
+  ).toEqual(['sz_py_input', 'sz_py_print'])
+  expect(pythonPaletteEntryLabel(print)).toBe(
+    `${print.path[0]} › ${pythonCategoryLabel(print.owner, print.path[1]!)} › Na sua tela`,
+  )
+  expect(pythonPaletteEntryLabel(text)).toBe(
+    `${text.path[0]} › ${pythonCategoryLabel(text.owner, text.path[1]!)}`,
+  )
+  const tree = pythonToolboxCategories(entries, (entry) => ({ kind: 'block', type: entry.id }))
+  type Node = { kind: string; name?: string; colour?: string; type?: string; contents?: Node[] }
+  const shape = (node: Node): unknown =>
+    node.kind === 'block' ? node.type : { [node.name!]: (node.contents ?? []).map(shape) }
+  const [group] = (tree as Node[]).map(shape) as Record<string, unknown[]>[]
+  expect(tree).toHaveLength(1)
+  expect(group![print.path[0]!]).toEqual(
+    expect.arrayContaining([
+      {
+        [pythonCategoryLabel(print.owner, print.path[1]!)]: [
+          { 'Na sua tela': ['sz_py_print', 'sz_py_input'] },
+        ],
+      },
+      { [pythonCategoryLabel(text.owner, text.path[1]!)]: ['sz_py_text'] },
+    ]),
+  )
+  // The section keeps its subcategory's colour, like the JavaScript extension sections.
+  const subcategory = (tree as Node[])[0]!.contents!.find((node) =>
+    node.contents?.some((child) => child.name === 'Na sua tela'),
+  )!
+  expect(subcategory.contents!.find((child) => child.name === 'Na sua tela')!.colour).toBe(
+    subcategory.colour,
+  )
 })

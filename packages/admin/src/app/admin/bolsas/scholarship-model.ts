@@ -38,7 +38,7 @@ const NONE = {
 export const SCOPE_PRESETS = [
   {
     id: 'plan',
-    label: 'Plano familiar: Jornada e ferramentas, 2 perfis',
+    label: 'Plano familiar: trilhas e ferramentas, 2 perfis',
     benefits: {
       ...NONE,
       familyProfileCapacity: 2,
@@ -84,7 +84,7 @@ export function presetOf(scope: ScholarshipScope): ScopePreset | null {
 
 export function scopeLabel(scope: ScholarshipScope) {
   const parts: string[] = []
-  if (scope.benefits.journey) parts.push('Jornada')
+  if (scope.benefits.journey) parts.push('Trilhas')
   if (scope.benefits.freeTools) parts.push('ferramentas')
   if (scope.benefits.game) parts.push('jogo')
   if (scope.benefits.library) parts.push('biblioteca')

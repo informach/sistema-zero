@@ -81,9 +81,6 @@ test('a criança nunca alcança a operação da equipe', () => {
         ID,
       ),
     ).toBe(false)
-    expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
-      false,
-    )
   }
 })
 

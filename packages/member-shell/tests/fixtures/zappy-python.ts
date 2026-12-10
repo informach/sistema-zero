@@ -1,6 +1,5 @@
 import { mock } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import { StudioAuthoringCatalogSchema } from '@sistemazero/core/studio/authoring-catalog'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { StudioPythonAnalysisAuthorizationSchema } from '@sistemazero/core/studio/python-language-authorization'
@@ -18,7 +17,8 @@ import { PYTHON_PROGRAMMING_CODECS } from '../../../studio/src/python/blocks/cat
 import { buildStudioTutorRequest } from '../../../studio/src/studio/tutor'
 import { studioTutorSourceHash } from '../../../studio/src/studio/tutorSafety'
 import type { SessionUser } from '../../src/lib/types'
-import { pensaKidsJourney } from '../pensa-fixtures'
+import { pensaTools } from '../pensa-fixtures'
+import { learnerToolsFixture } from './learner-tools'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
@@ -109,7 +109,6 @@ export async function pythonZappyFixture(
   })
   const state = {
     allowed: true,
-    levelSlug: 'hacker' as JourneyLevelSlug,
     adultAi: true,
     policies: 0,
     reservations: 0,
@@ -196,12 +195,10 @@ export async function pythonZappyFixture(
       return {
         status: 200,
         body: {
-          level: { slug: state.levelSlug },
-          ...(audience === 'adult'
-            ? { journey: { capabilities: state.adultAi ? ['ai'] : [] } }
-            : {
-                kidsJourney: pensaKidsJourney(state.levelSlug, ['studio', 'pinta', 'ai', 'pensa']),
-              }),
+          tools:
+            audience === 'adult'
+              ? learnerToolsFixture(state.adultAi ? ['ai'] : [], { band: 'realizador' })
+              : pensaTools(['studio', 'pinta', 'ai', 'pensa']),
         },
       }
     },

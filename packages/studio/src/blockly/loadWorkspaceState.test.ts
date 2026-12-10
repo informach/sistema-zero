@@ -71,6 +71,7 @@ it('nenhum código do Estúdio chama o load do Blockly fora do carregador seguro
   const { join, sep } = await import('node:path')
   const root = join(import.meta.dir, '..')
   const offenders: string[] = []
+  const files: string[] = []
   const walk = async (directory: string) => {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
       const path = join(directory, entry.name)
@@ -79,9 +80,20 @@ it('nenhum código do Estúdio chama o load do Blockly fora do carregador seguro
       } else if (
         /\.tsx?$/.test(entry.name) &&
         !/\.(test|cases)\.tsx?$/.test(entry.name) &&
-        entry.name !== 'loadWorkspaceState.ts' &&
-        (await readFile(path, 'utf8')).includes('serialization.workspaces.load(')
+        entry.name !== 'loadWorkspaceState.ts'
       )
+        files.push(path)
+    }
+  }
+  await walk(root)
+  // Reading thousands of files serially exhausted the test budget on Windows.
+  // Bound I/O concurrency without changing file selection or the five-second budget.
+  let next = 0
+  const scan = async () => {
+    for (;;) {
+      const path = files[next++]
+      if (!path) return
+      if ((await readFile(path, 'utf8')).includes('serialization.workspaces.load('))
         offenders.push(
           path
             .slice(root.length + 1)
@@ -90,6 +102,6 @@ it('nenhum código do Estúdio chama o load do Blockly fora do carregador seguro
         )
     }
   }
-  await walk(root)
-  expect(offenders).toEqual([])
+  await Promise.all(Array.from({ length: Math.min(16, files.length) }, scan))
+  expect(offenders.sort()).toEqual([])
 })

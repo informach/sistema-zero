@@ -109,7 +109,7 @@ describe('históricos do responsável no Time', () => {
     }
   })
 
-  test('a conversa do responsável no Kids pertence ao adulto e não admite o acesso financeiro do filho', async () => {
+  test('a conversa do responsável pertence ao adulto e não admite o acesso financeiro do filho', async () => {
     const token = 'parent-history-native',
       env = buildApp({ internalToken: token }),
       parentHeaders = {
@@ -117,8 +117,7 @@ describe('históricos do responsável no Time', () => {
         'x-internal-token': token,
         'x-auth-user-id': ACCOUNT,
         'x-auth-user-status': 'active',
-        'x-auth-kids-context': 'parent',
-        'x-auth-kids-session-id': randomUUID(),
+        [REGULAR_SESSION_HEADER]: randomUUID(),
       },
       staffHeaders = {
         'content-type': 'application/json',

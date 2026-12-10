@@ -10,6 +10,7 @@ import {
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -23,10 +24,11 @@ import {
   type LearningBlockProgress,
 } from '@sistemazero/core/learning'
 import {
+  AccountCreatedLearnerStorageIdentitySchema,
+  type AccountSessionLearningStorageContext,
   canonicalHistoryIdentityRecords,
   type HistoryIdentityInspection,
   type HistoryIdentityRecord,
-  type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -46,7 +48,6 @@ import { documentFixture } from '../../../studio/src/state/fixtures/projectDocum
 import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
 import { GetGuardianCourseProgressService } from '../../src/application/guardians/get-guardian-course-progress.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
 import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
 import { LearnerLessonStateService } from '../../src/application/learning/learner-lesson-state.service'
@@ -54,6 +55,7 @@ import { LearnerLessonViewService } from '../../src/application/learning/learner
 import { LearnerQuizService } from '../../src/application/learning/learner-quiz.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
+import { isSchoolLearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
 import { LearningLessonAuthorization } from '../../src/application/learning/learning-lesson-authorization'
 import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
 import { LessonSectionGate } from '../../src/application/learning/lesson-section-gate'
@@ -238,8 +240,17 @@ import {
   openKidsJourneyTestDatabase,
   waitForKidsJourneyTestDatabaseDisconnect,
 } from './kids-journey-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
+
+/** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
+const CHILD_TRACKS = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [],
+  challenges: null,
+  free: [],
+  allAges: [],
+  review: [],
+} satisfies LearnerTracksView
 
 const target = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !target)
@@ -258,6 +269,32 @@ const historyDatabase = new AsyncLocalStorage<DbConnection>()
 let connection: DbConnection | null = null,
   admin: ReturnType<typeof postgres> | null = null,
   created = false
+/**
+ * Jornada única (J2b-2b, migration 0257): o journal completo troca a chave única dos recados de
+ * contexto para incluir o público (adulto e perfil de UUID igual têm conversas separadas). É a
+ * única mudança esperada nas tabelas de recados depois das migrations de conversa.
+ */
+function withAudienceThreadKey<T extends { indexes: Iterable<unknown> }>(before: T): T {
+  type IndexRow = { tablename: string; indexname: string; indexdef: string }
+  const indexes = [...(before.indexes as Iterable<IndexRow>)]
+    .map((row) =>
+      row.indexname === 'teacher_threads_context_uq'
+        ? {
+            ...row,
+            indexname: 'teacher_threads_audience_context_uq',
+            indexdef:
+              "CREATE UNIQUE INDEX teacher_threads_audience_context_uq ON members.teacher_threads USING btree (user_id, audience, context_type, context_ref) WHERE (context_type <> 'general'::members.teacher_thread_context)",
+          }
+        : row,
+    )
+    .sort((a, b) =>
+      a.tablename === b.tablename
+        ? a.indexname.localeCompare(b.indexname)
+        : a.tablename.localeCompare(b.tablename),
+    )
+  return { ...before, indexes }
+}
+
 function current() {
   const historical = historyDatabase.getStore()
   if (historical) return historical
@@ -285,7 +322,7 @@ function child(shared = false) {
     profileId = shared ? creator : randomUUID(),
     userId = randomUUID(),
     sessionId = randomUUID()
-  const scope: Extract<LearningStorageContext, { kind: 'learner_profile' }> = {
+  const scope = {
     kind: 'learner_profile',
     scope: {
       state: 'resolved',
@@ -299,16 +336,20 @@ function child(shared = false) {
         supportCaseId: null,
         authorizationVersion: 1,
       },
-      identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creator },
+      identity: AccountCreatedLearnerStorageIdentitySchema.parse({
+        kind: 'learner_profile',
+        profileId,
+        creatorAccountSnapshotId: creator,
+      }),
       authorizationVersion: 1,
       checkedAt: new Date(base).toISOString(),
       validUntil: new Date(base + 2000).toISOString(),
     },
-  }
+  } satisfies Extract<AccountSessionLearningStorageContext, { kind: 'learner_profile' }>
   return { creator, profileId, scope }
 }
 function withAnotherAuthorizer(
-  context: Extract<LearningStorageContext, { kind: 'learner_profile' }>,
+  context: ReturnType<typeof child>['scope'],
   authorizationVersion = context.scope.authorizationVersion,
 ) {
   const userId = randomUUID(),
@@ -342,7 +383,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     created = true
     url.pathname = `/${name}`
     connection = await openKidsJourneyTestDatabase(url.toString())
-    await publishKidsSeedForTest(connection.db)
     await activateEmptyConversationSourceFixture(connection.db, clock)
   }, 60_000)
   afterAll(async () => {
@@ -504,7 +544,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       const url = new URL(target)
       url.pathname = '/kids_journey_history_source'
       historicalConnection = await openOwnedKidsJourneyTestDatabase(url.toString())
-      await publishKidsSeedForTest(historicalConnection.db)
     }, 60000)
     afterAll(async () => {
       await historicalConnection?.close()
@@ -1377,7 +1416,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     function importedLearnerContext(f: {
       userId: string
       creator: string
-    }): LearningStorageContext {
+    }): AccountSessionLearningStorageContext {
       const original = child().scope
       return {
         ...original,
@@ -3917,7 +3956,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
 
   test('caixa canônica da equipe separa UUID adulto/criança, escopo e lifecycle sem cerca do criador', async () => {
     const f = await teamInboxFixture(),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: f.c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: f.c.profileId,
+      },
       adultReceipt = await f.learner.post(
         adult,
         conversationScope,
@@ -4294,7 +4336,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   test('leitura em lote da equipe separa namespaces UUIDigual e ignora cerca do criador para criança', async () => {
     const f = await teamInboxFixture(),
       g = teamReadFixture(f),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: f.c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: f.c.profileId,
+      },
       adultReceipt = await f.learner.post(
         adult,
         conversationScope,
@@ -5006,7 +5051,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   test('conversa canônica distingue criança, adulto e responsável no Kids com o mesmo UUID real', async () => {
     const c = child(true),
       repo = conversations(),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       childReceipt = await repo.post(
         c.scope,
         conversationScope,
@@ -5606,8 +5654,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       expect(await held`select 1 as alive`).toMatchObject([{ alive: 1 }])
       await held.end({ timeout: 2 })
       expect(await pending).toBeNull()
-      const [row] =
-        await authority`select count(*)::int as count from pg_stat_activity where datname=${ownedName}`
+      const [row] = await authority`select count(*)::int as count from pg_stat_activity
+        where datname=${ownedName} and backend_type='client backend'`
       expect(row?.count).toBe(0)
       const reopened = await openKidsJourneyTestDatabase(url.toString(), 0)
       await reopened.close()
@@ -5680,7 +5728,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       upgrade = null
       await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString())
-      expect(await snapshot(upgrade)).toEqual(before)
+      expect(await snapshot(upgrade)).toEqual(withAudienceThreadKey(before))
       await new DrizzleTeacherThreadRepository(upgrade.db).setWorkflowStatus(threadId, 'resolved')
       expect(
         await upgrade.sql`select workflow_status from members.teacher_threads where id=${threadId}`,
@@ -5790,7 +5838,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           ),
         ),
       ).toBeInstanceOf(ConversationSourceUnavailableError)
-      expect(await snapshot(upgrade)).toEqual(before)
+      expect(await snapshot(upgrade)).toEqual(withAudienceThreadKey(before))
       expect(await upgrade.db.select().from(learningConversations)).toHaveLength(0)
       expect(await upgrade.db.select().from(learningConversationMessages)).toHaveLength(0)
       expect(await upgrade.db.select().from(canonicalLearnerProfiles)).toHaveLength(0)
@@ -5852,7 +5900,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     )
     // Os escritores nativos já gravam os prêmios e badges atomicamente. Uma
     // conclusão adulta real mantém o sentinela de XP distinto no mesmo UUID.
-    const adultScope: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+    const adultScope: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       adultLesson = await serverLesson(adult.lessonId)
     await preferences().setPalette(adultScope, 'green')
     await nativeSections().checkAction(adultScope, adultLesson, {
@@ -5891,7 +5942,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       submissionsCount: 1,
       week: { xpEarned: 10, lessonsCompleted: 1, badgesUnlocked: 2, submissionsSubmitted: 1 },
     })
-    expect(view.journey.journey.earned.level).toBe('coder')
     // Child delivery history survives a subsequent catalogue-audience change.
     await current()
       .db.update(courses)
@@ -5937,6 +5987,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         },
       },
       reader: new DrizzleGuardianDashboardReader(current().db, clock),
+      tracks: { forChild: async () => CHILD_TRACKS },
       clock,
     })
     const view = await service.execute(selection.actor, c.profileId)
@@ -6010,13 +6061,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await sectionFixture()
     await preferences().setPalette(c.scope, 'green')
     await seedGuardianDashboardJourney(c)
-    await current().db.insert(lessonCompletions).values({
-      id: randomUUID(),
-      userId: c.profileId,
-      lessonId: fixture.lessonId,
-      courseId: fixture.courseId,
-      completedAt: clock(),
-    })
+    await current()
+      .db.insert(lessonCompletions)
+      .values({
+        id: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        lessonId: fixture.lessonId,
+        courseId: fixture.courseId,
+        completedAt: clock(),
+      })
     expect(
       await rejected(() =>
         new DrizzleGuardianDashboardReader(current().db, clock).read(guardianSelection(c)),
@@ -6154,6 +6208,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
     const rows = Array.from({ length: 2000 }, (_, index): typeof lessonEvidence.$inferInsert => ({
       id: randomUUID(),
+      subjectKind: 'learner_profile' as const,
       userId: c.profileId,
       accountId: c.creator,
       lessonId: fixture.lessonId,
@@ -6171,6 +6226,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(lessonEvidence)
       .values({
         id: randomUUID(),
+        subjectKind: 'learner_profile' as const,
         userId: c.profileId,
         accountId: c.creator,
         lessonId: fixture.lessonId,
@@ -6467,7 +6523,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
 
   test('adulto e criança com mesmo UUID conservam preferências independentes', async () => {
     const c = child(true),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       repo = preferences()
     await repo.setPalette(adult, 'pink')
     await repo.setPalette(c.scope, 'green')
@@ -6493,7 +6552,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await current()
       .db.insert(accountDeletionFences)
       .values({ accountId: c.creator, createdAt: clock() })
-    const adult: LearningStorageContext = { kind: 'adult_account', accountId: c.creator }
+    const adult: AccountSessionLearningStorageContext = {
+      kind: 'adult_account',
+      accountId: c.creator,
+    }
     expect(await rejected(() => repo.setPalette(adult, 'orange'))).toBeInstanceOf(ForbiddenError)
     expect(await rejected(() => repo.getPalette(adult))).toBeInstanceOf(ForbiddenError)
     await repo.setPalette(c.scope, 'teal')
@@ -6512,7 +6574,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   test('cerca infantil terminal não fecha a identidade adulta com UUID igual', async () => {
     const c = child(true),
       repo = preferences(),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      }
     await repo.setPalette(c.scope, 'green')
     await repo.setPalette(adult, 'pink')
     await current()
@@ -6837,7 +6902,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const preview = {
       preview: true,
       storage: {
-        resolve: async (): Promise<LearningStorageContext> => ({
+        resolve: async (): Promise<AccountSessionLearningStorageContext> => ({
           kind: 'adult_account',
           accountId,
         }),
@@ -7447,13 +7512,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await sectionFixture(),
       reader = new DrizzleLearningCourseProgressReader(current().db, clock)
-    await current().db.insert(lessonNavigation).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      lessonId: fixture.lessonId,
-      sectionId: fixture.sectionId,
-      updatedAt: clock(),
-    })
+    await current()
+      .db.insert(lessonNavigation)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        lessonId: fixture.lessonId,
+        sectionId: fixture.sectionId,
+        updatedAt: clock(),
+      })
     expect(await rejected(() => reader.read(c.scope, fixture.courseId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -7493,13 +7561,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.update(lessons)
       .set({ courseId: known.courseId, moduleId: known.lesson.moduleId, sortOrder: 1 })
       .where(eq(lessons.id, unknown.lessonId))
-    await current().db.insert(lessonNavigation).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      lessonId: unknown.lessonId,
-      sectionId: unknown.sectionId,
-      updatedAt: clock(),
-    })
+    await current()
+      .db.insert(lessonNavigation)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        lessonId: unknown.lessonId,
+        sectionId: unknown.sectionId,
+        updatedAt: clock(),
+      })
     expect(await rejected(() => reader.read(c.scope, known.courseId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -7523,7 +7594,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       adult = await sectionFixture('adult'),
       reader = new DrizzleLearningCourseProgressReader(current().db, clock),
       states = new DrizzleLearningLessonStateRepository(current().db, clock),
-      account: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+      account: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      }
     await states.complete(c.scope, kids.lessonId, kids.publication)
     await states.savePosition(account, adult.lessonId, 13, adult.publication)
     expect((await reader.read(c.scope, kids.courseId)).completedLessons).toBe(1)
@@ -7724,7 +7798,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       childLesson = await sectionFixture(),
       adultLesson = await sectionFixture('adult'),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       repo = new DrizzleLearningLessonStateRepository(current().db, clock)
     await repo.savePosition(c.scope, childLesson.lessonId, 12, childLesson.publication)
     await repo.complete(c.scope, childLesson.lessonId, childLesson.publication)
@@ -7766,11 +7843,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     if (kind === 'completion')
       await current()
         .db.insert(lessonCompletions)
-        .values({ ...coordinates, completedAt: clock() })
+        .values({ ...coordinates, subjectKind: 'learner_profile', completedAt: clock() })
     else
       await current()
         .db.insert(lessonProgress)
-        .values({ ...coordinates, positionSeconds: 17, updatedAt: clock() })
+        .values({
+          ...coordinates,
+          subjectKind: 'learner_profile',
+          positionSeconds: 17,
+          updatedAt: clock(),
+        })
     expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -8304,17 +8386,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await quizFixture(),
       repo = new DrizzleLearningQuizAttemptRepository(current().db, clock)
     const command = fixture.command()
-    await current().db.insert(quizAttempts).values({
-      id: command.id,
-      userId: c.profileId,
-      lessonId: fixture.lessonId,
-      courseId: fixture.courseId,
-      blockId: fixture.blockId,
-      answers: command.answers,
-      score: command.score,
-      passed: command.passed,
-      createdAt: clock(),
-    })
+    await current()
+      .db.insert(quizAttempts)
+      .values({
+        id: command.id,
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        lessonId: fixture.lessonId,
+        courseId: fixture.courseId,
+        blockId: fixture.blockId,
+        answers: command.answers,
+        score: command.score,
+        passed: command.passed,
+        createdAt: clock(),
+      })
     expect(await rejected(() => repo.summarize(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -8342,17 +8427,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       accountId = randomUUID(),
       command = fixture.command(),
       repo = new DrizzleQuizAttemptRepository(current().db)
-    await current().db.insert(lessonEvidence).values({
-      id: command.id,
-      userId: randomUUID(),
-      accountId: randomUUID(),
-      lessonId: fixture.lessonId,
-      blockId: null,
-      kind: 'platform_action',
-      revision: fixture.revision,
-      payload: {},
-      createdAt: clock(),
-    })
+    await current()
+      .db.insert(lessonEvidence)
+      .values({
+        id: command.id,
+        subjectKind: 'learner_profile' as const,
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        lessonId: fixture.lessonId,
+        blockId: null,
+        kind: 'platform_action',
+        revision: fixture.revision,
+        payload: {},
+        createdAt: clock(),
+      })
     expect(
       await rejected(() =>
         repo.save(
@@ -8422,7 +8510,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       fixture = await quizFixture(),
       adultFixture = await quizFixture('adult'),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       repo = new DrizzleLearningQuizAttemptRepository(current().db, clock)
     await repo.save(c.scope, fixture.command(), fixture.publication)
     await repo.save(adult, adultFixture.command(true), adultFixture.publication)
@@ -8683,12 +8774,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await studioBindingFixture()
     await current().db.insert(studioLessonBaselines).values(fixture.baseline)
-    await current().db.insert(studioLessonBindings).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      blockId: fixture.blockId,
-      baselineId: fixture.baseline.id,
-    })
+    await current()
+      .db.insert(studioLessonBindings)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        blockId: fixture.blockId,
+        baselineId: fixture.baseline.id,
+      })
     expect(
       await rejected(() => fixture.repo.prepare(c.scope, fixture.block, fixture.publication)),
     ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
@@ -9207,7 +9301,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     c: ReturnType<typeof child>,
     fixture: Awaited<ReturnType<typeof submissionFixture>>,
     origin = c.creator,
-    context: LearningStorageContext = c.scope,
+    context: AccountSessionLearningStorageContext = c.scope,
   ) {
     const command = galleryCommand(c, fixture)
     await new DrizzleLearningGalleryCopyRepository(current().db, clock).reserve(
@@ -9653,7 +9747,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       fixture = await submissionFixture(),
       repo = new DrizzleLearningSubmissionRepository(current().db, clock),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      }
     await repo.save(c.scope, fixture.command(), fixture.publication)
     await current()
       .db.update(courses)
@@ -9820,9 +9917,17 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       adultFixture = await submissionFixture('studio', 'adult'),
       fixture = await submissionFixture(),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       first = await galleryFixture(c, adultFixture, c.creator, adult)
-    const seedPending = async (blockId: string, count: number, snapshot: GallerySubmission) => {
+    const seedPending = async (
+      subjectKind: 'adult_account' | 'learner_profile',
+      blockId: string,
+      count: number,
+      snapshot: GallerySubmission,
+    ) => {
       await current()
         .db.insert(galleryCopyAttempts)
         .values(
@@ -9831,6 +9936,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               requestId = randomUUID()
             return {
               generation,
+              subjectKind,
               userId: c.profileId,
               accountId: c.creator,
               blockId,
@@ -9850,9 +9956,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           }),
         )
     }
-    await seedPending(adultFixture.blockId, 127, first.project)
+    await seedPending('adult_account', adultFixture.blockId, 127, first.project)
     const childCopy = await galleryFixture(c, fixture)
-    await seedPending(fixture.blockId, 127, childCopy.project)
+    await seedPending('learner_profile', fixture.blockId, 127, childCopy.project)
     const generation = randomUUID(),
       repo = new DrizzleLearningGalleryCopyRepository(current().db, clock)
     const failure = await rejected(() =>
@@ -9887,6 +9993,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(galleryCopyAttempts)
       .values({
         generation: randomUUID(),
+        subjectKind: 'learner_profile' as const,
         userId: c.profileId,
         accountId: c.creator,
         blockId: other.blockId,
@@ -10022,7 +10129,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       childCourse = await certificateFixture(),
       adultCourse = await certificateFixture('adult'),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       repo = new DrizzleLearningCertificateRepository(current().db, clock)
     const childCertificate = await repo.issue(c.scope, childCourse.command()),
       adultCertificate = await repo.issue(adult, adultCourse.command())
@@ -10201,7 +10311,14 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
             client.sql`update members.certificates_issued set subject_kind='payer' where id=${id}`,
         ),
       ).toHaveProperty('code', '23514')
-      expect(await new DrizzleCertificateRepository(upgrade.db).findById(id)).toMatchObject({
+      // The contemporary reader requires the full additive schema, not only migration 0189.
+      // First prove 0189 preserved bytes above, then upgrade this same legacy row through HEAD.
+      await upgrade.close()
+      upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      upgrade = await openKidsJourneyTestDatabase(url.toString())
+      const upgraded = upgrade
+      expect(await new DrizzleCertificateRepository(upgraded.db).findById(id)).toMatchObject({
         id,
         serial,
         courseTitle: 'Título anterior',
@@ -10209,7 +10326,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       })
       expect(
         await rejected(() =>
-          new DrizzleLearningCertificateRepository(client.db, clock).find(c.scope, courseId),
+          new DrizzleLearningCertificateRepository(upgraded.db, clock).find(c.scope, courseId),
         ),
       ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     } finally {
@@ -10249,7 +10366,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
 
   test('aparência separa UUID adulto/infantil e não usa o autorizador para corrigir proveniência divergente', async () => {
     const c = child(true),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      },
       repo = new DrizzleLearningAppearanceReader(current().db, clock),
       avatars = new DrizzleAvatarRepository(current().db),
       rooms = new DrizzleRoomRepository(current().db),
@@ -10358,7 +10478,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       fixture = await submissionFixture(),
       repo = new DrizzleLearningLessonDraftReader(current().db, clock),
-      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+      adult: AccountSessionLearningStorageContext = {
+        kind: 'adult_account',
+        accountId: c.profileId,
+      }
     await current()
       .db.insert(creations)
       .values(
@@ -10562,12 +10685,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const [control] = await current().db.select().from(conversationSourceControls)
     if (control?.mode !== 'canonical')
       await activateEmptyConversationSourceFixture(current().db, clock)
-    if (
-      !(
-        await current().db.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
-      )[0]
-    )
-      await publishKidsSeedForTest(current().db)
     const c = child(true),
       fixture = await submissionFixture('pinta'),
       itemId = randomUUID(),
@@ -10667,11 +10784,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               throw new Error('Study não consulta sessão adulta.')
             },
           },
-          parent: {
-            read: async () => {
-              throw new Error('Study não consulta sessão parental.')
-            },
-          },
         }),
         courses: coursesRepo,
         decisions,
@@ -10680,11 +10792,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         legacy: {
           requireById: async () => {
             throw new Error('Não há matrícula virtual na entrega nativa.')
-          },
-        },
-        journey: {
-          courseState: async () => {
-            throw new Error('Concessão do curso dispensa a Jornada.')
           },
         },
         live: {
@@ -10704,8 +10811,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         courses: coursesRepo,
         sections,
         execution: {
-          authorizeLesson: (request, lessonId, action, slug) =>
-            authorization.lesson(request.actor, request.storage, lessonId, action, slug),
+          authorizeLesson: (request, lessonId, action, slug) => {
+            if (isSchoolLearningExecutionRequest(request))
+              throw new Error('This fixture only provides account-session authority.')
+            return authorization.lesson(request.actor, request.storage, lessonId, action, slug)
+          },
         },
         learner: {
           resolve: async (actor) => {
@@ -11075,11 +11185,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               throw new Error('Study não consulta sessão adulta.')
             },
           },
-          parent: {
-            read: async () => {
-              throw new Error('Study não consulta sessão parental.')
-            },
-          },
         }),
         courses: new DrizzleCourseRepository(current().db),
         decisions,
@@ -11093,11 +11198,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         legacy: {
           requireById: async () => {
             throw new Error('A vaga não usa matrícula fictícia.')
-          },
-        },
-        journey: {
-          courseState: async () => {
-            throw new Error('Jornada não concede vaga ao vivo.')
           },
         },
         preview: {
@@ -11619,7 +11719,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
       courses: catalogue,
       entitlements,
-      journey: new KidsJourneyQueryService(journey),
+      kidsRegistry: { owners: (ids) => journey.listOwners(ids) },
       shadow: { observeRecordedCourse: () => {} },
       clock,
     })
@@ -11757,13 +11857,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         updatedAt: clock(),
       })
     await current().db.insert(studioLessonBaselines).values(baseline)
-    await current().db.insert(studioLessonBindings).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      blockId: fixture.blockId,
-      baselineId: baseline.id,
-      workspaceId,
-    })
+    await current()
+      .db.insert(studioLessonBindings)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        blockId: fixture.blockId,
+        baselineId: baseline.id,
+        workspaceId,
+      })
     // Classificação explícita já qualificada da ligação histórica; GET não produz binding nem identidade.
     await current().db.insert(learningLessonSubjects).values({
       subjectId: c.profileId,
@@ -11881,12 +11984,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   })
 
   test('composição E1 preserva matrícula V1 factual C e guarda navegação/resposta/tentativa na origem A com B e C', async () => {
-    if (
-      !(
-        await current().db.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
-      )[0]
-    )
-      await publishKidsSeedForTest(current().db)
     const c = child(),
       fixture = await nativeActivityFixture(),
       rights = new DrizzleAccessRightsRepository(current().db),
@@ -11951,11 +12048,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
             throw new Error('Study não consulta sessão adulta.')
           },
         },
-        parent: {
-          read: async () => {
-            throw new Error('Study não consulta sessão parental.')
-          },
-        },
         lifecycle: lifecycleFixture,
         recorded: await recordedAccessFixture(
           c.scope,
@@ -11974,11 +12066,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         legacyAccess: {
           requireById: async () => {
             throw new Error('Licença positiva não inventa matrícula legada')
-          },
-        },
-        journey: {
-          courseState: async () => {
-            throw new Error('Concessão específica não depende da Jornada')
           },
         },
         sections: nativeSections(),
@@ -12916,6 +13003,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await current()
       .db.insert(lessonSectionProgress)
       .values({
+        subjectKind: 'learner_profile' as const,
         userId: c.profileId,
         accountId: randomUUID(),
         lessonId: kids.lessonId,
@@ -12970,22 +13058,28 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         fixture.sectionId,
       )
     if (kind === 'completion')
-      await current().db.insert(lessonCompletions).values({
-        id: randomUUID(),
-        userId: c.profileId,
-        lessonId: fixture.lessonId,
-        courseId: fixture.courseId,
-        completedAt: clock(),
-      })
+      await current()
+        .db.insert(lessonCompletions)
+        .values({
+          id: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+          userId: c.profileId,
+          lessonId: fixture.lessonId,
+          courseId: fixture.courseId,
+          completedAt: clock(),
+        })
     if (kind === 'watched')
-      await current().db.insert(lessonProgress).values({
-        id: randomUUID(),
-        userId: c.profileId,
-        lessonId: fixture.lessonId,
-        courseId: fixture.courseId,
-        positionSeconds: 20,
-        updatedAt: clock(),
-      })
+      await current()
+        .db.insert(lessonProgress)
+        .values({
+          id: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+          userId: c.profileId,
+          lessonId: fixture.lessonId,
+          courseId: fixture.courseId,
+          positionSeconds: 20,
+          updatedAt: clock(),
+        })
     expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -13230,7 +13324,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   ] as const)('janela comercial %s vence durante INSERT sem renovar Auth ou conservar efeito', async (kind) => {
     const c = child(),
       accountId = randomUUID(),
-      context: LearningStorageContext = {
+      context: AccountSessionLearningStorageContext = {
         ...(kind === 'adult_account' ? { kind, accountId } : c.scope),
         executionWindow: {
           checkedAt: new Date(base).toISOString(),

@@ -17,13 +17,17 @@ export function freeToolActorFixture(input: {
   payer?: string | null
   role?: UserRole
   leaseMs?: number
+  allocationRequired?: boolean
+  /** Virada, lote V5: a mesma sessão em fontes novas (cada fonte vale 2 s). */
+  sessionId?: string
+  familyId?: string
 }) {
   const now = input.clock().getTime(),
     id = input.subjectId ?? randomUUID(),
     creator = input.creator ?? randomUUID(),
     authorizer = input.authorizer ?? randomUUID(),
-    sessionId = randomUUID(),
-    familyId = randomUUID(),
+    sessionId = input.sessionId ?? randomUUID(),
+    familyId = input.familyId ?? randomUUID(),
     checkedAt = new Date(now).toISOString(),
     validUntil = new Date(now + (input.leaseMs ?? 2000)).toISOString(),
     createdAt = '2020-01-01T00:00:00.123456Z',
@@ -120,7 +124,9 @@ export function freeToolActorFixture(input: {
         identity,
         authorizationVersion: 1,
         family: { familyId, legacyAccountId: payer },
-        financialOrigin: { kind: 'family_legacy', familyId, accountId: payer },
+        financialOrigin: input.allocationRequired
+          ? { kind: 'profile_allocation', familyId, accountId: null }
+          : { kind: 'family_legacy', familyId, accountId: payer },
         checkedAt,
         validUntil,
       },
