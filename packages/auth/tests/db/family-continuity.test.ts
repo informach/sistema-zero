@@ -30,6 +30,7 @@ import {
   FamilyAuthorityUnavailableError,
 } from '../../src/domain/family/family.errors'
 import { AdultRemovalSoleGuardianError } from '../../src/domain/user/adult-removal-case.errors'
+import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
@@ -1383,6 +1384,63 @@ describe.skipIf(!url)(
       expect(await after.delegate(s.owner, { ...delegation, permissions: [] })).toEqual({
         version: 1,
       })
+    })
+
+    test('escopo de recurso reconhece o titular regular após25 sem usar guarda ou liberar outra identidade', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const db = fixture.connection.db
+      const storage = new DrizzleLearnerStorageRepository(db, () => new Date())
+      const carrier = {
+        userId: s.owner.userId,
+        profileId: s.profile.id,
+        sessionId: s.owner.sessionId,
+      }
+      const scope = await storage.read(carrier)
+      if (scope.state !== 'resolved') throw new Error('Identidade própria ausente.')
+      const [profile] = await db.select().from(profiles).where(eq(profiles.id, s.profile.id))
+      if (!profile?.familyId) throw new Error('Família sintética ausente.')
+      await db
+        .update(familyAccounts)
+        .set({ state: 'closed', principalUserId: null })
+        .where(eq(familyAccounts.id, profile.familyId))
+      const today = saoPauloDayKey(new Date())
+      await db
+        .update(profiles)
+        .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
+        .where(eq(profiles.id, s.profile.id))
+      const access = new DrizzleAccessIdentityRepository(db, new DrizzleStudyAccessRepository(db))
+      const request = {
+        actor: scope.verifiedActor,
+        profileId: s.profile.id,
+        action: 'read' as const,
+      }
+      expect(await access.scope(request, new Date())).toMatchObject({
+        actorAllowed: true,
+        admission: 'ready',
+        authorizationVersion: 1,
+      })
+      expect(await access.scope({ ...request, action: 'edit' }, new Date())).toMatchObject({
+        actorAllowed: true,
+      })
+      for (const action of ['manage', 'mediate'] as const)
+        expect(await access.scope({ ...request, action }, new Date())).toMatchObject({
+          actorAllowed: false,
+        })
+      expect(await access.scope({ ...request, profileId: randomUUID() }, new Date())).toMatchObject(
+        { actorAllowed: false },
+      )
+      expect(
+        await access.scope(
+          { ...request, actor: { ...request.actor, familyId: randomUUID() } },
+          new Date(),
+        ),
+      ).toMatchObject({ actorAllowed: false })
+      await db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, carrier.sessionId))
+      expect(await access.scope(request, new Date())).toMatchObject({ actorAllowed: false })
     })
 
     test('o titular emite e resgata estudo próprio; fim da família não troca autoria nem revoga identidade', async () => {
