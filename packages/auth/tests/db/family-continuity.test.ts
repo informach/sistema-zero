@@ -16,6 +16,7 @@ import {
   FAMILY_DEPENDENCY_FACTS_PATH,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryPageSchema,
+  FamilyDependencyFactsSchema,
   familyContinuityMilestones,
 } from '@sistemazero/core/family-continuity'
 import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
@@ -154,7 +155,7 @@ describe.skipIf(!url)(
       await db.update(profiles).set({ birthDate }).where(eq(profiles.id, s.profile.id))
       await db
         .update(profileGuardians)
-        .set({ permissions: [] })
+        .set({ state: 'revoked', endsAt: new Date() })
         .where(eq(profileGuardians.profileId, s.profile.id))
       const readAt = (now: Date) => {
         const request = {
@@ -170,13 +171,13 @@ describe.skipIf(!url)(
       const before = await readAt(new Date(Date.parse(boundary) - 500)),
         after = await readAt(new Date(boundary)),
         [profile] = await db.select().from(profiles).where(eq(profiles.id, s.profile.id))
-      expect(profile?.familyId).not.toBeNull()
+      if (!profile?.familyId) throw new Error('Família sintética ausente.')
       expect(before.records).toEqual([
         {
           state: 'known',
           profileId: s.profile.id,
-          familyId: profile?.familyId,
-          profileAgeVersion: profile?.ageVersion,
+          familyId: profile.familyId,
+          profileAgeVersion: profile.ageVersion,
           dependentUntil: boundary,
         },
         { state: 'unknown', profileId: absent },
@@ -231,7 +232,7 @@ describe.skipIf(!url)(
       const result = await send(trusted)
       expect(result.status).toBe(200)
       expect(result.headers.get('cache-control')).toBe('private, no-store')
-      expect((await result.json()).records).toMatchObject([
+      expect(FamilyDependencyFactsSchema.parse(await result.json()).records).toMatchObject([
         { profileId: s.profile.id, state: 'known' },
       ])
       for (const headers of [
