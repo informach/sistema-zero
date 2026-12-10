@@ -4,6 +4,7 @@ import {
   FAMILY_CONTINUITY_POLICY_VERSION,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityInvitationCommandSchema,
+  FamilyContinuityWithdrawCommandSchema,
 } from './index'
 
 const profileId = '11111111-1111-4111-8111-111111111111'
@@ -53,4 +54,16 @@ test('delegação pode ser retirada e não transfere consentimentos, exclusão o
     expect(AdultLearnerDelegationCommandSchema.safeParse({ ...command, permissions }).success).toBe(
       false,
     )
+})
+
+test('retirar convite seleciona perfil e convite sem aceitar uma identidade informada pelo navegador', () => {
+  const command = { profileId, invitationId: guardianUserId }
+  expect(FamilyContinuityWithdrawCommandSchema.safeParse(command).success).toBe(true)
+  expect(
+    FamilyContinuityWithdrawCommandSchema.safeParse({ ...command, confirmerUserId: guardianUserId })
+      .success,
+  ).toBe(false)
+  expect(
+    FamilyContinuityWithdrawCommandSchema.safeParse({ ...command, invitationId: '' }).success,
+  ).toBe(false)
 })

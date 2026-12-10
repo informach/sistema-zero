@@ -12,6 +12,8 @@ import {
   type FamilyContinuityInvitationCommand,
   FamilyContinuityInvitationCommandSchema,
   FamilyContinuityInvitationViewSchema,
+  type FamilyContinuityWithdrawCommand,
+  FamilyContinuityWithdrawCommandSchema,
   familyContinuityMilestones,
   familyDependentStage,
 } from '@sistemazero/core/family-continuity'
@@ -31,7 +33,11 @@ import { lockActiveAccounts } from './account-deletion-state'
 import { readAdultLearnerStudyScope } from './adult-learner-study-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
-import { withCurrentParentCommand } from './parent-session-state'
+import {
+  guardianSessionState,
+  verifyGuardianSessionRow,
+  withCurrentParentCommand,
+} from './parent-session-state'
 import { readContinuityConfirmer } from './profile-continuity-confirmer'
 import {
   auditLogs,
@@ -53,7 +59,12 @@ const unavailable = () =>
   new ValidationError(
     'Não foi possível confirmar este vínculo. Confira o convite ou peça ajuda para recuperar seu perfil.',
   )
-const ownershipView = (row: typeof profileAdultOwners.$inferSelect) =>
+const ownershipView = (
+  row: Pick<
+    typeof profileAdultOwners.$inferSelect,
+    'profileId' | 'userId' | 'confirmedAt' | 'version'
+  >,
+) =>
   AdultLearnerOwnershipSchema.parse({
     profileId: row.profileId,
     userId: row.userId,
@@ -84,6 +95,100 @@ export class DrizzleFamilyContinuityRepository implements FamilyContinuityReposi
   ) {
     if (!Number.isSafeInteger(contactProof.maxAttempts) || contactProof.maxAttempts < 1)
       throw new Error('Teto OTP inválido.')
+  }
+
+  /** Descoberta do próprio vínculo. Não expõe titulares a quem só foi responsável. */
+  async readOwn(actor: RegularSessionActor) {
+    const started = this.clock()
+    if (!Number.isFinite(started.getTime())) throw new FamilyAuthorityUnavailableError()
+    const carrier = guardianSessionState(this.db, started)
+    const [row] = await this.db
+      .select({
+        session: carrier.columns,
+        ownership: {
+          profileId: profileAdultOwners.profileId,
+          userId: profileAdultOwners.userId,
+          confirmedAt: profileAdultOwners.confirmedAt,
+          version: profileAdultOwners.version,
+        },
+      })
+      .from(refreshTokenFamilies)
+      .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
+      .leftJoin(
+        profileAdultOwners,
+        and(eq(profileAdultOwners.userId, users.id), lte(profileAdultOwners.confirmedAt, started)),
+      )
+      .where(
+        and(
+          eq(refreshTokenFamilies.id, actor.sessionId),
+          eq(refreshTokenFamilies.userId, actor.userId),
+          carrier.predicate,
+        ),
+      )
+      .limit(1)
+    const session = row ? verifyGuardianSessionRow(row.session) : null
+    if (!session || session.authenticatedAt > Math.floor(started.getTime() / 1000))
+      throw new UnauthorizedError('Entre novamente na sua conta.')
+    const completed = this.clock().getTime()
+    if (
+      !Number.isFinite(completed) ||
+      completed < started.getTime() ||
+      completed >= Math.min(started.getTime() + 2000, session.expiresAt.getTime())
+    )
+      throw new FamilyAuthorityUnavailableError()
+    return row?.ownership ? ownershipView(row.ownership) : null
+  }
+
+  withdraw(actor: RegularSessionActor, raw: FamilyContinuityWithdrawCommand) {
+    const command = FamilyContinuityWithdrawCommandSchema.parse(raw)
+    return this.command(
+      actor,
+      command.profileId,
+      [actor.userId],
+      true,
+      async (tx, profile, now, narrow) => {
+        const relationship = await readContinuityConfirmer(tx, actor.userId, profile.id, now)
+        if (!relationship) throw unavailable()
+        narrow(relationship.validUntil)
+        const [invitation] = await tx
+          .select()
+          .from(profileContinuityInvitations)
+          .where(
+            and(
+              eq(profileContinuityInvitations.id, command.invitationId),
+              eq(profileContinuityInvitations.profileId, profile.id),
+              eq(profileContinuityInvitations.confirmerUserId, actor.userId),
+            ),
+          )
+          .limit(1)
+          .for('update')
+        if (!invitation) throw unavailable()
+        if (invitation.state !== 'pending') return invitationView(invitation)
+        const [closed] = await tx
+          .update(profileContinuityInvitations)
+          .set({
+            state: invitation.expiresAt <= now ? 'expired' : 'withdrawn',
+            recipientEmail: null,
+          })
+          .where(
+            and(
+              eq(profileContinuityInvitations.id, invitation.id),
+              eq(profileContinuityInvitations.state, 'pending'),
+            ),
+          )
+          .returning()
+        if (!closed) throw unavailable()
+        await this.audit(
+          tx,
+          actor,
+          profile.id,
+          'profile.continuity.invitation_closed',
+          invitation.id,
+          now,
+        )
+        return invitationView(closed)
+      },
+    )
   }
 
   invite(actor: RegularSessionActor, raw: FamilyContinuityInvitationCommand) {

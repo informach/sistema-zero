@@ -6,10 +6,13 @@ import {
   FamilyContinuityClaimCommandSchema,
   familyContinuityMilestones,
 } from '@sistemazero/core/family-continuity'
+import { UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq } from 'drizzle-orm'
+import { Elysia } from 'elysia'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
+import { FamilyContinuityService } from '../../src/application/profiles/family-continuity.service'
 import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
 import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
@@ -30,6 +33,9 @@ import {
   studyCodes,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { familyContinuityRoutes } from '../../src/interfaces/http/routes/family-continuity.routes'
+import { silentLogger } from '../fakes/in-memory'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 
 const url = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -129,6 +135,11 @@ describe.skipIf(!url)(
         ownership: { profileId: s.profile.id, userId: s.owner.userId, version: 1 },
       })
       expect(await s.repository.claim(s.owner, s.claim)).toEqual(accepted)
+      expect(await s.repository.readOwn(s.owner)).toEqual(
+        accepted.kind === 'claimed' ? accepted.ownership : null,
+      )
+      expect(await s.repository.readOwn(s.parent)).toBeNull()
+      expect(await s.repository.readOwn(stranger)).toBeNull()
       expect(
         await fixture.connection.db.select().from(profiles).where(eq(profiles.id, s.profile.id)),
       ).toEqual(before)
@@ -153,6 +164,13 @@ describe.skipIf(!url)(
           .from(profileAdultDelegations)
           .where(eq(profileAdultDelegations.profileId, s.profile.id)),
       ).toEqual([])
+      await fixture.connection.db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect(await rejectionOf(() => s.repository.readOwn(s.owner))).toBeInstanceOf(
+        UnauthorizedError,
+      )
     })
 
     test('tentativas erradas são confirmadas, travam o código e nunca criam titularidade', async () => {
@@ -174,6 +192,112 @@ describe.skipIf(!url)(
           .from(profileAdultOwners)
           .where(eq(profileAdultOwners.profileId, s.profile.id)),
       ).toEqual([])
+    })
+
+    test('HTTP real exige origem e Bearer próprios; o titular descobre o mesmo perfil sem expô-lo ao responsável', async () => {
+      const s = await setup()
+      const internalToken = 'origem-sintetica-continuidade'
+      const service = new FamilyContinuityService(
+        s.repository,
+        new DrizzleStudyAccessRepository(fixture.connection.db),
+      )
+      const app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({ code, error, logger: silentLogger })
+          set.status = result.status
+          return result.body
+        })
+        .use(familyContinuityRoutes({ service, tokenIssuer: fixture.tokenIssuer, internalToken }))
+      const call = (path: string, headers: Record<string, string>, body?: unknown) =>
+        app.handle(
+          new Request(`http://auth.local/auth/family-continuity/${path}`, {
+            method: body === undefined ? 'GET' : 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+          }),
+        )
+      const ownHeaders = {
+        authorization: `Bearer ${s.owner.tokens.accessToken}`,
+        'x-internal-token': internalToken,
+      }
+      const parentHeaders = {
+        authorization: `Bearer ${s.parent.tokens.accessToken}`,
+        'x-internal-token': internalToken,
+      }
+      expect(
+        (await call('own', { 'x-internal-token': internalToken, 'x-auth-user-id': s.owner.userId }))
+          .status,
+      ).toBe(401)
+      expect((await call('own', { authorization: ownHeaders.authorization })).status).toBe(401)
+      expect((await call('claim', ownHeaders, { ...s.claim, userId: s.owner.userId })).status).toBe(
+        400,
+      )
+      const [otp] = await fixture.connection.db
+        .select()
+        .from(otpCodes)
+        .where(eq(otpCodes.id, s.otpId))
+      expect(otp?.consumedAt).toBeNull()
+      const confirmed = await call('claim', ownHeaders, s.claim)
+      expect(confirmed.status).toBe(200)
+      expect(confirmed.headers.get('cache-control')).toBe('private, no-store')
+      expect(await confirmed.json()).toMatchObject({
+        profileId: s.profile.id,
+        userId: s.owner.userId,
+      })
+      expect(await (await call('own', ownHeaders)).json()).toMatchObject({
+        ownership: { profileId: s.profile.id, userId: s.owner.userId },
+      })
+      expect(await (await call('own', parentHeaders)).json()).toEqual({ ownership: null })
+      const code = await call('study-codes', ownHeaders, { profileId: s.profile.id })
+      expect(code.status).toBe(200)
+      expect((await code.json()).code).toMatch(/^[A-Z0-9]{5}-[A-Z0-9]{5}$/)
+      expect((await call('study-codes', parentHeaders, { profileId: s.profile.id })).status).toBe(
+        400,
+      )
+      await fixture.connection.db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect((await call('own', ownHeaders)).status).toBe(401)
+    })
+
+    test('retirar o convite impede o link antigo; nova confirmação nominal usa outro segredo sem duplicar titular', async () => {
+      const s = await setup()
+      const stranger = await fixture.session()
+      const command = { profileId: s.profile.id, invitationId: s.command.requestId }
+      expect(await rejectionOf(() => s.repository.withdraw(stranger, command))).toBeInstanceOf(
+        ValidationError,
+      )
+      const closed = await s.repository.withdraw(s.parent, command)
+      expect(closed).toMatchObject({ state: 'withdrawn', token: null })
+      expect(await s.repository.withdraw(s.parent, command)).toEqual(closed)
+      expect(await rejectionOf(() => s.repository.claim(s.owner, s.claim))).toBeInstanceOf(
+        ValidationError,
+      )
+      const [otp] = await fixture.connection.db
+        .select()
+        .from(otpCodes)
+        .where(eq(otpCodes.id, s.otpId))
+      expect(otp?.consumedAt).toBeNull()
+      const [invitation] = await fixture.connection.db
+        .select()
+        .from(profileContinuityInvitations)
+        .where(eq(profileContinuityInvitations.id, command.invitationId))
+      expect(invitation?.recipientEmail).toBeNull()
+      const next = await s.repository.invite(s.parent, { ...s.command, requestId: randomUUID() })
+      if (!next.token) throw new Error('Nova confirmação precisa de segredo novo.')
+      expect(next.token).not.toBe(s.invitation.token)
+      expect(await s.repository.claim(s.owner, { ...s.claim, token: next.token })).toMatchObject({
+        kind: 'claimed',
+        ownership: { profileId: s.profile.id, userId: s.owner.userId },
+      })
+      expect(
+        await s.repository.withdraw(s.parent, { ...command, invitationId: next.requestId }),
+      ).toMatchObject({ state: 'completed', token: null })
+      expect(await s.repository.readOwn(s.owner)).toMatchObject({
+        profileId: s.profile.id,
+        userId: s.owner.userId,
+      })
     })
 
     test('delegação nasce apenas por escolha do titular, expira aos 25 e retirada recusa replay antigo', async () => {

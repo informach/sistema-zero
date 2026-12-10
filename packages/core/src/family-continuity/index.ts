@@ -31,6 +31,16 @@ export type FamilyContinuityInvitationCommand = z.infer<
   typeof FamilyContinuityInvitationCommandSchema
 >
 
+export const FamilyContinuityWithdrawCommandSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  invitationId: IdentityUuidSchema,
+})
+export type FamilyContinuityWithdrawCommand = z.infer<typeof FamilyContinuityWithdrawCommandSchema>
+
+export const FamilyContinuityStudyCodeCommandSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+})
+
 export const FamilyContinuityClaimCommandSchema = z.strictObject({
   token: z.string().regex(/^[a-f0-9]{64}$/),
   code: z.string().regex(/^\d{6}$/),

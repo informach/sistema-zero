@@ -150,6 +150,7 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
   }
   return {
     connection,
+    tokenIssuer: issuer,
     account,
     session,
     guarded,

@@ -3,9 +3,10 @@ import {
   AdultLearnerDelegationCommandSchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityInvitationCommandSchema,
+  FamilyContinuityStudyCodeCommandSchema,
+  FamilyContinuityWithdrawCommandSchema,
 } from '@sistemazero/core/family-continuity'
 import { TooManyRequestsError, UnauthorizedError } from '@sistemazero/core/http'
-import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { guardianSessionFromClaims } from '../../domain/guardian-session/guardian-session-carrier'
 import { InvalidOtpError } from '../../domain/otp/otp.errors'
@@ -22,9 +23,20 @@ export class FamilyContinuityService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async createOwnStudyCode(claims: AccessTokenClaims, profileId: unknown) {
+  readOwn(claims: AccessTokenClaims) {
+    return this.repository.readOwn(this.actor(claims))
+  }
+
+  withdraw(claims: AccessTokenClaims, input: unknown) {
+    return this.repository.withdraw(
+      this.actor(claims),
+      FamilyContinuityWithdrawCommandSchema.parse(input),
+    )
+  }
+
+  async createOwnStudyCode(claims: AccessTokenClaims, input: unknown) {
     const actor = this.actor(claims)
-    const id = IdentityUuidSchema.parse(profileId)
+    const { profileId } = FamilyContinuityStudyCodeCommandSchema.parse(input)
     const now = this.clock()
     if (!(await this.studyAttempts.takeAttempt(sha256Hex(`issue:${actor.userId}`), now)))
       throw new TooManyRequestsError(600)
@@ -34,7 +46,7 @@ export class FamilyContinuityService {
       id: randomUUID(),
       codeHash: sha256Hex(code),
       accountUserId: actor.userId,
-      profileId: id,
+      profileId,
       label: 'Meu acesso',
       durationDays: 30,
       expiresAt,
