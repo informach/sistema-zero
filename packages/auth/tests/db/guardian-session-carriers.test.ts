@@ -37,6 +37,7 @@ import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleFamilyAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzleOwnParentSessionRepository } from '../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
 import {
@@ -333,7 +334,10 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       { actor, familyId: target.familyId, permission: 'manage_family' },
       at,
     )
-    const identity = new DrizzleAccessIdentityRepository(db, new DrizzleStudyAccessRepository(db))
+    const identity = new DrizzleAccessIdentityRepository(
+      db,
+      new DrizzleLearnerStorageRepository(db, () => at),
+    )
     const access = await Promise.all(
       (['read', 'export', 'assist', 'manage'] as const).map((action) =>
         identity.scope({ actor: adultActor(userId, sid), profileId: target.profileId, action }, at),
@@ -400,7 +404,7 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     // `mediate` segue fora do adulto.
     const identity = new DrizzleAccessIdentityRepository(
       current().db,
-      new DrizzleStudyAccessRepository(current().db),
+      new DrizzleLearnerStorageRepository(current().db, () => new Date()),
     )
     expect(
       (

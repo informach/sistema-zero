@@ -1039,7 +1039,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
 
   test('a origem comercial permanece escolar depois do resgate e do fim da matrícula; a ligação não reclassifica filho antigo', async () => {
     const origin = new DrizzleAccessIdentityRepository(conn.db, {
-      validateSession: async () => false,
+      read: async (actor) => ({ state: 'denied', actor }),
     })
     const school = await learner()
     expect((await origin.commercialProfile(school.profileId, new Date())).model).toBe(

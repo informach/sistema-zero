@@ -11389,7 +11389,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return new ReadAccessIdentityService(
       new DrizzleAccessIdentityRepository(
         current().db,
-        new DrizzleStudyAccessRepository(current().db),
+        new DrizzleLearnerStorageRepository(current().db, () => now),
       ),
       () => now,
     )
@@ -12593,7 +12593,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )
       const access = await new DrizzleAccessIdentityRepository(
         current().db,
-        new DrizzleStudyAccessRepository(current().db),
+        new DrizzleLearnerStorageRepository(current().db, () => now),
       ).scope(
         {
           actor: { ...actor(home.principalId), sessionId: session.sessionId },

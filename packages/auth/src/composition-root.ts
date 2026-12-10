@@ -297,6 +297,11 @@ export async function createApplication(env: Env): Promise<Application> {
       () => crypto.randomUUID(),
     ),
   )
+  const learnerStorageRepository = new DrizzleLearnerStorageRepository(
+    db,
+    () => new Date(),
+    supportChildView,
+  )
   const tokenIssuer = createJoseTokenIssuer({
     validateDesktopSession: (claims) =>
       claims.desktop
@@ -817,7 +822,7 @@ export async function createApplication(env: Env): Promise<Application> {
       () => new Date(),
     ),
     readAccessIdentity: new ReadAccessIdentityService(
-      new DrizzleAccessIdentityRepository(db, studyAccessRepository, supportChildView),
+      new DrizzleAccessIdentityRepository(db, learnerStorageRepository, supportChildView),
       () => new Date(),
     ),
     staffOperations: new StaffOperationsService(
@@ -841,9 +846,7 @@ export async function createApplication(env: Env): Promise<Application> {
     learnerProfileDetails: new LearnerProfileDetailsService(
       new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
     ),
-    learnerStorage: new ReadLearnerStorageService(
-      new DrizzleLearnerStorageRepository(db, () => new Date(), supportChildView),
-    ),
+    learnerStorage: new ReadLearnerStorageService(learnerStorageRepository),
     schoolLearningScope: new ReadSchoolLearningScopeService(
       new DrizzleSchoolLearningScopeRepository(db, () => new Date()),
       () => new Date(),

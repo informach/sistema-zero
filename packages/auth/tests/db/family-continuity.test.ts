@@ -1409,7 +1409,7 @@ describe.skipIf(!url)(
         .update(profiles)
         .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
         .where(eq(profiles.id, s.profile.id))
-      const access = new DrizzleAccessIdentityRepository(db, new DrizzleStudyAccessRepository(db))
+      const access = new DrizzleAccessIdentityRepository(db, storage)
       const request = {
         actor: scope.verifiedActor,
         profileId: s.profile.id,

@@ -8,7 +8,7 @@ import { ProfileCommercialOriginSchema } from '@sistemazero/core/profile-admissi
 import { type KidsSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, isNotNull, isNull, sql } from 'drizzle-orm'
 import type { AccessIdentityRepository } from '../../../domain/ports/access-identity-repository.port'
-import type { StudyAccessRepository } from '../../../domain/ports/study-access-repository.port'
+import type { LearnerStorageRepository } from '../../../domain/ports/learner-storage-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
@@ -20,8 +20,6 @@ import {
   institutionLearnerProfiles,
   profiles,
   refreshTokenFamilies,
-  studyDevices,
-  studyGrants,
   users,
 } from './schema'
 import { familyStudyStatePredicate } from './study-custody-state'
@@ -30,7 +28,7 @@ import { familyStudyStatePredicate } from './study-custody-state'
 export class DrizzleAccessIdentityRepository implements AccessIdentityRepository {
   constructor(
     private readonly db: Database,
-    private readonly study: Pick<StudyAccessRepository, 'validateSession'>,
+    private readonly learners: LearnerStorageRepository,
     /** Suporte na área da criança: a régua da sessão `kids.support` (operador, guarda, autorização). */
     private readonly support?: {
       validateSession(
@@ -60,7 +58,7 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
         return ProfileCommercialOriginSchema.parse({
           profileId,
           model:
-            !row || row.status !== 'active'
+            row?.status !== 'active'
               ? 'unavailable_profile'
               : row.allocated
                 ? 'profile_allocation'
@@ -156,8 +154,36 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
       return result()
     }
     if (actor.kind === 'service') return result()
-    // O aprendiz usa a família Kids do aluno; o adulto, o portador único da sessão do
-    // responsável (Kids adulto ou regular própria), avaliado no mesmo SQL da família.
+    if (actor.kind === 'learner') {
+      if (
+        actor.effectiveProfileId !== request.profileId ||
+        ['manage', 'mediate'].includes(request.action)
+      )
+        return result()
+      // A mesma fonte RR e limitada do armazenamento confirma estudo por aparelho ou
+      // titularidade na sessão regular. Nenhum contexto Kids ou guarda é fabricado.
+      const scope = await this.learners.read({
+        userId: actor.actorId,
+        profileId: request.profileId,
+        sessionId: actor.sessionId,
+      })
+      if (
+        scope.state !== 'resolved' ||
+        scope.verifiedActor.kind !== 'learner' ||
+        scope.verifiedActor.supportCaseId !== null ||
+        scope.verifiedActor.actorId !== actor.actorId ||
+        scope.verifiedActor.sessionId !== actor.sessionId ||
+        scope.verifiedActor.effectiveProfileId !== request.profileId ||
+        (actor.familyId !== null && actor.familyId !== scope.verifiedActor.familyId)
+      )
+        return result()
+      admission = 'ready'
+      version = scope.verifiedActor.authorizationVersion
+      until = Math.min(until, Date.parse(scope.validUntil))
+      allowed = true
+      return result()
+    }
+    // O responsável usa somente o portador regular próprio, avaliado na mesma família de sessão.
     const carrier = guardianSessionState(this.db, now)
     const [session] = await this.db
       .select({
@@ -181,11 +207,9 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
       )
       .limit(1)
     if (!session) return result()
-    const claim = parseKidsSessionClaim(session.session.kidsContext)
     const guardianSession =
       session.isGuardianCarrier === true ? verifyGuardianSessionRow(session.guardian) : null
-    const student = claim?.kind === 'student' && claim.sessionId === actor.sessionId ? claim : null
-    if (!student && guardianSession?.sessionId !== actor.sessionId) return result()
+    if (!guardianSession || guardianSession.sessionId !== actor.sessionId) return result()
     const [profileRow] = await this.db
       .select({ profile: profiles, hasGuardianHistory: profileHasGuardianHistory() })
       .from(profiles)
@@ -210,44 +234,19 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
     }
     admission = profile.admissionState
     version = session.userVersion + 1
-    until = Math.min(until, (guardianSession?.expiresAt ?? session.session.expiresAt).getTime())
-    if (actor.kind === 'learner') {
-      if (
-        actor.effectiveProfileId !== profile.id ||
-        !student ||
-        ['manage', 'mediate'].includes(request.action)
-      )
-        return result()
-      allowed = await this.study.validateSession(student, actor.actorId, profile.id, now)
-      if (!allowed) return result()
-      const [delegation] = await this.db
-        .select({ grantEnd: studyGrants.expiresAt, deviceEnd: studyDevices.expiresAt })
-        .from(studyGrants)
-        .innerJoin(studyDevices, eq(studyDevices.id, studyGrants.deviceId))
-        .where(and(eq(studyGrants.id, student.grantId), eq(studyDevices.id, student.deviceId)))
-        .limit(1)
-      if (!delegation) {
-        allowed = false
-        return result()
-      }
-      until = Math.min(until, delegation.grantEnd.getTime(), delegation.deviceEnd.getTime())
-    } else {
-      if (
-        actor.effectiveProfileId !== null ||
-        !guardianSession ||
-        guardianSession.authenticatedAt > Math.floor(now.getTime() / 1_000) ||
-        request.action === 'mediate'
-      )
-        return result()
-    }
+    until = Math.min(until, guardianSession.expiresAt.getTime())
+    if (
+      actor.effectiveProfileId !== null ||
+      guardianSession.authenticatedAt > Math.floor(now.getTime() / 1_000) ||
+      request.action === 'mediate'
+    )
+      return result()
     const permission: ProfileGuardianPermission =
-      actor.kind === 'learner'
-        ? 'organize_activities'
-        : request.action === 'read' || request.action === 'export'
-          ? 'read_progress'
-          : request.action === 'assist'
-            ? 'communicate'
-            : 'organize_activities'
+      request.action === 'read' || request.action === 'export'
+        ? 'read_progress'
+        : request.action === 'assist'
+          ? 'communicate'
+          : 'organize_activities'
     const guardian = await readGuardian(this.db, actor.actorId, profile.id, permission, now, false)
     if (guardian) {
       const [authority] = await this.db

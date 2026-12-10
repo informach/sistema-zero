@@ -422,7 +422,7 @@ export async function startP102Stack(configuredUrl: string) {
       .use(
         accessIdentityRoutes({
           service: new ReadAccessIdentityService(
-            new DrizzleAccessIdentityRepository(db, new DrizzleStudyAccessRepository(db)),
+            new DrizzleAccessIdentityRepository(db, new DrizzleLearnerStorageRepository(db, clock)),
             clock,
           ),
           internalToken: tokens.authInternal,
