@@ -22,8 +22,8 @@ import {
 
 /**
  * O Worker da sala local: a autoridade, a rede simulada e as previsões rodam aqui, longe da
- * página. No caminho normal, outro Worker supervisiona este calculador com o prazo
- * `kernelDeadlineMs` e o encerra inteiro se um passo travar. A página possui o supervisor.
+ * página. No caminho normal, outro Worker supervisiona este calculador com o limite do passo
+ * (`roomDeadlines.ts`) e o encerra inteiro se um passo travar. A página possui o supervisor.
  *
  * Depois de cada operação, a página recebe as vistas e um lote limitado por destinatário.
  * Não há stream paralelo: confirmações completas só saem na resposta do RPC supervisionado.

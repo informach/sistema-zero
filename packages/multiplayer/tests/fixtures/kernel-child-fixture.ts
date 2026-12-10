@@ -11,10 +11,13 @@ import {
 
 /**
  * Processo de kernel DE TESTE para os prazos do pool: abre a sala com o kernel real e, no passo,
- * ou trava (laço sem fim, como um WASM preso) ou responde dizendo que o trabalho passou de 100 ms.
+ * ou trava (laço sem fim, como um WASM preso) ou responde com um trabalho medido inventado:
+ * `slow` diz 150 ms em todo passo; `pause` diz 400 ms só no primeiro passo (a pausa isolada do
+ * WebKit em 09/12) e 2 ms nos outros; `ceiling` diz 1 500 ms no primeiro passo.
  * Só o teste do pool o usa; a produção roda `kernel-process.ts`.
  */
-export async function runFixtureChild(mode: 'hang' | 'slow' | 'garbage') {
+export async function runFixtureChild(mode: 'hang' | 'slow' | 'pause' | 'ceiling' | 'garbage') {
+  let steps = 0
   const [kernelPath, kernelHash] = process.argv.slice(2)
   const kernelBytes = new Uint8Array(await Bun.file(kernelPath as string).arrayBuffer())
   const sims = new Map<string, SimulationSession>()
@@ -57,12 +60,14 @@ export async function runFixtureChild(mode: 'hang' | 'slow' | 'garbage') {
           continue
         }
         const result = sims.get(request.room)!.stepFrame(request.payload.frame)
+        steps++
+        const stepMs = mode === 'slow' ? 150 : steps > 1 ? 2 : mode === 'pause' ? 400 : 1_500
         writer.write(
           encodeFrame(
             {
               ...base,
               ok: true,
-              work: { setupMs: 0, stepMs: 150 },
+              work: { setupMs: 0, stepMs },
               result: {
                 tick: result.tick,
                 publicState: decoder.decode(result.publicState),

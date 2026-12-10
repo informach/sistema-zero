@@ -1,9 +1,11 @@
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
 import {
+  createRoomStepJudge,
   isRoomKernelOperation,
   ROOM_CONTROL_DEADLINE_MS,
   ROOM_KERNEL_SETUP_OPERATIONS,
   ROOM_SETUP_DEADLINE_MS,
+  ROOM_STEP_CEILING_MS,
   type RoomBudgetDiagnostic,
   type RoomKernelEvent,
   type RoomWorkerFailure,
@@ -33,8 +35,10 @@ const clock: RoomSupervisorClock = {
 
 /**
  * Two clocks per kernel call, independent of room projection, transport and page rendering:
- * - the WORK measured by the calculator around the call (`durationMs`): a game step above
- *   `kernelDeadlineMs` ends the room; a setup operation has the preparation deadline;
+ * - the WORK measured by the calculator around the call (`durationMs`): game steps go to the step
+ *   judge (`createRoomStepJudge`: repeated overruns of `kernelDeadlineMs` in a short count window,
+ *   or one step above `ROOM_STEP_CEILING_MS`, end the room; decision of 10/12/2026, a single
+ *   pause of the device does not); a setup operation has the preparation deadline;
  * - a wall-clock timer that only catches a call that never returns (the control deadline, or the
  *   preparation deadline for setup). A browser that pauses the thread is not a slow kernel: on
  *   06/12/2026 a 2 ms step took 1 234 ms of wall time in WebKit and the old 100 ms timer ended
@@ -48,10 +52,11 @@ export function createRoomSupervisor(
   const pending: RoomRequest[] = []
   const now = scheduler.now ?? (() => performance.now())
   let active: { request: RoomRequest; startedAt: number; cancel(): void } | null = null
+  const steps = createRoomStepJudge()
   let kernel: {
     callId: number
     operation: string
-    limitMs: number
+    setup: boolean
     startedAt: number
     cancel(): void
   } | null = null
@@ -75,6 +80,7 @@ export function createRoomSupervisor(
     clock: RoomBudgetDiagnostic['clock'],
     limitMs: number,
     workMs: number | null = null,
+    overruns: number | null = null,
   ): RoomBudgetDiagnostic {
     const at = now()
     return {
@@ -86,6 +92,7 @@ export function createRoomSupervisor(
       workMs,
       wallMs: at - (kernel?.startedAt ?? active?.startedAt ?? at),
       requestWallMs: active ? at - active.startedAt : null,
+      overruns,
     }
   }
   function fail(reason: RoomWorkerFailure['reason'], diagnostic?: RoomBudgetDiagnostic) {
@@ -137,7 +144,7 @@ export function createRoomSupervisor(
         const entry = {
           callId: message.callId,
           operation: message.operation,
-          limitMs: setup ? ROOM_SETUP_DEADLINE_MS : MULTIPLAYER_LIMITS_V1.kernelDeadlineMs,
+          setup,
           startedAt: now(),
           cancel() {},
         }
@@ -156,12 +163,30 @@ export function createRoomSupervisor(
           fail('SERVICE_UNAVAILABLE')
           return
         }
-        if (message.durationMs > kernel.limitMs) {
-          fail(
-            'RUNTIME_BUDGET_EXCEEDED',
-            budgetDiagnostic('kernel-work', kernel.limitMs, message.durationMs),
-          )
-          return
+        if (kernel.setup) {
+          if (message.durationMs > ROOM_SETUP_DEADLINE_MS) {
+            fail(
+              'RUNTIME_BUDGET_EXCEEDED',
+              budgetDiagnostic('kernel-work', ROOM_SETUP_DEADLINE_MS, message.durationMs),
+            )
+            return
+          }
+        } else {
+          const verdict = steps.judge(message.durationMs)
+          if (verdict === 'ceiling' || verdict === 'repeated') {
+            fail(
+              'RUNTIME_BUDGET_EXCEEDED',
+              budgetDiagnostic(
+                'kernel-work',
+                verdict === 'ceiling'
+                  ? ROOM_STEP_CEILING_MS
+                  : MULTIPLAYER_LIMITS_V1.kernelDeadlineMs,
+                message.durationMs,
+                steps.overruns,
+              ),
+            )
+            return
+          }
         }
         kernel.cancel()
         kernel = null
