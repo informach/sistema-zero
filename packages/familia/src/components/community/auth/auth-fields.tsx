@@ -1,5 +1,6 @@
 'use client'
 
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { AlertCircle, CheckCircle2, Info, Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -300,10 +301,15 @@ export async function errorCodeOf(res: Response): Promise<string> {
   return data?.error?.code ?? ''
 }
 
-export function postJson(path: string, body: unknown): Promise<Response> {
-  return fetch(path, {
+export function postJson(
+  path: string,
+  body: unknown,
+  options?: { signal?: AbortSignal },
+): Promise<Response> {
+  return sessionFetch(path, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
+    signal: options?.signal,
   })
 }
