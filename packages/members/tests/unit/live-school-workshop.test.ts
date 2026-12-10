@@ -484,3 +484,23 @@ describe('E-5: a turma da oficina da escola no live', () => {
     expect(stored?.cohort.recordingPolicy ?? null).toBeNull()
   })
 })
+
+describe('E-7: a ajuda pedida na oficina da escola', () => {
+  test('vai a quem conduz o encontro, só para a criança com a vaga e no acesso do encontro', async () => {
+    const f = setup()
+    const result = await f.live.materializeSchoolWorkshop(f.command({ format: 'classroom' }))
+    if (result.kind !== 'materialized') throw new Error('materializar')
+    const turma = (await f.repository.findCohort(result.cohortId))!
+    const encontro = [...turma.sessions].sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0]!
+    f.setTime('2027-03-10T16:10:00.000Z')
+    // A ajuda vira a conversa do perfil (`workshop_occurrence`), que o responsável lê nos Recados.
+    expect(await f.live.workshopHelpOrigin(BIA, encontro.occurrenceId)).toEqual({
+      educatorId: PAULA,
+      courseId: f.course.id,
+      lessonId: f.course.lessons[0]!.id,
+      title: 'Oficina · Jogos do 5º ano',
+    })
+    // Quem ficou sem a vaga da escola não pede ajuda pela oficina.
+    expect(await f.live.workshopHelpOrigin(CAIO, encontro.occurrenceId)).toBeNull()
+  })
+})
