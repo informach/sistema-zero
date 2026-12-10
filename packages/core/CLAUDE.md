@@ -2171,3 +2171,12 @@ Posição do objeto Python não é posição apresentada. Os limites dos adaptad
 continuam relevantes: Turtle é o aceite real deste lote; Actor/pygame e outros
 objetos exigem suas provas. A amostra não aprova um objetivo nem comprova todos
 os conceitos/fluxos. Compor julgamento e migrar critérios ainda são gates.
+
+
+Pygame e proveniência de desenho (10/12): o preparo de projectSprite verifica
+`supportsPythonSpriteDrawEvidence` com as extensões do snapshot ORIGINAL. Para
+python-pygame, exige `python-pygame-group-draw-evidence-v1`, além das capacidades
+de módulo/sprite/frame. Um SDK anterior que só forneça pose derivada de rect não
+é admitido como se trouxesse a evidência nova. Turtle/pgzero não herdam essa
+exigência específica. A condição é compartilhada por Core, Members e sessão.
+Não interpretar uma pose como visibilidade pixel a pixel ou conceito aprovado.

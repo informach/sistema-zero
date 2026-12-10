@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 10/12, sprite Turtle ligado ao frame; integração pendente
+## Estado atual — 10/12, Turtle/Actor/grupos pygame qualificados; integração pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -27,13 +27,13 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
-| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus nativo48580153972 e imagem48579891568 aprovados, incluindo31 testes de módulos e frame aplicado | Objetos/SDK implícito e aceites no fluxo integrado |
-| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado;167 contratos focais e matriz1168 aprovados | Objetos/raízes locais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
-| Sondas Python por instância | Ponte e frame qualificados em48579891568:4 cenários/84 observações; posição apresentada, pendência de update, ocultação, retorno e remoção de Turtle; cópia/dicionário e nomes renomeados | Actor/pygame, objetos locais/injeções tardias e avaliador/destinos; pose aplicada não é aprovação por identidade |
-| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadoria candidata e SDK anterior aprovados nos dois jobs de48579891568 | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
+| Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48593863040 e imagem48595161150 aprovados; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado;168 contratos focais e matriz1169 aprovados | Objetos/raízes locais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Sondas Python por instância | Ponte/frame qualificados em48595161150:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
+| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em SDKs preservados e candidato, com APIs/aliases, origens opacas e inventário limitado; curadoria candidata48595161150 e SDK anterior no job149305759166 aprovados | Admissão/lease já qualificados no serviço; consumidor qualificado em48509583062/48509586337, consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |167 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48582050264 e matriz48582048312 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |168 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48588486175 e matriz48595167627 aprovados | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Reuso SDK exato:6→2 capturas e mediana26,9→9,4s em cenário controlado; sem ganho geral declarado | Latência pública e primeira verificação3D ainda sem aceite da meta de15s |
@@ -2445,14 +2445,14 @@ capturas de SDK nas duas entradas recusadas e limpeza do lease de fonte.
 Biome leve dos 13 arquivos de código aprovado, sem ajustes; trabalho pesado só
 no GitHub. Sem novo benchmark, dado/progresso de aluno, integração ou deploy.
 
-**Próximo passo técnico:** qualificar separadamente Actor/Pygame Zero e pygame
-na mesma fronteira de identidade/frame, antes de ampliar o suporte anunciado.
+**Gate seguinte, executado abaixo:** qualificar separadamente Actor/Pygame Zero
+e os grupos pygame na mesma fronteira de identidade/frame.
 Continuam os gates de objetos/locais e fluxo/conceitos JS/Python, julgamento e
 leitores de todos os destinos, desempenho público, migração dos critérios e
 qualificação da fonte final integrada. O motor permanece na branch isolada.
 
 
-#### Em execução — Actor e pygame, desenho comprovado (10/12)
+#### Lote qualificado — Actor e pygame, desenho comprovado (10/12)
 
 Qualificar Actor/Pygame Zero e pygame na fronteira de namespace/instância/frame.
 A revisão encontrou pygame deduzindo pose de rect e participação em grupos,
@@ -2512,3 +2512,79 @@ hash binário. A imagem48589669283 foi cancelada sem aceite (o original-sdk já
 havia passado). A rodada48591622964 também foi cancelada antes do aceite para
 incluir a cerca de não interferência acima. Nenhuma delas qualifica o produtor
 final. O teste de tipos de8cac apontou a fixture, não a lógica do produto.
+
+
+Fechamento da versão de qualificação: corpus nativo48593863040 APROVADO na
+fonte6c6922a5f7, incluindo não interferência de sprites(), identidade de classe,
+hash dos sprites, metadados/assinatura e retenção. O perfil remoto48593860243
+confirma o mesmo fingerprint12e995c1…: a alteração final ficou na distribuição
+Python imutável, cujo hash próprio será conferido nos recibos, não no hash do
+validador host. Os contratos gerados foram comparados e permaneceram idênticos.
+
+Fonte candidata91218d59b5 inclui a comparação correta das coordenadas/generação
+no loop cooperativo: o contador de frames pode avançar sem mover o ator. O teste
+não exige igualdade artificial de relógios entre duas observações distintas.
+Matriz48595167627 APROVADA com1169 funcionais/26 grupos, banco/inventário,
+observador e tipos dos cinco pacotes+runtime.test. Focal48588486175 permanece o
+aceite do mesmo Core/Members produtivo (168 contratos), e o corpus nativo final
+cobre a ponte Python alterada. Naquele checkpoint, a imagem48595161150 ainda estava em execução para12 cenários/
+252 observações. O aceite final, após inspeção dos recibos, está registrado abaixo.
+
+O original-sdk149305759166 da rodada48589669283 foi aprovado e seus seis recibos
+foram conferidos, mantendo d4db58ba… exato em stdlib, Turtle, pgzero, Raylib2D/3D
+e topologia. O rerun final não repete essa curadoria inalterada: só mudaram a
+ponte candidata e as fixtures, sem trocar o SDK anterior ou o protocolo curador.
+Não houve benchmark novo, integração, implantação nem mudança de dados de aluno.
+
+
+**Aceite final deste lote:** fonte
+`91218d59b515519f53127ad6273b336912ebc70a`. Matriz
+[48595167627](https://github.com/informach/sistema-zero/actions/runs/48595167627)
+APROVADA: 1169 funcionais/26 grupos, banco, inventário, observador/navegador/ciclo,
+tipos dos cinco pacotes e runtime.test. Focal48588486175 APROVADA: 168 contratos
+(20+57+52+21+18), dois wrappers workerd/SQLite e tipos do mesmo Core/Members.
+Corpus48593863040 APROVADO na ponte final, incluindo o job pygame-bridge.
+
+Imagem [48595161150](https://github.com/informach/sistema-zero/actions/runs/48595161150)
+APROVADA. Os 12 recibos foram inspecionados: quatro por família, 21 observações
+cada (252 no total). Em Turtle, posição 12/-4 passa a 91/33 após update; em Actor
+e pygame, 12/44 passa a 91/80 após apresentação. Posição pendente é conservada,
+ocultação/remoção produz pose nula e reapresentação restaura a pose correta.
+Cópia importada continua sendo o objeto real; o dicionário substituto não vira
+sprite. Arquivos/membros renomeados conservam esses resultados. Funções,
+wrappers, SDK e cópias anteriores mantêm os controles positivos/negativos.
+Modelos só compilados; todos os compiladores, curadores e observadores parados.
+
+SDK candidato qualificado, ainda sem publicação:
+`37269654cb36e5cc5d4e09aacaed68d232fbe6cd0e0ecc9edd4e725baa911905`.
+SDK anterior recurado e preservado:
+`d4db58ba3300876c04c8953b4b4b11989e5dacaf06ed828153098d9a86c309ac`.
+A curadoria candidata também passou nos cinco ambientes e na topologia, com
+seis recibos; pygame foi exercitado adicionalmente nas curadorias/execuções dos
+quatro cenários próprios. A curadoria do anterior está no
+[job original-sdk149305759166](https://github.com/informach/sistema-zero/actions/runs/48589669283/job/149305759166).
+O job original-sdk do rerun final foi intencionalmente dispensado: nenhuma
+mudança no curador ou nos bytes do SDK anterior depois dessa prova.
+
+Artefato remoto `studio-runtime-image-91218d59b515519f53127ad6273b336912ebc70a`,
+511046123 bytes; digest ZIP GitHub (não imageId nem SHA do tar):
+`sha256:e23dfdbc56686c73d6429e9afb9adefae62f048f9035726cb9a804b31a41c9ae`.
+Somente recibos/contratos pequenos em `output/objectives-pygame-draws-20261210`.
+A imagem pesada, instalação pygame, execução, compilação e geração ficaram no
+GitHub. Sem nova medição de latência, integração ou implantação.
+
+**Alcance:** navegador real cobre Turtle, Actor e pygame Group; o pygame-ce
+nativo cobre adicionalmente GroupSingle, RenderUpdates e LayeredUpdates,
+retorno de draw, recorte total, superfície fora da exibição, ambiguidade,
+retirada/retorno/kill, retenção, assinatura/metadados e não interferência dos
+callbacks de enumeração/hash/igualdade. Isso não é prova de todos os pixels
+visíveis ou ausência de oclusão. Blit direto, LayeredDirty e grupos customizados
+continuam funcionando no jogo; sua associação de identidade não foi comprovada
+para o novo avaliador. Não substituir falta de prova por coordenadas do modelo.
+
+**Próximo gate:** objetos/raízes locais e fluxo/conceitos JS/Python, SDK implícito/
+star/injeções tardias e ampliação dos caminhos gráficos onde houver critério.
+Depois, composição do julgamento e leitores de todos os destinos, migração com
+backup/CAS e confronto do catálogo vivo, desempenho e integração/qualificação
+completa das stagings. Sem promoções parciais ou duas implementações finais do
+avaliador; SDKs imutáveis compatíveis continuam sendo um assunto separado.

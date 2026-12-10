@@ -6183,3 +6183,11 @@ A admissão comum probeDeployment também ocorre no início de resolveMemberPath
 antes de capturar namespaces dos três snapshots. SDK sem a capacidade deve
 falhar sem criar uma sessão de curadoria. A guarda final no preparo continua
 como verificação de contexto, usando metadata verificada e o cache do lease.
+
+
+A guarda comum também confere a família gráfica do snapshot alvo original.
+Python-pygame exige `python-pygame-group-draw-evidence-v1`; o compilador ativo
+não fornece essa capacidade em nome do SDK antigo. A regra é a função pura
+compartilhada supportsPythonSpriteDrawEvidence, igualmente usada no preparo
+Core e na admissão da sessão. Os caminhos de autoria, acesso, fonte, contexto,
+lease e aposentadoria não mudam; sem atualização automática de pins/dados.

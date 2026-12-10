@@ -675,3 +675,20 @@ update, apresentar, ocultar, reapresentar e limpar a tela. A pose deve permanece
 na posição apresentada até update, desaparecer quando oculto/removido e retornar
 só após a nova apresentação. Nenhum modelo privado é executado e essa prova
 não substitui o aceite de Actor/pygame, o julgamento ou a medição de latência.
+
+
+Proveniência pygame (10/12, motor isolado): a ponte de missão usa os retângulos
+retornados pelos blits dos grupos SDK na superfície real de exibição. Participar
+de grupo ou ter rect não é prova de desenho. As associações ficam limitadas a
+2048 objetos por frame, retidos até substituir a apresentação; dois desenhos do
+mesmo objeto em posições diferentes não viram uma pose única. Sprite.rect não
+é relido depois do desenho. A instrumentação só é instalada no modo missão.
+
+A curadoria desta etapa cobre Group/GroupSingle, RenderUpdates e LayeredUpdates;
+blit direto, LayeredDirty e grupos customizados não ganham associação por
+inferência. O jogo continua podendo usá-los. Nova capacidade específica protege
+SDKs antigos. Isto não prova visibilidade pixel a pixel nem aprova um objetivo.
+O smoke de namespace agora cobre Turtle, Actor/Pygame Zero e grupos pygame,
+com quatro cenários/84 observações por família (12/252 no total), preservando
+todos os controles anteriores. O ensaio Actor observa a execução cooperativa
+sem fingir que seu loop terminou; cada fase força a apresentação real.
