@@ -569,9 +569,9 @@ test('private namespace coordinator obtains original SDK only on demand, reuses 
   expect(f.sdkRequests.every((item) => !JSON.stringify(item).includes('ready=False'))).toBe(true)
   await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
   expect(f.sdkRequests).toHaveLength(2)
-  await lease.attest()
+  await lease.attest([result])
   await lease.retire()
-  await expect(lease.attest()).rejects.toThrow()
+  await expect(lease.attest([result])).rejects.toThrow()
   expect(f.calls.filter((path) => path === '/v1/python/sdk-curations/remove')).toHaveLength(2)
   expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
 })
@@ -662,11 +662,21 @@ test('concurrent retirement aborts pending SDK admission without deadlock and cl
   })
   const lease = await f.namespaceService.analyze(f.input)
   const resolving = lease.resolve('learner', [])
-  const rejected = expect(resolving).rejects.toThrow()
-  await started
+  // Attach rejection observation without invoking Bun's async matcher before
+  // the latch is released; the matcher can eagerly drain pending timers.
+  const settled = resolving.then(
+    () => ({ status: 'fulfilled' as const }),
+    (error: unknown) => ({ status: 'rejected' as const, error }),
+  )
+  await Promise.race([
+    started,
+    settled.then(() => {
+      throw new Error('SDK did not reach the paused capture')
+    }),
+  ])
   const retiring = lease.retire()
   unblock?.()
-  await rejected
+  expect((await settled).status).toBe('rejected')
   await retiring
   expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(2)
 })
@@ -682,4 +692,35 @@ test('failed joint cleanup is visible and retryable without reauthorizing a with
   f.setSdkCleanupFails(false)
   await lease.retire()
   expect(f.calls.filter((path) => path === '/v1/python/sdk-curations/remove')).toHaveLength(2)
+})
+
+test('attestation binds the detached mapping and retires earlier results after SDK expansion', async () => {
+  const f = await fixture(true)
+  f.setReport((report) => namespaceReport(report, 'math'))
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [
+      {
+        name: 'math',
+        kind: 'module',
+        preloaded: true,
+        members: open.request.imports.includes('math') ? [{ name: 'sqrt', module: null }] : null,
+        starExports: open.request.imports.includes('math') ? 'public' : null,
+      },
+    ],
+    mainGlobals: [],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  const first = await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
+  await lease.attest([first])
+  const latest = await lease.resolve('learner', [{ module: '__main__', path: ['chosen', 'sqrt'] }])
+  await expect(lease.attest([first])).rejects.toThrow()
+  await lease.attest([latest])
+  const changed = structuredClone(latest)
+  changed.lookups.length = 0
+  await expect(lease.attest([changed])).rejects.toThrow()
+  await lease.attest([latest])
+  await lease.retire()
 })

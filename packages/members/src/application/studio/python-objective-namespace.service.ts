@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal } from '@sistemazero/core/http'
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
@@ -12,12 +13,34 @@ import {
   type StudioPythonSourceInputId,
   verifyStudioPythonSourceBatchReport,
 } from '@sistemazero/core/studio/python-source-analysis'
+import { z } from 'zod'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { PythonObjectiveSourceAnalysisService } from './python-objective-source-analysis.service'
+
+const resultReceipt = z.strictObject({
+  version: z.literal(1),
+  inputId: z.enum(['learner', 'initial', 'solution']),
+  contextSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  sdkReceiptSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  resultSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  // Full mappings are bounded JSON, then compared to their host-issued digest.
+  // This reader never uses unverified mappings as namespace/compiler evidence.
+  modules: z.array(z.unknown()),
+  lookups: z.array(z.unknown()),
+})
 
 type SourceService = Pick<PythonObjectiveSourceAnalysisService, 'analyze'>
 type SdkLease = Awaited<ReturnType<typeof curateStudioPythonSdk>>
 type Lookup = { module: string; path: readonly string[] }
+type NamespaceResult = {
+  version: 1
+  inputId: StudioPythonSourceInputId
+  contextSha256: string
+  sdkReceiptSha256: string
+  resultSha256: string
+  modules: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['modules']>
+  lookups: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['lookup']>[]
+}
 
 /** Server-only declaration coordinator. This is NOT an objective grader or an
  * execution proof. No reference source bytes or expected values enter SDK jobs.
@@ -47,6 +70,10 @@ export class PythonObjectiveNamespaceService {
     })
     const sdkLeases = new Map<StudioPythonSourceInputId, SdkLease>()
     const imports = new Map<StudioPythonSourceInputId, string[]>()
+    const issuedResults = new Map<
+      string,
+      { inputId: StudioPythonSourceInputId; sdkReceiptSha256: string }
+    >()
     let closed = false
     let retirement: Promise<void> | undefined
     let pending: Promise<unknown> | undefined
@@ -67,6 +94,7 @@ export class PythonObjectiveNamespaceService {
           throw new StudioPythonProjectCheckUnavailableError()
         sdkLeases.clear()
         imports.clear()
+        issuedResults.clear()
       })()
       retirement = next
       try {
@@ -118,6 +146,8 @@ export class PythonObjectiveNamespaceService {
         // Keep one live SDK session per snapshot; a repeated/failed expansion
         // never accumulates private resources or silently reuses an old pin.
         if (old) {
+          for (const [digest, result] of issuedResults)
+            if (result.inputId === id) issuedResults.delete(digest)
           await old.retire()
           sdkLeases.delete(id)
         }
@@ -178,15 +208,26 @@ export class PythonObjectiveNamespaceService {
                   sdk: lease.sdk,
                   discoverSdk: true,
                 })
-                const result = {
+                const content = {
+                  version: 1 as const,
+                  inputId: id,
+                  contextSha256,
+                  sdkReceiptSha256: lease.receipt.receiptSha256,
                   modules: namespace.modules(),
                   lookups: lookups.map((item) => namespace.lookup(item)),
                 }
+                const resultSha256 = await sha256Hex(canonicalJson(content))
                 await check()
                 await lease.attest()
                 await source.attest()
                 await check()
-                return result
+                if (!issuedResults.has(resultSha256) && issuedResults.size >= 1024)
+                  throw new StudioPythonProjectCheckUnavailableError()
+                issuedResults.set(resultSha256, {
+                  inputId: id,
+                  sdkReceiptSha256: lease.receipt.receiptSha256,
+                })
+                return { ...content, resultSha256 }
               } catch (error) {
                 if (!(error instanceof StudioPythonSdkNamespaceRequiredError)) throw error
                 const previous = imports.get(id) ?? []
@@ -212,7 +253,33 @@ export class PythonObjectiveNamespaceService {
             if (pending === operation) pending = undefined
           }
         },
-        async attest() {
+        async attest(results: readonly NamespaceResult[]) {
+          if (results.length > 1024) throw new StudioPythonProjectCheckUnavailableError()
+          // Bind the actual detached mappings, not merely a caller's claimed
+          // digest. Expansion retires all earlier mappings of that snapshot.
+          const copies = z
+            .array(resultReceipt)
+            .max(1024)
+            .parse(
+              copyStudioProjectJson(results, {
+                nodes: 200_000,
+                textChars: 4 * 1024 * 1024,
+                depth: 64,
+              }),
+            )
+          for (const result of copies) {
+            const { resultSha256, ...content } = result
+            const issued = issuedResults.get(resultSha256)
+            if (
+              !issued ||
+              issued.inputId !== result.inputId ||
+              issued.sdkReceiptSha256 !== result.sdkReceiptSha256 ||
+              sdkLeases.get(result.inputId)?.receipt.receiptSha256 !== result.sdkReceiptSha256 ||
+              result.contextSha256 !== contextSha256 ||
+              resultSha256 !== (await sha256Hex(canonicalJson(content)))
+            )
+              throw new StudioPythonProjectCheckUnavailableError()
+          }
           if (pending) throw new StudioPythonProjectCheckUnavailableError()
           await check()
           await source.attest()
