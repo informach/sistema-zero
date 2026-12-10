@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
+import { StudioPortablePathSchema } from '@sistemazero/core/studio/project-environment'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { StudioPythonMissionProbe } from '@sistemazero/core/studio/python-mission-observation'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
@@ -10,6 +11,7 @@ import {
   type StudioPythonNamespaceProbeRecipe,
   StudioPythonNamespaceProbeRecipeSchema,
 } from '@sistemazero/core/studio/python-namespace-probe'
+import { StudioPythonPublicNameSchema } from '@sistemazero/core/studio/python-namespace-sdk'
 import {
   studioPythonDeploymentRoute,
   verifyStudioPythonDeployment,
@@ -35,6 +37,11 @@ import { z } from 'zod'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { PythonObjectiveSourceAnalysisService } from './python-objective-source-analysis.service'
 
+const sdkDependency = z.strictObject({
+  inputId: z.enum(['initial', 'solution']),
+  sdkReceiptSha256: z.string().regex(/^[a-f0-9]{64}$/),
+})
+type SdkDependency = z.infer<typeof sdkDependency>
 const resultReceipt = z.strictObject({
   version: z.literal(1),
   inputId: z.enum(['learner', 'initial', 'solution']),
@@ -47,6 +54,7 @@ const resultReceipt = z.strictObject({
   lookups: z.array(z.unknown()),
   probes: z.array(z.unknown()).optional(),
   roles: z.array(z.unknown()).optional(),
+  sdkDependencies: z.array(sdkDependency).max(2).optional(),
 })
 
 type SourceService = Pick<PythonObjectiveSourceAnalysisService, 'analyze'>
@@ -68,6 +76,7 @@ type NamespaceResult = {
   lookups: ReturnType<ReturnType<typeof prepareStudioPythonNamespace>['lookup']>[]
   probes?: { lookupIndex: number; probe: StudioPythonMissionProbe }[]
   roles?: RoleBinding[]
+  sdkDependencies?: SdkDependency[]
 }
 
 /** Server-only declaration coordinator. This is NOT an objective grader or an
@@ -286,6 +295,7 @@ export class PythonObjectiveNamespaceService {
         id: StudioPythonSourceInputId,
         requested: readonly Lookup[],
         roles?: RoleBinding[],
+        dependencies: readonly SdkDependency[] = [],
       ) => {
         if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
         // Detach all requested paths before the first await. Fixed upper bounds
@@ -365,6 +375,12 @@ export class PythonObjectiveNamespaceService {
                 if (!selected) throw new StudioPythonProjectCheckUnavailableError()
                 return { lookupIndex: selected.lookupIndex, probe }
               })
+              for (const dependency of dependencies) {
+                const witness = sdkLeases.get(dependency.inputId)
+                if (witness?.receipt.receiptSha256 !== dependency.sdkReceiptSha256)
+                  throw new StudioPythonProjectCheckUnavailableError()
+                await witness.attest()
+              }
               const content = {
                 version: 1 as const,
                 inputId: id,
@@ -374,6 +390,9 @@ export class PythonObjectiveNamespaceService {
                 lookups: lookups.map((item) => namespace.lookup(item)),
                 ...(probes.length ? { probes } : {}),
                 ...(roles?.length ? { roles: structuredClone(roles) } : {}),
+                ...(dependencies.length
+                  ? { sdkDependencies: dependencies.map((dependency) => ({ ...dependency })) }
+                  : {}),
               }
               const resultSha256 = await sha256Hex(canonicalJson(content))
               await check()
@@ -424,16 +443,26 @@ export class PythonObjectiveNamespaceService {
         ) {
           if (pending || closed || requests.length < 1 || requests.length > 1024)
             throw new StudioPythonProjectCheckUnavailableError()
+          type RoleFile = {
+            path: string
+            bindings: NonNullable<
+              (typeof report.inputs)[number]['files'][number]['structure']
+            >['bindings']
+          }
+          const cachedFiles = new Map<StudioPythonSourceInputId, RoleFile[]>()
+          const roleFiles = (id: StudioPythonSourceInputId) => {
+            const cached = cachedFiles.get(id)
+            if (cached) return cached
+            const analysis = report.inputs.find((item) => item.id === id)
+            if (analysis?.status !== 'passed') throw new StudioPythonProjectCheckUnavailableError()
+            const files = analysis.files.map((file) => {
+              if (!file.structure) throw new StudioPythonProjectCheckUnavailableError()
+              return { path: file.path, bindings: file.structure.bindings }
+            })
+            cachedFiles.set(id, files)
+            return files
+          }
           if (!symbolResolver) {
-            const roleFiles = (id: StudioPythonSourceInputId) => {
-              const analysis = report.inputs.find((item) => item.id === id)
-              if (analysis?.status !== 'passed')
-                throw new StudioPythonProjectCheckUnavailableError()
-              return analysis.files.map((file) => {
-                if (!file.structure) throw new StudioPythonProjectCheckUnavailableError()
-                return { path: file.path, bindings: file.structure.bindings }
-              })
-            }
             symbolResolver = prepareStudioPythonRoleResolution({
               current: roleFiles('learner'),
               references: report.inputs
@@ -441,51 +470,200 @@ export class PythonObjectiveNamespaceService {
                 .map((item) => roleFiles(item.id)),
             })
           }
+          const resolver = symbolResolver
           const selections = requests.map(({ symbol, probe }, lookupIndex) => {
-            const reference = { file: symbol.file, name: symbol.name, kind: symbol.kind }
+            const reference = {
+              file: StudioPortablePathSchema.parse(symbol.file),
+              name: StudioPythonPublicNameSchema.parse(symbol.name),
+              kind: z.enum(['variable', 'function', 'class', 'import']).parse(symbol.kind),
+            }
             const recipe =
               probe === undefined
                 ? undefined
                 : StudioPythonNamespaceProbeRecipeSchema.parse(copyStudioProjectJson(probe))
-            const target = symbolResolver?.(reference)
-            // Imported bindings and absent roles need the full program resolver.
-            // Never guess their identity from a model spelling or load a module.
-            if (reference.kind === 'import' || target?.status !== 'mapped')
-              throw new StudioPythonProjectCheckUnavailableError()
+            let target: RoleBinding['target'] | undefined
+            if (reference.kind !== 'import') {
+              const mapped = resolver(reference)
+              if (mapped.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
+              target = mapped
+            }
             return { reference, target, recipe, lookupIndex }
           })
-          // One import projection plus one batched result/probe preparation for
-          // all criteria, rather than two full traversals per objective.
-          const inspected = await resolveNamespace('learner', [])
-          const modulesByFile = new Map<string, typeof inspected.modules>()
-          for (const module of inspected.modules) {
-            if (module.source !== 'project' || module.file === null) continue
-            const group = modulesByFile.get(module.file) ?? []
-            group.push(module)
-            modulesByFile.set(module.file, group)
+          if (selections.some((item) => item.recipe)) {
+            const deployment = await originalDeployment('learner')
+            if (!deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE))
+              throw new StudioPythonProjectCheckUnavailableError()
           }
-          const lookups = selections.map(({ target, recipe }) => {
-            const modules = modulesByFile.get(target.file)
-            if (modules?.length !== 1) throw new StudioPythonProjectCheckUnavailableError()
-            const module = modules[0]
-            if (!module) throw new StudioPythonProjectCheckUnavailableError()
-            return {
-              module: module.module,
-              path: [target.name],
-              ...(recipe ? { probe: recipe } : {}),
+          const inspected = await resolveNamespace('learner', [])
+          const moduleIndices = new WeakMap<NamespaceResult, Map<string, string | undefined>>()
+          const moduleForFile = (result: NamespaceResult, file: string) => {
+            let index = moduleIndices.get(result)
+            if (!index) {
+              index = new Map()
+              for (const module of result.modules) {
+                if (module.source !== 'project' || module.file === null) continue
+                index.set(module.file, index.has(module.file) ? undefined : module.module)
+              }
+              moduleIndices.set(result, index)
             }
+            const module = index.get(file)
+            if (!module) throw new StudioPythonProjectCheckUnavailableError()
+            return module
+          }
+          const imports = selections.filter((item) => item.reference.kind === 'import')
+          const dependencies: SdkDependency[] = []
+          if (imports.length) {
+            // Index all reached candidates once. Do not compare every objective
+            // against every binding or use matching names to break an API tie.
+            const files = new Set(imports.map((item) => item.reference.file))
+            const candidates = roleFiles('learner').flatMap((file) =>
+              files.has(file.path)
+                ? file.bindings.symbols
+                    .filter((symbol) => symbol.scope === 's0')
+                    .map((symbol) => ({ file: file.path, symbol }))
+                : [],
+            )
+            if (!candidates.length || candidates.length > 1024)
+              throw new StudioPythonProjectCheckUnavailableError()
+            const current = await resolveNamespace(
+              'learner',
+              candidates.map(({ file, symbol }) => ({
+                module: moduleForFile(inspected, file),
+                path: [symbol.name],
+              })),
+            )
+            type Symbol = RoleFile['bindings']['symbols'][number]
+            const referenceRoots = new Map<StudioPythonSourceInputId, Map<string, Symbol>>()
+            const referenceDeclarations = new Map<StudioPythonSourceInputId, Map<string, Symbol>>()
+            for (const input of report.inputs) {
+              if (input.id === 'learner') continue
+              const roots = new Map<string, Symbol>()
+              const declarations = new Map<string, Symbol>()
+              for (const file of roleFiles(input.id))
+                for (const symbol of file.bindings.symbols) {
+                  declarations.set(canonicalJson([file.path, symbol.id, symbol.name]), symbol)
+                  if (symbol.scope === 's0')
+                    roots.set(canonicalJson([file.path, symbol.name]), symbol)
+                }
+              referenceRoots.set(input.id, roots)
+              referenceDeclarations.set(input.id, declarations)
+            }
+            const key = (
+              lookup: NamespaceResult['lookups'][number],
+              reference?: StudioPythonSourceInputId,
+            ) => {
+              if (lookup.status !== 'candidate') return undefined
+              const value = lookup.value
+              if (value.kind === 'external') return canonicalJson(['sdk', value.module, value.name])
+              if (value.kind !== 'declaration') return undefined
+              if (!reference) return canonicalJson(['project', value.file, value.binding])
+              // Resolve declaration identity, not its current storage. The final
+              // probe still reads the imported copy stored by the learner.
+              const declaration = referenceDeclarations
+                .get(reference)
+                ?.get(canonicalJson([value.file, value.binding, value.name]))
+              const kind = declaration?.kinds.includes('function')
+                ? 'function'
+                : declaration?.kinds.includes('class')
+                  ? 'class'
+                  : declaration?.kinds.includes('variable')
+                    ? 'variable'
+                    : undefined
+              if (!kind) throw new StudioPythonProjectCheckUnavailableError()
+              const mapped = resolver({ file: value.file, name: value.name, kind })
+              if (mapped.status !== 'mapped') throw new StudioPythonProjectCheckUnavailableError()
+              return canonicalJson(['project', mapped.file, mapped.binding])
+            }
+            const indexed = new Map<string, RoleBinding['target'][]>()
+            for (const [index, candidate] of candidates.entries()) {
+              const lookup = current.lookups[index]
+              if (
+                lookup?.status !== 'candidate' ||
+                lookup.storage.file !== candidate.file ||
+                lookup.storage.name !== candidate.symbol.name ||
+                lookup.storage.binding !== candidate.symbol.id
+              )
+                continue
+              const identity = key(lookup)
+              if (!identity) continue
+              const id = canonicalJson([candidate.file, identity])
+              const group = indexed.get(id) ?? []
+              group.push({
+                status: 'mapped',
+                file: candidate.file,
+                name: candidate.symbol.name,
+                binding: candidate.symbol.id,
+              })
+              indexed.set(id, group)
+            }
+            const identities = new Map<number, Set<string>>()
+            const validImports = new Set<number>()
+            for (const input of report.inputs) {
+              if (input.id === 'learner') continue
+              const selected = imports.flatMap((item) => {
+                const symbol = referenceRoots
+                  .get(input.id)
+                  ?.get(canonicalJson([item.reference.file, item.reference.name]))
+                if (!symbol) return []
+                if (symbol.kinds.includes('import')) validImports.add(item.lookupIndex)
+                return [{ item, symbol }]
+              })
+              if (!selected.length) continue
+              const projection = await resolveNamespace(input.id, [])
+              const evidence = await resolveNamespace(
+                input.id,
+                selected.map(({ item }) => ({
+                  module: moduleForFile(projection, item.reference.file),
+                  path: [item.reference.name],
+                })),
+              )
+              dependencies.push({ inputId: input.id, sdkReceiptSha256: evidence.sdkReceiptSha256 })
+              for (const [index, { item, symbol }] of selected.entries()) {
+                const lookup = evidence.lookups[index]
+                if (
+                  lookup?.status !== 'candidate' ||
+                  lookup.storage.file !== item.reference.file ||
+                  lookup.storage.name !== symbol.name ||
+                  lookup.storage.binding !== symbol.id
+                )
+                  throw new StudioPythonProjectCheckUnavailableError()
+                const identity = key(lookup, input.id)
+                if (!identity) throw new StudioPythonProjectCheckUnavailableError()
+                const group = identities.get(item.lookupIndex) ?? new Set<string>()
+                group.add(identity)
+                identities.set(item.lookupIndex, group)
+              }
+            }
+            for (const item of imports) {
+              const identitiesForRole = identities.get(item.lookupIndex)
+              if (!validImports.has(item.lookupIndex) || identitiesForRole?.size !== 1)
+                throw new StudioPythonProjectCheckUnavailableError()
+              const [identity] = identitiesForRole
+              const candidates = indexed.get(canonicalJson([item.reference.file, identity]))
+              if (candidates?.length !== 1 || !candidates[0])
+                throw new StudioPythonProjectCheckUnavailableError()
+              item.target = candidates[0]
+            }
+          }
+          const roles = selections.map(({ reference, target, lookupIndex }) => {
+            if (!target) throw new StudioPythonProjectCheckUnavailableError()
+            return { reference, target, lookupIndex }
           })
           const result = await resolveNamespace(
             'learner',
-            lookups,
-            selections.map(({ reference, target, lookupIndex }) => ({
-              reference,
-              target,
-              lookupIndex,
-            })),
+            selections.map(({ target, recipe }) => {
+              if (!target) throw new StudioPythonProjectCheckUnavailableError()
+              return {
+                module: moduleForFile(inspected, target.file),
+                path: [target.name],
+                ...(recipe ? { probe: recipe } : {}),
+              }
+            }),
+            roles,
+            dependencies,
           )
           if (
-            selections.some(({ target, lookupIndex }) => {
+            roles.some(({ target, lookupIndex }) => {
               const lookup = result.lookups[lookupIndex]
               return (
                 lookup?.status !== 'candidate' ||
@@ -521,6 +699,11 @@ export class PythonObjectiveNamespaceService {
               const { resultSha256, ...content } = result
               const issued = issuedResults.get(resultSha256)
               if (
+                (result.sdkDependencies ?? []).some(
+                  (dependency) =>
+                    sdkLeases.get(dependency.inputId)?.receipt.receiptSha256 !==
+                    dependency.sdkReceiptSha256,
+                ) ||
                 !issued ||
                 issued.inputId !== result.inputId ||
                 issued.sdkReceiptSha256 !== result.sdkReceiptSha256 ||

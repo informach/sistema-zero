@@ -1171,3 +1171,177 @@ test('import roles refuse a different API or ambiguous aliases even when one ali
     expect(f.liveSdkJobs()).toBe(0)
   }
 })
+
+test('an SDK-export alias uses its curated canonical origin instead of the public spelling', async () => {
+  const f = await importedRoleFixture()
+  f.setReport((report) => {
+    const output = namespaceReport(report, 'math', 'sqrt')
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        const graph = file.structure?.bindings
+        if (!graph?.symbols[0]) throw new Error('Facts required')
+        graph.symbols[0].name = input.id === 'learner' ? 'raiz' : 'original'
+        if (input.id === 'learner') {
+          const entry = graph.imports[0]
+          if (entry?.kind !== 'member') throw new Error('Import required')
+          entry.module = 'wrapper'
+          entry.imported = 'root'
+        }
+      }
+    return output
+  })
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [
+      {
+        name: 'math',
+        kind: 'module',
+        preloaded: false,
+        members: [{ name: 'sqrt', module: null }],
+        starExports: 'public',
+      },
+      {
+        name: 'wrapper',
+        kind: 'module',
+        preloaded: false,
+        members: [{ name: 'root', module: null, origin: { module: 'math', member: 'sqrt' } }],
+        starExports: 'public',
+      },
+    ],
+    mainGlobals: [],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'import' },
+        probe: { type: 'projectValue' },
+      },
+    ])
+    expect(result.roles?.[0]?.target.name).toBe('raiz')
+    expect(result.lookups[0]).toMatchObject({
+      value: { kind: 'external', module: 'math', name: 'sqrt' },
+    })
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})
+
+test('expanding a reference SDK invalidates an imported-role result even while the learner and sibling keep their captures', async () => {
+  const f = await importedRoleFixture()
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [
+      {
+        name: 'math',
+        kind: 'module',
+        preloaded: false,
+        members: [{ name: 'sqrt', module: null }],
+        starExports: 'public',
+      },
+      {
+        name: 'pkg',
+        kind: 'package',
+        preloaded: true,
+        members: [{ name: 'a', module: 'pkg.a' }],
+        starExports: 'public',
+      },
+      {
+        name: 'pkg.a',
+        kind: 'module',
+        preloaded: false,
+        members: open.request.imports.includes('pkg.a') ? [{ name: 'work', module: null }] : null,
+        starExports: null,
+      },
+    ],
+    mainGlobals: [{ name: 'extra', target: { module: 'pkg', member: null } }],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'import' },
+        probe: { type: 'projectValue' },
+      },
+    ])
+    await lease.attest([result])
+    const expanded = await lease.resolve('solution', [
+      { module: '__main__', path: ['extra', 'a', 'work'] },
+    ])
+    await lease.attest([expanded])
+    await expect(lease.attest([result])).rejects.toThrow()
+    const current = await lease.resolve('learner', [{ module: '__main__', path: ['raiz'] }])
+    expect(current.sdkReceiptSha256).toBe(result.sdkReceiptSha256)
+    await lease.attest([current])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('own-source imported functions map the declaration role but probe the learner imported copy', async () => {
+  const f = await fixture(true, 'supported')
+  f.project.tree['main.py'] = { kind: 'file', content: 'from helper import juntar as escolhida\n' }
+  f.project.tree['helper.py'] = { kind: 'file', content: 'def juntar(x,y): return x+y\n' }
+  const model = structuredClone(f.project)
+  model.tree['main.py'] = { kind: 'file', content: 'from helper import somar as original\n' }
+  model.tree['helper.py'] = { kind: 'file', content: 'def somar(a,b): return a+b\n' }
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Facts required')
+        const name = input.id === 'learner' ? 'juntar' : 'somar'
+        const graph = file.path === 'main.py' ? namespaceGraph('helper', name) : namespaceGraph()
+        const symbol = graph.symbols[0]
+        if (!symbol) throw new Error('Symbol required')
+        symbol.name =
+          file.path === 'main.py' ? (input.id === 'learner' ? 'escolhida' : 'original') : name
+        if (file.path === 'helper.py') {
+          symbol.kinds = ['function']
+          symbol.definitions = [
+            {
+              kind: 'function',
+              scope: 's0',
+              category: 'function',
+              tokens: [['shape', 'b'.repeat(64)]],
+            },
+          ]
+        }
+        file.structure.bindings = graph
+      }
+    const files = output.inputs.flatMap((input) => input.files)
+    const unique = new Set(files.map((file) => file.sha256)).size
+    output.compilation = { uniqueSources: unique, cacheHits: files.length - unique }
+    return output
+  })
+  const lease = await f.namespaceService.analyze({
+    ...f.input,
+    references: f.makeReferences(model, model),
+  })
+  try {
+    const result = await lease.resolveSymbols([
+      {
+        symbol: { file: 'main.py', name: 'original', kind: 'import' },
+        probe: { type: 'projectFunctionReturns', id: 'sum', args: [[2, 3]] },
+      },
+    ])
+    expect(result.roles?.[0]?.target.name).toBe('escolhida')
+    expect(result.probes?.[0]?.probe.address).toMatchObject({
+      path: ['escolhida'],
+      modules: [{ name: '__main__', file: 'main.py' }],
+    })
+    expect(result.lookups[0]).toMatchObject({
+      value: { kind: 'declaration', file: 'helper.py', name: 'juntar' },
+      storage: { file: 'main.py', name: 'escolhida' },
+    })
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+})
