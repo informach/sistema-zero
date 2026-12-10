@@ -542,9 +542,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
   })
 
-  test('regularização etária parental exige principal, guarda atual e sessão própria recente', async () => {
+  test('regularização etária parental exige permissão, guarda atual e sessão própria recente', async () => {
     const f = await ageDeclarationFixture(),
-      guest = await companion(f.profileId, ['organize_activities'])
+      guest = await companion(f.profileId, ['read_progress'])
     expect(
       await rejectionOf(() => f.service.review(actor(guest.userId), f.profileId)),
     ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
@@ -567,6 +567,42 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         .from(assuranceEvidence)
         .where(eq(assuranceEvidence.profileId, f.profileId)),
     ).toHaveLength(0)
+  })
+
+  test('regularização etária permite ao acompanhante organizar o cadastro com a própria prova', async () => {
+    const f = await ageDeclarationFixture(),
+      guest = await companion(f.profileId, ['organize_activities']),
+      parent = actor(guest.userId)
+    const view = await f.service.review(parent, f.profileId)
+    expect(view.status.state).toBe('declaration_available')
+    expect(view.guardianAuthorizationVersion).toBe(1)
+    expect(
+      await rejectionOf(() =>
+        f.service.declare(parent, f.profileId, {
+          ...f.command,
+          expectedGuardianVersion: 2,
+        }),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    const receipt = await f.service.declare(parent, f.profileId, f.command)
+    expect(receipt.profileId).toBe(f.profileId)
+    expect(await f.service.declare(parent, f.profileId, f.command)).toEqual(receipt)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.requestId, f.command.requestId)),
+    ).toMatchObject([{ recordedBy: guest.userId, profileId: f.profileId }])
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect(await rejectionOf(() => f.service.review(parent, f.profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    expect(
+      await rejectionOf(() => f.service.declare(parent, f.profileId, f.command)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
   })
 
   test('regularização etária parental recusa versões e termos alterados antes de qualquer evidência', async () => {
@@ -6524,13 +6560,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
   })
 
-  test('cadastro parental não delega nome e nascimento ao acompanhante nem aceita suporte', async () => {
+  test('cadastro parental não expõe nome e nascimento sem organização nem aceita suporte', async () => {
     const home = await household(),
-      guest = await companion(home.profileId, [
-        'organize_activities',
-        'manage_consents',
-        'read_progress',
-      ]),
+      guest = await companion(home.profileId, ['manage_consents', 'read_progress']),
       service = detailsService()
     expect(
       await rejectionOf(() => service.read(actor(guest.userId), home.profileId)),
@@ -6560,6 +6592,46 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
         ?.voiceInputEnabled,
     ).toBe(false)
+  })
+
+  test('cadastro parental permite a mesma edição ao acompanhante com prova atual e organização', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['organize_activities']),
+      parent = actor(guest.userId),
+      service = detailsService(),
+      command = {
+        ...editCommand(),
+        changes: { name: 'Cadastro compartilhado', birthDate: '2017-02-12' },
+      }
+    expect(await service.read(parent, home.profileId)).toMatchObject({
+      fullName: 'Criança Teste',
+      guardianAuthorizationVersion: 1,
+    })
+    const receipt = await service.edit(parent, home.profileId, command)
+    expect(receipt.detailsVersion).toBe(2)
+    expect(await service.edit(parent, home.profileId, command)).toEqual(receipt)
+    expect(await service.read(actor(home.principalId), home.profileId)).toMatchObject({
+      fullName: 'Cadastro compartilhado',
+      birthDate: '2017-02-12',
+      detailsVersion: 2,
+    })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.accountUserId,
+    ).toBe(home.principalId)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toMatchObject([{ actorId: guest.userId, targetId: home.profileId }])
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect(await rejectionOf(() => service.read(parent, home.profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    expect(await rejectionOf(() => service.edit(parent, home.profileId, command))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
   })
 
   test('cadastro parental repete recibo sem duplicar efeito e conflita ao reutilizar pedido', async () => {

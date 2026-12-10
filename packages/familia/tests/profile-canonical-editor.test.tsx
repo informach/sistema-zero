@@ -181,18 +181,48 @@ describe('editor do perfil com cadastro canônico', () => {
   })
 
   for (const guardian of [
-    { role: 'companion', permissions: ['organize_activities'], authorizationVersion: 2 },
+    { role: 'companion', permissions: ['read_progress'], authorizationVersion: 2 },
     { role: 'principal', permissions: ['read_progress'], authorizationVersion: 2 },
   ] satisfies GuardedProfileSummary['guardian'][])
-    it(`não busca dados privados sem principal e ação: ${guardian.role}/${guardian.permissions.join(',')}`, async () => {
+    it(`não busca dados privados sem organização: ${guardian.role}/${guardian.permissions.join(',')}`, async () => {
       serve(() => Response.json(details))
       const { container } = render(
         <ProfileEditor guardedProfile={{ ...guarded, guardian }} embedded />,
       )
-      expect(screen.getByText(/edição do cadastro é feita pelo responsável principal/)).toBeTruthy()
+      expect(screen.getByText(/edição do cadastro exige autorização para organizar/)).toBeTruthy()
       expect(container.querySelector('form') === null).toBe(true)
       expect(calls).toHaveLength(0)
     })
+
+  it('acompanhante autorizado salva o cadastro canônico com as versões da própria guarda', async () => {
+    serve((call) =>
+      call.method === 'GET'
+        ? Response.json(details)
+        : Response.json({ requestId: call.body?.requestId, profileId: id, detailsVersion: 5 }),
+    )
+    const { container } = render(
+      <ProfileEditor
+        guardedProfile={{
+          ...guarded,
+          guardian: { ...guarded.guardian, role: 'companion' },
+        }}
+        embedded
+      />,
+    )
+    await waitFor(() => expect(screen.queryByDisplayValue(details.fullName) !== null).toBe(true))
+    fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada Azul' } })
+    salvar(container)
+    await waitFor(() => expect(destinos).toHaveLength(1))
+    expect(calls.find((call) => call.method === 'PATCH')).toMatchObject({
+      url: `/api/familia/children/${id}/cadastro`,
+      body: {
+        expectedDetailsVersion: 4,
+        expectedGuardianVersion: 2,
+        changes: { publicNickname: 'Fada Azul' },
+      },
+    })
+    expect(calls.some((call) => call.url.startsWith('/api/profiles/'))).toBe(false)
+  })
 
   it('resumo por guarda seguido de resposta legada pede nova navegação, sem abrir o editor antigo', async () => {
     serve(() => Response.json({ kind: 'legacy_profile', profileId: id }))
