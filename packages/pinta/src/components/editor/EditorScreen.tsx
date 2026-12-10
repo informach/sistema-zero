@@ -1,3 +1,4 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { SaveBadge } from './EditorSaveBadge'
 /**
  * Tela do editor de UM asset: cria as stores (editor + sessão), liga o flush
@@ -472,6 +473,7 @@ function EditorTopbar({
       {lesson ? null : (
         <div className="flex shrink-0 items-center gap-1">
           {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+          <CreatorPresentationControls />
           <IconButton
             tone="quiet"
             aria-label={COPY.editor.back}

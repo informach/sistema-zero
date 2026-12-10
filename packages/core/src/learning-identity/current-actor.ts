@@ -63,6 +63,10 @@ type Projection = CommonProjection &
         kind: 'learner_profile'
         identity: Extract<LearningStorageIdentity, { kind: 'learner_profile' }>
         currentRole: 'aluno'
+        /** Current commercial waiver; never a pedagogical role or an adult namespace. */
+        teamAccess?: NonNullable<
+          Extract<LearnerLegacyAccessOriginV2Scope, { state: 'resolved' }>['teamAccess']
+        >
         financialOrigin: Readonly<{
           state: 'known'
           accountId: string | null
@@ -105,6 +109,7 @@ export function beginCurrentLearningActor(
     unavailable: CurrentLearningActorUnavailableError,
   },
   monotonic: () => number = () => performance.now(),
+  permissions: { includeTeamAccess?: true } = {},
 ) {
   const actor = freeze(LearningDeliveryActorSchema.parse(input)),
     started = clock().getTime(),
@@ -193,7 +198,11 @@ export function beginCurrentLearningActor(
   const originFrame = (input: unknown) => {
     if (actor.kind !== 'learner_profile') return fail()
     const origin = LearnerLegacyAccessOriginV2ScopeSchema.parse(input),
-      expected = { purpose: 'learner_legacy_access_origin_v2', actor: actor.actor }
+      expected = {
+        purpose: 'learner_legacy_access_origin_v2',
+        actor: actor.actor,
+        ...(permissions.includeTeamAccess ? { includeTeamAccess: true } : {}),
+      }
     if (canonicalJson(origin.request) !== canonicalJson(expected)) return fail()
     if (origin.state !== 'resolved') return fail(true)
     narrow(origin)
@@ -317,6 +326,7 @@ export function beginCurrentLearningActor(
           generationCreatedAt: profile.createdAt,
           authorizerAccountId: actor.actor.userId,
           currentRole: 'aluno',
+          ...(origin.teamAccess ? { teamAccess: origin.teamAccess } : {}),
           financialOrigin: {
             state: 'known',
             accountId: origin.financialOrigin.accountId,

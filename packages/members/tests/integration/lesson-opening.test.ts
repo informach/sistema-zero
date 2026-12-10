@@ -27,6 +27,7 @@ test('aula informa a matrícula que abriu o curso; prévia privilegiada não vir
         'x-auth-user-id': randomUUID(),
         'x-auth-user-role': 'admin',
         'x-auth-user-status': 'active',
+        'x-consumer-id': 'admin-bff',
       },
     }),
   )

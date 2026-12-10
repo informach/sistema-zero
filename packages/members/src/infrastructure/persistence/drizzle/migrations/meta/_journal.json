@@ -2206,6 +2206,41 @@
       "when": 1796770581836,
       "tag": "0314_creator_tool_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 315,
+      "version": "7",
+      "when": 1796899134033,
+      "tag": "0315_studio_essential_band_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 316,
+      "version": "7",
+      "when": 1796902154076,
+      "tag": "0316_pensa_free_boards",
+      "breakpoints": true
+    },
+    {
+      "idx": 317,
+      "version": "7",
+      "when": 1796913237778,
+      "tag": "0317_kids_realizador_tracks",
+      "breakpoints": true
+    },
+    {
+      "idx": 318,
+      "version": "7",
+      "when": 1796921610191,
+      "tag": "0318_current_ranking_profile_provenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 319,
+      "version": "7",
+      "when": 1796946965037,
+      "tag": "0319_family_dependency_allocations",
+      "breakpoints": true
     }
   ]
 }

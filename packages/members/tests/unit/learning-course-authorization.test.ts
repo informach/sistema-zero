@@ -345,6 +345,7 @@ test('prévia atual da equipe não tem contexto de estudo nem matrícula virtual
         userId: h.accountId,
         accountId: h.accountId,
         privileged: true,
+        contentPreview: true,
         regularSessionId: randomUUID(),
       },
       storage: {
@@ -379,6 +380,57 @@ test('adulto usa sessão própria atual e matrícula real, sem assumir namespace
   await expect(h.service().course(request, { kind: 'slug', slug: 'curso' })).rejects.toBeInstanceOf(
     AccessDeniedError,
   )
+})
+
+test('equipe no Família estuda curso e aula em sua conta, sem prévia nem matrícula fictícia', async () => {
+  const h = setup(),
+    courses = new InMemoryCourseRepository(),
+    lessonId = randomUUID()
+  h.course.audience = 'adult'
+  courses.courses.push(h.course)
+  courses.lessons.push({
+    id: lessonId,
+    courseId: h.course.id,
+    moduleId: randomUUID(),
+    slug: 'aula',
+    title: 'Aula',
+    sortOrder: 0,
+    estimatedMinutes: null,
+    isPublished: true,
+  })
+  h.deps.regular.read = async (request) => ({
+    state: 'resolved',
+    request,
+    accountId: request.actor.userId,
+    role: 'admin',
+    userVersion: 1,
+    checkedAt: new Date(h.base).toISOString(),
+    validUntil: new Date(h.base + 2000).toISOString(),
+  })
+  const request: LearningCourseRequest = {
+    actor: {
+      userId: h.profileId,
+      accountId: h.profileId,
+      privileged: true,
+      regularSessionId: randomUUID(),
+      session: { app: 'familia', subjectKind: 'adult_account', schoolStaff: false },
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId: h.profileId }) },
+  }
+  const result = await h.service().course(request, { kind: 'id', courseId: h.course.id }, 'adult')
+  expect(result.mode).toBe('study')
+  expect(result.context).toMatchObject({ kind: 'adult_account', accountId: h.profileId })
+  expect(result.commerceAccessSource).toBeNull()
+  expect(h.legacyCalls()).toBe(0)
+  const authorization = new LearningLessonAuthorization({
+    ...h.deps,
+    courses,
+    own: new LearningOwnIdentityService({ regular: h.deps.regular, clock: h.deps.clock }),
+  })
+  const lesson = await authorization.lesson(request.actor, request.storage, lessonId)
+  expect(lesson.privileged).toBe(false)
+  expect(lesson.context).toMatchObject({ kind: 'adult_account', accountId: h.profileId })
+  expect(lesson.commerceAccessSource).toBeNull()
 })
 
 test('execução da Jornada usa a decisão da aula e conserva a origem institucional após o resgate', async () => {

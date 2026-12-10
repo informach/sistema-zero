@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { LearningEventDeliveryLifecycleRecordSchema } from '../learning-identity/learning-event-delivery-lifecycle'
 import {
   SubjectFinancialFactsResultSchema,
   SubjectFinancialFactsTargetSchema,
@@ -46,12 +47,63 @@ export const RankingCohortFactsRequestSchema = z
   })
   .readonly()
 export type RankingCohortFactsRequest = z.infer<typeof RankingCohortFactsRequestSchema>
+/** Só esta finalidade reconhece alocação de perfil como proveniência, nunca como licença. */
+const RankingProfileAllocationResultSchema = z
+  .strictObject({
+    state: z.literal('observed'),
+    lifecycle: LearningEventDeliveryLifecycleRecordSchema,
+    financialOrigin: z
+      .strictObject({
+        state: z.literal('known'),
+        kind: z.literal('profile_allocation'),
+        accountId: z.null(),
+        familyId: IdentityUuidSchema.nullable(),
+      })
+      .readonly(),
+  })
+  .readonly()
+const RankingCohortResultSchema = z.union([
+  SubjectFinancialFactsResultSchema,
+  RankingProfileAllocationResultSchema,
+])
+function rankingFactsMatch(
+  target: z.infer<typeof SubjectFinancialFactsTargetSchema>,
+  result: z.infer<typeof RankingCohortResultSchema>,
+) {
+  if (
+    result.state !== 'observed' ||
+    result.financialOrigin.state !== 'known' ||
+    result.financialOrigin.kind !== 'profile_allocation'
+  )
+    return subjectFinancialFactsMatch(
+      target,
+      result as z.infer<typeof SubjectFinancialFactsResultSchema>,
+    )
+  const lifecycle = result.lifecycle
+  if (
+    target.identity.kind !== 'learner_profile' ||
+    target.identity.creatorAccountSnapshotId !== null ||
+    lifecycle.kind !== 'learner_profile' ||
+    !lifecycle.profile
+  )
+    return false
+  const profile = lifecycle.profile
+  return (
+    profile.creatorAccountSnapshotId === null &&
+    lifecycle.profileId === target.identity.profileId &&
+    profile.createdAt === target.generationCreatedAt &&
+    JSON.stringify(profile.provenance) === JSON.stringify(target.identity.provenance) &&
+    profile.registrationKind !== 'unproven' &&
+    result.financialOrigin.familyId ===
+      (profile.custody?.kind === 'family_account' ? profile.custody.familyId : null)
+  )
+}
 const RecordsSchema = z
   .array(
     z
       .strictObject({
         target: SubjectFinancialFactsTargetSchema,
-        result: SubjectFinancialFactsResultSchema,
+        result: RankingCohortResultSchema,
       })
       .readonly(),
   )
@@ -86,7 +138,7 @@ export const RankingCohortFactsSchema = z
         return (
           !expected ||
           JSON.stringify(record.target) !== JSON.stringify(expected) ||
-          !subjectFinancialFactsMatch(expected, record.result)
+          !rankingFactsMatch(expected, record.result)
         )
       })
     )

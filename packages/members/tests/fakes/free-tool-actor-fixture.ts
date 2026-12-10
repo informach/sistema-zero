@@ -16,6 +16,7 @@ export function freeToolActorFixture(input: {
   authorizer?: string
   payer?: string | null
   role?: UserRole
+  teamRole?: 'admin' | 'superadmin' | 'staff'
   leaseMs?: number
   allocationRequired?: boolean
   /** Virada, lote V5: a mesma sessão em fontes novas (cada fonte vale 2 s). */
@@ -46,7 +47,9 @@ export function freeToolActorFixture(input: {
             sessionExpiresAt: new Date(now + 60000).toISOString(),
           },
     ),
-    capture = beginCurrentLearningActor(actor, input.clock, randomUUID()),
+    capture = beginCurrentLearningActor(actor, input.clock, randomUUID(), undefined, undefined, {
+      includeTeamAccess: input.teamRole ? true : undefined,
+    }),
     records = adult
       ? [{ kind: 'adult_account', accountId: id, account: { active: true, createdAt } }]
       : [
@@ -120,10 +123,17 @@ export function freeToolActorFixture(input: {
       },
       origin: {
         state: 'resolved',
-        request: { purpose: 'learner_legacy_access_origin_v2', actor: actor.actor },
+        request: {
+          purpose: 'learner_legacy_access_origin_v2',
+          actor: actor.actor,
+          ...(input.teamRole ? { includeTeamAccess: true } : {}),
+        },
         identity,
         authorizationVersion: 1,
         family: { familyId, legacyAccountId: payer },
+        ...(input.teamRole
+          ? { teamAccess: { accountId: authorizer, role: input.teamRole, userVersion: 1 } }
+          : {}),
         financialOrigin: input.allocationRequired
           ? { kind: 'profile_allocation', familyId, accountId: null }
           : { kind: 'family_legacy', familyId, accountId: payer },

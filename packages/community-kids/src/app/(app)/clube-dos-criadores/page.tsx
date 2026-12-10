@@ -42,7 +42,7 @@ export default async function ClubePage() {
       slug={CLUBE_SLUG}
       viewerId={session?.id ?? ''}
       mode="forum"
-      isStaff={STAFF_ROLES.has(session?.role ?? '')}
+      isStaff={Boolean(session && !session.kids && STAFF_ROLES.has(session.role ?? ''))}
       lockedView={<KidsLockedClube />}
       parentOffView={<KidsClubeOffByParent />}
       unavailableTitle="Clube dos Criadores"

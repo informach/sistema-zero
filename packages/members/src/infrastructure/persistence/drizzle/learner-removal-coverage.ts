@@ -39,6 +39,7 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   quiz_attempts: deleted,
   studio_submissions: deleted,
   learning_preferences: deleted,
+  pensa_boards: deleted,
   learning_course_ratings: deleted,
   learning_saved_courses: deleted,
   course_ratings: deleted,

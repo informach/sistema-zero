@@ -1,5 +1,6 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
-import { Fragment, useEffect, useMemo } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../core/copy'
 import type { AnyTilesetAsset, TilemapAsset } from '../../core/project'
 import { filterTools, toolFallback } from '../../core/toolCuration'
@@ -10,6 +11,8 @@ import {
   BoxSelect,
   BrickWall,
   Brush,
+  ChevronDown,
+  ChevronUp,
   Circle,
   Eraser,
   Hand,
@@ -164,7 +167,36 @@ export function MapLevelSelect({
 }: {
   level: MapLevel
   onChange: (level: MapLevel) => void
-}): JSX.Element {
+}): JSX.Element | null {
+  const presentation = useCreatorPresentation()
+  const base: MapLevel =
+    presentation?.band === 'faisca' ||
+    presentation?.band === 'explorador' ||
+    presentation?.band === null
+      ? 'start'
+      : presentation?.band === 'construtor'
+        ? 'create'
+        : 'advanced'
+  const automated = presentation !== null
+  const applied = useRef<string | null>(null)
+  const bandKey = automated ? `${presentation.band ?? 'unknown'}:${base}` : null
+  useEffect(() => {
+    if (bandKey !== applied.current) {
+      applied.current = bandKey
+      if (bandKey !== null) onChange(base)
+    }
+  }, [bandKey, base, onChange])
+  if (presentation)
+    return base === 'advanced' ? null : (
+      <button
+        type="button"
+        className={MAP_SELECT_CLASS}
+        aria-expanded={level === 'advanced'}
+        onClick={() => onChange(level === 'advanced' ? base : 'advanced')}
+      >
+        {level === 'advanced' ? 'Recolher opções do mapa' : 'Mais opções do mapa'}
+      </button>
+    )
   return (
     <select
       aria-label={COPY.scene.nivelDasFerramentas}
@@ -201,6 +233,19 @@ export function TilemapToolbar({
   onToggleCollision,
   onToggleSnapObjects,
 }: TilemapToolbarProps): JSX.Element {
+  const presentation = useCreatorPresentation()
+  const [expansion, setExpansion] = useState<boolean | null>(null)
+  const expanded = expansion ?? presentation?.detail === 'expanded'
+  const primary = presentation
+    ? new Set([
+        ...presentation.primaryActions,
+        'pan',
+        'object-select',
+        'object-point',
+        'object-rect',
+        'object-ellipse',
+      ])
+    : null
   const allowTools = useToolCuration()
   const modeTools = useMemo(
     () =>
@@ -225,17 +270,20 @@ export function TilemapToolbar({
     }
   }, [tool, modeTools, allowTools, onSelectTool])
 
-  const drawNodes = filterTools(modeTools, allowTools).map((entry) => (
-    <ToolButton
-      key={entry.id}
-      tone="quiet"
-      icon={entry.icon}
-      label={entry.label}
-      shortcut={entry.shortcut}
-      active={tool === entry.id}
-      onClick={() => onSelectTool(entry.id)}
-    />
-  ))
+  const drawNodes = filterTools(modeTools, allowTools)
+    .filter((entry) => !primary || expanded || primary.has(entry.id) || entry.id === tool)
+    .map((entry) => (
+      <ToolButton
+        instrument
+        key={entry.id}
+        tone="quiet"
+        icon={entry.icon}
+        label={entry.label}
+        shortcut={entry.shortcut}
+        active={tool === entry.id}
+        onClick={() => onSelectTool(entry.id)}
+      />
+    ))
 
   // Nenhum dos três está nos presets: crescer o mapa muda o tamanho da entrega, e ver as
   // colisões e encaixar objetos é assunto de quem monta jogo, não de quem está desenhando a aula.
@@ -247,6 +295,7 @@ export function TilemapToolbar({
               id: 'autoExpand',
               node: (
                 <ToolButton
+                  instrument
                   tone="quiet"
                   icon={Maximize}
                   label={COPY.tiles.autoExpand}
@@ -261,6 +310,7 @@ export function TilemapToolbar({
         id: 'showCollision',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={BrickWall}
             label={COPY.tiles.showCollision}
@@ -275,6 +325,7 @@ export function TilemapToolbar({
               id: 'snapObjects',
               node: (
                 <ToolButton
+                  instrument
                   tone="quiet"
                   icon={Magnet}
                   label={COPY.tiles.objectSnap}
@@ -305,10 +356,20 @@ export function TilemapToolbar({
       >
         {drawNodes}
         {/* Divisor só existe entre dois grupos que existem. */}
-        {drawNodes.length > 0 && extraNodes.length > 0 ? (
+        {(!presentation || expanded) && drawNodes.length > 0 && extraNodes.length > 0 ? (
           <hr className="pin-tool-divider pin-tool-divider--short" />
         ) : null}
-        {extraNodes}
+        {!presentation || expanded ? extraNodes : null}
+        {presentation ? (
+          <ToolButton
+            instrument
+            tone="quiet"
+            icon={expanded ? ChevronUp : ChevronDown}
+            label={expanded ? 'Recolher ferramentas' : 'Mais ferramentas'}
+            aria-expanded={expanded}
+            onClick={() => setExpansion(!expanded)}
+          />
+        ) : null}
       </div>
     </div>
   )

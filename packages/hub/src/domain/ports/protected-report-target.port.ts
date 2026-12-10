@@ -10,6 +10,7 @@ export interface ProtectedReportTargetReader {
     evidence: ProtectedHubTargetEvidence
     space: Space
     channel: Channel
+    parentPublication?: { publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null }
     visibleAuthors: readonly string[]
   }>
 }

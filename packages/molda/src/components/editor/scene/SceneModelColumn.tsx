@@ -2,6 +2,8 @@
  * Trilho vertical comum: ferramentas nomeadas, formas e detalhes conforme o acesso.
  * A oficina controla a ferramenta; os controles do palco chegam por portais.
  */
+
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useId } from 'react'
 import { COPY } from '../../../core/copy'
 import { SCENE_SHELL_COPY } from '../../../core/sceneShellCopy'
@@ -27,6 +29,33 @@ export function SceneModelColumn({
   const copy = COPY.scene
   const headingId = useId()
   const { selected, run, components } = workshop
+  const presentation = useCreatorPresentation()
+  const precisionTools = (
+    <>
+      {selected.length === 1 && !components.selection && (
+        <RequiresTool family="model.pivot">
+          <SceneTile
+            icon={Crosshair}
+            label="Pivô"
+            aria-keyshortcuts="P"
+            title="Onde gira (P)"
+            pressed={workshop.tool === 'pivot'}
+            onClick={() => workshop.setTool('pivot')}
+          />
+        </RequiresTool>
+      )}
+      <RequiresTool family="model.cut">
+        <SceneTile
+          icon={Slice}
+          label="Cortar"
+          aria-keyshortcuts="K"
+          title="Cortar (K)"
+          pressed={workshop.tool === 'knife'}
+          onClick={() => workshop.setTool('knife')}
+        />
+      </RequiresTool>
+    </>
+  )
   return (
     // O trilho rola sem deslocar o palco; a edição de componentes termina no painel direito.
     <div className="mld-workshop-rail mld-bar">
@@ -36,28 +65,8 @@ export function SceneModelColumn({
         </h3>
         <div className={TILES}>
           <div ref={toolsSlot} className="contents" />
-          {selected.length === 1 && !components.selection && (
-            <RequiresTool family="model.pivot">
-              <SceneTile
-                icon={Crosshair}
-                label="Pivô"
-                aria-keyshortcuts="P"
-                title="Onde gira (P)"
-                pressed={workshop.tool === 'pivot'}
-                onClick={() => workshop.setTool('pivot')}
-              />
-            </RequiresTool>
-          )}
-          <RequiresTool family="model.cut">
-            <SceneTile
-              icon={Slice}
-              label="Cortar"
-              aria-keyshortcuts="K"
-              title="Cortar (K)"
-              pressed={workshop.tool === 'knife'}
-              onClick={() => workshop.setTool('knife')}
-            />
-          </RequiresTool>
+          {(!presentation || workshop.tool === 'pivot' || workshop.tool === 'knife') &&
+            precisionTools}
         </div>
       </section>
       <div className="shrink-0 border-t border-mld-border pt-3">
@@ -74,6 +83,7 @@ export function SceneModelColumn({
         </summary>
         <div className={TILES}>
           <div ref={areaToolsSlot} className="contents" />
+          {presentation && workshop.tool !== 'pivot' && workshop.tool !== 'knife' && precisionTools}
           <RequiresTool family="model.cut">
             <SceneTile
               icon={Slice}

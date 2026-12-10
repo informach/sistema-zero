@@ -52,10 +52,10 @@ export class VoiceInputSupportCannotEnableError extends DomainError {
   }
 }
 
-/** Novo perfil com 18 anos completos ou mais não pertence à plataforma Kids. → 400 */
+/** Novo perfil com 25 anos completos ou mais não pertence à plataforma Kids. → 400 */
 export class ProfileAgeRestrictedError extends DomainError {
   readonly code = 'PROFILE_AGE_RESTRICTED'
   constructor() {
-    super('Esta comunidade é para crianças menores de 18 anos')
+    super('Novos alunos podem entrar no Kids até os 24 anos completos')
   }
 }

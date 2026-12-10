@@ -191,8 +191,21 @@ test('disponibilidade da mostra adulta exige HMAC e conta própria', async () =>
   const ctx = await setup()
   const path = '/hub/internal/adult-community-access'
   const userId = randomUUID()
-  const ask = (accountId: string, signed = true) => {
-    const body = JSON.stringify({ userId, accountId })
+  const ask = (accountId: string, signed = true, qualified = true) => {
+    const body = JSON.stringify({
+      userId,
+      accountId,
+      ...(qualified
+        ? {
+            learningActor: {
+              kind: 'adult_account',
+              accountId,
+              sessionId: '90000000-0000-4000-8000-000000000003',
+              sessionExpiresAt: '2099-01-01T00:00:00.000Z',
+            },
+          }
+        : {}),
+    })
     const ts = Math.floor(Date.now() / 1000)
     const signature = signHmac(
       'test-gateway-hmac-secret-0001',
@@ -211,6 +224,10 @@ test('disponibilidade da mostra adulta exige HMAC e conta própria', async () =>
     )
   }
   expect((await ask(userId, false)).status).toBe(401)
+  expect(await (await ask(userId, true, false)).json()).toEqual({
+    audience: 'adult',
+    available: false,
+  })
   expect(await (await ask(userId)).json()).toEqual({ audience: 'adult', available: true })
   expect(await (await ask(randomUUID())).json()).toEqual({ audience: 'adult', available: false })
   const space = await ctx.repo.findActiveSpaceBySlug(CREATOR_SHOWCASE_SLUGS.adult)

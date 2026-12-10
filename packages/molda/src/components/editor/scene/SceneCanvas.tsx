@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { COPY } from '../../../core/copy'
@@ -538,7 +539,17 @@ function SceneCanvasAttempt({
     </Button>
   )
   const isArea = (name: SceneCanvasTool) => name === 'box' || name === 'lasso'
-  const mainTools = slots?.areaTools === undefined ? tools : tools.filter((name) => !isArea(name))
+  const presentation = useCreatorPresentation()
+  const [expandedTools, setExpandedTools] = useState(false)
+  const availableMainTools =
+    slots?.areaTools === undefined ? tools : tools.filter((name) => !isArea(name))
+  const mainTools = availableMainTools.filter(
+    (name) =>
+      !presentation ||
+      expandedTools ||
+      name === activeTool ||
+      presentation.primaryActions.includes(name === 'scale' ? 'size' : name),
+  )
   const areaTools = slots?.areaTools === undefined ? [] : tools.filter(isArea)
 
   // ── a dica do momento ───────────────────────────────────────────────────────────────────
@@ -1073,7 +1084,27 @@ function SceneCanvasAttempt({
       }}
     >
       {/* Sem o lugar pedido, o `inline` não desenha nada: o grupo sai no palco, mais abaixo. */}
-      {showTools && place(slots?.tools, mainTools.map(toolTile), () => null)}
+      {showTools &&
+        place(
+          slots?.tools,
+          <>
+            {mainTools.map(toolTile)}
+            {presentation &&
+              availableMainTools.some(
+                (name) => !presentation.primaryActions.includes(name === 'scale' ? 'size' : name),
+              ) && (
+                <Button
+                  size="compact"
+                  variant="ghost"
+                  aria-expanded={expandedTools}
+                  onClick={() => setExpandedTools((value) => !value)}
+                >
+                  {expandedTools ? 'Recolher ferramentas' : 'Mais ferramentas'}
+                </Button>
+              )}
+          </>,
+          () => null,
+        )}
       {showTools &&
         areaTools.length > 0 &&
         place(slots?.areaTools, areaTools.map(toolTile), () => null)}

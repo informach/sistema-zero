@@ -5,7 +5,13 @@ import {
   reportOutcome,
 } from '../../src/application/moderation/feedback.service'
 import type { AccessConfig } from '../../src/domain/access/access-config'
-import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
+import {
+  adminHeaders,
+  buildApp,
+  jsonRequest,
+  learnerHeaders,
+  postApprovedThreadRequest,
+} from '../helpers'
 import { historicalReport } from '../support/historical-report-fixture'
 
 // Relatos ficam protegidos; quem teve a publicação
@@ -58,11 +64,12 @@ type MyModeration = {
 
 describe('retorno da moderação e pedido de revisão', () => {
   test('autor qualificado não reabre comentário ocultado por troca de mural', async () => {
-    const ctx = buildApp(),
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' }),
       { channelId } = await seed(ctx),
       author = randomUUID(),
-      headers = studentHeaders(author)
-    const threadResponse = await ctx.app.handle(
+      headers = learnerHeaders(author)
+    const threadResponse = await postApprovedThreadRequest(
+      ctx.app,
       jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
         headers,
         body: { title: 'Projeto para comentar', body: 'corpo' },
@@ -93,23 +100,24 @@ describe('retorno da moderação e pedido de revisão', () => {
     expect(comment.status).toBe('hidden')
   })
   test('esconder preserva o histórico protegido; autor vê motivo próprio e recurso', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx)
     const author = randomUUID()
     const reporter = randomUUID()
     const thread = await json<{ id: string }>(
-      await ctx.app.handle(
+      await postApprovedThreadRequest(
+        ctx.app,
         jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-          headers: studentHeaders(author),
+          headers: learnerHeaders(author),
           body: { title: 'Meu jogo de nave', body: 'corpo' },
         }),
       ),
     )
-    await historicalReport(ctx, thread.id, studentHeaders(reporter), 'palavrão no título')
+    await historicalReport(ctx, thread.id, learnerHeaders(reporter), 'palavrão no título')
     // Antes da decisão: em análise, nada novo.
     const before = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(reporter) }),
       ),
     )
     expect(before.reportsState).toBe('protected_hold')
@@ -128,7 +136,7 @@ describe('retorno da moderação e pedido de revisão', () => {
 
     const reporterView = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(reporter) }),
       ),
     )
     expect(reporterView.reportsState).toBe('protected_hold')
@@ -139,7 +147,7 @@ describe('retorno da moderação e pedido de revisão', () => {
 
     const authorView = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(author) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(author) }),
       ),
     )
     expect(authorView.removed).toMatchObject([
@@ -156,25 +164,26 @@ describe('retorno da moderação e pedido de revisão', () => {
     expect(authorView.unseen).toBe(1)
 
     const seen = await ctx.app.handle(
-      jsonRequest('POST', '/hub/my-moderation/seen', { headers: studentHeaders(reporter) }),
+      jsonRequest('POST', '/hub/my-moderation/seen', { headers: learnerHeaders(reporter) }),
     )
     expect(seen.status).toBe(200)
     const after = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(reporter) }),
       ),
     )
     expect(after.unseen).toBe(0)
   })
 
   test('pedido de revisão aceito volta o tópico ao ar; um por publicação; só do autor', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx)
     const author = randomUUID()
     const thread = await json<{ id: string }>(
-      await ctx.app.handle(
+      await postApprovedThreadRequest(
+        ctx.app,
         jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-          headers: studentHeaders(author),
+          headers: learnerHeaders(author),
           body: { title: 'Dúvida do laço', body: 'como repete?' },
         }),
       ),
@@ -185,7 +194,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     // Outra pessoa não pede revisão do que não é dela (responde como inexistente).
     const stranger = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/appeal`, {
-        headers: studentHeaders(randomUUID()),
+        headers: learnerHeaders(randomUUID()),
         body: { message: 'volta' },
       }),
     )
@@ -193,14 +202,14 @@ describe('retorno da moderação e pedido de revisão', () => {
 
     const appeal = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: learnerHeaders(author),
         body: { message: 'Era só uma dúvida sobre o laço.' },
       }),
     )
     expect(appeal.status).toBe(200)
     const again = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: learnerHeaders(author),
         body: { message: 'de novo' },
       }),
     )
@@ -242,7 +251,7 @@ describe('retorno da moderação e pedido de revisão', () => {
 
     const authorView = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(author) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(author) }),
       ),
     )
     expect(authorView.removed[0]).toMatchObject({
@@ -253,13 +262,14 @@ describe('retorno da moderação e pedido de revisão', () => {
   })
 
   test('comentário escondido: pedido negado com a nota da equipe; apagado não tem pedido', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx)
     const author = randomUUID()
     const thread = await json<{ id: string }>(
-      await ctx.app.handle(
+      await postApprovedThreadRequest(
+        ctx.app,
         jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-          headers: studentHeaders(randomUUID()),
+          headers: learnerHeaders(randomUUID()),
           body: { title: 'Mostra', body: 'corpo' },
         }),
       ),
@@ -267,11 +277,20 @@ describe('retorno da moderação e pedido de revisão', () => {
     const comment = await json<{ id: string }>(
       await ctx.app.handle(
         jsonRequest('POST', `/hub/threads/${thread.id}/comments`, {
-          headers: studentHeaders(author),
+          headers: learnerHeaders(author),
           body: { body: 'seu jogo é ruim' },
         }),
       ),
     )
+    expect(
+      (
+        await ctx.app.handle(
+          jsonRequest('POST', `/hub/admin/comments/${comment.id}/approve`, {
+            headers: adminHeaders(),
+          }),
+        )
+      ).status,
+    ).toBe(200)
     await ctx.app.handle(
       jsonRequest('POST', `/hub/admin/comments/${comment.id}/hide`, {
         headers: adminHeaders(),
@@ -280,7 +299,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     await ctx.app.handle(
       jsonRequest('POST', `/hub/comments/${comment.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: learnerHeaders(author),
         body: { message: 'Eu estava brincando.' },
       }),
     )
@@ -295,7 +314,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     expect(ctx.threadRepo.comments.find((c) => c.id === comment.id)?.status).toBe('hidden')
     const authorView = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(author) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(author) }),
       ),
     )
     expect(authorView.removed[0]).toMatchObject({
@@ -309,7 +328,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     const other = await json<{ id: string }>(
       await ctx.app.handle(
         jsonRequest('POST', `/hub/threads/${thread.id}/comments`, {
-          headers: studentHeaders(author),
+          headers: learnerHeaders(author),
           body: { body: 'outro' },
         }),
       ),
@@ -319,7 +338,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     const deleted = await ctx.app.handle(
       jsonRequest('POST', `/hub/comments/${other.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: learnerHeaders(author),
         body: { message: 'volta' },
       }),
     )
@@ -328,21 +347,22 @@ describe('retorno da moderação e pedido de revisão', () => {
   })
 
   test('revisão do lote: desfecho fixo, motivo preservado, pedido fecha ao apagar, filtro por espaço', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId, channelId } = await seed(ctx)
     const author = randomUUID()
     const reporter = randomUUID()
     const post = async (title: string) =>
       json<{ id: string }>(
-        await ctx.app.handle(
+        await postApprovedThreadRequest(
+          ctx.app,
           jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-            headers: studentHeaders(author),
+            headers: learnerHeaders(author),
             body: { title, body: 'corpo' },
           }),
         ),
       )
     const restored = await post('Volta depois')
-    await historicalReport(ctx, restored.id, studentHeaders(reporter), 'spam')
+    await historicalReport(ctx, restored.id, learnerHeaders(reporter), 'spam')
     await ctx.app.handle(
       jsonRequest('POST', `/hub/admin/threads/${restored.id}/hide`, {
         headers: adminHeaders(),
@@ -351,7 +371,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${restored.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: learnerHeaders(author),
         body: { message: 'Não era propaganda.' },
       }),
     )
@@ -374,7 +394,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     // A revisão da publicação não abre o relato protegido ao denunciante.
     const reporterView = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(reporter) }),
       ),
     )
     expect(reporterView.reportsState).toBe('protected_hold')
@@ -390,7 +410,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${gone.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: learnerHeaders(author),
         body: { message: 'tirei os dados' },
       }),
     )
@@ -399,7 +419,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     const authorView = await json<MyModeration>(
       await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(author) }),
+        jsonRequest('GET', '/hub/my-moderation', { headers: learnerHeaders(author) }),
       ),
     )
     expect(authorView.removed.find((r) => r.targetId === gone.id)).toMatchObject({
@@ -417,7 +437,7 @@ describe('retorno da moderação e pedido de revisão', () => {
   })
 
   test('aceitar o pedido de um comentário recusado antes de publicar volta como aprovação', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const space = await ctx.repo.createSpace({
       slug: `k-${randomUUID().slice(0, 6)}`,
       name: 'Clube',
@@ -441,7 +461,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     const author = randomUUID(),
       accountId = randomUUID()
     ctx.members.learnerCreatorsByProfile.set(author, accountId)
-    const authorHeaders = studentHeaders(author, {
+    const authorHeaders = learnerHeaders(author, {
       'x-auth-account-id': accountId,
       'x-auth-kids-context': 'student',
     })

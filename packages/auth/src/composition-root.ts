@@ -730,7 +730,7 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     refreshTokens,
   )
-  const getPublicProfile = new GetPublicProfileService(profilesRepo)
+  const getPublicProfile = new GetPublicProfileService(profilesRepo, () => new Date())
 
   // Readiness (`/readyz`, healthcheck do Railway): a réplica só é promovida
   // quando o banco responde (sem banco não há login/refresh — não recebe tráfego).

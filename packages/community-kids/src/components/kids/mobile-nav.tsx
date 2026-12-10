@@ -1,6 +1,8 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
 import { LessonMobileTopbar } from '@sistemazero/member-shell/components/lesson-ui/mobile-topbar'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
@@ -14,11 +16,12 @@ import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
-  MOBILE_NAV_ITEMS,
+  NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
   navMatch,
+  platformNavItems,
   visibleChildren,
   visibleNavItems,
 } from './nav'
@@ -38,6 +41,7 @@ export function MobileTopbar({
   avatarPhotoUrl = null,
   parentAreaHref,
   bandLabel = null,
+  presentationBand = gamification?.platform?.presentationBand ?? null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -47,6 +51,7 @@ export function MobileTopbar({
   parentAreaHref?: string
   /** O nome da faixa da criança (no menu do avatar). */
   bandLabel?: string | null
+  presentationBand?: AgeBand | null
 }) {
   return (
     <LessonMobileTopbar
@@ -57,7 +62,7 @@ export function MobileTopbar({
       }
     >
       {gamification ? <StreakWidget gamification={gamification} compact /> : null}
-      <HelpShortcut variant="icon" />
+      <HelpShortcut variant="icon" label={kidsPlatformPresentation(presentationBand).helpLabel} />
       <RecadosBell />
       <UserMenu
         user={user}
@@ -152,12 +157,14 @@ export function MobileTabbar({
   tools = null,
   arquipelagoLiberado = false,
   rankingShown = true,
+  presentationBand = null,
   walls = null,
 }: {
   tools?: CreativeToolId[] | null
   arquipelagoLiberado?: boolean
   /** O ranking está ligado para a criança (`rankingShownFor`); desligado, a aba some. */
   rankingShown?: boolean
+  presentationBand?: AgeBand | null
   /** Os murais da criança (lote 17); `null` (leitura falha ou sem perfil) = o menu de hoje. */
   walls?: NavWalls | null
 }) {
@@ -184,7 +191,15 @@ export function MobileTabbar({
     mq.addEventListener('change', fechar)
     return () => mq.removeEventListener('change', fechar)
   }, [])
-  const itens = visibleNavItems(MOBILE_NAV_ITEMS, { arquipelagoLiberado, rankingShown })
+  const destinations = platformNavItems(presentationBand)
+  const game = NAV_ITEMS.find((item) => item.href === '/arquipelago')
+  // Preserve the existing licensed/staff game shortcut independently of the age presentation.
+  if (arquipelagoLiberado && game) destinations.splice(2, 0, game)
+  const itens = visibleNavItems(destinations, {
+    arquipelagoLiberado,
+    rankingShown,
+    walls,
+  })
   const aberta = itens.find((item) => item.href === gaveta) ?? null
   const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
 

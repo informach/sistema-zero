@@ -240,6 +240,37 @@ describe('o serviço da faixa', () => {
     expect(lidos).toEqual([])
   })
 
+  test('a apresentação da aula lê o retrato sem consultar fontes ou gravar', async () => {
+    const { service, snapshots, lidos } = montar()
+    snapshots.rows.set(
+      ANA,
+      nextLearnerBandSnapshot(ANA, null, { ...nada, ageBand: 'faisca' }, AT, TODAY),
+    )
+    expect(
+      (
+        await service.presentationOf({
+          kind: 'learner_profile',
+          profileId: ANA,
+          creatorAccountSnapshotId: BIA,
+        })
+      ).band,
+    ).toBe('faisca')
+    expect((await service.presentationOf({ kind: 'adult_account', accountId: BIA })).band).toBe(
+      'realizador',
+    )
+    expect(
+      (
+        await service.presentationOf({
+          kind: 'learner_profile',
+          profileId: BIA,
+          creatorAccountSnapshotId: ANA,
+        })
+      ).band,
+    ).toBeNull()
+    expect(lidos).toEqual([])
+    expect(snapshots.saves).toEqual([])
+  })
+
   test('a criança: as duas fontes, o retrato gravado e sem repetir; fresco, não pergunta de novo', async () => {
     const { service, snapshots, lidos, relogio } = montar()
     const views = await service.ofProfiles([ANA, BIA, ANA.toUpperCase()])

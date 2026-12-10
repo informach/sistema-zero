@@ -1,3 +1,4 @@
+import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import {
@@ -10,7 +11,9 @@ import {
   TrackCard,
   TrackProgressBar,
 } from '@/components/kids/band-tracks/track-parts'
+import { CourseCard } from '@/components/kids/course-card'
 import { KidsBand } from '@/components/kids/kids-band'
+import { LearningOrientation } from '@/components/kids/learning-orientation'
 import {
   areaName,
   bandName,
@@ -20,7 +23,9 @@ import {
   trackProgressLine,
 } from '@/lib/band-tracks'
 import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,13 +37,33 @@ export const dynamic = 'force-dynamic'
 export default async function TrilhasPage() {
   const session = await getSession()
   if (!session) redirect('/login')
-  const [view, catalog] = await Promise.all([bandTracksReadonly(), ageBandsReadonly()])
+  const [view, catalog, platform, collection] = await Promise.all([
+    bandTracksReadonly(),
+    ageBandsReadonly(),
+    getKidsPlatformContext(),
+    shell.gateway
+      .gatewayFetchReadonly<NativeCourseCollectionView>('/members/courses', {
+        timeoutMs: 1500,
+        query: { audience: 'kids' },
+      })
+      .catch(() => null),
+  ])
   if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
   const band = view.band.band
   const main = mainTrack(view)
   const others = [...view.official.filter((track) => track.id !== main?.id), ...view.free]
   const challenges = challengeGroups(view)
   const reviewBands = [...new Set(view.review.flatMap((track) => track.ageBand ?? []))]
+  const courseSlugs = new Set(
+    [...view.official, ...view.free, ...view.review]
+      .flatMap((track) => track.items)
+      .concat([...view.allAges, ...(view.challenges?.items ?? [])])
+      .flatMap((item) => (item.slug ? [item.slug] : [])),
+  )
+  const extraCourses =
+    collection?.status === 200 && collection.body?.viewMode === 'study'
+      ? collection.body.courses.filter((course) => !courseSlugs.has(course.courseSlug))
+      : []
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
@@ -55,11 +80,12 @@ export default async function TrilhasPage() {
 
       {!band ? (
         <p role="status" className="m-0 rounded-2xl bg-white px-5 py-4 font-bold">
-          Para ver as trilhas da sua idade, peça para um adulto da sua família colocar a sua data de
-          nascimento no seu perfil.
+          Não conseguimos identificar a faixa deste perfil. As propostas já disponíveis continuam
+          aqui. Você pode pedir ajuda à equipe para conferir o cadastro.
         </p>
       ) : null}
 
+      <LearningOrientation band={platform.presentationBand} />
       {main ? (
         <Link
           href={`/trilhas/${main.id}`}
@@ -76,8 +102,12 @@ export default async function TrilhasPage() {
             <span className="text-muted-foreground">
               {main.objective} {main.total} {main.total === 1 ? 'aventura' : 'aventuras'}.
             </span>
-            <TrackProgressBar done={main.done} total={main.total} className="max-w-[26rem]" />
-            <span className="text-muted-foreground text-sm">{trackProgressLine(main)}</span>
+            {main.done > 0 ? (
+              <TrackProgressBar done={main.done} total={main.total} className="max-w-[26rem]" />
+            ) : null}
+            <span className="text-muted-foreground text-sm">
+              {main.done > 0 ? trackProgressLine(main) : 'Veja a proposta e escolha uma etapa.'}
+            </span>
           </span>
           <span className="sz-btn-gradient min-h-14 px-6 text-lg">{trackAction(main)}</span>
         </Link>
@@ -168,6 +198,24 @@ export default async function TrilhasPage() {
         </div>
       ) : null}
 
+      {collection === null || collection.status !== 200 ? (
+        <p role="status">
+          Não conseguimos consultar os cursos fora das trilhas. Tente abrir Aprender novamente.
+        </p>
+      ) : null}
+      {extraCourses.length ? (
+        <section aria-labelledby="cursos-disponiveis" className="flex flex-col gap-4">
+          <h2 id="cursos-disponiveis" className="sz-display text-2xl">
+            Outros cursos disponíveis
+          </h2>
+          <p>Seus cursos continuam acessíveis mesmo quando não fazem parte de uma trilha.</p>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {extraCourses.map((course) => (
+              <CourseCard key={course.courseSlug} course={course} />
+            ))}
+          </div>
+        </section>
+      ) : null}
       <section aria-labelledby="explorar-atividades" className="kids-carta flex flex-col gap-3 p-6">
         <h2 id="explorar-atividades" className="sz-display text-[1.375rem]">
           Explorar atividades

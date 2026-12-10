@@ -465,7 +465,9 @@ export function BridgeMode(): JSX.Element {
     if (!isBlocksStateEmpty(blocksState)) return
     const behavior = normalizeSZIR(ir).behavior
     if (ir.html.length === 0 && ir.css.length === 0 && !hasBehaviorStatements(behavior)) return
-    applyProjectState({ blocksState: buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true }) })
+    const derived = buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true })
+    if (isBlocksStateEmpty(derived)) return
+    applyProjectState({ blocksState: derived })
   }, [hasProject, blocksState, ir, blocksHydration, applyProjectState])
 
   // O código que não vira blocos aparece também na aba Problemas da gaveta (redesenho do

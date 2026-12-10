@@ -1,6 +1,7 @@
 'use client'
 
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
+import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 
 /**
  * Bloco de aula do PINTA: o ateliê de desenho embarcado, com o desenho já criado pelo professor.
@@ -103,6 +104,13 @@ export function PintaBlockView({
   fillHeight?: boolean
 }) {
   const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'pinta',
+    band: player?.creatorBand ?? null,
+    viewerId: player?.viewerId ?? null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const { pinta, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
   // O rascunho guardado na CONTA (10/10/2026), como no Estúdio da aula: só com o app que fala
@@ -622,6 +630,8 @@ export function PintaBlockView({
           </div>
         ) : ready && PintaLesson && persistence && initialDocument ? (
           <PintaLesson
+            presentation={creatorPresentation.presentation}
+            presentationControls={creatorPresentation.controls}
             key={pintaVersion}
             handleRef={handleRef}
             initialDocument={initialDocument}

@@ -1,0 +1,6 @@
+ALTER TABLE "members"."studio_block_grants" ALTER COLUMN "course_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."studio_block_grants" ADD COLUMN "source_band" text;--> statement-breakpoint
+ALTER TABLE "members"."studio_block_grants" ADD COLUMN "source_version" integer DEFAULT 1 NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "studio_block_grants_user_band_version_uq" ON "members"."studio_block_grants" USING btree ("user_id","audience","source_band","source_version");--> statement-breakpoint
+ALTER TABLE "members"."studio_block_grants" ADD CONSTRAINT "studio_block_grants_origin_check" CHECK (("members"."studio_block_grants"."course_id" is not null and "members"."studio_block_grants"."source_band" is null) or ("members"."studio_block_grants"."course_id" is null and "members"."studio_block_grants"."source_band" is not null and "members"."studio_block_grants"."source_band" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')));--> statement-breakpoint
+ALTER TABLE "members"."studio_block_grants" ADD CONSTRAINT "studio_block_grants_source_version_check" CHECK ("members"."studio_block_grants"."source_version" > 0);

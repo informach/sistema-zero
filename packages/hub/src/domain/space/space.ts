@@ -77,5 +77,5 @@ export interface Channel {
 
 /** Pré-moderação efetiva do canal (cai no do space quando o canal não define). */
 export function effectiveRequiresApproval(space: Space, channel: Channel): boolean {
-  return channel.requiresApproval ?? space.requiresApproval
+  return space.audience === 'kids' || (channel.requiresApproval ?? space.requiresApproval)
 }

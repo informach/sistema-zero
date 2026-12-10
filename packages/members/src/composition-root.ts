@@ -52,6 +52,7 @@ import {
   ListCreationsService,
   ReserveCreationUploadService,
 } from './application/creations/creations.service'
+import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
@@ -120,6 +121,7 @@ import { AuthorizeParentReportAcceptanceService } from './application/parent-rep
 import { ParentReportSnapshotReader } from './application/parent-report/parent-report-snapshot.reader'
 import { ParentReportPrefsService } from './application/parent-report/report-prefs.service'
 import { SendCurrentParentReportsService } from './application/parent-report/send-current-parent-reports.service'
+import { PensaBoardService } from './application/pensa/board.service'
 import { GetPensaFunnelService } from './application/pensa/pensa-funnel.service'
 import { PensaProjectService } from './application/pensa/project.service'
 import { PensaTeamService } from './application/pensa/team.service'
@@ -129,6 +131,7 @@ import { GetProfileAllowanceService } from './application/profile-allowance/get-
 import { ProfileMergePeerService } from './application/profile-merge/profile-merge-peer.service'
 import { AdultProfileService } from './application/profiles/adult-profile.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
+import { KidsPeerAccessService } from './application/profiles/kids-peer-access.service'
 import { GetProfilesOverviewService } from './application/profiles-overview/get-profiles-overview.service'
 import { SendAccessEndedMessagesService } from './application/renewal-reminder/send-access-ended-messages.service'
 import { SendCourseRemindersService } from './application/renewal-reminder/send-course-reminders.service'
@@ -173,6 +176,7 @@ import {
 import { ZappyHistoryService } from './application/zappy/zappy-history.service'
 import { ZappyKnowledgeService } from './application/zappy/zappy-knowledge.service'
 import { createCanonicalLessonCreations } from './canonical-lesson-creations.composition'
+import { createCurrentRanking } from './current-ranking.composition'
 import { readPublicationSource } from './domain/course-publication/jobs'
 import { NativeOwnGamificationUnavailableError } from './domain/gamification/native-own-gamification.errors'
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
@@ -202,6 +206,7 @@ import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oau
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
+import { createProfileAgeBandsHttpGateway } from './infrastructure/gateways/profile-age-bands-http.gateway'
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
 import { R2ProfileMergeObjectCopier } from './infrastructure/gateways/r2-profile-merge-objects'
@@ -261,6 +266,7 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleFamilyProfileAllocationsRepository } from './infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
+import { DrizzleFreeToolAccessReader } from './infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
 import { DrizzleGuardianDashboardReader } from './infrastructure/persistence/drizzle/guardian-dashboard.reader'
@@ -288,6 +294,7 @@ import { DrizzleLiveWorkspaceRepository } from './infrastructure/persistence/dri
 import { DrizzleMoradaHouseRepository } from './infrastructure/persistence/drizzle/morada-house.repository'
 import { DrizzleParentReportRepository } from './infrastructure/persistence/drizzle/parent-report.repository'
 import { DrizzleParentReportFactsReader } from './infrastructure/persistence/drizzle/parent-report-facts.reader'
+import { DrizzlePensaBoardRepository } from './infrastructure/persistence/drizzle/pensa-board.repository'
 import { DrizzlePensaCheckpointsRepository } from './infrastructure/persistence/drizzle/pensa-checkpoints.repository'
 import { DrizzlePensaFunnelRepository } from './infrastructure/persistence/drizzle/pensa-funnel.repository'
 import { DrizzlePensaNarrationsRepository } from './infrastructure/persistence/drizzle/pensa-narrations.repository'
@@ -620,7 +627,10 @@ export async function createApplication(env: Env): Promise<Application> {
     new DrizzleProfileCapacityRepository(db, clock),
   )
   const studioUnlockRepo = new DrizzleStudioUnlockRepository(db)
-  const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger)
+  const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger, {
+    bands: learnerBands.service,
+    grants: studioUnlockRepo,
+  })
   const freeStudioAccess = new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccess)
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
     freeStudioAccess,
@@ -1394,6 +1404,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultTools,
   )
   const setVacation = new SetVacationService(gamificationRepo, clock)
+  const currentRanking = createCurrentRanking({ db, clock, env })
   const getLeague = new GetLeagueService(
     gamificationRepo,
     clock,
@@ -1621,6 +1632,7 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     })
   const learningExecution = createLearningExecution({
+    bands: learnerBands.service,
     schoolSeats,
     // C2: the badge is admitted explicitly before its first lesson write (reads never admit).
     schoolAdmission: new SchoolLearningAdmissionService({
@@ -2143,7 +2155,7 @@ export async function createApplication(env: Env): Promise<Application> {
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       schoolLearningRequest,
       learnerSubject,
-      // Prepared joint cut: ranking callers remain a release gate until the factual cohort is wired.
+      // Posições vêm da coorte factual atual; dados próprios conservam a autoridade independente.
       ownGamification: createNativeOwnGamification({
         db,
         clock,
@@ -2153,6 +2165,7 @@ export async function createApplication(env: Env): Promise<Application> {
         shadow: accessRights.shadow,
         bands: learnerBands.service,
         tools: toolAccess,
+        ranking: currentRanking,
       }),
       execution: learningExecution,
       courseExecution,
@@ -2182,6 +2195,7 @@ export async function createApplication(env: Env): Promise<Application> {
       recordRemix,
       recordStudioActivity,
       setVacation,
+      currentRanking,
       getLeague,
       getRankingLeaderboard,
       guardianChildrenStats,
@@ -2194,6 +2208,27 @@ export async function createApplication(env: Env): Promise<Application> {
       equipAvatar,
       setAvatarPhoto,
       getAvatarsByProfiles,
+      publicPortfolio: {
+        read: (profileId, cursor) =>
+          hub.publicPortfolio?.(profileId, cursor) ?? Promise.resolve(null),
+      },
+      kidsPeerAccess: new KidsPeerAccessService({
+        actors: createCurrentLearningActorHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        ages: createProfileAgeBandsHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          timeoutMs: 1200,
+        }),
+        identities: createAuthHttpGateway({
+          baseUrl: env.AUTH_BASE_URL ?? '',
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          timeoutMs: 1200,
+        }),
+      }),
       getPublicProfile,
       getRoom,
       saveRoom,
@@ -2211,6 +2246,21 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     pensa: {
+      boards: new PensaBoardService({
+        access: new FreeToolAccessService({
+          actors: createCurrentLearningActorHttpGateway({
+            includeTeamAccess: true,
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            clock,
+          }),
+          reader: new DrizzleFreeToolAccessReader(db, clock),
+          subjects: new DrizzleFreeToolAccessReader(db, clock),
+          shadow: accessRights.shadow,
+          clock,
+        }),
+        store: new DrizzlePensaBoardRepository(db, clock),
+      }),
       adultTools,
       store: pensaRepo,
       projects: pensaProjects,

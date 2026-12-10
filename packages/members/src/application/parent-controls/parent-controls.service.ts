@@ -29,7 +29,7 @@ export interface AiChatActor {
   /** O perfil da criança (ou a própria conta, fora de sessão de perfil). */
   userId: string
   accountId: string
-  /** Equipe interna: nunca é barrada por chave de pais. */
+  /** Prévia de conta interna; perfis infantis continuam sujeitos às chaves dos pais. */
   privileged: boolean
   audience?: 'kids' | 'adult'
 }
@@ -171,7 +171,11 @@ export class ParentControlsService {
   async aiChatBlock(
     actor: AiChatActor,
   ): Promise<{ by: 'parent' | 'school'; message: string } | null> {
-    if (actor.privileged || actor.audience === 'adult') return null
+    if (
+      actor.audience === 'adult' ||
+      (actor.privileged && actor.userId === actor.accountId && actor.audience !== 'kids')
+    )
+      return null
     if (!(await this.forChild(actor.userId)).aiChat)
       return { by: 'parent', message: AI_CHAT_OFF_MESSAGE }
     const school = this.school ? await this.school.control(actor.userId) : null

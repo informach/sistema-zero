@@ -33,6 +33,9 @@ export default async function MuralPage() {
     <KidsSpaceViewClient
       slug="mural-dos-criadores"
       viewerId={session?.id ?? ''}
+      isStaff={Boolean(
+        session && !session.kids && ['superadmin', 'admin', 'staff'].includes(session.role ?? ''),
+      )}
       mode="wall"
       lockedView={<KidsLockedMural />}
       unavailableTitle="Mural dos Criadores"

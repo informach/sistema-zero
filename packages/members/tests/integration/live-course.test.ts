@@ -37,6 +37,7 @@ const roleHeaders = (role: string, userId = STAFF) => ({
   'x-auth-user-id': userId,
   'x-auth-user-role': role,
   'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
 })
 
 const request = (

@@ -409,9 +409,7 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
     expect(screen.queryByRole('button', { name: '👍' })).toBeNull()
     expect(screen.getByText(/Seu presente permite ver e jogar os projetos/)).toBeTruthy()
     expect(screen.getByText('Inspire-se com os jogos da turma')).toBeTruthy()
-    expect(
-      screen.getByText('Explore e jogue as criações da turma no Mural dos Criadores.'),
-    ).toBeTruthy()
+    expect(screen.getByText(props.context.space.description!)).toBeTruthy()
   })
 })
 
@@ -431,4 +429,19 @@ describe('KidsSpaceContent — o Clube no celular não rola de lado', () => {
       expect.arrayContaining(['relative', 'overflow-x-auto']),
     )
   })
+})
+
+test('falha de consulta do mural oferece retry sem afirmar que a turma ainda não publicou', () => {
+  const props = contentProps(),
+    retry = mock(() => {})
+  const view = render(
+    <KidsSpaceContent
+      {...props}
+      context={{ ...props.context, isWall: true }}
+      feed={{ ...props.feed, threads: [], state: 'unavailable', onRetry: retry }}
+    />,
+  )
+  expect(view.getByRole('status').textContent).toContain('Não conseguimos trazer')
+  fireEvent.click(view.getByRole('button', { name: 'Tentar novamente' }))
+  expect(retry).toHaveBeenCalledTimes(1)
 })

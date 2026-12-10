@@ -8,7 +8,7 @@ import {
   expectSpaceNotFound,
   json,
   kid,
-  publishFree,
+  publishApprovedFree,
   seedCreatorsMural,
   seedWallGame,
   wallSnapshot,
@@ -53,7 +53,7 @@ describe('os filtros do mural da escola: contidos; os do Mural dos Criadores, co
         child.accountId,
         new Set(['estudio-completo', 'mural-dos-criadores']),
       )
-      const res = await publishFree(ctx, child.headers, 'mural-dos-criadores')
+      const res = await publishApprovedFree(ctx, child.headers, 'mural-dos-criadores')
       expect(res.status).toBe(200)
       ids.push((await json<{ thread: { id: string } }>(res)).thread.id)
     }

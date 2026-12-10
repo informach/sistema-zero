@@ -109,3 +109,10 @@ export function addSaoPauloCalendarMonths(instant: Date, months: number): Date {
   }
   throw new RangeError('Horário contratual inexistente no calendário de São Paulo.')
 }
+
+/** End of the current civil day, for facts that can change at a birthday. */
+export function saoPauloNextMidnight(now: Date): Date {
+  const tomorrow = new Date(`${saoPauloDayKey(now)}T00:00:00Z`)
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1)
+  return saoPauloMidnight(tomorrow.toISOString().slice(0, 10))
+}

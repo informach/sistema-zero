@@ -14,6 +14,16 @@ function sourceLines(relativePath: string): number {
 }
 
 describe('orquestradores cliente mantêm responsabilidades focadas', () => {
+  test.each([
+    'app-sidebar',
+    'mobile-nav',
+  ])('%s mantém a diretiva de cliente antes de qualquer import', (name) => {
+    const source = readFileSync(
+      join(import.meta.dir, '..', 'src', 'components', 'kids', `${name}.tsx`),
+      'utf8',
+    )
+    expect(source.trimStart().startsWith("'use client'")).toBe(true)
+  })
   test.each(
     Object.entries(ORCHESTRATOR_LIMITS),
   )('%s permanece abaixo de %i linhas', (file, max) => {

@@ -1,3 +1,5 @@
+import { kidsPageCopy, kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { CircleHelp, Mail, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { HelpCollectionCard } from '@/components/kids/help/help-collection-card'
@@ -9,6 +11,7 @@ import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,10 +23,15 @@ export const dynamic = 'force-dynamic'
  * isso de forma factual, e só.
  */
 export default async function ComoFazerPage() {
-  const [colecoesRes, tutoriaisRes] = await Promise.all([
+  const [colecoesRes, tutoriaisRes, platform] = await Promise.all([
     listHelpCollectionsReadonly(),
     listHelpTutorialsReadonly(),
+    getKidsPlatformContext(),
   ])
+  const band = platform.presentationBand
+  const copy = kidsPageCopy(band)
+  const title = kidsPlatformPresentation(band).helpLabel
+  const young = band === 'faisca' || band === 'explorador'
   const indisponivel = colecoesRes.status !== 200 || tutoriaisRes.status !== 200
   const collections = colecoesRes.status === 200 ? (colecoesRes.body?.collections ?? []) : []
   const tutorials = tutoriaisRes.status === 200 ? (tutoriaisRes.body?.tutorials ?? []) : []
@@ -43,11 +51,15 @@ export default async function ComoFazerPage() {
         <KidsPageHeader
           eyebrow="Biblioteca de ajuda"
           eyebrowIcon={CircleHelp}
-          title="Como fazer"
-          subtitle="Passo a passo curto para usar a plataforma e as ferramentas. Procure pelo que você quer fazer."
+          title={title}
+          subtitle={copy.help}
+          actions={<ZappyOuvirButton textos={[title, copy.help]} />}
         />
         <div className="mt-6">
-          <HelpSearch tutorials={tutorials} collections={collections} />
+          <details open={!young}>
+            <summary className="min-h-11 cursor-pointer font-bold">Procurar uma explicação</summary>
+            <HelpSearch tutorials={tutorials} collections={collections} />
+          </details>
         </div>
       </KidsBand>
 

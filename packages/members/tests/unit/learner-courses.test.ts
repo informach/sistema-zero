@@ -316,6 +316,7 @@ test('equipe atual recebe só metadados, sem consultar matrícula, Jornada ou fa
         regularSessionId: f.sessionId,
         sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
         privileged: false,
+        contentPreview: true,
       },
       storage: { resolve: async () => ({ kind: 'adult_account', accountId }) },
     }
@@ -336,6 +337,33 @@ test('equipe atual recebe só metadados, sem consultar matrícula, Jornada ou fa
     'adult',
   )
   expect(ordinary).toEqual({ viewMode: 'study', courses: [] })
+})
+
+test('Família da equipe usa coleção de estudo com fatos reais e todos os cursos do público, sem matrícula fictícia', async () => {
+  const f = setup(),
+    accountId = randomUUID()
+  f.state.role = 'admin'
+  for (const course of f.courses) course.audience = 'adult'
+  const view = await f.service.list(
+    {
+      actor: {
+        userId: accountId,
+        accountId,
+        regularSessionId: f.sessionId,
+        sessionExpiresAt: new Date(f.state.now + 60_000).toISOString(),
+        privileged: true,
+        session: { app: 'familia', subjectKind: 'adult_account', schoolStaff: false },
+      },
+      storage: { resolve: async () => ({ kind: 'adult_account', accountId }) },
+    },
+    'adult',
+  )
+  expect(view.viewMode).toBe('study')
+  expect(view.courses).toHaveLength(2)
+  expect(view.courses.every((item) => 'progress' in item)).toBe(true)
+  expect(f.state.factsCalls).toBe(1)
+  expect(f.factsContext()).toMatchObject({ kind: 'adult_account', accountId })
+  expect(f.grants.filter((item) => item.toSnapshot().userId === accountId)).toHaveLength(0)
 })
 test('responsável sem perfil consulta seus cursos parentais pela sessão regular, sem promover sessão a Study ou cobrar em C', async () => {
   const f = setup(),

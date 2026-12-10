@@ -153,18 +153,24 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     expect(league.entries.map((e: { weeklyXp: number }) => e.weeklyXp)).toEqual([60, 30])
     expect(league.myPosition).toBe(2)
 
+    ctx.authProfiles.set(hidden, { firstName: 'Autor', public: true })
+    ctx.authProfiles.set(sibling, { firstName: 'Autor', public: true })
     // Perfil público: sem posição para quem está fora; o irmão segue com a dele.
     const hiddenPublic = await json(
-      await get(ctx, `/members/profiles/${hidden}/public?audience=kids`, {
-        'x-internal-token': TOKEN,
-      }),
+      await get(
+        ctx,
+        `/members/profiles/${hidden}/public?audience=kids`,
+        childHeaders(other, otherAccount),
+      ),
     )
     expect(hiddenPublic.xp).toBe(100)
     expect(hiddenPublic.ranking).toBeNull()
     const siblingPublic = await json(
-      await get(ctx, `/members/profiles/${sibling}/public?audience=kids`, {
-        'x-internal-token': TOKEN,
-      }),
+      await get(
+        ctx,
+        `/members/profiles/${sibling}/public?audience=kids`,
+        childHeaders(other, otherAccount),
+      ),
     )
     expect(siblingPublic.ranking).toEqual({ position: 1, totalStudents: 2 })
 

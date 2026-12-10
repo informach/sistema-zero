@@ -51,6 +51,10 @@ export interface PlayCheckResult {
  * do hub, ~30s, cobre como rede de segurança se a notificação falhar).
  */
 export interface HubGateway {
+  publicPortfolio?(
+    profileId: string,
+    cursor?: string,
+  ): Promise<import('@sistemazero/core/hub-access').PublicPortfolioPage | null>
   canUseAdultShowcase?(
     userId: string,
     accountId: string,

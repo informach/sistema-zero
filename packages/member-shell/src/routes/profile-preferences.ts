@@ -1,4 +1,5 @@
 import { CreatorToolPreferencePatchSchema } from '@sistemazero/core/creator-tools'
+import { KidsPlatformPreferencePatchSchema } from '@sistemazero/core/kids-platform'
 import { PALETTES, readPalette } from '@sistemazero/core/palette'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -11,7 +12,11 @@ import type { SchoolTabletClaims, SessionModule } from '../server/session'
 
 /** Derivado do catálogo, nunca reescrito: cor nova entra no core e esta borda a aceita sozinha. */
 const PaletteBody = z.object({ palette: z.union([z.enum(PALETTES), z.null()]) }).strict()
-const PreferencesBody = z.union([PaletteBody, CreatorToolPreferencePatchSchema])
+const PreferencesBody = z.union([
+  PaletteBody,
+  CreatorToolPreferencePatchSchema,
+  KidsPlatformPreferencePatchSchema,
+])
 
 async function readPreferenceInput(req: Request) {
   const raw = await req.text().catch(() => null)

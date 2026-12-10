@@ -185,6 +185,7 @@ function KidsLiveLessonPlayer({
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
+      creatorBand: lesson.creatorBand ?? null,
       courseSlug: slot.lesson.courseSlug,
       showActivityRequirement: false,
       viewerWatermark,
@@ -227,6 +228,7 @@ function KidsLiveLessonPlayer({
     }),
     [
       lesson.id,
+      lesson.creatorBand,
       lesson.positionSeconds,
       learning.progress,
       learning.onProgress,

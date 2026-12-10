@@ -11,6 +11,7 @@
  * escuro. Sem os parâmetros nada muda.
  */
 
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import {
   getDefaultMoldaPersistence,
   MoldaApp,
@@ -23,6 +24,7 @@ import {
 } from '@sistemazero/molda'
 import { type JSX, StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
 import type { SkyPreviewLike } from '../src/viewport/SkyPreview'
 import type { TexturePreviewLike } from '../src/viewport/TexturePreview'
 import type { MoldaViewportLike } from '../src/viewport/types'
@@ -209,23 +211,36 @@ async function installPreviewTracking(): Promise<void> {
   })
 }
 
-const app = (
-  <MoldaApp
-    persistence={tracked}
-    adapter={{
-      theme,
-      studioOwned: true,
-      onOpenStudio: () => console.log('[playground] onOpenStudio'),
-      // Deep link de teste: `?criacao=<id>` abre direto uma criação.
-      ...(initialAssetId ? { initialAssetId } : {}),
-      // Molde do Arquipélago: `?caixa=<JSON>` com o `MoldaInitialModel` que o host manda.
-      ...(params.get('caixa')
-        ? { initialModel: JSON.parse(params.get('caixa') ?? '{}') as MoldaInitialModel }
-        : {}),
-      ...(toolAccess ? { toolAccess } : {}),
-    }}
-  />
-)
+function MoldaDemo() {
+  const { presentation, controls } = usePlaygroundCreatorPresentation(
+    'molda',
+    AgeBandSchema.catch('faisca').parse(params.get('faixa')),
+  )
+  return (
+    <MoldaApp
+      persistence={tracked}
+      adapter={{
+        ...(params.has('faixa')
+          ? {
+              presentation,
+              presentationControls: controls,
+            }
+          : {}),
+        theme,
+        studioOwned: true,
+        onOpenStudio: () => console.log('[playground] onOpenStudio'),
+        // Deep link de teste: `?criacao=<id>` abre direto uma criação.
+        ...(initialAssetId ? { initialAssetId } : {}),
+        // Molde do Arquipélago: `?caixa=<JSON>` com o `MoldaInitialModel` que o host manda.
+        ...(params.get('caixa')
+          ? { initialModel: JSON.parse(params.get('caixa') ?? '{}') as MoldaInitialModel }
+          : {}),
+        ...(toolAccess ? { toolAccess } : {}),
+      }}
+    />
+  )
+}
+const app = <MoldaDemo />
 
 void installPreviewTracking().then(() =>
   createRoot(root).render(

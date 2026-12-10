@@ -1,0 +1,212 @@
+# Implementação dos perfis pedagógicos nas ferramentas
+
+Plano aprovado na conversa de 10/12/2026. Referências: Guia de Perfis Pedagógicos
+de 06/12/2026, Criação Livre por Faixa v2 e complemento do Estúdio de 09/12/2026.
+
+## Contrato aprovado
+
+Quatro ferramentas e sete faixas, na criação livre e nas aulas. Preservar os componentes,
+tokens, fontes e identidade atuais. A apresentação não concede recursos, modifica documentos
+ou mede proficiência. IA no Pensa é ajuda opcional no próprio quadro. Essenciais automáticos
+usam Cena Viva em Faísca/Explorador e Jogo 2D nas demais faixas; outros ambientes continuam
+pelos cursos. Concessão, instalação e evidência de aprendizagem são decisões distintas.
+
+## Sequência e estado
+
+- [x] Contrato puro das 28 apresentações e presets v2, preservando referências v1.
+- [x] Pinta: adaptação de apresentação e revisão do lote.
+- [x] Molda: adaptação de apresentação e revisão do lote.
+- [x] Estúdio: apresentação, essenciais duráveis e revisão do lote.
+- [x] Pensa livre persistido, assistência opcional e revisão do lote.
+- [ ] Integração completa e revisão final.
+
+Não iniciar o lote seguinte antes de encerrar o anterior. Não interpretar a cobertura das
+configurações do Core como entrega dos quatro editores. Nada foi implantado por este trabalho.
+
+## Lote do contrato
+
+`creatorPedagogicalPresentation` recebe ferramenta, faixa efetiva e apoios explícitos.
+Retorna operações em destaque/contextuais/adicionais, explicação e apoios. Não contém tokens,
+licenças ou conteúdo de projeto. `partitionCreatorActions` intersecta com operações disponíveis
+e conserva o instrumento selecionado, sem conceder operações ausentes.
+
+Presets v2 mantêm palavras junto às imagens e narração desligada por padrão. Há uma escolha
+atual por faixa. Presets v1, inclusive referências antigas de aprofundamento, continuam legíveis
+com o significado anterior. Preferências guardadas não são regravadas durante leitura.
+
+Verificação: 66 testes de `packages/core/src/creator-tools` passaram, checagem de tipos do Core
+passou e Biome dos arquivos do contrato passou. Revisão: conferida preservação das definições
+v1 e interseção com autorização; nenhuma concessão, migração ou troca de documento foi criada.
+
+## Pinta: revisão de apresentação concluída
+
+Implementados: provider por instância, passagem de faixa em Kids/Família e aulas Kids,
+instrumentos iniciais e expansão nas caixas de pixel/vetor/mapa, rótulos, alvos maiores e
+preservação da seleção. O cliente livre lê apoios e detalhe confirmados nas preferências.
+Aula mantém sua curadoria e pode receber apresentação pelo contexto do player.
+
+Verificação: 18 testes focados de interface passaram (apresentação pedagógica, curadoria e
+estrutura visual anterior). Também passaram 37 testes de regressão de curadoria, estrutura e
+operações vetoriais antes do último ajuste de mapa. Checagem de tipos do Pinta passou.
+
+Revisão atual: 33 testes de interface passaram; tipo do Pinta passou. Navegador Chromium real,
+nas sete faixas, em desktop 1280×900 e tablet 768×1024: desenho, desfazer, refazer, descobrir e
+recolher ferramentas, salvamento e reabertura passaram, sem overflow horizontal. Capturas
+`%TEMP%/sz-pinta-{faixa}-{desktop|tablet}.png`. Ajuda reduzida para a faixa, usando a faixa visual
+existente. Mapas adaptam o ponto de partida automaticamente, preservando expansão voluntária.
+Camadas podem subir e descer sem arrasto. A faixa chega às aulas nativas por leitura de retrato
+sem chamada remota ou escrita. Curadoria da aula continua sendo um limite independente.
+
+Qualificação ampliada na integração final:
+
+- Conectar ajustes visíveis de apresentação e testar troca de perfil/preferências.
+- Conferir entrada direta de desenho e ajuda contextual, alternativas ao arrasto, seleção,
+  propriedades, camadas, animações, exportação e retomada conforme o plano aprovado.
+- Qualificar formatos regionais/projetados e persistência, sem alterar codecs ou limites.
+
+Registro intermediário: o typecheck do member-shell encontrou imports de Multiplayer ausentes
+na base inicial. As correções da frente concorrente foram integradas; a conferência final usa
+a base atual, com heap de 8 GB.
+
+## Conta da equipe
+
+Na área de estudo, o papel de equipe não amplia o catálogo pedagógico. Perfil infantil usa a mesma política de faixa,
+retenção e regras parentais dos demais perfis, mantendo a dispensa comercial existente.
+Cobertura: sete faixas com staff=true comparadas às respostas comuns; nenhuma ganha IA por papel.
+Os botões de exemplos, Python e JavaScript também respeitam as conquistas na página e no Arquipélago, inclusive no Família.
+Adição de escopo: admin/equipe cria perfis sem limite; preservar o sentinela ilimitado já aplicado
+na API de criação do Auth e na leitura/tela do Família, sem ampliar capacidades dos filhos.
+
+## Revisões dos lotes de ferramenta
+
+Molda: apresentação por instância em criação livre e aula, com faixa e apoios do host. Ferramentas
+e formas iniciais, expansão sem perder a selecionada, precisão e áreas menos usadas recolhidas,
+alvos maiores e orientação da faixa na ajuda existente. Mantidos lista de peças, enquadrar,
+vistas, medidas por campo, referência de imagem, pintura, animação e autorização por família.
+Revisão: 20 testes focados passaram (sete faixas, curadoria negada, transformações, desfazer,
+documento e rascunho da aula); tipo passou. Após ajuste final de organização, 13 testes repetidos
+passaram. Chromium real: sete faixas, criar peça, desfazer/refazer, expandir/recolher formas e
+reabrir; desktop/tablet sem overflow, palco 3D confirmado utilizável antes das capturas.
+Evidências `%TEMP%/sz-molda-{faixa}-{desktop|tablet}.png`, com revisão visual de Faísca.
+
+Estúdio: adaptar apresentações nos modos autorizados, instrumentos de observação e erros reais;
+generalizar concessões de curso/faixa sem curso fictício; sete pacotes explícitos com dependências
+conferidas; persistência idempotente e concorrente; idade pessoal para retenção; instalação
+explícita; preservar direitos anteriores, projetos e evidências. Conferir AC-01 a AC-20 do PDF.
+
+Revisão do Estúdio: sete pacotes publicados, IDs conferidos no catálogo real, sem Multiplayer.
+Faixa pessoal de retenção pela autoridade existente; desconhecida não concede. A tabela existente
+agora distingue origem curso ou faixa/versão, com CHECK exclusivo e união atômica; data inicial
+da faixa não é regravada. Exclusão do perfil/conta recusa escritas atrasadas. Não há instalação,
+curso, XP ou celebração no serviço de concessão. Migração 0315 gerada pelo Drizzle.
+Passaram 37 testes de repertório e continuidade, 8 de pacotes/catálogo, 35 de runtime/Pensa da
+equipe e 11 de Blocos (inclui regressão de cena sem programas). PostgreSQL 17.12 descartável,
+restrito a 127.0.0.1:55432 em `%TEMP%`: 9 testes de repositório e 1 de upgrade da migration,
+incluindo concorrência, data original, isolamento, origem inválida e cerca de exclusão.
+Members e Studio passaram typecheck antes do último ajuste do cenário vazio; repetir no final.
+Chromium real: sete faixas, criação explícita, inserir, desfazer/refazer, parar/rodar, guardar e
+reabrir; desktop/tablet sem overflow. E2E permanente em `studio/e2e/pedagogical-presentation.spec.ts`.
+Capturas `%TEMP%/sz-studio-{faixa}-{desktop|tablet}.png`.
+
+## Integração da frente concorrente
+
+Trabalho transferido com conferência de diff/hash para o worktree
+`C:/Users/tocha/projects/sistema-zero-perfis-20261210`, branch
+`feat/perfis-ferramentas-20261210`. O checkout original ficou sem alterações desta frente;
+arquivos de terceiros foram preservados. Base inclui as correções da revisão da Família até
+`d66b7e57b2` e `origin/staging` em `7c5256504f`. Fazer fetch/integração a cada lote e no review final.
+
+Pensa: capacidade manual independente da IA e licença existente; quadro/lista de registros de
+texto, desenho e imagens, ligações e grupos; salvamento canônico por sujeito, CAS e recuperação;
+anexos privados, versões e comparação; assistência contextual por solicitação e aceitação;
+preservar planejador, links, missões, equipes e históricos atuais. Gravação/transcrição e visão
+de imagens não são novas capacidades deste contrato.
+
+Revisão final: percursos completos nas 28 combinações, contextos livre/aula/missão/escolar,
+projetos antigos, mudança de faixa, isolamento de perfis, acessibilidade e identidade visual.
+Rodar CI completo e PostgreSQL real para novas migrations/concessões. Testes pesados e medidas
+comparativas de desempenho seguem a infraestrutura remota definida pelo projeto.
+
+
+## Pensa: revisão do lote
+
+Quadro manual privado para as sete faixas, independente da capacidade do planejador com IA.
+Texto, traços vetoriais, imagens PNG/JPEG/WebP reduzidas no browser, grupos, ligações, etiquetas,
+referências HTTPS, dúvidas/possibilidades/decisões, lista, busca, zoom, desfazer/refazer, exportação
+JSON e abertura explícita como cópia. Mesmos tokens `--pz-*`, fontes, cartões e botões anteriores.
+O texto em edição mantém-se durante a confirmação da gravação. Não há form obrigatório inicial.
+Os jogos, missões, equipes e links antigos seguem no planejador existente.
+
+Armazenamento nativo privado, por sujeito + geração Auth; nenhuma imagem vira URL pública.
+Migração 0316 gerada. CAS, requestId estável na nova tentativa, conflito com escolha explícita,
+vinte versões; índice do histórico sem carregar todas as imagens, versão buscada por escolha.
+Exclusão limpa conteúdo/versões e mantém lápide contra escrita atrasada. Rotas Gateway/BFF,
+limite de corpo por stream, rejeição de autor/faixa no corpo e purges adulto/perfil registrados.
+A identidade e o acesso vêm do autorizador canônico de ferramenta livre, inclusive alocação.
+
+A ajuda só aparece quando autorizada, é pedida para UM registro salvo e exige pergunta.
+Members relê posse/revisão/faixa/consentimento; cota antes do provedor, texto pessoal redigido,
+nenhuma imagem enviada, resposta validada e nunca aplicada automaticamente.
+
+Verificação: 50 testes Pensa, 70 Core, 17 BFF Pensa/planejador/inspeção, 1 de borda Members,
+8 de política/exclusão. SQL: 6 testes em banco novo com TODO o histórico real de migrations,
+incluindo origem/geração, idempotência, concorrência, retenção de versões e exclusão; migrador
+reaplicado pelo helper oficial. Chromium: sete faixas em desktop/tablet, e um percurso ampliado
+de grupos/referências/imagem/versão/cópia. Todos passaram. Pensa passou typecheck; Members
+passou antes da última mudança do índice de versões. Member-shell apontou três erros desta
+frente (player opcional e dois fakes sem consume): corrigidos; repetir na revisão final.
+
+## Integração de estudo da equipe e apoios
+
+A dispensa comercial infantil é prova privada atual do Auth, pedida explicitamente e ligada à
+janela, conta e sessão do autorizador. O sujeito continua sendo o aprendiz, com papel `aluno`,
+faixa efetiva, origem de armazenamento e regras parentais/escolares normais. Adulto no Família
+usa Realizador e estudo verdadeiro. Prévia editorial só é solicitada pelo consumidor HMAC
+`admin-bff`, relendo o papel atual; não basta um papel no JWT para converter estudo em prévia.
+A coleção inclui os cursos publicados do público correto sem gravar matrícula fictícia.
+Aulas, progressão sequencial, atividades e certificados continuam usando fatos reais.
+Persona e gamificação próprias mostram saldo/inventário reais; IA usa os mesmos limites da
+família paga. A equipe conserva a liberação comercial e o teto ilimitado de perfis já existente.
+Não recebe conquistas, moedas, progresso, instalação ou liberação de IA por causa do cargo.
+
+O antigo seletor de abertura/preset foi removido. A entrada se adapta à faixa automaticamente.
+O menu nativo “Apoios de uso” dos quatro editores permite palavras, controles maiores,
+redução de movimentos e um botão de ouvir a orientação pública. São escolhas opcionais,
+guardadas no endpoint autenticado já existente e aplicadas somente após confirmação.
+Não existe escolha de faixa, motor, nível ou direitos no menu. Sem som automático.
+Narração usa o recurso do aparelho e não envia o quadro, imagens ou código a um provedor.
+A mudança de perfil encerra a fala e não herda rascunhos ou respostas de preferências.
+Os hosts de aula usam o mesmo contrato, com endpoint próprio para o crachá escolar.
+O zoom de acessibilidade atualiza o workspace aberto do Blockly sem reinjetá-lo.
+
+Verificação de integração: 28 combinações em Chromium com painel aberto em desktop/tablet,
+sem transbordamento, salvamento confirmado e foco devolvido por Escape. Capturas em
+`%TEMP%/sz-supports-{ferramenta}-{faixa}-{desktop|tablet}.png`; revisão visual de Faísca nas quatro.
+Os playgrounds têm um adaptador local de QA explícito; produção segue usando BFF e identidade.
+Pensa: oito E2E passaram novamente, incluindo o quadro completo com cópia e versões.
+Passaram 54 testes BFF/preferências/Estúdio, 33 de autorização/repertório/rotas, 51 de integração
+Família/IA/controle parental/persona, 70 Core, 97 Gateway, 26 Pinta e 15 Molda.
+PostgreSQL: 14 testes de quadro/acesso livre com todo histórico de migrations reaplicado, e
+10 de concessão/upgrade do Estúdio, sem skips. Members passou typecheck com 8 GB; UI, Pinta,
+Pensa e Molda passaram. Member-shell e Studio também passaram typecheck com 8 GB. O review ampliado passou com
+360 testes de aprendizagem/certificados/perfis; a prévia administrativa é explícita, enquanto
+a equipe no Família emite certificado pelo próprio estudo. Topbar: 40 testes passaram, incluindo
+palavras opcionais com nomes acessíveis preservados. Pensa: 51 testes e os oito E2E passaram
+após proteger o texto por aplicar nas trocas de ferramenta/ideia/versão. Gerados de runtime
+Studio/Pinta e validation-profile conferidos. Falta acompanhar o CI completo remoto.
+
+Base atual: staging `be09bb420a` e frente de QA até `4ad6b356fc`, integradas por merge.
+Fetch repetido no fechamento da integração: nenhum commit novo pendente. Nenhuma implantação feita.
+
+
+### Fechamento do review entre apps
+
+A primeira rodada de CI remoto identificou duas expectativas antigas do Admin sobre o nome da
+capacidade histórica de IA. Atualizadas para “Planejador com Zappy”, distinguindo-a do quadro
+manual. Revisão cruzada também corrigiu a régua duplicada do cartão do Pensa no Família:
+licença abre o quadro sem depender de IA. A prévia de produto fechado e os cartões Kids/Família
+agora descrevem registro livre de ideias, conservando os componentes atuais.
+O menu do Família segue a autorização do serviço para o Arquipélago, sem uma aparência extra
+por papel de equipe. Atualizados os testes antigos que esperavam moedas virtuais ilimitadas.
+Passaram mais 35 testes do Admin, 18 Kids, 15 Família e 19 de estudo/equipe, além do caso SQL
+real de saldo adulto sem transferência do saldo infantil. CI completo será repetido no SHA final.

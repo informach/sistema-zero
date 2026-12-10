@@ -3,6 +3,7 @@
  * cartão leve e dispensável — não é um tour com setas nos elementos. Guarda o
  * "já vi" no localStorage por `id` (por navegador; some depois do 1º "Entendi").
  */
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { useEffect, useState } from 'react'
 import { COPY } from '../../core/copy'
@@ -19,6 +20,13 @@ export function CoachMarks({
   title: string
   tips: readonly string[]
 }): JSX.Element | null {
+  const presentation = useCreatorPresentation()
+  const visibleTips = presentation
+    ? [
+        presentation.help,
+        'Desfazer permite experimentar e voltar. Em Mais ferramentas, você encontra outras opções.',
+      ]
+    : tips
   // Começa "visto" para não piscar antes de ler o localStorage; o efeito revela
   // se for a primeira vez.
   const [dismissed, setDismissed] = useState(true)
@@ -52,7 +60,7 @@ export function CoachMarks({
       <div className="min-w-40 flex-1">
         <p className="text-sm font-extrabold text-pin-text">{title}</p>
         <ul className="mt-0.5 flex flex-col gap-0.5 text-sm text-pin-muted">
-          {tips.map((tip) => (
+          {visibleTips.map((tip) => (
             <li key={tip}>{tip}</li>
           ))}
         </ul>

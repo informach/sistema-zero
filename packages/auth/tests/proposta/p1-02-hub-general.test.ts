@@ -124,6 +124,13 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
       .set({ principalUserId: null, state: 'recovery_pending' })
       .where(eq(familyAccounts.id, home.familyId))
     await s.db.delete(users).where(eq(users.id, home.principalId))
+    const ageFacts = await s.authPost(
+      '/auth/internal/profiles/age-bands',
+      { profileIds: [profileId] },
+      { 'x-consumer-id': 'members' },
+    )
+    expect(ageFacts.status).toBe(200)
+    expect(await ageFacts.json()).toMatchObject({ bands: [{ profileId, band: 'construtor' }] })
     await store.execute(
       sql`insert into hub.account_deletion_fences(account_id) values(${home.principalId}::uuid)`,
     )

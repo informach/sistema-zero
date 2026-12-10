@@ -7,7 +7,7 @@ import type {
   SpaceFields,
 } from '../../src/domain/ports/community-admin-repository.port'
 import type { StudioArtifactGateway } from '../../src/domain/ports/studio-artifact-gateway.port'
-import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { adminHeaders, buildApp, jsonRequest, learnerHeaders, studentHeaders } from '../helpers'
 import { historicalReport } from '../support/historical-report-fixture'
 
 const PUBLIC: AccessConfig = { visibility: 'public', courses: [], roles: [] }
@@ -55,13 +55,13 @@ const postThread = (
 
 describe('moderação', () => {
   test('aprovação: pendente do kid aparece após aprovar', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId, channelId } = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
     })
     const kid = randomUUID()
     const threadId = (
-      (await (await postThread(ctx, channelId, studentHeaders(kid))).json()) as {
+      (await (await postThread(ctx, channelId, learnerHeaders(kid))).json()) as {
         id: string
       }
     ).id
@@ -81,7 +81,7 @@ describe('moderação', () => {
     const others = (await (
       await ctx.app.handle(
         jsonRequest('GET', `/hub/channels/${channelId}/threads`, {
-          headers: studentHeaders(randomUUID()),
+          headers: learnerHeaders(randomUUID()),
         }),
       )
     ).json()) as { items: unknown[] }
@@ -89,14 +89,14 @@ describe('moderação', () => {
   })
 
   test('audiência pagina pendências; denúncia órfã permanece retida', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const kids = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
     })
     const adult = await seed(ctx, {
       space: { audience: 'adult', requiresApproval: true },
     })
-    await postThread(ctx, kids.channelId, studentHeaders(randomUUID()))
+    await postThread(ctx, kids.channelId, learnerHeaders(randomUUID()))
     await postThread(ctx, adult.channelId, studentHeaders(randomUUID()))
 
     const pending = (await (
@@ -144,7 +144,7 @@ describe('moderação', () => {
   })
 
   test('fila traz servidor, canal, autores, tópico pai, resposta e anexos', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId, channelId } = await seed(ctx, {
       space: { name: 'Clube Kids', audience: 'kids', requiresApproval: true },
       channel: { name: 'Projetos' },
@@ -155,7 +155,7 @@ describe('moderação', () => {
         await postThread(
           ctx,
           channelId,
-          studentHeaders(parentAuthor, {
+          learnerHeaders(parentAuthor, {
             'x-auth-kids-context': 'student',
             'x-auth-account-id': parentAuthor,
             'x-auth-user-name': 'Lia',
@@ -172,7 +172,7 @@ describe('moderação', () => {
       (await (
         await ctx.app.handle(
           jsonRequest('POST', `/hub/threads/${threadId}/comments`, {
-            headers: studentHeaders(replyAuthor, { 'x-auth-user-name': 'Bia' }),
+            headers: learnerHeaders(replyAuthor, { 'x-auth-user-name': 'Bia' }),
             body: { body: 'x'.repeat(300) },
           }),
         )
@@ -188,7 +188,7 @@ describe('moderação', () => {
       (await (
         await ctx.app.handle(
           jsonRequest('POST', `/hub/threads/${threadId}/comments`, {
-            headers: studentHeaders(targetAuthor, {
+            headers: learnerHeaders(targetAuthor, {
               'x-auth-kids-context': 'student',
               'x-auth-account-id': accountId,
               // A sessão de perfil leva o nome da criança em `x-auth-profile-name` (claim pfl).
@@ -249,12 +249,12 @@ describe('moderação', () => {
   })
 
   test('serviço legado isolado mantém best-effort; não é o decisor das rotas nativas', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
     })
     const threadId = (
-      (await (await postThread(ctx, channelId, studentHeaders(randomUUID()))).json()) as {
+      (await (await postThread(ctx, channelId, learnerHeaders(randomUUID()))).json()) as {
         id: string
       }
     ).id
@@ -272,7 +272,7 @@ describe('moderação', () => {
   })
 
   test('denúncia histórica não é lida nem resolvida pela moderação comum', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId, channelId } = await seed(ctx)
     const authorId = randomUUID()
     const threadId = (
@@ -329,7 +329,7 @@ describe('moderação', () => {
   })
 
   test('denúncia permanece em hold quando o alvo não existe mais', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId, channelId } = await seed(ctx)
     const threadId = (
       (await (await postThread(ctx, channelId, studentHeaders(randomUUID()))).json()) as {
@@ -350,7 +350,7 @@ describe('moderação', () => {
   })
 
   test('ocultar tópico some da listagem do aluno', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx)
     const threadId = (
       (await (await postThread(ctx, channelId, studentHeaders(randomUUID()))).json()) as {
@@ -371,7 +371,7 @@ describe('moderação', () => {
   })
 
   test('transições de moderação inválidas não reabrem conteúdo terminal ou repetem ação', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx, { space: { requiresApproval: true } })
 
     const pendingId = (
@@ -418,7 +418,7 @@ describe('moderação', () => {
   })
 
   test('trancar tópico bloqueia comentário do aluno', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx)
     const threadId = (
       (await (await postThread(ctx, channelId, studentHeaders(randomUUID()))).json()) as {
@@ -438,7 +438,7 @@ describe('moderação', () => {
   })
 
   test('silenciar bloqueia post mas permite reagir; banir bloqueia ambos; unmute libera', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId, channelId } = await seed(ctx)
     const user = randomUUID()
     const threadId = (
@@ -499,7 +499,7 @@ describe('moderação', () => {
         return true
       },
     }
-    const ctx = buildApp({ studioArtifacts })
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', studioArtifacts })
     const { channelId } = await seed(ctx, { space: { audience: 'kids' } })
     const cover = 'https://cdn.example/studio/cover/abc/def.webp'
     const playId = randomUUID()
@@ -541,7 +541,7 @@ describe('moderação', () => {
         return true
       },
     }
-    const ctx = buildApp({ studioArtifacts })
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', studioArtifacts })
     const { channelId } = await seed(ctx)
     const threadId = (
       (await (await postThread(ctx, channelId, studentHeaders(randomUUID()))).json()) as {
@@ -556,13 +556,14 @@ describe('moderação', () => {
   })
 
   test('aprovar tópico do Clube kids RECOMPENSA a criança (webhook de contribuição)', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
     })
     const kid = randomUUID()
+    ctx.members.learnerCreatorsByProfile.set(kid, kid)
     const threadId = (
-      (await (await postThread(ctx, channelId, studentHeaders(kid))).json()) as { id: string }
+      (await (await postThread(ctx, channelId, learnerHeaders(kid))).json()) as { id: string }
     ).id
     // Pendente ainda não rende — só a APROVAÇÃO.
     expect(ctx.members.clubContributions).toHaveLength(0)
@@ -576,10 +577,10 @@ describe('moderação', () => {
   })
 
   test('rejeitar NÃO recompensa; aprovação adulta recompensa somente o público adulto', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const kids = await seed(ctx, { space: { audience: 'kids', requiresApproval: true } })
     const rejected = (
-      (await (await postThread(ctx, kids.channelId, studentHeaders(randomUUID()))).json()) as {
+      (await (await postThread(ctx, kids.channelId, learnerHeaders(randomUUID()))).json()) as {
         id: string
       }
     ).id
@@ -602,7 +603,7 @@ describe('moderação', () => {
   })
 
   test('silenciar com expiresAt inválido → 400', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { spaceId } = await seed(ctx)
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes', {
@@ -651,7 +652,7 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
   }
 
   test('esconder um jogo COM motivo notifica o members (recado ao aluno)', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const kid = randomUUID()
     const thread = await seedShowcase(ctx, kid)
 
@@ -672,7 +673,7 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
   })
 
   test('recusar COM motivo também notifica', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const thread = await seedShowcase(ctx, randomUUID())
     await ctx.app.handle(
       jsonRequest('POST', `/hub/admin/threads/${thread.id}/reject`, {
@@ -684,7 +685,7 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
   })
 
   test('esconder SEM motivo NÃO notifica (comportamento antigo)', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const thread = await seedShowcase(ctx, randomUUID())
     const res = await ctx.app.handle(
       jsonRequest('POST', `/hub/admin/threads/${thread.id}/hide`, { headers: adminHeaders() }),
@@ -694,7 +695,7 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
   })
 
   test('post do fórum (não-vitrine) com motivo NÃO gera recado de Mural', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seed(ctx, { space: { audience: 'kids' } })
     const created = (await (await postThread(ctx, channelId, adminHeaders())).json()) as {
       id: string

@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
 import type { Attachment } from '../../domain/attachment/attachment'
 import type { ReactionSummaryItem } from '../../domain/ports/reaction-repository.port'
@@ -103,6 +104,7 @@ export interface CommentView {
 }
 
 export interface Page<T> {
+  audienceBand?: AgeBand
   items: T[]
   nextCursor: string | null
   hasMore: boolean
@@ -184,13 +186,21 @@ export function toThreadPage(
   reactions?: ReactionMap,
   attachments?: AttachmentMap,
   sort: ThreadSort = 'activity',
+  audienceBand?: AgeBand,
 ): Page<ThreadView> {
   const last = items[items.length - 1]
   return {
+    ...(audienceBand ? { audienceBand } : {}),
     items: items.map((t) =>
       toThreadView(t, reactionsFor(reactions, t.id), attachmentsFor(attachments, t.id)),
     ),
-    nextCursor: hasMore && last ? encodeCursor(threadCursorFor(last, sort)) : null,
+    nextCursor:
+      hasMore && last
+        ? encodeCursor({
+            ...threadCursorFor(last, sort),
+            ...(audienceBand ? { b: audienceBand } : {}),
+          })
+        : null,
     hasMore,
   }
 }

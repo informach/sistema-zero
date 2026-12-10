@@ -6,6 +6,8 @@ import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import type { JSX } from 'react'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -127,6 +129,7 @@ export interface TopbarProps {
  * projeto (reticências), nunca um botão.
  */
 export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps): JSX.Element {
+  const presentation = useCreatorPresentation()
   const t = useT()
   const { hasProject, projectId, projectName, projectMode, projectKind, python, has3DInProject } =
     useProjectStore(
@@ -568,7 +571,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const tight = isNarrow || isCompact
   // O jeito compacto da BARRA começa antes do compacto do Studio (ver `STUDIO_BAR_COMPACT_MAX_PX`).
   const compactBar = isCompact || width < STUDIO_BAR_COMPACT_MAX_PX
-  const iconOnly = tight || width < STUDIO_BAR_LABELS_MIN_PX
+  const iconOnly =
+    presentation?.supports.words === false || tight || width < STUDIO_BAR_LABELS_MIN_PX
   const zappyIconOnly = iconOnly || width < STUDIO_ZAPPY_LABEL_MIN_PX
   // Um selo só (redesenho do clássico, 11/2026): com a nuvem do host em repouso, o "Salvo" diz
   // tudo e a frase da conta vira a dica dele. Quando a nuvem tem o que contar (guardando, sem
@@ -583,6 +587,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
           {/* Esconder/mostrar o menu da comunidade (host): PRIMEIRO da barra, no canto mais
               perto do painel que ele controla, na receita compartilhada das ferramentas. */}
           {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+          <CreatorPresentationControls />
           <BackBrand
             onExit={onExit ? () => void exitToProjects() : undefined}
             showName={showBrand}
