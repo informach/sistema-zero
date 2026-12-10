@@ -50,7 +50,7 @@ import { withStaffConversationContext } from './staff-conversation-context'
 import { readQualifiedConversationSubmissionTarget } from './system-team-conversation-target.reader'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
-async function recordStaffRead(
+export async function recordStaffRead(
   tx: Transaction,
   conversationId: string,
   staffId: string,
@@ -69,7 +69,7 @@ async function recordStaffRead(
     })
 }
 
-async function appendStaffConversationMessage(
+export async function appendStaffConversationMessage(
   tx: Transaction,
   identity: LearningStorageIdentity,
   target: StaffConversationTarget,

@@ -172,6 +172,7 @@ import {
   type SchoolWallSourceRoutesDeps,
   schoolWallSourceRoutes,
 } from './routes/school-wall-source.routes'
+import { schoolWorkshopHelpRoutes } from './routes/school-workshop-help.routes'
 import {
   type SchoolWorkshopsRoutesDeps,
   schoolWorkshopsRoutes,
@@ -204,6 +205,7 @@ export interface HttpDeps {
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
+  schoolWorkshopHelp?: Parameters<typeof schoolWorkshopHelpRoutes>[0]
   /** Publicação (melhoria do admin, Lote 8): esteira, qualificação e quem faz cada conteúdo. */
   editorial?: Parameters<typeof editorialRoutes>[0]
   /** Trilhas por faixa (T5): faixas, áreas e marcações dos cursos. */
@@ -756,6 +758,9 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.profileMergePeer ? profileMergeRoutes(deps.profileMergePeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
+  app.use(
+    deps.schoolWorkshopHelp ? schoolWorkshopHelpRoutes(deps.schoolWorkshopHelp) : new Elysia(),
+  )
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
   app.use(deps.bandAuthoring ? bandAuthoringRoutes(deps.bandAuthoring) : new Elysia())
   app.use(
