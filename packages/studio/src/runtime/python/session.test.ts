@@ -1,6 +1,9 @@
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
 import { StudioPythonDistributionSchema } from '@sistemazero/core/studio/python-runtime-distribution'
-import { PYTHON_BACKGROUND_FOCUS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
 import type { StudioRuntimeSession } from '../types'
@@ -33,6 +36,7 @@ async function fixture(
   background = false,
   supportsBackground = false,
   requirePintaScenes = false,
+  spriteFrames = false,
 ) {
   const { project, environment } = await pythonEnvironmentFixture('classic')
   const original = environment.catalog.releases[0]
@@ -43,7 +47,10 @@ async function fixture(
     version: 1,
     pythonVersion: '3.14.2',
     pyodideVersion: '314.0.7',
-    features: supportsBackground ? [PYTHON_BACKGROUND_FOCUS_FEATURE] : [],
+    features: [
+      ...(supportsBackground ? [PYTHON_BACKGROUND_FOCUS_FEATURE] : []),
+      ...(spriteFrames ? [PYTHON_PROJECT_SPRITE_FRAME_FEATURE] : []),
+    ],
     providedModules: [],
     previewHostAudioVersion: 1,
     files: [
@@ -584,7 +591,7 @@ test('an admitted Pinta world never hands a snapshot to a release without its mo
 })
 
 test('project sprite poses keep their verified module address through the authenticated session', async () => {
-  const value = await fixture(true)
+  const value = await fixture(true, false, false, false, true)
   value.complete()
   value.hello()
   await value.admitted()
@@ -638,5 +645,55 @@ test('project sprite poses keep their verified module address through the authen
   expect(await session.observePythonMission(probe)).toHaveProperty('pose', null)
   changeAddress = true
   await expect(session.observePythonMission(probe)).rejects.toThrow()
+  await session.dispose()
+})
+
+test('an old verified SDK rejects project sprite frame reads before sending a probe and keeps ordinary reads usable', async () => {
+  const value = await fixture(true)
+  value.complete()
+  value.hello()
+  await value.admitted()
+  const initialization = value.transfers[0]!.data as PythonFrameInitialization
+  const remote = value.transfers[0]!.ports[0] as MessagePort
+  let sequence = 2
+  let probes = 0
+  const emit = (body: Record<string, unknown>) =>
+    remote.postMessage({
+      ...body,
+      protocol: 1,
+      challenge: initialization.challenge,
+      identity: initialization.identity,
+      sequence: ++sequence,
+    })
+  remote.onmessage = (event: MessageEvent<PythonFrameCommand>) => {
+    const command = event.data
+    if (command.type === 'run') emit({ type: 'event', event: { type: 'state', state: 'running' } })
+    if (command.type === 'mission-observe') {
+      probes++
+      emit({
+        type: 'mission-result',
+        requestId: command.requestId,
+        result: { observation: { type: 'value', observed: { found: true, value: 8 } } },
+      })
+    }
+    emit({ type: 'ack', commandId: command.commandId, ok: true })
+  }
+  remote.start()
+  const session = await value.prepared()
+  await session.run()
+  if (!session.observePythonMission) throw new Error('Missing mission read capability')
+  await expect(
+    session.observePythonMission({
+      type: 'projectSprite',
+      address: {
+        path: ['desenho'],
+        modules: [{ name: '__main__', file: 'src/main.py', sha256: 'a'.repeat(64) }],
+      },
+    }),
+  ).rejects.toThrow('ainda não confirma')
+  expect(probes).toBe(0)
+  expect(await session.observePythonMission({ type: 'value', path: 'pontos' })).toMatchObject({
+    observation: { observed: { found: true, value: 8 } },
+  })
   await session.dispose()
 })

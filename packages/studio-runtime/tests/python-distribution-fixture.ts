@@ -10,6 +10,7 @@ import {
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
@@ -44,6 +45,7 @@ export async function pythonDistributionFixture(
     namespaces?: boolean
     moduleProbes?: boolean
     spriteProbes?: boolean
+    spriteFrames?: boolean
     capabilities?: readonly StudioProjectCapability[]
   } = {},
 ) {
@@ -89,7 +91,12 @@ export async function pythonDistributionFixture(
       ...(options.moduleProbes
         ? [
             PYTHON_PROJECT_MODULE_PROBES_FEATURE,
-            ...(options.spriteProbes === false ? [] : [PYTHON_PROJECT_SPRITE_PROBES_FEATURE]),
+            ...(options.spriteProbes === false
+              ? []
+              : [
+                  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+                  ...(options.spriteFrames === false ? [] : [PYTHON_PROJECT_SPRITE_FRAME_FEATURE]),
+                ]),
           ]
         : []),
       ...(options.sourceAnalysis

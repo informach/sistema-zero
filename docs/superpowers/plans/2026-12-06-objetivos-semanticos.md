@@ -2362,3 +2362,14 @@ Contratos focais devem recusar pose escalar, sprite ausente com pose, resposta
 nova sem campo gráfico e endereço trocado. O aceite real cobre Turtle visível,
 oculto, removido e não apresentado; não aprova por identidade ou coordenadas
 lidas do Python. Sem implantação nem alterações em projetos/progresso.
+
+
+Negativo na fonte5ce2eaaea8: job149264386017/48578211331 confirmou18 testes de
+sessão/renderer anteriores verdes e o caso novo recusado na sessão. O job de
+estrutura149264375089/48578209157 confirmou os cinco contratos anteriores e
+os dois novos falhando por ausência das guardas. São falhas funcionais, não
+falhas de tipos. A correção acrescenta python-project-sprite-frame-v1 no SDK
+original, pose explícita (aplicada ou nula), admissão antes do envio e preserva
+as respostas antigas de sprite. O smoke passa a21 observações por cenário,
+84 no total, incluindo cinco transições reais de Turtle e os nove controles
+anteriores. Gates remotos positivos e perfil novo ainda pendentes.

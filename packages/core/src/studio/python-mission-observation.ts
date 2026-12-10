@@ -100,10 +100,23 @@ export const StudioPythonMissionObservationSchema = z.discriminatedUnion('type',
   }),
 ])
 export type StudioPythonMissionObservation = z.infer<typeof StudioPythonMissionObservationSchema>
-export const StudioPythonMissionFrameObservationSchema = z.strictObject({
-  observation: StudioPythonMissionObservationSchema,
-  pose: PythonExecutionMotionSampleSchema.nullable().optional(),
-})
+export const StudioPythonMissionFrameObservationSchema = z
+  .strictObject({
+    observation: StudioPythonMissionObservationSchema,
+    pose: PythonExecutionMotionSampleSchema.nullable().optional(),
+  })
+  .superRefine(({ observation, pose }, ctx) => {
+    const sprite = observation.type === 'sprite' || observation.type === 'projectSprite'
+    if (
+      (!sprite && pose !== undefined) ||
+      (observation.type === 'projectSprite' && pose === undefined) ||
+      (sprite && !observation.observed.found && pose !== undefined && pose !== null)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'A posição gráfica não corresponde à observação Python.',
+      })
+  })
 export type StudioPythonMissionFrameObservation = z.infer<
   typeof StudioPythonMissionFrameObservationSchema
 >

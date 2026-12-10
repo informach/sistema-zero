@@ -101,15 +101,30 @@ for (const { wrong, renamedFiles } of [
     crypto.randomUUID(),
   )
   await mkdir(directory, { recursive: true })
+  const spriteLifecycleSource = `
+def controle_visual(etapa):
+    if etapa == 1: guardada.goto(91,33)
+    elif etapa == 2: caixa.pincel.update()
+    elif etapa == 3:
+        guardada.hideturtle()
+        caixa.pincel.update()
+    elif etapa == 4:
+        guardada.showturtle()
+        caixa.pincel.update()
+    elif etapa == 5:
+        caixa.pincel.clearscreen()
+        caixa.pincel.update()
+    return etapa
+`
   const sourceBytes = new Map<string, Uint8Array<ArrayBuffer>>()
   const inputs = []
   for (const id of ['learner', 'initial', 'solution'] as const) {
     const texts =
       id === 'learner'
         ? {
-            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom ${learnerModule} import desenho as guardada\nfrom math import sqrt as raiz\nimport math as numeros\ndef raiz_por_modulo(x): return numeros.sqrt(x)\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ncaixa.desenho = {"x":1,"y":2}\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}`,
+            [learnerEntrypoint]: `import ${learnerModule} as caixa\nfrom ${learnerModule} import moeda as copiada\nfrom ${learnerModule} import juntar as chamada\nfrom ${learnerModule} import desenho as guardada\nfrom math import sqrt as raiz\nimport math as numeros\ndef raiz_por_modulo(x): return numeros.sqrt(x)\nimport ${leftModule}.${workerName} as lado_a\nimport ${rightModule}.${workerName} as lado_b\nimport ${leftModule} as conjunto\ndef segunda(x): return lado_b.${methodName}(x)\ndef primeira(x): return lado_a.${methodName}(x)\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? `caixa.juntar = errado\ncaixa.desenho = {"x":1,"y":2}\ndef fora(x): return x+10\nlado_a.${methodName} = fora\n` : ''}${spriteLifecycleSource}`,
             [learnerHelper]:
-              'import turtle as pincel\npincel.tracer(0,0)\nmoeda=0\ndesenho=pincel.Turtle()\ndef juntar(x,y): return x+y\n',
+              'import turtle as pincel\npincel.tracer(0,0)\nmoeda=0\ndesenho=pincel.Turtle()\ndesenho.penup()\ndesenho.goto(12,-4)\npincel.update()\ndef juntar(x,y): return x+y\n',
             [`src/${leftModule}/__init__.py`]: '',
             [`src/${leftModule}/${workerName}.py`]: `def ${methodName}(x): return x+1\n`,
             [`src/${rightModule}/__init__.py`]: '',
@@ -455,6 +470,18 @@ for (const { wrong, renamedFiles } of [
     ],
   })
   probes.push(...spriteProbes)
+  const copiedSpriteProbe = spriteProbes[1]
+  assert(copiedSpriteProbe)
+  const phaseProbes = await prepareStudioPythonNamespaceProbes({
+    snapshot: current.snapshot,
+    originalDeployment: deployment,
+    namespace,
+    requests: [1, 2, 3, 4, 5].map((phase) => ({
+      selector: { module: '__main__', path: ['controle_visual'] },
+      recipe: { type: 'projectFunctionReturns', id: `spritePhase${phase}`, args: [[phase]] },
+    })),
+  })
+  for (const probe of phaseProbes) probes.push(probe, copiedSpriteProbe)
   const variableLookup = namespace.lookup(memberVariable)
   const functionLookup = namespace.lookup(memberFunction)
   assert(variableLookup.status === 'candidate' && functionLookup.status === 'candidate')
@@ -546,7 +573,7 @@ for (const { wrong, renamedFiles } of [
               result: StudioPythonMissionFrameObservationSchema,
             }),
           )
-          .length(11),
+          .length(21),
         report: z.unknown(),
       })
       .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
@@ -586,6 +613,38 @@ for (const { wrong, renamedFiles } of [
     else assert.equal(currentSprite.observed.objectId, undefined)
     assert.equal(currentSprite.instances.length, 2)
     assert.equal(copiedSprite.instances.length, 1)
+    const frames = raw.observations.map((item) => item.result)
+    const initialPose = frames[10]?.pose
+    assert(initialPose)
+    assert.equal(initialPose.x, 12)
+    assert.equal(initialPose.y, -4)
+    assert(initialPose.frame > 0 && initialPose.generation > 0)
+    assert.equal(initialPose.errors, 0)
+    assert.equal(initialPose.paused, false)
+    if (!wrong) assert.deepEqual(frames[9]?.pose, initialPose)
+    else assert.equal(frames[9]?.pose, null)
+    for (const [index, phase] of [1, 2, 3, 4, 5].entries()) {
+      const action = observations[11 + index * 2]
+      const sprite = observations[12 + index * 2]
+      assert(action?.type === 'projectFunctionReturns')
+      assert.deepEqual(action.cases, [{ ok: true, value: phase }])
+      assert(sprite?.type === 'projectSprite' && sprite.observed.found)
+      assert.equal(sprite.observed.objectId, copiedSprite.observed.objectId)
+    }
+    // The Python position changed without update(): only the previously painted pose counts.
+    assert.deepEqual(frames[12]?.pose, initialPose)
+    const presentedPose = frames[14]?.pose
+    assert(presentedPose)
+    assert.equal(presentedPose.x, 91)
+    assert.equal(presentedPose.y, 33)
+    assert(presentedPose.frame > initialPose.frame)
+    assert.equal(frames[16]?.pose, null)
+    const restoredPose = frames[18]?.pose
+    assert(restoredPose)
+    assert.equal(restoredPose.x, 91)
+    assert.equal(restoredPose.y, 33)
+    assert(restoredPose.frame > presentedPose.frame)
+    assert.equal(frames[20]?.pose, null)
     assert.deepEqual(value.observed, { found: true, value: 7 })
     assert.deepEqual(copied.observed, { found: true, value: 0 })
     const recipe = StudioPythonPlaytestRecipeSchema.parse({
@@ -717,7 +776,16 @@ for (const { wrong, renamedFiles } of [
       mappedFile: helperRole,
       mappedFunction: mapped.name,
       mappedVariable: variable.name,
-      observations: 11,
+      observations: 21,
+      spriteFrame: {
+        initial: [initialPose.x, initialPose.y],
+        pendingRetained:
+          frames[12]?.pose?.x === initialPose.x && frames[12]?.pose?.y === initialPose.y,
+        presented: [presentedPose.x, presentedPose.y],
+        hidden: frames[16]?.pose === null,
+        restored: [restoredPose.x, restoredPose.y],
+        removed: frames[20]?.pose === null,
+      },
       spriteFound: currentSprite.observed.found,
       copiedSpriteFound: copiedSprite.observed.found,
       sameSpriteHandle: !wrong

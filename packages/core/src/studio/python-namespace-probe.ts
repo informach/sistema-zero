@@ -9,6 +9,7 @@ import { StudioPythonModuleNameSchema } from './python-namespace-sdk'
 import { verifyStudioPythonDeployment } from './python-runtime-distribution'
 import {
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
 } from './python-runtime-features'
 
@@ -85,7 +86,8 @@ export async function prepareStudioPythonNamespaceProbes(input: {
     unavailable()
   if (
     requests.some((item) => item.recipe.type === 'projectSprite') &&
-    !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE)
+    (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
+      !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE))
   )
     unavailable()
   const files = new Map(snapshot.files.map((file) => [file.path, file]))

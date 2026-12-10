@@ -51,7 +51,9 @@ function facts(module?: string, member?: string) {
     },
   })
 }
-async function fixture(options: { copied?: boolean; legacy?: boolean; sprites?: boolean } = {}) {
+async function fixture(
+  options: { copied?: boolean; legacy?: boolean; sprites?: boolean; spriteFrames?: boolean } = {},
+) {
   const original = await currentPythonDeployment()
   const python = original.release.manifest.python
   if (!python) throw new Error('Python fixture required')
@@ -61,7 +63,12 @@ async function fixture(options: { copied?: boolean; legacy?: boolean; sprites?: 
       : [
           PYTHON_PROJECT_MISSION_FEATURE,
           PYTHON_PROJECT_MODULE_PROBES_FEATURE,
-          ...(options.sprites ? ['python-project-sprite-probes-v1'] : []),
+          ...(options.sprites
+            ? [
+                'python-project-sprite-probes-v1',
+                ...(options.spriteFrames === false ? [] : ['python-project-sprite-frame-v1']),
+              ]
+            : []),
         ],
   )
   const distribution = { ...original.distribution, features }
@@ -330,11 +337,11 @@ test('sprite recipes retain verified own-module storage and require their origin
       },
     },
   ])
-  const old = await fixture()
-  await expect(
-    prepareStudioPythonNamespaceProbes({
-      ...old,
-      requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
-    }),
-  ).rejects.toThrow()
+  for (const old of [await fixture(), await fixture({ sprites: true, spriteFrames: false })])
+    await expect(
+      prepareStudioPythonNamespaceProbes({
+        ...old,
+        requests: [{ selector: request().selector, recipe: { type: 'projectSprite' } }],
+      }),
+    ).rejects.toThrow()
 })

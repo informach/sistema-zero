@@ -14,6 +14,8 @@ export const PYTHON_PUBLIC_NAMESPACE_FEATURE = 'python-public-namespace-v1' as c
 export const PYTHON_PROJECT_MODULE_PROBES_FEATURE = 'python-project-module-probes-v1' as const
 /** SDK sprite handles read from verified own-module storage, never a render verdict. */
 export const PYTHON_PROJECT_SPRITE_PROBES_FEATURE = 'python-project-sprite-probes-v1' as const
+/** Project sprite observations explicitly carry renderer-applied pose or null. */
+export const PYTHON_PROJECT_SPRITE_FRAME_FEATURE = 'python-project-sprite-frame-v1' as const
 export const PYTHON_PINTA_WORLD_FEATURE = 'pinta-map-world-v1' as const
 /** Complete PNG-4 reader, including the earlier map/world formats and scene-3 physics. */
 export const PYTHON_PINTA_PHYSICS_FEATURE = 'pinta-scene-physics-v1' as const
@@ -50,6 +52,7 @@ export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PINTA_PHYSICS_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,

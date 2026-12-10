@@ -24,6 +24,7 @@ import {
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
   PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -366,7 +367,8 @@ export class PythonObjectiveNamespaceService {
             deployment &&
             (!deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE) ||
               (recipeRequests.some((item) => item.recipe.type === 'projectSprite') &&
-                !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE)))
+                (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
+                  !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE))))
           )
             throw new StudioPythonProjectCheckUnavailableError()
           const facts = new Map(analysis.files.map((file) => [file.path, file.structure?.bindings]))
@@ -522,7 +524,8 @@ export class PythonObjectiveNamespaceService {
             if (
               !deployment.distribution.features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE) ||
               (selections.some((item) => item.recipe?.type === 'projectSprite') &&
-                !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE))
+                (!deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
+                  !deployment.distribution.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE)))
             )
               throw new StudioPythonProjectCheckUnavailableError()
           }

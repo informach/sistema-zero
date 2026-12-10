@@ -12,7 +12,10 @@ import {
   type StudioPythonMissionProbe,
   verifyStudioPythonMissionObservation,
 } from '@sistemazero/core/studio/python-mission-observation'
-import { PYTHON_BACKGROUND_FOCUS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import {
   type StudioExecutionIdentity,
   type StudioHostAudioPreference,
@@ -255,6 +258,7 @@ export function preparePythonFrameSession(options: {
         }
       })
     }
+    let projectSpriteFrames = false
     function receive(event: MessageEvent<unknown>) {
       if (closed) return
       const now = performance.now()
@@ -324,7 +328,11 @@ export function preparePythonFrameSession(options: {
         }
         try {
           verifyStudioPythonMissionObservation(message.result.observation, waiting.probe)
-          if (waiting.probe.type !== 'sprite' && message.result.pose !== undefined)
+          if (
+            waiting.probe.type !== 'sprite' &&
+            waiting.probe.type !== 'projectSprite' &&
+            message.result.pose !== undefined
+          )
             throw new Error('Posição gráfica não solicitada.')
         } catch {
           fail('A observação não corresponde à missão atual.')
@@ -430,6 +438,7 @@ export function preparePythonFrameSession(options: {
         const result = await bootPreparation
         if (!result.ok) throw result.error
         const host = result.host
+        projectSpriteFrames = host.features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE)
         if (background && !host.features.includes(PYTHON_BACKGROUND_FOCUS_FEATURE))
           throw new StudioRuntimeUnavailableError(
             'background-focus-unsupported',
@@ -666,6 +675,11 @@ export function preparePythonFrameSession(options: {
               )
                 throw new Error('A missão não pode observar esta execução.')
               const probe = readStudioPythonMissionProbe(raw)
+              if (probe.type === 'projectSprite' && !projectSpriteFrames)
+                throw new StudioRuntimeUnavailableError(
+                  'project-sprite-frame-unsupported',
+                  'Este ambiente Python ainda não confirma a posição gráfica por módulo.',
+                )
               const requestId = `mission-${crypto.randomUUID()}`
               const result = new Promise<StudioPythonMissionFrameObservation>((resolve, reject) => {
                 pendingMission = {
