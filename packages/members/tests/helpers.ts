@@ -111,6 +111,7 @@ import { PensaTeamService } from '../src/application/pensa/team.service'
 import { GetProfileAllowanceService } from '../src/application/profile-allowance/get-profile-allowance.service'
 import { AdultProfileService } from '../src/application/profiles/adult-profile.service'
 import { GetPublicProfileService } from '../src/application/profiles/get-public-profile.service'
+import { KidsPeerAccessService } from '../src/application/profiles/kids-peer-access.service'
 import { GetProfilesOverviewService } from '../src/application/profiles-overview/get-profiles-overview.service'
 import { RevokeEntitlementService } from '../src/application/revoke-entitlement/revoke-entitlement.service'
 import { BuyRoomItemService } from '../src/application/room/buy-room-item.service'
@@ -141,6 +142,7 @@ import type {
 } from '../src/domain/course/course'
 import { LessonNotFoundError } from '../src/domain/course/course.errors'
 import { EntitlementAggregate } from '../src/domain/entitlement/entitlement.aggregate'
+import { localDateSaoPaulo } from '../src/domain/gamification/gamification'
 import { LearningIdentityUnavailableError } from '../src/domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../src/domain/learning/learning-storage-window'
 import type { AuthGateway } from '../src/domain/ports/auth-gateway.port'
@@ -195,6 +197,7 @@ import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { LearningEventLifecycleFixture } from './fakes/learning-event-lifecycle-fixture'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
 import { InMemoryLearningSavedCourseRepository } from './fakes/learning-saved-courses-in-memory'
+import { legacyRankingProtocolFixture } from './fakes/legacy-ranking-protocol-fixture'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
 import { InMemoryNativeConversations } from './fakes/native-conversations-in-memory'
@@ -218,6 +221,7 @@ import { InMemoryNativeSubmissionDelivery } from './fakes/native-submission-deli
 import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
 import { InMemoryUsageTimeRepository } from './fakes/usage-time-in-memory'
+import { currentLearningActorFixture } from './support/learning-creation-context-fixture'
 
 export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
@@ -236,6 +240,10 @@ export const lessonBlockRevisionForTest = quizRevisionForTest
 
 export function buildApp(
   opts: {
+    currentRanking?: Pick<
+      import('../src/application/gamification/current-ranking.service').CurrentRankingService,
+      'monthly' | 'league' | 'publicPosition'
+    > | null
     ownGamificationAuthority?: import('../src/domain/ports/current-learning-actor-authority.port').CurrentLearningActorAuthority
     personaAuthority?: import('../src/domain/ports/current-learning-actor-authority.port').CurrentLearningActorAuthority
     learningEventLifecycle?: import('../src/domain/ports/learning-event-delivery-lifecycle.port').LearningEventDeliveryLifecycleSource
@@ -604,6 +612,17 @@ export function buildApp(
     rankingBands,
   )
 
+  const legacyLeagueRules = new GetLeagueService(
+    gamification,
+    clock,
+    avatarsByProfiles,
+    authGateway,
+    adultProfileRepository,
+    accessCheck,
+    parentControls,
+    rankingBands,
+  )
+  const rankingFixtureRoles = new Map<string, string>()
   const env = {
     NODE_ENV: 'test',
     MAX_REQUEST_BODY_BYTES: 64 * 1024,
@@ -1266,17 +1285,52 @@ export function buildApp(
         adultTools,
       ),
       setVacation: new SetVacationService(gamification, clock),
-      getLeague: new GetLeagueService(
-        gamification,
-        clock,
-        avatarsByProfiles,
-        authGateway,
-        adultProfileRepository,
-        accessCheck,
-        parentControls,
-        rankingBands,
-      ),
+      getLeague: legacyLeagueRules,
+      currentRanking:
+        opts.currentRanking === null
+          ? undefined
+          : (opts.currentRanking ??
+            legacyRankingProtocolFixture({
+              league: legacyLeagueRules,
+              ranking: getRankingLeaderboard,
+              roleOf: (id) => rankingFixtureRoles.get(id) ?? 'customer',
+            })),
       getRankingLeaderboard,
+      kidsPeerAccess: new KidsPeerAccessService({
+        actors: {
+          resolve: async (actor) =>
+            currentLearningActorFixture(
+              actor.kind === 'adult_account'
+                ? {
+                    kind: 'adult_account',
+                    accountId: actor.accountId,
+                    role: 'customer',
+                    clock,
+                    deliveryActor: actor,
+                    authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+                  }
+                : {
+                    kind: 'learner_profile',
+                    profileId: actor.actor.profileId,
+                    creatorAccountSnapshotId:
+                      kidsJourneySnapshots.owners.get(actor.actor.profileId) ?? actor.actor.userId,
+                    authorizerAccountId: actor.actor.userId,
+                    familyId: '90000000-0000-4000-8000-000000000077',
+                    financialOriginAccountId: actor.actor.userId,
+                    clock,
+                    deliveryActor: actor,
+                    authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
+                  },
+            ),
+        },
+        ages: {
+          read: async (ids) => ({
+            today: localDateSaoPaulo(clock()),
+            bands: ids.map((profileId) => ({ profileId, band: gamification.ageBandOf(profileId) })),
+          }),
+        },
+        identities: authGateway,
+      }),
       guardianChildrenStats: opts.guardianChildrenStats,
       parentReportPrefs: new ParentReportPrefsService({
         identity: {
@@ -1631,6 +1685,10 @@ export function buildApp(
     opts.internalToken === undefined ? learnerTestToken : null,
     clock,
     (profileId, accountId) => kidsJourneySnapshots.admitSession(profileId, accountId),
+    (headers) => {
+      const id = headers.get('x-auth-user-id')
+      if (id) rankingFixtureRoles.set(id, headers.get('x-auth-user-role') ?? 'customer')
+    },
   )
   quizFixtureCourses.set(app, courses)
   return {
@@ -2116,6 +2174,7 @@ export function withLearnerTestHeaders(
   token: string | null,
   clock: () => Date = () => new Date(),
   admit?: (profileId: string, accountId: string) => void,
+  observe?: (headers: Headers) => void,
 ) {
   const handle = app.handle.bind(app)
   app.handle = (request: Request) => {
@@ -2142,6 +2201,7 @@ export function withLearnerTestHeaders(
       headers.set('x-auth-regular-session-id', '00000000-0000-4000-8000-0000000051d2')
     if (headers.get('x-auth-kids-context') === 'parent' && !headers.has('x-auth-kids-session-id'))
       headers.set('x-auth-kids-session-id', LEARNING_TEST_KIDS_SESSION_ID)
+    observe?.(headers)
     return handle(new Request(request, { headers }))
   }
 }

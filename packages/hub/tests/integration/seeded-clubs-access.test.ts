@@ -2,10 +2,10 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
 import { COMMUNITY_SEED_DEFINITIONS } from '../../scripts/community-seed-plan'
-import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { adminHeaders, buildApp, jsonRequest, learnerHeaders, studentHeaders } from '../helpers'
 
 test('seeded clubs isolate entitlement, conversations and team-only announcements', async () => {
-  const ctx = buildApp()
+  const ctx = buildApp({ fixturePersonalBand: 'construtor' })
   const clubs = COMMUNITY_SEED_DEFINITIONS.filter((d) => d.space.slug.startsWith('clube-'))
   expect(clubs).toHaveLength(2)
   const ids = new Map<string, { general: string; announcements: string }>()
@@ -27,7 +27,7 @@ test('seeded clubs isolate entitlement, conversations and team-only announcement
       user,
       new Set([audience === 'adult' ? 'adult-clube-dos-criadores' : 'clube-dos-criadores']),
     )
-    const headers = studentHeaders(user)
+    const headers = audience === 'kids' ? learnerHeaders(user) : studentHeaders(user)
     const post = (channel: string, auth = headers) =>
       ctx.app.handle(
         jsonRequest('POST', `/hub/channels/${channel}/threads`, {

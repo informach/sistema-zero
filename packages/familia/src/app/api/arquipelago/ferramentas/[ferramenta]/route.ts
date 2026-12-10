@@ -1,5 +1,4 @@
 import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
-import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { NextResponse } from 'next/server'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getAdultCreatorServices } from '@/server/creator-services'
@@ -36,7 +35,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
       ? {
           viewerId: state.session.id,
           tier: state.tier,
-          showExamples: isPrivilegedRole(state.session.role),
+          showExamples: state.tools.catalog === 'all',
           showPythonCreation: state.showPythonCreation,
           pintaOwned: state.access.pinta === true && state.tools.capabilities.includes('pinta'),
           moldaOwned: state.access.molda === true && state.tools.capabilities.includes('molda'),

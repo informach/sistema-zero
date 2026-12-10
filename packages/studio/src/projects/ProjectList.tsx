@@ -1,4 +1,5 @@
 import { StudioCreationRefusedError } from '@sistemazero/core/studio/creation-refusal'
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -701,6 +702,7 @@ export function ProjectList({
                     {hostChrome?.menu || hostChrome?.back ? (
                       <div className="sz-tool-header__nav">
                         {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+                        <CreatorPresentationControls />
                         {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                       </div>
                     ) : null}

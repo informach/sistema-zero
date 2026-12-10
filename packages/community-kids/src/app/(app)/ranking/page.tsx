@@ -17,6 +17,7 @@ import {
   getRankingReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
+import { rankingFrame } from '@/server/ranking-frame'
 import { getSession } from '@/server/session'
 import { RankingHub } from './ranking-hub'
 
@@ -35,7 +36,7 @@ export default async function RankingPage() {
     // caminho para quem não o tem. As duas buscas são as mesmas do layout (deduplicadas
     // por request) e, num soluço, o cartão só some.
     checkStudioAccessReadonly().catch(() => null),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly().catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
   ])
@@ -43,11 +44,18 @@ export default async function RankingPage() {
   // não "Placar em pausa".
   const rankingRead = readScoreboard<RankingLeaderboardView>(rankingRes)
   const leagueRead = readScoreboard<LeagueMeView>(leagueRes)
-  const ranking = rankingRead.state === 'ok' ? rankingRead.data : null
-  const league = leagueRead.state === 'ok' ? leagueRead.data : null
-  // Trilhas por faixa (G1): o placar é o da faixa de quem vê; o mês é o do ranking lido.
   const gamification = gamRes?.status === 200 ? gamRes.body : null
-  const band = ranking?.band ?? league?.band ?? gamification?.ageBand?.band ?? null
+  const frame = rankingFrame({
+    viewerId: session.id,
+    ranking: rankingRead.state === 'ok' ? rankingRead.data : null,
+    league: leagueRead.state === 'ok' ? leagueRead.data : null,
+    ...(gamification?.platform?.state === 'ready'
+      ? { presentationBand: gamification.platform.presentationBand }
+      : {}),
+  })
+  const { ranking, league } = frame
+  // Trilhas por faixa (G1): o placar é o da faixa de quem vê; o mês é o do ranking lido.
+  const band = ranking?.band ?? league?.band ?? gamification?.platform?.presentationBand ?? null
   const bandLabel = band ? bandName(band, catalog) : null
   const month = rankingMonthName(ranking?.monthKey)
   const canPublish = canOpenFreeStudio(
@@ -62,6 +70,7 @@ export default async function RankingPage() {
       {/* O hub traz as próprias faixas: as abas moram na faixa creme do cabeçalho e
           mudam o conteúdo da faixa de baixo, então o estado precisa estar nas duas. */}
       <RankingHub
+        key={frame.key}
         header={
           <KidsPageHeader
             back={backToSection('/ranking')}

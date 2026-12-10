@@ -148,3 +148,26 @@ describe('em casa, o Zappy e o que fica guardado seguem a faixa da idade', () =>
     expect(retains.map((retain) => retain.band)).toEqual(['inventor'])
   })
 })
+
+describe('perfis infantis da equipe usam a faixa real', () => {
+  for (const band of [
+    'faisca',
+    'explorador',
+    'construtor',
+    'inventor',
+    'arquiteto',
+    'visionario',
+    'realizador',
+  ] as const) {
+    test(`${band}: papel de equipe não amplia capacidades ou repertório`, async () => {
+      const state = reading(band, 'age', band)
+      const { service } = setup(state)
+      const normal = await service.forSession(IDENTIDADE, state, false)
+      const staff = await service.forSession(IDENTIDADE, state, true)
+      expect(staff).toEqual(normal)
+      expect(staff.band).toBe(band)
+      expect(staff.catalog).toBe('earned')
+      if (band === 'faisca' || band === 'explorador') expect(staff.capabilities).not.toContain('ai')
+    })
+  }
+})

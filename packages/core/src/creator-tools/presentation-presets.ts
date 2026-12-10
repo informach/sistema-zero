@@ -15,7 +15,7 @@ import {
   selectCreatorResourceIds,
 } from './presentation'
 
-export const CREATOR_PRESENTATION_PRESET_VERSION = 1
+export const CREATOR_PRESENTATION_PRESET_VERSION = 2
 
 /** Identidades JavaScript. O contrato Python e seus grants continuam em seu resolvedor próprio. */
 export const STUDIO_PRESENTATION_EXTENSION_IDS = [
@@ -65,20 +65,30 @@ function freezePreset(preset: CreatorPresentationPreset): CreatorPresentationPre
   return Object.freeze(preset)
 }
 
-function entryPreset(tool: CreatorPresentationTool, band: AgeBand): CreatorPresentationPreset {
+function entryPreset(
+  tool: CreatorPresentationTool,
+  band: AgeBand,
+  version = CREATOR_PRESENTATION_PRESET_VERSION,
+): CreatorPresentationPreset {
   return freezePreset({
     schemaVersion: 1,
-    ref: { id: `${tool}-${band}-entry`, version: CREATOR_PRESENTATION_PRESET_VERSION },
+    ref: { id: `${tool}-${band}-entry`, version },
     tool,
     // L0 não inventa famílias do Pinta/Molda/Pensa: seus adaptadores mantêm a oferta existente.
     // O all é explícito e limitado por authorizedIds + offer, até os presets finos de L1/L2.
     initialResources:
       tool === 'studio'
-        ? { mode: 'only', ids: [...STUDIO_BAND_PRESENTATION[band].initial] }
+        ? {
+            mode: 'only',
+            ids:
+              version === 1
+                ? [...STUDIO_BAND_PRESENTATION[band].initial]
+                : [band === 'faisca' || band === 'explorador' ? 'cena-viva' : 'game-2d'],
+          }
         : { mode: 'all' },
     defaultSupports: {
-      words: band !== 'faisca',
-      narration: true,
+      words: version === 1 ? band !== 'faisca' : true,
+      narration: version === 1,
       largeControls: band === 'faisca' || band === 'explorador',
       reducedMotion: false,
     },
@@ -96,14 +106,17 @@ function advancedStudioPreset(band: AgeBand): CreatorPresentationPreset | null {
     return replacement ? [id, replacement.to] : [id]
   })
   return freezePreset({
-    ...entryPreset('studio', band),
-    ref: { id: `studio-${band}-advanced`, version: CREATOR_PRESENTATION_PRESET_VERSION },
+    ...entryPreset('studio', band, 1),
+    ref: { id: `studio-${band}-advanced`, version: 1 },
     initialResources: { mode: 'only', ids: initial },
     replacements,
   })
 }
 
 const PRESETS: readonly CreatorPresentationPreset[] = Object.freeze([
+  ...CREATOR_PRESENTATION_TOOLS.flatMap((tool) =>
+    AGE_BANDS.map((band) => entryPreset(tool, band, 1)),
+  ),
   ...CREATOR_PRESENTATION_TOOLS.flatMap((tool) => AGE_BANDS.map((band) => entryPreset(tool, band))),
   ...AGE_BANDS.flatMap((band) => {
     const preset = advancedStudioPreset(band)

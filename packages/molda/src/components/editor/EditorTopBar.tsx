@@ -1,3 +1,4 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * A barra de cima de todo editor: Voltar, nome + selo do tipo, um espaço no
  * meio (abas Montar/Pintar do modelo), desfazer/refazer e o estado do
@@ -75,6 +76,7 @@ export function EditorTopBar({
     <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 border-b-2 border-mld-border bg-mld-surface px-3 py-2 sm:flex">
       <div className="flex shrink-0 items-center gap-1">
         {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+        <CreatorPresentationControls />
         <Button variant="ghost" onClick={onBack} aria-label={COPY.editor.backToGallery}>
           <ArrowLeft aria-hidden="true" className="size-5" />
           <span className="hidden sm:inline">{COPY.editor.back}</span>

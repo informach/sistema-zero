@@ -93,23 +93,6 @@ export class FreeToolAccessService {
           }),
         ),
       }
-    } else if (team) {
-      await this.deps.subjects.assertSubject(source, window)
-      facts = {
-        mode: 'editor',
-        licenseOwned: true,
-        journeyAllowed: true,
-        dailyLimitReached: false,
-        nextChangeAt: null,
-        familyTier: null,
-        observationHash: sha256Hex(
-          canonicalJson({
-            source: 'free-tool-team-v1',
-            frameHash: source.frameHash,
-            selection: request.selection,
-          }),
-        ),
-      }
     } else facts = await this.deps.reader.read(source, request.selection, window)
     window.assertCurrent()
     const result = AuthorizedFreeToolContext.capture(source, request, facts, clock, started)

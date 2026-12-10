@@ -351,7 +351,7 @@ describe('L0: oferta do Estúdio cruza faixa, conquista e autorização', () => 
         detail: 'expanded',
       },
     })
-    expect(initial.initialIds).toEqual(['game-2d', 'game-3d'])
+    expect(initial.initialIds).toEqual(['game-2d'])
     expect(expanded.initialIds).toEqual(initial.initialIds)
     expect(expanded.suppressedIds).toEqual([])
     expect(expanded.visibleIds).toContain('game-2d-advanced')
@@ -409,11 +409,11 @@ describe('L0: oferta do Estúdio cruza faixa, conquista e autorização', () => 
 
   test('sem faixa conhecida a entrada é conservadora e presets são imutáveis/versionados', () => {
     const preset = creatorPresentationPresetForBand('studio', null)
-    expect(preset.ref).toEqual({ id: 'studio-faisca-entry', version: 1 })
+    expect(preset.ref).toEqual({ id: 'studio-faisca-entry', version: 2 })
     expect(Object.isFrozen(preset)).toBe(true)
     expect(Object.isFrozen(preset.ref)).toBe(true)
     expect(creatorPresentationPresetsForBand('studio', 'explorador').length).toBe(1)
-    expect(creatorPresentationPresetsForBand('studio', 'construtor').length).toBe(2)
+    expect(creatorPresentationPresetsForBand('studio', 'construtor').length).toBe(1)
     expect(creatorPresentationPresetsForBand('molda', 'realizador').length).toBe(1)
     expect(studio({ band: null }).offeredIds).toEqual(['cena-viva', 'jogo-de-treino'])
   })

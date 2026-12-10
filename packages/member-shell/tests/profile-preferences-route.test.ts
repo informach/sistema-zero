@@ -36,6 +36,18 @@ const pedido = (metodo: 'GET' | 'PUT', corpo?: unknown, viewer: string = DONO) =
     ...(corpo === undefined ? {} : { body: JSON.stringify(corpo) }),
   })
 
+test('BFF encaminha a preferência de plataforma sem aceitar outro dono ou faixa', async () => {
+  const { rotas, chamadas } = montar()
+  const body = { platform: { version: 1, trackView: 'list', reducedMotion: true } }
+  expect((await rotas.PUT(pedido('PUT', body))).status).toBe(200)
+  expect(chamadas[0]?.init.body).toEqual(body)
+  expect(
+    (await rotas.PUT(pedido('PUT', { platform: { version: 1, ageBand: 'realizador' } }))).status,
+  ).toBe(400)
+  expect((await rotas.PUT(pedido('PUT', body, 'outro'))).status).toBe(409)
+  expect(chamadas.length).toBe(1)
+})
+
 describe('a rota da cor do perfil', () => {
   test('sem sessão responde 401 e NÃO fala com o gateway', async () => {
     const { rotas, chamadas } = montar({ user: null })

@@ -68,39 +68,34 @@ describe('Equipe interna — Estúdio Completo (passe livre de produto)', () => 
   })
 })
 
-describe('Equipe interna — Zappy Coins ilimitadas (moedas virtuais)', () => {
-  test('GET /avatar, /room e /gamification/me marcam ilimitado (saldo real intocado)', async () => {
+describe('Equipe interna — saldo real na experiência comum', () => {
+  test('GET /avatar, /room e /gamification/me mostram o saldo real', async () => {
     const { app } = buildStaffApp()
     const h = roleHeaders('admin')
 
     const avatar = await readJson(await get(app, '/members/avatar', h))
-    expect(avatar.balanceUnlimited).toBe(true)
+    expect(avatar.balanceUnlimited).not.toBe(true)
     expect(avatar.balance).toBe(0) // saldo REAL intocado (nunca persiste moeda p/ equipe)
 
     const room = await readJson(await get(app, '/members/room', h))
-    expect(room.balanceUnlimited).toBe(true)
+    expect(room.balanceUnlimited).not.toBe(true)
 
     const me = await readJson(await get(app, '/members/gamification/me?audience=kids', h))
-    expect(me.coins).toEqual({ balance: 0, unlimited: true })
+    expect(me.coins).toEqual({ balance: 0 })
   })
 
-  test('compra peça PAGA do avatar sem saldo → sucesso grátis (unlimited) + posse', async () => {
+  test('avatar pago exige moedas também para a equipe, sem fabricar posse', async () => {
     const { app, gamification, avatar } = buildStaffApp()
-    const h = roleHeaders('admin')
-
-    const buy = await readJson(await post(app, `/members/avatar/parts/${PECA_PAGA}/buy`, h))
-    expect(buy).toEqual({ alreadyOwned: false, balance: 0, unlimited: true })
-    expect(await avatar.listInventory(STAFF_USER, 'adult')).toContain(PECA_PAGA)
-    expect(await gamification.getBalance(STAFF_USER, 'adult')).toBe(0) // nada debitado
+    const response = await post(app, `/members/avatar/parts/${PECA_PAGA}/buy`, roleHeaders('admin'))
+    expect(response.status).toBe(402)
+    expect(await avatar.listInventory(STAFF_USER, 'adult')).not.toContain(PECA_PAGA)
+    expect(await gamification.getBalance(STAFF_USER, 'adult')).toBe(0)
   })
-
-  test('compra item PAGO do quarto sem saldo → sucesso grátis (unlimited) + posse', async () => {
+  test('quarto pago exige moedas também para a equipe, sem fabricar posse', async () => {
     const { app, room } = buildStaffApp()
-    const buy = await readJson(
-      await post(app, '/members/room/items/floresta/buy', roleHeaders('staff')),
-    ) // tema 200
-    expect(buy).toEqual({ alreadyOwned: false, balance: 0, unlimited: true })
-    expect(await room.listInventory(STAFF_USER, 'adult')).toContain('floresta')
+    const response = await post(app, '/members/room/items/floresta/buy', roleHeaders('staff'))
+    expect(response.status).toBe(402)
+    expect(await room.listInventory(STAFF_USER, 'adult')).not.toContain('floresta')
   })
 
   test('protetor de sequência não é mais vendido, nem para a equipe (410)', async () => {

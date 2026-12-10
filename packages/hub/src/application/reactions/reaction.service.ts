@@ -100,6 +100,8 @@ export class ReactionService {
       const thread = await this.threads.findThreadById(targetId, requireHubGeneralActor(actor))
       if (!thread) throw new ThreadNotFoundError()
       const space = await this.requireChannelAccess(actor, thread.channelId)
+      if (!(await this.access.threadInAudience(actor, space, thread)))
+        throw new ThreadNotFoundError()
       this.assertContentVisible(actor, thread.status, ownsGeneralContent(actor, thread))
       await this.assertAuthorsVisible(actor, space, [thread.authorId])
       return { space, channelId: thread.channelId }
@@ -112,6 +114,7 @@ export class ReactionService {
     )
     if (!thread) throw new ThreadNotFoundError()
     const space = await this.requireChannelAccess(actor, thread.channelId)
+    if (!(await this.access.threadInAudience(actor, space, thread))) throw new ThreadNotFoundError()
     this.assertContentVisible(actor, comment.status, ownsGeneralContent(actor, comment))
     await this.assertAuthorsVisible(actor, space, [thread.authorId, comment.authorId])
     return { space, channelId: thread.channelId }

@@ -158,8 +158,8 @@ export function capabilityOpensAt(
 export const CREATIVE_TOOL_CAPABILITIES = {
   'estudio-completo': ['studio'],
   pinta: ['pinta'],
-  // O Pensa conversa com o Zappy: sem a IA ele não funciona.
-  pensa: ['pensa', 'ai'],
+  // O quadro livre não depende de IA. O planejador mantém seus gates próprios.
+  pensa: [],
   molda: ['molda'],
 } as const satisfies Record<string, readonly CreatorCapability[]>
 export type CreativeTool = keyof typeof CREATIVE_TOOL_CAPABILITIES

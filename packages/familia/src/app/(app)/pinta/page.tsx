@@ -18,6 +18,7 @@ export default async function PintaPage() {
     return <ToolNotice tool="pinta" lock={toolLock('pinta', state)} />
   return (
     <PintaClient
+      band={state.tools.band}
       key={state.session.id}
       audience="adult"
       viewerId={state.session.id}

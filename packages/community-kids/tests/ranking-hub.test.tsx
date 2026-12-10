@@ -2,6 +2,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { RankingHub } from '../src/app/(app)/ranking/ranking-hub'
 import type { LeagueMeView, RankingLeaderboardView } from '../src/lib/types'
+import { rankingFrame } from '../src/server/ranking-frame'
 
 const originalFetch = globalThis.fetch
 
@@ -258,4 +259,92 @@ describe('central de ranking kids', () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
     expect(screen.queryByText('Sua posição')).toBeNull()
   })
+})
+
+test('respostas SSR de faixas distintas ficam indisponíveis; contexto próprio atual mantém somente a faixa compatível', () => {
+  const adultLeague = { ...league, band: 'realizador' as const }
+  const mismatch = rankingFrame({ viewerId: 'a', ranking, league: adultLeague })
+  expect(mismatch.ranking).toBeNull()
+  expect(mismatch.league).toBeNull()
+  const own = rankingFrame({
+    viewerId: 'a',
+    ranking,
+    league: adultLeague,
+    presentationBand: 'realizador',
+  })
+  expect(own.ranking).toBeNull()
+  expect(own.league).toBe(adultLeague)
+})
+
+test('mudança de faixa durante paginação retira pódio e posição antigos enquanto reabre o placar', async () => {
+  const originalReload = window.location.reload
+  window.location.reload = mock(() => {})
+  try {
+    globalThis.fetch = Object.assign(
+      mock(async () =>
+        Response.json(
+          { error: { code: 'RANKING_COHORT_CHANGED', message: 'Mudou' } },
+          { status: 409 },
+        ),
+      ),
+      { preconnect: originalFetch.preconnect },
+    )
+    render(<RankingHub initialRanking={ranking} league={league} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).toContain('Atualizando seu placar'),
+    )
+    expect(screen.queryByText('Bia')).toBeNull()
+    expect(screen.queryByText('Lia')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Minha liga' })).toBeNull()
+  } finally {
+    window.location.reload = originalReload
+  }
+})
+
+test('frame SSR novo aposenta página anterior mesmo quando a resposta antiga chega depois', async () => {
+  let finish!: (response: Response) => void
+  globalThis.fetch = Object.assign(
+    mock(
+      () =>
+        new Promise<Response>((resolve) => {
+          finish = resolve
+        }),
+    ),
+    { preconnect: originalFetch.preconnect },
+  )
+  const oldFrame = rankingFrame({
+    viewerId: 'a',
+    ranking,
+    league: { ...league, band: ranking.band },
+  })
+  const view = render(
+    <RankingHub key={oldFrame.key} initialRanking={oldFrame.ranking} league={oldFrame.league} />,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
+  const nextRanking = {
+    ...ranking,
+    band: 'realizador' as const,
+    items: [{ ...ranking.items[0]!, firstName: 'Projeto de adulto', profileId: undefined }],
+    me: null,
+    nextCursor: null,
+  }
+  const nextFrame = rankingFrame({
+    viewerId: 'a',
+    ranking: nextRanking,
+    league: { ...league, band: 'realizador' },
+  })
+  view.rerender(
+    <RankingHub key={nextFrame.key} initialRanking={nextFrame.ranking} league={nextFrame.league} />,
+  )
+  finish(
+    Response.json({
+      ...ranking,
+      items: [{ ...ranking.items[0]!, firstName: 'Resposta antiga' }],
+      nextCursor: null,
+    }),
+  )
+  await waitFor(() => expect(screen.getByText('Projeto de adulto')).toBeTruthy())
+  expect(screen.queryByText('Resposta antiga')).toBeNull()
+  expect(screen.queryByText('Bia')).toBeNull()
 })

@@ -69,6 +69,7 @@ export default async function PintaPage() {
   })
   return (
     <PintaClient
+      band={tools.band}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}

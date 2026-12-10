@@ -1,3 +1,4 @@
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
@@ -9,12 +10,15 @@ import { UserRound } from 'lucide-react'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { MyBands } from '@/components/kids/my-bands'
 import { MyTools } from '@/components/kids/my-tools'
+import { OwnContinuationNotice } from '@/components/kids/platform-frame'
+import { PlatformPreferences } from '@/components/kids/platform-preferences'
 import { StreakProtection } from '@/components/kids/streak-protection'
 import { completedTracks } from '@/lib/band-tracks'
 import { PALETTE_COOKIE } from '@/lib/cookies'
@@ -31,6 +35,7 @@ import {
   getRankingReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 import { ProfileClient, type RankingOff } from './profile-client'
@@ -49,9 +54,12 @@ export const dynamic = 'force-dynamic'
  * medalhas), Proteja sua sequência e Meu cantinho.
  */
 export default async function ProfilePage() {
-  const session = await getSession()
+  const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   if (!session) redirect('/login')
 
+  const band = platform.presentationBand
+  const copy = kidsPageCopy(band)
+  const young = band === 'faisca' || band === 'explorador'
   // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
   // O seletor confere com o servidor depois de montar (espelho de seis horas é POR APARELHO).
   const paletteEscolhida = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
@@ -126,52 +134,76 @@ export default async function ProfilePage() {
         <KidsPageHeader
           eyebrow="Meu espaço"
           eyebrowIcon={UserRound}
-          title="Meu perfil"
-          subtitle="Seu avatar, seu nome e seu telefone."
+          title="Meu espaço"
+          subtitle={copy.space}
         />
+        <Suspense fallback={null}>
+          <OwnContinuationNotice />
+        </Suspense>
         <ProfileClient
           profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
           ranking={position ? { position } : null}
           rankingOff={position ? null : rankingOff}
           avatarPhotoUrl={avatarPhotoUrl}
           division={division}
-          band={gamification?.ageBand?.band ?? null}
+          band={band}
           catalog={catalog}
         />
-        {gamification ? (
-          <ul
-            aria-label="Meus números"
-            className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
-          >
-            <Stat value={gamification.xp.toLocaleString('pt-BR')} label="XP desde o começo" />
-            {gamification.coins ? (
-              <Stat
-                value={
-                  gamification.coins.unlimited
-                    ? '∞'
-                    : gamification.coins.balance.toLocaleString('pt-BR')
-                }
-                label="moedas Zappy"
-              />
-            ) : null}
-            {showStreak ? (
-              <Stat
-                value={String(gamification.streak.current)}
-                label={`dias seguidos · recorde ${gamification.streak.best}`}
-              />
-            ) : null}
-            {tracks ? (
-              <Stat
-                value={String(completed.length)}
-                label={completed.length === 1 ? 'trilha completa' : 'trilhas completas'}
-              />
-            ) : null}
-          </ul>
-        ) : null}
-        {tracks ? <MyBands view={tracks} catalog={catalog} /> : null}
-        {gamification ? (
-          <BadgeShowcase gamification={gamification} completedTracks={completed} />
-        ) : null}
+        <details open={!young} className="kids-carta p-5">
+          <summary className="min-h-11 cursor-pointer font-bold">Meu percurso e conquistas</summary>
+          {gamification && band !== 'faisca' ? (
+            <ul
+              aria-label="Meus números"
+              className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
+            >
+              <Stat value={gamification.xp.toLocaleString('pt-BR')} label="XP desde o começo" />
+              {gamification.coins ? (
+                <Stat
+                  value={
+                    gamification.coins.unlimited
+                      ? '∞'
+                      : gamification.coins.balance.toLocaleString('pt-BR')
+                  }
+                  label="moedas Zappy"
+                />
+              ) : null}
+              {showStreak ? (
+                <Stat
+                  value={String(gamification.streak.current)}
+                  label={`dias seguidos · recorde ${gamification.streak.best}`}
+                />
+              ) : null}
+              {tracks ? (
+                <Stat
+                  value={String(completed.length)}
+                  label={completed.length === 1 ? 'trilha completa' : 'trilhas completas'}
+                />
+              ) : null}
+            </ul>
+          ) : null}
+          {tracks ? <MyBands view={tracks} catalog={catalog} /> : null}
+          {gamification ? (
+            <BadgeShowcase gamification={gamification} completedTracks={completed} />
+          ) : null}
+        </details>
+        <nav aria-label="Partes do meu espaço" className="grid gap-3 sm:grid-cols-2">
+          <CantinhoLink
+            href="/criar#acervo"
+            title={young ? 'Minhas criações' : 'Meu acervo'}
+            description="Encontre os trabalhos guardados na conta"
+          />
+          <CantinhoLink
+            href="/certificados"
+            title="Certificados"
+            description="Veja os certificados disponíveis no seu percurso"
+          />
+          <CantinhoLink
+            href="/ranking"
+            title="Ranking e liga"
+            description="Veja o ranking do mês e a liga da semana da sua faixa"
+          />
+        </nav>
+        <PlatformPreferences />
         <div className="grid items-start gap-6 md:grid-cols-2">
           {gamification && showStreak ? (
             <StreakProtection
@@ -185,7 +217,7 @@ export default async function ProfilePage() {
             className={`rounded-[1.75rem] bg-card p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
           >
             <h2 id="meu-cantinho" className="sz-display text-xl md:text-[1.375rem]">
-              Meu cantinho
+              {young ? 'Meu cantinho' : 'Personalização'}
             </h2>
             <ul className="mt-4 grid gap-3">
               <li>

@@ -1,3 +1,4 @@
+import { PublicPortfolioPageSchema } from '@sistemazero/core/hub-access'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
@@ -44,6 +45,33 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const now = opts.now ?? (() => new Date())
 
   return {
+    async publicPortfolio(profileId, cursor) {
+      const path = '/hub/internal/public-portfolio'
+      const body = JSON.stringify({ authorId: profileId, ...(cursor ? { cursor } : {}) })
+      const ts = Math.floor(now().getTime() / 1000)
+      const signature = signHmac(
+        opts.hmacSecret,
+        canonicalHmacMessage({ method: 'POST', path, body }),
+        ts,
+      )
+      const abort = new AbortController()
+      const timer = setTimeout(() => abort.abort(), Math.min(timeoutMs, 1200))
+      try {
+        const result = await doFetch(`${base}${path}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+          body,
+          signal: abort.signal,
+        })
+        if (!result.ok) return null
+        const parsed = PublicPortfolioPageSchema.safeParse(await result.json())
+        return parsed.success && parsed.data.profileId === profileId ? parsed.data : null
+      } catch {
+        return null
+      } finally {
+        clearTimeout(timer)
+      }
+    },
     async canUseAdultShowcase(
       userId: string,
       accountId: string,

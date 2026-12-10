@@ -9,6 +9,7 @@ import {
   buildLessonBaseView,
   decorateLessonDetailView,
 } from '../get-lesson/lesson-detail-projection'
+import type { LearnerBandService } from '../learner-band/learner-band.service'
 import { assertLessonUnlockedFromState } from '../lesson-locking/lesson-locking'
 import type { LearnerSectionProgressionService } from './learner-section-progression.service'
 
@@ -18,6 +19,7 @@ export class LearnerLessonViewService {
     private readonly deps: {
       courses: LearningCourseProgressReader
       sections: LearnerSectionProgressionService
+      bands?: Pick<LearnerBandService, 'presentationOf'>
       clock: () => Date
     },
   ) {}
@@ -36,7 +38,10 @@ export class LearnerLessonViewService {
     const current = captureLearningStorageWindow(input, this.deps.clock),
       context = current.context,
       lesson = structuredClone(lessonInput)
-    const courseState = await this.deps.courses.read(context, lesson.courseId)
+    const [courseState, presentation] = await Promise.all([
+      this.deps.courses.read(context, lesson.courseId),
+      this.deps.bands?.presentationOf(current.identity) ?? null,
+    ])
     const orderedPublishedLessonIds = courseState.modules.flatMap((module) =>
       module.lessons.map((item) => item.id),
     )
@@ -92,6 +97,11 @@ export class LearnerLessonViewService {
       privileged: false,
     })
     current.assertCurrent()
-    return result
+    return {
+      ...result,
+      creatorBand:
+        presentation?.band ??
+        (current.identity.kind === 'adult_account' ? ('realizador' as const) : null),
+    }
   }
 }

@@ -96,7 +96,7 @@ export default async function EstudioPage({
   // interna (superadmin/admin/staff), enquanto a usuária valida o catálogo — o
   // cliente segue sem eles. Deriva do PAPEL da conta, não do rank: uma criança
   // que chegou a Lenda (rank `god`) NÃO é equipe e continua sem exemplos.
-  const showExamples = isPrivilegedRole(session?.role)
+  const showExamples = tools.catalog === 'all' && isPrivilegedRole(session?.role)
   return (
     <StudioFullClient
       viewerId={session?.id ?? null}
@@ -108,7 +108,7 @@ export default async function EstudioPage({
       multiplayerLab={showExamples}
       exampleFilesBaseUrl={studioExampleFilesBase()}
       showPythonCreation={canShowPythonCreation(
-        session?.role,
+        tools.catalog === 'all' ? session?.role : undefined,
         unlocksRes?.status === 200 && unlocksRes.body ? unlocksRes.body.blocks : [],
       )}
       taskId={missao ?? null}

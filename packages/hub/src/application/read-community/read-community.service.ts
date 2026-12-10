@@ -76,14 +76,25 @@ export class ReadCommunityService {
     // Inacessível só aparece (como "bloqueado") quando o space opta por teaser; os
     // demais somem (comportamento clássico — zero regressão na vitrine adulta).
     const items = annotated
-      .filter((a) => a.accessible || a.space.teaserWhenLocked)
+      .filter((a) => a.accessible || (a.space.teaserWhenLocked && a.cohortAllowed))
       .map((a) => toSpacePublicView(a.space, !a.accessible, a.canInteract))
     return { items }
   }
 
-  private async getSpaceOperation(actor: Actor, slug: string): Promise<SpacePublicView> {
+  private async spaceForViewer(actor: Actor, slug: string) {
     const space = await this.read.findActiveSpaceBySlug(slug)
     if (!space) throw new SpaceNotFoundError()
+    let allowed: boolean
+    try {
+      allowed = await this.access.cohortAllows(actor, space)
+    } catch {
+      throw new AccessUnavailableError()
+    }
+    if (!allowed) throw new SpaceNotFoundError()
+    return space
+  }
+  private async getSpaceOperation(actor: Actor, slug: string): Promise<SpacePublicView> {
+    const space = await this.spaceForViewer(actor, slug)
     const decision = await this.access.decideSpaceAccess(actor, space)
     if (!decision.accessible) {
       // Mural de instituição sem acesso: 404, nunca 403 nem teaser (seção 3.3).
@@ -96,7 +107,11 @@ export class ReadCommunityService {
       if (space.teaserWhenLocked) return toSpacePublicView(space, true)
       throw new AccessDeniedError()
     }
-    const view = toSpacePublicView(space, false, decision.canInteract)
+    const band = await this.access.socialBand(actor, space)
+    const view = {
+      ...toSpacePublicView(space, false, decision.canInteract),
+      ...(band ? { audienceBand: band } : {}),
+    }
     const wall = await this.wallInfo(actor, space)
     return wall ? { ...view, wall } : view
   }
@@ -105,8 +120,7 @@ export class ReadCommunityService {
     actor: Actor,
     slug: string,
   ): Promise<{ items: ChannelPublicView[] }> {
-    const space = await this.read.findActiveSpaceBySlug(slug)
-    if (!space) throw new SpaceNotFoundError()
+    const space = await this.spaceForViewer(actor, slug)
     const decision = await this.access.decideSpaceAccess(actor, space)
     if (!decision.accessible) {
       if (space.institution) throw new SpaceNotFoundError()
@@ -119,7 +133,11 @@ export class ReadCommunityService {
     // Badge de novidade: atividade do canal (maior lastActivityAt visível) vs última visita.
     const [seen, activity] = await Promise.all([
       this.readState.lastSeen(actor.userId, ids, requireHubGeneralActor(actor)),
-      this.threads.latestActivityByChannel(ids, requireHubGeneralActor(actor)),
+      this.threads.latestActivityByChannel(
+        ids,
+        requireHubGeneralActor(actor),
+        (await this.access.socialBand(actor, space)) ?? undefined,
+      ),
     ])
     return {
       items: visible.map((c) => {
@@ -182,7 +200,7 @@ export class ReadCommunityService {
           kind: 'criadores',
           institution: null,
           segment: null,
-          canPublish: plan.canPublish,
+          canPublish: plan.canPublish && (await this.access.canInteractSpace(actor, creatorsSpace)),
           paused: false,
         })
       } else if (plan.notInPlan) creators = 'not-in-plan'

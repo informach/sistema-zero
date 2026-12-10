@@ -27,6 +27,7 @@ import { type MyCourseView, resolveSalesPageUrl, toMyCourseView } from '../mappe
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
+import { isStaffLearningPreviewActor } from './staff-learning-preview'
 
 export interface CourseCollectionPreviewEntry {
   courseId: string
@@ -74,6 +75,7 @@ export class LearnerCoursesService {
     if (
       own.context.kind === 'adult_account' &&
       own.sessionKind === 'regular' &&
+      isStaffLearningPreviewActor(request.actor) &&
       own.role &&
       isTeamRole(own.role)
     ) {
@@ -96,6 +98,8 @@ export class LearnerCoursesService {
         })),
       }
     }
+    const commercialExempt =
+      own.context.kind === 'adult_account' && own.role !== null && isTeamRole(own.role)
     const child = own.context.kind === 'learner_profile',
       parents = learner === 'parents'
     if (parents && audience !== 'kids') return { viewMode: 'study', courses: [] }
@@ -144,10 +148,10 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     const profileLicense = recorded?.profileLicense
-    if (!selection.master && !selection.bySlug.size && !profileLicense)
+    if (!commercialExempt && !selection.master && !selection.bySlug.size && !profileLicense)
       return { viewMode: 'study', courses: [] }
     const candidates =
-      selection.master || profileLicense
+      commercialExempt || selection.master || profileLicense
         ? await this.deps.courses.listPublishedCourses(audience, learner)
         : await this.deps.courses.findAccessibleCoursesBySlugs(
             [...selection.bySlug.keys()],
@@ -172,7 +176,7 @@ export class LearnerCoursesService {
           (!profileLicense || profileLicense(course) !== null) &&
           !(reading.converted && course.origin === 'journey_copy') &&
           (course.audience === audience ||
-            (sharedForAdult(course) && entitlementFor(course) !== null)),
+            (sharedForAdult(course) && (commercialExempt || entitlementFor(course) !== null))),
       ),
       courseIds = courses.map((course) => course.id),
       selected = courses.flatMap((course) => {
@@ -207,7 +211,11 @@ export class LearnerCoursesService {
       const state = facts.courses.get(course.id),
         entitlement = entitlementFor(course),
         license = profileLicense?.(course)
-      if (!state || state.course.version !== course.version || (!entitlement && !license))
+      if (
+        !state ||
+        state.course.version !== course.version ||
+        (!entitlement && !license && !commercialExempt)
+      )
         throw new LearningConflictError()
       const direct = license?.independent
           ? ('profile-license' as const)
@@ -242,7 +250,7 @@ export class LearnerCoursesService {
           resume,
           facts.milestones.get(course.id),
         ),
-        accessReason: recorded?.teamAccess ? 'staff' : (direct ?? 'journey'),
+        accessReason: recorded?.teamAccess || commercialExempt ? 'staff' : (direct ?? 'journey'),
       })
       recorded?.observe(course.id, true)
     }

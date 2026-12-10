@@ -2,6 +2,7 @@
  * O contexto do app: o adapter do host, o store da galeria e a persistência.
  * Um por `<MoldaApp>` (nada global: dois apps na mesma página não se veem).
  */
+import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { createContext, useContext } from 'react'
 import { useStore } from 'zustand'
 import type { MoldaStarterBox } from '../core/model'
@@ -28,6 +29,8 @@ export interface MoldaPaletteLibraryPort {
 }
 
 export interface MoldaHostAdapter {
+  presentation?: CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /** "Minhas paletas" compartilhada com o Pinta pelo mesmo perfil. */
   paletteLibrary?: MoldaPaletteLibraryPort
   /** Tema do host; o root ganha `data-molda-theme`. Default `light`. */

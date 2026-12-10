@@ -1,4 +1,5 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
+import { isTeamRole } from '@sistemazero/core/identity'
 import {
   AccountSessionLearningStorageContextSchema,
   LearningOwnReadReceiptSchema,
@@ -137,6 +138,13 @@ export class LearningCreationContext {
   get currentRole() {
     if (this.#source instanceof SchoolLearningContext) return 'aluno' as const
     return this.#source.currentRole
+  }
+  get commercialExempt() {
+    this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) return false
+    return this.#source.kind === 'adult_account'
+      ? isTeamRole(this.#source.currentRole)
+      : this.#source.teamAccess !== undefined
   }
   get validUntil() {
     this.assertCurrent()

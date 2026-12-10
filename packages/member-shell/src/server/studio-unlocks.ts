@@ -4,7 +4,7 @@ import { isPythonCourseBlock } from '@sistemazero/studio/python-course-unlocks'
 import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
 import { CENA_VIVA_EXTENSION_ID, cenaVivaModeForBand } from '../lib/cena-viva-band'
 import { hasTool } from '../lib/learner-tools'
-import { isPrivilegedRole, type StudioTier } from '../lib/studio-tier'
+import type { StudioTier } from '../lib/studio-tier'
 
 /**
  * Deriva as EXTENSÕES a partir dos blocos conquistados.
@@ -43,15 +43,15 @@ const KNOWN_BLOCKS = new Set(SERVER_BLOCK_CATALOG.map((entry) => entry.type))
  * O catálogo homologado e a autorização atual ainda decidem os ambientes disponíveis.
  */
 export function canShowPythonCreation(
-  role: string | undefined,
+  _role: string | undefined,
   blocks: readonly string[],
 ): boolean {
-  return isPrivilegedRole(role) || hasStudioLanguageAchievement('python', blocks)
+  return hasStudioLanguageAchievement('python', blocks)
 }
 
 /** JavaScript creation has the same language-specific requirement as Python. */
-export function canShowJavaScriptCreation(role: string | undefined, blocks: readonly string[]) {
-  return isPrivilegedRole(role) || hasStudioLanguageAchievement('javascript', blocks)
+export function canShowJavaScriptCreation(_role: string | undefined, blocks: readonly string[]) {
+  return hasStudioLanguageAchievement('javascript', blocks)
 }
 
 /**

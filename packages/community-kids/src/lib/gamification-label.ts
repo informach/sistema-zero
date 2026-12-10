@@ -13,7 +13,7 @@ export function profileMenuSubtitle(
   isProfile: boolean,
 ): string | null {
   if (!isProfile) return null
-  if (!gamification) return 'Perfil de criança'
+  if (!gamification) return 'Perfil de estudo'
   const xpLabel = `${gamification.xp} XP`
   const position = gamification.ranking?.position
   return position ? `${position}º no ranking · ${xpLabel}` : xpLabel

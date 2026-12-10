@@ -1,16 +1,24 @@
+import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
+import { CourseList } from '@/components/kids/course-list'
 import { CourseTrail } from '@/components/kids/course-trail'
 import { KidsBand } from '@/components/kids/kids-band'
+import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { LearningView } from '@/components/kids/learning-view'
 import { PublicationStatus } from '@/components/kids/publication-status'
 import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getMyCourse } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
+import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
@@ -36,6 +44,12 @@ export default async function CoursePage({
     )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
 
+  const [platform, preferences, session] = await Promise.all([
+    getKidsPlatformContext(),
+    getPlatformPreferences(),
+    getSession(),
+  ])
+  if (!session) throw new Error('Sessão indisponível. Abra a página novamente.')
   const accessPeriod = courseAccessPeriodText(course.accessPeriod)
   // A aula do projeto do Mural quando a publicação está pendente (lote FC1: vale para todo curso).
   const publicationLessonId = coursePublicationLesson(course)
@@ -63,6 +77,9 @@ export default async function CoursePage({
         </div>
       </KidsBand>
 
+      <KidsBand tone="creme">
+        <LearningOrientation band={platform.presentationBand} />
+      </KidsBand>
       {accessPeriod ? (
         <KidsBand tone="creme">
           <p className="mb-5 text-sm text-muted-foreground">{accessPeriod}</p>
@@ -108,7 +125,16 @@ export default async function CoursePage({
 
       {/* O cabeçalho e a trilha dividem a mesma régua estreita. */}
       <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
-        <CourseTrail course={course} />
+        <LearningView
+          key={`${session.id}:${course.id}`}
+          viewerId={session.id}
+          readOnly={isReadonlyImpersonation(session)}
+          initialView={
+            preferences?.trackView ?? kidsLearningGuidance(platform.presentationBand).view
+          }
+          path={<CourseTrail course={course} />}
+          list={<CourseList course={course} />}
+        />
       </KidsBand>
     </>
   )

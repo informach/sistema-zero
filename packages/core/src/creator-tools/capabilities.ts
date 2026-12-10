@@ -28,7 +28,7 @@ export const CREATOR_CAPABILITY_DEPENDENCIES: Readonly<
   'pinta-complete': 'pinta',
   'molda-intermediate': 'molda',
   'molda-professional': 'molda-intermediate',
-  // O Pensa é o planejador que conversa com o Zappy: sem a capacidade de IA ele não funciona.
+  // A capacidade histórica é o planejador com Zappy. O quadro manual independe dela.
   pensa: 'ai',
   bridge: 'studio',
   pro: 'studio',
@@ -49,7 +49,7 @@ export const CREATOR_CAPABILITY_LABELS: Readonly<Record<CreatorCapability, strin
   molda: 'Molda',
   'molda-intermediate': 'Molda intermediário',
   'molda-professional': 'Molda profissional',
-  pensa: 'Pensa',
+  pensa: 'Planejador com Zappy',
   ai: 'Zappy no Estúdio e no Pensa',
   bridge: 'Ponte',
   pro: 'Pro',

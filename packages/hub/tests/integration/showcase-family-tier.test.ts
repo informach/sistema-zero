@@ -47,7 +47,7 @@ async function seedMural(ctx: ReturnType<typeof buildApp>) {
 describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
   let ctx: ReturnType<typeof buildApp>
   beforeEach(async () => {
-    ctx = buildApp({ internalToken: INTERNAL })
+    ctx = buildApp({ fixturePersonalBand: 'construtor', internalToken: INTERNAL })
     await seedMural(ctx)
   })
 
@@ -164,7 +164,7 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
 
 describe('o degrau da família e o mural da escola (lote 17, mural contido)', () => {
   test('só com o plano pelo código: não publica em mural nenhum (a escola contida, os Criadores fora do plano)', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     await seedCreatorsMural(ctx)
     const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
     const child = kid(ctx, () => [{ i: school.institutionId, k: 'escola', r: 'aluno', g: 'ef7' }])
@@ -193,7 +193,7 @@ describe('o degrau da família e o mural da escola (lote 17, mural contido)', ()
   })
 
   test('quem tem o degrau publica nos Criadores como antes (e ele é o único mural e o padrão do Compartilhar)', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     await seedCreatorsMural(ctx)
     const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
     const child = kid(ctx, () => [{ i: school.institutionId, k: 'escola', r: 'aluno', g: 'ef7' }])
@@ -224,7 +224,7 @@ describe('o degrau da família e o mural da escola (lote 17, mural contido)', ()
   })
 
   test('um espaço Kids curado sem a marca do mural é recusado', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const space = await ctx.repo.createSpace({
       slug: 'vitrine-curada',
       name: 'Vitrine curada',

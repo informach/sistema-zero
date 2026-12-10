@@ -1,6 +1,9 @@
 'use client'
 
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   ArrowRight,
   Bot,
@@ -38,7 +41,6 @@ import { backToSection } from './nav'
  * é a que existia antes do redesenho: a frase do Mural tinha virado copy nova, e texto é
  * conteúdo (full review de 11/09/2026). Quem escreve a descrição de verdade é o admin.
  */
-const SEM_DESCRICAO = 'Converse com a turma e mostre o que você criou!'
 
 /** Cabeçalho do Mural: seta para a Comunidade, título do espaço e os filtros. */
 export function MuralHeader({
@@ -56,16 +58,18 @@ export function MuralHeader({
         back={backToSection('/mural-dos-criadores')}
         eyebrow="Comunidade · vitrine da turma"
         eyebrowIcon={Images}
-        title={space.name}
-        subtitle={
-          space.canInteract
-            ? space.description || SEM_DESCRICAO
-            : 'Explore e jogue as criações da turma no Mural dos Criadores.'
+        title={
+          space.audienceBand
+            ? `${space.name} · ${AGE_BAND_DEFINITIONS[space.audienceBand].defaultName}`
+            : space.name
         }
+        subtitle={space.description || kidsPageCopy(space.audienceBand ?? null).community}
       />
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5">
         <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
-          {MURAL_SORTS.map((option) => (
+          {MURAL_SORTS.filter(
+            (option) => space.audienceBand !== 'faisca' || option.value === 'activity',
+          ).map((option) => (
             <KidsChip
               key={option.value}
               selected={sort === option.value}
@@ -75,6 +79,9 @@ export function MuralHeader({
             </KidsChip>
           ))}
         </div>
+        <ZappyOuvirButton
+          textos={[space.name, kidsPageCopy(space.audienceBand ?? null).community]}
+        />
         {/* O retorno da equipe sobre avisos e publicações (Famílias e Escolas, lote 7). */}
         <ModerationNotices />
       </div>
@@ -111,10 +118,17 @@ export function ClubeHeader({
         className="mt-6"
         icon={Bot}
         titleAs="h1"
-        title={space.name}
-        description={space.description || SEM_DESCRICAO}
+        title={
+          space.audienceBand
+            ? `${space.name} · ${AGE_BAND_DEFINITIONS[space.audienceBand].defaultName}`
+            : space.name
+        }
+        description={space.description || kidsPageCopy(space.audienceBand ?? null).community}
         actions={
           <>
+            <ZappyOuvirButton
+              textos={[space.name, kidsPageCopy(space.audienceBand ?? null).community]}
+            />
             <ClubeActivityBell
               viewerId={viewerId}
               channelIds={channelIds}

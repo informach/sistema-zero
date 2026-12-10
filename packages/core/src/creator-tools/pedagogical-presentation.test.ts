@@ -1,0 +1,54 @@
+import { describe, expect, test } from 'bun:test'
+import { AGE_BANDS } from '../age-bands'
+import {
+  CreatorPedagogicalPresentationSchema,
+  creatorPedagogicalPresentation,
+  PEDAGOGICAL_CREATOR_TOOLS,
+  partitionCreatorActions,
+} from './pedagogical-presentation'
+
+describe('apresentação pedagógica das quatro ferramentas', () => {
+  test('o instrumento selecionado continua alcançável sem conceder comandos', () => {
+    const p = creatorPedagogicalPresentation('pinta', 'faisca')
+    expect(partitionCreatorActions(p, ['pencil', 'select', 'line', 'line'], 'line')).toEqual({
+      primary: ['pencil', 'line'],
+      additional: ['select'],
+    })
+    expect(partitionCreatorActions(p, [], 'line')).toEqual({ primary: [], additional: [] })
+  })
+  test('faixa desconhecida conserva simplicidade sem inventar uma faixa', () => {
+    const p = creatorPedagogicalPresentation('molda', null)
+    expect(p.band).toBeNull()
+    expect(p.supports.largeControls).toBe(true)
+    expect(p.supports.narration).toBe(false)
+  })
+  test('apoios explícitos valem também para adulto e não mudam as operações', () => {
+    const before = creatorPedagogicalPresentation('studio', 'realizador')
+    const after = creatorPedagogicalPresentation('studio', 'realizador', {
+      largeControls: true,
+      reducedMotion: true,
+      narration: true,
+    })
+    expect(after.primaryActions).toEqual(before.primaryActions)
+    expect(after.supports.largeControls).toBe(true)
+    expect(after.supports.reducedMotion).toBe(true)
+    expect(Object.isFrozen(after.supports)).toBe(true)
+  })
+  for (const tool of PEDAGOGICAL_CREATOR_TOOLS) {
+    for (const band of AGE_BANDS) {
+      test(`${tool}/${band}: contrato válido, isolado e sem tokens visuais`, () => {
+        const first = creatorPedagogicalPresentation(tool, band)
+        expect(CreatorPedagogicalPresentationSchema.safeParse(first).success).toBe(true)
+        expect(Object.isFrozen(first.primaryActions)).toBe(true)
+        expect(new Set(first.primaryActions).size).toBe(first.primaryActions.length)
+        expect(first.additionalActions.some((id) => first.primaryActions.includes(id))).toBe(false)
+        expect(first.supports.words).toBe(true)
+        expect(first.supports.narration).toBe(false)
+        expect(creatorPedagogicalPresentation(tool, band)).toEqual(first)
+        expect(
+          CreatorPedagogicalPresentationSchema.safeParse({ ...first, tokens: {} }).success,
+        ).toBe(false)
+      })
+    }
+  }
+})

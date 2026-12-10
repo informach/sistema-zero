@@ -8,6 +8,7 @@ import {
   CommentNotFoundError,
   ConcurrencyConflictError,
   CursorSortMismatchError,
+  MuralBandChangedError,
   PostingNotAllowedError,
   ThreadNotFoundError,
   TooManyAttachmentsError,
@@ -24,11 +25,7 @@ import type { ThreadRepository, ThreadSort } from '../../domain/ports/thread-rep
 import { ValidationError } from '../../domain/shared/errors'
 import { type Channel, effectiveRequiresApproval, type Space } from '../../domain/space/space'
 import type { Comment, Thread } from '../../domain/thread/thread'
-import {
-  type AccessResolutionService,
-  type Actor,
-  CLUBE_KIDS_SLUG,
-} from '../access/access-resolution.service'
+import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
 import { ownsGeneralContent, requireHubGeneralActor } from '../access/general-actor'
 import { AdultAuthorNames } from '../adult-author-names'
 import type { CursorPos } from '../cursor'
@@ -56,6 +53,8 @@ function assertCommunityAttachments(space: Space, attachmentIds: readonly string
 }
 
 export interface CreateThreadCommand {
+  /** Staff curation only; learners always use the fresh server-selected personal band. */
+  targetAgeBand?: import('@sistemazero/core/age-bands').AgeBand
   title: string
   body: string
   /** Referência opcional a um jogo do Mural (`play_id`) — o card "Jogar" na conversa do Clube. */
@@ -285,6 +284,7 @@ export class ThreadService {
     const thread = await this.threads.createThread({
       id,
       channelId,
+      publishedKidsBand: await this.access.publicationBand(actor, space, cmd.targetAgeBand),
       authorId: actor.userId,
       // Conta do responsável (snapshot) — chave de coorte p/ a recompensa dada na aprovação.
       authorAccountId: hubSubjectSnapshot(context).creatorAccountSnapshotId,
@@ -321,6 +321,8 @@ export class ThreadService {
     // a desta listagem. Recusa em vez de devolver uma página errada em silêncio.
     if (cursor && (cursor.s ?? 'activity') !== sort) throw new CursorSortMismatchError()
     const { space } = await this.requireChannelAccess(actor, channelId)
+    const band = await this.access.socialBand(actor, space)
+    if (band && cursor && cursor.b !== band) throw new MuralBandChangedError()
     // O mural da instituição não tem "Mais jogados" (regra adotada 69: não há classificação nem
     // liga), e o filtro por ano só existe no mural da escola.
     if (space.institution && sort === 'plays')
@@ -329,6 +331,7 @@ export class ThreadService {
       throw new ValidationError('O filtro por ano só existe no mural da escola.')
     const { items, hasMore } = await this.threads.listThreads(channelId, {
       viewerId: actor.userId,
+      ...(band ? { publishedKidsBand: band } : {}),
       context,
       includeAllPending: actor.privileged,
       cursor,
@@ -351,6 +354,7 @@ export class ThreadService {
       reactions,
       attachments,
       sort,
+      band ?? undefined,
     )
   }
 
@@ -364,13 +368,37 @@ export class ThreadService {
     limit = 30,
   ): Promise<{ items: MyThreadView[] }> {
     const context = requireHubGeneralActor(actor)
-    let rows = await this.threads.listByAuthor(actor.userId, limit, context)
-    // A chave dos pais do Clube desligada (lote 17): o Clube sai do sino de respostas.
-    const clube = await this.read.findActiveSpaceBySlug(CLUBE_KIDS_SLUG)
-    if (clube && (await this.access.clubeClosed(actor, clube))) {
-      const clubeChannels = new Set((await this.read.listActiveChannels(clube.id)).map((c) => c.id))
-      rows = rows.filter((t) => !clubeChannels.has(t.channelId))
+    const band = await this.access.actorBand(actor)
+    let rows = await this.threads.listByAuthor(
+      actor.userId,
+      limit,
+      context,
+      actor.currentIdentity?.kind === 'learner_profile' ? band : undefined,
+    )
+    const allowed = new Map<string, boolean>()
+    const spacesByChannel = new Map<string, Space>()
+    for (const row of rows) {
+      if (allowed.has(row.channelId)) continue
+      const channel = await this.read.findActiveChannelById(row.channelId)
+      const space = channel ? await this.read.findActiveSpaceById(channel.spaceId) : null
+      if (space) spacesByChannel.set(row.channelId, space)
+      allowed.set(
+        row.channelId,
+        Boolean(
+          channel &&
+            space &&
+            !space.institution &&
+            (await this.access.canAccessChannel(actor, space, channel)),
+        ),
+      )
     }
+    rows = rows.filter((row) => allowed.get(row.channelId) === true)
+    const visible: Thread[] = []
+    for (const row of rows) {
+      const space = spacesByChannel.get(row.channelId)
+      if (space && (await this.access.threadInAudience(actor, space, row))) visible.push(row)
+    }
+    rows = visible
     return {
       items: rows.map((t) => ({
         id: t.id,
@@ -415,6 +443,12 @@ export class ThreadService {
     if (!trimmed || trimmed.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
     const updated: Thread = {
       ...thread,
+      status:
+        !actor.privileged &&
+        effectiveRequiresApproval(space, channel) &&
+        thread.status === 'visible'
+          ? 'pending'
+          : thread.status,
       version: expectedVersion,
       body: trimmed,
       editedAt: this.clock(),
@@ -531,6 +565,12 @@ export class ThreadService {
     if (!trimmed || trimmed.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
     const updated: Comment = {
       ...comment,
+      status:
+        !actor.privileged &&
+        effectiveRequiresApproval(space, channel) &&
+        comment.status === 'visible'
+          ? 'pending'
+          : comment.status,
       version: expectedVersion,
       body: trimmed,
       editedAt: this.clock(),
@@ -569,6 +609,7 @@ export class ThreadService {
     const thread = await this.threads.findThreadById(threadId, requireHubGeneralActor(actor))
     if (!thread) throw new ThreadNotFoundError()
     const { space, channel } = await this.requireChannelAccess(actor, thread.channelId)
+    if (!(await this.access.threadInAudience(actor, space, thread))) throw new ThreadNotFoundError()
     const visible =
       thread.status === 'visible' ||
       (thread.status === 'pending' && (ownsGeneralContent(actor, thread) || actor.privileged))

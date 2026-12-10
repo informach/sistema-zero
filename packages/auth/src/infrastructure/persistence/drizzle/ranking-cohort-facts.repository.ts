@@ -10,6 +10,7 @@ import { sql } from 'drizzle-orm'
 import type { RankingCohortFactsRepository } from '../../../domain/ports/ranking-cohort-facts.port'
 import { RankingCohortFactsUnavailableError } from '../../../domain/profile/ranking-cohort-facts.errors'
 import type { Database } from './db'
+import { readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
 import { readSubjectFinancialFactsOn } from './subject-financial-facts.reader'
 
 /** Uma fotografia readonly e um único prazo para todo o batch, sem renovar por alvo. */
@@ -54,7 +55,31 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
           for (const target of request.targets) {
             const result = await readSubjectFinancialFactsOn(tx, target, beforeSql)
             assertCurrent()
-            records.push({ target, result })
+            let qualified: RankingCohortFacts['records'][number]['result'] = result
+            if (
+              result.state === 'observed' &&
+              result.lifecycle.kind === 'learner_profile' &&
+              result.lifecycle.profile?.creatorAccountSnapshotId === null &&
+              result.lifecycle.profile.registrationKind !== 'unproven'
+            ) {
+              const custody = result.lifecycle.profile.custody
+              const familyId = custody?.kind === 'family_account' ? custody.familyId : null
+              if (familyId) {
+                const family = await readLearnerFamilyOrigin(tx, familyId, beforeSql)
+                if (!family || !['active', 'recovery_pending'].includes(family.state))
+                  throw new RankingCohortFactsUnavailableError()
+              }
+              qualified = {
+                ...result,
+                financialOrigin: {
+                  state: 'known',
+                  kind: 'profile_allocation',
+                  accountId: null,
+                  familyId,
+                },
+              }
+            }
+            records.push({ target, result: qualified })
           }
           assertCurrent()
           return RankingCohortFactsSchema.parse({

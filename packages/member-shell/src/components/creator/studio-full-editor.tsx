@@ -1,6 +1,9 @@
 'use client'
 
-import type { CreatorPresentationResolution } from '@sistemazero/core/creator-tools'
+import type {
+  CreatorPedagogicalPresentation,
+  CreatorPresentationResolution,
+} from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
@@ -48,6 +51,8 @@ export function StudioFullEditor({
   theme,
   tier,
   extensionPresentation,
+  pedagogicalPresentation,
+  presentationControls,
   showExamples,
   multiplayerLab,
   multiplayerOnline,
@@ -70,6 +75,8 @@ export function StudioFullEditor({
   tutor: StudioTutorConfig | undefined
   theme: 'light' | 'dark'
   tier: StudioTier
+  pedagogicalPresentation?: CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   extensionPresentation?: Pick<
     CreatorPresentationResolution,
     'offeredIds' | 'initialIds' | 'detail'
@@ -285,6 +292,8 @@ export function StudioFullEditor({
       <div className="min-h-0 flex-1" hidden={pythonUnavailable} inert={pythonUnavailable}>
         {mountEditor && (
           <mod.StudioEditor
+            pedagogicalPresentation={pedagogicalPresentation}
+            presentationControls={presentationControls}
             ref={editorRef}
             initialProject={state.project}
             persistence={adapter}
@@ -323,7 +332,7 @@ export function StudioFullEditor({
               professional,
               firstStepsTour: true,
               faisca: cena.faisca,
-              blockWords: cena.blockWords,
+              blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}
             // Só com posse do Pinta e do Molda (produtos vendidos à parte): sem o adapter, sem botão.

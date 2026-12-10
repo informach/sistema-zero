@@ -51,6 +51,7 @@ import type {
 } from '@/lib/types'
 
 interface Props {
+  creatorBand?: LessonPlayerContextValue['creatorBand']
   course: CourseDetailView
   lesson: LessonDetailView
   /**
@@ -105,6 +106,7 @@ function ResumedLessonPlayer({
   voiceInput = false,
   recordedSpeech = false,
   cenaViva,
+  creatorBand,
 }: Props) {
   const router = useRouter()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
@@ -257,6 +259,7 @@ function ResumedLessonPlayer({
       voiceInput,
       recordedSpeech,
       cenaViva,
+      creatorBand,
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -305,6 +308,7 @@ function ResumedLessonPlayer({
       voiceInput,
       recordedSpeech,
       cenaViva,
+      creatorBand,
       refreshLesson,
       lessonDrafts,
       draftSource,

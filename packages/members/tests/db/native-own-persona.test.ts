@@ -6,6 +6,7 @@ import { CurrentLearningActorUnavailableError } from '@sistemazero/core/learning
 import { and, eq, sql } from 'drizzle-orm'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { CreationSubjectGenerationConflictError } from '../../src/domain/creations/creation-subject-generation.errors'
+import { InsufficientCoinsError } from '../../src/domain/gamification/coins.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
@@ -256,15 +257,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('G1/G2: persona própria no PostgreSQL
     expect((await repo.buyAvatar(s.child(), paidPart)).balance).toBe(50)
   })
 
-  test('equipe é adulto factual; moedas virtuais atuais não leem nem transferem carteira Kids', async () => {
+  test('equipe usa saldo adulto real e não lê nem transfere a carteira Kids', async () => {
     const s = fixture(),
       repo = repository()
     await seedWallet(s.child())
     const state = await repo.avatar(s.adult('admin'))
     expect(state.balance).toBe(0)
-    expect(state.balanceUnlimited).toBe(true)
-    const bought = await repo.buyAvatar(s.adult('admin'), paidPart)
-    expect(bought.unlimited).toBe(true)
+    expect(state.balanceUnlimited).not.toBe(true)
+    expect(await failure(repo.buyAvatar(s.adult('admin'), paidPart))).toBeInstanceOf(
+      InsufficientCoinsError,
+    )
     const [wallet] = await db()
       .select()
       .from(gamificationProfiles)

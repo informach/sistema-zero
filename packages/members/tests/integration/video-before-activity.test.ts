@@ -10,7 +10,12 @@ const readJson = (res: Response): Promise<any> => res.json()
 
 const STUDENT = '55555555-5555-5555-5555-555555555555'
 const student = { 'x-auth-user-id': STUDENT, 'x-auth-user-name': 'Ana' }
-const staff = { ...student, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+const staff = {
+  ...student,
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
+}
 
 const get = (app: App, path: string, headers: Record<string, string> = {}) =>
   app.handle(new Request(`http://localhost${path}`, { headers }))

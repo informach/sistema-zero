@@ -1,3 +1,4 @@
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import {
   ArrowRight,
   Lightbulb,
@@ -10,6 +11,7 @@ import {
   Users,
 } from 'lucide-react'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { CommunityHeroBlock } from '@/components/kids/community-hero'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsClosingCard } from '@/components/kids/kids-closing-card'
@@ -19,6 +21,7 @@ import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -79,6 +82,24 @@ async function lerSelos(): Promise<{ recados: string | null; conquistas: string 
 }
 
 export default async function ComunidadePage() {
+  const { presentationBand: band } = await getKidsPlatformContext()
+  const copy = kidsPageCopy(band)
+  if (band === 'explorador') redirect('/mural-dos-criadores')
+  if (band === 'faisca' || band === null)
+    return (
+      <KidsBand tone="creme">
+        <KidsPageHeader title="Criar em companhia" subtitle={copy.community} />
+        <div className="mt-6 flex flex-wrap gap-4">
+          <Link href="/trilhas" className="sz-btn-gradient min-h-12 px-6">
+            Abrir Aprender
+          </Link>
+          <Link href="/recados" className="sz-btn-gradient sz-btn-contorno min-h-12 px-6">
+            Falar com a equipe
+          </Link>
+        </div>
+      </KidsBand>
+    )
+
   // Os murais da criança (lote 17): o herói é o do Mural dos Criadores, e some para quem não o lê
   // pelo degrau da conta.
   const [selos, walls] = await Promise.all([lerSelos(), getMyWallsReadonly()])
@@ -92,7 +113,7 @@ export default async function ComunidadePage() {
           eyebrow="Criar fica melhor em companhia"
           eyebrowIcon={Users}
           title="Comunidade"
-          subtitle="Um lugar para mostrar suas ideias, aprender com outros jogos e ajudar a turma."
+          subtitle={copy.community}
         />
         {creatorsNotInPlan(walls) ? null : <CommunityHeroBlock />}
       </KidsBand>
@@ -102,31 +123,33 @@ export default async function ComunidadePage() {
           <KidsSectionHeader
             id="turma-heading"
             title="Onde a turma se encontra"
-            subtitle="Três espaços para conversar, tirar dúvidas e acompanhar quem está criando com você."
+            subtitle="Consulte os espaços disponíveis e as conversas com a equipe. Você escolhe o que compartilhar."
           />
           {/* 3 colunas só a partir de 1280px: com o menu de 268px, abaixo disso o selo
               "2 recados não lidos" não cabe ao lado do ladrilho. */}
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {PORTAS.map(({ href, title, icon, text, tom }) => (
-              <Link key={href} href={href} prefetch={false} className="kid-pop">
-                <KidsFeatureCard
-                  icon={icon}
-                  title={title}
-                  description={text}
-                  badge={seloDe(href) ?? undefined}
-                  color={`var(--tool-${tom})`}
-                  ink={`var(--tool-${tom}-texto)`}
-                  fg={`var(--tool-${tom}-fg)`}
-                  seloInk={`var(--tool-${tom}-selo)`}
-                  className="h-full"
-                  footer={
-                    <span className="flex items-center gap-2">
-                      Abrir <ArrowRight className="size-4" aria-hidden />
-                    </span>
-                  }
-                />
-              </Link>
-            ))}
+            {PORTAS.filter((porta) => porta.href !== '/ranking').map(
+              ({ href, title, icon, text, tom }) => (
+                <Link key={href} href={href} prefetch={false} className="kid-pop">
+                  <KidsFeatureCard
+                    icon={icon}
+                    title={title}
+                    description={text}
+                    badge={seloDe(href) ?? undefined}
+                    color={`var(--tool-${tom})`}
+                    ink={`var(--tool-${tom}-texto)`}
+                    fg={`var(--tool-${tom}-fg)`}
+                    seloInk={`var(--tool-${tom}-selo)`}
+                    className="h-full"
+                    footer={
+                      <span className="flex items-center gap-2">
+                        Abrir <ArrowRight className="size-4" aria-hidden />
+                      </span>
+                    }
+                  />
+                </Link>
+              ),
+            )}
           </div>
         </section>
       </KidsBand>

@@ -435,6 +435,7 @@ describe('Gamificação — GET /members/gamification/me', () => {
     expect(body).toEqual({
       // Trilhas por faixa (T4): o adulto é sempre Realizador.
       ageBand: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      platform: { presentationBand: 'realizador', state: 'ready' },
       // Trilhas por faixa (T8): as ferramentas do Realizador.
       tools: {
         band: 'realizador',

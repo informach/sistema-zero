@@ -60,6 +60,7 @@ export class GetPublicProfileService {
     inputProfileId: string,
     audience: CourseAudience,
     viewerId?: string,
+    rankingOverride?: PublicProfileView['ranking'],
   ): Promise<PublicProfileView> {
     const profileId =
       audience === 'kids' ? IdentityUuidSchema.parse(inputProfileId) : inputProfileId
@@ -82,18 +83,23 @@ export class GetPublicProfileService {
         this.room.listInventory(profileId, audience),
         // Jogos publicados no Mural (best-effort; `null` → seção vazia). O Mural é kids;
         // p/ audiência adult ainda não há vitrine, mas o hub simplesmente devolve vazio.
-        this.hub.listShowcaseByAuthor(profileId, MAX_PUBLIC_GAMES, audience),
+        audience === 'kids'
+          ? Promise.resolve([])
+          : this.hub.listShowcaseByAuthor(profileId, MAX_PUBLIC_GAMES, audience),
       ])
     // Ranking só faz sentido com perfil (XP); a coorte usa a conta dona do perfil.
     const viewerSeesRanking =
-      audience !== 'kids' ||
-      !viewerId ||
-      !this.rankingViewer ||
-      (await this.rankingViewer(viewerId))
+      rankingOverride === undefined &&
+      (audience !== 'kids' ||
+        !viewerId ||
+        !this.rankingViewer ||
+        (await this.rankingViewer(viewerId)))
     const ranking =
-      viewerSeesRanking && profile?.accountId !== null && profile
-        ? await this.gamification.getRanking(profileId, profile.accountId, audience, this.clock())
-        : null
+      rankingOverride !== undefined
+        ? rankingOverride
+        : viewerSeesRanking && profile?.accountId !== null && profile
+          ? await this.gamification.getRanking(profileId, profile.accountId, audience, this.clock())
+          : null
     const equipped = canonicalizeAvatarConfig(avatarConfig, profileId)
     // Quarto: `null` se nunca montou; senão canonicalizado (modo visualização).
     const room = roomRaw ? canonicalizeRoomState(roomRaw, new Set(roomInventory)) : null

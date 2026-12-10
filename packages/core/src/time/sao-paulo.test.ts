@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { addSaoPauloCalendarMonths, saoPauloDayKey, saoPauloMidnight } from './sao-paulo'
+import {
+  addSaoPauloCalendarMonths,
+  saoPauloDayKey,
+  saoPauloMidnight,
+  saoPauloNextMidnight,
+} from './sao-paulo'
 
 test('zero meses preserva o instante mesmo na hora repetida de São Paulo', () => {
   const instant = new Date('2018-02-18T02:30:00.123Z'),
@@ -38,4 +43,16 @@ describe('saoPauloMidnight (Famílias e Escolas, lote 16)', () => {
     for (const value of ['2026-02-30', '2026-13-01', '2026-1-01', '', '2026-12-01T00:00:00Z'])
       expect(() => saoPauloMidnight(value)).toThrow(RangeError)
   })
+})
+
+test('prazo de fatos civis acaba na próxima meia-noiteSP, incluindo virada do ano e fevereiro', () => {
+  expect(saoPauloNextMidnight(new Date('2026-12-10T02:59:59.900Z')).toISOString()).toBe(
+    '2026-12-10T03:00:00.000Z',
+  )
+  expect(saoPauloNextMidnight(new Date('2027-01-01T02:59:59.900Z')).toISOString()).toBe(
+    '2027-01-01T03:00:00.000Z',
+  )
+  expect(saoPauloNextMidnight(new Date('2028-02-29T12:00:00Z')).toISOString()).toBe(
+    '2028-03-01T03:00:00.000Z',
+  )
 })

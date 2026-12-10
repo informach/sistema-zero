@@ -6,7 +6,7 @@ import {
   createWall,
   json,
   kid,
-  publishFree,
+  publishApprovedFree,
   seedCreatorsMural,
 } from '../institution-walls'
 
@@ -20,6 +20,7 @@ describe('P1-14: moderação pelo dono do espaço', () => {
   let school: { institutionId: string; slug: string }
   let author: ReturnType<typeof kid>
   let creatorsPost: string
+  let actionsBefore: number
 
   beforeEach(async () => {
     ctx = buildApp()
@@ -30,9 +31,10 @@ describe('P1-14: moderação pelo dono do espaço', () => {
       author.accountId,
       new Set(['estudio-completo', 'mural-dos-criadores']),
     )
-    const published = await publishFree(ctx, author.headers, 'mural-dos-criadores')
+    const published = await publishApprovedFree(ctx, author.headers, 'mural-dos-criadores')
     expect(published.status).toBe(200)
     creatorsPost = (await json<{ thread: { id: string } }>(published)).thread.id
+    actionsBefore = ctx.moderationRepo.actions.length
   })
 
   test('a escola do vínculo não esconde o post do espaço do Sistema Zero', async () => {
@@ -55,7 +57,7 @@ describe('P1-14: moderação pelo dono do espaço', () => {
       'visible',
     )
     expect(ctx.moderationRepo.marks.has(`thread:${creatorsPost}`)).toBe(false)
-    expect(ctx.moderationRepo.actions).toHaveLength(0)
+    expect(ctx.moderationRepo.actions).toHaveLength(actionsBefore)
   })
 
   test('a equipe do Sistema Zero modera o próprio espaço', async () => {

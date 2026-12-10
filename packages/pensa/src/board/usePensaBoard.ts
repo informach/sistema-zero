@@ -1,0 +1,242 @@
+import {
+  emptyPensaBoard,
+  type PensaBoardDocument,
+  PensaBoardDocumentSchema,
+  PensaBoardHistorySchema,
+  PensaBoardListSchema,
+  type PensaBoardSave,
+  PensaBoardSaveResultSchema,
+  type PensaBoardView,
+  PensaBoardViewSchema,
+} from '@sistemazero/core/pensa'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { PensaTransport } from '../core/types'
+
+/** One mounted identity, one serialized save. Failed attempts retain their exact request ID. */
+export function usePensaBoard(
+  transport: PensaTransport,
+  readOnly: boolean,
+  initialId?: string | null,
+) {
+  const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
+  const [board, setBoard] = useState<{
+    id: string
+    document: PensaBoardDocument
+    revision: number
+  } | null>(null)
+  const [confirmed, setConfirmed] = useState<string | null>(null)
+  const [undo, setUndo] = useState<PensaBoardDocument[]>([]),
+    [redo, setRedo] = useState<PensaBoardDocument[]>([])
+  const [busy, setBusy] = useState(false),
+    [loading, setLoading] = useState(true),
+    [error, setError] = useState<string | null>(null)
+  const [conflict, setConflict] = useState<PensaBoardView | null>(null)
+  const pending = useRef<{ id: string; input: PensaBoardSave } | null>(null),
+    active = useRef(true),
+    lock = useRef(false),
+    current = useRef(board)
+  current.current = board
+  const refresh = useCallback(async () => {
+    const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
+    if (active.current) setItems(rows)
+  }, [transport])
+  useEffect(() => {
+    active.current = true
+    let mounted = true
+    void (async () => {
+      try {
+        await refresh()
+        if (initialId) {
+          const found = PensaBoardViewSchema.parse(await transport.request(`/boards/${initialId}`))
+          if (mounted) {
+            setBoard(found)
+            setConfirmed(JSON.stringify(found.document))
+          }
+        }
+      } catch {
+        if (mounted) setError('O quadro não abriu agora. Tente novamente.')
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    })()
+    return () => {
+      mounted = false
+      active.current = false
+    }
+  }, [transport, refresh, initialId])
+  const dirty = board !== null && JSON.stringify(board.document) !== confirmed
+  useEffect(() => {
+    if (!dirty) return
+    const prevent = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+    }
+    window.addEventListener('beforeunload', prevent)
+    return () => window.removeEventListener('beforeunload', prevent)
+  }, [dirty])
+  const save = useCallback(async () => {
+    const selected = current.current
+    if (!selected || readOnly || lock.current || conflict) return
+    const attempt = pending.current ?? {
+      id: selected.id,
+      input: {
+        requestId: crypto.randomUUID(),
+        baseRevision: selected.revision,
+        document: structuredClone(selected.document),
+      },
+    }
+    pending.current = attempt
+    lock.current = true
+    setBusy(true)
+    setError(null)
+    try {
+      const result = PensaBoardSaveResultSchema.parse(
+        await transport.request(`/boards/${attempt.id}`, { method: 'PUT', body: attempt.input }),
+      )
+      if (!active.current || current.current?.id !== attempt.id) return
+      pending.current = null
+      if (result.conflict) {
+        setConflict(result.board)
+        return
+      }
+      setBoard(result.board)
+      current.current = result.board
+      setConfirmed(JSON.stringify(result.board.document))
+      await refresh().catch(() => {})
+    } catch {
+      if (active.current)
+        setError(
+          'Não foi possível confirmar a gravação. A edição continua nesta janela. Tente guardar de novo antes de sair.',
+        )
+    } finally {
+      lock.current = false
+      if (active.current) setBusy(false)
+    }
+  }, [transport, readOnly, conflict, refresh])
+  useEffect(() => {
+    if (!dirty || readOnly || busy || error || conflict) return
+    const timer = setTimeout(() => void save(), 700)
+    return () => clearTimeout(timer)
+  }, [dirty, readOnly, busy, error, conflict, save])
+  function change(next: PensaBoardDocument) {
+    if (readOnly || lock.current || pending.current || conflict || !board) return
+    const checked = PensaBoardDocumentSchema.safeParse(next)
+    if (!checked.success) {
+      setError('Este quadro ficou grande. Reduza uma imagem ou alguns registros.')
+      return
+    }
+    setError(null)
+    setUndo((stack) => [...stack.slice(-19), board.document])
+    setRedo([])
+    setBoard({ ...board, document: checked.data })
+  }
+  async function open(id: string) {
+    if (dirty || lock.current) return
+    setLoading(true)
+    setError(null)
+    try {
+      const found = PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`))
+      if (!active.current) return
+      setBoard(found)
+      setConfirmed(JSON.stringify(found.document))
+      setUndo([])
+      setRedo([])
+    } catch {
+      if (active.current) setError('Não foi possível abrir este quadro.')
+    } finally {
+      if (active.current) setLoading(false)
+    }
+  }
+  function create(document: PensaBoardDocument = emptyPensaBoard()) {
+    if (readOnly || dirty || lock.current) return
+    setError(null)
+    setBoard({
+      id: crypto.randomUUID(),
+      revision: 0,
+      document: PensaBoardDocumentSchema.parse(document),
+    })
+    setConfirmed(null)
+    setUndo([])
+    setRedo([])
+  }
+  function back() {
+    if (dirty || lock.current) return
+    setBoard(null)
+    setUndo([])
+    setRedo([])
+    setError(null)
+    void refresh().catch(() => setError('Não foi possível atualizar a lista.'))
+  }
+  function travel(direction: 'undo' | 'redo') {
+    if (!board || readOnly || lock.current || pending.current || conflict) return
+    const stack = direction === 'undo' ? undo : redo,
+      doc = stack.at(-1)
+    if (!doc) return
+    if (direction === 'undo') {
+      setUndo(stack.slice(0, -1))
+      setRedo((old) => [...old, board.document])
+    } else {
+      setRedo(stack.slice(0, -1))
+      setUndo((old) => [...old, board.document])
+    }
+    setBoard({ ...board, document: doc })
+  }
+  async function history() {
+    if (!board) return []
+    return PensaBoardHistorySchema.parse(await transport.request(`/boards/${board.id}/versions`))
+  }
+  async function version(revision: number) {
+    if (!board) throw Error('Quadro ausente')
+    return PensaBoardViewSchema.parse(
+      await transport.request(`/boards/${board.id}/versions/${revision}`),
+    )
+  }
+  async function remove() {
+    if (!board || readOnly || lock.current || dirty) return
+    lock.current = true
+    setBusy(true)
+    try {
+      await transport.request(`/boards/${board.id}`, { method: 'DELETE' })
+      if (active.current) {
+        setBoard(null)
+        await refresh()
+      }
+    } catch {
+      if (active.current) setError('Não foi possível apagar o quadro.')
+    } finally {
+      lock.current = false
+      if (active.current) setBusy(false)
+    }
+  }
+  function resolveConflict(keepLocal: boolean) {
+    if (!conflict || !board) return
+    const doc = keepLocal ? board.document : conflict.document
+    setBoard({ ...conflict, document: doc })
+    setConfirmed(JSON.stringify(conflict.document))
+    setConflict(null)
+    setUndo([])
+    setRedo([])
+  }
+  return {
+    items,
+    board,
+    dirty,
+    busy,
+    loading,
+    error,
+    conflict,
+    canUndo: undo.length > 0,
+    canRedo: redo.length > 0,
+    blocked: readOnly || busy || pending.current !== null || conflict !== null,
+    change,
+    create,
+    open,
+    back,
+    save,
+    travel,
+    history,
+    version,
+    remove,
+    resolveConflict,
+    refresh,
+  }
+}

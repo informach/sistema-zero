@@ -23,6 +23,8 @@ export class ReportService {
     const target = await this.targets.read(context, request.target)
     if (!(await this.access.canAccessChannel(actor, target.space, target.channel)))
       throw new AccessDeniedError()
+    if (!(await this.access.threadInAudience(actor, target.space, target.parentPublication ?? {})))
+      throw new ThreadNotFoundError()
     for (const author of target.visibleAuthors)
       if (!(await this.access.isAuthorVisible(actor, target.space, author)))
         throw new ThreadNotFoundError()

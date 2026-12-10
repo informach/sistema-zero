@@ -85,6 +85,7 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
           'x-auth-user-id': '11111111-1111-4111-8111-111111111111',
           'x-auth-user-role': 'staff',
           'x-auth-user-status': 'active',
+          'x-consumer-id': 'admin-bff',
           ...headers,
         },
         body: JSON.stringify(input),

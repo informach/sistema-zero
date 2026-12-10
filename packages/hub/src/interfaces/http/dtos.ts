@@ -147,7 +147,19 @@ const MARKDOWN_BODY = t.String({ minLength: 1, maxLength: 50_000 })
 /** Ids de anexos já registrados (pending_upload) a vincular ao post. */
 const ATTACHMENT_IDS = t.Optional(t.Array(UUID, { maxItems: 50 }))
 
+const TARGET_AGE_BAND = t.Optional(
+  t.Union([
+    t.Literal('faisca'),
+    t.Literal('explorador'),
+    t.Literal('construtor'),
+    t.Literal('inventor'),
+    t.Literal('arquiteto'),
+    t.Literal('visionario'),
+    t.Literal('realizador'),
+  ]),
+)
 export const CreateThreadBody = t.Object({
+  targetAgeBand: TARGET_AGE_BAND,
   title: t.String({ minLength: 1, maxLength: 300 }),
   body: MARKDOWN_BODY,
   /** Referência opcional a um jogo do Mural (`play_id`) — o service valida a visibilidade. */
@@ -171,6 +183,7 @@ export const EditBody = t.Object({ body: MARKDOWN_BODY, version: VERSION })
  * header de perfil do gateway) — NUNCA confiados do corpo (a rota é alcançável na borda).
  */
 export const ShowcaseThreadBody = t.Object({
+  targetAgeBand: TARGET_AGE_BAND,
   spaceSlug: SLUG,
   lessonId: UUID,
   blockId: UUID,
@@ -222,6 +235,7 @@ const StudioPublisherBody = t.Object({
 })
 
 export const ShowcaseThreadStudioBody = t.Object({
+  targetAgeBand: TARGET_AGE_BAND,
   reservationId: UUID,
   snapshotHash: t.String({ pattern: '^[a-f0-9]{64}$' }),
   publisher: StudioPublisherBody,
@@ -246,6 +260,7 @@ export const ShowcaseThreadStudioBody = t.Object({
  * do header confiável; `clientIdempotencyKey` dedup-a duplo-clique (republicar = post novo).
  */
 export const ShowcaseThreadStudioStandaloneBody = t.Object({
+  targetAgeBand: TARGET_AGE_BAND,
   reservationId: UUID,
   snapshotHash: t.String({ pattern: '^[a-f0-9]{64}$' }),
   publisher: StudioPublisherBody,

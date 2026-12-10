@@ -6,6 +6,10 @@
  * `data-molda-theme` no root escopa TODOS os tokens `mld-*` (o CSS nunca toca
  * o `<html>` do host).
  */
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import { clsx } from 'clsx'
 import type { JSX } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -223,53 +227,58 @@ export function MoldaApp({
   return (
     <div
       data-molda-theme={adapterValue.theme ?? 'light'}
+      data-creator-reduced-motion={adapterValue.presentation?.supports.reducedMotion || undefined}
       className={clsx(
         'relative flex h-full min-h-0 flex-col overflow-hidden bg-mld-bg text-mld-text',
         className,
       )}
     >
-      <MoldaAppProvider value={context}>
-        <MoldaToolAccessProvider access={adapterValue.toolAccess}>
-          <ToastProvider>
-            {screen.type === 'gallery' ? (
-              <GalleryScreen onOpen={open} />
-            ) : screen.workshop ? (
-              <MoldeDaOficinaContext.Provider value={screen.assetId === moldeId ? molde : null}>
-                <DeferredModule
-                  reloadPage
-                  key={screen.assetId}
-                  load={loadSceneWorkshop}
-                  onBack={() => setScreen({ type: 'gallery' })}
-                  props={{
-                    store: sceneStore,
-                    initialId: screen.assetId,
-                    theme: adapterValue.theme ?? 'light',
-                    onCompletionControlChange: registerControl,
-                    ...(adapterValue.resyncToStudio
-                      ? {
-                          resyncToStudio: adapterValue.resyncToStudio,
-                          canResyncToStudio: adapterValue.canResyncToStudio,
-                        }
-                      : {}),
-                    onRouteChange: (id: string | null) => {
-                      if (id === null) setScreen({ type: 'gallery' })
-                    },
-                  }}
-                />
-              </MoldeDaOficinaContext.Provider>
-            ) : (
-              <EditorScreen
-                key={screen.assetId}
-                assetId={screen.assetId}
-                onCompletionControlChange={registerControl}
-                onBack={() => setScreen({ type: 'gallery' })}
-              />
-            )}
-            <InitialAssetOpener id={adapterValue.initialAssetId} onOpen={open} />
-            <InitialModelOpener model={initialModel} onOpen={openMolde} />
-          </ToastProvider>
-        </MoldaToolAccessProvider>
-      </MoldaAppProvider>
+      <CreatorPresentationProvider value={adapterValue.presentation ?? null}>
+        <CreatorPresentationActionsProvider value={adapterValue.presentationControls ?? null}>
+          <MoldaAppProvider value={context}>
+            <MoldaToolAccessProvider access={adapterValue.toolAccess}>
+              <ToastProvider>
+                {screen.type === 'gallery' ? (
+                  <GalleryScreen onOpen={open} />
+                ) : screen.workshop ? (
+                  <MoldeDaOficinaContext.Provider value={screen.assetId === moldeId ? molde : null}>
+                    <DeferredModule
+                      reloadPage
+                      key={screen.assetId}
+                      load={loadSceneWorkshop}
+                      onBack={() => setScreen({ type: 'gallery' })}
+                      props={{
+                        store: sceneStore,
+                        initialId: screen.assetId,
+                        theme: adapterValue.theme ?? 'light',
+                        onCompletionControlChange: registerControl,
+                        ...(adapterValue.resyncToStudio
+                          ? {
+                              resyncToStudio: adapterValue.resyncToStudio,
+                              canResyncToStudio: adapterValue.canResyncToStudio,
+                            }
+                          : {}),
+                        onRouteChange: (id: string | null) => {
+                          if (id === null) setScreen({ type: 'gallery' })
+                        },
+                      }}
+                    />
+                  </MoldeDaOficinaContext.Provider>
+                ) : (
+                  <EditorScreen
+                    key={screen.assetId}
+                    assetId={screen.assetId}
+                    onCompletionControlChange={registerControl}
+                    onBack={() => setScreen({ type: 'gallery' })}
+                  />
+                )}
+                <InitialAssetOpener id={adapterValue.initialAssetId} onOpen={open} />
+                <InitialModelOpener model={initialModel} onOpen={openMolde} />
+              </ToastProvider>
+            </MoldaToolAccessProvider>
+          </MoldaAppProvider>
+        </CreatorPresentationActionsProvider>
+      </CreatorPresentationProvider>
     </div>
   )
 }

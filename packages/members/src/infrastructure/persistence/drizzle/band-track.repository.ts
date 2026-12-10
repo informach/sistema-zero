@@ -182,14 +182,15 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       id: string
       title: string
       age_band: AgeBand | null
+      audiences: ('kids' | 'adult')[]
     }>(sql`
       select * from (
-        select 'course' as kind, c.id, c.title, c.age_band
+        select 'course' as kind, c.id, c.title, c.age_band, case when c.origin = 'shared_journey' then array['kids','adult']::text[] else array[case when c.learner = 'parents' then 'adult' else c.audience::text end] end as audiences
         from members.courses c
         where c.status = 'published' and c.modality = 'recorded'
           and not exists (select 1 from members.editorial_track_items i where i.course_id = c.id)
         union all
-        select 'activity' as kind, f.id, f.title, f.age_band
+        select 'activity' as kind, f.id, f.title, f.age_band, array['kids']::text[] as audiences
         from (${ACTIVITY_FACTS}) f
         where f.state = 'live'
           and not exists (select 1 from members.editorial_track_items i where i.activity_id = f.id)
@@ -201,6 +202,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       id: row.id,
       title: row.title,
       ageBand: row.age_band,
+      audiences: row.audiences,
     }))
   }
 

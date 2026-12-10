@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { createEmptyProject } from '#core'
@@ -788,4 +790,19 @@ describe('Topbar × fala gravada pela criança (proteção do menor, 07/12/2026)
       'false',
     )
   })
+})
+
+it('palavras opcionais preservam os nomes acessíveis de Rodar e Parar', () => {
+  const view = mount(1600, null, (node) => (
+    <CreatorPresentationProvider
+      value={creatorPedagogicalPresentation('studio', 'inventor', { words: false })}
+    >
+      {node}
+    </CreatorPresentationProvider>
+  ))
+  const run = screen.getByRole('button', { name: 'Rodar' })
+  const stop = screen.getByRole('button', { name: 'Parar' })
+  expect(run.querySelector('span')?.className).toBe('sr-only')
+  expect(stop.querySelector('span')?.className).toBe('sr-only')
+  expect(view.container.querySelectorAll('[data-live-target="studio-run"]')).toHaveLength(1)
 })

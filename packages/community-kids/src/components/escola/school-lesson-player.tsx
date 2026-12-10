@@ -199,6 +199,8 @@ function ResumedSchoolLessonPlayer({
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
+      creatorBand: lesson.creatorBand ?? null,
+      creatorPreferencesEndpoint: '/api/escola/membros/preferences',
       courseSlug: course.slug,
       showActivityRequirement: false,
       streakHidden: true,
@@ -245,6 +247,7 @@ function ResumedSchoolLessonPlayer({
       lessonDrafts,
       markActivity,
       lesson.tabletLessonDrafts,
+      lesson.creatorBand,
       schoolWall,
     ],
   )

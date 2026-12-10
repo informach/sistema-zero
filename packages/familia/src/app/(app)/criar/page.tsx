@@ -31,7 +31,7 @@ const TOOLS: readonly Tool[] = [
     key: 'pensa',
     href: '/pensa',
     name: 'Pensa',
-    description: 'Planeje a ideia do jogo.',
+    description: 'Registre e organize suas ideias.',
     color: '#d97a00',
   },
   {

@@ -130,6 +130,7 @@ function AdultLiveLessonPlayer({
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
+      creatorBand: 'realizador',
       dialogueMascot: lessonZappy,
       courseSlug: slot.lesson.courseSlug,
       viewerWatermark,

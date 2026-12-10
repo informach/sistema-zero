@@ -27,6 +27,7 @@ import type {
   LearningCourseRequest,
 } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
+import { isStaffLearningPreviewActor } from './staff-learning-preview'
 
 function issuedState(certificate: LearningCertificate) {
   return {
@@ -99,7 +100,7 @@ export class LearnerCertificateService {
   }
 
   async state(request: LearningCourseRequest, lessonId: string, blockId: string) {
-    if (request.actor.privileged) {
+    if (isStaffLearningPreviewActor(request.actor)) {
       const target = await this.target(lessonId, blockId),
         scope = await this.deps.authorization.course(request, {
           kind: 'id',
@@ -151,7 +152,7 @@ export class LearnerCertificateService {
     blockId: string,
     adultStudentName: string,
   ) {
-    if (request.actor.privileged)
+    if (isStaffLearningPreviewActor(request.actor))
       throw new ForbiddenError('A prévia da equipe não emite certificado de aluno.')
     const own = await this.deps.own.resolve(request),
       target = await this.target(lessonId, blockId),

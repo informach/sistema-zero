@@ -199,6 +199,7 @@ interface Seat {
 class Match {
   readonly seats = new Map<PlayerSlot, Seat>()
   readonly definitions: Map<string, number>
+  private closing: Promise<void> | null = null
 
   private constructor(
     readonly room: LocalRoomController,
@@ -415,8 +416,14 @@ class Match {
     for (const slot of SLOTS) await this.attach(slot)
   }
 
+  /** Repetir a limpeza conserva a mesma falha sem reinspecionar pontes já descartadas. */
+  close(): Promise<void> {
+    this.closing ??= this.closeOnce()
+    return this.closing
+  }
+
   /** Encerra a sala, solta os adaptadores e descarta as pontes. */
-  async close() {
+  private async closeOnce() {
     for (const seat of this.seats.values()) this.inspect(seat, true)
     await this.room.dispose()
     for (const seat of this.seats.values()) {

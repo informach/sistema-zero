@@ -1,5 +1,6 @@
 import type { CheckAccessService } from './application/access/check-access.service'
 import type { AccessDecisionService } from './application/access-rights/access-decision.service'
+import type { LearnerBandService } from './application/learner-band/learner-band.service'
 import { LearnerActivityService } from './application/learning/learner-activity.service'
 import type { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { LearnerLessonStateService } from './application/learning/learner-lesson-state.service'
@@ -44,6 +45,7 @@ import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/pe
 import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 
 export function createLearningExecution(input: {
+  bands?: Pick<LearnerBandService, 'presentationOf'>
   db: Database
   clock: () => Date
   schoolSeats?: SchoolSeatAuthority
@@ -128,7 +130,7 @@ export function createLearningExecution(input: {
 
     clock,
     progress,
-    view: new LearnerLessonViewService({ courses: progress, sections, clock }),
+    view: new LearnerLessonViewService({ courses: progress, sections, clock, bands: input.bands }),
     states: new LearnerLessonStateService({
       facts,
       sections,

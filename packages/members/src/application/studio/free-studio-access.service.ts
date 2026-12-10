@@ -33,9 +33,9 @@ export class FreeStudioAccessService {
     if (actor.audience === 'adult') {
       if (actor.userId !== actor.accountId) throw new AccessDeniedError('Use sua conta adulta.')
       const capabilities = await this.tools.capabilitiesOf({ kind: 'adult', userId: actor.userId })
-      if (!actor.privileged && !capabilities.includes('studio'))
+      if (!capabilities.includes('studio'))
         throw new AccessDeniedError('A faixa Realizador não libera o Estúdio Completo.')
-      const pro = actor.privileged || capabilities.includes('pro')
+      const pro = capabilities.includes('pro')
       if (purpose === 'existing-pro' && !pro)
         throw new AccessDeniedError('A faixa Realizador não libera projetos Pro.')
       if (!actor.privileged) {
@@ -45,7 +45,7 @@ export class FreeStudioAccessService {
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')
       }
       const modes: ('blocks' | 'bridge')[] = ['blocks']
-      if (actor.privileged || capabilities.includes('bridge')) modes.push('bridge')
+      if (capabilities.includes('bridge')) modes.push('bridge')
       return { pro, modes, blocks: await this.palette(actor, purpose, programmingLanguage) }
     }
     if (actor.audience !== 'kids') throw new AccessDeniedError('Público inválido.')
@@ -53,10 +53,13 @@ export class FreeStudioAccessService {
     // staff account or a profile of its OWN account. Support sessions were refused above
     // (`readOnly`) and at the HTTP boundary, so they never reach the preview.
     // A prévia da equipe tem todas as ferramentas.
-    if (actor.privileged)
+    if (actor.privileged && actor.userId === actor.accountId)
       return { blocks: null, pro: true, modes: ['blocks' as const, 'bridge' as const] }
-    const owned = await this.access.execute(actor.accountId, ['estudio-completo'], actor.userId)
+    const owned = actor.privileged
+      ? null
+      : await this.access.execute(actor.accountId, ['estudio-completo'], actor.userId)
     if (
+      owned &&
       !owned.grants.includes('estudio-completo') &&
       !owned.communities.includes('estudio-completo')
     )
@@ -84,7 +87,8 @@ export class FreeStudioAccessService {
     purpose: 'discovery' | 'creation' | 'existing-pro',
     programmingLanguage: 'javascript' | 'python',
   ): Promise<readonly string[] | null> {
-    if (actor.privileged) return null
+    if (actor.privileged && actor.audience === 'kids' && actor.userId === actor.accountId)
+      return null
     const { blocks } = await this.unlocks.execute(actor.userId, actor.audience, actor.accountId)
     const earned =
       purpose === 'discovery'

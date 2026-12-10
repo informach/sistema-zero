@@ -70,7 +70,7 @@ export async function readNativeOwnMissionFacts(
   // Cnull comprovado não consulta A/B e não vira uma conta substituta para o serviço V1.
   const owned = new Set([...(access?.access.grants ?? []), ...(access?.access.communities ?? [])])
   let liveSeat = false
-  if (payer !== null && !privileged) {
+  if (payer !== null) {
     await beforeSql()
     const statement = tx
       .select({ endsAt: liveAccessGrants.endsAt })
@@ -95,10 +95,10 @@ export async function readNativeOwnMissionFacts(
     for (const seat of seats) context.restrictUntil(seat.endsAt.toISOString())
   }
   const hasAccess = (ref: string) =>
-    privileged ||
-    (ref === LIVE_ACCESS_REF
+    ref === LIVE_ACCESS_REF
       ? liveSeat
-      : !(ref === CLUBE_ACCESS_REF && controls?.clube === false) && owned.has(scoped(ref)))
+      : !(ref === CLUBE_ACCESS_REF && controls?.clube === false) &&
+        (privileged || owned.has(scoped(ref)))
   const catalogueFacts = await readMissionCatalogue({
     owner,
     audience,
