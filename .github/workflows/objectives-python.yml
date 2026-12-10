@@ -74,7 +74,7 @@ jobs:
       - run: bun --no-env-file packages/studio/scripts/verify-python-namespace-projects.ts python-namespace-project-fixtures.json
       - run: bun --no-env-file packages/studio/scripts/verify-python-role-resolution.ts python-role-fixtures.json "$(which python)"
       - run: bun --no-env-file packages/studio/scripts/verify-python-structure.ts "$(which python)"
-      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
       - uses: actions/upload-artifact@v4
         if: always()

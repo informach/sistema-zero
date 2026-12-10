@@ -2082,3 +2082,21 @@ locais JS/Python; composição do julgamento e leitores de todos os destinos;
 consolidação de arranques e meta pública de15s; migração com backup/CAS e confronto
 do catálogo vivo; integração das outras frentes nas stagings e qualificação final.
 Nenhuma edição de fonte de aluno, progresso, acesso ou recompensa neste lote.
+
+
+#### Em execução — caminhos de propriedades em módulos próprios (10/12)
+
+Próximo recorte: resolver caminhos privados como ferramenta.somar para
+caixa.juntar a partir das instâncias e bindings já comprovados, não da grafia.
+O namespace expõe cópias limitadas dos slots já projetados; não importa nem
+executa nada para descobrir membros. Cada segmento intermediário precisa ser
+um módulo próprio alcançado, único no papel e na instância. O último segmento
+usa o binding de storage do arquivo correspondente, inclusive se o valor foi
+alterado: o observador deve ler esse storage e recusar o resultado errado.
+
+Empates entre aliases, módulos SDK/namespace como intermediários, objetos e
+sprites sem prova própria continuam indisponibilidade técnica. Dois modelos
+que propõem caminhos diferentes não são resolvidos por nome ou ordem.
+Caches por módulo/caminho e orçamento global evitam objetivo×todos os slots.
+Contrato puro primeiro, prova nativa no SDK original em seguida; integração
+Members e normalização de atributos dentro dos corpos são gates separados.
