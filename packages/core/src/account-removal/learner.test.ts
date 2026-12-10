@@ -4,8 +4,10 @@ import {
   LEARNER_REMOVAL_GRACE_MS,
   LearnerAttachmentCleanupJobSchema,
   LearnerRemovalConfirmationRecordSchema,
+  LearnerRemovalListSchema,
   type LearnerRemovalPeerReceipt,
   LearnerRemovalPurposeSchema,
+  LearnerRemovalReplySchema,
   learnerRemovalCancelable,
   learnerRemovalFinalizable,
   learnerRemovalPeerReceiptHash,
@@ -27,6 +29,27 @@ const record = {
 }
 
 describe('exclusão definitiva do perfil da criança (contrato)', () => {
+  test('respostas não expõem dados adicionais nem repetem o perfil ou incluem uma operação encerrada na fila', () => {
+    const removal = {
+      operationId,
+      target: record.target,
+      state: 'scheduled',
+      requestedAt: record.requestedAt,
+      eraseAfter: record.eraseAfter,
+      cancelledAt: null,
+      finalizedAt: null,
+    }
+    const row = { name: 'Apelido', removal }
+    expect(LearnerRemovalReplySchema.safeParse({ removal: null }).success).toBe(true)
+    expect(LearnerRemovalReplySchema.safeParse({ removal, author: guardian }).success).toBe(false)
+    expect(LearnerRemovalListSchema.safeParse({ removals: [row] }).success).toBe(true)
+    for (const removals of [
+      [row, row],
+      [row, { ...row, removal: { ...removal, operationId: randomUUID() } }],
+      [{ ...row, removal: { ...removal, state: 'finalized' } }],
+    ])
+      expect(LearnerRemovalListSchema.safeParse({ removals }).success).toBe(false)
+  })
   test('o pedido exige o "entendi"; o prazo para desistir é exatamente de 7 dias', () => {
     expect(RequestLearnerRemovalSchema.safeParse({ operationId, acknowledged: true }).success).toBe(
       true,
