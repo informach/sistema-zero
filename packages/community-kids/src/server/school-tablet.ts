@@ -6,7 +6,7 @@ import {
 } from '@sistemazero/core/institutions'
 import { cache } from 'react'
 import type { LessonDetailView, NativeCourseDetailView, StudyCourseDetailView } from '@/lib/types'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * Lote K (Sistema Zero Escola): o tablet da escola nas páginas do Kids (`/escola/*`). As leituras

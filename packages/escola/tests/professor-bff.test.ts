@@ -44,8 +44,8 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 const { dispatchSpaceRoute, matchSpaceRoute } = await import('../src/server/space-routes')
 const { createWallPlay, createWallRuntime } = await import('../src/server/school-wall-play')
 const { SchoolWallRecordedVoiceError, SchoolWallUnreleasedExtensionError } = await import(

@@ -1,7 +1,7 @@
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { redirect } from 'next/navigation'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { RecadoThreadClient } from './recado-thread-client'
 
 export const dynamic = 'force-dynamic'

@@ -1,7 +1,7 @@
 import { createDeviceHandoffRoute } from '@/server/device-handoff'
 import { kidsBaseUrl } from '@/server/kids-url'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 /** "Abrir o Kids do filho": confere a guarda, fecha a sessão adulta e devolve a entrada do Kids. */
 export const { POST } = createDeviceHandoffRoute({

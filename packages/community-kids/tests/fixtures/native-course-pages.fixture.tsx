@@ -89,7 +89,7 @@ mock.module('@/server/session', () => ({
     role: 'admin',
   }),
 }))
-mock.module('@/server/shell', () => ({
+mock.module('@/server/shell-context', () => ({
   shell: {
     auth: { getMyProfileReadonly: noPrivate },
     hub: { myShowcaseDeliveryReadonly: noPrivate },

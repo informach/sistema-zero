@@ -34,7 +34,7 @@ import {
   getGamificationReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

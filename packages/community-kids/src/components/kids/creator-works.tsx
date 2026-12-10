@@ -5,7 +5,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 const workspaces: {
   id: CreativeToolId

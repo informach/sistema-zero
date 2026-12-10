@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { PublicTopBar } from '@/components/community/public-top-bar'
 import { cn } from '@/lib/cn'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

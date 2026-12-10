@@ -1,7 +1,7 @@
 import 'server-only'
 import type { LessonDetailView, NativeCourseDetailView } from '@sistemazero/member-shell/lib/types'
 import { openLessonIds } from '@/lib/escola-course'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * A4: o curso e a aula que a professora abre no Escola, de Server Component

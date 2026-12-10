@@ -6,7 +6,7 @@ import { StudentEntry } from '@/components/kids/student-entry'
 import { SupportProfileSelector } from '@/components/kids/support-profile-selector'
 import { actorLabel } from '@/lib/act'
 import { familiaHref } from '@/server/familia-url'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 export default async function ProfilesPage({

@@ -5,7 +5,7 @@ import { createChildSchoolRoutes, readChildrenSchools, readChildSchool } from '.
 import { readParentLearnerDirectory } from './parent-learner-directory'
 import { createProfileMergeRoutes } from './profile-merge'
 import { createSchoolTicketRoutes } from './school-ticket'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * Lote F (Família com escola): as rotas do bilhete e da escola do filho compostas com o shell deste

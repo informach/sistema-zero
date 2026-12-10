@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { PageBody, SectionHeader } from '@/components/community/page'
 import { adultBadgeInfo } from '@/lib/adult-badges'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

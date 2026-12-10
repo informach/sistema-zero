@@ -113,12 +113,12 @@ const fakeShell = {
 }
 
 mock.module('server-only', () => ({}))
-const realShell = { ...(await import('../../src/server/shell')) }
-mock.module('../../src/server/shell', () => ({ ...realShell, shell: fakeShell }))
-mock.module('@/server/shell', () => ({ ...realShell, shell: fakeShell }))
+const realShell = { ...(await import('../../src/server/shell-context')) }
+mock.module('../../src/server/shell-context', () => ({ ...realShell, shell: fakeShell }))
+mock.module('@/server/shell-context', () => ({ ...realShell, shell: fakeShell }))
 afterAll(() => {
-  mock.module('../../src/server/shell', () => realShell)
-  mock.module('@/server/shell', () => realShell)
+  mock.module('../../src/server/shell-context', () => realShell)
+  mock.module('@/server/shell-context', () => realShell)
 })
 
 const { readChildrenSchoolAccessReadonly } = await import('../../src/server/school-routes')

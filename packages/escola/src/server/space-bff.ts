@@ -7,7 +7,7 @@ import {
 import type { SchoolStaffRole } from '@sistemazero/core/institutions'
 import type { CallOpts, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import { type EscolaAccess, readEscolaAccessFrom } from '@/lib/escola-session'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * O BFF das telas do Escola (A2). Toda rota de `/api/escola/*` passa por aqui:

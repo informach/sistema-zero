@@ -365,10 +365,11 @@ bilhete cabe ao lado do QR (`ticketValidityLine`, provado em `impressos-pdf`).
 
 ## Armadilhas
 
-- **O `createShell` monta todas as rotas do member-shell**, que importam Estúdio, Pinta, Molda,
-  Molda Cenários, Pensa, avatar e Three.js. Por isso o `transpilePackages` repete a lista do
-  Família, o build usa 8 GB de heap e o `tsc` deste pacote passa pelo grafo inteiro (tempo parecido
-  com o do Família). Não tire pacote da lista sem conferir o build no CI.
+- **Leituras usam `server/shell-context.ts`**: a sessão e os clientes comuns, sem os handlers e
+  editores. `server/shell.ts` acrescenta as rotas à mesma instância e fica nos atalhos que usam
+  `shell.routes` ou mídia. Importar o compositor em página/leitura volta a carregar Estúdio,
+  Pinta, Molda e Three.js na primeira abertura. A lista de `transpilePackages`, o heap8GB do build
+  e os tipos ainda cobrem os editores das aulas; não remover dependências sem conferir o CI.
 - **A CSP é a da aula do Família desde a A4** (vídeo, `srcdoc`, Estúdio, Pinta, Molda). Origem
   externa nova entra no `next.config.ts` com o motivo, como no Família.
 - **Sem cookie da cor.** O Escola fixa a paleta azul; o `createMemberProxy` roda sem

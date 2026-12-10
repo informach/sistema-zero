@@ -1,6 +1,6 @@
 import { HelpLibrary } from '@/components/community/help-library'
 import { PageBand, PageBody } from '@/components/community/page'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

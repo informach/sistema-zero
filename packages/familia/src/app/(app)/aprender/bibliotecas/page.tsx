@@ -12,7 +12,7 @@ import { canViewParentArea } from '@/lib/parent-view-session'
 import { isOwnCheckoutSession } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { NEW_CHILD_HREF } from '../../minha-familia/parent-routes'
 
 export const dynamic = 'force-dynamic'

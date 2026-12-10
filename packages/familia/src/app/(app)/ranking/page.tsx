@@ -1,4 +1,4 @@
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { RankingClient } from './ranking-client'
 export const dynamic = 'force-dynamic'
 export default async function RankingPage() {

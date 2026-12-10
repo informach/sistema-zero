@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { ActivitiesView, activityTabOf } from '@/components/escola/activities-view'
 import { KidsBand } from '@/components/kids/kids-band'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

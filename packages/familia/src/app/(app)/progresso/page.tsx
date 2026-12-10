@@ -2,7 +2,7 @@ import { CourseCollectionPreview } from '@sistemazero/member-shell/components/co
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { bandTrackCards } from '@/lib/learn-shelves'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { ProgressClient } from './progress-client'
 
 export const dynamic = 'force-dynamic'

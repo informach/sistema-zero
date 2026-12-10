@@ -33,7 +33,7 @@ import {
   SchoolClassRankingStaffViewSchema,
 } from '@sistemazero/core/institutions'
 import { cache } from 'react'
-import { shell } from './shell'
+import { shell } from './shell-context'
 import { schoolPath } from './space-bff'
 
 /**
