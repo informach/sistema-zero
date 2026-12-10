@@ -12,6 +12,7 @@ import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
 import { apiSend } from '@/lib/api'
 import { publicKidsOrigin, useKidsOrigin } from '../parents/kids-origin'
 import { continuityFailure } from './continuity-errors'
+import { ContinuityStudyDevices } from './continuity-study-devices'
 
 export function ContinuityStudyAccess({
   userId,
@@ -21,21 +22,46 @@ export function ContinuityStudyAccess({
   view: AdultLearnerPreferences
 }) {
   if (view.ownership.userId !== userId) return null
-  if (view.stage !== 'adult_dependent' || !view.dependentUntil)
-    return (
+  return (
+    <OwnStudyArea
+      key={`${userId}:${view.ownership.profileId}:${view.ownership.version}`}
+      userId={userId}
+      view={view}
+    />
+  )
+}
+
+function OwnStudyArea({ userId, view }: { userId: string; view: AdultLearnerPreferences }) {
+  const [changed, setChanged] = useState(false)
+  useLearningRequestInstance(`continuity-study-area:${userId}:${view.ownership.profileId}`, () =>
+    setChanged(true),
+  )
+  if (changed)
+    return <p role="alert">A conta mudou em outra aba. Reabra esta página na sua própria conta.</p>
+  const access =
+    view.stage !== 'adult_dependent' || !view.dependentUntil ? (
       <p>
         {view.stage === 'independent'
           ? 'A partir dos 25 anos, o estudo passa para a área Família, preservando seu perfil e seu histórico.'
           : 'Seu cadastro precisa de conferência antes de emitir um código de estudo.'}
       </p>
+    ) : (
+      <StudyAccessForProfile
+        key={`${userId}:${view.ownership.profileId}:${view.ownership.version}:${view.dependentUntil}`}
+        userId={userId}
+        profileId={view.ownership.profileId}
+        dependentUntil={view.dependentUntil}
+      />
     )
   return (
-    <StudyAccessForProfile
-      key={`${userId}:${view.ownership.profileId}:${view.ownership.version}:${view.dependentUntil}`}
-      userId={userId}
-      profileId={view.ownership.profileId}
-      dependentUntil={view.dependentUntil}
-    />
+    <div className="space-y-6">
+      {access}
+      <ContinuityStudyDevices
+        key={view.ownership.version}
+        userId={userId}
+        profileId={view.ownership.profileId}
+      />
+    </div>
   )
 }
 

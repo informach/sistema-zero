@@ -1834,10 +1834,10 @@ describe.skipIf(!url)(
         .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
       expect(
         await rejectionOf(() => s.repository.readOwnStudyGrants(s.owner, query)),
-      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      ).toBeInstanceOf(UnauthorizedError)
       expect(
         await rejectionOf(() => s.repository.revokeOwnStudyGrant(s.owner, command)),
-      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      ).toBeInstanceOf(UnauthorizedError)
       await db
         .update(refreshTokenFamilies)
         .set({ app: 'familia' })
@@ -1848,10 +1848,10 @@ describe.skipIf(!url)(
         .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
       expect(
         await rejectionOf(() => s.repository.readOwnStudyGrants(s.owner, query)),
-      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      ).toBeInstanceOf(UnauthorizedError)
       expect(
         await rejectionOf(() => s.repository.revokeOwnStudyGrant(s.owner, command)),
-      ).toMatchObject({ code: 'UNAUTHORIZED' })
+      ).toBeInstanceOf(UnauthorizedError)
     })
 
     test('o titular emite e resgata estudo próprio; fim da família não troca autoria nem revoga identidade', async () => {

@@ -59,6 +59,8 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   ]) {
     const f = setup(session)
     const handlers = [
+      f.routes.studyGrants.GET,
+      f.routes.studyGrants.DELETE,
       f.routes.preferences.GET,
       f.routes.code.POST,
       f.routes.preview.POST,
@@ -77,7 +79,84 @@ test('todas as operações exigem a conta própria e o documento da mesma sessã
   const f = setup()
   expect((await f.routes.code.POST(request({}, randomUUID()))).status).toBe(409)
   expect((await f.routes.own.GET(request(undefined, randomUUID()))).status).toBe(409)
+  expect((await f.routes.studyGrants.GET(request(undefined, randomUUID()))).status).toBe(409)
+  expect((await f.routes.studyGrants.DELETE(request({}, randomUUID()))).status).toBe(409)
   expect(f.calls).toEqual([])
+})
+
+test('acessos próprios conferem perfil, página e janela antes de mostrar aparelhos ou aceitar encerramento', async () => {
+  const f = setup(),
+    grantId = randomUUID()
+  const page = {
+    profileId,
+    grants: [
+      {
+        id: grantId,
+        label: 'Meu aparelho',
+        createdAt: new Date(now - 1000).toISOString(),
+        expiresAt: new Date(now + 60_000).toISOString(),
+        lastUsedAt: null,
+      },
+    ],
+    nextCursor: null,
+    checkedAt: new Date(now).toISOString(),
+    validUntil: new Date(now + 1500).toISOString(),
+  }
+  const query = `?profileId=${profileId}&limit=1`
+  f.respond({ status: 200, body: page })
+  const result = await f.routes.studyGrants.GET(request(undefined, user.regularSessionId, query))
+  expect(result.status).toBe(200)
+  expect(await result.json()).toEqual(page)
+  expect(result.headers.get('cache-control')).toBe('private, no-store')
+  expect(f.calls[0]).toEqual({
+    path: `/auth/family-continuity/profiles/${profileId}/study-grants?limit=1`,
+  })
+  for (const changes of [
+    { profileId: randomUUID() },
+    { checkedAt: new Date(now + 1000).toISOString() },
+    {
+      checkedAt: new Date(now - 3000).toISOString(),
+      validUntil: new Date(now - 1000).toISOString(),
+    },
+    { grants: [{ ...page.grants[0], accountUserId: user.id }] },
+    { grants: [...page.grants, { ...page.grants[0], id: randomUUID() }] },
+  ]) {
+    f.respond({ status: 200, body: { ...page, ...changes } })
+    expect(
+      (await f.routes.studyGrants.GET(request(undefined, user.regularSessionId, query))).status,
+    ).toBe(503)
+  }
+  f.respond({ status: 200, body: page })
+  expect(
+    (
+      await f.routes.studyGrants.GET(
+        request(undefined, user.regularSessionId, `${query}&cursor=${grantId}`),
+      )
+    ).status,
+  ).toBe(503)
+  const count = f.calls.length
+  expect(
+    (
+      await f.routes.studyGrants.GET(
+        request(undefined, user.regularSessionId, `${query}&profileId=${profileId}`),
+      )
+    ).status,
+  ).toBe(400)
+  expect(
+    (await f.routes.studyGrants.DELETE(request({ profileId, grantId, accountUserId: user.id })))
+      .status,
+  ).toBe(400)
+  expect(f.calls.length).toBe(count)
+  const receipt = { profileId, grantId, revoked: true }
+  f.respond({ status: 200, body: receipt })
+  const closed = await f.routes.studyGrants.DELETE(request({ profileId, grantId }))
+  expect(await closed.json()).toEqual(receipt)
+  expect(f.calls.at(-1)).toEqual({
+    path: `/auth/family-continuity/profiles/${profileId}/study-grants/${grantId}`,
+    method: 'DELETE',
+  })
+  f.respond({ status: 200, body: { ...receipt, grantId: randomUUID() } })
+  expect((await f.routes.studyGrants.DELETE(request({ profileId, grantId }))).status).toBe(502)
 })
 
 test('código próprio só é solicitado pela sessão do documento e não é consumido no envio', async () => {

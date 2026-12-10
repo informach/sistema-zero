@@ -135,7 +135,8 @@ test('trocar a sessão aborta emissão e descarta resposta atrasada', async () =
 
 test('aos25 não existe comando de geração nem retorno ao Kids', () => {
   open(view('independent'))
-  expect(screen.queryByRole('button') === null).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Gerar meu código de estudo' }) === null).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Conferir meus aparelhos' }) !== null).toBe(true)
   expect(screen.queryByRole('link') === null).toBe(true)
   expect(screen.queryByText(/preservando seu perfil e seu histórico/) !== null).toBe(true)
   expect(calls).toHaveLength(0)

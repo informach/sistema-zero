@@ -1,9 +1,14 @@
+import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'
 import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerDelegationReceiptSchema,
   AdultLearnerOwnershipSchema,
   AdultLearnerPreferencesQuerySchema,
   AdultLearnerPreferencesSchema,
+  AdultLearnerRevokeStudyGrantCommandSchema,
+  AdultLearnerRevokeStudyGrantReceiptSchema,
+  AdultLearnerStudyGrantsPageSchema,
+  AdultLearnerStudyGrantsQuerySchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryPageSchema,
   FamilyContinuityDirectoryQuerySchema,
@@ -71,6 +76,13 @@ function upstreamRefusal(result: GatewayResponse<unknown>) {
   return refuse('SERVICE_UNAVAILABLE', 503)
 }
 
+function queryOf<T>(req: Request, schema: z.ZodType<T>): T | null {
+  const search = new URL(req.url).searchParams
+  if ([...search.keys()].some((key) => search.getAll(key).length !== 1)) return null
+  const parsed = schema.safeParse(Object.fromEntries(search))
+  return parsed.success ? parsed.data : null
+}
+
 /** Preparação do BFF: a conta própria é só o portador. Auth decide vínculo e titularidade. */
 export function createFamilyContinuityRoutes(deps: Deps) {
   const clock = deps.clock ?? Date.now
@@ -106,24 +118,67 @@ export function createFamilyContinuityRoutes(deps: Deps) {
       })
   }
   return {
+    studyGrants: {
+      GET: (req: Request) =>
+        run(req, async () => {
+          const query = queryOf(req, AdultLearnerStudyGrantsQuerySchema)
+          if (!query) return refuse('INVALID_INPUT', 400)
+          const cursor = query.cursor
+          const params = new URLSearchParams({ limit: String(query.limit) })
+          if (query.cursor) params.set('cursor', query.cursor)
+          const result = await deps.gatewayFetch(
+            `${PREFIX}/profiles/${query.profileId}/study-grants?${params}`,
+          )
+          if (result.status !== 200) return upstreamRefusal(result)
+          const parsed = AdultLearnerStudyGrantsPageSchema.safeParse(result.body)
+          const at = clock()
+          if (
+            !parsed.success ||
+            parsed.data.profileId !== query.profileId ||
+            Date.parse(parsed.data.checkedAt) > at ||
+            Date.parse(parsed.data.validUntil) <= at ||
+            parsed.data.grants.length > query.limit ||
+            (cursor && parsed.data.grants.some((grant) => grant.id <= cursor))
+          )
+            return refuse('SERVICE_UNAVAILABLE', 503)
+          return NextResponse.json(parsed.data, { headers: NO_STORE })
+        }),
+      DELETE: (req: Request) =>
+        run(req, async () => {
+          const command = AdultLearnerRevokeStudyGrantCommandSchema.safeParse(
+            await req.json().catch(() => null),
+          )
+          if (!command.success) return refuse('INVALID_INPUT', 400)
+          const result = await deps.gatewayFetch(
+            `${PREFIX}/profiles/${command.data.profileId}/study-grants/${command.data.grantId}`,
+            { method: 'DELETE' },
+          )
+          if (result.status !== 200) return upstreamRefusal(result)
+          const parsed = AdultLearnerRevokeStudyGrantReceiptSchema.safeParse(result.body)
+          if (
+            !parsed.success ||
+            parsed.data.profileId !== command.data.profileId ||
+            parsed.data.grantId !== command.data.grantId
+          )
+            return refuse('SERVICE_UNAVAILABLE', 502)
+          return NextResponse.json(parsed.data, { headers: NO_STORE })
+        }),
+    },
     preferences: {
       GET: (req: Request) =>
         run(req, async (user) => {
-          const search = new URL(req.url).searchParams
-          if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
-            return refuse('INVALID_INPUT', 400)
-          const query = AdultLearnerPreferencesQuerySchema.safeParse(Object.fromEntries(search))
-          if (!query.success) return refuse('INVALID_INPUT', 400)
-          const params = new URLSearchParams({ limit: String(query.data.limit) })
-          if (query.data.cursor) params.set('cursor', query.data.cursor)
+          const query = queryOf(req, AdultLearnerPreferencesQuerySchema)
+          if (!query) return refuse('INVALID_INPUT', 400)
+          const params = new URLSearchParams({ limit: String(query.limit) })
+          if (query.cursor) params.set('cursor', query.cursor)
           const result = await deps.gatewayFetch(
-            `${PREFIX}/profiles/${query.data.profileId}/preferences?${params}`,
+            `${PREFIX}/profiles/${query.profileId}/preferences?${params}`,
           )
           if (result.status !== 200) return upstreamRefusal(result)
           const parsed = AdultLearnerPreferencesSchema.safeParse(result.body)
           if (
             !parsed.success ||
-            parsed.data.ownership.profileId !== query.data.profileId ||
+            parsed.data.ownership.profileId !== query.profileId ||
             parsed.data.ownership.userId !== user.id ||
             Date.parse(parsed.data.checkedAt) > clock() ||
             Date.parse(parsed.data.validUntil) <= clock()
@@ -254,5 +309,3 @@ export function createFamilyContinuityRoutes(deps: Deps) {
     },
   }
 }
-
-import { SessionStepUpCodeReceiptSchema } from '@sistemazero/core/account-session'
