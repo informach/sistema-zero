@@ -6,26 +6,27 @@ import { ContentNotFoundError } from '../../src/domain/course/course.errors'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
 import type { FamilyAuthority } from '../../src/domain/ports/family-authority.port'
+import type { FamilyCommerceAuthorityReader } from '../../src/domain/ports/family-commerce-authority.port'
 import type { FamilyProfileAllocationsRepository } from '../../src/domain/ports/family-profile-allocations.port'
-import type { GuardianAuthorizationAuthority } from '../../src/domain/ports/guardian-authorization.port'
 
-function setup() {
+function setup(options: { commerce?: boolean } = {}) {
   const base = Date.parse('2026-12-05T12:00:00Z'),
     familyId = randomUUID(),
     profileId = randomUUID()
   let now = base,
     managed = true,
-    guarded = true,
+    selected = true,
+    delayedSelection = false,
     calls = 0,
     expiredDuringWrite = false,
     wrongFamily = false
+  let wrongSelection: 'family' | 'account' | 'profile' | null = null
   const actor: ParentProfileActor = { userId: randomUUID(), sessionId: randomUUID() }
   const command = {
     operationId: randomUUID(),
     profileId,
     source: { kind: 'purchase' as const, id: randomUUID(), version: 1 },
   }
-  const permissions: string[] = []
   const family: FamilyAuthority = {
     authorize: async (request) => ({
       ...request,
@@ -36,14 +37,19 @@ function setup() {
       validUntil: new Date(base + 2000).toISOString(),
     }),
   }
-  const guardian: GuardianAuthorizationAuthority = {
-    authorize: async (request) => {
-      permissions.push(request.permission)
+  const selections: string[][] = []
+  const commerce: Pick<FamilyCommerceAuthorityReader, 'selectionScope'> = {
+    selectionScope: async (accountId, requestedFamily, profileIds) => {
+      selections.push([...profileIds])
+      if (delayedSelection) now = base + 2000
       return {
-        ...request,
-        allowed: guarded,
-        authorizationVersion: guarded ? 1 : null,
-        validUntil: new Date(base + 1000).toISOString(),
+        op: 'selection_scope',
+        accountId: wrongSelection === 'account' ? randomUUID() : accountId,
+        familyId: wrongSelection === 'family' ? randomUUID() : requestedFamily,
+        profileIds: wrongSelection === 'profile' ? [randomUUID()] : profileIds,
+        allowed: selected,
+        checkedAt: new Date(delayedSelection ? base + 1000 : base).toISOString(),
+        validUntil: new Date(delayedSelection ? base + 3000 : base + 1000).toISOString(),
       }
     },
   }
@@ -85,22 +91,28 @@ function setup() {
     familyId,
     profileId,
     command,
-    permissions,
+    selections,
     calls: () => calls,
     service: new FamilyProfileAllocationsService({
       family,
-      guardian,
+      commerce: options.commerce === false ? undefined : commerce,
       repository,
       clock: () => new Date(now),
     }),
     denyFamily: () => {
       managed = false
     },
-    denyGuardian: () => {
-      guarded = false
+    denySelection: () => {
+      selected = false
     },
     expireDuringWrite: () => {
       expiredDuringWrite = true
+    },
+    mismatchSelection: (part: 'family' | 'account' | 'profile' = 'family') => {
+      wrongSelection = part
+    },
+    delaySelection: () => {
+      delayedSelection = true
     },
     mismatch: () => {
       wrongFamily = true
@@ -108,14 +120,24 @@ function setup() {
   }
 }
 
-test('atribuir vaga exige gestão da família e organização atual da criança', async () => {
+test('atribuir vaga exige sessão com gestão e seleção comercial atual da mesma família', async () => {
   const h = setup()
   const result = await h.service.allocate(h.actor, h.familyId, h.command)
   expect(result.allocationId).toBe(h.command.operationId)
-  expect(h.permissions).toEqual(['organize_activities'])
+  expect(h.selections).toEqual([[h.profileId]])
   expect(h.calls()).toBe(1)
 })
-test('pagador sem gestão familiar ou sem guarda não alcança a escrita', async () => {
+
+test('financiar e consultar a vaga não exige delegação de acompanhamento do titular', async () => {
+  const h = setup()
+  expect((await h.service.allocate(h.actor, h.familyId, h.command)).state).toBe('active')
+  expect(await h.service.list(h.actor, h.familyId, { profileId: h.profileId })).toMatchObject({
+    familyId: h.familyId,
+    profileId: h.profileId,
+  })
+  expect(h.selections).toEqual([[h.profileId], [h.profileId]])
+})
+test('pagador sem gestão familiar ou perfil sem seleção comercial não alcança a escrita', async () => {
   const first = setup()
   first.denyFamily()
   await expect(
@@ -123,13 +145,13 @@ test('pagador sem gestão familiar ou sem guarda não alcança a escrita', async
   ).rejects.toBeInstanceOf(AccessDeniedError)
   expect(first.calls()).toBe(0)
   const second = setup()
-  second.denyGuardian()
+  second.denySelection()
   await expect(
     second.service.allocate(second.actor, second.familyId, second.command),
   ).rejects.toBeInstanceOf(ContentNotFoundError)
   expect(second.calls()).toBe(0)
 })
-test('resposta de outra família não autoriza e a janela menor da guarda não é renovada', async () => {
+test('resposta de outra família não autoriza e a janela menor da seleção não é renovada', async () => {
   const first = setup()
   first.mismatch()
   await expect(
@@ -142,16 +164,43 @@ test('resposta de outra família não autoriza e a janela menor da guarda não �
     second.service.allocate(second.actor, second.familyId, second.command),
   ).rejects.toBeInstanceOf(ParentAuthorityUnavailableError)
 })
-test('listar vagas exige organizar; o gestor pode parar de financiar sem alterar custódia', async () => {
+test('listar vagas exige seleção financeira; encerrar financiamento conserva a custódia', async () => {
   const h = setup()
   await h.service.list(h.actor, h.familyId, { profileId: h.profileId })
-  expect(h.permissions).toEqual(['organize_activities'])
-  h.denyGuardian()
+  expect(h.selections).toEqual([[h.profileId]])
+  h.denySelection()
   const result = await h.service.release(h.actor, h.familyId, {
     operationId: randomUUID(),
     allocationId: randomUUID(),
     expectedVersion: 1,
   })
   expect(result.state).toBe('ended')
-  expect(h.permissions).toEqual(['organize_activities'])
+  expect(h.selections).toEqual([[h.profileId]])
+})
+
+test('a seleção de outra família e a resposta que ultrapassa a janela original não autorizam', async () => {
+  for (const change of ['mismatchSelection', 'delaySelection'] as const) {
+    const h = setup()
+    h[change]()
+    await expect(h.service.allocate(h.actor, h.familyId, h.command)).rejects.toBeInstanceOf(
+      ParentAuthorityUnavailableError,
+    )
+    expect(h.calls()).toBe(0)
+  }
+})
+
+test('a seleção não pode substituir a conta ou o perfil, e ausência do Auth comercial recusa', async () => {
+  for (const part of ['account', 'profile'] as const) {
+    const h = setup()
+    h.mismatchSelection(part)
+    await expect(h.service.allocate(h.actor, h.familyId, h.command)).rejects.toBeInstanceOf(
+      ParentAuthorityUnavailableError,
+    )
+    expect(h.calls()).toBe(0)
+  }
+  const h = setup({ commerce: false })
+  await expect(
+    h.service.list(h.actor, h.familyId, { profileId: h.profileId }),
+  ).rejects.toBeInstanceOf(ParentAuthorityUnavailableError)
+  expect(h.calls()).toBe(0)
 })

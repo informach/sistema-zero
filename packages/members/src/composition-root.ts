@@ -1879,7 +1879,7 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const familyProfileAllocations = new FamilyProfileAllocationsService({
     family: familyAccessAuthority,
-    guardian: guardianAuthority,
+    commerce: familyCommerceAuthority({ env, clock }),
     repository: new DrizzleFamilyProfileAllocationsRepository(db),
     clock,
   })
@@ -2797,6 +2797,7 @@ import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
 import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
+import { familyCommerceAuthority } from './family-commerce-coverage.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
 import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'
