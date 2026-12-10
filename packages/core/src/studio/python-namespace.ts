@@ -321,8 +321,14 @@ export function prepareStudioPythonNamespace(input: {
     '__builtins__',
     '__doc__',
   ])
-  const follow = (module: Module, path: readonly string[], builtin = false): Slot | undefined => {
+  const follow = (
+    module: Module,
+    path: readonly string[],
+    builtin = false,
+    owners?: Module[],
+  ): Slot | undefined => {
     spend(path.length)
+    owners?.push(module)
     let slot = read(module, path[0] ?? unresolved(), builtin)
     if (!slot && module.source === 'project' && implicitModuleNames.has(path[0] ?? ''))
       slot = {
@@ -353,6 +359,7 @@ export function prepareStudioPythonNamespace(input: {
       if (!slot) return undefined
       if (slot.value.kind !== 'module') return unresolved()
       const owner = modules.get(slot.value.module) ?? unresolved()
+      owners?.push(owner)
       slot = read(owner, name)
     }
     return slot
@@ -627,32 +634,42 @@ export function prepareStudioPythonNamespace(input: {
       for (const value of module.importedValues.get(path[0] ?? '')?.values() ?? [])
         importState(value, path.slice(1), true)
   }
-  // Resolve only fixed, already-reached records from here onward.
+  // Resolve only fixed, already-reached records from here onward. An optional
+  // trace records each actual dictionary owner in the same O(path) traversal.
+  const describe = (module: Module) => ({
+    module: module.id,
+    file: module.file,
+    source: module.source,
+    kind: module.kind,
+  })
+  const access = (
+    request: { module: string; path: readonly string[] },
+    owners?: Module[],
+  ): StudioPythonNamespaceLookup => {
+    spend()
+    if (request.path.length < 1 || request.path.length > limits.bindingDepth)
+      throw new ProjectStructureAnalysisLimitError()
+    const path = request.path.map((name) => StudioPythonPublicNameSchema.parse(name))
+    const owner = modules.get(request.module) ?? unresolved()
+    const slot = follow(owner, path, false, owners)
+    const context = { revision, runtimeManifestSha256 },
+      location = { module: owner.id, path }
+    if (!slot) return { status: 'missing-declaration', context, access: location }
+    return {
+      status: 'candidate',
+      context,
+      access: location,
+      storage: { ...slot.storage },
+      value: cloneValue(slot.value),
+    }
+  }
   return {
-    modules: () =>
-      [...modules.values()].map((module) => ({
-        module: module.id,
-        file: module.file,
-        source: module.source,
-        kind: module.kind,
-      })),
-    lookup: (request: { module: string; path: readonly string[] }): StudioPythonNamespaceLookup => {
-      spend()
-      if (request.path.length < 1 || request.path.length > limits.bindingDepth)
-        throw new ProjectStructureAnalysisLimitError()
-      const path = request.path.map((name) => StudioPythonPublicNameSchema.parse(name))
-      const owner = modules.get(request.module) ?? unresolved()
-      const slot = follow(owner, path)
-      const context = { revision, runtimeManifestSha256 },
-        access = { module: owner.id, path }
-      if (!slot) return { status: 'missing-declaration', context, access }
-      return {
-        status: 'candidate',
-        context,
-        access,
-        storage: { ...slot.storage },
-        value: cloneValue(slot.value),
-      }
+    modules: () => [...modules.values()].map(describe),
+    lookup: (request: { module: string; path: readonly string[] }) => access(request),
+    trace: (request: { module: string; path: readonly string[] }) => {
+      const owners: Module[] = []
+      const lookup = access(request, owners)
+      return { lookup, owners: owners.map(describe) }
     },
   }
 }

@@ -31,7 +31,7 @@ import { authoringFixture } from '../fakes/studio-authoring-policy'
 
 // Controlled HTTP/compiler transport only. Real snapshots, policies, hashes, requests,
 // reports, receipt verification and authorization are exercised; no grading is faked.
-async function fixture(namespaces = false) {
+async function fixture(namespaces = false, probes?: 'supported' | 'legacy') {
   const original = await authoringFixture('python', 'pro')
   const project = original.project
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
@@ -50,11 +50,20 @@ async function fixture(namespaces = false) {
         'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
     },
   ]
-  const runtime = await pythonDistributionFixture({ sourceAnalysis: true, namespaces })
+  const runtime = await pythonDistributionFixture({
+    sourceAnalysis: true,
+    namespaces,
+    moduleProbes: probes === 'supported',
+    ...(probes ? { capabilities: ['edit', 'execute'] } : {}),
+  })
   const selection = {
     profileId: runtime.deployment.release.profileId,
     releaseId: runtime.deployment.release.releaseId,
     manifestSha256: runtime.deployment.release.manifestSha256,
+  }
+  if (probes) {
+    project.runtime = selection
+    project.python.dependencyLock.runtimeManifestSha256 = selection.manifestSha256
   }
   const configuration = {
     ...original.configuration,
@@ -916,4 +925,72 @@ test('bounded capture eviction preserves every sibling receipt and releases all 
     await lease.retire()
   }
   expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('host seals executable own-module probes with the namespace mapping and original SDK metadata', async () => {
+  const f = await fixture(true, 'supported')
+  f.setReport((report) => namespaceReport(report))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolve('learner', [
+      { module: '__main__', path: ['chosen'], probe: { type: 'projectValue' } },
+    ])
+    expect(result.probes).toHaveLength(1)
+    expect(result.probes![0]).toMatchObject({
+      lookupIndex: 0,
+      probe: {
+        type: 'projectValue',
+        address: { path: ['chosen'], modules: [{ name: '__main__', file: 'main.py' }] },
+      },
+    })
+    await lease.attest([result])
+    const changed = structuredClone(result)
+    changed.probes!.length = 0
+    await expect(lease.attest([changed])).rejects.toThrow()
+    await lease.attest([result])
+    expect(f.calls.filter((path) => path.startsWith('/v1/runtime-deployments/'))).toHaveLength(2)
+    await lease.resolve('learner', [
+      {
+        module: '__main__',
+        path: ['chosen'],
+        probe: { type: 'projectFunctionReturns', id: 'check', args: [[3]] },
+      },
+    ])
+    expect(f.calls.filter((path) => path.startsWith('/v1/runtime-deployments/'))).toHaveLength(2)
+  } finally {
+    await lease.retire()
+  }
+})
+
+test('legacy original SDK refuses module probes before curation without using compiler capabilities or a legacy import fallback', async () => {
+  const f = await fixture(true, 'legacy')
+  f.setReport((report) => namespaceReport(report))
+  const lease = await f.namespaceService.analyze(f.input)
+  await expect(
+    lease.resolve('learner', [
+      { module: '__main__', path: ['chosen'], probe: { type: 'projectValue' } },
+    ]),
+  ).rejects.toThrow()
+  expect(f.sdkRequests).toHaveLength(0)
+  expect(f.calls.at(-1)).toBe('/v1/python/source-inputs/remove')
+})
+
+test('changed original deployment and withdrawn access cannot release executable probes', async () => {
+  for (const mode of ['deployment', 'permission'] as const) {
+    const f = await fixture(true, 'supported')
+    f.setReport((report) => namespaceReport(report))
+    const lease = await f.namespaceService.analyze(f.input)
+    if (mode === 'deployment')
+      f.setMetadata({
+        ...f.runtime.deployment,
+        release: { ...f.runtime.deployment.release, manifestSha256: 'f'.repeat(64) },
+      })
+    else f.withdraw()
+    await expect(
+      lease.resolve('learner', [
+        { module: '__main__', path: ['chosen'], probe: { type: 'projectValue' } },
+      ]),
+    ).rejects.toThrow()
+    expect(f.sdkRequests).toHaveLength(0)
+  }
 })

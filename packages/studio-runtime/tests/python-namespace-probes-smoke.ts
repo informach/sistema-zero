@@ -1,0 +1,424 @@
+import assert from 'node:assert/strict'
+import { chmod, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { sha256Hex } from '@sistemazero/core/creations'
+import {
+  judgePythonProjectExecution,
+  preparePythonProjectExecution,
+} from '@sistemazero/core/learning'
+import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import {
+  StudioPythonMissionFrameObservationSchema,
+  verifyStudioPythonMissionObservation,
+} from '@sistemazero/core/studio/python-mission-observation'
+import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
+import { prepareStudioPythonNamespaceProbes } from '@sistemazero/core/studio/python-namespace-probe'
+import {
+  StudioPythonPlaytestRecipeSchema,
+  verifyStudioPythonPlaytestReport,
+} from '@sistemazero/core/studio/python-playtest'
+import { studioPythonLogicalFiles } from '@sistemazero/core/studio/python-runtime-distribution'
+import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
+import { STUDIO_PYTHON_SDK_CURATION_SOURCE } from '@sistemazero/core/studio/python-sdk-curation-source'
+import { createStudioPythonSdkRequest } from '@sistemazero/core/studio/python-sdk-service'
+import { prepareStudioPythonSourceBatch } from '@sistemazero/core/studio/python-source-analysis'
+import { prepareStudioPythonRoleResolution } from '@sistemazero/core/studio/python-symbol-roles'
+import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { z } from 'zod'
+import {
+  buildPythonRuntimeDistribution,
+  PYTHON_RELEASE_BUILD_OPTIONS,
+} from '../../studio/scripts/build-python-runtime'
+import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
+import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
+import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
+
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy native proof runs on GitHub only')
+const root = path.resolve(import.meta.dirname, '../../..')
+const cache =
+  process.env.STUDIO_PYTHON_TEST_CACHE ?? path.join(root, '.cache/studio-python-runtime')
+const build = await buildPythonRuntimeDistribution({
+  ...PYTHON_RELEASE_BUILD_OPTIONS,
+  vendorDirectory: path.join(cache, 'vendor'),
+  outputDirectory: path.join(cache, 'distributions'),
+})
+const release = await createStudioRuntimeRelease({
+  manifestVersion: 1,
+  profileId: 'namespace-probes-qa',
+  releaseId: 'verify-1',
+  programmingLanguage: 'python',
+  kinds: ['classic', 'pro'],
+  modes: ['blocks', 'bridge', 'code'],
+  capabilities: ['execute'],
+  extensions: [],
+  sourceTargets: ['browser', 'desktop'],
+  requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
+  artifacts: build.manifest.files.map(({ path, sha256 }) => ({ path, sha256 })),
+  python: {
+    version: build.manifest.pythonVersion,
+    packages: [],
+    providedModules: build.manifest.providedModules,
+    features: build.manifest.features,
+  },
+})
+const selection = {
+  profileId: release.profileId,
+  releaseId: release.releaseId,
+  manifestSha256: release.manifestSha256,
+}
+const deployment = { release, distribution: build.manifest }
+const readRuntime = async (file: string) => Bun.file(path.join(build.directory, file)).stream()
+async function command(args: string[]) {
+  const p = Bun.spawn(args, { stdout: 'pipe', stderr: 'pipe', windowsHide: true })
+  const [exitCode, stdout, stderr] = await Promise.all([
+    p.exited,
+    new Response(p.stdout).text(),
+    new Response(p.stderr).text(),
+  ])
+  return { exitCode, stdout, stderr }
+}
+const rows = []
+for (const wrong of [false, true]) {
+  const directory = path.join(
+    root,
+    '.cache/studio-python-l0/namespace-probes-docker',
+    crypto.randomUUID(),
+  )
+  await mkdir(directory, { recursive: true })
+  const sourceBytes = new Map<string, Uint8Array<ArrayBuffer>>()
+  const inputs = []
+  for (const id of ['learner', 'initial', 'solution'] as const) {
+    const texts =
+      id === 'learner'
+        ? {
+            'src/main.py': `import helper as caixa\nfrom helper import moeda as copiada\ncaixa.moeda = 7\ndef errado(x,y): return x-y\n${wrong ? 'caixa.juntar = errado\n' : ''}`,
+            'src/helper.py': 'moeda=0\ndef juntar(x,y): return x+y\n',
+            'src/unused.py': 'raise RuntimeError("UNLOADED_SOURCE_MUST_NOT_EXECUTE")\n',
+          }
+        : {
+            'src/main.py': 'raise RuntimeError("PRIVATE_REFERENCE_MUST_NOT_EXECUTE")\n',
+            'src/helper.py': 'saldo=0\ndef somar(a,b): return a+b\n',
+            'src/unused.py': 'raise RuntimeError("PRIVATE_UNUSED_MUST_NOT_EXECUTE")\n',
+          }
+    const files = []
+    for (const [file, text] of Object.entries(texts)) {
+      const bytes = new TextEncoder().encode(text)
+      sourceBytes.set(`${id}/${file}`, bytes)
+      files.push({
+        path: file,
+        kind: 'source',
+        byteLength: bytes.byteLength,
+        sha256: await sha256Hex(text),
+      })
+    }
+    const content = {
+      version: 1,
+      configuration: {
+        runtime: selection,
+        extensions: [],
+        python: {
+          entrypoint: 'src/main.py',
+          dependencyLock: {
+            lockVersion: 1,
+            target: 'browser',
+            pythonVersion: build.manifest.pythonVersion,
+            runtimeManifestSha256: selection.manifestSha256,
+            requirementsSha256: await sha256Hex(''),
+            packages: [],
+          },
+        },
+      },
+      directories: ['src'],
+      files,
+    }
+    inputs.push({
+      id,
+      snapshot: {
+        ...content,
+        projectId: `namespace_${id}_${wrong}`,
+        revision: await studioPythonExecutionRevision(content),
+      },
+    })
+  }
+  const batch = await prepareStudioPythonSourceBatch({
+    version: 1,
+    contextSha256: await sha256Hex('namespace-probe-bridge-qa'),
+    compiler: {
+      manifestSha256: release.manifestSha256,
+      pythonVersion: build.manifest.pythonVersion,
+      pyodideVersion: build.manifest.pyodideVersion,
+    },
+    inputs,
+  })
+  const compiled = await pythonSdkDockerSandbox(
+    path.join(directory, 'compile'),
+    'sistemazero-studio-runtime:verify',
+    'source-analysis',
+  )
+  const report = await runIsolatedPythonSourceAnalysis({
+    request: batch,
+    approvedDeployment: deployment,
+    signal: new AbortController().signal,
+    assertCurrent() {},
+    createSandbox: () => compiled.sandbox,
+    readRuntime,
+    async readSource(id, file) {
+      const bytes = sourceBytes.get(`${id}/${file}`)
+      assert(bytes)
+      return new Blob([bytes]).stream()
+    },
+  })
+  assert(compiled.confirmed())
+  const current = batch.inputs[0]
+  assert(current?.id === 'learner')
+  const own = await pythonSdkDockerSandbox(
+    path.join(directory, 'sdk'),
+    'sistemazero-studio-runtime:verify',
+  )
+  const request = await createStudioPythonSdkRequest({
+    version: 1,
+    contextSha256: batch.requestSha256,
+    curatorSha256: await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE),
+    target: current.snapshot,
+    imports: [],
+  })
+  const sdk = await runIsolatedPythonSdkCuration({
+    request,
+    approvedDeployment: deployment,
+    bootstrapProjectId: 'namespace_bridge_bootstrap',
+    signal: new AbortController().signal,
+    assertCurrent() {},
+    createSandbox: () => own.sandbox,
+    readRuntime,
+  })
+  assert(own.confirmed())
+  const roleFiles = (id: 'learner' | 'initial' | 'solution') => {
+    const result = report.inputs.find((item) => item.id === id)
+    assert(result?.status === 'passed')
+    return result.files.map((file) => {
+      assert(file.structure)
+      return { path: file.path, bindings: file.structure.bindings }
+    })
+  }
+  const currentFiles = roleFiles('learner')
+  const resolve = prepareStudioPythonRoleResolution({
+    current: currentFiles,
+    references: [roleFiles('initial'), roleFiles('solution')],
+  })
+  const mapped = resolve({ file: 'src/helper.py', name: 'somar', kind: 'function' })
+  assert(mapped.status === 'mapped')
+  assert.equal(mapped.name, 'juntar')
+  const variable = resolve({ file: 'src/helper.py', name: 'saldo', kind: 'variable' })
+  assert(variable.status === 'mapped')
+  assert.equal(variable.name, 'moeda')
+  const namespace = prepareStudioPythonNamespace({
+    revision: current.snapshot.revision,
+    runtimeManifestSha256: selection.manifestSha256,
+    compilerFeatures: build.manifest.features,
+    entrypoint: 'src/main.py',
+    directories: current.snapshot.directories,
+    files: currentFiles,
+    sdk,
+    discoverSdk: true,
+  })
+  const probes = await prepareStudioPythonNamespaceProbes({
+    snapshot: current.snapshot,
+    originalDeployment: deployment,
+    namespace,
+    requests: [
+      {
+        selector: { module: '__main__', path: ['caixa', variable.name] },
+        recipe: { type: 'projectValue' },
+      },
+      { selector: { module: '__main__', path: ['copiada'] }, recipe: { type: 'projectValue' } },
+      {
+        selector: { module: 'helper', path: [mapped.name] },
+        recipe: {
+          type: 'projectFunctionReturns',
+          id: 'sum',
+          args: [
+            [2, 3],
+            [-1, 1],
+          ],
+        },
+      },
+    ],
+  })
+  const variableLookup = namespace.lookup({ module: '__main__', path: ['caixa', variable.name] })
+  const functionLookup = namespace.lookup({ module: 'helper', path: [mapped.name] })
+  assert(variableLookup.status === 'candidate' && functionLookup.status === 'candidate')
+  assert.equal(variableLookup.storage.binding, variable.binding)
+  assert.equal(functionLookup.storage.binding, mapped.binding)
+  assert.equal(probes[0]?.address.modules.length, 2)
+  assert.equal(probes[1]?.address.modules.length, 1)
+  assert(!JSON.stringify(probes).includes('expected'))
+  await mkdir(path.join(directory, 'project/src'), { recursive: true })
+  await mkdir(path.join(directory, 'runtime'))
+  for (const file of current.snapshot.files) {
+    const bytes = sourceBytes.get(`learner/${file.path}`)
+    assert(bytes)
+    await writeFile(path.join(directory, 'project', file.path), bytes)
+  }
+  assert(
+    !(await readFile(path.join(directory, 'project/src/main.py'), 'utf8')).includes(
+      'PRIVATE_REFERENCE_MUST_NOT_EXECUTE',
+    ),
+  )
+  for (const file of ['python-module-probes-browser.mjs', 'python-qa-browser-session.mjs'])
+    await copyFile(
+      path.join(import.meta.dirname, file),
+      path.join(directory, file === 'python-module-probes-browser.mjs' ? 'driver.mjs' : file),
+    )
+  await writeFile(
+    path.join(directory, 'options.json'),
+    JSON.stringify({
+      version: 1,
+      runtimeManifestSha256: selection.manifestSha256,
+      runtimeFiles: studioPythonLogicalFiles(build.manifest),
+      runtimeDeployment: deployment,
+      runtimeContentSecurityPolicy: pythonFrameContentSecurityPolicy(
+        `https://studio-python-runtime.invalid/v1/runtimes/${selection.manifestSha256}/`,
+      ),
+      payload: { version: 1, name: '', snapshot: current.snapshot },
+      probes,
+    }),
+  )
+  await chmod(directory, 0o777)
+  const container = `sz-namespace-probes-${crypto.randomUUID().replaceAll('-', '')}`
+  const deadline = setTimeout(() => {
+    void command(['docker', 'stop', '--time', '1', container])
+  }, 80_000)
+  try {
+    const run = await command([
+      'docker',
+      'run',
+      '--rm',
+      '--name',
+      container,
+      '--network',
+      'none',
+      '--memory',
+      '1g',
+      '--cpus',
+      '1',
+      '--pids-limit',
+      '256',
+      '--read-only',
+      '--cap-drop',
+      'ALL',
+      '--security-opt',
+      'no-new-privileges',
+      '--tmpfs',
+      '/tmp:rw,nosuid,nodev,size=256m',
+      '--mount',
+      `type=bind,source=${directory},target=/workspace/probes`,
+      '--mount',
+      `type=bind,source=${build.directory},target=/workspace/probes/runtime,readonly`,
+      '--workdir',
+      '/workspace/probes',
+      '--entrypoint',
+      'node',
+      'sistemazero-studio-runtime:verify',
+      '/workspace/probes/driver.mjs',
+    ])
+    await writeFile(path.join(directory, 'process.json'), JSON.stringify(run))
+    assert.equal(run.exitCode, 0, run.stdout + run.stderr)
+    const raw = z
+      .strictObject({
+        observations: z
+          .array(
+            z.strictObject({
+              status: z.literal('observed'),
+              result: StudioPythonMissionFrameObservationSchema,
+            }),
+          )
+          .length(3),
+        report: z.unknown(),
+      })
+      .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
+    const observations = raw.observations.map((item, index) => {
+      const probe = probes[index]
+      assert(probe)
+      return verifyStudioPythonMissionObservation(item.result.observation, probe)
+    })
+    const value = observations[0],
+      copied = observations[1],
+      func = observations[2]
+    assert(
+      value?.type === 'projectValue' &&
+        copied?.type === 'projectValue' &&
+        func?.type === 'projectFunctionReturns',
+    )
+    assert.deepEqual(value.observed, { found: true, value: 7 })
+    assert.deepEqual(copied.observed, { found: true, value: 0 })
+    const recipe = StudioPythonPlaytestRecipeSchema.parse({
+      version: 1,
+      mission: true,
+      capture: false,
+      observeMs: 250,
+    })
+    const execution = await verifyStudioPythonPlaytestReport(raw.report, current.snapshot, recipe)
+    assert.equal(execution.status, 'passed')
+    assert(execution.stopped)
+    const plan = await preparePythonProjectExecution(
+      {
+        projectId: current.snapshot.projectId,
+        revision: current.snapshot.revision,
+        runtimeManifestSha256: selection.manifestSha256,
+        runId: execution.runId,
+      },
+      [
+        {
+          id: 'sum',
+          rule: {
+            type: 'functionReturns',
+            name: 'somar',
+            cases: [
+              { args: [2, 3], expected: 5 },
+              { args: [-1, 1], expected: 0 },
+            ],
+          },
+        },
+      ],
+    )
+    const verdict = judgePythonProjectExecution(plan, {
+      version: 1,
+      identity: plan.identity,
+      observations: [
+        { type: 'functionReturns', id: func.id, cases: func.cases, missing: func.missing },
+      ],
+    })
+    assert.equal(verdict[0]?.passed, !wrong)
+    const row = {
+      namespaceProbeBridge: true,
+      source: process.env.SOURCE_SHA,
+      sdk: build.hash,
+      wrongRuntimeFunction: wrong,
+      mappedFunction: mapped.name,
+      mappedVariable: variable.name,
+      observations: 3,
+      passed: verdict[0]?.passed,
+      sourceCompilerStopped: compiled.confirmed(),
+      sdkCuratorStopped: own.confirmed(),
+      stopped: execution.stopped,
+    }
+    rows.push(row)
+    await writeFile(path.join(directory, 'receipt.json'), JSON.stringify(row))
+    console.log(JSON.stringify(row))
+  } finally {
+    clearTimeout(deadline)
+    await command(['docker', 'rm', '-f', container])
+  }
+}
+assert.deepEqual(
+  rows.map((row) => row.passed),
+  [true, false],
+)
+console.log(
+  JSON.stringify({
+    namespaceProbeBridge: true,
+    observations: 6,
+    hostVerdicts: [true, false],
+    protectedProgramsExecuted: false,
+  }),
+)

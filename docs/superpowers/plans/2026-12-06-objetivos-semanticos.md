@@ -1774,3 +1774,31 @@ compatíveis e união de imports em menos arranques exigem evidência própria; 
 extrapolar esta otimização exata. Depois: critérios de todos os cursos, backup/CAS,
 reconciliação, desempenho público/meta15s, integração e QA da fonte atual das duas
 stagings; só então promover o motor completo. Sem fallback nominal.
+
+
+#### Lote em andamento — endereços executáveis a partir do namespace (10/12/2026)
+
+Conectar os candidatos privados às sondas de instâncias JÁ existentes, sem importar
+novamente módulos nem executar referências privadas. Uma cópia de valor é observada
+no seu storage, não no módulo de origem. Trace opcional na mesma travessia O(path)
+do namespace, sem alterar lookup comum nem multiplicar consultas por prefixo.
+
+- [x] Core: receitas estritas de valor/função(só argumentos, sem esperados/endereços
+  externos), preparo em lote, snapshot/SDK original conferidos e SHA de cada dono.
+  Exigir a capacidade `python-project-module-probes-v1` DO SDK DE EXECUÇÃO, não do
+  compilador. Rejeitar SDK/namespace/objetos no meio do endereço, módulos finais,
+  caminhos ausentes e origens inconclusivas como indisponibilidade técnica.
+- [x] Members: receita opcional nas consultas, metadata original verificada/cercada,
+  um preparo por lote, sondas incluídas no digest do mapeamento e na atestação atual.
+  Fluxo sem receita preservado; nenhuma rota de execução/avaliação ativada.
+- [ ] QA remota de contratos/tipos, grafos nativos, perfil gerado e imagem exata.
+- [ ] Prova real: compilar3 snapshots, curar só SDK, mapear somar→juntar e saldo→moeda,
+  gerar endereços e observar programa original. Conferir valor mutado7 vs cópia0;
+  aceitar soma correta e recusar comportamento errado após troca da função em runtime.
+  Somente o learner pode ser materializado/executado no observador; referências têm
+  sentinelas e são compiladas apenas. Amarrar julgamento ao runId real verificado.
+
+Este lote prepara sondas e qualifica a ligação dos componentes. Não conclui matching
+entre arquivos renomeados/APIs/SDKs diferentes, caminhos de objetos/sprites/injeções
+posteriores, conceitos/fluxos locais nem o avaliador integrado de todos os destinos.
+Critérios/migração/desempenho público/meta15s e integração das stagings continuam gates.
