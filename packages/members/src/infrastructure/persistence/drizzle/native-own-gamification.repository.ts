@@ -99,6 +99,9 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     const owner = learningSubjectCoordinates(context.identity),
       audience = learningAudience(context.identity.kind)
     await budget()
+    // Histórico conta todo evento; órfão é só valor sem o perfil (XP com valor, moeda ou missão
+    // resgatada). O perfil nasce com o primeiro XP de valor ou a primeira moeda; o marco de XP zero
+    // e a medalha são gravados sem ele. É a mesma regra do `orphan_ledger` da revisão da Jornada.
     const [row] = await tx.execute<{
       historical: boolean
       divergent: boolean

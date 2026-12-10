@@ -1,0 +1,18 @@
+{
+  "rows": 240,
+  "samples": 3,
+  "equivalent": true,
+  "bytesBefore": 26250468,
+  "bytesAfter": 14676801,
+  "beforeMs": [
+    662.1,
+    414.48,
+    421.61
+  ],
+  "afterMs": [
+    217.57,
+    258.41,
+    258.74
+  ],
+  "note": "Leitura em RR readonly, no container Members de staging; inclui SQL, transporte ao container e compara\u00e7\u00e3o. Sem carga concorrente induzida; n\u00e3o mede percentis de usu\u00e1rios."
+}

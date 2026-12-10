@@ -18,7 +18,14 @@
   (`CREATION_REOPEN_REQUIRED`, `CREATION_SOURCE_MIGRATING`, fora do ar) depois do aviso
   `canonical_subject` dá 503, nunca a cópia V1; depois do 404 do V1, vale o 404. Sessão sem ator
   da entrega (suporte, crachá) não lê o canônico (403). `SAVED_PROJECT_SOURCE_PENDING` não sai
-  mais. `NativeCreationReferenceError` (`server/native-creation-download.ts`) distingue a cópia
+  mais.
+- Revisão da 6.4b (10/12/2026): a sessão sem ator da entrega (suporte, inclusive em modo de
+  escrita, crachá, sem SID regular) recebe 403 antes de qualquer leitura, nos dois caminhos (antes,
+  em `legacy`/`migrating`, o suporte abria a cópia V1). A pausa da virada no canônico
+  (`CREATION_SOURCE_MIGRATING`) dá 503 com o código e o `retry-after` da virada nos dois caminhos,
+  nunca o 404 do V1. As recusas da pessoa ou da cópia (401, 403, 410, 429 e 409
+  `STUDIO_STORAGE_PROTOCOL_REQUIRED`) seguem com o status e o código do Members
+  (`CANONICAL_REFUSALS_AS_GIVEN`); só o resto vira 503 `SERVICE_UNAVAILABLE`. `NativeCreationReferenceError` (`server/native-creation-download.ts`) distingue a cópia
   que não confere (409) da leitura que expirou (503).
 - `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
 - A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
