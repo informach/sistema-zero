@@ -156,10 +156,17 @@ describe('6.6: registro assinado dos nós', () => {
         eth0: [v6('fd12:aa::5'), v6('fe80::1')],
       }),
     ).toBe('http://[fd12:aa::5]:3019')
-    expect(() =>
+    // IPv4 e IPv6 privados juntos: vale o da rede privada IPv6 (a do Railway).
+    expect(
       advertisedNodeAddress('auto', 3019, false, {
         eth0: [v4('10.0.0.1'), v6('fd12::5')],
       }),
+    ).toBe('http://[fd12::5]:3019')
+    expect(advertisedNodeAddress('auto', 3019, false, { eth0: [v4('10.0.0.1')] })).toBe(
+      'http://10.0.0.1:3019',
+    )
+    expect(() =>
+      advertisedNodeAddress('auto', 3019, false, { eth0: [v6('fd12::5'), v6('fd12::6')] }),
     ).toThrow('2 IPs privados')
     expect(() => advertisedNodeAddress('auto', 3019, false, {})).toThrow('0 IPs privados')
     expect(() => advertisedNodeAddress('http://8.8.8.8:3019', 3019, false)).toThrow()

@@ -149,9 +149,10 @@ export function trustedNodeAddress(raw: string, allowLoopback: boolean): string 
 }
 
 /**
- * O endereço que este processo anuncia. `auto`: o único IP privado das interfaces do contêiner
- * (a rede privada do Railway dá um por réplica); mais de um, ou nenhum, recusa (configure o
- * endereço explícito). Outro valor: o próprio endereço, conferido.
+ * O endereço que este processo anuncia. `auto`: o IP privado das interfaces do contêiner (a rede
+ * privada do Railway dá um por réplica). Vale o único IPv6 de rede privada (ULA, `fd…`); sem ele,
+ * o único IPv4 privado. Mais de um da mesma família, ou nenhum, recusa (configure o endereço
+ * explícito). Outro valor: o próprio endereço, conferido.
  */
 export function advertisedNodeAddress(
   setting: string,
@@ -164,16 +165,22 @@ export function advertisedNodeAddress(
     if (!address) throw new Error('MP_NODE_ADDRESS precisa ser http://<IP privado>:<porta>.')
     return address
   }
-  const candidates = Object.values(interfaces)
-    .flatMap((list) => list ?? [])
-    .filter((item) => !item.internal && privateAddress(item.address, false))
-    .map((item) => item.address)
-  const unique = [...new Set(candidates)]
-  if (unique.length !== 1)
+  const candidates = [
+    ...new Set(
+      Object.values(interfaces)
+        .flatMap((list) => list ?? [])
+        .filter((item) => !item.internal && privateAddress(item.address, false))
+        .map((item) => item.address),
+    ),
+  ]
+  const v6 = candidates.filter((ip) => isIP(ip) === 6)
+  const v4 = candidates.filter((ip) => isIP(ip) === 4)
+  const chosen = v6.length ? v6 : v4
+  if (chosen.length !== 1)
     throw new Error(
-      `MP_NODE_ADDRESS=auto achou ${unique.length} IPs privados; configure o endereço explícito.`,
+      `MP_NODE_ADDRESS=auto achou ${chosen.length} IPs privados da mesma família; configure o endereço explícito.`,
     )
-  const [ip] = unique as [string]
+  const [ip] = chosen as [string]
   return `http://${isIP(ip) === 6 ? `[${ip}]` : ip}:${port}`
 }
 
