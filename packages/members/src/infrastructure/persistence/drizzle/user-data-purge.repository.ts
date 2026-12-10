@@ -69,6 +69,7 @@ import {
   parentControls,
   parentReportPrefs,
   parentReportsSent,
+  pensaBoards,
   pensaExecutionEvents,
   pensaOperations,
   pensaProjectMembers,
@@ -534,6 +535,11 @@ export class DrizzleUserDataPurgeRepository
             eq(learningPreferences.subjectKind, 'adult_account'),
             eq(learningPreferences.subjectId, accountId),
           ),
+        )
+      await tx
+        .delete(pensaBoards)
+        .where(
+          and(eq(pensaBoards.subjectKind, 'adult_account'), eq(pensaBoards.subjectId, accountId)),
         )
       // "Minha lista" (Família 1.8): só o namespace adulto explícito, como as preferências.
       await tx

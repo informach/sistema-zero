@@ -287,16 +287,50 @@ export async function readAccessGrantEvidence(
   return readGrantEvidenceRows(executor, selection.profileId, selection.resource, beforeSql)
 }
 
-/** Sem recurso (`null`), lê o inventário inteiro do perfil; com recurso, só o que o cobre. */
+/** Consulta em lote, com a mesma régua/decodificação de fontes, sem um SELECT por perfil. */
+export async function readProfileGrantEvidenceBatchOn(
+  executor: Database | AccessSourceTransaction,
+  profileIds: readonly string[],
+  beforeSql: () => Promise<void>,
+) {
+  const ids = [...new Set(profileIds.map((id) => IdentityUuidSchema.parse(id)))]
+  if (ids.length > 200) throw new Error('Lote de concessões excedido.')
+  const rows = await readGrantEvidenceBatchRows(executor, ids, null, beforeSql)
+  const result = new Map(
+    ids.map((id) => [
+      id,
+      [] as import('../../../domain/access-rights/access-facts').GrantEvidence[],
+    ]),
+  )
+  for (const row of rows) result.get(row.profileId)!.push(row.evidence)
+  if (rows.length >= ids.length * 1001 || [...result.values()].some((items) => items.length > 1000))
+    throw new Error('Inventário de concessões incompleto.')
+  return result
+}
 async function readGrantEvidenceRows(
   executor: Database | AccessSourceTransaction,
   profileId: string,
   resource: AccessSelection['resource'] | null,
   beforeSql: () => Promise<void> = async () => {},
 ) {
+  return (await readGrantEvidenceBatchRows(executor, [profileId], resource, beforeSql)).map(
+    (row) => row.evidence,
+  )
+}
+
+/** Sem recurso (`null`), lê o inventário inteiro do perfil; com recurso, só o que o cobre. */
+async function readGrantEvidenceBatchRows(
+  executor: Database | AccessSourceTransaction,
+  profileIds: readonly string[],
+  resource: AccessSelection['resource'] | null,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  if (!profileIds.length) return []
+  const targetProfile = sql<string>`grant_targets.profile_id`
   await beforeSql()
   const rows = await executor
     .select({
+      targetProfileId: targetProfile,
       grant: accessGrants,
       source: accessGrantSources,
       allocation: profileAllocations,
@@ -311,6 +345,13 @@ async function readGrantEvidenceRows(
         )`,
     })
     .from(accessGrants)
+    .innerJoin(
+      sql`(select unnest(array[${sql.join(
+        profileIds.map((id) => sql`${id}::uuid`),
+        sql`, `,
+      )}]::uuid[]) as profile_id) grant_targets`,
+      sql`true`,
+    )
     .innerJoin(
       accessGrantSources,
       and(
@@ -327,7 +368,7 @@ async function readGrantEvidenceRows(
       and(
         eq(profileAllocations.sourceKind, accessGrants.sourceKind),
         eq(profileAllocations.sourceId, accessGrants.sourceId),
-        eq(profileAllocations.profileId, profileId),
+        eq(profileAllocations.profileId, targetProfile),
         eq(profileAllocations.state, 'active'),
       ),
     )
@@ -343,7 +384,7 @@ async function readGrantEvidenceRows(
         or(
           and(
             eq(accessGrants.beneficiaryKind, 'profile'),
-            eq(accessGrants.beneficiaryId, profileId),
+            eq(accessGrants.beneficiaryId, targetProfile),
           ),
           isNotNull(profileAllocations.id),
         ),
@@ -353,52 +394,57 @@ async function readGrantEvidenceRows(
         ),
       ),
     )
-    .limit(1_001)
-  return rows.map(({ grant, source, allocation, legacy, continuityLegacyCurrent }) => {
-    const legacyCurrent =
-      source.kind !== 'legacy' ||
-      (legacy !== null &&
-        source.legacyEntitlementVersion !== null &&
-        legacy.version === source.legacyEntitlementVersion &&
-        (legacy.status !== 'revoked' || source.state === 'revoked'))
-    const beneficiary =
-      grant.beneficiaryKind === 'profile'
-        ? { kind: 'profile', profileId: grant.beneficiaryId }
-        : grant.beneficiaryKind === 'family'
-          ? { kind: 'family', familyId: grant.beneficiaryId }
-          : { kind: 'institution', institutionId: grant.beneficiaryId }
-    return GrantEvidenceSchema.parse({
-      grant: AccessGrantSchema.parse({
-        id: grant.id,
-        beneficiary,
-        source: { kind: grant.sourceKind, id: grant.sourceId, version: grant.sourceVersion },
-        resource: grant.resource,
-        actions: grant.actions,
-        startsAt: grant.startsAt.toISOString(),
-        endsAt: grant.endsAt?.toISOString() ?? null,
-        policyVersion: grant.policyVersion,
-        status: grant.status,
-      }),
-      source: {
-        kind: source.kind,
-        id: source.id,
-        version: source.version,
-        state: legacyCurrent && continuityLegacyCurrent ? source.state : 'unavailable',
-      },
-      allocation: allocation
-        ? {
-            grantId: grant.id,
-            profileId: allocation.profileId,
-            owner:
-              allocation.beneficiaryKind === 'family'
-                ? { kind: 'family', familyId: allocation.beneficiaryId }
-                : { kind: 'institution', institutionId: allocation.beneficiaryId },
-            version: allocation.version,
-            state: allocation.state,
-            startsAt: allocation.startsAt.toISOString(),
-            endsAt: allocation.endsAt?.toISOString() ?? null,
-          }
-        : null,
-    })
-  })
+    .limit(1_001 * profileIds.length)
+  return rows.map(
+    ({ targetProfileId, grant, source, allocation, legacy, continuityLegacyCurrent }) => {
+      const legacyCurrent =
+        source.kind !== 'legacy' ||
+        (legacy !== null &&
+          source.legacyEntitlementVersion !== null &&
+          legacy.version === source.legacyEntitlementVersion &&
+          (legacy.status !== 'revoked' || source.state === 'revoked'))
+      const beneficiary =
+        grant.beneficiaryKind === 'profile'
+          ? { kind: 'profile', profileId: grant.beneficiaryId }
+          : grant.beneficiaryKind === 'family'
+            ? { kind: 'family', familyId: grant.beneficiaryId }
+            : { kind: 'institution', institutionId: grant.beneficiaryId }
+      return {
+        profileId: targetProfileId,
+        evidence: GrantEvidenceSchema.parse({
+          grant: AccessGrantSchema.parse({
+            id: grant.id,
+            beneficiary,
+            source: { kind: grant.sourceKind, id: grant.sourceId, version: grant.sourceVersion },
+            resource: grant.resource,
+            actions: grant.actions,
+            startsAt: grant.startsAt.toISOString(),
+            endsAt: grant.endsAt?.toISOString() ?? null,
+            policyVersion: grant.policyVersion,
+            status: grant.status,
+          }),
+          source: {
+            kind: source.kind,
+            id: source.id,
+            version: source.version,
+            state: legacyCurrent && continuityLegacyCurrent ? source.state : 'unavailable',
+          },
+          allocation: allocation
+            ? {
+                grantId: grant.id,
+                profileId: allocation.profileId,
+                owner:
+                  allocation.beneficiaryKind === 'family'
+                    ? { kind: 'family', familyId: allocation.beneficiaryId }
+                    : { kind: 'institution', institutionId: allocation.beneficiaryId },
+                version: allocation.version,
+                state: allocation.state,
+                startsAt: allocation.startsAt.toISOString(),
+                endsAt: allocation.endsAt?.toISOString() ?? null,
+              }
+            : null,
+        }),
+      }
+    },
+  )
 }

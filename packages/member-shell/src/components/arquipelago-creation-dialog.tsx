@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { Button } from '@sistemazero/ui/button'
 import { ArrowLeft, Box, Code2, Loader2, Palette, TriangleAlert } from 'lucide-react'
@@ -54,6 +55,7 @@ export function ArquipelagoCreationDialog({
   ferramenta,
   viewerId,
   audience,
+  band,
   studioAvailable,
   narrationEnabled,
   toolAccess,
@@ -65,6 +67,7 @@ export function ArquipelagoCreationDialog({
   ferramenta: 'pinta' | 'molda' | 'estudio'
   viewerId: string
   audience: 'kids' | 'adult'
+  band?: AgeBand | null
   studioAvailable: boolean
   narrationEnabled: boolean
   toolAccess: MoldaToolAccess | null
@@ -224,6 +227,7 @@ export function ArquipelagoCreationDialog({
           >
             {ferramenta === 'pinta' ? (
               <PintaClient
+                band={band}
                 viewerId={viewerId}
                 audience={audience}
                 studioAvailable={studioAvailable}
@@ -234,6 +238,7 @@ export function ArquipelagoCreationDialog({
               />
             ) : ferramenta === 'molda' ? (
               <MoldaClient
+                band={band}
                 viewerId={viewerId}
                 audience={audience}
                 studioAvailable={studioAvailable}

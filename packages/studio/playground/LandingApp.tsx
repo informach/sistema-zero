@@ -1,8 +1,13 @@
 import { ProjectList } from '@sistemazero/studio/project-list'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { studioEssentialPackage } from '../src/core/essentialPackages'
 import { DemoHostChrome, HOST_DEMO } from './hostChromeDemo'
-import { PLAYGROUND_DEMO_MISSION, PLAYGROUND_LESSON } from './initialQuery'
+import {
+  PLAYGROUND_DEMO_MISSION,
+  PLAYGROUND_LESSON,
+  PLAYGROUND_PEDAGOGICAL_BAND,
+} from './initialQuery'
 
 const EditorPlayground = lazy(async () => {
   const module = await import('./App')
@@ -59,8 +64,21 @@ export function LandingApp(): JSX.Element {
 
   const list = (
     <ProjectList
-      professional
-      showExamples
+      {...(PLAYGROUND_PEDAGOGICAL_BAND
+        ? {
+            professional: false,
+            showExamples: false,
+            allowedExtensions: [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId],
+            grantedBlockIds: studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.blocks,
+            extensionPresentation: {
+              offeredIds: [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId],
+              initialIds: [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId],
+              detail: 'initial' as const,
+            },
+          }
+        : {})}
+      professional={!PLAYGROUND_PEDAGOGICAL_BAND}
+      showExamples={!PLAYGROUND_PEDAGOGICAL_BAND}
       onOpenProject={(projectId) => {
         window.history.pushState(null, '', `/editor/${encodeURIComponent(projectId)}`)
         setEditorRequested(true)

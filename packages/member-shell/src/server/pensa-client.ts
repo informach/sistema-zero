@@ -65,6 +65,12 @@ export function createPensaClient(
   const publicProject = <T>(id: string, suffix = '', opts: CallOpts = {}) =>
     gw.gatewayFetch<T>(`${project(id)}${suffix}`, opts)
   return {
+    pensaBoardRequest(path: string, opts: CallOpts = {}) {
+      return gw.gatewayFetch<unknown>(
+        `/members/${audience === 'adult' ? 'adult/' : ''}pensa/boards${path}`,
+        opts,
+      )
+    },
     pensaListProjects(status: 'active' | 'archived' = 'active') {
       return gw.gatewayFetch<PensaProjectListItem[]>(
         `/members/${audience === 'adult' ? 'adult/' : ''}pensa/projects`,

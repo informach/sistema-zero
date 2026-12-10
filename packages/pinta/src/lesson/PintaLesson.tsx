@@ -1,3 +1,8 @@
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+  useCreatorPresentation,
+} from '@sistemazero/ui/creator-presentation'
 /** The lesson owns one complete drawing, isolated from the profile's personal gallery. */
 import type { JSX, Ref } from 'react'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
@@ -40,6 +45,8 @@ export interface PintaHandle {
   captureUnsavedDocument(): Promise<PintaLessonDocumentSnapshot | null>
 }
 interface LessonOptions {
+  presentation?: PintaHostAdapter['presentation']
+  presentationControls?: PintaHostAdapter['presentationControls']
   persistence?: 'none' | 'local' | PintaPersistence<PintaWorkshopAsset>
   onChange?: (asset: PintaAsset) => void
   onDocumentChange?: () => void
@@ -136,7 +143,13 @@ export function PintaLesson(props: PintaLessonProps): JSX.Element {
         error={initial === null ? COPY.gallery.lessonBrokenAsset : undefined}
       />
     )
-  return <LessonEditor {...props} persistence={input.persistence} initial={initial} />
+  return (
+    <CreatorPresentationProvider value={props.presentation ?? null}>
+      <CreatorPresentationActionsProvider value={props.presentationControls ?? null}>
+        <LessonEditor {...props} persistence={input.persistence} initial={initial} />
+      </CreatorPresentationActionsProvider>
+    </CreatorPresentationProvider>
+  )
 }
 
 function LessonEditor({
@@ -149,6 +162,7 @@ function LessonEditor({
   theme = 'light',
   handleRef,
 }: LessonOptions & { initial: InitialDocument }): JSX.Element {
+  const presentation = useCreatorPresentation()
   const [boot] = useState(() => {
     const resolved =
       persistence === 'local'
@@ -362,6 +376,7 @@ function LessonEditor({
   return (
     <div
       data-pinta-theme={theme}
+      data-creator-reduced-motion={presentation?.supports.reducedMotion || undefined}
       className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-pin-bg text-pin-text"
     >
       <PintaAppProvider value={context}>

@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
 // O CSS do Pinta (tokens + @theme que GERA as utilitárias pin-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — mesmo gotcha do
@@ -36,6 +37,7 @@ import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 import { sendPintaGameToStudio } from './send-pinta-game-to-studio'
+import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -76,6 +78,7 @@ type PintaResyncResult =
 export function PintaClient({
   viewerId,
   audience = 'kids',
+  band,
   creationSource,
   studioAvailable,
   narrationEnabled = false,
@@ -85,6 +88,7 @@ export function PintaClient({
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  band?: AgeBand | null
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   studioAvailable: boolean
@@ -106,6 +110,11 @@ export function PintaClient({
   )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
   // flag: o escopo vem do servidor (`PintaAccountSession`) e cobre também o Pinta do Arquipélago.
+  const { presentation, controls: presentationControls } = useCreatorPresentationState({
+    viewerId: viewerId ?? null,
+    tool: 'pinta',
+    band: band ?? (audience === 'adult' ? 'realizador' : null),
+  })
   const account = usePintaAccount(viewerId, audience)
   const source = creationSourceFromServer(creationSource)
   const localNamespace = creatorStorageNamespace(viewerId, audience)
@@ -305,6 +314,8 @@ export function PintaClient({
     const taskSession = missionSession
     return {
       theme,
+      presentation,
+      presentationControls,
       ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
@@ -374,6 +385,8 @@ export function PintaClient({
     // ⚠️ `theme` saiu do dep array: virou constante (sem tema escuro nesta plataforma).
   }, [
     stableAllowTools,
+    presentation,
+    presentationControls,
     studioAvailable,
     router,
     handoff,

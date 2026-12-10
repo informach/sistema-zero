@@ -1,6 +1,18 @@
-import { PensaApp, type PensaHostAdapter, PensaHostChromeProvider } from '@sistemazero/pensa'
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import {
+  PensaApp,
+  PensaBoardApp,
+  type PensaHostAdapter,
+  PensaHostChromeProvider,
+} from '@sistemazero/pensa'
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import { StrictMode, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
+import { createBoardPlaygroundTransport } from './board-server'
 import { createProjectServer, type PlaygroundScene } from './project-server'
 import './styles.css'
 
@@ -29,7 +41,18 @@ const PROJECT_SCENES: PlaygroundScene[] = [
  */
 function Playground() {
   const [notice, setNotice] = useState('')
-  const transport = useMemo(() => createProjectServer({ scene }), [])
+  const band = AgeBandSchema.safeParse(params.get('faixa'))
+  const { presentation, controls } = usePlaygroundCreatorPresentation(
+    'pensa',
+    band.success ? band.data : null,
+  )
+  const transport = useMemo(
+    () =>
+      params.has('faixa')
+        ? createBoardPlaygroundTransport(params.get('faixa') ?? 'unknown')
+        : createProjectServer({ scene }),
+    [],
+  )
   const adapter = useMemo<PensaHostAdapter>(
     () => ({
       transport,
@@ -93,7 +116,19 @@ function Playground() {
           <span>Meu espaço</span>
         </aside>
         <div className="pg-app">
-          <PensaApp adapter={adapter} initialProjectId={initialProjectId} />
+          {params.has('faixa') ? (
+            <CreatorPresentationProvider value={presentation}>
+              <CreatorPresentationActionsProvider value={controls}>
+                <PensaBoardApp
+                  adapter={adapter}
+                  presentation={presentation}
+                  aiAllowed={band.success && !['faisca', 'explorador'].includes(band.data)}
+                />
+              </CreatorPresentationActionsProvider>
+            </CreatorPresentationProvider>
+          ) : (
+            <PensaApp adapter={adapter} initialProjectId={initialProjectId} />
+          )}
         </div>
       </div>
       <p role="status" className="pensa-playground-notice">

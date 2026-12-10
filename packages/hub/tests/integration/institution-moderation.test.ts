@@ -4,7 +4,7 @@ import {
   adminHeaders,
   buildApp,
   jsonRequest,
-  publishStudioRequest,
+  publishApprovedStudioRequest,
   studentHeaders,
 } from '../helpers'
 import {
@@ -38,6 +38,7 @@ describe('ninguém modera o mural contido da instituição; a equipe segue moder
   let commentA: string
   let threadB: string
   let creatorsPost: string
+  let actionsBefore: number
 
   beforeEach(async () => {
     ctx = buildApp()
@@ -65,7 +66,7 @@ describe('ninguém modera o mural contido da instituição; a equipe segue moder
       author.accountId,
       new Set(['estudio-completo', 'mural-dos-criadores']),
     )
-    const published = await publishStudioRequest(
+    const published = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: author.headers,
@@ -82,6 +83,7 @@ describe('ninguém modera o mural contido da instituição; a equipe segue moder
     )
     expect(published.status).toBe(200)
     creatorsPost = (await json<{ thread: { id: string } }>(published)).thread.id
+    actionsBefore = ctx.moderationRepo.actions.length
   })
 
   const staff = (links: string, extra: Record<string, string> = {}) =>
@@ -134,7 +136,7 @@ describe('ninguém modera o mural contido da instituição; a equipe segue moder
     ])
     expect(wallSnapshot(ctx)).toBe(before)
     expect(ctx.moderationRepo.marks.size).toBe(0)
-    expect(ctx.moderationRepo.actions).toHaveLength(0)
+    expect(ctx.moderationRepo.actions).toHaveLength(actionsBefore)
     expect(ctx.moderationRepo.reports.map((r) => r.status)).toEqual(['open'])
     expect(ctx.members.moderationMessages).toEqual([])
   })

@@ -4,8 +4,8 @@
  * trilha seguinte (mesma área, faixa seguinte), de onde saem os desafios da faixa dela.
  *
  * - Faixa nula = trilha livre ("Para todas as idades"): aparece em qualquer faixa.
- * - O público (`kids`/`adult`) diz em que aplicativo a trilha aparece. A faixa Realizador é dos
- *   adultos; as outras, das crianças; a livre existe nos dois.
+ * - O público (`kids`/`adult`) diz em que aplicativo a trilha aparece. Realizador também pode aparecer no Kids;
+ *   o público permanece explícito, sem converter identidade ou dados; a livre existe nos dois.
  * - A trilha guarda só a referência dos itens: um curso, um progresso, em todas as trilhas em que
  *   aparecer.
  */
@@ -80,7 +80,7 @@ export const BandTrackItemsSchema = z
     BAND_TRACK_MESSAGES.duplicate,
   )
 
-/** A faixa combina com o público: Realizador só nos adultos; as das crianças, só no Kids. */
+/** O público adulto conserva Realizador; Kids também acolhe Realizador. */
 export function bandTrackAudienceIssue(
   audience: BandTrackAudience,
   band: AgeBand | null,
@@ -88,8 +88,6 @@ export function bandTrackAudienceIssue(
   if (band === null) return null
   if (audience === 'adult' && band !== 'realizador')
     return 'As trilhas dos adultos ficam na faixa Realizador (ou são livres).'
-  if (audience === 'kids' && band === 'realizador')
-    return 'A faixa Realizador é dos adultos: escolha uma faixa das crianças.'
   return null
 }
 
@@ -195,6 +193,8 @@ export interface BandTrackMatrixView {
     readonly id: string
     readonly title: string
     readonly ageBand: AgeBand | null
+    /** Aplicativos em que o conteúdo pode entrar; a faixa Realizador não os determina. */
+    readonly audiences?: readonly BandTrackAudience[]
   }[]
 }
 

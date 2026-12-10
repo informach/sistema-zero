@@ -93,6 +93,8 @@ export class SpaceAdminService {
     const existing = await this.repo.findSpaceById(id)
     if (!existing) throw new SpaceNotFoundError()
     assertNotInstitutionWall(existing)
+    if (fields.audience !== undefined && fields.audience !== existing.audience)
+      throw new ValidationError('O público de um espaço existente é fixo.')
     const merged = { ...existing, ...fields, version: expectedVersion }
     assertAccessCoherent(merged.accessConfig)
     const ok = await this.repo.updateSpace(merged)

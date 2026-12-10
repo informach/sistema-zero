@@ -8,7 +8,11 @@ type App = ReturnType<typeof buildApp>['app']
 const readJson = (r: Response): Promise<any> => r.json()
 
 const getPublic = (app: App, id: string) =>
-  app.handle(new Request(`http://localhost/members/profiles/${id}/public?audience=kids`))
+  app.handle(
+    new Request(`http://localhost/members/profiles/${id}/public?audience=kids`, {
+      headers: { 'x-auth-user-id': TARGET, 'x-auth-account-id': ACCOUNT },
+    }),
+  )
 
 const completeAsTarget = (app: App, lessonId: string) =>
   app.handle(
@@ -26,7 +30,7 @@ function publicFixture() {
 }
 
 describe('Perfil público (GET /members/profiles/:id/public)', () => {
-  test('xp + conquistas QUE TEM (não o catálogo) + avatar default + ranking; quarto null', async () => {
+  test('xp + conquistas QUE TEM + avatar default; sem posição pública na fixture legada', async () => {
     const { app, courses, entitlements } = publicFixture()
     const course = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     grantLifetime(entitlements, { userId: ACCOUNT, courseRef: course.slug })
@@ -38,7 +42,7 @@ describe('Perfil público (GET /members/profiles/:id/public)', () => {
     expect(body.xp).toBe(10)
     // SÓ a conquista conquistada (≠ do /gamification/me, que traz o catálogo inteiro).
     expect(body.badges.map((b: { slug: string }) => b.slug)).toEqual(['first-lesson'])
-    expect(body.ranking).toEqual({ position: 1, totalStudents: 1 })
+    expect(body.ranking).toBeNull()
     // Avatar 3D: nunca configurado → default grátis preenchido (slot = {asset, color?}).
     expect(body.avatar.style).toBe('cute-v1')
     expect(body.avatar.slots.corpo).toBeDefined()
@@ -55,7 +59,7 @@ describe('Perfil público (GET /members/profiles/:id/public)', () => {
     expect(body.room).toBeNull()
   })
 
-  test('jogos publicados no Mural vêm do hub (com capa e link de jogar)', async () => {
+  test('o perfil Kids não usa a lista legada do Mural: o portfólio tem paginação própria', async () => {
     const { app, hubGamesByAuthor } = publicFixture()
     hubGamesByAuthor.set(TARGET, [
       {
@@ -67,15 +71,7 @@ describe('Perfil público (GET /members/profiles/:id/public)', () => {
       { title: 'Dino', playId: null, coverUrl: null, publishedAt: '2026-07-19T00:00:00.000Z' },
     ])
     const body = await readJson(await getPublic(app, TARGET))
-    expect(body.games).toEqual([
-      {
-        title: 'Nave',
-        playId: 'play-1',
-        coverUrl: 'https://cdn/x.webp',
-        publishedAt: '2026-07-20T00:00:00.000Z',
-      },
-      { title: 'Dino', playId: null, coverUrl: null, publishedAt: '2026-07-19T00:00:00.000Z' },
-    ])
+    expect(body.games).toEqual([])
   })
 
   test('hub indisponível → games vazio (best-effort, não derruba o perfil)', async () => {

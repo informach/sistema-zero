@@ -6,6 +6,31 @@ import { ProfileForm } from '../src/components/familia/parents/profile-managemen
 
 afterEach(() => setSystemTime())
 
+it('permite criar o perfil de um aluno de 24 anos completos', () => {
+  setSystemTime(new Date('2026-12-10T12:00:00Z'))
+  const onSave = mock(() => {})
+  const { container } = render(
+    <ProfileForm
+      editing={{ mode: 'create' }}
+      busy={false}
+      onCancel={() => {}}
+      onSave={onSave}
+      onArchive={() => {}}
+    />,
+  )
+  fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Alex' } })
+  fireEvent.change(screen.getByLabelText('Nome completo da criança'), {
+    target: { value: 'Alex Silva' },
+  })
+  fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
+    target: { value: '2002-12-10' },
+  })
+  const form = container.querySelector('form')
+  if (!form) throw new Error('Formulário ausente')
+  fireEvent.submit(form)
+  expect(onSave).toHaveBeenCalledTimes(1)
+})
+
 describe('formulário do primeiro perfil', () => {
   it('usa o dia civil de São Paulo na virada UTC', () => {
     setSystemTime(new Date('2026-08-16T00:30:00.000Z'))
@@ -136,7 +161,7 @@ describe('formulário do primeiro perfil', () => {
 
     expect(onSave).not.toHaveBeenCalled()
     expect(screen.getByRole('alert').textContent).toContain(
-      'Esta comunidade é para crianças menores de 18 anos.',
+      'Novos alunos podem entrar no Kids até os 24 anos completos.',
     )
     expect(screen.getByRole('button', { name: 'Salvar' }).hasAttribute('disabled')).toBe(true)
   })
@@ -174,7 +199,7 @@ describe('formulário do primeiro perfil', () => {
     expect(onSave).not.toHaveBeenCalled()
     const alert = screen.getByRole('alert').textContent ?? ''
     expect(alert).toContain(
-      'A plataforma só aceita datas de quem tem menos de 18 anos. O perfil continua funcionando.',
+      'Novos cadastros no Kids vão até os 24 anos completos. O perfil existente continua funcionando.',
     )
     expect(alert).not.toContain('crianças')
     expect(screen.getByRole('button', { name: 'Arquivar perfil' })).toBeTruthy()

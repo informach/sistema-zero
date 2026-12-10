@@ -61,6 +61,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   INVALID_MODERATION_STATE: 409,
   DUPLICATE_SLUG: 409,
   CONCURRENCY_CONFLICT: 409,
+  MURAL_BAND_CHANGED: 409,
   // O mural de cada instituição (lote 17).
   WALL_CLOSED: 403,
   // P1-14: escolha do responsável sobre publicar criações nos espaços do Sistema Zero.

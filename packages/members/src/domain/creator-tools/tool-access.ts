@@ -39,7 +39,7 @@ export interface LearnerToolsRepository {
 
 /**
  * Lote FA: o portão das ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha
- * ganhado). Recusa com 403 a ferramenta que o adulto não tem; a equipe (`privileged`) tem todas.
+ * ganhado). Recusa com 403 a ferramenta que o adulto não tem. Equipe segue a mesma política.
  */
 export interface AdultToolGate {
   assert(userId: string, capability: CreatorCapability, privileged?: boolean): Promise<void>

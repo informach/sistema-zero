@@ -13,14 +13,23 @@ export function createCurrentLearningActorHttpGateway(options: {
   baseUrl: string | undefined
   internalToken: string | undefined
   clock: () => Date
+  /** Fresh Auth proof for commerce only; child role and learning identity stay unchanged. */
+  includeTeamAccess?: true
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
 }): CurrentLearningActorAuthority {
   return {
-    async resolve(input: LearningDeliveryActor) {
-      const capture = beginCurrentLearningActor(input, options.clock, randomUUID(), {
-          denied: AccessDeniedError,
-          unavailable: LearningIdentityUnavailableError,
-        }),
+    async resolve(input: LearningDeliveryActor, signal?: AbortSignal) {
+      const capture = beginCurrentLearningActor(
+          input,
+          options.clock,
+          randomUUID(),
+          {
+            denied: AccessDeniedError,
+            unavailable: LearningIdentityUnavailableError,
+          },
+          undefined,
+          { includeTeamAccess: options.includeTeamAccess },
+        ),
         actor = capture.actor
       const aborted = new AbortController()
       const post = async (
@@ -30,6 +39,7 @@ export function createCurrentLearningActorHttpGateway(options: {
       ): Promise<unknown> => {
         try {
           capture.assertCurrent()
+          if (signal?.aborted) return capture.failUnavailable()
           if (!options.baseUrl?.trim() || !options.internalToken?.trim())
             return capture.failUnavailable()
           const url = new URL(path, options.baseUrl)
@@ -43,7 +53,11 @@ export function createCurrentLearningActorHttpGateway(options: {
               'x-internal-token': options.internalToken,
             },
             body: JSON.stringify(body),
-            signal: AbortSignal.any([aborted.signal, AbortSignal.timeout(capture.remainingMs)]),
+            signal: AbortSignal.any([
+              aborted.signal,
+              AbortSignal.timeout(capture.remainingMs),
+              ...(signal ? [signal] : []),
+            ]),
           })
           capture.assertCurrent()
           if (response.status !== 200) return capture.failUnavailable()
@@ -76,6 +90,7 @@ export function createCurrentLearningActorHttpGateway(options: {
           post('origin', '/auth/internal/learner-legacy-access-origin-v2', {
             purpose: 'learner_legacy_access_origin_v2',
             actor: actor.actor,
+            ...(options.includeTeamAccess ? { includeTeamAccess: true } : {}),
           }),
           post(
             'lifecycle',

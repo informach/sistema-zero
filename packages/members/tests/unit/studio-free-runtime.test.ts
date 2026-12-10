@@ -205,8 +205,8 @@ test('Turtle installation cannot grant itself; earned block owners gate discover
   f.state.blocks = []
   f.state.frozen = []
   const staff = { ...f.actor, privileged: true }
-  expect((await f.service.options(staff)).pythonGrantedExtensionIds).toEqual(['python-turtle'])
-  expect((await f.service.execute(staff, f.request)).blockIds).toEqual(['sz_py_pass', ...turtle])
+  await expect(f.service.options(staff)).rejects.toThrow('curso')
+  await expect(f.service.execute(staff, f.request)).rejects.toThrow('curso')
 })
 
 test('free Classic uses account ownership and profile achievement, without translating JS block IDs', async () => {
@@ -339,7 +339,7 @@ test('Classic refuses an approved intersection missing dependencies without expa
 test('an unrelated incomplete palette entry cannot block staff opening an existing Python project', async () => {
   const f = await setup('classic', undefined, undefined, ['sz_py_pass', 'sz_py_print'])
   f.state.owned = false
-  f.state.blocks = []
+  f.state.blocks = ['sz_py_pass']
   const staff = { ...f.actor, privileged: true }
   const before = f.policy.describe()
   const options = await f.service.options(staff)
@@ -355,7 +355,8 @@ test('an unrelated incomplete palette entry cannot block staff opening an existi
   ))
     expect(decision.blockIds).not.toContain(companion)
   expect(f.policy.describe()).toEqual(before)
-  expect(f.state.reads.every(({ port }) => port === 'staff-preview')).toBe(true)
+  expect(f.state.reads.some(({ port }) => port === 'tools')).toBe(true)
+  expect(f.state.reads.some(({ port }) => port === 'product')).toBe(false)
 })
 
 test('complete earned blocks remain usable while incomplete unearned companions are never granted', async () => {
@@ -493,13 +494,18 @@ test.each([
     'suporte',
   )
   await expect(f.service.options({ ...staff, readOnly: true })).rejects.toThrow('suporte')
-  // Staff inside a profile of its own account (Kids requires a profile) gets the same preview.
+  // A child profile keeps its real capabilities and repertoire; only payment is waived.
   f.state.reads.length = 0
   const ownProfile = { ...f.actor, privileged: true }
   expect(ownProfile.userId).not.toBe(ownProfile.accountId)
+  if (kind === 'pro') {
+    await expect(f.service.execute(ownProfile, f.request)).rejects.toThrow('faixa')
+    f.state.capabilities.push('pro')
+    f.state.reads.length = 0
+  }
   expect((await f.service.execute(ownProfile, f.request)).projectId).toBe(f.project.id)
   // Trilhas por faixa (T8): a equipe tem todas as ferramentas sem ler a Jornada.
-  expect(f.state.reads.map(({ port }) => port)).toEqual([])
+  expect(f.state.reads.map(({ port }) => port)).toEqual(['tools', 'palette', 'frozen'])
   await expect(f.service.execute({ ...ownProfile, readOnly: true }, f.request)).rejects.toThrow(
     'suporte',
   )

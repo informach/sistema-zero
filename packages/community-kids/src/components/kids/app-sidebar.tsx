@@ -1,6 +1,8 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
@@ -14,12 +16,12 @@ import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
-  NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
   navMatch,
   openGroupFor,
+  platformNavItems,
   visibleChildren,
   visibleNavItems,
 } from './nav'
@@ -167,6 +169,7 @@ export function AppSidebar({
   walls = null,
   parentAreaHref,
   bandLabel = null,
+  presentationBand = gamification?.platform?.presentationBand ?? null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -181,6 +184,7 @@ export function AppSidebar({
   parentAreaHref?: string
   /** O nome da faixa da criança (no cartão do menu). */
   bandLabel?: string | null
+  presentationBand?: AgeBand | null
 }) {
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
@@ -227,9 +231,10 @@ export function AppSidebar({
         aria-label="Navegação principal"
         className="mt-6 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain"
       >
-        {visibleNavItems(NAV_ITEMS, {
+        {visibleNavItems(platformNavItems(presentationBand), {
           arquipelagoLiberado,
           rankingShown: rankingShownFor(gamification),
+          walls,
         }).map((item) => {
           const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
@@ -248,8 +253,17 @@ export function AppSidebar({
       </nav>
 
       <div className={cn('flex flex-col gap-3.5 pt-4 pb-7', 'shrink-0')}>
+        {arquipelagoLiberado ? (
+          <Link
+            href="/arquipelago"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center px-3 font-semibold"
+          >
+            Arquipélago
+          </Link>
+        ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
-        <HelpShortcut variant="pill" />
+        <HelpShortcut variant="pill" label={kidsPlatformPresentation(presentationBand).helpLabel} />
         <RecadosBell variant="pill" />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu

@@ -348,31 +348,48 @@ export async function initializeEmptySubjectDomainOn(
 export type SubjectDomainPhysicalKey = Readonly<{
   physicalAudience: 'kids' | 'adult'
   userId: string
-  accountId: string
+  accountId: string | null
 }>
 /** Em lote na RR do chamador. Namespace vem da origem íntegra; audiência só confere compatibilidade depois. */
-export async function readSubjectDomainOriginsOn(
+export function readSubjectDomainOriginsOn(
   tx: Tx,
   keys: readonly SubjectDomainPhysicalKey[],
   beforeSql: () => Promise<void>,
+) {
+  return readDomainOriginsOn(tx, keys, beforeSql, 'gamification', false)
+}
+/** Decoração opcional: ausência de persona qualificada deixa avatar padrão, sem adotar dado legado. */
+export function readAvailablePersonaOriginsOn(
+  tx: Tx,
+  keys: readonly SubjectDomainPhysicalKey[],
+  beforeSql: () => Promise<void>,
+) {
+  return readDomainOriginsOn(tx, keys, beforeSql, 'persona', true)
+}
+async function readDomainOriginsOn(
+  tx: Tx,
+  keys: readonly SubjectDomainPhysicalKey[],
+  beforeSql: () => Promise<void>,
+  domain: SubjectDomain,
+  allowMissing: boolean,
 ) {
   if (keys.length > 200) throw new SubjectDomainOriginIntegrityError()
   if (!keys.length) return []
   const normalized = keys.map((key) => ({
       ...key,
       userId: IdentityUuidSchema.parse(key.userId),
-      accountId: IdentityUuidSchema.parse(key.accountId),
+      accountId:
+        key.accountId === null && key.physicalAudience === 'kids'
+          ? null
+          : IdentityUuidSchema.parse(key.accountId),
     })),
     ids = [...new Set(normalized.map((key) => key.userId))]
   await beforeSql()
   const rows = await query(tx).where(
-      and(
-        inArray(subjectDomainOrigins.subjectId, ids),
-        eq(subjectDomainOrigins.domain, 'gamification'),
-      ),
+      and(inArray(subjectDomainOrigins.subjectId, ids), eq(subjectDomainOrigins.domain, domain)),
     ),
     origins = rows.map(decode)
-  return normalized.map((key) => {
+  return normalized.flatMap((key) => {
     const matching = origins.filter((origin) => {
       const owner = learningSubjectCoordinates(origin.key.identity)
       return (
@@ -382,12 +399,18 @@ export async function readSubjectDomainOriginsOn(
       )
     })
     const [origin, extra] = matching
+    if (!origin && allowMissing) return []
     if (!origin || extra) throw new LearningSubjectClassificationRequiredError()
-    return {
-      key,
-      target: { identity: origin.key.identity, generationCreatedAt: origin.key.authCreatedAtUTC6 },
-      originHash: origin.originHash,
-      receiptRef: origin.receiptRef,
-    }
+    return [
+      {
+        key,
+        target: {
+          identity: origin.key.identity,
+          generationCreatedAt: origin.key.authCreatedAtUTC6,
+        },
+        originHash: origin.originHash,
+        receiptRef: origin.receiptRef,
+      },
+    ]
   })
 }

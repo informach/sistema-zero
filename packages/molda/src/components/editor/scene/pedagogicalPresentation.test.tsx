@@ -1,0 +1,86 @@
+import { expect, test } from 'bun:test'
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { COPY } from '../../../core/copy'
+import { structuredBytes } from '../../../core/structuredBytes'
+import { createDocumentEditorStore } from '../../../state/editorStore'
+import { animatedScene } from '../../../testing/sceneAnimation'
+import { sceneViewportProbe } from '../../../testing/sceneViewportProbe'
+import { MoldaToolAccessProvider } from '../../toolAccess'
+import { SceneWorkshop } from './SceneWorkshop'
+
+for (const band of AGE_BANDS) {
+  test(`${band}: apresentação conserva modelo, seleção e operações autorizadas`, async () => {
+    const source = animatedScene()
+    const editor = createDocumentEditorStore({
+      asset: source,
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+        <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+      </CreatorPresentationProvider>,
+    )
+    try {
+      await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+      fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+      const select = screen.getByRole('button', { name: COPY.scene.selectTool })
+      expect(select.textContent).toContain(COPY.scene.selectTool)
+      if (band === 'faisca') {
+        expect(select.style.minHeight).toBe('56px')
+        expect(screen.queryByRole('button', { name: COPY.scene.rotate }) === null).toBe(true)
+        fireEvent.click(screen.getByRole('button', { name: 'Mais ferramentas' }))
+      }
+      fireEvent.click(screen.getByRole('button', { name: COPY.scene.rotate }))
+      if (band === 'faisca') {
+        fireEvent.click(screen.getByRole('button', { name: 'Recolher ferramentas' }))
+        expect(
+          screen.getByRole('button', { name: COPY.scene.rotate }).getAttribute('aria-pressed'),
+        ).toBe('true')
+      }
+      expect(editor.getState().content).toBe(source)
+      expect(editor.getState().canUndo).toBe(false)
+      if (band === 'faisca' || band === 'explorador') {
+        expect(screen.queryByRole('button', { name: COPY.scene.torus }) === null).toBe(true)
+        fireEvent.click(screen.getByRole('button', { name: 'Mais formas' }))
+        fireEvent.click(screen.getByRole('button', { name: COPY.scene.torus }))
+        expect(editor.getState().canUndo).toBe(true)
+        act(() => editor.getState().undo())
+        expect(editor.getState().content.nodes).toEqual(source.nodes)
+      }
+    } finally {
+      view.unmount()
+      editor.getState().dispose()
+    }
+  })
+}
+
+test('descobrir opções não amplia famílias negadas', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+  })
+  const probe = sceneViewportProbe()
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'faisca')}>
+      <MoldaToolAccessProvider access={{ allow: [] }}>
+        <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+      </MoldaToolAccessProvider>
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    expect(screen.queryByRole('button', { name: 'Mais formas' }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.scene.rotate }) === null).toBe(true)
+    expect(editor.getState().canUndo).toBe(false)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})

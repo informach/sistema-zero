@@ -9,7 +9,12 @@ const authHeaders = {
   'content-type': 'application/json',
 }
 // Equipe interna (chave-mestra virtual) — ignora a trava.
-const staffHeaders = { ...authHeaders, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+const staffHeaders = {
+  ...authHeaders,
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
+}
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()

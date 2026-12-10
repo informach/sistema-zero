@@ -23,6 +23,7 @@ export default async function MoldaPage() {
     return <ToolNotice tool="molda" lock={toolLock('molda', state)} />
   return (
     <MoldaClient
+      band={state.tools.band}
       key={state.session.id}
       audience="adult"
       viewerId={state.session.id}

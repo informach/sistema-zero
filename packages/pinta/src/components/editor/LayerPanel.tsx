@@ -37,7 +37,16 @@ import {
 import { paintBitmap } from '../../pixel/render'
 import { AddDotButton, Button, ToolButton } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
-import { Eye, EyeOff, GripVertical, Lock, LockOpen, Trash2 } from '../ui/icons'
+import {
+  ChevronDown,
+  ChevronUp,
+  Eye,
+  EyeOff,
+  GripVertical,
+  Lock,
+  LockOpen,
+  Trash2,
+} from '../ui/icons'
 import { Panel } from '../ui/Panel'
 import { useToast } from '../ui/Toast'
 import { useEditor, useEditorStores, useSession } from './editorContext'
@@ -288,6 +297,26 @@ export function LayerPanel(): JSX.Element | null {
                   {layer.name}
                 </span>
               </button>
+              <span className="flex shrink-0 flex-col">
+                <button
+                  type="button"
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-pin-muted hover:bg-pin-border/40 disabled:opacity-40"
+                  aria-label={`Trazer para frente: ${layer.name}`}
+                  disabled={index === layered.layers.length - 1}
+                  onClick={() => move(layer, 1)}
+                >
+                  <ChevronUp aria-hidden="true" className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-pin-muted hover:bg-pin-border/40 disabled:opacity-40"
+                  aria-label={`Levar para trás: ${layer.name}`}
+                  disabled={index === 0}
+                  onClick={() => move(layer, -1)}
+                >
+                  <ChevronDown aria-hidden="true" className="size-4" />
+                </button>
+              </span>
               <button
                 type="button"
                 aria-label={`${COPY.layers.reorder}: ${layer.name}`}

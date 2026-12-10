@@ -100,12 +100,13 @@ const staffInProfile: P.PensaActor = {
   privileged: true,
 }
 
-test('a vouched staff profile session of its own account gets the preview for its own entry', async () => {
+test('o perfil próprio da equipe dispensa a licença e mantém a faixa real', async () => {
   const f = fixture({ programmer: staffProfile, artists: [kidProfile] })
   const facts = await f.repository.context(staffInProfile, projectId, { ownStaffProfile: true })
   expect(facts.code.access).toEqual({ studio: true, pinta: true, molda: true })
-  // Trilhas por faixa (T8): a pré-visualização da equipe tem todas as ferramentas; a criança, a faixa.
-  expect(facts.code.tools.capabilities).toContain('ai')
+  expect(facts.code.tools.band).toBe('explorador')
+  expect(facts.code.tools.catalog).toBe('earned')
+  expect(facts.code.tools.capabilities).toEqual(['studio'])
   expect(facts.art[0]?.tools.band).toBe('explorador')
   // The teammate (another family's child) keeps the real access, never the preview.
   expect(facts.art[0]?.access).toEqual({ studio: false, pinta: false, molda: false })
@@ -159,10 +160,10 @@ test('the staff account itself (no profile) keeps the preview without any vouch'
   expect(f.calls).toEqual([])
 })
 
-test('Trilhas por faixa (T8): a equipe na própria conta adulta tem todas as ferramentas no Pensa', async () => {
+test('a conta adulta da equipe mantém as ferramentas do Realizador e dispensa apenas licença', async () => {
   const f = fixture({ programmer: staffAccount, owner: staffAccount, audience: 'adult' })
   const staff = { profileId: staffAccount, accountId: staffAccount, privileged: true }
-  expect((await f.repository.context(staff, projectId)).code.tools.catalog).toBe('all')
+  expect((await f.repository.context(staff, projectId)).code.tools.catalog).toBe('earned')
   // Um adulto que não é da equipe fica com o Realizador (o catálogo conquistado).
   const customer = { ...staff, privileged: false }
   const facts = await f.repository.context(customer, projectId)

@@ -15,7 +15,7 @@ export const CREATIVE_TOOLS: Record<CreativeToolKey, CreativeToolInfo> = {
   estudio: { name: 'Estúdio', ref: 'estudio-completo', capabilities: ['studio'] },
   pinta: { name: 'Pinta', ref: 'pinta', capabilities: ['pinta'] },
   molda: { name: 'Molda', ref: 'molda', capabilities: ['molda'] },
-  pensa: { name: 'Pensa', ref: 'pensa', capabilities: ['pensa', 'ai'] },
+  pensa: { name: 'Pensa', ref: 'pensa', capabilities: [] },
   'estudio-pro': { name: 'Estúdio Pro', ref: 'estudio-completo', capabilities: ['studio', 'pro'] },
 }
 

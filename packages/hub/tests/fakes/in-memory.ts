@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
@@ -473,6 +474,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       isPinned: false,
       isLocked: false,
       status: input.status,
+      publishedKidsBand: input.publishedKidsBand ?? null,
       commentCount: 0,
       isShowcase: false,
       authorDisplayName: input.authorDisplayName,
@@ -495,9 +497,22 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return thread
   }
 
-  async listByAuthor(authorId: string, limit: number): Promise<Thread[]> {
+  async listByAuthor(
+    authorId: string,
+    limit: number,
+    _context?: HubActorIdentityContext,
+    audienceBand?: AgeBand | null,
+  ): Promise<Thread[]> {
     return this.threads
-      .filter((t) => t.authorId === authorId && t.status === 'visible')
+      .filter(
+        (t) =>
+          t.authorId === authorId &&
+          t.status === 'visible' &&
+          (audienceBand === undefined ||
+            this.audienceForChannel?.(t.channelId) !== 'kids' ||
+            this.institutionForChannel?.(t.channelId) ||
+            (t.publishedKidsBand === audienceBand && audienceBand !== null)),
+      )
       .sort((a, b) => b.lastActivityAt.getTime() - a.lastActivityAt.getTime())
       .slice(0, limit)
   }
@@ -567,6 +582,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
         x.authorId === input.authorId &&
         x.playId === input.playId &&
         x.channelId === input.expectedChannelId &&
+        (input.expectedPublishedBand === undefined ||
+          (x.publishedKidsBand ?? null) === input.expectedPublishedBand) &&
         this.linkable(x),
     )
     if (!t) return null
@@ -746,7 +763,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
       body: input.body,
       isPinned: false,
       isLocked: false,
-      status: 'visible',
+      status: input.status ?? 'visible',
+      publishedKidsBand: input.publishedKidsBand ?? null,
       commentCount: 0,
       isShowcase: true,
       authorDisplayName: input.authorDisplayName,
@@ -1029,6 +1047,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
         c.version += 1
       }
     t.channelId = input.toChannelId
+    t.status = input.status ?? t.status
+    t.publishedKidsBand = input.publishedKidsBand ?? t.publishedKidsBand
     t.authorGrade = input.authorGrade
     t.challengeKey = null
     t.isPinned = false
@@ -1054,6 +1074,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     const all = this.threads.filter(
       (t) =>
         t.channelId === channelId &&
+        (!opts.publishedKidsBand || t.publishedKidsBand === opts.publishedKidsBand) &&
         visible(t) &&
         (!opts.challengeKey || t.challengeKey === opts.challengeKey) &&
         (!opts.grade || t.authorGrade === opts.grade) &&
@@ -1102,10 +1123,19 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return { items: opts.cursor === null ? [...pinned, ...page] : page, hasMore }
   }
 
-  async latestActivityByChannel(channelIds: string[]): Promise<Map<string, Date>> {
+  async latestActivityByChannel(
+    channelIds: string[],
+    _context?: HubActorIdentityContext,
+    audienceBand?: AgeBand,
+  ): Promise<Map<string, Date>> {
     const map = new Map<string, Date>()
     for (const t of this.threads) {
-      if (t.status !== 'visible' || !channelIds.includes(t.channelId)) continue
+      if (
+        t.status !== 'visible' ||
+        !channelIds.includes(t.channelId) ||
+        (audienceBand !== undefined && t.publishedKidsBand !== audienceBand)
+      )
+        continue
       const cur = map.get(t.channelId)
       if (!cur || t.lastActivityAt > cur) map.set(t.channelId, t.lastActivityAt)
     }
@@ -2011,6 +2041,9 @@ export const TEST_SHOWCASE_COURSE_ID = '90000000-0000-4000-8000-000000000001'
 
 /** Dublê identificado do Members: não atesta Auth real nem autoriza por igualdade de UUID. */
 export class FakeMembersGateway implements MembersGateway {
+  /** Explicit synthetic age source used by fixtures that model one known age. */
+  fixturePersonalBand: import('@sistemazero/core/age-bands').AgeBand | null = null
+  readonly personalBands = new Map<string, import('@sistemazero/core/age-bands').AgeBand | null>()
   constructor(private readonly clock: () => Date = () => new Date()) {}
   /** Origem sintética explícita de protocolo; nunca deduzida do responsável que fez o pedido. */
   readonly learnerCreatorsByProfile = new Map<string, string>()

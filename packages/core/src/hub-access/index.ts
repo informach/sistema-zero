@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import { AgeBandSchema } from '../age-bands'
+
+export * from './kids-cohort'
+
 import { InstantSchema } from '../contracts'
 import { FAMILY_TIERS } from '../family-tier'
 import { IdentityUuidSchema, USER_ROLES } from '../identity'
@@ -58,6 +62,8 @@ export type HubAccessCheckRequest = z.infer<typeof HubAccessCheckRequestSchema>
 export const HubAccessFactsSchema = z
   .strictObject({
     liveMural: z.enum(['allowed', 'denied', 'unavailable']),
+    /** Fresh Auth fact; absence from an older producer never authorizes Kids social access. */
+    personalBand: AgeBandSchema.nullable().optional(),
     granted: refs,
     hasMaster: z.boolean(),
     hasMasterKids: z.boolean(),
@@ -168,3 +174,5 @@ export const HubAccessCheckScopeSchema = z
   ])
   .readonly()
 export type HubAccessCheckScope = z.infer<typeof HubAccessCheckScopeSchema>
+
+export * from './public-portfolio'

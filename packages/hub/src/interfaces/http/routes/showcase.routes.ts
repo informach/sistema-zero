@@ -46,6 +46,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
         // S2S + header de perfil do gateway) — o corpo só diz QUAL projeto e a capa.
         const { thread, deduped } = await deps.showcase.create(resolveActor(headers), {
           spaceSlug: body.spaceSlug,
+          targetAgeBand: body.targetAgeBand,
           lessonId: body.lessonId,
           blockId: body.blockId,
           coverImageUrl: body.coverImageUrl ?? null,
@@ -128,6 +129,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
           snapshotHash: body.snapshotHash,
           publisher: body.publisher,
           spaceSlug: body.spaceSlug,
+          targetAgeBand: body.targetAgeBand,
           lessonId: body.lessonId,
           blockId: body.blockId,
           coverImageUrl: body.coverImageUrl ?? null,
@@ -152,6 +154,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
             snapshotHash: body.snapshotHash,
             publisher: body.publisher,
             spaceSlug: body.spaceSlug,
+            targetAgeBand: body.targetAgeBand,
             title: body.title,
             description: body.description,
             coverImageUrl: body.coverImageUrl ?? null,

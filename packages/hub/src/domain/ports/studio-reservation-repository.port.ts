@@ -10,6 +10,8 @@ export interface StudioReservationInput {
   accountId: string | null
   audience: 'kids' | 'adult'
   context: string
+  expectedPublishedBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  expectedChannelId?: string
   semanticHash: string
   snapshotHash: string
   /** Only the Members-signed live snapshot supplies an ID. Other IDs are server allocated. */

@@ -13,11 +13,14 @@ import { createEmptyProject } from '@sistemazero/studio/project'
 import { ProjectList } from '@sistemazero/studio/project-list'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
+import { studioEssentialPackage } from '../src/core/essentialPackages'
 import { DemoHostChrome, HOST_DEMO } from './hostChromeDemo'
 import {
   E2E_AUTOSAVE_MS,
   PLAYGROUND_MULTIPLAYER_LAB,
+  PLAYGROUND_PEDAGOGICAL_BAND,
   PLAYGROUND_PREVIEW_SHELL_URL,
 } from './initialQuery'
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
@@ -265,6 +268,10 @@ function EditorScreen({
   onExit: () => void
   demoMission: string | null
 }): JSX.Element {
+  const { presentation, controls } = usePlaygroundCreatorPresentation(
+    'studio',
+    PLAYGROUND_PEDAGOGICAL_BAND,
+  )
   const adapter = useMemo(() => createLocalPersistenceAdapter(), [])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
   const [guideCollapsed, setGuideCollapsed] = useState(false)
@@ -347,6 +354,14 @@ function EditorScreen({
       }
     >
       <StudioEditor
+        pedagogicalPresentation={PLAYGROUND_PEDAGOGICAL_BAND ? presentation : undefined}
+        presentationControls={PLAYGROUND_PEDAGOGICAL_BAND ? controls : undefined}
+        grantedBlockIds={studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)?.blocks}
+        allowExtensions={
+          PLAYGROUND_PEDAGOGICAL_BAND
+            ? [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId]
+            : undefined
+        }
         initialProject={state.project}
         onExit={onExit}
         previewShellUrl={PLAYGROUND_PREVIEW_SHELL_URL}
@@ -360,7 +375,21 @@ function EditorScreen({
         multiplayerLab={PLAYGROUND_MULTIPLAYER_LAB}
         // Experiência completa no playground (defaults embarcados: terminal/IA OFF).
         // Projeto profissional força terminal + allowedModes:['code'] via a flag.
-        features={isPro ? { professional: true } : { terminal: true }}
+        features={
+          PLAYGROUND_PEDAGOGICAL_BAND
+            ? {
+                firstStepsTour: true,
+                blockWords: true,
+                faisca:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'faisca' &&
+                  state.project.installedExtensions.some(
+                    (extension) => extension.id === 'cena-viva',
+                  ),
+              }
+            : isPro
+              ? { professional: true }
+              : { terminal: true }
+        }
         // Host fake: loga o fluxo híbrido p/ validação manual (DevTools).
         onChange={(project) => console.debug('[host] onChange', project.id, project.updatedAt)}
         onSave={(project) => console.debug('[host] onSave', project.id)}

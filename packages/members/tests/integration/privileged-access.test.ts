@@ -10,6 +10,7 @@ const roleHeaders = (role: string, userId = STAFF_USER) => ({
   'x-auth-user-id': userId,
   'x-auth-user-role': role,
   'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
 })
 
 const get = (app: App, path: string, headers: Record<string, string>) =>

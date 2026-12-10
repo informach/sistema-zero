@@ -31,6 +31,7 @@ export function createNativeFreeCreations(input: {
     source = new DrizzleCreationSourceGateReader(db),
     access = new FreeToolAccessService({
       actors: createCurrentLearningActorHttpGateway({
+        includeTeamAccess: true,
         baseUrl: env.AUTH_BASE_URL,
         internalToken: env.AUTH_INTERNAL_TOKEN,
         clock,

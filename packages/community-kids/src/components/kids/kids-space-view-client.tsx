@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -107,6 +108,7 @@ export function KidsSpaceViewClient({
   const [thread, setThread] = useState<HubThreadView | null>(null)
   const [comments, setComments] = useState<HubCommentView[]>([])
   const [loading, setLoading] = useState(true)
+  const [feedState, setFeedState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
   const [unavailable, setUnavailable] = useState(false)
   // Sem acesso (403): servidor sem teaser → o hub 403a em vez de devolver o teaser
   // `locked`. Tratamos como bloqueado (tela "ainda não liberado"), não como erro.
@@ -117,6 +119,7 @@ export function KidsSpaceViewClient({
 
   const [showNew, setShowNew] = useState(false)
   const [newTitle, setNewTitle] = useState('')
+  const [targetAgeBand, setTargetAgeBand] = useState<AgeBand | ''>('')
   const [newBody, setNewBody] = useState('')
   const [newAttachments, setNewAttachments] = useState<UploadedAttachment[]>([])
   // "Mostrar meu jogo no Clube": os jogos da própria criança (do Mural) p/ anexar à
@@ -129,7 +132,18 @@ export function KidsSpaceViewClient({
   // Paginação por cursor — espaços acumulam conversas/respostas além da 1ª página.
   const [sort, setSort] = useState<MuralSort>('activity') // filtros do Mural; recarrega a lista
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
-  const threadPages = useThreadPages(channel?.id ?? null, sort)
+  const audienceChanged = useCallback(() => {
+    setThread(null)
+    setComments([])
+    setChallengeThreads([])
+    setShowNew(false)
+    setMyGames(null)
+    setChannel(null)
+    setSpace(null)
+    setLoading(true)
+    setReloadNonce((value) => value + 1)
+  }, [])
+  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged)
   const { threads, restart: restartThreads, isTurn, showFirstPage } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
@@ -245,24 +259,30 @@ export function KidsSpaceViewClient({
   const loadThreads = useCallback(
     async (channelId: string, isCurrent?: () => boolean) => {
       const turn = restartThreads()
+      setFeedState('loading')
       const stale = () => (isCurrent ? !isCurrent() : false) || !isTurn(turn)
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
           `/api/hub/channels/${enc(channelId)}/threads${sortQuery(sort, '?')}`,
         )
         if (stale()) return
+        if (page.audienceBand !== space?.audienceBand) {
+          audienceChanged()
+          return
+        }
         showFirstPage(page)
+        setFeedState('ready')
         // Marca como visto só depois de uma carga bem-sucedida.
         apiSend(`/api/hub/channels/${enc(channelId)}/seen`, 'POST', {}).catch(() => {})
         setChannels((prev) =>
           prev.map((c) => (c.id === channelId ? { ...c, hasUnread: false } : c)),
         )
-      } catch (err) {
+      } catch (_err) {
         if (stale()) return
-        toast.error((err as ApiError).message ?? 'Falha ao carregar.')
+        setFeedState('unavailable')
       }
     },
-    [sort, restartThreads, isTurn, showFirstPage],
+    [sort, restartThreads, isTurn, showFirstPage, space?.audienceBand, audienceChanged],
   )
 
   // Busca DEDICADA da prateleira do Desafio: `?challenge=<key>` faz o hub devolver SÓ
@@ -277,13 +297,17 @@ export function KidsSpaceViewClient({
           `/api/hub/channels/${enc(channelId)}/threads?challenge=${enc(challengeKey)}`,
         )
         if (isCurrent && !isCurrent()) return
+        if (page.audienceBand !== space?.audienceBand) {
+          audienceChanged()
+          return
+        }
         setChallengeThreads(page.items)
       } catch {
         if (isCurrent && !isCurrent()) return
         setChallengeThreads([])
       }
     },
-    [isWall, challengeKey],
+    [isWall, challengeKey, space?.audienceBand, audienceChanged],
   )
 
   useEffect(() => {
@@ -308,6 +332,11 @@ export function KidsSpaceViewClient({
       setCommentsHasMore(page.hasMore)
     } catch (err) {
       if (isCurrent && !isCurrent()) return
+      if ([403, 404, 409].includes((err as ApiError).status)) {
+        setThread(null)
+        setComments([])
+        setCommentsHasMore(false)
+      }
       toast.error((err as ApiError).message ?? 'Falha ao carregar as respostas.')
     }
   }, [])
@@ -370,6 +399,10 @@ export function KidsSpaceViewClient({
   }
 
   async function createThread() {
+    if (isStaff && !targetAgeBand) {
+      toast.error('Escolha a faixa da publicação.')
+      return
+    }
     if (!channel || !newTitle.trim() || !newBody.trim()) {
       toast.error('Escreva um título e uma mensagem. ✏️')
       return
@@ -381,6 +414,7 @@ export function KidsSpaceViewClient({
         'POST',
         {
           title: newTitle.trim(),
+          ...(isStaff && targetAgeBand ? { targetAgeBand } : {}),
           body: newBody.trim(),
           // "Mostrar meu jogo no Clube": referência opcional a um jogo do Mural.
           playId: newPlayId,
@@ -527,6 +561,7 @@ export function KidsSpaceViewClient({
       ),
     },
     composer: {
+      ...(isStaff ? { curation: { band: targetAgeBand, onChange: setTargetAgeBand } } : {}),
       canComposeInChannel,
       showNew,
       onToggleNew: () => setShowNew((visible) => !visible),
@@ -544,6 +579,10 @@ export function KidsSpaceViewClient({
       onCreateThread: createThread,
     },
     feed: {
+      state: feedState,
+      onRetry: () => {
+        if (channel) void loadThreads(channel.id)
+      },
       threads,
       challengeThreads,
       challenge,

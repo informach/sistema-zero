@@ -5,7 +5,7 @@ import {
   adminHeaders,
   buildApp,
   jsonRequest,
-  publishStudioRequest,
+  publishApprovedStudioRequest,
   studentHeaders,
 } from '../helpers'
 
@@ -16,7 +16,7 @@ const INTERNAL = 'showcase-internal-token-0001'
 const STANDALONE = '/hub/internal/showcase-thread-studio-standalone'
 
 async function setup() {
-  const ctx = buildApp({ internalToken: INTERNAL })
+  const ctx = buildApp({ fixturePersonalBand: 'construtor', internalToken: INTERNAL })
   const space = await ctx.repo.createSpace({
     slug: 'mural-dos-criadores',
     name: 'Mural dos Criadores',
@@ -53,7 +53,7 @@ describe('achados 1 e 2: o autor do jogo do Estúdio livre', () => {
     const ctx = await setup()
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', STANDALONE, {
         headers: child(accountId),
