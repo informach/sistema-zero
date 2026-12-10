@@ -31,9 +31,9 @@ jobs:
         run: |
           mkdir -p .cache/kids-lifecycle-diagnostic
           set +e
-          bun --no-env-file test tests/multiplayer/harness-close-failure.test.ts > .cache/kids-lifecycle-diagnostic/close.txt 2>&1
+          bun --no-env-file test ./tests/multiplayer/harness-close-failure.test.ts > .cache/kids-lifecycle-diagnostic/close.txt 2>&1
           close_result=$?
-          bun --no-env-file test tests/multiplayer/adapter-cycles.test.ts > .cache/kids-lifecycle-diagnostic/cycles.txt 2>&1
+          bun --no-env-file test ./tests/multiplayer/adapter-cycles.test.ts > .cache/kids-lifecycle-diagnostic/cycles.txt 2>&1
           cycles_result=$?
           cat .cache/kids-lifecycle-diagnostic/close.txt .cache/kids-lifecycle-diagnostic/cycles.txt
           test "$close_result" = 0 && test "$cycles_result" = 0
