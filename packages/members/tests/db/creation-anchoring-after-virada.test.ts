@@ -355,6 +355,90 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await v1Dump()).toBe(dump)
     }, 180000)
 
+    test('sem o perfil de gamificação: a liga da semana e o marco de XP zero ancoram; XP com valor fica em revisão (orphan_ledger)', async () => {
+      // Os 2 da staging (10/12): a criança só com a liga e a Jornada Kids; o adulto com o marco de
+      // avaliar um curso (XP zero), a liga e a Jornada adulta. O perfil de gamificação só nasce com
+      // XP de valor ou moeda, então os dois não o têm, e a regra antiga os mandava para a revisão.
+      const ids = {
+        leagueKid: randomUUID(),
+        leagueParent: randomUUID(),
+        zeroAdult: randomUUID(),
+        valueKid: randomUUID(),
+        valueParent: randomUUID(),
+      }
+      const league = async (user: string, account: string, audience: 'kids' | 'adult') =>
+        q()`insert into members.league_membership (id,user_id,account_id,audience,week_key,tier,created_at)
+          values (${randomUUID()},${user},${account},${audience},'w:2026-10-26','bronze',now())`
+      const xp = async (user: string, audience: 'kids' | 'adult', source: string, amount: number) =>
+        q()`insert into members.xp_events (id,user_id,audience,source_type,source_id,amount,created_at)
+          values (${randomUUID()},${user},${audience},${source},${randomUUID()},${amount},now())`
+      await kidsJourneyOnly(ids.leagueKid, ids.leagueParent)
+      await league(ids.leagueKid, ids.leagueParent, 'kids')
+      await adultJourneyOnly(ids.zeroAdult)
+      await xp(ids.zeroAdult, 'adult', 'course_rated', 0)
+      await league(ids.zeroAdult, ids.zeroAdult, 'adult')
+      // O saldo sem dono: XP de valor sem o perfil (nenhum caminho do produto grava assim).
+      await kidsJourneyOnly(ids.valueKid, ids.valueParent)
+      await xp(ids.valueKid, 'kids', 'lesson_complete', 10)
+      const auth = creationAnchoringAuthFake({ clock })
+      auth.add(
+        { kind: 'adult', id: actor.userId, createdAt: adultBirth },
+        { kind: 'profile', id: ids.leagueKid, creator: ids.leagueParent, createdAt: birth },
+        { kind: 'adult', id: ids.zeroAdult, createdAt: birth },
+        { kind: 'profile', id: ids.valueKid, creator: ids.valueParent, createdAt: birth },
+      )
+      await enterCanonicalCreationSource(database.connection)
+      expect((await control())?.mode).toBe('canonical')
+
+      const anchoring = anchoringService(auth)
+      const operation = randomUUID()
+      const preview = await anchoring.preview(actor, { operation, environment: 'local' })
+      expect(preview.historyOnly).toEqual({ learnerProfile: 2, adultAccount: 1 })
+      expect(preview.skipped).toEqual([])
+      expect(preview.needsReview.map((entry) => [idOf(entry.subject), entry.reason])).toEqual([
+        [ids.valueKid, 'orphan_ledger'],
+      ])
+      const planned = preview.batches.flat()
+      expect(planned.map((item) => idOf(item.subject)).sort()).toEqual(
+        [ids.leagueKid, ids.zeroAdult].sort(),
+      )
+      for (const item of planned)
+        expect(item.domains).toEqual(['creations', 'gamification', 'curriculum', 'persona'])
+
+      const result = await apply(anchoring, preview, operation)
+      expect(result.outcomes.map((o) => o.state)).toEqual(planned.map(() => 'applied'))
+      expect(result.stoppedBy).toBeNull()
+      for (const id of [ids.leagueKid, ids.zeroAdult]) {
+        expect(await count('creation_subject_generations', 'subject_id', id)).toBe(1)
+        const origins = await q()`select domain, origin_kind from members.subject_domain_origins
+          where subject_id=${id} order by domain`
+        expect(origins.map((row) => [row.domain, row.origin_kind])).toEqual(
+          ['creations', 'curriculum', 'gamification', 'persona'].map((domain) => [
+            domain,
+            'historical_review',
+          ]),
+        )
+        // A ancoragem não cria o perfil de gamificação nem mexe no histórico.
+        expect(await count('gamification_profiles', 'user_id', id)).toBe(0)
+        expect(await count('league_membership', 'user_id', id)).toBe(1)
+      }
+      expect(await count('xp_events', 'user_id', ids.zeroAdult)).toBe(1)
+      // Depois: a gamificação responde para os dois ancorados.
+      expect(
+        await outcome(gamification().me(kidContext(ids.leagueKid, ids.leagueParent))),
+      ).toHaveProperty('ok')
+      expect(await outcome(gamification().me(adultContext(ids.zeroAdult)))).toHaveProperty('ok')
+      // O de XP com valor sem o perfil segue sem âncora, sem recibo e sem origem.
+      expect(await count('creation_subject_generations', 'subject_id', ids.valueKid)).toBe(0)
+      expect(await count('subject_domain_review_receipts', 'subject_id', ids.valueKid)).toBe(0)
+      expect(await count('subject_domain_origins', 'subject_id', ids.valueKid)).toBe(0)
+      // Uma origem revisada não esconde um saldo sem perfil que apareça depois da ancoragem.
+      await xp(ids.leagueKid, 'kids', 'lesson_complete', 10)
+      expect(await outcome(gamification().me(kidContext(ids.leagueKid, ids.leagueParent)))).toEqual(
+        { error: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' },
+      )
+    }, 180000)
+
     test('a ativação conta o ativo com histórico sem âncora e sem V1; o cercado, o da escola e o ancorado antes não; ancorado depois, sai do inventário', async () => {
       const ids = {
         historyKid: randomUUID(),

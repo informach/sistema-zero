@@ -277,9 +277,18 @@ export class JourneyHistoryReviewContext {
     if (!value) throw new JourneyHistoryReviewError()
     return value
   }
-  checkSnapshot(input: unknown) {
+  /**
+   * `gamificationValue` (obrigatório no domínio `gamification`, lido pelo repositório na mesma
+   * transação, e na aplicação sob o LOCK das tabelas do domínio): o sujeito tem XP com valor, moeda
+   * ou missão resgatada. O perfil de gamificação nasce na mesma transação do primeiro XP com valor
+   * ou da primeira moeda; o marco de XP zero (avaliar ou concluir curso), a medalha e a liga da
+   * semana são gravados sem ele. Só valor sem o perfil é `orphan_ledger` (um saldo sem dono).
+   */
+  checkSnapshot(input: unknown, gamificationValue?: boolean) {
     const snapshot = SubjectDomainMetadataSnapshotSchema.parse(input)
     const domain = JourneyReviewDomainSchema.parse(snapshot.key.domain)
+    if (domain === 'gamification' && gamificationValue === undefined)
+      throw new JourneyHistoryReviewError()
     if (canonicalJson(snapshot.key) !== canonicalJson(this.key(domain)))
       throw new JourneyHistorySnapshotRefusedError('snapshot_key')
     if (
@@ -318,7 +327,7 @@ export class JourneyHistoryReviewContext {
       domain === 'gamification' &&
       snapshot.tables.find((table) => table.table === 'members.gamification_profiles')?.rowCount ===
         0 &&
-      snapshot.tables.some((table) => table.rowCount > 0)
+      gamificationValue === true
     )
       throw new JourneyHistorySnapshotRefusedError('orphan_ledger')
     this.assertCurrent()

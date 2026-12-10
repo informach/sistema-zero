@@ -8,6 +8,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import {
   JourneyHistoryReviewContext,
   JourneyHistoryReviewError,
+  JourneyHistorySnapshotRefusedError,
 } from '../../src/domain/gamification/journey-history-review'
 import { journeyHistoryReviewFixture } from '../support/journey-history-review-fixture'
 
@@ -96,5 +97,78 @@ test('snapshot com outra origem é recusado mesmo sem colisão no Auth', () => {
       },
     ],
   }
-  expect(() => context.checkSnapshot(snapshot)).toThrow(JourneyHistoryReviewError)
+  expect(() => context.checkSnapshot(snapshot, false)).toThrow(JourneyHistoryReviewError)
+})
+
+/** O inventário de gamificação sem o perfil: a liga da semana e um marco do ledger (XP zero). */
+function gamificationWithoutProfile(context: JourneyHistoryReviewContext, id: string) {
+  const table = (name: string, creatorAccountSnapshotId: string | null) => ({
+    table: name,
+    rowCount: 1,
+    rowsDigest: 'b'.repeat(64),
+    origins: [
+      {
+        namespace: 'unclassified',
+        subjectId: id,
+        creatorAccountSnapshotId,
+        authCreatedAtUTC6: null,
+        rowCount: 1,
+        rowsDigest: 'b'.repeat(64),
+      },
+    ],
+  })
+  return {
+    inventoryVersion: 'subject-domain-inventory-v1',
+    key: context.key('gamification'),
+    tables: [
+      {
+        table: 'members.gamification_profiles',
+        rowCount: 0,
+        rowsDigest: 'c'.repeat(64),
+        origins: [],
+      },
+      table('members.xp_events', null),
+      table('members.league_membership', context.creatorAccountId),
+    ],
+  }
+}
+
+test('sem o perfil de gamificação: liga e marco de XP zero passam; XP com valor, moeda ou missão é orphan_ledger', () => {
+  for (const f of [
+    journeyHistoryReviewFixture(),
+    journeyHistoryReviewFixture({ profile: true, creator: randomUUID() }),
+  ]) {
+    const context = f.context()
+    const snapshot = gamificationWithoutProfile(context, f.id)
+    expect(context.checkSnapshot(snapshot, false).tables).toHaveLength(3)
+    let refused: unknown = null
+    try {
+      context.checkSnapshot(snapshot, true)
+    } catch (error) {
+      refused = error
+    }
+    expect(refused).toBeInstanceOf(JourneyHistorySnapshotRefusedError)
+    expect((refused as JourneyHistorySnapshotRefusedError).problem).toBe('orphan_ledger')
+  }
+})
+
+test('o domínio gamification sem a leitura do valor é recusado; os outros domínios não a pedem', () => {
+  const f = journeyHistoryReviewFixture()
+  const context = f.context()
+  let refused: unknown = null
+  try {
+    context.checkSnapshot(gamificationWithoutProfile(context, f.id))
+  } catch (error) {
+    refused = error
+  }
+  expect(refused).toBeInstanceOf(JourneyHistoryReviewError)
+  expect(refused).not.toBeInstanceOf(JourneyHistorySnapshotRefusedError)
+  const persona = {
+    inventoryVersion: 'subject-domain-inventory-v1',
+    key: context.key('persona'),
+    tables: [
+      { table: 'members.avatar_configs', rowCount: 0, rowsDigest: 'c'.repeat(64), origins: [] },
+    ],
+  }
+  expect(context.checkSnapshot(persona).key.domain).toBe('persona')
 })
