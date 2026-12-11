@@ -752,6 +752,10 @@ function StudioCoreBody({
                                               data-sz-theme={effectiveTheme}
                                               // O editor no jeito da faixa Faísca (gavetas com ícone, aviso do tablet).
                                               data-sz-faisca={config.faisca ? '' : undefined}
+                                              // E no jeito da faixa Explorador (gavetas com ícone e nome).
+                                              data-sz-explorador={
+                                                config.explorador ? '' : undefined
+                                              }
                                               className={['h-full min-h-0', className]
                                                 .filter(Boolean)
                                                 .join(' ')}

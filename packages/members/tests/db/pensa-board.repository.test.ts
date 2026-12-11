@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { emptyPensaBoard, pensaBoardNode } from '@sistemazero/core/pensa'
-import { and, asc, eq } from 'drizzle-orm'
+import { and, asc, eq, sql } from 'drizzle-orm'
 import { backfillPensaPedagogicalEvents } from '../../src/infrastructure/persistence/drizzle/backfill-pedagogical-events'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzlePensaBoardRepository } from '../../src/infrastructure/persistence/drizzle/pensa-board.repository'
@@ -157,6 +157,45 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
     expect(rows[0]?.guideEdition).toBe('2026-12-06')
     expect(rows[0]?.sessionKey).toHaveLength(64)
     expect(rows[2]?.bandSnapshotAt).toBeNull()
+  })
+  test('faixa calculada um microssegundo depois do evento não é atribuída ao passado', async () => {
+    const profileId = crypto.randomUUID(),
+      creator = crypto.randomUUID(),
+      at = new Date('2026-12-10T15:00:00Z')
+    const child = learningCreationContextFixture({
+      kind: 'learner_profile',
+      profileId,
+      creatorAccountSnapshotId: creator,
+      financialOriginAccountId: creator,
+      authorizerAccountId: creator,
+      familyId: crypto.randomUUID(),
+      authCreatedAtUTC6: '2026-01-01T00:00:00.000000Z',
+      clock: () => at,
+    })
+    await connection.db.insert(learnerBandSnapshots).values({
+      profileId,
+      band: 'explorador',
+      ageBand: 'explorador',
+      source: 'age',
+      computedOn: '2026-12-10',
+      updatedAt: sql`'2026-12-10T15:00:00.000001Z'::timestamptz`,
+    })
+    await new DrizzlePensaBoardRepository(connection.db, () => at).save(
+      child,
+      crypto.randomUUID(),
+      {
+        requestId: crypto.randomUUID(),
+        baseRevision: 0,
+        document: emptyPensaBoard(),
+      },
+    )
+    const [event] = await connection.db
+      .select()
+      .from(pedagogicalCreationEvents)
+      .where(eq(pedagogicalCreationEvents.subjectId, profileId))
+    expect(event?.effectiveBand).toBeNull()
+    expect(event?.chronologicalBand).toBeNull()
+    expect(event?.bandSnapshotAt).toBeNull()
   })
   test('backfill usa versões factuais retidas e não inventa faixa, edição ou sessão', async () => {
     const id = crypto.randomUUID(),

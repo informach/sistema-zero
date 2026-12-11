@@ -1,0 +1,368 @@
+import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { createEmptyProject } from '@sistemazero/studio/project'
+
+// Mural do Explorador (proposta visual de 11/12/2026): a criança pede para um adulto pelo BFF do
+// Kids (o nome e a miniatura saem da conta, nunca da tela), o responsável lê e decide pelo BFF do
+// Família, e a publicação livre no Mural dos Criadores da criança de 7 e 8 anos só passa com o
+// pedido aprovado do projeto, que vira publicado depois. As outras faixas publicam como sempre.
+// Projeto clássico sem o serviço de versões: nada de rede externa.
+
+mock.module('server-only', () => ({}))
+process.env.JWT_HS256_SECRET ??= 'mural-pedidos-test-secret-with-32-characters!'
+const env = await import('../src/lib/env')
+const storage = await import('../src/server/r2')
+const { createStudioRoutes, MURAL_PEDIDO_NECESSARIO } = await import('../src/routes/studio')
+const { createMuralPedidosRoutes } = await import('../src/routes/mural-pedidos')
+const { createParentMuralPedidosRoutes } = await import('../src/routes/parent-mural-pedidos')
+const { createMuralPedidoGate } = await import('../src/server/mural-pedido-gate')
+
+afterEach(() => {
+  mock.restore()
+})
+
+const PEDIDO = '7a1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
+const PERFIL = '3c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
+const CAPA = 'data:image/png;base64,iVBORw0KGgo='
+type Call = { path: string; method?: string; body?: unknown; query?: unknown }
+
+function publicacao(opts: { faixa: string | null; aprovado: string | null; liberacao?: number }) {
+  const objects = new Map<string, Uint8Array>()
+  spyOn(env, 'getEnv').mockReturnValue({
+    ...env.getEnv(),
+    STUDIO_PRO_RUNTIME_URL: undefined,
+    STUDIO_PRO_RUNTIME_TOKEN: undefined,
+  })
+  spyOn(storage, 'r2PutObjectPrivate').mockImplementation(async (input) => {
+    objects.set(input.key, new Uint8Array(input.body))
+  })
+  spyOn(storage, 'r2CreateObjectPrivate').mockImplementation(async (input) => {
+    if (objects.has(input.key)) return false
+    objects.set(input.key, new Uint8Array(input.body))
+    return true
+  })
+  spyOn(storage, 'r2HeadObjectPrivate').mockImplementation(async (key) =>
+    objects.has(key)
+      ? { contentType: 'application/json', contentLength: objects.get(key)!.length, etag: 'x' }
+      : null,
+  )
+  const project = createEmptyProject('gato-na-praia', 'Gato na praia')
+  const hubCalls: string[] = []
+  const gatewayCalls: Call[] = []
+  const gateway = async (path: string, options: Omit<Call, 'path'>) => {
+    gatewayCalls.push({ path, ...options })
+    if (path === '/members/kids/platform-context')
+      return {
+        status: 200,
+        body: { presentationBand: opts.faixa, state: opts.faixa ? 'ready' : 'unavailable' },
+      }
+    if (path === '/members/mural/pedidos/liberacao')
+      return opts.liberacao && opts.liberacao !== 200
+        ? { status: opts.liberacao, body: null }
+        : {
+            status: 200,
+            body: { liberado: opts.aprovado !== null, pedidoId: opts.aprovado },
+          }
+    return { status: 200, body: {} }
+  }
+  const routes = createStudioRoutes({
+    audience: 'kids',
+    hub: {
+      prepareShowcaseThreadStudioStandalone: async (input: { snapshotHash: string }) => {
+        hubCalls.push('prepare')
+        return {
+          status: 200,
+          body: {
+            state: 'reserved',
+            reservationId: crypto.randomUUID(),
+            playId: crypto.randomUUID(),
+            snapshotHash: input.snapshotHash,
+          },
+        }
+      },
+      createShowcaseThreadStudioStandalone: async (input: { playId: string }) => {
+        hubCalls.push('create')
+        return {
+          status: 200,
+          body: {
+            thread: {
+              id: 'thread-1',
+              playId: input.playId,
+              status: 'visible',
+              coverImageUrl: null,
+            },
+            deduped: false,
+          },
+        }
+      },
+    } as never,
+    members: {} as never,
+    media: {
+      requireUploadSession: async () => ({
+        id: PERFIL,
+        role: 'student',
+        activeProfile: { accountId: crypto.randomUUID() },
+      }),
+    } as never,
+    muralPedidos: createMuralPedidoGate(gateway as never),
+  })
+  const publicar = async (fields: Record<string, string> = {}) => {
+    const data = new FormData()
+    data.set('clientIdempotencyKey', crypto.randomUUID())
+    data.set('title', 'Gato na praia')
+    data.set('description', 'Um gato que pula na praia.')
+    data.set(
+      'project',
+      new File([JSON.stringify(project)], 'project.json', { type: 'application/json' }),
+    )
+    for (const [key, value] of Object.entries(fields)) data.set(key, value)
+    const request = new Request('https://kids.test/api/studio/publish-standalone', {
+      method: 'POST',
+      body: data,
+    })
+    request.headers.set('Content-Length', String((await request.clone().arrayBuffer()).byteLength))
+    return routes.studioPublishStandalone.POST(request)
+  }
+  return { publicar, hubCalls, gatewayCalls }
+}
+
+describe('a publicação livre do Explorador passa pelo pedido aprovado', () => {
+  test('sem o pedido aprovado: a recusa com a frase para a criança, sem ir ao hub', async () => {
+    const f = publicacao({ faixa: 'explorador', aprovado: null })
+    const response = await f.publicar()
+    expect(response.status).toBe(403)
+    expect(await response.json()).toEqual({
+      error: { code: 'MURAL_PEDIDO_NECESSARIO', message: MURAL_PEDIDO_NECESSARIO },
+    })
+    expect(f.hubCalls).toEqual([])
+    const liberacao = f.gatewayCalls.find(
+      (call) => call.path === '/members/mural/pedidos/liberacao',
+    )
+    expect(liberacao?.query).toEqual({ projetoId: 'gato-na-praia' })
+  })
+
+  test('com o pedido aprovado: publica pelo caminho de sempre e fecha o pedido com o post', async () => {
+    const f = publicacao({ faixa: 'explorador', aprovado: PEDIDO })
+    const response = await f.publicar()
+    expect(response.status).toBe(200)
+    expect(f.hubCalls).toEqual(['prepare', 'create'])
+    const fechado = f.gatewayCalls.find((call) => call.path.endsWith('/publicado'))
+    expect(fechado?.path).toBe(`/members/mural/pedidos/${PEDIDO}/publicado`)
+    expect(fechado?.method).toBe('POST')
+    expect((fechado?.body as { playId: string }).playId).toMatch(/^[0-9a-f-]{36}$/)
+  })
+
+  test('a leitura do pedido falhou: "tente de novo", nunca publica', async () => {
+    const f = publicacao({ faixa: 'explorador', aprovado: PEDIDO, liberacao: 503 })
+    const response = await f.publicar()
+    expect(response.status).toBe(503)
+    expect(f.hubCalls).toEqual([])
+  })
+
+  test('as outras faixas e a faixa desconhecida publicam como sempre, sem pedido', async () => {
+    for (const faixa of ['construtor', 'faisca', null]) {
+      const f = publicacao({ faixa, aprovado: null })
+      expect((await f.publicar()).status).toBe(200)
+      expect(f.gatewayCalls.some((call) => call.path.startsWith('/members/mural/'))).toBe(false)
+    }
+  })
+
+  test('o mural da escola segue a regra dele (sem pedido)', async () => {
+    const f = publicacao({ faixa: 'explorador', aprovado: null })
+    const escola = 'mural-0b6f2c1e-8d4a-4c3b-9a71-2f5e8d9c1a00'
+    expect((await f.publicar({ wall: escola })).status).toBe(200)
+    expect(f.gatewayCalls).toEqual([])
+  })
+})
+
+describe('o BFF do Kids: o pedido leva o nome e a miniatura da conta', () => {
+  function kids(opts: { criacao?: { titulo: string; capa: string | null } | null; act?: unknown }) {
+    const calls: Call[] = []
+    const routes = createMuralPedidosRoutes({
+      session: {
+        getSession: async () =>
+          ({ id: PERFIL, status: 'active', ...(opts.act ? { act: opts.act } : {}) }) as never,
+      },
+      gateway: {
+        gatewayFetch: async (path, options) => {
+          calls.push({ path, ...options })
+          if (options.method === 'POST')
+            return {
+              status: 200,
+              body: {
+                pedido: {
+                  id: PEDIDO,
+                  projetoId: (options.body as { projetoId: string }).projetoId,
+                  titulo: (options.body as { titulo: string }).titulo,
+                  capa: (options.body as { capa: string | null }).capa,
+                  estado: 'pendente',
+                  recado: null,
+                  criadoEm: '2026-12-11T15:00:00.000Z',
+                  decididoEm: null,
+                },
+              },
+            }
+          return { status: 200, body: { pedidos: [] } }
+        },
+      },
+      criacaoDoEstudio: async (projetoId) =>
+        opts.criacao === undefined
+          ? projetoId === 'gato-na-praia'
+            ? { titulo: 'Gato na praia', capa: CAPA }
+            : null
+          : opts.criacao,
+    })
+    const post = (body: unknown) =>
+      routes.POST(
+        new Request('https://kids.test/api/mural/pedidos', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        }),
+      )
+    return { routes, calls, post }
+  }
+
+  test('o navegador manda o projeto e os combinados; o resto sai da conta', async () => {
+    const f = kids({})
+    const response = await f.post({ projetoId: 'gato-na-praia', combinados: true })
+    expect(response.status).toBe(200)
+    expect(f.calls).toHaveLength(1)
+    expect(f.calls[0]).toMatchObject({
+      path: '/members/mural/pedidos',
+      method: 'POST',
+      body: {
+        projetoId: 'gato-na-praia',
+        combinados: true,
+        titulo: 'Gato na praia',
+        descricao: null,
+        capa: CAPA,
+      },
+    })
+  })
+
+  test('título e capa da tela não entram; criação fora da conta não vira pedido', async () => {
+    const f = kids({})
+    expect(
+      (await f.post({ projetoId: 'gato-na-praia', combinados: true, titulo: 'Outro' })).status,
+    ).toBe(400)
+    expect((await f.post({ projetoId: 'gato-na-praia', combinados: false })).status).toBe(400)
+    const fora = await f.post({ projetoId: 'de-outra-crianca', combinados: true })
+    expect(fora.status).toBe(404)
+    expect(f.calls).toEqual([])
+  })
+
+  test('a miniatura que não é imagem pequena some; o suporte não pede', async () => {
+    const f = kids({ criacao: { titulo: 'Gato', capa: 'https://fora.test/a.png' } })
+    await f.post({ projetoId: 'gato-na-praia', combinados: true })
+    expect((f.calls[0]?.body as { capa: unknown }).capa).toBeNull()
+    const suporte = kids({ act: { sub: 'x', mode: 'readonly' } })
+    expect((await suporte.post({ projetoId: 'gato-na-praia', combinados: true })).status).toBe(403)
+    expect(suporte.calls).toEqual([])
+  })
+})
+
+describe('o BFF do Família: o responsável lê os pendentes e decide', () => {
+  const sid = '10000000-0000-4000-8000-000000000002'
+  const parent = {
+    id: sid,
+    email: 'parent@example.invalid',
+    firstName: 'Pessoa',
+    lastName: 'Teste',
+    role: 'customer',
+    status: 'active',
+    regularSessionId: sid,
+  }
+  function familia(resposta: { status: number; body: unknown }) {
+    const calls: Call[] = []
+    const routes = createParentMuralPedidosRoutes(
+      { getSession: async () => parent as never },
+      async (path, options) => {
+        calls.push({ path, ...options })
+        return resposta
+      },
+    )
+    const decidir = (body: unknown, headers: Record<string, string> = {}) =>
+      routes.decisao.POST(
+        new Request(
+          `https://familia.test/api/familia/children/${PERFIL}/mural-pedidos/${PEDIDO}/decisao`,
+          {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+              'sec-fetch-site': 'same-origin',
+              'x-sz-session': sid,
+              ...headers,
+            },
+            body: JSON.stringify(body),
+          },
+        ),
+        { params: Promise.resolve({ id: PERFIL, pedidoId: PEDIDO }) },
+      )
+    const ler = () =>
+      routes.lista.GET(
+        new Request(`https://familia.test/api/familia/children/${PERFIL}/mural-pedidos`, {
+          headers: { 'x-sz-session': sid },
+        }),
+        { params: Promise.resolve({ id: PERFIL }) },
+      )
+    return { calls, decidir, ler }
+  }
+
+  test('a lista: só do perfil pedido e no contrato', async () => {
+    const body = {
+      profileId: PERFIL,
+      pedidos: [
+        {
+          id: PEDIDO,
+          titulo: 'Gato na praia',
+          descricao: null,
+          capa: CAPA,
+          criadoEm: '2026-12-11T15:00:00.000Z',
+        },
+      ],
+    }
+    const f = familia({ status: 200, body })
+    const response = await f.ler()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(body)
+    expect(f.calls.map((call) => call.path)).toEqual([
+      `/members/parents/children/${PERFIL}/mural-pedidos`,
+    ])
+    const outro = familia({ status: 200, body: { ...body, profileId: PEDIDO } })
+    expect((await outro.ler()).status).toBe(503)
+  })
+
+  test('aprovar e recusar com recado chegam ao Members; a resposta confere', async () => {
+    const aprovar = familia({ status: 200, body: { id: PEDIDO, estado: 'aprovado' } })
+    const ok = await aprovar.decidir({ decisao: 'aprovar' })
+    expect(ok.status).toBe(200)
+    expect(aprovar.calls[0]).toMatchObject({
+      path: `/members/parents/children/${PERFIL}/mural-pedidos/${PEDIDO}/decisao`,
+      method: 'POST',
+      body: { decisao: 'aprovar' },
+    })
+    const recusar = familia({ status: 200, body: { id: PEDIDO, estado: 'recusado' } })
+    expect((await recusar.decidir({ decisao: 'recusar', recado: 'Agora não.' })).status).toBe(200)
+    expect(recusar.calls[0]?.body).toEqual({ decisao: 'recusar', recado: 'Agora não.' })
+    // O Members disse outra coisa: nunca "feito".
+    const torto = familia({ status: 200, body: { id: PEDIDO, estado: 'recusado' } })
+    expect((await torto.decidir({ decisao: 'aprovar' })).status).toBe(503)
+    const sumiu = familia({ status: 404, body: null })
+    expect((await sumiu.decidir({ decisao: 'aprovar' })).status).toBe(404)
+  })
+
+  test('a decisão de outra origem ou torta não sai do BFF', async () => {
+    const f = familia({ status: 200, body: { id: PEDIDO, estado: 'aprovado' } })
+    expect(
+      (
+        await f.decidir(
+          { decisao: 'aprovar' },
+          { 'sec-fetch-site': 'cross-site', origin: 'https://fora.test' },
+        )
+      ).status,
+    ).toBe(403)
+    expect((await f.decidir({ decisao: 'talvez' })).status).toBe(400)
+    expect((await f.decidir({ decisao: 'aprovar', recado: 'oi' })).status).toBe(400)
+    expect(f.calls).toEqual([])
+  })
+})

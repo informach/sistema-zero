@@ -72,6 +72,7 @@ import {
   forgetShownWhenTouched,
   isBumpWhileShowing,
 } from '../../blockly/transientExpansion'
+import { attachZappyMarks } from '../../blockly/zappyMark'
 import { projectBlockTypes } from '../../core/projectDocument'
 import { useCrossHighlight } from '../../hooks/useCrossHighlight'
 import { useHostAppearanceRevision } from '../../hooks/useHostAppearanceRevision'
@@ -107,8 +108,9 @@ import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
-import { attachFaiscaEditor } from './faiscaEditor'
+import { attachFaiscaEditor, setCenaLitBlocks } from './faiscaEditor'
 import { openTutorCategory } from './tutorCategory'
+import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
 
 ensureBlocklyInitialized()
 
@@ -399,6 +401,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const highlightSource = useHighlightStore((s) => s.source)
   const runtimeMark = useHighlightStore((s) => s.runtimeMark)
   const revealRequest = useHighlightStore((s) => s.revealRequest)
+  const cenaRunningLines = useHighlightStore((s) => s.cenaRunningLines)
   const highlightApi = useHighlightStoreApi()
   // Um pedido de "Mostrar o bloco" feito ANTES de este editor montar não é para ele.
   const handledRevealRef = useRef(highlightApi.getState().revealRequest?.nonce ?? 0)
@@ -540,6 +543,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
+  const exploradorRef = useRef(studioConfig.explorador)
+  // A marca "veio do Zappy" só no editor do Construtor (fixada na montagem, como as outras faixas).
+  const construtorRef = useRef(studioConfig.construtor)
+  const zappySuggestionRef = useRef(highlightApi)
   // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
   // na paleta da faixa Faísca).
   const recordedSpeech = useStudioRecordedSpeech()
@@ -619,7 +626,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       // A Cena Viva sem a autorização dos responsáveis não oferece o "falar" (não há gravador).
       .map((e) =>
         e.manifest.id === 'cena-viva'
-          ? cenaRegularCategory({ recordedSpeech })
+          ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
           : e.blockly.toolboxCategory,
       )
     const core = buildCoreToolbox(extras, profile, ids)
@@ -1322,6 +1329,21 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         : null
     setRuntimeErrorBlock(workspace as Blockly.WorkspaceSvg, id, runtimeMark?.message ?? '')
   }, [workspace, runtimeMark, cross])
+  // O bloco aceso do Explorador (L8): as linhas que a Cena Viva roda agora viram os blocos delas
+  // pelo mapa de origem, com a classe que o CSS das gavetas pinta (`cenaDrawerCss`).
+  const litBlocksRef = useRef<string[]>([])
+  useEffect(() => {
+    if (!workspace || !exploradorRef.current) return
+    const ids = cenaRunningLines.flatMap((line) => {
+      const id = cross.lookupLine('script.js', line)
+      return id ? [id] : []
+    })
+    litBlocksRef.current = setCenaLitBlocks(
+      workspace as Blockly.WorkspaceSvg,
+      litBlocksRef.current,
+      ids,
+    )
+  }, [workspace, cenaRunningLines, cross])
   const markLookupRef = useRef({ runtimeMark, cross })
   markLookupRef.current = { runtimeMark, cross }
 
@@ -1629,7 +1651,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // As palavras ao lado das figuras (faixa Explorador): lidas pelos blocos ao nascer.
     ;(injected as unknown as { __szBlockWords?: boolean }).__szBlockWords = blockWordsRef.current
     // A palavra do Explorador no tamanho da prancha E9 (a regra é da página, fora do modo Faísca).
-    if (blockWordsRef.current) ensureCenaDrawerStyle()
+    if (blockWordsRef.current || exploradorRef.current) ensureCenaDrawerStyle()
     const detachFaisca = faiscaRef.current ? attachFaiscaEditor(injected) : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto
@@ -1643,6 +1665,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     const detachProjectAreaGuard = attachProjectAreaGuard(injected)
     // Cadeado nos blocos travados (atividade guiada): posto ao carregar e a cada bloco novo.
     const detachLockIcons = attachLockIcons(injected)
+    // A marca "veio do Zappy" (Construtor): o bloco tirado da paleta depois de tocar na sugestão.
+    const detachZappyMarks = construtorRef.current
+      ? attachZappyMarks(injected, {
+          takeSuggestion: (type) => zappySuggestionRef.current.getState().takeZappySuggestion(type),
+        })
+      : () => {}
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
@@ -1724,6 +1752,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       detachFaisca()
       detachProjectAreaGuard()
       detachLockIcons()
+      detachZappyMarks()
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)
@@ -1786,6 +1815,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) : (
         <div ref={blocklyRef} className="h-full w-full" />
       )}
+      <ZappyDicaDaFaixa />
       {searchAvailable && !restoreFailed && workspace && (
         <div
           className={[

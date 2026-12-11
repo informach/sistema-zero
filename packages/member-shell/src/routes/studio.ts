@@ -6,6 +6,7 @@ import {
   RequestBodyTooLargeError,
   readJsonBodyWithLimit,
 } from '@sistemazero/core/http'
+import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
 import {
   isStudioClassicPublication,
   isStudioProjectId,
@@ -61,6 +62,7 @@ import type {
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
+import type { MuralPedidoGate } from '../server/mural-pedido-gate'
 import {
   bufferFromStream,
   MediaNotConfiguredError,
@@ -220,6 +222,22 @@ const coverTooBig = (form: FormData) => {
 /** Slug do servidor do Mural (kids). Só a vitrine kids chama estas rotas. */
 const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
 
+/**
+ * O "De onde veio" que o Estúdio do Construtor manda (campo `origem`, JSON de [{tipo, quantidade}]).
+ * Cosmético: ausente ou inválido não barra a publicação, só não vai ao post (`{}`). A lista vazia
+ * vale ("Tudo foi feito aqui no Estúdio").
+ */
+function origemDoForm(form: FormData): { origem?: OrigemDoPost } {
+  const bruto = form.get('origem')
+  if (typeof bruto !== 'string' || !bruto || bruto.length > 2000) return {}
+  try {
+    const origem = normalizarOrigem(JSON.parse(bruto))
+    return origem ? { origem } : {}
+  } catch {
+    return {}
+  }
+}
+
 const COVER_MAX_BYTES = 4 * 1024 * 1024 // print do jogo (WebP/PNG)
 const PROJECT_MAX_BYTES = 6 * 1024 * 1024 // projeto auto-suficiente (assets data URLs)
 const PUBLISH_MAX_BYTES = 8 * 1024 * 1024 // teto do multipart inteiro (cover + projeto + campos)
@@ -359,11 +377,51 @@ function commitCountPlay(ip: string, playId: string): void {
  * - `GET  /api/studio/play/:id` — PÚBLICO (sem login): stream do projeto do R2 (mesma origem).
  * - `POST /api/studio/cleanup` — S2S do hub (HMAC): apaga os artefatos R2 ao MODERAR-apagar o post.
  */
+/** A frase da recusa quando o Explorador tenta publicar sem o pedido aprovado. */
+export const MURAL_PEDIDO_NECESSARIO =
+  'Para mostrar no Mural, peça para um adulto primeiro: no Mural, toque em Mostrar uma criação.'
+
+/**
+ * O pedido aprovado do projeto, para o Explorador publicar no Mural dos Criadores. Fora do
+ * Explorador, `null` (publica como sempre). Sem o pedido aprovado, a recusa que a tela mostra.
+ */
+async function muralPedidoAprovado(
+  gate: MuralPedidoGate,
+  projetoId: string | null,
+  signal: AbortSignal,
+): Promise<string | null | NextResponse> {
+  if (!(await gate.exigePedido(signal))) return null
+  const recusa = NextResponse.json(
+    { error: { code: 'MURAL_PEDIDO_NECESSARIO', message: MURAL_PEDIDO_NECESSARIO } },
+    { status: 403 },
+  )
+  if (!projetoId) return recusa
+  try {
+    return (await gate.pedidoAprovado(projetoId, signal)) ?? recusa
+  } catch {
+    return NextResponse.json(
+      {
+        error: {
+          code: 'MURAL_PEDIDO_INDISPONIVEL',
+          message: 'Não deu para conferir o pedido do Mural agora. Tente de novo daqui a pouco.',
+        },
+      },
+      { status: 503 },
+    )
+  }
+}
+
 export function createStudioRoutes(deps: {
   hub: HubClient
   members: MembersClient
   media: MediaModule
   audience?: 'adult' | 'kids'
+  /**
+   * Mural do Explorador (11/12/2026): a publicação livre no Mural dos Criadores da criança de 7 e 8
+   * anos só passa com o pedido aprovado por um adulto. Ausente (o adulto, os testes antigos) = sem
+   * pedido, como sempre.
+   */
+  muralPedidos?: MuralPedidoGate
 }) {
   const { hub, members, media } = deps
   const audience = deps.audience ?? 'kids'
@@ -681,7 +739,7 @@ export function createStudioRoutes(deps: {
      * O texto que vai ao post, para saber se mudou em relação ao de agora (na troca com o jogo
      * igual). `title` só no Estúdio livre (na aula o título é o da autora).
      */
-    postText: { description: string; title?: string }
+    postText: { description: string; title?: string; origem?: OrigemDoPost }
     update: (coverImageUrl: string | null) => Promise<GatewayResponse<StudioPublicationUpdate>>
   }): Promise<NextResponse> {
     const { req, existing, owner, project, clientIdempotencyKey } = options
@@ -800,7 +858,8 @@ export function createStudioRoutes(deps: {
       const thread = existing.thread
       const textChanged =
         options.postText.description !== thread.body ||
-        (options.postText.title !== undefined && options.postText.title !== thread.title)
+        (options.postText.title !== undefined && options.postText.title !== thread.title) ||
+        JSON.stringify(options.postText.origem ?? null) !== JSON.stringify(thread.origem ?? null)
       const coverChanged = coverImageUrl !== null && coverImageUrl !== thread.coverImageUrl
       if (!textChanged && !coverChanged) return done(moved.thread.id, { moved: true })
     }
@@ -896,6 +955,7 @@ export function createStudioRoutes(deps: {
       if (!UUID_RE.test(lessonId) || !UUID_RE.test(blockId)) return invalid()
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
+      const comOrigem = origemDoForm(form)
       const wallSlug = wallOf(form)
       if (wallSlug === null) return invalid()
 
@@ -989,6 +1049,7 @@ export function createStudioRoutes(deps: {
           clientIdempotencyKey,
           snapshotHash,
           studioMeta,
+          ...comOrigem,
         }),
         publicationProject,
         snapshotHash,
@@ -1011,7 +1072,7 @@ export function createStudioRoutes(deps: {
           defaultCoverUrl: payload.body.defaultCoverUrl ?? null,
           spaceSlug: wallSlug,
           move: needsMove(preparation, wallSlug),
-          postText: { description },
+          postText: { description, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudio({
               publisher: {
@@ -1027,6 +1088,7 @@ export function createStudioRoutes(deps: {
               playId: preparation.playId,
               clientIdempotencyKey,
               studioMeta,
+              ...comOrigem,
             }),
         })
       }
@@ -1167,6 +1229,7 @@ export function createStudioRoutes(deps: {
         playId,
         clientIdempotencyKey,
         studioMeta,
+        ...comOrigem,
       })
       if (r.status !== 200 || !r.body) {
         return NextResponse.json(showcaseFailureBody(r.body, 'SHOWCASE_FAILED'), {
@@ -1254,6 +1317,7 @@ export function createStudioRoutes(deps: {
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (title.length < 1 || title.length > 200) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
+      const comOrigem = origemDoForm(form)
       // Tag do DESAFIO do mês — repassada FROUXA (formato só): o gate real (posse
       // Clube+Estúdio + mês corrente) é o do hub, com drop silencioso da tag.
       const rawChallenge = String(form.get('challengeKey') ?? '')
@@ -1347,6 +1411,24 @@ export function createStudioRoutes(deps: {
             { status: access.status >= 500 ? 503 : 403 },
           )
       }
+      // Mural do Explorador: no Mural dos Criadores, a criança de 7 e 8 anos publica só o projeto
+      // que um adulto aprovou (o pedido sai do Mural, a decisão do Família). A oficina ao vivo e o
+      // mural da escola seguem as regras deles.
+      let pedidoAprovado: string | null = null
+      if (
+        deps.muralPedidos &&
+        audience === 'kids' &&
+        !liveSnapshot &&
+        wallSlug === muralSpaceSlug
+      ) {
+        const gate = await muralPedidoAprovado(deps.muralPedidos, sourceProjectId, req.signal)
+        if (gate instanceof NextResponse) return gate
+        pedidoAprovado = gate
+      }
+      const fecharPedido = (response: NextResponse, playIdPublicado: string) =>
+        pedidoAprovado && response.status === 200 && deps.muralPedidos
+          ? deps.muralPedidos.publicado(pedidoAprovado, playIdPublicado).then(() => response)
+          : response
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudioStandalone({
@@ -1372,6 +1454,7 @@ export function createStudioRoutes(deps: {
           challengeKey: liveSnapshot ? null : wallChallenge,
           snapshotHash,
           studioMeta,
+          ...comOrigem,
           ...(sourceProjectId ? { sourceProjectId } : {}),
           ...(adoptPlayId && !liveSnapshot ? { adoptPlayId } : {}),
           ...(asNewPost && !liveSnapshot ? { asNewPost: true } : {}),
@@ -1384,7 +1467,7 @@ export function createStudioRoutes(deps: {
       if (preparation instanceof NextResponse) return preparation
       if (preparation.state === 'existing') {
         if (!publicationProject) return invalid()
-        return updateExistingPublication({
+        const updated = await updateExistingPublication({
           req,
           sessionId: sess.id,
           owner,
@@ -1399,7 +1482,7 @@ export function createStudioRoutes(deps: {
           form,
           spaceSlug: wallSlug,
           move: needsMove(preparation, wallSlug),
-          postText: { description, title },
+          postText: { description, title, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudioStandalone({
               publisher: {
@@ -1425,8 +1508,10 @@ export function createStudioRoutes(deps: {
               clientIdempotencyKey,
               ...(sourceProjectId ? { sourceProjectId } : {}),
               studioMeta,
+              ...comOrigem,
             }),
         })
+        return fecharPedido(updated, preparation.playId)
       }
       const { playId, reservationId } = preparation
       try {
@@ -1576,6 +1661,7 @@ export function createStudioRoutes(deps: {
         clientIdempotencyKey,
         challengeKey: liveSnapshot ? null : wallChallenge,
         studioMeta,
+        ...comOrigem,
         // A identidade do projeto vai também na finalização: é dela que o hub grava o
         // vínculo do post (sem isso, a próxima publicação criaria outro post).
         ...(sourceProjectId ? { sourceProjectId } : {}),
@@ -1613,14 +1699,17 @@ export function createStudioRoutes(deps: {
       if (r.body.thread.status !== 'visible') {
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       }
-      return NextResponse.json(
-        {
-          muralUrl: wallUrl(wallSlug, threadId),
-          playUrl: `/jogar/${resolvedPlayId}`,
-          ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
-          deduped: r.body.deduped,
-        },
-        { status: 200 },
+      return fecharPedido(
+        NextResponse.json(
+          {
+            muralUrl: wallUrl(wallSlug, threadId),
+            playUrl: `/jogar/${resolvedPlayId}`,
+            ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
+            deduped: r.body.deduped,
+          },
+          { status: 200 },
+        ),
+        resolvedPlayId,
       )
     },
   }

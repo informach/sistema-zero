@@ -7,7 +7,13 @@
  * Pinta (`.sz-tool-card`: branco, cantos de 20px, sem borda aparente e sem o pulo do hover),
  * com o nome no Baloo extra-negrito e a miniatura na caixa cinza-clara (`.sz-tool-cover`). A
  * borda na cor do TIPO saiu: o tipo fica no selo ao lado do nome (e no nome acessível).
+ *
+ * ⭐ 11/12/2026, a tela inicial por faixa (`layout`): na Faísca (`block`) a criação vira um bloco
+ * grande com o nome embaixo e as três ações num "⋯" de 56px; no Construtor (`row`) uma linha da
+ * tabela de projetos, com quando mudou e as três ações à vista. Sem faixa, no Explorador e do
+ * Inventor em diante, o cartão de sempre (`card`). As ações e os nomes acessíveis são os mesmos.
  */
+import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX } from 'react'
 import { memo } from 'react'
 import type { MoldaAssetSummary } from '../../core/assetSummary'
@@ -25,6 +31,8 @@ export interface AssetCardProps {
   onRename: (asset: MoldaAssetSummary) => void
   onDuplicate: (asset: MoldaAssetSummary) => void
   onRemove: (asset: MoldaAssetSummary) => void
+  /** A apresentação da faixa (ver o cabeçalho do arquivo): cartão, bloco grande ou linha. */
+  layout?: 'card' | 'block' | 'row'
 }
 
 export const AssetCard = memo(function AssetCard({
@@ -34,8 +42,85 @@ export const AssetCard = memo(function AssetCard({
   onRename,
   onDuplicate,
   onRemove,
+  layout = 'card',
 }: AssetCardProps): JSX.Element {
   const kindTitle = COPY.kinds[asset.kind].title
+  const openLabel = COPY.a11y.assetCard(asset.name, kindTitle)
+  const actionButtons = (
+    <>
+      <IconButton
+        aria-label={`${COPY.gallery.rename} ${asset.name}`}
+        onClick={() => onRename(asset)}
+      >
+        <Pencil aria-hidden="true" className="size-4" />
+      </IconButton>
+      <IconButton
+        aria-label={`${COPY.gallery.duplicate} ${asset.name}`}
+        onClick={() => onDuplicate(asset)}
+      >
+        <Copy aria-hidden="true" className="size-4" />
+      </IconButton>
+      <IconButton
+        aria-label={`${COPY.gallery.remove} ${asset.name}`}
+        onClick={() => onRemove(asset)}
+        className="hover:text-mld-danger"
+      >
+        <Trash2 aria-hidden="true" className="size-4" />
+      </IconButton>
+    </>
+  )
+
+  if (layout === 'block') {
+    // Faísca: o bloco grande (miniatura e nome num botão só) e as três ações à vista embaixo.
+    return (
+      <li className="sz-tool-block">
+        <button
+          type="button"
+          onClick={() => onOpen(asset.id)}
+          aria-label={openLabel}
+          className="sz-tool-block__open focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent"
+        >
+          <span className="sz-tool-cover aspect-[4/3] w-full">
+            <ProgressiveThumb summary={asset} previews={previews} />
+          </span>
+          <span className="sz-tool-block__name" title={asset.name}>
+            {asset.name}
+          </span>
+        </button>
+        {/* As três ações à vista, como no cartão de sempre: um menu "⋮"/"⋯" no cartão foi
+            rejeitado pela dona (ver o topo do arquivo). */}
+        <div className="sz-tool-block__actions flex flex-wrap justify-center gap-2">
+          {actionButtons}
+        </div>
+      </li>
+    )
+  }
+
+  if (layout === 'row') {
+    // Construtor: uma linha da tabela de projetos.
+    const when = creatorGalleryWhen(asset.updatedAt)
+    return (
+      <li className="sz-tool-row">
+        <button
+          type="button"
+          onClick={() => onOpen(asset.id)}
+          aria-label={openLabel}
+          className="sz-tool-row__thumb focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent"
+        >
+          <ProgressiveThumb summary={asset} previews={previews} />
+        </button>
+        <div className="sz-tool-row__main">
+          <span className="sz-tool-row__name" title={asset.name}>
+            {asset.name}
+          </span>
+          <span className="sz-tool-row__detail">{kindTitle}</span>
+        </div>
+        <span className="sz-tool-row__when">{when ? `Mudou ${when}` : ''}</span>
+        <div className="sz-tool-row__actions">{actionButtons}</div>
+      </li>
+    )
+  }
+
   return (
     <li className="sz-tool-card gap-2.5 p-3">
       <div className="flex min-w-0 items-center gap-2">
@@ -52,27 +137,7 @@ export const AssetCard = memo(function AssetCard({
       >
         <ProgressiveThumb summary={asset} previews={previews} />
       </button>
-      <div className="flex items-center justify-between gap-1">
-        <IconButton
-          aria-label={`${COPY.gallery.rename} ${asset.name}`}
-          onClick={() => onRename(asset)}
-        >
-          <Pencil aria-hidden="true" className="size-4" />
-        </IconButton>
-        <IconButton
-          aria-label={`${COPY.gallery.duplicate} ${asset.name}`}
-          onClick={() => onDuplicate(asset)}
-        >
-          <Copy aria-hidden="true" className="size-4" />
-        </IconButton>
-        <IconButton
-          aria-label={`${COPY.gallery.remove} ${asset.name}`}
-          onClick={() => onRemove(asset)}
-          className="hover:text-mld-danger"
-        >
-          <Trash2 aria-hidden="true" className="size-4" />
-        </IconButton>
-      </div>
+      <div className="flex items-center justify-between gap-1">{actionButtons}</div>
     </li>
   )
 })

@@ -98,3 +98,17 @@ revisão atual e autorização/cota no servidor. Sugestão só vira registro ap�
 A gravação usa CAS e requestId estável na repetição; histórico tem metadados e carrega uma versão
 por vez. Nunca resolver concorrência sobrescrevendo silenciosamente nem reutilizar rascunho
 entre perfis. `CreatorPresentationControls` no chrome altera apenas apoios confirmados.
+
+### A galeria dos quadros por faixa (11/12/2026)
+
+`PensaBoardApp` (sem quadro aberto) pergunta `creatorBandVisual(presentation.band)` (core) e veste
+as peças de `@sistemazero/ui/creator-gallery-band` (receitas no `tool-chrome.css`). Sem faixa e do
+Inventor em diante, a galeria de sempre (cartão "Nova ideia", "Abrir cópia", capas). Nas três faixas
+o cartão "Nova ideia" sai e o botão grande da abertura chama o MESMO `createBoard` (o quadro de
+partida da faixa); "Abrir cópia de um quadro" fica numa linha própria. Faísca: o Zappy
+(`adapter.mascotImages.happy`) e o "Guardar uma ideia" enorme, blocos grandes
+(`CreatorGalleryBlock`, sem "⋯": a galeria não tem renomear/apagar), os recentes primeiro.
+Explorador: a frase e o "Nova ideia", as capas de sempre, os recentes primeiro. Construtor: "Na sua
+faixa: Com o Zappy", "Novo projeto", a tabela (`CreatorGalleryTable`/`CreatorGalleryRow`, "Mudou …")
+e o "Ordenar". O `GameList` (os planos de jogo) NÃO mudou. Testes:
+`board/PensaBoardApp.gallery.test.tsx`.

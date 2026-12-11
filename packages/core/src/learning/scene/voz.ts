@@ -32,6 +32,8 @@ import {
  */
 
 export * from './voice-playback'
+// O pedido de síntese e a key do MP3, iguais na autoria (admin) e na plataforma (Kids).
+export * from './voz-sintese'
 
 const semPontoFinal = (texto: string) => texto.trim().replace(/[.!?…]+$/, '')
 

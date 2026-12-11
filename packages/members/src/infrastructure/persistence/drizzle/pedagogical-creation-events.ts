@@ -8,7 +8,7 @@ import {
 import { PEDAGOGICAL_GUIDE_EDITION } from '@sistemazero/core/pedagogical-guide'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import { and, desc, eq, inArray, sql } from 'drizzle-orm'
+import { and, desc, eq, getTableColumns, inArray, lte, sql } from 'drizzle-orm'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { Database } from './db'
 import { ageBandToolPolicy, learnerBandSnapshots, pedagogicalCreationEvents } from './schema'
@@ -53,15 +53,20 @@ export async function recordPedagogicalCreationEvents(
     identity.kind === 'adult_account'
       ? []
       : await tx
-          .select()
+          .select({
+            ...getTableColumns(learnerBandSnapshots),
+            updatedAtUTC6: sql<string>`to_char(${learnerBandSnapshots.updatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          })
           .from(learnerBandSnapshots)
-          .where(eq(learnerBandSnapshots.profileId, subjectId))
-  const qualifiedSnapshot =
-    snapshot &&
-    snapshot.updatedAt.getTime() >= Date.parse(generation) &&
-    snapshot.updatedAt.getTime() <= input.at.getTime()
-      ? snapshot
-      : undefined
+          .where(
+            and(
+              eq(learnerBandSnapshots.profileId, subjectId),
+              sql`${learnerBandSnapshots.updatedAt} >= ${generation}::timestamptz`,
+              lte(learnerBandSnapshots.updatedAt, input.at),
+            ),
+          )
+  // Compare in PostgreSQL: Date truncates microseconds and can admit a future snapshot.
+  const qualifiedSnapshot = snapshot
   const bands = eventBands(
     qualifiedSnapshot,
     saoPauloDayKey(input.at),
@@ -146,7 +151,7 @@ export async function recordPedagogicalCreationEvents(
             | null,
           bandSnapshotAt:
             qualifiedSnapshot?.computedOn === saoPauloDayKey(input.at)
-              ? qualifiedSnapshot.updatedAt
+              ? sql`${qualifiedSnapshot.updatedAtUTC6}::timestamptz`
               : null,
           guideEdition: PEDAGOGICAL_GUIDE_EDITION,
           presentationVersion: PEDAGOGICAL_CREATOR_PRESENTATION_VERSION,

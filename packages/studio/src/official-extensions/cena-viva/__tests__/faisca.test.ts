@@ -10,6 +10,7 @@ import {
   cenaBlockSpeech,
   cenaDrawerCss,
   cenaDrawerSpeech,
+  cenaRegularCategory,
   chosenActorOf,
   faiscaToolbox,
   isCenaCommandType,
@@ -81,6 +82,44 @@ describe('editor no jeito da faixa Faísca', () => {
       expect(css).toContain(drawer.icon)
     }
     expect(css).toContain('[data-sz-faisca] .sz-cv-gaveta{')
+  })
+})
+
+describe('gavetas com nome (faixa Explorador)', () => {
+  test('a opção só liga junto com a Faísca desligada', () => {
+    expect(resolveStudioConfig(undefined, undefined).explorador).toBe(false)
+    expect(resolveStudioConfig({ explorador: true }, undefined).explorador).toBe(true)
+    expect(resolveStudioConfig({ explorador: true, faisca: true }, undefined).explorador).toBe(
+      false,
+    )
+  })
+
+  test('cada gaveta ganha a classe da cor e o rótulo visível; sem a opção, a categoria é a de sempre', () => {
+    const com = cenaRegularCategory({ gavetas: true })
+    const gavetas = com.contents.filter((item) => item.kind === 'category')
+    expect(gavetas).toHaveLength(CENA_DRAWERS.length)
+    gavetas.forEach((gaveta, index) => {
+      const css = (gaveta as { cssconfig?: { row?: string; label?: string } }).cssconfig
+      expect(css?.row).toContain(`sz-cv-gaveta--${CENA_DRAWERS[index]?.id}`)
+      expect(css?.label).toContain('sz-cv-gaveta-palavra')
+    })
+    const sem = cenaRegularCategory()
+    expect(sem.contents.some((item) => 'cssconfig' in item)).toBe(false)
+    // Sem a autorização dos responsáveis, o "falar" continua fora nas duas.
+    const tipos = (c: typeof com) =>
+      c.contents.flatMap((item) =>
+        item.kind === 'category' && 'contents' in item
+          ? item.contents.map((e) => ('type' in e ? String(e.type) : ''))
+          : [],
+      )
+    expect(tipos(com)).not.toContain('sz_cv_falar')
+    expect(tipos(cenaRegularCategory({ recordedSpeech: true }))).toContain('sz_cv_falar')
+  })
+
+  test('o CSS do Explorador mostra o nome embaixo do quadrado colorido', () => {
+    const css = cenaDrawerCss()
+    expect(css).toContain('[data-sz-explorador] .sz-cv-gaveta{')
+    expect(css).toContain('[data-sz-explorador] .sz-cv-gaveta-palavra{')
   })
 })
 

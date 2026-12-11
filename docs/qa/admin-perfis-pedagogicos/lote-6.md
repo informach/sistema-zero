@@ -11,7 +11,7 @@ As medidas estão separadas:
 - Condições da experiência: decisão e operação do aparelho separadas, categorias explícitas dos apoios e comparações entre situações. Não há julgamento automático de qualidade ou autonomia.
 - Cobertura: faixa do evento, critérios de conteúdo, sessão, início do histórico e metadados humanos. O cadastro é uma consulta separada da última faixa conhecida; não mede presença ou confirmação atual de acesso.
 
-Os campos de dificuldade, ferramenta e categorias de apoio são opcionais na observação, com correção assinada. Os registros antigos não ganham defaults. Acessibilidade ou ajuda para operar não alteram o estado informado pelo observador. Nenhum apoio é mutuamente exclusivo com as demais categorias; lista ausente/vazia significa desconhecida.
+Os campos de dificuldade, ferramenta e categorias de apoio são opcionais na observação, com correção assinada. Os registros antigos não ganham defaults. Acessibilidade ou ajuda para operar não alteram o estado informado pelo observador. A opção “Nenhum apoio” não pode ser combinada com outras categorias; lista ausente/vazia significa desconhecida.
 
 O Members usa um retrato consistente de leitura. Reconhece tanto o vínculo UTC6 das criações nativas quanto o vínculo próprio dos quadros do Pensa. A Escola agrega em uma única consulta no papel e instituição corretos, usando a inscrição escolar estável da pessoa. Os leitores projetam campos controlados; não leem situação, ação, texto dos apoios, nomes ou assinaturas individuais para formar os agregados. Correções são selecionadas antes do recorte de período.
 
@@ -24,7 +24,7 @@ Verificações locais de 11/12/2026:
 - 82 testes focados de contratos, autorização, escopo, BFFs, metadados, privacidade e gateway passaram.
 - 38 testes do Admin anterior passaram, incluindo indicadores e navegação.
 - Oito cenários PostgreSQL passaram: faixas históricas versus cadastro, continuidade, exclusões por origem, identidade canônica, primeira criação confirmada, correções, supressão por pessoas e leitores das quatro ferramentas. A prova dos leitores nativos usa frames de protocolo identificados; as provas dos bytes e publicação são as suítes de armazenamento do lote 5.
-- O novo caso PostgreSQL da Escola passou com vinte observações de dez inscrições, filtro de cinco pessoas protegido, correção anterior ao recorte, catálogo e RLS entre instituições. A suíte completa de isolamento está na revisão geral.
+- O novo caso PostgreSQL da Escola passou com vinte observações de dez inscrições, filtro de cinco pessoas protegido, correção anterior ao recorte, catálogo e RLS entre instituições. A suíte completa de isolamento passou os 75 casos.
 - Tipos Core, UI, Institutions, API Gateway, Members, Escola e Admin passaram em execução sequencial, com resultados registrados por pacote.
 - Chromium em 390 e 1440 px: filtros, objetivos e catálogo, aplicação, detalhes, teclado e recuperação de erro. Sem erros de página ou rolagem horizontal. Os fixtures visuais exercitam o componente; não substituem a verificação autenticada em staging.
 

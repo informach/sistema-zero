@@ -374,3 +374,90 @@ test('UUID igual sozinho não marca posse e os diretórios não atravessam names
   })
   expect([...collectAuthorIds(both, new Set(), 'learner_profile')]).toEqual([ME])
 })
+
+describe('o primeiro comentário dentro do post (cartão do Mural do Construtor)', () => {
+  const viewer = '00000000-0000-4000-8000-000000000001'
+  const autoraDoPost = '00000000-0000-4000-8000-000000000002'
+  const comentarista = '00000000-0000-4000-8000-000000000003'
+  const adulto = '00000000-0000-4000-8000-000000000004'
+  const post = (comentario: Record<string, unknown>, authorId = autoraDoPost) => ({
+    id: 't1',
+    authorId,
+    authorKind: 'learner_profile',
+    isOwn: authorId === viewer,
+    authorDisplayName: 'Léo',
+    authorPublic: false,
+    primeiroComentario: { id: 'c1', isOwn: false, texto: 'Gostei!', ...comentario },
+  })
+
+  test('no Kids o nome curto fica e o id cru some, até no post do próprio viewer', () => {
+    for (const dono of [autoraDoPost, viewer]) {
+      const out = redactAuthors(
+        post(
+          {
+            authorId: comentarista,
+            authorKind: 'learner_profile',
+            authorDisplayName: 'Ana',
+            authorPublic: false,
+          },
+          dono,
+        ),
+        viewer,
+        true,
+      )
+      expect(out.primeiroComentario).toMatchObject({
+        authorId: null,
+        authorProfileId: null,
+        authorDisplayName: 'Ana',
+      })
+    }
+  })
+
+  test('fora do Kids, nome só de quem mostra o perfil (a mesma régua dos comentários)', () => {
+    const out = redactAuthors(
+      post({
+        authorId: comentarista,
+        authorKind: 'learner_profile',
+        authorDisplayName: 'Ana',
+        authorPublic: false,
+      }),
+      viewer,
+    )
+    expect(out.primeiroComentario).toMatchObject({ authorId: null, authorDisplayName: null })
+  })
+
+  test('adulto do comentário: o nome vem do perfil que ele mostra agora; e o id entra no lote', () => {
+    const body = {
+      items: [
+        post({
+          authorId: adulto,
+          authorKind: 'adult_account',
+          authorDisplayName: 'Nome antigo',
+          authorPublic: true,
+        }),
+      ],
+    }
+    expect([...collectAuthorIds(body, new Set(), 'adult_account')]).toEqual([adulto])
+    const semOptIn = attachAdultPublicIdentities(body, new Map()) as typeof body
+    expect(semOptIn.items[0]?.primeiroComentario).toMatchObject({
+      authorDisplayName: null,
+      authorPublic: false,
+    })
+    const comOptIn = attachAdultPublicIdentities(
+      body,
+      new Map([[adulto, { nickname: 'Tia Bia', photoUrl: 'https://a.test/f.png' }]]),
+    ) as typeof body
+    expect(comOptIn.items[0]?.primeiroComentario).toMatchObject({
+      authorDisplayName: 'Tia Bia',
+      authorPublic: true,
+    })
+  })
+
+  test('o avatar do comentarista entra pelo id cru, antes da redação', () => {
+    const out = attachAuthorAvatars(
+      post({ authorId: comentarista, authorKind: 'learner_profile', authorDisplayName: 'Ana' }),
+      { [comentarista]: { photoUrl: 'https://a.test/ana.png' } },
+    )
+    expect(out.primeiroComentario).toMatchObject({ authorAvatarUrl: 'https://a.test/ana.png' })
+  })
+})

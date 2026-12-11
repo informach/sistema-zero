@@ -1,3 +1,4 @@
+import { creatorBandIsConstrutor, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
@@ -540,6 +541,14 @@ function SceneCanvasAttempt({
   )
   const isArea = (name: SceneCanvasTool) => name === 'box' || name === 'lasso'
   const presentation = useCreatorPresentation()
+  // O Explorador e o Construtor (propostas visuais de 11/12/2026): as casas da mesa nas bordas do
+  // chão, letras nas linhas e números nas colunas (`SceneGroundLabels`).
+  const casasNaMesa =
+    creatorBandLayout(presentation?.band) === 'explorador' ||
+    creatorBandIsConstrutor(presentation?.band)
+  useEffect(() => {
+    view.viewport?.setGroundLabels?.(casasNaMesa)
+  }, [view.viewport, casasNaMesa])
   const [expandedTools, setExpandedTools] = useState(false)
   const availableMainTools =
     slots?.areaTools === undefined ? tools : tools.filter((name) => !isArea(name))
@@ -748,59 +757,58 @@ function SceneCanvasAttempt({
       ))}
     </fieldset>
   )
-  const cameraMenu =
-    presentation?.band === 'faisca' ? (
-      faiscaViews
-    ) : (
-      // As seis vistas atrás de UM botão: deitadas elas pediam 432px. O rótulo leva a vista ATUAL.
-      <details className="relative">
-        <summary className={summaryClass}>
-          {shell && <Camera aria-hidden="true" className="size-4" />}
-          <span className={shell ? 'mld-float-label' : undefined}>
-            {SCENE_SHELL_COPY.camera(COPY.editor.model.views[camera])}
-          </span>
-          {shell && <ChevronDown aria-hidden="true" className="size-4" />}
-        </summary>
-        {/* Flutuando no palco (o Animar) o grupo fica à ESQUERDA: o menu abre para a direita. */}
-        <SceneStageDropdown
-          className={dropClass(shell && slots.view === undefined ? 'stage' : 'right')}
-        >
-          {mode === 'paint' && (
-            <Button
-              variant="ghost"
-              className="justify-start px-3 text-sm"
-              aria-pressed={look}
-              onClick={() => {
-                cancelPaint()
-                setLook(true)
-              }}
-            >
-              Girar modelo
-            </Button>
-          )}
-          <Button variant="ghost" className="text-sm" onClick={() => view.viewport?.frame(true)}>
-            Enquadrar só a escolhida
+  const cameraMenu = creatorBandLayout(presentation?.band) ? (
+    faiscaViews
+  ) : (
+    // As seis vistas atrás de UM botão: deitadas elas pediam 432px. O rótulo leva a vista ATUAL.
+    <details className="relative">
+      <summary className={summaryClass}>
+        {shell && <Camera aria-hidden="true" className="size-4" />}
+        <span className={shell ? 'mld-float-label' : undefined}>
+          {SCENE_SHELL_COPY.camera(COPY.editor.model.views[camera])}
+        </span>
+        {shell && <ChevronDown aria-hidden="true" className="size-4" />}
+      </summary>
+      {/* Flutuando no palco (o Animar) o grupo fica à ESQUERDA: o menu abre para a direita. */}
+      <SceneStageDropdown
+        className={dropClass(shell && slots.view === undefined ? 'stage' : 'right')}
+      >
+        {mode === 'paint' && (
+          <Button
+            variant="ghost"
+            className="justify-start px-3 text-sm"
+            aria-pressed={look}
+            onClick={() => {
+              cancelPaint()
+              setLook(true)
+            }}
+          >
+            Girar modelo
           </Button>
-          {CAMERA_VIEWS.map((name) => (
-            <Button
-              key={name}
-              variant="ghost"
-              className="justify-start px-3 text-sm"
-              aria-pressed={camera === name}
-              disabled={!view.viewport}
-              onClick={() => {
-                skinPaint?.cancel()
-                view.viewport?.setView(name)
-                setCamera(name)
-              }}
-            >
-              {COPY.editor.model.views[name]}
-            </Button>
-          ))}
-          {viewExtras}
-        </SceneStageDropdown>
-      </details>
-    )
+        )}
+        <Button variant="ghost" className="text-sm" onClick={() => view.viewport?.frame(true)}>
+          Enquadrar só a escolhida
+        </Button>
+        {CAMERA_VIEWS.map((name) => (
+          <Button
+            key={name}
+            variant="ghost"
+            className="justify-start px-3 text-sm"
+            aria-pressed={camera === name}
+            disabled={!view.viewport}
+            onClick={() => {
+              skinPaint?.cancel()
+              view.viewport?.setView(name)
+              setCamera(name)
+            }}
+          >
+            {COPY.editor.model.views[name]}
+          </Button>
+        ))}
+        {viewExtras}
+      </SceneStageDropdown>
+    </details>
+  )
   const hints = useCanvasHints(mode)
   const settingsMenu = (
     // Apoios e passo do movimento: pouco usados, e o passo é o mais abstrato daqui.

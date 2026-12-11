@@ -1,4 +1,7 @@
-import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import {
+  type CreatorPedagogicalPresentation,
+  creatorBandVisual,
+} from '@sistemazero/core/creator-tools'
 import {
   type PensaBoardDocument,
   PensaBoardDocumentSchema,
@@ -8,6 +11,15 @@ import {
   type PensaBoardView,
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
+import {
+  CreatorGalleryBandIntro,
+  CreatorGalleryBlock,
+  type CreatorGalleryOrder,
+  CreatorGalleryOrderSelect,
+  CreatorGalleryRow,
+  CreatorGalleryTable,
+  sortCreatorGallery,
+} from '@sistemazero/ui/creator-gallery-band'
 import { useEffect, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
@@ -22,6 +34,8 @@ import {
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
 import { BoardCanvas } from './BoardCanvas'
+import { construtorStarterBoard } from './construtorStarterBoard'
+import { exploradorStarterBoard } from './exploradorStarterBoard'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { NodeEditor } from './NodeEditor'
 import { usePensaBoard } from './usePensaBoard'
@@ -63,6 +77,11 @@ function BoardWorkspace({
     [deleting, setDeleting] = useState(false),
     [notice, setNotice] = useState('')
   const [editing, setEditing] = useState(false)
+  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Guardar uma ideia"
+  // enorme, Explorador com a frase e o "Nova ideia", Construtor na tabela de projetos. `null` (sem
+  // faixa, Inventor em diante) = a galeria de sempre. O botão grande é o MESMO "Nova ideia".
+  const bandVisual = creatorBandVisual(presentation.band)
+  const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   useEffect(() => {
     if (editing) setDrawing(false)
   }, [editing])
@@ -279,6 +298,24 @@ function BoardWorkspace({
       </button>
     </>
   )
+  /** "Nova ideia": o quadro de partida da faixa (o mesmo no cartão e no botão grande). */
+  const createBoard = () =>
+    state.create(
+      presentation.band === 'faisca'
+        ? faiscaStarterBoard()
+        : presentation.band === 'explorador'
+          ? exploradorStarterBoard()
+          : presentation.band === 'construtor'
+            ? construtorStarterBoard()
+            : undefined,
+    )
+  // Nas faixas, as últimas ideias primeiro; no Construtor, a ordem que a criança escolher.
+  const galleryItems = bandVisual
+    ? sortCreatorGallery(state.items, bandVisual === 'construtor' ? order : 'recentes', (item) => ({
+        name: item.title,
+        updatedAt: Date.parse(item.updatedAt),
+      }))
+    : state.items
   return (
     <div
       className={`pensa-planner pensa-theme-${adapter.theme ?? 'light'} pz-board`}
@@ -434,15 +471,96 @@ function BoardWorkspace({
         ) : null}
         {state.loading ? (
           <p role="status">Abrindo seus quadros…</p>
+        ) : !doc && bandVisual ? (
+          <>
+            <CreatorGalleryBandIntro
+              tool="pensa"
+              visual={bandVisual}
+              disabled={adapter.readOnly}
+              onStart={createBoard}
+              {...(adapter.mascotImages?.happy ? { zappySrc: adapter.mascotImages.happy } : {})}
+            />
+            <div className="pz-row pz-board__band-tools">
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                disabled={adapter.readOnly}
+                onClick={() => boardFile.current?.click()}
+              >
+                Abrir cópia de um quadro
+              </button>
+              {bandVisual === 'construtor' && state.items.length > 0 ? (
+                <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+              ) : null}
+            </div>
+            {bandVisual === 'construtor' ? (
+              galleryItems.length > 0 ? (
+                <CreatorGalleryTable label="Meus quadros">
+                  {galleryItems.map((item) => (
+                    <CreatorGalleryRow
+                      key={item.id}
+                      name={item.title}
+                      updatedAt={Date.parse(item.updatedAt)}
+                      openLabel={`Abrir quadro ${item.title}`}
+                      onOpen={() => void state.open(item.id)}
+                      thumb={<CardIcon size={32} />}
+                      actions={
+                        <button
+                          type="button"
+                          className="pz-btn pz-btn--card"
+                          onClick={() => void state.open(item.id)}
+                        >
+                          Abrir quadro
+                        </button>
+                      }
+                    />
+                  ))}
+                </CreatorGalleryTable>
+              ) : null
+            ) : (
+              <div
+                className={`pz-board__gallery${bandVisual === 'faisca' ? ' pz-board__gallery--blocks' : ''}`}
+              >
+                {galleryItems.map((item) =>
+                  bandVisual === 'faisca' ? (
+                    <CreatorGalleryBlock
+                      key={item.id}
+                      name={item.title}
+                      openLabel={`Abrir quadro ${item.title}`}
+                      onOpen={() => void state.open(item.id)}
+                      actions={[]}
+                    >
+                      <span className="sz-tool-cover pz-board__thumb">
+                        <CardIcon size={56} />
+                      </span>
+                    </CreatorGalleryBlock>
+                  ) : (
+                    <article key={item.id} className="pz-card pz-board__cover">
+                      <CardIcon size={32} />
+                      <h2 className="pz-title">{item.title}</h2>
+                      <p className="pz-muted">
+                        {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
+                      </p>
+                      <button
+                        type="button"
+                        className="pz-btn pz-btn--card"
+                        onClick={() => void state.open(item.id)}
+                      >
+                        Abrir quadro
+                      </button>
+                    </article>
+                  ),
+                )}
+              </div>
+            )}
+          </>
         ) : !doc ? (
           <div className="pz-board__gallery">
             <button
               type="button"
               className="pz-card pz-board__new"
               disabled={adapter.readOnly}
-              onClick={() =>
-                state.create(presentation.band === 'faisca' ? faiscaStarterBoard() : undefined)
-              }
+              onClick={createBoard}
             >
               <PlusIcon size={32} />
               <span className="pz-title">Nova ideia</span>

@@ -176,6 +176,27 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   decisão provisória da 6.4 de entregar o `/artifact` inteiro.
 - **Proteção:** o convite não enumera crianças nem leva escola, localização ou nome completo.
 
+**Divisão da 5.3 (11/12):**
+- **5.3a, feita:**
+  - **Contrato no Core:** `@sistemazero/core/multiplayer/invitation`. O código tem 32 bytes em base64url e só o hash fica guardado. O convite dura 24 h sem uso e no máximo 7 dias. O pedido espera 10 min, com no máximo 8 pedidos esperando por sala.
+  - **Serviço:** `InvitationService` com issue, resolve, request, status, pending e decide.
+    - Só quem hospeda gera e decide; gerar outro convite revoga o anterior.
+    - A consulta responde igual quando o código é inválido, vencido ou de sala fechada.
+    - Pede só quem é da MESMA conta da sala (a família).
+    - O nome que quem hospeda vê vem da sessão; a migration 0010 cria `display_label`.
+  - **No lugar:** o `admitted` vai à `HostingPolicy`. Quem tem o pedido aprovado entra pela decisão `participate` de agora (chave dos pais e limite do dia). A equipe continua entrando direto até a 5.5.
+  - **Borda:** seis rotas novas, só da equipe enquanto durar a trava.
+- **5.3b:**
+  - outra família e convidado: o apelido público do Auth no lugar do nome, a aprovação do responsável daquela criança (por pedido) ou o vínculo de confiança (`trusted_play_links`, revogável);
+  - a tela do responsável vai com a proposta das telas (MP-46).
+- **5.3c:**
+  - expulsar com bloqueio na sala e giro do convite;
+  - reações prontas e silenciar;
+  - denúncias limitadas;
+  - troca de anfitrião por `(joinedAt, profileId)`;
+  - reconferência por lugar (tira só a pessoa).
+- **Telas do editor e do laboratório (equipe):** gerar o código, pedir e aprovar, num lote de interface próprio.
+
 ### 5.4 · Convidados gratuitos (MP-15)
 
 - **Identidade:** o purpose `sponsored-play` no Auth cria até três perfis por responsável, com
@@ -208,7 +229,10 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   vira a única regra.
 - **A extensão no editor continua só para admin** até as telas (MP-45 a MP-48).
 
-### MP-16 · Aparelho `studio-play`
+### MP-16 · Aparelho `studio-play`: retirada
+
+**Correção de 11/12:** a MP-16 NÃO vai para nenhuma "etapa do desktop". O plano não tem desktop desde 07/12, e o projeto baixado não fala com a plataforma. A MP-16 foi retirada (nota na seção dela, no subplano 02). O que está abaixo era a proposta errada, guardada como histórico.
+
 
 - **Para onde vai:** para a Etapa 8, junto com o desktop (MP-49), que é o único consumidor.
   - No navegador, o Kids já usa a sessão do aparelho autorizado.

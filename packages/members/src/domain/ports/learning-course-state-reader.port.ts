@@ -9,6 +9,8 @@ export interface LearningCourseState extends LearningCourseProgress {
   milestones: CourseMilestones | null
   materialLessonIds: string[]
   showcaseLessonIds: string[]
+  /** O curso tem um bloco de certificado publicado (o quadro "Neste curso você ganha"). */
+  hasCertificate?: boolean
 }
 export interface LearningCourseStateReader {
   read(context: LearningStorageContext, courseId: string): Promise<LearningCourseState>

@@ -9,6 +9,7 @@ import {
   PlayResolveQuery,
   ShowcaseMoveBody,
   ShowcaseSourceBody,
+  ShowcaseSourcesBody,
   ShowcaseThreadBody,
   ShowcaseThreadStudioBody,
   ShowcaseThreadStudioPrepareBody,
@@ -104,6 +105,15 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
       { body: ShowcaseSourceBody },
     )
     .post(
+      // O Meu acervo do Construtor: quais projetos do Estúdio livre estão no Mural, em lote.
+      '/hub/internal/showcase-sources',
+      async ({ headers, body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.showcase.showcaseSources(resolveActor(headers), body)
+      },
+      { body: ShowcaseSourcesBody },
+    )
+    .post(
       // Lote 17 (seção 4.4): trocar o jogo de mural. O MESMO post muda de canal; o destino passa
       // pela mesma régua da publicação. Recusas: 404 `SHOWCASE_NOT_FOUND`, 409
       // `SHOWCASE_MOVE_NOT_ALLOWED`, 403 `WALL_CLOSED`/`WALL_GRADE_MISSING`.
@@ -137,6 +147,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
           playId: body.playId,
           clientIdempotencyKey: body.clientIdempotencyKey,
           studioMeta: body.studioMeta ?? null,
+          origem: body.origem ?? null,
         })
         return { thread, deduped }
       },
@@ -162,6 +173,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
             clientIdempotencyKey: body.clientIdempotencyKey,
             challengeKey: body.challengeKey ?? null,
             studioMeta: body.studioMeta ?? null,
+            origem: body.origem ?? null,
             liveWorkspace: body.liveWorkspace,
             sourceProjectId: body.sourceProjectId ?? null,
             asNewPost: body.asNewPost === true,

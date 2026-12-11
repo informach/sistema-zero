@@ -43,6 +43,8 @@ export interface CenaVivaEditorSetup {
   faisca: boolean
   /** `features.blockWords` do Estúdio. */
   blockWords: boolean
+  /** `features.explorador` do Estúdio (gavetas com ícone e nome, Começo e estrelas com número). */
+  explorador: boolean
   /** O editor da Faísca só tem o modo Blocos: o host passa `allowedModes: ['blocks']`. */
   blocksOnly: boolean
 }
@@ -58,5 +60,10 @@ export function cenaVivaEditorSetup(
   project: unknown,
 ): CenaVivaEditorSetup {
   const faisca = mode === 'faisca' && projectUsesCenaViva(project)
-  return { faisca, blockWords: mode === 'explorador', blocksOnly: faisca }
+  return {
+    faisca,
+    blockWords: mode === 'explorador',
+    explorador: mode === 'explorador' && projectUsesCenaViva(project),
+    blocksOnly: faisca,
+  }
 }

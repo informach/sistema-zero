@@ -29,6 +29,7 @@ import {
   createCloudMirroredPintaPersistence,
   type PintaPersistenceLike,
 } from '../../lib/pinta-cloud-persistence'
+import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
@@ -85,6 +86,7 @@ export function PintaClient({
   onCompletionControlChange,
   initialCanvas,
   allowTools,
+  recordImageExports = false,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
@@ -101,6 +103,11 @@ export function PintaClient({
    * Ausente = o Pinta completo.
    */
   allowTools?: readonly string[]
+  /**
+   * O selo "Imagem" do Meu acervo do Construtor: a imagem baixada no "Baixar" é registrada na conta
+   * (`POST /api/pinta/exportacoes`, só o formato e a data). Só o Kids liga; best-effort.
+   */
+  recordImageExports?: boolean
 }) {
   // O servidor manda uma lista nova a cada render: pelo CONTEÚDO, o adapter só muda quando muda.
   const allowToolsKey = allowTools ? JSON.stringify(allowTools) : null
@@ -370,6 +377,7 @@ export function PintaClient({
               }),
           }
         : {}),
+      ...(recordImageExports ? { onImageExported: recordPintaImageExport } : {}),
       // Missão de arte do Pensa: abre a criação pré-configurada (1x no mount).
       ...(initialIntent ? { initialIntent } : {}),
       ...(initialCanvas ? { initialCanvas } : {}),
@@ -396,6 +404,7 @@ export function PintaClient({
     initialCanvas,
     gameOwner,
     navigate,
+    recordImageExports,
   ])
 
   // O selo "Guardado na sua conta" fica na barra do Pinta. O menu lateral pertence

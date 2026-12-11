@@ -10,9 +10,10 @@ import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
-import { faiscaTabletBar } from './faisca/faisca-nav'
+import { bandTabletBar } from './faisca/faisca-nav'
 import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
 import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
@@ -58,7 +59,7 @@ export function MobileTopbar({
   const pathname = usePathname()
   return (
     <LessonMobileTopbar
-      until={faiscaTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
+      until={bandTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
       brand={
         <Link href="/" aria-label="Início" className="flex shrink-0 items-center" prefetch={false}>
           <KidsLogo fundo="escuro" />
@@ -89,15 +90,18 @@ function NavDrawer({
   filhos,
   pathname,
   onClose,
+  tabletBar,
 }: {
   item: NavItem
   filhos: NavChild[]
   pathname: string
   onClose: () => void
+  /** A barra de baixo vale até 1023px (Construtor no tablet em pé): a gaveta acompanha. */
+  tabletBar: boolean
 }) {
   const cardRef = useModalA11y<HTMLDivElement>({ open: true, onClose })
   return (
-    <div className="fixed inset-0 z-40 md:hidden">
+    <div className={cn('fixed inset-0 z-40', tabletBar ? 'lg:hidden' : 'md:hidden')}>
       {/* O véu fecha no toque fora, como nas modais da casa. */}
       <button
         type="button"
@@ -111,8 +115,9 @@ function NavDrawer({
         aria-modal="true"
         aria-label={item.label}
         tabIndex={-1}
-        // Acima da barra de abas (que é `fixed` e tem a área segura do aparelho).
-        className="kids-menu absolute inset-x-0 bottom-0 mb-[calc(3.5rem+env(safe-area-inset-bottom))] rounded-t-[1.25rem] bg-(--menu) px-3 pt-3 pb-4 outline-none"
+        // Acima da barra de abas (que é `fixed` e tem a área segura do aparelho): a altura MEDIDA
+        // dela, porque a aba com o ladrilho é mais alta que a de sempre.
+        className="kids-menu absolute inset-x-0 bottom-0 mb-[var(--sz-lesson-tabs-height,calc(3.5rem+env(safe-area-inset-bottom)))] rounded-t-[1.25rem] bg-(--menu) px-3 pt-3 pb-4 outline-none"
       >
         <p className="px-3 pb-2 font-extrabold text-(--menu-texto) text-xs uppercase tracking-[0.12em]">
           {item.label}
@@ -182,19 +187,21 @@ export function MobileTabbar({
   useLessonTabsHeight(barra)
   // biome-ignore lint/correctness/useExhaustiveDependencies: navegar fecha a gaveta
   useEffect(() => setGaveta(null), [pathname])
-  // ⚠️ A barra é `md:hidden`, então a partir de 768px a gaveta SOME da tela — mas o
+  // ⚠️ A barra é `md:hidden` (ou `lg:hidden` com a barra do tablet das faixas da proposta
+  // visual), então a partir desse limite a gaveta SOME da tela — mas o
   // `useModalA11y` continuaria com o foco preso e a rolagem travada, e a criança ficaria
   // com a página morta sem ver o que a prendeu. Não é caso de laboratório: tablet de
   // 768x1024 cruza esse limiar só de girar.
+  const tabletBar = bandTabletBar(presentationBand, pathname)
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia(tabletBar ? '(min-width: 1024px)' : '(min-width: 768px)')
     const fechar = () => {
       if (mq.matches) setGaveta(null)
     }
     fechar()
     mq.addEventListener('change', fechar)
     return () => mq.removeEventListener('change', fechar)
-  }, [])
+  }, [tabletBar])
   const destinations = platformNavItems(presentationBand)
   const game = NAV_ITEMS.find((item) => item.href === '/arquipelago')
   // Preserve the existing licensed/staff game shortcut independently of the age presentation.
@@ -206,8 +213,7 @@ export function MobileTabbar({
   })
   const aberta = itens.find((item) => item.href === gaveta) ?? null
   const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
-  const faisca = presentationBand === 'faisca'
-  const tabletBar = faiscaTabletBar(presentationBand, pathname)
+  const faisca = bandVisual(presentationBand) !== null
 
   return (
     <>
@@ -217,6 +223,7 @@ export function MobileTabbar({
           filhos={filhosAbertos}
           pathname={pathname}
           onClose={() => setGaveta(null)}
+          tabletBar={tabletBar}
         />
       ) : null}
       <nav
@@ -235,7 +242,7 @@ export function MobileTabbar({
           const Icon = item.icon
           const conteudo = faisca ? (
             <>
-              {/* Faísca: o ladrilho colorido da parte, como no menu do computador. */}
+              {/* Faísca, Explorador e Construtor: o ladrilho colorido da parte, como no menu do computador. */}
               <span
                 aria-hidden="true"
                 className={cn(
@@ -299,7 +306,7 @@ export function MobileTabbar({
           )
         })}
       </nav>
-      {/* Na Faísca, entre 768 e 1023px a barra fixa fica por cima do fim da página: este vão
+      {/* Na Faísca, no Explorador e no Construtor, entre 768 e 1023px a barra fixa fica por cima do fim da página: este vão
           (no fluxo, abaixo do conteúdo) devolve o espaço que o `md:pb-0` da página tira. */}
       {tabletBar ? <div aria-hidden className="hidden h-24 shrink-0 md:block lg:hidden" /> : null}
     </>

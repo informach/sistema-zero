@@ -58,6 +58,7 @@ async function harness(
   }
   const ref: { current: StudioHandle | null } = { current: handle }
   const received: unknown[] = []
+  const outcomes: unknown[] = []
   let refreshed = 0
   let player: LessonPlayerContextValue = {
     lessonId: 'lesson',
@@ -73,6 +74,9 @@ async function harness(
     },
     onSectionProgress: (progress) => {
       received.push(progress)
+    },
+    onProjectCheckResult: (outcome) => {
+      outcomes.push(outcome)
     },
     refreshAfterLearning: () => {
       refreshed++
@@ -97,10 +101,14 @@ async function harness(
       project = { ...project, files: { ...project.files, 'script.js': 'let changed = true' } }
       for (const listener of listeners) listener()
     })
-  const reply = (passed = true, sectionProgress?: unknown) =>
+  const reply = (passed = true, sectionProgress?: unknown, observado?: string) =>
     act(async () => {
       response.resolve(
-        Response.json({ passed, results: [{ id: 'loop', passed }], sectionProgress }),
+        Response.json({
+          passed,
+          results: [{ id: 'loop', passed, ...(observado ? { observado } : {}) }],
+          sectionProgress,
+        }),
       )
       await new Promise((resolve) => setTimeout(resolve, 20))
     })
@@ -125,6 +133,7 @@ async function harness(
       ref.current = { ...handle }
     },
     received,
+    outcomes,
     refreshed: () => refreshed,
     replaceRevision: async () => {
       player = {
@@ -177,6 +186,33 @@ test('failed checks open the details and successful checks update the compact pr
       expect(toggle?.getAttribute('aria-expanded')).toBe(passed ? 'false' : 'true')
       expect(toggle?.textContent).toContain(passed ? '1 de 1 cumpridos' : '0 de 1 cumpridos')
       expect(h.host.querySelector('.sz-lesson-objectives-action')?.closest('[hidden]')).toBeNull()
+    } finally {
+      await h.close()
+    }
+  }
+})
+
+test('a página recebe o que o jogo mostrou em cada objetivo, quando a verificação leu', async () => {
+  for (const observado of ['3', undefined]) {
+    const h = await harness()
+    try {
+      await h.verify()
+      await h.entered.promise
+      await h.reply(false, undefined, observado)
+      expect(h.outcomes).toEqual([
+        {
+          passed: false,
+          objectives: [
+            {
+              label: 'Repita',
+              hint: null,
+              optional: false,
+              passed: false,
+              ...(observado ? { observado } : {}),
+            },
+          ],
+        },
+      ])
     } finally {
       await h.close()
     }

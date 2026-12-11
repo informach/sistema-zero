@@ -1,6 +1,6 @@
 {
-  "id": "e33d7f47-36d6-4492-a706-4e8fc765e51c",
-  "prevId": "e6c57ed5-9101-45b6-b3d8-ad3ce97f9cb4",
+  "id": "0f1c229b-e8a9-4176-a118-e8284a2c79fa",
+  "prevId": "2481600c-a1ee-448f-97e0-305343023377",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -4674,72 +4674,6 @@
           "value": "jsonb_typeof(\"members\".\"age_band_tool_policy\".\"capabilities\") = 'array' and \"members\".\"age_band_tool_policy\".\"capabilities\" <@ to_jsonb(array['studio', 'pinta', 'pinta-complete', 'molda', 'molda-intermediate', 'molda-professional', 'pensa', 'ai', 'bridge', 'pro']::text[])"
         }
       },
-      "isRLSEnabled": false
-    },
-    "members.age_band_tool_policy_history": {
-      "name": "age_band_tool_policy_history",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "capabilities": {
-          "name": "capabilities",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "age_band_tool_policy_history_band_at_idx": {
-          "name": "age_band_tool_policy_history_band_at_idx",
-          "columns": [
-            {
-              "expression": "band",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.ai_usage_daily": {
@@ -10813,6 +10747,95 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.creation_exports": {
+      "name": "creation_exports",
+      "schema": "members",
+      "columns": {
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tool": {
+          "name": "tool",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "format": {
+          "name": "format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exported_at": {
+          "name": "exported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "creation_exports_recent_idx": {
+          "name": "creation_exports_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "tool",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "exported_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "creation_exports_profile_id_tool_item_id_pk": {
+          "name": "creation_exports_profile_id_tool_item_id_pk",
+          "columns": [
+            "profile_id",
+            "tool",
+            "item_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "creation_exports_tool_check": {
+          "name": "creation_exports_tool_check",
+          "value": "\"members\".\"creation_exports\".\"tool\" in ('pinta')"
+        },
+        "creation_exports_format_check": {
+          "name": "creation_exports_format_check",
+          "value": "\"members\".\"creation_exports\".\"format\" in ('png', 'gif', 'folha', 'svg')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.creation_history_decisions": {
@@ -23305,6 +23328,135 @@
       },
       "isRLSEnabled": false
     },
+    "members.lesson_learner_notes": {
+      "name": "lesson_learner_notes",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "section_id": {
+          "name": "section_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "text": {
+          "name": "text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "spoken": {
+          "name": "spoken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_notes_recent_idx": {
+          "name": "lesson_learner_notes_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_notes_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_notes_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_notes",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "lesson_learner_notes_key_uq": {
+          "name": "lesson_learner_notes_key_uq",
+          "nullsNotDistinct": true,
+          "columns": [
+            "profile_id",
+            "lesson_id",
+            "section_id",
+            "kind"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_notes_kind_check": {
+          "name": "lesson_learner_notes_kind_check",
+          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi')"
+        },
+        "lesson_learner_notes_section_check": {
+          "name": "lesson_learner_notes_section_check",
+          "value": "(\"members\".\"lesson_learner_notes\".\"kind\" = 'previsao') = (\"members\".\"lesson_learner_notes\".\"section_id\" is not null)"
+        },
+        "lesson_learner_notes_text_check": {
+          "name": "lesson_learner_notes_text_check",
+          "value": "char_length(\"members\".\"lesson_learner_notes\".\"text\") between 1 and 280"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.lesson_material_downloads": {
       "name": "lesson_material_downloads",
       "schema": "members",
@@ -27017,6 +27169,164 @@
       },
       "isRLSEnabled": false
     },
+    "members.mural_requests": {
+      "name": "mural_requests",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cover": {
+          "name": "cover",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "refusal_note": {
+          "name": "refusal_note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "play_id": {
+          "name": "play_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "mural_requests_profile_idx": {
+          "name": "mural_requests_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "mural_requests_open_uq": {
+          "name": "mural_requests_open_uq",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "project_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"mural_requests\".\"status\" in ('pendente', 'aprovado')",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "mural_requests_status_check": {
+          "name": "mural_requests_status_check",
+          "value": "\"members\".\"mural_requests\".\"status\" in ('pendente', 'aprovado', 'recusado', 'publicado')"
+        },
+        "mural_requests_title_check": {
+          "name": "mural_requests_title_check",
+          "value": "char_length(\"members\".\"mural_requests\".\"title\") between 1 and 120"
+        },
+        "mural_requests_description_check": {
+          "name": "mural_requests_description_check",
+          "value": "\"members\".\"mural_requests\".\"description\" is null or char_length(\"members\".\"mural_requests\".\"description\") between 1 and 140"
+        },
+        "mural_requests_cover_check": {
+          "name": "mural_requests_cover_check",
+          "value": "\"members\".\"mural_requests\".\"cover\" is null or (\"members\".\"mural_requests\".\"cover\" like 'data:image/%' and char_length(\"members\".\"mural_requests\".\"cover\") <= 20000)"
+        },
+        "mural_requests_refusal_check": {
+          "name": "mural_requests_refusal_check",
+          "value": "(\"members\".\"mural_requests\".\"refusal_note\" is null or (\"members\".\"mural_requests\".\"status\" = 'recusado' and char_length(\"members\".\"mural_requests\".\"refusal_note\") between 1 and 140))"
+        },
+        "mural_requests_decision_check": {
+          "name": "mural_requests_decision_check",
+          "value": "(\"members\".\"mural_requests\".\"status\" = 'pendente') = (\"members\".\"mural_requests\".\"decided_at\" is null)"
+        },
+        "mural_requests_published_check": {
+          "name": "mural_requests_published_check",
+          "value": "(\"members\".\"mural_requests\".\"status\" = 'publicado') = (\"members\".\"mural_requests\".\"published_at\" is not null and \"members\".\"mural_requests\".\"play_id\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.numbered_creation_intents": {
       "name": "numbered_creation_intents",
       "schema": "members",
@@ -27633,87 +27943,6 @@
         "participation_evidence_statement_check": {
           "name": "participation_evidence_statement_check",
           "value": "\"members\".\"participation_evidence\".\"statement\" is null or char_length(\"members\".\"participation_evidence\".\"statement\") <= 2000"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.pedagogical_observations": {
-      "name": "pedagogical_observations",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "conversation_id": {
-          "name": "conversation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record": {
-          "name": "record",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "pedagogical_observations_conversation_idx": {
-          "name": "pedagogical_observations_conversation_idx",
-          "columns": [
-            {
-              "expression": "conversation_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "pedagogical_observations_conversation_id_learning_conversations_id_fk": {
-          "name": "pedagogical_observations_conversation_id_learning_conversations_id_fk",
-          "tableFrom": "pedagogical_observations",
-          "tableTo": "learning_conversations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "conversation_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "pedagogical_observations_id_revision_pk": {
-          "name": "pedagogical_observations_id_revision_pk",
-          "columns": [
-            "id",
-            "revision"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "pedagogical_observations_revision_check": {
-          "name": "pedagogical_observations_revision_check",
-          "value": "\"members\".\"pedagogical_observations\".\"revision\" >= 1"
         }
       },
       "isRLSEnabled": false

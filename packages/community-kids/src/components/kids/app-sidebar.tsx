@@ -8,10 +8,11 @@ import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
-import { faiscaTabletBar } from './faisca/faisca-nav'
+import { bandTabletBar } from './faisca/faisca-nav'
 import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
 import { useFocusMode } from './focus-mode'
 import { HelpShortcut } from './help-shortcut'
@@ -40,19 +41,37 @@ const ITEM_BASE =
   'flex h-[2.875rem] shrink-0 items-center gap-3.5 rounded-[0.75rem] px-3.5 font-semibold text-base transition-colors'
 
 /**
- * O item do menu da Faísca (proposta visual de 11/12/2026): o ladrilho colorido atrás do ícone,
- * item de 68px e rótulo de 20px. Só nessa faixa: as outras seguem o traço puro das telas-modelo.
+ * O item do menu da Faísca e do Explorador (propostas visuais de 11/12/2026): o ladrilho colorido
+ * atrás do ícone. Faísca: item de 68px e rótulo de 20px; Explorador: um passo menor (60px e 19px),
+ * porque o menu tem cinco itens e os Recados no rodapé. As outras faixas seguem o traço puro das
+ * telas-modelo.
  */
-export function FaiscaNavLink({ item, active }: { item: NavItem; active: boolean }) {
+export function FaiscaNavLink({
+  item,
+  active,
+  tamanho,
+}: {
+  item: NavItem
+  active: boolean
+  /** O tamanho do Explorador (`ex`) ou do Construtor (`co`); sem ele, o da Faísca. */
+  tamanho?: 'ex' | 'co'
+}) {
   const Icon = item.icon
   return (
     <ArquipelagoNavLink
       href={item.href}
       aria-current={active ? 'page' : undefined}
-      className="fx-menu-item"
+      className={cn('fx-menu-item', tamanho && `fx-menu-item--${tamanho}`)}
     >
-      <span className="fx-ladrilho" style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}>
-        <Icon className="size-7" strokeWidth={2.25} aria-hidden />
+      <span
+        className={cn('fx-ladrilho', tamanho && `fx-ladrilho--${tamanho}`)}
+        style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
+      >
+        <Icon
+          className={tamanho === 'co' ? 'size-5' : tamanho ? 'size-6' : 'size-7'}
+          strokeWidth={2.25}
+          aria-hidden
+        />
       </span>
       {item.label}
     </ArquipelagoNavLink>
@@ -92,15 +111,71 @@ export function NavGroup({
   pathname,
   aberto,
   onToggle,
+  ladrilho = false,
 }: {
   item: NavItem
   filhos: NavChild[]
   pathname: string
   aberto: boolean
   onToggle: (open: boolean) => void
+  /**
+   * O Construtor (proposta visual de 11/12/2026): o ladrilho colorido atrás do ícone, como nos
+   * itens sem filhos, e os filhos alinhados ao nome.
+   */
+  ladrilho?: boolean
 }) {
   const Icon = item.icon
   const dentro = isNavActive(pathname, item.href, navMatch(item))
+  if (ladrilho)
+    return (
+      <details
+        open={aberto}
+        onToggle={(event) => {
+          const open = (event.currentTarget as HTMLDetailsElement).open
+          if (open !== aberto) onToggle(open)
+        }}
+        className="group shrink-0"
+      >
+        <summary
+          data-dentro={dentro ? 'true' : undefined}
+          className="fx-menu-item fx-menu-item--co cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+        >
+          <span
+            className="fx-ladrilho fx-ladrilho--co"
+            style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
+          >
+            <Icon className="size-5" strokeWidth={2.25} aria-hidden />
+          </span>
+          {item.label}
+          <ChevronDown
+            className="ml-auto size-4 shrink-0 text-(--menu-icone) transition-transform group-open:rotate-180"
+            aria-hidden
+          />
+        </summary>
+        <ul className="mt-0.5 mb-1 flex flex-col gap-0.5 pl-[3.25rem]">
+          {filhos.map((child) => {
+            const active = isNavActive(pathname, child.href)
+            return (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  prefetch={false}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex min-h-10 items-center rounded-[0.75rem] px-3 font-bold text-[0.9375rem] transition-colors',
+                    active
+                      ? 'bg-(--menu-2) text-white shadow-[inset_0_0_0_2px_var(--sz-action-light)]'
+                      : 'text-(--menu-texto) hover:bg-(--menu-vidro) hover:text-white',
+                  )}
+                >
+                  {child.label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </details>
+    )
   return (
     <details
       open={aberto}
@@ -218,10 +293,15 @@ export function AppSidebar({
   const [aberto, setAberto] = useState<string | null>(null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: só o pathname reseta a escolha
   useEffect(() => setAberto(null), [pathname])
+  // Os grupos que a criança do Construtor fechou nesta página.
+  const [fechados, setFechados] = useState<string[]>([])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só o pathname reabre os grupos
+  useEffect(() => setFechados([]), [pathname])
   const abertoAgora = openGroupFor(pathname, aberto)
-  const faisca = presentationBand === 'faisca'
-  // Na Faísca o menu do computador começa em 1024px nas páginas: no tablet em pé fica a barra de baixo.
-  const tabletBar = faiscaTabletBar(presentationBand, pathname)
+  const visual = bandVisual(presentationBand)
+  // Na Faísca e no Explorador o menu do computador começa em 1024px nas páginas: no tablet em pé
+  // fica a barra de baixo.
+  const tabletBar = bandTabletBar(presentationBand, pathname)
 
   return (
     <aside
@@ -264,8 +344,17 @@ export function AppSidebar({
         }).map((item) => {
           const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
-          if (faisca && !filhos.length)
-            return <FaiscaNavLink key={item.href} item={item} active={active} />
+          if (visual && !filhos.length)
+            return (
+              <FaiscaNavLink
+                key={item.href}
+                item={item}
+                active={active}
+                tamanho={
+                  visual === 'explorador' ? 'ex' : visual === 'construtor' ? 'co' : undefined
+                }
+              />
+            )
           if (!filhos.length) return <NavLink key={item.href} item={item} active={active} />
           return (
             <NavGroup
@@ -273,8 +362,19 @@ export function AppSidebar({
               item={item}
               filhos={filhos}
               pathname={pathname}
-              aberto={abertoAgora === item.href}
-              onToggle={(open) => setAberto(open ? item.href : null)}
+              // No Construtor os grupos ficam abertos (a criança vê Estúdio, Pinta, Molda e
+              // Pensa sem procurar); fechar um continua possível até a próxima página.
+              aberto={
+                visual === 'construtor' ? !fechados.includes(item.href) : abertoAgora === item.href
+              }
+              onToggle={(open) =>
+                visual === 'construtor'
+                  ? setFechados((antes) =>
+                      open ? antes.filter((href) => href !== item.href) : [...antes, item.href],
+                    )
+                  : setAberto(open ? item.href : null)
+              }
+              ladrilho={visual === 'construtor'}
             />
           )
         })}
@@ -292,10 +392,10 @@ export function AppSidebar({
         ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
         <HelpShortcut
-          variant={faisca ? 'faisca' : 'pill'}
+          variant={visual ?? 'pill'}
           label={kidsPlatformPresentation(presentationBand).helpLabel}
         />
-        <RecadosBell variant="pill" />
+        <RecadosBell variant={visual ?? 'pill'} />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu
           user={user}

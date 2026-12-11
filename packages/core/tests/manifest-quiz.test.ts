@@ -1,5 +1,9 @@
-import { expect, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
 import {
+  CENA_VIVA_PREDICTION_SCENE,
+  cenaVivaPredictionStageInicial,
+  copiaDoPalcoDaPrevisao,
+  isCenaVivaPredictionStage,
   isJeitoPredictionScene,
   isManifestQuiz,
   JEITO_PREDICTION_SCENE_IDS,
@@ -121,4 +125,94 @@ test('as cenas de previsão do Meu Jeito: o prefixo, o nome no admin e a régua'
   expect(isJeitoPredictionScene('jeito-inventada')).toBe(false)
   expect(isJeitoPredictionScene('constructor')).toBe(false)
   expect(isManifestQuiz(quiz('jeito-inventada'))).toBe(false)
+})
+
+describe('a Cena Viva no bloco de previsão (Explorador, 11/12/2026)', () => {
+  const palco = {
+    cenario: 'praia',
+    elenco: [
+      { quem: 'gato', coluna: 1, linha: 2 },
+      { quem: 'estrela', coluna: 5, linha: 2 },
+    ],
+    estrelas: 0,
+  }
+  const comPalco = (predictionStage: unknown, predictionScene = 'cena-viva'): unknown => {
+    const q = quiz(predictionScene) as { questions: Record<string, unknown>[] }
+    return { ...q, questions: [{ ...q.questions[0], predictionStage }] }
+  }
+
+  test('o manifesto aceita a cena com o palco montado; sem palco, não', () => {
+    expect(CENA_VIVA_PREDICTION_SCENE).toBe('cena-viva')
+    expect(isManifestQuiz(comPalco(palco))).toBe(true)
+    expect(isManifestQuiz(comPalco(cenaVivaPredictionStageInicial()))).toBe(true)
+    expect(isManifestQuiz(quiz('cena-viva'))).toBe(false)
+    expect(
+      validatePredictionQuiz([{ predictionScene: 'cena-viva', correctChoiceIds: ['a'] }]),
+    ).toBe(
+      'Monte o palco da Cena Viva da previsão (cenário e ao menos um personagem, cada um numa casa)',
+    )
+    expect(
+      validatePredictionQuiz([
+        { predictionScene: 'cena-viva', predictionStage: palco, correctChoiceIds: ['a'] },
+      ]),
+    ).toBeNull()
+  })
+
+  test('o palco só vale com a cena da Cena Viva', () => {
+    expect(isManifestQuiz(comPalco(palco, 'garden-touch'))).toBe(false)
+    expect(validatePredictionQuiz([{ predictionStage: palco }])).toBe(
+      'O palco da previsão só vale com a cena da Cena Viva',
+    )
+    expect(
+      validatePredictionQuiz([{ predictionScene: 'jeito-espelho', predictionStage: palco }]),
+    ).toBe('O palco da previsão só vale com a cena da Cena Viva')
+  })
+
+  test.each([
+    ['cenário fora da lista', { ...palco, cenario: 'deserto' }],
+    ['sem ninguém em cena', { ...palco, elenco: [] }],
+    ['personagem fora da lista', { ...palco, elenco: [{ quem: 'dragao', coluna: 0, linha: 0 }] }],
+    ['coluna fora do palco', { ...palco, elenco: [{ quem: 'gato', coluna: 6, linha: 0 }] }],
+    ['linha fora do palco', { ...palco, elenco: [{ quem: 'gato', coluna: 0, linha: 4 }] }],
+    ['casa quebrada', { ...palco, elenco: [{ quem: 'gato', coluna: 1.5, linha: 0 }] }],
+    [
+      'duas figuras na mesma casa',
+      {
+        ...palco,
+        elenco: [
+          { quem: 'gato', coluna: 1, linha: 1 },
+          { quem: 'peixe', coluna: 1, linha: 1 },
+        ],
+      },
+    ],
+    [
+      'o mesmo personagem duas vezes',
+      {
+        ...palco,
+        elenco: [
+          { quem: 'gato', coluna: 1, linha: 1 },
+          { quem: 'gato', coluna: 2, linha: 1 },
+        ],
+      },
+    ],
+    ['estrelas acima de 3', { ...palco, estrelas: 4 }],
+    ['chave a mais', { ...palco, gabarito: 'b' }],
+    ['chave a mais no ator', { ...palco, elenco: [{ quem: 'gato', coluna: 1, linha: 1, x: 3 }] }],
+  ])('recusa o palco: %s', (_caso, errado) => {
+    expect(isCenaVivaPredictionStage(errado)).toBe(false)
+    expect(isManifestQuiz(comPalco(errado))).toBe(false)
+  })
+
+  test('a cópia leva só os campos do palco', () => {
+    const copia = copiaDoPalcoDaPrevisao({
+      ...palco,
+      elenco: [{ quem: 'gato', coluna: 1, linha: 2, extra: true } as never],
+    } as never)
+    expect(copia).toEqual({
+      cenario: 'praia',
+      elenco: [{ quem: 'gato', coluna: 1, linha: 2 }],
+      estrelas: 0,
+    })
+    expect(copiaDoPalcoDaPrevisao(cenaVivaPredictionStageInicial())).not.toHaveProperty('estrelas')
+  })
 })

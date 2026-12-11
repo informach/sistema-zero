@@ -1,5 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
+import type { PrimeiroComentarioDoPost } from '@sistemazero/core/mural/primeiro-comentario'
 import type { Attachment } from '../../domain/attachment/attachment'
 import type { ReactionSummaryItem } from '../../domain/ports/reaction-repository.port'
 import type { ThreadSort } from '../../domain/ports/thread-repository.port'
@@ -71,6 +73,16 @@ export interface ThreadView {
   challengeKey: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix; `null` = post antigo. */
   studioMeta: ThreadStudioMeta | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Ausente = o post não guarda a origem
+   * (antigo ou de outra faixa); `[]` = tudo feito no Estúdio.
+   */
+  origem?: OrigemDoPost
+  /**
+   * O primeiro comentário visível do post (cartão do Mural do Construtor). Só quando a lista foi
+   * pedida com `primeiroComentario=1` e o post tem um comentário assim.
+   */
+  primeiroComentario?: PrimeiroComentarioDoPost
   /** Última atualização do jogo publicado (selo "Atualizado"); `null` = nunca atualizado. */
   gameUpdatedAt: string | null
   /** O ano do autor no mural da escola (lote 17: "de Sofia · 6º ano"); `null` fora da escola. */
@@ -138,6 +150,7 @@ export function toThreadView(
     playsCount: t.playsCount,
     challengeKey: t.challengeKey,
     studioMeta: t.studioMeta,
+    ...(t.origem ? { origem: t.origem } : {}),
     gameUpdatedAt: t.gameUpdatedAt ? t.gameUpdatedAt.toISOString() : null,
     authorGrade: t.authorGrade ?? null,
     reactions,
