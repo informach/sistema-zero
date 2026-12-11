@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { type ApiError, apiGet } from '@/lib/api'
 import type { HubPage, HubThreadView } from '@/lib/types'
-import { type MuralSort, sortQuery } from './mural-sort'
+import { listaQuery, type MuralSort } from './mural-sort'
 
 const enc = encodeURIComponent
 
@@ -22,6 +22,8 @@ export function useThreadPages(
   channelId: string | null,
   sort: MuralSort,
   onAudienceChange?: () => void,
+  /** O Mural do Construtor: cada post traz o primeiro comentário (ver `listaQuery`). */
+  primeiroComentario = false,
 ) {
   const [threads, setThreads] = useState<HubThreadView[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
@@ -61,7 +63,7 @@ export function useThreadPages(
     setLoadingMore(true)
     try {
       const page = await apiGet<HubPage<HubThreadView>>(
-        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${sortQuery(sort, '&')}`,
+        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${listaQuery(sort, primeiroComentario, '&')}`,
       )
       if (t !== turn.current) return
       if (band.current !== page.audienceBand) {
@@ -83,7 +85,7 @@ export function useThreadPages(
     } finally {
       if (t === turn.current) setLoadingMore(false)
     }
-  }, [channelId, cursor, loadingMore, sort, restart, onAudienceChange])
+  }, [channelId, cursor, loadingMore, sort, primeiroComentario, restart, onAudienceChange])
 
   return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore }
 }

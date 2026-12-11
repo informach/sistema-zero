@@ -22,3 +22,13 @@ export const MURAL_SORTS: readonly { value: MuralSort; label: string }[] = [
 export function sortQuery(sort: MuralSort, join: '?' | '&'): string {
   return sort === 'activity' ? '' : `${join}sort=${sort}`
 }
+
+/**
+ * A busca da lista de tópicos: a ordem e, no Mural do Construtor (proposta visual de 11/12/2026,
+ * prancha P9), o pedido do primeiro comentário de cada post, que o hub devolve na mesma leitura.
+ */
+export function listaQuery(sort: MuralSort, primeiroComentario: boolean, join: '?' | '&'): string {
+  const ordem = sortQuery(sort, join)
+  if (!primeiroComentario) return ordem
+  return ordem ? `${ordem}&primeiroComentario=1` : `${join}primeiroComentario=1`
+}

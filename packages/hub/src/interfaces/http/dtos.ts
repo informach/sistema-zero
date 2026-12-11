@@ -373,6 +373,8 @@ export const ThreadListQuery = t.Object({
   grade: t.Optional(t.Union(INSTITUTION_GRADES.map((grade) => t.Literal(grade)))),
   /** Lote 17: "Os meus" (só os posts do próprio autor). */
   mine: t.Optional(t.Literal('1')),
+  /** Construtor (11/12/2026): cada post traz o primeiro comentário visível (leitura em lote). */
+  primeiroComentario: t.Optional(t.Literal('1')),
 })
 
 /** `POST /hub/internal/showcase-move` (lote 17): qual jogo do próprio autor e para qual mural. */

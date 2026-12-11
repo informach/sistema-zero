@@ -64,10 +64,17 @@ o Explorador entra na staging primeiro.
   continua com a frase dentro da descrição; ao atualizar um deles, o diálogo tira a frase
   (`semOrigem`) e a origem vai como dado.
 
+## Primeiro comentário no cartão do Mural (11/12/2026, noite)
+
+- No Construtor, a lista do Mural pede `primeiroComentario=1` (`listaQuery` em `mural-sort.ts`) e o
+  hub devolve o primeiro comentário visível de cada post na mesma leitura (sem uma ida por cartão).
+  O `ShowcaseCard` mostra "Comentário de Ana: …" ("Seu comentário:" quando é do próprio).
+- Moderação: só comentário visível (pendente, oculto e o da troca de mural ficam de fora).
+  Privacidade: o nome é o mesmo dos comentários do Mural (projeção do hub e redação do BFF).
+
 ## Pendente
 
-- Sem backend ainda: primeiro comentário no cartão do Mural; os valores reais ("aconteceu") na
-  verificação do projeto.
+- Os valores reais ("aconteceu") na verificação do projeto.
 - Estúdio: o botão Começo no cabeçalho do palco não entrou, porque o "Rodar de novo" da barra já
   recomeça o jogo (decisão de 09/11/2026 de não duplicar o recomeçar no palco).
 - Conferência logada com um perfil Construtor na staging e medida de desempenho do Início, da aula e
