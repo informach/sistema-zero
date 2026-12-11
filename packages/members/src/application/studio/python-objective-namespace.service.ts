@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
+import {
+  type PythonProjectExecutionPlan,
+  SectionPythonProjectCheckDraftSchema,
+} from '@sistemazero/core/learning'
 import { StudioPortablePathSchema } from '@sistemazero/core/studio/project-environment'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { prepareStudioPythonAccessIdentities } from '@sistemazero/core/studio/python-access-roles'
@@ -47,6 +51,10 @@ import {
 import { z } from 'zod'
 import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
+import {
+  type PreparedPythonObjectiveMission,
+  preparePythonObjectiveMission,
+} from './python-objective-mission'
 import type { PythonObjectiveSourceAnalysisService } from './python-objective-source-analysis.service'
 
 const sdkDependency = z.strictObject({
@@ -102,6 +110,8 @@ type NamespaceResult = {
   sdkDependencies?: SdkDependency[]
 }
 
+export type { NamespaceResult as PythonObjectiveNamespaceResult }
+
 /** Server-only declaration coordinator. This is NOT an objective grader or an
  * execution proof. No reference source bytes or expected values enter SDK jobs.
  * The consumer must finally retire and attest before accepting mapped evidence.
@@ -118,11 +128,15 @@ export class PythonObjectiveNamespaceService {
   ) {}
 
   async analyze(input: Parameters<SourceService['analyze']>[0]) {
+    const checks = SectionPythonProjectCheckDraftSchema.array().parse(
+      copyStudioProjectJson(input.checks),
+    )
     const cancellation = new AbortController()
     const signal = AbortSignal.any([input.signal, cancellation.signal])
     const owner = pythonCheckOwnerSha256({ userId: input.userId, accountId: input.accountId })
     const source = await this.options.sourceAnalysis.analyze({
       ...input,
+      checks,
       signal,
       publicNamespace: true,
       memberEvidence: true,
@@ -507,6 +521,24 @@ export class PythonObjectiveNamespaceService {
       }
       const consumer = {
         contextSha256,
+        async prepareMission(
+          plan: PythonProjectExecutionPlan,
+        ): Promise<PreparedPythonObjectiveMission> {
+          const learner = batch.inputs.find((item) => item.id === 'learner')
+          const model =
+            batch.inputs.find((item) => item.id === 'solution') ??
+            batch.inputs.find((item) => item.id === 'initial')
+          if (!learner) throw new StudioPythonProjectCheckUnavailableError()
+          return preparePythonObjectiveMission({
+            plan,
+            checks,
+            learnerSnapshot: learner.snapshot,
+            ...(model ? { modelEntrypoint: model.snapshot.configuration.python.entrypoint } : {}),
+            contextSha256,
+            namespace: consumer,
+            assertCurrent: check,
+          })
+        },
         resolve: (id: StudioPythonSourceInputId, requested: readonly Lookup[]) =>
           resolveNamespace(id, requested),
         async resolveSymbols(
@@ -913,7 +945,7 @@ export class PythonObjectiveNamespaceService {
             .array(
               z.strictObject({
                 file: StudioPortablePathSchema,
-                path: z.array(StudioPythonPublicNameSchema).min(2).max(32),
+                path: z.array(StudioPythonPublicNameSchema).min(1).max(32),
                 probe: StudioPythonNamespaceProbeRecipeSchema.optional(),
               }),
             )

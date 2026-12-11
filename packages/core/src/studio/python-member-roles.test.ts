@@ -115,6 +115,18 @@ test('member paths map renamed module aliases and declarations without retaining
   ])
 })
 
+test('a first-level member uses the same verified storage mapping as a nested module path', () => {
+  const { resolve } = prepare()
+  expect(resolve({ file: 'helper.py', path: ['somar'] })).toEqual({
+    module: 'calculo',
+    path: ['juntar'],
+  })
+  expect(() => resolve({ file: 'helper.py', path: [] })).toThrow()
+  expect(() => resolve({ file: 'helper.py', path: ['missing'] })).toThrow(
+    ProjectSymbolResolutionError,
+  )
+})
+
 test('an unknown final runtime value still maps its own storage for a negative execution control', () => {
   const { resolve, current } = prepare({ mutate: true })
   expect(current.namespace.lookup({ module: '__main__', path: ['caixa', 'juntar'] })).toMatchObject(

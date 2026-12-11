@@ -25,7 +25,7 @@ export type StudioPythonMemberRoleRequest = { file: string; path: readonly strin
 export type StudioPythonMemberRoleTarget = { module: string; path: string[] }
 const requestSchema = z.strictObject({
   file: StudioPortablePathSchema,
-  path: z.array(StudioPythonPublicNameSchema).min(2).max(32),
+  path: z.array(StudioPythonPublicNameSchema).min(1).max(32),
 })
 function unavailable(): never {
   throw new ProjectSymbolResolutionError()

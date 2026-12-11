@@ -39,6 +39,9 @@ import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-pytho
 import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
+import type { PreparedPythonObjectiveMission } from './python-objective-mission'
+import type { PythonObjectiveNamespaceService } from './python-objective-namespace.service'
+import type { PythonObjectiveReferenceLease } from './python-objective-references'
 
 /** Saved-project authority: no browser feedback, pass flags, weights or client answers enter here. */
 export class PythonProjectCheckerService {
@@ -49,6 +52,7 @@ export class PythonProjectCheckerService {
       policy?: StudioRuntimePolicy
       validate?: typeof validateStudioPythonRevision
       execute?: typeof checkStudioPythonRevision
+      namespace?: Pick<PythonObjectiveNamespaceService, 'analyze'>
       cleanupFailed?(): void
     },
   ) {}
@@ -58,6 +62,9 @@ export class PythonProjectCheckerService {
     accountId: string | null
     project: unknown
     checks: readonly SectionPythonProjectCheck[]
+    /** Private server context only; never taken from a learner request. Execution composition
+     * is isolated until structural concepts and all destination readers are qualified. */
+    references?: PythonObjectiveReferenceLease
     signal?: AbortSignal
     authorize(signal: AbortSignal): Promise<StudioProjectCuration>
   }) {
@@ -66,6 +73,10 @@ export class PythonProjectCheckerService {
     if (!runtimeUrl || !runtimeToken || !policy)
       throw new StudioPythonProjectCheckUnavailableError()
     const owner = pythonCheckOwnerSha256({ userId, accountId })
+    const references = input.references
+    const namespace = this.options.namespace
+    if (references && (!namespace || references.ownerSha256 !== owner))
+      throw new StudioPythonProjectCheckUnavailableError()
     const checks = SectionPythonProjectCheckDraftSchema.array().parse(
       copyStudioProjectJson(input.checks),
     )
@@ -89,6 +100,7 @@ export class PythonProjectCheckerService {
     const hasStructure = checks.some(
       (check) => check.rule.type !== 'behavior' && check.rule.type !== 'functionReturns',
     )
+    if (references && hasStructure) throw new StudioPythonProjectCheckUnavailableError()
     const signal = AbortSignal.any([
       ...(callerSignal ? [callerSignal] : []),
       AbortSignal.timeout(PYTHON_MISSION_LIMITS.callerMs),
@@ -96,6 +108,10 @@ export class PythonProjectCheckerService {
     const subject = studioRuntimeSubject(project)
     const authorize = async () => {
       signal.throwIfAborted()
+      if (references) {
+        if (references.ownerSha256 !== owner) throw new StudioPythonProjectCheckUnavailableError()
+        await awaitWithSignal(() => references.assertCurrent(signal), signal)
+      }
       const curation = StudioProjectCurationSchema.parse(
         await awaitWithSignal(() => authorizeContext(signal), signal),
       )
@@ -116,6 +132,13 @@ export class PythonProjectCheckerService {
         )
     }
     await authorize()
+    let namespaceLease: Awaited<ReturnType<PythonObjectiveNamespaceService['analyze']>> | undefined
+    let preparedMission: PreparedPythonObjectiveMission | undefined
+    const authorizeExecution = async () => {
+      await authorize()
+      if (preparedMission) await awaitWithSignal(() => preparedMission.assertCurrent(), signal)
+      signal.throwIfAborted()
+    }
     const snapshot = await awaitWithSignal(() => preparePythonExecutionSnapshot(project), signal)
     const files = new Map(snapshot.files.map((file) => [file.path, file.bytes]))
     const metadata = {
@@ -142,92 +165,132 @@ export class PythonProjectCheckerService {
         if (!bytes) throw new ValidationError('O arquivo não pertence ao projeto submetido.')
         return new Uint8Array(bytes)
       },
-      authorize,
+      authorize: authorizeExecution,
       ...(this.options.cleanupFailed ? { cleanupFailed: this.options.cleanupFailed } : {}),
     }
     try {
-      let inspection: StudioPythonInspectionReport
-      let programHealthy = false
-      let executed = new Map<string, { passed: boolean; detail?: string }>()
-      if (executionChecks.length) {
-        const plan = await preparePythonProjectExecution(
-          {
-            projectId: project.id,
-            revision: metadata.revision,
-            runtimeManifestSha256: metadata.configuration.runtime.manifestSha256,
-            runId: randomUUID(),
-          },
-          executionChecks,
-        )
-        const mission = pythonMissionRequest(plan)
-        const report = await verifyPythonMissionValidationReport(
-          await (this.options.execute ?? checkStudioPythonRevision)({ ...transport, mission }),
-          metadata,
-          mission,
-          hasStructure,
-        )
-        inspection = report.inspection
-        programHealthy = report.status === 'passed'
-        if (inspection.status === 'passed' && report.mission)
-          executed = new Map(
-            judgePythonProjectExecution(plan, report.mission).map(({ id, ...result }) => [
-              id,
-              result,
-            ]),
+      const graded = await (async () => {
+        let inspection: StudioPythonInspectionReport
+        let programHealthy = false
+        let executed = new Map<string, { passed: boolean; detail?: string }>()
+        if (executionChecks.length) {
+          const plan = await preparePythonProjectExecution(
+            {
+              projectId: project.id,
+              revision: metadata.revision,
+              runtimeManifestSha256: metadata.configuration.runtime.manifestSha256,
+              runId: randomUUID(),
+            },
+            executionChecks,
           )
-      } else {
-        const recipe = pythonProjectStructureRecipe()
-        const report = await verifyStudioPythonValidationReport(
-          await (this.options.validate ?? validateStudioPythonRevision)({ ...transport, recipe }),
-          metadata,
-          recipe,
-          hasStructure,
-        )
-        inspection = report.inspection
-        programHealthy = report.status === 'passed'
-      }
-      const structure =
-        inspection.status === 'passed' && hasStructure
-          ? await prepareStudioPythonStructureEvaluation(inspection, metadata)
-          : () => false
-      const results = checks.map((check) => {
-        const execution = isPythonProjectExecutionRule(check.rule)
-        const result = execution ? executed.get(check.id) : undefined
-        if (execution && inspection.status === 'passed' && !result)
-          throw new StudioPythonProjectCheckUnavailableError()
-        const passed =
-          inspection.status === 'passed' &&
-          programHealthy &&
-          (execution
-            ? result?.passed === true
-            : structure(StudioPythonStructureRuleSchema.parse(check.rule)))
-        const message =
-          inspection.status !== 'passed'
-            ? 'Um arquivo Python não compila. Corrija o código antes de verificar o projeto.'
-            : !programHealthy
-              ? 'O programa precisa executar sem erros e responder à verificação.'
-              : result?.detail
-        return {
-          checkId: check.id,
-          passed,
-          kind: execution ? ('execution' as const) : ('structure' as const),
-          verifiedBy: 'server' as const,
-          ...(message ? { message } : {}),
+          if (references) {
+            if (!namespace) throw new StudioPythonProjectCheckUnavailableError()
+            namespaceLease = await awaitWithSignal(
+              () =>
+                namespace.analyze({
+                  userId,
+                  accountId,
+                  project,
+                  checks,
+                  references,
+                  signal,
+                  authorize: authorizeContext,
+                }),
+              signal,
+              (late) => {
+                void late.retire().catch(() => this.options.cleanupFailed?.())
+              },
+            )
+            const lease = namespaceLease
+            preparedMission = await awaitWithSignal(() => lease.prepareMission(plan), signal)
+          }
+          const mission = preparedMission?.request ?? pythonMissionRequest(plan)
+          if (preparedMission) await authorizeExecution()
+          const report = await verifyPythonMissionValidationReport(
+            await (this.options.execute ?? checkStudioPythonRevision)({ ...transport, mission }),
+            metadata,
+            mission,
+            hasStructure,
+          )
+          if (preparedMission) await authorizeExecution()
+          inspection = report.inspection
+          programHealthy = report.status === 'passed'
+          if (inspection.status === 'passed' && report.mission)
+            executed = new Map(
+              judgePythonProjectExecution(plan, report.mission).map(({ id, ...result }) => [
+                id,
+                result,
+              ]),
+            )
+        } else {
+          const recipe = pythonProjectStructureRecipe()
+          const report = await verifyStudioPythonValidationReport(
+            await (this.options.validate ?? validateStudioPythonRevision)({ ...transport, recipe }),
+            metadata,
+            recipe,
+            hasStructure,
+          )
+          inspection = report.inspection
+          programHealthy = report.status === 'passed'
         }
-      })
-      await authorize()
-      return {
-        passed: checks.every(
-          (check) =>
-            check.optional || results.find((result) => result.checkId === check.id)?.passed,
-        ),
-        results,
+        const structure =
+          inspection.status === 'passed' && hasStructure
+            ? await prepareStudioPythonStructureEvaluation(inspection, metadata)
+            : () => false
+        const results = checks.map((check) => {
+          const execution = isPythonProjectExecutionRule(check.rule)
+          const result = execution ? executed.get(check.id) : undefined
+          if (execution && inspection.status === 'passed' && !result)
+            throw new StudioPythonProjectCheckUnavailableError()
+          const passed =
+            inspection.status === 'passed' &&
+            programHealthy &&
+            (execution
+              ? result?.passed === true
+              : structure(StudioPythonStructureRuleSchema.parse(check.rule)))
+          const message =
+            inspection.status !== 'passed'
+              ? 'Um arquivo Python não compila. Corrija o código antes de verificar o projeto.'
+              : !programHealthy
+                ? 'O programa precisa executar sem erros e responder à verificação.'
+                : result?.detail
+          return {
+            checkId: check.id,
+            passed,
+            kind: execution ? ('execution' as const) : ('structure' as const),
+            verifiedBy: 'server' as const,
+            ...(message ? { message } : {}),
+          }
+        })
+        await authorize()
+        return {
+          passed: checks.every(
+            (check) =>
+              check.optional || results.find((result) => result.checkId === check.id)?.passed,
+          ),
+          results,
+        }
+      })()
+      if (namespaceLease) {
+        await namespaceLease.retire()
+        namespaceLease = undefined
+        await authorize()
       }
+      return graded
     } catch (error) {
       if (error instanceof DomainError) throw error
       if (error instanceof StudioPythonRuntimeError && error.status === 422)
         throw new ValidationError(error.message)
       throw new StudioPythonProjectCheckUnavailableError()
+    } finally {
+      files.clear()
+      if (namespaceLease) {
+        try {
+          await namespaceLease.retire()
+        } catch {
+          this.options.cleanupFailed?.()
+        }
+      }
     }
   }
 }

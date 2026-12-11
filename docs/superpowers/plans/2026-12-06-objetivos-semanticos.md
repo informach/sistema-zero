@@ -3302,3 +3302,26 @@ os bytes atuais em finally. Depois,28 testes e tipos Core/runtime.test aprovados
 Somente fixture/workflow mudaram depois da fonte da imagem; delta executável zero.
 O rerun automático48747320000 desse delta de QA foi cancelado em favor do focal;
 a matriz completa48744711951 continua o aceite da fonte executável.
+
+#### Composição privada da execução — desenho do próximo incremento
+
+Preparar valores, funções e sprites do mesmo plano em uma única resolução de caminhos
+do namespace, incluindo o membro de primeiro nível. Isso evita substituir uma lease do
+SDK entre lotes independentes de símbolos/caminhos. O namespace conserva a identidade
+privada dos snapshots e dos critérios; a preparação confere o plano, a revisão do aluno
+e o arquivo de referência, cria o pedido canônico e mantém os recibos exatos para a
+atestação anterior/posterior. O encerramento do namespace pertence ao grader.
+
+Ligar esse preparo ao mesmo PythonProjectCheckerService por contexto de referências
+fornecido exclusivamente pelo servidor. Não acrescentar campos ao contrato da criança,
+não instalar outro grader e não tentar seletores literais após falha semântica. Os
+contratos públicos explícitos atuais continuam na mesma implementação até o corte dos
+destinos. O contexto privado deste incremento admite somente execução; critérios
+estruturais aguardam o vínculo léxico e devem ser recusados tecnicamente nesse contexto,
+sem avaliação nominal silenciosa. Não ativar a composição nos leitores públicos ainda.
+
+Verificar captura anterior às esperas, autorização/revisão revogadas, pedido/prova
+alterados, seleção ausente/ambígua, SDK insuficiente, cancelamento, resposta tardia e
+limpeza que falha. Qualificar contratos e o consumidor real no GitHub; reconstituir o
+perfil/imagem quando o contrato do Core mudar. Continuam pendentes conceitos/objetos,
+leitores concretos, migração protegida e latência pública. Sem deploy deste incremento.

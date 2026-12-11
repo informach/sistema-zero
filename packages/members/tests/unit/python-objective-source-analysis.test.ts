@@ -1,8 +1,20 @@
 import { expect, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import {
+  preparePythonProjectExecution,
+  type SectionPythonProjectCheck,
+} from '@sistemazero/core/learning'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { StudioPythonBindingsSchema } from '@sistemazero/core/studio/python-bindings'
+import { verifyStudioPythonExecutionMetadata } from '@sistemazero/core/studio/python-execution-content'
+import {
+  PythonMissionValidationReportSchema,
+  pythonMissionRecipe,
+  verifyPythonMissionRequest,
+} from '@sistemazero/core/studio/python-mission-execution'
+import { normalizePythonMissionSelection } from '@sistemazero/core/studio/python-mission-selection'
 import type { StudioPythonNamespaceSdk } from '@sistemazero/core/studio/python-namespace-sdk'
+import type { checkStudioPythonRevision } from '@sistemazero/core/studio/python-runtime-client'
 import {
   createStudioPythonSdkReceipt,
   StudioPythonSdkScopeSchema,
@@ -23,6 +35,7 @@ import { pythonDistributionFixture } from '../../../studio-runtime/tests/python-
 import { PythonObjectiveNamespaceService } from '../../src/application/studio/python-objective-namespace.service'
 import { capturePythonObjectiveReferences } from '../../src/application/studio/python-objective-references'
 import { PythonObjectiveSourceAnalysisService } from '../../src/application/studio/python-objective-source-analysis.service'
+import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { createStudioAuthoringPolicy } from '../../src/domain/studio/authoring-policy'
 import {
@@ -299,6 +312,7 @@ async function fixture(
   return {
     input,
     service,
+    policy,
     serviceOptions,
     namespaceService: new PythonObjectiveNamespaceService({
       sourceAnalysis: service,
@@ -1906,4 +1920,275 @@ test('a handle-only SDK refuses visual preparation before capturing private name
     expect(f.liveSdkJobs()).toBe(0)
     expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
   }
+})
+
+function semanticFunctionChecks(profileId: string): SectionPythonProjectCheck[] {
+  return ['own-module', 'imported-copy'].map((id, index) => ({
+    id,
+    label: 'Calcular',
+    programmingLanguage: 'python',
+    profileId,
+    rule: {
+      type: 'functionReturns',
+      name: index === 0 ? 'somar' : 'original',
+      ...(index === 0 ? { module: 'helper.py' } : {}),
+      cases: [
+        { args: [1, 2], expected: 3 },
+        { args: [2, -2], expected: 0 },
+      ],
+    },
+  }))
+}
+// Controlled authenticated execution evidence only. Native interpreter/renderer proof
+// lives in the immutable-image scenarios; this tests the production host composition.
+async function semanticFunctionReport(
+  options: Parameters<typeof checkStudioPythonRevision>[0],
+  values: [number, number] = [3, 0],
+) {
+  const snapshot = await verifyStudioPythonExecutionMetadata(options.snapshot)
+  const request = await verifyPythonMissionRequest(options.mission, snapshot)
+  const selections = request.probes.map((probe) => {
+    if (probe.type !== 'projectFunctionReturns')
+      throw new Error('A private selector fell back to its literal spelling')
+    return {
+      kind: 'function',
+      frames: values.map((value) => ({
+        observation: {
+          type: 'projectFunctionReturns',
+          id: probe.id,
+          address: probe.address,
+          instances: probe.address.modules.map(() => 1),
+          cases: [{ ok: true, value }],
+        },
+      })),
+    }
+  })
+  return PythonMissionValidationReportSchema.parse({
+    version: 1,
+    projectId: snapshot.projectId,
+    status: 'passed',
+    inspection: {
+      version: 1,
+      revision: snapshot.revision,
+      runtimeManifestSha256: snapshot.configuration.runtime.manifestSha256,
+      pythonVersion: snapshot.configuration.python.dependencyLock.pythonVersion,
+      status: 'passed',
+      files: snapshot.files
+        .filter((file) => file.kind === 'source' && /\.pyi?$/.test(file.path))
+        .map(({ path, sha256 }) => ({ path, sha256, status: 'passed', diagnostics: [] })),
+    },
+    mission: {
+      version: 1,
+      identity: request.identity,
+      observations: request.probes.map((probe, index) =>
+        normalizePythonMissionSelection(probe, selections[index]),
+      ),
+    },
+    executions: request.probes.map((probe, index) => ({
+      id: probe.id,
+      selection: selections[index],
+      report: {
+        version: 1,
+        projectId: snapshot.projectId,
+        revision: snapshot.revision,
+        runtimeManifestSha256: snapshot.configuration.runtime.manifestSha256,
+        pythonVersion: snapshot.configuration.python.dependencyLock.pythonVersion,
+        instanceId: crypto.randomUUID(),
+        runId: crypto.randomUUID(),
+        recipe: pythonMissionRecipe(probe),
+        status: 'passed',
+        started: true,
+        stopped: true,
+        stateBeforeStop: 'completed',
+        observedDurationMs: 250,
+        stdout: '',
+        stderr: '',
+        omittedChars: 0,
+        errors: [],
+        input: { stdinRequests: 0, stdinSubmitted: 0, keysDispatched: 0, clicksDispatched: 0 },
+      },
+    })),
+  })
+}
+
+test.each([
+  true,
+  false,
+])('the same grader composes private renamed selectors and judges actual returns (%s)', async (correct) => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  const checks = semanticFunctionChecks(f.project.runtime.profileId)
+  let executions = 0
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    execute: async (options) => {
+      executions++
+      const request = await verifyPythonMissionRequest(options.mission, options.snapshot)
+      expect(request.probes).toMatchObject([
+        {
+          type: 'projectFunctionReturns',
+          address: { path: ['juntar'], modules: [{ name: 'calculo', file: 'calculo.py' }] },
+        },
+        {
+          type: 'projectFunctionReturns',
+          address: { path: ['escolhida'], modules: [{ name: '__main__', file: 'play.py' }] },
+        },
+      ])
+      expect(JSON.stringify(options.mission)).not.toContain('somar')
+      expect(JSON.stringify(options.mission)).not.toContain('original')
+      expect(JSON.stringify(options.mission)).not.toContain('expected')
+      const snapshot = await verifyStudioPythonExecutionMetadata(options.snapshot)
+      await options.authorize(snapshot, options.signal)
+      return semanticFunctionReport(options, correct ? [3, 0] : [3, 99])
+    },
+  })
+  const result = await checker.grade({ ...input, checks })
+  expect(result.passed).toBe(correct)
+  expect(result.results).toHaveLength(2)
+  expect(
+    result.results.every((item) => item.passed === correct && item.verifiedBy === 'server'),
+  ).toBe(true)
+  expect(result).not.toHaveProperty('request')
+  expect(result).not.toHaveProperty('namespace')
+  expect(result).not.toHaveProperty('batch')
+  expect(executions).toBe(1)
+  expect(f.liveSdkJobs()).toBe(0)
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
+})
+
+test('the composed grader captures criteria/project before analysis and never accepts caller edits during a wait', async () => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  const checks = semanticFunctionChecks(f.project.runtime.profileId)
+  f.setBeforeAnalyze(() => {
+    const rule = checks[0]!.rule
+    if (rule.type !== 'functionReturns') throw new Error('Fixture')
+    rule.cases[0]!.expected = 999
+    f.project.tree['play.py'] = { kind: 'file', content: 'raise RuntimeError("late mutation")\n' }
+  })
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    execute: semanticFunctionReport,
+  })
+  expect((await checker.grade({ ...input, checks })).passed).toBe(true)
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test.each([
+  'references',
+  'authorization',
+  'cancel',
+] as const)('private execution cannot return a verdict after %s is withdrawn', async (failure) => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  const cancellation = new AbortController()
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    execute: async (options) => {
+      const report = await semanticFunctionReport(options)
+      if (failure === 'references') f.withdrawReferences()
+      else if (failure === 'authorization') f.withdraw()
+      else cancellation.abort(new Error('Cancelled by owner'))
+      return report
+    },
+  })
+  await expect(
+    checker.grade({
+      ...input,
+      signal: cancellation.signal,
+      checks: semanticFunctionChecks(f.project.runtime.profileId),
+    }),
+  ).rejects.toThrow()
+  expect(f.liveSdkJobs()).toBe(0)
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
+})
+
+test.each([
+  'source',
+  'sdk',
+] as const)('an unconfirmed private %s retirement prevents an otherwise passing verdict', async (kind) => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  let cleanupWarnings = 0
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    cleanupFailed: () => {
+      cleanupWarnings++
+    },
+    execute: async (options) => {
+      const report = await semanticFunctionReport(options)
+      if (kind === 'source') f.setSourceCleanupFails(true)
+      else f.setSdkCleanupFails(true)
+      return report
+    },
+  })
+  await expect(
+    checker.grade({ ...input, checks: semanticFunctionChecks(f.project.runtime.profileId) }),
+  ).rejects.toThrow('indisponível')
+  expect(cleanupWarnings).toBe(1)
+})
+
+test('private context never falls back when the namespace is unavailable, mismatched or the criteria include unmapped concepts', async () => {
+  for (const mode of ['no-namespace', 'wrong-owner', 'structure'] as const) {
+    const f = await fixture(true, 'supported')
+    const checker = new PythonProjectCheckerService({
+      ...f.serviceOptions,
+      ...(mode !== 'no-namespace' ? { namespace: f.namespaceService } : {}),
+      execute: async () => {
+        throw new Error('Must not execute')
+      },
+    })
+    await expect(
+      checker.grade({
+        ...f.input,
+        ...(mode === 'wrong-owner' ? { userId: 'other' } : {}),
+        checks:
+          mode === 'structure' ? f.checks : semanticFunctionChecks(f.project.runtime.profileId),
+      }),
+    ).rejects.toThrow('indisponível')
+    expect(f.calls).toHaveLength(0)
+  }
+})
+
+test('private preparation binds the analyzed criteria and snapshot and rejects a mutated issued request', async () => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  const checks = semanticFunctionChecks(f.project.runtime.profileId)
+  const lease = await f.namespaceService.analyze({ ...input, checks })
+  try {
+    const snapshot = f.getOpen()?.batch.inputs.find((item) => item.id === 'learner')?.snapshot
+    if (!snapshot) throw new Error('Source admission missing')
+    const objectives = checks.flatMap((check) =>
+      check.rule.type === 'functionReturns' ? [{ id: check.id, rule: check.rule }] : [],
+    )
+    const identity = {
+      projectId: snapshot.projectId,
+      revision: snapshot.revision,
+      runtimeManifestSha256: snapshot.configuration.runtime.manifestSha256,
+      runId: crypto.randomUUID(),
+    }
+    const wrongPlan = await preparePythonProjectExecution(
+      identity,
+      objectives.map((item) => ({
+        ...item,
+        rule: { ...item.rule, cases: [{ args: [99], expected: 0 }] },
+      })),
+    )
+    await expect(lease.prepareMission(wrongPlan)).rejects.toThrow()
+    const wrongSnapshot = await preparePythonProjectExecution(
+      { ...identity, revision: 'd'.repeat(64) },
+      objectives,
+    )
+    await expect(lease.prepareMission(wrongSnapshot)).rejects.toThrow()
+    const prepared = await lease.prepareMission(
+      await preparePythonProjectExecution(identity, objectives),
+    )
+    await prepared.assertCurrent()
+    const probe = prepared.request.probes[0]
+    if (probe?.type !== 'projectFunctionReturns') throw new Error('Private probe missing')
+    probe.address.path[0] = 'somar'
+    await expect(prepared.assertCurrent()).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
 })
