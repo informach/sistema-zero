@@ -26,6 +26,52 @@ test('orçamento usa o menor prazo restante e não renova a janela', () => {
   expect(window.remainingMs()).toBe(900)
 })
 
+test('lease factual também limita tempo decorrido original quando os relógios divergem', () => {
+  const { time, window } = fixture()
+  time.wall += 10
+  time.monotonic += 90
+  window.narrowFrame({
+    checkedAt: new Date(start + 10).toISOString(),
+    validUntil: new Date(start + 110).toISOString(),
+  })
+  expect(window.remainingMs()).toBe(10)
+  window.narrowFrame({
+    checkedAt: new Date(start + 10).toISOString(),
+    validUntil: new Date(start + 2010).toISOString(),
+  })
+  expect(window.remainingMs()).toBe(10)
+  time.monotonic += 10
+  expect(() => window.current()).toThrow(Unavailable)
+})
+
+test('lease factual curta consumida durante o RPC não fica válida pela época do outro host', () => {
+  const { time, window } = fixture()
+  time.wall += 1050
+  time.monotonic += 150
+  expect(() =>
+    window.narrowFrame({
+      checkedAt: new Date(start + 1050).toISOString(),
+      validUntil: new Date(start + 1150).toISOString(),
+    }),
+  ).toThrow(Unavailable)
+})
+
+test('frame futuro encerra a janela e não pode ser substituído por outro válido', () => {
+  const { window } = fixture()
+  expect(() =>
+    window.narrowFrame({
+      checkedAt: new Date(start + 1).toISOString(),
+      validUntil: new Date(start + 100).toISOString(),
+    }),
+  ).toThrow(Unavailable)
+  expect(() =>
+    window.narrowFrame({
+      checkedAt: new Date(start).toISOString(),
+      validUntil: new Date(start + 2000).toISOString(),
+    }),
+  ).toThrow(Unavailable)
+})
+
 test.each([
   'wall',
   'monotonic',

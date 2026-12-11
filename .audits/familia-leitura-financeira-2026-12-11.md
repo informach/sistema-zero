@@ -1,5 +1,21 @@
 # F08 — fatos financeiros correntes nos leitores (em andamento)
 
+## Prazo factual curto e diferença de relógios
+
+b5d05910b06e6d991d2ff870615e532387581e35/QA48896451947 passou13 jobs, incluindo
+os novos casos de capacidade. Tag local qa-familia-capacity-qualified-b5-20261211.
+O agendamento em escala e demais pontos F08 continuam abertos.
+
+Novo RED local: Auth observado1050ms após o início, com lease100ms e espera real
+150ms, era aceito. Estreitar somente o fim absoluto não limita o prazo físico à
+duração da lease quando hosts divergem. Core.narrowFrame valida a janela factual
+e limita também openedAt+(validUntil-checkedAt), conservando o mesmo relógio.
+LearningStorage usa essa operação para scope e executionWindow, incluindo as
+fases explícitas da atividade. Frame posterior/mais longo não renova a janela.
+Após a correção25 testes64 asserções em quatro arquivos passaram, incluindo o
+RED real e cenários determinísticos de rollback/prazo futuro/lease curta. Ainda
+precisa a nova qualificação remota; não confundir com o GREEN anterior b5.
+
 ## Capacidade/reconciliação candidata — ainda sem implantação
 
 QA48895747143 em8f81: o teste antigo esperava recusa quando o corte atual mudava;

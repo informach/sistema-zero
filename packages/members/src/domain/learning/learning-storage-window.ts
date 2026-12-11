@@ -38,20 +38,15 @@ function captureStorageWindow(
         clock,
         unavailable: () => new LearningIdentityUnavailableError(),
       }),
-    started = Date.parse(window.openedAt),
-    observed = window.current().getTime()
+    started = Date.parse(window.openedAt)
   const identity = LearningStorageIdentitySchema.parse(
     context.kind === 'adult_account'
       ? { kind: 'adult_account', accountId: context.accountId }
       : context.scope.identity,
   )
-  if (
-    (context.kind === 'learner_profile' && Date.parse(context.scope.checkedAt) > observed) ||
-    (context.executionWindow && Date.parse(context.executionWindow.checkedAt) > observed)
-  )
-    throw new LearningIdentityUnavailableError()
-  if (context.kind === 'learner_profile') window.narrow(context.scope.validUntil)
-  if (context.executionWindow) window.narrow(context.executionWindow.validUntil)
+  if (context.kind === 'learner_profile')
+    window.narrowFrame({ checkedAt: context.scope.checkedAt, validUntil: context.scope.validUntil })
+  if (context.executionWindow) window.narrowFrame(context.executionWindow)
   const authCreatedAtUTC6 =
     context.kind === 'learner_profile'
       ? 'generationCreatedAt' in context.scope

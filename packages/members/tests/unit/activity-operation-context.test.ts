@@ -64,6 +64,24 @@ function fixture() {
 }
 
 describe('current activity operation authority', () => {
+  test('lease factual curta não cresce com a diferença entre relógios durante o RPC', async () => {
+    const f = fixture(),
+      resolve = f.provider.resolve.bind(f.provider)
+    f.provider.resolve = async () => {
+      await new Promise((done) => setTimeout(done, 150))
+      f.advance(1050)
+      const context = await resolve()
+      if (context.kind !== 'learner_profile') throw new Error('Expected learner fixture')
+      return AccountSessionLearningStorageContextSchema.parse({
+        ...context,
+        scope: {
+          ...context.scope,
+          validUntil: new Date(f.clock().getTime() + 100).toISOString(),
+        },
+      })
+    }
+    await expect(f.capture()).rejects.toThrow(LearningIdentityUnavailableError)
+  })
   test('a identidade observada durante a consulta preserva o início físico anterior ao RPC', async () => {
     const f = fixture(),
       started = f.clock().toISOString(),

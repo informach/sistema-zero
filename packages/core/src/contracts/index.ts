@@ -92,6 +92,16 @@ export function createAuthorityWindow(options: {
       }
       current()
     },
+    /** A factual lease also caps elapsed time from before the RPC, even with host clock skew. */
+    narrowFrame(frame: AuthorityWindow) {
+      const at = current().getTime()
+      const parsed = AuthorityWindowSchema.safeParse(frame)
+      if (!parsed.success || Date.parse(parsed.data.checkedAt) > at) return fail()
+      const start = Date.parse(parsed.data.checkedAt),
+        end = Date.parse(parsed.data.validUntil)
+      deadline = Math.min(deadline, end, opened + (end - start))
+      current()
+    },
     /** Metadados não são prova de vigência: o consumidor deve chamar current/remainingMs. */
     snapshot(): AuthorityWindow {
       return Object.freeze({ checkedAt, validUntil: new Date(deadline).toISOString() })
