@@ -43,3 +43,23 @@ mantendo as regras canônicas de rollout. Não há reversão automática de dado
 trabalhos. Uma falha interrompe a sequência e é diagnosticada antes de qualquer repetição de POST.
 O recibo do CI e as versões lidas do Railway constituem a evidência da publicação; a conclusão
 depende também da conferência funcional. Produção está fora desta entrega.
+
+## Correção da conciliação dos testes de mapas
+
+O PR #340 entrou em staging no SHA `47772c189acfadf6751ea9c6bbd787fb9b7d727b`.
+A onda anterior (`48669828649`, fonte `a61e0cc88e`) terminou com sucesso antes do início
+do CI desta versão (`48678687211`). Este encontrou 18 falhas nos cenários Pinta em Chromium:
+o helper da outra frente pressupunha o botão de expansão das faixas iniciais, mas os
+cenários conciliados conservam faixas explícitas, incluindo Inventor, que já abre completo.
+Três consumidores também repetiam uma expansão de ferramentas já feita pelo helper.
+
+A reprodução mínima falhou nos dois mecanismos. O helper agora espera a caixa renderizada,
+expande o mapa quando há controle de expansão e exige o recurso avançado real `Novo grupo`
+em ambos os caminhos. A expansão das ferramentas continua conferida por `aria-expanded`.
+Os três cliques redundantes foram retirados; os veredictos de desenho, edição, histórico,
+exportação e reabertura permanecem. Nenhum código de produto, limite ou timeout mudou.
+
+Passaram 11 provas dirigidas: três apresentações (Faísca, Construtor e Inventor, com chamada
+repetida do helper) e quatro percursos em desktop/toque (mapa rolado, autoria profissional,
+espalhamento de objetos e recursos privados). Biome e diff-check dos quatro arquivos passaram.
+A publicação continua condicionada a uma nova execução completa de CI da composição corrigida.
