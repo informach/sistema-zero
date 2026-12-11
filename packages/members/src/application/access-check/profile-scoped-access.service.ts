@@ -84,7 +84,11 @@ export class ProfileScopedAccessService {
         if (covered.state === 'unavailable') throw new LearningIdentityUnavailableError()
         if (covered.state !== 'covered') continue
         if (covered.validUntil !== null) until = Math.min(until, covered.validUntil)
-        coverage[ref] = unionEnd(covered.grants)
+        coverage[ref] = chainedEnd(
+          { profileId, resource, action: tool ? 'start' : 'read' },
+          evidence,
+          unionEnd(covered.grants),
+        )
         if (tool) access.communities.push(ref)
         else access.grants.push(ref)
         break
@@ -94,6 +98,31 @@ export class ProfileScopedAccessService {
     if (current().getTime() >= until) throw new LearningIdentityUnavailableError()
     return { access, nextChangeAt: new Date(until), coverage }
   }
+}
+
+/** Teto de elos na corrente de licenças (renovações seguidas); passar dele não estende mais. */
+const MAX_COVERAGE_LINKS = 64
+
+/**
+ * O fim da cobertura seguindo as licenças que começam no fim da atual (renovação antecipada:
+ * a licença nova começa onde a antiga termina). Em cada fim, pergunta de novo à mesma regra
+ * (`licenseCoverage`) quem cobre naquele instante; sem ninguém, o fim é aquele.
+ */
+function chainedEnd(
+  selection: Parameters<typeof licenseCoverage>[0],
+  evidence: readonly GrantEvidence[],
+  end: Date | null,
+): Date | null {
+  let current = end
+  for (let link = 0; current !== null && link < MAX_COVERAGE_LINKS; link++) {
+    const next = licenseCoverage(selection, evidence, current)
+    if (next.state !== 'covered') return current
+    const later = unionEnd(next.grants)
+    if (later === null) return null
+    if (later.getTime() <= current.getTime()) return current
+    current = later
+  }
+  return current
 }
 
 /**

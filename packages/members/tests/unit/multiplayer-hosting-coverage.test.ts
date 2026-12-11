@@ -15,7 +15,11 @@ const DAY = 86_400_000
 const base = Date.parse('2026-12-11T12:00:00Z')
 const controls = { forChild: async () => DEFAULT_PARENT_CONTROLS }
 
-function studioGrant(profileId: string, endsAt: number | null): GrantEvidence {
+function studioGrant(
+  profileId: string,
+  endsAt: number | null,
+  startsAt: number = base - DAY,
+): GrantEvidence {
   const id = randomUUID(),
     sourceId = randomUUID()
   return {
@@ -27,7 +31,7 @@ function studioGrant(profileId: string, endsAt: number | null): GrantEvidence {
       beneficiary: { kind: 'profile', profileId },
       resource: { kind: 'free_tool', tool: 'studio' },
       actions: ['start'],
-      startsAt: new Date(base - DAY).toISOString(),
+      startsAt: new Date(startsAt).toISOString(),
       endsAt: endsAt === null ? null : new Date(endsAt).toISOString(),
       status: 'active',
       policyVersion: 'test-v1',
@@ -76,6 +80,51 @@ test('perfil do modelo novo: uma licença sem fim deixa a união sem fim', async
   const service = scopedService([studioGrant(profile, base + 10 * DAY), studioGrant(profile, null)])
   const read = await service.executeQualified(randomUUID(), ['estudio-completo'], profile)
   expect(read.coverage['estudio-completo']).toBeNull()
+})
+
+test('perfil do modelo novo: a renovação que começa no fim da atual continua a cobertura', async () => {
+  const profile = randomUUID()
+  // Revisão da 5.2: renovação antecipada (a licença nova começa onde a antiga termina).
+  const chained = scopedService([
+    studioGrant(profile, base + 10 * DAY),
+    studioGrant(profile, base + 40 * DAY, base + 10 * DAY),
+    studioGrant(profile, base + 70 * DAY, base + 40 * DAY),
+  ])
+  const read = await chained.executeQualified(randomUUID(), ['estudio-completo'], profile)
+  expect(read.coverage['estudio-completo']?.getTime()).toBe(base + 70 * DAY)
+  // Com um buraco entre as duas, a cobertura acaba no fim da atual.
+  const gap = scopedService([
+    studioGrant(profile, base + 10 * DAY),
+    studioGrant(profile, base + 40 * DAY, base + 11 * DAY),
+  ])
+  const apart = await gap.executeQualified(randomUUID(), ['estudio-completo'], profile)
+  expect(apart.coverage['estudio-completo']?.getTime()).toBe(base + 10 * DAY)
+})
+
+test('perfil do modelo novo: a alocação mais curta que a licença é o fim', async () => {
+  const profile = randomUUID(),
+    family = randomUUID()
+  const evidence = studioGrant(profile, null)
+  const allocated: GrantEvidence = {
+    ...evidence,
+    grant: { ...evidence.grant, beneficiary: { kind: 'family', familyId: family } },
+    allocation: {
+      grantId: evidence.grant.id,
+      profileId: profile,
+      owner: { kind: 'family', familyId: family },
+      state: 'active',
+      startsAt: new Date(base - DAY).toISOString(),
+      endsAt: new Date(base + 5 * DAY).toISOString(),
+      version: 1,
+    },
+  }
+  const read = await scopedService([allocated]).executeQualified(
+    randomUUID(),
+    ['estudio-completo'],
+    profile,
+  )
+  expect(read.access.communities).toEqual(['estudio-completo'])
+  expect(read.coverage['estudio-completo']?.getTime()).toBe(base + 5 * DAY)
 })
 
 test('conta antiga: outra compra vencendo amanhã não vira o fim do Estúdio', async () => {

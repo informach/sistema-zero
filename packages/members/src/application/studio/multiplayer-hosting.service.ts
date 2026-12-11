@@ -20,6 +20,11 @@ export const HOSTING_RECHECK_INTERVAL_MS = 60 * 60_000
  * máximo este tempo. A 5.5 torna o efeito imediato, com o aviso do Members ao Multiplayer.
  */
 export const CHILD_RECHECK_INTERVAL_MS = 5 * 60_000
+/**
+ * Na criança, o direito confirmado vale no máximo isto (três reconferências): com o Members fora do
+ * ar, a sala dela acaba sozinha e a chave dos pais e o limite do dia nunca ficam sem prazo.
+ */
+export const CHILD_PROOF_TTL_MS = 3 * CHILD_RECHECK_INTERVAL_MS
 
 const deny = (reason: Denial): HostingDecisionResponse => ({ allowed: false, reason })
 
@@ -40,6 +45,8 @@ export class MultiplayerHostingService {
       usage: {
         today(actor: { userId: string; accountId: string; counted: boolean }): Promise<{
           blocked: boolean
+          /** Segundos que faltam hoje; `null` = sem limite. */
+          remainingSeconds: number | null
         }>
       }
       clock: () => Date
@@ -85,6 +92,11 @@ export class MultiplayerHostingService {
         request.purpose === 'host' ? controls.multiplayerHost : controls.multiplayerParticipate
       if (key !== true) return deny('guardian')
       if (usage.blocked) return deny('daily_limit')
+      // O fim do direito da criança: o da cobertura, o do tempo de hoje e o da prova.
+      const ends = [now + CHILD_PROOF_TTL_MS]
+      if (accessEnd !== null) ends.push(accessEnd.getTime())
+      if (usage.remainingSeconds !== null) ends.push(now + usage.remainingSeconds * 1000)
+      accessEnd = new Date(Math.min(...ends))
     }
     const recheckAt = actor.privileged
       ? // A prévia da equipe não é reconhecida sem sessão: não reconfere.

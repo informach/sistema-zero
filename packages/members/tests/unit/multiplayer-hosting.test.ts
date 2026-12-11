@@ -7,6 +7,7 @@ import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { Elysia } from 'elysia'
 import type { FreeStudioActor } from '../../src/application/studio/free-studio-access.service'
 import {
+  CHILD_PROOF_TTL_MS,
   CHILD_RECHECK_INTERVAL_MS,
   HOSTING_RECHECK_INTERVAL_MS,
   MultiplayerHostingService,
@@ -36,6 +37,7 @@ const NOW = new Date('2027-01-10T00:00:00.000Z')
 const family = {
   controls: { ...DEFAULT_PARENT_CONTROLS, multiplayerHost: true, multiplayerParticipate: true },
   blocked: false,
+  remainingSeconds: null as number | null,
   reads: 0,
 }
 
@@ -49,6 +51,7 @@ function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: nu
     multiplayerParticipate: true,
   }
   family.blocked = false
+  family.remainingSeconds = null
   family.reads = 0
   const calls: { actor: FreeStudioActor; language: string }[] = []
   const service = new MultiplayerHostingService({
@@ -62,7 +65,7 @@ function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: nu
     usage: {
       async today(actor) {
         expect(actor).toEqual({ userId: PROFILE, accountId: ACCOUNT, counted: true })
-        return { blocked: family.blocked }
+        return { blocked: family.blocked, remainingSeconds: family.remainingSeconds }
       },
     },
     freeStudio: {
@@ -142,12 +145,12 @@ describe('quem pode hospedar, pela regra do editor', () => {
     expect(calls).toEqual([])
   })
 
-  test('com direito, devolve o fim da cobertura e a reconferência no teto', async () => {
+  test('com direito, a criança recebe o fim da prova (o menor) e a reconferência em 5 min', async () => {
     const end = new Date('2027-03-01T00:00:00.000Z')
     const { service, calls } = setup({ coverageEnd: end })
     expect(await service.decide(ask({ language: 'python' }))).toEqual({
       allowed: true,
-      accessEnd: end.toISOString(),
+      accessEnd: new Date(NOW.getTime() + CHILD_PROOF_TTL_MS).toISOString(),
       recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: 2,
       rightsEpoch: 0,
@@ -168,10 +171,10 @@ describe('quem pode hospedar, pela regra do editor', () => {
 
   test('a reconferência sem sessão pergunta pelo autor e nunca vale como prévia da equipe', async () => {
     const { service, calls } = setup({ coverageEnd: null })
-    // Sem fim de cobertura, a sala ainda reconfere no teto (revogação e reembolso).
+    // Licença sem fim: na criança o direito ainda acaba na prova (o Members fora fecha a sala).
     expect(await service.decide(ask({ edge: null }))).toEqual({
       allowed: true,
-      accessEnd: null,
+      accessEnd: new Date(NOW.getTime() + CHILD_PROOF_TTL_MS).toISOString(),
       recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: 2,
       rightsEpoch: 0,
@@ -231,7 +234,7 @@ describe('chaves dos pais e limite do dia (5.2)', () => {
     })
     expect(await service.decide(participate())).toEqual({
       allowed: true,
-      accessEnd: null,
+      accessEnd: new Date(NOW.getTime() + CHILD_PROOF_TTL_MS).toISOString(),
       recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: 2,
       rightsEpoch: 0,
@@ -249,6 +252,16 @@ describe('chaves dos pais e limite do dia (5.2)', () => {
     expect(await service.decide(participate({ ...studentEdge, 'x-auth-user-id': OTHER }))).toEqual({
       allowed: false,
       reason: 'session',
+    })
+  })
+
+  test('o tempo que resta hoje e a cobertura mais curta encurtam o fim da criança', async () => {
+    const soon = new Date(NOW.getTime() + 60_000)
+    const { service } = setup({ coverageEnd: soon })
+    expect(await service.decide(ask())).toMatchObject({ accessEnd: soon.toISOString() })
+    family.remainingSeconds = 30
+    expect(await service.decide(ask())).toMatchObject({
+      accessEnd: new Date(NOW.getTime() + 30_000).toISOString(),
     })
   })
 

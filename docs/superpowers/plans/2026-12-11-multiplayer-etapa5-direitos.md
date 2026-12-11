@@ -154,6 +154,15 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
 
 **Feito no 5.2 (11/12):** as chaves no Core e no Members (migration 0319), a decisão `participate` e as chaves na decisão `host` (criança: chave e limite do dia, reconferência em 5 min), a seção na Família atrás de `MULTIPLAYER_FAMILY_CONTROLS` (desligada até a 5.3, porque o texto promete convite). **Vai para a 5.3:** a conferência `participate` em cada lugar e a reconferência por lugar no Multiplayer. Hoje só a equipe e o anfitrião ocupam lugar; criança de fora só entra pelo convite.
 
+**Revisão independente da 5.2 (11/12), corrigido:**
+- **Renovação antecipada:** no modelo novo, a licença que começa no fim da atual agora continua a cobertura (`chainedEnd`). Nas matrículas antigas, a renovação já conta como ativa.
+- **Fim da criança:** passa a ser o menor entre a cobertura, o tempo que resta no dia e 15 min de prova. Com o Members fora do ar, a sala da criança acaba sozinha.
+
+**Registrado, sem código agora:**
+- **Ordem de publicação:** o contrato S2S é estrito nos dois lados. O Members e o Multiplayer saem na mesma onda; um lado sozinho só deixa salas sem abrir, sem liberar nada.
+- **Salas de antes da 0009:** nunca houve sala na regra do editor, e as da construção têm `access_end` nulo.
+- **Textos da Família:** a rota aceita as chaves mesmo com a seção escondida. O texto "tira da partida em até 5 minutos" só vale com a conferência por lugar da 5.3; a variável só liga depois dela.
+
 ### 5.3 · Convites e moderação (MP-19)
 
 - **Convite:**
