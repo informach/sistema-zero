@@ -1,4 +1,14 @@
-import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
+
+export const learningTracks = (band: AgeBand): LearnerTracksView => ({
+  band: { band, source: 'age', stale: false, classEndsOn: null },
+  official: [learningTrack()],
+  free: [],
+  review: [],
+  allAges: [],
+  challenges: null,
+})
 
 export const learningTrack = (): LearnerTrackView => ({
   id: '2f0edb77-053e-4ec2-9f9e-eb9d74a286a3',

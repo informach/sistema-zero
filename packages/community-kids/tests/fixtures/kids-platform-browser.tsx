@@ -27,7 +27,7 @@ import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
 import { FaiscaCompletionFixture, LessonNavigationFixture } from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
-import { learningTrack } from './learning-track'
+import { learningTrack, learningTracks } from './learning-track'
 
 // Real UI and presentation models; controlled transport/Next navigation are visual boundaries only.
 // This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
@@ -127,16 +127,7 @@ function Fixture() {
                       <FaiscaEspacoTopo
                         nome="Lia"
                         fotoDoAvatar={null}
-                        trilhas={
-                          {
-                            official: [learningTrack()],
-                            free: [],
-                            review: [],
-                            allAges: [],
-                            challenges: null,
-                            band: { band: 'faisca' },
-                          } as never
-                        }
+                        trilhas={learningTracks('faisca')}
                       />
                     ) : location.pathname === '/ajuda' ? (
                       <ChameUmAdulto />
@@ -191,28 +182,30 @@ function Fixture() {
                       <AprenderDaFaixa
                         visual={band}
                         catalog={null}
-                        view={
-                          {
-                            band: { band, source: 'age', stale: false, classEndsOn: null },
-                            official: [learningTrack()],
-                            free: [],
-                            review: [
+                        view={{
+                          ...learningTracks(band),
+                          review: [
+                            {
+                              ...learningTrack(),
+                              id: 'rev',
+                              name: 'Criação de Jogos · Faísca',
+                              done: 7,
+                            },
+                          ],
+                          allAges: [{ ...learningTrack().items[1], title: 'Jogo da memória' }],
+                          challenges: {
+                            band: 'inventor',
+                            items: [
                               {
-                                ...learningTrack(),
-                                id: 'rev',
-                                name: 'Criação de Jogos · Faísca',
-                                done: 7,
+                                ...learningTrack().items[2],
+                                title: 'Desafio do labirinto',
+                                trackId: learningTrack().id,
+                                trackName: learningTrack().name,
+                                trackAreaSlug: learningTrack().areaSlug,
                               },
                             ],
-                            allAges: [{ ...learningTrack().items[1], title: 'Jogo da memória' }],
-                            challenges: {
-                              band: 'inventor',
-                              items: [
-                                { ...learningTrack().items[2], title: 'Desafio do labirinto' },
-                              ],
-                            },
-                          } as never
-                        }
+                          },
+                        }}
                         outras={[
                           {
                             ...learningTrack(),
@@ -234,9 +227,11 @@ function Fixture() {
                         cursos={[
                           {
                             ...homeCourse(1, 'aula-2'),
+                            courseId: '33333333-3333-4333-8333-333333333333',
                             title: 'Meu primeiro jogo',
+                            access: { accessType: 'course', expiresAt: null },
                             progress: { completedLessons: 1, totalLessons: 4, percent: 25 },
-                          } as never,
+                          },
                         ]}
                         cursosFalharam={false}
                       />

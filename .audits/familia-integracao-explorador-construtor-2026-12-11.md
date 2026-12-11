@@ -36,6 +36,14 @@ A prova nativa foi ampliada para as três faixas, com falha de navegação, repe
 teclado, conclusão travada/liberada e captura320px. Execução remota desta composição
 continua pendente. A revisão de todos os arquivos eF08/F17 ainda não terminou.
 
+Qualificação posterior ce858df6b3:interfaces48836989020 e SQL48837004993 aprovados.
+A navegação ampliada das três faixas passou. Os três as never recebidos na fixture
+Kids foram agora retirados: faltavam a origem/prazo da faixa, o contexto da trilha
+dos desafios e os campos reais de identidade/acesso do curso. A vista base das
+trilhas foi centralizada no helper existente, sem duplicação; suas sete faixas
+passaram pelo schema Core real. Tipos e navegador desta última limpeza ainda
+precisam executar. Isso não conclui a revisão dos309 arquivos ou dos avisos CSS.
+
 ## Inventário ainda em revisão
 
 - [ ] docs/aulas-interativas-tecnico/ESPEC-MANIFESTO.md
