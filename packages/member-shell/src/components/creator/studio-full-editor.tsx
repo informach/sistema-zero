@@ -332,6 +332,7 @@ export function StudioFullEditor({
               professional,
               firstStepsTour: true,
               faisca: cena.faisca,
+              explorador: cena.explorador,
               blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}

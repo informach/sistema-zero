@@ -540,6 +540,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
+  const exploradorRef = useRef(studioConfig.explorador)
   // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
   // na paleta da faixa Faísca).
   const recordedSpeech = useStudioRecordedSpeech()
@@ -619,7 +620,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       // A Cena Viva sem a autorização dos responsáveis não oferece o "falar" (não há gravador).
       .map((e) =>
         e.manifest.id === 'cena-viva'
-          ? cenaRegularCategory({ recordedSpeech })
+          ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
           : e.blockly.toolboxCategory,
       )
     const core = buildCoreToolbox(extras, profile, ids)
@@ -1629,7 +1630,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // As palavras ao lado das figuras (faixa Explorador): lidas pelos blocos ao nascer.
     ;(injected as unknown as { __szBlockWords?: boolean }).__szBlockWords = blockWordsRef.current
     // A palavra do Explorador no tamanho da prancha E9 (a regra é da página, fora do modo Faísca).
-    if (blockWordsRef.current) ensureCenaDrawerStyle()
+    if (blockWordsRef.current || exploradorRef.current) ensureCenaDrawerStyle()
     const detachFaisca = faiscaRef.current ? attachFaiscaEditor(injected) : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto

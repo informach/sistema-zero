@@ -1514,6 +1514,7 @@ function LessonStudioBlockView({
               terminal: false,
               faisca: cena.faisca,
               blockWords: true,
+              explorador: cena.explorador,
             }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}
