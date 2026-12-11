@@ -4,9 +4,13 @@ Revisão de 11/12/2026, após os seis lotes. Preservada a identidade visual exis
 
 ## Integração das frentes
 
-Incorporada a staging até `a6b9a74a00edece4a95501ec998ef710a09e9661`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v10`, reunindo as duas frentes; recibos históricos continuam reconhecidos.
+Incorporada a staging até `bedd1c1919734878de1d982353b7ea10a7818d36`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v11` e a adulta a `members-adult-namespace-v9`, incluindo os novos resultados de testes; recibos históricos continuam reconhecidos. A migration 0326 da outra frente permanece preservada.
 
 ## Achados corrigidos
+
+- Resultados de testes do Estúdio: reproduzida em PostgreSQL uma gravação tardia após remoção do perfil. O novo serviço exige autoridade atual do Auth e o armazenamento usa as travas de ciclo de vida, contexto privado e prazo original. Remoções adulta/infantil e purga legada incluem o dado, sem atingir uma criança de UUID igual. A purga legada também remove eventos pedagógicos do namespace adulto.
+- Conversas canônicas: a remoção agora calcula a prova na mesma zona UTC da captura original, dentro da transação. A regressão reproduziu a falha com conexão America/Sao_Paulo e passou após a correção; mantidos hashes, prazos e travas existentes.
+- Prévias e ensaios do Arquiteto: o gravador do novo resumo de testes só é fornecido a um host com pessoa real e, na aula, vínculo e modo de escrita. A seleção anterior por faixa foi reproduzida em teste antes da correção. O servidor mantém sua própria autorização atual.
 
 - Incorporadas as correções da outra frente: limite do orquestrador da comunidade (`979e4cddb0`) e fixture do resultado da Escola que contabilizava a nova consulta de planejamento como gravação (`050b4d34a3`). Os 28 testes locais afetados da comunidade e a suíte completa da Escola passaram depois dessas correções.
 - O teste do acompanhamento parental passa a reconhecer a consulta de desenhos da aula para a mesma criança, autorizada por `read_progress`. A lista continua recusando outras consultas; não foi alterada a autorização do produto.
@@ -20,11 +24,14 @@ Incorporada a staging até `a6b9a74a00edece4a95501ec998ef710a09e9661`, incluindo
 
 ## Evidências após a integração
 
-- Tipos dos sete pacotes do lote 6 passaram; nova conferência de member-shell e Members também passou após a conciliação final.
+- Tipos dos sete pacotes do lote 6 passaram; nova conferência de Core, member-shell e Members também passou após a conciliação final e as correções de ciclo de vida.
 - Builds de produção de Admin e Escola: saída 0, incluindo TypeScript e geração das rotas.
-- Suítes completas locais sem os bancos opt-in: Escola 260, Institutions 348, Members 4.362, member-shell 3.867, UI 155 e Família 647; zero falhas nas execuções finais. Os bancos têm provas separadas abaixo. As primeiras leituras de guardas de texto no Windows excederam o tempo; as mesmas suítes passaram completas depois, sem alterar timeout, regras ou código desses guardas.
+- Suítes completas locais sem os bancos opt-in: Escola 260, Institutions 348, Members 4.374, member-shell 3.873, UI 155 e Família 647; zero falhas nas execuções finais. Os bancos têm provas separadas abaixo. As primeiras leituras de guardas de texto no Windows excederam o tempo; as mesmas suítes passaram completas depois, sem alterar timeout, regras ou código desses guardas.
 - No CI anterior à última consolidação: Admin 1.557, API Gateway 653, Core 5.105 e Kids 1.893 testes passaram. A aprovação do CI completo depende da execução final, não da soma destes checkpoints.
 
+- Revisão das mudanças concorrentes do Arquiteto: 138 testes focados e 25 testes PostgreSQL dos resultados de testes, exclusões e indicadores passaram. Na conferência ampliada, 33 testes PostgreSQL de exclusão adulta e conversas passaram; uma repetição dos três casos de ciclo de vida confirmou também zero linhas após a gravação recusada.
+- Prévias: 4 testes do gravador/adaptador e 6 dos ensaios do Admin passaram. Repetidas as 28 combinações e as interações nativas após a integração do Arquiteto: zero erros e zero chamadas à conta.
+- Outras 27 suítes locais passaram. A suíte studio-runtime exige as ferramentas e o sandbox da imagem Linux; sua aprovação será verificada no CI completo, sem alterar as regras para contornar essa dependência local.
 - 142 testes após a última conciliação das migrations: protocolos, novos desenhos da aula e cobertura de exclusão/junção; zero falhas.
 - 154 testes de protocolo, progresso da equipe, exclusão e cobertura de junção; zero falhas.
 - 10 testes das fábricas e critérios nativos: os sete formatos vazios do Pinta permanecem sem conteúdo criado; pintura por índice, Molda e código do Estúdio também verificados.

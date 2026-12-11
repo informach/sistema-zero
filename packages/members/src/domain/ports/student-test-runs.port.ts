@@ -3,6 +3,8 @@ import type {
   StudentTestRunView,
 } from '@sistemazero/core/studio/student-test-runs'
 
+import type { LearningCreationContext } from '../creations/learning-creation-context'
+
 export interface StudentTestRunSubject {
   kind: 'learner_profile' | 'adult_account'
   id: string
@@ -10,9 +12,13 @@ export interface StudentTestRunSubject {
 
 /** O último resultado dos casos de teste por projeto (Arquiteto). */
 export interface StudentTestRunsRepository {
-  save(subject: StudentTestRunSubject, run: StudentTestRunInput, at: Date): Promise<void>
+  save(context: LearningCreationContext, run: StudentTestRunInput): Promise<void>
   /** Os projetos com algum teste falhando desde `since`, do mais recente (no máximo `limit`). */
-  failing(subject: StudentTestRunSubject, since: Date, limit: number): Promise<StudentTestRunView[]>
+  failing(
+    context: LearningCreationContext,
+    since: Date,
+    limit: number,
+  ): Promise<StudentTestRunView[]>
   /** O último resultado de um projeto, ou `null`. */
-  latest(subject: StudentTestRunSubject, projectId: string): Promise<StudentTestRunView | null>
+  latest(context: LearningCreationContext, projectId: string): Promise<StudentTestRunView | null>
 }

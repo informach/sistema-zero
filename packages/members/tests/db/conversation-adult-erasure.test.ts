@@ -11,6 +11,10 @@ import { and, eq, sql } from 'drizzle-orm'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleConversationHistoryCaseReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-case.reader'
 import { DrizzleConversationHistoryReconciliationReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-reconciliation.reader'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningConversationRepository } from '../../src/infrastructure/persistence/drizzle/learning-conversation.repository'
 import {
   adultNamespacePurgeArtifacts,
@@ -59,18 +63,25 @@ function currentPurpose(command: AdultRemovalPeerRequest, time: () => number) {
 describe.skipIf(!accessRightsDatabaseUrl)(
   'P1-02 V3: remoção adulta de conversas qualificadas',
   () => {
-    let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+    let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>,
+      timezoneConnection: DbConnection | undefined
     beforeEach(async () => {
       database = await openAccessRightsDatabase()
     }, 60_000)
-    afterEach(async () => database?.close())
+    afterEach(async () => {
+      await timezoneConnection?.close()
+      timezoneConnection = undefined
+      await database?.close()
+    })
     const failure = (work: Promise<unknown>) =>
       work.then(
         () => null,
         (error: unknown) => error,
       )
     test('raiz adulta é removida; filha de UUID igual, captura mista e ACK histórico permanecem coerentes', async () => {
-      const db = database.connection.db
+      timezoneConnection = createDbConnection(database.url, { max: 1 })
+      await timezoneConnection.sql`set time zone 'America/Sao_Paulo'`
+      const db = timezoneConnection.db
       let time = Date.now()
       const clock = () => new Date(time),
         f = await importedAdultAndEqualChildFixture(db, clock),
@@ -188,7 +199,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db.execute(sql`drop function members.qa_cross_subject_delete()`)
       time = Date.now()
       const receipt = await repository.purge(command, purpose())
-      expect(receipt.policy).toBe('members-adult-namespace-v8')
+      expect(receipt.policy).toBe('members-adult-namespace-v9')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
