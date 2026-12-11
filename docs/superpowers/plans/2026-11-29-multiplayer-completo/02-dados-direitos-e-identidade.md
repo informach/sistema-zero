@@ -227,6 +227,8 @@ Helpers usam rotas reais e registros de Auth/Members; não mockam perfil permiti
 
 ## MP-16 · Autorização de dispositivo studio-play
 
+> **Retirada (11/12/2026, pela revisão de 07/12 "sem desktop"):** esta tarefa existia para o app de desktop entrar na sala com um token próprio. Não há app de desktop nem binário assinado. O projeto baixado pelo "Baixar fonte" roda no computador da pessoa, ou em outra hospedagem dela, sem nenhum vínculo com a plataforma: não usa conta, token, pareamento nem o servidor da plataforma, que existe só para os jogos hospedados nela. No navegador, o Kids já usa a sessão do aparelho autorizado, que não muda. Por isso a MP-16 não é implementada. O texto abaixo fica só como histórico.
+
 **Depende de:** MP-14, MP-15. **Produz:** sessões de dispositivo com `app:'studio-play'`, escopo de perfil/publicação, aprovação, refresh e revogação próprios.
 
 **Arquivos:** modificar `packages/core/src/security/desktop-session.ts`, `packages/auth/src/application/desktop/desktop-session.service.ts`, `interfaces/http/routes/desktop.routes.ts`, `domain/ports/desktop-session-repository.port.ts`, persistência; criar `packages/auth/tests/db/studio-play-device.test.ts`, `packages/api-gateway/tests/studio-play-desktop-jwt.test.ts`.

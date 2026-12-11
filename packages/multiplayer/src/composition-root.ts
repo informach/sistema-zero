@@ -4,6 +4,7 @@ import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { z } from 'zod'
+import { InvitationService } from './application/invitations/invitation.service'
 import {
   type DrainingRoom,
   type DrainReport,
@@ -266,6 +267,11 @@ export function createApplication(
   const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
   const handle = createHttpApi({
     rooms,
+    invitations: new InvitationService({
+      db,
+      policy,
+      clock: overrides.clock ?? (() => new Date()),
+    }),
     connect: async (actor, input) => {
       if (!gateway) throw new Error('Sala ainda não está pronta.')
       const seat = await gateway.connect(actor, input)

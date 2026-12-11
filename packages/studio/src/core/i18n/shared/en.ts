@@ -604,7 +604,7 @@ export const en: Record<string, string> = {
   'share.origin.licensed': "someone else's, with the license credited ({count})",
   'share.origin.upload': 'files I uploaded ({count})',
   'share.origin.recorded': 'sounds I recorded ({count})',
-  'share.origin.note': 'It goes with the post description.',
+  'share.origin.note': 'It shows on the post, below the description.',
   'share.retry': 'Try again',
   'share.updateAction': 'Update on the Wall',
   'share.update.title': 'Update on the Creators Wall',

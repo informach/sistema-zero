@@ -6,6 +6,7 @@ import {
   RequestBodyTooLargeError,
   readJsonBodyWithLimit,
 } from '@sistemazero/core/http'
+import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
 import {
   isStudioClassicPublication,
   isStudioProjectId,
@@ -220,6 +221,22 @@ const coverTooBig = (form: FormData) => {
 
 /** Slug do servidor do Mural (kids). Só a vitrine kids chama estas rotas. */
 const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
+
+/**
+ * O "De onde veio" que o Estúdio do Construtor manda (campo `origem`, JSON de [{tipo, quantidade}]).
+ * Cosmético: ausente ou inválido não barra a publicação, só não vai ao post (`{}`). A lista vazia
+ * vale ("Tudo foi feito aqui no Estúdio").
+ */
+function origemDoForm(form: FormData): { origem?: OrigemDoPost } {
+  const bruto = form.get('origem')
+  if (typeof bruto !== 'string' || !bruto || bruto.length > 2000) return {}
+  try {
+    const origem = normalizarOrigem(JSON.parse(bruto))
+    return origem ? { origem } : {}
+  } catch {
+    return {}
+  }
+}
 
 const COVER_MAX_BYTES = 4 * 1024 * 1024 // print do jogo (WebP/PNG)
 const PROJECT_MAX_BYTES = 6 * 1024 * 1024 // projeto auto-suficiente (assets data URLs)
@@ -722,7 +739,7 @@ export function createStudioRoutes(deps: {
      * O texto que vai ao post, para saber se mudou em relação ao de agora (na troca com o jogo
      * igual). `title` só no Estúdio livre (na aula o título é o da autora).
      */
-    postText: { description: string; title?: string }
+    postText: { description: string; title?: string; origem?: OrigemDoPost }
     update: (coverImageUrl: string | null) => Promise<GatewayResponse<StudioPublicationUpdate>>
   }): Promise<NextResponse> {
     const { req, existing, owner, project, clientIdempotencyKey } = options
@@ -841,7 +858,8 @@ export function createStudioRoutes(deps: {
       const thread = existing.thread
       const textChanged =
         options.postText.description !== thread.body ||
-        (options.postText.title !== undefined && options.postText.title !== thread.title)
+        (options.postText.title !== undefined && options.postText.title !== thread.title) ||
+        JSON.stringify(options.postText.origem ?? null) !== JSON.stringify(thread.origem ?? null)
       const coverChanged = coverImageUrl !== null && coverImageUrl !== thread.coverImageUrl
       if (!textChanged && !coverChanged) return done(moved.thread.id, { moved: true })
     }
@@ -937,6 +955,7 @@ export function createStudioRoutes(deps: {
       if (!UUID_RE.test(lessonId) || !UUID_RE.test(blockId)) return invalid()
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
+      const comOrigem = origemDoForm(form)
       const wallSlug = wallOf(form)
       if (wallSlug === null) return invalid()
 
@@ -1030,6 +1049,7 @@ export function createStudioRoutes(deps: {
           clientIdempotencyKey,
           snapshotHash,
           studioMeta,
+          ...comOrigem,
         }),
         publicationProject,
         snapshotHash,
@@ -1052,7 +1072,7 @@ export function createStudioRoutes(deps: {
           defaultCoverUrl: payload.body.defaultCoverUrl ?? null,
           spaceSlug: wallSlug,
           move: needsMove(preparation, wallSlug),
-          postText: { description },
+          postText: { description, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudio({
               publisher: {
@@ -1068,6 +1088,7 @@ export function createStudioRoutes(deps: {
               playId: preparation.playId,
               clientIdempotencyKey,
               studioMeta,
+              ...comOrigem,
             }),
         })
       }
@@ -1208,6 +1229,7 @@ export function createStudioRoutes(deps: {
         playId,
         clientIdempotencyKey,
         studioMeta,
+        ...comOrigem,
       })
       if (r.status !== 200 || !r.body) {
         return NextResponse.json(showcaseFailureBody(r.body, 'SHOWCASE_FAILED'), {
@@ -1295,6 +1317,7 @@ export function createStudioRoutes(deps: {
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (title.length < 1 || title.length > 200) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
+      const comOrigem = origemDoForm(form)
       // Tag do DESAFIO do mês — repassada FROUXA (formato só): o gate real (posse
       // Clube+Estúdio + mês corrente) é o do hub, com drop silencioso da tag.
       const rawChallenge = String(form.get('challengeKey') ?? '')
@@ -1431,6 +1454,7 @@ export function createStudioRoutes(deps: {
           challengeKey: liveSnapshot ? null : wallChallenge,
           snapshotHash,
           studioMeta,
+          ...comOrigem,
           ...(sourceProjectId ? { sourceProjectId } : {}),
           ...(adoptPlayId && !liveSnapshot ? { adoptPlayId } : {}),
           ...(asNewPost && !liveSnapshot ? { asNewPost: true } : {}),
@@ -1458,7 +1482,7 @@ export function createStudioRoutes(deps: {
           form,
           spaceSlug: wallSlug,
           move: needsMove(preparation, wallSlug),
-          postText: { description, title },
+          postText: { description, title, ...comOrigem },
           update: (coverImageUrl) =>
             hub.updateShowcaseThreadStudioStandalone({
               publisher: {
@@ -1484,6 +1508,7 @@ export function createStudioRoutes(deps: {
               clientIdempotencyKey,
               ...(sourceProjectId ? { sourceProjectId } : {}),
               studioMeta,
+              ...comOrigem,
             }),
         })
         return fecharPedido(updated, preparation.playId)
@@ -1636,6 +1661,7 @@ export function createStudioRoutes(deps: {
         clientIdempotencyKey,
         challengeKey: liveSnapshot ? null : wallChallenge,
         studioMeta,
+        ...comOrigem,
         // A identidade do projeto vai também na finalização: é dela que o hub grava o
         // vínculo do post (sem isso, a próxima publicação criaria outro post).
         ...(sourceProjectId ? { sourceProjectId } : {}),

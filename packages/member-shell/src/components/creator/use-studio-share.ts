@@ -88,8 +88,11 @@ export function useStudioShare(
         requestId,
         asNewPost,
         wall,
+        origem,
       }) {
         const form = new FormData()
+        // O "De onde veio" do Construtor: dado do post (a lista vazia também vai).
+        if (origem) form.set('origem', JSON.stringify(origem))
         if (asNewPost) form.set('asNewPost', '1')
         // O mural escolhido (lote 17): só quando o diálogo tem escolha; ausente = o de sempre.
         if (wall) form.set('wall', wall)

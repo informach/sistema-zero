@@ -152,6 +152,46 @@ export function multiplayerGatewayFromEnv(
         pathPattern: '/multiplayer/v1/rooms/:roomId/artifact',
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       },
+      // Convites fechados e pedidos de entrada (Etapa 5.3a). O código só deixa pedir; quem hospeda
+      // aprova. Tentar códigos é limitado por pessoa (e a consulta não diz de quem é a sala).
+      {
+        ...room,
+        id: 'multiplayer-invitation-issue',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/invitations',
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-admissions-pending',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/rooms/:roomId/admissions',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-admission-decide',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/admissions/:requestId/:verdict',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-invitation-resolve',
+        pathPattern: '/multiplayer/v1/invitations/resolve',
+        rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-invitation-request',
+        pathPattern: '/multiplayer/v1/invitations/request',
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-admission-status',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/admissions/:requestId',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
     ],
     socket: {
       id: 'multiplayer-socket',

@@ -925,10 +925,16 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     if (!multiplayer) throw new Error('borda do Multiplayer ausente')
     expect(multiplayer.service.retry?.maxRetries).toBe(0)
     expect(multiplayer.routes.map((route) => route.pathPattern).sort()).toEqual([
+      '/multiplayer/v1/admissions/:requestId',
+      '/multiplayer/v1/invitations/request',
+      '/multiplayer/v1/invitations/resolve',
       '/multiplayer/v1/rooms',
+      '/multiplayer/v1/rooms/:roomId/admissions',
+      '/multiplayer/v1/rooms/:roomId/admissions/:requestId/:verdict',
       '/multiplayer/v1/rooms/:roomId/artifact',
       '/multiplayer/v1/rooms/:roomId/close',
       '/multiplayer/v1/rooms/:roomId/connect',
+      '/multiplayer/v1/rooms/:roomId/invitations',
       '/multiplayer/v1/rooms/:roomId/seats',
     ])
     for (const route of multiplayer.routes) {
@@ -969,6 +975,21 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     const artifact = byPath.get('/multiplayer/v1/rooms/:roomId/artifact')
     expect(artifact?.methods).toEqual(['GET'])
     expect(artifact?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    // Convites e pedidos (5.3a): leitura por GET; o resto por POST com corpo pequeno.
+    for (const path of [
+      '/multiplayer/v1/rooms/:roomId/admissions',
+      '/multiplayer/v1/admissions/:requestId',
+    ])
+      expect(byPath.get(path)?.methods).toEqual(['GET'])
+    for (const path of [
+      '/multiplayer/v1/rooms/:roomId/invitations',
+      '/multiplayer/v1/rooms/:roomId/admissions/:requestId/:verdict',
+      '/multiplayer/v1/invitations/resolve',
+      '/multiplayer/v1/invitations/request',
+    ]) {
+      expect(byPath.get(path)?.methods).toEqual(['POST'])
+      expect(byPath.get(path)?.maxBodyBytes).toBe(4096)
+    }
     expect(multiplayer.socket.origins).toEqual([ORIGIN, 'https://admin.staging.sistemazero.test'])
     expect(multiplayer.socket.pathPrefix).toBe(MULTIPLAYER_SOCKET_PATH_PREFIX)
   })
@@ -992,6 +1013,12 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
         `/multiplayer/v1/rooms/${room}/connect`,
         `/multiplayer/v1/rooms/${room}/close`,
         `/multiplayer/v1/rooms/${room}/artifact`,
+        `/multiplayer/v1/rooms/${room}/invitations`,
+        `/multiplayer/v1/rooms/${room}/admissions`,
+        `/multiplayer/v1/rooms/${room}/admissions/${room}/approve`,
+        '/multiplayer/v1/invitations/resolve',
+        '/multiplayer/v1/invitations/request',
+        `/multiplayer/v1/admissions/${room}`,
         `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`,
       ])
         for (const method of ['GET', 'POST'])

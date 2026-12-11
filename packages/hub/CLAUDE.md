@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/hub
 
+## "De onde veio" como dado do post (Construtor, 11/12/2026, migration 0043)
+
+- `threads.origem` (jsonb, `0043_whole_frog_thor`): `[{tipo, quantidade}]` com os tipos de
+  `@sistemazero/core/mural/origem` (`TIPOS_DE_ORIGEM`, os sufixos das chaves `share.origin.*` do
+  Estúdio). `[]` = tudo feito no Estúdio; nulo = post antigo ou de outra faixa (o antigo guarda a
+  frase no fim do `body`, e a UI mostra o `body` como sempre).
+- Entra pelas quatro rotas `showcase-thread-studio*` (criar e atualizar, aula e Estúdio livre; o
+  prepare herda o campo). A borda (TypeBox) recusa tipo desconhecido; o service normaliza com
+  `normalizarOrigem` (soma repetidos, ordem fixa). Atualizar troca a origem inteira.
+- Vai no hash semântico da reserva SÓ quando existe: reserva preparada antes desta coluna mantém o
+  mesmo hash. A view só traz `origem` quando a coluna não é nula.
+- Dado da criança na linha do post: sai com o post na remoção, anda com ele na junção (o inventário
+  conta linhas de `threads`), sem tratamento à parte.
+
 ## Suporte na área da criança: o Hub só para olhar (09/12/2026, sem migration)
 
 - A sessão de suporte que olha a área de uma criança (`x-auth-kids-context: support`, com o operador

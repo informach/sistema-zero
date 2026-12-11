@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'bun:test'
-import { juntarTestei, origensDoProjeto, semOrigem, separarTestei } from './projectOrigin'
+import {
+  FRASES_DA_ORIGEM,
+  ORIGEM_NADA_DE_FORA,
+  ORIGEM_PREFIXO,
+} from '@sistemazero/core/mural/origem'
+import { INVENTOR_COPY } from '../components/inventor/inventorCopy'
+import { ptBR } from './i18n/shared/pt-BR'
+import {
+  juntarTestei,
+  origemParaOPost,
+  origensDoProjeto,
+  semOrigem,
+  separarTestei,
+} from './projectOrigin'
 
 describe('De onde veio', () => {
   it('conta cada recurso pela origem guardada nele, na ordem fixa', () => {
@@ -29,6 +42,31 @@ describe('De onde veio', () => {
   it('ao atualizar, tira o "De onde veio" que o diálogo juntou da outra vez', () => {
     expect(semOrigem('Meu jogo.\n\nDe onde veio: x (1)', 'De onde veio:')).toBe('Meu jogo.')
     expect(semOrigem('Meu jogo.', 'De onde veio:')).toBe('Meu jogo.')
+  })
+
+  it('vira o dado do post com o tipo de cada chave, e a lista vazia continua vazia', () => {
+    expect(
+      origemParaOPost([
+        { chave: 'share.origin.pinta', count: 2 },
+        { chave: 'share.origin.recorded', count: 1 },
+      ]),
+    ).toEqual([
+      { tipo: 'pinta', quantidade: 2 },
+      { tipo: 'recorded', quantidade: 1 },
+    ])
+    expect(origemParaOPost([])).toEqual([])
+  })
+
+  it('o Mural mostra as mesmas frases do diálogo de publicar', () => {
+    for (const [tipo, frase] of Object.entries(FRASES_DA_ORIGEM))
+      expect(frase(3)).toBe(
+        // Os blocos do Zappy são só do Inventor: o texto mora fora do dicionário comum.
+        tipo === 'zappy'
+          ? INVENTOR_COPY.mural.zappy(3)
+          : String(ptBR[`share.origin.${tipo}`]).replace('{count}', '3'),
+      )
+    expect(ptBR['share.origin.prefix']).toBe(ORIGEM_PREFIXO)
+    expect(ptBR['share.origin.none']).toBe(ORIGEM_NADA_DE_FORA)
   })
 })
 
