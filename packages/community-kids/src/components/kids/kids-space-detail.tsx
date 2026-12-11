@@ -269,6 +269,25 @@ export const ComunidadeConstrutorContext = createContext(false)
  */
 export const ComunidadeFaixaContext = createContext<BandVisual | null>(null)
 
+/** Os dois contextos da Comunidade de uma vez (a faixa e o Construtor), para quem monta a página. */
+export function ComunidadeDaFaixa({
+  faixa,
+  construtor,
+  children,
+}: {
+  faixa: BandVisual | null
+  construtor: boolean
+  children: ReactNode
+}) {
+  return (
+    <ComunidadeFaixaContext.Provider value={faixa}>
+      <ComunidadeConstrutorContext.Provider value={construtor}>
+        {children}
+      </ComunidadeConstrutorContext.Provider>
+    </ComunidadeFaixaContext.Provider>
+  )
+}
+
 /** Os começos de um bom comentário: do que gostou, uma ideia e uma pergunta. */
 export const COMECOS_DE_COMENTARIO = [
   { rotulo: 'Gostei de…', texto: 'Gostei de ' },
