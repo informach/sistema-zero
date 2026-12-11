@@ -15,6 +15,7 @@ import { sha256 } from '../src/artifacts'
 import { type PythonInspectionSandbox, runIsolatedPythonInspection } from '../src/python-inspection'
 
 // Explicit Docker integration command; the fixtures are controlled and never grant catalog approval.
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Native SDK proofs run in GitHub only.')
 const root = path.resolve(import.meta.dirname, '../../..')
 const cache =
   process.env.STUDIO_PYTHON_TEST_CACHE ?? path.join(root, '.cache/studio-python-runtime')
@@ -23,6 +24,9 @@ const build = await buildPythonRuntimeDistribution({
   vendorDirectory: path.join(cache, 'vendor'),
   outputDirectory: path.join(cache, 'distributions'),
 })
+if (process.env.STUDIO_PYTHON_TEST_EXPECTED_SDK)
+  assert.equal(build.hash, process.env.STUDIO_PYTHON_TEST_EXPECTED_SDK)
+const image = process.env.STUDIO_PYTHON_TEST_IMAGE ?? 'sistemazero-studio-runtime:verify'
 const release = await createStudioRuntimeRelease({
   manifestVersion: 1,
   profileId: 'python-inspection-verify',
@@ -54,6 +58,11 @@ for (const [scenario, source, expected] of [
   ],
   ['return', 'return 1\n', 'failed'],
   ['bindings', 'memoria=False\ndef local(memoria): return memoria\n', 'passed'],
+  [
+    'object-origins',
+    'import absent_student_package as tools\npen = tools.Factory()\ncopy = pen\nmove = copy.forward\ndef draw(pen):\n    del pen\nraise RuntimeError("MUST_NOT_EXECUTE")\n',
+    'passed',
+  ],
   [
     'native-latin1',
     new Uint8Array(Buffer.from('# coding: latin-1\nação=False\n', 'latin1')),
@@ -184,7 +193,7 @@ for (const [scenario, source, expected] of [
           containerCwd,
           '--entrypoint',
           'node',
-          'sistemazero-studio-runtime:verify',
+          image,
           '--require',
           `${containerCwd}/trusted-guard.cjs`,
           '/opt/sz-runtime/python-inspect.mjs',
@@ -232,6 +241,7 @@ for (const [scenario, source, expected] of [
       assert(file.structure)
       assert.equal(file.structure.version, 2)
       assert.equal(file.structure.bindings.status, 'complete')
+      assert.equal(file.structure.bindings.origins?.version, 1)
     } else assert.equal(file.structure, undefined)
   }
   if (scenario === 'bindings') {
@@ -243,6 +253,33 @@ for (const [scenario, source, expected] of [
     assert.equal(memories.find((symbol) => symbol.scope !== 's0')?.reads, 1)
     assert.equal(new Set(memories.map((symbol) => symbol.id)).size, 2)
   }
+  if (scenario === 'object-origins') {
+    const facts = report.files.find((file) => file.path === entrypoint)?.structure?.bindings
+    assert(facts?.origins)
+    const pen = facts.symbols.find((symbol) => symbol.scope === 's0' && symbol.name === 'pen')
+    const copy = facts.symbols.find((symbol) => symbol.scope === 's0' && symbol.name === 'copy')
+    const move = facts.symbols.find((symbol) => symbol.scope === 's0' && symbol.name === 'move')
+    const shadow = facts.symbols.find((symbol) => symbol.scope !== 's0' && symbol.name === 'pen')
+    assert(pen && copy && move && shadow)
+    const constructorOrigin = facts.origins.items.find((item) => item.binding === pen.id)?.value
+    assert(constructorOrigin?.kind === 'call')
+    assert.equal(facts.calls[constructorOrigin.index]?.name, 'tools')
+    assert.deepEqual(facts.calls[constructorOrigin.index]?.path, ['Factory'])
+    assert.deepEqual(facts.origins.items.find((item) => item.binding === copy.id)?.value, {
+      kind: 'path',
+      binding: pen.id,
+      name: 'pen',
+      path: [],
+    })
+    assert.deepEqual(facts.origins.items.find((item) => item.binding === move.id)?.value, {
+      kind: 'path',
+      binding: copy.id,
+      name: 'copy',
+      path: ['forward'],
+    })
+    assert.notEqual(shadow.id, pen.id)
+    assert.deepEqual(facts.origins.deletes, [{ binding: shadow.id, scope: shadow.scope }])
+  }
   if (scenario === 'native-latin1')
     assert(
       report.files
@@ -253,6 +290,19 @@ for (const [scenario, source, expected] of [
   assert.equal(report.revision, snapshot.revision)
   assert.equal(disposed, true)
   assert.equal(running, false)
+  await writeFile(
+    path.join(directory, 'receipt.json'),
+    JSON.stringify({
+      scenario,
+      status: report.status,
+      image,
+      sdk: build.hash,
+      originsVersion: 1,
+      originProbe: scenario === 'object-origins',
+      sourceRetired: disposed,
+      runtimeStopped: !running,
+    }),
+  )
   console.log(
     JSON.stringify({
       scenario,

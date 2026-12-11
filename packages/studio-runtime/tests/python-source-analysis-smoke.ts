@@ -37,6 +37,9 @@ const build = await buildPythonRuntimeDistribution({
   vendorDirectory: path.join(cache, 'vendor'),
   outputDirectory: path.join(cache, 'distributions'),
 })
+if (process.env.STUDIO_PYTHON_TEST_EXPECTED_SDK)
+  assert.equal(build.hash, process.env.STUDIO_PYTHON_TEST_EXPECTED_SDK)
+const image = process.env.STUDIO_PYTHON_TEST_IMAGE ?? 'sistemazero-studio-runtime:verify'
 assert(build.manifest.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE))
 assert(build.manifest.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
 assert(build.manifest.features.includes(PYTHON_PINTA_REGIONS_FEATURE))
@@ -250,7 +253,7 @@ for (const scenario of [
         cwd,
         '--entrypoint',
         'node',
-        'sistemazero-studio-runtime:verify',
+        image,
         '--require',
         `${cwd}/trusted-guard.cjs`,
         '/opt/sz-runtime/python-source-analysis.mjs',
@@ -373,7 +376,14 @@ for (const scenario of [
       .every((input) => input.status === 'passed'),
   )
   for (const input of report.inputs) {
-    for (const file of input.files) if (file.structure) assert(file.structure.bindings.namespace)
+    for (const file of input.files)
+      if (file.structure) {
+        assert(file.structure.bindings.namespace)
+        const origins = file.structure.bindings.origins
+        assert(origins)
+        assert.equal(origins.version, 1)
+        assert(origins.deletes)
+      }
     const facts = input.files.find((file) => file.path === 'namespace_probe.py')!.structure!
       .bindings
     assert.deepEqual(facts.namespace!.all, ['copy', 'act'])
@@ -461,6 +471,20 @@ for (const scenario of [
       )!.id,
     })
   }
+  await writeFile(
+    path.join(directory, 'receipt.json'),
+    JSON.stringify({
+      scenario,
+      verified: true,
+      image,
+      sdk: build.hash,
+      compiler: report.compiler.manifestSha256,
+      originsVersion: 1,
+      compilation: report.compilation,
+      sourceRetired: disposed,
+      runtimeStopped: !running,
+    }),
+  )
   console.log(
     JSON.stringify({
       scenario,

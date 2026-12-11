@@ -30,6 +30,10 @@ on:
         description: 'Somente curadoria no SDK preservado; exige artefato/run e NÃO qualifica uma imagem nova'
         type: boolean
         default: false
+      source_emission:
+        description: 'Provar origens emitidas pelo SDK da imagem preservada, com hash exato; sem nova imagem'
+        type: boolean
+        default: false
       original_image_run_id:
         description: 'Opcional: run que qualificou o SDK original para prova adicional sem reconstruí-lo'
         type: string
@@ -49,7 +53,7 @@ permissions:
 
 jobs:
   image:
-    if: inputs.curation_only != true
+    if: inputs.curation_only != true && inputs.source_emission != true
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -213,7 +217,7 @@ jobs:
           retention-days: 3
 
   original-sdk:
-    if: github.event_name == 'workflow_dispatch' && (inputs.curation_only == true || inputs.original_image_run_id != '' || inputs.original_artifact_name != '')
+    if: github.event_name == 'workflow_dispatch' && (inputs.curation_only == true || inputs.source_emission == true || inputs.original_image_run_id != '' || inputs.original_artifact_name != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -254,6 +258,32 @@ jobs:
         env:
           SDK_CURATION_ORIGINAL_ARTIFACT: ${{ github.workspace }}/.cache/sdk-curation-original
         run: bun --no-env-file packages/studio-runtime/tests/python-sdk-curation-smoke.ts
+      - name: Provar emissão de origens no SDK exato da imagem preservada
+        if: inputs.source_emission == true
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync, appendFileSync} from 'node:fs'
+          const root = '.cache/sdk-curation-original/'
+          const image = readFileSync(root+'image-id.txt','utf8').trim()
+          const sdk = readFileSync(root+'python-distribution-sha.txt','utf8').trim()
+          if (!/^sha256:[a-f0-9]{64}$/.test(image) || !/^[a-f0-9]{64}$/.test(sdk)) throw Error('Invalid preserved identity')
+          appendFileSync(process.env.GITHUB_ENV, `STUDIO_PYTHON_TEST_IMAGE=${image}\nSTUDIO_PYTHON_TEST_EXPECTED_SDK=${sdk}\n`)
+          NODE
+      - name: Provar análise privada e inspeção das origens no SDK preservado
+        if: inputs.source_emission == true
+        run: |
+          bun --no-env-file packages/studio-runtime/tests/python-source-analysis-smoke.ts
+          bun --no-env-file packages/studio-runtime/tests/python-inspection-smoke.ts
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.source_emission == true
+        with:
+          name: source-emission-receipts-${{ github.sha }}
+          path: |
+            .cache/studio-python-l0/source-analysis-docker/**/receipt.json
+            .cache/studio-python-l0/inspection-docker/**/receipt.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/download-artifact@v4
         if: inputs.namespace_benchmark == true && inputs.namespace_baseline_run_id != ''
         with:
