@@ -136,7 +136,8 @@ export class PythonProjectCheckerService {
     let preparedMission: PreparedPythonObjectiveMission | undefined
     const authorizeExecution = async () => {
       await authorize()
-      if (preparedMission) await awaitWithSignal(() => preparedMission.assertCurrent(), signal)
+      const prepared = preparedMission
+      if (prepared) await awaitWithSignal(() => prepared.assertCurrent(), signal)
       signal.throwIfAborted()
     }
     const snapshot = await awaitWithSignal(() => preparePythonExecutionSnapshot(project), signal)
