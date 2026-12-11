@@ -1,0 +1,2 @@
+ALTER TABLE "auth"."guardian_review_cases" ADD COLUMN "profile_label" text NOT NULL;--> statement-breakpoint
+ALTER TABLE "auth"."guardian_review_cases" ADD CONSTRAINT "guardian_review_cases_label_ck" CHECK (char_length(btrim("auth"."guardian_review_cases"."profile_label")) between 1 and 240);

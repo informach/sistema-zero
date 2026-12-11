@@ -8,6 +8,7 @@ import {
   GUARDIAN_REVIEW_TTL_MS,
   GuardianReviewPageQuerySchema,
   GuardianReviewPageSchema,
+  GuardianReviewProfileLabelSchema,
   GuardianReviewReferenceSchema,
   OpenGuardianDisputeSchema,
   OpenGuardianRecoverySchema,
@@ -17,7 +18,10 @@ import {
 } from '@sistemazero/core/family-identity/guardian-review'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, asc, eq, gt, ne, or, sql } from 'drizzle-orm'
-import { GuardianVersionConflictError } from '../../../domain/family/family.errors'
+import {
+  FamilyStateConflictError,
+  GuardianVersionConflictError,
+} from '../../../domain/family/family.errors'
 import type { GuardianReviewRepository } from '../../../domain/ports/guardian-review-repository.port'
 import type { RegularSessionActor } from '../../../domain/ports/regular-session-step-up-repository.port'
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
@@ -118,7 +122,7 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
         .from(guardianReviewCases)
         .where(
           and(
-            eq(guardianReviewCases.profileId, query.profileId),
+            query.profileId ? eq(guardianReviewCases.profileId, query.profileId) : undefined,
             or(
               eq(guardianReviewCases.targetUserId, actor.userId),
               eq(guardianReviewCases.openedByUserId, actor.userId),
@@ -218,10 +222,16 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
       )
         throw new GuardianVersionConflictError()
       context.narrow(row.expiresAt)
+      let profileLabel = row.profileLabel
       if (command.decision === 'approve') {
         requireReviewScope(row, context, subject)
         if (row.operation === 'recognize_guardianship' && !subject.target.active)
           throw new GuardianVersionConflictError()
+        if (row.operation === 'recognize_guardianship') {
+          const reviewedLabel = GuardianReviewProfileLabelSchema.safeParse(subject.profile.name)
+          if (!reviewedLabel.success) throw new FamilyStateConflictError()
+          profileLabel = reviewedLabel.data
+        }
       }
       const at = context.now()
       const result =
@@ -238,6 +248,7 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
               : result
                 ? 'approved'
                 : 'awaiting_acceptance',
+          profileLabel,
           version: row.version + 1,
           reviewedByUserId: actor.userId,
           reviewedBySessionId: actor.sessionId,
@@ -399,7 +410,9 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
             prior.targetUserId !== command.targetUserId
           )
             throw new GuardianVersionConflictError()
-          return guardianReviewReceipt(prior, context.now())
+          return command.origin === 'self_recovery'
+            ? this.ownView(prior, actor.userId, context.now()).receipt
+            : guardianReviewReceipt(prior, context.now())
         }
         if (
           (subject.guardian?.authorizationVersion ?? null) !== command.expectedGuardianVersion ||
@@ -425,6 +438,8 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
           throw new GuardianVersionConflictError()
         const at = context.now(),
           autonomy = guardianParentalAgeDeadline(subject.profile.birthDate, at, null)
+        const profileLabel = GuardianReviewProfileLabelSchema.safeParse(subject.profile.name)
+        if (!profileLabel.success) throw new FamilyStateConflictError()
         context.narrow(autonomy)
         const expiresAt = new Date(
           Math.min(at.getTime() + GUARDIAN_REVIEW_TTL_MS, autonomy?.getTime() ?? Infinity),
@@ -435,6 +450,7 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
           .values({
             id: command.requestId,
             profileId: command.profileId,
+            profileLabel: profileLabel.data,
             targetUserId: command.targetUserId,
             operation: command.operation,
             reason: command.reason,
@@ -456,15 +472,21 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
           .returning()
         if (!created) throw new GuardianVersionConflictError()
         await this.audit(tx, context, actor, created.id, command.requestId, 'opened')
-        return guardianReviewReceipt(created, context.now())
+        return command.origin === 'self_recovery'
+          ? this.ownView(created, actor.userId, context.now()).receipt
+          : guardianReviewReceipt(created, context.now())
       },
     )
   }
 
   private ownView(row: GuardianReviewRow, userId: string, now: Date) {
     const receipt = guardianReviewReceipt(row, now)
+    const participantReceipt =
+      row.operation === 'recognize_guardianship' && row.reviewDecision !== 'approve'
+        ? { ...receipt, profileLabel: 'Responsabilidade em análise' }
+        : receipt
     return OwnGuardianReviewViewSchema.parse({
-      receipt,
+      receipt: participantReceipt,
       canAccept:
         row.targetUserId === userId &&
         receipt.state === 'awaiting_acceptance' &&

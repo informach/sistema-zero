@@ -158,6 +158,7 @@ export function guardianReviewReceipt(row: GuardianReviewRow, now: Date) {
   return GuardianReviewReceiptSchema.parse({
     caseId: row.id,
     profileId: row.profileId,
+    profileLabel: row.profileLabel,
     targetUserId: row.targetUserId,
     reason: row.reason,
     operation: row.operation,
@@ -197,6 +198,9 @@ export function reviewInspection(
       JSON.stringify({
         caseId: row.id,
         version: row.version,
+        profileLabel: row.profileLabel,
+        profileDisplayName: subject.profile.name,
+        targetDisplayName: `${subject.target.firstName} ${subject.target.lastName}`,
         subjectHash,
         currentGuardians,
         operation: row.operation,

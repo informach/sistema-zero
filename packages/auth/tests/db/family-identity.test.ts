@@ -8728,6 +8728,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const pending: typeof guardianReviewCases.$inferInsert = {
       id: randomUUID(),
       profileId: f.profileId,
+      profileLabel: 'Perfil de teste de DDL',
       targetUserId: f.recipientId,
       reason: 'dispute',
       operation: 'end_guardianship',
@@ -8756,6 +8757,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       reviewDecision: 'decline' as const,
     }
     const invalid: Partial<typeof guardianReviewCases.$inferInsert>[] = [
+      { profileLabel: ' ' },
+      { profileLabel: 'x'.repeat(241) },
       {
         state: 'approved',
         completedAt: now,
@@ -8923,6 +8926,18 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       },
       true,
     )
+    expect((await f.reviews.own(actor(candidateId), pending.caseId)).receipt.profileLabel).toBe(
+      'Responsabilidade em análise',
+    )
+    const inbox = await f.reviews.ownPage(actor(candidateId), {})
+    expect(
+      inbox.cases.find(({ receipt }) => receipt.caseId === pending.caseId)?.receipt.profileLabel,
+    ).toBe('Responsabilidade em análise')
+    expect(
+      (await f.reviews.ownPage(actor(f.principalId), {})).cases.some(
+        ({ receipt }) => receipt.caseId === pending.caseId,
+      ),
+    ).toBe(false)
     expect(
       await current()
         .db.select()
@@ -8937,6 +8952,14 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const decision = await reviewDecision(f, pending.caseId)
     const reviewed = await f.reviews.decide(actor(f.staffId), decision, true)
     expect(reviewed.state).toBe('awaiting_acceptance')
+    expect(reviewed.profileLabel).toBe('Criança Teste')
+    await current()
+      .db.update(profiles)
+      .set({ name: 'Nome alterado depois da revisão' })
+      .where(eq(profiles.id, f.profileId))
+    expect((await f.reviews.own(actor(candidateId), pending.caseId)).receipt.profileLabel).toBe(
+      'Criança Teste',
+    )
     expect(
       await repository.authorizeGuardian(candidateId, f.profileId, 'read_progress', now, false),
     ).toBeNull()

@@ -7,6 +7,7 @@ import { PROFILE_GUARDIAN_PERMISSIONS, ProfileGuardianPermissionSchema } from '.
 export const GUARDIAN_REVIEW_POLICY = 'guardian-review-v1'
 export const GUARDIAN_REVIEW_TTL_MS = 7 * 86_400_000
 const HashSchema = z.string().regex(/^[a-f0-9]{64}$/)
+export const GuardianReviewProfileLabelSchema = z.string().trim().min(1).max(240)
 const PermissionsSchema = z
   .array(ProfileGuardianPermissionSchema)
   .max(PROFILE_GUARDIAN_PERMISSIONS.length)
@@ -69,7 +70,7 @@ export const GuardianReviewPageQuerySchema = z.strictObject({
   limit: z.number().int().min(1).max(25).default(25),
 })
 export const OwnGuardianReviewQuerySchema = z.strictObject({
-  profileId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema.optional(),
   ...GuardianReviewPageQuerySchema.shape,
 })
 
@@ -78,6 +79,7 @@ export const GuardianReviewReceiptSchema = z
   .strictObject({
     caseId: IdentityUuidSchema,
     profileId: IdentityUuidSchema,
+    profileLabel: GuardianReviewProfileLabelSchema,
     targetUserId: IdentityUuidSchema,
     reason: z.enum(['dispute', 'recovery']),
     operation: GuardianReviewOperationSchema,

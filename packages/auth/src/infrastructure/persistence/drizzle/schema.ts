@@ -1409,6 +1409,7 @@ export const guardianReviewCases = auth.table(
     profileId: uuid('profile_id')
       .notNull()
       .references(() => profiles.id, { onDelete: 'restrict' }),
+    profileLabel: text('profile_label').notNull(),
     targetUserId: uuid('target_user_id').notNull(),
     reason: text('reason', { enum: ['dispute', 'recovery'] }).notNull(),
     operation: text('operation').$type<GuardianReviewOperation>().notNull(),
@@ -1502,6 +1503,10 @@ export const guardianReviewCases = auth.table(
     check(
       'guardian_review_cases_state_ck',
       sql`${t.state} in ('pending_review','awaiting_acceptance','approved','declined')`,
+    ),
+    check(
+      'guardian_review_cases_label_ck',
+      sql`char_length(btrim(${t.profileLabel})) between 1 and 240`,
     ),
     check(
       'guardian_review_cases_requester_ck',

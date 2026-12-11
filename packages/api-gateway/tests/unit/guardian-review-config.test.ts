@@ -11,7 +11,7 @@ test('casos de responsáveis atravessam a borda com JWT, limites e administraç�
   const id = '11111111-1111-4111-8111-111111111111'
   const child: KidsSessionClaim = { kind: 'student', sessionId: id, deviceId: id, grantId: id }
   for (const [method, path, routeId, team] of [
-    ['GET', `/auth/profiles/${id}/guardian-review-cases`, 'auth-guardian-review-own-page', false],
+    ['GET', '/auth/guardian-review-cases', 'auth-guardian-review-own-page', false],
     ['POST', `/auth/profiles/${id}/guardian-disputes`, 'auth-guardian-review-dispute', false],
     ['POST', `/auth/profiles/${id}/guardian-recoveries`, 'auth-guardian-review-recovery', false],
     ['GET', `/auth/guardian-review-cases/${id}`, 'auth-guardian-review-own', false],

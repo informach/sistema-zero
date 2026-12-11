@@ -27,21 +27,25 @@ export function guardianReviewRoutes(deps: {
       internalToken: deps.internalToken,
     })
   const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
-  const page = t.Object({
+  const pageFields = {
     after: t.Optional(id),
     limit: t.Optional(t.Numeric({ minimum: 1, maximum: 25, multipleOf: 1 })),
-  })
+  }
+  const page = t.Object(pageFields)
   return new Elysia({ name: 'guardian-review' })
     .onRequest(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
     })
     .get(
-      '/auth/profiles/:id/guardian-review-cases',
-      async ({ headers, params, query }) => {
+      '/auth/guardian-review-cases',
+      async ({ headers, query }) => {
         const { actor } = await own(headers)
-        return deps.reviews.ownPage(actor, { profileId: params.id, ...query })
+        return deps.reviews.ownPage(actor, query)
       },
-      { params: t.Object({ id }), query: page, response: { 200: GuardianReviewPageSchema } },
+      {
+        query: t.Object({ ...pageFields, profileId: t.Optional(id) }),
+        response: { 200: GuardianReviewPageSchema },
+      },
     )
     .post(
       '/auth/profiles/:id/guardian-disputes',

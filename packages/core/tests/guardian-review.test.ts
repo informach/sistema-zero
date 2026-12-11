@@ -13,6 +13,7 @@ import {
 const pending = () => ({
   caseId: randomUUID(),
   profileId: randomUUID(),
+  profileLabel: 'Perfil sintético de revisão',
   targetUserId: randomUUID(),
   reason: 'recovery',
   operation: 'recognize_guardianship',

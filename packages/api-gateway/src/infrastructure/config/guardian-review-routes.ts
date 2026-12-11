@@ -22,7 +22,7 @@ export function guardianReviewGatewayRoutes(transforms: Route['transforms']): Ro
     ...(method === 'POST' ? { maxBodyBytes: 8192, audit: {} } : {}),
   })
   return [
-    route('auth-guardian-review-own-page', 'GET', '/auth/profiles/:id/guardian-review-cases', 120),
+    route('auth-guardian-review-own-page', 'GET', '/auth/guardian-review-cases', 120),
     route('auth-guardian-review-dispute', 'POST', '/auth/profiles/:id/guardian-disputes', 3),
     route('auth-guardian-review-recovery', 'POST', '/auth/profiles/:id/guardian-recoveries', 3),
     route('auth-guardian-review-own', 'GET', '/auth/guardian-review-cases/:caseId', 120),
