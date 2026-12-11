@@ -114,7 +114,7 @@ describe.skipIf(!configured)('G1/G2 — persona própria com Auth e Members reai
     const staffAvatar = await (
       await s.membersRequest('/members/avatar?audience=kids', { headers: adultHeaders })
     ).json()
-    expect(staffAvatar).toMatchObject({ balance: 0 })
+    expect(staffAvatar).toMatchObject({ balance: 0, owned: [] })
     expect(staffAvatar).not.toHaveProperty('balanceUnlimited')
     await s.db.update(users).set({ role: 'customer', version: 2 }).where(eq(users.id, staff.userId))
     const roleNow: unknown = await (

@@ -18,7 +18,7 @@ pelos cursos. Concessão, instalação e evidência de aprendizagem são decisõ
 - [x] Molda: adaptação de apresentação e revisão do lote.
 - [x] Estúdio: apresentação, essenciais duráveis e revisão do lote.
 - [x] Pensa livre persistido, assistência opcional e revisão do lote.
-- [ ] Integração completa e revisão final.
+- [x] Integração completa e revisão final.
 
 Não iniciar o lote seguinte antes de encerrar o anterior. Não interpretar a cobertura das
 configurações do Core como entrega dos quatro editores. Nada foi implantado por este trabalho.
@@ -210,3 +210,204 @@ O menu do Família segue a autorização do serviço para o Arquipélago, sem um
 por papel de equipe. Atualizados os testes antigos que esperavam moedas virtuais ilimitadas.
 Passaram mais 35 testes do Admin, 18 Kids, 15 Família e 19 de estudo/equipe, além do caso SQL
 real de saldo adulto sem transferência do saldo infantil. CI completo será repetido no SHA final.
+
+### Segunda rodada de revisão completa
+
+Os essenciais incluem programação em todas as sete faixas: Cena Viva nas duas primeiras,
+com eventos, sequência, repetição e condição; nas demais, categoria Programação com valores,
+variáveis, condições e repetição, acrescentando funções nas faixas posteriores. Sete novos
+casos cobrem os fundamentos reais; os 15 testes de pacotes passaram (535 asserções).
+Chromium confirmou a categoria visível e selecionável nas cinco faixas do Game2D.
+
+A rodada remota `48556734990` encontrou expectativas antigas do quadro Pensa e do DTO do
+Arquipélago, um contexto de aula escolar colocado no argumento errado e dois erros de tipos
+de fixtures. Corrigidos e verificados pelos testes focados e typechecks dos respectivos apps.
+O teste integrado Molda → Estúdio agora descobre o Cone por “Mais formas”, seguindo a entrada
+simplificada de faixa desconhecida; a entrega, conversão e leitura reais continuam exigidas.
+
+O orçamento inicial do Estúdio detectou 445.640 bytes frente ao teto de 380.000: a leitura de
+faixa do playground importava o schema e suas dependências antes da abertura do editor.
+O vocabulário canônico foi extraído em entrada leve do Core, com teste de equivalência estrita
+ao schema público. Nenhum teto de desempenho foi relaxado; a prova de build será remota.
+
+Pensa passou novamente os nove E2E: inclui criar e reabrir 100 registros, cujo posicionamento
+agora respeita os limites do documento inteiro. A área da família esclarece que registrar ideias
+é livre e só a ajuda opcional consome perguntas, com oito testes de texto/créditos aprovados.
+Core passou 84 testes e typecheck; Escola, Estúdio e Pensa E2E passaram seus typechecks.
+Biome dos 22 arquivos da rodada passou sem erros. Revisão final permanece aberta até o CI.
+
+A frente de QA avançou até `9e7af2ab36`; integrada por merge sem conflito. O último shard
+Chromium da rodada anterior ainda usava o seletor antigo de nível nos cenários do Pinta.
+Os percursos agora recebem faixa explícita no playground (Faísca, Construtor ou Inventor),
+exigem ausência do seletor e continuam verificando os mesmos pixels, documentos e histórico.
+A edição integrada via member-shell descobre “Mais opções do mapa”. Quatro percursos focados
+de teclado/terreno passaram em desktop e toque (24,9 s). Os oito arquivos passaram Biome.
+
+### Repertório e instalação: esclarecimento da usuária
+
+Faixa e curso alimentam a mesma união de blocos conquistados. A lista de extensões instaláveis
+continua derivada de `SERVER_BLOCK_CATALOG.extension`: ter qualquer bloco conhecido de uma
+extensão permite oferecê-la, respeitadas as permissões atuais. Blocos comuns de Programação
+não criam extensão. Uma extensão só oferece no projeto os blocos conquistados dela depois da
+instalação explícita. As regras existentes de exclusividade das principais e da exceção Multiplayer
+foram reutilizadas, sem criar outra política ou conceder o complemento ainda em desenvolvimento.
+
+Provas: 16 testes de pacotes/paleta (545 asserções), incluindo acervo com Jogo 2D e avançado,
+projeto sem extensão, cada motor isolado e conflito nos dois sentidos; 31 testes de repertório
+do host e rascunhos Molda. Sem instalação ou alteração de projeto ao receber essenciais.
+
+### Terceira rodada: integração ampliada
+
+O CI `48565785212` aprovou o orçamento inicial do Estúdio e a suíte completa do pacote,
+sem relaxamento de limite. Todos os quatro typechecks remotos passaram; Members voltou a
+passar localmente depois dos ajustes abaixo. As falhas de fixtures de prévia editorial foram
+atualizadas para usar explicitamente o consumidor privado `admin-bff`; o estudo da equipe
+continua normal. Tempo de uso e trava de vídeo agora são exigidos também nos seus perfis.
+Passaram 226 testes focados de autoria/prévia/aulas/classificação/tempo/junção, e mais 12 de
+Realizador/leitura histórica do Pensa. A leitura legada permanece independente da geração de
+IA e conserva a recusa de identidade infantil na rota adulta, verificada antes da persistência.
+
+A cobertura da junção escolar apontou a nova tabela `pensa_boards`: classificada junto aos
+demais registros privados do Pensa, conservando sujeito e geração de origem, sem transferência.
+O ensaio nativo do planejador agora declara o bloco de curso que utiliza, em vez de depender
+do antigo catálogo irrestrito da equipe. API + PostgreSQL + navegador passaram esse percurso.
+
+Os cenários antigos do mapa do Pinta descobrem os instrumentos adicionais por “Mais ferramentas”.
+No toque, legendas longas antes cresciam a barra e tiravam espaço da criação; agora ficam em
+duas linhas, com nome completo na dica e no nome acessível. Os oito percursos afetados passaram
+em desktop e toque, incluindo caminhos, terrenos, espalhamento, recursos privados e histórico.
+Biome da rodada passou em 25 arquivos. A revisão continua aguardando o fechamento do CI.
+
+Fechamento dessa rodada: os 24 grupos aprovados incluem Kids E2E completo, Estúdio completo,
+todos os typechecks e todos os grupos Firefox/WebKit. O segundo shard Chromium apontou
+somente o seletor ambíguo do novo teste pedagógico (“Novo projeto” encontrava botão e cartão).
+Selecionado o botão nativo por nome exato; sete faixas passaram novamente (37,8 s).
+Pensa E2E passou typecheck depois do ensaio nativo. Oito percursos do mapa repetidos após
+o ajuste de legendas passaram em 1,1 min. Staging foi integrada até `e363186c2e`, incluindo
+as correções da ajuda escolar E-7 (`d01cbddbb9`), sem conflito e sem perder a faixa das aulas.
+A próxima rodada completa valida esse conjunto consolidado; nenhuma implantação desta frente.
+
+### Revisão da celebração dos blocos (AC-04)
+
+A conferência do chrome global encontrou um caminho em que essenciais silenciosos poderiam
+entrar no anúncio da próxima conquista de curso: o watcher usa revisão de curso, mas lia a união
+completa para montar o ganho. Reproduzido com teste falhando; a leitura de celebração agora pede
+explicitamente a origem `course`, por query validada na rota existente. É leitura pura, sem
+conceder nem instalar; as consultas de paleta/instalação continuam usando curso + faixa.
+Nenhuma nova regra de exclusividade ou de compatibilidade foi criada.
+
+Passaram 49 testes de concessão/retenção/rotas e 12 do watcher/BFF, incluindo isolamento da
+nova leitura e recusa de origem inválida. Biome dos oito arquivos passou. A rodada remota
+`48573670501` será substituída para incluir esta correção; o resultado final deve apontar o novo
+SHA, e não extrapolar os grupos aprovados da rodada anterior. Typecheck local Members em curso.
+
+### Gravação contínua e contrato do CSS compartilhado
+
+Members e member-shell passaram novamente typecheck. A rodada `48576396187` apontou dois
+problemas remanescentes: a confirmação de gravação do teste de 100 registros e a estrutura
+da folha de chrome compartilhada. O temporizador do quadro dependia só do booleano `dirty`;
+edições sucessivas não rearmavam a pausa e podiam ficar sem confirmação sob a corrida com
+uma resposta rápida. Teste de edição contínua reproduziu antes da correção; o temporizador
+agora acompanha o documento, mantendo serialização, requestId e escolha explícita de conflito.
+Passaram 52 testes Pensa, nove E2E completos e o ensaio de 100 registros/reabertura com CPU
+reduzida em 4× e 6×. Pensa passou typecheck.
+
+O menu de apoios foi reunido na única camada `components` já existente, depois dos tokens
+e da regra original de alvos por ponteiro. Nenhum valor de token, receita ou dimensão mudou.
+Os 45 testes da folha passaram; a primeira execução local teve três timeouts de varredura de
+arquivos no Windows, e a repetição aquecida passou em 3,77 s (somente flag local de timeout,
+sem alterar limites dos testes no repositório). Biome e diff-check passaram. Fetch repetido:
+nenhum commit pendente de staging ou da frente de QA antes da nova rodada consolidada.
+
+### Contratos nativos do Auth no fechamento
+
+A rodada `48581483283` aprovou 24 grupos, incluindo Estúdio completo e seu orçamento inicial,
+os três shards Chromium, todos os WebKit, Kids E2E completo e os quatro typechecks. O banco
+passou Members e Pensa integrado; o passo final do Auth encontrou três expectativas antigas
+de equipe: moedas ilimitadas e prévia editorial implícita na área de estudo. Os testes agora
+exigem saldo real, Realizador no estudo adulto e prévia explicitamente pedida por `admin-bff`.
+O percurso SQL também verifica curso adulto publicado liberado sem matrícula virtual, fatos
+de progresso reais e recusa do catálogo infantil fora da prévia. Nenhum código de produção foi
+alterado nesta correção. Os 12 testes desses três arquivos passaram com Auth, Members, Hub e
+PostgreSQL reais (68,41 s, 122 asserções); typecheck Auth com 8 GB, Biome e diff-check passaram.
+
+Essa rodada teve ainda dois timeouts isolados: transferência de arquivo no Windows e processo
+isolado de workspace escolar. Reproduções locais nos mesmos limites passaram, respectivamente,
+em 4,85 s e 8,28 s. Firefox terminou 76 testes sem falha (um skip já previsto), mas o job atingiu
+seu limite total de 20 min. Não foram relaxados limites nem alteradas as respectivas suítes.
+O conjunto com as expectativas nativas atualizadas ainda deve passar pelo CI remoto.
+
+### Capacidade do runner Firefox
+
+A rodada `48589114349` confirmou a passagem remota dos dois timeouts isolados anteriores,
+mas repetiu o prazo total do Firefox. O log separa a causa: os 100 reinícios nativos do
+Multiplayer consomem 5,8 min; com as demais provas e o preparo, um único runner não termina
+consistentemente nos 20 min. A suíte passa a usar dois shards isolados, como os demais motores,
+sem alterar nenhum caso, prazo individual, número de ciclos ou limite de job. `fail-fast: false`
+preserva a execução de ambos; o deploy espera o job matricial inteiro, e a promoção agora exige
+explicitamente os dois nomes da mesma tentativa. Os artefatos também distinguem os shards.
+
+As listas reais do Playwright conferem 77 casos: 39 + 38, união exata e nenhuma duplicação ou
+omissão. Passaram 131 testes das guardas de CI/promoção (847 asserções), incluindo a recusa de
+cada shard com falha. Biome e diff-check passaram. A alteração é de distribuição do CI;
+nenhum código de aplicação mudou. A prova remota ainda deve validar o workflow consolidado.
+
+## Checkpoint de integração qualificado (7b90a17e8c)
+
+Código qualificado: `7b90a17e8c178bf814fdb24abcd8b9dc59a4f7f5`, com staging integrada até
+`d233ea0099`. A integração das correções concorrentes ocorreu sem conflitos; passaram 211
+testes das guardas de CI/promoção e 26 testes do cadastro e da área parental. O fetch final
+não encontrou correções novas pendentes. Os seis lotes estão concluídos.
+
+[CI completo 48598179879](https://github.com/informach/sistema-zero/actions/runs/48598179879):
+resultado final aprovado, 30 grupos com sucesso. Inclui todos os tipos, suites de serviços,
+Estúdio e seu orçamento inicial, Chromium completo, Firefox nos dois shards e com WebGL,
+WebKit, persistência macOS, Windows, Kids, sandbox e PostgreSQL real. Os 13 checks automáticos
+do PR também passaram, incluindo dez mil blocos, contratos de política e palcos 2D/3D.
+
+A primeira tentativa desse CI teve dois timeouts de 60 s na preparação de bancos descartáveis
+de Members. Repetidos somente banco e agregador, no mesmo SHA, sem mudar código ou limites;
+Members, Pensa com API/SQL reais e Auth terminaram com sucesso. A reprodução local dos dois
+arquivos passou sete testes (43 asserções, 11,85 s). A conexão local precisou de `TimeZone=UTC`,
+conforme o contrato da leitura histórica; o cluster Windows usava `America/Sao_Paulo`.
+O diagnóstico temporário foi removido antes do fechamento, sem alterações nos arquivos de teste.
+
+A revisão final conferiu as 28 apresentações e suas capturas desktop/tablet, preservação de
+tokens e componentes, compatibilidade de presets/documentos, troca e isolamento de perfis,
+apoios opcionais, criação livre e curadoria de aula. Conferiu também os essenciais de
+programação, união curso/faixa, instalação explícita, exclusividade existente, retenção,
+ausência de celebração por faixa e aprendizagem baseada em fatos. O estudo da equipe usa as
+mesmas regras pedagógicas e parentais; apenas dispensa comercial e perfis ilimitados diferem.
+Pensa mantém quadro privado persistido, histórico anterior e assistência opcional autorizada.
+
+O commit `87d60b405e` registrou esse checkpoint alterando apenas este relatório. As atualizações
+posteriores de staging e sua qualificação estão registradas abaixo. Nenhuma implantação por esta frente.
+
+## Atualização posterior de staging
+
+A conferência final encontrou quatro commits novos, até `a395dd944b`: confirmação da sessão
+do documento no Família, distinção entre pedido e envio efetivo do código e captura incluída
+na barreira durável do checkpoint Multiplayer. Integrados sem conflitos pelo merge `01a960b241`.
+O checkpoint aprovado acima continua sendo evidência de seu SHA, não dessa composição nova.
+
+Passaram 26 testes focados (143 asserções) de formulário/rotas de confirmação, retorno do login,
+captura de checkpoint e diário. O lote de integração permaneceu aberto durante a requalificação
+remota desse conjunto, concluída no registro seguinte. Não houve implantação.
+
+## Fechamento final qualificado (d262895e93)
+
+Código: `d262895e93555af5977497b90345bc2525e78263`, com staging até `a395dd944b`.
+[CI completo 48614176654](https://github.com/informach/sistema-zero/actions/runs/48614176654):
+30 grupos aprovados na primeira tentativa, sem falhas ou cancelamentos; apenas o deploy foi
+pulado pela condição da branch. Os 13 checks automáticos do PR também passaram nesse SHA.
+Passaram novamente banco completo (incluindo Members, Pensa com API/SQL reais e Auth), tipos,
+serviços, orçamento do Estúdio, cenários do Molda, Kids e todos os grupos Chromium/Firefox/WebKit.
+Inclui a composição com as correções mais recentes de sessão e checkpoint da outra frente.
+
+Conferência final: nenhuma correção nova de staging pendente, diff-check aprovado e árvore
+limpa antes deste registro. O escopo das quatro ferramentas e das exceções comerciais da
+equipe foi preservado; os seis lotes e suas revisões estão concluídos. As evidências do review
+das 28 apresentações, isolamento, retenção, instalação e identidade visual permanecem acima.
+
+O commit posterior a esse SHA altera somente este relatório de fechamento, sem mudança de
+código ou testes. Entrega no PR #340 para staging; nenhuma implantação nesta frente.

@@ -203,7 +203,7 @@ export function ToolButton({
     >
       <Icon aria-hidden="true" className="size-5 shrink-0" />
       {words ? (
-        <span className="max-w-20 whitespace-normal break-words text-xs leading-tight">
+        <span className="line-clamp-2 max-w-20 whitespace-normal break-words text-xs leading-tight">
           {label}
         </span>
       ) : null}

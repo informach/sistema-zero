@@ -45,6 +45,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
   return NextResponse.json(
     {
       situacao: disponivel ? 'disponivel' : 'bloqueada',
+      creatorBand: state.tools.band,
       ...(disponivel ? { viewerId: state.session.id } : {}),
       ...(disponivel && ferramenta !== 'estudio' ? { studioAvailable: state.studioAvailable } : {}),
       ...(ferramenta === 'molda' && disponivel

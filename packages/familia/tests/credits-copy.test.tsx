@@ -23,7 +23,7 @@ const view = (over: Partial<AiCreditsView> = {}): AiCreditsView => ({
   ...over,
 })
 
-const RENEW = 'só sem o Zappy e o Pensa até renovar'
+const RENEW = 'só sem a ajuda do Zappy até renovar'
 const count = (html: string, part: string) => html.split(part).length - 1
 
 test('preferências públicas remetem ao apelido único e não oferecem nome público paralelo', () => {
@@ -47,8 +47,9 @@ describe('painel de créditos', () => {
     expect(html).toContain(CREDIT_USES)
     expect(CREDIT_USES).toContain('A descrição automática ao publicar no Mural também usa')
     expect(CREDIT_USES).toContain('construir com o Zappy no modo Pro')
+    expect(CREDIT_USES).toContain('Registrar e organizar suas ideias no Pensa não gasta créditos.')
     expect(html).toContain(AI_DISCLOSURE)
-    expect(AI_DISCLOSURE).toContain('assistentes virtuais')
+    expect(AI_DISCLOSURE).toContain('assistente virtual')
     expect(count(html, RENEW)).toBe(1)
   })
 
@@ -72,14 +73,14 @@ describe('subtítulo de Créditos e voz', () => {
 
   test('com o Pensa liberado, promete o Zappy e o Pensa', () => {
     expect(render(true)).toContain(
-      'O Zappy, o tutor do Estúdio, e o Pensa já estão liberados na sua jornada. Aqui você vê quantos créditos restam.',
+      'A ajuda do Zappy no Estúdio e no Pensa está disponível para sua conta. Aqui você vê quantos créditos restam.',
     )
   })
 
   test('sem o Pensa, não o promete', () => {
     const html = render(false)
     expect(html).toContain(
-      'O Zappy, o tutor do Estúdio, já está liberado na sua jornada. Aqui você vê quantos créditos restam.',
+      'A ajuda do Zappy no Estúdio está disponível para sua conta. Aqui você vê quantos créditos restam.',
     )
     expect(html).not.toContain('e o Pensa já estão liberados')
   })

@@ -23,14 +23,19 @@ const shellMock = { shell: { auth: { getMyProfileReadonly: async () => null } } 
 mock.module('@/server/shell-context', () => shellMock)
 mock.module('../../src/server/shell-context', () => shellMock)
 
-const { kidsTools } = await import('../learner-tools-fixtures')
+const { kidsTools, kidsToolsInBand } = await import('../learner-tools-fixtures')
 const { default: PensaPage } = await import('../../src/app/(app)/pensa/page')
 const { PensaClient } = await import('../../src/components/kids/pensa-client')
 
 async function clientProps() {
   const element = (await PensaPage({ searchParams: Promise.resolve({}) })) as {
     type: unknown
-    props: { supportReadOnly?: boolean; voiceEnabled?: boolean; aiAllowed?: boolean }
+    props: {
+      supportReadOnly?: boolean
+      voiceEnabled?: boolean
+      aiAllowed?: boolean
+      band?: string | null
+    }
   }
   expect(element.type).toBe(PensaClient)
   return element.props
@@ -70,29 +75,27 @@ describe('o /pensa e a sessão de suporte', () => {
   })
 })
 
-describe('o /pensa manual com a conversa com o Zappy desligada', () => {
-  test('a escola desligou: conserva quadros manuais sem autorização de IA', async () => {
+describe('o quadro manual continua disponível com a conversa de IA desligada', () => {
+  test.each(['parent', 'school'])('%s desliga a ajuda sem bloquear o quadro manual', async (by) => {
     getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     getGamificationReadonly.mockResolvedValue({
       status: 200,
       body: {
         tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
-        parentControls: { aiChat: true },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
+        parentControls: { aiChat: by !== 'parent' },
+        schoolControls: { aiChat: by !== 'school' },
       },
     })
     expect((await clientProps()).aiAllowed).toBe(false)
   })
-  test('os pais desligaram: conserva quadros manuais sem autorização de IA', async () => {
+  test('Faísca abre o quadro com sua faixa e sem oferecer IA', async () => {
     getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     getGamificationReadonly.mockResolvedValue({
       status: 200,
-      body: {
-        tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
-        parentControls: { aiChat: false },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
-      },
+      body: { tools: kidsToolsInBand('faisca') },
     })
-    expect((await clientProps()).aiAllowed).toBe(false)
+    const props = await clientProps()
+    expect(props.aiAllowed).toBe(false)
+    expect(props.band).toBe('faisca')
   })
 })

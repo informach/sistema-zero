@@ -33,7 +33,7 @@ test('espalhar arte privada religa cada cópia e conserva recursos no cancelamen
   isMobile,
 }) => {
   test.setTimeout(120000)
-  await page.goto(`/?namespace=scatter-references-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=scatter-references-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -52,6 +52,7 @@ test('espalhar arte privada religa cada cópia e conserva recursos no cancelamen
     if (map?.kind !== 'tilemap') throw Error('Mapa esperado')
     return map
   }
+  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
   const original = await saved()
   await page.getByRole('button', { name: 'Espalhar desenhos', exact: true }).click()
   await page.getByLabel('Tamanho do pincel (casas)', { exact: true }).selectOption('1')
@@ -151,7 +152,7 @@ test('recursos: escolher animação, fixar, desfazer/refazer e reabrir com os me
   test.setTimeout(90000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto(`/?namespace=resources-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=resources-${Date.now()}`)
   await page.locator('input[type=file]').first().setInputFiles(fixture)
   const open = page.getByRole('button', { name: 'Abrir recursos-qa (Mapa)', exact: true })
   await open.click()
@@ -230,7 +231,7 @@ test('mapa autocontido de 48 px abre sem originais e cola objetos na grade corre
   page,
   isMobile,
 }) => {
-  await page.goto(`/?namespace=closed-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=closed-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -282,7 +283,7 @@ test('copiar para outro mapa após reabrir leva a versão privada e desfaz os da
   isMobile,
 }) => {
   test.setTimeout(90000)
-  await page.goto(`/?namespace=cross-map-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=cross-map-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -328,7 +329,7 @@ test('colar entre mapas religa propriedades de objetos e a cadeia de versões pr
   isMobile,
 }) => {
   test.setTimeout(90000)
-  await page.goto(`/?namespace=object-references-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=object-references-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()

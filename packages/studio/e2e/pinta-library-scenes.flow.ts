@@ -44,7 +44,7 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   const cdp = await page.context().newCDPSession(page)
   const cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=library-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=library-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
