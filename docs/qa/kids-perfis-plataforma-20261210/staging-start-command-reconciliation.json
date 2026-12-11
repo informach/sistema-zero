@@ -154,10 +154,17 @@
   "fieldsOutsideStartCommandChanged": 0,
   "canonicalGuardChanges": 0,
   "freshPinnedPlan": {
-    "status": "pending",
+    "status": "verified",
     "run": 48727966780,
     "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
-    "scope": "Final replacement pipeline plan; previous source already verified zero drift."
+    "job": 149807703469,
+    "changes": 0,
+    "validatedPlans": 3,
+    "sourceTree": "5cc50428c7bbfbf1946bf0866fad23fe47c13719",
+    "applySkippedBecauseNoChanges": true,
+    "buildPathPatchCount": 0,
+    "maskedCanonicalJobLogSha256": "afdaa32f22d4da972c915bfeafb9e40ccfe5b6632d492b3e8ffd0678c0195556",
+    "scope": "Configuration verified before the successful canonical application wave."
   },
   "snapshotNormalization": "Recursive object-key sort, arrays preserve order, SHA256 of UTF-8 JSON; configs exclude variable values.",
   "globalDeploymentBefore": [

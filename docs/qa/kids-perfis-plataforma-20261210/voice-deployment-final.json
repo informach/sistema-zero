@@ -1,0 +1,275 @@
+{
+  "kind": "staging-final-kids-platform-version-and-retirement",
+  "capturedAt": "2026-12-11T07:44:55.259Z",
+  "commit": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+  "canonicalRun": 48727966780,
+  "scope": "Seven selected platform services; overall workflow completion separately recorded in voice-canonical-ci-final.json.",
+  "services": [
+    {
+      "name": "kids",
+      "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "previousHealthyId": "37bec621-6654-4c7d-a6ce-a5d9092b77f7",
+      "deployments": [
+        {
+          "id": "5b0b1bab-2942-42c6-9195-c5c62ba1d36d",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "37bec621-6654-4c7d-a6ce-a5d9092b77f7",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "5bbf2dd7-74cc-4ac4-9a55-82a19fdcba24",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "03e0b0d5-7477-4a29-978c-fd89eba88576",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "fe88e4d5-e072-47a9-a300-27ee75d2e99d",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "37bec621-6654-4c7d-a6ce-a5d9092b77f7",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    },
+    {
+      "name": "auth",
+      "serviceId": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "previousHealthyId": "abb5f083-cf5c-4b5d-9771-88855cb8ae26",
+      "deployments": [
+        {
+          "id": "869bf1db-838c-41b8-b66d-5d993edf96aa",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "abb5f083-cf5c-4b5d-9771-88855cb8ae26",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "2af716de-7d87-4203-848b-0d800ef68809",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "64c842d1-7261-4830-8dc3-9e4f6cef2f2a",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "b76b00a4-cec8-40a8-808f-004fa5a9363c",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "abb5f083-cf5c-4b5d-9771-88855cb8ae26",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    },
+    {
+      "name": "members",
+      "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+      "previousHealthyId": "6529779d-5924-4703-a70c-d45453cd3ff0",
+      "deployments": [
+        {
+          "id": "740c82fa-4599-43c9-a9dc-269cef43b8d5",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "6529779d-5924-4703-a70c-d45453cd3ff0",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "47d64615-edaf-4e18-b742-991a14218456",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "8e66fe2b-3b97-4767-9669-c1919fb07cb6",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "d15cf361-f6b5-4e3f-bb6d-961f59cc6d6e",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "6529779d-5924-4703-a70c-d45453cd3ff0",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    },
+    {
+      "name": "hub",
+      "serviceId": "00b27b18-0587-460b-ba90-b6b24c423e45",
+      "previousHealthyId": "df676acc-6754-4b41-ad26-893cf49db7b1",
+      "deployments": [
+        {
+          "id": "61276491-8bdf-4f6b-8982-56a12afbcacd",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "df676acc-6754-4b41-ad26-893cf49db7b1",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "ce577c04-4579-4bb9-9b2a-883fff072d5d",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "018b4dc4-d1b4-419b-9fd2-8355f9729296",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "2eb4a9d2-ed85-4bb2-9d6b-af2df44e2d5c",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "df676acc-6754-4b41-ad26-893cf49db7b1",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    },
+    {
+      "name": "gateway",
+      "serviceId": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "previousHealthyId": "3da35792-0a0d-47a2-b638-03da43d56d06",
+      "deployments": [
+        {
+          "id": "657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "a0ae3d9e-2f4a-4815-80d3-1d36e8ab7da8",
+          "status": "FAILED",
+          "sha": "8f1dfa64f5e3e07121f566261553feeffc441232"
+        },
+        {
+          "id": "3da35792-0a0d-47a2-b638-03da43d56d06",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "ffe2d31f-2fa1-4047-b175-4ab8df8797f7",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "9be75dd1-79e6-407f-a5be-5bdb43ba7a7a",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "3da35792-0a0d-47a2-b638-03da43d56d06",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    },
+    {
+      "name": "familia",
+      "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "previousHealthyId": "f78821ed-ba03-4ff8-aa42-a8c96baa94da",
+      "deployments": [
+        {
+          "id": "c22746e4-ca97-4715-a75b-7a69ebb0863a",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "f78821ed-ba03-4ff8-aa42-a8c96baa94da",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "4ba6744f-1714-45e6-8786-4655c63dd890",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "c6c1ae60-9ace-4d1d-9d5b-bb38fae8aa74",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "d714bdf6-3456-4aba-bf95-a42e18c5b8ef",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "f78821ed-ba03-4ff8-aa42-a8c96baa94da",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    },
+    {
+      "name": "admin",
+      "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+      "previousHealthyId": "d5186995-1577-449e-be58-d3ef5505947a",
+      "deployments": [
+        {
+          "id": "a4570d1c-8da2-46bf-9f12-8b866593700a",
+          "status": "SUCCESS",
+          "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898"
+        },
+        {
+          "id": "d5186995-1577-449e-be58-d3ef5505947a",
+          "status": "REMOVED",
+          "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+        },
+        {
+          "id": "cf062030-e38a-4bad-9550-0b8ccfb61587",
+          "status": "REMOVED",
+          "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+        },
+        {
+          "id": "6df9a78c-8856-49fa-88da-65282940fa54",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "75f89f62-5fb2-4775-9e08-42aaca0ef973",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ],
+      "previousHealthyDeployment": {
+        "id": "d5186995-1577-449e-be58-d3ef5505947a",
+        "status": "REMOVED",
+        "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+      }
+    }
+  ],
+  "publicKidsHealth": {
+    "url": "https://community-kids-staging.up.railway.app/api/healthz",
+    "status": 200,
+    "bodySha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+    "capturedAt": "2026-12-11T07:45:58.866Z",
+    "scope": "Public process health; not a new authenticated post-fix session."
+  }
+}

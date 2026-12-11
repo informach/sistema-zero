@@ -69,7 +69,9 @@
     "correctedBootProof": "gateway-corrected-boot.json",
     "healthyDeployment": "657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9",
     "healthySha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
-    "scope": "Gateway corrected boot; final canonical wave remains in progress."
+    "scope": "Gateway corrected boot; final canonical wave remains in progress.",
+    "verifiedCanonicalRun": 48727966780,
+    "healthyCorrectedDeployment": "657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9"
   },
   "replacementCanonicalRun": 48727966780
 }
