@@ -7,12 +7,12 @@ created_at: 2026-12-11T06:28:14Z
 
 ## Summary
 - Total: 1
-- Resolved: 0
-- Unresolved: 1
+- Resolved: 1
+- Unresolved: 0
 
 ## Escopo e deduplicação
 
-Revisão dirigida de integração do lote9: boot do Gateway após a mudança de cwd introduzida pela inicialização direta e correção publicada PR349/fba21ff898, merge eb1a1ed6a664a8305927136c0293db9033f7f898. Rodadas001–017 deduplicadas; não repetem este problema. O total consolidado passa a 27 achados em 18 rodadas, dos quais 26 resolvidos e um high pendente nesta etapa. A revisão não edita fontes, configuração remota ou outros trabalhos em andamento.
+Revisão dirigida de integração do lote9: boot do Gateway após a mudança de cwd introduzida pela inicialização direta e correção publicada PR349/fba21ff898, merge eb1a1ed6a664a8305927136c0293db9033f7f898. Rodadas001–017 deduplicadas; não repetem este problema. Na abertura, o total consolidado passou a 27 achados em 18 rodadas, dos quais 26 resolvidos e um high pendente; o fechamento abaixo resolve esse último achado. A revisão não edita fontes, configuração remota ou outros trabalhos em andamento.
 
 O revisor leu o diff publicado, env.ts e o carregador, os trechos pertinentes dos testes existentes/novos, o entrypoint e Dockerfile. A configuração real tem 1048 rotas na fixture isolada usada pelo probe. O caminho padrão corrigido parte de import.meta.url; paths absolutos continuam absolutos pelo loader, overrides relativos continuam relativos ao cwd e JSON inline conserva precedência. O arquivo é copiado por COPY . . e o WORKDIR é /app. Nenhuma alteração de rota/autorização foi introduzida pelo fix.
 
@@ -36,4 +36,12 @@ A frente principal também repetiu os dois arquivos de teste do Gateway: 91 pass
 
 ## Condição de resolução
 
-Manter issue001 pendente até confirmar a nova implantação do Gateway com o SHA corrigido saudável/SUCCESS e ausência do erro de configuração no boot. Os testes dirigidos aprovam a correção de fonte; não substituem a prova operacional posterior. Nenhuma conclusão sobre toda a entrega Kids, todas as rotas reais ou outros serviços é derivada apenas desses testes.
+O critério é confirmar a nova implantação do Gateway com o SHA corrigido saudável/SUCCESS e o carregamento da configuração no boot. Os testes dirigidos aprovam a correção de fonte; não substituem a prova operacional posterior. Nenhuma conclusão sobre toda a entrega Kids, todas as rotas reais ou outros serviços é derivada apenas desses testes.
+
+## Fechamento após boot real corrigido
+
+O revisor leu os recibos gateway-startup-regression.json e gateway-corrected-boot.json e fez conferência remota independente, somente leitura, com projeto415d5a1c-5f75-432c-8445-b395d0977ce3, ambiente stagingf634cff6-aafb-4804-8b69-172fad4e946e e serviço2b7748bc-d3e3-4aff-bd94-3f514b53c44f explícitos. describe_service oficial retornou serviço live, startCommand bun packages/api-gateway/src/index.ts, nenhum staged e latest deployment657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9 SUCCESS. list_deployments oficial confirmou esse ID no SHAeb1a1ed6a664a8305927136c0293db9033f7f898, a tentativa a0ae3d9e FAILED no SHA8f e a anterior3da35792 REMOVED no SHA4b66. Variáveis foram observadas somente por nomes, sem valores.
+
+GET público independente em https://api-gateway-staging-9fa3.up.railway.app/readyz, às07:14:39.197 UTC de11/12/2026, retornou HTTP200. O revisor calculou SHA2565d26f3120ff639819645121ce7e97a69d8e1d1615a081576cfccfe7fbf65268c, igual ao hash do recibo, sem imprimir ou salvar o conteúdo da resposta. A inicialização saudável no comando direto e a prontidão pública satisfazem o critério do defeito de caminho padrão. Não se afirma ausência de todos os erros de aplicação ou validação de todas as rotas a partir desse GET.
+
+Issue001 resolvido: rodada018 com1achado high,1resolvido,0pendentes. O total consolidado agora é27achados/27resolvidos em18rodadas. O canônico48727966780 ainda estava publicando os demais serviços na informação recebida; este fechamento não declara o pipeline completo verde, todos os sete serviços publicados ou o lote9 concluído. A falha histórica permanece preservada em seu recibo e não é reinterpretada como implantação bem-sucedida. Apenas estes dois artefatos de revisão foram editados; nenhuma configuração remota, fonte de produto ou deploy foi alterado pelo revisor.

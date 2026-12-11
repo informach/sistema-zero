@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes1–8 implementados/revisados e publicados pelaPR342/a61. Lote9:QA F/I, matriz7faixas, identidade comercial e voz qualificada concluídos;27achados/18rodadas,26resolvidos e1pendente de boot do gateway corrigido pelaPR349. A tentativa8f passou31testes e planozero, mas falhou no caminho padrão de configuração. Fonte corrigida consumida e91testes aprovados; publicação canônica48727966780@eb1 em execução. Produção fora do escopo. Relatório: docs/qa/kids-perfis-plataforma-20261210/verification-report.md.
+Lotes1–8 implementados/revisados e publicados pelaPR342/a61. Lote9:QA F/I, matriz7faixas, identidade comercial e voz qualificada concluídos;27/27achados resolvidos em18rodadas. Gateway corrigidoPR349 emSUCCESS noSHAeb1 eHTTP200, anterior4b66retirado. Canonical48727966780:31testesaprovados, publicação dos demais serviços em execução. Fechar após a onda e a conferência de versões. Produção fora do escopo. Relatório: docs/qa/kids-perfis-plataforma-20261210/verification-report.md.
 
 ## Regras finais
 

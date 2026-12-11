@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/api-gateway/src/infrastructure/config/env.ts
 line: 124
 severity: high
@@ -22,4 +22,4 @@ Resolva o default a partir da localização do módulo/pacote, preservando overr
 ## Triage
 
 - Decision: `ACCEPTED`
-- Notes: Correção de fonte publicada e revalidada localmente. Manter pending até o novo Gateway no SHA corrigido iniciar e chegar a SUCCESS/saudável na implantação real. O boot real posterior e a qualificação canônica são gates separados do GREEN dirigido. Nenhuma fonte de produto alterada pelo revisor.
+- Notes: Resolvido após confirmação independente do boot real em staging. describe_service e list_deployments oficiais confirmam657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9 SUCCESS no SHAeb1a1ed6a664a8305927136c0293db9033f7f898, startCommand direto e nenhum staged. GET público /readyz em11/12/2026 07:14:39.197 UTC retornou200, hash5d26f3120ff639819645121ce7e97a69d8e1d1615a081576cfccfe7fbf65268c; conteúdo não exportado. A tentativa anterior a0ae permanece FAILED e o Gateway antigo3da35792 está REMOVED. Preservados a regressão histórica, a correção publicada e os testes91/0/512. O fechamento cobre startup do Gateway; o pipeline48727966780 e a onda dos demais serviços permanecem gates separados. Nenhuma fonte de produto alterada pelo revisor.

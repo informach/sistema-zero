@@ -64,8 +64,12 @@
   "review": {
     "round": 18,
     "issue": "issue_001.md",
-    "status": "pending",
-    "requires": "Healthy corrected gateway in staging."
+    "status": "resolved",
+    "requires": "Healthy corrected gateway in staging.",
+    "correctedBootProof": "gateway-corrected-boot.json",
+    "healthyDeployment": "657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9",
+    "healthySha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+    "scope": "Gateway corrected boot; final canonical wave remains in progress."
   },
   "replacementCanonicalRun": 48727966780
 }

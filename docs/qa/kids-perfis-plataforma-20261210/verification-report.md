@@ -8,7 +8,7 @@ Código qualificado: `033ebb2127292786ad1d848d1283e34dadf7eac2`. [PR342](https:/
 
 | Verificação | Resultado | Limite |
 | --- | --- | --- |
-| Full review e deltas | 27achados/18rodadas:26resolvidos,1pendente. A voz está qualificada; o boot corrigido do gateway aguarda confirmação | Não encerrar018 apenas pelo teste local |
+| Full review e deltas | 27/27achados resolvidos em18rodadas; voz qualificada e gateway corrigido com boot real/HTTP200 | Publicação dos demais serviços continua em execução |
 | Suítes e tipos | CI12 da candidata exata: todos os 31 gates aprovados | Não atribui às outras frentes a mesma qualificação |
 | SQL e acervo | Bancos reais descartáveis, migrations e contratos de autoria/versões aprovados no CI; quadros Pensa comparados antes/depois | Sem alterar projetos reais para homologar |
 | Sete apresentações e estados | Matriz remota: 84 combinações do Início e 21 de trilhas; teclado, navegação e preferências | Transporte controlado; não são sete contas publicadas |
@@ -89,7 +89,7 @@ A outra frente publicou aPR349/fba21ff898, integrada comoeb1a1ed6a6. O default a
 
 A triagem estática dos outros dez serviços não confirmou outro defeito de cwd; não é validação de boot. Foram consultados somente nomes de variáveis diretas: Fiscal tem NFSE_CERT_PFX_BASE64 e não tem NFSE_CERT_PFX_PATH; Payments tem EFI_CERTIFICATE_BASE64 e não tem EFI_CERTIFICATE_PATH. Nenhum valor foi lido.
 
-Revisão018 permanece aberta até o gateway corrigido ficar saudável em staging. A substituta48727966780/eb1 está em execução. Evidências: gateway-startup-regression.json, staging-start-command-reconciliation.json e reviews-018/.
+Revisão018 encerrada após Gateway657ff0c7/eb1 ficarSUCCESS, versão anterior4b66REMOVED e GET público/readyzHTTP200, com confirmação independente. A onda canônica48727966780 continua em execução para os demais serviços. Evidências: gateway-corrected-boot.json, gateway-startup-regression.json e reviews-018/.
 
 ## Preservações verificadas no código e testes
 
