@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes 1–8 implementados e revisados, publicados pelaPR342/a61 com CI completo e deploy canônico aprovados. No lote9, conferência autenticada F/I, matriz7faixas, hash comercial e progresso conferidos. O custo frio encontrado na comparação foi corrigido por entrada leve de voz e revalidado em48707867488;26achados resolvidos/17rodadas. CI final48707705613 e integração/publicação da correçãoPR346 ainda pendentes. Relatório e limites: docs/qa/kids-perfis-plataforma-20261210/verification-report.md. Hub0042 usa enum nativo nullable e dois índices.
+Lotes1–9 concluídos, revisados e publicados em staging. PR342/a61 entrega a plataforma; PR346/eb1a1ed6a664a8305927136c0293db9033f7f898 entrega a correção de voz qualificada.27/27achados resolvidos em18rodadas. CI final48707705613 e CI/deploy canônico48727966780 aprovados; versões e réplicas conferidas. QA autenticada F/I, matriz7faixas, identidade comercial e remedição equivalente concluídas. Relatório e limites: docs/qa/kids-perfis-plataforma-20261210/verification-report.md. Produção fora do escopo.
 
 ## Regras finais
 
@@ -31,17 +31,17 @@ Lotes 1–8 implementados e revisados, publicados pelaPR342/a61 com CI completo 
 
 ## Lotes
 
-- [x]1 Contexto privado e preferências persistidas.
-- [x]2 Início com fontes reais e começo/retomada/conclusão/retorno/falha distintos.
-- [x]3 Aprender, trilhas mapa/lista, cursos e bibliotecas.
-- [x]4 Páginas internas, apoios e aviso25.
-- [x]5 Integração dos contratos publicados dos quatro editores.
-- [x]6 Realizador Kids na autoria e migration0317.
-- [x]7 Mural/Clube únicos, coortes e portfólio vitalício; migration0042Hub.
-- [x]8 Ranking e liga por coorte factual atual; migration0318Members.
-- [ ]9 Navegador, CI completo, desempenho e conferência integrada final.
+- [x] 1 Contexto privado e preferências persistidas.
+- [x] 2 Início com fontes reais e começo/retomada/conclusão/retorno/falha distintos.
+- [x] 3 Aprender, trilhas mapa/lista, cursos e bibliotecas.
+- [x] 4 Páginas internas, apoios e aviso25.
+- [x] 5 Integração dos contratos publicados dos quatro editores.
+- [x] 6 Realizador Kids na autoria e migration0317.
+- [x] 7 Mural/Clube únicos, coortes e portfólio vitalício; migration0042Hub.
+- [x] 8 Ranking e liga por coorte factual atual; migration0318Members.
+- [x] 9 Navegador, CI completo, desempenho e conferência integrada final.
 
-As rodadas001–012 foram resolvidas. A conclusão dos reviews de código não substitui os gates remotos do lote9. Notas abaixo registram a execução de cada lote; sua numeração de lotes futuros foi sendo ajustada. Prevalecem os nove lotes e as regras finais acima.
+As rodadas001–018 foram concluídas, com 27 achados resolvidos. Os gates remotos do lote9 também foram concluídos. As notas abaixo registram a execução de cada lote; sua numeração foi sendo ajustada. Prevalecem os nove lotes e as regras finais acima.
 
 ## Lote 1 Contexto e preferências
 

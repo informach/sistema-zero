@@ -14,7 +14,7 @@ import { helpRoutes } from './schema'
  * passaria a comparar a coluna da própria `help_routes`.
  */
 export const schoolOwnedHelpConversation = (conversationId: SQL) =>
-  sql`exists(select 1 from ${helpRoutes} owned where owned.conversation_id=${conversationId} and owned.owner_kind='institution')`
+  sql<boolean>`exists(select 1 from ${helpRoutes} owned where owned.conversation_id=${conversationId} and owned.owner_kind='institution')`
 
 type Reader = Pick<Database, 'select'>
 

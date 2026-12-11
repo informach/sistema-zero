@@ -1,0 +1,206 @@
+{
+  "kind": "final-kids-voice-ci-qualification",
+  "capturedAt": "2026-12-11T07:44:30.667Z",
+  "run": 48727966780,
+  "attempt": 1,
+  "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+  "mode": "canonical",
+  "status": "completed",
+  "conclusion": "success",
+  "successfulJobs": 32,
+  "skippedJobs": 0,
+  "jobs": [
+    {
+      "name": "ci-pacotes",
+      "id": 149790053183,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-banco",
+      "id": 149790053402,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "molda-cenarios-e2e",
+      "id": 149790053431,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-3",
+      "id": 149790053484,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-sandbox",
+      "id": 149790053517,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-python-extensions",
+      "id": 149790053537,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-1",
+      "id": 149790053539,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-2",
+      "id": 149790053574,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "multiplayer-kernel",
+      "id": 149790053623,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "members-image",
+      "id": 149790053663,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-demais",
+      "id": 149790053668,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-storage-macos",
+      "id": 149790053718,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "typecheck-0",
+      "id": 149790053729,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "arquipelago",
+      "id": 149790053740,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "virada-browser",
+      "id": 149790053748,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "desktop-windows",
+      "id": 149790053754,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "community-kids-e2e",
+      "id": 149790053769,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox-2",
+      "id": 149790608888,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-estudio",
+      "id": 149790608911,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-chromium-3",
+      "id": 149790608992,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox-webgl",
+      "id": 149790608995,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox-1",
+      "id": 149790609008,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-4",
+      "id": 149790609020,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-chromium-1",
+      "id": 149790609021,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci-multiplayer",
+      "id": 149790609028,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-chromium-2",
+      "id": 149790609043,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-3",
+      "id": 149790609063,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-2",
+      "id": 149790609076,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-webkit-1",
+      "id": 149790609159,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "studio-e2e-firefox",
+      "id": 149795055230,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ci",
+      "id": 149803983341,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy-staging",
+      "id": 149807703469,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

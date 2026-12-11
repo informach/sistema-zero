@@ -1,14 +1,16 @@
 # Verificação da plataforma Kids por faixa
 
-**Plataforma principal publicada; correção de carregamento qualificada, aguardando CI e publicação.** Lotes 1–8 implementados e revisados. O lote 9 concluiu a conferência autenticada, a preservação comercial e as comparações equivalentes. A dependência excessiva de Criar foi corrigida e revalidada; faltam o CI completo da correção e sua integração/publicação canônica.
+**Implementação concluída e publicada em staging.** Lotes1–9 implementados, revisados e qualificados. Conferência autenticada, preservação comercial, comparação equivalente, correção do carregamento de voz, CI completo e publicação canônica concluídos. Os limites de licença, perfis reais e amostragem permanecem explícitos abaixo.
 
-Código qualificado: `033ebb2127292786ad1d848d1283e34dadf7eac2`. [PR342](https://github.com/informach/sistema-zero/pull/342) integrada à staging como `a61e0cc88e202713382f2b419b3cd511c374cf3a`; `git diff --quiet` confirmou árvore completa idêntica. [CI12](https://github.com/informach/sistema-zero/actions/runs/48662584457): 31 checks aprovados. [CI/deploy canônico](https://github.com/informach/sistema-zero/actions/runs/48669828649): 32 jobs aprovados na tentativa final, incluindo deploy. Produção não faz parte desta entrega.
+Entrega principal qualificada: `033ebb2127292786ad1d848d1283e34dadf7eac2`. [PR342](https://github.com/informach/sistema-zero/pull/342) integrada à staging como `a61e0cc88e202713382f2b419b3cd511c374cf3a`; `git diff --quiet` confirmou árvore completa idêntica. [CI12](https://github.com/informach/sistema-zero/actions/runs/48662584457): 31 checks aprovados. [CI/deploy canônico](https://github.com/informach/sistema-zero/actions/runs/48669828649): 32 jobs aprovados na tentativa final, incluindo deploy. Produção não faz parte desta entrega.
+
+Versão final publicada: `eb1a1ed6a664a8305927136c0293db9033f7f898`. O [CI/deploy final](https://github.com/informach/sistema-zero/actions/runs/48727966780) concluiu os 32 grupos; os sete serviços conferidos estão saudáveis nesse commit, com as versões anteriores retiradas.
 
 ## Evidências e limites
 
 | Verificação | Resultado | Limite |
 | --- | --- | --- |
-| Full review e deltas | 26achados resolvidos em17rodadas;017 encerrado após grafo Next e remedição independentes | CI e deploy da correção continuam gates separados |
+| Full review e deltas | 27achados resolvidos em18rodadas; voz e inicialização do gateway conferidas | CI e publicação canônica concluídos separadamente |
 | Suítes e tipos | CI12 da candidata exata: todos os 31 gates aprovados | Não atribui às outras frentes a mesma qualificação |
 | SQL e acervo | Bancos reais descartáveis, migrations e contratos de autoria/versões aprovados no CI; quadros Pensa comparados antes/depois | Sem alterar projetos reais para homologar |
 | Sete apresentações e estados | Matriz remota: 84 combinações do Início e 21 de trilhas; teclado, navegação e preferências | Transporte controlado; não são sete contas publicadas |
@@ -79,7 +81,17 @@ Todas as oito medianas foram menores; isso não significa melhora de toda amostr
 
 Perfil separado, apenas uma abertura fria de Criar/Faísca por versão: JS decodificado1.486.067→950.607bytes, redução535.460bytes. O chunk de cenas537.169B estava na base e deixou de ser listado/carregado na correção; o maior JS posterior tem270.072B. O manifesto exato mantém ZappyOuvirButton síncrono nos dois lados: o recurso não foi retirado nem adiado sob demanda. Esses são bytes do transporte controlado com compressão decodificada, não transferência comprimida Railway.
 
-Revisão independente recalculou medianas/hash, leu os manifestos e encerrou017:26/26achados resolvidos em17rodadas. Evidências: controlled-ssr-voice-fixed.json, voice-fixed-summary.json, voice-next-profile-proof.json e voice-extraction-proof.json. [CI48707705613](https://github.com/informach/sistema-zero/actions/runs/48707705613) está em execução sobrec3ff6c1527, cujo runtime é idêntico a0a36: apenas oito arquivosJSON de evidência foram formatados, com igualdade dos dados verificada. A tentativa inicial do CI interrompeu Escola/importar no preparo das fontes Google, com ETIMEDOUT/ENETUNREACH antes de browser/asserts. Isso não qualifica o cenário interrompido nem comprova defeito de produto; a repetição manterá os mesmos gates. PR346 permanece em qualificação; publicação dessa correção ainda pendente.
+Revisão independente recalculou medianas/hash, leu os manifestos e encerrou017:26/26achados resolvidos em17rodadas. Evidências: controlled-ssr-voice-fixed.json, voice-fixed-summary.json, voice-next-profile-proof.json e voice-extraction-proof.json. [CI48707705613](https://github.com/informach/sistema-zero/actions/runs/48707705613) aprovado na tentativa2; a primeira tentativa interrompeu Escola/importar no preparo de um asset de fonte Google com ETIMEDOUT/ENETUNREACH, antes de browser/asserts. A repetição passou sem alteração de produto, fonte real, assertiva ou limite. A fonte medida0a36 e a testadac3ff têm runtime idêntico; commits posteriores de evidência só alteraram documentação.
+
+## Inicialização do gateway após o lançamento direto
+
+A tentativa48720507448/8f passou nos31grupos de testes. O plano foi validado três vezes com zero alterações e nenhum apply: a operação dos11comandos correspondeu aos manifests. O gateway novo, entretanto, não iniciou: o default ./gateway.config.ts era relativo ao cwd, que passou a /app com o comando direto. O deployment novo foi observado FAILED e o anterior4b66 continuou marcadoSUCCESS; isso não mede todo o tráfego entre as observações.
+
+A outra frente publicou aPR349/fba21ff898, integrada comoeb1a1ed6a6. O default agora parte da URL do módulo para o arquivo do pacote; caminhos explícitos relativos e precedência do JSON inline permanecem. A fonte publicada foi integrada e testada da raiz:91pass/0fail/512asserts, incluindo a configuração real em subprocesso. A revisão018 reproduziu RED no default relativo anterior e GREEN com1048rotas reais no corrigido.
+
+A triagem estática dos outros dez serviços não confirmou outro defeito de cwd; não é validação de boot. Foram consultados somente nomes de variáveis diretas: Fiscal tem NFSE_CERT_PFX_BASE64 e não tem NFSE_CERT_PFX_PATH; Payments tem EFI_CERTIFICATE_BASE64 e não tem EFI_CERTIFICATE_PATH. Nenhum valor foi lido.
+
+Revisão018 encerrada após boot real saudável no SHAeb1a1ed6a664a8305927136c0293db9033f7f898, com publicação canônica48727966780aprovada. Evidências: gateway-startup-regression.json, voice-deployment-final.json e reviews-018/.
 
 ## Preservações verificadas no código e testes
 
@@ -101,11 +113,17 @@ A [conferência comercial readonly48696168852](https://github.com/informach/sist
 
 Artefatos published-faisca-*.json e published-inventor-*.json conservam os resultados funcionais, acesso/progresso e medições integrais. primaryMenu representa os destinos de primeiro nível; navigationEntries inclui filhos de grupos fechados no DOM e não deve ser contado como menu visível.
 
+## Fechamento operacional
+
+A correção de voz daPR346 foi publicada no SHAeb1a1ed6a664a8305927136c0293db9033f7f898. CI da fontec3ff6c1527a4c2b06ee23e2d6d91abc664198649 aprovado na tentativa2 (31jobs); CI/deploy canônico48727966780 aprovado (32jobs). A integração preserva a implementação qualificada e inclui os commits independentes anteriores de staging. Versões finais e retirada das réplicas antigas conferidas em voice-deployment-final.json; CI em voice-ci-final.json e voice-canonical-ci-final.json. O primeiro timeout de asset de fonte permanece documentado, sem relaxamento de fontes, asserts ou limites. A tentativa48720507448/8f passou nos31testes e nas três conferências de plano zero, mas falhou no boot do gateway; essa execução não foi usada como publicação aprovada. A correção de caminho padrão publicada pela outra frente naPR349 foi integrada, passou em91testes/512asserts e teve boot real conferido na substituta final. A execução48716113183/f3b foi cancelada antes do fechamento e não foi contada como aprovação; o recibo canônico final identifica a substituta concluída com sucesso. Não houve nova migração no ajuste de importação. A conferência autenticada F/I anterior cobre o produto principal; o ajuste puro tem equivalência de fonte, testes de voz/foco, grafo Next e remedição próprios, sem alegar nova sessão autenticada depois dele. A reconciliação operacional dos11startCommands já declarados no manifesto SIGTERM foi verificada por hashes de configuração e27pares de deployment preservados; nenhum serviço foi publicado antecipadamente. O plano novo do pipeline confirmou os deltas zerados antes da publicação; guardas e fonte não foram alterados por essa operação. Prova em staging-start-command-reconciliation.json.
+
+[Pipeline canônico final](https://github.com/informach/sistema-zero/actions/runs/48727966780). A sincronização local é conferida separadamente ao terminar a integração documental; não se alterou o checkout ativo de outra frente.
+
 ## Veredicto
 
-Claim: implementação revisada e publicada; navegação autenticada e preservação comercial conferidas; correção do carregamento inicial qualificada; CI e publicação da correção pendentes.
-Command: CI12, CI/deploy canônico, navegação normal autorizada, leituras Railway e job comercial readonly vinculados acima.
-Exit code: CI12 SUCCESS, CI/deploy SUCCESS, comercial SUCCESS; comparação original e remedição SUCCESS/48medições cada; CI final da correção em execução.
-Warnings: limites por licença/dados e limites estatísticos descritos acima; comparação histórica usa outro perfil.
-Errors: nenhum achado de código aberto; cancelamentos/picos/outlier preservados; gates globais ainda em execução.
-Verdict: IN_PROGRESS até concluir CI, integrar/publicar a correção e consolidar o relatório final.
+Claim: lotes1–9 concluídos; implementação e correção de carregamento revisadas, qualificadas e publicadas em staging.
+Command: CIs, deploy canônico, leituras Railway, testes dirigidos, comparações equivalentes, QA autenticada e job comercial readonly vinculados acima.
+Exit code: gates do código e publicação SUCCESS; verificações locais de evidência, JSON, formatação e diff aprovadas.
+Warnings: limites por licença/dados e limites estatísticos descritos acima; matriz7faixas não equivale a sete sessões reais, e voz audível não foi certificada.
+Errors: nenhum achado aberto; cancelamentos, picos e outliers mantidos nos dados.
+Verdict: PASS para o escopo acordado, exclusivamente staging.

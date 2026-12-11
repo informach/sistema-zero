@@ -456,3 +456,34 @@ O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à
 O CI562719/48711186135 passou nas verificações, mas o job de publicação149759845056 recusou as11 alterações de `deploy.startCommand` do F43 no conciliador restrito a build. O apply comum também não pode antecipar o Auth; não afrouxar esses portões. Acrescentada projeção própria de partida com destino exato do manifesto, leitura estável, patch parcial único `skipDeploys`, confirmação sem reenvio e reconferência; planos frescos entre fases. Transporte e IDs comuns centralizados. Focais118/948 aprovados; conferência readonly do plano real, gates completos e rollout pendentes. Recibo: docs/qa/familia-partida-configuracao-20261211.md.
 
 Conferência real F41 em4b66, Kids/Members SUCCESS com antecessores REMOVED: projeto novo de QA salvo/renomeado/reaberto pela interface; `seal/commit`200, status «Guardado na sua conta». Cache normal do aparelho conservado; recuperação sem cache ainda não exercitada. Três amostras de abertura do mesmo projeto mostraram os13 itens da paleta em571/468/496ms, mediana496ms, antes da nova onda. Protocolo e limites em docs/qa/familia-studio-ticket-20261210.md na branch de continuidade; recolher na integração final.
+
+
+### F45 — leitura em lote fazia consultas por conversa (em qualificação)
+
+Perfil real em PostgreSQL descartável: lotes1/10/50 faziam18/108/508 SQL.
+Duas correções isoladas: dono escolar na leitura conjunta; mensagens, watermarks e
+gravando cortes em um comando atômico. Resultado15/69/309 SQL, hashes dos recibos
+normalizados iguais nas três versões. Negativas48742237698 e48745013485; positivas
+48742797422 e48745820203, com41 regressões SQL aprovadas. Ordenação, microssegundos,
+watermarks monotônicos, travas, validade e recusa de lote escolar misto preservados.
+Detalhes e limites estatísticos em docs/qa/familia-conversas-desempenho-20261211.md.
+
+A revisão72f13 passou nos testes globais e iniciou o deploy oficial48734254266.
+Members5fc08858/72f13 ficouSUCCESS; a anterior740c82fa/eb1a foiREMOVED e registrou
+app.shutdown comSIGTERM e app.stopped em08:24:43,162UTC, observados no RailQL.
+Isso prova encerramento da aplicação nessa troca; não inventa código de saída do container.
+Auth e aplicativos seguem sendo acompanhados até o término da onda. A atualização
+concorrente8b757b/PR348 só acrescentou recibos e fechamento do escopo Kids, preservada
+por merge; não conclui esta revisão integral nem F08/F17.
+
+
+### F46 — snapshot antigo sobrescreve lease de outra réplica (em qualificação)
+
+O job SQL da frente de continuidade encontrou dois claims da mesma operação.
+Reprodução isolada real48746522564/b7a614: uma barreira de SELECT fixa o snapshot
+antes de outro worker publicar o lease; o upsert antigo o sobrescreveu. CAS agora
+reconfere o lease vigente, estado, vencimento, contador e finalização e retorna
+as tentativas efetivamente gravadas. Seleção seguinte é fresca, limitada e exclui
+candidatos disputados. GREEN isolado e cadeia em48747391305/622391; transplante
+independente para a árvore geral em qualificação, sem publicar F08/F17 ou migrations.
+Detalhes: docs/qa/familia-agendamento-concorrente-20261211.md.
