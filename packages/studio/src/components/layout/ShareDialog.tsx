@@ -1,4 +1,5 @@
 import { aiQuotaScopeOf, isAiQuotaError } from '@sistemazero/core/ai-credits'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { ChangeEvent, JSX } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
@@ -108,6 +109,12 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  // A autoria do projeto no Arquiteto (prancha G4): o guia pede explicar decisões e creditar.
+  const autoria = useCreatorPresentation()?.band === 'arquiteto'
+  const [decision, setDecision] = useState('')
+  const [nextTest, setNextTest] = useState('')
+  const [credits, setCredits] = useState('')
+  const [zappy, setZappy] = useState<'' | 'nenhuma' | 'ideias' | 'codigo'>('')
   const [generating, setGenerating] = useState(false)
   const [aiUses, setAiUses] = useState(0)
   // Teto de IA da CONTA atingido (o host lança AI_QUOTA_EXCEEDED): esconde o
@@ -421,6 +428,16 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           ? { challengeKey: adapter.challenge.key }
           : {}),
         ...(wallForPublish ? { wall: wallForPublish } : {}),
+        ...(autoria && (decision.trim() || nextTest.trim() || credits.trim() || zappy)
+          ? {
+              authorship: {
+                ...(decision.trim() ? { decision: decision.trim().slice(0, 400) } : {}),
+                ...(nextTest.trim() ? { nextTest: nextTest.trim().slice(0, 400) } : {}),
+                ...(credits.trim() ? { credits: credits.trim().slice(0, 400) } : {}),
+                ...(zappy ? { zappy } : {}),
+              },
+            }
+          : {}),
       }
       const identity = JSON.stringify(input)
       if (pendingPublish.current?.lifetime !== lifecycle.current) pendingPublish.current = null
@@ -781,6 +798,45 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               </p>
             ) : null}
           </label>
+
+          {autoria ? (
+            <fieldset className="space-y-3" disabled={publishing}>
+              <legend className="mb-1 font-medium text-sz-fg-soft text-xs">
+                Sobre o seu projeto
+              </legend>
+              {(
+                [
+                  ['O que você decidiu e por quê', decision, setDecision],
+                  ['O que ainda quer testar', nextTest, setNextTest],
+                  ['Créditos e referências', credits, setCredits],
+                ] as const
+              ).map(([rotulo, valor, mudar]) => (
+                <label key={rotulo} className="block">
+                  <span className="mb-1 block text-sz-fg-soft text-xs">{rotulo}</span>
+                  <textarea
+                    value={valor}
+                    maxLength={400}
+                    rows={2}
+                    onChange={(e) => mudar(e.target.value)}
+                    className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
+                  />
+                </label>
+              ))}
+              <label className="block">
+                <span className="mb-1 block text-sz-fg-soft text-xs">Teve ajuda do Zappy?</span>
+                <select
+                  value={zappy}
+                  onChange={(e) => setZappy(e.target.value as typeof zappy)}
+                  className="w-full rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
+                >
+                  <option value="">Escolha</option>
+                  <option value="nenhuma">Não</option>
+                  <option value="ideias">Sim, com ideias e perguntas</option>
+                  <option value="codigo">Sim, com um trecho de código que eu adaptei</option>
+                </select>
+              </label>
+            </fieldset>
+          ) : null}
 
           {/* Capa */}
           <div className="space-y-2">

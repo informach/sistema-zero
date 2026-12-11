@@ -88,8 +88,11 @@ export function useStudioShare(
         requestId,
         asNewPost,
         wall,
+        authorship,
       }) {
         const form = new FormData()
+        // A autoria do projeto (Arquiteto): o BFF confere o formato e o hub saneia.
+        if (authorship) form.set('authorship', JSON.stringify(authorship))
         if (asNewPost) form.set('asNewPost', '1')
         // O mural escolhido (lote 17): só quando o diálogo tem escolha; ausente = o de sempre.
         if (wall) form.set('wall', wall)

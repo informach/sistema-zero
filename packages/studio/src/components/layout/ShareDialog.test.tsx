@@ -317,6 +317,44 @@ describe('ShareDialog', () => {
     expect(pubArg(adapter)?.description).toBe('Um jogo de nave que desvia de asteroides.')
   })
 
+  it('no Arquiteto a autoria (decisão, créditos, ajuda do Zappy) vai com a publicação', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    seedProject()
+    const adapter = makeAdapter()
+    render(
+      <CreatorPresentationProvider value={{ band: 'arquiteto' } as never}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </CreatorPresentationProvider>,
+    )
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    fireEvent.change(screen.getByLabelText('O que você decidiu e por quê'), {
+      target: { value: ' Pulo por tempo: passou nos três casos. ' },
+    })
+    fireEvent.change(screen.getByLabelText('Créditos e referências'), {
+      target: { value: 'Sons do Zappy' },
+    })
+    fireEvent.change(screen.getByLabelText('Teve ajuda do Zappy?'), {
+      target: { value: 'ideias' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    const publicar = () => screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement
+    await waitFor(() => expect(publicar().disabled).toBe(false))
+    fireEvent.click(publicar())
+    await screen.findByText('Ver no Mural')
+    expect(pubArg(adapter)?.authorship).toEqual({
+      decision: 'Pulo por tempo: passou nos três casos.',
+      credits: 'Sons do Zappy',
+      zappy: 'ideias',
+    })
+  })
+
+  it('fora do Arquiteto o diálogo não pede autoria', async () => {
+    seedProject()
+    render(<ShareDialog open onClose={() => {}} adapter={makeAdapter()} />)
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    expect(screen.queryByLabelText('O que você decidiu e por quê') === null).toBe(true)
+  })
+
   it('com onPublished, fecha e deixa o host comemorar; com showPublishedScreen, mostra o link', async () => {
     for (const showPublishedScreen of [false, true]) {
       seedProject()

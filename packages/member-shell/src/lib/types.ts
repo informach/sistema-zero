@@ -1988,6 +1988,11 @@ export interface HubResolvedAttachment {
 }
 
 export interface HubThreadView {
+  /**
+   * A autoria do projeto publicado (proposta visual do Arquiteto): o que a criança decidiu, o que
+   * quer testar, os créditos e a ajuda do Zappy. Opcional: posts antigos e hub anterior.
+   */
+  authorship?: import('./showcase-authorship').ShowcaseAuthorship | null
   id: string
   version: number
   channelId: string

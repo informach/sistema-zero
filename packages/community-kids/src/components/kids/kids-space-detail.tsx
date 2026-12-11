@@ -537,6 +537,7 @@ export function ThreadDetail({
           ) : null}
         </p>
         <div className="lesson-prose">{threadBody}</div>
+        {isWall && thread.authorship ? <Autoria autoria={thread.authorship} /> : null}
         {/* Card "Jogar": no Mural (vitrine) OU numa conversa do Clube que referencia um
             jogo ("Mostrar meu jogo no Clube") — o hub garante que o playId é visível. */}
         {thread.playId ? (
@@ -621,5 +622,35 @@ export function ThreadDetail({
         </div>
       )}
     </div>
+  )
+}
+
+const AJUDA_DO_ZAPPY = {
+  nenhuma: 'Sem ajuda do Zappy',
+  ideias: 'Teve ajuda do Zappy com ideias e perguntas',
+  codigo: 'Teve ajuda do Zappy com um trecho de código, adaptado pelo autor',
+} as const
+
+/** O que o autor contou na publicação (texto da criança, sem marcação; o React escapa). */
+function Autoria({ autoria }: { autoria: NonNullable<HubThreadView['authorship']> }) {
+  const linhas = [
+    ['O que decidiu e por quê', autoria.decision],
+    ['O que ainda quer testar', autoria.nextTest],
+    ['Créditos e referências', autoria.credits],
+  ] as const
+  return (
+    <section
+      aria-label="Sobre o projeto"
+      className="flex flex-col gap-2 rounded-2xl bg-(--chao-alt) p-4 text-sm"
+    >
+      {linhas.map(([rotulo, texto]) =>
+        texto ? (
+          <p key={rotulo} className="break-words">
+            <b className="font-extrabold">{rotulo}:</b> {texto}
+          </p>
+        ) : null,
+      )}
+      {autoria.zappy ? <p className="font-bold">{AJUDA_DO_ZAPPY[autoria.zappy]}</p> : null}
+    </section>
   )
 }

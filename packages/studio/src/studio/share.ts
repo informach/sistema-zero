@@ -75,6 +75,16 @@ export interface StudioSharePublishInput {
   /** "Publicar como jogo novo": cria outro post em vez de atualizar o que o projeto tem. */
   asNewPost?: boolean
   /**
+   * A autoria do projeto (proposta visual do Arquiteto, prancha G4): o que decidiu e por quê, o
+   * que ainda quer testar, os créditos e a ajuda do Zappy. Só vai quando a criança escreveu algo.
+   */
+  authorship?: {
+    decision?: string
+    nextTest?: string
+    credits?: string
+    zappy?: 'nenhuma' | 'ideias' | 'codigo'
+  }
+  /**
    * O mural escolhido (o `id` de um {@link StudioShareWall}), só quando o host passa
    * `walls` e há escolha a fazer. Ausente = o mural de sempre do host (o Mural dos Criadores).
    */

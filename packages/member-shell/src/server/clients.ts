@@ -2250,6 +2250,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix no card (cosmético). */
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio', { method: 'POST', body })
     },
@@ -2276,6 +2278,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       sourceProjectId?: string | null
       asNewPost?: boolean
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone', {
         method: 'POST',
@@ -2293,6 +2297,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       playId: string
       clientIdempotencyKey: string
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio/update', {
         method: 'POST',
@@ -2311,6 +2317,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       sourceProjectId?: string | null
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone/update', {
         method: 'POST',

@@ -48,6 +48,7 @@ import { getEnv } from '../lib/env'
 import { UGC_IMAGE_INPUT_MIME } from '../lib/hub-attachments'
 import { readWallFromForm, wallUrl } from '../lib/kids-walls'
 import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
+import { parseShowcaseAuthorship } from '../lib/showcase-authorship'
 import { showcaseFailureBody } from '../lib/showcase-failure'
 import { verifyCleanupSignature, verifyReservationCleanupSignature } from '../lib/studio-cleanup'
 import { isPrivilegedRole } from '../lib/studio-tier'
@@ -893,6 +894,7 @@ export function createStudioRoutes(deps: {
       const blockId = String(form.get('blockId') ?? '')
       const clientIdempotencyKey = String(form.get('clientIdempotencyKey') ?? '')
       const description = String(form.get('description') ?? '').trim()
+      const authorship = parseShowcaseAuthorship(form.get('authorship'))
       if (!UUID_RE.test(lessonId) || !UUID_RE.test(blockId)) return invalid()
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
@@ -1027,6 +1029,7 @@ export function createStudioRoutes(deps: {
               playId: preparation.playId,
               clientIdempotencyKey,
               studioMeta,
+              ...(authorship ? { authorship } : {}),
             }),
         })
       }
@@ -1167,6 +1170,7 @@ export function createStudioRoutes(deps: {
         playId,
         clientIdempotencyKey,
         studioMeta,
+        ...(authorship ? { authorship } : {}),
       })
       if (r.status !== 200 || !r.body) {
         return NextResponse.json(showcaseFailureBody(r.body, 'SHOWCASE_FAILED'), {
@@ -1251,6 +1255,7 @@ export function createStudioRoutes(deps: {
       const title = String(form.get('title') ?? '').trim()
       const description = String(form.get('description') ?? '').trim()
       const clientIdempotencyKey = String(form.get('clientIdempotencyKey') ?? '')
+      const authorship = parseShowcaseAuthorship(form.get('authorship'))
       if (!UUID_RE.test(clientIdempotencyKey)) return invalid()
       if (title.length < 1 || title.length > 200) return invalid()
       if (description.length < 1 || description.length > 280) return invalid()
@@ -1425,6 +1430,7 @@ export function createStudioRoutes(deps: {
               clientIdempotencyKey,
               ...(sourceProjectId ? { sourceProjectId } : {}),
               studioMeta,
+              ...(authorship ? { authorship } : {}),
             }),
         })
       }
@@ -1576,6 +1582,7 @@ export function createStudioRoutes(deps: {
         clientIdempotencyKey,
         challengeKey: liveSnapshot ? null : wallChallenge,
         studioMeta,
+        ...(authorship ? { authorship } : {}),
         // A identidade do projeto vai também na finalização: é dela que o hub grava o
         // vínculo do post (sem isso, a próxima publicação criaria outro post).
         ...(sourceProjectId ? { sourceProjectId } : {}),
