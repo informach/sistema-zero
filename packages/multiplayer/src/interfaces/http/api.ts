@@ -264,7 +264,8 @@ export function createHttpApi(deps: HttpApiDeps) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
         if (kind === 'invitations' && !requestId)
           return json(201, await service.issue(actor, roomId))
-        if (kind === 'admissions' && requestId && verdict)
+        // Só os dois verbos exatos: qualquer outra grafia não decide nada.
+        if (kind === 'admissions' && requestId && (verdict === 'approve' || verdict === 'deny'))
           return json(200, await service.decide(actor, roomId, requestId, verdict))
         return json(404, { error: { code: 'NOT_FOUND' } })
       }

@@ -63,6 +63,12 @@ export class InvitationService {
         .update(roomInvitations)
         .set({ revokedAt: now })
         .where(and(eq(roomInvitations.roomId, room.id), isNull(roomInvitations.revokedAt)))
+      // Os pedidos que ainda esperam, feitos pelo convite anterior, caem junto (código vazado não
+      // deixa pedido aprovável). Quem já foi aprovado segue: tirar alguém é a expulsão (5.3c).
+      await context.db
+        .update(admissionRequests)
+        .set({ status: 'revoked', decidedAt: now })
+        .where(and(eq(admissionRequests.roomId, room.id), eq(admissionRequests.status, 'pending')))
       const code = newInvitationCode()
       const id = randomUUID()
       const expiresAt = new Date(now.getTime() + INVITATION_IDLE_MS)
@@ -215,6 +221,7 @@ export class InvitationService {
     rawRequestId: string,
     decision: 'approve' | 'deny',
   ): Promise<AdmissionRequestView> {
+    if (decision !== 'approve' && decision !== 'deny') return refuse('RULES_INVALID')
     const roomId = this.roomIdOf(rawRoomId)
     const requestId = uuid.safeParse(rawRequestId)
     if (!requestId.success) return refuse('INVITE_INVALID')
@@ -235,6 +242,27 @@ export class InvitationService {
       if (!request) return refuse('INVITE_INVALID')
       // Decisão repetida devolve o resultado guardado; um pedido já fechado não muda.
       if (request.status !== 'pending') return this.view(request, room)
+      // O convite do pedido precisa valer ainda (girado ou vencido: o pedido cai).
+      const [invitation] = request.invitationId
+        ? await context.db
+            .select({ id: roomInvitations.id })
+            .from(roomInvitations)
+            .where(
+              and(
+                eq(roomInvitations.id, request.invitationId),
+                isNull(roomInvitations.revokedAt),
+                gt(roomInvitations.expiresAt, now),
+              ),
+            )
+        : []
+      if (!invitation) {
+        const [revoked] = await context.db
+          .update(admissionRequests)
+          .set({ status: 'revoked', decidedAt: now })
+          .where(and(eq(admissionRequests.id, request.id), eq(admissionRequests.status, 'pending')))
+          .returning()
+        return this.view(revoked ?? request, room)
+      }
       const approverAccountId = actor.accountId.toLowerCase()
       const values =
         decision === 'approve'
@@ -246,6 +274,8 @@ export class InvitationService {
                 JSON.stringify([
                   'mp.admission.host.v1',
                   room.id,
+                  room.generation,
+                  invitation.id,
                   request.id,
                   request.profileId,
                   actor.subjectId.toLowerCase(),
@@ -329,7 +359,8 @@ export class InvitationService {
   }
 
   private assertHost(actor: MultiplayerActor, room: Room) {
-    if (actor.subjectId.toLowerCase() !== room.hostProfileId) refuse('SPACE_FORBIDDEN')
+    // Quem não hospeda recebe o mesmo que uma sala que não existe: nada se aprende da sala.
+    if (actor.subjectId.toLowerCase() !== room.hostProfileId) refuse('INVITE_INVALID')
   }
 
   private roomIdOf(raw: string): string {

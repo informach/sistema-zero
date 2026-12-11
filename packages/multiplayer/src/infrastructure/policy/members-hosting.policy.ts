@@ -81,10 +81,11 @@ export class MembersHostingPolicy implements HostingPolicy {
     admitted: boolean
     now: Date
   }): Promise<HostingDecision> {
-    // Quem tem o pedido aprovado por quem hospeda entra com a decisão de participar de agora.
-    if (input.admitted && input.actor.subjectId.toLowerCase() !== input.room.hostProfileId)
-      return this.authorizeParticipation(input)
-    return this.deps.seats.authorizeSeat(input)
+    // Anfitrião e equipe (até a 5.5) entram como antes; quem tem o pedido aprovado por quem
+    // hospeda entra com a decisão de participar de agora.
+    const direct = await this.deps.seats.authorizeSeat(input)
+    if (direct.allowed || !input.admitted) return direct
+    return this.authorizeParticipation(input)
   }
 
   async authorizeParticipation(input: {

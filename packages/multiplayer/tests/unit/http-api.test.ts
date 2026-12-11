@@ -569,6 +569,11 @@ describe('HTTP dos convites (5.3a)', () => {
     expect((await send(handle, 'GET', `/v1/rooms/${ROOM}/invitations`)).status).toBe(405)
     expect((await send(handle, 'POST', `/v1/admissions/${REQUEST}`, {})).status).toBe(405)
     expect((await send(handle, 'GET', '/v1/invitations/request')).status).toBe(405)
+    // Outra grafia do verbo não decide nada (nem vira recusa).
+    for (const verb of ['Approve', 'DENY', 'aprovar'])
+      expect(
+        (await send(handle, 'POST', `/v1/rooms/${ROOM}/admissions/${REQUEST}/${verb}`, {})).status,
+      ).toBe(404)
     const headers = gateway()
     headers.delete('x-internal-token')
     expect(

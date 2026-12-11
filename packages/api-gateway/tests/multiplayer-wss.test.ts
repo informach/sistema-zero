@@ -1015,6 +1015,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
         `/multiplayer/v1/rooms/${room}/artifact`,
         `/multiplayer/v1/rooms/${room}/invitations`,
         `/multiplayer/v1/rooms/${room}/admissions`,
+        `/multiplayer/v1/rooms/${room}/admissions/${room}/approve`,
         '/multiplayer/v1/invitations/resolve',
         '/multiplayer/v1/invitations/request',
         `/multiplayer/v1/admissions/${room}`,

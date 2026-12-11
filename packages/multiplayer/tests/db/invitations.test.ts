@@ -129,7 +129,7 @@ dbTest('conhecer o convite não dá lugar: sem pedido aprovado, ninguém entra',
 
 dbTest('só quem hospeda gera o convite, e gerar outro revoga o anterior', async () => {
   const { invitations, host, room } = await setup()
-  expect(await refusalCode(invitations.issue(childOf(host), room.roomId))).toBe('SPACE_FORBIDDEN')
+  expect(await refusalCode(invitations.issue(childOf(host), room.roomId))).toBe('INVITE_INVALID')
   const first = await invitations.issue(host, room.roomId)
   const second = await invitations.issue(host, room.roomId)
   expect(first.invitation.code).not.toBe(second.invitation.code)
@@ -162,10 +162,12 @@ dbTest('a família pede, quem hospeda vê o nome e aprova, e a criança entra', 
   // Repetir o pedido devolve o mesmo pedido.
   expect((await invitations.request(child, invitation.code)).request.id).toBe(asked.request.id)
   // Só quem hospeda vê e decide.
-  expect(await refusalCode(invitations.pending(child, room.roomId))).toBe('SPACE_FORBIDDEN')
+  expect(await refusalCode(invitations.pending(child, room.roomId))).toBe('INVITE_INVALID')
   expect(
     await refusalCode(invitations.decide(child, room.roomId, asked.request.id, 'approve')),
-  ).toBe('SPACE_FORBIDDEN')
+  ).toBe('INVITE_INVALID')
+  // Uma sala que não existe responde igual a uma sala de outra pessoa.
+  expect(await refusalCode(invitations.pending(host, randomUUID()))).toBe('INVITE_INVALID')
   const pending = await invitations.pending(host, room.roomId)
   expect(pending.requests.map((item) => item.label)).toEqual(['Ana Júlia'])
   const approved = await invitations.decide(host, room.roomId, asked.request.id, 'approve')
@@ -227,6 +229,33 @@ dbTest('pedido recusado não entra; pedido esquecido vence em 10 minutos', async
   expect(
     (await invitations.decide(host, room.roomId, waiting.request.id, 'approve')).request.status,
   ).toBe('expired')
+})
+
+dbTest('gerar outro convite derruba os pedidos que esperavam pelo anterior', async () => {
+  const { invitations, host, room } = await setup()
+  const leaked = await invitations.issue(host, room.roomId)
+  const approved = childOf(host)
+  const kept = await invitations.request(approved, leaked.invitation.code)
+  await invitations.decide(host, room.roomId, kept.request.id, 'approve')
+  const waiting = childOf(host)
+  const asked = await invitations.request(waiting, leaked.invitation.code)
+  await invitations.issue(host, room.roomId)
+  // O pedido que esperava não é mais aprovável; quem já foi aprovado segue (tirar é expulsar).
+  expect((await invitations.status(waiting, asked.request.id)).request.status).toBe('revoked')
+  expect(
+    (await invitations.decide(host, room.roomId, asked.request.id, 'approve')).request.status,
+  ).toBe('revoked')
+  expect((await invitations.status(approved, kept.request.id)).request.status).toBe('approved')
+  // O código vazado também não serve para pedir.
+  expect(await refusalCode(invitations.request(childOf(host), leaked.invitation.code))).toBe(
+    'INVITE_INVALID',
+  )
+})
+
+dbTest('pedir com código inválido responde igual à consulta', async () => {
+  const { invitations, host } = await setup()
+  for (const code of ['curto', 'a'.repeat(43), 42, null])
+    expect(await refusalCode(invitations.request(childOf(host), code))).toBe('INVITE_INVALID')
 })
 
 dbTest('no máximo oito pedidos esperando por sala', async () => {
