@@ -24,5 +24,7 @@ novo prazo. Os mesmos recibos e verificações de finalização continuam obriga
 
 A correção622391 passou na reprodução isolada e na cadeia SQL no
 run48747391305, na frente de continuidade. Foi transplantada com seu teste para a
-integração geral sem trazer F08/F17 ou migrações. A qualificação nesta árvore e os
-gates globais ainda estão em andamento.
+integração geral sem trazer F08/F17 ou migrações. Nesta árvore, e6f093/run48749052395
+passou os sete cenários de agendamento,37 asserções,5,08s, e os tipos completos do
+Auth. O workflow dirigido foi retirado após a coleta. Gates globais e publicação
+da correção continuam necessários.
