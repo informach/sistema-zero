@@ -106,6 +106,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  * resposta do Members, a pessoa sai neste prazo (a chave dos pais nunca fica sem prazo).
  */
 const SEAT_PROOF_MS = 15 * 60_000
+/** Lugar sem pedido (equipe, quem entrou sem convite): confere só o bloqueio, de minuto em minuto. */
+const EXEMPT_SEAT_RECHECK_MS = 60_000
 
 const identityOf = (seat: { profileId: string; seatEpoch: number }) =>
   `${seat.profileId}:${seat.seatEpoch}`
@@ -884,7 +886,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       if (this.#ending || this.#seatRights.get(profileId) !== watch) return
       if (result.kind === 'exempt') {
-        this.#seatRights.delete(profileId)
+        // Sem pedido a conferir: segue só a conferência do bloqueio (expulsão com aviso perdido).
+        watch.settle({ accessEnd: null, recheckAt: new Date(wallClock() + EXEMPT_SEAT_RECHECK_MS) })
         return
       }
       if (result.kind === 'denied') {
@@ -999,9 +1002,25 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#seatRights.delete(profileId)
       const binding = this.#bindings.get(profileId)
       if (!binding) return false
-      if (this.#bySession.has(binding.client.sessionId)) this.#refuse(binding.client, code)
-      binding.consented = true
-      binding.client.leave(ROOM_CLOSE_CODES.ended)
+      if (this.#bySession.has(binding.client.sessionId)) {
+        this.#refuse(binding.client, code)
+        binding.consented = true
+        binding.client.leave(ROOM_CLOSE_CODES.ended)
+        return true
+      }
+      // Caída (esperando reconexão): a saída não passa pelo onLeave; solta o lugar aqui, no kernel
+      // e no banco, para ela não segurar a vaga até o prazo de reconexão vencer.
+      const runtime = this.#runtime
+      this.#bindings.delete(profileId)
+      if (runtime) {
+        const slot = binding.seat.slot as PlayerSlot
+        if (runtime.authority.occupant(slot) === binding.identity) {
+          this.#ready.delete(slot)
+          runtime.authority.leave(slot)
+        }
+      }
+      this.#broadcastInfo()
+      await this.#persist({ kind: 'left', profileId, connection: binding.seat.connection })
       return true
     }
 

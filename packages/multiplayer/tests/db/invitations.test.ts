@@ -298,6 +298,12 @@ dbTest(
     expect(seat?.status).toBe('left')
     expect((await invitations.status(child, asked.request.id)).request.status).toBe('revoked')
     expect(await invitations.blocked(room.roomId, child.subjectId)).toBe(true)
+    // A vigia do lugar a tira mesmo que o aviso à sala se perca.
+    expect(await invitations.seatStanding(room.roomId, child.subjectId)).toEqual({
+      state: 'removed',
+    })
+    // Quem hospeda e quem entrou sem pedido ficam isentos da pergunta ao Members.
+    expect(await invitations.seatStanding(room.roomId, host.subjectId)).toEqual({ state: 'exempt' })
     // Não reserva de novo, o código antigo não vale e nem com o convite novo ela pede.
     expect(
       await refusalCode(

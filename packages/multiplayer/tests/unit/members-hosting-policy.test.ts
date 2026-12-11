@@ -344,9 +344,13 @@ describe('reconferência por lugar (5.3c)', () => {
   } as unknown as OpenedRoom
   const participant = { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' as const }
 
+  type Standing =
+    | { state: 'removed' }
+    | { state: 'exempt' }
+    | { state: 'participant'; participant: typeof participant }
   function seats(
     decision: HostingDecision | Error,
-    who: typeof participant | null | Error = participant,
+    who: Standing | Error = { state: 'participant', participant },
   ) {
     return new RoomRightsService({
       policy: {
@@ -365,7 +369,7 @@ describe('reconferência por lugar (5.3c)', () => {
         },
       },
       participants: {
-        async approvedParticipant(roomId, profileId) {
+        async seatStanding(roomId, profileId) {
           expect([roomId, profileId]).toEqual([OTHER, PROFILE])
           if (who instanceof Error) throw who
           return who
@@ -389,9 +393,15 @@ describe('reconferência por lugar (5.3c)', () => {
   })
 
   test('sem pedido aprovado (anfitrião, equipe) o lugar fica fora da reconferência', async () => {
-    expect(await seats(new Error('não pergunta'), null).recheckSeat(opened, PROFILE)).toEqual({
-      kind: 'exempt',
-    })
+    expect(
+      await seats(new Error('não pergunta'), { state: 'exempt' }).recheckSeat(opened, PROFILE),
+    ).toEqual({ kind: 'exempt' })
+  })
+
+  test('quem foi expulso sai pela vigia, mesmo que o aviso da expulsão não tenha chegado', async () => {
+    expect(
+      await seats(new Error('não pergunta'), { state: 'removed' }).recheckSeat(opened, PROFILE),
+    ).toEqual({ kind: 'denied', code: 'SPACE_FORBIDDEN' })
   })
 
   test('a chave dos pais desligada tira a pessoa com o código; prazo vencido também', async () => {

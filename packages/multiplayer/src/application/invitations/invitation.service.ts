@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   ADMISSION_REQUEST_TTL_MS,
   type AdmissionRequestView,
@@ -29,6 +30,7 @@ import {
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 
+const TEAM = new Set<string>(TEAM_ROLES)
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex')
 const uuid = z.uuid()
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
@@ -163,6 +165,7 @@ export class InvitationService {
           displayLabel: labelOf(actor),
           participantAccountId: actor.accountId.toLowerCase(),
           participantAudience: actor.edge?.['x-auth-kids-context'] !== undefined ? 'kids' : 'adult',
+          participantTeam: TEAM.has(actor.role),
           createdAt: at,
           expiresAt: new Date(at.getTime() + ADMISSION_REQUEST_TTL_MS),
         })
@@ -352,29 +355,48 @@ export class InvitationService {
   }
 
   /**
-   * Quem entrou nesta sala por pedido aprovado, com a conta e o público gravados no pedido (a
-   * reconferência por lugar, 5.3c). `null`: entrou sem pedido (anfitrião, equipe) ou pedido antigo.
+   * A situação de quem ocupa um lugar (reconferência por lugar, 5.3c):
+   * - `removed`: foi expulsa desta sala (o aviso à sala pode ter se perdido; a vigia a tira);
+   * - `participant`: entrou por pedido aprovado e não é da equipe (pergunta ao Members pela conta e
+   *   pelo público gravados no pedido);
+   * - `exempt`: anfitrião, equipe ou quem entrou sem pedido (só confere de novo o bloqueio).
    */
-  async approvedParticipant(
+  async seatStanding(
     roomId: string,
     profileId: string,
-  ): Promise<{ accountId: string; profileId: string; audience: 'kids' | 'adult' } | null> {
+  ): Promise<
+    | { state: 'removed' }
+    | { state: 'exempt' }
+    | {
+        state: 'participant'
+        participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+      }
+  > {
+    const room = roomId.toLowerCase()
+    const person = profileId.toLowerCase()
+    if (await this.blocked(room, person)) return { state: 'removed' }
     const [row] = await this.deps.db
       .select({
         accountId: admissionRequests.participantAccountId,
         audience: admissionRequests.participantAudience,
+        team: admissionRequests.participantTeam,
       })
       .from(admissionRequests)
       .where(
         and(
-          eq(admissionRequests.roomId, roomId.toLowerCase()),
-          eq(admissionRequests.profileId, profileId.toLowerCase()),
+          eq(admissionRequests.roomId, room),
+          eq(admissionRequests.profileId, person),
           eq(admissionRequests.status, 'approved'),
         ),
       )
       .limit(1)
-    if (!row?.accountId || !row.audience) return null
-    return { accountId: row.accountId, profileId: profileId.toLowerCase(), audience: row.audience }
+    if (!row || row.team) return { state: 'exempt' }
+    // Pedido aprovado sem a identidade gravada: não dá para perguntar por ele; sai (nunca fica).
+    if (!row.accountId || !row.audience) return { state: 'removed' }
+    return {
+      state: 'participant',
+      participant: { accountId: row.accountId, profileId: person, audience: row.audience },
+    }
   }
 
   /** Esta pessoa foi expulsa desta sala? (o lugar recusa sem perguntar mais nada). */

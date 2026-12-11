@@ -85,6 +85,13 @@
       "when": 1797009343036,
       "tag": "0011_room_blocks_and_admission_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797029048844,
+      "tag": "0012_admission_participant_team",
+      "breakpoints": true
     }
   ]
 }

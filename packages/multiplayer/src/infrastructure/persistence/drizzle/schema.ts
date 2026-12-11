@@ -3,6 +3,7 @@ import { type SQL, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
+  boolean,
   check,
   foreignKey,
   index,
@@ -376,6 +377,8 @@ export const admissionRequests = multiplayer.table(
     /** Etapa 5.3c: a conta e o público de quem pediu (a sessão), para reconferir o lugar sem ela. */
     participantAccountId: uuid('participant_account_id'),
     participantAudience: text('participant_audience', { enum: ['kids', 'adult'] }),
+    /** A equipe (papel da sessão) entrou por pedido: a reconferência por lugar não a trata como criança. */
+    participantTeam: boolean('participant_team').notNull().default(false),
     createdAt: instant('created_at').notNull().defaultNow(),
     expiresAt: instant('expires_at').notNull(),
     decidedAt: instant('decided_at'),

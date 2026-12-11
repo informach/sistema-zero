@@ -1,0 +1,51 @@
+import { expect, test } from 'bun:test'
+import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
+
+// O roteador do Colyseus só repassa à API o que está em `ROOMS_HTTP_ROUTES`: uma rota da API fora
+// da tabela responde 404 no servidor de verdade, mesmo com o teste da API verde (6.4 e 5.3c).
+
+const ID = '2b7748bc-d3e3-4aff-bd94-3f514b53c44f'
+const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
+  ['GET', '/healthz'],
+  ['GET', '/readyz'],
+  ['POST', '/v1/rooms'],
+  ['POST', `/v1/rooms/${ID}/seats`],
+  ['POST', `/v1/rooms/${ID}/close`],
+  ['POST', `/v1/rooms/${ID}/connect`],
+  ['GET', `/v1/rooms/${ID}/artifact`],
+  ['POST', `/v1/rooms/${ID}/invitations`],
+  ['GET', `/v1/rooms/${ID}/admissions`],
+  ['POST', `/v1/rooms/${ID}/admissions/${ID}/approve`],
+  ['POST', `/v1/rooms/${ID}/admissions/${ID}/deny`],
+  ['POST', `/v1/rooms/${ID}/participants/${ID}/kick`],
+  ['POST', '/v1/invitations/resolve'],
+  ['POST', '/v1/invitations/request'],
+  ['GET', `/v1/admissions/${ID}`],
+  ['POST', '/internal/v1/socket-route'],
+  ['GET', '/internal/v1/node'],
+  ['POST', '/internal/v1/drain'],
+  ['POST', `/internal/v1/rooms/${ID}/recover`],
+  ['POST', `/internal/v1/rooms/${ID}/shutdown`],
+  ['POST', `/internal/v1/rooms/${ID}/remove`],
+]
+
+const matches = (pattern: string, path: string) =>
+  new RegExp(`^${pattern.replace(/:[A-Za-z]+/g, '[^/]+')}$`).test(path)
+
+test('cada rota que a API atende está na tabela do roteador, com o método certo', () => {
+  for (const [method, path] of SERVED)
+    expect({
+      method,
+      path,
+      routed: ROOMS_HTTP_ROUTES.some(([pattern, m]) => m === method && matches(pattern, path)),
+    }).toEqual({ method, path, routed: true })
+})
+
+test('a tabela não tem rota que a API não atende', () => {
+  for (const [pattern, method] of ROOMS_HTTP_ROUTES)
+    expect({
+      pattern,
+      method,
+      served: SERVED.some(([m, path]) => m === method && matches(pattern, path)),
+    }).toEqual({ pattern, method, served: true })
+})

@@ -192,12 +192,21 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/v1/rooms/:roomId/close', 'POST'],
   ['/v1/rooms/:roomId/connect', 'POST'],
   ['/v1/rooms/:roomId/artifact', 'GET'],
+  // Convites, pedidos e expulsão (Etapa 5.3).
+  ['/v1/rooms/:roomId/invitations', 'POST'],
+  ['/v1/rooms/:roomId/admissions', 'GET'],
+  ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
+  ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
+  ['/v1/invitations/resolve', 'POST'],
+  ['/v1/invitations/request', 'POST'],
+  ['/v1/admissions/:requestId', 'GET'],
   // Entre os nós do serviço e da borda (6.6), só com o token interno.
   ['/internal/v1/socket-route', 'POST'],
   ['/internal/v1/node', 'GET'],
   ['/internal/v1/drain', 'POST'],
   ['/internal/v1/rooms/:roomId/recover', 'POST'],
   ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
+  ['/internal/v1/rooms/:roomId/remove', 'POST'],
 ] as const)
 
 /**

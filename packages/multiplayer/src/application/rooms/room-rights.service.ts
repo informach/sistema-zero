@@ -1,5 +1,6 @@
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
+import type { InvitationService } from '../invitations/invitation.service'
 import type { OpenedRoom, RoomRuntimeStore } from './room-runtime.store'
 
 /** A reconferência de um lugar: `exempt` quando a pessoa não entrou por pedido (anfitrião, equipe). */
@@ -25,12 +26,7 @@ export class RoomRightsService {
       policy: Pick<HostingPolicy, 'authorizeContinuation' | 'authorizeParticipationContinuation'>
       store: Pick<RoomRuntimeStore, 'extendAccess'>
       /** Quem entrou por pedido aprovado (5.3c). Sem ele, nenhum lugar é reconferido. */
-      participants?: {
-        approvedParticipant(
-          roomId: string,
-          profileId: string,
-        ): Promise<{ accountId: string; profileId: string; audience: 'kids' | 'adult' } | null>
-      }
+      participants?: Pick<InvitationService, 'seatStanding'>
       clock: () => Date
     },
   ) {}
@@ -38,15 +34,17 @@ export class RoomRightsService {
   /** Pergunta de novo pela pessoa de um lugar (5.3c). Indisponível nunca vira permitido. */
   async recheckSeat(opened: OpenedRoom, profileId: string): Promise<SeatRightsRecheck> {
     if (!this.deps.participants) return { kind: 'exempt' }
-    let participant: Awaited<
-      ReturnType<NonNullable<typeof this.deps.participants>['approvedParticipant']>
-    >
+    let standing: Awaited<ReturnType<InvitationService['seatStanding']>>
     try {
-      participant = await this.deps.participants.approvedParticipant(opened.roomId, profileId)
+      standing = await this.deps.participants.seatStanding(opened.roomId, profileId)
     } catch {
       return { kind: 'unavailable' }
     }
-    if (!participant || participant.profileId === opened.hostProfileId) return { kind: 'exempt' }
+    // Expulsa desta sala: sai mesmo que o aviso da expulsão não tenha chegado à sala.
+    if (standing.state === 'removed') return { kind: 'denied', code: 'SPACE_FORBIDDEN' }
+    if (standing.state === 'exempt' || profileId.toLowerCase() === opened.hostProfileId)
+      return { kind: 'exempt' }
+    const participant = standing.participant
     const now = this.deps.clock()
     let decision: Awaited<ReturnType<HostingPolicy['authorizeParticipationContinuation']>>
     try {

@@ -270,7 +270,8 @@ export function createHttpApi(deps: HttpApiDeps) {
         const [, roomId, profileId] = kick as unknown as [string, string, string]
         const result = await service.kick(actor, roomId, profileId)
         // A sala aberta desconecta a pessoa (aqui ou no nó dono); o banco já a tirou e bloqueou.
-        const owner = deps.routing ? await deps.routing.owner(roomId) : null
+        // A expulsão já está gravada: falha ao achar o dono não vira erro (a vigia do lugar a tira).
+        const owner = deps.routing ? await deps.routing.owner(roomId).catch(() => null) : null
         await deps
           .onParticipantRemoved?.(
             roomId.toLowerCase(),
