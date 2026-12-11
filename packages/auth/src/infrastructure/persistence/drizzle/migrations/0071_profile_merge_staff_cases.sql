@@ -16,13 +16,13 @@ CREATE TABLE "auth"."profile_merge_staff_cases" (
 	"prepared_at" timestamp with time zone NOT NULL,
 	"expires_at" timestamp with time zone NOT NULL,
 	"confirmed_at" timestamp with time zone,
-	CONSTRAINT "profile_merge_staff_cases_policy_ck" CHECK ("auth"."profile_merge_staff_cases"."policy" = $1),
+	CONSTRAINT "profile_merge_staff_cases_policy_ck" CHECK ("auth"."profile_merge_staff_cases"."policy" = 'profile_merge_staff_revert_v1'),
 	CONSTRAINT "profile_merge_staff_cases_reason_ck" CHECK ("auth"."profile_merge_staff_cases"."reason" in ('dispute','recovery')),
-	CONSTRAINT "profile_merge_staff_cases_note_ck" CHECK (char_length(btrim("auth"."profile_merge_staff_cases"."note")) between 1 and 2000),
+	CONSTRAINT "profile_merge_staff_cases_note_ck" CHECK (char_length(btrim("auth"."profile_merge_staff_cases"."note")) between 10 and 2000),
 	CONSTRAINT "profile_merge_staff_cases_hashes_ck" CHECK ("auth"."profile_merge_staff_cases"."request_hash" ~ '^[a-f0-9]{64}$' and "auth"."profile_merge_staff_cases"."scope_hash" ~ '^[a-f0-9]{64}$' and "auth"."profile_merge_staff_cases"."inspection_hash" ~ '^[a-f0-9]{64}$'),
 	CONSTRAINT "profile_merge_staff_cases_reviewed_ck" CHECK (jsonb_typeof("auth"."profile_merge_staff_cases"."reviewed") = 'object' and pg_column_size("auth"."profile_merge_staff_cases"."reviewed") <= 65536),
 	CONSTRAINT "profile_merge_staff_cases_window_ck" CHECK ("auth"."profile_merge_staff_cases"."expires_at" > "auth"."profile_merge_staff_cases"."prepared_at" and "auth"."profile_merge_staff_cases"."expires_at" <= "auth"."profile_merge_staff_cases"."prepared_at" + interval '15 minutes'),
-	CONSTRAINT "profile_merge_staff_cases_state_ck" CHECK (("auth"."profile_merge_staff_cases"."state" = 'prepared' and "auth"."profile_merge_staff_cases"."confirmed_at" is null) or ("auth"."profile_merge_staff_cases"."state" = 'confirmed' and "auth"."profile_merge_staff_cases"."confirmed_at" >= "auth"."profile_merge_staff_cases"."prepared_at" and "auth"."profile_merge_staff_cases"."confirmed_at" < "auth"."profile_merge_staff_cases"."expires_at"))
+	CONSTRAINT "profile_merge_staff_cases_state_ck" CHECK (("auth"."profile_merge_staff_cases"."state" = 'prepared' and "auth"."profile_merge_staff_cases"."confirmed_at" is null) or ("auth"."profile_merge_staff_cases"."state" = 'confirmed' and "auth"."profile_merge_staff_cases"."confirmed_at" is not null and "auth"."profile_merge_staff_cases"."confirmed_at" >= "auth"."profile_merge_staff_cases"."prepared_at" and "auth"."profile_merge_staff_cases"."confirmed_at" < "auth"."profile_merge_staff_cases"."expires_at"))
 );
 --> statement-breakpoint
 ALTER TABLE "auth"."profile_merge_staff_cases" ADD CONSTRAINT "profile_merge_staff_cases_run_id_profile_merge_runs_id_fk" FOREIGN KEY ("run_id") REFERENCES "auth"."profile_merge_runs"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

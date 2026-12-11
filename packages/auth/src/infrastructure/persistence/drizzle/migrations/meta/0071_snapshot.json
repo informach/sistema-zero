@@ -1,5 +1,5 @@
 {
-  "id": "c905ecf9-a1a9-4c64-8822-d69e7d01c440",
+  "id": "2466d393-52ce-43e3-8ccd-70290fa50115",
   "prevId": "abdaec20-f323-4153-add0-dd6f298fb866",
   "version": "7",
   "dialect": "postgresql",
@@ -9578,7 +9578,7 @@
       "checkConstraints": {
         "profile_merge_staff_cases_policy_ck": {
           "name": "profile_merge_staff_cases_policy_ck",
-          "value": "\"auth\".\"profile_merge_staff_cases\".\"policy\" = $1"
+          "value": "\"auth\".\"profile_merge_staff_cases\".\"policy\" = 'profile_merge_staff_revert_v1'"
         },
         "profile_merge_staff_cases_reason_ck": {
           "name": "profile_merge_staff_cases_reason_ck",
@@ -9586,7 +9586,7 @@
         },
         "profile_merge_staff_cases_note_ck": {
           "name": "profile_merge_staff_cases_note_ck",
-          "value": "char_length(btrim(\"auth\".\"profile_merge_staff_cases\".\"note\")) between 1 and 2000"
+          "value": "char_length(btrim(\"auth\".\"profile_merge_staff_cases\".\"note\")) between 10 and 2000"
         },
         "profile_merge_staff_cases_hashes_ck": {
           "name": "profile_merge_staff_cases_hashes_ck",
@@ -9602,7 +9602,7 @@
         },
         "profile_merge_staff_cases_state_ck": {
           "name": "profile_merge_staff_cases_state_ck",
-          "value": "(\"auth\".\"profile_merge_staff_cases\".\"state\" = 'prepared' and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" is null) or (\"auth\".\"profile_merge_staff_cases\".\"state\" = 'confirmed' and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" >= \"auth\".\"profile_merge_staff_cases\".\"prepared_at\" and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" < \"auth\".\"profile_merge_staff_cases\".\"expires_at\")"
+          "value": "(\"auth\".\"profile_merge_staff_cases\".\"state\" = 'prepared' and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" is null) or (\"auth\".\"profile_merge_staff_cases\".\"state\" = 'confirmed' and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" is not null and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" >= \"auth\".\"profile_merge_staff_cases\".\"prepared_at\" and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" < \"auth\".\"profile_merge_staff_cases\".\"expires_at\")"
         }
       },
       "isRLSEnabled": false

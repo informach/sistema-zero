@@ -882,6 +882,30 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     expect((await merges.readForStaff(runId)).state).toBe('failed')
   })
 
+  test('banco recusa caso confirmado sem data mesmo fora do caminho da aplicação', async () => {
+    const { runId } = await failedMerge(),
+      operator = await staffActor()
+    const review = await merges.prepareStaffRevert(operator, runId, prepareRevert(runId))
+    const [row] = await conn.db
+      .select()
+      .from(profileMergeStaffCases)
+      .where(eq(profileMergeStaffCases.id, review.caseId))
+    if (!row) throw new Error('Conferência persistida ausente.')
+    const rejected = await failure(
+      conn.db.insert(profileMergeStaffCases).values({
+        ...row,
+        id: randomUUID(),
+        requestId: randomUUID(),
+        nonce: randomUUID(),
+        state: 'confirmed',
+        confirmedAt: null,
+      }),
+    )
+    expect(pgCode(rejected)).toBe('23514')
+    expect((await merges.readStaffRevert(operator, runId, review.caseId)).state).toBe('prepared')
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
   test('o arrendamento: um trabalhador por junção, e a falha solta com espera', async () => {
     const { student, target } = await takenPair()
     const runId = randomUUID()

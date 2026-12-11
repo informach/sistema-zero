@@ -3151,12 +3151,12 @@ export const profileMergeStaffCases = auth.table(
     index('profile_merge_staff_cases_run_idx').on(t.runId, t.preparedAt, t.id),
     check(
       'profile_merge_staff_cases_policy_ck',
-      sql`${t.policy} = ${PROFILE_MERGE_STAFF_CASE_POLICY}`,
+      sql`${t.policy} = 'profile_merge_staff_revert_v1'`,
     ),
     check('profile_merge_staff_cases_reason_ck', sql`${t.reason} in ('dispute','recovery')`),
     check(
       'profile_merge_staff_cases_note_ck',
-      sql`char_length(btrim(${t.note})) between 1 and 2000`,
+      sql`char_length(btrim(${t.note})) between 10 and 2000`,
     ),
     check(
       'profile_merge_staff_cases_hashes_ck',
@@ -3172,7 +3172,7 @@ export const profileMergeStaffCases = auth.table(
     ),
     check(
       'profile_merge_staff_cases_state_ck',
-      sql`(${t.state} = 'prepared' and ${t.confirmedAt} is null) or (${t.state} = 'confirmed' and ${t.confirmedAt} >= ${t.preparedAt} and ${t.confirmedAt} < ${t.expiresAt})`,
+      sql`(${t.state} = 'prepared' and ${t.confirmedAt} is null) or (${t.state} = 'confirmed' and ${t.confirmedAt} is not null and ${t.confirmedAt} >= ${t.preparedAt} and ${t.confirmedAt} < ${t.expiresAt})`,
     ),
   ],
 )
