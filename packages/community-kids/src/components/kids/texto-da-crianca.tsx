@@ -8,6 +8,7 @@ import {
   LessonLearnerNotesSchema,
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { type CSSProperties, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 
@@ -194,6 +195,7 @@ export function ContarNoFim({
   placeholder,
   botao = 'fx-botao--branco',
   estiloDoBotao,
+  frases,
 }: {
   titulo: string
   destino: DestinoDoTexto | null
@@ -207,6 +209,11 @@ export function ContarNoFim({
   placeholder?: string
   botao?: string
   estiloDoBotao?: CSSProperties
+  /**
+   * As frases prontas do "Escolher uma frase" (Explorador, prancha P7). Tocar numa frase a põe na
+   * caixa: a criança pode completar e guarda como o texto escrito (mesma rota, mesmo registro).
+   */
+  frases?: readonly string[]
 }) {
   const id = useId()
   const contado = useTextoDaCrianca({ destino, viewerId, inicial, reserva, aoGuardar })
@@ -226,6 +233,33 @@ export function ContarNoFim({
         onChange={(event) => contado.mudar(event.target.value)}
         className="w-full resize-none rounded-xl bg-(--sz-ground-alt) px-3 py-2.5 font-bold outline-none focus-visible:shadow-[inset_0_0_0_3px_var(--sz-action)]"
       />
+      {frases?.length ? (
+        <div role="group" aria-labelledby={`${id}-frases`} className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 id={`${id}-frases`} className="font-black text-base">
+              Ou escolha uma frase
+            </h3>
+            <ZappyOuvirButton
+              textos={frases}
+              rotulo="Ouvir as frases"
+              className="fx-ouvir min-h-11 px-3"
+            />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {frases.map((frase) => (
+              <button
+                key={frase}
+                type="button"
+                aria-pressed={contado.texto === frase}
+                onClick={() => contado.mudar(frase)}
+                className="fx-botao fx-botao--ex fx-botao--branco min-h-12 px-4 text-(--sz-ink) text-lg aria-pressed:bg-(--sz-action) aria-pressed:text-white"
+              >
+                {frase}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-center gap-3">
         {voz ? (
           <VoiceInputButton

@@ -5,6 +5,7 @@ import {
   ExploradorAulaTopo,
   ExploradorConte,
   ExploradorPlano,
+  FRASES_DO_EXPLORADOR,
   planoDaParte,
 } from '../src/components/kids/explorador/explorador-aula'
 
@@ -167,4 +168,61 @@ test('o "Conte o que você mudou" mostra o que já está na conta; sem perfil, n
     <ExploradorConte lessonId={AULA} viewerId={null} contexto="Aula" voz={false} />,
   )
   expect(semPerfil.queryByLabelText('Conte o que você mudou') === null).toBe(true)
+})
+
+test('"Escolher uma frase": a frase vai para a caixa, dá para completar e guarda como o texto', async () => {
+  const corpos: unknown[] = []
+  globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body))
+    corpos.push(body)
+    return Response.json({ note: { ...body, updatedAt: '2026-12-11T12:00:00.000Z' } })
+  }) as unknown as typeof fetch
+  const view = render(<ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />)
+  const grupo = view.getByRole('group', { name: 'Ou escolha uma frase' })
+  const frases = Array.from(grupo.querySelectorAll('button[aria-pressed]'))
+  expect(frases.map((botao) => botao.textContent)).toEqual([...FRASES_DO_EXPLORADOR])
+  // Curtas para 7–8 anos: cabem num botão só.
+  for (const frase of FRASES_DO_EXPLORADOR) expect(frase.length <= 24).toBe(true)
+
+  const caixa = view.getByLabelText('Conte o que você mudou') as HTMLTextAreaElement
+  fireEvent.click(view.getByRole('button', { name: 'Errei e descobri' }))
+  expect(caixa.value).toBe('Errei e descobri')
+  expect(view.getByRole('button', { name: 'Errei e descobri' }).getAttribute('aria-pressed')).toBe(
+    'true',
+  )
+  expect(view.getByRole('button', { name: 'Mudei o número' }).getAttribute('aria-pressed')).toBe(
+    'false',
+  )
+
+  // Completar a frase: ela deixa de estar marcada, e o texto completo é o que vai para a conta.
+  fireEvent.change(caixa, { target: { value: 'Errei e descobri que o gato vira.' } })
+  expect(view.getByRole('button', { name: 'Errei e descobri' }).getAttribute('aria-pressed')).toBe(
+    'false',
+  )
+  fireEvent.click(view.getByRole('button', { name: 'Guardar' }))
+  await waitFor(() => expect(view.getByRole('status').textContent).toBe('Guardado.'))
+  expect(corpos).toEqual([
+    {
+      kind: 'reflexao',
+      sectionId: null,
+      text: 'Errei e descobri que o gato vira.',
+      spoken: false,
+    },
+  ])
+})
+
+test('a frase escolhida sem completar também vai para a conta, igual ao texto escrito', async () => {
+  const corpos: unknown[] = []
+  globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body))
+    corpos.push(body)
+    return Response.json({ note: { ...body, updatedAt: '2026-12-11T12:00:00.000Z' } })
+  }) as unknown as typeof fetch
+  const view = render(<ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />)
+  fireEvent.click(view.getByRole('button', { name: 'Mudei o número' }))
+  fireEvent.click(view.getByRole('button', { name: 'Guardar' }))
+  await waitFor(() => expect(view.getByRole('status').textContent).toBe('Guardado.'))
+  expect(corpos).toEqual([
+    { kind: 'reflexao', sectionId: null, text: 'Mudei o número', spoken: false },
+  ])
 })
