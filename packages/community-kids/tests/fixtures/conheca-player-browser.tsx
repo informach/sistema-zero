@@ -42,7 +42,7 @@ const lesson: LessonDetailView = {
   ],
 }
 const execution: LearningExecutionAdapter = {
-  context: 'lesson',
+  context: 'recorded',
   progress: [],
   saveProgress: async (blockId, input) => {
     const result = {

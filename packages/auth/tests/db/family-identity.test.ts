@@ -5575,6 +5575,52 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect((await repository.read(request)).state).toBe('denied')
   })
 
+  test('sessão regular expõe autenticação factual somente no pedido explícito, inclusive desconhecida', async () => {
+    const f = await staffConversationFixture(),
+      request = { purpose: 'own_regular_session' as const, actor: f.actor },
+      inspected = { ...request, includeAuthentication: true as const },
+      repository = new DrizzleOwnRegularSessionRepository(current().db, () => now),
+      authenticatedAt = new Date(now.getTime() - 120000)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ authenticatedAt })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    expect(Object.keys(await repository.read(request)).includes('authentication')).toBe(false)
+    expect(await repository.read(inspected)).toMatchObject({
+      state: 'resolved',
+      request: inspected,
+      authentication: { authenticatedAt: authenticatedAt.toISOString(), passwordSet: true },
+    })
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ authenticatedAt: null })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    await current()
+      .db.update(users)
+      .set({ passwordSetAt: null })
+      .where(eq(users.id, f.actor.userId))
+    expect(await repository.read(inspected)).toMatchObject({
+      state: 'resolved',
+      authentication: { authenticatedAt: null, passwordSet: false },
+    })
+  })
+
+  test('sessão regular de conta recusa portador Escola e autenticação situada no futuro', async () => {
+    const f = await staffConversationFixture(),
+      request = { purpose: 'own_regular_session' as const, actor: f.actor },
+      repository = new DrizzleOwnRegularSessionRepository(current().db, () => now)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ app: 'escola' })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    expect((await repository.read(request)).state).toBe('denied')
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ app: 'familia', authenticatedAt: new Date(now.getTime() + 1000) })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    expect((await repository.read(request)).state).toBe('denied')
+  })
+
   test('sessão regular própria conserva o menor prazo do refresh e recusa resultado tardio', async () => {
     const f = await staffConversationFixture(),
       request = { purpose: 'own_regular_session' as const, actor: f.actor },
