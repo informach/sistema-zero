@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
+import { NumeroGrande } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
@@ -24,6 +25,7 @@ import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { PlatformPreferences } from '@/components/kids/platform-preferences'
 import { StreakProtection } from '@/components/kids/streak-protection'
 import { completedTracks } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
@@ -63,6 +65,8 @@ export default async function ProfilePage() {
   const band = platform.presentationBand
   const copy = kidsPageCopy(band)
   const young = band === 'faisca' || band === 'explorador'
+  // O Explorador vê o percurso aberto, em números grandes (proposta visual de 11/12/2026, prancha P11).
+  const explorador = bandVisual(band) === 'explorador'
   // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
   // O seletor confere com o servidor depois de montar (espelho de seis horas é POR APARELHO).
   const paletteEscolhida = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
@@ -143,6 +147,8 @@ export default async function ProfilePage() {
             />
             <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
           </>
+        ) : explorador ? (
+          <FaiscaCabecalho titulo="Meu espaço" fala={['Meu espaço', copy.space]} />
         ) : (
           <KidsPageHeader
             eyebrow="Meu espaço"
@@ -163,9 +169,46 @@ export default async function ProfilePage() {
           band={band}
           catalog={catalog}
         />
-        <details open={!young} className="kids-carta p-5">
-          <summary className="min-h-11 cursor-pointer font-bold">Meu percurso e conquistas</summary>
-          {gamification && band !== 'faisca' ? (
+        {explorador && gamification ? (
+          <section aria-labelledby="meu-percurso" className="flex flex-col gap-4">
+            <h2 id="meu-percurso" className="sz-display text-3xl">
+              Meu percurso
+            </h2>
+            <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
+              {showStreak ? (
+                <NumeroGrande
+                  tipo="dias"
+                  valor={String(gamification.streak.current)}
+                  rotulo={`dias seguidos · recorde ${gamification.streak.best}`}
+                />
+              ) : null}
+              <NumeroGrande tipo="xp" valor={gamification.xp.toLocaleString('pt-BR')} rotulo="XP" />
+              {gamification.coins ? (
+                <NumeroGrande
+                  tipo="moedas"
+                  valor={
+                    gamification.coins.unlimited
+                      ? '∞'
+                      : gamification.coins.balance.toLocaleString('pt-BR')
+                  }
+                  rotulo="moedas Zappy"
+                />
+              ) : null}
+              {tracks ? (
+                <NumeroGrande
+                  tipo="trilhas"
+                  valor={String(completed.length)}
+                  rotulo={completed.length === 1 ? 'trilha completa' : 'trilhas completas'}
+                />
+              ) : null}
+            </ul>
+          </section>
+        ) : null}
+        <details open={!young || explorador} className="kids-carta p-5">
+          <summary className="min-h-11 cursor-pointer font-bold">
+            {explorador ? 'Minhas medalhas e faixas' : 'Meu percurso e conquistas'}
+          </summary>
+          {gamification && band !== 'faisca' && !explorador ? (
             <ul
               aria-label="Meus números"
               className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"

@@ -11,6 +11,8 @@ interface TierInfo {
 
 /** As divisões, da primeira à última (a ordem do members). */
 const TIER_ORDER = ['bronze', 'prata', 'ouro', 'platina', 'diamante'] as const
+/** As divisões na ordem, para a fila do Explorador. */
+export const LEAGUE_TIERS = TIER_ORDER
 
 const TIER_INFO: Record<(typeof TIER_ORDER)[number], TierInfo> = {
   bronze: { labelPt: 'Bronze', emoji: '🥉', color: '#b8733a' },

@@ -1,18 +1,19 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
-import { Sparkles } from 'lucide-react'
+import { Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { CreatorWorks } from '@/components/kids/creator-works'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaFerramentas } from '@/components/kids/faisca/faisca-criar'
-import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { bandName } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsLine } from '@/lib/next-band-tools'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
@@ -59,14 +60,24 @@ export default async function CriarPage() {
     (band) => bandName(band, catalog),
     (product) => tools.find((tool) => tool.id === product)?.owned !== false,
   )
-  if (band === 'faisca') {
-    // O Criar da Faísca (proposta visual de 11/12/2026, prancha P7): blocos de cor por ferramenta.
-    const frases: Record<CreativeToolId, string> = {
-      pinta: 'Desenhar e pintar',
-      molda: 'Montar com formas',
-      'estudio-completo': 'Fazer o gato andar',
-      pensa: 'Guardar uma ideia',
-    }
+  const visual = bandVisual(band)
+  if (visual) {
+    // O Criar da Faísca (blocos de cor por ferramenta) e o do Explorador (cartões com a frase do que
+    // cada ferramenta faz, os atalhos por ferramenta e Nova criação): propostas visuais de 11/12/2026.
+    const frases: Record<CreativeToolId, string> =
+      visual === 'explorador'
+        ? {
+            pinta: 'Desenhe, copie e mude partes.',
+            molda: 'Monte peças em 3D e gire.',
+            'estudio-completo': 'Monte blocos e faça o jogo andar.',
+            pensa: 'Junte imagens e palavras do seu plano.',
+          }
+        : {
+            pinta: 'Desenhar e pintar',
+            molda: 'Montar com formas',
+            'estudio-completo': 'Fazer o gato andar',
+            pensa: 'Guardar uma ideia',
+          }
     const visiveis = ordered.filter(
       (tool) => tool.state === 'available' || tool.state === 'unavailable',
     )
@@ -78,9 +89,31 @@ export default async function CriarPage() {
             'Criar',
             ...visiveis.map((tool) => `${TOOL_SIGNATURE[tool.id].nome}: ${frases[tool.id]}.`),
           ]}
-          extra={<FaiscaApoios />}
+          extra={
+            visual === 'explorador' ? (
+              primeira ? (
+                <Link
+                  href={TOOL_SIGNATURE[primeira.id].href}
+                  prefetch={false}
+                  className="fx-botao fx-botao--ex"
+                  style={corDa('inicio')}
+                >
+                  <Plus className="size-6" aria-hidden />
+                  Nova criação
+                </Link>
+              ) : null
+            ) : (
+              <FaiscaApoios />
+            )
+          }
         />
+        {visual === 'explorador' ? (
+          <p className="-mt-4 font-bold text-(--sz-ink-muted) text-xl">
+            Escolha uma ferramenta, mude uma parte e teste.
+          </p>
+        ) : null}
         <FaiscaFerramentas
+          cartas={visual === 'explorador'}
           ferramentas={visiveis.map((tool) => ({
             id: tool.id,
             nome: TOOL_SIGNATURE[tool.id].nome,
@@ -92,6 +125,19 @@ export default async function CriarPage() {
                 : null,
           }))}
         />
+        {ordered.length && visual === 'explorador' ? (
+          <nav aria-label="Ir para as criações de" className="flex flex-wrap gap-2">
+            {ordered.filter(opens).map((tool) => (
+              <a
+                key={tool.id}
+                href={`#${tool.id}`}
+                className="fx-botao fx-botao--branco fx-botao--ex min-h-12 px-4 text-lg text-(--sz-ink)"
+              >
+                {TOOL_SIGNATURE[tool.id].nome}
+              </a>
+            ))}
+          </nav>
+        ) : null}
         {ordered.length ? (
           <div id="acervo" className="kids-carta p-5 md:p-7">
             <Suspense

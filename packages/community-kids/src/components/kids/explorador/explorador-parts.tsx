@@ -1,5 +1,5 @@
 import type { SectionProgressView } from '@sistemazero/core/learning'
-import { Check, Coins, Flame, Target, Trophy, Zap } from 'lucide-react'
+import { Check, Coins, Flame, Route, Target, Trophy, Zap } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
@@ -168,7 +168,10 @@ export function LigaCartao({ liga }: { liga: LeagueMeView | null }) {
   const acima = nextTier(liga.tier)
   const amistosa = liga.promotionCount === 0 && liga.relegationCount === 0
   return (
-    <ExploradorCarta titulo={`Liga ${info.labelPt}`} link={{ href: '/ranking', texto: 'Ver liga' }}>
+    <ExploradorCarta
+      titulo={`Liga ${info.labelPt}`}
+      link={{ href: '/ranking#liga', texto: 'Ver liga' }}
+    >
       <div className="flex items-center gap-4">
         <span
           aria-hidden
@@ -302,5 +305,44 @@ export function PartesDaAula({ partes }: { partes: readonly ParteDaAula[] }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+const NUMERO = {
+  dias: { Icone: Flame, cor: '#e8590c', fundo: '#ffe8d6', cheio: true },
+  xp: { Icone: Zap, cor: '#1b5cf3', fundo: '#e2ebff', cheio: true },
+  moedas: { Icone: Coins, cor: '#8a6100', fundo: '#fff3c4', cheio: false },
+  trilhas: { Icone: Route, cor: '#0b7a54', fundo: '#dcf0e4', cheio: false },
+} as const
+
+/** Um número grande do percurso (Meu espaço do Explorador), com a marca ao lado. */
+export function NumeroGrande({
+  tipo,
+  valor,
+  rotulo,
+}: {
+  tipo: keyof typeof NUMERO
+  valor: string
+  rotulo: string
+}) {
+  const { Icone, cor, fundo, cheio } = NUMERO[tipo]
+  return (
+    <li className="fx-carta flex items-center gap-4 p-4 md:p-5">
+      <span
+        aria-hidden
+        className="grid size-13 shrink-0 place-items-center rounded-2xl"
+        style={{ background: fundo, color: cor }}
+      >
+        <Icone
+          className="size-7"
+          fill={cheio ? 'currentColor' : 'none'}
+          strokeWidth={cheio ? 1.5 : 2}
+        />
+      </span>
+      <span className="flex flex-col">
+        <b className="sz-display text-3xl leading-none">{valor}</b>
+        <span className="mt-1 font-extrabold text-(--sz-ink-muted) text-sm">{rotulo}</span>
+      </span>
+    </li>
   )
 }
