@@ -1,7 +1,7 @@
 # CLAUDE.md — @sistemazero/members
 
 
-## Fontes Python privadas dos objetivos — candidata isolada (07/12)
+## Fontes Python privadas dos objetivos — candidata isolada (10/12)
 
 `application/studio/python-objective-references.ts` prepara o lease privado para a análise
 semântica. `captureLessonPythonObjectiveReferences` lê apenas entrada/solução associadas à parte,
@@ -10,7 +10,16 @@ A ausência legítima pode usar o projeto inicial capturado. `assertContext(sign
 conferir TODO o contexto fixado: permissão atual, estrutura, parte, workspace, critérios e
 baseline. Apenas conferir o acesso à aula não basta. A revisão escalar `isCurrent` no leitor
 Drizzle consulta só ID/revisão ativa; não recarrega gabaritos em cada transferência. O lease
-conserva dono (SHA da conta/perfil), finalidade, revisão e cópias privadas dos modelos.
+conserva dono, finalidade, revisão e cópias privadas dos modelos.
+
+O dono técnico vem exclusivamente de `domain/studio/python-check-owner.ts`, compartilhado
+pelo grader público, referências, análise e namespace. `accountId` é `string|null`, nunca
+opcional: null admite o perfil escolar sem fabricar uma conta familiar; ausência/identidade
+inválida é falha técnica antes da leitura privada/abertura de trabalho. As duas receitas de
+hash existentes no grader foram preservadas. Isso é correlação, NÃO autorização: as fachadas
+conservam o principal completo e os callbacks de permissão/revisão atuais. O dono continua
+sendo o perfil; o ID de sessão do crachá é só a chave local do projeto, em
+`domain/learning/lesson-project-viewer.ts`. Não usar a sessão como conta/dono do progresso.
 
 `PythonObjectiveSourceAnalysisService` recebe esse lease do host autorizado, captura projeto e
 critérios, admite um compilador ativo com análise em lote/grafo v2 pelo catálogo do host e
@@ -30,13 +39,20 @@ na preparação. Chamadores precisam retirar o atestado por `retire()` ao termin
 
 **Não é grader nem DTO público.** `batch`/`report` incluem metadados/grafo dos modelos privados
 para consumo interno: nunca serializar o resultado como resposta ao aluno. Este serviço ainda
-não está ligado ao `PythonProjectCheckerService`/progresso/recompensas. Faltam namespace/imports,
-coordenação com execução e demais consumidores antes de integrar/promover o motor completo.
+não está ligado ao `PythonProjectCheckerService`/progresso/recompensas. O coordenador privado
+`PythonObjectiveNamespaceService` já resolve módulos/imports/papéis e prepara sondas contra
+o SDK original, com atestado conjunto e retirada das sessões; permanece isolado do grader.
+Faltam a ponte para o pedido canônico de execução, coordenação e demais consumidores antes
+de integrar/promover o motor completo. Não tomar uma identidade resolvida como objetivo cumprido.
 `capturePythonObjectiveReferences` fornece a fronteira comum para autoria/missões/biblioteca;
 não significa que esses destinos já estejam integrados.
 
 Qualificação focal47786668510:17 testes,5 PostgreSQL reais, tipos Members e controle por mutação
-da cerca do SDK original. O mutador restaura o arquivo em `finally` e só roda no GitHub. Estado
+da cerca do SDK original (histórico). Lote de dono/perfil escolar502a359a98: focal48689809139,
+199 contratos e ciclo/tipos; referências48689809280,57 contratos/5 PostgreSQL/tipos; matriz
+48689807503,1209 funcionais e tipos dos cinco pacotes, aprovados. A prova histórica usa a fonte
+5204e92ea0 e exige a divergência exata do dono; restaura os quatro arquivos em `finally` e
+só roda no GitHub. Ela não muda código publicado nem reintroduz a lógica anterior. Estado
 completo e matriz: `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
 
 ## Dificuldade dentro de cada faixa (09/12/2026, sem migration)

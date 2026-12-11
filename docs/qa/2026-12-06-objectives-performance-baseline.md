@@ -1741,3 +1741,21 @@ de chunk nessa distribuição. Esse aceite fica no gate final de integração. N
 benchmark integral novo nem ganho temporal público demonstrado. A meta15s3D permanece
 aberta. Testes/builds/browser somente no GitHub; localmente só edição, leitura pequena
 de recibos, Git e Biome. Sem staging/produção, migração ou alteração de projetos/alunos.
+
+## Contrato de dono antes da integração — 10/12
+
+Matriz48689807503 APROVADA, fonte502a359a98:1209 funcionais/27 grupos, cinco PostgreSQL,
+inventário157/1995, observador/navegador e tipos dos cinco pacotes+runtime.test.
+Focal48689809139 aprovado em199 contratos e ciclo RPC/SQLite; referências48689809280
+aprovadas em57 contratos/cinco PostgreSQL/tipos. Prova histórica confirmou a diferença
+exata entre o dono privado anterior e o dono público de perfil escolar, restaurando
+as fontes após o controle. O helper compartilhado preserva os dois hashes públicos
+atuais e aceita accountId=null explícito, sem inventar conta nem trocar a chave do
+projeto do crachá. Autoridade e revisão continuam nos callbacks atuais.
+
+Alteração somente no Members, sem mudança de bytes de código runtime/Core/SDK.
+Perfil3e421b3f… validado. Não foi feita nova medição de latência ou tamanho nem novo
+build de imagem. Os resultados de peso/Chromium anteriores mantêm seus SHAs e alcance;
+não constituem prova de desempenho da integração que ainda falta. Próximo contrato:
+seletores verificados no pedido canônico de execução, antes de ligar o julgamento.
+Sem integração/deploy, migração, mudança de catálogo/progresso ou testes pesados locais.

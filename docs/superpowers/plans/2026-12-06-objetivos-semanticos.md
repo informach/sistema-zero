@@ -21,7 +21,17 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Incremento mais recente:** autoria com avaliador sob demanda. Matriz48679589612
+**Incremento mais recente qualificado:** dono técnico comum entre grader público,
+referências, análise e namespace Python, incluindo perfil escolar sem conta familiar.
+Matriz48689807503 APROVADA na fonte `502a359a98`:1209 funcionais/27 grupos, banco,
+inventário, observador e tipos dos cinco pacotes. Focal48689809139:199 contratos,
+ciclo SQL/RPC e tipos aprovados; prova da divergência real na base anterior e restauração
+das fontes confirmada. Referências48689809280:57 contratos e cinco PostgreSQL aprovados.
+O contrato aceita null explícito, recusa ausência e conserva os hashes públicos atuais.
+Não altera progresso, chave de projeto do crachá, autorização ou catálogo. A ligação do
+namespace ao julgamento ainda está pendente.
+
+**Autoria já qualificada:** autoria com avaliador sob demanda. Matriz48679589612
 APROVADA na fonte `7c716617db`:1199 funcionais/27 grupos, banco/inventário,
 observador e tipos dos cinco pacotes. Chromium48680066371 APROVADO: quatro cenários
 com chunk atrasado, troca de projeto/parte e desmontagem; zero chamadas de execução,
@@ -52,14 +62,14 @@ não houve integração do motor na staging, implantação ou alteração de alu
 | Inventário |157 manifestos,1995 objetivos; inventário48625471107 aprovado | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
-| Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
+| Referências de aula | Leitura privada por parte/revisão e lease conta/perfil ou perfil escolar; dono técnico comum em502a359a98;57 contratos e cinco PostgreSQL em48689809280 | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48624964465 e imagem48621650359 aprovados na base conciliada; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
-| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções,175 contratos focais; matriz conciliada48625471107 com1182 funcionais aprovada | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
+| Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções;199 contratos focais48689809139 e matriz1209 funcionais48689807503 aprovados | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
 | Sondas Python por instância | Ponte/frame qualificados em48621650359:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção; cinco ambientes e topologia, com APIs/aliases, origens opacas e inventário limitado; candidata57d920e5… e SDK anterior d4db58ba… requalificados em48621650359 | Admissão/lease e consumidor qualificados; consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |175 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48621452677 e matriz48625471107 aprovados na base conciliada | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |199 contratos focais48689809139; identidades de acessos/sondas/frame, SDKs selados e dono escolar/família coerente; matriz48689807503 aprovada | Ponte dos seletores ao pedido canônico, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Autoria sob demanda na matriz48679589612:1199 funcionais e cinco pacotes tipados; quatro cenários Chromium48680066371; fronteira48680704226 aprovada; avaliador único | Aceite com loader Next final e demais consumidores/julgamento/migração |
 | Desempenho | Reuso SDK:6→2 capturas e26,9→9,4s controlados. Modelos Admin:−14,96% Brotli; gerador/parser fora da abertura de critérios; biblioteca completa ainda+23,83% | Latência pública e primeira verificação3D ainda sem aceite da meta de15s; custo do primeiro teste continua a medir |
@@ -3126,3 +3136,59 @@ anterior, sem mudar os modelos, julgamentos ou código do runtime.
 Este contrato prepara a integração; não ligar o namespace ao julgamento por fallback
 nem promover o motor parcial. Depois dele, compor os critérios e evidências reais
 no grader e nos destinos, com as autorizações da fachada nova de aprendizagem.
+
+**Contrato qualificado — 10/12:** fonte
+`502a359a9810284ef710e43dd93d1f5ebf528761`. `pythonCheckOwnerSha256` é a única
+composição compartilhada nos quatro consumidores. Não aceita campos omitidos
+ou strings vazias; null é explícito. O chamador deve selecionar os IDs no principal
+autorizado, nunca substituir o perfil pela chave de sessão. O perfil permanece
+dono dos fatos e a chave do editor escolar não mudou. Os callbacks de
+autorização/revisão seguem sendo a autoridade; o hash não concede acesso.
+
+Focal [48689809139](https://github.com/informach/sistema-zero/actions/runs/48689809139)
+APROVADO nos cinco jobs. Foram199 contratos em cinco grupos (27+57+76+21+18),
+RPC/SQLite real de análise/curadoria e tipos Core/Members/runtime+runtime.test.
+Os76 contratos Members incluem as referências/namespace, os três vetores/guardas
+de dono e o grader; não somar suites sobrepostas como cobertura distinta.
+Cobertos: dono igual no lease, pedido de análise e duas curadorias; outra criança,
+transferência para família e conta omitida recusadas antes de RPC; retirada da sessão,
+revogação das referências e cancelamento impedem aceite e encerram as três sessões.
+IDs, projetos/fontes e política permanecem inalterados. Fatos do compilador nesse
+teste são controlados; não é nova qualificação nativa do SDK nem aceite de login escolar.
+
+O job contracts149661981269 executou também o controle histórico na fonte fixada
+`5204e92ea0b32b5560127c91a91adab6b6eb8f2d`: a análise anterior produziu
+87235b30… para o perfil escolar, divergindo do dono público9a1a29ff…. O caso
+selecionado falhou exatamente por esse hash; não aceitamos falha de import/timeout
+como prova. O script restaura e confere os quatro arquivos e aguarda o processo
+encerrar antes de restaurá-los. Executado somente no GitHub, sem deploy/rollback
+ou segunda implementação persistida.
+
+Matriz completa [48689807503](https://github.com/informach/sistema-zero/actions/runs/48689807503)
+APROVADA nos nove jobs:1209 funcionais/27 grupos, cinco PostgreSQL, três de inventário,
+dez externos de observador/navegador/ciclo e tipos Core/Studio/Members/Admin/runtime,
+incluindo runtime.test. Sete casos internos CDP não somados novamente. Inventário
+157 manifestos/1995 objetivos, zero falhas. Perfil3e421b3f… conferido. O rerun
+automático48689809097 foi cancelado em favor dessa matriz completa; não é outro aceite.
+Referências [48689809280](https://github.com/informach/sistema-zero/actions/runs/48689809280)
+também APROVADAS:57 contratos, cinco PostgreSQL reais e tipos Members. A mudança é
+do Members; runtime/Core/SDK ficaram byte a byte fora do delta de código. Não foi
+necessário gerar outra imagem para este lote; a imagem e4b7b3fd22 continua a prova
+do executor, e o aceite da distribuição final integrada ainda é obrigatório.
+
+**Próximo corte concreto:** `pythonMissionRequest` e `PythonProjectExecutionRequestSchema`
+ainda admitem somente seletores antigos de valor/sprite por nome e função por
+nome/módulo. Já `StudioPythonMissionProbeSchema` admite os endereços verificados
+projectValue/projectSprite/projectFunctionReturns. Fechar a ponte host entre esses
+contratos e os verificadores/runner, mantendo o plano de comparações/valores esperados
+privado e a identidade de projeto/revisão/ambiente/objetivos. Os endereços devem vir
+da projeção atestada, nunca do corpo enviado pela criança. Conferir endereço,
+instâncias, frame, erro/encerramento e autorização antes/depois da execução; depois
+normalizar para o julgamento canônico. Não remover a validação estrita para aceitar
+mais campos e não serializar snapshots/gabaritos no retorno do aluno.
+
+Só então ligar o coordenador ao grader e aos leitores reais de aula/autoria/missão/
+biblioteca, com a mesma semântica para todos os status. Completar os conceitos por
+vínculo léxico e os casos exigidos pelo inventário, migrar critérios com backup/CAS,
+qualificar latência integral e reconciliar a staging final. Este lote não liga o
+namespace por fallback, não integra o motor parcial e não altera catálogo/progresso.
