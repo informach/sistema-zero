@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { InstantSchema, Sha256Schema } from '../contracts'
+import { AuthorityWindowSchema, InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { LearningEventDeliveryLifecycleRecordSchema } from '../learning-identity/learning-event-delivery-lifecycle'
 import {
@@ -11,14 +11,6 @@ import {
 
 export const RANKING_COHORT_FACTS_PATH = '/auth/internal/ranking-cohort-facts'
 export const RANKING_COHORT_FACTS_MAX_TARGETS = 50
-const WindowSchema = z
-  .strictObject({ checkedAt: InstantSchema, validUntil: InstantSchema })
-  .refine(
-    ({ checkedAt, validUntil }) =>
-      Date.parse(validUntil) > Date.parse(checkedAt) &&
-      Date.parse(validUntil) <= Date.parse(checkedAt) + 2000,
-  )
-  .readonly()
 export const RankingCohortFactsRequestSchema = z
   .strictObject({
     purpose: z.literal('ranking_cohort_facts_v1'),
@@ -43,7 +35,7 @@ export const RankingCohortFactsRequestSchema = z
         }
       })
       .readonly(),
-    window: WindowSchema,
+    window: AuthorityWindowSchema,
   })
   .readonly()
 export type RankingCohortFactsRequest = z.infer<typeof RankingCohortFactsRequestSchema>

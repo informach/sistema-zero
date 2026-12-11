@@ -12,6 +12,7 @@ import {
   subjectFinancialFactsKey,
 } from '@sistemazero/core/subject-financial-facts'
 import { eq, inArray, sql } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import {
@@ -23,6 +24,7 @@ import {
   familyAccounts,
   institutionLearnerProfiles,
   profiles,
+  schema,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -359,6 +361,32 @@ describe.skipIf(!configured)(
       expect((await repository().read(request([f.target]))).records[0]?.result).toMatchObject({
         financialOrigin: { accountId: newPayer },
       })
+    })
+    test('janela física inclui espera antes do SQL mesmo com relógio civil parado', async () => {
+      const target = adult(await account()),
+        at = Date.now()
+      let paused = false
+      const observed = drizzle(current().sql, {
+        schema,
+        casing: 'snake_case',
+        logger: {
+          logQuery(query) {
+            if (!paused && query.includes('set_config')) {
+              paused = true
+              // Pausa local antes do envio: statement_timeout ainda não mede este intervalo.
+              Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2100)
+            }
+          },
+        },
+      })
+      const error = await failure(
+        new DrizzleRankingCohortFactsRepository(observed, () => new Date(at)).read(
+          request([target], at),
+        ),
+      )
+      expect(paused).toBe(true)
+      expect(error).toMatchObject({ code: 'RANKING_COHORT_FACTS_UNAVAILABLE' })
+      expect(error).not.toHaveProperty('records')
     })
     test('janela acumulada não renova por alvo; futuro, regressão e NaN falham fechados', async () => {
       const f = await child(),
