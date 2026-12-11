@@ -110,6 +110,12 @@ import type {
   CoursePublicationPreview,
   CoursePublicationStatus,
 } from '@sistemazero/core/course/publication'
+import {
+  EXPORTACAO_FERRAMENTAS,
+  EXPORTACAO_FORMATOS,
+  type ExportacaoFerramenta,
+  type ExportacaoFormato,
+} from '@sistemazero/core/creations/exportacoes'
 import type {
   PintaCausalAttestation,
   PintaCausalAuthoredFingerprint,
@@ -8516,6 +8522,31 @@ export const muralRequests = members.table(
       'mural_requests_published_check',
       sql`(${t.status} = 'publicado') = (${t.publishedAt} is not null and ${t.playId} is not null)`,
     ),
+  ],
+)
+
+/**
+ * A imagem exportada de uma criação (o Meu acervo do Construtor, proposta visual de 11/12/2026,
+ * prancha P8): a criança baixou a imagem de um desenho do Pinta (PNG, GIF, folha de sprites ou SVG)
+ * e a conta guarda QUE baixou, o formato e quando; o arquivo fica no aparelho. Um registro por
+ * perfil, ferramenta e criação (baixar de novo troca o formato e a data). É dado da criança: sai na
+ * exclusão do perfil e na purga da conta e fica no perfil da escola na junção, como as criações
+ * (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const creationExports = members.table(
+  'creation_exports',
+  {
+    profileId: uuid('profile_id').notNull(),
+    tool: text('tool').$type<ExportacaoFerramenta>().notNull(),
+    itemId: varchar('item_id', { length: 128 }).notNull(),
+    format: text('format').$type<ExportacaoFormato>().notNull(),
+    exportedAt: timestamp('exported_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.profileId, t.tool, t.itemId] }),
+    index('creation_exports_recent_idx').on(t.profileId, t.tool, t.exportedAt),
+    check('creation_exports_tool_check', sql`${t.tool} in (${sqlList(EXPORTACAO_FERRAMENTAS)})`),
+    check('creation_exports_format_check', sql`${t.format} in (${sqlList(EXPORTACAO_FORMATOS)})`),
   ],
 )
 

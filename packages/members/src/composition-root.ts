@@ -44,6 +44,7 @@ import {
 } from './application/course-publication/course-promotion.service'
 import { CoursePublicationService } from './application/course-publication/course-publication.service'
 import { CoursePublicationWorker } from './application/course-publication/course-publication.worker'
+import { CreationExportsService } from './application/creations/creation-exports.service'
 import {
   CommitCreationUploadService,
   CompactCreationTombstonesService,
@@ -262,6 +263,7 @@ import {
   DrizzleCourseStartsRepository,
 } from './infrastructure/persistence/drizzle/course-reminders.repository'
 import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/drizzle/creation-cleanup.repository'
+import { DrizzleCreationExportRepository } from './infrastructure/persistence/drizzle/creation-export.repository'
 import { DrizzleCreationHistoryImportRepository } from './infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
@@ -1163,6 +1165,8 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // Mural do Explorador (11/12/2026): a criança pede para mostrar um jogo; o responsável decide.
   const pedidosMural = new DrizzlePedidoMuralRepository(db)
+  // O Meu acervo do Construtor (11/12/2026): as imagens que a criança baixou do Pinta.
+  const creationExports = new DrizzleCreationExportRepository(db)
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2028,6 +2032,10 @@ export async function createApplication(env: Env): Promise<Application> {
         pedidos: pedidosMural,
         clock,
       }),
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    creationExports: {
+      service: new CreationExportsService({ exportacoes: creationExports, clock }),
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),
