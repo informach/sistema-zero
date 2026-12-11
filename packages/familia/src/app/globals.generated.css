@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 13bc2f68c00cee9159593bec4be5983db8bd8ddd43118f5fda081e8ee7f21b2f
+ * Fontes SHA-256: b328ed75c94f041acb37b8bf1b1cca076272ae61aaff695e78440d735ecf3326
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -19,6 +19,7 @@
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/tool-chrome.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";
 /* Régua das cenas de aula (--container-scene + --color-scene-…): MESMO gotcha do Estúdio —
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */

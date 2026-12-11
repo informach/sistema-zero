@@ -710,4 +710,54 @@ describe('learning activities and sections', () => {
       progress: { result: { passed: false, verifiedBy: 'server' } },
     })
   })
+
+  test('Conheça a aula: o tema feito numa aula aparece como feito na outra, sem travar nada', async () => {
+    const ctx = setup()
+    const [aula1, aula2] = ctx.lessonIds
+    const conheca = { kind: 'conheca' as const, tema: 'video' as const }
+    const bloco1 = randomUUID()
+    const bloco2 = randomUUID()
+    ctx.courses.blocks.push(
+      {
+        id: bloco1,
+        lessonId: aula1,
+        kind: 'conheca',
+        content: conheca,
+        sortOrder: 1,
+        contentRevision: REVISION,
+      },
+      {
+        id: bloco2,
+        lessonId: aula2,
+        kind: 'conheca',
+        content: conheca,
+        sortOrder: 1,
+        contentRevision: REVISION,
+      },
+    )
+    const ler = async (aula: string) =>
+      (await (await ctx.request(`/courses/${ctx.slug}/lessons/${aula}`)).json()) as {
+        blocks: { id: string; conhecaJaFeito?: boolean }[]
+      }
+    expect((await ler(aula2)).blocks.find((b) => b.id === bloco2)?.conhecaJaFeito).toBeUndefined()
+    const errado = await ctx.request(
+      `/lessons/${aula1}/blocks/${bloco1}/learning-progress`,
+      'PUT',
+      {
+        revision: REVISION,
+        answers: { conheca: 'jogo' },
+        hintsUsed: 0,
+        positionSeconds: null,
+      },
+    )
+    expect(errado.status).toBe(400)
+    const feito = await ctx.request(`/lessons/${aula1}/blocks/${bloco1}/learning-progress`, 'PUT', {
+      revision: REVISION,
+      answers: { conheca: 'video' },
+      hintsUsed: 0,
+      positionSeconds: null,
+    })
+    expect(feito.status).toBe(200)
+    expect((await ler(aula2)).blocks.find((b) => b.id === bloco2)?.conhecaJaFeito).toBe(true)
+  })
 })

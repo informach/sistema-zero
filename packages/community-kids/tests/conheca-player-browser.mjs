@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+// Player, ajuda, navegação, passeio e CSS reais. Não qualifica autenticação/SQL.
+const navigations = []
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/conheca-player-browser.tsx',
+    artifacts: 'conheca-player',
+    sessionId: '33333333-3333-4333-8333-333333333333',
+    async api(request, url, send) {
+      assert.equal(url.pathname, '/api/members/lessons/conheca-player/navigation')
+      assert.equal(request.method, 'POST')
+      let raw = ''
+      for await (const chunk of request) raw += chunk
+      const body = JSON.parse(raw)
+      if (!body.opening) navigations.push(body)
+      return send({ ok: true })
+    },
+  },
+  async ({ page, origin, artifacts, assertFonts }) => {
+    await page.addInitScript(() => {
+      const saved = []
+      Object.assign(window, { __conhecaSaved: saved })
+      window.addEventListener('qa:conheca-saved', (event) => saved.push(event.detail))
+    })
+    for (const band of ['faisca', 'explorador', 'realizador']) {
+      for (const [width, height] of [
+        [1280, 900],
+        [390, 900],
+        [320, 900],
+        [320, 568],
+      ]) {
+        await page.setViewportSize({ width, height })
+        await page.goto(`${origin}/?band=${band}`)
+        await page.getByRole('button', { name: 'Começar', exact: true }).click()
+        await assertFonts()
+        const tour = page.locator('[data-sz-conheca]'),
+          card = page.locator('.sz-conheca-cartao'),
+          help = page.locator('.sz-lesson-nav-help')
+        await page.waitForFunction(
+          () => document.querySelector('[data-sz-conheca]')?.getAttribute('data-alvo') === 'ajuda',
+        )
+        const capture = async (phase) => {
+          const bounds = await card.boundingBox()
+          assert.ok(
+            bounds &&
+              bounds.x >= 0 &&
+              bounds.y >= 0 &&
+              bounds.x + bounds.width <= width &&
+              bounds.y + bounds.height <= height,
+            `${band}/${width}x${height}/${phase}: cartão fora da tela (${JSON.stringify(bounds)})`,
+          )
+          assert.equal(
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            true,
+          )
+          await page.screenshot({
+            path: join(artifacts, `${band}-${width}x${height}-${phase}.png`),
+            animations: 'disabled',
+          })
+        }
+        await capture('ajuda')
+        await help.click()
+        assert.equal(await help.getAttribute('aria-expanded'), 'true')
+        await page.waitForFunction(
+          () => document.querySelector('[data-sz-conheca]')?.getAttribute('data-fase') === 'fim',
+        )
+        await capture('fim')
+        const saved = await page.evaluate(() => window.__conhecaSaved)
+        assert.equal(saved.length, 1)
+        assert.deepEqual(saved[0].answers, { conheca: 'botoes' })
+        const before = navigations.length
+        await page.locator('.sz-lesson-nav-next').click()
+        await page.getByText('Continuar aprendendo', { exact: true }).first().waitFor()
+        assert.equal(navigations.length, before + 1)
+        assert.deepEqual(navigations.at(-1), { sectionId: 'second' })
+        assert.equal(await tour.count(), 0)
+        assert.equal(
+          await page.getByRole('button', { name: 'Concluir aula', exact: true }).isDisabled(),
+          true,
+        )
+      }
+    }
+  },
+)

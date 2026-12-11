@@ -49,7 +49,7 @@ export function FaiscaEspacoTopo({
         className="fx-hero flex flex-wrap items-end gap-8 px-8 pt-8"
         style={corDa('espaco')}
       >
-        <span className="relative -mb-1 grid size-60 shrink-0 place-items-center overflow-hidden rounded-t-full bg-[#ffe3b3]">
+        <span className="relative -mb-1 grid aspect-square w-60 max-w-full shrink-0 place-items-center overflow-hidden rounded-t-full bg-[#ffe3b3]">
           {fotoDoAvatar ? (
             <img
               src={fotoDoAvatar}
@@ -63,8 +63,8 @@ export function FaiscaEspacoTopo({
           )}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-4 pb-8">
-          <h2 className="sz-display fx-sombra text-6xl">{nome}</h2>
-          <span className="flex w-fit items-center gap-3 rounded-full bg-white/20 py-2 pr-5 pl-3">
+          <h2 className="sz-display fx-sombra break-words text-6xl">{nome}</h2>
+          <span className="flex w-fit max-w-full flex-wrap items-center gap-3 rounded-full bg-white/20 py-2 pr-5 pl-3">
             <FaiscaEstrelas acesas={Math.min(3, estrelas)} className="size-9" />
             <span className="font-black text-xl">
               {estrelas === 1 ? '1 estrela acesa' : `${estrelas} estrelas acesas`}
@@ -89,7 +89,7 @@ export function FaiscaEspacoTopo({
           <h2 id="faisca-adesivos" className="sz-display text-4xl">
             Meus adesivos
           </h2>
-          <ul className="m-0 grid list-none grid-cols-3 gap-6 p-0 md:grid-cols-6">
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-6 p-0">
             {feitos.map((curso, index) => (
               <li key={curso.id} className="flex flex-col items-center gap-3 text-center">
                 <span

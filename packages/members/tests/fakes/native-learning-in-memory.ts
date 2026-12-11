@@ -441,6 +441,9 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
           ? this.deps.certificates.findByUserAndCourse(owner.userId, lesson.courseId)
           : Promise.resolve(null),
       ])
+    const conhecaFeitos = lesson.blocks.some((block) => block.kind === 'conheca')
+      ? await this.deps.learning.listConhecaTemasFeitos(owner)
+      : []
     const lessonCompleted = completed.includes(lesson.id)
     const drafts = new Map<string, CreationDraftState>()
     if (!lessonCompleted && this.deps.drafts) {
@@ -476,6 +479,7 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
       structure,
       lessonCompleted,
       lessonState: { completedAt: lessonCompleted ? new Date(0) : null, positionSeconds },
+      ...(conhecaFeitos.length ? { conhecaFeitos } : {}),
       records,
       learning,
       quizzes,

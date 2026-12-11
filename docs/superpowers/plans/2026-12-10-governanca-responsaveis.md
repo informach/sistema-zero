@@ -252,3 +252,21 @@ em contrato/hash e concordância. Adicionada prova Chromium com componentes reai
 320–1280px, reautenticação, resposta perdida, escolhas fixas e troca de sessão em voo.
 Essa prova nativa e os tipos/SQL da árvore modificada ainda precisam de execução remota.
 As exceções nominais da equipe, F08, integração e staging continuam em aberto.
+
+Integração seguinte preserva a frente Conheça e staginge10bea1fb1. Sondagem somente leitura
+no Members em11/12/2026 15:14:46UTC: fonte81a85e558e,322 migrations,0320_conheca_block
+aplicada pelo hash94112677..., SQL privado de dependência ausente e zero colunasF08.
+Recibo local members-continuity-inventory-v2.json. A árvoref785af9612 está preservada na
+tagqa-familia-continuidade-pre-conheca-20261211. Resolvidos somente conflitos gerados:
+histórico0320/journal integrado preservado, tema Família regenerado oficialmente a partir
+do CSS combinado e migration privada não aplicada regenerada comdb:generate.
+O resultado0321_family_dependency_allocations,when1797002148727, tem SQL idêntico ao
+privado anterior (hash8ec3ea45...) eprevId apontando para o snapshot0320 integrado.
+Sem edição manual de SQL/snapshot/journal/when, sem DML e sem aplicação em staging.
+
+A prova nativaeccddd3df4/48809462315 reproduziu botão de concordância maior que o cartão
+em320px (captura preservada). A base dos quatro estilos de botão Família passa a permitir
+quebra de linha e largura máxima do recipiente, com altura/padding para o texto completo.
+O tema de aula foi regenerado pelo script oficial e conferido. A rodada dessa correção e
+da árvore combinada precisa de novos recibos; os13jobs deecc tiveram uma única falha,
+justamente a geometria do navegador. Não foi declarada uma rodada inteiramente verde.

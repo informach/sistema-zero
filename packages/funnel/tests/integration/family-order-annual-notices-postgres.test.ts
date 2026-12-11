@@ -17,6 +17,7 @@ import {
 } from '../../src/db/schema'
 import { createAnnualNoticeStore } from '../../src/server/family-order/annual-notice-store'
 import { createAnnualRenewalNotices } from '../../src/server/family-order/annual-notices'
+import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 
 /** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
 const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
@@ -201,6 +202,51 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
         : [],
     })
   }
+
+  test('F48: catálogo digital sem Jornada participa da seleção, lease, rechecagem e recibo anual', async () => {
+    await db.delete(fulfillmentOperations)
+    const catalog = { kind: 'digital_catalog', audience: 'family' }
+    const library = { kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' }
+    const base = await order(
+      randomUUID(),
+      annualBase({ delivery: { ...baseDelivery, resources: [catalog] } }),
+    )
+    const combined = await order(
+      randomUUID(),
+      annualBase({ delivery: { ...baseDelivery, resources: [catalog, library] } }),
+    )
+    const legacy = await order(randomUUID(), annualBase())
+    await order(
+      randomUUID(),
+      annualBase({ delivery: { ...baseDelivery, resources: [kidsJourney, library] } }),
+    )
+    await order(randomUUID(), annualBase({ delivery: { ...baseDelivery, resources: [library] } }))
+    await order(
+      randomUUID(),
+      annualBase({ delivery: { ...baseDelivery, resources: [catalog], profileCapacity: null } }),
+    )
+    const store = createAnnualNoticeStore(db)
+    const expected = [base.componentId, combined.componentId, legacy.componentId].sort()
+    expect(
+      (await store.candidates({ now: NOW, until: UNTIL, limit: 200 }))
+        .map((item) => item.componentId)
+        .sort(),
+    ).toEqual(expected)
+    const claims = await store.claim({ now: NOW, until: UNTIL, limit: 200, leaseMs: 60000 })
+    expect(claims.map((item) => item.componentId).sort()).toEqual(expected)
+    for (const claim of claims) {
+      expect(await store.current(claim, NOW)).toBe(true)
+      expect(await store.finish(claim, { outcome: 'sent', at: NOW })).toBe(true)
+    }
+    expect((await store.candidates({ now: NOW, until: UNTIL, limit: 200 })).length).toBe(0)
+    const [unchanged] = await db
+      .select({ snapshot: familyOrders.snapshot })
+      .from(familyOrders)
+      .where(eq(familyOrders.id, base.orderId))
+    expect(snapshotSha256(unchanged?.snapshot.components[0]?.delivery)).toBe(
+      snapshotSha256({ ...baseDelivery, resources: [catalog] }),
+    )
+  })
 
   test('FAM-37: 200 bases encerradas saem antes do LIMIT e a vigente201 progride', async () => {
     await db.delete(fulfillmentOperations)
