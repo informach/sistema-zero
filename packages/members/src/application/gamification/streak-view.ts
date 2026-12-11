@@ -28,7 +28,7 @@ export function weekRange(today: string): { monday: string; sunday: string; days
     d.setUTCDate(base.getUTCDate() - offset + index)
     return d.toISOString().slice(0, 10)
   })
-  return { monday: days[0], sunday: days[6], days }
+  return { monday: days[0] ?? today, sunday: days[6] ?? today, days }
 }
 
 /** Marca na semana de `today` os dias que aparecem em `activeDates`. */

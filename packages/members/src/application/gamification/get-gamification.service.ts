@@ -37,6 +37,7 @@ export class GetGamificationService {
       | 'listBadges'
       | 'getRanking'
       | 'getStudioUnlockRevision'
+      | 'listActivityDates'
       | 'hasActiveAudienceAccess'
     >,
     private readonly clock: () => Date,

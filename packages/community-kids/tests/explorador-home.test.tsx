@@ -200,8 +200,10 @@ test('primeira vez: as duas escolhas e a pergunta dos blocos guardam a resposta'
     )
     fireEvent.click(view.getByRole('button', { name: 'Já montei' }))
     await waitFor(() => expect(calls.length).toBe(1))
-    expect(calls[0].url).toBe('/api/members/preferences')
-    expect(JSON.parse(calls[0].body)).toEqual({ platform: { version: 1, priorBlocks: true } })
+    expect(calls[0]?.url).toBe('/api/members/preferences')
+    expect(JSON.parse(calls[0]?.body ?? 'null')).toEqual({
+      platform: { version: 1, priorBlocks: true },
+    })
     await waitFor(() => expect(refresh).toHaveBeenCalled())
   } finally {
     globalThis.fetch = original
