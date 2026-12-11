@@ -7,6 +7,7 @@
   "module": "src/index.ts",
   "exports": {
     "./kids-platform": "./src/kids-platform/index.ts",
+    "./pedagogical-guide": "./src/pedagogical-guide/index.ts",
     "./age-bands": "./src/age-bands/index.ts",
     "./age-bands/vocabulary": "./src/age-bands/vocabulary.ts",
     "./learning-difficulty": "./src/learning-difficulty/index.ts",

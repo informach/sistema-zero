@@ -298,6 +298,17 @@ afterEach(() => {
 })
 
 describe('Faixas', () => {
+  test('oferta distingue lacunas da faixa e a preparação das trilhas', async () => {
+    const root = await mount(<FaixasClient currentRole="staff" />)
+    expect(text()).toContain('Oferta de Faísca')
+    expect(text()).toContain('Publicadas: 1 · Em preparação: 0')
+    expect(document.querySelector('a[href="/admin/faixas/guia?faixa=faisca"]')).not.toBeNull()
+    await click(document.querySelector('[aria-label="Ver faixa Inventor"]') as HTMLButtonElement)
+    expect(text()).toContain('Oferta de Inventor')
+    expect(text()).toContain('Publicadas: 0 · Em preparação: 1')
+    expect(text()).toContain('Áreas sem trilha publicada nesta faixa: Criação de Jogos, Ciências')
+    await act(async () => root.unmount())
+  })
   test('a tabela das faixas, sem número que o servidor não manda, e quem só lê vê tudo apagado', async () => {
     const root = await mount(<FaixasClient currentRole="staff" />)
     const rows = [...document.querySelectorAll('tbody tr')].map((row) =>
