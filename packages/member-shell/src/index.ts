@@ -43,6 +43,7 @@ import { createStudioSealedWrites } from './routes/studio-sealed-writes'
 import { createStudioZappyRoutes } from './routes/studio-zappy'
 import { createStudyAccessRoutes } from './routes/study-access'
 import { createVoiceRoutes } from './routes/voice'
+import { createVozZappyPlataformaRoutes } from './routes/voz-zappy-plataforma'
 import { createCanonicalPintaCausalDoor } from './server/canonical-pinta-causal-door'
 import { createFamilyLearnerList } from './server/family-learner-list'
 import { createMediaModule } from './server/media'
@@ -178,6 +179,8 @@ export function composeShell(context: ShellContext) {
     ...createCertificateRoutes({ members, session }),
     ...createPensaRoutes({ members, session, audience: cfg.audience }),
     ...createPrivateNarrationRoutes({ members, session, audience: cfg.audience }),
+    // A voz do Zappy no Ouvir da plataforma (11/12/2026): só o Kids expõe a rota (fora dele, 404).
+    ...createVozZappyPlataformaRoutes({ session, audience: cfg.audience }),
     ...createCreationsRoutes({
       members,
       session,
