@@ -110,3 +110,32 @@ test('Explorador: a peça escolhida tem Tamanho, Mover e Girar por toque, sem n�
     editor.getState().dispose()
   }
 })
+
+test('Construtor: "Onde está" em casas da mesa, com − e +, e as medidas exatas recolhidas', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+    autosaveMs: 60_000,
+  })
+  const probe = sceneViewportProbe()
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'construtor')}>
+      <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+    const onde = screen.getByRole('region', { name: 'Onde está' })
+    const coluna = () => Number(onde.querySelectorAll('output')[0]?.textContent)
+    const antes = coluna()
+    fireEvent.click(screen.getByRole('button', { name: 'Coluna mais um' }))
+    await waitFor(() => expect(coluna()).toBe(antes + 1))
+    expect(editor.getState().canUndo).toBe(true)
+    expect(screen.getByText('Medidas exatas').closest('details')?.open).toBe(false)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})

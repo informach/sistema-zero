@@ -1,4 +1,4 @@
-import { creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { creatorBandIsConstrutor, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { CSSProperties } from 'react'
 import { COPY } from '../../../core/copy'
@@ -24,6 +24,7 @@ import { SceneFlipControls } from './SceneFlipControls'
 import { SceneHelpButton } from './SceneHelpButton'
 import { SceneMirrors } from './SceneMirrors'
 import { ScenePivotChoices } from './SceneModelGuideControls'
+import { SceneOndeEsta } from './SceneOndeEsta'
 import { ScenePathProperties } from './ScenePathProperties'
 import { ScenePieceCoordinates } from './ScenePieceCoordinates'
 import { SceneSurfaceStrip } from './SceneSurfaceStrip'
@@ -57,7 +58,10 @@ export function SceneNodeProperties({
   // A Faísca e o Explorador (propostas visuais de 11/12/2026, pranchas F4): sem números de posição,
   // tamanho e giro (o guia do Explorador: sem coordenadas formais nem graus); Tamanho, Mover e
   // Girar em passos por toque, cada um no seu grupo.
-  const faisca = creatorBandLayout(useCreatorPresentation()?.band) !== null
+  const band = useCreatorPresentation()?.band
+  const faisca = creatorBandLayout(band) !== null
+  // O Construtor (prancha F3): a casa da peça na mesa à vista e os números exatos recolhidos.
+  const construtor = creatorBandIsConstrutor(band)
   const chosenMode = workshop.tool
   // O portão: mover, girar e mudar tamanho são `model.pieces`; o ponto de giro e as medidas,
   // `model.precise`. Trancado não aparece.
@@ -176,12 +180,21 @@ export function SceneNodeProperties({
             />
           </section>
         )}
+      {primary && construtor && mode !== 'pivot' && can('model.pieces') && (
+        <SceneOndeEsta workshop={workshop} />
+      )}
       {primary &&
         mode !== 'pivot' &&
         !faisca &&
-        (can('model.coordinates') || can('model.pivot')) && (
+        (can('model.coordinates') || can('model.pivot')) &&
+        (construtor ? (
+          <details className={DISCLOSURE}>
+            <summary>Medidas exatas</summary>
+            <ScenePieceCoordinates workshop={workshop} />
+          </details>
+        ) : (
           <ScenePieceCoordinates workshop={workshop} />
-        )}
+        ))}
       {primary && faisca && mode !== 'pivot' && can('model.pieces') && (
         // A peça na Faísca (proposta visual de 11/12/2026, prancha F4): sem números de posição,
         // tamanho e giro; os passos por toque à vista, um grupo por transformação.
