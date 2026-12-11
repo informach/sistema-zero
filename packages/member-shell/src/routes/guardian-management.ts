@@ -10,27 +10,16 @@ import {
   IssueGuardianInvitationSchema,
   WithdrawGuardianInvitationSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
-import {
-  InvalidJsonBodyError,
-  RequestBodyTooLargeError,
-  readJsonBodyWithLimit,
-} from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import type { Logger } from '@sistemazero/core/logging'
 import { z } from 'zod'
-import { isSameOriginRequest } from '../lib/csrf'
-import type { CallOpts, GatewayResponse } from '../server/gateway'
-import type { SessionModule } from '../server/session'
 import {
-  parentRequestError as error,
-  readParentDocumentSession,
-  privateParentResponse as response,
-} from './parent-document-session'
+  createGuardianRouteBoundary,
+  type GuardianRoutesDependencies,
+} from './guardian-route-boundary'
+import { privateParentResponse as response } from './parent-document-session'
 
 type Context = { params: Promise<{ id: string }> }
-type Gateway = (path: string, options: CallOpts) => Promise<GatewayResponse>
 const VersionReceipt = z.strictObject({ version: VersionSchema }),
-  GuardReceipt = z.strictObject({ authorizationVersion: VersionSchema }),
   AcceptReceipt = z.strictObject({
     profileId: IdentityUuidSchema,
     authorizationVersion: VersionSchema,
@@ -39,96 +28,9 @@ const VersionReceipt = z.strictObject({ version: VersionSchema }),
   PreviewBody = z.strictObject({ token: GuardianInvitationTokenSchema })
 
 /** Every command is sent through the current JWT; browser identity fields are never forwarded. */
-export function createGuardianManagementRoutes(deps: {
-  session: Pick<SessionModule, 'getSession'>
-  gateway: Gateway
-  logger: Logger
-}) {
-  const unavailable = () =>
-      error(
-        'FAMILY_AUTHORITY_UNAVAILABLE',
-        'Não conseguimos conferir os responsáveis agora. Tente novamente.',
-        503,
-      ),
-    invalid = () => error('VALIDATION_ERROR', 'Confira as informações antes de continuar.', 400)
-  function upstream(result: GatewayResponse) {
-    const parsed = z.object({ error: z.object({ code: z.string() }) }).safeParse(result.body),
-      code = parsed.success ? parsed.data.error.code : null
-    if (result.status === 401)
-      return error('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-    if (result.status === 403)
-      return code === 'PARENT_REAUTH_REQUIRED'
-        ? error(code, 'Entre novamente para confirmar esta alteração.', 403)
-        : error('FORBIDDEN', 'Esta ação ou convite não está disponível para sua conta.', 403)
-    if (result.status === 404 && code === 'PROFILE_NOT_FOUND')
-      return error('PROFILE_NOT_FOUND', 'Não encontramos este acesso.', 404)
-    if (result.status === 409) {
-      if (code === 'SESSION_CHANGED') return error(code, 'A sessão mudou. Reabra esta página.', 409)
-      if (code === 'FAMILY_STATE_CONFLICT')
-        return error(
-          code,
-          'O vínculo principal precisa de regularização antes desta alteração.',
-          409,
-        )
-      if (code === 'GUARDIAN_VERSION_CONFLICT')
-        return error(
-          code,
-          'As informações mudaram. Confira o estado atual antes de continuar.',
-          409,
-        )
-    }
-    if (result.status === 429)
-      return error('TOO_MANY_REQUESTS', 'Aguarde um pouco antes de tentar novamente.', 429)
-    return unavailable()
-  }
-  async function checked<T>(
-    request: Request,
-    path: string,
-    options: CallOpts,
-    schema: z.ZodType<T>,
-  ) {
-    const result = await deps.gateway(path, {
-      ...options,
-      signal: request.signal,
-      timeoutMs: 15000,
-    })
-    request.signal.throwIfAborted()
-    if (result.status !== 200) return upstream(result)
-    const parsed = schema.safeParse(result.body)
-    return parsed.success ? response(parsed.data) : unavailable()
-  }
-  function run(request: Request, work: () => Promise<Response>) {
-    return (async () => {
-      try {
-        const parent = await readParentDocumentSession(deps.session, request)
-        if (parent instanceof Response) return parent
-        if (
-          request.method !== 'GET' &&
-          !isSameOriginRequest({
-            secFetchSite: request.headers.get('sec-fetch-site'),
-            origin: request.headers.get('origin'),
-            host:
-              request.headers.get('x-forwarded-host') ??
-              request.headers.get('host') ??
-              new URL(request.url).host,
-          })
-        )
-          return error('FORBIDDEN', 'Abra a área dos responsáveis para continuar.', 403)
-        request.signal.throwIfAborted()
-        return await work()
-      } catch (cause) {
-        request.signal.throwIfAborted()
-        if (cause instanceof RequestBodyTooLargeError)
-          return error('PAYLOAD_TOO_LARGE', 'O pedido ultrapassa o limite permitido.', 413)
-        if (cause instanceof InvalidJsonBodyError) return invalid()
-        deps.logger.error('family.guardians.unavailable', {
-          error: cause instanceof Error ? cause.name : 'unknown',
-        })
-        return unavailable()
-      }
-    })()
-  }
-  const body = (request: Request) => readJsonBodyWithLimit(request, 8192, request.signal)
+export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies) {
+  const { run, checked, body, invalid, unavailable, upstream, agreementRequired } =
+    createGuardianRouteBoundary(deps)
   return {
     management: {
       GET: (request: Request, context: Context) =>
@@ -239,14 +141,7 @@ export function createGuardianManagementRoutes(deps: {
               .strictObject({ id: IdentityUuidSchema, guardianUserId: IdentityUuidSchema })
               .safeParse(await context.params),
             input = RevokeBody.safeParse(await body(request))
-          return params.success && input.success
-            ? checked(
-                request,
-                `/auth/profiles/${params.data.id}/guardians/${params.data.guardianUserId}`,
-                { method: 'DELETE', body: input.data },
-                GuardReceipt,
-              )
-            : invalid()
+          return params.success && input.success ? agreementRequired() : invalid()
         }),
     },
     profiles: {

@@ -4,6 +4,7 @@ import type {
   GuardedProfileSummary,
   ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
+import { GuardianGovernanceReceiptSchema } from '@sistemazero/core/family-identity/guardian-governance'
 import {
   GuardianInvitationIssuedSchema,
   type GuardianManagementView,
@@ -23,6 +24,7 @@ import {
   SECONDARY_ACTION,
   StatusChip,
 } from '../_components/parent-ui'
+import { GuardianGovernancePanel } from './guardian-governance-panel'
 import {
   GuardianFeedback,
   guardianErrorCode,
@@ -44,13 +46,15 @@ const date = (value: string) =>
     new Date(value),
   )
 
-/** The principal manages this child only. A companion's permissions do not imply billing powers. */
+/** A prova nominal e as permissões gerem esta criança; pertença e cobrança são independentes. */
 export function GuardianManagementPanel({
   profile,
   userId,
+  onDeparted,
 }: {
   profile: GuardedProfileSummary
   userId: string
+  onDeparted?: () => void
 }) {
   // A entrada do convite (com o cadastro de quem ainda não tem conta) mora no próprio Família
   // (`/convite/responsavel`, #32): o link leva a este app.
@@ -69,12 +73,11 @@ export function GuardianManagementPanel({
     [pending, setPending] = useState<Issue | null>(null),
     [delivery, setDelivery] = useState<string | null>(null),
     [copied, setCopied] = useState(false),
+    [governanceVersion, setGovernanceVersion] = useState(0),
     [confirmation, setConfirmation] = useState<Confirmation | null>(null),
     mounted = useRef(true),
     formId = useId(),
-    canManage =
-      profile.guardian.role === 'principal' &&
-      profile.guardian.permissions.includes('manage_consents'),
+    canManage = profile.guardian.permissions.includes('manage_consents'),
     loginHref = `/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/responsaveis?perfil=${profile.profileId}`)}`
   useEffect(() => {
     mounted.current = true
@@ -217,25 +220,35 @@ export function GuardianManagementPanel({
     setWorking(true)
     setError(null)
     try {
-      if (command.kind === 'guardian')
-        await apiSend(
-          `/api/familia/children/${profile.profileId}/guardians/${command.row.userId}`,
-          'DELETE',
-          { expectedVersion: command.row.authorizationVersion, requestId: command.requestId },
+      let successNotice: string
+      if (command.kind === 'guardian') {
+        const receipt = GuardianGovernanceReceiptSchema.parse(
+          await apiSend<unknown>(
+            `/api/familia/children/${profile.profileId}/guardian-removals`,
+            'POST',
+            {
+              targetUserId: command.row.userId,
+              expectedGuardianVersion: command.row.authorizationVersion,
+              requestId: command.requestId,
+            },
+          ),
         )
-      else
+        successNotice =
+          receipt.state === 'pending'
+            ? 'Pedido enviado. O acompanhamento continua ativo até a outra pessoa confirmar na própria conta.'
+            : 'Este pedido já foi concluído. Confira o estado atual dos responsáveis.'
+        if (mounted.current) setGovernanceVersion((value) => value + 1)
+      } else {
         await apiSend(`/api/familia/guardian-invitations/${command.row.id}/withdraw`, 'POST', {
           expectedVersion: command.row.version,
           requestId: command.requestId,
         })
+        successNotice = 'O convite foi retirado. O link anterior não permite aceitar o acesso.'
+      }
       if (!mounted.current) return
       setConfirmation(null)
       setDelivery(null)
-      setNotice(
-        command.kind === 'guardian'
-          ? 'O vínculo deste responsável foi encerrado. O perfil e o histórico da criança continuam preservados.'
-          : 'O convite foi retirado. O link anterior não permite aceitar o acesso.',
-      )
+      setNotice(successNotice)
       await read()
     } catch (cause) {
       if (!mounted.current) return
@@ -260,23 +273,40 @@ export function GuardianManagementPanel({
   }
   if (!canManage)
     return (
-      <div className="sz-card space-y-4 p-5 sm:p-6">
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="size-6 text-primary" aria-hidden="true" />
-          <h2 className="sz-display text-xl">Seu acesso a {profile.label}</h2>
+      <div className="space-y-7">
+        <GuardianGovernancePanel
+          key={governanceVersion}
+          profile={profile}
+          userId={userId}
+          guardians={[]}
+          onDeparted={onDeparted}
+        />
+        <div className="sz-card space-y-4 p-5 sm:p-6">
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="size-6 text-primary" aria-hidden="true" />
+            <h2 className="sz-display text-xl">Seu acesso a {profile.label}</h2>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Estas são as permissões que você recebeu para acompanhar esta criança.
+          </p>
+          <PermissionList permissions={profile.guardian.permissions} />
+          <p className="text-sm text-muted-foreground">
+            Seu vínculo não inclui a permissão de gerenciar as autorizações da criança. Você pode
+            decidir sobre sua própria saída nos pedidos disponíveis. A administração financeira é
+            separada.
+          </p>
         </div>
-        <p className="text-sm text-muted-foreground">
-          Estas são as permissões que você recebeu para acompanhar esta criança.
-        </p>
-        <PermissionList permissions={profile.guardian.permissions} />
-        <p className="text-sm text-muted-foreground">
-          Convidar ou retirar outros responsáveis é uma ação do responsável principal. Este vínculo
-          não transfere a administração financeira da família.
-        </p>
       </div>
     )
   return (
     <div className="space-y-7" aria-busy={working || loading}>
+      <GuardianGovernancePanel
+        key={governanceVersion}
+        profile={profile}
+        userId={userId}
+        guardians={directory?.guardians ?? []}
+        onDeparted={onDeparted}
+      />
       <GuardianFeedback code={error} loginHref={loginHref} />
       {notice ? (
         <p role="status" className="rounded-2xl bg-(--aviso-tint) p-4 text-sm">
@@ -363,13 +393,11 @@ export function GuardianManagementPanel({
                       </StatusChip>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      {guardian.role === 'principal'
-                        ? 'Responsável principal'
-                        : 'Responsável convidado'}
+                      Responsável com vínculo confirmado
                     </p>
                     <PermissionList permissions={guardian.permissions} />
                   </div>
-                  {guardian.role === 'companion' && guardian.state !== 'revoked' ? (
+                  {guardian.userId !== userId && guardian.current ? (
                     <Button
                       type="button"
                       variant="outline"
@@ -383,7 +411,7 @@ export function GuardianManagementPanel({
                       }
                     >
                       <UserRoundMinus className="mr-2 size-4" aria-hidden="true" />
-                      Encerrar vínculo
+                      Pedir retirada
                     </Button>
                   ) : null}
                 </li>
@@ -574,15 +602,17 @@ export function GuardianManagementPanel({
           if (!working) setConfirmation(null)
         }}
         title={
-          confirmation?.kind === 'guardian' ? 'Encerrar este vínculo?' : 'Retirar este convite?'
+          confirmation?.kind === 'guardian'
+            ? 'Pedir retirada deste responsável?'
+            : 'Retirar este convite?'
         }
         message={
           confirmation?.kind === 'guardian'
-            ? `O acesso de ${confirmation.row.label} a ${profile.label} será encerrado. O perfil, os trabalhos e o histórico da criança continuam preservados.`
+            ? `Você pedirá a retirada de ${confirmation.row.label} do acompanhamento de ${profile.label}. A outra pessoa precisa confirmar na própria conta. Até lá, o vínculo continua ativo.`
             : 'Este link deixará de permitir o aceite. Os responsáveis já ativos não serão alterados.'
         }
-        confirmText={confirmation?.kind === 'guardian' ? 'Encerrar vínculo' : 'Retirar convite'}
-        confirmVariant="destructive"
+        confirmText={confirmation?.kind === 'guardian' ? 'Enviar pedido' : 'Retirar convite'}
+        confirmVariant={confirmation?.kind === 'guardian' ? 'default' : 'destructive'}
         onConfirm={confirm}
       >
         <GuardianFeedback code={error} loginHref={loginHref} />

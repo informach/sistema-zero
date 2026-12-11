@@ -169,7 +169,7 @@ test('responsáveis BFF: prévia e aceite enviam token por POST e não no caminh
   expect(f.calls.every((call) => !call.path.includes(token))).toBe(true)
 })
 
-test('responsáveis BFF: retirada e revogação conservam nonce e versão do comando', async () => {
+test('responsáveis BFF: retirada conserva nonce e versão e o DELETE legado não alcança o serviço', async () => {
   const f = fixture(parent, { version: 2 }),
     requestId = randomUUID()
   expect(
@@ -188,8 +188,8 @@ test('responsáveis BFF: retirada e revogação conservam nonce e versão do com
         params: Promise.resolve({ id: profileId, guardianUserId }),
       })
     ).status,
-  ).toBe(200)
-  expect(f.calls[1]?.options.body).toEqual({ requestId, expectedVersion: 1 })
+  ).toBe(409)
+  expect(f.calls).toHaveLength(1)
 })
 
 test('responsáveis BFF: distingue reautenticação conflito e indisponibilidade sem repassar mensagem interna', async () => {

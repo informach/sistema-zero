@@ -1,4 +1,4 @@
-// Os responsáveis no Família (veio do Kids em 12/2026): gerenciar, convidar e encerrar vínculo.
+// Responsáveis no Família: gestão equivalente, convites e concordância pela própria sessão. Transporte controlado; SQL é qualificado à parte.
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
@@ -13,7 +13,7 @@ const profileId = '44444444-aaaa-4444-8444-444444444444',
     {
       userId,
       label: 'Ana',
-      role: 'principal',
+      role: 'companion',
       state: 'active',
       current: true,
       permissions,
@@ -23,10 +23,14 @@ const profileId = '44444444-aaaa-4444-8444-444444444444',
   invitations = [],
   issues = new Map(),
   mutations = [],
+  responseCommands = new Map(),
+  responses = [],
+  changes = [],
   requests = [],
   tokenById = new Map()
 let lostIssue = true,
-  lostRevoke = true,
+  lostRemovalRequest = true,
+  lostResponse = true,
   reauth = false,
   activeToken
 const view = () => ({
@@ -37,6 +41,25 @@ const view = () => ({
   invitations,
   invitationsNextCursor: null,
 })
+function removal(requestedByUserId, targetUserId, id = randomUUID()) {
+  const now = new Date()
+  const receipt = {
+    changeId: id,
+    profileId,
+    kind: 'removal',
+    requestedByUserId,
+    targetUserId,
+    state: 'pending',
+    version: 1,
+    guardianAuthorizationVersion:
+      guardians.find((g) => g.userId === targetUserId)?.authorizationVersion ?? 1,
+    createdAt: now.toISOString(),
+    expiresAt: new Date(now.getTime() + 7 * 86400000).toISOString(),
+    completedAt: null,
+  }
+  changes.push(receipt)
+  return receipt
+}
 const error = (send, code, status) =>
   send({ error: { code, message: 'Resposta controlada da prova de interface.' } }, status)
 
@@ -56,6 +79,112 @@ await runFamiliaComponentBrowser(
         url.pathname === `/api/familia/children/${profileId}/guardians`
       )
         return send(view())
+      if (
+        request.method === 'GET' &&
+        url.pathname === `/api/familia/children/${profileId}/guardian-governance`
+      )
+        return send({
+          profileId,
+          canLeave: guardians.filter((g) => g.current).length > 1,
+          changes: changes
+            .filter((r) => r.state === 'pending')
+            .map((receipt) => ({
+              receipt,
+              actions:
+                receipt.targetUserId === userId
+                  ? ['approve', 'decline']
+                  : receipt.requestedByUserId === userId
+                    ? ['withdraw']
+                    : [],
+            })),
+          page: { limit: 25, nextCursor: null },
+        })
+      if (
+        request.method === 'POST' &&
+        url.pathname === `/api/familia/children/${profileId}/guardian-removals`
+      ) {
+        if (reauth) return error(send, 'PARENT_REAUTH_REQUIRED', 403)
+        assert.deepEqual(Object.keys(body).sort(), [
+          'expectedGuardianVersion',
+          'requestId',
+          'targetUserId',
+        ])
+        const guardian = guardians.find((g) => g.userId === body.targetUserId)
+        assert.equal(guardian.authorizationVersion, body.expectedGuardianVersion)
+        const receipt =
+          changes.find((r) => r.changeId === body.requestId) ??
+          removal(userId, body.targetUserId, body.requestId)
+        mutations.push(body)
+        if (lostRemovalRequest) {
+          lostRemovalRequest = false
+          return error(send, 'SERVICE_UNAVAILABLE', 503)
+        }
+        return send(receipt, 201)
+      }
+      const changeAction = /^\/api\/familia\/guardian-removals\/([^/]+)\/(respond|withdraw)$/.exec(
+        url.pathname,
+      )
+      if (request.method === 'POST' && changeAction) {
+        const receipt = changes.find((r) => r.changeId === changeAction[1])
+        assert(receipt)
+        const kind = changeAction[2]
+        if (kind === 'withdraw') {
+          assert.equal(receipt.requestedByUserId, userId)
+          receipt.state = 'withdrawn'
+          receipt.version++
+          receipt.completedAt = new Date().toISOString()
+          return send(receipt)
+        }
+        assert.equal(receipt.targetUserId, userId)
+        responses.push(body)
+        if (responseCommands.has(body.requestId)) {
+          assert.deepEqual(body, responseCommands.get(body.requestId))
+          return send(receipt)
+        }
+        assert.equal(body.expectedVersion, receipt.version)
+        responseCommands.set(body.requestId, body)
+        receipt.state = body.decision === 'approve' ? 'approved' : 'declined'
+        receipt.completedAt = new Date().toISOString()
+        receipt.version++
+        if (body.decision === 'approve') {
+          const guardian = guardians.find((g) => g.userId === userId)
+          guardian.state = 'revoked'
+          guardian.current = false
+          guardian.authorizationVersion++
+          receipt.guardianAuthorizationVersion = guardian.authorizationVersion
+          if (lostResponse) {
+            lostResponse = false
+            return error(send, 'SERVICE_UNAVAILABLE', 503)
+          }
+        }
+        return send(receipt)
+      }
+      if (
+        request.method === 'POST' &&
+        url.pathname === `/api/familia/children/${profileId}/guardianship/leave`
+      ) {
+        assert.deepEqual(Object.keys(body).sort(), ['expectedGuardianVersion', 'requestId'])
+        const guardian = guardians.find((g) => g.userId === userId)
+        assert.equal(guardian.authorizationVersion, body.expectedGuardianVersion)
+        assert(guardians.some((g) => g.current && g.userId !== userId))
+        guardian.state = 'revoked'
+        guardian.current = false
+        guardian.authorizationVersion++
+        const now = new Date().toISOString()
+        return send({
+          changeId: body.requestId,
+          profileId,
+          kind: 'self_leave',
+          requestedByUserId: userId,
+          targetUserId: userId,
+          state: 'approved',
+          version: 1,
+          guardianAuthorizationVersion: guardian.authorizationVersion,
+          createdAt: now,
+          expiresAt: null,
+          completedAt: now,
+        })
+      }
       if (request.method === 'POST' && url.pathname === '/api/familia/guardian-invitations') {
         assert.equal(body.profileId, profileId)
         assert.deepEqual(Object.keys(body).sort(), [
@@ -95,24 +224,6 @@ await runFamiliaComponentBrowser(
         }
         return send(receipt)
       }
-      if (
-        request.method === 'DELETE' &&
-        url.pathname === `/api/familia/children/${profileId}/guardians/${recipientId}`
-      ) {
-        if (reauth) return error(send, 'PARENT_REAUTH_REQUIRED', 403)
-        const guardian = guardians.find((item) => item.userId === recipientId)
-        if (guardian.state !== 'revoked') {
-          guardian.state = 'revoked'
-          guardian.current = false
-          guardian.authorizationVersion++
-        }
-        mutations.push(body)
-        if (lostRevoke) {
-          lostRevoke = false
-          return error(send, 'SERVICE_UNAVAILABLE', 503)
-        }
-        return send({ authorizationVersion: guardian.authorizationVersion })
-      }
       throw new Error(`Rota inesperada na prova de interface: ${request.method} ${url.pathname}`)
     },
   },
@@ -120,6 +231,10 @@ await runFamiliaComponentBrowser(
     await page.goto(`${origin}/minha-familia/responsaveis`)
     await page.getByText('Ana (você)', { exact: true }).waitFor()
     await assertFonts()
+    assert.equal(
+      await page.getByRole('button', { name: 'Sair da gestão', exact: true }).isDisabled(),
+      true,
+    )
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
       assert.equal(
@@ -162,7 +277,7 @@ await runFamiliaComponentBrowser(
     guardians.push({
       userId: recipientId,
       label: 'Carlos',
-      role: 'companion',
+      role: 'principal',
       state: 'active',
       current: true,
       permissions: invitations.at(-1).permissions,
@@ -170,23 +285,39 @@ await runFamiliaComponentBrowser(
     })
     await page.goto(`${origin}/minha-familia/responsaveis`)
     await page.getByText('Carlos', { exact: true }).waitFor()
-    await page.getByRole('button', { name: 'Encerrar vínculo', exact: true }).click()
+    await page.getByRole('button', { name: 'Pedir retirada', exact: true }).click()
     const dialog = page.getByRole('dialog'),
-      confirm = dialog.getByRole('button', { name: 'Encerrar vínculo', exact: true })
+      confirm = dialog.getByRole('button', { name: 'Enviar pedido', exact: true })
     await confirm.click()
     await dialog.getByRole('alert').waitFor()
     await confirm.click()
-    await page.getByText('Vínculo encerrado', { exact: true }).waitFor()
+    await page
+      .getByText(
+        'Pedido enviado. O acompanhamento continua ativo até a outra pessoa confirmar na própria conta.',
+        { exact: true },
+      )
+      .waitFor()
     assert.deepEqual(mutations[0], mutations[1])
-    guardians[1].state = 'active'
-    guardians[1].current = true
-    guardians[1].authorizationVersion++
-    reauth = true
-    await page.reload()
-    await page.getByRole('button', { name: 'Encerrar vínculo', exact: true }).click()
+    assert.equal(guardians[1].state, 'active')
+    assert.equal(
+      await page.getByRole('button', { name: 'Confirmar minha retirada', exact: true }).count(),
+      0,
+    )
+    await page.getByRole('button', { name: 'Retirar pedido', exact: true }).click()
     await page
       .getByRole('dialog')
-      .getByRole('button', { name: 'Encerrar vínculo', exact: true })
+      .getByRole('button', { name: 'Retirar pedido', exact: true })
+      .click()
+    await page
+      .getByText('O pedido foi retirado. Os vínculos continuam ativos.', { exact: true })
+      .waitFor()
+    assert.equal(guardians[1].state, 'active')
+    reauth = true
+    await page.reload()
+    await page.getByRole('button', { name: 'Pedir retirada', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Enviar pedido', exact: true })
       .click()
     const login = page
       .getByRole('dialog')
@@ -199,12 +330,53 @@ await runFamiliaComponentBrowser(
       `/minha-familia/responsaveis?perfil=${profileId}`,
     )
     assert.equal(guardians[1].state, 'active')
+    reauth = false
+    await page.reload()
+    await page.getByRole('button', { name: 'Sair da gestão', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Sair da gestão', exact: true })
+      .click()
+    await page
+      .getByText('Acompanhamento encerrado nesta prova de interface.', { exact: true })
+      .waitFor()
+    assert.equal(guardians[0].state, 'revoked')
+    assert.equal(guardians[1].state, 'active')
+    // Novo cenário de transporte, explicitamente sintético: a pessoa decide sobre pedido dirigido a ela.
+    guardians[0].state = 'active'
+    guardians[0].current = true
+    guardians[0].authorizationVersion = 1
+    removal(recipientId, userId)
+    await page.reload()
+    await page.getByRole('button', { name: 'Recusar retirada', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Recusar retirada', exact: true })
+      .click()
+    await page
+      .getByText('Você recusou a retirada. Seu acompanhamento continua ativo.', { exact: true })
+      .waitFor()
+    assert.equal(guardians[0].state, 'active')
+    removal(recipientId, userId)
+    await page.reload()
+    await page.getByRole('button', { name: 'Confirmar minha retirada', exact: true }).click()
+    const approval = page.getByRole('dialog'),
+      approve = approval.getByRole('button', { name: 'Confirmar minha retirada', exact: true })
+    await approve.click()
+    await approval.getByRole('alert').waitFor()
+    await approve.click()
+    await page
+      .getByText('Acompanhamento encerrado nesta prova de interface.', { exact: true })
+      .waitFor()
+    assert.deepEqual(responses.at(-1), responses.at(-2))
+    assert.equal(guardians[0].state, 'revoked')
+    assert.equal(guardians[1].state, 'active')
     assert.equal(
       urls.some((url) => url.includes(activeToken)),
       false,
     )
     console.log(
-      'OK: componentes reais do Família e cinco larguras; convite com entrega perdida e reemissão, link privado do Kids, retirada repetível e autenticação recente. Transporte controlado; autoridade/SQL qualificados separadamente.',
+      'OK: Família em cinco larguras, gestão por permissão para convidado, convites, pedido sem retirada, recusa, cancelamento, saída própria e confirmação com resposta perdida/retry; nenhuma assinatura inferida. Transporte controlado; autoridade e SQL são qualificados separadamente.',
     )
   },
 )

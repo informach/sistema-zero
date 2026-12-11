@@ -1,6 +1,7 @@
 import 'server-only'
 import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
+import { createGuardianGovernanceRoutes } from '@sistemazero/member-shell/routes/guardian-governance'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
@@ -13,6 +14,11 @@ import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/rout
 import { shell } from './shell-context'
 
 const logger = createLogger({ level: 'error' })
+export const guardianGovernance = createGuardianGovernanceRoutes({
+  session: shell.session,
+  gateway: shell.gateway.gatewayFetch,
+  logger,
+})
 export const guardianManagement = createGuardianManagementRoutes({
   session: shell.session,
   gateway: shell.gateway.gatewayFetch,

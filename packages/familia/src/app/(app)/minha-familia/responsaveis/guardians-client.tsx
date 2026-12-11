@@ -154,7 +154,15 @@ export function GuardiansClient({
             </Button>
           ) : null}
           {profile ? (
-            <GuardianManagementPanel key={profile.profileId} profile={profile} userId={userId} />
+            <GuardianManagementPanel
+              key={profile.profileId}
+              profile={profile}
+              userId={userId}
+              onDeparted={() => {
+                setSelected(null)
+                void read(null)
+              }}
+            />
           ) : (
             <p className="sz-card p-6 text-sm text-muted-foreground">
               Selecione uma criança para conferir seus responsáveis. Se ela ainda não apareceu,

@@ -6,6 +6,8 @@ on:
       - packages/auth/**
       - packages/core/**
       - packages/api-gateway/**
+      - packages/member-shell/**
+      - packages/familia/**
       - .github/workflows/qa-guardian-chain.yml
 permissions:
   contents: read
@@ -40,13 +42,18 @@ jobs:
           tests/db/guardian-subject-context.test.ts tests/db/parent-report-delivery.test.ts
           tests/db/guardianship-policy.test.ts tests/db/family-continuity.test.ts
           tests/db/guardian-session-carriers.test.ts tests/db/family-membership.test.ts
+      - name: BFF e borda da governança
+        run: >-
+          bun --no-env-file test packages/member-shell/tests/guardian-management-route.test.ts
+          packages/member-shell/tests/guardian-governance-route.test.ts
+          packages/api-gateway/tests/unit/family-identity-config.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth, api-gateway]
+        package: [core, auth, api-gateway, member-shell, familia]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:

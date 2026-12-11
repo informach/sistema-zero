@@ -28,13 +28,16 @@ export function guardianErrorMessage(code: string) {
     SESSION_CHANGED: 'A sessão mudou em outra aba. Reabra esta página antes de continuar.',
     FORBIDDEN:
       'Este acesso ou convite não está disponível para sua conta. Confira se entrou com o email convidado.',
+    GUARDIAN_AGREEMENT_REQUIRED:
+      'Peça a retirada na gestão dos responsáveis. A outra pessoa precisa confirmar na própria conta.',
+    FAMILY_STATE_CONFLICT:
+      'Este vínculo precisa de regularização. Para sair da gestão, outro responsável com acesso válido precisa permanecer.',
+    PROFILE_NOT_FOUND: 'Este vínculo não está disponível para esta conta.',
     GUARDIAN_VERSION_CONFLICT:
       'As informações mudaram. Confira o estado atual antes de tentar de novo.',
     VALIDATION_ERROR: 'Confira as informações e as permissões selecionadas.',
     EMAIL_ALREADY_IN_USE: 'Já existe uma conta com este email. Entre com ela para continuar.',
     ACCOUNT_CREATED: 'Sua conta foi criada. Entre com ela para continuar o convite.',
-    FAMILY_STATE_CONFLICT:
-      'O vínculo do responsável principal precisa de regularização específica antes desta alteração.',
     STORAGE_UNAVAILABLE:
       'O navegador não conseguiu acessar o convite guardado nesta aba. Permita o armazenamento da sessão e abra o link novamente.',
     INVITATION_STORAGE_CLEAR:

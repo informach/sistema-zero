@@ -1,4 +1,5 @@
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ParentPageTitle } from '../../src/app/(app)/minha-familia/_components/parent-ui'
 import { GuardianManagementPanel } from '../../src/app/(app)/minha-familia/responsaveis/guardian-management-panel'
@@ -11,13 +12,26 @@ const profile: GuardedProfileSummary = {
   admission: 'ready',
   custodyKind: 'family_account',
   guardian: {
-    role: 'principal',
+    role: 'companion',
     permissions: ['read_progress', 'communicate', 'organize_activities', 'manage_consents'],
     authorizationVersion: 1,
   },
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
+function ManagementFixture() {
+  const [left, setLeft] = useState(false)
+  return left ? (
+    <p role="status">Acompanhamento encerrado nesta prova de interface.</p>
+  ) : (
+    <GuardianManagementPanel
+      profile={profile}
+      userId="22222222-aaaa-4222-8222-222222222222"
+      onDeparted={() => setLeft(true)}
+    />
+  )
+}
+
 // O link do convite abre a entrada do próprio Família (`/convite/responsavel`, #32).
 createRoot(root).render(
   <KidsOriginProvider origin={window.location.origin}>
@@ -26,7 +40,7 @@ createRoot(root).render(
         title="Responsáveis"
         text="Cada criança conserva seu perfil e sua história."
       />
-      <GuardianManagementPanel profile={profile} userId="22222222-aaaa-4222-8222-222222222222" />
+      <ManagementFixture />
     </main>
   </KidsOriginProvider>,
 )
