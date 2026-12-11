@@ -68,6 +68,33 @@
   `blockly/__tests__/cenaVivaExpansion.integration.test.ts` e
   `e2e/cena-viva-expansion.spec.ts` (Chromium, Firefox e WebKit).
 
+## Cena Viva no jeito do Explorador (L8, 11/12/2026)
+
+- **A dica**: com `features.explorador` num projeto da Cena Viva, a prévia põe
+  `CENA_VIVA_EXPLORADOR_HINT` (`window.__szCenaVivaJeito = "explorador"`, `cena-viva/stageHint.ts`)
+  junto dos scripts confiáveis. Só o Estúdio a tem: player, site exportado e conferência rodam o
+  palco de sempre. O motor a lê no `setup` e o palco no `build`.
+- **Bloco aceso**: com a dica, cada passo gravado guarda `l`, a linha do script do aluno (stack com a
+  cauda `__SZ_USER_JS_TAIL`, como o `userFrame` do interceptor). O motor chama `stage.passos(linhas,
+  volta)` (60 ms de junção; vazio quando nada roda) e o palco repassa as linhas à ponte
+  `__szCenaVivaPassos` (`inputBridge.ts`, sem exigir toque: só inteiros). A prévia confere
+  (`readCenaRunningLines`), grava `highlightStore.cenaRunningLines` (vazio a cada documento) e o
+  `BlocklyPanel` acende os blocos pelo mapa de origem (`setCenaLitBlocks`, classe `sz-cv-aceso`, CSS
+  em `cenaDrawerCss` no escopo `[data-sz-explorador]`).
+- ⚠️ **Mapa de origem da cena**: `CenaCodeTools.body(statements, extra, line)` recebe a linha do corpo
+  de cada "Quando"; antes todos os roteiros eram mapeados logo abaixo do `cena({` (o bloco aceso e o
+  "Mostrar o bloco" apontavam errado). O código gerado não mudou.
+- **Palco**: nome embaixo dos botões, Começo (volta casas e estrelas), Parar que deixa tudo onde está,
+  "Estrelas" com o número (`data-sz-cena-estrelas`) e o selo "Repetindo: vez N de M"
+  (`data-sz-cena-repetindo`). Catraca do motor: 59.500 (medido 58.681).
+- **"Uma mudança, um teste"** (`components/preview/UmaMudancaUmTeste.tsx`, no `ClassicStage`) e
+  **Versões** (`components/layout/ExploradorVersoes.tsx`, na `Topbar`, só com `config.extensions`):
+  `uiStore.cenaRodadas` (a prévia soma a cada Rodar) e `uiStore.versoesAbertas`. A versão é cópia
+  por `duplicateProject` com a lista em `localStorage` (`sz:estudio:versoes-explorador:<id>`).
+- Testes: `cena-viva/__tests__/explorador.test.ts`, `components/blocks/faiscaEditor.test.ts`,
+  `UmaMudancaUmTeste.test.tsx`, `ExploradorVersoes.test.tsx` e o "jeito do Explorador" de
+  `PreviewIframe.test.tsx`.
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

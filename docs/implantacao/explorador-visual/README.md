@@ -41,6 +41,24 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
   outras faixas publicam como antes. Rotas: `/members/mural/pedidos*` e
   `/members/parents/children/:profileId/mural-pedidos*`; BFFs `/api/mural/pedidos` (Kids) e
   `/api/familia/children/:id/mural-pedidos*` (Família).
+- **L8 Estúdio, motor da Cena Viva (11/12/2026)**: só num projeto da Cena Viva com
+  `features.explorador`. A prévia do Estúdio leva a dica `window.__szCenaVivaJeito = "explorador"`
+  (`cena-viva/stageHint.ts`, como a dica do palco parado); o player, o site exportado e a
+  conferência não a têm, e a Faísca e as outras faixas rodam o palco de sempre.
+  - **Bloco aceso**: o motor guarda a linha do script do aluno de cada passo (a cauda
+    `__SZ_USER_JS_TAIL` do interceptor) e avisa as linhas que rodam (juntando 60 ms) pelo
+    `__szCenaVivaPassos` da ponte; a prévia confere (`readCenaRunningLines`), põe no
+    `highlightStore.cenaRunningLines` e o editor acende o bloco de cada linha pelo mapa de origem
+    (classe `sz-cv-aceso`). O mapa da cena passou a apontar o corpo de cada "Quando" na linha dele.
+  - **Palco**: nome embaixo de Rodar, Parar e Começo; o Parar deixa tudo onde está e o Começo volta
+    casas e estrelas; "Estrelas" com o número ao lado; o selo "Repetindo: vez N de M".
+  - **"Uma mudança, um teste"** embaixo do cabeçalho do palco (`UmaMudancaUmTeste.tsx`): conta as
+    mudanças no programa desde o último Rodar e sugere rodar depois de cada uma; "Voltar a uma
+    versão" abre as Versões.
+  - **Versões** na barra de cima (`ExploradorVersoes.tsx`), no Estúdio livre: "Guardar esta versão"
+    faz uma cópia em Meus projetos (`duplicateProject`, como o Construtor) e a janela lista as
+    versões do projeto com "Abrir". O Histórico do Pro não foi ligado: ele restaura a árvore de
+    arquivos, e num projeto de blocos a fonte é o estado dos blocos.
 
 ## Falta (próxima rodada)
 
@@ -48,9 +66,6 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
   tabela nova no members com dado da criança, que entra nas rotinas de exclusão, junção de perfis,
   conversão da Jornada e inventário (`learner-removal-coverage`, `members-merge-plan`,
   `subject-domain-inventory`) e no acompanhamento do Família.
-- **L8 Estúdio, motor da Cena Viva**: bloco aceso enquanto roda, "vez N de M" do Repetir, número ao
-  lado das estrelas e o Começo no palco (o palco roda na prévia e não sabe a faixa: pede uma variante
-  do motor, como a 2D/3D), Versões do projeto e o painel "Uma mudança, um teste".
 - **Estúdio**: a dica fixa do Zappy no editor (`presentation.help`).
 - **Previsão da aula**: a cena `cena-viva` no bloco de previsão (hoje as cenas são uma lista fechada
   por curso) e o visual do Explorador no `PredictionQuiz`.
@@ -60,8 +75,10 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
 - Testes: `community-kids/tests/explorador-*.test.tsx`, `faisca-home.test.tsx`; `members/tests/unit/streak-week.test.ts`
   e `members/tests/db/activity-dates.test.ts`; `core` (preferências e `creatorBandLayout`); `pinta`
   (`faiscaVector.test.tsx`), `molda` (`pedagogicalPresentation.test.tsx`), `pensa`
-  (`exploradorStarterBoard.test.ts`, e2e `board.spec.ts`), `studio` (`cena-viva/__tests__/faisca.test.ts`),
-  `member-shell` (`cena-viva-band.test.ts`).
+  (`exploradorStarterBoard.test.ts`, e2e `board.spec.ts`), `studio` (`cena-viva/__tests__/faisca.test.ts`,
+  `cena-viva/__tests__/explorador.test.ts`, `components/blocks/faiscaEditor.test.ts`,
+  `components/preview/UmaMudancaUmTeste.test.tsx`, `components/layout/ExploradorVersoes.test.tsx` e o
+  "jeito do Explorador" de `PreviewIframe.test.tsx`), `member-shell` (`cena-viva-band.test.ts`).
 - Navegador: `node packages/community-kids/tests/kids-platform-browser.mjs` (roda no CI) fotografa o
   Início e a trilha do Explorador em 375, 768 e 1280 px em `.cache/fase1-familias/kids-platform/`.
 - Os cursos da trilha Criação de Jogos · Explorador ainda não existem: a trilha mostra o que o admin
