@@ -41,6 +41,7 @@ import {
   writePintaLessonDocument,
 } from '@sistemazero/pinta/assets/lesson'
 import { and, eq, sql } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { automapFixture } from '../../../pinta/src/testing/automapFixture'
 import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
@@ -215,6 +216,7 @@ import {
   profilePreferences,
   quizAttempts,
   roomState,
+  schema,
   studioLessonBaselines,
   studioLessonBindings,
   studioSubmissions,
@@ -4248,6 +4250,110 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
     }
   }
+
+  test.skipIf(process.env.SZ_FAMILY_TEAM_READ_PROFILE !== '1')(
+    'perfil de consultas da leitura em lote da equipe com PostgreSQL real',
+    async () => {
+      const fixtures = []
+      for (let index = 0; index < 50; index++) fixtures.push(await teamInboxFixture())
+      const proof = staffProof(),
+        queries: string[] = [],
+        observed = drizzle(current().sql, {
+          schema,
+          casing: 'snake_case',
+          logger: {
+            logQuery(query) {
+              queries.push(query)
+            },
+          },
+        }),
+        repo = new DrizzleSystemTeamConversationReadRepository(observed, clock)
+      for (const size of [1, 10, 50]) {
+        const command = {
+          audience: 'kids' as const,
+          items: fixtures.slice(0, size).map((f) => ({
+            subject: f.query.subject,
+            conversationId: f.receipt.conversationId,
+            throughSequence: 1,
+          })),
+        }
+        for (let warmup = 0; warmup < 3; warmup++) await repo.mark(proof, command)
+        const samples: {
+          ms: number
+          queries: number
+          ownershipQueries: number
+          groups: Record<string, number>
+        }[] = []
+        let golden: string | null = null
+        for (let run = 0; run < 10; run++) {
+          queries.length = 0
+          const start = performance.now(),
+            result = await repo.mark(proof, command),
+            elapsed = performance.now() - start,
+            digest = sha256Hex(
+              JSON.stringify(
+                result.conversations
+                  .map((row) => ({
+                    index: command.items.findIndex((item) => item.conversationId === row.id),
+                    readSequence: row.readSequence,
+                    changed: row.changed,
+                  }))
+                  .sort((a, b) => a.index - b.index),
+              ),
+            )
+          expect(result.conversations).toHaveLength(size)
+          expect(result.conversations.map((row) => row.id)).toEqual(
+            command.items.map((item) => item.conversationId).sort(),
+          )
+          expect(result.conversations.every((row) => row.readSequence === 1 && !row.changed)).toBe(
+            true,
+          )
+          if (golden === null) golden = digest
+          else expect(digest).toBe(golden)
+          const groups: Record<string, number> = {}
+          for (const raw of queries) {
+            const query = raw.trim()
+            const group = query.includes('help_routes')
+              ? 'school_ownership'
+              : query.includes('pg_advisory_xact_lock')
+                ? 'account_lock'
+                : query.startsWith('insert into') &&
+                    query.includes('learning_conversation_staff_reads')
+                  ? 'read_upsert'
+                  : query.startsWith('select') &&
+                      query.includes('learning_conversation_staff_reads')
+                    ? 'previous_read'
+                    : query.includes('learning_conversation_messages')
+                      ? 'message_cut'
+                      : query.includes('canonical_learner_profiles')
+                        ? 'profile_lock'
+                        : 'other'
+            groups[group] = (groups[group] ?? 0) + 1
+          }
+          samples.push({
+            ms: elapsed,
+            queries: queries.length,
+            ownershipQueries: groups.school_ownership ?? 0,
+            groups,
+          })
+        }
+        const elapsed = samples.map((sample) => sample.ms).sort((a, b) => a - b)
+        console.log(
+          JSON.stringify({
+            kind: 'family-team-read-profile',
+            size,
+            warmups: 3,
+            runs: 10,
+            medianMs: elapsed[4],
+            maxMs: elapsed.at(-1),
+            golden,
+            samples,
+          }),
+        )
+      }
+    },
+    60_000,
+  )
 
   test('leitura em lote da equipe marca só o corte observado e mantém mensagens novas não lidas', async () => {
     const f = await teamInboxFixture(),
