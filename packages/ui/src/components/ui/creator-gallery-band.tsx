@@ -16,7 +16,10 @@
  * ⚠️ Só apresentação: cada ferramenta passa os MESMOS botões e funções de hoje (abrir, renomear,
  * apagar, duplicar, importar). Nada aqui grava, lê ou decide acesso.
  */
-import { type CreatorBandVisual, creatorBandVisual } from '@sistemazero/core/creator-tools'
+import {
+  type CreatorBandVisual,
+  creatorBandVisual,
+} from '@sistemazero/core/creator-tools/band-visual'
 import { Ellipsis, Plus } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useCreatorPresentation } from './creator-presentation'

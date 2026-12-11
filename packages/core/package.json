@@ -14,6 +14,7 @@
     "./band-tracks": "./src/band-tracks/index.ts",
     "./bncc": "./src/bncc/index.ts",
     "./creator-tools": "./src/creator-tools/index.ts",
+    "./creator-tools/band-visual": "./src/creator-tools/band-visual.ts",
     "./hub-showcase-delivery": "./src/hub-showcase-delivery/index.ts",
     "./activity-demo-private": "./src/activity-demo-private/index.ts",
     "./activity-demo-notice": "./src/activity-demo-notice/index.ts",
