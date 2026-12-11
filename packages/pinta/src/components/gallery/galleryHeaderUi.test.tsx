@@ -202,7 +202,7 @@ async function galeriaNaFaixa(band: AgeBand, ...nomes: string[]): Promise<void> 
 }
 
 describe('galeria: a tela inicial por faixa', () => {
-  it('Faísca: o Zappy, o "Desenhar" enorme, blocos grandes e as ações no "⋯"', async () => {
+  it('Faísca: o Zappy, o "Desenhar" enorme, blocos grandes e as três ações à vista', async () => {
     await galeriaNaFaixa('faisca', 'nave')
     const header = screen.getByRole('heading', { name: COPY.gallery.title }).closest('header')
     const desenhar = screen.getByRole('button', { name: 'Desenhar' })
@@ -212,20 +212,19 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(screen.getAllByRole('button', { name: 'Desenhar' })).toHaveLength(1)
     expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeTruthy()
     expect(screen.getByText('Vamos desenhar?')).toBeTruthy()
-    // O bloco grande, sem o cartão "Criar novo" na grade e sem as ações na frente.
+    // O bloco grande, sem o cartão "Criar novo" na grade.
     const abrir = screen.getByRole('button', { name: /Abrir nave/ })
     expect(abrir.closest('.sz-tool-block') !== null).toBe(true)
     expect(abrir.closest('.sz-tool-grid--blocks') !== null).toBe(true)
     expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
-    expect(screen.queryByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeNull()
     // A busca e os filtros moram no "Procurar".
     expect(screen.getByText('Procurar').closest('details') !== null).toBe(true)
-    // O "⋯" abre as três ações de sempre, e renomear abre o mesmo diálogo.
-    fireEvent.click(screen.getByRole('button', { name: 'Mais para nave' }))
-    const menu = within(screen.getByRole('group', { name: 'Mais para nave' }))
-    expect(menu.getByRole('button', { name: `${COPY.gallery.duplicate} nave` })).toBeTruthy()
-    expect(menu.getByRole('button', { name: `${COPY.gallery.remove} nave` })).toBeTruthy()
-    fireEvent.click(menu.getByRole('button', { name: `${COPY.gallery.rename} nave` }))
+    // As três ações de sempre à vista no bloco (sem menu), e renomear abre o mesmo diálogo.
+    const bloco = within(abrir.closest('.sz-tool-block') as HTMLElement)
+    expect(bloco.getByRole('button', { name: `${COPY.gallery.duplicate} nave` })).toBeTruthy()
+    expect(bloco.getByRole('button', { name: `${COPY.gallery.remove} nave` })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Mais para nave' })).toBeNull()
+    fireEvent.click(bloco.getByRole('button', { name: `${COPY.gallery.rename} nave` }))
     await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
   })
 

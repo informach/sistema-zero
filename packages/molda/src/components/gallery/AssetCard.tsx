@@ -13,7 +13,7 @@
  * tabela de projetos, com quando mudou e as três ações à vista. Sem faixa, no Explorador e do
  * Inventor em diante, o cartão de sempre (`card`). As ações e os nomes acessíveis são os mesmos.
  */
-import { CreatorGalleryItemMenu, creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
+import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX } from 'react'
 import { memo } from 'react'
 import type { MoldaAssetSummary } from '../../core/assetSummary'
@@ -71,7 +71,7 @@ export const AssetCard = memo(function AssetCard({
   )
 
   if (layout === 'block') {
-    // Faísca: o bloco grande (miniatura e nome num botão só) e o "⋯" com as três ações.
+    // Faísca: o bloco grande (miniatura e nome num botão só) e as três ações à vista embaixo.
     return (
       <li className="sz-tool-block">
         <button
@@ -87,30 +87,11 @@ export const AssetCard = memo(function AssetCard({
             {asset.name}
           </span>
         </button>
-        <CreatorGalleryItemMenu
-          name={asset.name}
-          actions={[
-            {
-              id: 'rename',
-              label: COPY.gallery.rename,
-              icon: <Pencil aria-hidden="true" />,
-              onSelect: () => onRename(asset),
-            },
-            {
-              id: 'duplicate',
-              label: COPY.gallery.duplicate,
-              icon: <Copy aria-hidden="true" />,
-              onSelect: () => onDuplicate(asset),
-            },
-            {
-              id: 'remove',
-              label: COPY.gallery.remove,
-              icon: <Trash2 aria-hidden="true" />,
-              danger: true,
-              onSelect: () => onRemove(asset),
-            },
-          ]}
-        />
+        {/* As três ações à vista, como no cartão de sempre: um menu "⋮"/"⋯" no cartão foi
+            rejeitado pela dona (ver o topo do arquivo). */}
+        <div className="sz-tool-block__actions flex flex-wrap justify-center gap-2">
+          {actionButtons}
+        </div>
       </li>
     )
   }

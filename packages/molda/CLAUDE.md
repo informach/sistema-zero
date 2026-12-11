@@ -2992,8 +2992,8 @@ rolam juntas dentro de `[data-mld-scroll-root]` (`.sz-tool-bands`, receitas de
 `creatorBandVisual` do core). Sem faixa e do Inventor em diante, nada muda. Nas três faixas o
 "Criar novo" do cabeçalho e o cartão "Nova criação" saem: o botão grande da abertura abre o MESMO
 `NewAssetDialog`. Faísca: o Zappy e o "Montar" enorme, a busca/filtros no "Procurar"
-(`<details>`), `AssetCard layout="block"` na `.sz-tool-grid--blocks`, com as três ações no "⋯" de
-56px. Explorador: a frase e o "Novo modelo", cartões de sempre. Construtor: "Na sua faixa:
+(`<details>`), `AssetCard layout="block"` na `.sz-tool-grid--blocks`, com as três ações à vista
+embaixo do bloco (sem menu no cartão, como no Pinta). Explorador: a frase e o "Novo modelo", cartões de sempre. Construtor: "Na sua faixa:
 Intermediário", a mesma `<ul id="molda-gallery-grid">` com a classe `sz-tool-table` e as linhas
 `layout="row"` (miniatura, tipo, "Mudou …", as três ações), o "Ordenar" na linha 2 (ordena ANTES da
 paginação). O `SceneStart` (projetos da oficina de cenas) NÃO mudou. Testes: `MoldaApp.test.tsx`
