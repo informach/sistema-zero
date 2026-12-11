@@ -1200,6 +1200,12 @@ class CreationSqlStore implements CreationsRepository {
   ) {
     return this.readStudioState(owner, (row, generation) => {
       if (!row) throw new StudioSealedWriteError('ticket-invalid')
+      // Coordenadas SQL também carregam subjectKind. O tíquete usa o viewer canônico,
+      // incluindo proveniência institucional quando não existe conta criadora.
+      const expectedScope = {
+        ...this.storageViewer(owner.userId, owner.accountId),
+        itemId: owner.itemId,
+      }
       const head = studioHead(row, generation)
       if (
         head.adopted &&
@@ -1222,7 +1228,7 @@ class CreationSqlStore implements CreationsRepository {
         pending.data.nonce !== nonce ||
         pending.data.revision !== revision ||
         row.pendingRevision !== revision ||
-        canonicalJson(pending.data.scope) !== canonicalJson(owner) ||
+        canonicalJson(pending.data.scope) !== canonicalJson(expectedScope) ||
         !activeStudioTicket(pending.data, now)
       )
         throw new StudioSealedWriteError('ticket-invalid')

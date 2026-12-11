@@ -437,7 +437,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores can√¥nicos de cria√
     })
     expect(
       await failure(repository.studioTicket(f.child, { ...lookup, nonce: randomUUID() })),
-    ).toBeInstanceOf(Error)
+    ).toMatchObject({ code: 'STUDIO_SEALED_WRITE_CONFLICT', reason: 'ticket-invalid' })
     const proof = studioProof(first.studioSealTicket),
       commit = {
         tool: 'studio' as const,
