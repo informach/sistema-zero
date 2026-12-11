@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { LearningAnswers } from '@sistemazero/core/learning'
 import { readConhecaTemasFeitos } from '../../src/infrastructure/persistence/drizzle/learning-activity-store'
 import {
   courses,
@@ -75,7 +76,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conheça a aula: temas já feitos', (
       const gravar = async (
         userId: string,
         bloco: (typeof blocos)[number],
-        answers: Record<string, unknown>,
+        answers: LearningAnswers,
       ) => {
         await db
           .insert(learningLessonSubjects)

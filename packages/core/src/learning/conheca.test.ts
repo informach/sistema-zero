@@ -108,6 +108,7 @@ describe('bloco Conheça a aula', () => {
           blockIds: ['c'],
           workspaceBlockId: null,
           externalTool: null,
+          pendingMedia: [],
           completion: { version: 1, blockIds: ['c'] },
         },
       ],

@@ -5,7 +5,7 @@
  * conclusão; a marca gravada é o próprio tema, conferido contra o bloco.
  */
 import { describe, expect, it } from 'bun:test'
-import { CONHECA_TEMAS } from '@sistemazero/core/learning'
+import { CONHECA_TEMAS, type LearningAnswers } from '@sistemazero/core/learning'
 import type { LessonBlock } from '../../src/domain/course/course'
 import { isCompletionGatingBlock, LESSON_BLOCK_KINDS } from '../../src/domain/course/lesson-block'
 import { prepareLearningProgress } from '../../src/domain/learning/activity-preparation'
@@ -33,7 +33,7 @@ const bloco = (tema: (typeof CONHECA_TEMAS)[number]): LessonBlock => ({
   content: { kind: 'conheca', tema },
   contentRevision: 'r1',
 })
-const entrada = (answers: Record<string, unknown>, positionSeconds: number | null = null) => ({
+const entrada = (answers: LearningAnswers, positionSeconds: number | null = null) => ({
   revision: 'r1',
   answers,
   hintsUsed: 0,
