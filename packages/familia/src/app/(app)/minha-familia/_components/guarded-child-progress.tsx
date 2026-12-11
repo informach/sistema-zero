@@ -6,6 +6,7 @@ import { useBandNames } from '@/components/familia/band-names-provider'
 import { childBandMissingLine } from '@/lib/child-band'
 import { SkillsMonthCard } from './child-skills'
 import { GuardianGamesCard } from './guardian-games-card'
+import { GuardianLessonNotesCard } from './guardian-lesson-notes-card'
 import { ConversationCard } from './parent-progress-parts'
 import { SECONDARY_ACTION } from './parent-ui'
 
@@ -96,6 +97,7 @@ export function GuardedChildProgress({
         <ChildTracks name={name} view={view} canEditDetails={canEditDetails} />
         <ConversationCard />
         <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
+        <GuardianLessonNotesCard key={`notas:${view.profileId}`} profileId={view.profileId} />
       </div>
       <aside className="space-y-4">
         <section className="sz-card flex min-w-0 flex-col gap-3 p-6" aria-label="No total">
