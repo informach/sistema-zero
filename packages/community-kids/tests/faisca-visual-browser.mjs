@@ -5,7 +5,8 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 /**
  * Fotos da apresentação da Faísca (proposta visual de 11/12/2026) para conferir ao lado das
  * pranchas do canvas: as telas da plataforma no computador (1440), no tablet deitado (1180) e no
- * tablet em pé (820). Componentes, CSS e fontes reais; o transporte é o fixture de sempre.
+ * tablet em pé (820), além dos celulares375/320. Confere controles recortados por ancestrais e
+ * sobreposição dos adesivos. Componentes, CSS e fontes reais; o transporte é controlado.
  * Uso: `node packages/community-kids/tests/faisca-visual-browser.mjs [rota...]`.
  */
 const only = process.argv.slice(2)

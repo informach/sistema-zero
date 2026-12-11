@@ -1188,14 +1188,18 @@ jobs:
         run: node packages/ui/tests/share-card-browser.mjs
 
       - name: Plataforma Kids por faixa, estados e larguras
-        run: node packages/community-kids/tests/kids-platform-browser.mjs
+        run: |
+          node packages/community-kids/tests/kids-platform-browser.mjs
+          node packages/community-kids/tests/faisca-visual-browser.mjs
 
       - name: Preservar matriz visual da plataforma Kids
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kids-platform-browser-${{ github.sha }}
-          path: .cache/fase1-familias/kids-platform/
+          path: |
+            .cache/fase1-familias/kids-platform/
+            .cache/fase1-familias/faisca-visual/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

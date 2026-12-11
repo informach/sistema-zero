@@ -581,3 +581,13 @@ Fila/inspeção nominal e avisos factuais de encerramento operacional continuam 
 F08/F17 e a concordância para exclusão/união de perfis continuam abertos e não publicados.
 A inspeção atual de Cloudflare e fluxos próprios da Família continuam sem login, conforme a
 orientação do usuário de prosseguir nas demais verificações. A revisão integral segue aberta.
+
+### F53/F54 — Apoios excedia a janela; heróis recortavam ações (corrigidos, isolados)
+
+Reprodução negativa48786547226: Apoios381/282px. A grade responsiva resolveu o excedente.
+A inspeção revelou recorte de Meu personagem e sobreposição de adesivos não detectados pelo
+scrollWidth global. O teste ampliado48790341194 reprovou também Ouvir no herói em375px.
+Quebra natural dos balões/botões e colunas calculadas dos adesivos corrigem a origem.
+52ca844f5f/48791413995 aprovou navegador e dois tipos, incluindo50 capturas adicionais,
+conferidas visualmente nas telas afetadas. Detalhes:docs/qa/familia-faisca-responsividade-20261211.md.
+A candidata ainda exige quatro gates globais e conferência após publicação.
