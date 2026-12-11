@@ -43,6 +43,14 @@ await runKidsComponentBrowser(
           () => document.querySelector('[data-sz-conheca]')?.getAttribute('data-alvo') === 'ajuda',
         )
         const capture = async (phase) => {
+          // A mudança de fase agenda a medição do alvo no quadro seguinte. Conferir o layout
+          // efetivamente desenhado, sem aguardar por uma geometria específica que esconda falhas.
+          await page.evaluate(
+            () =>
+              new Promise((resolve) => {
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+              }),
+          )
           const bounds = await card.boundingBox()
           assert.ok(
             bounds &&
