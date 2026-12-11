@@ -2,7 +2,9 @@ import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import {
   AcceptGuardianReviewSchema,
   DecideGuardianReviewSchema,
+  GuardianReviewLookupQuerySchema,
   GuardianReviewPageQuerySchema,
+  GuardianReviewPreviewQuerySchema,
   GuardianReviewReferenceSchema,
   OpenGuardianDisputeSchema,
   OpenGuardianRecoverySchema,
@@ -15,6 +17,19 @@ import { ParentReauthenticationRequiredError } from '../../domain/study-access/e
 
 export class GuardianReviewService {
   constructor(private readonly repository: GuardianReviewRepository) {}
+
+  lookup(input: VerifiedActor, query: unknown) {
+    return this.repository.lookup(
+      requireOwnRegularActor(input),
+      GuardianReviewLookupQuerySchema.parse(query),
+    )
+  }
+  preview(input: VerifiedActor, query: unknown, recentAuthentication: boolean) {
+    return this.repository.preview(
+      this.writer(input, recentAuthentication),
+      GuardianReviewPreviewQuerySchema.parse(query),
+    )
+  }
 
   dispute(input: VerifiedActor, command: unknown, recentAuthentication: boolean) {
     return this.repository.dispute(

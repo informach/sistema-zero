@@ -3,6 +3,8 @@ import { randomUUID } from 'node:crypto'
 import {
   AcceptGuardianReviewSchema,
   DecideGuardianReviewSchema,
+  GuardianReviewLookupQuerySchema,
+  GuardianReviewPreviewQuerySchema,
   GuardianReviewReceiptSchema,
   OpenGuardianDisputeSchema,
   OpenGuardianRecoverySchema,
@@ -25,6 +27,24 @@ const pending = () => ({
   reviewedAt: null,
   completedAt: null,
   resultGuardianVersion: null,
+})
+
+test('seleção nominal exige busca limitada e não aceita papel ou fatos declarados na prévia', () => {
+  const query = { kind: 'profile', q: 'Pessoa', limit: 25 }
+  expect(GuardianReviewLookupQuerySchema.safeParse(query).success).toBe(true)
+  for (const change of [
+    { q: 'ab' },
+    { limit: 26 },
+    { kind: 'guardian' },
+    { role: 'admin' },
+    { after: 'inválido' },
+  ])
+    expect(GuardianReviewLookupQuerySchema.safeParse({ ...query, ...change }).success).toBe(false)
+  const preview = { profileId: randomUUID(), targetUserId: randomUUID() }
+  expect(GuardianReviewPreviewQuerySchema.safeParse(preview).success).toBe(true)
+  expect(
+    GuardianReviewPreviewQuerySchema.safeParse({ ...preview, expectedGuardianVersion: 1 }).success,
+  ).toBe(false)
 })
 
 test('entrada própria não aceita destinatário, operador ou autorização declarados pelo navegador', () => {

@@ -2,8 +2,12 @@ import type {
   AcceptGuardianReview,
   DecideGuardianReview,
   GuardianReviewInspection,
+  GuardianReviewLookupPage,
+  GuardianReviewLookupQuery,
   GuardianReviewPage,
   GuardianReviewPageQuery,
+  GuardianReviewPreview,
+  GuardianReviewPreviewQuery,
   GuardianReviewReceipt,
   OpenGuardianDispute,
   OpenGuardianRecovery,
@@ -15,6 +19,14 @@ import type { RegularSessionActor } from './regular-session-step-up-repository.p
 
 /** Cada operação reconfere a sessão própria; a equipe é aferida no banco, nunca no corpo. */
 export interface GuardianReviewRepository {
+  lookup(
+    actor: RegularSessionActor,
+    query: GuardianReviewLookupQuery,
+  ): Promise<GuardianReviewLookupPage>
+  preview(
+    actor: RegularSessionActor,
+    query: GuardianReviewPreviewQuery,
+  ): Promise<GuardianReviewPreview>
   dispute(actor: RegularSessionActor, command: OpenGuardianDispute): Promise<GuardianReviewReceipt>
   recover(actor: RegularSessionActor, command: OpenGuardianRecovery): Promise<GuardianReviewReceipt>
   prepare(

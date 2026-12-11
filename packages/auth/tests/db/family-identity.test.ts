@@ -8853,6 +8853,107 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   }
 
+  test('busca nominal da revisão é literal, paginada e exclusiva da equipe atual, sem perfil com conflito pessoal', async () => {
+    const f = await reviewFixture(),
+      unrelated = await household(),
+      suffix = randomUUID().slice(0, 8),
+      name = `Revisão %_${suffix}`,
+      candidateId = await newUser()
+    await current().db.update(profiles).set({ name }).where(eq(profiles.id, f.profileId))
+    await current()
+      .db.update(profiles)
+      .set({ name: `Revisão XX${suffix}` })
+      .where(eq(profiles.id, unrelated.profileId))
+    await current()
+      .db.update(users)
+      .set({ firstName: `Pessoa ${suffix}`, lastName: 'Revisão' })
+      .where(eq(users.id, candidateId))
+    const profilePage = await f.reviews.lookup(actor(f.staffId), {
+      kind: 'profile',
+      q: `%_${suffix}`,
+      limit: 1,
+    })
+    expect(profilePage.items.map((row) => row.id)).toEqual([f.profileId])
+    expect(profilePage.nextCursor).toBeNull()
+    const people = await f.reviews.lookup(actor(f.staffId), {
+      kind: 'person',
+      q: `Pessoa ${suffix}`,
+    })
+    expect(people.items.map((row) => row.id)).toEqual([candidateId])
+    expect(
+      await rejectionOf(() =>
+        f.reviews.lookup(actor(f.principalId), { kind: 'profile', q: suffix }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(users)
+      .set({ role: 'admin', passwordSetAt: now })
+      .where(eq(users.id, f.principalId))
+    const personal = await f.reviews.lookup(actor(f.principalId), { kind: 'profile', q: suffix })
+    expect(personal.items.map((row) => row.id)).toEqual([unrelated.profileId])
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.staffId))
+    expect(
+      await rejectionOf(() => f.reviews.lookup(actor(f.staffId), { kind: 'person', q: suffix })),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('prévia factual entrega a versão do vínculo sem criar caso, guarda ou capacidade e repete as cercas da sessão', async () => {
+    const f = await reviewFixture(),
+      candidateId = await newUser(),
+      query = { profileId: f.profileId, targetUserId: candidateId },
+      before = await current().db.select().from(guardianReviewCases)
+    expect(await f.reviews.preview(actor(f.staffId), query, true)).toMatchObject({
+      ...query,
+      expectedGuardianVersion: null,
+      targetActive: true,
+      currentGuardian: false,
+      hasConfirmedAuthority: false,
+      permissions: [],
+    })
+    expect(
+      await f.reviews.preview(actor(f.staffId), { ...query, targetUserId: f.recipientId }, true),
+    ).toMatchObject({
+      expectedGuardianVersion: 1,
+      targetActive: true,
+      currentGuardian: true,
+      hasConfirmedAuthority: true,
+    })
+    expect(await current().db.select().from(guardianReviewCases)).toEqual(before)
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, f.profileId),
+            eq(profileGuardians.userId, candidateId),
+          ),
+        ),
+    ).toHaveLength(0)
+    expect(
+      await rejectionOf(() => f.reviews.preview(actor(f.staffId), query, false)),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    expect(
+      await rejectionOf(() =>
+        f.reviews.preview(actor(f.staffId), { ...query, targetUserId: f.staffId }, true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(users)
+      .set({ role: 'admin', passwordSetAt: now })
+      .where(eq(users.id, f.principalId))
+    expect(
+      await rejectionOf(() => f.reviews.preview(actor(f.principalId), query, true)),
+    ).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, actor(f.staffId).sessionId))
+    expect(
+      await rejectionOf(() => f.reviews.preview(actor(f.staffId), query, true)),
+    ).toBeInstanceOf(UnauthorizedError)
+  })
+
   test('disputa real: preparar não retira guarda; só equipe atual sem conflito decide e o replay não troca a decisão', async () => {
     const f = await reviewFixture(),
       study = await openStudySession(f.recipientId, f.profileId)

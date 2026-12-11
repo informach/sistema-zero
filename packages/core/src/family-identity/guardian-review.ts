@@ -19,6 +19,48 @@ export const GuardianReviewOperationSchema = z.enum([
 ])
 export type GuardianReviewOperation = z.infer<typeof GuardianReviewOperationSchema>
 
+/** Busca privada e limitada para selecionar pessoas e perfis por nome, sem IDs digitados. */
+export const GuardianReviewLookupQuerySchema = z.strictObject({
+  kind: z.enum(['profile', 'person']),
+  q: z.string().trim().min(3).max(120),
+  after: IdentityUuidSchema.nullable().default(null),
+  limit: z.number().int().min(1).max(25).default(25),
+})
+export const GuardianReviewLookupPageSchema = z
+  .strictObject({
+    kind: GuardianReviewLookupQuerySchema.shape.kind,
+    q: GuardianReviewLookupQuerySchema.shape.q,
+    items: z
+      .array(
+        z.strictObject({
+          id: IdentityUuidSchema,
+          label: GuardianReviewProfileLabelSchema,
+          hint: z.string().max(254),
+        }),
+      )
+      .max(25),
+    nextCursor: IdentityUuidSchema.nullable(),
+  })
+  .refine((page) => new Set(page.items.map((item) => item.id)).size === page.items.length)
+export const GuardianReviewPreviewQuerySchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  targetUserId: IdentityUuidSchema,
+})
+export const GuardianReviewPreviewSchema = GuardianReviewPreviewQuerySchema.extend({
+  profileLabel: GuardianReviewProfileLabelSchema,
+  targetLabel: GuardianReviewProfileLabelSchema,
+  birthDate: z.iso.date().nullable(),
+  expectedGuardianVersion: VersionSchema.nullable(),
+  targetActive: z.boolean(),
+  currentGuardian: z.boolean(),
+  hasConfirmedAuthority: z.boolean(),
+  permissions: PermissionsSchema,
+})
+export type GuardianReviewLookupQuery = z.infer<typeof GuardianReviewLookupQuerySchema>
+export type GuardianReviewLookupPage = z.infer<typeof GuardianReviewLookupPageSchema>
+export type GuardianReviewPreviewQuery = z.infer<typeof GuardianReviewPreviewQuerySchema>
+export type GuardianReviewPreview = z.infer<typeof GuardianReviewPreviewSchema>
+
 /** Disputa parental pede análise; não concede ao solicitante uma decisão da equipe. */
 export const OpenGuardianDisputeSchema = z.strictObject({
   profileId: IdentityUuidSchema,

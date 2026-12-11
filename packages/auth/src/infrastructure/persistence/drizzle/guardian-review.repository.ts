@@ -8,6 +8,8 @@ import {
   GUARDIAN_REVIEW_TTL_MS,
   GuardianReviewPageQuerySchema,
   GuardianReviewPageSchema,
+  GuardianReviewPreviewQuerySchema,
+  GuardianReviewPreviewSchema,
   GuardianReviewProfileLabelSchema,
   GuardianReviewReferenceSchema,
   OpenGuardianDisputeSchema,
@@ -34,6 +36,7 @@ import {
   requireGovernanceGuardian,
   writeGuardianChange,
 } from './guardian-governance-state'
+import { lookupGuardianReviewSubjects } from './guardian-review-directory'
 import { applyGuardianReviewEnding, requireGuardianReviewResult } from './guardian-review-effects'
 import {
   type GuardianReviewRow,
@@ -78,6 +81,35 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
   ) {}
+
+  lookup(actor: RegularSessionActor, query: Parameters<GuardianReviewRepository['lookup']>[1]) {
+    return lookupGuardianReviewSubjects(this.db, this.clock, actor, query)
+  }
+  preview(actor: RegularSessionActor, input: Parameters<GuardianReviewRepository['preview']>[1]) {
+    const query = GuardianReviewPreviewQuerySchema.parse(input)
+    return writeGuardianChange(
+      this.db,
+      this.clock,
+      actor,
+      async () => ({ profileId: query.profileId, parties: [query.targetUserId] }),
+      async (tx, context) => {
+        const subject = await readReviewSubject(tx, context, query.targetUserId)
+        await requireReviewStaff(tx, context, actor, subject)
+        if (!subject.target.active && !subject.guardian) throw new ProfileNotFoundError()
+        return GuardianReviewPreviewSchema.parse({
+          ...query,
+          profileLabel: subject.profile.name,
+          targetLabel: `${subject.target.firstName} ${subject.target.lastName}`.trim(),
+          birthDate: subject.profile.birthDate,
+          expectedGuardianVersion: subject.guardian?.authorizationVersion ?? null,
+          targetActive: subject.target.active,
+          currentGuardian: context.guardians.has(query.targetUserId),
+          hasConfirmedAuthority: subject.authority?.state === 'confirmed',
+          permissions: subject.guardian?.permissions ?? [],
+        })
+      },
+    )
+  }
 
   dispute(actor: RegularSessionActor, input: Parameters<GuardianReviewRepository['dispute']>[1]) {
     const command = OpenGuardianDisputeSchema.parse(input)

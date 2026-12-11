@@ -2,7 +2,10 @@ import {
   AcceptGuardianReviewSchema,
   DecideGuardianReviewSchema,
   GuardianReviewInspectionSchema,
+  GuardianReviewLookupPageSchema,
   GuardianReviewPageSchema,
+  GuardianReviewPreviewQuerySchema,
+  GuardianReviewPreviewSchema,
   GuardianReviewReceiptSchema,
   OpenGuardianDisputeSchema,
   OpenGuardianRecoverySchema,
@@ -36,6 +39,29 @@ export function guardianReviewRoutes(deps: {
     .onRequest(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
     })
+    .get(
+      '/auth/admin/guardian-review-lookup',
+      async ({ headers, query }) => {
+        const { actor } = await own(headers)
+        return deps.reviews.lookup(actor, query)
+      },
+      {
+        query: t.Object({
+          ...pageFields,
+          kind: t.Union([t.Literal('profile'), t.Literal('person')]),
+          q: t.String({ minLength: 3, maxLength: 120 }),
+        }),
+        response: { 200: GuardianReviewLookupPageSchema },
+      },
+    )
+    .get(
+      '/auth/admin/guardian-review-preview',
+      async ({ headers, query }) => {
+        const { actor, recentAuthentication } = await own(headers)
+        return deps.reviews.preview(actor, query, recentAuthentication)
+      },
+      { query: GuardianReviewPreviewQuerySchema, response: { 200: GuardianReviewPreviewSchema } },
+    )
     .get(
       '/auth/guardian-review-cases',
       async ({ headers, query }) => {
