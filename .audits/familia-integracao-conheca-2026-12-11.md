@@ -24,6 +24,18 @@ defaults que não existem no schema oficial (`product_id` nulo). O ajuste separa
 preparação60s da leitura5s e usa banco descartável com migrations oficiais no crédito,
 sem alterar a DDL do produto nem aumentar prazo de comandos. Nova qualificação pendente.
 
+Ao retirar os casts da fixture do Conheça, o check de tipos69f258102f/48808335544
+apontou o `videoId` legado que não pertence ao contrato VideoBlock. Corrigido para
+`src`, mantendo o caso de progresso que não é Conheça. A árvore09997d9d7d tem novas
+execuções48809767626/48809773485/48809779381/48809785641; recibos ainda pendentes.
+
+Acrescentada prova com LessonSections, ConhecaBlockView, ajuda e navegação reais, em
+Faísca/Explorador/Realizador e1280×900,390×900,320×900,320×568. Confere posição completa
+do cartão, clique no controle real, uma gravação do tema, navegação recebida e preservação
+da trava de conclusão. Roda no passo já contratado do CI e na bateria de interfaces.
+Sintaxe, formatação e os dez casos do contrato/reachability do CI passaram; a prova nativa
+nova ainda precisa de execução remota. Não substitui login, Auth, SQL nem staging.
+
 - [ ] .github/workflows/ci.yml
 - [ ] packages/admin/CLAUDE.md
 - [ ] packages/admin/src/app/admin/membros/cursos/[courseId]/aulas/[lessonId]/lesson-editor-client.tsx

@@ -1205,14 +1205,18 @@ jobs:
           retention-days: 7
 
       - name: Conheça a aula nos cinco temas e três jeitos
-        run: node packages/community-kids/tests/conheca-browser.mjs
+        run: |
+          node packages/community-kids/tests/conheca-browser.mjs
+          node packages/community-kids/tests/conheca-player-browser.mjs
 
       - name: Preservar fotos do Conheça a aula
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: conheca-browser-${{ github.sha }}
-          path: .cache/fase1-familias/conheca/
+          path: |
+            .cache/fase1-familias/conheca/
+            .cache/fase1-familias/conheca-player/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7
