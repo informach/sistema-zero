@@ -3002,3 +3002,22 @@ dono do projeto, dispensar autorização ou converter erro de infraestrutura em 
 não cumprido. Conferir todos os destinos na mesma revisão, incluindo prévia administrativa,
 aula pública, sessão escolar/live, missão e biblioteca. A reconciliação de fonte não
 torna esses consumidores automaticamente integrados ao novo serviço de namespace.
+
+#### Próximo incremento — carregar a análise somente quando solicitada
+
+Desenho dentro do plano de desempenho aprovado: extrair o modelo de autoria
+(catálogo, encaixes, regras válidas e campos dos kits) para um módulo sem avaliador,
+mantendo uma única implementação e reexportando a API atual. Mover os leitores
+de referências e o transporte de testes do Admin para módulo independente; o
+relatório continua usando o mesmo avaliador completo. Na tela de critérios,
+carregar o avaliador ao testar/importar projeto, com estado de preparação, erro
+visível e nova tentativa. As referências/critério correntes continuam regendo o
+resultado; a importação tardia não autoriza progresso nem recupera um ACK antigo.
+
+Uma extração apenas dos seletores não basta se a tela continuar importando o
+avaliador pelo helper de relatórios. Remover essa ligação estática também.
+Conservar síncronas as APIs de servidor e manter gerador/validação para projetos
+sem fonte capturada; não criar um segundo verificador. Provar no GitHub a mesma
+autoria/relatórios e a ausência de gerador/schema/analisador no consumidor de
+modelos. Medir o peso desse consumidor real com o mesmo compilador/lock e registrar
+separadamente biblioteca completa, carregamento adiado e latência ainda não medida.

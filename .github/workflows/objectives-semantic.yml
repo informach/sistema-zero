@@ -79,6 +79,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/arquipelago-internal.routes.test.ts tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/objectives-test.test.ts tests/section-objective-references.test.ts tests/objective-private-symbols.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/execution-objectives.test.tsx tests/objective-test-context.test.tsx
+      - run: bun --no-env-file test --cwd packages/admin tests/objective-tools.test.tsx tests/project-pattern-editor.test.tsx
   types:
     if: github.event_name == 'workflow_dispatch' && inputs.contracts_only != true && inputs.private_witness_only != true
     runs-on: ubuntu-24.04

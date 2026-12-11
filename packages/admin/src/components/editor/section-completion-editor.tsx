@@ -16,11 +16,7 @@ import {
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
-import {
-  evaluateStudioSectionObjectives,
-  kitStateFields,
-  projectCheckAuthoring,
-} from '@sistemazero/studio/server-project-checks'
+import { kitStateFields, projectCheckAuthoring } from '@sistemazero/studio/project-check-model'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
 import { Select } from '@sistemazero/ui/select'
@@ -35,8 +31,7 @@ import {
   resolveSectionObjectiveProjects,
   runExecutionTest,
   sectionObjectiveReferenceProjects,
-  testResolvedSectionObjectives,
-} from '@/lib/objectives-test'
+} from '@/lib/objective-projects'
 import type { StudioAuthoringRuntimeScope } from '../studio/use-studio-authoring-runtime'
 import { ExecutionRuleEditor } from './execution-rule-editor'
 import { describeGameCausality, GameCausalityRuleEditor } from './game-causality-rule-editor'
@@ -172,6 +167,27 @@ export function SectionCompletionEditor({
   )
   const [simulationProject, setSimulationProject] = useState<unknown>(null)
   const [simulationMessage, setSimulationMessage] = useState('')
+  const [tested, setTested] = useState(false)
+  const [evaluator, setEvaluator] = useState<typeof import('@/lib/objectives-test') | null>(null)
+  const [evaluatorError, setEvaluatorError] = useState(false)
+  const [loadEvaluator, setLoadEvaluator] = useState(() => () => import('@/lib/objectives-test'))
+  const needsEvaluation = !python && (tested || simulationProject !== null)
+  useEffect(() => {
+    if (!needsEvaluation || evaluator) return
+    let active = true
+    setEvaluatorError(false)
+    void loadEvaluator().then(
+      (module) => {
+        if (active) setEvaluator(module)
+      },
+      () => {
+        if (active) setEvaluatorError(true)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [needsEvaluation, evaluator, loadEvaluator])
   const simulationRequest = useRef(0)
   const simulationLifetime = useRef<AbortController | null>(null)
   const criteriaKey = JSON.stringify(allChecks)
@@ -211,8 +227,12 @@ export function SectionCompletionEditor({
           ? simulationMessage
           : ''
     if (mismatched || simulationProject === null) return simulationMessage
+    if (!evaluator)
+      return evaluatorError
+        ? 'Não foi possível preparar a conferência. Tente carregar novamente.'
+        : 'Preparando a conferência do projeto…'
     try {
-      const results = evaluateStudioSectionObjectives(
+      const results = evaluator.evaluateStudioSectionObjectives(
         checks.filter((check) => !isExecutionRule(check.rule)),
         simulationProject,
         references.initial,
@@ -237,7 +257,6 @@ export function SectionCompletionEditor({
     }
   })()
   // Structure updates immediately. Execution belongs to one captured part/revision/context.
-  const [tested, setTested] = useState(false)
   const executionOwner = useMemo(
     () => ({ sectionId, workspaceBlockId, references, criteriaKey, scopeKey }),
     [sectionId, workspaceBlockId, references, criteriaKey, scopeKey],
@@ -263,8 +282,11 @@ export function SectionCompletionEditor({
   const executed: ExecutedProjects = runCurrent && run ? run.executed : NOT_EXECUTED
   const running = runCurrent && OBJECTIVE_PROJECT_ROLES.some((role) => executed[role] === 'pending')
   const report = useMemo(
-    () => (tested ? testResolvedSectionObjectives(checks, references, executed) : null),
-    [tested, checks, references, executed],
+    () =>
+      tested && evaluator
+        ? evaluator.testResolvedSectionObjectives(checks, references, executed)
+        : null,
+    [tested, evaluator, checks, references, executed],
   )
   const runExecution = () => {
     const execution = executionChecksOf(checks)
@@ -836,6 +858,11 @@ export function SectionCompletionEditor({
             parte. Pré-requisitos preparados podem estar cumpridos. Os testes de execução rodam um
             projeto por vez e levam alguns segundos.
           </p>
+          {needsEvaluation && !evaluator && !evaluatorError && (
+            <p role="status" className="text-sm text-muted-foreground">
+              Preparando a conferência do projeto…
+            </p>
+          )}
           {report && (
             <div role="status" className="space-y-2 rounded-lg border border-border p-3 text-sm">
               <ul className="space-y-1">
@@ -886,6 +913,18 @@ export function SectionCompletionEditor({
                 ) && <p className="text-success-foreground">Nenhum problema nos objetivos.</p>}
             </div>
           )}
+        </div>
+      )}
+      {needsEvaluation && evaluatorError && (
+        <div role="alert" className="space-y-2 text-sm">
+          <p>Não foi possível preparar a conferência. Os critérios continuam nesta tela.</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setLoadEvaluator(() => () => import('@/lib/objectives-test'))}
+          >
+            Tentar carregar novamente
+          </Button>
         </div>
       )}
       {allChecks.length > 0 && !mismatched && (

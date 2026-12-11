@@ -5,9 +5,14 @@ on:
     paths:
       - .github/workflows/objectives-bundle.yml
       - scripts/ci/measure-objective-check-bundle.mjs
+      - scripts/ci/check-objective-authoring-boundary.mjs
+      - packages/admin/src/lib/objective*.ts
+      - packages/admin/src/components/editor/section-completion-editor.tsx
+      - packages/admin/src/components/editor/project-rule-editor.tsx
       - packages/studio/src/blockly/codeIdeas.ts
       - packages/studio/src/check/**
       - packages/studio/src/blockly/projectCheckAuthoring.ts
+      - packages/studio/src/blockly/projectCheckModel.ts
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,8 +51,21 @@ jobs:
           (cd "$baseline_dir" && bun install --frozen-lockfile --ignore-scripts)
       - name: Medir os dois bundles com o mesmo compilador e compressão
         run: bun --no-env-file scripts/ci/measure-objective-check-bundle.mjs "$RUNNER_TEMP/sz-objectives-bundle-reference" "$GITHUB_WORKSPACE" output/objectives-bundle.json
+      - name: Provar a fronteira no componente real e o controle anterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          if bun --no-env-file scripts/ci/check-objective-authoring-boundary.mjs "$RUNNER_TEMP/sz-objectives-bundle-reference" output/objectives-authoring-reference.json > "$RUNNER_TEMP/objectives-boundary-negative.log" 2>&1; then
+            echo 'A fonte anterior deveria expor o verificador no carregamento inicial.'
+            exit 1
+          fi
+          if ! rg -q 'Objective evaluator is reachable before testing:' "$RUNNER_TEMP/objectives-boundary-negative.log"; then
+            cat "$RUNNER_TEMP/objectives-boundary-negative.log"
+            exit 1
+          fi
+          bun --no-env-file scripts/ci/check-objective-authoring-boundary.mjs "$GITHUB_WORKSPACE" output/objectives-authoring-boundary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: objectives-browser-library-size
-          path: output/objectives-bundle*.json
+          path: output/objectives-*.json

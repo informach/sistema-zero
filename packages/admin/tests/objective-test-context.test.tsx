@@ -16,6 +16,74 @@ const { SectionCompletionEditor } = await import(
   '../src/components/editor/section-completion-editor'
 )
 
+test('a conferência estrutural sob demanda mantém os nomes livres e usa o snapshot atual sem pedir execução', async () => {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const realFetch = globalThis.fetch
+  let requests = 0
+  globalThis.fetch = Object.assign(
+    async () => {
+      requests++
+      throw new Error('Um objetivo estrutural não deve pedir execução remota.')
+    },
+    { preconnect: realFetch.preconnect },
+  )
+  const initial = objectiveProject()
+  const solution = objectiveProject({
+    files: {
+      'index.html': '',
+      'style.css': '',
+      'script.js': 'for (let minhaContagem = 0; minhaContagem < 3; minhaContagem++) {}',
+    },
+  })
+  let workspace = objectiveWorkspace(initial, solution)
+  const original = JSON.stringify(workspace)
+  const completion: SectionCompletion = {
+    version: 1,
+    blockIds: [],
+    projectChecks: [{ id: 'loop', label: 'Crie uma repetição', rule: { type: 'usesLoop' } }],
+  }
+  const render = () =>
+    root.render(
+      <SectionCompletionEditor
+        value={completion}
+        candidates={[]}
+        hasStudio
+        workspace={workspace}
+        sectionId={objectiveSectionId}
+        onChange={() => {}}
+      />,
+    )
+  try {
+    await act(async () => render())
+    expect(container.textContent).not.toContain('gabarito cumpre')
+    expect(container.textContent).not.toContain('Preparando a conferência')
+    await act(async () => {
+      const button = [...container.querySelectorAll('button')].find(
+        (item) => item.textContent === 'Testar agora',
+      )
+      if (!button) throw new Error('Botão de teste ausente.')
+      button.click()
+      await import('../src/lib/objectives-test')
+    })
+    expect(container.textContent).toContain('gabarito cumpre')
+    expect(requests).toBe(0)
+    expect(JSON.stringify(workspace)).toBe(original)
+    await act(async () => {
+      workspace = objectiveWorkspace(initial, objectiveProject())
+      render()
+    })
+    expect(container.textContent).toContain('gabarito falta')
+    expect(container.textContent).not.toContain('Nenhum problema nos objetivos.')
+    expect(requests).toBe(0)
+  } finally {
+    globalThis.fetch = realFetch
+    await act(async () => root.unmount())
+    container.remove()
+  }
+})
+
 test('Testar agora cancela a parte/revisão antiga e ignora o ACK mesmo se o transporte não aborta', async () => {
   const container = document.createElement('div')
   document.body.append(container)

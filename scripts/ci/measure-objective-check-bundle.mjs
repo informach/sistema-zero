@@ -71,9 +71,13 @@ const referenceCore = await resolvedCore(reference)
 const candidateCore = await resolvedCore(candidate)
 const outputDirectory = path.dirname(path.resolve(outputPath))
 await mkdir(outputDirectory, { recursive: true })
-async function measure(directory, label) {
+async function measure(
+  directory,
+  label,
+  entrypoint = 'packages/studio/src/blockly/projectCheckAuthoring.ts',
+) {
   const result = await Bun.build({
-    entrypoints: [path.join(directory, 'packages/studio/src/blockly/projectCheckAuthoring.ts')],
+    entrypoints: [path.join(directory, entrypoint)],
     target: 'browser',
     format: 'esm',
     minify: true,
@@ -109,11 +113,28 @@ async function measure(directory, label) {
 // Sequential builds keep memory pressure from becoming a confounder.
 const { contributions: referenceInputs, ...before } = await measure(reference, 'reference')
 const { contributions: candidateInputs, ...after } = await measure(candidate, 'candidate')
+const { contributions: _referenceTemplateInputs, ...referenceTemplates } = await measure(
+  reference,
+  'templates-reference',
+  'packages/admin/src/lib/objective-templates.ts',
+)
+const { contributions: candidateTemplateInputs, ...candidateTemplates } = await measure(
+  candidate,
+  'templates-candidate',
+  'packages/admin/src/lib/objective-templates.ts',
+)
+const forbiddenTemplateInputs = Object.keys(candidateTemplateInputs).filter((input) =>
+  /(?:generators\/js\.ts|ir\/schema\.ts|@babel\/parser\/)/.test(input),
+)
+if (forbiddenTemplateInputs.length)
+  throw new Error(
+    `Objective templates must not import the checker: ${forbiddenTemplateInputs.join(', ')}`,
+  )
 if (before.sha256 === after.sha256)
   throw new Error('Identical artifacts: verify that the two source versions were actually measured')
 const fields = ['bytes', 'gzipBytes', 'brotliBytes']
 const report = {
-  version: 3,
+  version: 4,
   bun: Bun.version,
   node: process.versions.node,
   contract: {
@@ -128,6 +149,12 @@ const report = {
   },
   reference: { commit: referenceCommit, resolvedCore: referenceCore, ...before },
   candidate: { commit: candidateCommit, resolvedCore: candidateCore, ...after },
+  templateConsumer: {
+    entry: 'packages/admin/src/lib/objective-templates.ts',
+    reference: referenceTemplates,
+    candidate: candidateTemplates,
+    forbiddenInputs: forbiddenTemplateInputs,
+  },
   delta: Object.fromEntries(
     fields.map((field) => [
       field,
