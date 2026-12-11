@@ -23,6 +23,13 @@ Acrescentada regressão SQL com entrega da base, leitura do período e entrega d
 extra posterior em seleção pendente. Sua execução em PostgreSQL real, os tipos,
 o CI completo e a publicação desta correção ainda precisam ser conferidos.
 
+Atualização: SQL0a57326e25/48701443051 aprovado nos13 jobs; tipos48701445810
+e interface48701448982 também aprovados. A rodada de tipos71dc01 detectou que
+a fixture tipada como entrada Zod precisava ser validada antes de fornecer a
+entrega de saída; o teste foi corrigido com o schema real. CI completo0a5732
+ainda em andamento. Mudanças posteriores de staging e de SIGTERM exigem a
+qualificação do próximo candidato consolidado antes de promovê-lo.
+
 O candidato anterior3b5a202ba0 passou CI48693559572, SQL48693562853,
 tipos48693565849 e interface48693568834. Seu push por avanço direto em staging
 acionou CI48698957752. Esses recibos não qualificam a correção descrita aqui.

@@ -28,6 +28,10 @@ lançamentos configurados; `scripts/qa/service-signal.mjs` roda no `ci-sandbox`
 com as três versões e também observa o comando intermediário para comparação.
 O mapa de passos do CI foi atualizado. Focais:22 casos/470 asserções, zero falhas.
 
-A prova GREEN dos contêineres após a alteração, o CI consolidado e o deploy ainda
-precisam ser conferidos. Depois da publicação é necessário observar o shutdown
+GREEN600863425a/48704983130/job149713765593: as três entradas configuradas
+executaram no PID1, confirmaram suas versões de runtime, registraram `drained`
+e saíram0. O fixture levou135/134/139ms; o workspace de comparação continuou
+terminando137 sem drenagem. Workflow temporário retirado após coleta.
+
+O CI consolidado e o deploy ainda precisam ser conferidos. Depois da publicação é necessário observar o shutdown
 real nos serviços e a drenagem das salas. Esta correção não publica produção.
