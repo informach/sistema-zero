@@ -47,6 +47,7 @@ import {
   attachSpriteThumbWatcher,
   refreshSpriteThumbs,
 } from '../../blockly/fields/FieldSpritePicker'
+import { comFichasDoInventor } from '../../blockly/inventorToolbox'
 import { jsonStringify } from '../../blockly/jsonPlainCopy'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
 import { attachLockIcons } from '../../blockly/lockIcon'
@@ -67,6 +68,7 @@ import {
 } from '../../blockly/runtimeMark'
 import { saveWorkspaceState } from '../../blockly/savedWorkspaceState'
 import { SearchAwareHorizontalFlyout } from '../../blockly/searchHorizontalFlyout'
+import { attachTapToPlace } from '../../blockly/tapToPlace'
 import {
   differsOnlyInStackPositions,
   forgetShownWhenTouched,
@@ -104,11 +106,13 @@ import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import { attachFaiscaEditor, setCenaLitBlocks } from './faiscaEditor'
+import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
 import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
 
@@ -539,6 +543,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // Perfil de aprendizado: o professor fixa o nível (config); o aluno pode
   // revelar o avançado (settings), se o professor permitir.
   const studioConfig = useStudioConfig()
+  const inventor = studioConfig.inventor
   // O editor no jeito da faixa Faísca e as palavras do Explorador: fixados na montagem do editor
   // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
   const faiscaRef = useRef(studioConfig.faisca)
@@ -546,6 +551,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const exploradorRef = useRef(studioConfig.explorador)
   // A marca "veio do Zappy" só no editor do Construtor (fixada na montagem, como as outras faixas).
   const construtorRef = useRef(studioConfig.construtor)
+  // O Inventor no toque: tocar no bloco da gaveta e depois no lugar (prancha T2).
+  const inventorRef = useRef(studioConfig.inventor)
   const zappySuggestionRef = useRef(highlightApi)
   // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
   // na paleta da faixa Faísca).
@@ -629,7 +636,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
           ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
           : e.blockly.toolboxCategory,
       )
-    const core = buildCoreToolbox(extras, profile, ids)
+    const comum = buildCoreToolbox(extras, profile, ids)
+    // O Inventor chama os objetos de "Fichas e coleções" (prancha F2); os blocos são os mesmos.
+    const core = inventor ? comFichasDoInventor(comum, INVENTOR_COPY.fichas.categoria) : comum
     if (!offersMoreBlocks) return core
     return {
       ...core,
@@ -638,7 +647,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         { kind: MORE_BLOCKS_KIND, text: t('blocks.moreBlocks') },
       ] as typeof core.contents,
     }
-  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech])
+  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech, inventor])
   const toolbox = faiscaPalette ?? regularToolbox
   initialToolboxRef.current ??= toolbox
 
@@ -1671,6 +1680,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
           takeSuggestion: (type) => zappySuggestionRef.current.getState().takeZappySuggestion(type),
         })
       : () => {}
+    const detachTapToPlace =
+      inventorRef.current && window.matchMedia?.('(pointer: coarse)').matches
+        ? attachTapToPlace(injected)
+        : () => {}
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
@@ -1753,6 +1766,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       detachProjectAreaGuard()
       detachLockIcons()
       detachZappyMarks()
+      detachTapToPlace()
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)
@@ -1816,6 +1830,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         <div ref={blocklyRef} className="h-full w-full" />
       )}
       <ZappyDicaDaFaixa />
+      {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
+      {inventor && workspace && !restoreFailed ? (
+        <InventorQuemMaisUsa workspace={workspace} />
+      ) : null}
       {searchAvailable && !restoreFailed && workspace && (
         <div
           className={[

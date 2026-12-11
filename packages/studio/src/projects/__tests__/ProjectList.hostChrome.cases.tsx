@@ -350,8 +350,13 @@ describe('ProjectList × faixa', () => {
     expect(screen.getByRole('combobox', { name: t('projects.sort') })).toBeTruthy()
   })
 
-  it('Inventor: a galeria de sempre', async () => {
+  it('Inventor: a lista do Construtor', async () => {
     const { container } = await listaNaFaixa('inventor')
+    expect(container.querySelector('[data-sz-gallery-band="construtor"]') != null).toBe(true)
+  })
+
+  it('Arquiteto: a galeria de sempre', async () => {
+    const { container } = await listaNaFaixa('arquiteto')
     expect(container.querySelector('.sz-tool-band-intro')).toBeNull()
     expect(screen.getByRole('button', { name: '+ Novo projeto' })).toBeTruthy()
     expect(container.querySelector('.sz-tool-card--new') != null).toBe(true)

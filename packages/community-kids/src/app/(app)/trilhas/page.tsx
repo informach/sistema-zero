@@ -32,7 +32,7 @@ import {
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { rankingShownFor } from '@/lib/gamification-label'
 import {
   ageBandsReadonly,
@@ -74,7 +74,7 @@ export default async function TrilhasPage() {
   // os números no topo; o Construtor, os passos de aprender da faixa no banner.
   const visual = bandVisual(platform.presentationBand)
   const faisca = visual !== null
-  const construtor = visual === 'construtor'
+  const construtor = jeitoDeProjeto(visual)
   // `explorador` aqui é "tem a coluna do dia": o Explorador e o Construtor.
   const explorador = visual === 'explorador' || construtor
   const arquiteto = bandTheme(platform.presentationBand) === 'arquiteto'
@@ -198,6 +198,7 @@ export default async function TrilhasPage() {
           readOnly={isReadonlyImpersonation(session)}
           compacta={explorador}
           passos={construtor ? guia.steps : undefined}
+          inventor={visual === 'inventor'}
           rotulo={
             explorador && band
               ? `${areaName(main.areaSlug, catalog) ?? 'Sua trilha'} · ${bandName(band, catalog)}`

@@ -138,7 +138,7 @@ test('mapa rolado: cursor visível e deslocamento herdado aplicado uma vez', asy
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?faixa=inventor&namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()

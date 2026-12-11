@@ -1,7 +1,7 @@
 import { MuralMostrarExplorador } from '@/components/kids/explorador/mural-mostrar'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { getChallengeReadonly } from '@/server/members'
 import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -63,7 +63,7 @@ export default async function MuralPage() {
       remixTier={remixTier}
       challenge={challenge}
       turma={turma}
-      construtor={platform.presentationBand === 'construtor'}
+      construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}
       mostrarNoMural={
         criacoes ? <MuralMostrarExplorador criacoes={criacoes} pedidosIniciais={pedidos} /> : null

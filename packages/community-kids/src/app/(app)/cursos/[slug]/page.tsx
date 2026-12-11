@@ -15,12 +15,12 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { LearningView } from '@/components/kids/learning-view'
 import { PublicationStatus } from '@/components/kids/publication-status'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
-import { bandTrackReadonly, getMyCourse } from '@/server/members'
+import { bandTrackReadonly, bandTracksReadonly, getMyCourse } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
@@ -76,7 +76,15 @@ export default async function CoursePage({
   const visual = bandVisual(platform.presentationBand)
   const faisca = visual === 'faisca'
   // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
-  const explorador = visual === 'explorador' || visual === 'construtor'
+  const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
+  // O Inventor vê "Antes de começar" com as trilhas para relembrar que o Members já oferece.
+  const relembrar =
+    visual === 'inventor'
+      ? ((await bandTracksReadonly().catch(() => null))?.review ?? []).map((track) => ({
+          id: track.id,
+          title: track.name,
+        }))
+      : []
   const arquiteto = bandTheme(platform.presentationBand) === 'arquiteto'
   return (
     <>
@@ -97,7 +105,8 @@ export default async function CoursePage({
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
           <ExploradorCurso
             course={course}
-            faixa={visual === 'construtor' ? 'construtor' : 'explorador'}
+            faixa={jeitoDeProjeto(visual) ? visual : 'explorador'}
+            antesDeComecar={relembrar}
           />
         </KidsBand>
       ) : faisca ? (

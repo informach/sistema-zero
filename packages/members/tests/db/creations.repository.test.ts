@@ -78,6 +78,8 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
       pending_parts jsonb,
       content_fingerprint varchar(70),
       pending_content_fingerprint varchar(70),
+      -- O conteúdo pedagógico pendente da revisão (members 0324, perfis pedagógicos).
+      pending_pedagogical_content jsonb,
       bytes integer not null default 0,
       storage_ref text,
       thumb text,

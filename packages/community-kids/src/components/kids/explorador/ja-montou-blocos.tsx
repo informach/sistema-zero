@@ -19,9 +19,9 @@ export function JaMontouBlocos({
   viewerId: string
   resposta: boolean | undefined
   /** O Construtor pergunta pelos jogos com blocos, no tamanho dos botões dele. */
-  faixa?: 'explorador' | 'construtor'
+  faixa?: 'explorador' | 'construtor' | 'inventor'
 }) {
-  const construtor = faixa === 'construtor'
+  const construtor = faixa === 'construtor' || faixa === 'inventor'
   const tam = construtor ? 'fx-botao--co' : 'fx-botao--ex'
   const router = useRouter()
   const [escolha, setEscolha] = useState(resposta)

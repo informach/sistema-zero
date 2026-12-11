@@ -92,6 +92,12 @@ export interface StudioFeatures {
    * blocos; a Faísca e o Explorador vencem. Default: false.
    */
   construtor?: boolean
+  /**
+   * O editor da faixa Inventor (proposta visual de 11/12/2026, pranchas F1 a F5): soma-se ao
+   * `construtor` (o host liga os dois) e acrescenta as partes do projeto, as fichas e coleções, a
+   * Ponte explicada e o Zappy que pede casos conhecidos. Default: false.
+   */
+  inventor?: boolean
 }
 
 /** Timeout default de processos não-interativos do terminal/dev-server (ms). */
@@ -201,6 +207,8 @@ export interface ResolvedStudioConfig {
   explorador: boolean
   /** O editor da faixa Construtor (ver `StudioFeatures.construtor`). */
   construtor: boolean
+  /** O editor da faixa Inventor (ver `StudioFeatures.inventor`). */
+  inventor: boolean
   aiConfig: { provider?: AIProvider; model?: string; allowUserKey: boolean }
   allowedModes: readonly IDEMode[]
   previewSecurity: PreviewSecurityPolicy
@@ -251,6 +259,10 @@ export function resolveStudioConfig(
       (features?.construtor ?? false) &&
       !(features?.faisca ?? false) &&
       !(features?.explorador ?? false),
+    inventor:
+      (features?.inventor ?? false) &&
+      !(features?.faisca ?? false) &&
+      !(features?.explorador ?? false),
     aiConfig: {
       provider: aiObject.provider,
       model: aiObject.model,
@@ -277,6 +289,7 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   blockWords: false,
   explorador: false,
   construtor: false,
+  inventor: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,

@@ -31,11 +31,12 @@ import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { bandName, challengeGroups, mainTrack } from '@/lib/band-tracks'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
+import { metaDoDia } from '@/lib/meta-do-dia'
 import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
@@ -164,7 +165,7 @@ export default async function HomePage() {
   const model = homeModel(
     learning.sources,
     learning.preference?.goal,
-    (visual === 'explorador' || visual === 'construtor' || arquiteto) &&
+    (visual === 'explorador' || jeitoDeProjeto(visual) || arquiteto) &&
       learning.preference?.priorBlocks === true,
   )
   const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
@@ -220,7 +221,7 @@ export default async function HomePage() {
             viewerId={user?.id ?? null}
             jaProgramou={jaProgramouDe(learning.preference)}
           />
-        ) : visual === 'explorador' || visual === 'construtor' ? (
+        ) : visual === 'explorador' || jeitoDeProjeto(visual) ? (
           <ExploradorInicio
             faixa={visual}
             pensaAvailable={tools.some((tool) => tool.id === 'pensa' && tool.state === 'available')}
@@ -233,6 +234,8 @@ export default async function HomePage() {
             pintaAvailable={pintaAvailable}
             viewerId={user?.id ?? null}
             priorBlocks={learning.preference?.priorBlocks}
+            priorCode={learning.preference?.priorCode}
+            projectTheme={learning.preference?.projectTheme}
           />
         ) : band === 'faisca' ? (
           <FaiscaHome
@@ -346,6 +349,7 @@ async function ExploradorInicio(
               moedas: g.coins?.unlimited ? null : (g.coins?.balance ?? null),
               xp: g.xp,
               mostrarDias: parentShowsStreak(g),
+              meta: metaDoDia(g.streak.xpToday),
             }
           : null
       }

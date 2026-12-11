@@ -4,8 +4,15 @@ import {
   ORIGEM_NADA_DE_FORA,
   ORIGEM_PREFIXO,
 } from '@sistemazero/core/mural/origem'
+import { INVENTOR_COPY } from '../components/inventor/inventorCopy'
 import { ptBR } from './i18n/shared/pt-BR'
-import { origemParaOPost, origensDoProjeto, semOrigem } from './projectOrigin'
+import {
+  juntarTestei,
+  origemParaOPost,
+  origensDoProjeto,
+  semOrigem,
+  separarTestei,
+} from './projectOrigin'
 
 describe('De onde veio', () => {
   it('conta cada recurso pela origem guardada nele, na ordem fixa', () => {
@@ -52,8 +59,26 @@ describe('De onde veio', () => {
 
   it('o Mural mostra as mesmas frases do diálogo de publicar', () => {
     for (const [tipo, frase] of Object.entries(FRASES_DA_ORIGEM))
-      expect(frase(3)).toBe(String(ptBR[`share.origin.${tipo}`]).replace('{count}', '3'))
+      expect(frase(3)).toBe(
+        // Os blocos do Zappy são só do Inventor: o texto mora fora do dicionário comum.
+        tipo === 'zappy'
+          ? INVENTOR_COPY.mural.zappy(3)
+          : String(ptBR[`share.origin.${tipo}`]).replace('{count}', '3'),
+      )
     expect(ptBR['share.origin.prefix']).toBe(ORIGEM_PREFIXO)
     expect(ptBR['share.origin.none']).toBe(ORIGEM_NADA_DE_FORA)
+  })
+})
+
+describe('o "testei" do Inventor no texto do post', () => {
+  it('junta numa linha só quando há texto e separa de volta', () => {
+    expect(juntarTestei('Setas para andar.', '')).toBe('Setas para andar.')
+    const junto = juntarTestei(' Setas para andar. ', ' Testei a velocidade 6. ')
+    expect(junto).toBe('Setas para andar.\nTestei: Testei a velocidade 6.')
+    expect(separarTestei(junto)).toEqual({
+      comoJogar: 'Setas para andar.',
+      testei: 'Testei a velocidade 6.',
+    })
+    expect(separarTestei('Só o como jogar.')).toEqual({ comoJogar: 'Só o como jogar.', testei: '' })
   })
 })

@@ -9,6 +9,12 @@
 - O tablet em pé usa a barra de baixo nas duas (`bandTabletBar`).
 - Na aula a faixa vem de `creatorBand` (a das ferramentas); nas páginas, de `presentationBand`.
 - O que já entrou e o que falta: `docs/implantacao/explorador-visual/README.md`.
+- O Inventor (11–12, 11/12/2026) usa as telas do Construtor um passo mais densas: pergunte
+  `jeitoDeProjeto(visual)` (Construtor e Inventor) onde a regra é do jeito de projeto e
+  `tamanhoFx(visual)` para o modificador (`--ex`, `--co`, `--in`); `visual === 'inventor'` só onde
+  a tela do Inventor muda (a investigação da aula, o diário de testes, a meta do dia). Os
+  componentes dele moram em `components/kids/inventor/*`. ⚠️ Teste novo não trata o Inventor como
+  "sem faixa". O que entrou e o que falta: `docs/implantacao/inventor-visual/README.md`.
 
 ## Aprender e dificuldade por faixa (09/12/2026)
 

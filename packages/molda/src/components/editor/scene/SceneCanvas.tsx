@@ -1,4 +1,4 @@
-import { creatorBandIsConstrutor, creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
@@ -545,7 +545,7 @@ function SceneCanvasAttempt({
   // chão, letras nas linhas e números nas colunas (`SceneGroundLabels`).
   const casasNaMesa =
     creatorBandLayout(presentation?.band) === 'explorador' ||
-    creatorBandIsConstrutor(presentation?.band)
+    creatorBandDeProjeto(presentation?.band)
   useEffect(() => {
     view.viewport?.setGroundLabels?.(casasNaMesa)
   }, [view.viewport, casasNaMesa])
