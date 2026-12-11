@@ -186,6 +186,12 @@ export class InMemoryLearningRepository implements LearningRepository {
         .map(([, p]) => p),
     }
   }
+  async listConhecaTemasFeitos(owner: LearningOwner) {
+    const temas = [...this.progresses.entries()]
+      .filter(([k]) => k.startsWith(key(owner, '')))
+      .map(([, p]) => p.answers.conheca)
+    return [...new Set(temas.filter((t): t is string => typeof t === 'string'))]
+  }
   async saveNavigation(
     owner: LearningOwner,
     lessonId: string,

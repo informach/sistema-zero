@@ -37,6 +37,7 @@ export const LESSON_BLOCK_KINDS = [
   'gift',
   'purchase',
   'molda',
+  'conheca',
 ] as const
 
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
@@ -680,6 +681,13 @@ export const MAX_MOLDA_LESSON_CHARS = 1_800_000
  */
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
 
+/**
+ * CONHEÇA A AULA (11/12/2026): a experiência guiada que ensina o ambiente da aula, apontando para os
+ * controles reais da parte. Guarda só o tema; o jeito vem da faixa de quem joga. NUNCA trava a
+ * conclusão. Forma e régua em `@sistemazero/core/learning` (`conheca.ts`).
+ */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
+
 /** União discriminada por `kind` — o conteúdo guardado na coluna `lesson_blocks.content`. */
 export type LessonBlockContent =
   | InteractiveBlock
@@ -694,6 +702,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
