@@ -14,7 +14,7 @@ import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -55,7 +55,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   const area = areaName(track.areaSlug, catalog)
   const visual = bandVisual(platform.presentationBand)
   // O Explorador e o Construtor usam a trilha compacta (nós menores, nome ao lado).
-  const compacta = visual === 'explorador' || visual === 'construtor'
+  const compacta = visual === 'explorador' || jeitoDeProjeto(visual)
   if (bandTheme(platform.presentationBand) === 'arquiteto')
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
@@ -181,7 +181,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
         >
           ‹ Aprender
         </Link>
-        {visual === 'construtor' ? (
+        {jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo={track.name} />
         ) : (
           <FaiscaCabecalho
@@ -197,7 +197,8 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
           compacta={compacta}
-          passos={visual === 'construtor' ? kidsLearningGuidance(visual).steps : undefined}
+          passos={jeitoDeProjeto(visual) ? kidsLearningGuidance(visual).steps : undefined}
+          inventor={visual === 'inventor'}
           rotulo={
             compacta && track.ageBand
               ? `${area ?? 'Trilha'} · ${bandName(track.ageBand, catalog)}`

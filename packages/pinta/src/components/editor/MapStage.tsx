@@ -2,7 +2,7 @@
  * O PALCO do mapa: a área que rola, o papel quadriculado, o canvas das peças, os objetos
  * por cima e a barrinha do pedaço selecionado. Não decide nada: recebe tudo do controlador.
  */
-import { creatorBandIsConstrutor } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type JSX, type ReactNode, type RefObject, useId } from 'react'
 import { COPY } from '../../core/copy'
@@ -62,7 +62,7 @@ export function MapStage({
   const objectTool = isMapObjectTool(c.tool) ? c.tool : null
   const keyboardHelpId = useId()
   // Construtor: as casas em letra e número nas bordas da grade (ver `MapCasaRulers`).
-  const casas = creatorBandIsConstrutor(useCreatorPresentation()?.band)
+  const casas = creatorBandDeProjeto(useCreatorPresentation()?.band)
   const cursor = c.keyboard.cursor
   const anchor = c.keyboard.anchor
   const cursorBox = cursor ? keyboardCellBounds(tilemap, c.layerId, cursor, c.tileSize) : null

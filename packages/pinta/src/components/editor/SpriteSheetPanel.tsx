@@ -18,8 +18,11 @@
  * animação é um cartão branco (a escolhida com a borda azul), os quadros têm cantos redondos e o
  * anel azul no escolhido, e as ações são os quadrados claros.
  */
+import { creatorBandIsInventor } from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { mudancaDoQuadroPixel, mudancaDoQuadroVetorial } from '../../animation/frameChanges'
 import {
   addAnimation,
   addFrame,
@@ -143,6 +146,8 @@ export function SpriteSheetPanel({
   const onion = useSession((state) => state.onion)
   const [renaming, setRenaming] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
+  // O Inventor vê "o que muda" do quadro escolhido em relação ao anterior (prancha F6).
+  const inventor = creatorBandIsInventor(useCreatorPresentation()?.band)
   const [timelineExpanded, setTimelineExpanded] = useState(false)
   const [timelineCanExpand, setTimelineCanExpand] = useState(false)
   const timelineId = useId()
@@ -389,6 +394,24 @@ export function SpriteSheetPanel({
                 })}
               </div>
 
+              {selected && inventor ? (
+                <p
+                  data-pin-o-que-muda=""
+                  className="order-last w-full rounded-lg bg-pin-border/30 px-2 py-1 text-xs text-pin-text"
+                >
+                  <span className="font-bold">Quadro {selectedFrame + 1} · o que muda: </span>
+                  {
+                    (asset.kind === 'pixel-sprite'
+                      ? mudancaDoQuadroPixel(
+                          animation.frames as PintaPixelFrame[],
+                          asset.layers,
+                          selectedFrame,
+                        )
+                      : mudancaDoQuadroVetorial(animation.frames as VectorFrame[], selectedFrame)
+                    )?.frase
+                  }
+                </p>
+              ) : null}
               {selected ? (
                 <div className="flex shrink-0 items-center gap-1">
                   {/* Ações de QUADRO (sobre o quadro selecionado). */}

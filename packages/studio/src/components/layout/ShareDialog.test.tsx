@@ -962,3 +962,49 @@ describe('ShareDialog: Construtor confere e conta de onde veio', () => {
     expect('origem' in pubArg(adapter)).toBe(false)
   })
 })
+
+describe('ShareDialog: Inventor conta como jogar e o que testou', () => {
+  afterEach(() => {
+    cleanup()
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+  })
+
+  it('o resumo vira "Como jogar", o "testei" entra numa linha e a origem vai como dado do post', async () => {
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    const project = createEmptyProject('p1', 'Estação Órbita')
+    project.assets = [
+      { id: 'a', name: 'robo', kind: 'image', source: 'library', libOrigin: 'pinta' },
+    ] as never
+    useProjectStore.setState({ project, isDirty: false, saveError: null })
+    const adapter = makeAdapter()
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true, inventor: true }}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </StudioConfigProvider>,
+    )
+    const comoJogar = (await screen.findByRole('textbox', {
+      name: 'Como jogar',
+    })) as HTMLTextAreaElement
+    fireEvent.change(comoJogar, { target: { value: 'Setas para andar, espaço para pular.' } })
+    fireEvent.change(screen.getByRole('textbox', { name: 'O que você fez e testou' }), {
+      target: { value: 'Fiz a patrulha e testei velocidade 2 e 6.' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    await waitFor(() => expect(screen.queryByText('Gerando…') === null).toBe(true))
+    for (const nome of [
+      'Os desenhos e sons são meus ou do Estúdio',
+      'Contei de onde veio o que não fiz',
+      'Sem nome completo, foto ou dado de colegas',
+    ])
+      fireEvent.click(screen.getByRole('checkbox', { name: nome }))
+    const publish = () => screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement
+    await waitFor(() => expect(publish().disabled).toBe(false))
+    fireEvent.click(publish())
+    await screen.findByText('Ver no Mural')
+    expect(pubArg(adapter)?.origem).toEqual([{ tipo: 'pinta', quantidade: 1 }])
+    expect(pubArg(adapter)?.description).toBe(
+      'Setas para andar, espaço para pular.\nTestei: Fiz a patrulha e testei velocidade 2 e 6.',
+    )
+    expect((pubArg(adapter)?.description as string).length).toBeLessThanOrEqual(280)
+  })
+})

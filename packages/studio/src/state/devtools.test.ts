@@ -155,3 +155,33 @@ describe('a janela da aba Investigar', () => {
     expect(investigationWindowFor(instance).getState().ready).toBe(false)
   })
 })
+
+describe('a tabela da coleção (Inventor)', () => {
+  it('guarda a tabela anterior diferente e marca a lista como mudada', () => {
+    const janela = createInvestigationWindow()
+    const leitura = (vida: string) => ({
+      frame: 1,
+      paused: true,
+      canPause: true,
+      pauseLater: false,
+      error: null,
+      values: [
+        {
+          name: 'drones',
+          text: 'lista com 2 itens',
+          rows: { cols: ['vida'], items: [['3'], [vida]] },
+        },
+      ],
+    })
+    janela.getState().receive(leitura('3'))
+    expect(janela.getState().values[0]?.rowsBefore).toBeUndefined()
+    janela.getState().receive(leitura('0'))
+    const [drones] = janela.getState().values
+    expect(drones?.changed).toBe(true)
+    expect(drones?.rowsBefore?.items).toEqual([['3'], ['3']])
+    // Pausado, a mesma leitura chega de novo: a anterior diferente continua valendo.
+    janela.getState().receive(leitura('0'))
+    expect(janela.getState().values[0]?.changed).toBe(false)
+    expect(janela.getState().values[0]?.rowsBefore?.items).toEqual([['3'], ['3']])
+  })
+})

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { HubChannelView, HubSpaceView } from '@/lib/types'
 import { KidsBackButton } from './back-button'
@@ -335,10 +335,10 @@ export function EspacoTopoDaFaixa({
   acao?: ReactNode
 }) {
   const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
-  const tam = faixa === 'explorador' ? 'fx-botao--ex' : faixa === 'construtor' ? 'fx-botao--co' : ''
+  const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   return (
     <div className="flex flex-col gap-5">
-      {faixa === 'construtor' ? (
+      {jeitoDeProjeto(faixa ?? null) ? (
         <ConstrutorTopo titulo={space.name} frase={frase} />
       ) : (
         <FaiscaCabecalho titulo={space.name} fala={[space.name, frase]} />
@@ -397,7 +397,7 @@ export function EspacoFechamentoDaFaixa({
   /** Explorador: mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
   pedidoAoAdulto?: boolean
 }) {
-  const tam = faixa === 'explorador' ? 'fx-botao--ex' : faixa === 'construtor' ? 'fx-botao--co' : ''
+  const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   if (!wall)
     return (
       <section

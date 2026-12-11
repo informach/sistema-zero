@@ -71,6 +71,7 @@ import { AddToCalendarButton, ReviewDeadlineChip, useDeviceCheck } from './live-
 import { LegacyCohortNotice } from './live-legacy-notice'
 import { type LiveMedia, Stream, useLiveMedia } from './live-media-panel'
 import { LivePreflight } from './live-preflight'
+import { useLiveRoomOptions } from './live-room-options'
 import { LiveLessonSkeleton } from './use-live-lesson'
 
 export function teacherNameOf(room: LiveRoomView): string | null {
@@ -2132,6 +2133,9 @@ function Chat({
   admitted: boolean
 }) {
   const [message, setMessage] = useState('')
+  // O Inventor manda a pergunta só para quem conduz (prancha P12).
+  const { perguntaParaQuemConduz } = useLiveRoomOptions()
+  const [soParaQuemConduz, setSoParaQuemConduz] = useState(false)
   const end = useRef<HTMLLIElement>(null)
   const messages = (room.occurrence?.messages ?? []).filter((item) => !item.removed)
   const pinned = messages.filter((item) => item.pinned)
@@ -2183,6 +2187,7 @@ function Chat({
                   : item.role === 'teacher'
                     ? `${item.authorName} · conduz a turma`
                     : item.authorName}
+                {item.toTeacher ? ' · só para quem conduz' : ''}
               </p>
               <p className="whitespace-pre-wrap break-words">{item.text}</p>
             </li>
@@ -2194,7 +2199,14 @@ function Chat({
         className="mt-auto space-y-2"
         onSubmit={async (event) => {
           event.preventDefault()
-          if (message.trim() && (await perform('chat', { deviceId, text: message.trim() })))
+          if (
+            message.trim() &&
+            (await perform('chat', {
+              deviceId,
+              text: message.trim(),
+              ...(perguntaParaQuemConduz && soParaQuemConduz ? { toTeacher: true } : {}),
+            }))
+          )
             setMessage('')
         }}
       >
@@ -2217,6 +2229,17 @@ function Chat({
           onChange={(event) => setMessage(event.target.value)}
           disabled={Boolean(closedReason) || busy}
         />
+        {perguntaParaQuemConduz && room.role === 'learner' ? (
+          <label className="flex items-center gap-2 font-semibold text-sm">
+            <input
+              type="checkbox"
+              checked={soParaQuemConduz}
+              onChange={(event) => setSoParaQuemConduz(event.target.checked)}
+              className="size-4"
+            />
+            Só para quem conduz (a turma não vê)
+          </label>
+        ) : null}
         <Button
           type="submit"
           className="min-h-11 w-full"

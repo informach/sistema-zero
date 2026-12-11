@@ -1,3 +1,4 @@
+import { creatorBandIsInventor } from '@sistemazero/core/creator-tools'
 import {
   type PensaIdea,
   type PensaMission,
@@ -7,6 +8,7 @@ import {
   type PensaProjectView,
   pensaZeroPresentation,
 } from '@sistemazero/core/pensa'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
 import { DESTINATION_NAMES, missionState, personName } from '../../core/copy'
 import { isFinalTest, missionNumber } from '../../core/planView'
@@ -15,6 +17,7 @@ import { ChatPanel, type Composer } from '../ChatPanel'
 import { usePensaUi } from '../context'
 import { GameCard, GameCardSummary } from '../GameCard'
 import { HostMenuButton, usePensaHostChrome } from '../hostChrome'
+import { InventorPlano } from '../InventorPlano'
 import {
   ArrowLeftIcon,
   CardIcon,
@@ -285,6 +288,8 @@ function PlanColumn(
   props: ProjectWorkspaceProps & { zero: ReturnType<typeof pensaZeroPresentation> },
 ) {
   const { view, revision, narrow, zero } = props
+  // O Inventor planeja por etapas, com "depende de" e a estimativa revista (prancha F9).
+  const inventor = creatorBandIsInventor(useCreatorPresentation()?.band)
   const next = view.nextAction
   const completed = next.type === 'completed'
   const applicable = revision.plan.missions.filter(
@@ -360,6 +365,15 @@ function PlanColumn(
         />
       ) : null}
       {narrow ? <MissionMapCompact {...mapProps} /> : <MissionMap {...mapProps} />}
+      {inventor ? (
+        <InventorPlano
+          projectId={view.project.id}
+          plan={revision.plan}
+          progress={view.progress}
+          availability={view.availability}
+          ideas={revision.definition.futureIdeas}
+        />
+      ) : null}
       {narrow ? null : (
         <div className="pz-project__pair">
           <GameCardSummary

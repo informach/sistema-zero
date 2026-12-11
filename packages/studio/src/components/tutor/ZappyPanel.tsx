@@ -665,6 +665,9 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
   // O Construtor (proposta visual de 11/12/2026, prancha F4): o que o Zappy sugere é para testar
   // antes de usar.
   const construtor = useStudioConfig().construtor
+  // O Inventor (prancha F4 da proposta dele): a sugestão é testada nos casos que a criança já
+  // conhece antes de entrar, e o apoio do Zappy é contado ao mostrar no Mural.
+  const inventor = useStudioConfig().inventor
   const goToBlock = (reference: StudioTutorBlockReference) => {
     if (project?.kind !== 'pro') setMode('blocks')
     // A marca "veio do Zappy": o bloco do catálogo que a criança puser na bancada depois deste
@@ -987,12 +990,28 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                     className="mt-3 rounded-xl border-2 border-dashed border-[#8b5cf6] bg-[#8b5cf6]/10 px-3 py-2 text-xs text-sz-fg"
                     data-sz-zappy-confira=""
                   >
-                    <p className="m-0 font-bold">Antes de usar, confira</p>
-                    <ol className="m-0 mt-1 list-decimal pl-4">
-                      <li>Rode o jogo e veja se acontece o que você pediu.</li>
-                      <li>Mude uma coisa de cada vez e rode de novo.</li>
-                    </ol>
-                    <p className="m-0 mt-1 text-sz-fg-soft">O Zappy pode errar: teste sempre.</p>
+                    <p className="m-0 font-bold">
+                      {inventor
+                        ? 'Antes de usar, teste nos casos que você já conhece'
+                        : 'Antes de usar, confira'}
+                    </p>
+                    {inventor ? (
+                      <ol className="m-0 mt-1 list-decimal pl-4">
+                        <li>Rode o começo, um caso que dava certo e o caso que falhava.</li>
+                        <li>Mude uma coisa de cada vez e anote no diário o que aconteceu.</li>
+                        <li>Se usar, conte no Mural que a ideia veio do Zappy.</li>
+                      </ol>
+                    ) : (
+                      <ol className="m-0 mt-1 list-decimal pl-4">
+                        <li>Rode o jogo e veja se acontece o que você pediu.</li>
+                        <li>Mude uma coisa de cada vez e rode de novo.</li>
+                      </ol>
+                    )}
+                    <p className="m-0 mt-1 text-sz-fg-soft">
+                      {inventor
+                        ? 'Pergunte o porquê de qualquer parte. O Zappy pode errar: teste sempre.'
+                        : 'O Zappy pode errar: teste sempre.'}
+                    </p>
                     <p className="m-0 mt-1 text-sz-fg-soft">
                       O bloco que você pegar daqui fica com a marca roxa do Zappy. Testou e
                       funcionou? Clique com o botão direito no bloco e escolha "Tirar a marca do

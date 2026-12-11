@@ -63,5 +63,10 @@ describe.skipIf(!testDatabaseUrl)('dias com atividade (SQL real)', () => {
       '2026-12-08',
       '2026-12-09',
     ])
+    // O XP de hoje (meta do dia do Inventor) usa o mesmo dia civil: a 01:30 UTC fica no dia 8.
+    expect(await repo.sumXpOnDate(userId, 'kids', '2026-12-09')).toBe(20)
+    expect(await repo.sumXpOnDate(userId, 'kids', '2026-12-08')).toBe(10)
+    expect(await repo.sumXpOnDate(userId, 'kids', '2026-12-10')).toBe(0)
+    expect(await repo.sumXpOnDate(userId, 'adult', '2026-12-11')).toBe(10)
   })
 })

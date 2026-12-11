@@ -1,4 +1,8 @@
-import { creatorBandIsConstrutor, creatorBandLayout } from '@sistemazero/core/creator-tools'
+import {
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+  creatorBandLayout,
+} from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { CSSProperties } from 'react'
 import { COPY } from '../../../core/copy'
@@ -13,6 +17,7 @@ import { SCENE_COORDINATE_STEP } from '../../../scene/measurementStep'
 import { editScenePath } from '../../../scene/pathCommands'
 import { duplicateSceneNodesNearby } from '../../../scene/placement'
 import { primitiveDetail } from '../../../scene/primitiveDetail'
+import type { SceneViewportPort } from '../../../viewport/sceneViewportTypes'
 import { RequiresTool, useMoldaToolAccess } from '../../toolAccess'
 import { Copy, Trash2 } from '../../ui/icons'
 import { focusWorkshopStage } from './focusStage'
@@ -22,6 +27,7 @@ import { SceneBooleanPanel, type SceneBooleanPreview } from './SceneBooleanPanel
 import { SceneCurveDetails } from './SceneCurveDetails'
 import { SceneFlipControls } from './SceneFlipControls'
 import { SceneHelpButton } from './SceneHelpButton'
+import { SceneInventorVistas } from './SceneInventorVistas'
 import { SceneMirrors } from './SceneMirrors'
 import { ScenePivotChoices } from './SceneModelGuideControls'
 import { SceneOndeEsta } from './SceneOndeEsta'
@@ -44,8 +50,11 @@ const DISCLOSURE = 'mld-disclosure'
 export function SceneNodeProperties({
   workshop,
   booleanTools,
+  viewport = null,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
+  /** A vista do palco: o Inventor fotografa nela frente, lado e cima (prancha F7). */
+  viewport?: SceneViewportPort | null
   booleanTools?: {
     preview: SceneBooleanPreview | null
     busy: boolean
@@ -62,7 +71,9 @@ export function SceneNodeProperties({
   const faisca = creatorBandLayout(band) !== null
   const explorador = creatorBandLayout(band) === 'explorador'
   // O Construtor (prancha F3): a casa da peça na mesa à vista e os números exatos recolhidos.
-  const construtor = creatorBandIsConstrutor(band)
+  const construtor = creatorBandDeProjeto(band)
+  // O Inventor (prancha F7): as três vistas juntas e o tamanho comparado com outra peça.
+  const inventor = creatorBandIsInventor(band)
   const chosenMode = workshop.tool
   // O portão: mover, girar e mudar tamanho são `model.pieces`; o ponto de giro e as medidas,
   // `model.precise`. Trancado não aparece.
@@ -183,6 +194,9 @@ export function SceneNodeProperties({
         )}
       {primary && construtor && mode !== 'pivot' && can('model.pieces') && (
         <SceneOndeEsta workshop={workshop} />
+      )}
+      {primary && inventor && mode !== 'pivot' && (
+        <SceneInventorVistas workshop={workshop} viewport={viewport} />
       )}
       {primary &&
         mode !== 'pivot' &&

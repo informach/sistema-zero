@@ -3655,6 +3655,47 @@
   }
 }
 
+/* O planejador do Inventor (proposta visual de 11/12/2026, prancha F9): etapas com "depende de". */
+.pz-inv-etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-inv-etapa {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #e4e9f2;
+}
+.pz-inv-etapa.is-agora {
+  box-shadow:
+    inset 0 0 0 3px #6b3fd1,
+    0 3px 0 #4a2a9c;
+}
+.pz-inv-etapa.is-feita {
+  background: #eefaf4;
+}
+.pz-inv-itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.pz-inv-itens [data-feito] {
+  color: #0b7a54;
+}
+.pz-inv-estimativa {
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+
 /* Arquiteto (proposta visual de 11/12/2026, prancha F5): o tipo de cada registro com cor e rótulo,
    e a legenda. Só aparece quando o quadro marca `data-role` (o BoardCanvas faz isso no Arquiteto). */
 .pz-board__node[data-role] > rect {

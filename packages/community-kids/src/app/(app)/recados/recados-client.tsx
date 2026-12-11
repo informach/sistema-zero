@@ -7,7 +7,7 @@ import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsMascot } from '@/components/kids/mascot'
 import { apiGet } from '@/lib/api'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { TeacherThreadContext, TeacherThreadSummaryView } from '@/lib/types'
 
@@ -35,8 +35,7 @@ export function RecadosClient({
   /** A faixa da proposta visual: a lista em cartões `fx-*` (redesenho por faixa, 11/12/2026). */
   visual?: BandVisual | null
 }) {
-  const tam =
-    visual === 'explorador' ? 'fx-botao--ex' : visual === 'construtor' ? 'fx-botao--co' : ''
+  const tam = tamanhoFx(visual) ? `fx-botao--${tamanhoFx(visual)}` : ''
   const [threads, setThreads] = useState(initialThreads)
   const [nextCursor, setNextCursor] = useState(initialNextCursor)
   const [loadingMore, setLoadingMore] = useState(false)
@@ -119,6 +118,7 @@ export function RecadosClient({
                     'fx-ladrilho shrink-0',
                     visual === 'explorador' && 'fx-ladrilho--ex',
                     visual === 'construtor' && 'fx-ladrilho--co',
+                    visual === 'inventor' && 'fx-ladrilho--in',
                   )}
                   style={{ '--fx-cor': '#2a3656' } as CSSProperties}
                 >

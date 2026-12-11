@@ -67,9 +67,39 @@ export type DevtoolsCommand = 'pause' | 'resume' | 'step' | 'look'
 export const DEVTOOLS_MAX_VALUES = 40
 export const DEVTOOLS_MAX_PATH = 12
 
+/** Uma lista de fichas lida como tabela: até 6 itens e 4 campos simples (o Inventor). */
+export const DEVTOOLS_MAX_ROWS = 6
+export const DEVTOOLS_MAX_COLS = 4
+
+export interface DevtoolsValueRows {
+  cols: string[]
+  items: string[][]
+}
+
 export interface DevtoolsValueReading {
   name: string
   text: string
+  /** A lista de fichas em tabela (só quando o valor é uma lista de objetos). */
+  rows?: DevtoolsValueRows
+}
+
+function isValueRows(value: unknown): value is DevtoolsValueRows {
+  if (!value || typeof value !== 'object') return false
+  const r = value as Record<string, unknown>
+  if (!Array.isArray(r.cols) || r.cols.length < 1 || r.cols.length > DEVTOOLS_MAX_COLS) return false
+  if (!r.cols.every((col) => shortText(col, 30))) return false
+  const width = r.cols.length
+  return (
+    Array.isArray(r.items) &&
+    r.items.length >= 1 &&
+    r.items.length <= DEVTOOLS_MAX_ROWS &&
+    r.items.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === width &&
+        row.every((cell) => typeof cell === 'string' && cell.length <= 24),
+    )
+  )
 }
 
 export interface DevtoolsStateMessage {
@@ -114,6 +144,7 @@ export function isDevtoolsStateMessage(value: unknown): value is DevtoolsStateMe
     if (!item || typeof item !== 'object') return false
     const v = item as Record<string, unknown>
     if (!shortText(v.name, 60) || !shortText(v.text, 80)) return false
+    if (v.rows !== undefined && !isValueRows(v.rows)) return false
   }
   if (m.error === null) return true
   if (!m.error || typeof m.error !== 'object') return false

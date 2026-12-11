@@ -4,6 +4,7 @@ import { Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { CSSProperties } from 'react'
+import { tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { useKidsTeacherUnread } from './teacher-unread-provider'
 
@@ -22,7 +23,7 @@ import { useKidsTeacherUnread } from './teacher-unread-provider'
 export function RecadosBell({
   variant = 'bell',
 }: {
-  variant?: 'bell' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'arquiteto'
+  variant?: 'bell' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
 }) {
   const pathname = usePathname()
   const count = useKidsTeacherUnread() ?? 0
@@ -65,9 +66,14 @@ export function RecadosBell({
     )
   }
 
-  if (variant === 'faisca' || variant === 'explorador' || variant === 'construtor') {
+  if (
+    variant === 'faisca' ||
+    variant === 'explorador' ||
+    variant === 'construtor' ||
+    variant === 'inventor'
+  ) {
     // O item do menu com o ladrilho, no tamanho de cada faixa (a Faísca sem modificador).
-    const tam = variant === 'construtor' ? 'co' : variant === 'explorador' ? 'ex' : null
+    const tam = tamanhoFx(variant)
     return (
       <Link
         href="/recados"
@@ -80,7 +86,7 @@ export function RecadosBell({
           style={{ '--fx-cor': '#2a3656' } as CSSProperties}
         >
           <Mail
-            className={tam === 'co' ? 'size-5' : tam ? 'size-6' : 'size-7'}
+            className={tam === 'co' || tam === 'in' ? 'size-5' : tam ? 'size-6' : 'size-7'}
             strokeWidth={2.25}
             aria-hidden
           />

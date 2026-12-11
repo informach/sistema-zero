@@ -2,7 +2,7 @@ import type { CreativeToolId } from '@sistemazero/core/journey'
 import { ChevronRight, Gamepad2, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { corDa } from './faisca/faisca-parts'
@@ -44,7 +44,7 @@ export function CreatorGalleryCard({
   const oficina = TOOL_SIGNATURE[id]
   const Icone = ICONE_DOS_TRABALHOS[id] ?? oficina.icone
   if (visual) {
-    const tam = visual === 'explorador' ? 'ex' : visual === 'construtor' ? 'co' : null
+    const tam = tamanhoFx(visual)
     return (
       <div className="fx-carta flex flex-col gap-2 p-5 md:p-6">
         <h3 className="flex items-center gap-3 font-black text-xl">
