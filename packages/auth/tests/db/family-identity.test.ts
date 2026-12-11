@@ -8588,7 +8588,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toBeNull()
   })
 
-  test('cadeia nominal: ciclo e permissão fora do aceite são recusados sem alterar a prova', async () => {
+  test('cadeia nominal: permissão fora do aceite é recusada sem alterar a prova', async () => {
     const f = await invitationChainFixture()
     await current()
       .db.update(profileGuardians)
@@ -8608,6 +8608,13 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         false,
       ),
     ).toBeNull()
+  })
+
+  test('cadeia nominal: ciclo é recusado sem percorrer consultas ilimitadas', async () => {
+    const f = await invitationChainFixture()
+    expect(
+      await repository.authorizeGuardian(f.successorId, f.profileId, 'read_progress', now, false),
+    ).not.toBeNull()
     await current()
       .db.update(guardianAuthorities)
       .set({ parentAuthorityId: f.successorAuthorityId })
@@ -8615,6 +8622,51 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await repository.authorizeGuardian(f.successorId, f.profileId, 'read_progress', now, false),
     ).toBeNull()
+  })
+
+  test('cadeia nominal: o oitavo convite vale, mas não pode criar uma nona geração', async () => {
+    const f = await invitationChainFixture()
+    let principalId = f.recipientId,
+      leafId = f.successorId
+    for (let depth = 3; depth <= 9; depth++) {
+      // Transferência técnica sintética; esta prova é da cadeia, não da operação de saída.
+      await current()
+        .db.update(profileGuardians)
+        .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+        .where(
+          and(
+            eq(profileGuardians.profileId, f.profileId),
+            eq(profileGuardians.userId, principalId),
+          ),
+        )
+      await current()
+        .db.update(profileGuardians)
+        .set({ role: 'principal' })
+        .where(
+          and(eq(profileGuardians.profileId, f.profileId), eq(profileGuardians.userId, leafId)),
+        )
+      const nextId = await newUser()
+      const [next] = await current()
+        .db.select({ email: users.email })
+        .from(users)
+        .where(eq(users.id, nextId))
+      if (!next) throw new Error('Próxima pessoa ausente.')
+      const command = { ...f.command, recipientEmail: next.email, requestId: randomUUID() }
+      expect(
+        await repository.authorizeGuardian(leafId, f.profileId, 'read_progress', now, false),
+      ).not.toBeNull()
+      if (depth === 9) {
+        expect(
+          await rejectionOf(() => f.service.issue(actor(leafId), command, true)),
+        ).toBeInstanceOf(ForbiddenError)
+        break
+      }
+      const issued = await f.service.issue(actor(leafId), command, true)
+      if (!issued.delivery) throw new Error('Segredo seguinte ausente.')
+      await f.service.accept(actor(nextId), issued.delivery.token, randomUUID(), true)
+      principalId = leafId
+      leafId = nextId
+    }
   })
 
   test('gestão de responsáveis lista só o perfil autorizado com páginas independentes e sem segredos', async () => {
