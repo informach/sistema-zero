@@ -26,3 +26,28 @@ Esta é prova de gravação pelo BFF/R2 e reabertura pela interface com o cache 
 Base de desempenho em4b66, aparelho/cache normais, mesmo projeto de QA, três aberturas em05:08–05:09 UTC. Medição armada antes do clique e encerrada automaticamente após título + árvore de blocos visível com13 itens e dois `requestAnimationFrame`:571/468/496ms (mediana496ms). O indicador do host «Rodando» apareceu em679/586/537ms (mediana586ms); esse indicador não prova por si só a renderização completa do jogo. Navegação documental da primeira amostra: TTFB464ms, DOMContentLoaded1058ms, load1128ms. Repetir o mesmo protocolo na versão final; amostra pequena e quente, sem LCP/INP/p95 nem simulação móvel.
 
 Na navegação anterior, de04:47:04.151 UTC em`/estudio`, TTFB622ms, DOMContentLoaded1354ms, load1355ms; recursos de gravação nativa observados no navegador: head485ms, reserve492ms, commit1286ms. São durações do transporte de cada operação, sem somar ou atribuir ao tempo até editar. Nenhum URL assinado foi registrado.
+
+## Conferência após implantação de72f13 (11/12,08:43–08:53 UTC)
+
+O CI oficial48734254266 concluiu com sucesso. Kids e Members publicaram72f13af680ca84d94a0b4f7c049b53de46d401d0
+nos deploymentsc8b038ea-4bf5-4dd9-9da1-f2cdca7f2574 e5fc08858-be6c-45d7-a052-9d948cdfa867.
+O Gateway conservoueb1a1ed6: não havia alteração em Gateway/Core entre esse SHA e72f13.
+
+No mesmo projeto exclusivo de QA, a troca temporária do nome recebeu head/reserve/commit200,
+e a restauração do nome original também:424/506/1324ms, respectivamente. Após navegação
+documental, galeria e reabertura, a interface confirmou nome original,13 itens e «Guardado na
+sua conta». Cache normal preservado; recuperação sem cache em outro aparelho não exercitada.
+
+As primeiras três medidas de controles/host foram2995/1570,1995/272 e1967/248ms. A investigação
+observou requestAnimationFrame nativo com intervalos de991/1000/1000ms, apesar de documento
+visível e foco informado. Selecionar a aba no conector restabeleceu intervalos de17ms. Os dados
+iniciais foram preservados; não sustentam uma regressão do produto isoladamente.
+
+Três aberturas quentes posteriores, com aba selecionada e cadência conferida em17ms, deram
+113/249,92/140 e107/147ms, medianas107/147ms. A base anterior não registrou cadência dos frames;
+estas amostras pequenas não provam ganho causal, p95, LCP, INP ou desempenho móvel. O host
+«Rodando» continua sendo apenas seu indicador, sem equivaler à renderização completa do jogo.
+
+No desligamento natural do Members anterior740c82fa, o Railway registrou app.shutdown com
+SIGTERM e app.stopped em2026-12-11T08:24:43.162Z; o deployment ficou REMOVED. Não foi observado
+código de saída do contêiner. Recibo operacional local:staging-editor-after-72f13.json.

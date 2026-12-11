@@ -150,3 +150,22 @@ Separação de finalidade: o caso aberto por um operador no trabalho não vira u
 - Ainda em andamento: preparação nominal de caso no Admin com seleção de pessoas e perfil
   sem exigir UUID/versão técnica; composição completa de F08; revisão restante dos fluxos
   destrutivos e demais itens da auditoria. Nenhuma migração F08/F17 foi aplicada a staging.
+
+### Checkpoint — preparação nominal e qualificação completa (11/12/2026)
+
+A preparação nominal do Admin está implementada: busca privada paginada de perfil e pessoa,
+prévia dos fatos atuais e confirmação explícita de operação, motivo e permissões. O preparo
+nunca aprova o caso nem concede guarda. Resposta perdida conserva comando e nonce; conflito
+descarta os fatos apresentados. A confirmação de identidade usa um único painel compartilhado.
+
+Recibo `62239134b1` / execução `48747391305`, conclusão success: sete typechecks completos;
+SQL real com460 testes e3093 asserções em80,46s; borda da governança34 testes/523 asserções;
+Admin e regressões de sessão32 testes/241 asserções. Os três navegadores de gestão normal,
+caixa da Família e preparação/decisão no Admin passaram. O teste determinístico de snapshot
+antigo do agendamento também passou; a reprodução anterior havia falhado na implementação antiga.
+
+F08/F17 seguem isolados, sem migrations aplicadas em staging. Continuam necessários a composição
+completa de autonomia/dependência, os leitores e o encerramento das fontes por idade, a ponte de
+experiência mantendo o perfil histórico e a revisão dos fluxos destrutivos. A regra de exclusão
+definitiva/união de perfis com outros responsáveis afetados foi submetida ao usuário e aguarda
+resposta; não confundir com a concordância bilateral já aprovada para retirada de responsável.
