@@ -80,7 +80,13 @@ const gateway = Bun.serve({ hostname: '127.0.0.1', port: 3050, async fetch(req) 
       const data = await response.json()
       return Response.json({ ...data, platform, ageBand, tools: learnerToolsView({ band, ageBand: band, policy: new Map(), retained: [], legacyJourney: [] }) })
     }
-    if (response.status >= 500 || response.status === 404) invalid.push({ key, status: response.status, body: (await response.clone().text()).slice(0, 200) })
+    if (!response.ok) {
+      const body = await response.clone().json().catch(() => null)
+      const expectedRankingDenial = response.status === 403
+        && ['/members/gamification/ranking', '/members/gamification/league'].includes(url.pathname)
+        && body?.error?.code === 'RANKING_NOT_IN_PLAN'
+      if (!expectedRankingDenial) invalid.push({ key, status: response.status, code: body?.error?.code ?? null })
+    }
     return response
   }
   invalid.push({ key, reason: 'unsupported-fixture-route' })
@@ -157,13 +163,14 @@ try {
           await page.evaluate(() => document.fonts.ready)
           // A usable destination exists in both versions; record before any screenshot/assertion traversal.
           const selector = route === '/' ? 'main a[href="/pinta"], main a[href="/criar"]' : 'main a[href="/pinta"]'
-          await page.locator(selector).first().waitFor({ timeout: 10000 })
+          const action = page.locator(selector).first()
+          await action.waitFor({ timeout: 10000 })
+          await action.click({ trial: true, timeout: 10000 })
           const metrics = await page.evaluate(() => {
             const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
             const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[]
             return { actionReadyMs: Math.round(performance.now()), ttfbMs: Math.round(nav.responseStart), transferBytes: nav.transferSize + resources.reduce((sum, r) => sum + r.transferSize, 0), resourceRequests: resources.length, usedJSHeapBytes: (performance as any).memory?.usedJSHeapSize ?? null }
           })
-          const action = page.locator(selector).first()
           await action.focus()
           assert.equal(await action.evaluate(a => a === document.activeElement), true)
           rows.push({ version, repetition, band: profile.band, route, temperature, ...metrics })
