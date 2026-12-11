@@ -275,6 +275,8 @@ export function RecadoThreadClient({
                           <ZappyOuvirButton
                             textos={[m.body.replace(/[*_#>`[\]()!]/g, ' ')]}
                             rotulo="Ouvir o recado"
+                            // O recado é texto de uma pessoa: nunca vai ao ElevenLabs.
+                            textoLivre
                             className="fx-ouvir mt-2 px-4"
                           />
                         ) : null}
