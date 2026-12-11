@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
+import type { BandVisual } from '@/lib/band-visual'
 import { knownTier, tierInfo } from '@/lib/league-info'
 import type { ProfileView } from '@/lib/types'
 import { LearnerProfileForm } from './learner-profile-form'
@@ -35,6 +36,7 @@ export function ProfileClient({
   division = null,
   band = null,
   catalog = null,
+  visual = null,
 }: {
   profile: Pick<ProfileView, 'id' | 'name' | 'whatsapp'>
   ranking: RankingInfo | null
@@ -48,6 +50,8 @@ export function ProfileClient({
   division?: string | null
   band?: AgeBand | null
   catalog?: AgeBandsCatalog | null
+  /** A faixa da proposta visual: o cartão no desenho `fx-carta` (redesenho por faixa). */
+  visual?: BandVisual | null
 }) {
   const router = useRouter()
   const [editing, setEditing] = useState(false)
@@ -57,7 +61,7 @@ export function ProfileClient({
     <>
       <section
         aria-label="Meu cartão de criador"
-        className="kids-carta flex flex-col gap-5 p-5 md:flex-row md:items-center md:gap-6 md:px-6"
+        className={`${visual ? 'fx-carta' : 'kids-carta'} flex flex-col gap-5 p-5 md:flex-row md:items-center md:gap-6 md:px-6`}
       >
         {/* Clicar no avatar abre o configurador 3D (único caminho de personalização). */}
         <button
