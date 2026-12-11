@@ -10,6 +10,7 @@ import {
 import { studioProChangeScopeIssue } from '@sistemazero/core/studio/pro-change-scope'
 import { studioProBuildEnvelopeIssue } from '@sistemazero/core/studio/pro-runtime-capabilities'
 import { prepareStudioPythonProExecution } from '@sistemazero/core/studio/python-pro-execution'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import {
   boundedProAssistanceSummary,
@@ -29,6 +30,7 @@ import {
   retryProApplication,
   undoProApplication,
 } from '../../state/proRevision'
+import { markZappyChange, resetZappyMarks } from '../../state/zappyMarks'
 import { useProCandidatePreview } from '../../studio/pro-candidate-preview'
 import { useStudioTutor } from '../../studio/tutor'
 import { studioTutorSourceHash } from '../../studio/tutorSafety'
@@ -90,6 +92,8 @@ export default function ProBuilderPanel({
   onUsageChange?: () => void
 }) {
   const store = useProjectStoreApi()
+  // Arquiteto (prancha F2): o trecho que veio do Zappy fica marcado no editor até a criança mexer.
+  const marcaZappy = useCreatorPresentation()?.band === 'arquiteto'
   const isDirty = useProjectStore((state) => state.isDirty)
   const preview = useProCandidatePreview()
   const { proCapture, config: tutorConfig } = useStudioTutor()
@@ -545,6 +549,8 @@ export default function ProBuilderPanel({
           )
       }
       if (!current(version)) return
+      // O texto de antes (o patch traz só o resumo do arquivo): para marcar o trecho do Zappy.
+      const antes = store.getState().project
       const saved = await applyProProposal(store, projectId, {
         operationId: `apply:${job.id}`,
         jobId: job.id,
@@ -565,6 +571,16 @@ export default function ProBuilderPanel({
       })
       if (current(version)) {
         setReceipt(saved)
+        if (marcaZappy)
+          markZappyChange(
+            store,
+            projectId,
+            job.result.change.patches.map((patch) => ({
+              path: patch.path,
+              before: textoDoArquivo(antes, patch.path),
+              content: patch.content,
+            })),
+          )
         const localScope = projectPersistence(store)?.localScope
         if (localScope) {
           const records = await listProApplications(localScope, projectId)
@@ -582,6 +598,7 @@ export default function ProBuilderPanel({
       const result = await undoProApplication(store, projectId, operationId)
       if (current(version)) {
         setReceipt(result)
+        resetZappyMarks(store)
         const localScope = projectPersistence(store)?.localScope
         if (localScope) {
           const records = await listProApplications(localScope, projectId)
@@ -1136,4 +1153,12 @@ export default function ProBuilderPanel({
       )}
     </section>
   )
+}
+
+/** O texto de um arquivo da árvore do projeto Pro, ou `null` sem ele. */
+function textoDoArquivo(project: unknown, path: string): string | null {
+  const tree = (project as { tree?: Record<string, { kind?: string; content?: unknown }> } | null)
+    ?.tree
+  const entry = tree?.[path]
+  return entry?.kind === 'file' && typeof entry.content === 'string' ? entry.content : null
 }

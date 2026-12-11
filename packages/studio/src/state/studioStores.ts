@@ -7,7 +7,10 @@ import {
   createPythonEditorConsole,
   type PythonEditorConsole,
 } from '../runtime/python/editorConsole'
-import type { StudioStudentTestsServer } from '../studio/student-tests-server'
+import type {
+  StudioStudentTestsRunSummary,
+  StudioStudentTestsServer,
+} from '../studio/student-tests-server'
 import type { StudioWorkspacePreferencesAdapter } from '../studio/workspace'
 import { createDiagnosticsStore } from './diagnosticsStore'
 import { createEditorHistory, type EditorHistory } from './editorHistory'
@@ -59,6 +62,8 @@ export interface StudioStores {
   pythonTestHost: PythonTestHostSource
   /** O executor dos testes do Pro no servidor (a aba "Meus testes" no Pro); `null` sem ele. */
   studentTestsServer: StudioStudentTestsServer | null
+  /** O resumo de cada rodada dos casos de teste para o host; `null` sem ele. */
+  studentTestsRun: ((summary: StudioStudentTestsRunSummary) => void) | null
   persistence: PersistenceService
   workspacePreferences: StudioWorkspacePreferencesAdapter | null
 }
@@ -73,6 +78,8 @@ export interface CreateStudioStoresOptions {
   proBuildLimits?: StudioProBuildLimits
   /** O executor dos testes do Pro no servidor, quando o host o entrega (estático por instância). */
   studentTestsServer?: StudioStudentTestsServer
+  /** O resumo de cada rodada dos casos de teste (estático por instância). */
+  studentTestsRun?: (summary: StudioStudentTestsRunSummary) => void
   /** Locale estático usado também por mensagens produzidas fora do React. */
   locale?: Locale
 }
@@ -103,6 +110,7 @@ export function createStudioStores(options: CreateStudioStoresOptions = {}): Stu
     previewDocument: createPreviewSlot(),
     pythonTestHost: createPreviewSlot(),
     studentTestsServer: options.studentTestsServer ?? null,
+    studentTestsRun: options.studentTestsRun ?? null,
     workspacePreferences:
       options.workspacePreferences ??
       ((options.persistence ?? 'local') === 'local' ? createLocalWorkspacePreferences() : null),

@@ -14,6 +14,32 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    * trancado nem liberado por ela. Ausente = ainda não respondeu.
    */
   priorBlocks: z.boolean().optional(),
+  /**
+   * A resposta "Já escrevi código" (propostas visuais de 11/12/2026: o "O que você já fez?" do
+   * Inventor e o "O que você já criou até aqui?" do Arquiteto). Vem junto de `priorBlocks: true`.
+   * No Inventor o Estúdio da aula abre na Ponte; nada fica trancado nem liberado. Ausente = ainda
+   * não respondeu ou respondeu outra coisa.
+   */
+  priorCode: z.boolean().optional(),
+  /**
+   * "Como prefiro receber ajuda" (Inventor, prancha P13). Só a apresentação da ajuda muda: o
+   * exemplo antes da explicação, a explicação falada e a ajuda só por mensagem (ninguém chama a
+   * criança na frente da turma). O guia pede conversar sobre formas de receber ajuda.
+   */
+  helpExampleFirst: z.boolean().optional(),
+  helpSpoken: z.boolean().optional(),
+  helpPrivate: z.boolean().optional(),
+  /**
+   * O tema do primeiro projeto do Inventor (prancha P2): espaço, floresta, cidade ou fundo do mar.
+   * Só muda o nome e as partes do projeto sugerido; a trilha continua a mesma.
+   */
+  projectTheme: z.enum(['espaco', 'floresta', 'cidade', 'fundo-do-mar']).optional(),
+  /**
+   * "Mostrar minha posição na liga para a turma" (proposta visual do Arquiteto, Editar perfil):
+   * `true` = Só para mim. A posição continua calculada e a criança se vê; para os colegas ela
+   * aparece sem nome nem foto. A chave dos pais (aparecer ou não no ranking) continua mandando.
+   */
+  leagueSelfOnly: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>

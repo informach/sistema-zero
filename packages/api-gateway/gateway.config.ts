@@ -2840,6 +2840,17 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 180, windowMs: 60_000, by: 'principal' },
     },
     {
+      // As dúvidas em aberto dos quadros (proposta visual do Arquiteto). Antes de `:boardId`.
+      id: 'members-pensa-board-open-questions',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/open-questions',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-pensa-board',
       methods: ['GET', 'PUT', 'DELETE'],
       pathPattern: '/members/pensa/boards/:boardId',
@@ -3973,6 +3984,39 @@ const config: GatewayConfigInput = {
       timeoutMs: 160_000,
     },
     {
+      // O último resultado dos casos de teste por projeto (Arquiteto): o Estúdio grava ao fim de
+      // cada rodada; o Início e o envio leem. Só o dono (o members resolve pela sessão).
+      id: 'members-studio-student-test-runs',
+      methods: ['PUT'],
+      pathPattern: '/members/studio/student-test-runs',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-student-test-runs-failing',
+      methods: ['GET'],
+      pathPattern: '/members/studio/student-test-runs/failing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-student-test-runs-project',
+      methods: ['GET'],
+      pathPattern: '/members/studio/student-test-runs/projects/:projectId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-studio-python-analysis',
       methods: ['POST'],
       pathPattern: '/members/studio/python-analysis',
@@ -4623,6 +4667,17 @@ const config: GatewayConfigInput = {
     // (lista) — e cobrem `by-context`, `:id`, `:id/messages` e `:id/read` sem
     // rotas exatas separadas (mesmo padrão da autoria de cursos). Não colidem
     // com `/members/admin/members*` nem com `/members/admin/courses/*`.
+    {
+      id: 'members-admin-pedagogical-observation-write',
+      methods: ['POST'],
+      pathPattern: '/members/admin/teacher-threads/:id/pedagogical-observations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 64 * 1024,
+      rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
+    },
     {
       id: 'members-admin-teacher-threads-read',
       methods: ['GET'],

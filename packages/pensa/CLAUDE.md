@@ -112,4 +112,3 @@ Explorador: a frase e o "Nova ideia", as capas de sempre, os recentes primeiro. 
 faixa: Com o Zappy", "Novo projeto", a tabela (`CreatorGalleryTable`/`CreatorGalleryRow`, "Mudou …")
 e o "Ordenar". O `GameList` (os planos de jogo) NÃO mudou. Testes:
 `board/PensaBoardApp.gallery.test.tsx`.
-

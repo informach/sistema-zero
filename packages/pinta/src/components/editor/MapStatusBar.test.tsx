@@ -12,7 +12,7 @@ import { letraDaLinha, MapStatusBar } from './MapStatusBar'
 
 afterEach(cleanup)
 
-function barra(band: 'construtor' | 'inventor') {
+function barra(band: 'construtor' | 'inventor' | 'arquiteto') {
   let mostrar: (cell: CellPos | null) => void = () => {}
   render(
     <CreatorPresentationProvider value={creatorPedagogicalPresentation('pinta', band)}>
@@ -35,8 +35,13 @@ describe('a casa do mapa', () => {
     expect(screen.getByText('Linha D, coluna 5')).toBeTruthy()
   })
 
-  it('nas outras faixas continua "Coluna 5 · Linha 4"', () => {
+  it('no Inventor também, pelo jeito de projeto', () => {
     barra('inventor')
+    expect(screen.getByText('Linha D, coluna 5')).toBeTruthy()
+  })
+
+  it('nas outras faixas continua "Coluna 5 · Linha 4"', () => {
+    barra('arquiteto')
     expect(screen.getByText('Coluna 5 · Linha 4')).toBeTruthy()
   })
 })

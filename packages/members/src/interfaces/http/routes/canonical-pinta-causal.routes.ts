@@ -6,6 +6,7 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import { PedagogicalVerifiedContentSchema } from '@sistemazero/core/pedagogical-events'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { CanonicalPintaCausalService } from '../../../application/creations/canonical-pinta-causal.service'
@@ -100,6 +101,7 @@ const AttestBody = z.strictObject({
   actor: LearningDeliveryActorSchema,
   catalogAudience,
   input: PintaCausalAttestationSchema,
+  pedagogicalContent: PedagogicalVerifiedContentSchema.optional(),
 })
 const BackfillAttestBody = z.strictObject({
   actor: LearningDeliveryActorSchema,
@@ -215,7 +217,9 @@ export function canonicalPintaCausalRoutes(deps: CanonicalPintaCausalRoutesDeps)
       })
       .post('/units/attest', ({ body }) => {
         const c = decode(AttestBody, body, kind)
-        return withPrivateLearningStorage(() => causal.attest(c.actor, c.catalogAudience, c.input))
+        return withPrivateLearningStorage(() =>
+          causal.attest(c.actor, c.catalogAudience, c.input, c.pedagogicalContent),
+        )
       })
       .post('/units/commit', ({ body }) => {
         const c = decode(OperationBody, body, kind)

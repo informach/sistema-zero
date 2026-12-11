@@ -4,7 +4,17 @@ import type { SectionProgressView } from '@sistemazero/core/learning'
 import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Check, CircleHelp, Coins, Flame, MessageCircle, Target, X, Zap } from 'lucide-react'
+import {
+  Check,
+  CircleHelp,
+  Coins,
+  Flame,
+  FlaskConical,
+  MessageCircle,
+  Target,
+  X,
+  Zap,
+} from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
@@ -289,6 +299,7 @@ export function ExploradorAulaConcluida({
   onFechar,
   casos = null,
   sequencia = false,
+  investigacao = null,
 }: {
   ganhos: GamificationDelta | null
   previsoes: { certas: number; total: number } | null
@@ -296,6 +307,11 @@ export function ExploradorAulaConcluida({
   casos?: { batem: number; total: number } | null
   /** Mostra a sequência de dias (Construtor, quando os pais deixam). */
   sequencia?: boolean
+  /**
+   * Os testes e as hipóteses confirmadas da aula, do diário de testes (Inventor, prancha P7). Com
+   * algum teste, o título vira "Investigação concluída!".
+   */
+  investigacao?: { testes: number; confirmadas: number } | null
   publicacaoPendente?: boolean
   proximaHref: string | null
   cursoHref: string
@@ -321,7 +337,7 @@ export function ExploradorAulaConcluida({
         tabIndex={-1}
         className="sz-display text-5xl text-[#b98100] outline-none"
       >
-        Aula concluída!
+        {investigacao && investigacao.testes > 0 ? 'Investigação concluída!' : 'Aula concluída!'}
       </h2>
       <div className="flex w-full max-w-3xl flex-wrap gap-4">
         <Ladrilho
@@ -351,6 +367,22 @@ export function ExploradorAulaConcluida({
             valor={`${casos.batem} de ${casos.total}`}
             icone={<Check className="size-7" strokeWidth={3} aria-hidden />}
           />
+        ) : null}
+        {investigacao && investigacao.testes > 0 ? (
+          <>
+            <Ladrilho
+              cor="#6b3fd1"
+              rotulo="Testes"
+              valor={String(investigacao.testes)}
+              icone={<FlaskConical className="size-7" aria-hidden />}
+            />
+            <Ladrilho
+              cor="#58a700"
+              rotulo="Hipóteses"
+              valor={`${investigacao.confirmadas} de ${investigacao.testes}`}
+              icone={<Target className="size-7" aria-hidden />}
+            />
+          </>
         ) : null}
         {sequencia && ganhos && ganhos.streak.current > 0 ? (
           <Ladrilho

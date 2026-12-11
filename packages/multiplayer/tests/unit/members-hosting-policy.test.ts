@@ -171,13 +171,16 @@ describe('lugares na 5.1', () => {
   test('o anfitrião autorizado e a equipe entram; outra pessoa não', async () => {
     const seats = new HostOrTeamSeats(new ConstructionTeamPolicy())
     const room = { roomId: OTHER, origin: saved, hostProfileId: PROFILE }
-    expect(await seats.authorizeSeat({ actor: child, room, now: NOW })).toMatchObject({
+    expect(
+      await seats.authorizeSeat({ actor: child, room, admitted: false, now: NOW }),
+    ).toMatchObject({
       allowed: true,
     })
     expect(
       await seats.authorizeSeat({
         actor: { subjectId: OTHER, accountId: OTHER, role: 'customer', delegatedSession: false },
         room,
+        admitted: false,
         now: NOW,
       }),
     ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
@@ -185,6 +188,7 @@ describe('lugares na 5.1', () => {
       await seats.authorizeSeat({
         actor: { subjectId: OTHER, accountId: OTHER, role: 'admin', delegatedSession: false },
         room,
+        admitted: false,
         now: NOW,
       }),
     ).toMatchObject({ allowed: true })
@@ -273,5 +277,54 @@ describe('reconferência de sala aberta', () => {
     ]
     for (const { rights } of cases)
       expect(await rights.recheck(opened)).toEqual({ kind: 'unavailable' })
+  })
+})
+
+describe('participar (5.3a)', () => {
+  const room = { roomId: OTHER, origin: saved, hostProfileId: OTHER }
+
+  test('quem tem o pedido aprovado entra pela decisão de participar, com a sessão da borda', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
+    )
+    expect(
+      await policy.authorizeSeat({ actor: child, room, admitted: true, now: NOW }),
+    ).toMatchObject({ allowed: true })
+    expect(seen[0]?.body).toEqual({
+      purpose: 'participate',
+      participant: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+      edge: child.edge,
+    })
+  })
+
+  test('sem pedido aprovado, a criança de fora não entra (nem pergunta ao Members)', async () => {
+    const { policy, seen } = policyWith(() => json({ allowed: true }))
+    expect(await policy.authorizeSeat({ actor: child, room, admitted: false, now: NOW })).toEqual({
+      allowed: false,
+      reason: 'SPACE_FORBIDDEN',
+    })
+    expect(seen).toEqual([])
+  })
+
+  test('a chave dos pais e o limite do dia viram os códigos certos', async () => {
+    const cases: [string, Extract<HostingDecision, { allowed: false }>['reason']][] = [
+      ['guardian', 'PARENT_PERMISSION_REQUIRED'],
+      ['daily_limit', 'ACCESS_ENDED'],
+      ['session', 'SPACE_FORBIDDEN'],
+    ]
+    for (const [reason, code] of cases) {
+      const { policy } = policyWith(() => json({ allowed: false, reason }))
+      expect(await policy.authorizeParticipation({ actor: child, now: NOW })).toEqual({
+        allowed: false,
+        reason: code,
+      })
+    }
+    // Ator sem a identidade da borda: nunca participa.
+    const { policy, seen } = policyWith(() => json({ allowed: true }))
+    const { edge: _edge, ...bare } = child
+    expect(await policy.authorizeParticipation({ actor: bare, now: NOW })).toMatchObject({
+      allowed: false,
+    })
+    expect(seen).toEqual([])
   })
 })

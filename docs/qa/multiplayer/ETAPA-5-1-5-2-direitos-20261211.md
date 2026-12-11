@@ -148,3 +148,33 @@ Também foi conferido e está certo:
   - `MP_HOSTING_POLICY=members`.
 
   Isso só depois de as declarações estarem na origin.
+
+## Integração e ativação na staging (11/12/2026)
+
+- **Integração:**
+  - O merge `b69d4d98a5` (origin/staging `3e9f118f8c` mais o lote) foi enviado direto para a staging.
+  - O CI dessa staging (`48764564070`) caiu só no e2e do Molda Cenários: o `packages.microsoft.com`
+    respondeu 403 na instalação do navegador, um problema de infraestrutura do runner.
+  - Não houve nova execução, porque já havia uma staging mais nova na fila: `b4998a4700`, da
+    Faísca, que contém o lote. O CI dela (`48767178001`) ficou verde, 32 de 32, e publicou Members,
+    Multiplayer, borda e apps em `b4998a4700`.
+- **Variáveis:**
+  - no Members, `MEMBERS_MULTIPLAYER_HOSTING_TOKEN` (48 caracteres, gerado e posto pela CLI
+    `--stdin`, fora da transcrição);
+  - no Multiplayer, `MP_MEMBERS_URL=http://${{members.RAILWAY_PRIVATE_DOMAIN}}:3004`,
+    `MP_MEMBERS_HOSTING_TOKEN=${{members.MEMBERS_MULTIPLAYER_HOSTING_TOKEN}}` e
+    `MP_HOSTING_POLICY=members`.
+- **O deploy extra da `main` de novo:** mudar uma variável do serviço Multiplayer, que tem origem
+  sem branch, fez o Railway publicar a cabeça da `main` (`16a89d7913`). Essa publicação falhou
+  ("couldn't locate the dockerfile").
+  - O serviço anterior seguiu no ar, mas sem as variáveis novas.
+  - O commit da staging foi republicado pelo mesmo `serviceInstanceDeployV2` do CI (deploy
+    `2eff670a`, SUCCESS), com as duas réplicas em `app.started`.
+  - Mudança de variável nesses serviços (multiplayer, escola, institutions, ai) pede sempre a
+    republicação do SHA da staging depois.
+- **Prova de dentro do contêiner do Multiplayer**, pela rede privada:
+  - a pergunta com o token certo e um autor inventado respondeu `200 {"allowed":false,"reason":"editor_rights"}`;
+  - a mesma pergunta com um token errado respondeu `401`.
+- **Na staging hoje:** a trava `TEAM_ROLES` da borda continua (só a equipe chega às rotas
+  `/multiplayer/*`). A prévia da equipe abre sala sem prazo, como no editor. A seção da Família fica
+  escondida até a 5.3.

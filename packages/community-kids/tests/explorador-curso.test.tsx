@@ -90,6 +90,36 @@ test('Construtor: o mesmo curso, com "As aulas do curso" e sem o Ouvir', () => {
   expect(view.getByRole('link', { name: /Continuar/ }).className).toContain('fx-botao--co')
 })
 
+test('Inventor: o herói no roxo da faixa, o Continuar no tamanho dele e sem o Ouvir', () => {
+  const view = render(<ExploradorCurso course={curso()} faixa="inventor" />)
+  const heroi = view
+    .getByRole('heading', { level: 1, name: 'Repete três vezes' })
+    .closest('section')
+  expect(heroi?.className.includes('fx-hero')).toBe(true)
+  expect(heroi?.getAttribute('style')?.includes('#6b3fd1')).toBe(true)
+  expect(view.getByRole('heading', { name: 'As aulas do curso' })).toBeTruthy()
+  expect(view.queryByRole('button', { name: /Ouvir/ }) === null).toBe(true)
+  const continuar = view.getByRole('link', { name: /Continuar/ })
+  expect(continuar.className.includes('fx-botao--in')).toBe(true)
+})
+
+test('Inventor: "Antes de começar" com as trilhas para relembrar, só quando há', () => {
+  const view = render(
+    <ExploradorCurso
+      course={curso()}
+      faixa="inventor"
+      antesDeComecar={[{ id: 't1', title: 'Construtor: jogos com regras' }]}
+    />,
+  )
+  expect(view.getByRole('heading', { name: 'Antes de começar' })).toBeTruthy()
+  expect(
+    view.getByRole('link', { name: 'Construtor: jogos com regras' }).getAttribute('href'),
+  ).toBe('/trilhas/t1')
+  view.unmount()
+  const sem = render(<ExploradorCurso course={curso()} faixa="inventor" />)
+  expect(sem.queryByRole('heading', { name: 'Antes de começar' }) === null).toBe(true)
+})
+
 test('Faísca: as aulas abaixo do herói, em blocos; a trancada não é link', async () => {
   const { FaiscaAulasDoCurso } = await import('../src/components/kids/faixa/curso-faixa')
   const view = render(<FaiscaAulasDoCurso course={curso()} />)

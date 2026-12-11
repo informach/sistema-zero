@@ -11,7 +11,8 @@
  * - Explorador (7–8): uma frase do que fazer e o "Novo" grande; as últimas criações primeiro.
  * - Construtor (9–10): o nível da ferramenta na faixa, "Novo projeto" e a tabela de projetos
  *   (miniatura, nome, quando mudou, ordem).
- * - Sem faixa, e do Inventor em diante: nada daqui aparece (a galeria de sempre).
+ * - Inventor (11–12): a mesma galeria do Construtor (`creatorBandVisual` responde 'construtor').
+ * - Sem faixa, e do Arquiteto em diante: nada daqui aparece (a galeria de sempre).
  *
  * ⚠️ Só apresentação: cada ferramenta passa os MESMOS botões e funções de hoje (abrir, renomear,
  * apagar, duplicar, importar). Nada aqui grava, lê ou decide acesso.

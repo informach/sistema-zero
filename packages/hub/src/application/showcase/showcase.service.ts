@@ -64,7 +64,12 @@ import {
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
-import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
+import {
+  sanitizeAuthorship,
+  type Thread,
+  type ThreadAuthorship,
+  type ThreadStudioMeta,
+} from '../../domain/thread/thread'
 import type {
   AccessResolutionService,
   AccountCommunityAccess,
@@ -171,6 +176,8 @@ export interface CreateShowcaseFromStudioCommand {
   clientIdempotencyKey: string
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
   /**
    * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
    * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
@@ -202,6 +209,8 @@ export interface CreateStandaloneShowcaseCommand {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
   /**
    * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
    * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
@@ -739,6 +748,7 @@ export class ShowcaseService {
       body: string
       coverImageUrl: string | null
       studioMeta: ThreadStudioMeta | null
+      authorship?: ThreadAuthorship | null
       origem: OrigemDoPost | null
       learningAuthority?: LearningPublicationAuthority
     },
@@ -763,6 +773,7 @@ export class ShowcaseService {
       body: input.body,
       coverImageUrl: input.coverImageUrl,
       studioMeta: input.studioMeta,
+      ...(input.authorship !== undefined ? { authorship: input.authorship } : {}),
       origem: input.origem,
       now: mutationAt,
     })
@@ -1325,6 +1336,7 @@ export class ShowcaseService {
       coverImageUrl,
       playId: cmd.playId,
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
       origem: normalizarOrigem(cmd.origem),
       coursePublication: {
         userId: actor.userId,
@@ -1353,6 +1365,8 @@ export class ShowcaseService {
         body,
         coverImageUrl: cmd.coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
         origem: candidate.origem ?? null,
       })
     const prepare = mode === 'prepare'
@@ -1602,6 +1616,7 @@ export class ShowcaseService {
           : []),
       ],
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
       origem: normalizarOrigem(cmd.origem),
       idempotencyKey,
       showcaseSourceKey: cmd.liveWorkspace
@@ -1625,6 +1640,8 @@ export class ShowcaseService {
         body,
         coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
         origem: candidate.origem ?? null,
       })
     }

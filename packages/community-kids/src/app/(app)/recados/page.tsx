@@ -8,7 +8,7 @@ import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsStepCard } from '@/components/kids/kids-step-card'
 import { backToSection } from '@/components/kids/nav'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -59,7 +59,7 @@ export default async function RecadosPage() {
           : 'Suas dúvidas, devolutivas e conversas com a equipe ficam guardadas aqui.'
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        {visual === 'construtor' ? (
+        {jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Recados" frase={frase} />
         ) : (
           <FaiscaCabecalho

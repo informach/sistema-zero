@@ -15,6 +15,7 @@ import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsMascot } from '@/components/kids/mascot'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 
@@ -143,7 +144,7 @@ export default async function ComoFazerPage() {
       </KidsBand>
     )
 
-  if (band === 'construtor')
+  if (jeitoDeProjeto(bandVisual(band)))
     return (
       // O Como fazer do Construtor (proposta visual de 11/12/2026, prancha P13): a busca aberta no
       // alto, os assuntos em cartões e o "Não achou?" que leva aos Recados.
@@ -178,8 +179,9 @@ export default async function ComoFazerPage() {
           <span className="flex min-w-0 flex-1 flex-col gap-1">
             <b className="text-xl">Não achou o que precisava?</b>
             <span className="font-bold text-(--sz-ink-muted)">
-              Dentro da aula, o Preciso de ajuda manda sua dúvida para a equipe. A resposta chega
-              nos Recados.
+              {bandVisual(band) === 'inventor'
+                ? 'Dentro da aula, o Preciso de ajuda manda sua dúvida só para a equipe. Conte o que você queria que acontecesse, o que está acontecendo e o que já tentou. A resposta chega nos Recados.'
+                : 'Dentro da aula, o Preciso de ajuda manda sua dúvida para a equipe. A resposta chega nos Recados.'}
             </span>
           </span>
           <ChevronRight className="size-6 shrink-0" strokeWidth={3} aria-hidden />

@@ -381,6 +381,30 @@ export interface SchoolActivitiesTx {
   /** Grava uma versão nova da instrução e devolve o número dela. */
   addInstruction(activityId: string, body: string, createdBy: string, at: Date): Promise<number>
   /** As versões da instrução, da mais nova para a mais velha. */
+  pedagogicalIndicatorContents(
+    classId: string,
+    query: import('@sistemazero/core/pedagogical-indicators').PedagogicalContentQuery,
+  ): Promise<import('@sistemazero/core/pedagogical-indicators').PedagogicalContentOptions>
+  pedagogicalIndicators(
+    classId: string,
+    filters: import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorFilters,
+  ): Promise<import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorMeasure[]>
+  pedagogicalObservations(
+    activityId: string,
+    enrollmentId: string,
+  ): Promise<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision[]>
+  addPedagogicalObservation(
+    activityId: string,
+    enrollmentId: string,
+    record: import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision,
+  ): Promise<void>
+  pedagogicalPlans(
+    activityId: string,
+  ): Promise<import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision[]>
+  addPedagogicalPlan(
+    activityId: string,
+    revision: import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision,
+  ): Promise<void>
   instructions(activityId: string): Promise<ActivityInstructionRecord[]>
   /** Quem recebeu, em ordem de nome (todos, ou uma página). */
   activityStudents(activityId: string, page?: StudentPage): Promise<ActivityStudentRecord[]>

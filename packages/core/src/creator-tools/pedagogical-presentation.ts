@@ -2,12 +2,13 @@ import { z } from 'zod'
 import { type AgeBand, AgeBandSchema } from '../age-bands'
 import type { CreatorPresentationSupports } from './presentation'
 
+export const PEDAGOGICAL_CREATOR_PRESENTATION_VERSION = 1 as const
 export const PEDAGOGICAL_CREATOR_TOOLS = ['pensa', 'molda', 'studio', 'pinta'] as const
 export type PedagogicalCreatorTool = (typeof PEDAGOGICAL_CREATOR_TOOLS)[number]
 
 /** Presentation describes operations, never grants, document formats or visual tokens. */
 export const CreatorPedagogicalPresentationSchema = z.strictObject({
-  version: z.literal(1),
+  version: z.literal(PEDAGOGICAL_CREATOR_PRESENTATION_VERSION),
   tool: z.enum(PEDAGOGICAL_CREATOR_TOOLS),
   band: AgeBandSchema.nullable(),
   detail: z.enum(['initial', 'expanded']),
@@ -117,6 +118,24 @@ export function creatorBandLayout(band: AgeBand | null | undefined): CreatorBand
  */
 export function creatorBandIsConstrutor(band: AgeBand | null | undefined): boolean {
   return band === 'construtor'
+}
+
+/**
+ * O Inventor (11–12 anos, proposta visual de 11/12/2026, pranchas F1 a F9): as partes do projeto,
+ * as fichas, a Ponte explicada, o Zappy que pede casos e as vistas do Molda. Como o Construtor, não
+ * entra em `creatorBandLayout`.
+ */
+export function creatorBandIsInventor(band: AgeBand | null | undefined): boolean {
+  return band === 'inventor'
+}
+
+/**
+ * As faixas de projeto, Construtor e Inventor: o Inventor recebe tudo o que as ferramentas mostram
+ * ao Construtor (valores do jogo, lista de conferência, versões, o Zappy que confere, as casas do
+ * mapa e da mesa) e acrescenta o que é dele. Quem pergunta "é o jeito do Construtor?" usa esta.
+ */
+export function creatorBandDeProjeto(band: AgeBand | null | undefined): boolean {
+  return band === 'construtor' || band === 'inventor'
 }
 
 export { type CreatorBandVisual, creatorBandVisual } from './band-visual'

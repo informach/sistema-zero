@@ -361,6 +361,12 @@ export interface GamificationRepository {
     toDate: string,
   ): Promise<string[]>
   /**
+   * O XP que o perfil ganhou no dia civil de São Paulo `date` (`YYYY-MM-DD`): a soma dos eventos
+   * positivos do dia, o mesmo critério dos dias seguidos. É a meta do dia do Inventor (proposta
+   * visual de 11/12/2026, prancha P1).
+   */
+  sumXpOnDate(userId: string, audience: CourseAudience, date: string): Promise<number>
+  /**
    * Colocação do PERFIL no ranking de XP da VITRINE. Coorte (estilo Netflix) =
    * PERFIS (linhas de `gamification_profiles`, `privileged=false`) cuja CONTA
    * (`account_id`) tem ≥1 matrícula em curso da audiência. O `userId` é o perfil

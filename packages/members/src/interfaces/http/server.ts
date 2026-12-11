@@ -180,6 +180,10 @@ import {
   type SchoolWorkshopsRoutesDeps,
   schoolWorkshopsRoutes,
 } from './routes/school-workshops.routes'
+import {
+  type StudentTestRunsRoutesDeps,
+  studentTestRunsRoutes,
+} from './routes/student-test-runs.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -270,6 +274,8 @@ export interface HttpDeps {
   readiness: ReadinessProbe
   members: MembersRoutesDeps
   pensa: PensaRoutesDeps
+  /** O último resultado dos casos de teste por projeto (Arquiteto). */
+  studentTestRuns?: StudentTestRunsRoutesDeps
   /** Equipe no Pensa (14/10/2026): equipe, funções, recursos e artes da equipe. */
   creations: CreationsRoutesDeps
   currentOwnedLesson?: Parameters<typeof currentOwnedLessonRoutes>[0]
@@ -814,6 +820,7 @@ export function createServer(deps: HttpDeps) {
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())
+  app.use(deps.studentTestRuns ? studentTestRunsRoutes(deps.studentTestRuns) : new Elysia())
   app.use(deps.liveCourse ? liveCourseRoutes(deps.liveCourse) : new Elysia())
   app.use(
     deps.liveWorkspace

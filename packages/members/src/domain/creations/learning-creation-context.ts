@@ -102,6 +102,13 @@ export class LearningCreationContext {
   get requiresCanonicalSource() {
     return this.#canonicalSource
   }
+  /** Opaque operational correlation; it grants no authority and never leaves private storage. */
+  get authenticatedSessionId() {
+    this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) return this.#source.school.sessionId
+    const actor = this.#source.actor
+    return actor.kind === 'learner_profile' ? actor.actor.sessionId : actor.sessionId
+  }
   get identity() {
     return this.#source.identity
   }

@@ -78,6 +78,8 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
       pending_parts jsonb,
       content_fingerprint varchar(70),
       pending_content_fingerprint varchar(70),
+      -- O conteúdo pedagógico pendente da revisão (members 0324, perfis pedagógicos).
+      pending_pedagogical_content jsonb,
       bytes integer not null default 0,
       storage_ref text,
       thumb text,
@@ -170,6 +172,11 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
     )`)
     await conn.sql.unsafe(
       "insert into members.creation_source_controls (id, mode, version, operation_id) values ('creations', 'legacy', 0, null)",
+    )
+    // 0324: o conteúdo pedagógico pendente da reserva (perfis pedagógicos no Admin). Só a coluna
+    // da `creations`: o resto da migration é de tabelas que este schema esparso não monta.
+    await conn.sql.unsafe(
+      'alter table members.creations add column if not exists pending_pedagogical_content jsonb',
     )
     repo = new DrizzleCreationsRepository(conn.db)
   })

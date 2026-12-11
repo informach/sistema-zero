@@ -5,6 +5,7 @@ import { Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { CSSProperties } from 'react'
+import { tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 
 /**
@@ -22,7 +23,7 @@ import { cn } from '@/lib/cn'
 export function RecadosBell({
   variant = 'bell',
 }: {
-  variant?: 'bell' | 'pill' | 'faisca' | 'explorador' | 'construtor'
+  variant?: 'bell' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
 }) {
   const pathname = usePathname()
   const count = useTeacherUnread(pathname)
@@ -36,9 +37,43 @@ export function RecadosBell({
         ? '1 recado novo da equipe'
         : `${count} recados novos da equipe`
 
-  if (variant === 'faisca' || variant === 'explorador' || variant === 'construtor') {
+  if (variant === 'arquiteto') {
+    return (
+      <Link
+        href="/recados"
+        prefetch={false}
+        aria-current={active ? 'page' : undefined}
+        className="aq-menu-item"
+      >
+        <span className="aq-tile" style={{ '--aq-cor': '#2a3656' } as CSSProperties}>
+          <Mail className="size-[1.125rem]" strokeWidth={2} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1 truncate">
+          Recados
+          {count > 0 ? (
+            <span className="sr-only">{count === 1 ? ', 1 novo' : `, ${count} novos`}</span>
+          ) : null}
+        </span>
+        {count > 0 ? (
+          <span
+            aria-hidden="true"
+            className="grid h-6 min-w-6 place-items-center rounded-full bg-(--sz-hot) px-1.5 font-black text-(--sz-hot-fg) text-xs"
+          >
+            {countLabel}
+          </span>
+        ) : null}
+      </Link>
+    )
+  }
+
+  if (
+    variant === 'faisca' ||
+    variant === 'explorador' ||
+    variant === 'construtor' ||
+    variant === 'inventor'
+  ) {
     // O item do menu com o ladrilho, no tamanho de cada faixa (a Faísca sem modificador).
-    const tam = variant === 'construtor' ? 'co' : variant === 'explorador' ? 'ex' : null
+    const tam = tamanhoFx(variant)
     return (
       <Link
         href="/recados"
@@ -51,7 +86,7 @@ export function RecadosBell({
           style={{ '--fx-cor': '#2a3656' } as CSSProperties}
         >
           <Mail
-            className={tam === 'co' ? 'size-5' : tam ? 'size-6' : 'size-7'}
+            className={tam === 'co' || tam === 'in' ? 'size-5' : tam ? 'size-6' : 'size-7'}
             strokeWidth={2.25}
             aria-hidden
           />

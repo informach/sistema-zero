@@ -46,6 +46,16 @@ export interface HostingPolicy {
   authorizeSeat(input: {
     readonly actor: MultiplayerActor
     readonly room: SeatPolicyRoom
+    /** Há pedido de entrada aprovado por quem hospeda para esta pessoa nesta sala (5.3). */
+    readonly admitted: boolean
+    readonly now: Date
+  }): Promise<HostingDecision>
+  /**
+   * Participar da sala de outra pessoa (5.3): identidade e, na criança, a chave "participar" e o
+   * limite do dia. Não pede licença (participar não é comprar) e não substitui o convite.
+   */
+  authorizeParticipation(input: {
+    readonly actor: MultiplayerActor
     readonly now: Date
   }): Promise<HostingDecision>
 }

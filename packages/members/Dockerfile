@@ -63,6 +63,7 @@ COPY packages/members/scripts/adopt-arquipelago-gallery.ts \
      packages/members/scripts/audit-lost-studio-submissions.ts \
      packages/members/scripts/restore-studio-submissions.ts \
      packages/members/scripts/backfill-materials-block.ts \
+     packages/members/scripts/backfill-pedagogical-events.ts \
      packages/members/scripts/rebase-lesson-draft-revisions.ts \
      packages/members/scripts/reorganize-desafio-primeiro-jogo.ts \
      packages/members/scripts/migrate-studio-project-examples.ts \

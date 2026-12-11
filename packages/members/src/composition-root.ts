@@ -56,6 +56,7 @@ import {
 import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
+import { StudentTestRunsService } from './application/creations/student-test-runs.service'
 import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
 import { AdminLearnerScorecardService } from './application/gamification/admin-learner-scorecard.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
@@ -118,6 +119,7 @@ import { LiveHomeCopyRetirementService } from './application/live/live-home-copy
 import { LiveMaterialsService } from './application/live/live-materials.service'
 import { LivePublicationService } from './application/live/live-publication.service'
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
+import { MyClassService } from './application/live/my-class.service'
 import { LiveTeacherNotesService } from './application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
 import { PedidosMuralService } from './application/mural/pedidos-mural.service'
@@ -293,6 +295,7 @@ import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
+import { DrizzleLiveClassmatesReader } from './infrastructure/persistence/drizzle/live-classmates.reader'
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
 import { DrizzleLiveHomeCopyRetirementRepository } from './infrastructure/persistence/drizzle/live-home-copy-retirement.repository'
 import { DrizzleLiveLessonAccessRepository } from './infrastructure/persistence/drizzle/live-lesson-access.repository'
@@ -318,6 +321,7 @@ import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/d
 import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
+import { DrizzleRankingSelfOnlyReader } from './infrastructure/persistence/drizzle/ranking-self-only.reader'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
@@ -329,6 +333,7 @@ import { DrizzleSchoolWallSourceReader } from './infrastructure/persistence/driz
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
+import { DrizzleStudentTestRunsRepository } from './infrastructure/persistence/drizzle/student-test-runs.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
 import { DrizzleStudioAiUsageRepository } from './infrastructure/persistence/drizzle/studio-ai-usage.repository'
 import { DrizzleStudioBuilderRepository } from './infrastructure/persistence/drizzle/studio-builder.repository'
@@ -1333,6 +1338,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
   }
   const ranking = new ListRankingService(gamificationRepo, getAvatarsByProfiles, clock)
+  const rankingSelfOnly = new DrizzleRankingSelfOnlyReader(db)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamificationRepo,
     ranking,
@@ -1343,6 +1349,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
   const buyAvatarPart = new BuyAvatarPartService(
     avatarRepo,
@@ -1437,6 +1444,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
 
   const getProgress = new GetCourseProgressService(checkAccess, courses, progress)
@@ -2081,6 +2089,10 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     lessonQuestions: {
       health: new CourseHealthService(courseHealth, clock),
+      pedagogy: new PedagogicalIndicatorsService(
+        new DrizzlePedagogicalIndicatorsRepository(db),
+        clock,
+      ),
       indicators: new LearningIndicatorsService(new DrizzleLearningIndicatorsRepository(db), clock),
       questions: new LessonQuestionService(
         new DrizzleLessonQuestionRepository(db, clock),
@@ -2629,9 +2641,26 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
+    studentTestRuns: {
+      runs: new StudentTestRunsService({
+        actors: createCurrentLearningActorHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        store: new DrizzleStudentTestRunsRepository(db, clock),
+        clock,
+      }),
+      clock,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     live: {
       live: liveService,
       homeCopies: liveHomeCopies,
+      myClass: new MyClassService({
+        reader: new DrizzleLiveClassmatesReader(db),
+        auth: authGateway,
+      }),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -2889,6 +2918,7 @@ import { CourseHealthService } from './application/editorial/course-health.servi
 import { EditorialService } from './application/editorial/editorial.service'
 import { LearningIndicatorsService } from './application/editorial/learning-indicators.service'
 import { LessonQuestionService } from './application/editorial/lesson-question.service'
+import { PedagogicalIndicatorsService } from './application/editorial/pedagogical-indicators.service'
 import { TeachingScope } from './application/editorial/teaching-scope'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
@@ -2927,6 +2957,7 @@ import { DrizzleLearningSectionFactsReader } from './infrastructure/persistence/
 import { DrizzleLearningSectionProgressRepository } from './infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { DrizzleLessonQuestionRepository } from './infrastructure/persistence/drizzle/lesson-question.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
+import { DrizzlePedagogicalIndicatorsRepository } from './infrastructure/persistence/drizzle/pedagogical-indicators.repository'
 import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
 import { DrizzleToolAccessRepository } from './infrastructure/persistence/drizzle/tool-access.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'

@@ -93,6 +93,9 @@ export function TurmaView({ data }: { data: TurmaData }) {
         >
           {wallTabLabel(data.wall ?? null)}
         </a>
+        <a className="escola-tab" href={`${base}/pedagogia`}>
+          Acompanhamento pedagógico
+        </a>
         <a
           className="escola-tab"
           href={`${base}?parte=combinados`}

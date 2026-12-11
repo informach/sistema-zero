@@ -5,8 +5,14 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { corDa } from '@/components/kids/faisca/faisca-parts'
+import {
+  AJUDA_VAZIA,
+  type AjudaEmTresPartes,
+  PARTES_DA_AJUDA,
+  textoDaAjuda,
+} from '@/lib/ajuda-em-tres-partes'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
 
 type HelpRequest = {
   id: string
@@ -45,8 +51,7 @@ function messageOf(error: unknown, fallback: string) {
  */
 /** As classes dos botões e cartões no jeito da faixa (redesenho por faixa, 11/12/2026). */
 function estilosDaFaixa(visual: BandVisual | null) {
-  const tam =
-    visual === 'explorador' ? ' fx-botao--ex' : visual === 'construtor' ? ' fx-botao--co' : ''
+  const tam = tamanhoFx(visual) ? ` fx-botao--${tamanhoFx(visual)}` : ''
   return visual
     ? {
         principal: `fx-botao${tam} text-(--sz-ink)`,
@@ -74,6 +79,9 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
   const [loadError, setLoadError] = useState(false)
   const [mode, setMode] = useState<'closed' | 'help' | 'report'>('closed')
   const [text, setText] = useState('')
+  // O Inventor pede ajuda em três partes (prancha P15); elas viram o texto de sempre.
+  const inventor = visual === 'inventor'
+  const [partes, setPartes] = useState<AjudaEmTresPartes>(AJUDA_VAZIA)
   const [about, setAbout] = useState<(typeof ABOUT)[number]['value']>('adult')
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<{
@@ -118,6 +126,7 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
       })
       operation.current = null
       setText('')
+      setPartes(AJUDA_VAZIA)
       setMode('closed')
       if (result.state === 'delivered') {
         setStatus({
@@ -236,9 +245,13 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
           }}
         >
           <div className="flex items-start justify-between gap-3">
-            <label htmlFor="ajuda-texto" className="block text-lg font-semibold">
-              {mode === 'help' ? 'Qual é a sua dúvida?' : 'O que aconteceu?'}
-            </label>
+            {inventor && mode === 'help' ? (
+              <p className="m-0 block text-lg font-semibold">Conte em três partes</p>
+            ) : (
+              <label htmlFor="ajuda-texto" className="block text-lg font-semibold">
+                {mode === 'help' ? 'Qual é a sua dúvida?' : 'O que aconteceu?'}
+              </label>
+            )}
             <button
               type="button"
               className="rounded-full p-2 hover:bg-muted"
@@ -273,14 +286,40 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
               </div>
             </fieldset>
           ) : null}
-          <textarea
-            id="ajuda-texto"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            maxLength={mode === 'help' ? 8000 : 4000}
-            rows={4}
-            className="w-full rounded-lg border border-border bg-background p-3"
-          />
+          {inventor && mode === 'help' ? (
+            <div className="space-y-3" data-ajuda-em-tres-partes="">
+              {PARTES_DA_AJUDA.map(({ campo, rotulo }, i) => (
+                <div key={campo} className="space-y-1">
+                  <label
+                    htmlFor={i === 0 ? 'ajuda-texto' : `ajuda-${campo}`}
+                    className="block font-semibold text-sm"
+                  >
+                    {rotulo}
+                  </label>
+                  <textarea
+                    id={i === 0 ? 'ajuda-texto' : `ajuda-${campo}`}
+                    value={partes[campo]}
+                    onChange={(event) => {
+                      const proximas = { ...partes, [campo]: event.target.value.slice(0, 2000) }
+                      setPartes(proximas)
+                      setText(textoDaAjuda(proximas))
+                    }}
+                    rows={2}
+                    className="w-full rounded-lg border border-border bg-background p-3"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <textarea
+              id="ajuda-texto"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              maxLength={mode === 'help' ? 8000 : 4000}
+              rows={4}
+              className="w-full rounded-lg border border-border bg-background p-3"
+            />
+          )}
           <button
             type="submit"
             className={estilo.enviar}

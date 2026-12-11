@@ -78,9 +78,12 @@ const lesson: LessonDetailView = {
 }
 mock.module('@/server/members', () => ({
   getMyCourse: async () => ({ status: 200, body: currentCourse }),
+  // A posição do curso na trilha (Arquiteto); aqui sem trilha de origem.
+  bandTrackReadonly: async () => null,
   getLesson: async () => ({ status: 200, body: lesson }),
   getAvatarReadonly: noPrivate,
   getGamificationReadonly: noPrivate,
+  bandTracksReadonly: async () => null,
 }))
 mock.module('@/server/session', () => ({
   getSession: async () => ({

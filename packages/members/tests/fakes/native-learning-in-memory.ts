@@ -321,6 +321,7 @@ export class InMemoryLearningQuizAttemptRepository implements LearningQuizAttemp
               blockId: command.blockId,
               courseId: lesson.courseId,
               answers: command.answers,
+              explanation: command.explanation ?? null,
               score: command.score,
               passed: command.passed,
               createdAt: this.clock(),

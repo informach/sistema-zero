@@ -229,6 +229,13 @@ export const StudioMetaBody = t.Union([
   }),
 ])
 
+/** A autoria do projeto (Arquiteto): texto da criança, saneado de novo no service. */
+const AuthorshipBody = t.Object({
+  decision: t.Optional(t.String({ maxLength: 400 })),
+  nextTest: t.Optional(t.String({ maxLength: 400 })),
+  credits: t.Optional(t.String({ maxLength: 400 })),
+  zappy: t.Optional(t.Union([t.Literal('nenhuma'), t.Literal('ideias'), t.Literal('codigo')])),
+})
 /**
  * "De onde veio" dos recursos do projeto (Construtor, 11/12/2026): [{tipo, quantidade}] das chaves
  * `share.origin.*`. Cosmético como o `studioMeta`; o service normaliza (soma repetidos, ordena).
@@ -265,6 +272,7 @@ export const ShowcaseThreadStudioBody = t.Object({
   playId: UUID,
   clientIdempotencyKey: UUID,
   studioMeta: t.Optional(t.Union([StudioMetaBody, t.Null()])),
+  authorship: t.Optional(t.Union([AuthorshipBody, t.Null()])),
   origem: t.Optional(t.Union([OrigemBody, t.Null()])),
 })
 
@@ -302,6 +310,7 @@ export const ShowcaseThreadStudioStandaloneBody = t.Object({
   // (um 400 aqui falharia a publicação da criança por causa do desafio).
   challengeKey: t.Optional(t.Union([t.String({ maxLength: 16 }), t.Null()])),
   studioMeta: t.Optional(t.Union([StudioMetaBody, t.Null()])),
+  authorship: t.Optional(t.Union([AuthorshipBody, t.Null()])),
   origem: t.Optional(t.Union([OrigemBody, t.Null()])),
   // Identidade do projeto no Estúdio livre: republicar o mesmo projeto atualiza o post.
   sourceProjectId: t.Optional(t.Union([STUDIO_PROJECT_ID, t.Null()])),
@@ -373,6 +382,14 @@ export const ThreadListQuery = t.Object({
   grade: t.Optional(t.Union(INSTITUTION_GRADES.map((grade) => t.Literal(grade)))),
   /** Lote 17: "Os meus" (só os posts do próprio autor). */
   mine: t.Optional(t.Literal('1')),
+  /** "Minha turma" (Arquiteto): ids de perfil separados por vírgula (até 60), do BFF. */
+  authors: t.Optional(
+    t.String({
+      maxLength: 60 * 37,
+      pattern:
+        '^$|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(,[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})*$',
+    }),
+  ),
   /** Construtor (11/12/2026): cada post traz o primeiro comentário visível (leitura em lote). */
   primeiroComentario: t.Optional(t.Literal('1')),
 })

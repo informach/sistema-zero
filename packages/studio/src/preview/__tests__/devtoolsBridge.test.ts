@@ -264,7 +264,7 @@ describe('a ponte da aba Investigar', () => {
       },
     }
     const reader = Object.freeze({
-      names: () => ['pontos', 'heroi', 'nome', 'acao', 'itens'],
+      names: () => ['pontos', 'heroi', 'nome', 'acao', 'itens', 'drones', 'nave'],
       get: (name: string) =>
         ({
           pontos: { v: 2.5 },
@@ -272,6 +272,13 @@ describe('a ponte da aba Investigar', () => {
           nome: { v: 'Zé' },
           acao: { v: () => 1 },
           itens: { v: [1, 2, 3] },
+          nave: { v: { position: { x: 1.5, y: 2, z: -3 }, name: 'nave' } },
+          drones: {
+            v: [
+              { nome: 'D1', vida: 3, mover: () => 1 },
+              { nome: 'D2', vida: 0, ativo: false },
+            ],
+          },
         })[name] ?? null,
     })
     const window: Record<string, unknown> = {
@@ -372,6 +379,20 @@ describe('a ponte da aba Investigar', () => {
       { name: 'heroi', text: 'x 148 · y 108' },
       { name: 'nome', text: '"Zé"' },
       { name: 'itens', text: 'lista com 3 itens' },
+      // A lista de fichas vira tabela: só os campos simples, na ordem em que aparecem.
+      {
+        name: 'drones',
+        text: 'lista com 2 itens',
+        rows: {
+          cols: ['nome', 'vida', 'ativo'],
+          items: [
+            ['"D1"', '3', 'vazio'],
+            ['"D2"', '0', 'falso'],
+          ],
+        },
+      },
+      // O objeto 3D pela posição, com o z.
+      { name: 'nave', text: 'x 1,5 · y 2 · z -3' },
     ])
     game.command('resume')
     expect(game.calls).toEqual(['pause', 'resume'])

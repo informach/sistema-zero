@@ -3,6 +3,7 @@ import {
   type PensaBoardNode,
   PensaBoardNodeSchema,
 } from '@sistemazero/core/pensa'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useEffect, useId, useRef, useState } from 'react'
 
 export function NodeEditor({
@@ -79,6 +80,20 @@ export function NodeEditor({
     onDraftChange,
   ])
   const inputId = useId()
+  // "Dúvida resolvida" (proposta visual do Arquiteto): só o registro do tipo Dúvida, só no Arquiteto.
+  const arquiteto = useCreatorPresentation()?.band === 'arquiteto'
+  const resolvida =
+    arquiteto && node.role === 'question' && node.kind === 'text' ? (
+      <label className="pz-check">
+        <input
+          type="checkbox"
+          checked={node.resolved === true}
+          disabled={blocked || readOnly}
+          onChange={(e) => onApply({ resolved: e.target.checked || undefined })}
+        />
+        Dúvida resolvida
+      </label>
+    ) : null
   const textField = useRef<HTMLTextAreaElement>(null)
   const adultSummary = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -208,6 +223,7 @@ export function NodeEditor({
                   <option value="decision">Decisão</option>
                 </select>
               </label>
+              {resolvida}
               <label>
                 Etiquetas, separadas por vírgula
                 <input

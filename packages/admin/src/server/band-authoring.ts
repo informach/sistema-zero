@@ -10,7 +10,10 @@ import {
   BandTrackStartStatsSchema,
   type BandTrackView,
 } from '@sistemazero/core/band-tracks'
-import type { CreatorCapability } from '@sistemazero/core/creator-tools'
+import {
+  CreatorToolPoliciesSchema,
+  CreatorToolPolicyHistorySchema,
+} from '@sistemazero/core/creator-tools'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 
@@ -32,13 +35,40 @@ export function updateAgeBand(band: string, body: unknown) {
     body,
   })
 }
-export function getBandTools() {
-  return gatewayFetch<{ bands: { band: string; capabilities: CreatorCapability[] }[] }>(
-    '/members/admin/age-band-tools',
-  )
+export async function getBandTools() {
+  const result = await gatewayFetch('/members/admin/age-band-tools')
+  if (result.status >= 400) return result
+  const parsed = CreatorToolPoliciesSchema.safeParse(result.body)
+  return parsed.success
+    ? { status: 200, body: parsed.data }
+    : {
+        status: 502,
+        body: {
+          error: {
+            code: 'UPSTREAM_CONTRACT',
+            message: 'Os recursos vieram fora do contrato. Tente atualizar a página.',
+          },
+        },
+      }
 }
 export function updateBandTools(band: string, body: unknown) {
   return gatewayFetch(`/members/admin/age-bands/${seg(band)}/tools`, { method: 'PUT', body })
+}
+export async function getBandToolsHistory(band: string) {
+  const result = await gatewayFetch(`/members/admin/age-bands/${seg(band)}/tools/history`)
+  if (result.status >= 400) return result
+  const parsed = CreatorToolPolicyHistorySchema.safeParse(result.body)
+  return parsed.success
+    ? { status: 200, body: parsed.data }
+    : {
+        status: 502,
+        body: {
+          error: {
+            code: 'UPSTREAM_CONTRACT',
+            message: 'O histórico veio fora do contrato. Tente novamente.',
+          },
+        },
+      }
 }
 export function createLearningArea(body: unknown) {
   return gatewayFetch<LearningAreaView>('/members/admin/learning-areas', { method: 'POST', body })

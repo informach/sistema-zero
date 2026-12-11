@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## Resultados dos casos de teste e encerramento do sujeito (11/12/2026)
+
+`StudentTestRunsService` resolve a autoridade atual no Auth para toda leitura e gravação.
+O repositório recebe `LearningCreationContext`, usa as transações, travas de ciclo de vida e
+orçamento originais das criações privadas, e nunca aceita um sujeito arbitrário do navegador.
+O resultado informado pelo cliente é um resumo de execução, não prova de aprendizagem.
+A remoção infantil `members-learner-v11` inclui `studio_student_test_runs`; a adulta
+`members-adult-namespace-v9` inclui o mesmo dado no namespace adulto. A purga legada apaga
+esse resumo e os eventos pedagógicos adultos sem atingir perfis com UUID igual.
+Recibos das políticas anteriores continuam reconhecidos. Testes reais impedem recriação tardia.
+A remoção das conversas canônicas fixa UTC apenas na transação: seus hashes foram capturados
+em UTC e não podem depender do fuso padrão da conexão. A regressão usa America/Sao_Paulo.
+
 ## O desenho como resposta na aula (11/12/2026, migration 0323)
 
 `lesson_learner_drawings` (Explorador, prancha P7 "Conte o que você mudou"): um desenho por perfil,
@@ -15,14 +28,13 @@ para o BFF do Família trocar por link). Mesmo serviço dos registros (`LessonLe
 Na junção fica no perfil da escola (o arquivo está na pasta dele). Testes:
 `tests/unit/lesson-learner-notes.test.ts` e `tests/db/lesson-learner-notes.test.ts` (banco opt-in).
 
-## Imagem exportada das criações (11/12/2026, migration PENDENTE)
+## Imagem exportada das criações (11/12/2026, migration 0322)
 
-`creation_exports` (schema pronto; a migration fica para depois do merge da staging, que tem outra
-0320): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
+`creation_exports` (migration 0322, preservada na integração das frentes): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
 (`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
 arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
 (`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
-(`members-learner-v8`) e na purga, e fica no perfil da escola na junção.
+(introduzida em `members-learner-v8`; política atual `members-learner-v11`, incluindo o histórico pedagógico) e na purga, e fica no perfil da escola na junção.
 
 ## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
 

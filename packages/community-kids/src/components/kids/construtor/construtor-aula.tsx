@@ -289,9 +289,15 @@ export function ConstrutorListaDeCasos({
 export function ConstrutorRespostaFaixa({
   resposta,
   onFechar,
+  inventor = false,
 }: {
   resposta: ProjectCheckOutcome
   onFechar: () => void
+  /**
+   * O Inventor (prancha P6 da proposta dele): a faixa fala da hipótese ("Sua hipótese se
+   * confirmou" ou "Ainda não") e manda conferir as partes ligadas ou voltar à hipótese.
+   */
+  inventor?: boolean
 }) {
   const faixa = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -299,7 +305,11 @@ export function ConstrutorRespostaFaixa({
   }, [])
   const { batem, total } = casosQueBatem(resposta)
   const falta = resposta.objectives.find((objetivo) => !objetivo.optional && !objetivo.passed)
-  const titulo = `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
+  const titulo = inventor
+    ? resposta.passed
+      ? 'Sua hipótese se confirmou'
+      : `Ainda não: ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}`
+    : `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
   function seguir() {
     onFechar()
     const proximo = document.querySelector<HTMLButtonElement>(
@@ -345,16 +355,20 @@ export function ConstrutorRespostaFaixa({
           {titulo}
         </p>
         <p className={cn('font-bold', resposta.passed ? 'text-[#2b7000]' : 'text-[#5c4400]')}>
-          {resposta.passed
-            ? 'Compare com a sua previsão e siga para a próxima parte.'
-            : `${falta?.hint ?? `Olhe o caso "${falta?.label ?? ''}".`} Mude uma coisa e teste de novo.`}
+          {inventor
+            ? resposta.passed
+              ? 'Confira as partes que usam o que você mudou e siga. O teste está no seu diário.'
+              : `${falta?.hint ?? `O caso "${falta?.label ?? ''}" ainda falha.`} Volte à hipótese ou mude outra coisa.`
+            : resposta.passed
+              ? 'Compare com a sua previsão e siga para a próxima parte.'
+              : `${falta?.hint ?? `Olhe o caso "${falta?.label ?? ''}".`} Mude uma coisa e teste de novo.`}
         </p>
       </div>
       {resposta.passed ? (
         <button
           type="button"
           onClick={seguir}
-          className="fx-botao fx-botao--co fx-botao--g"
+          className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--g`}
           style={{ '--fx-cor': '#58a700', '--fx-degrau': '#3f7a00' } as CSSProperties}
         >
           Continuar
@@ -363,13 +377,13 @@ export function ConstrutorRespostaFaixa({
         <button
           type="button"
           onClick={onFechar}
-          className="fx-botao fx-botao--co fx-botao--g"
+          className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--g`}
           style={
             { '--fx-cor': '#ffc02e', '--fx-degrau': '#c98c00', color: '#3d2c00' } as CSSProperties
           }
         >
           <RotateCcw className="size-5" aria-hidden />
-          Testar de novo
+          {inventor ? 'Voltar à hipótese' : 'Testar de novo'}
         </button>
       )}
     </div>

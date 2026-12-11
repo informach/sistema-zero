@@ -8,6 +8,7 @@ import {
   SaveActivityDraftCommandSchema,
   WithdrawActivityRevisionCommandSchema,
 } from '@sistemazero/core/activity-library'
+import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
 import { z } from 'zod'
 import type { DrizzleActivityLibraryRepository } from '../../infrastructure/persistence/drizzle/activity-library.repository'
 
@@ -77,7 +78,23 @@ export class ActivityAuthoringService {
     return this.repository.createDraft(actorId, CreateActivityDraftCommandSchema.parse(body))
   }
   saveDraft(actorId: string, body: unknown) {
-    return this.repository.saveDraft(actorId, SaveActivityDraftCommandSchema.parse(body))
+    const command = SaveActivityDraftCommandSchema.parse(body)
+    for (const classification of command.content.record?.pedagogicalClassifications ?? []) {
+      if (!classification.guidePlanning) continue
+      const issue = validateGuidePlanningReference(
+        classification.guidePlanning,
+        classification.ageBand,
+      )
+      if (issue)
+        throw new z.ZodError([
+          {
+            code: 'custom',
+            path: ['content', 'record', 'pedagogicalClassifications'],
+            message: issue,
+          },
+        ])
+    }
+    return this.repository.saveDraft(actorId, command)
   }
   preview(actorId: string, body: unknown) {
     return this.repository.preview(actorId, PreviewActivityDraftCommandSchema.parse(body))

@@ -1,0 +1,55 @@
+import { expect, test } from 'bun:test'
+import {
+  AdmissionRequestViewSchema,
+  InvitationCodeSchema,
+  InvitationResolvedSchema,
+  newInvitationCode,
+  PendingAdmissionsSchema,
+} from './invitation'
+
+test('o código novo tem 32 bytes de entropia em base64url e nunca se repete', () => {
+  const codes = new Set(Array.from({ length: 200 }, () => newInvitationCode()))
+  expect(codes.size).toBe(200)
+  for (const code of codes) expect(InvitationCodeSchema.safeParse(code).success).toBe(true)
+  // Código curto, com caractere fora do alfabeto ou com preenchimento: recusado.
+  for (const bad of ['abc', `${'a'.repeat(42)}=`, `${'a'.repeat(42)}+`, 'a'.repeat(44)])
+    expect(InvitationCodeSchema.safeParse(bad).success).toBe(false)
+})
+
+test('a consulta do convite só diz o público e o prazo', () => {
+  const ok = { invitation: { audience: 'kids', expiresAt: '2027-01-01T00:00:00.000Z' } }
+  expect(InvitationResolvedSchema.safeParse(ok).success).toBe(true)
+  for (const extra of [{ roomId: 'x' }, { hostName: 'Ana' }, { players: 2 }])
+    expect(
+      InvitationResolvedSchema.safeParse({ invitation: { ...ok.invitation, ...extra } }).success,
+    ).toBe(false)
+})
+
+test('o pedido só mostra a sala depois de aprovado', () => {
+  const id = '11111111-1111-4111-a111-111111111111'
+  expect(
+    AdmissionRequestViewSchema.safeParse({ request: { id, status: 'pending', room: null } })
+      .success,
+  ).toBe(true)
+  expect(
+    AdmissionRequestViewSchema.safeParse({
+      request: { id, status: 'approved', room: { roomId: id, generation: 1 } },
+    }).success,
+  ).toBe(true)
+  expect(
+    AdmissionRequestViewSchema.safeParse({ request: { id, status: 'maybe', room: null } }).success,
+  ).toBe(false)
+})
+
+test('a lista de quem hospeda tem no máximo oito pedidos e só o nome de exibição', () => {
+  const item = {
+    id: '11111111-1111-4111-a111-111111111111',
+    label: 'Gabriel',
+    createdAt: '2027-01-01T00:00:00.000Z',
+  }
+  expect(PendingAdmissionsSchema.safeParse({ requests: Array(8).fill(item) }).success).toBe(true)
+  expect(PendingAdmissionsSchema.safeParse({ requests: Array(9).fill(item) }).success).toBe(false)
+  expect(
+    PendingAdmissionsSchema.safeParse({ requests: [{ ...item, email: 'x@y.z' }] }).success,
+  ).toBe(false)
+})

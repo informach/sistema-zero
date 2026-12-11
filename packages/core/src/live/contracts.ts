@@ -261,6 +261,11 @@ export interface LiveChatMessage {
   createdAt: string
   removed: boolean
   pinned: boolean
+  /**
+   * A pergunta só para quem conduz (o Inventor, proposta visual de 11/12/2026, prancha P12): só a
+   * equipe e a própria criança a veem. Ausente = mensagem para a turma.
+   */
+  toTeacher?: true
 }
 export interface LiveOccurrence {
   id: string
