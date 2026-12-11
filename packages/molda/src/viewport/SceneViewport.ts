@@ -1142,11 +1142,11 @@ export class SceneViewport implements SceneViewportPort {
     return this.photograph()
   }
 
-  captureImage(size: number, angle: number): string | null {
-    return this.photograph({ size, angle })
+  captureImage(size: number, angle: number, elevation?: number): string | null {
+    return this.photograph({ size, angle, ...(elevation === undefined ? {} : { elevation }) })
   }
 
-  private photograph(capture?: { size: number; angle: number }): string | null {
+  private photograph(capture?: { size: number; angle: number; elevation?: number }): string | null {
     if (this.disposed || this.contextLost || this.isolated || this.pose || !this.thumbnail)
       return null
     if (typeof document === 'undefined' || !this.index) return null

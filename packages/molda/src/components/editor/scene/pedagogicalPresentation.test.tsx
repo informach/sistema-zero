@@ -238,3 +238,40 @@ for (const band of ['construtor', 'inventor'] as const) {
     }
   })
 }
+
+test('Inventor: frente, lado e cima juntas e o tamanho comparado com outra peça', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+    autosaveMs: 60_000,
+  })
+  const probe = sceneViewportProbe()
+  const fotos: [number, number, number | undefined][] = []
+  const factory: typeof probe.factory = (canvas, callbacks, reducedMotion) => ({
+    ...probe.factory(canvas, callbacks, reducedMotion),
+    captureImage: (size: number, angle: number, elevation?: number) => {
+      fotos.push([size, angle, elevation])
+      return 'data:image/png;base64,AAAA'
+    },
+  })
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'inventor')}>
+      <SceneWorkshop editor={editor} viewportFactory={factory} />
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+    const painel = screen.getByRole('region', { name: 'Vistas e tamanho' })
+    expect(painel.textContent?.includes('Tamanho de corpo')).toBe(true)
+    const ver = screen.getByRole('button', { name: 'Ver frente, lado e cima' })
+    await waitFor(() => expect((ver as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(ver)
+    expect(fotos.length).toBe(3)
+    expect(screen.getAllByRole('img', { name: /A criação vista de/ }).length).toBe(3)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})
