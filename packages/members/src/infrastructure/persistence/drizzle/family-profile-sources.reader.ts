@@ -8,6 +8,7 @@ import {
 import { and, eq, gt, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { Database } from './db'
+import { activeProfileAllocationAt } from './profile-allocation-state'
 import {
   accessGrantSources,
   accessGrants,
@@ -116,7 +117,7 @@ export class DrizzleFamilyProfileSourcesReader {
               inArray(profileAllocations.sourceId, ids),
               eq(profileAllocations.beneficiaryKind, 'family'),
               eq(profileAllocations.beneficiaryId, familyId),
-              eq(profileAllocations.state, 'active'),
+              activeProfileAllocationAt(now),
             ),
           )
           .groupBy(profileAllocations.sourceKind, profileAllocations.sourceId)

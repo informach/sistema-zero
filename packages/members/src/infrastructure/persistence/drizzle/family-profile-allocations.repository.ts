@@ -18,7 +18,11 @@ import type {
 import { lockSource, replay, sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
-import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
+import {
+  activeProfileAllocationAt,
+  allocateProfileInSource,
+  endProfileAllocation,
+} from './profile-allocation-state'
 import { accessGrantSources, accessRightsOperations, profileAllocations } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
@@ -216,7 +220,7 @@ export class DrizzleFamilyProfileAllocationsRepository
           .where(
             and(
               eq(profileAllocations.profileId, query.profileId),
-              eq(profileAllocations.state, 'active'),
+              activeProfileAllocationAt(window.assertCurrent()),
               eq(accessGrantSources.beneficiaryKind, 'family'),
               eq(accessGrantSources.beneficiaryId, window.familyId),
               query.cursor ? gt(profileAllocations.id, query.cursor) : undefined,

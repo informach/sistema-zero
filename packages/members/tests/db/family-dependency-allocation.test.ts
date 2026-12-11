@@ -26,6 +26,7 @@ import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructur
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
+import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
@@ -538,6 +539,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const a = command(first)
       await current.service.allocate(a)
       now = base + 10000
+      const sources = await new DrizzleFamilyProfileSourcesReader(db()).list(
+        fixture.familyId,
+        clock(),
+        () => {},
+        { cursor: null, limit: 20 },
+      )
+      expect(sources.sources.find((row) => row.source.id === fixture.source.id)?.allocated).toBe(0)
       const b = command(second)
       await current.service.allocate(b)
       expect((await allocation(a.allocationId))?.state).toBe('active')
