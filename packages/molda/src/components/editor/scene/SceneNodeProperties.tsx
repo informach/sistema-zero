@@ -29,7 +29,7 @@ import { ScenePathProperties } from './ScenePathProperties'
 import { ScenePieceCoordinates } from './ScenePieceCoordinates'
 import { SceneSurfaceStrip } from './SceneSurfaceStrip'
 import { SceneTransformCoordinates } from './SceneTransformCoordinates'
-import { SceneTransformSteps } from './SceneTransformSteps'
+import { QUARTOS_E_OITAVOS, SceneTransformSteps } from './SceneTransformSteps'
 import { SceneVectorForm } from './SceneVectorForm'
 import { adjustScene } from './sceneAdjustment'
 import type { useSceneWorkshop } from './useSceneWorkshop'
@@ -223,7 +223,11 @@ export function SceneNodeProperties({
       {primary && mode !== 'pivot' && !faisca && can('model.pieces') && (
         <details className={DISCLOSURE}>
           <summary>Ajustar por cliques</summary>
-          <SceneTransformSteps workshop={workshop} />
+          {/* O Construtor gira também em oitavos de volta (prancha F5: ↺ ¼, ↻ ¼, ↺ ⅛, ↻ ⅛). */}
+          <SceneTransformSteps
+            workshop={workshop}
+            {...(construtor ? { rotateSteps: QUARTOS_E_OITAVOS } : {})}
+          />
         </details>
       )}
       <RequiresTool family="model.pieces">
@@ -250,7 +254,10 @@ export function SceneNodeProperties({
             </>
           ) : (
             <>
-              <SceneTransformSteps workshop={workshop} />
+              <SceneTransformSteps
+                workshop={workshop}
+                {...(construtor ? { rotateSteps: QUARTOS_E_OITAVOS } : {})}
+              />
               {precise && (
                 <details className={DISCLOSURE}>
                   <summary>Medidas e valores</summary>
