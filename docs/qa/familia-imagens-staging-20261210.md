@@ -16,3 +16,5 @@ O smoke remoto deve executar os dois digests e conferir as instruções dos19Doc
 Atualizações dessas bases são mudanças explícitas: verificar a nova versão e o digest no registro oficial, qualificar no CI e conferir em staging antes da promoção. Produção segue seu fluxo próprio de release.
 
 O smoke394c6d executou as duas imagens por digest, mas o check interrompeu no booleano REQUIRE_PARENT_GATE_HMAC_SECRET=1 do Kids, cujo nome parecia conter uma chave. Renomeado para PARENT_GATE_REQUIRED, conservando PARENT_GATE_HMAC_SECRET como segredo de runtime separado. Quatro testes/14asserções do launcher passaram, incluindo exigência da chave e recusa sem configuração. Nenhuma regra do check Docker foi desativada. Repetir o smoke completo após o ajuste.
+
+GREEN99ad2c/48685574133/job149647306785: execução dos dois digests passou e os19Dockerfiles passaram no build --check, sem avisos. Workflow temporário retirado após guardar o log. Build/publicação dos aplicativos continuam pendentes desta correção.
