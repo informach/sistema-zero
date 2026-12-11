@@ -184,7 +184,8 @@ test('a complete unambiguous host map is mandatory, with no teacher-name fallbac
         { id: 'goal', probe: { ...fn.bindings[0]!.probe, ...changes } },
       ]),
     ).toThrow()
-  const consolePlan = await preparePythonProjectExecution(plan.identity, [
+  const { objectivesSha256: _objectivesSha256, ...identity } = plan.identity
+  const consolePlan = await preparePythonProjectExecution(identity, [
     {
       id: 'console',
       rule: {
@@ -491,4 +492,11 @@ test('the complete service report rechecks canonical proof, errors, recipe, revi
   expect(PythonProjectExecutionRequestSchema.safeParse({ ...request, expected: 42 }).success).toBe(
     false,
   )
+  const pending = verifyPythonMissionValidationReport(raw, snapshot, request, false)
+  request.identity.revision = 'd'.repeat(64)
+  snapshot.files[0]!.sha256 = 'd'.repeat(64)
+  raw.executions[0]!.selection.final = valueFrame(99)
+  expect((await pending).executions?.[0]?.selection).toMatchObject({
+    final: { observation: { observed: { value: 42 } } },
+  })
 })

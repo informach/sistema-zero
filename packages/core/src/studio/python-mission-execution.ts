@@ -315,9 +315,15 @@ export async function verifyPythonMissionValidationReport(
   requestInput: unknown,
   structure: boolean,
 ) {
-  const request = await verifyPythonMissionRequest(requestInput, snapshotInput)
-  const snapshot = await verifyStudioPythonExecutionMetadata(snapshotInput)
+  // Capture every boundary before hashing can yield to edits in the caller.
+  const requestJson = copyStudioProjectJson(requestInput, {
+    nodes: 20_000,
+    depth: 64,
+    textChars: PYTHON_MISSION_LIMITS.requestBytes,
+  })
   const report = PythonMissionValidationReportSchema.parse(copyStudioProjectJson(raw))
+  const snapshot = await verifyStudioPythonExecutionMetadata(snapshotInput)
+  const request = await verifyPythonMissionRequest(requestJson, snapshot)
   if (report.projectId !== snapshot.projectId) throw new Error('Relatório de outro projeto Python.')
   const inspection = await verifyStudioPythonInspectionReport(report.inspection, snapshot)
   if (inspection.status === 'passed' && structure)
