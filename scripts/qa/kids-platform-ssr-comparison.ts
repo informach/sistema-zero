@@ -157,7 +157,7 @@ try {
       if (profiling) {
         const serverRoot = join(root, 'packages/community-kids/.next/standalone/packages/community-kids/.next/server')
         for (const file of readdirSync(serverRoot, { recursive: true }) as string[])
-          if (file.includes('/criar/') && file.endsWith('client-reference-manifest.js'))
+          if (file.endsWith('/criar/page_client-reference-manifest.js'))
             writeFileSync(join(artifacts, `${version}-criar-client-manifest.js`), readFileSync(join(serverRoot, file)))
       }
       for (const profile of (profiling ? [profiles[0]] : profiles)) for (const route of (profiling ? ['/criar'] : ['/', '/criar'])) {
@@ -205,6 +205,9 @@ try {
               return { path: new URL(v.name).pathname, initiator: v.initiatorType, transferBytes: v.transferSize, encodedBytes: v.encodedBodySize, decodedBytes: v.decodedBodySize, startMs: Math.round(v.startTime), durationMs: Math.round(v.duration) }
             }))
             resourceInventory.push({ version, route, phase: '1500ms-after-action-ready', resources })
+            for (const r of resources)
+              if (r.path.startsWith('/_next/static/chunks/') && r.path.endsWith('.js') && r.decodedBytes > 300000)
+                writeFileSync(join(artifacts, `${version}-${r.path.split('/').pop()}`), readFileSync(join(root, 'packages/community-kids/.next/static/chunks', r.path.split('/').pop()!)))
           }
           await action.focus()
           assert.equal(await action.evaluate(a => a === document.activeElement), true)
