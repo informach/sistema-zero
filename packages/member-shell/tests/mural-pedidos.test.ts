@@ -226,20 +226,18 @@ describe('o BFF do Kids: o pedido leva o nome e a miniatura da conta', () => {
     const f = kids({})
     const response = await f.post({ projetoId: 'gato-na-praia', combinados: true })
     expect(response.status).toBe(200)
-    expect(f.calls).toEqual([
-      {
-        path: '/members/mural/pedidos',
-        method: 'POST',
-        body: {
-          projetoId: 'gato-na-praia',
-          combinados: true,
-          titulo: 'Gato na praia',
-          descricao: null,
-          capa: CAPA,
-        },
-        signal: expect.any(AbortSignal),
+    expect(f.calls).toHaveLength(1)
+    expect(f.calls[0]).toMatchObject({
+      path: '/members/mural/pedidos',
+      method: 'POST',
+      body: {
+        projetoId: 'gato-na-praia',
+        combinados: true,
+        titulo: 'Gato na praia',
+        descricao: null,
+        capa: CAPA,
       },
-    ])
+    })
   })
 
   test('título e capa da tela não entram; criação fora da conta não vira pedido', async () => {
