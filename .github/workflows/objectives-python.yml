@@ -12,6 +12,7 @@ on:
       - packages/studio/scripts/python/verify-python-object-origins.py
       - packages/core/src/studio/python-object-origins*
       - packages/core/src/studio/python-object-methods*
+      - packages/core/src/studio/python-concepts*
       - packages/core/src/studio/python-import-state*
       - packages/studio/scripts/python/verify-python-object-methods.py
       - packages/studio/scripts/verify-python-object-methods.ts

@@ -7,6 +7,8 @@ on:
       - packages/core/src/studio/python-source-*
       - packages/core/src/studio/python-sdk-*
       - packages/core/src/studio/python-access-*
+      - packages/core/src/studio/python-concepts*
+      - packages/core/src/studio/python-object-methods*
       - packages/core/src/studio/python-member-*
       - packages/core/src/studio/python-import-*
       - packages/core/src/studio/python-symbol-roles*
@@ -19,6 +21,7 @@ on:
       - packages/members/tests/unit/python-project-checker.test.ts
       - packages/members/tests/fixtures/python-objective-owner-regression.ts
       - packages/members/tests/fixtures/python-scoped-roles-regression.ts
+      - packages/members/tests/fixtures/python-concepts-regression.ts
       - packages/members/tests/unit/python-objective-*
       - packages/core/tests/fixtures/python-sdk.ts
       - packages/core/tests/fixtures/python-source.ts
@@ -75,6 +78,10 @@ jobs:
         run: |
           git -c gc.auto=0 -c maintenance.auto=false fetch --no-tags --depth=1 origin 33e0388193e723948a77a5bb5ab8326d19239b9e
           bun --no-env-file packages/members/tests/fixtures/python-scoped-roles-regression.ts
+      - name: Provar a composição de conceitos no grader anterior e restaurar a candidata
+        run: |
+          git -c gc.auto=0 -c maintenance.auto=false fetch --no-tags --depth=1 origin 77fc57c3b46aad0f09e910b1577f9a1e0c7bf154
+          bun --no-env-file packages/members/tests/fixtures/python-concepts-regression.ts
       - run: bun --no-env-file test --cwd packages/studio src/runtime/python/session.test.ts src/runtime/python/missionPose.test.ts src/runtime/python/turtle/renderer.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-access-roles.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-check-owner.test.ts tests/unit/python-project-checker.test.ts tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
