@@ -294,8 +294,16 @@ await runKidsComponentBrowser(
     await celebration.waitFor()
     await page.waitForFunction(() => document.activeElement?.getAttribute('role') === 'dialog')
     await assertFonts()
+    await celebration
+      .locator('img')
+      .first()
+      .evaluate((image) => image.decode())
     const mascotBounds = await celebration.locator('img').first().boundingBox()
     assert.ok(mascotBounds && mascotBounds.y >= 0, 'Topo da celebração deve ser alcançável')
+    await page.screenshot({
+      path: join(artifacts, 'faisca-aula-concluida-topo-320.png'),
+      fullPage: true,
+    })
     for (let index = 0; index < 6; index++) {
       await page.keyboard.press('Tab')
       assert.equal(
