@@ -800,3 +800,46 @@ describe('ShareDialog: onde publicar (lote 17)', () => {
     expect('wall' in pubArg(adapter)).toBe(false)
   })
 })
+
+describe('ShareDialog: Construtor confere e conta de onde veio', () => {
+  afterEach(() => {
+    cleanup()
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+  })
+
+  it('só publica com as três conferências marcadas e junta o "De onde veio" à descrição', async () => {
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    const project = createEmptyProject('p1', 'Coleta na floresta')
+    project.assets = [
+      { id: 'a', name: 'heroi', kind: 'image', source: 'library', libOrigin: 'pinta' },
+      { id: 'b', name: 'fundo', kind: 'image', source: 'library' },
+    ] as never
+    useProjectStore.setState({ project, isDirty: false, saveError: null })
+    const adapter = makeAdapter()
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true }}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </StudioConfigProvider>,
+    )
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    expect(screen.getByText('desenhos meus do Pinta (1)')).toBeTruthy()
+    expect(screen.getByText('da biblioteca do Estúdio (1)')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    const publish = () => screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement
+    await waitFor(() => expect(screen.queryByText('Gerando…') === null).toBe(true))
+    expect(publish().disabled).toBe(true)
+    for (const nome of [
+      'Os desenhos e sons são meus ou do Estúdio',
+      'Contei de onde veio o que não fiz',
+      'Sem nome completo, foto ou dado de colegas',
+    ])
+      fireEvent.click(screen.getByRole('checkbox', { name: nome }))
+    await waitFor(() => expect(publish().disabled).toBe(false))
+    fireEvent.click(publish())
+    await screen.findByText('Ver no Mural')
+    expect(pubArg(adapter)?.description).toBe(
+      'Um jogo de nave que desvia de asteroides.\n\nDe onde veio: desenhos meus do Pinta (1); da biblioteca do Estúdio (1)',
+    )
+    expect((pubArg(adapter)?.description as string).length).toBeLessThanOrEqual(280)
+  })
+})

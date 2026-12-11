@@ -36,3 +36,19 @@ test('acervo em consulta não oferece entrada de edição sem permissão', () =>
   expect(view.queryByRole('link')).toBeNull()
   expect(view.getByText('Meu desenho')).toBeTruthy()
 })
+
+test('na faixa, a galeria é um cartão fx com o ladrilho da ferramenta e o botão de abrir', () => {
+  const view = render(
+    <CreatorGalleryCard
+      id="pinta"
+      title="Desenhos do Pinta"
+      linkLabel="Abrir galeria"
+      visual="explorador"
+    >
+      <p>itens</p>
+    </CreatorGalleryCard>,
+  )
+  const titulo = view.getByRole('heading', { name: 'Desenhos do Pinta' })
+  expect(titulo.closest('.fx-carta') !== null).toBe(true)
+  expect(view.getByRole('link', { name: /Abrir galeria/ }).className).toContain('fx-botao')
+})

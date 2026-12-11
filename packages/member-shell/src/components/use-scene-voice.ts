@@ -11,6 +11,35 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
+ * Os trechos de uma fala: o que a tela mostra (`limpos`, a legenda e o plano B do navegador) e o
+ * roteiro efetivo de cada um (`roteiros`, o que localiza o MP3 no dicionário e o que a voz da
+ * plataforma pede à rota).
+ *
+ * Só aceita a lista autoral se ela corresponder 1:1 às frases vistas. Uma lista torta nunca
+ * pode tocar metade da explicação na voz do Zappy e inventar a outra metade.
+ */
+export function trechosDaFala(
+  textos: readonly string[],
+  roteiros?: readonly string[],
+): { limpos: string[]; roteiros: string[] } {
+  const limpos = textos.map(textoFalado).filter(Boolean)
+  return {
+    limpos,
+    roteiros:
+      roteiros?.length === limpos.length && roteiros.every(isZappySpeechText)
+        ? roteiros.map(normalizarRoteiroDoZappy)
+        : limpos.map((texto) => roteiroDoZappy(texto)),
+  }
+}
+
+/**
+ * WAV de dois quadros de silêncio. Tocado DENTRO do clique, destrava o elemento de áudio no Safari
+ * do iOS antes de a rota da voz da plataforma responder (ver `prepararAudio`).
+ */
+const SILENCIO =
+  'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA=='
+
+/**
  * "🔊 Ouvir": a instrução e a pista faladas, para quem ainda não lê.
  *
  * ⭐⭐ Desde 17/09/2026 há DOIS caminhos, nesta ordem: a voz do Zappy (MP3 gerado na autoria, ver
@@ -217,19 +246,12 @@ export function useSceneVoice() {
     (textos: readonly string[], vozes?: SceneVozes, roteiros?: readonly string[]) => {
       // ⚠ `parar()` também SOBE a geração, e é dele que vem a invalidação dos eventos da fala anterior.
       parar()
-      const limpos = textos.map(textoFalado).filter(Boolean)
-      if (!limpos.length) return
       /**
        * A tela é sempre a legenda e o plano B. O MP3, porém, é localizado pelo roteiro efetivo:
        * uma exceção como "X" → "xis" não pode fazer o player procurar a chave do X escrito.
-       *
-       * Só aceita a lista autoral se ela corresponder 1:1 às frases vistas. Uma lista torta nunca
-       * pode tocar metade da explicação na voz do Zappy e inventar a outra metade.
        */
-      const roteiroEfetivo =
-        roteiros?.length === limpos.length && roteiros.every(isZappySpeechText)
-          ? roteiros.map(normalizarRoteiroDoZappy)
-          : limpos.map((texto) => roteiroDoZappy(texto))
+      const { limpos, roteiros: roteiroEfetivo } = trechosDaFala(textos, roteiros)
+      if (!limpos.length) return
       const fila = filaDeVoz(roteiroEfetivo, vozes)
       if (fila) {
         tocar(fila)
@@ -250,6 +272,31 @@ export function useSceneVoice() {
     },
     [parar, tocar],
   )
+  /**
+   * Destrava o elemento de áudio DENTRO do clique, para tocar depois de esperar a rede (a voz do
+   * Zappy da plataforma, que pergunta a URL à rota antes de tocar).
+   *
+   * ⚠️⚠️ O Safari do iOS só deixa um elemento tocar depois de um `play()` nascido do GESTO, e o
+   * destravamento vale para o ELEMENTO (ver `player`). Um `await` antes do primeiro `play()` perde
+   * o gesto; por isso o clique toca aqui um silêncio de dois quadros no MESMO elemento que vai
+   * tocar a fala, e só então espera a rota. Os eventos do silêncio não falam por ninguém: a
+   * geração sobe e os `on*` saem antes do `play()`.
+   */
+  const prepararAudio = useCallback(() => {
+    parar()
+    try {
+      const el = player.current ?? new Audio()
+      player.current = el
+      el.onended = null
+      el.onerror = null
+      el.src = SILENCIO
+      el.play().catch(() => {
+        /* o silêncio foi interrompido pela fala de verdade, ou o aparelho recusou: nada a fazer */
+      })
+    } catch {
+      /* navegador sem áudio: a fala cai na voz do navegador */
+    }
+  }, [parar])
   useEffect(() => parar, [parar])
-  return { temVoz, falando, falar, parar, tocarArquivos }
+  return { temVoz, falando, falar, parar, tocarArquivos, prepararAudio }
 }

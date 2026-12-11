@@ -15,6 +15,7 @@ import { useProjectStore } from '../../state/projectStore'
 import { useProRun, useProRunApi } from '../../state/proRun'
 import { useSourcemapStore } from '../../state/sourcemapStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioTutor } from '../../studio/tutor'
 import { blockAtScriptLine, blockLabel, declarationLine } from './investigateBlocks'
@@ -57,6 +58,8 @@ export function InvestigatePanel(): JSX.Element {
   /** O texto do Python quando ele fala de "programa" e não de "jogo". */
   const k = (key: string) => (python ? `${key}.python` : key)
   const investigating = useUIStore((s) => s.investigating)
+  // O Construtor: os "Valores do jogo", com o valor do começo ao lado do de agora.
+  const construtor = useStudioConfig().construtor && !python
   // Ligar esquece a janela anterior: a nova começa limpa.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `investigating` é o GATILHO da janela nova
   const investigation = useMemo(() => investigationWindowFor(ui), [ui, investigating])
@@ -69,6 +72,7 @@ export function InvestigatePanel(): JSX.Element {
       canPause: s.canPause,
       pauseLater: s.pauseLater,
       values: s.values,
+      starts: s.starts,
       stopped: s.stopped,
     })),
   )
@@ -93,7 +97,7 @@ export function InvestigatePanel(): JSX.Element {
           onClick={toggle}
         >
           <IconPlay />
-          {t(k('inv.start'))}
+          {t(construtor ? 'inv.start.construtor' : k('inv.start'))}
         </button>
         <span className="text-sm">{t(k('inv.off'))}</span>
       </div>
@@ -153,7 +157,15 @@ export function InvestigatePanel(): JSX.Element {
         <div>{stopButton}</div>
       </article>
     )
-    right = <ValuesCard t={t} python={python} values={reading.values} frame={reading.frame} />
+    right = (
+      <ValuesCard
+        t={t}
+        python={python}
+        values={reading.values}
+        frame={reading.frame}
+        starts={construtor ? reading.starts : null}
+      />
+    )
   } else if (reading.paused) {
     left = (
       <article className="sz-pro-card flex flex-col gap-2.5 p-3.5">
@@ -189,7 +201,15 @@ export function InvestigatePanel(): JSX.Element {
         </div>
       </article>
     )
-    right = <ValuesCard t={t} python={python} values={reading.values} frame={reading.frame} />
+    right = (
+      <ValuesCard
+        t={t}
+        python={python}
+        values={reading.values}
+        frame={reading.frame}
+        starts={construtor ? reading.starts : null}
+      />
+    )
   } else {
     left = (
       <article className="sz-pro-card flex flex-col gap-2.5 p-3.5">
@@ -219,7 +239,15 @@ export function InvestigatePanel(): JSX.Element {
         </div>
       </article>
     )
-    right = <ValuesCard t={t} python={python} values={reading.values} frame={reading.frame} />
+    right = (
+      <ValuesCard
+        t={t}
+        python={python}
+        values={reading.values}
+        frame={reading.frame}
+        starts={construtor ? reading.starts : null}
+      />
+    )
   }
   return (
     <div
@@ -301,17 +329,21 @@ function ValuesCard({
   python,
   values,
   frame,
+  starts = null,
 }: {
   t: Translator
   python: boolean
   values: readonly InvestigationValue[]
   frame: number | null
+  /** O valor do começo de cada um (Construtor); sem ele, só o de agora. */
+  starts?: Readonly<Record<string, string>> | null
 }): JSX.Element {
+  const construtor = starts !== null
   const blocks = useBlockFinder(python)
   return (
     <article className="sz-pro-card px-3.5 pt-3 pb-2">
       <div className="mb-1 flex items-baseline justify-between gap-2">
-        <p className="m-0 font-bold">{t('inv.values')}</p>
+        <p className="m-0 font-bold">{t(construtor ? 'inv.values.construtor' : 'inv.values')}</p>
         {frame !== null ? (
           <span className="text-xs text-sz-fg-soft">
             {t('inv.values.frame', { frame: frame.toLocaleString(locale(t)) })}
@@ -333,6 +365,11 @@ function ValuesCard({
             <span className="font-mono text-sm font-bold">{value.name}</span>
             <span className="font-mono text-sm">
               {value.text}
+              {starts?.[value.name] !== undefined ? (
+                <span className="ml-1.5 text-xs text-sz-fg-soft">
+                  {t('inv.startsAt', { value: starts[value.name] ?? '' })}
+                </span>
+              ) : null}
               {value.changed ? (
                 <span className="sz-pro-badge sz-pro-badge--quiet ml-1.5">{t('inv.changed')}</span>
               ) : null}

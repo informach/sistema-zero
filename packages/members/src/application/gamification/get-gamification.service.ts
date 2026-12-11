@@ -9,7 +9,7 @@ import type { GamificationMeView } from '../mappers/views'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
 import type { SchoolZappyService } from '../school-access/school-zappy.service'
 import { type FamilyTierReader, outsideRankingByFamilyTier } from './general-ranking-access'
-import { streakView } from './streak-view'
+import { streakView, weekDaysFrom, weekRange } from './streak-view'
 
 /**
  * O registro dos perfis Kids no members (a linha da admissão): quem lê o perfil confere que ele foi
@@ -37,6 +37,7 @@ export class GetGamificationService {
       | 'listBadges'
       | 'getRanking'
       | 'getStudioUnlockRevision'
+      | 'listActivityDates'
       | 'hasActiveAudienceAccess'
     >,
     private readonly clock: () => Date,
@@ -134,6 +135,15 @@ export class GetGamificationService {
           })
         : false
     const today = localDateSaoPaulo(now)
+    // A semana dos dias seguidos (Explorador): quais dias desta semana tiveram atividade com XP.
+    // Best-effort: sem a leitura, a tela mostra só o número da sequência.
+    const week = weekRange(today)
+    const activeDates =
+      opts.audience === 'kids'
+        ? await this.repo
+            .listActivityDates(userId, opts.audience, week.monday, week.sunday)
+            .catch(() => null)
+        : null
     const unlockedBySlug = new Map(badges.map((b) => [b.badgeSlug, b.unlockedAt]))
     return {
       xp: profile?.xp ?? 0,
@@ -142,7 +152,10 @@ export class GetGamificationService {
         balance: profile?.coinBalance ?? 0,
         ...(opts.privileged ? { unlimited: true } : {}),
       },
-      streak: streakView(profile, today),
+      streak: {
+        ...streakView(profile, today),
+        ...(activeDates ? { weekDays: weekDaysFrom(today, activeDates) } : {}),
+      },
       // As conquistas das oficinas ao vivo só aparecem depois de ganhas (não se divulgam).
       badges: BADGE_SLUGS.filter(
         (slug) => !HIDDEN_UNTIL_UNLOCKED_BADGES.has(slug) || unlockedBySlug.has(slug),

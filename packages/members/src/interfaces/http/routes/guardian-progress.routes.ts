@@ -5,6 +5,7 @@ import { Elysia, t } from 'elysia'
 import type { GetGuardianCourseProgressService } from '../../../application/guardians/get-guardian-course-progress.service'
 import type { GetGuardianDashboardService } from '../../../application/guardians/get-guardian-dashboard.service'
 import type { GetGuardianGamesService } from '../../../application/guardians/get-guardian-games.service'
+import type { GetGuardianLessonNotesService } from '../../../application/guardians/get-guardian-lesson-notes.service'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 import { resolveParentActor } from '../parent-actor'
@@ -14,6 +15,8 @@ export function guardianProgressRoutes(deps: {
   service: Pick<GetGuardianCourseProgressService, 'execute'> | undefined
   dashboard?: Pick<GetGuardianDashboardService, 'execute'>
   games?: Pick<GetGuardianGamesService, 'execute'>
+  /** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
+  lessonNotes?: Pick<GetGuardianLessonNotesService, 'execute'>
   internalToken: string | undefined
 }) {
   return new Elysia()
@@ -48,6 +51,20 @@ export function guardianProgressRoutes(deps: {
           { afterAt: t.Optional(t.String()), afterId: t.Optional(t.String({ format: 'uuid' })) },
           { additionalProperties: false },
         ),
+      },
+    )
+    .get(
+      '/members/parents/children/:profileId/lesson-notes',
+      ({ headers, params, request }) => {
+        const actor = resolveParentActor(headers)
+        if (new URL(request.url).searchParams.size > 0)
+          throw new ValidationError('A consulta dos registros não aceita filtros.')
+        if (!deps.lessonNotes) throw new ParentAuthorityUnavailableError()
+        return deps.lessonNotes.execute(actor, params.profileId)
+      },
+      {
+        params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+        query: t.Object({}, { additionalProperties: false }),
       },
     )
     .get(

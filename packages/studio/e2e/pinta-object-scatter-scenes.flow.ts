@@ -179,7 +179,7 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   expect(newVectors.map((o) => o.id)).toEqual(vectorIds)
   expect(newVectors.every((o) => o.art?.assetId === vector.id)).toBe(true)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
   await page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true }).click()
   expect(objects(await backup(page))).toEqual(objects(final))

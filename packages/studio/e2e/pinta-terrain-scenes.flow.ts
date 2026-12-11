@@ -206,7 +206,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   expect(map(lake).layers[1]!.cells.some((cell) => cell >= 0)).toBe(true)
   assertSeams(lake, 1)
   await tool('Voltar')
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   expect(map(await backup(page)).layers).toEqual(map(lake).layers)

@@ -642,3 +642,15 @@ na ajuda/avanço e trava de conclusão. CapturasFaísca/Explorador320×568 foram
 cartão dentro da janela, próximo controle livre e conteúdo alto com rolagem.
 O workflow temporário foi retirado; a prova permanece no CI e na suíteUI oficiais.
 Isso ainda não qualifica a composição inteira nem confirma publicação em staging.
+
+### F58 — continuação do Construtor buscava/cliqueava botão no DOM (candidata privada)
+
+O lotec04dcc7b7f foi integrado com309 arquivos adicionais, inventariados em
+familia-integracao-explorador-construtor-2026-12-11.md. Na junção, a continuação por
+seletor do Construtor foi substituída pela ação real do player, junto com Faísca e
+Explorador, sem duplicar o banner. RED no componente original:0pass/1fail; corrigido:
+1pass/5assert. A composição focal passou70testes/263assert. Prova nativa ampliada para
+as três faixas, ainda pendente. O provider único de recados e a voz nova foram preservados.
+A migration privadaF08 ausente no banco foi regenerada oficialmente como0322, após a
+0321 de Mural recebida; SQL idêntico e snapshot/journal conferidos. Nada foi aplicado por
+esta revisão no banco de staging. O inventário309 e a revisão geral continuam abertos.

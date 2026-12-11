@@ -13,6 +13,7 @@ import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useProRun, useProRunApi } from '../../state/proRun'
 import { useUIStoreApi } from '../../state/uiStore'
+import { useStudioConfig } from '../../studio/config'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
 import {
@@ -660,6 +661,9 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
     }
   }
 
+  // O Construtor (proposta visual de 11/12/2026, prancha F4): o que o Zappy sugere é para testar
+  // antes de usar.
+  const construtor = useStudioConfig().construtor
   const goToBlock = (reference: StudioTutorBlockReference) => {
     if (project?.kind !== 'pro') setMode('blocks')
     focusTutorReference({
@@ -968,6 +972,22 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                         </button>
                       )
                     })}
+                  </div>
+                ) : null}
+                {construtor &&
+                !isQuota &&
+                project.kind !== 'pro' &&
+                message.response?.blockReferences?.length ? (
+                  <div
+                    className="mt-3 rounded-xl border-2 border-dashed border-[#8b5cf6] bg-[#8b5cf6]/10 px-3 py-2 text-xs text-sz-fg"
+                    data-sz-zappy-confira=""
+                  >
+                    <p className="m-0 font-bold">Antes de usar, confira</p>
+                    <ol className="m-0 mt-1 list-decimal pl-4">
+                      <li>Rode o jogo e veja se acontece o que você pediu.</li>
+                      <li>Mude uma coisa de cada vez e rode de novo.</li>
+                    </ol>
+                    <p className="m-0 mt-1 text-sz-fg-soft">O Zappy pode errar: teste sempre.</p>
                   </div>
                 ) : null}
                 {config?.openLesson &&

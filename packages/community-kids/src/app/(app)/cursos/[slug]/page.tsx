@@ -7,11 +7,14 @@ import { notFound } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { CourseList } from '@/components/kids/course-list'
 import { CourseTrail } from '@/components/kids/course-trail'
+import { ExploradorCurso } from '@/components/kids/explorador/explorador-curso'
 import { FaiscaCursoHeroi } from '@/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaAulasDoCurso } from '@/components/kids/faixa/curso-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { LearningView } from '@/components/kids/learning-view'
 import { PublicationStatus } from '@/components/kids/publication-status'
+import { bandVisual } from '@/lib/band-visual'
 import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
@@ -67,11 +70,23 @@ export default async function CoursePage({
       ? courseMuralHref(await getMyWallsReadonly())
       : undefined
   const back = resolveCourseBack(de)
-  // A Faísca abre o curso com o herói da cena (proposta visual de 11/12/2026, prancha P4).
-  const faisca = platform.presentationBand === 'faisca'
+  // A Faísca abre o curso com o herói da cena e o Explorador com a capa, as aulas em cartões e o
+  // que o curso dá (propostas visuais de 11/12/2026, pranchas P4).
+  const visual = bandVisual(platform.presentationBand)
+  const faisca = visual === 'faisca'
+  // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
+  const explorador = visual === 'explorador' || visual === 'construtor'
   return (
     <>
-      {faisca ? (
+      {explorador ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
+          <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
+          <ExploradorCurso
+            course={course}
+            faixa={visual === 'construtor' ? 'construtor' : 'explorador'}
+          />
+        </KidsBand>
+      ) : faisca ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
           <FaiscaCursoHeroi
@@ -93,14 +108,20 @@ export default async function CoursePage({
         </KidsBand>
       )}
 
-      {faisca ? null : (
+      {faisca || explorador ? null : (
         <KidsBand tone="creme">
           <LearningOrientation band={platform.presentationBand} />
         </KidsBand>
       )}
       {accessPeriod ? (
         <KidsBand tone="creme">
-          <p className="mb-5 text-sm text-muted-foreground">{accessPeriod}</p>
+          <p
+            className={
+              visual ? 'fx-carta-plana px-5 py-3 font-bold' : 'mb-5 text-sm text-muted-foreground'
+            }
+          >
+            {accessPeriod}
+          </p>
         </KidsBand>
       ) : null}
 
@@ -110,8 +131,15 @@ export default async function CoursePage({
           <PublicationStatus state={deliveryState} muralHref={muralHref} />
         </KidsBand>
       ) : pendingPublication ? (
-        <KidsBand tone="amarelo">
-          <section id="publicar" className="kids-carta scroll-mt-20 p-6 md:p-7">
+        <KidsBand tone={visual ? 'creme' : 'amarelo'}>
+          <section
+            id="publicar"
+            className={
+              visual
+                ? 'fx-carta scroll-mt-20 p-6 shadow-[0_0_0_3px_#ffc02e,0_5px_0_3px_#b98100] md:p-7'
+                : 'kids-carta scroll-mt-20 p-6 md:p-7'
+            }
+          >
             <p className="font-extrabold text-primary text-xs uppercase tracking-[0.12em]">
               Aulas concluídas · publicação pendente
             </p>
@@ -141,19 +169,26 @@ export default async function CoursePage({
         </KidsBand>
       ) : null}
 
-      {/* O cabeçalho e a trilha dividem a mesma régua estreita. */}
-      <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
-        <LearningView
-          key={`${session.id}:${course.id}`}
-          viewerId={session.id}
-          readOnly={isReadonlyImpersonation(session)}
-          initialView={
-            preferences?.trackView ?? kidsLearningGuidance(platform.presentationBand).view
-          }
-          path={<CourseTrail course={course} />}
-          list={<CourseList course={course} />}
-        />
-      </KidsBand>
+      {/* O cabeçalho e a trilha dividem a mesma régua estreita. No Explorador as aulas já estão
+          nos cartões do curso. */}
+      {faisca ? (
+        <KidsBand tone="creme" innerClassName="pt-2">
+          <FaiscaAulasDoCurso course={course} />
+        </KidsBand>
+      ) : explorador ? null : (
+        <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
+          <LearningView
+            key={`${session.id}:${course.id}`}
+            viewerId={session.id}
+            readOnly={isReadonlyImpersonation(session)}
+            initialView={
+              preferences?.trackView ?? kidsLearningGuidance(platform.presentationBand).view
+            }
+            path={<CourseTrail course={course} />}
+            list={<CourseList course={course} />}
+          />
+        </KidsBand>
+      )}
     </>
   )
 }

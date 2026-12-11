@@ -1090,6 +1090,16 @@ export const LearningStructureBody = t.Object({
 export const LearningLessonParams = t.Object({ lessonId: Id })
 export const LearningBlockParams = t.Object({ lessonId: Id, blockId: Id })
 export const LearningNavigationBody = t.Object({ sectionId: Id, opening: t.Optional(t.Boolean()) })
+/** O que a criança conta na aula (11/12/2026): o serviço confere de novo a forma e a parte. */
+export const LessonLearnerNoteBody = t.Object(
+  {
+    kind: t.Union([t.Literal('reflexao'), t.Literal('previsao'), t.Literal('aprendi')]),
+    sectionId: t.Optional(t.Union([Id, t.Null()])),
+    text: t.String({ minLength: 1, maxLength: 280 }),
+    spoken: t.Optional(t.Boolean()),
+  },
+  { additionalProperties: false },
+)
 export const LearningHelpBody = t.Object({
   requestId: t.Optional(t.String({ format: 'uuid' })),
   sectionId: Id,

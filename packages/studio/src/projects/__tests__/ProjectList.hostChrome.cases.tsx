@@ -53,6 +53,9 @@ const { t, createEmptyProject } = await import('#core')
 const { persistProject } = await import('../../state/persistence')
 const { ProjectList } = await import('../ProjectList')
 const { StudioHostChromeProvider } = await import('../../studio/host-chrome')
+const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+const { creatorPedagogicalPresentation } = await import('@sistemazero/core/creator-tools')
+type AgeBand = import('@sistemazero/core/age-bands').AgeBand
 type StudioHostChrome = import('../../studio/host-chrome').StudioHostChrome
 
 afterEach(() => {
@@ -284,5 +287,73 @@ describe('ProjectList × chrome do host', () => {
     })
     expect(screen.queryByRole('button', { name: /menu/i })).toBeNull()
     expect(screen.queryByText(/na sua conta/)).toBeNull()
+  })
+})
+
+/**
+ * A tela inicial por faixa (11/12/2026): a faixa chega pelo `CreatorPresentationProvider` que o
+ * member-shell já põe em volta da lista. Só a apresentação muda: o "⋯" com renomear, duplicar,
+ * exportar e apagar e o "Abrir" seguem em todas as faixas.
+ */
+describe('ProjectList × faixa', () => {
+  async function listaNaFaixa(band: AgeBand) {
+    await persistProject(createEmptyProject('01J00000000000000000000AAA', 'Nave'))
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', band)}>
+        <ProjectList onOpenProject={() => {}} theme="light" />
+      </CreatorPresentationProvider>,
+    )
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Abrir projeto Nave' })).toBeTruthy()
+    })
+    return view
+  }
+
+  it('Faísca: o Zappy, o "Criar um jogo" enorme, o cartão grande e o "⋯" de 56px', async () => {
+    const { container } = await listaNaFaixa('faisca')
+    const criar = screen.getByRole('button', { name: 'Criar um jogo' })
+    expect(criar.className).toContain('sz-tool-band-start--faisca')
+    expect(screen.getByText('Vamos criar um jogo?')).toBeTruthy()
+    // O começar é um só: o "+ Novo projeto" do cabeçalho e o cartão da grade saem.
+    expect(screen.queryByRole('button', { name: '+ Novo projeto' })).toBeNull()
+    expect(container.querySelector('.sz-tool-card--new')).toBeNull()
+    const cartao = container.querySelector('.sz-project-card--block')
+    expect(cartao?.closest('.sz-tool-grid--blocks') != null).toBe(true)
+    const mais = screen.getByRole('button', { name: 'Mais ações' })
+    expect(mais.className).toContain('min-h-14')
+    // A busca mora no "Procurar"; a data sai (poucas palavras).
+    expect(screen.getByText('Procurar').closest('details') != null).toBe(true)
+    expect(screen.queryByText(/Atualizado em/)).toBeNull()
+    fireEvent.click(mais)
+    expect(screen.getByRole('menuitem', { name: t('projects.rename') })).toBeTruthy()
+    expect(screen.getByRole('menuitem', { name: t('projects.delete') })).toBeTruthy()
+  })
+
+  it('Explorador: a frase e o "Novo jogo", com os cartões de sempre', async () => {
+    const { container } = await listaNaFaixa('explorador')
+    expect(screen.getByText('Monte, rode e mude as regras do seu jogo.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Novo jogo' })).toBeTruthy()
+    expect(container.querySelector('.sz-project-card--block')).toBeNull()
+    expect(container.querySelector('.sz-project-card--row')).toBeNull()
+    expect(screen.getByText(/Atualizado em/)).toBeTruthy()
+  })
+
+  it('Construtor: "Na sua faixa: Jogo 2D", a tabela de projetos e o "Ordenar" de sempre', async () => {
+    const { container } = await listaNaFaixa('construtor')
+    expect(screen.getByText('Na sua faixa: Jogo 2D')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Novo projeto' })).toBeTruthy()
+    const linha = container.querySelector('.sz-project-card--row')
+    expect(linha?.closest('.sz-tool-table') != null).toBe(true)
+    expect(container.querySelector('.sz-tool-table__head') != null).toBe(true)
+    expect(linha?.textContent).toContain('Mudou hoje')
+    expect(screen.getByRole('button', { name: 'Abrir' })).toBeTruthy()
+    expect(screen.getByRole('combobox', { name: t('projects.sort') })).toBeTruthy()
+  })
+
+  it('Inventor: a galeria de sempre', async () => {
+    const { container } = await listaNaFaixa('inventor')
+    expect(container.querySelector('.sz-tool-band-intro')).toBeNull()
+    expect(screen.getByRole('button', { name: '+ Novo projeto' })).toBeTruthy()
+    expect(container.querySelector('.sz-tool-card--new') != null).toBe(true)
   })
 })

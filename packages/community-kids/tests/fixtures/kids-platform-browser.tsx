@@ -4,6 +4,7 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
 import {
   FaiscaAulaConcluida,
@@ -14,6 +15,7 @@ import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
+import { AprenderDaFaixa } from '../../src/components/kids/faixa/aprender-faixa'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -23,7 +25,7 @@ import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
-import { FaiscaCompletionFixture, FaiscaLessonNavigationFixture } from './faisca-lesson-navigation'
+import { FaiscaCompletionFixture, LessonNavigationFixture } from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack } from './learning-track'
 
@@ -88,7 +90,10 @@ function Fixture() {
                     {location.pathname === '/aula-fim' ? (
                       <FaiscaCompletionFixture />
                     ) : location.pathname === '/aula-player' ? (
-                      <FaiscaLessonNavigationFixture viewerId={viewerId} />
+                      <LessonNavigationFixture
+                        viewerId={viewerId}
+                        feedbackVariant={band === 'construtor' ? 'construtor' : 'faisca'}
+                      />
                     ) : location.pathname === '/criar' ? (
                       <FaiscaFerramentas
                         ferramentas={[
@@ -181,12 +186,144 @@ function Fixture() {
                         concluidas={1}
                         total={3}
                       />
-                    ) : location.pathname === '/trilhas' && band === 'faisca' ? (
-                      <FaiscaTrilha track={learningTrack()} viewerId={viewerId} />
+                    ) : location.pathname === '/aprender-mais' &&
+                      (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
+                      <AprenderDaFaixa
+                        visual={band}
+                        catalog={null}
+                        view={
+                          {
+                            band: { band, source: 'age', stale: false, classEndsOn: null },
+                            official: [learningTrack()],
+                            free: [],
+                            review: [
+                              {
+                                ...learningTrack(),
+                                id: 'rev',
+                                name: 'Criação de Jogos · Faísca',
+                                done: 7,
+                              },
+                            ],
+                            allAges: [{ ...learningTrack().items[1], title: 'Jogo da memória' }],
+                            challenges: {
+                              band: 'inventor',
+                              items: [
+                                { ...learningTrack().items[2], title: 'Desafio do labirinto' },
+                              ],
+                            },
+                          } as never
+                        }
+                        outras={[
+                          {
+                            ...learningTrack(),
+                            id: 'mat',
+                            name: 'Matemática',
+                            areaSlug: 'matematica',
+                            done: 0,
+                          },
+                          {
+                            ...learningTrack(),
+                            id: 'arte',
+                            name: 'Arte',
+                            areaSlug: 'arte',
+                            done: 3,
+                          },
+                        ]}
+                        semTrilhaPrincipal={false}
+                        ladoMostraExtras={false}
+                        cursos={[
+                          {
+                            ...homeCourse(1, 'aula-2'),
+                            title: 'Meu primeiro jogo',
+                            progress: { completedLessons: 1, totalLessons: 4, percent: 25 },
+                          } as never,
+                        ]}
+                        cursosFalharam={false}
+                      />
+                    ) : location.pathname === '/trilhas' &&
+                      (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
+                      <FaiscaTrilha
+                        track={learningTrack()}
+                        viewerId={viewerId}
+                        compacta={band !== 'faisca'}
+                        passos={
+                          band === 'construtor'
+                            ? [
+                                'Conheça a proposta e suas partes.',
+                                'Monte uma versão pequena e teste uma regra.',
+                                'Revise o que mudou e explique sua escolha.',
+                              ]
+                            : undefined
+                        }
+                      />
                     ) : location.pathname === '/trilhas' ? (
                       <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                     ) : location.pathname === '/perfil' ? (
                       <PlatformPreferences />
+                    ) : band === 'explorador' || band === 'construtor' ? (
+                      <ExploradorHome
+                        faixa={band}
+                        greetName="Lia"
+                        pintaAvailable
+                        pensaAvailable
+                        model={model}
+                        creations={sources.creations.flatMap((read) => read.items)}
+                        partes={
+                          state === 'resume'
+                            ? []
+                            : [
+                                { titulo: 'Veja', estado: 'feito' },
+                                { titulo: 'Mude', estado: 'agora' },
+                                { titulo: 'Teste', estado: 'depois' },
+                                { titulo: 'Conte', estado: 'depois' },
+                              ]
+                        }
+                        numeros={{
+                          dias: 4,
+                          semana: [true, true, true, true, false, false, false],
+                          hoje: 3,
+                          moedas: 120,
+                          xp: 340,
+                          mostrarDias: true,
+                        }}
+                        missoes={[
+                          {
+                            slug: 'aula',
+                            cadence: 'daily',
+                            goalType: 'lesson_complete',
+                            target: 1,
+                            progress: 1,
+                            completed: true,
+                            claimed: false,
+                            rewardXp: 10,
+                            rewardCoins: 5,
+                            periodKey: 'd',
+                          },
+                          {
+                            slug: 'quiz',
+                            cadence: 'daily',
+                            goalType: 'quiz_passed',
+                            target: 2,
+                            progress: 1,
+                            completed: false,
+                            claimed: false,
+                            rewardXp: 10,
+                            rewardCoins: 5,
+                            periodKey: 'd',
+                          },
+                        ]}
+                        liga={{
+                          tier: band === 'construtor' ? 'prata' : 'bronze',
+                          weekKey: 'w:2026-12-07',
+                          promotionCount: 7,
+                          relegationCount: band === 'construtor' ? 2 : 0,
+                          entries: [],
+                          myPosition: 5,
+                        }}
+                        rankingShown
+                        viewerId={viewerId}
+                        priorBlocks={undefined}
+                      />
                     ) : band === 'faisca' ? (
                       <FaiscaHome
                         greetName="Lia"

@@ -41,21 +41,32 @@ describe('a Cena Viva na faixa (C7b-a)', () => {
     expect(cenaVivaEditorSetup('faisca', cena)).toEqual({
       faisca: true,
       blockWords: false,
+      explorador: false,
       blocksOnly: true,
     })
     expect(cenaVivaEditorSetup('faisca', other)).toEqual({
       faisca: false,
       blockWords: false,
+      explorador: false,
       blocksOnly: false,
     })
     expect(cenaVivaEditorSetup('explorador', cena)).toEqual({
       faisca: false,
       blockWords: true,
+      explorador: true,
+      blocksOnly: false,
+    })
+    // O jeito do Explorador (gavetas com nome) só num projeto da Cena Viva; as palavras ficam.
+    expect(cenaVivaEditorSetup('explorador', other)).toEqual({
+      faisca: false,
+      blockWords: true,
+      explorador: false,
       blocksOnly: false,
     })
     expect(cenaVivaEditorSetup(undefined, cena)).toEqual({
       faisca: false,
       blockWords: false,
+      explorador: false,
       blocksOnly: false,
     })
   })

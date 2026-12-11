@@ -111,6 +111,11 @@ export interface InvestigationWindow {
   /** O motor pausa, só que não agora (ver `DevtoolsStateMessage.pauseLater`). */
   pauseLater: boolean
   values: readonly InvestigationValue[]
+  /**
+   * O primeiro texto de cada valor desde que a janela abriu, por nome (o "começa" dos Valores do
+   * jogo do Construtor, proposta visual de 11/12/2026). Lido pela janela, sem mudar o motor.
+   */
+  starts: Readonly<Record<string, string>>
   /** O jogo parou com erro: o quadro, as linhas do caminho e os valores daquele momento. */
   stopped: {
     frame: number | null
@@ -129,6 +134,7 @@ const EMPTY_INVESTIGATION = {
   canPause: false,
   pauseLater: false,
   values: [],
+  starts: {},
   stopped: null,
 } as const
 
@@ -137,6 +143,9 @@ export function createInvestigationWindow(): StoreApi<InvestigationWindow> {
     ...EMPTY_INVESTIGATION,
     receive: (reading) => {
       const before = new Map(get().values.map((value) => [value.name, value.text]))
+      const starts: Record<string, string> = { ...get().starts }
+      for (const value of reading.values)
+        if (!(value.name in starts)) starts[value.name] = value.text
       const values = reading.values.map((value) => ({
         name: value.name,
         text: value.text,
@@ -149,6 +158,7 @@ export function createInvestigationWindow(): StoreApi<InvestigationWindow> {
         canPause: reading.canPause,
         pauseLater: reading.pauseLater,
         values,
+        starts,
         // O PRIMEIRO erro manda (num laço de jogo o mesmo erro repete a cada quadro).
         stopped:
           get().stopped ??
