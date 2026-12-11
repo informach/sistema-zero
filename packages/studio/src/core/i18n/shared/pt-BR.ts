@@ -651,6 +651,16 @@ export const ptBR: Record<string, string> = {
   'inventor.parts.placeholder': 'Ex.: Drones',
   'inventor.parts.add': 'Pôr parte',
   'inventor.parts.count': '{done} de {total} feitas',
+  'inventor.bridge.title': 'O que o texto quer dizer',
+  'inventor.bridge.word.let': 'cria um valor com nome e o valor do começo.',
+  'inventor.bridge.word.if': 'é o bloco “se”: o que está entre parênteses é a condição.',
+  'inventor.bridge.word.compare': 'maior que, menor que, igual a.',
+  'inventor.bridge.word.property': 'uma informação de um personagem: aqui, a posição x do drone.',
+  'inventor.bridge.word.function':
+    'uma ação com nome que recebe um valor (a ação com valor dos blocos).',
+  'inventor.bridge.word.braces': 'o que fica dentro do bloco, como o encaixe do “se”.',
+  'inventor.bridge.tip':
+    'Clique num bloco e a linha dele acende. Antes de mudar um número no texto, diga o que você acha que vai acontecer.',
   'share.check.title': 'Antes de mostrar',
   'share.check.own': 'Os desenhos e sons são meus ou do Estúdio',
   'share.check.origin': 'Contei de onde veio o que não fiz',

@@ -600,6 +600,17 @@ export const en: Record<string, string> = {
   'inventor.parts.placeholder': 'E.g.: Drones',
   'inventor.parts.add': 'Add part',
   'inventor.parts.count': '{done} of {total} done',
+  'inventor.bridge.title': 'What the text means',
+  'inventor.bridge.word.let': 'creates a named value with its starting value.',
+  'inventor.bridge.word.if': 'is the “if” block: what is inside the parentheses is the condition.',
+  'inventor.bridge.word.compare': 'greater than, less than, equal to.',
+  'inventor.bridge.word.property':
+    'one piece of information about a character: here, the drone x position.',
+  'inventor.bridge.word.function':
+    'a named action that receives a value (the action with value of the blocks).',
+  'inventor.bridge.word.braces': 'what sits inside the block, like the slot of the “if”.',
+  'inventor.bridge.tip':
+    'Click a block and its line lights up. Before changing a number in the text, say what you think will happen.',
   'share.check.title': 'Before sharing',
   'share.check.own': 'The drawings and sounds are mine or from the Studio',
   'share.check.origin': 'I said where the things I did not make came from',
