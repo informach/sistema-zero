@@ -31,6 +31,7 @@ import postgres from 'postgres'
 import { ConsentService } from '../../../src/application/consents/consent.service'
 import { FamilyMembershipService } from '../../../src/application/family/family-membership.service'
 import { GuardianService } from '../../../src/application/guardians/guardian.service'
+import { GuardianGovernanceService } from '../../../src/application/guardians/guardian-governance.service'
 import { GuardianInvitationService } from '../../../src/application/guardians/guardian-invitation.service'
 import { AdultRemovalOrchestratorService } from '../../../src/application/internal/adult-removal-orchestrator.service'
 import { ParentReportDeliveryService } from '../../../src/application/internal/parent-report-delivery.service'
@@ -79,6 +80,7 @@ import { DrizzleFamilyAuthorityRepository } from '../../../src/infrastructure/pe
 import { DrizzleFamilyMembershipRepository } from '../../../src/infrastructure/persistence/drizzle/family-membership.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianGovernanceRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-governance.repository'
 import { DrizzleGuardianInvitationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleLearnerCertificateIdentityRepository } from '../../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
@@ -351,6 +353,9 @@ export async function startP102Stack(configuredUrl: string) {
     const logger = createLogger({ level: 'error' })
     const family = new DrizzleFamilyRepository(db, randomUUID, clock)
     const guardians = new GuardianService(family, clock)
+    const governance = new GuardianGovernanceService(
+      new DrizzleGuardianGovernanceRepository(db, clock),
+    )
     const invitations = new GuardianInvitationService(
       new DrizzleGuardianInvitationRepository(db, randomUUID, clock),
       clock,
@@ -1012,7 +1017,7 @@ export async function startP102Stack(configuredUrl: string) {
       members,
       hub,
       voicePolicyId,
-      services: { guardians, removal },
+      services: { guardians, governance, removal },
       removalRepositories: {
         preflight: new DrizzleAdultRemovalPreflightRepository(db, clock),
         cases: new DrizzleAdultRemovalCaseRepository(db, clock),

@@ -4,6 +4,8 @@ import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { GuardianService } from '../../../application/guardians/guardian.service'
+import { GuardianAgreementRequiredError } from '../../../domain/family/family.errors'
+import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
 import { resolveGatewayGuardianSession } from '../auth'
 import { resolveParentGatewaySession } from './parent-session'
 
@@ -104,14 +106,11 @@ export function guardiansRoutes(deps: {
     )
     .delete(
       '/auth/profiles/:id/guardians/:guardianUserId',
-      async ({ headers, body, params, set }) => {
+      async ({ headers, set }) => {
         set.headers['cache-control'] = 'private, no-store'
-        const { actor, recentAuthentication } = await parentSession(headers)
-        return deps.service.revokeCompanion(
-          actor,
-          { profileId: params.id, guardianUserId: params.guardianUserId, ...body },
-          recentAuthentication,
-        )
+        const { recentAuthentication } = await parentSession(headers)
+        if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+        throw new GuardianAgreementRequiredError()
       },
       {
         params: t.Object({ id, guardianUserId: id }),
@@ -119,11 +118,6 @@ export function guardiansRoutes(deps: {
           expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
           requestId: id,
         }),
-        response: {
-          200: t.Object({
-            authorizationVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
-          }),
-        },
       },
     )
 }

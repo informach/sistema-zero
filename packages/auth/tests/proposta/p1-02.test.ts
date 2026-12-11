@@ -141,12 +141,22 @@ function probe(stack: P102Stack): ProbeP102 {
       expect(await identityAllowed(guest.session.actor, profileId)).toBe(true)
       const row = await stack.guardianRow(profileId, guest.guestId)
       if (!row) throw new Error('Guarda de B ausente.')
-      await stack.services.guardians.revokeCompanion(
+      const pending = await stack.services.governance.request(
         home.session.actor,
         {
           profileId,
-          guardianUserId: guest.guestId,
-          expectedVersion: row.authorizationVersion,
+          targetUserId: guest.guestId,
+          expectedGuardianVersion: row.authorizationVersion,
+          requestId: randomUUID(),
+        },
+        true,
+      )
+      await stack.services.governance.respond(
+        guest.session.actor,
+        {
+          changeId: pending.changeId,
+          expectedVersion: pending.version,
+          decision: 'approve',
           requestId: randomUUID(),
         },
         true,

@@ -7602,7 +7602,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(original?.accountUserId).toBe(home.principalId)
     const entered = await second.service.enter({ deviceToken, profileId: siblingId })
     expect(
-      await repository.revokeCompanion({
+      await removeGuardianWithBothTestSessions({
         actorUserId: home.principalId,
         actorSessionId: actor(home.principalId).sessionId,
         guardianUserId: delegate.userId,
@@ -8710,6 +8710,58 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return new GuardianGovernanceService(new DrizzleGuardianGovernanceRepository(db, clock))
   }
 
+  /** Fixture explícita: cada pessoa de teste concorda na própria sessão regular real. */
+  async function removeGuardianWithBothTestSessions(input: {
+    actorUserId: string
+    actorSessionId: string
+    profileId: string
+    guardianUserId: string
+    expectedVersion: number
+    requestId: string
+  }) {
+    const receipt = await removeGuardianWithBothTestActors(
+      governanceService(),
+      { ...actor(input.actorUserId), sessionId: input.actorSessionId },
+      input,
+      true,
+    )
+    return { outcome: 'revoked' as const, authorizationVersion: receipt.authorizationVersion }
+  }
+
+  async function removeGuardianWithBothTestActors(
+    service: GuardianGovernanceService,
+    initiator: VerifiedActor,
+    command: {
+      profileId: string
+      guardianUserId: string
+      expectedVersion: number
+      requestId: string
+    },
+    recentAuthentication: boolean,
+  ) {
+    const pending = await service.request(
+      initiator,
+      {
+        profileId: command.profileId,
+        targetUserId: command.guardianUserId,
+        expectedGuardianVersion: command.expectedVersion,
+        requestId: command.requestId,
+      },
+      recentAuthentication,
+    )
+    const receipt = await service.respond(
+      actor(command.guardianUserId),
+      {
+        changeId: pending.changeId,
+        expectedVersion: 1,
+        decision: 'approve',
+        requestId: command.requestId,
+      },
+      true,
+    )
+    return { authorizationVersion: receipt.guardianAuthorizationVersion }
+  }
+
   async function governanceFixture() {
     const home = await household()
     const permissions: ProfileGuardianPermission[] = [
@@ -9528,10 +9580,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       }),
     )
     expect(listed.status).toBe(200)
-    expect(GuardianGovernanceViewSchema.parse(await listed.json()).changes[0]?.actions).toEqual([
-      'approve',
-      'decline',
-    ])
+    expect(
+      new Set(GuardianGovernanceViewSchema.parse(await listed.json()).changes[0]?.actions),
+    ).toEqual(new Set(['approve', 'decline']))
     const completed = await post(
       `/auth/guardian-removals/${pending.changeId}/respond`,
       b.headers,
@@ -9586,7 +9637,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect((await post(a.headers)).status).toBe(401)
   })
 
-  test('API de responsáveis emite mostra aceita e retira usando sessões próprias e SQL reais', async () => {
+  test('API de responsáveis emite mostra aceita e recusa retirada unilateral com SQL real', async () => {
     const home = await household(),
       recipientId = await newUser(),
       [recipient] = await current().db.select().from(users).where(eq(users.id, recipientId)),
@@ -9660,14 +9711,14 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         }),
       }),
     )
-    expect(revoked.status).toBe(200)
+    expect(revoked.status).toBe(409)
     expect(
       (
         await post('/auth/profile-guardian-invitations/preview', b.headers, {
           token: issued.delivery.token,
         })
       ).status,
-    ).toBe(403)
+    ).toBe(200)
   })
 
   test('API de responsáveis recusa sessão infantil suporte token ausente corpo com ator e SID encerrada', async () => {
@@ -9887,11 +9938,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const home = await household(),
       guest = await companion(home.profileId),
       parent = actor(home.principalId),
-      service = new GuardianService(repository, () => now)
+      service = governanceService()
     await closeParentSession(parent)
     expect(
       await rejectionOf(() =>
-        service.revokeCompanion(
+        removeGuardianWithBothTestActors(
+          service,
           parent,
           {
             profileId: home.profileId,
@@ -9935,7 +9987,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         ),
       () => fixture.service.accept(recipient, fixture.token, randomUUID(), true),
       () =>
-        new GuardianService(repository, () => now).revokeCompanion(
+        removeGuardianWithBothTestActors(
+          governanceService(),
           principal,
           {
             profileId: fixture.profileId,
@@ -10157,23 +10210,30 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .db.update(guardianAuthorities)
       .set({ expiresAt: new Date(now.getTime() + 500) })
       .where(eq(guardianAuthorities.id, principal.authorityDecisionRef))
+    const pending = await governanceService().request(
+      actor(home.principalId),
+      {
+        profileId: home.profileId,
+        targetUserId: guest.userId,
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
     let completed = false
     const observedDb = observedDatabase((query) => {
         if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
       }),
       clock = () => (completed ? new Date(now.getTime() + 700) : now),
-      service = new GuardianService(
-        new DrizzleFamilyRepository(observedDb, randomUUID, clock),
-        () => now,
-      )
+      service = governanceService(observedDb, clock)
     expect(
       await rejectionOf(() =>
-        service.revokeCompanion(
-          actor(home.principalId),
+        service.respond(
+          actor(guest.userId),
           {
-            profileId: home.profileId,
-            guardianUserId: guest.userId,
+            changeId: pending.changeId,
             expectedVersion: 1,
+            decision: 'approve',
             requestId,
           },
           true,
@@ -10373,7 +10433,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test('replay de aceite não ressuscita acompanhante removido nem autoriza reinvitar a si', async () => {
     const fixture = await invitationFixture()
     await fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: fixture.principalId,
       actorSessionId: actor(fixture.principalId).sessionId,
       profileId: fixture.profileId,
@@ -10452,7 +10512,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     if (!pending.delivery) throw new Error('Segredo do segundo convite ausente.')
     const previousToken = pending.delivery.token
     await fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: fixture.principalId,
       actorSessionId: actor(fixture.principalId).sessionId,
       profileId: fixture.profileId,
@@ -11123,7 +11183,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         .from(profileDetailsOperations)
         .where(eq(profileDetailsOperations.requestId, command.requestId)),
     ).toHaveLength(1)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: f.home.principalId,
       actorSessionId: actor(f.home.principalId).sessionId,
       profileId: f.home.profileId,
@@ -11375,7 +11435,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await opened.studies.validateSession(opened.claim, delegate.userId, home.profileId, now),
     ).toBe(true)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       profileId: home.profileId,
@@ -11471,7 +11531,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
     ).not.toBeNull()
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       profileId: home.profileId,
@@ -11552,7 +11612,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         durationDays: 30,
         expiresAt: new Date(now.getTime() + 600_000),
       }),
-      repository.revokeCompanion({
+      removeGuardianWithBothTestSessions({
         actorUserId: home.principalId,
         actorSessionId: actor(home.principalId).sessionId,
         profileId: home.profileId,
@@ -11605,7 +11665,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const home = await household()
     const delegate = await companion(home.profileId, ['organize_activities'])
     const old = await openStudySession(delegate.userId, home.profileId)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       profileId: home.profileId,
@@ -11664,7 +11724,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       grantId: grant.id,
     } as const
     expect(await studies.activate(deviceHash, home.profileId, sessionId, now)).not.toBeNull()
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       profileId: home.profileId,
@@ -11704,7 +11764,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     await restoreOrganizer(home.principalId, siblingId, delegate.userId)
     const first = await openStudySession(delegate.userId, home.profileId)
     const sibling = await openStudySession(delegate.userId, siblingId, first.deviceHash)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       profileId: home.profileId,
@@ -11959,9 +12019,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       (await repository.authorizeGuardian(oldActor.actorId, profileId, 'read_progress', now, true))
         ?.authorizationVersion,
     ).toBe(1)
-    const service = new GuardianService(repository, () => now)
+    const service = governanceService()
     expect(
-      await service.revokeCompanion(
+      await removeGuardianWithBothTestActors(
+        service,
         actor(principalId),
         { profileId, guardianUserId: other.userId, expectedVersion: 1, requestId: randomUUID() },
         true,
@@ -11972,48 +12033,29 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toBeNull()
   })
 
-  test('versão antiga não altera vínculo e acompanhante não remove principal', async () => {
-    const { principalId, profileId } = await household()
-    const other = await companion(profileId, ['read_progress', 'manage_consents'])
+  test('versão antiga não cria pedido nem altera o vínculo dos responsáveis', async () => {
+    const f = await governanceFixture()
     expect(
-      (
-        await repository.revokeCompanion({
-          actorUserId: principalId,
-          actorSessionId: actor(principalId).sessionId,
-          profileId,
-          guardianUserId: other.userId,
-          expectedVersion: 2,
-          requestId: randomUUID(),
-        })
-      ).outcome,
-    ).toBe('version_conflict')
+      await rejectionOf(() =>
+        f.governance.request(
+          actor(f.principalId),
+          {
+            profileId: f.profileId,
+            targetUserId: f.recipientId,
+            expectedGuardianVersion: 2,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
     expect(
-      (
-        await repository.revokeCompanion({
-          actorUserId: other.userId,
-          actorSessionId: actor(other.userId).sessionId,
-          profileId,
-          guardianUserId: principalId,
-          expectedVersion: 1,
-          requestId: randomUUID(),
-        })
-      ).outcome,
-    ).toBe('not_found')
-    expect(
-      (
-        await repository.revokeCompanion({
-          actorUserId: principalId,
-          actorSessionId: actor(principalId).sessionId,
-          profileId,
-          guardianUserId: principalId,
-          expectedVersion: 1,
-          requestId: randomUUID(),
-        })
-      ).outcome,
-    ).toBe('principal_requires_transfer')
-    expect(
-      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
-    ).not.toBeNull()
+      await current()
+        .db.select()
+        .from(guardianChanges)
+        .where(eq(guardianChanges.profileId, f.profileId)),
+    ).toEqual([])
   })
 
   test('duas revogações concorrentes produzem uma mudança e uma auditoria', async () => {
@@ -12028,8 +12070,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       requestId: randomUUID(),
     }
     const results = await Promise.all([
-      repository.revokeCompanion(command),
-      repository.revokeCompanion(command),
+      removeGuardianWithBothTestSessions(command),
+      removeGuardianWithBothTestSessions(command),
     ])
     expect(results.every((result) => result.outcome === 'revoked')).toBe(true)
     const rows = await current()
@@ -12037,48 +12079,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .from(auditLogs)
       .where(
         and(
-          eq(auditLogs.targetId, `${profileId}:${other.userId}`),
-          eq(auditLogs.action, 'auth.guardian.revoked'),
+          eq(auditLogs.targetId, command.requestId),
+          eq(auditLogs.action, 'auth.guardian.governance.approved'),
         ),
       )
     expect(rows.length).toBe(1)
-  })
-
-  test('falha na auditoria desfaz a revogação na mesma transação', async () => {
-    const { principalId, profileId } = await household()
-    const other = await companion(profileId, ['read_progress', 'organize_activities'])
-    const opened = await openStudySession(other.userId, profileId)
-    const tag = `guardian_audit_${randomUUID().replaceAll('-', '')}`
-    await current().sql.unsafe(
-      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.action='auth.guardian.revoked' then raise exception 'owned guardian audit failure'; end if; return NEW; end $$`,
-    )
-    await current().sql.unsafe(
-      `create trigger ${tag} before insert on auth.audit_logs for each row execute function auth.${tag}()`,
-    )
-    try {
-      expect(
-        await databaseError(() =>
-          repository.revokeCompanion({
-            actorUserId: principalId,
-            actorSessionId: actor(principalId).sessionId,
-            profileId,
-            guardianUserId: other.userId,
-            expectedVersion: 1,
-            requestId: randomUUID(),
-          }),
-        ),
-      ).toBe('P0001')
-    } finally {
-      await current().sql.unsafe(`drop trigger ${tag} on auth.audit_logs`)
-      await current().sql.unsafe(`drop function auth.${tag}()`)
-    }
-    expect(
-      (await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true))
-        ?.authorizationVersion,
-    ).toBe(1)
-    expect(await opened.studies.validateSession(opened.claim, other.userId, profileId, now)).toBe(
-      true,
-    )
   })
 
   test('chave composta impede reutilizar prova de outra criança', async () => {
@@ -12168,7 +12173,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test('serviço recusa suporte e aprendiz antes de uma alteração', async () => {
     const { principalId, profileId } = await household()
     const other = await companion(profileId)
-    const service = new GuardianService(repository, () => now)
+    const service = governanceService()
     const command = {
       profileId,
       guardianUserId: other.userId,
@@ -12176,20 +12181,24 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       requestId: randomUUID(),
     }
     await expect(
-      service.revokeCompanion(
+      removeGuardianWithBothTestActors(
+        service,
         { ...actor(principalId), supportCaseId: randomUUID() },
         command,
         true,
       ),
     ).rejects.toThrow()
     await expect(
-      service.revokeCompanion(
+      removeGuardianWithBothTestActors(
+        service,
         { ...actor(principalId), kind: 'learner', effectiveProfileId: profileId },
         command,
         true,
       ),
     ).rejects.toThrow()
-    await expect(service.revokeCompanion(actor(principalId), command, false)).rejects.toThrow()
+    await expect(
+      removeGuardianWithBothTestActors(service, actor(principalId), command, false),
+    ).rejects.toThrow()
     expect(
       await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
     ).not.toBeNull()
@@ -12258,7 +12267,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await sut.execute({ actor: parent, profileId: home.profileId, action: 'edit' }),
     ).toMatchObject({ actorAllowed: false })
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       guardianUserId: other.userId,
@@ -12326,7 +12335,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         action: 'read',
       }),
     ).toMatchObject({ actorAllowed: false })
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       guardianUserId: other.userId,
@@ -13131,7 +13140,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(before.headers.get('cache-control')).toBe('private, no-store')
     const initial = GuardedProfilePageSchema.parse(await before.json())
     expect(initial.profiles).toHaveLength(2)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       guardianUserId: guest.userId,
@@ -13216,7 +13225,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         )
       ).allowed,
     ).toBe(false)
-    await repository.revokeCompanion({
+    await removeGuardianWithBothTestSessions({
       actorUserId: home.principalId,
       actorSessionId: actor(home.principalId).sessionId,
       guardianUserId: guest.userId,
@@ -14108,7 +14117,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         session = await parentSession(guest.userId)
       const guestActor = { userId: guest.userId, sessionId: session.sessionId }
       await fixture.repository.record(guestActor, { ...fixture.command, decision })
-      await repository.revokeCompanion({
+      await removeGuardianWithBothTestSessions({
         actorUserId: fixture.home.principalId,
         actorSessionId: actor(fixture.home.principalId).sessionId,
         guardianUserId: guest.userId,

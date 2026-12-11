@@ -13,25 +13,12 @@ import type {
   GuardianManagementView,
 } from '@sistemazero/core/family-identity/guardian-management'
 
-export type GuardianRevocationCommand = Readonly<{
-  actorUserId: string
-  actorSessionId: string
-  profileId: string
-  guardianUserId: string
-  expectedVersion: number
-  requestId: string
-}>
-
 export type VerifiedParentSession = Readonly<{
   actor: VerifiedActor
   /** Segundos; `0` na sessão regular sem hora conhecida (nunca conta como login recente). */
   authenticatedAt: number
   expiresAt: string
 }>
-
-export type GuardianRevocationResult =
-  | Readonly<{ outcome: 'revoked'; authorizationVersion: number }>
-  | Readonly<{ outcome: 'not_found' | 'version_conflict' | 'principal_requires_transfer' }>
 
 export type InitialFamilyPreparation =
   | Readonly<{ outcome: 'created' | 'existing'; family: FamilyAccount }>
@@ -75,5 +62,4 @@ export interface FamilyRepository {
     requireReady: boolean,
   ): Promise<ProfileGuardian | null>
   preserveLegacyOwner(userId: string, profileId: string, now: Date): Promise<FamilyAccount | null>
-  revokeCompanion(command: GuardianRevocationCommand): Promise<GuardianRevocationResult>
 }

@@ -22,15 +22,12 @@ import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.e
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
   FamilyRepository,
-  GuardianRevocationCommand,
-  GuardianRevocationResult,
   InitialFamilyPreparation,
   VerifiedParentSession,
 } from '../../../domain/ports/family-repository.port'
 import { activeAccountPredicate, lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
-import { revokeGuardianStudyAccess } from './family-study-revocation'
 import { readGuardedProfileDirectoryRows } from './guarded-profile-directory'
 import {
   guardianParentalAgeDeadline,
@@ -49,7 +46,6 @@ import {
 } from './parent-session-state'
 import { readCurrentRegularSession } from './regular-session-state'
 import {
-  auditLogs,
   familyAccounts,
   familyMembers,
   guardianAuthorities,
@@ -648,88 +644,6 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         .limit(1)
       if (!family) throw new Error('Família não foi persistida na transação.')
       return familyView(family)
-    })
-  }
-
-  async revokeCompanion(input: GuardianRevocationCommand): Promise<GuardianRevocationResult> {
-    return this.db.transaction(async (tx) => {
-      const accountIds = [...new Set([input.actorUserId, input.guardianUserId])].sort()
-      for (const userId of accountIds)
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`}, 0))`,
-        )
-      await tx
-        .select({ id: users.id })
-        .from(users)
-        .where(inArray(users.id, accountIds))
-        .orderBy(asc(users.id))
-        .for('update')
-      const [profile] = await tx
-        .select({ id: profiles.id })
-        .from(profiles)
-        .where(eq(profiles.id, input.profileId))
-        .limit(1)
-        .for('update')
-      if (!profile) return { outcome: 'not_found' }
-      return withCurrentParentCommand<GuardianRevocationResult>(
-        tx,
-        input.actorUserId,
-        input.actorSessionId,
-        this.clock,
-        true,
-        async ({ now, limitUntil }) => {
-          const authority = await readGuardianAuthority(
-            tx,
-            input.actorUserId,
-            input.profileId,
-            'manage_consents',
-            now,
-            false,
-          )
-          if (authority?.guardian.role !== 'principal') return { outcome: 'not_found' }
-          limitUntil(authority.validUntil)
-          const [guardian] = await tx
-            .select()
-            .from(profileGuardians)
-            .where(
-              and(
-                eq(profileGuardians.profileId, input.profileId),
-                eq(profileGuardians.userId, input.guardianUserId),
-              ),
-            )
-            .limit(1)
-          if (!guardian) return { outcome: 'not_found' }
-          if (guardian.role === 'principal') return { outcome: 'principal_requires_transfer' }
-          if (guardian.state === 'revoked')
-            return { outcome: 'revoked', authorizationVersion: guardian.authorizationVersion }
-          if (guardian.authorizationVersion !== input.expectedVersion)
-            return { outcome: 'version_conflict' }
-          const nextVersion = guardian.authorizationVersion + 1
-          await tx
-            .update(profileGuardians)
-            .set({ state: 'revoked', endsAt: now, authorizationVersion: nextVersion })
-            .where(
-              and(
-                eq(profileGuardians.profileId, input.profileId),
-                eq(profileGuardians.userId, input.guardianUserId),
-                eq(profileGuardians.authorizationVersion, input.expectedVersion),
-              ),
-            )
-          await revokeGuardianStudyAccess(tx, input.guardianUserId, input.profileId, now)
-          await tx.insert(auditLogs).values({
-            id: this.newId(),
-            actorId: input.actorUserId,
-            action: 'auth.guardian.revoked',
-            method: 'DELETE',
-            path: `/auth/profiles/${input.profileId}/guardians/${input.guardianUserId}`,
-            targetId: `${input.profileId}:${input.guardianUserId}`,
-            status: 200,
-            requestId: input.requestId,
-            createdAt: now,
-          })
-          return { outcome: 'revoked', authorizationVersion: nextVersion }
-        },
-      )
     })
   }
 }

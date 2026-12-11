@@ -1,4 +1,4 @@
-import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
+import { InstantSchema } from '@sistemazero/core/contracts'
 import {
   type FamilyPageRequest,
   FamilyPageRequestSchema,
@@ -7,13 +7,8 @@ import {
 import { GuardianManagementRequestSchema } from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import {
-  FamilyStateConflictError,
-  GuardianVersionConflictError,
-} from '../../domain/family/family.errors'
+import { FamilyStateConflictError } from '../../domain/family/family.errors'
 import type { FamilyRepository } from '../../domain/ports/family-repository.port'
-import { ProfileNotFoundError } from '../../domain/profile/profile.errors'
-import { ParentReauthenticationRequiredError } from '../../domain/study-access/errors'
 import { isRecentParentAuth } from '../../domain/study-access/policy'
 
 /** O ator é produzido pela sessão verificada; estes métodos nunca recebem autoridade do body. */
@@ -82,38 +77,6 @@ export class GuardianService {
     const result = await this.families.prepareInitialForPrincipal(actor, id, expiration.data)
     if (result.outcome === 'conflict') throw new FamilyStateConflictError()
     return { requestId: id, ...result }
-  }
-
-  async revokeCompanion(
-    actor: VerifiedActor,
-    command: Readonly<{
-      profileId: string
-      guardianUserId: string
-      expectedVersion: number
-      requestId: string
-    }>,
-    recentAuthentication: boolean,
-  ) {
-    this.assertParent(actor)
-    if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
-    const result = await this.families.revokeCompanion({
-      actorUserId: actor.actorId,
-      actorSessionId: actor.sessionId,
-      profileId: IdentityUuidSchema.parse(command.profileId),
-      guardianUserId: IdentityUuidSchema.parse(command.guardianUserId),
-      expectedVersion: VersionSchema.parse(command.expectedVersion),
-      requestId: IdentityUuidSchema.parse(command.requestId),
-    })
-    switch (result.outcome) {
-      case 'revoked':
-        return { authorizationVersion: result.authorizationVersion }
-      case 'not_found':
-        throw new ProfileNotFoundError()
-      case 'version_conflict':
-        throw new GuardianVersionConflictError()
-      case 'principal_requires_transfer':
-        throw new FamilyStateConflictError()
-    }
   }
 
   private assertParent(actor: VerifiedActor): void {
