@@ -11888,7 +11888,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).not.toBeNull()
   })
 
-  test('HTTP apresenta conflito de versão e remove o acompanhante pela sessão verificada', async () => {
+  test('HTTP legado recusa a retirada unilateral para qualquer versão sem modificar a guarda', async () => {
     const { principalId, profileId } = await household()
     const other = await companion(profileId)
     const { headers } = await parentSession(principalId)
@@ -11903,11 +11903,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )
     const conflict = await revoke(2)
     expect(conflict.status).toBe(409)
-    expect(await conflict.json()).toMatchObject({ error: { code: 'GUARDIAN_VERSION_CONFLICT' } })
-    expect((await revoke(1)).status).toBe(200)
+    expect(await conflict.json()).toMatchObject({ error: { code: 'GUARDIAN_AGREEMENT_REQUIRED' } })
+    expect((await revoke(1)).status).toBe(409)
     expect(
       await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
-    ).toBeNull()
+    ).not.toBeNull()
   })
 
   test('mais de cem famílias têm paginação explícita, sem sumiço ou vazamento', async () => {
