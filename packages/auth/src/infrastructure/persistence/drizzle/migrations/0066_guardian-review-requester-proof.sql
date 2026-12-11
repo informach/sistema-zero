@@ -1,0 +1,6 @@
+ALTER TABLE "auth"."guardian_review_cases" ADD COLUMN "requester_authority_ref" uuid;--> statement-breakpoint
+ALTER TABLE "auth"."guardian_review_cases" ADD COLUMN "requester_guardian_version" integer;--> statement-breakpoint
+ALTER TABLE "auth"."guardian_review_cases" ADD CONSTRAINT "guardian_review_cases_requester_proof_fk" FOREIGN KEY ("requester_authority_ref","profile_id","opened_by_user_id") REFERENCES "auth"."guardian_authorities"("id","profile_id","user_id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "auth"."guardian_review_cases" ADD CONSTRAINT "guardian_review_cases_requester_ck" CHECK (
+      ("auth"."guardian_review_cases"."origin"='staff' and "auth"."guardian_review_cases"."requester_authority_ref" is null and "auth"."guardian_review_cases"."requester_guardian_version" is null)
+      or ("auth"."guardian_review_cases"."origin"<>'staff' and "auth"."guardian_review_cases"."requester_authority_ref" is not null and "auth"."guardian_review_cases"."requester_guardian_version" is not null and "auth"."guardian_review_cases"."requester_guardian_version">0));

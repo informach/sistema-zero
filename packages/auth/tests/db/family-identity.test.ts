@@ -106,6 +106,7 @@ import { GetOwnProfileService } from '../../src/application/get-me/get-own-profi
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianGovernanceService } from '../../src/application/guardians/guardian-governance.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { GuardianReviewService } from '../../src/application/guardians/guardian-review.service'
 import { ParentAgeDeclarationService } from '../../src/application/guardians/parent-age-declaration.service'
 import { ParentLearnerDirectoryService } from '../../src/application/guardians/parent-learner-directory.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
@@ -143,6 +144,7 @@ import { GuardianVersionConflictError } from '../../src/domain/family/family.err
 import { FamilyAccountAggregate } from '../../src/domain/family/family-account'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
+import { ProfileNotFoundError } from '../../src/domain/profile/profile.errors'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { AdultAuthDetachmentUnavailableError } from '../../src/domain/user/adult-auth-detachment.errors'
 import {
@@ -193,6 +195,7 @@ import { guardianAuthorityDeadline } from '../../src/infrastructure/persistence/
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianGovernanceRepository } from '../../src/infrastructure/persistence/drizzle/guardian-governance.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleGuardianReviewRepository } from '../../src/infrastructure/persistence/drizzle/guardian-review.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from '../../src/infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persistence/drizzle/institution-link.repository'
@@ -8725,6 +8728,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       origin: 'guardian_dispute',
       openedByUserId: f.principalId,
       openedBySessionId: actor(f.principalId).sessionId,
+      requesterAuthorityRef: other.authorityDecisionRef,
+      requesterGuardianVersion: other.authorizationVersion,
       requestHash: sha256Hex(randomUUID()),
       subjectHash: sha256Hex(randomUUID()),
       targetGuardianVersion: target.authorizationVersion,
@@ -8814,6 +8819,553 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   function governanceService(db = current().db, clock: () => Date = () => now) {
     return new GuardianGovernanceService(new DrizzleGuardianGovernanceRepository(db, clock))
   }
+
+  function reviewService(db = current().db, clock: () => Date = () => now) {
+    return new GuardianReviewService(new DrizzleGuardianReviewRepository(db, clock))
+  }
+  async function reviewFixture() {
+    const home = await governanceFixture(),
+      staffId = await newUser()
+    await current()
+      .db.update(users)
+      .set({ role: 'admin', passwordSetAt: now })
+      .where(eq(users.id, staffId))
+    return { ...home, staffId, reviews: reviewService() }
+  }
+  async function reviewDecision(f: Awaited<ReturnType<typeof reviewFixture>>, caseId: string) {
+    const inspection = await f.reviews.inspect(actor(f.staffId), caseId, true)
+    return {
+      caseId,
+      expectedVersion: inspection.receipt.version,
+      inspectionHash: inspection.inspectionHash,
+      decision: 'approve' as const,
+      reviewConfirmed: true as const,
+      requestId: randomUUID(),
+    }
+  }
+
+  test('disputa real: preparar não retira guarda; só equipe atual sem conflito decide e o replay não troca a decisão', async () => {
+    const f = await reviewFixture(),
+      study = await openStudySession(f.recipientId, f.profileId)
+    const command = {
+      profileId: f.profileId,
+      targetUserId: f.recipientId,
+      operation: 'end_guardianship',
+      expectedGuardianVersion: 1,
+      requestId: randomUUID(),
+    }
+    const pending = await f.reviews.dispute(actor(f.principalId), command, true)
+    expect(pending.state).toBe('pending_review')
+    expect(await f.reviews.dispute(actor(f.principalId), command, true)).toEqual(pending)
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+    expect(
+      await rejectionOf(() => f.reviews.inspect(actor(f.principalId), pending.caseId, true)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(await rejectionOf(() => f.reviews.queue(actor(f.principalId), {}))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    const outsider = await newUser()
+    expect(await rejectionOf(() => f.reviews.own(actor(outsider), pending.caseId))).toBeInstanceOf(
+      ProfileNotFoundError,
+    )
+    const page = await f.reviews.queue(actor(f.staffId), {})
+    expect(page.cases.some(({ receipt }) => receipt.caseId === pending.caseId)).toBe(true)
+    const decision = await reviewDecision(f, pending.caseId)
+    const result = await f.reviews.decide(actor(f.staffId), decision, true)
+    expect(result).toMatchObject({ state: 'approved', resultGuardianVersion: 2 })
+    expect(await f.reviews.decide(actor(f.staffId), decision, true)).toEqual(result)
+    expect(
+      await rejectionOf(() =>
+        f.reviews.decide(actor(f.staffId), { ...decision, decision: 'decline' }, true),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+      state: 'revoked',
+      authorizationVersion: 2,
+    })
+    expect((await governanceGuardian(f.profileId, f.principalId)).state).toBe('active')
+    const [session] = await current()
+      .db.select()
+      .from(refreshTokenFamilies)
+      .where(eq(refreshTokenFamilies.id, study.claim.sessionId))
+    expect(session?.revokedAt?.toISOString()).toBe(result.completedAt)
+    const own = await f.reviews.own(actor(f.recipientId), pending.caseId)
+    for (const secret of [
+      'openedBySessionId',
+      'reviewedByUserId',
+      'inspectionHash',
+      'subjectHash',
+      'requesterAuthorityRef',
+    ])
+      expect(JSON.stringify(own)).not.toContain(secret)
+    expect(own.canAccept).toBe(false)
+  })
+
+  test('reconhecimento exige aceite nominal e prova durável da revisão, sem veto por desligamento posterior do operador', async () => {
+    const f = await reviewFixture(),
+      candidateId = await newUser()
+    const pending = await f.reviews.prepare(
+      actor(f.staffId),
+      {
+        profileId: f.profileId,
+        targetUserId: candidateId,
+        reason: 'recovery',
+        operation: 'recognize_guardianship',
+        expectedGuardianVersion: null,
+        permissions: ['read_progress', 'manage_consents', 'organize_activities'],
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, f.profileId),
+            eq(profileGuardians.userId, candidateId),
+          ),
+        ),
+    ).toHaveLength(0)
+    const decision = await reviewDecision(f, pending.caseId)
+    const reviewed = await f.reviews.decide(actor(f.staffId), decision, true)
+    expect(reviewed.state).toBe('awaiting_acceptance')
+    expect(
+      await repository.authorizeGuardian(candidateId, f.profileId, 'read_progress', now, false),
+    ).toBeNull()
+    const accept = {
+      caseId: pending.caseId,
+      expectedVersion: reviewed.version,
+      requestId: randomUUID(),
+    }
+    expect(
+      await rejectionOf(() => f.reviews.accept(actor(f.principalId), accept, true)),
+    ).toBeInstanceOf(ProfileNotFoundError)
+    expect((await f.reviews.own(actor(candidateId), pending.caseId)).canAccept).toBe(true)
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.staffId))
+    const accepted = await f.reviews.accept(actor(candidateId), accept, true)
+    expect(accepted).toMatchObject({ state: 'approved', version: 3, resultGuardianVersion: 1 })
+    expect(await f.reviews.accept(actor(candidateId), accept, true)).toEqual(accepted)
+    const guardian = await governanceGuardian(f.profileId, candidateId)
+    expect(guardian).toMatchObject({ activationBasis: 'verified_transfer', role: 'companion' })
+    const [proof] = await current()
+      .db.select()
+      .from(guardianAuthorities)
+      .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    expect(proof).toMatchObject({
+      method: 'manual_review',
+      policyVersion: 'guardian-review-v1',
+      evidenceRef: pending.caseId,
+      verifiedBy: f.staffId,
+    })
+    const nextId = await newUser()
+    const [next] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, nextId))
+    if (!next) throw new Error('Conta sintética seguinte ausente.')
+    const invitation = await invitationService().issue(
+      actor(candidateId),
+      {
+        profileId: f.profileId,
+        recipientEmail: next.email,
+        permissions: ['read_progress'],
+        replaces: null,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    if (!invitation.delivery) throw new Error('Convite nominal de teste ausente.')
+    await invitationService().accept(actor(nextId), invitation.delivery.token, randomUUID(), true)
+    expect(
+      await repository.authorizeGuardian(nextId, f.profileId, 'read_progress', now, false),
+    ).not.toBeNull()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ evidenceRef: randomUUID() })
+      .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    for (const userId of [candidateId, nextId])
+      expect(
+        await repository.authorizeGuardian(userId, f.profileId, 'read_progress', now, false),
+      ).toBeNull()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ evidenceRef: pending.caseId })
+      .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    expect(
+      await repository.authorizeGuardian(candidateId, f.profileId, 'read_progress', now, false),
+    ).not.toBeNull()
+    const later = new Date(now.getTime() + 8 * 86_400_000)
+    expect(
+      await new DrizzleFamilyRepository(current().db, randomUUID, () => later).authorizeGuardian(
+        candidateId,
+        f.profileId,
+        'read_progress',
+        later,
+        false,
+      ),
+    ).not.toBeNull()
+    await f.governance.leave(
+      actor(candidateId),
+      { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() },
+      true,
+    )
+    expect(
+      await rejectionOf(() => f.reviews.accept(actor(candidateId), accept, true)),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect((await governanceGuardian(f.profileId, candidateId)).state).toBe('revoked')
+  })
+
+  test('invalidação excepcional alcança descendentes depois da saída da origem, conserva o término histórico e não muda financeiro', async () => {
+    const f = await reviewFixture(),
+      thirdId = await newUser()
+    const [third] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, thirdId))
+    if (!third) throw new Error('Terceira conta de teste ausente.')
+    const invitation = await invitationService().issue(
+      actor(f.recipientId),
+      {
+        profileId: f.profileId,
+        recipientEmail: third.email,
+        permissions: ['organize_activities'],
+        replaces: null,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    if (!invitation.delivery) throw new Error('Convite de teste ausente.')
+    await invitationService().accept(actor(thirdId), invitation.delivery.token, randomUUID(), true)
+    const opened = [
+      await openStudySession(f.recipientId, f.profileId),
+      await openStudySession(thirdId, f.profileId),
+    ]
+    await f.governance.leave(
+      actor(f.principalId),
+      { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() },
+      true,
+    )
+    const before = await governanceGuardian(f.profileId, f.principalId)
+    const [profileBefore] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, f.profileId))
+    const [familyBefore] = await current()
+      .db.select()
+      .from(familyAccounts)
+      .where(eq(familyAccounts.id, f.family.id))
+    const later = new Date(now.getTime() + 1000),
+      service = reviewService(current().db, () => later)
+    const pending = await service.prepare(
+      actor(f.staffId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.principalId,
+        reason: 'dispute',
+        operation: 'invalidate_authority',
+        expectedGuardianVersion: 2,
+        permissions: [],
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const inspection = await service.inspect(actor(f.staffId), pending.caseId, true)
+    const command = {
+      caseId: pending.caseId,
+      expectedVersion: 1,
+      inspectionHash: inspection.inspectionHash,
+      decision: 'approve',
+      reviewConfirmed: true,
+      requestId: randomUUID(),
+    }
+    const completed = await service.decide(actor(f.staffId), command, true)
+    expect(completed).toMatchObject({ state: 'approved', resultGuardianVersion: 3 })
+    expect(await service.decide(actor(f.staffId), command, true)).toEqual(completed)
+    expect((await governanceGuardian(f.profileId, f.principalId)).endsAt).toEqual(before.endsAt)
+    for (const userId of [f.principalId, f.recipientId, thirdId]) {
+      expect((await governanceGuardian(f.profileId, userId)).state).toBe('revoked')
+      expect(
+        await repository.authorizeGuardian(userId, f.profileId, 'organize_activities', now, false),
+      ).toBeNull()
+    }
+    for (const study of opened) {
+      const [session] = await current()
+        .db.select()
+        .from(refreshTokenFamilies)
+        .where(eq(refreshTokenFamilies.id, study.claim.sessionId))
+      expect(session?.revokedAt).toEqual(later)
+    }
+    const [profileAfter] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, f.profileId))
+    const [familyAfter] = await current()
+      .db.select()
+      .from(familyAccounts)
+      .where(eq(familyAccounts.id, f.family.id))
+    expect(profileAfter).toEqual(profileBefore)
+    expect(familyAfter).toEqual(familyBefore)
+  })
+
+  test('recuperação própria conserva as permissões históricas e não aceita outro destinatário', async () => {
+    const f = await reviewFixture()
+    await f.governance.leave(
+      actor(f.recipientId),
+      { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() },
+      true,
+    )
+    const command = { profileId: f.profileId, expectedGuardianVersion: 2, requestId: randomUUID() }
+    expect(
+      await rejectionOf(() =>
+        f.reviews.recover(actor(f.recipientId), { ...command, targetUserId: f.principalId }, true),
+      ),
+    ).toBeInstanceOf(z.ZodError)
+    const pending = await f.reviews.recover(actor(f.recipientId), command, true)
+    expect([...pending.permissions].sort()).toEqual([...f.permissions].sort())
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('revoked')
+    const reviewed = await f.reviews.decide(
+      actor(f.staffId),
+      await reviewDecision(f, pending.caseId),
+      true,
+    )
+    await f.reviews.accept(
+      actor(f.recipientId),
+      { caseId: pending.caseId, expectedVersion: reviewed.version, requestId: randomUUID() },
+      true,
+    )
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+      state: 'active',
+      authorizationVersion: 3,
+    })
+  })
+
+  test('revisão excepcional reconfere papel, SID, conflito e fatos exibidos, sem aceitar maioridade ou nascimento desconhecido', async () => {
+    const f = await reviewFixture()
+    const pending = await f.reviews.dispute(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.recipientId,
+        operation: 'end_guardianship',
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const decision = await reviewDecision(f, pending.caseId)
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.staffId))
+    expect(
+      await rejectionOf(() => f.reviews.decide(actor(f.staffId), decision, true)),
+    ).toBeInstanceOf(ForbiddenError)
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, f.staffId))
+    await current()
+      .db.update(users)
+      .set({ role: 'admin', passwordSetAt: now })
+      .where(eq(users.id, f.principalId))
+    expect(
+      await rejectionOf(() => f.reviews.inspect(actor(f.principalId), pending.caseId, true)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      (await f.reviews.queue(actor(f.principalId), {})).cases.some(
+        ({ receipt }) => receipt.caseId === pending.caseId,
+      ),
+    ).toBe(false)
+    expect(
+      await rejectionOf(() =>
+        f.reviews.decide(actor(f.staffId), { ...decision, inspectionHash: 'f'.repeat(64) }, true),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    await closeParentSession(actor(f.staffId))
+    expect(
+      await rejectionOf(() => f.reviews.decide(actor(f.staffId), decision, true)),
+    ).toBeInstanceOf(UnauthorizedError)
+    const fresh = await parentSession(f.staffId)
+    parentSessions.set(f.staffId, fresh.sessionId)
+    for (const birthDate of [null, '2008-11-29']) {
+      await current()
+        .db.update(profiles)
+        .set({ birthDate, ageVersion: 2 })
+        .where(eq(profiles.id, f.profileId))
+      const next = await reviewDecision(f, pending.caseId)
+      expect(await rejectionOf(() => f.reviews.decide(actor(f.staffId), next, true))).toMatchObject(
+        { code: 'GUARDIAN_VERSION_CONFLICT' },
+      )
+    }
+    const decline = { ...(await reviewDecision(f, pending.caseId)), decision: 'decline' }
+    expect((await f.reviews.decide(actor(f.staffId), decline, true)).state).toBe('declined')
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+  })
+
+  test('duas decisões concorrentes do caso aplicam o efeito uma vez', async () => {
+    const f = await reviewFixture()
+    const pending = await f.reviews.dispute(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.recipientId,
+        operation: 'end_guardianship',
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const decision = await reviewDecision(f, pending.caseId)
+    const results = await Promise.allSettled([
+      f.reviews.decide(actor(f.staffId), decision, true),
+      f.reviews.decide(actor(f.staffId), { ...decision, requestId: randomUUID() }, true),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1)
+    expect((await governanceGuardian(f.profileId, f.recipientId)).authorizationVersion).toBe(2)
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          eq(auditLogs.targetId, pending.caseId),
+          eq(auditLogs.action, 'auth.guardian.review.approve'),
+        ),
+      )
+    expect(audit).toHaveLength(1)
+  })
+
+  test('caso excepcional vencido permanece histórico e não recebe decisão ou aceite tardio', async () => {
+    const f = await reviewFixture()
+    const pending = await f.reviews.dispute(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.recipientId,
+        operation: 'end_guardianship',
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const decision = await reviewDecision(f, pending.caseId)
+    const later = new Date(now.getTime() + 7 * 86_400_000 + 1)
+    const fresh = await parentSession(f.staffId, Math.floor(later.getTime() / 1000), later)
+    const service = reviewService(current().db, () => later)
+    expect(
+      await rejectionOf(() =>
+        service.decide({ ...actor(f.staffId), sessionId: fresh.sessionId }, decision, true),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect(
+      await rejectionOf(() =>
+        service.own({ ...actor(f.staffId), sessionId: fresh.sessionId }, pending.caseId),
+      ),
+    ).toBeInstanceOf(ProfileNotFoundError)
+    const inspection = await service.inspect(
+      { ...actor(f.staffId), sessionId: fresh.sessionId },
+      pending.caseId,
+      true,
+    )
+    expect(inspection.receipt.state).toBe('expired')
+    expect(inspection.canDecide).toBe(false)
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+    const candidateId = await newUser()
+    const recognition = await f.reviews.prepare(
+      actor(f.staffId),
+      {
+        profileId: f.profileId,
+        targetUserId: candidateId,
+        reason: 'recovery',
+        operation: 'recognize_guardianship',
+        expectedGuardianVersion: null,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const reviewed = await f.reviews.decide(
+      actor(f.staffId),
+      await reviewDecision(f, recognition.caseId),
+      true,
+    )
+    const candidateSession = await parentSession(
+      candidateId,
+      Math.floor(later.getTime() / 1000),
+      later,
+    )
+    const candidateActor = { ...actor(candidateId), sessionId: candidateSession.sessionId }
+    expect(
+      await rejectionOf(() =>
+        service.accept(
+          candidateActor,
+          {
+            caseId: recognition.caseId,
+            expectedVersion: reviewed.version,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect(await service.own(candidateActor, recognition.caseId)).toMatchObject({
+      receipt: { state: 'expired' },
+      canAccept: false,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, f.profileId),
+            eq(profileGuardians.userId, candidateId),
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('falha real de auditoria desfaz decisão excepcional, vínculos e sessões na mesma transação', async () => {
+    const f = await reviewFixture(),
+      study = await openStudySession(f.recipientId, f.profileId)
+    const pending = await f.reviews.dispute(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.recipientId,
+        operation: 'end_guardianship',
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const decision = await reviewDecision(f, pending.caseId)
+    await current().sql.unsafe(
+      `create function auth.guardian_case_audit_failure() returns trigger language plpgsql as $$ begin if NEW.action='auth.guardian.review.approve' then raise exception 'synthetic guardian case audit failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      'create trigger guardian_case_audit_failure before insert on auth.audit_logs for each row execute function auth.guardian_case_audit_failure()',
+    )
+    try {
+      expect(await databaseError(() => f.reviews.decide(actor(f.staffId), decision, true))).toBe(
+        'P0001',
+      )
+      expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+        state: 'active',
+        authorizationVersion: 1,
+      })
+      const [row] = await current()
+        .db.select()
+        .from(guardianReviewCases)
+        .where(eq(guardianReviewCases.id, pending.caseId))
+      expect(row).toMatchObject({ state: 'pending_review', reviewHash: null, version: 1 })
+      const [session] = await current()
+        .db.select()
+        .from(refreshTokenFamilies)
+        .where(eq(refreshTokenFamilies.id, study.claim.sessionId))
+      expect(session?.revokedAt).toBeNull()
+    } finally {
+      await current().sql.unsafe('drop trigger guardian_case_audit_failure on auth.audit_logs')
+      await current().sql.unsafe('drop function auth.guardian_case_audit_failure()')
+    }
+    expect((await f.reviews.decide(actor(f.staffId), decision, true)).state).toBe('approved')
+  })
 
   test('revogação em lote encerra só os estudos selecionados e usa cinco SQL com sessão própria preservada', async () => {
     const home = await household(),

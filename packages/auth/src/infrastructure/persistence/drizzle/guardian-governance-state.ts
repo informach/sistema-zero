@@ -221,7 +221,15 @@ export async function writeGuardianChange<T>(
     return result
   } catch (cause) {
     if (isSqlTransientFailure(cause)) throw new FamilyAuthorityUnavailableError()
-    if (isSqlConstraintFailure(cause, ['guardian_changes_pkey', 'guardian_changes_response_uq']))
+    if (
+      isSqlConstraintFailure(cause, [
+        'guardian_changes_pkey',
+        'guardian_changes_response_uq',
+        'guardian_review_cases_pkey',
+        'guardian_review_cases_review_nonce_uq',
+        'guardian_review_cases_accept_nonce_uq',
+      ])
+    )
       throw new GuardianVersionConflictError()
     throw cause
   }

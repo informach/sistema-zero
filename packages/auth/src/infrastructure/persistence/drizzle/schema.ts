@@ -1415,6 +1415,8 @@ export const guardianReviewCases = auth.table(
     origin: text('origin', { enum: ['guardian_dispute', 'self_recovery', 'staff'] }).notNull(),
     openedByUserId: uuid('opened_by_user_id').notNull(),
     openedBySessionId: uuid('opened_by_session_id').notNull(),
+    requesterAuthorityRef: uuid('requester_authority_ref'),
+    requesterGuardianVersion: integer('requester_guardian_version'),
     requestHash: text('request_hash').notNull(),
     subjectHash: text('subject_hash').notNull(),
     targetGuardianVersion: integer('target_guardian_version'),
@@ -1447,6 +1449,15 @@ export const guardianReviewCases = auth.table(
     effects: jsonb('effects').$type<readonly GuardianReviewEffect[]>().notNull().default([]),
   },
   (t): PgTableExtraConfigValue[] => [
+    foreignKey({
+      name: 'guardian_review_cases_requester_proof_fk',
+      columns: [t.requesterAuthorityRef, t.profileId, t.openedByUserId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
     foreignKey({
       name: 'guardian_review_cases_target_proof_fk',
       columns: [t.targetAuthorityRef, t.profileId, t.targetUserId],
@@ -1491,6 +1502,12 @@ export const guardianReviewCases = auth.table(
     check(
       'guardian_review_cases_state_ck',
       sql`${t.state} in ('pending_review','awaiting_acceptance','approved','declined')`,
+    ),
+    check(
+      'guardian_review_cases_requester_ck',
+      sql`
+      (${t.origin}='staff' and ${t.requesterAuthorityRef} is null and ${t.requesterGuardianVersion} is null)
+      or (${t.origin}<>'staff' and ${t.requesterAuthorityRef} is not null and ${t.requesterGuardianVersion} is not null and ${t.requesterGuardianVersion}>0)`,
     ),
     check(
       'guardian_review_cases_versions_ck',

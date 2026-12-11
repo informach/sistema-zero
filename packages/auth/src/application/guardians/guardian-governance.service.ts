@@ -1,4 +1,4 @@
-import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import {
   GuardianGovernanceQuerySchema,
   LeaveGuardianshipSchema,
@@ -7,6 +7,7 @@ import {
   WithdrawGuardianRemovalSchema,
 } from '@sistemazero/core/family-identity/guardian-governance'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { requireOwnRegularActor } from '../../domain/guardian-session/own-regular-session'
 import type { GuardianGovernanceRepository } from '../../domain/ports/guardian-governance-repository.port'
 import { ParentReauthenticationRequiredError } from '../../domain/study-access/errors'
 
@@ -47,9 +48,6 @@ export class GuardianGovernanceService {
     return actor
   }
   private actor(input: VerifiedActor) {
-    const actor = VerifiedActorSchema.parse(input)
-    if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
-      throw new ForbiddenError('Use sua própria sessão de responsável para esta alteração.')
-    return { userId: actor.actorId, sessionId: actor.sessionId }
+    return requireOwnRegularActor(input)
   }
 }

@@ -1,3 +1,4 @@
+import { GUARDIAN_REVIEW_POLICY } from '@sistemazero/core/family-identity/guardian-review'
 import { and, eq, gt, isNull, lte, or, type SQLWrapper, sql } from 'drizzle-orm'
 import { activeAccountPredicate } from './account-deletion-state'
 import { guardianAuthorities, profileGuardians, profiles } from './schema'
@@ -58,6 +59,34 @@ function initialDeclarationValid(authorityId: SQLWrapper, permissions: SQLWrappe
       and initial_proof.expires_at is not distinct from
         (case when initial_policy.canonical_body::jsonb #>> '{rules,validitySeconds}' is null then null
           else initial_decl.accepted_at + ((initial_policy.canonical_body::jsonb #>> '{rules,validitySeconds}')::integer * interval '1 second') end)
+  )`
+}
+
+/** Novas provas manuais exigem o recibo da revisão e do aceite, mesmo em uma cadeia. */
+function reviewedManualAuthorityValid(authorityId: SQLWrapper, permissions: SQLWrapper) {
+  return sql<boolean>`exists (
+    select 1 from auth.guardian_authorities reviewed_proof
+    where reviewed_proof.id=${authorityId} and reviewed_proof.method='manual_review'
+      and reviewed_proof.purpose='profile_guardianship' and reviewed_proof.verified_by is not null
+      and reviewed_proof.parent_authority_id is null
+      and (reviewed_proof.policy_version<>${GUARDIAN_REVIEW_POLICY} or exists (
+        select 1 from auth.guardian_review_cases reviewed_case
+        where reviewed_case.id=reviewed_proof.evidence_ref
+          and reviewed_case.profile_id=reviewed_proof.profile_id
+          and reviewed_case.target_user_id=reviewed_proof.user_id
+          and reviewed_case.operation='recognize_guardianship' and reviewed_case.state='approved'
+          and reviewed_case.result_authority_ref=reviewed_proof.id
+          and reviewed_case.review_decision='approve'
+          and reviewed_case.reviewed_by_user_id=reviewed_proof.verified_by
+          and reviewed_case.reviewed_by_session_id is not null and reviewed_case.inspection_hash is not null
+          and reviewed_case.review_hash is not null
+          and reviewed_case.accepted_by_user_id=reviewed_proof.user_id
+          and reviewed_case.accepted_by_session_id is not null and reviewed_case.acceptance_hash is not null
+          and reviewed_case.reviewed_at<=reviewed_case.accepted_at
+          and reviewed_case.accepted_at=reviewed_proof.assessed_at
+          and reviewed_proof.expires_at is null
+          and to_jsonb(${permissions}) <@ to_jsonb(reviewed_case.proposed_permissions)
+      ))
   )`
 }
 
@@ -133,8 +162,7 @@ export function guardianAuthorityMatchesActivation(
                 when 'parental_declaration' then ${initialDeclarationValid(sql`node.id`, profileGuardians.permissions)}
                 when 'legacy_owner_record' then node.purpose='preserve_existing_profile_administration'
                   and node.parent_authority_id is null
-                when 'manual_review' then node.purpose='profile_guardianship'
-                  and node.verified_by is not null and node.parent_authority_id is null
+                when 'manual_review' then ${reviewedManualAuthorityValid(sql`node.id`, profileGuardians.permissions)}
                 else false end)
           )
       )`,
@@ -143,6 +171,8 @@ export function guardianAuthorityMatchesActivation(
       eq(profileGuardians.activationBasis, 'verified_transfer'),
       eq(guardianAuthorities.method, 'manual_review'),
       eq(guardianAuthorities.purpose, 'profile_guardianship'),
+      reviewedManualAuthorityValid(sql`auth.guardian_authorities.id`, profileGuardians.permissions),
+      sql`(${guardianAuthorities.policyVersion}<>${GUARDIAN_REVIEW_POLICY} or ${profileGuardians.acceptedAt}=${guardianAuthorities.assessedAt})`,
     ),
     and(
       eq(profileGuardians.activationBasis, 'accepted_creation_declaration'),
