@@ -128,6 +128,7 @@ export const ptBR: Record<string, string> = {
   'projects.newModal.way.blocks.hint': 'Monte com blocos e veja o código que eles viram.',
   'projects.newModal.way.code': 'Com código',
   'projects.newModal.way.code.hint': 'Escreva o código, com arquivos, materiais e o Zappy.',
+  'projects.newModal.steps': 'Passos para criar',
   'projects.newModal.start': 'Ponto de partida',
   'pyblocks.header': 'Arquivo e partes do programa',
   'pyblocks.file': 'Arquivo Python',

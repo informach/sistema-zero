@@ -121,6 +121,7 @@ export const en: Record<string, string> = {
   'projects.newModal.way.blocks.hint': 'Build with blocks and see the code they become.',
   'projects.newModal.way.code': 'With code',
   'projects.newModal.way.code.hint': 'Write the code, with files, assets and Zappy.',
+  'projects.newModal.steps': 'Steps to create',
   'projects.newModal.start': 'Starting point',
   'pyblocks.header': 'File and program parts',
   'pyblocks.file': 'Python file',

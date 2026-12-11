@@ -1,4 +1,5 @@
 import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Button, cn, Modal } from '#ui'
@@ -195,6 +196,7 @@ export function NewProjectModal({
   extensionPresentation,
 }: NewProjectModalProps): JSX.Element | null {
   const t = useT()
+  const arquiteto = useCreatorPresentation()?.band === 'arquiteto'
   const [name, setName] = useState(defaultName)
   const [language, setLanguage] = useState<Language | null>(null)
   const [way, setWay] = useState<Way>('blocks')
@@ -307,6 +309,20 @@ export function NewProjectModal({
     (language === 'python'
       ? pythonEnvironments.some(({ kind }) => kind === 'pro')
       : javascriptAvailable && templates.length > 0)
+  // Os passos numerados no alto (proposta visual do Arquiteto, 11/12/2026, prancha G2): só a faixa
+  // Arquiteto, que tem as três escolhas (linguagem, blocos ou código, ponto de partida).
+  const passos = arquiteto
+    ? [
+        ...(javascriptAvailable && pythonOffered
+          ? [{ id: 'language', label: t('projects.newModal.language'), done: language !== null }]
+          : []),
+        ...(codeOffered || language === null
+          ? [{ id: 'way', label: t('projects.newModal.way'), done: language !== null }]
+          : []),
+        { id: 'start', label: t('projects.newModal.start'), done: false },
+      ]
+    : []
+  const passoAtual = passos.find((passo) => !passo.done)?.id
 
   const submit = async () => {
     // Guard também aqui: o Enter no input chama submit() sem passar pelo botão.
@@ -414,6 +430,26 @@ export function NewProjectModal({
         </>
       }
     >
+      {passos.length > 1 ? (
+        <ol
+          aria-label={t('projects.newModal.steps')}
+          className="mb-4 flex list-none flex-wrap items-center gap-2 p-0"
+        >
+          {passos.map((passo, index) => (
+            <li
+              key={passo.id}
+              aria-current={passo.id === passoAtual ? 'step' : undefined}
+              className={
+                passo.id === passoAtual
+                  ? 'rounded-lg bg-sz-accent px-2.5 py-1 font-bold text-white text-xs'
+                  : 'rounded-lg bg-sz-accent/15 px-2.5 py-1 font-bold text-sz-accent text-xs'
+              }
+            >
+              {index + 1} {passo.label}
+            </li>
+          ))}
+        </ol>
+      ) : null}
       <label className="block text-sm text-sz-fg-soft" htmlFor="sz-new-project-name">
         {t('projects.newModal.nameLabel')}
       </label>
