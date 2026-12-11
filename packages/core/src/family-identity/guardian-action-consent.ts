@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { InstantSchema, VersionSchema } from '../contracts'
+import { InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
 /** Recibo nominal de uma ação específica; o registro da ação prende alvo e conteúdo. */
@@ -11,7 +11,11 @@ export const GuardianActionConsentSchema = z
       authorizationVersion: VersionSchema,
       authorityRef: IdentityUuidSchema,
       approval: z
-        .strictObject({ sessionId: IdentityUuidSchema, consentedAt: InstantSchema })
+        .strictObject({
+          sessionId: IdentityUuidSchema,
+          consentedAt: InstantSchema,
+          scopeHash: Sha256Schema,
+        })
         .nullable(),
     }),
   )
@@ -35,6 +39,17 @@ export type GuardianActionConsent = z.infer<typeof GuardianActionConsentSchema>
 
 export function guardianActionConsentComplete(parties: GuardianActionConsent) {
   return parties.length > 0 && parties.every((party) => party.approval !== null)
+}
+
+/** Uma pessoa pode confirmar as relações dos dois perfis na mesma ação explícita. */
+export function guardianActionConsentSummary(parties: GuardianActionConsent, userId?: string) {
+  const users = new Map<string, boolean>()
+  let canConfirm = false
+  for (const party of parties) {
+    users.set(party.userId, (users.get(party.userId) ?? true) && party.approval !== null)
+    if (party.userId === userId && party.approval === null) canConfirm = true
+  }
+  return { required: users.size, confirmed: [...users.values()].filter(Boolean).length, canConfirm }
 }
 
 /** Mudanças da relação/prova nunca ratificam um aceite capturado anteriormente. */

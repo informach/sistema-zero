@@ -266,6 +266,11 @@ export class ProfileMergeService {
     command: ProfileMergeConsentCommand,
   ): Promise<ProfileMergeView> {
     const current = await this.deps.repository.read(actor, runId)
+    if (current.consent) {
+      const view = await this.deps.repository.consent(actor, runId, command, { respond: true })
+      if (view.state === 'consented') this.kick(runId)
+      return view
+    }
     const target = await this.organizes(actor, current.target.profileId)
     if (!target)
       throw new ProfileMergeConsentMismatchError(
@@ -280,7 +285,7 @@ export class ProfileMergeService {
         'Você não organiza mais as atividades do perfil que veio da escola.',
       )
     const view = await this.deps.repository.consent(actor, runId, command, { target, source })
-    this.kick(runId)
+    if (view.state === 'consented') this.kick(runId)
     return view
   }
 

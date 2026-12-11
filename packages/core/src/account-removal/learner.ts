@@ -1,21 +1,28 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
-import {
-  GuardianActionConsentSchema,
-  guardianActionConsentComplete,
-} from '../family-identity/guardian-action-consent'
 import { IdentityUuidSchema } from '../identity'
 import { sha256Hex } from '../security'
 import { LEARNER_REMOVAL_GRACE_MS, LearnerRemovalTargetSchema } from './learner-view'
 
 export * from './learner-view'
 
+/** Alvo e ação imutáveis que cada responsável efetivamente conferiu. */
+export function learnerRemovalConsentScopeHash(operationId: string, profileId: string) {
+  return sha256Hex(
+    JSON.stringify({
+      purpose: 'learner_removal_consent_scope_v1',
+      operationId: IdentityUuidSchema.parse(operationId),
+      profileId: IdentityUuidSchema.parse(profileId),
+    }),
+  )
+}
+
 /**
  * Exclusão definitiva do perfil da criança (proposta Família, decisão de 06/12/2026; plano em
  * `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`).
  *
  * - Um responsável com gestão de consentimentos propõe, com login recente, no Família.
- * - Cada responsável afetado confirma na própria conta. O perfil é bloqueado no último aceite;
+ * - Todos os responsáveis afetados confirmam na própria conta. O último aceite bloqueia o perfil;
  *   os dados só são apagados depois de 7 dias, e até lá a
  *   família cancela.
  * - Some tudo da criança (progresso, criações, publicações, Arquipélago, relatos). Fica só o
@@ -39,27 +46,10 @@ export const LearnerRemovalConfirmationRecordSchema = z
     author: z
       .strictObject({ kind: z.literal('adult_learner'), ownershipVersion: VersionSchema })
       .optional(),
-    /** Ausente nos recibos legados e na exclusão própria do titular adulto. */
-    guardians: GuardianActionConsentSchema.optional(),
   })
   .superRefine((record, ctx) => {
     if (Date.parse(record.eraseAfter) !== Date.parse(record.requestedAt) + LEARNER_REMOVAL_GRACE_MS)
       ctx.addIssue({ code: 'custom', message: 'O prazo para desistir é de 7 dias.' })
-    if (
-      (record.author && record.guardians) ||
-      record.guardians?.some(
-        (party) =>
-          party.profileId !== record.target.profileId ||
-          (party.approval &&
-            Date.parse(party.approval.consentedAt) > Date.parse(record.eraseAfter)),
-      )
-    )
-      ctx.addIssue({
-        code: 'custom',
-        message: 'Concordância incompatível com o perfil, a autoria ou o prazo.',
-      })
-    if (record.guardians && !record.guardians.some((party) => party.userId === record.requestedBy))
-      ctx.addIssue({ code: 'custom', message: 'O solicitante precisa participar da concordância.' })
   })
   .readonly()
 export type LearnerRemovalConfirmationRecord = z.infer<
@@ -115,15 +105,7 @@ export const LearnerRemovalPurposeSchema = z
         (confirmation.record.operationId !== frame.request.operationId ||
           confirmation.record.target.profileId !== frame.request.target.profileId ||
           Date.parse(confirmation.record.eraseAfter) > checked ||
-          learnerRemovalPurposeHash(confirmation.record) !== confirmation.purposeHash ||
-          (confirmation.record.guardians &&
-            (!guardianActionConsentComplete(confirmation.record.guardians) ||
-              confirmation.record.guardians.some(
-                (party) =>
-                  party.approval &&
-                  Date.parse(party.approval.consentedAt) >
-                    Date.parse(confirmation.record.requestedAt),
-              )))))
+          learnerRemovalPurposeHash(confirmation.record) !== confirmation.purposeHash))
     )
       ctx.addIssue({
         code: 'custom',

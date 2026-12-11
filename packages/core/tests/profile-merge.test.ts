@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   PROFILE_MERGE_LIVE_STATES,
   PROFILE_MERGE_STEPS,
+  type ProfileMergeChoices,
   ProfileMergePairSchema,
   type ProfileMergePeerApplyRequest,
   type ProfileMergePeerPreview,
@@ -12,6 +13,7 @@ import {
   profileMergeChoicesHash,
   profileMergeChoicesOf,
   profileMergeConsentHash,
+  profileMergeConsentScopeHash,
   profileMergeItemPeer,
   profileMergePeerReceiptHash,
   profileMergePeerReceiptMatches,
@@ -28,6 +30,39 @@ const ACTOR = '44444444-4444-4444-8444-444444444444'
 const SESSION = '55555555-5555-4555-8555-555555555555'
 const pair = { sourceProfileId: S, targetProfileId: F }
 const now = new Date('2026-12-08T12:00:00.000Z')
+
+test('cada concordância permanece vinculada à ação, aos perfis, à prévia e às escolhas conferidas', () => {
+  const choices: ProfileMergeChoices = { 'members:lesson:aula-1': 'school' }
+  const scope = { runId: RUN, pair, previewHash: 'a'.repeat(64), choices }
+  const record = {
+    ...scope,
+    origin: 'linked_archived',
+    actorId: ACTOR,
+    sessionId: SESSION,
+    consentedAt: now.toISOString(),
+    guardians: [
+      {
+        profileId: F,
+        userId: ACTOR,
+        authorityRef: S,
+        authorizationVersion: 1,
+        approval: {
+          sessionId: SESSION,
+          consentedAt: now.toISOString(),
+          scopeHash: profileMergeConsentScopeHash(scope),
+        },
+      },
+    ],
+  }
+  expect(profileMergeConsentHash(record)).toMatch(/^[a-f0-9]{64}$/)
+  for (const changed of [
+    { ...record, runId: SESSION },
+    { ...record, pair: { sourceProfileId: F, targetProfileId: S } },
+    { ...record, previewHash: 'b'.repeat(64) },
+    { ...record, choices: { 'members:lesson:aula-1': 'family' } },
+  ])
+    expect(() => profileMergeConsentHash(changed)).toThrow()
+})
 
 function preview(over: Partial<ProfileMergePeerPreview> = {}): ProfileMergePeerPreview {
   return {

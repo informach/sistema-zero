@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { learnerRemovalPurposeHash } from '@sistemazero/core/account-removal/learner'
 import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { eq } from 'drizzle-orm'
 import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
@@ -88,6 +89,29 @@ describe.skipIf(!url)('concordância dos responsáveis afetados pela exclusão',
     expect(confirmed.state).toBe('scheduled')
     const [archived] = await s.db.select().from(profiles).where(eq(profiles.id, s.child.id))
     expect(archived?.status).toBe('archived')
+    const eraseAfter = confirmed.eraseAfter
+    if (!eraseAfter) throw new Error('Último aceite precisa iniciar o prazo real.')
+    const worker = new DrizzleLearnerRemovalRepository(
+      s.db,
+      () => new Date(Date.parse(eraseAfter) + 1000),
+    )
+    const purpose = await worker.purpose({
+      purpose: 'learner_removal_purpose_v1',
+      operationId: s.operationId,
+      target: { kind: 'learner_profile', profileId: s.child.id },
+    })
+    if (!purpose.confirmation)
+      throw new Error('O propósito confirmado precisa existir após o prazo.')
+    expect(Object.keys(purpose.confirmation.record).sort()).toEqual([
+      'eraseAfter',
+      'operationId',
+      'requestedAt',
+      'requestedBy',
+      'target',
+    ])
+    expect(purpose.confirmation.purposeHash).toBe(
+      learnerRemovalPurposeHash(purpose.confirmation.record),
+    )
   })
 
   test('responsável companheiro pode propor, sem retirar a confirmação do outro', async () => {

@@ -152,9 +152,7 @@ test('quem já confirmou aguarda os outros e não recebe um botão para criar ou
   )
   open()
   await screen.findByText('Você já confirmou este pedido.')
-  expect(screen.queryByRole('button', { name: 'Excluir o perfil', exact: true }) === null).toBe(
-    true,
-  )
+  expect(screen.queryByRole('button', { name: 'Excluir o perfil' }) === null).toBe(true)
   expect(screen.queryByRole('button', { name: 'Conferir e confirmar a exclusão' }) === null).toBe(
     true,
   )

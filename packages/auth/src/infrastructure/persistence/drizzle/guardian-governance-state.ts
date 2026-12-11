@@ -1,6 +1,7 @@
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { GuardianGovernanceReceiptSchema } from '@sistemazero/core/family-identity/guardian-governance'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import {
   FamilyAuthorityUnavailableError,
@@ -40,6 +41,16 @@ export type GuardianCommandContext = {
   now(): Date
   narrow(until: Date | null): void
   budget(): Promise<void>
+}
+export type GuardianProfilesContext = Omit<GuardianCommandContext, 'profileId' | 'guardians'> & {
+  guardiansByProfile: Map<string, Map<string, GovernanceGuardian>>
+  profileStates: Map<string, string>
+}
+export type GuardianProfileSelection = {
+  profileIds: readonly string[]
+  parties: readonly string[]
+  /** Cercas da escola precedem as linhas dos perfis, como no resgate de bilhetes. */
+  beforeProfiles?: (tx: GuardianTransaction, budget: () => Promise<void>) => Promise<void>
 }
 
 /** Um único lote factual, sem consulta remota nem uma leitura por responsável. */
@@ -137,17 +148,22 @@ export function governanceReceipt(row: GuardianChangeRow, now: Date) {
 
 async function activeGuardianIds(
   tx: GuardianTransaction,
-  profileId: string,
+  profileIds: readonly string[],
   budget: () => Promise<void>,
 ) {
   await budget()
   const rows = await tx
     .select({ userId: profileGuardians.userId })
     .from(profileGuardians)
-    .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.state, 'active')))
+    .where(
+      and(
+        inArray(profileGuardians.profileId, [...profileIds]),
+        eq(profileGuardians.state, 'active'),
+      ),
+    )
     .orderBy(asc(profileGuardians.userId))
-    .limit(101)
-  if (rows.length > 100) throw new FamilyAuthorityUnavailableError()
+    .limit(profileIds.length * 100 + 1)
+  if (rows.length > profileIds.length * 100) throw new FamilyAuthorityUnavailableError()
   return rows.map((row) => row.userId)
 }
 
@@ -161,6 +177,88 @@ export async function writeGuardianChange<T>(
     budget: () => Promise<void>,
   ) => Promise<{ profileId: string; parties: readonly string[] }>,
   execute: (tx: GuardianTransaction, context: GuardianCommandContext) => Promise<T>,
+  profileStates: readonly ('active' | 'archived')[] = ['active'],
+) {
+  return writeGuardianProfiles(
+    db,
+    clock,
+    actor,
+    async (tx, budget) => {
+      const selected = await resolve(tx, budget)
+      return { profileIds: [selected.profileId], parties: selected.parties }
+    },
+    async (tx, context) => {
+      const first = context.guardiansByProfile.entries().next().value
+      if (!first) throw new ProfileNotFoundError()
+      const [profileId, guardians] = first
+      return execute(tx, { ...context, profileId, guardians })
+    },
+    profileStates,
+  )
+}
+
+/** A mesma cerca nominal e janela original para uma ação que afeta um ou dois perfis. */
+export async function writeGuardianProfiles<T>(
+  db: Database,
+  clock: () => Date,
+  actor: RegularSessionActor,
+  resolve: (
+    tx: GuardianTransaction,
+    budget: () => Promise<void>,
+  ) => Promise<GuardianProfileSelection>,
+  execute: (tx: GuardianTransaction, context: GuardianProfilesContext) => Promise<T>,
+  profileStates: readonly ('active' | 'archived')[] = ['active'],
+) {
+  return writeGuardianProfileState(
+    db,
+    clock,
+    async (tx, budget) => {
+      const selected = await resolve(tx, budget)
+      return { ...selected, parties: [actor.userId, ...selected.parties] }
+    },
+    async (tx, context) => {
+      await context.budget()
+      await tx
+        .select({ id: refreshTokenFamilies.id })
+        .from(refreshTokenFamilies)
+        .where(
+          and(
+            eq(refreshTokenFamilies.id, actor.sessionId),
+            eq(refreshTokenFamilies.userId, actor.userId),
+          ),
+        )
+        .for('update')
+      await context.budget()
+      const now = context.now(),
+        session = await readCurrentRegularSession(tx, { actor }, now)
+      if (
+        !session ||
+        session.app === 'escola' ||
+        (session.authenticatedAt && session.authenticatedAt > now)
+      )
+        throw new UnauthorizedError('Entre novamente na sua conta.')
+      if (!session.authenticatedAt) throw new ParentReauthenticationRequiredError()
+      const recentUntil = new Date(
+        session.authenticatedAt.getTime() + PARENT_AUTH_MAX_AGE_SECONDS * 1000,
+      )
+      if (recentUntil <= now) throw new ParentReauthenticationRequiredError()
+      context.narrow(session.expiresAt)
+      context.narrow(recentUntil)
+      return execute(tx, context)
+    },
+    profileStates,
+  )
+}
+
+/** Mecânica transacional comum. O chamador valida a sessão própria ou o recibo já confirmado. */
+export async function writeGuardianProfileState<T>(
+  db: Database,
+  clock: () => Date,
+  resolve: (
+    tx: GuardianTransaction,
+    budget: () => Promise<void>,
+  ) => Promise<GuardianProfileSelection>,
+  execute: (tx: GuardianTransaction, context: GuardianProfilesContext) => Promise<T>,
   profileStates: readonly ('active' | 'archived')[] = ['active'],
 ) {
   const window = createAuthorityWindow({
@@ -178,57 +276,33 @@ export async function writeGuardianChange<T>(
       }
       await budget()
       const selected = await resolve(tx, budget)
-      const original = await activeGuardianIds(tx, selected.profileId, budget)
-      const accounts = new Set([actor.userId, ...selected.parties, ...original])
+      const profileIds = [
+        ...new Set(selected.profileIds.map((id) => IdentityUuidSchema.parse(id))),
+      ].sort()
+      if (!profileIds.length || profileIds.length > 2) throw new FamilyAuthorityUnavailableError()
+      const original = await activeGuardianIds(tx, profileIds, budget)
+      const accounts = new Set([...selected.parties, ...original])
       await lockAccountIdentities(tx, [...accounts], budget)
+      if (selected.beforeProfiles) await selected.beforeProfiles(tx, budget)
       await budget()
-      const [profile] = await tx
-        .select({ id: profiles.id })
+      const lockedProfiles = await tx
+        .select({ id: profiles.id, status: profiles.status })
         .from(profiles)
-        .where(
-          and(eq(profiles.id, selected.profileId), inArray(profiles.status, [...profileStates])),
-        )
+        .where(and(inArray(profiles.id, profileIds), inArray(profiles.status, [...profileStates])))
+        .orderBy(asc(profiles.id))
         .for('update')
-      if (!profile) throw new ProfileNotFoundError()
-      const currentIds = await activeGuardianIds(tx, profile.id, budget)
+      if (lockedProfiles.length !== profileIds.length) throw new ProfileNotFoundError()
+      const currentIds = await activeGuardianIds(tx, profileIds, budget)
       if (currentIds.some((id) => !accounts.has(id))) throw new FamilyAuthorityUnavailableError()
-      await budget()
-      await tx
-        .select({ id: refreshTokenFamilies.id })
-        .from(refreshTokenFamilies)
-        .where(
-          and(
-            eq(refreshTokenFamilies.id, actor.sessionId),
-            eq(refreshTokenFamilies.userId, actor.userId),
-          ),
+      const guardiansByProfile = new Map<string, Map<string, GovernanceGuardian>>()
+      for (const profileId of profileIds)
+        guardiansByProfile.set(
+          profileId,
+          await readGovernanceGuardiansOn(tx, profileId, window.current(), budget, profileStates),
         )
-        .for('update')
-      await budget()
-      const now = window.current()
-      const session = await readCurrentRegularSession(tx, { actor }, now)
-      if (
-        !session ||
-        session.app === 'escola' ||
-        (session.authenticatedAt && session.authenticatedAt > now)
-      )
-        throw new UnauthorizedError('Entre novamente na sua conta.')
-      if (!session.authenticatedAt) throw new ParentReauthenticationRequiredError()
-      const recentUntil = new Date(
-        session.authenticatedAt.getTime() + PARENT_AUTH_MAX_AGE_SECONDS * 1000,
-      )
-      if (recentUntil <= now) throw new ParentReauthenticationRequiredError()
-      window.narrow(session.expiresAt)
-      window.narrow(recentUntil)
-      const guardians = await readGovernanceGuardiansOn(
-        tx,
-        profile.id,
-        window.current(),
-        budget,
-        profileStates,
-      )
       const value = await execute(tx, {
-        profileId: profile.id,
-        guardians,
+        guardiansByProfile,
+        profileStates: new Map(lockedProfiles.map((profile) => [profile.id, profile.status])),
         now: window.current,
         narrow: window.narrow,
         budget,

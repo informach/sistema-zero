@@ -3,6 +3,7 @@ import { LearnerRemovalViewSchema } from '../src/account-removal/learner-view'
 import {
   GuardianActionConsentSchema,
   guardianActionConsentComplete,
+  guardianActionConsentSummary,
   guardianActionRosterMatches,
 } from '../src/family-identity/guardian-action-consent'
 
@@ -14,10 +15,28 @@ const at = '2026-12-11T12:00:00.000Z'
 const party = { profileId, userId, authorityRef, authorizationVersion: 1, approval: null }
 
 describe('recibo de concordância específico da ação', () => {
+  test('a mesma pessoa afetada nos dois perfis conta uma vez e precisa confirmar as duas relações', () => {
+    const approval = { sessionId, consentedAt: at, scopeHash: 'a'.repeat(64) }
+    const pending = GuardianActionConsentSchema.parse([
+      { ...party, approval },
+      { ...party, profileId: sessionId },
+    ])
+    expect(guardianActionConsentSummary(pending, userId)).toEqual({
+      required: 1,
+      confirmed: 0,
+      canConfirm: true,
+    })
+    const complete = GuardianActionConsentSchema.parse(pending.map((row) => ({ ...row, approval })))
+    expect(guardianActionConsentSummary(complete, userId)).toEqual({
+      required: 1,
+      confirmed: 1,
+      canConfirm: false,
+    })
+  })
   test('cada relação afetada precisa confirmar e permanece presa à prova/versão', () => {
     const pending = GuardianActionConsentSchema.parse([party])
     const approved = GuardianActionConsentSchema.parse([
-      { ...party, approval: { sessionId, consentedAt: at } },
+      { ...party, approval: { sessionId, consentedAt: at, scopeHash: 'a'.repeat(64) } },
     ])
     expect(guardianActionConsentComplete(pending)).toBe(false)
     expect(guardianActionConsentComplete(approved)).toBe(true)

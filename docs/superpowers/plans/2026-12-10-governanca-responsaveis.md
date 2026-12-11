@@ -167,8 +167,8 @@ antigo do agendamento também passou; a reprodução anterior havia falhado na i
 F08/F17 seguem isolados, sem migrations aplicadas em staging. Continuam necessários a composição
 completa de autonomia/dependência, os leitores e o encerramento das fontes por idade, a ponte de
 experiência mantendo o perfil histórico e a revisão dos fluxos destrutivos. A regra de exclusão
-definitiva/união de perfis com outros responsáveis afetados foi submetida ao usuário e aguarda
-resposta; não confundir com a concordância bilateral já aprovada para retirada de responsável.
+definitiva/união de perfis com outros responsáveis afetados foi aprovada pelo usuário em seguida,
+como registrado abaixo; é distinta da concordância bilateral para retirada de responsável.
 
 Decisão posterior do usuário: exclusão definitiva ou união de perfis exige confirmação explícita
 dos responsáveis afetados; equipe apenas em disputa ou recuperação. O requisito está aprovado.
@@ -190,3 +190,44 @@ o legado e o par novo conserva sua CHECK/índice; sem atualização de dados ou 
 Focais27/80 em três arquivos passaram. O workflow isolado agora qualifica também Members,
 chaves do Multiplayer, migrations no PostgreSQL18 e tipos Kids. Exige recibo remoto novo.
 F08/F17 e o consentimento destrutivo continuam incompletos e não podem ser publicados.
+
+## Concordância destrutiva: implementação e provas em andamento
+
+A árvore6b86554c38 integrou a migration aplicada do Multiplayer e passou os13jobs isolados.
+A prova de exclusão em bef8b4b02b/48790618548 reproduziu quatro falhas: arquivo imediato,
+restrição ao principal, falta de nova concordância após mudança de guarda e ausência de
+conferência dos demais signatários. A coleta passou a usar estadoawaiting_consents: o perfil
+fica ativo, e os sete dias só começam no último aceite. A resposta pública pendente não traz
+data de apagamento. Cada pessoa usa a própria sessão recente; a exclusão própria do titular
+adulto segue independente. A interface permite conferir o mesmo pedido, sem inventar nonce novo.
+
+A etapa c56fc2ae5b/48794360040 aprovou SQL471/3135, borda37/537, Admin32/241 e navegador.
+Preparação do banco de authority levou4592.565ms e a de consensus624.522ms. A rodada anterior
+62c747e871 parou antes dos casos de authority ao ultrapassar5s de preparação. O prazo de
+preparação foi separado do dos testes; os comandos conservam a janela transacional original2s.
+O job de tipos Família reprovou uma opçãoexact de Testing Library, retirada na etapa seguinte;
+essa etapa não é qualificação integral verde.
+
+69d69fe888/48795019277 reproduziu três falhas da junção: primeiro aceite liberava a fila,
+outro afetado não podia conferir a prévia e nova guarda não bloqueava a cerca. O backend novo
+guarda aceites parciais em pending_consent, sem marcar consentimento final. Todos conferem a
+mesma prévia e escolhas, com hash específico da ação em cada recibo. As relações, versões e
+provas são relidas antes da cerca, do vínculo e do propósito de aplicação; perda de escopo
+aciona a volta existente. A volta continua possível após perda de autoridade, para restaurar
+os dados pelos recibos reais. O trabalhador não exige que os signatários continuem conectados.
+
+Os comandos compartilham contas → cercas da escola, quando aplicáveis → perfis → sessão/ação,
+com ordenação, limite de um ou dois perfis e prazo físico original2s. Exclusão e junção não
+podem iniciar efeitos concorrentes sobre o mesmo perfil. O leitor usa snapshot e orçamento
+físico, e encerra a autorização por idade/prova. Contratos portáteis da junção foram separados
+dos hashes de servidor para a interface poder validar respostas sem importar crypto do Node.
+
+O ledger parental de exclusão fica privado no Auth em parental_consent. O propósito que os
+pares recebem conserva o formato/hash parental anterior; eles não precisam dos SIDs e provas
+de cada responsável. As migrations0068–0070 foram geradas oficialmente e permanecem isoladas,
+sem aplicação em staging. Não houve renumeração manual nem aceite fictício do legado.
+
+Prova local atual37/125 em quatro arquivos passou. A árvore nova precisa de SQL e tipos remotos.
+Ainda falta terminar a interface/descoberta das concordâncias da junção, atualizar as fixtures
+legadas com sessões/provas reais, conferir exceções nominais da equipe e concluir F08, além
+dos gates globais, integração e staging. Nada deste bloco declara a revisão integral concluída.

@@ -12,6 +12,7 @@ import {
   type LearnerRemovalView,
   LearnerRemovalViewSchema,
   learnerRemovalCancelable,
+  learnerRemovalConsentScopeHash,
   learnerRemovalFinalizable,
   learnerRemovalPeerReceiptMatches,
   learnerRemovalPurposeHash,
@@ -19,7 +20,9 @@ import {
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import {
   type GuardianActionConsent,
+  GuardianActionConsentSchema,
   guardianActionConsentComplete,
+  guardianActionConsentSummary,
   guardianActionRosterMatches,
 } from '@sistemazero/core/family-identity/guardian-action-consent'
 import { UnauthorizedError } from '@sistemazero/core/http'
@@ -49,13 +52,13 @@ import {
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import { adultLearnerOwnerPredicate } from './adult-learner-study-state'
 import type { Database } from './db'
+import { guardianActionRoster } from './guardian-action-state'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
 import {
   currentGuardianAuthorityPredicate,
   guardianAuthorityDeadline,
 } from './guardian-authority-state'
 import {
-  type GovernanceGuardian,
   type GuardianCommandContext,
   readCurrentGuardiansOn,
   writeGuardianChange,
@@ -141,19 +144,35 @@ function removalConfirmation(row: Row): LearnerRemovalConfirmationRecord | null 
   return parsed.data
 }
 
-function removalGuardianRoster(
-  profileId: string,
-  guardians: Map<string, GovernanceGuardian>,
-): GuardianActionConsent {
-  return [...guardians]
-    .map(([userId, guardian]) => ({
-      profileId,
-      userId,
-      authorizationVersion: guardian.row.authorizationVersion,
-      authorityRef: guardian.row.authorityDecisionRef,
-      approval: null,
-    }))
-    .sort((a, b) => (a.userId < b.userId ? -1 : a.userId > b.userId ? 1 : 0))
+function parentalRemovalConsent(
+  row: Row,
+): { valid: true; parties: GuardianActionConsent | null } | { valid: false } {
+  if (row.parentalConsent === null) return { valid: true, parties: null }
+  const parsed = GuardianActionConsentSchema.safeParse(row.parentalConsent)
+  if (!parsed.success || parsed.data.length > 100 || row.confirmationRecord.author)
+    return { valid: false }
+  const scopeHash = learnerRemovalConsentScopeHash(row.id, row.profileId)
+  const finalizedScope = ['scheduled', 'erasing', 'review', 'finalized'].includes(row.state)
+  if (
+    !parsed.data.some((party) => party.userId === row.requestedBy) ||
+    parsed.data.some(
+      (party) =>
+        party.profileId !== row.profileId ||
+        (party.approval &&
+          (party.approval.scopeHash !== scopeHash ||
+            Date.parse(party.approval.consentedAt) > row.eraseAfter.getTime() ||
+            (finalizedScope &&
+              Date.parse(party.approval.consentedAt) > row.requestedAt.getTime()))),
+    )
+  )
+    return { valid: false }
+  return { valid: true, parties: parsed.data }
+}
+
+function pendingRemovalConsentView(row: Row, userId?: string) {
+  const consent = parentalRemovalConsent(row)
+  if (!consent.valid || !consent.parties) throw new LearnerRemovalPurposeUnavailableError()
+  return guardianActionConsentSummary(consent.parties, userId)
 }
 
 function requireRemovalGuardian(context: GuardianCommandContext, userId: string, manages = false) {
@@ -171,6 +190,9 @@ function requireRemovalGuardian(context: GuardianCommandContext, userId: string,
 async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Date) {
   const confirmation = removalConfirmation(row)
   if (!confirmation)
+    return { allowed: false, until: null, canRestore: false, reason: 'invalid_confirmation' }
+  const consent = parentalRemovalConsent(row)
+  if (!consent.valid)
     return { allowed: false, until: null, canRestore: false, reason: 'invalid_confirmation' }
   if (confirmation.author) {
     // Depois da confirmação, bloquear o login não cancela o pedido já registrado. Recuperação
@@ -190,17 +212,17 @@ async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Dat
     return { allowed: Boolean(owner), until: null, canRestore: false, reason: 'ownership_changed' }
   }
   const guardians = await readCurrentGuardiansOn(tx, row.profileId, now, ['active', 'archived'])
-  const current = removalGuardianRoster(row.profileId, guardians)
-  const agreed = confirmation.guardians
-    ? guardianActionConsentComplete(confirmation.guardians) &&
-      guardianActionRosterMatches(confirmation.guardians, current)
+  const current = guardianActionRoster(row.profileId, guardians)
+  const agreed = consent.parties
+    ? guardianActionConsentComplete(consent.parties) &&
+      guardianActionRosterMatches(consent.parties, current)
     : guardians.size === 1 && guardians.has(row.requestedBy)
   if (!agreed || !guardians.get(row.requestedBy)?.row.permissions.includes('manage_consents'))
     return {
       allowed: false,
       until: null,
       canRestore: true,
-      reason: confirmation.guardians ? 'guardian_consensus_changed' : 'parental_authority_ended',
+      reason: consent.parties ? 'guardian_consensus_changed' : 'parental_authority_ended',
     }
   const guardian = await removalGuardianAuthority(
     tx,
@@ -229,16 +251,7 @@ function viewOf(row: Row, userId?: string): LearnerRemovalView {
     eraseAfter: row.state === 'awaiting_consents' ? null : row.eraseAfter.toISOString(),
     ...(row.state === 'awaiting_consents'
       ? {
-          consent: {
-            required: row.confirmationRecord.guardians?.length ?? 0,
-            confirmed:
-              row.confirmationRecord.guardians?.filter((party) => party.approval !== null).length ??
-              0,
-            canConfirm:
-              row.confirmationRecord.guardians?.some(
-                (party) => party.userId === userId && party.approval === null,
-              ) ?? false,
-          },
+          consent: pendingRemovalConsentView(row, userId),
         }
       : {}),
     cancelledAt: row.cancelledAt?.toISOString() ?? null,
@@ -412,12 +425,14 @@ export class DrizzleLearnerRemovalRepository {
           )
           .limit(1)
         const record = row ? removalConfirmation(row) : null
+        const consent = row ? parentalRemovalConsent(row) : null
         if (
           !row ||
           !record ||
+          !consent?.valid ||
           record.author ||
           (row.requestedBy !== userId &&
-            !record.guardians?.some((party) => party.userId === userId && party.approval !== null))
+            !consent.parties?.some((party) => party.userId === userId && party.approval !== null))
         )
           throw cause
         return { value: viewOf(row), validUntil: Infinity }
@@ -440,11 +455,16 @@ export class DrizzleLearnerRemovalRepository {
           .where(eq(operations.id, operationId))
           .for('update')
         const own = requireRemovalGuardian(context, regular.userId, !prior)
+        const consent = prior ? parentalRemovalConsent(prior) : null
         if (prior && (prior.profileId !== profileId || prior.confirmationRecord.author))
+          throw new LearnerRemovalConflictError()
+        if (prior && (!removalConfirmation(prior) || !consent?.valid))
           throw new LearnerRemovalConflictError()
         if (prior && prior.state !== 'awaiting_consents') {
           if (
-            !prior.confirmationRecord.guardians?.some((party) => party.userId === regular.userId) &&
+            !(
+              consent?.valid && consent.parties?.some((party) => party.userId === regular.userId)
+            ) &&
             prior.requestedBy !== regular.userId
           )
             throw new LearnerRemovalConflictError()
@@ -457,11 +477,12 @@ export class DrizzleLearnerRemovalRepository {
           .where(eq(profiles.id, profileId))
           .limit(1)
         if (profile?.status !== 'active') throw new ProfileNotFoundError()
-        const current = removalGuardianRoster(profileId, context.guardians)
-        const previous = prior ? removalConfirmation(prior) : null
+        const current = guardianActionRoster(profileId, context.guardians)
         if (
           prior &&
-          (!previous?.guardians || !guardianActionRosterMatches(previous.guardians, current))
+          (!consent?.valid ||
+            !consent.parties ||
+            !guardianActionRosterMatches(consent.parties, current))
         )
           throw new LearnerRemovalConflictError(
             'Os responsáveis ou suas permissões mudaram. Cancele este pedido e confira um novo pedido com todos os afetados.',
@@ -481,6 +502,11 @@ export class DrizzleLearnerRemovalRepository {
             )
         }
         context.narrow(own.until)
+        await context.budget()
+        if (await holdingMerges(tx, profileId))
+          throw new LearnerRemovalConflictError(
+            'Conclua ou encerre a junção deste perfil antes de pedir a exclusão.',
+          )
         if (!prior) {
           await context.budget()
           const [live] = await tx
@@ -503,11 +529,15 @@ export class DrizzleLearnerRemovalRepository {
             .limit(1)
           if (school) throw new LearnerRemovalSchoolLinkedError()
         }
-        const guardians = (previous?.guardians ?? current).map((party) =>
+        const guardians = (consent?.valid ? (consent.parties ?? current) : current).map((party) =>
           party.userId === regular.userId && party.approval === null
             ? {
                 ...party,
-                approval: { sessionId: regular.sessionId, consentedAt: now.toISOString() },
+                approval: {
+                  sessionId: regular.sessionId,
+                  consentedAt: now.toISOString(),
+                  scopeHash: learnerRemovalConsentScopeHash(operationId, profileId),
+                },
               }
             : party,
         )
@@ -519,13 +549,13 @@ export class DrizzleLearnerRemovalRepository {
           requestedBy: prior?.requestedBy ?? regular.userId,
           requestedAt: requestedAt.toISOString(),
           eraseAfter: new Date(requestedAt.getTime() + LEARNER_REMOVAL_GRACE_MS).toISOString(),
-          guardians,
         })
         const values = {
           state: complete ? ('scheduled' as const) : ('awaiting_consents' as const),
           requestedAt,
           eraseAfter: new Date(record.eraseAfter),
           confirmationRecord: record,
+          parentalConsent: guardians,
           purposeHash: learnerRemovalPurposeHash(record),
         }
         await context.budget()
@@ -636,6 +666,10 @@ export class DrizzleLearnerRemovalRepository {
         true,
         async ({ now, limitUntil }) => {
           const own = await this.ownerCommand(tx, actor, profileId, now, limitUntil)
+          if (await holdingMerges(tx, profileId))
+            throw new LearnerRemovalConflictError(
+              'Conclua ou encerre a junção deste perfil antes de pedir a exclusão.',
+            )
           const [live] = await tx
             .select({ id: operations.id })
             .from(operations)

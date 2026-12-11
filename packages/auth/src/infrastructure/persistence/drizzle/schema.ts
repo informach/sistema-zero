@@ -276,6 +276,11 @@ export const learnerRemovalOperations = auth.table(
     confirmationRecord: jsonb('confirmation_record')
       .$type<import('@sistemazero/core/account-removal/learner').LearnerRemovalConfirmationRecord>()
       .notNull(),
+    /** Recibos privados do Auth; não viajam no propósito enviado aos serviços pares. */
+    parentalConsent:
+      jsonb('parental_consent').$type<
+        import('@sistemazero/core/family-identity/guardian-action-consent').GuardianActionConsent
+      >(),
     cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
     cancelledBy: uuid('cancelled_by'),
     /** Recibos dos pares por namespace (o trabalhador do lote 4 preenche). */
@@ -303,6 +308,10 @@ export const learnerRemovalOperations = auth.table(
     check(
       'learner_removal_operations_dates_ck',
       sql`${t.eraseAfter} = ${t.requestedAt} + interval '7 days' and (${t.state}='cancelled') = (${t.cancelledAt} is not null) and (${t.state}='finalized') = (${t.finalizedAt} is not null) and ${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.attempts} >= 0`,
+    ),
+    check(
+      'learner_removal_operations_parental_consent_ck',
+      sql`(${t.state}<>'awaiting_consents' or ${t.parentalConsent} is not null) and (${t.parentalConsent} is null or (${t.confirmationRecord}->'author' is null and jsonb_typeof(${t.parentalConsent})='array' and jsonb_array_length(${t.parentalConsent}) between 1 and 100))`,
     ),
   ],
 )
@@ -2989,6 +2998,11 @@ export const profileMergeRuns = auth.table(
     previewHash: text('preview_hash'),
     previewExpiresAt: timestamp('preview_expires_at', { withTimezone: true }),
     consentRecord: jsonb('consent_record').$type<Record<string, unknown>>(),
+    /** Aceites em coleta; não autoriza fila, cerca ou movimentação. */
+    pendingConsent:
+      jsonb('pending_consent').$type<
+        import('@sistemazero/core/profile-merge').ProfileMergeConsentRecord
+      >(),
     consentHash: text('consent_hash'),
     consentedAt: timestamp('consented_at', { withTimezone: true }),
     /**
@@ -3047,6 +3061,10 @@ export const profileMergeRuns = auth.table(
     check(
       'profile_merge_runs_consent_ck',
       sql`${t.state} in ('previewing','preview','unavailable','expired') or ${t.consentHash} is not null`,
+    ),
+    check(
+      'profile_merge_runs_pending_consent_ck',
+      sql`${t.pendingConsent} is null or (${t.state} in ('preview','expired','unavailable') and ${t.consentRecord} is null and jsonb_typeof(${t.pendingConsent})='object')`,
     ),
     check(
       'profile_merge_runs_finished_ck',

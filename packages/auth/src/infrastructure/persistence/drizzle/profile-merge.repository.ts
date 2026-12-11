@@ -1,8 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import {
+  guardianActionConsentComplete,
+  guardianActionConsentSummary,
+  guardianActionRosterMatches,
+} from '@sistemazero/core/family-identity/guardian-action-consent'
+import {
   PROFILE_MERGE_LIVE_STATES,
   PROFILE_MERGE_PREVIEW_TTL_MS,
-  PROFILE_MERGE_PURPOSE_WINDOW_MS,
   PROFILE_MERGE_STEPS,
   type ProfileMergeCandidate,
   type ProfileMergeChoices,
@@ -10,7 +14,6 @@ import {
   ProfileMergeConsentRecordSchema,
   type ProfileMergeOrigin,
   type ProfileMergePair,
-  type ProfileMergePeer,
   type ProfileMergePeerPreview,
   ProfileMergePeerPreviewSchema,
   type ProfileMergePurpose,
@@ -26,9 +29,11 @@ import {
   profileMergeChoicesHash,
   profileMergeChoicesOf,
   profileMergeConsentHash,
+  profileMergeConsentScopeHash,
   profileMergePreviewHash,
 } from '@sistemazero/core/profile-merge'
 import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
+import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import {
   ProfileMergeBirthDateMismatchError,
   ProfileMergeConflictError,
@@ -37,8 +42,20 @@ import {
   ProfileMergeNotFoundError,
 } from '../../../domain/profile-merge/errors'
 import { SchoolAccessUnavailableError } from '../../../domain/school-access/errors'
+import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
-import { withCurrentParentCommand } from './parent-session-state'
+import {
+  guardianActionRosterForProfiles,
+  readGuardianActionProfilesOn,
+} from './guardian-action-state'
+import {
+  type GovernanceGuardian,
+  type GuardianProfilesContext,
+  writeGuardianProfileState,
+  writeGuardianProfiles,
+} from './guardian-governance-state'
+import { readForOwnRegularSession } from './own-regular-read'
+import { readCurrentRegularSession } from './regular-session-state'
 import {
   institutionBadges as badges,
   learnerRemovalOperations,
@@ -57,11 +74,13 @@ type Row = typeof runs.$inferSelect
 type ProfileRow = typeof profiles.$inferSelect
 type LearnerRow = typeof learners.$inferSelect
 type TicketRow = typeof tickets.$inferSelect
+class ProfileMergeLeaseLost extends Error {}
 
 export interface ProfileMergeActor {
   actorId: string
   sessionId: string
 }
+export type ProfileMergeConsentAuthority = { target: Date; source: Date | null } | { respond: true }
 
 /** O arrendamento de uma junção pelo trabalhador: a junção e o token de quem a pegou. */
 export interface ProfileMergeLease {
@@ -138,6 +157,23 @@ async function lockLearner(tx: Tx, institutionId: string, registrationId: string
   )
 }
 
+async function lockMergeSchoolOn(
+  tx: Tx,
+  row: Pick<Row, 'institutionId' | 'registrationId' | 'ticketId'>,
+  budget: () => Promise<void>,
+) {
+  await budget()
+  await lockLearner(tx, row.institutionId, row.registrationId)
+  if (row.ticketId) {
+    await budget()
+    await tx
+      .select({ id: tickets.id })
+      .from(tickets)
+      .where(eq(tickets.id, row.ticketId))
+      .for('update')
+  }
+}
+
 async function profileForUpdate(tx: Tx, id: string): Promise<ProfileRow | null> {
   const [row] = await tx.select().from(profiles).where(eq(profiles.id, id)).for('update').limit(1)
   return row ?? null
@@ -189,7 +225,7 @@ export async function expireStaleProfileMergeRuns(tx: Tx, now: Date, scope?: SQL
 }
 
 /** F: ativo, pronto, filho de família (nunca o provisório da escola), sem exclusão viva. */
-async function assertTarget(tx: Tx, target: ProfileRow | null): Promise<ProfileRow> {
+function assertTarget(target: ProfileRow | null): ProfileRow {
   if (
     target?.status !== 'active' ||
     target.accountUserId === null ||
@@ -197,18 +233,26 @@ async function assertTarget(tx: Tx, target: ProfileRow | null): Promise<ProfileR
     target.custodyKind === 'institutional_provisional'
   )
     throw new ProfileMergeNotAllowedError()
+  return target
+}
+
+async function assertNoRemoval(tx: Tx, profileIds: readonly string[]) {
   const [removal] = await tx
     .select({ id: learnerRemovalOperations.id })
     .from(learnerRemovalOperations)
     .where(
       and(
-        eq(learnerRemovalOperations.profileId, target.id),
-        inArray(learnerRemovalOperations.state, ['scheduled', 'erasing', 'review']),
+        inArray(learnerRemovalOperations.profileId, [...profileIds]),
+        inArray(learnerRemovalOperations.state, [
+          'awaiting_consents',
+          'scheduled',
+          'erasing',
+          'review',
+        ]),
       ),
     )
     .limit(1)
   if (removal) throw new ProfileMergeNotAllowedError()
-  return target
 }
 
 function assertSameBirth(source: ProfileRow, target: ProfileRow) {
@@ -353,8 +397,56 @@ function previewsOf(row: Row): ProfileMergePeerPreview[] {
 }
 
 function choicesOf(row: Row): ProfileMergeChoices {
-  const record = row.consentRecord as { choices?: ProfileMergeChoices } | null
-  return record?.choices ?? {}
+  if (!row.consentRecord) return {}
+  const record = ProfileMergeConsentRecordSchema.safeParse(row.consentRecord)
+  if (!record.success) throw new ProfileMergeConsentMismatchError()
+  return record.data.choices
+}
+
+function confirmedMergeConsentMatches(
+  row: Row,
+  current: Map<string, Map<string, GovernanceGuardian>>,
+  now: Date,
+) {
+  const parsed = ProfileMergeConsentRecordSchema.safeParse(row.consentRecord)
+  if (!parsed.success) return false
+  const record = parsed.data,
+    guardians = record.guardians
+  if (
+    !guardians ||
+    !guardianActionConsentComplete(guardians) ||
+    record.runId !== row.id ||
+    record.actorId !== row.startedBy ||
+    record.origin !== row.origin ||
+    record.pair.sourceProfileId !== row.sourceProfileId ||
+    record.pair.targetProfileId !== row.targetProfileId ||
+    record.previewHash !== row.previewHash ||
+    !row.consentedAt ||
+    Date.parse(record.consentedAt) !== row.consentedAt.getTime() ||
+    row.consentedAt > now ||
+    !guardianActionRosterMatches(guardians, guardianActionRosterForProfiles(current))
+  )
+    return false
+  const scopeHash = profileMergeConsentScopeHash(record)
+  if (
+    guardians.some((party) => party.approval?.scopeHash !== scopeHash) ||
+    !guardians.some(
+      (party) => party.userId === record.actorId && party.approval?.sessionId === record.sessionId,
+    )
+  )
+    return false
+  if (profileMergeConsentHash(record) !== row.consentHash) return false
+  return (
+    current
+      .get(row.targetProfileId)
+      ?.get(row.startedBy)
+      ?.row.permissions.includes('organize_activities') === true &&
+    (row.origin !== 'taken_provisional' ||
+      current
+        .get(row.sourceProfileId)
+        ?.get(row.startedBy)
+        ?.row.permissions.includes('organize_activities') === true)
+  )
 }
 
 /** O erro de índice único (23505), também embrulhado em `cause` pelo Drizzle. */
@@ -425,8 +517,9 @@ export class DrizzleProfileMergeRepository {
       const replay = await this.liveReplay(tx, actor, pair)
       if (replay) return { run: await this.viewOf(tx, replay), created: false }
       const source = await profileForUpdate(tx, pair.sourceProfileId)
-      const target = await assertTarget(tx, await profileForUpdate(tx, pair.targetProfileId))
+      const target = assertTarget(await profileForUpdate(tx, pair.targetProfileId))
       if (!source) throw new ProfileMergeNotAllowedError()
+      await assertNoRemoval(tx, [source.id, target.id])
       const learner = await learnerOfProvisional(tx, source.id)
       const origin = cohortOf(learner, source, target.id)
       if (!origin || !learner) throw new ProfileMergeNotAllowedError()
@@ -484,7 +577,8 @@ export class DrizzleProfileMergeRepository {
       if (replay) return { run: await this.viewOf(tx, replay), created: false }
       const ticket = await this.openTicket(tx, input.ticketId)
       const source = await profileForUpdate(tx, ticket.profileId)
-      const target = await assertTarget(tx, await profileForUpdate(tx, input.targetProfileId))
+      const target = assertTarget(await profileForUpdate(tx, input.targetProfileId))
+      await assertNoRemoval(tx, [ticket.profileId, target.id])
       const learner = await learnerOfProvisional(tx, ticket.profileId)
       if (
         source?.status !== 'active' ||
@@ -627,16 +721,47 @@ export class DrizzleProfileMergeRepository {
 
   /** A junção, só para quem começou. A prévia vencida (ou parada) aparece como terminou. */
   async read(actor: ProfileMergeActor, runId: string): Promise<ProfileMergeView> {
-    await this.db.transaction((tx) =>
-      expireStaleProfileMergeRuns(tx, this.clock(), eq(runs.id, runId)),
+    return readForOwnRegularSession(
+      this.db,
+      this.clock,
+      { userId: actor.actorId, sessionId: actor.sessionId },
+      async (tx, window) => {
+        await window.budget()
+        const [row] = await tx.select().from(runs).where(eq(runs.id, runId)).limit(1)
+        if (!row) throw new ProfileMergeNotFoundError()
+        const consent =
+          row.pendingConsent ??
+          (row.consentRecord ? ProfileMergeConsentRecordSchema.parse(row.consentRecord) : null)
+        if (
+          row.startedBy !== actor.actorId &&
+          !consent?.guardians?.some((party) => party.userId === actor.actorId)
+        )
+          throw new ProfileMergeNotFoundError()
+        const current = await readGuardianActionProfilesOn(
+          tx,
+          [row.sourceProfileId, row.targetProfileId],
+          window.now,
+          window.budget,
+        )
+        let owns = false
+        for (const guardians of current.values()) {
+          const own = guardians.get(actor.actorId)
+          if (own) {
+            owns = true
+            window.narrow(own.until)
+          }
+        }
+        if (!owns) throw new ProfileMergeNotFoundError()
+        const expired =
+          row.state === 'preview' && row.previewExpiresAt && row.previewExpiresAt <= window.now
+        await window.budget()
+        return this.viewOf(
+          tx,
+          expired ? { ...row, state: 'expired', reason: 'expired', finishedAt: window.now } : row,
+          actor.actorId,
+        )
+      },
     )
-    const [row] = await this.db
-      .select()
-      .from(runs)
-      .where(and(eq(runs.id, runId), eq(runs.startedBy, actor.actorId)))
-      .limit(1)
-    if (!row) throw new ProfileMergeNotFoundError()
-    return this.viewOf(this.db, row)
   }
 
   /** A junção para a equipe (a volta pelo superadmin), sem conferir quem começou. */
@@ -646,7 +771,7 @@ export class DrizzleProfileMergeRepository {
     return this.viewOf(this.db, row)
   }
 
-  private async viewOf(db: Reader, row: Row): Promise<ProfileMergeView> {
+  private async viewOf(db: Reader, row: Row, actorId?: string): Promise<ProfileMergeView> {
     const names = await db
       .select({ id: profiles.id, name: profiles.name })
       .from(profiles)
@@ -655,6 +780,9 @@ export class DrizzleProfileMergeRepository {
     const institutionName = await institutionNameOf(db, row.institutionId, row.registrationId)
     const steps = stepsOf(row)
     const failedStep = row.state === 'failed' ? nextProfileMergeStep('reverting', steps) : null
+    const consent =
+      row.pendingConsent ??
+      (row.consentRecord ? ProfileMergeConsentRecordSchema.parse(row.consentRecord) : null)
     return ProfileMergeViewSchema.parse({
       runId: row.id,
       origin: row.origin,
@@ -662,6 +790,17 @@ export class DrizzleProfileMergeRepository {
       source: { profileId: row.sourceProfileId, name: nameOf(row.sourceProfileId) },
       target: { profileId: row.targetProfileId, name: nameOf(row.targetProfileId) },
       institutionName,
+      ...(consent?.guardians
+        ? {
+            consent: {
+              ...guardianActionConsentSummary(
+                consent.guardians,
+                row.state === 'preview' ? actorId : undefined,
+              ),
+              choices: consent.choices,
+            },
+          }
+        : {}),
       preview:
         row.preview && row.previewHash && row.previewExpiresAt
           ? {
@@ -832,85 +971,176 @@ export class DrizzleProfileMergeRepository {
     actor: ProfileMergeActor,
     runId: string,
     command: ProfileMergeConsentCommand,
-    authorized: { target: Date; source: Date | null },
+    authorized: ProfileMergeConsentAuthority,
   ): Promise<ProfileMergeView> {
-    return this.db.transaction(async (tx) => {
-      const [hint] = await tx
-        .select({ source: runs.sourceProfileId, target: runs.targetProfileId })
-        .from(runs)
-        .where(and(eq(runs.id, runId), eq(runs.startedBy, actor.actorId)))
-        .limit(1)
-      if (!hint) throw new ProfileMergeNotFoundError()
-      const pair = { sourceProfileId: hint.source, targetProfileId: hint.target }
-      await lockPair(tx, pair)
-      await expireStaleProfileMergeRuns(tx, this.clock(), eq(runs.id, runId))
-      return withCurrentParentCommand(
-        tx,
-        actor.actorId,
-        actor.sessionId,
-        this.clock,
-        true,
-        async ({ now }) => {
-          const [row] = await tx
-            .select()
-            .from(runs)
-            .where(eq(runs.id, runId))
-            .for('update')
-            .limit(1)
-          if (!row) throw new ProfileMergeNotFoundError()
-          if (row.state === 'consented' || row.state === 'running' || row.state === 'done') {
-            // Repetir o mesmo consentimento devolve a junção como está.
-            if (row.previewHash === command.previewHash) return this.viewOf(tx, row)
-            throw new ProfileMergeConsentMismatchError()
-          }
-          if (row.state !== 'preview' || row.previewHash !== command.previewHash)
-            throw new ProfileMergeConsentMismatchError()
-          const peers = previewsOf(row)
-          const cover = profileMergeChoicesCover(peers, command.choices)
-          if (cover.missing.length || cover.extra.length)
-            throw new ProfileMergeConsentMismatchError(
-              'Escolha o que fica para cada item antes de confirmar.',
-            )
-          await this.recheckPair(tx, row, actor.actorId)
-          const at = this.clock().getTime()
-          if (
-            authorized.target.getTime() <= at ||
-            (row.origin === 'taken_provisional' && (authorized.source?.getTime() ?? 0) <= at)
-          )
-            throw new SchoolAccessUnavailableError()
-          const record = ProfileMergeConsentRecordSchema.parse({
-            runId: row.id,
-            pair,
-            origin: row.origin,
-            actorId: actor.actorId,
-            sessionId: actor.sessionId,
-            consentedAt: now.toISOString(),
-            previewHash: row.previewHash,
-            choices: command.choices,
+    return writeGuardianProfiles(
+      this.db,
+      this.clock,
+      { userId: actor.actorId, sessionId: actor.sessionId },
+      async (tx, budget) => {
+        await budget()
+        const [hint] = await tx
+          .select({
+            source: runs.sourceProfileId,
+            target: runs.targetProfileId,
+            institutionId: runs.institutionId,
+            registrationId: runs.registrationId,
+            ticketId: runs.ticketId,
           })
-          const [saved] = await tx
+          .from(runs)
+          .where(eq(runs.id, runId))
+          .limit(1)
+        if (!hint) throw new ProfileMergeNotFoundError()
+        return {
+          profileIds: [hint.source, hint.target],
+          parties: [],
+          beforeProfiles: async (tx, budget) => lockMergeSchoolOn(tx, hint, budget),
+        }
+      },
+      async (tx, context) => {
+        await context.budget()
+        const [row] = await tx.select().from(runs).where(eq(runs.id, runId)).for('update').limit(1)
+        if (!row) throw new ProfileMergeNotFoundError()
+        const current = guardianActionRosterForProfiles(context.guardiansByProfile)
+        if (!current.some((party) => party.userId === actor.actorId))
+          throw new ProfileMergeNotFoundError()
+        for (const guardians of context.guardiansByProfile.values())
+          for (const guardian of guardians.values()) context.narrow(guardian.until)
+        const pair = { sourceProfileId: row.sourceProfileId, targetProfileId: row.targetProfileId }
+        const pending = row.pendingConsent
+          ? ProfileMergeConsentRecordSchema.parse(row.pendingConsent)
+          : null
+        const previous =
+          pending ??
+          (row.consentRecord ? ProfileMergeConsentRecordSchema.parse(row.consentRecord) : null)
+        if (
+          previous &&
+          (previous.runId !== runId ||
+            previous.pair.sourceProfileId !== pair.sourceProfileId ||
+            previous.pair.targetProfileId !== pair.targetProfileId ||
+            previous.previewHash !== command.previewHash ||
+            profileMergeChoicesHash(previous.choices) !== profileMergeChoicesHash(command.choices))
+        )
+          throw new ProfileMergeConsentMismatchError(
+            'Todos precisam conferir a mesma prévia e as mesmas escolhas.',
+          )
+        if (previous) profileMergeConsentHash(previous)
+        if (row.state === 'consented' || row.state === 'running' || row.state === 'done') {
+          if (!previous?.guardians || !guardianActionConsentComplete(previous.guardians))
+            throw new ProfileMergeConsentMismatchError()
+          return this.viewOf(tx, row, actor.actorId)
+        }
+        const now = context.now()
+        if (
+          row.state !== 'preview' ||
+          row.previewHash !== command.previewHash ||
+          !row.previewExpiresAt ||
+          row.previewExpiresAt <= now
+        )
+          throw new ProfileMergeConsentMismatchError()
+        const cover = profileMergeChoicesCover(previewsOf(row), command.choices)
+        if (cover.missing.length || cover.extra.length)
+          throw new ProfileMergeConsentMismatchError(
+            'Escolha o que fica para cada item antes de confirmar.',
+          )
+        if (pending && !pending.guardians) throw new ProfileMergeConsentMismatchError()
+        if (pending?.guardians && !guardianActionRosterMatches(pending.guardians, current)) {
+          await context.budget()
+          const [expired] = await tx
             .update(runs)
-            .set({
-              state: 'consented',
-              consentRecord: record as unknown as Record<string, unknown>,
-              consentHash: profileMergeConsentHash(record),
-              consentedAt: now,
-              nextAttemptAt: now,
-              updatedAt: now,
-            })
-            .where(and(eq(runs.id, runId), eq(runs.state, 'preview')))
+            .set({ state: 'expired', reason: 'changed', finishedAt: now, updatedAt: now })
+            .where(and(eq(runs.id, row.id), eq(runs.state, 'preview')))
             .returning()
-          if (!saved) throw new ProfileMergeConsentMismatchError()
-          return this.viewOf(tx, saved)
-        },
-      )
-    })
+          if (!expired) throw new ProfileMergeConsentMismatchError()
+          return this.viewOf(tx, expired, actor.actorId)
+        }
+        if (!pending) {
+          if (row.startedBy !== actor.actorId || !('target' in authorized))
+            throw new ProfileMergeNotFoundError()
+          context.narrow(authorized.target)
+          if (row.origin === 'taken_provisional') {
+            if (!authorized.source) throw new ProfileMergeConsentMismatchError()
+            context.narrow(authorized.source)
+          }
+        }
+        const initiator = context.guardiansByProfile.get(row.targetProfileId)?.get(row.startedBy)
+        const sourceInitiator = context.guardiansByProfile
+          .get(row.sourceProfileId)
+          ?.get(row.startedBy)
+        if (
+          !initiator?.row.permissions.includes('organize_activities') ||
+          (row.origin === 'taken_provisional' &&
+            !sourceInitiator?.row.permissions.includes('organize_activities'))
+        )
+          throw new ProfileMergeConsentMismatchError(
+            'A autorização para organizar estes perfis mudou.',
+          )
+        await context.budget()
+        await this.recheckPair(tx, row, row.startedBy)
+        const scopeHash = profileMergeConsentScopeHash({
+          runId,
+          pair,
+          previewHash: command.previewHash,
+          choices: command.choices,
+        })
+        if (
+          pending?.guardians
+            ?.filter((party) => party.userId === actor.actorId)
+            .every((party) => party.approval !== null)
+        )
+          return this.viewOf(tx, row, actor.actorId)
+        const guardians = (pending?.guardians ?? current).map((party) =>
+          party.userId === actor.actorId && party.approval === null
+            ? {
+                ...party,
+                approval: { sessionId: actor.sessionId, consentedAt: now.toISOString(), scopeHash },
+              }
+            : party,
+        )
+        const complete = guardianActionConsentComplete(guardians)
+        const record = ProfileMergeConsentRecordSchema.parse({
+          runId,
+          pair,
+          origin: row.origin,
+          actorId: row.startedBy,
+          sessionId: pending?.sessionId ?? actor.sessionId,
+          consentedAt: now.toISOString(),
+          previewHash: command.previewHash,
+          choices: command.choices,
+          guardians,
+        })
+        await context.budget()
+        const [saved] = await tx
+          .update(runs)
+          .set({
+            state: complete ? 'consented' : 'preview',
+            pendingConsent: complete ? null : record,
+            consentRecord: complete ? record : null,
+            consentHash: complete ? profileMergeConsentHash(record) : null,
+            consentedAt: complete ? now : null,
+            nextAttemptAt: complete ? now : null,
+            updatedAt: now,
+          })
+          .where(
+            and(
+              eq(runs.id, runId),
+              eq(runs.state, 'preview'),
+              eq(runs.previewHash, command.previewHash),
+            ),
+          )
+          .returning()
+        if (!saved) throw new ProfileMergeConsentMismatchError()
+        return this.viewOf(tx, saved, actor.actorId)
+      },
+      ['active', 'archived'],
+    )
   }
 
   /** O par segue juntável como na prévia (o vínculo, os perfis, o bilhete e, na coorte b, o dono). */
   private async recheckPair(tx: Tx, row: Row, actorId: string) {
     const source = await profileForUpdate(tx, row.sourceProfileId)
-    const target = await assertTarget(tx, await profileForUpdate(tx, row.targetProfileId))
+    const target = assertTarget(await profileForUpdate(tx, row.targetProfileId))
+    await assertNoRemoval(tx, [row.sourceProfileId, row.targetProfileId])
     const learner = await learnerOfProvisional(tx, row.sourceProfileId)
     if (
       !source ||
@@ -942,59 +1172,155 @@ export class DrizzleProfileMergeRepository {
    */
   async purpose(input: ProfileMergePurposeRequest): Promise<ProfileMergePurpose> {
     const request = ProfileMergePurposeRequestSchema.parse(input)
-    const checkedAt = this.clock()
-    const [row] = await this.db.select().from(runs).where(eq(runs.id, request.runId)).limit(1)
-    // O nascimento de F com os microssegundos do banco (os pares gravam o retrato do sujeito em
-    // UTC6, e o Date do JavaScript perderia os microssegundos).
-    const [target] = row
-      ? await this.db
-          .select({
-            accountUserId: profiles.accountUserId,
-            familyId: profiles.familyId,
-            createdAt: sql<string>`to_char(${profiles.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
-          })
-          .from(profiles)
-          .where(eq(profiles.id, row.targetProfileId))
-          .limit(1)
-      : []
-    const frame = (run: ProfileMergePurpose['run']) =>
-      ProfileMergePurposeSchema.parse({
-        source: 'auth-profile-merge-purpose-v1',
-        request,
-        run,
-        checkedAt: checkedAt.toISOString(),
-        validUntil: new Date(checkedAt.getTime() + PROFILE_MERGE_PURPOSE_WINDOW_MS).toISOString(),
+    return readAuthSnapshot(this.db, this.clock, async (tx, window) => {
+      const frame = (run: ProfileMergePurpose['run']) =>
+        ProfileMergePurposeSchema.parse({
+          source: 'auth-profile-merge-purpose-v1',
+          request,
+          run,
+          checkedAt: window.now.toISOString(),
+          validUntil: window.validUntil(),
+        })
+      await window.budget()
+      const [row] = await tx.select().from(runs).where(eq(runs.id, request.runId)).limit(1)
+      if (!row) return frame(null)
+      await window.budget()
+      const [target] = await tx
+        .select({
+          accountUserId: profiles.accountUserId,
+          familyId: profiles.familyId,
+          status: profiles.status,
+          createdAt: sql<string>`to_char(${profiles.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+        })
+        .from(profiles)
+        .where(eq(profiles.id, row.targetProfileId))
+        .limit(1)
+      if (!target?.accountUserId) return frame(null)
+      const steps = stepsOf(row),
+        peer = request.peer
+      let allows: 'preview' | 'apply' | 'revert' | null =
+        row.state === 'previewing'
+          ? 'preview'
+          : row.state === 'running' && nextProfileMergeStep('running', steps) === peer
+            ? 'apply'
+            : row.state === 'reverting' && nextProfileMergeStep('reverting', steps) === peer
+              ? 'revert'
+              : null
+      if (allows === 'preview' || allows === 'apply') {
+        const current = await readGuardianActionProfilesOn(
+          tx,
+          [row.sourceProfileId, row.targetProfileId],
+          window.now,
+          window.budget,
+        )
+        if (allows === 'apply') {
+          if (target.status !== 'active' || !confirmedMergeConsentMatches(row, current, window.now))
+            allows = null
+        } else {
+          await window.budget()
+          const session = await readCurrentRegularSession(
+            tx,
+            { actor: { userId: row.startedBy, sessionId: row.startedSessionId } },
+            window.now,
+          )
+          if (
+            !session ||
+            session.app === 'escola' ||
+            !current
+              .get(row.targetProfileId)
+              ?.get(row.startedBy)
+              ?.row.permissions.includes('organize_activities') ||
+            (row.origin === 'taken_provisional' &&
+              !current
+                .get(row.sourceProfileId)
+                ?.get(row.startedBy)
+                ?.row.permissions.includes('organize_activities'))
+          )
+            allows = null
+          else window.narrow(session.expiresAt)
+        }
+        if (allows)
+          for (const guardians of current.values())
+            for (const guardian of guardians.values()) window.narrow(guardian.until)
+      }
+      const preview = row.preview ? previewsOf(row).find((entry) => entry.peer === peer) : undefined
+      return frame({
+        pair: { sourceProfileId: row.sourceProfileId, targetProfileId: row.targetProfileId },
+        state: row.state,
+        allows,
+        consentHash: row.consentHash,
+        inventoryHash: preview?.inventoryHash ?? null,
+        choicesHash: row.consentHash
+          ? profileMergeChoicesHash(profileMergeChoicesOf(choicesOf(row), peer))
+          : null,
+        target: {
+          creatorAccountId: target.accountUserId,
+          familyId: target.familyId,
+          createdAt: target.createdAt,
+        },
       })
-    if (!row || !target?.accountUserId) return frame(null)
-    const steps = stepsOf(row)
-    const peer = request.peer as ProfileMergePeer
-    const allows =
-      row.state === 'previewing'
-        ? 'preview'
-        : row.state === 'running' && nextProfileMergeStep('running', steps) === peer
-          ? 'apply'
-          : row.state === 'reverting' && nextProfileMergeStep('reverting', steps) === peer
-            ? 'revert'
-            : null
-    const preview = row.preview ? previewsOf(row).find((entry) => entry.peer === peer) : undefined
-    return frame({
-      pair: { sourceProfileId: row.sourceProfileId, targetProfileId: row.targetProfileId },
-      state: row.state,
-      allows,
-      consentHash: row.consentHash,
-      inventoryHash: preview?.inventoryHash ?? null,
-      choicesHash: row.consentHash
-        ? profileMergeChoicesHash(profileMergeChoicesOf(choicesOf(row), peer))
-        : null,
-      target: {
-        creatorAccountId: target.accountUserId,
-        familyId: target.familyId,
-        createdAt: target.createdAt,
-      },
     })
   }
 
   // ── O trabalhador ─────────────────────────────────────────────────────────────────────────
+
+  /** O trabalhador usa o recibo confirmado; não exige que os signatários continuem conectados. */
+  private async writeConfirmedMerge<T>(
+    lease: ProfileMergeLease,
+    execute: (tx: Tx, row: Row, context: GuardianProfilesContext) => Promise<T>,
+  ): Promise<T | null> {
+    try {
+      return await writeGuardianProfileState(
+        this.db,
+        this.clock,
+        async (tx, budget) => {
+          await budget()
+          const [hint] = await tx
+            .select({
+              source: runs.sourceProfileId,
+              target: runs.targetProfileId,
+              institutionId: runs.institutionId,
+              registrationId: runs.registrationId,
+              ticketId: runs.ticketId,
+              consentRecord: runs.consentRecord,
+            })
+            .from(runs)
+            .where(eq(runs.id, lease.runId))
+            .limit(1)
+          if (!hint) throw new ProfileMergeLeaseLost()
+          const record = ProfileMergeConsentRecordSchema.safeParse(hint.consentRecord)
+          return {
+            profileIds: [hint.source, hint.target],
+            parties: record.success
+              ? (record.data.guardians?.map((party) => party.userId) ?? [])
+              : [],
+            beforeProfiles: async (tx, budget) => lockMergeSchoolOn(tx, hint, budget),
+          }
+        },
+        async (tx, context) => {
+          await context.budget()
+          const row = await this.leased(tx, lease, 'running')
+          if (!row) return null
+          if (
+            context.profileStates.get(row.targetProfileId) !== 'active' ||
+            !confirmedMergeConsentMatches(row, context.guardiansByProfile, context.now())
+          )
+            throw new ProfileMergeConsentMismatchError(
+              'A concordância dos responsáveis mudou antes da movimentação.',
+            )
+          for (const guardians of context.guardiansByProfile.values())
+            for (const guardian of guardians.values()) context.narrow(guardian.until)
+          context.now()
+          return execute(tx, row, context)
+        },
+        ['active', 'archived'],
+      )
+    } catch (cause) {
+      if (cause instanceof ProfileMergeLeaseLost || cause instanceof ProfileNotFoundError)
+        return null
+      throw cause
+    }
+  }
 
   /** A varredura do trabalhador: as prévias abandonadas soltam o par (vencidas ou paradas). */
   async sweep(): Promise<void> {
@@ -1283,15 +1609,6 @@ export class DrizzleProfileMergeRepository {
 
   // ── Os passos do Auth (cada um grava o passo na mesma transação da mudança) ─────────────────
 
-  private async pairOf(tx: Tx, runId: string): Promise<ProfileMergePair | null> {
-    const [hint] = await tx
-      .select({ source: runs.sourceProfileId, target: runs.targetProfileId })
-      .from(runs)
-      .where(eq(runs.id, runId))
-      .limit(1)
-    return hint ? { sourceProfileId: hint.source, targetProfileId: hint.target } : null
-  }
-
   /**
    * `auth_fence`: S arquivado (a cerca: o crachá e a sessão de perfil em casa só valem com o
    * perfil ativo) e as sessões abertas do crachá dele encerradas. Guarda o estado de antes, no
@@ -1299,16 +1616,13 @@ export class DrizzleProfileMergeRepository {
    * `null` = o arrendamento já não é de quem pergunta.
    */
   async applyFence(lease: ProfileMergeLease): Promise<ProfileMergeSteps | null> {
-    return this.db.transaction(async (tx) => {
-      const pair = await this.pairOf(tx, lease.runId)
-      if (!pair) return null
-      await lockPair(tx, pair)
-      const row = await this.leased(tx, lease, 'running')
-      if (!row) return null
+    return this.writeConfirmedMerge(lease, async (tx, row, context) => {
       if (stepsOf(row).auth_fence) return stepsOf(row)
+      await context.budget()
+      await this.recheckPair(tx, row, row.startedBy)
       const source = await profileForUpdate(tx, row.sourceProfileId)
       if (!source) throw new ProfileMergeNotFoundError()
-      const now = this.clock()
+      const now = context.now()
       const before = { status: source.status }
       if (source.status !== 'archived') {
         await tx
@@ -1391,11 +1705,10 @@ export class DrizzleProfileMergeRepository {
    * ordem do resgate do bilhete (a do aluno, o bilhete, o vínculo).
    */
   async applyLink(lease: ProfileMergeLease): Promise<ProfileMergeSteps | null> {
-    return this.db.transaction(async (tx) => {
-      const row = await this.leased(tx, lease, 'running')
-      if (!row) return null
+    return this.writeConfirmedMerge(lease, async (tx, row, context) => {
       if (stepsOf(row).auth_link) return stepsOf(row)
-      await lockLearner(tx, row.institutionId, row.registrationId)
+      await context.budget()
+      await assertNoRemoval(tx, [row.sourceProfileId, row.targetProfileId])
       const ticket =
         row.origin === 'school_ticket' && row.ticketId
           ? await this.openTicket(tx, row.ticketId).catch(() => {
@@ -1422,7 +1735,7 @@ export class DrizzleProfileMergeRepository {
             ? learner.linkMode === 'take_provisional' && learner.profileId === row.sourceProfileId
             : learner.linkMode === 'link_existing' && learner.profileId === row.targetProfileId
       if (!expected) throw new ProfileMergeConsentMismatchError()
-      const now = this.clock()
+      const now = context.now()
       const actorId = row.startedBy
       const before = {
         learner: {
