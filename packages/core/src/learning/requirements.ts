@@ -214,6 +214,9 @@ export function lessonCompletionRequirements(input: {
             'Modelo no Molda',
           )
         break
+      case 'conheca':
+        // A experiência guiada nunca trava a aula (ver `conheca.ts`).
+        break
       case 'certificate':
         add(
           'CERTIFICATE_GATE_NOT_ISSUED',

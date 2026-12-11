@@ -90,7 +90,11 @@ export function decorateLessonDetailView(input: {
   lesson: LessonWithContent
   course: Course
   completed: boolean
-  structure: SectionProgressStructure & { progress: LessonLearningProgress }
+  structure: SectionProgressStructure & {
+    progress: LessonLearningProgress
+    /** Os temas do Conheça a aula já feitos em qualquer aula (ver `LearningService.read`). */
+    conhecaFeitos?: readonly string[]
+  }
   sectionProgress: SectionProgressView | undefined
   accessible: ReadonlySet<string> | null
   certificateIssued: boolean
@@ -125,6 +129,16 @@ export function decorateLessonDetailView(input: {
           block.kind === 'certificate' ? { ...block, certificateState } : block,
         )
       : blocks
+  const conhecaFeitos = new Set(structure.conhecaFeitos ?? [])
+  const withConhecaState = (blocks: LessonDetailView['blocks']) =>
+    conhecaFeitos.size
+      ? blocks.map((block) => {
+          const tema = (block.content as { tema?: unknown } | null)?.tema
+          return block.kind === 'conheca' && typeof tema === 'string' && conhecaFeitos.has(tema)
+            ? { ...block, conhecaJaFeito: true }
+            : block
+        })
+      : blocks
   const sectionState = (id: string) => sectionProgress?.sections.find((s) => s.id === id)
   const savedSection = structure.sections.find(
     (section) => section.id === structure.progress.sectionId,
@@ -158,8 +172,10 @@ export function decorateLessonDetailView(input: {
   return {
     ...view,
     ...(sectionProgress ? { sectionProgress } : {}),
-    blocks: withCertificateState(
-      accessible ? view.blocks.filter((b) => accessible.has(b.id)) : view.blocks,
+    blocks: withConhecaState(
+      withCertificateState(
+        accessible ? view.blocks.filter((b) => accessible.has(b.id)) : view.blocks,
+      ),
     ),
     sections: structure.sections.map(
       ({ id, title, objective, blockIds, workspaceBlockId, externalTool, completion }) => ({

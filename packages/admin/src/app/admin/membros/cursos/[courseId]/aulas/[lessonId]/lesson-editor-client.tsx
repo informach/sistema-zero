@@ -68,6 +68,7 @@ import {
   StudioArtSlotsFields,
 } from '@/components/editor/art-slot-fields'
 import { CommerceBlockFields } from '@/components/editor/commerce-block-fields'
+import { ConhecaTemaPicker } from '@/components/editor/conheca-tema-picker'
 import { HtmlCodeEditor } from '@/components/editor/html-code-editor'
 import { LearningBuilder } from '@/components/editor/learning-builder'
 import { LessonBlockKindBadge } from '@/components/editor/lesson-block-kind'
@@ -589,6 +590,7 @@ function LessonEditorSession({
       interactive: c.kind === 'interactive' ? c : EMPTY_LEARNING,
       toolPurpose:
         c.kind === 'studio' || c.kind === 'pinta' ? (c.purpose ?? 'submission') : 'submission',
+      conhecaTema: c.kind === 'conheca' ? c.tema : 'video',
       dialoguePose: c.kind === 'dialogue' ? (c.pose ?? 'speaking') : 'speaking',
       dialogueText: c.kind === 'dialogue' ? c.text : '',
       dialogueZappySpeech: c.kind === 'dialogue' ? c.zappySpeech : undefined,
@@ -2100,6 +2102,12 @@ function LessonEditorSession({
                     audience={courseInfo?.audience ?? 'kids'}
                     courseSlug={courseInfo?.slug}
                     onChange={(patch) => setBlockForm((f) => ({ ...f, ...patch }))}
+                  />
+                ) : null}
+                {blockForm.kind === 'conheca' ? (
+                  <ConhecaTemaPicker
+                    value={blockForm.conhecaTema}
+                    onChange={(conhecaTema) => setBlockForm((f) => ({ ...f, conhecaTema }))}
                   />
                 ) : null}
                 {blockForm.kind === 'coming_soon' ? (

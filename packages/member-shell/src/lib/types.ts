@@ -744,6 +744,8 @@ export interface PintaBlock {
  * (`createLessonSceneDocument`). A entrega bloqueia a conclusão da aula (`moldaState`).
  */
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+/** Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Ver `core/learning/conheca.ts`. */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
 /**
  * "Em breve": a aula está EM PRODUÇÃO. Quando este bloco existe, o members devolve
  * SÓ ele (os demais blocos e os anexos nem saem do servidor) e recusa a conclusão
@@ -801,6 +803,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -1730,6 +1733,8 @@ export interface LessonBlockView {
    * os requisitos são recalculados aqui bloco a bloco e o certificado pego libera a conclusão.
    */
   certificateState?: { issued: boolean } | null
+  /** Só no Conheça a aula: a criança já fez este tema em alguma aula (vem do members). */
+  conhecaJaFeito?: boolean
 }
 
 /**

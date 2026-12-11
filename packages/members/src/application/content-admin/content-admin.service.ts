@@ -9,6 +9,7 @@ import { type CourseModality, LIVE_COHORT_ELIGIBLE_KEY } from '@sistemazero/core
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   artSlotCourseIssues,
+  conhecaBlockIssue,
   isInteractiveBlock,
   isPdfAttachment,
   moldaLessonBlockIssue,
@@ -719,6 +720,12 @@ export function assertBlockCoherent(
   // entrega). O DTO só confere o envelope; o manifesto portátil passa pela mesma função.
   if (content.kind === 'molda') {
     const issue = moldaLessonBlockIssue(content)
+    if (issue) throw new InvalidContentCommandError(issue)
+    return
+  }
+  // Conheça a aula (11/12/2026): só o tema, pela régua do core.
+  if (content.kind === 'conheca') {
+    const issue = conhecaBlockIssue(content)
     if (issue) throw new InvalidContentCommandError(issue)
     return
   }

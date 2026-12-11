@@ -3,6 +3,7 @@
 export * from './art-slots'
 export * from './authoring'
 export * from './authoring-manifest-projection'
+export * from './conheca'
 // O codificador do que o executor viu: o piloto do Estúdio ("Meus testes") o injeta pela fonte.
 export { createExecutionObservationCodec } from './execution-observation'
 export * from './gallery-delivery'
@@ -38,6 +39,7 @@ import { isStudioAuthoringProject } from '../studio/authoring-project'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
 import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
+import { type ConhecaBlock, conhecaBlockIssue } from './conheca'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
 import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
 import { PintaLessonModelSchema } from './pinta-lesson-model'
@@ -1011,6 +1013,8 @@ export interface LearningManifest {
             }
           /** Modelagem 3D (29/11/2026): sem documento, só como começa. Ver `molda-block.ts`. */
           | MoldaLessonBlock
+          /** A experiência guiada do ambiente da aula (11/12/2026). Ver `conheca.ts`. */
+          | ConhecaBlock
           | import('../commerce').CommerceBlock
           | { kind: 'materials'; title?: string; items: unknown[]; bookPreview?: boolean }
           | {
@@ -1100,6 +1104,7 @@ function isManifestContent(content: unknown): boolean {
         (content.gallery === undefined || isGalleryDeliveryConfig(content.gallery, 'pinta')))
     )
   if (content.kind === 'molda') return moldaLessonBlockIssue(content) === null
+  if (content.kind === 'conheca') return conhecaBlockIssue(content) === null
   if (content.kind === 'materials')
     return (
       (content.title === undefined || text(content.title, 120)) &&
