@@ -8,16 +8,19 @@ export const dynamic = 'force-dynamic'
 export default async function GuardiansPage({
   searchParams,
 }: {
-  searchParams: Promise<{ perfil?: string }>
+  searchParams: Promise<{ perfil?: string; caso?: string }>
 }) {
   const session = await getSession()
   if (!session || !canViewParentArea(session)) redirect('/login')
-  const selected = IdentityUuidSchema.safeParse((await searchParams).perfil)
+  const params = await searchParams
+  const selected = IdentityUuidSchema.safeParse(params.perfil),
+    selectedCase = IdentityUuidSchema.safeParse(params.caso)
   return (
     <GuardiansClient
       parentName={session.firstName}
       userId={session.id}
       initialProfileId={selected.success ? selected.data : null}
+      initialCaseId={selectedCase.success ? selectedCase.data : null}
     />
   )
 }

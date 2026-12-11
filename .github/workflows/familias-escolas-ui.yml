@@ -99,6 +99,8 @@ jobs:
         run: node packages/familia/tests/welcome-browser.mjs
       - name: Gestão, convites e encerramento de responsáveis na Minha família (Família)
         run: node packages/familia/tests/guardian-management-browser.mjs
+      - name: Casos de responsabilidade, aceite nominal e recuperação pela própria conta
+        run: node packages/familia/tests/guardian-review-browser.mjs
       - name: Criação familiar, recuperação de pedidos e escolha da família administrável (Família)
         run: node packages/familia/tests/family-profile-creation-browser.mjs
       - name: Autoedição na identidade visual Kids e retomada de conflitos

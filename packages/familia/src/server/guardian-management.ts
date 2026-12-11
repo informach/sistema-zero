@@ -3,6 +3,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
 import { createGuardianGovernanceRoutes } from '@sistemazero/member-shell/routes/guardian-governance'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
+import { createGuardianReviewRoutes } from '@sistemazero/member-shell/routes/guardian-review'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
@@ -15,6 +16,11 @@ import { shell } from './shell-context'
 
 const logger = createLogger({ level: 'error' })
 export const guardianGovernance = createGuardianGovernanceRoutes({
+  session: shell.session,
+  gateway: shell.gateway.gatewayFetch,
+  logger,
+})
+export const guardianReview = createGuardianReviewRoutes({
   session: shell.session,
   gateway: shell.gateway.gatewayFetch,
   logger,

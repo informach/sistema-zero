@@ -25,7 +25,9 @@ import {
   StatusChip,
 } from '../_components/parent-ui'
 import { GuardianGovernancePanel } from './guardian-governance-panel'
+import { GuardianReviewRequest } from './guardian-review-request'
 import {
+  formatGuardianDate,
   GuardianFeedback,
   guardianErrorCode,
   PERMISSION_LABELS,
@@ -41,20 +43,18 @@ type Issue = ReturnType<typeof IssueGuardianInvitationSchema.parse>
 function defaultPermissions(profile: GuardedProfileSummary): ProfileGuardianPermission[] {
   return profile.guardian.permissions.includes('read_progress') ? ['read_progress'] : []
 }
-const date = (value: string) =>
-  new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(
-    new Date(value),
-  )
 
 /** A prova nominal e as permissões gerem esta criança; pertença e cobrança são independentes. */
 export function GuardianManagementPanel({
   profile,
   userId,
   onDeparted,
+  onReviewRequested,
 }: {
   profile: GuardedProfileSummary
   userId: string
   onDeparted?: () => void
+  onReviewRequested?: (caseId: string) => void
 }) {
   // A entrada do convite (com o cadastro de quem ainda não tem conta) mora no próprio Família
   // (`/convite/responsavel`, #32): o link leva a este app.
@@ -300,6 +300,12 @@ export function GuardianManagementPanel({
     )
   return (
     <div className="space-y-7" aria-busy={working || loading}>
+      <GuardianReviewRequest
+        profile={profile}
+        userId={userId}
+        guardians={directory?.guardians ?? []}
+        onCreated={(receipt) => onReviewRequested?.(receipt.caseId)}
+      />
       <GuardianGovernancePanel
         key={governanceVersion}
         profile={profile}
@@ -539,7 +545,7 @@ export function GuardianManagementPanel({
                   </div>
                   <PermissionList permissions={invitation.permissions} />
                   <p className="text-xs text-muted-foreground">
-                    Validade do convite: {date(invitation.expiresAt)}
+                    Validade do convite: {formatGuardianDate(invitation.expiresAt)}
                   </p>
                   {invitation.state === 'pending' || invitation.state === 'expired' ? (
                     <div className="flex flex-wrap gap-3">

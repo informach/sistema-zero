@@ -8929,6 +8929,14 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect((await f.reviews.own(actor(candidateId), pending.caseId)).receipt.profileLabel).toBe(
       'Responsabilidade em análise',
     )
+    expect(await rejectionOf(() => f.reviews.own(actor(f.staffId), pending.caseId))).toBeInstanceOf(
+      ProfileNotFoundError,
+    )
+    expect(
+      (await f.reviews.ownPage(actor(f.staffId), {})).cases.some(
+        ({ receipt }) => receipt.caseId === pending.caseId,
+      ),
+    ).toBe(false)
     const inbox = await f.reviews.ownPage(actor(candidateId), {})
     expect(
       inbox.cases.find(({ receipt }) => receipt.caseId === pending.caseId)?.receipt.profileLabel,
@@ -8978,6 +8986,13 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(await f.reviews.accept(actor(candidateId), accept, true)).toEqual(accepted)
     const guardian = await governanceGuardian(f.profileId, candidateId)
     expect(guardian).toMatchObject({ activationBasis: 'verified_transfer', role: 'companion' })
+    const directory = await new GuardianService(repository, () => now).listGuardedProfiles(
+      actor(candidateId),
+    )
+    expect(directory.profiles.some((profile) => profile.profileId === f.profileId)).toBe(true)
+    expect(
+      await current().db.select().from(familyMembers).where(eq(familyMembers.userId, candidateId)),
+    ).toHaveLength(0)
     const [proof] = await current()
       .db.select()
       .from(guardianAuthorities)

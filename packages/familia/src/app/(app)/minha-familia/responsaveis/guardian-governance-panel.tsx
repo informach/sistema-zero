@@ -13,7 +13,7 @@ import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 import { ParentSection, SECONDARY_ACTION } from '../_components/parent-ui'
-import { GuardianFeedback, guardianErrorCode } from './guardian-ui'
+import { formatGuardianDate, GuardianFeedback, guardianErrorCode } from './guardian-ui'
 
 type Confirmation =
   | { kind: 'leave'; requestId: string }
@@ -28,10 +28,6 @@ const actionText = {
   withdraw: 'Retirar pedido',
   leave: 'Sair da gestão',
 }
-const dates = new Intl.DateTimeFormat('pt-BR', {
-  dateStyle: 'medium',
-  timeZone: 'America/Sao_Paulo',
-})
 
 /** Cada pessoa responde na própria sessão. Permissão para convidar não é exigida para decidir sua saída. */
 export function GuardianGovernancePanel({
@@ -210,7 +206,7 @@ export function GuardianGovernancePanel({
                     </p>
                     {receipt.expiresAt ? (
                       <p className="text-sm text-muted-foreground">
-                        Prazo para responder: {dates.format(new Date(receipt.expiresAt))}.
+                        Prazo para responder: {formatGuardianDate(receipt.expiresAt)}.
                       </p>
                     ) : null}
                     {actions.length ? (

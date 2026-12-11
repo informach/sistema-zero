@@ -15,6 +15,13 @@ export const PERMISSION_LABELS: Record<ProfileGuardianPermission, string> = {
   organize_activities: 'Organizar atividades, cadastro e aparelhos',
   manage_consents: 'Gerenciar autorizações da criança',
 }
+const guardianDate = new Intl.DateTimeFormat('pt-BR', {
+  dateStyle: 'medium',
+  timeZone: 'America/Sao_Paulo',
+})
+export function formatGuardianDate(value: string) {
+  return guardianDate.format(new Date(value))
+}
 const ErrorCode = z.object({ code: z.string() })
 export function guardianErrorCode(cause: unknown) {
   const value = ErrorCode.safeParse(cause)

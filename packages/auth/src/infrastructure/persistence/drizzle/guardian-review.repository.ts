@@ -66,6 +66,12 @@ type Opening = {
   requestId: string
 }
 
+const participant = (userId: string) =>
+  or(
+    eq(guardianReviewCases.targetUserId, userId),
+    and(eq(guardianReviewCases.openedByUserId, userId), ne(guardianReviewCases.origin, 'staff')),
+  )
+
 /** Caso legítimo próprio, decisão factual da equipe e aceite nominal em transações cercadas. */
 export class DrizzleGuardianReviewRepository implements GuardianReviewRepository {
   constructor(
@@ -104,9 +110,8 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
   own(actor: RegularSessionActor, input: string) {
     const { caseId } = GuardianReviewReferenceSchema.parse({ caseId: input })
     return readForOwnRegularSession(this.db, this.clock, actor, async (tx, window) => {
-      const row = await this.find(tx, caseId, window.budget)
-      if (!row || (actor.userId !== row.targetUserId && actor.userId !== row.openedByUserId))
-        throw new ProfileNotFoundError()
+      const row = await this.find(tx, caseId, window.budget, false, actor.userId)
+      if (!row) throw new ProfileNotFoundError()
       const view = this.ownView(row, actor.userId, window.now)
       if (view.canAccept) window.narrow(row.expiresAt)
       window.validUntil()
@@ -123,10 +128,7 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
         .where(
           and(
             query.profileId ? eq(guardianReviewCases.profileId, query.profileId) : undefined,
-            or(
-              eq(guardianReviewCases.targetUserId, actor.userId),
-              eq(guardianReviewCases.openedByUserId, actor.userId),
-            ),
+            participant(actor.userId),
             query.after ? gt(guardianReviewCases.id, query.after) : undefined,
           ),
         )
@@ -498,12 +500,18 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
     caseId: string,
     budget: () => Promise<void>,
     lock = false,
+    participantUserId?: string,
   ) {
     await budget()
     const query = tx
       .select()
       .from(guardianReviewCases)
-      .where(eq(guardianReviewCases.id, caseId))
+      .where(
+        and(
+          eq(guardianReviewCases.id, caseId),
+          participantUserId ? participant(participantUserId) : undefined,
+        ),
+      )
       .limit(1)
     const [row] = lock ? await query.for('update') : await query
     return row ?? null

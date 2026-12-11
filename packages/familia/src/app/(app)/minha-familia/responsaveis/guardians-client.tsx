@@ -12,22 +12,26 @@ import { apiGet } from '@/lib/api'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, PRIMARY_ACTION, SECONDARY_ACTION } from '../_components/parent-ui'
 import { GuardianManagementPanel } from './guardian-management-panel'
+import { GuardianReviewInbox } from './guardian-review-inbox'
 import { GuardianFeedback, guardianErrorCode } from './guardian-ui'
 
 export function GuardiansClient({
   parentName,
   userId,
   initialProfileId,
+  initialCaseId = null,
 }: {
   parentName: string
   userId: string
   initialProfileId: string | null
+  initialCaseId?: string | null
 }) {
   const [profiles, setProfiles] = useState<GuardedProfileSummary[]>([]),
     [selected, setSelected] = useState<string | null>(null),
     [cursor, setCursor] = useState<string | null>(null),
     [error, setError] = useState<string | null>(null),
     [loading, setLoading] = useState(true),
+    [reviewCaseId, setReviewCaseId] = useState<string | null>(initialCaseId),
     id = useId(),
     read = useCallback(
       async (after: string | null, signal?: AbortSignal) => {
@@ -86,6 +90,12 @@ export function GuardiansClient({
             Voltar para Família
           </Link>
         }
+      />
+      <GuardianReviewInbox
+        key={reviewCaseId ?? 'all-review-cases'}
+        userId={userId}
+        initialCaseId={reviewCaseId}
+        onAccepted={() => void read(null)}
       />
       <GuardianFeedback code={error} loginHref={loginHref} />
       {loading && profiles.length === 0 ? (
@@ -162,6 +172,7 @@ export function GuardiansClient({
                 setSelected(null)
                 void read(null)
               }}
+              onReviewRequested={setReviewCaseId}
             />
           ) : (
             <p className="sz-card p-6 text-sm text-muted-foreground">

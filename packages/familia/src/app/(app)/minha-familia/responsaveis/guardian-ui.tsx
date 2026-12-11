@@ -4,6 +4,7 @@ import { GuardianFeedback as SharedGuardianFeedback } from '@sistemazero/member-
 import { SECONDARY_ACTION } from '../_components/parent-actions'
 
 export {
+  formatGuardianDate,
   guardianErrorCode,
   guardianErrorMessage,
   PERMISSION_LABELS,
