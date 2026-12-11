@@ -3,7 +3,30 @@ import type { ToolboxCategory, ToolboxConfiguration } from './toolbox'
 /** O nome da categoria de objetos na caixa de blocos comum. */
 export const OBJETOS_NOME = '📦 Objetos'
 
-type Entrada = ToolboxConfiguration['contents'][number] | ToolboxCategory['contents'][number]
+type EntradaDoTopo = ToolboxConfiguration['contents'][number]
+type EntradaDaCategoria = ToolboxCategory['contents'][number]
+
+function trocarNaCategoria(categoria: ToolboxCategory, nome: string): ToolboxCategory {
+  return {
+    ...categoria,
+    ...(categoria.name === OBJETOS_NOME ? { name: nome } : {}),
+    contents: categoria.contents.map((entrada) => trocarDentro(entrada, nome)),
+  }
+}
+
+function trocarDentro(entrada: EntradaDaCategoria, nome: string): EntradaDaCategoria {
+  if (entrada.kind !== 'category') return entrada
+  if ('custom' in entrada)
+    return entrada.name === OBJETOS_NOME ? { ...entrada, name: nome } : entrada
+  return trocarNaCategoria(entrada, nome)
+}
+
+function trocarNoTopo(entrada: EntradaDoTopo, nome: string): EntradaDoTopo {
+  if (entrada.kind !== 'category') return entrada
+  if ('custom' in entrada)
+    return entrada.name === OBJETOS_NOME ? { ...entrada, name: nome } : entrada
+  return trocarNaCategoria(entrada, nome)
+}
 
 /**
  * O Inventor chama os objetos de "Fichas e coleções" (proposta visual de 11/12/2026, prancha F2):
@@ -14,12 +37,5 @@ export function comFichasDoInventor(
   toolbox: ToolboxConfiguration,
   nome: string,
 ): ToolboxConfiguration {
-  const trocar = <T extends Entrada>(entrada: T): T => {
-    if (entrada.kind !== 'category') return entrada
-    const renomeada = entrada.name === OBJETOS_NOME ? { ...entrada, name: nome } : entrada
-    if ('contents' in renomeada && Array.isArray(renomeada.contents))
-      return { ...renomeada, contents: renomeada.contents.map(trocar) } as T
-    return renomeada as T
-  }
-  return { ...toolbox, contents: toolbox.contents.map(trocar) }
+  return { ...toolbox, contents: toolbox.contents.map((entrada) => trocarNoTopo(entrada, nome)) }
 }
