@@ -15,13 +15,27 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, composição privada de execução qualificada; conceitos/destinos pendentes
+## Estado atual — 11/12, métodos do SDK e execução privada qualificados; conceitos/destinos pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Incremento mais recente qualificado:** composição privada da execução na fonte `7fcc8e1c5f`. O namespace
+**Incremento mais recente qualificado:** identidade de métodos do SDK original na fonte canônica
+`415f91eaa8`, contratos gerados importados em `5d2a736643`, QA final `2f06faff92`.
+O inventário distingue aliases reais de homônimos, preserva herança e recusa lookup
+dinâmico/dicionários alterados sem executar descritores para descobrir métodos.
+Focal48779054760 APROVADO: sete CPython,217 contratos e dois ciclos RPC/SQLite,
+com tipos Core/Members/runtime. Matriz48779259090 APROVADA nos nove jobs, incluindo
+1243 funcionais/28 grupos. Imagem48779189625 APROVADA com quatro fluxos privados,
+51 missões,12 cenários/252 observações e seis curadorias. SDK candidato064809fb…
+e preservado57d920e5… qualificados separadamente; o segundo passou na rodada48778678581.
+Perfil `f8b1b490…`, gerado/conferido no GitHub. O relatório Turtle final tem11 classes,
+197010 bytes/257 páginas; não é medição de latência. O vínculo desses métodos à
+construção/aliases do aluno ainda está pendente, assim como os conceitos e destinos.
+Nenhum leitor público foi ativado e não houve integração/deploy do motor parcial.
+
+**Composição privada já qualificada:** execução na fonte `7fcc8e1c5f`. O namespace
 prepara um lote único de caminhos, incluindo membro de primeiro nível, e o mesmo grader
 executa o pedido canônico, reatesta os recibos e confirma a retirada das sessões antes
 de devolver um resultado. O contexto privado é host-only e ainda não foi ligado aos
@@ -3451,4 +3465,102 @@ com erro caso executados, metaclass/lookup próprios, mutação de classe/base/M
 donos/aliases inválidos e orçamento compartilhado. Rodar CPython/contratos/tipos no
 GitHub; conferir Turtle no SDK preservado por curadoria remota. Depois ligar fatos
 de construção/aliases do compilador aos conceitos. Guardar a recusa de estrutura
-na composição privada até o aceite completo. Estado: em implementação, sem aceite.
+na composição privada até o aceite completo.
+
+**Evidências do incremento:** fonte canônica `415f91eaa8`, contratos gerados no
+GitHub48778513044 e importados em `5d2a736643`; depois disso, somente a fixture de
+QA mudou em `2f06faff92`. Perfil atual
+`f8b1b49005d9fa16ebc36ca9a127bdaff05de29a7372f448e5eb2061ece1d73d`, conferido
+novamente pelo GitHub48778760907. Não houve geração/build/teste pesado local.
+
+Focal [48779054760](https://github.com/informach/sistema-zero/actions/runs/48779054760)
+APROVADO: sete cenários CPython3.14.2, cinco contratos de classes e 212 contratos
+existentes, dois cenários de ciclo RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+O reexport preserva o dono real; homônimos/metadata não inventam aliases. Os casos
+de metaclasse, lookup dinâmico, propriedade, construtor e descritor com erro não
+executaram esses mecanismos. Mutar método, adicionar propriedade, apagar método,
+alterar a base ou a MRO após o import não concede inventário.
+
+Curadoria [48778678581](https://github.com/informach/sistema-zero/actions/runs/48778678581)
+APROVADA nos seis cenários sobre a imagem preservada48759997304, SDK
+`57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4`.
+Conferidos os recibos: Turtle contém 11 classes demandadas, com os métodos `dot`,
+`circle`, `forward`, `back` e os aliases reais `fd`/`backward`. O inventário inicial
+sem filtro tinha 295 classes/238477 bytes/311 páginas; o final tem
+11 classes/197010 bytes/257 páginas. O relatório anterior sem classes tinha
+184653 bytes/241 páginas. Isso mede volume, não latência nem experiência pública.
+Métodos C, staticmethod/classmethod e metaclasses próprias continuam opacos para
+esta prova de métodos Python comuns; ausência não significa método inexistente.
+
+Artefato pequeno dessa curadoria:237904 bytes, digest ZIP GitHub
+`sha256:a32d57d3c2b3005e0b7ea593a15987cc464ecd05db1d560dbccd0047d4d19f5d`.
+Recibos em `output/objectives-integration-20261211/sdk-class-original-415f91eaa8/`.
+A imagem de512MB permaneceu no GitHub. O modo preservado qualifica o SDK/curador;
+o adaptador da imagem corrente foi qualificado separadamente na rodada abaixo.
+
+A primeira matriz852d249a8d recusou corretamente o perfil anterior, antes da
+importação dos contratos gerados. A prova inicial de reexport usava UserList,
+cuja ABCMeta está explicitamente fora deste contrato; a fixture passou a usar
+JSONDecoder, de metaclasse comum. A recusa de metaclasse própria permaneceu testada.
+Rodadas próprias superadas foram canceladas em favor das fontes finais.
+
+Matriz final [48779259090](https://github.com/informach/sistema-zero/actions/runs/48779259090)
+APROVADA nos nove jobs na fonte2f06faff92:1243 funcionais/28 grupos, cinco PostgreSQL,
+três de inventário, dez externos de observador/navegador/ciclo e tipos dos cinco
+pacotes+runtime.test. Inventário157 manifestos/1995 objetivos, sem falhas.
+Imagem [48779189625](https://github.com/informach/sistema-zero/actions/runs/48779189625)
+APROVADA na fonte2f06faff92, ID
+`sha256:2ae0924c0095da7defaf7685c15d4739feb534a1561f8ab5412f33cb1118ed35`.
+SDK candidato `064809fb0d1bf1ff753d9c22fc11a710197da3dd984a298c83955c7576c104c1`,
+distinto do SDK57d920e5… preservado na curadoria acima. Conferidos os quatro fluxos
+do grader privado: solução correta aprovada, função substituída reprovada com console
+aprovado, revogação e sintaxe sem resultado. Retirada de fonte/SDK e parada conferidas.
+Também conferidos51 recibos de missão,18 resolvidos,12 cenários/252 observações de
+namespace e seis curadorias do SDK candidato. Os controles `resolved-program-error`
+e `resolved-unresponsive` reprovam e encerram sem prova de seleção; não exigir prova
+desses dois controles negativos. Turtle manteve11 classes/197010 bytes/257 páginas no SDK novo.
+
+Recibos em `output/objectives-integration-20261211/qualified-sdk-classes-2f06faff92/`,
+com resumo em `qualification-summary.json`. A leitura local dos caminhos longos usou
+o prefixo de caminho estendido do Windows; não houve testes/builds locais. Artefato
+da imagem:512283590 bytes, digest ZIP GitHub
+`sha256:20b96c98519489d30c85a331a81c0860bfb5c8e71f08c248709cd2df9a28d774`.
+Quatro recibos privados:2676 bytes, digest ZIP GitHub
+`sha256:ffcab1bb85f57f302e19e8b7c83e15889bcd970f863c7823dd79e3327af49ffc`.
+O ZIP não é o ID da imagem nem o checksum do tar. A imagem continuou só no GitHub.
+
+O próximo corte
+continua sendo fatos de construção e aliases ligados às chamadas e bindings reais,
+incluindo sombra/redefinição/escopo e aliases de método. Só depois preparar os sete
+conceitos Turtle no mesmo grader e qualificar antes de remover a recusa privada
+de estrutura. Não ativar os leitores públicos, migrar critérios ou integrar o motor
+parcial. Projetos, progresso, catálogo e ambientes publicados não foram alterados.
+
+No próximo corte, incluir troca entre `import turtle as ...` e `from turtle import
+Turtle as ...`, além do nome do receptor e dos aliases de método. O shape isolado
+da atribuição não é prova suficiente do construtor; exigir ligação ao import/valor
+real do SDK e às escritas do binding no escopo do compilador. Funções que usam o
+receptor global antes de sua declaração textual precisam conservar a semântica
+léxica, sem confundir sombra local com o objeto de módulo. Nenhum desses fatos
+estáticos substitui a saúde/observação do programa original quando exigida pelo
+critério, nem autoriza executar os modelos para descobrir a resposta.
+
+**Conferência de conciliação, somente leitura:** em11/12 o remoto e origin/staging
+apontavam para `b4998a4700db85897146f7fa19e18898639dcd0a`, após a base já incorporada
+`a395dd944b`. O intervalo toca977 arquivos; nove também foram alterados nesta frente:
+package.json do Core/Studio; CLAUDE.md, composition-root.ts, error-handler.ts,
+learning.routes.ts, tests/helpers.ts, python-project-check-authoring.test.ts e
+section-objectives.test.ts do Members. Isso é interseção de caminhos, não conflitos
+de merge já comprovados. As frentes novas incluem acesso por faixa, aulas de encontros,
+adulto sem Jornada e reconferência de direito no Multiplayer. Preservar essas regras
+ao conciliar e requalificar a combinação antes de publicar. Nenhum merge de saída,
+checkout de staging ou atualização do diretório compartilhado C: nesta conferência.
+
+**Compatibilidade a conferir antes da ativação:** o aceite deste lote cobre o SDK
+candidato064809fb… e o preservado57d920e5…; não estendê-lo aos demais SDKs. O artefato remoto48579891568,
+`studio-runtime-image-1df2edd6cde148334276f1554354e2df9a451fd6`, contém o SDK anterior
+d4db58ba… e estava válido em11/12, com expiração em13/12/2026 15:36:56 UTC. Não foi
+baixado localmente nem recurado neste lote. Para o corte público, levantar as
+distribuições realmente aceitas pelo catálogo/política vigente e qualificá-las
+explicitamente; não inferir compatibilidade nem ampliar a matriz a todo candidato
+arquivado que já esteja fora desse catálogo.

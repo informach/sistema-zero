@@ -1882,3 +1882,60 @@ Esse digest não é o ID da imagem nem o SHA do tar. Não houve nova prova do SD
 d4db58ba nem medição nova de latência. O delta desde a fonte executável7fcc8e1c5f é
 somente QA/CI/documentação, conferido por Git. Os limites de ativação e desempenho
 descritos acima continuam abertos.
+
+## Identidade de métodos do SDK — 11/12, volume de transporte
+
+Fonte canônica415f91eaa8; perfil gerado/conferido no GitHub e importado em
+5d2a736643, sem geração local. O contrato opcional de classes conserva aliases
+comprovados pelo objeto função e herança por dicionários/MRO capturados antes de
+imports posteriores. Não instancia classes nem executa descritores. O inventário
+é restrito às APIs solicitadas/globals fornecidos; inclui o dono de reexports e
+não envia classes de dependências sem demanda.
+
+Focal48779054760 APROVADO: sete CPython,217 contratos TypeScript (cinco novos),
+dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test. A fixture de
+reexport foi ajustada para JSONDecoder, uma classe comum; UserList usa ABCMeta,
+opaca por contrato. As recusas de metaclasse/lookup próprios permanecem testadas.
+
+Curadoria remota48778678581 APROVADA nos seis cenários com o SDK57d920e5… preservado
+da imagem48759997304. Comparação com a primeira implementação852d249a8d na rodada
+48777798806, mesma distribuição SDK e mesmos seis cenários:
+
+| Cenário | Classes inicial → final | Bytes inicial → final | Páginas inicial → final |
+|---|---:|---:|---:|
+| Tartaruga | 295 → 11 | 238477 → 197010 | 311 → 257 |
+| Biblioteca padrão | 270 → 3 | 183134 → 156453 | 239 → 204 |
+| Namespace próprio | 265 → 0 | 178359 → 151791 | 233 → 198 |
+| Pygame Zero | 277 → 2 | 199843 → 171613 | 261 → 224 |
+| Raylib2D | 316 → 39 | 443570 → 416225 | 578 → 542 |
+| Raylib3D | 316 → 39 | 456484 → 429139 | 595 → 559 |
+
+O relatório Turtle anterior, sem esse inventário, tinha184653 bytes/241 páginas
+na imagem48759997304. O incremento final acrescenta12357 bytes/16 páginas e
+preserva `dot`, `circle`, `forward`, `back`, `fd→forward` e `backward→back` no
+SDK real. A redução relativa à primeira implementação não é ganho sobre a base
+anterior e não representa redução comprovada de latência.
+
+ZIP da curadoria final:237904 bytes, digest GitHub
+`a32d57d3c2b3005e0b7ea593a15987cc464ecd05db1d560dbccd0047d4d19f5d`.
+Recibos conferidos em `output/objectives-integration-20261211/sdk-class-original-415f91eaa8/`.
+A imagem completa ficou no GitHub. Matriz final48779259090 APROVADA nos nove jobs:
+1243 funcionais/28 grupos, cinco PostgreSQL, três de inventário, dez externos do
+observador/navegador/ciclo e tipos dos cinco pacotes+runtime.test. Inventário157/1995
+sem falhas. Nova imagem48779189625 APROVADA na fonte2f06faff92, ID
+`sha256:2ae0924c0095da7defaf7685c15d4739feb534a1561f8ab5412f33cb1118ed35`, perfil
+`f8b1b49005d9fa16ebc36ca9a127bdaff05de29a7372f448e5eb2061ece1d73d`.
+SDK candidato `064809fb0d1bf1ff753d9c22fc11a710197da3dd984a298c83955c7576c104c1`,
+distinto do preservado57d920e5… acima. Conferidos quatro fluxos privados com retirada
+de sessões,51 missões (18 resolvidas),12 cenários/252 observações e seis curadorias
+do candidato. Os controles `resolved-program-error` e `resolved-unresponsive`
+reprovam com parada e sem prova de seleção, conforme o contrato. Turtle no SDK novo:
+11 classes/197010 bytes/257 páginas. Sem promessa de latência hospedada ou meta15s3D.
+
+Resumo dos recibos em `output/objectives-integration-20261211/qualified-sdk-classes-2f06faff92/qualification-summary.json`.
+Imagem mantida só no GitHub:512283590 bytes, digest ZIP
+`20b96c98519489d30c85a331a81c0860bfb5c8e71f08c248709cd2df9a28d774`.
+Quatro recibos privados:2676 bytes, digest ZIP
+`ffcab1bb85f57f302e19e8b7c83e15889bcd970f863c7823dd79e3327af49ffc`.
+O vínculo de construção/aliases do aluno, os leitores e a migração ainda não foram
+ativados. Sem integração externa/deploy ou alterações de projetos/progresso.
