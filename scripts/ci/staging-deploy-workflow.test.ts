@@ -362,6 +362,10 @@ test.each([
   'first-enabled',
   'first-unknown',
   'first-read-error',
+  'launch-failure',
+  'build-paths-failure',
+  'backend-plan-failure',
+  'apply-failure',
   'second-enabled',
   'second-unknown',
   'second-read-error',
@@ -402,8 +406,18 @@ node() {
     echo "CHECK-$checks"
     if [ "$checks" -eq 1 ] && [[ "$CASE" == first-* ]]; then return 1; fi
     if [ "$checks" -eq 2 ] && [[ "$CASE" == second-* ]]; then return 1; fi
-  elif [ "$1" = scripts/ci/staging-build-paths.mjs ]; then echo POST-WATCH;
-  elif [ "$1" = scripts/ci/railway-config.mjs ] && [ "$2" = apply ]; then echo POST-APPLY;
+  elif [ "$1" = scripts/ci/staging-launch-commands.mjs ]; then
+    echo POST-LAUNCH
+    if [ "$CASE" = launch-failure ]; then return 1; fi
+  elif [ "$1" = scripts/ci/staging-build-paths.mjs ]; then
+    echo POST-WATCH
+    if [ "$CASE" = build-paths-failure ]; then return 1; fi
+  elif [ "$1" = scripts/ci/kids-journey-rollout.mjs ] && [ "$2" = check-plan ]; then
+    echo CHECK-BACKEND-PLAN
+    if [ "$CASE" = backend-plan-failure ]; then return 1; fi
+  elif [ "$1" = scripts/ci/railway-config.mjs ] && [ "$2" = apply ]; then
+    echo POST-APPLY
+    if [ "$CASE" = apply-failure ]; then return 1; fi
   elif [ "$1" = scripts/ci/railway-config.mjs ] || [ "$1" = scripts/ci/kids-journey-rollout.mjs ]; then echo READ-PLAN;
   else return 1; fi
 }
@@ -432,6 +446,19 @@ echo POST-institutions
   if (scenario.startsWith('first-')) {
     expect(child.status).toBe(1)
     expect(events.some((event) => event.startsWith('POST-'))).toBe(false)
+  } else if (scenario.endsWith('-failure')) {
+    expect(child.status).toBe(1)
+    const phases = ['POST-LAUNCH', 'POST-WATCH', 'CHECK-BACKEND-PLAN', 'POST-APPLY']
+    const failedPhase = ['launch', 'build-paths', 'backend-plan', 'apply'].indexOf(
+      scenario.slice(0, -'-failure'.length),
+    )
+    expect(failedPhase).toBeGreaterThanOrEqual(0)
+    expect(events.filter((event) => phases.includes(event))).toEqual(
+      phases.slice(0, failedPhase + 1),
+    )
+    expect(events).not.toContain('CHECK-2')
+    for (const service of ['api-gateway', 'auth', 'institutions'])
+      expect(events).not.toContain(`POST-${service}`)
   } else if (scenario.startsWith('second-')) {
     expect(child.status).toBe(1)
     expect(events).toContain('POST-APPLY')
@@ -440,7 +467,16 @@ echo POST-institutions
       expect(events).not.toContain(`POST-${service}`)
   } else {
     expect(child.status, child.stderr).toBe(0)
-    expect(events.indexOf('CHECK-1')).toBeLessThan(events.indexOf('POST-WATCH'))
+    expect(events.slice(0, 8)).toEqual([
+      'CHECK-1',
+      'READ-PLAN',
+      'POST-LAUNCH',
+      'READ-PLAN',
+      'POST-WATCH',
+      'READ-PLAN',
+      'CHECK-BACKEND-PLAN',
+      'POST-APPLY',
+    ])
     expect(events.indexOf('POST-APPLY')).toBeLessThan(events.indexOf('CHECK-2'))
     expect(events.indexOf('CHECK-2')).toBeLessThan(events.indexOf('POST-api-gateway'))
     expect(events.indexOf('REMOVED-api-gateway')).toBeLessThan(events.indexOf('POST-auth'))
