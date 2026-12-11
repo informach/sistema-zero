@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { DomainError } from '@sistemazero/core/errors'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
@@ -30,6 +30,7 @@ import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-python-snapshot'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import type { StudioAuthoringPolicy } from '../../domain/studio/authoring-policy'
+import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import type { PythonObjectiveReferenceLease } from './python-objective-references'
@@ -53,7 +54,7 @@ export class PythonObjectiveSourceAnalysisService {
   ) {}
   async analyze(input: {
     userId: string
-    accountId: string
+    accountId: string | null
     project: unknown
     checks: readonly SectionPythonProjectCheck[]
     references: PythonObjectiveReferenceLease
@@ -83,9 +84,7 @@ export class PythonObjectiveSourceAnalysisService {
     } catch {
       throw new StudioPythonProjectCheckUnavailableError()
     }
-    const ownerSha256 = createHash('sha256')
-      .update(canonicalJson([accountId, userId]))
-      .digest('hex')
+    const ownerSha256 = pythonCheckOwnerSha256({ userId, accountId })
     const identityJson = canonicalJson(references.identity)
     const identity = structuredClone(references.identity)
     const subject = studioRuntimeSubject(project)

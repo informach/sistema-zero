@@ -19,6 +19,7 @@ import { PYTHON_PROJECT_MISSION_FEATURE } from '@sistemazero/core/studio/python-
 import { createStudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-catalog'
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { pythonCheckOwnerSha256 } from '../../src/domain/studio/python-check-owner'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { controlledPythonValidation } from '../fakes/python-execution-evidence'
@@ -441,6 +442,59 @@ test('inputs and owner identity are captured before contextual asynchronous work
       .digest('hex'),
   )
   expect(grade).toMatchObject({ passed: true })
+})
+
+test('school grading keeps the profile owner and original project identity without a family account', async () => {
+  const { project, policy, checks } = await fixture()
+  const before = JSON.stringify(project)
+  let observedOwner: string | undefined
+  const service = new PythonProjectCheckerService({
+    ...credentials,
+    policy,
+    async validate(options) {
+      observedOwner = options.owner
+      return validationFor(options, true)
+    },
+  })
+  const result = await service.grade({
+    userId: 'school-child',
+    accountId: null,
+    project,
+    checks,
+    authorize: async () => ({}),
+  })
+  expect(observedOwner).toBe(pythonCheckOwnerSha256({ userId: 'school-child', accountId: null }))
+  expect(result.passed).toBe(true)
+  expect(JSON.stringify(project)).toBe(before)
+})
+
+test('an omitted account state cannot start grading as a school profile', async () => {
+  const { project, policy, checks } = await fixture()
+  let authorizations = 0
+  let executions = 0
+  const service = new PythonProjectCheckerService({
+    ...credentials,
+    policy,
+    async validate(options) {
+      executions++
+      return validationFor(options, true)
+    },
+  })
+  await expect(
+    Reflect.apply(service.grade, service, [
+      {
+        userId: 'school-child',
+        project,
+        checks,
+        async authorize() {
+          authorizations++
+          return {}
+        },
+      },
+    ]),
+  ).rejects.toThrow('verificação Python está indisponível')
+  expect(authorizations).toBe(0)
+  expect(executions).toBe(0)
 })
 
 test('cancellation settles even when initial or final contextual authorization ignores its signal', async () => {

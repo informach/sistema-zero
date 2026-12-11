@@ -25,13 +25,21 @@ import { capturePythonObjectiveReferences } from '../../src/application/studio/p
 import { PythonObjectiveSourceAnalysisService } from '../../src/application/studio/python-objective-source-analysis.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { createStudioAuthoringPolicy } from '../../src/domain/studio/authoring-policy'
+import {
+  type PythonCheckOwner,
+  pythonCheckOwnerSha256,
+} from '../../src/domain/studio/python-check-owner'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
 
 // Controlled HTTP/compiler transport only. Real snapshots, policies, hashes, requests,
 // reports, receipt verification and authorization are exercised; no grading is faked.
-async function fixture(namespaces = false, probes?: 'supported' | 'legacy' | 'handles-only') {
+async function fixture(
+  namespaces = false,
+  probes?: 'supported' | 'legacy' | 'handles-only',
+  owner: PythonCheckOwner = { userId: 'learner', accountId: 'family' },
+) {
   const original = await authoringFixture('python', 'pro')
   const project = original.project
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
@@ -128,8 +136,7 @@ async function fixture(namespaces = false, probes?: 'supported' | 'legacy' | 'ha
   let metadata: unknown = runtime.deployment
   const makeReferences = (initial = project, solution = project) =>
     capturePythonObjectiveReferences({
-      userId: 'learner',
-      accountId: 'family',
+      ...owner,
       identity,
       initial,
       solution,
@@ -279,8 +286,7 @@ async function fixture(namespaces = false, probes?: 'supported' | 'legacy' | 'ha
   }
   const service = new PythonObjectiveSourceAnalysisService(serviceOptions)
   const input = {
-    userId: 'learner',
-    accountId: 'family',
+    ...owner,
     project,
     checks,
     references,
@@ -381,6 +387,69 @@ test('private source lease cannot be used under a different account/profile', as
   const f = await fixture()
   await expect(f.service.analyze({ ...f.input, userId: 'other-child' })).rejects.toThrow()
   expect(f.calls).toHaveLength(0)
+})
+
+test('school private analysis uses the public owner through source and SDK requests', async () => {
+  const owner = { userId: 'school-child', accountId: null }
+  const f = await fixture(true, undefined, owner)
+  f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
+    const expected = pythonCheckOwnerSha256(owner)
+    expect(f.getOpen()?.owner).toBe(expected)
+    expect(f.references.ownerSha256).toBe(expected)
+    expect(f.sdkRequests).toHaveLength(2)
+    expect(f.sdkRequests.every((request) => request.scope.owner === expected)).toBe(true)
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+  expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(3)
+})
+
+test('school private references reject another profile, family transfer and an omitted account state before remote work', async () => {
+  for (const replacement of [
+    { userId: 'other-child', accountId: null },
+    { userId: 'school-child', accountId: 'new-family' },
+    { userId: 'school-child', accountId: undefined },
+  ]) {
+    const f = await fixture(true, undefined, { userId: 'school-child', accountId: null })
+    for (const service of [f.service, f.namespaceService])
+      await expect(
+        Reflect.apply(service.analyze, service, [{ ...f.input, ...replacement }]),
+      ).rejects.toThrow()
+    expect(f.calls).toHaveLength(0)
+    expect(f.uploads.size).toBe(0)
+    expect(f.sdkRequests).toHaveLength(0)
+  }
+  const family = await fixture(true)
+  await expect(
+    family.namespaceService.analyze({ ...family.input, accountId: null }),
+  ).rejects.toThrow()
+  expect(family.calls).toHaveLength(0)
+})
+
+test('school session withdrawal, reference withdrawal and cancellation prevent acceptance and retire private work', async () => {
+  for (const mode of ['session', 'references', 'abort'] as const) {
+    const f = await fixture(true, undefined, { userId: 'school-child', accountId: null })
+    f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))
+    const controller = new AbortController()
+    const lease = await f.namespaceService.analyze({ ...f.input, signal: controller.signal })
+    try {
+      const result = await lease.resolve('learner', [{ module: '__main__', path: ['chosen'] }])
+      if (mode === 'session') f.withdraw()
+      if (mode === 'references') f.withdrawReferences()
+      if (mode === 'abort') controller.abort()
+      await expect(lease.attest([result])).rejects.toThrow()
+      expect(f.sdkRequests).toHaveLength(2)
+    } finally {
+      await lease.retire()
+    }
+    expect(f.liveSdkJobs()).toBe(0)
+    expect(f.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(3)
+  }
 })
 test('private compiler revocation or loss of reference authority after admission retires the request without releasing evidence', async () => {
   for (const mode of ['compiler', 'reference', 'permission'] as const) {

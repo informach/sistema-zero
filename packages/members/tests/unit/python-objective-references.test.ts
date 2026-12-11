@@ -5,9 +5,13 @@ import {
   capturePythonObjectiveReferences,
 } from '../../src/application/studio/python-objective-references'
 import type { LessonObjectiveReferenceReader } from '../../src/domain/ports/lesson-objective-reference-reader.port'
+import {
+  type PythonCheckOwner,
+  pythonCheckOwnerSha256,
+} from '../../src/domain/studio/python-check-owner'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
 
-async function fixture() {
+async function fixture(owner: PythonCheckOwner = { userId: 'learner', accountId: 'family' }) {
   const { project } = await authoringFixture('python', 'pro')
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
     throw new Error('Expected Python Pro')
@@ -45,8 +49,7 @@ async function fixture() {
     },
   }
   const input = {
-    userId: 'learner',
-    accountId: 'family',
+    ...owner,
     ...scope,
     reader,
     initialProject: project,
@@ -96,6 +99,37 @@ test('lesson Python references use only the pinned section association and prese
   await lease.assertCurrent(f.input.signal)
   expect(f.counts().reads).toBe(1)
   expect(f.counts().fences).toBeGreaterThan(1)
+})
+
+test('school references retain profile ownership and current authority without a fabricated family account', async () => {
+  const owner = { userId: 'school-profile', accountId: null }
+  const f = await fixture(owner)
+  f.setSelected({ registry: f.registry })
+  const lease = await captureLessonPythonObjectiveReferences(f.input)
+  expect(lease.ownerSha256).toBe(pythonCheckOwnerSha256(owner))
+  expect((await lease.read(f.input.signal)).solution?.name).toBe('Private solution')
+  f.withdraw()
+  await expect(lease.read(f.input.signal)).rejects.toThrow('withdrawn lesson authority')
+  await expect(lease.assertCurrent(f.input.signal)).rejects.toThrow('withdrawn lesson authority')
+  expect(f.counts().reads).toBe(1)
+})
+
+test('an omitted school account state fails before private lesson reading or authorization', async () => {
+  const f = await fixture({ userId: 'school-profile', accountId: null })
+  let authorizations = 0
+  await expect(
+    Reflect.apply(captureLessonPythonObjectiveReferences, undefined, [
+      {
+        ...f.input,
+        accountId: undefined,
+        async assertContext() {
+          authorizations++
+        },
+      },
+    ]),
+  ).rejects.toThrow('verificação Python está indisponível')
+  expect(f.counts().reads).toBe(0)
+  expect(authorizations).toBe(0)
 })
 test('absence or an intentionally unassociated section uses the captured initial project without importing another solution', async () => {
   for (const registry of [undefined, { version: 1, examples: {}, sections: {} }]) {

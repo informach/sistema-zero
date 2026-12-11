@@ -3104,3 +3104,25 @@ alteração de catálogo/projetos/progresso e sem integração externa da branch
 entrega continua sendo julgamento/consumidores com identidade autorizada de família
 e escola, seguido da migração protegida, orçamento integral e reconciliação final
 com as frentes. Não voltar a ampliar bibliotecas sem um critério/destino concreto.
+
+#### Ligação dos consumidores — dono técnico e perfil escolar
+
+Primeiro contrato a fechar: usar a mesma correlação de dono no verificador público,
+lease de referências, análise privada e curadoria do namespace. Preservar o hash
+atual conta/perfil e o hash atual de perfil escolar sem conta familiar; null é um
+estado explícito, nunca substituído por conta fictícia ou pelo ID da sessão. O ID
+do projeto do crachá continua vindo de lessonProjectViewerId e o progresso continua
+do perfil. A correlação não é autorização: conservar os callbacks de autorização
+atual, a revisão da parte e o principal completo da nova camada de aprendizagem.
+
+Alternativa descartada: tornar accountId opcional ou usar o perfil como conta,
+pois isso confunde ausência acidental com contexto escolar e pode trocar o dono.
+Concentrar a composição num helper, admitir string|null nos serviços privados e
+recusar identificador ausente/inválido antes de abrir trabalho. Qualificar o mesmo
+dono até os pedidos de curadoria, troca de perfil/conta, transferência para família,
+revogação e limpeza. Controle remoto deve demonstrar a divergência real da base
+anterior, sem mudar os modelos, julgamentos ou código do runtime.
+
+Este contrato prepara a integração; não ligar o namespace ao julgamento por fallback
+nem promover o motor parcial. Depois dele, compor os critérios e evidências reais
+no grader e nos destinos, com as autorizações da fachada nova de aprendizagem.

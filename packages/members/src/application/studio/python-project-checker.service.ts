@@ -1,5 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto'
-import { canonicalJson } from '@sistemazero/core/creations'
+import { randomUUID } from 'node:crypto'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
@@ -37,6 +36,7 @@ import { PYTHON_PROJECT_MISSION_FEATURE } from '@sistemazero/core/studio/python-
 import { verifyStudioPythonValidationReport } from '@sistemazero/core/studio/python-validation'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-python-snapshot'
+import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 
@@ -65,6 +65,7 @@ export class PythonProjectCheckerService {
     const { runtimeUrl, runtimeToken, policy } = this.options
     if (!runtimeUrl || !runtimeToken || !policy)
       throw new StudioPythonProjectCheckUnavailableError()
+    const owner = pythonCheckOwnerSha256({ userId, accountId })
     const checks = SectionPythonProjectCheckDraftSchema.array().parse(
       copyStudioProjectJson(input.checks),
     )
@@ -128,15 +129,7 @@ export class PythonProjectCheckerService {
     const transport = {
       snapshot: metadata,
       projectId: project.id,
-      owner: createHash('sha256')
-        .update(
-          canonicalJson(
-            accountId === null
-              ? ['institutional-profile-python-check-v1', userId]
-              : [accountId, userId],
-          ),
-        )
-        .digest('hex'),
+      owner,
       executionId: randomUUID(),
       requestId: randomUUID(),
       runtimeUrl,

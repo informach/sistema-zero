@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { StudioPortablePathSchema } from '@sistemazero/core/studio/project-environment'
@@ -45,6 +45,7 @@ import {
   type StudioPythonRoleTarget,
 } from '@sistemazero/core/studio/python-symbol-roles'
 import { z } from 'zod'
+import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { PythonObjectiveSourceAnalysisService } from './python-objective-source-analysis.service'
 
@@ -119,9 +120,7 @@ export class PythonObjectiveNamespaceService {
   async analyze(input: Parameters<SourceService['analyze']>[0]) {
     const cancellation = new AbortController()
     const signal = AbortSignal.any([input.signal, cancellation.signal])
-    const owner = createHash('sha256')
-      .update(canonicalJson([input.accountId, input.userId]))
-      .digest('hex')
+    const owner = pythonCheckOwnerSha256({ userId: input.userId, accountId: input.accountId })
     const source = await this.options.sourceAnalysis.analyze({
       ...input,
       signal,

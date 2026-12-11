@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { readStudioProjectExamples, resolveStudioSectionExamples } from '@sistemazero/core/learning'
@@ -10,6 +9,7 @@ import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { z } from 'zod'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import type { LessonObjectiveReferenceReader } from '../../domain/ports/lesson-objective-reference-reader.port'
+import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 
 const identitySchema = z.strictObject({
@@ -41,20 +41,18 @@ function privateProject(raw: unknown): PythonProject {
  */
 export function capturePythonObjectiveReferences(input: {
   userId: string
-  accountId: string
+  accountId: string | null
   identity: PythonObjectiveReferenceIdentity
   initial?: unknown
   solution?: unknown
   assertCurrent(signal: AbortSignal): Promise<void>
 }): PythonObjectiveReferenceLease {
   const identity = Object.freeze(identitySchema.parse(input.identity))
+  const ownerSha256 = pythonCheckOwnerSha256({ userId: input.userId, accountId: input.accountId })
   const projects = {
     ...(input.initial !== undefined ? { initial: privateProject(input.initial) } : {}),
     ...(input.solution !== undefined ? { solution: privateProject(input.solution) } : {}),
   }
-  const ownerSha256 = createHash('sha256')
-    .update(canonicalJson([input.accountId, input.userId]))
-    .digest('hex')
   const authorize = input.assertCurrent
   const assertCurrent = async (signal: AbortSignal) => {
     signal.throwIfAborted()
@@ -79,7 +77,7 @@ export type LessonPythonObjectiveContext = Parameters<LessonObjectiveReferenceRe
  */
 export async function captureLessonPythonObjectiveReferences(input: {
   userId: string
-  accountId: string
+  accountId: string | null
   reader: LessonObjectiveReferenceReader
   lessonId: string
   blockId: string
@@ -96,6 +94,8 @@ export async function captureLessonPythonObjectiveReferences(input: {
   ): Promise<void>
 }): Promise<PythonObjectiveReferenceLease> {
   const { reader, assertContext, signal, userId, accountId } = input
+  // Refuse an incomplete host identity before reading private lesson examples.
+  pythonCheckOwnerSha256({ userId, accountId })
   const scope = Object.freeze({
     lessonId: input.lessonId,
     blockId: input.blockId,
