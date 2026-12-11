@@ -34,6 +34,7 @@
  * miniatura do cabeçalho). Só tirar a Prévia da coluna mudaria essa conta
  * (adiado por decisão dela).
  */
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -74,7 +75,11 @@ function joinNames(names: string[]): string {
 
 export function VectorRightColumn(): JSX.Element {
   const { colorPick } = useVectorEditor()
-  const faisca = useCreatorPresentation()?.band === 'faisca'
+  const layout = creatorBandLayout(useCreatorPresentation()?.band)
+  const faisca = layout === 'faisca'
+  // Explorador (proposta visual de 11/12/2026, prancha F3): a prévia é "Ver mexer" (poucos
+  // quadros, guia: organizar poucas imagens em sequência) e as camadas são as "Partes".
+  const explorador = layout === 'explorador'
   const columnRef = useRef<HTMLDivElement>(null)
   const more = useScrollMore(columnRef)
   const [open, setOpen] = useState<Record<PanelKey, boolean>>({
@@ -182,8 +187,14 @@ export function VectorRightColumn(): JSX.Element {
             </>
           ) : (
             <>
-              <PreviewPlayer disclosure={disclosure('preview')} />
-              <VectorLayerPanel disclosure={disclosure('layers')} />
+              <PreviewPlayer
+                disclosure={disclosure('preview')}
+                {...(explorador ? { title: 'Ver mexer' } : {})}
+              />
+              <VectorLayerPanel
+                disclosure={disclosure('layers')}
+                {...(explorador ? { title: 'Partes' } : {})}
+              />
               <VectorColorsPanel disclosure={disclosure('colors')} />
               <VectorPropertiesPanel disclosure={disclosure('appearance')} />
             </>

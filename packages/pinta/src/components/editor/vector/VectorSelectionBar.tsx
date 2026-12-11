@@ -13,6 +13,7 @@
  * palco (VectorStage) — as duas nunca coexistem, por isso compartilham o mesmo
  * `aria-label` e os mesmos rótulos `sel*`.
  */
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
 import { COPY } from '../../../core/copy'
@@ -195,7 +196,8 @@ export function VectorSelectionBar(): JSX.Element | null {
   } = useVectorEditor()
 
   if (gradientAdjustShapeId || maskEditId) return null
-  if (presentation?.band === 'faisca' && tool !== 'reshape') return <FaiscaSelectionBar />
+  // A Faísca e o Explorador usam a barra por toque (Maior, Menor, Girar, Copiar, Na frente, Atrás).
+  if (creatorBandLayout(presentation?.band) && tool !== 'reshape') return <FaiscaSelectionBar />
 
   // Com a ferramenta de PONTOS ligada a faixa troca de conteudo, no mesmo lugar
   // e na mesma altura: as acoes de forma inteira (alinhar/ordem/agrupar) nao

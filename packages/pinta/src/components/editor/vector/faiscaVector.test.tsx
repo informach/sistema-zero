@@ -64,3 +64,27 @@ test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async ()
   expect(toolbar.queryByRole('button', { name: COPY.tools.eraser }) === null).toBe(true)
   expect(toolbar.queryByRole('button', { name: COPY.tools.fill }) === null).toBe(true)
 })
+
+test('no Explorador a barra é a de toque e a prévia dos quadros é Ver mexer', async () => {
+  const asset = createVectorSpriteAsset({ name: 'gato-pulando', frameSize: 32 })
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence([asset])}
+      adapter={{
+        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+        initialAssetId: asset.id,
+      }}
+    />,
+  )
+  await waitFor(() =>
+    expect(
+      screen.queryByText('Toque numa forma para mudar o tamanho, girar ou copiar.') !== null,
+    ).toBe(true),
+  )
+  // A prévia dos quadros se chama "Ver mexer"; as camadas (quando a criança as abre em Mais
+  // ferramentas) se chamam "Partes".
+  const texto = document.body.textContent ?? ''
+  expect(texto.includes('Ver mexer')).toBe(true)
+  expect(texto.includes(COPY.animation.preview)).toBe(false)
+  expect(texto.includes(COPY.layers.title)).toBe(false)
+})
