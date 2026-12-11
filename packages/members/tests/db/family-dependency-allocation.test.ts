@@ -1,15 +1,18 @@
 /** SQL real; as primeiras provas não fornecem fatos Auth e devem recusar só a nova base. */
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { GrantSource } from '@sistemazero/core/access-rights'
+import type { AccessAction, GrantSource } from '@sistemazero/core/access-rights'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
+import { createLogger } from '@sistemazero/core/logging'
 import { eq, sql } from 'drizzle-orm'
 import { AllocateAccessProfileService } from '../../src/application/access-rights/allocate-access-profile.service'
+import { WorkContinuityService } from '../../src/application/access-rights/work-continuity.service'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
+import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import {
   FamilyDependencyUnavailableError,
   FamilyDependentIneligibleError,
@@ -19,6 +22,8 @@ import {
   purchaseSourceId,
 } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
+import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
@@ -52,6 +57,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     async function seed(
       kind: GrantSource['kind'] = 'purchase',
       policy = PURCHASE_FULFILLMENT_POLICY,
+      actions: AccessAction[] = ['read', 'start'],
     ) {
       const rights = new DrizzleAccessRightsRepository(db())
       const source = { kind, id: randomUUID(), version: 1 }
@@ -70,7 +76,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               source,
               beneficiary,
               resource: { kind: 'digital_catalog', audience: 'family' },
-              actions: ['read', 'start'],
+              actions,
               startsAt: clock().toISOString(),
               endsAt: null,
               policyVersion: policy,
@@ -362,6 +368,66 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const retry = admission(fixture)
       expect(await invoke(retry.dependency)).toBeDefined()
     }, 10000)
+
+    test('o corte aos 25 encerra a licença e ancora a continuidade 30/90 antes do worker', async () => {
+      const DAY = 86_400_000,
+        fixture = await seed('purchase', PURCHASE_FULFILLMENT_POLICY, [
+          'read',
+          'start',
+          'edit',
+          'export',
+        ]),
+        cut = base + 10000,
+        current = admission(fixture, { until: () => new Date(cut).toISOString() }),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      const work = { kind: 'activity_attempt' as const, attemptId: randomUUID() },
+        licensedResource = { kind: 'course' as const, courseId: randomUUID() },
+        operations = new DrizzleAccessRightsOperationsRepository(db()),
+        continuity = new WorkContinuityService({
+          clock,
+          rights: fixture.rights,
+          operations,
+          ownership: new DrizzleWorkOwnership(db()),
+          logger: createLogger({ level: 'error' }),
+        })
+      await continuity.recordStart({ profileId, work, licensedResource })
+      now = cut + 10 * DAY
+      const selection = { profileId, resource: licensedResource, action: 'start' as const }
+      expect(
+        licenseCoverage(selection, await fixture.rights.evidence(selection), clock()).state,
+      ).not.toBe('covered')
+      const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(db(), {
+        now: clock(),
+        profileId,
+        work,
+        limit: 10,
+      })
+      expect(segments).toHaveLength(1)
+      expect(segments[0]?.segmentEndMs).toBe(cut)
+      expect((await allocation(allocationId))?.state).toBe('active')
+      expect(await continuity.runCycle()).toBeGreaterThanOrEqual(1)
+      for (const [instant, action, covered] of [
+        [cut + 30 * DAY - 1, 'edit', true],
+        [cut + 30 * DAY, 'edit', false],
+        [cut + 90 * DAY - 1, 'export', true],
+        [cut + 90 * DAY, 'export', false],
+        [cut + 10 * DAY, 'start', false],
+      ] as const) {
+        const query = { profileId, resource: work, action }
+        expect(
+          licenseCoverage(query, await fixture.rights.evidence(query), new Date(instant)).state ===
+            'covered',
+        ).toBe(covered)
+      }
+      expect(await continuity.runCycle()).toBe(0)
+    })
 
     test('sem prova Auth a nova vaga não é criada e não deixa recibo parcial', async () => {
       const { rights, source } = await seed()
