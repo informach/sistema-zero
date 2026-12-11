@@ -1,5 +1,9 @@
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
+import {
+  type PrimeiroComentarioDoPost,
+  trechoDoComentario,
+} from '@sistemazero/core/mural/primeiro-comentario'
 import type { Attachment, AttachmentLimits } from '../../domain/attachment/attachment'
 import {
   AccessDeniedError,
@@ -81,6 +85,8 @@ export interface ThreadListFilters {
   mine?: boolean
   /** "Minha turma" (Arquiteto): só os posts destes autores. Lista vazia = nenhum post. */
   authors?: readonly string[]
+  /** O cartão do Mural do Construtor: cada post traz o primeiro comentário visível (em lote). */
+  primeiroComentario?: boolean
 }
 
 export interface CreateCommentCommand {
@@ -347,17 +353,66 @@ export class ThreadService {
       participantsOfSpace: this.access.participantsFilter(actor, space),
     })
     const ids = items.map((t) => t.id)
-    const [reactions, attachments] = await Promise.all([
+    const [reactions, attachments, primeiros] = await Promise.all([
       this.reactions.summarize('thread', ids, actor.userId, context),
       this.attachments.listByThreadIds(ids, requireHubGeneralActor(actor)),
+      filters.primeiroComentario
+        ? this.primeirosComentarios(actor, space, items)
+        : Promise.resolve(null),
     ])
-    return toThreadPage(
+    const page = toThreadPage(
       await this.identities.project(items, space.audience, context),
       hasMore,
       reactions,
       attachments,
       sort,
       band ?? undefined,
+    )
+    if (!primeiros) return page
+    return {
+      ...page,
+      items: page.items.map((item) => {
+        const primeiro = primeiros.get(item.id)
+        return primeiro ? { ...item, primeiroComentario: primeiro } : item
+      }),
+    }
+  }
+
+  /**
+   * O primeiro comentário visível de cada post da página, numa leitura só (sem uma ida por
+   * cartão). O nome passa pela mesma projeção dos comentários do Mural (apelido atual; o BFF
+   * redige como redige os comentários).
+   */
+  private async primeirosComentarios(
+    actor: Actor,
+    space: Space,
+    items: Thread[],
+  ): Promise<Map<string, PrimeiroComentarioDoPost>> {
+    const context = requireHubGeneralActor(actor)
+    const comentados = items.filter((t) => t.commentCount > 0).map((t) => t.id)
+    if (comentados.length === 0) return new Map()
+    const primeiros = await this.threads.firstVisibleComments(comentados, {
+      viewerId: actor.userId,
+      context,
+      participantsOfSpace: this.access.participantsFilter(actor, space),
+    })
+    const projetados = await this.identities.project(primeiros, space.audience, context)
+    return new Map(
+      projetados.map((c) => {
+        const view = toCommentView(c)
+        return [
+          c.threadId,
+          {
+            id: view.id,
+            authorId: view.authorId,
+            authorKind: view.authorKind,
+            authorDisplayName: view.authorDisplayName,
+            authorPublic: view.authorPublic,
+            isOwn: view.isOwn,
+            texto: trechoDoComentario(c.body),
+          },
+        ]
+      }),
     )
   }
 

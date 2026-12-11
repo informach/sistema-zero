@@ -72,6 +72,7 @@ import {
   forgetShownWhenTouched,
   isBumpWhileShowing,
 } from '../../blockly/transientExpansion'
+import { attachZappyMarks } from '../../blockly/zappyMark'
 import { projectBlockTypes } from '../../core/projectDocument'
 import { useCrossHighlight } from '../../hooks/useCrossHighlight'
 import { useHostAppearanceRevision } from '../../hooks/useHostAppearanceRevision'
@@ -543,6 +544,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
   const exploradorRef = useRef(studioConfig.explorador)
+  // A marca "veio do Zappy" só no editor do Construtor (fixada na montagem, como as outras faixas).
+  const construtorRef = useRef(studioConfig.construtor)
+  const zappySuggestionRef = useRef(highlightApi)
   // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
   // na paleta da faixa Faísca).
   const recordedSpeech = useStudioRecordedSpeech()
@@ -1661,6 +1665,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     const detachProjectAreaGuard = attachProjectAreaGuard(injected)
     // Cadeado nos blocos travados (atividade guiada): posto ao carregar e a cada bloco novo.
     const detachLockIcons = attachLockIcons(injected)
+    // A marca "veio do Zappy" (Construtor): o bloco tirado da paleta depois de tocar na sugestão.
+    const detachZappyMarks = construtorRef.current
+      ? attachZappyMarks(injected, {
+          takeSuggestion: (type) => zappySuggestionRef.current.getState().takeZappySuggestion(type),
+        })
+      : () => {}
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
@@ -1742,6 +1752,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       detachFaisca()
       detachProjectAreaGuard()
       detachLockIcons()
+      detachZappyMarks()
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)

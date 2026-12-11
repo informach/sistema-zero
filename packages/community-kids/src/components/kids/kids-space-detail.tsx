@@ -1,5 +1,6 @@
 'use client'
 
+import { ORIGEM_PREFIXO, textoDaOrigem } from '@sistemazero/core/mural/origem'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import {
   AttachmentUploader,
@@ -275,6 +276,16 @@ export const COMECOS_DE_COMENTARIO = [
   { rotulo: 'Como você fez…?', texto: 'Como você fez ' },
 ] as const
 
+/** "Comentário de Ana:", "Seu comentário:" ou, sem nome que possa aparecer, "Comentário:". */
+export function rotuloDoComentario(comentario: {
+  isOwn?: boolean
+  authorDisplayName: string | null
+}): string {
+  if (comentario.isOwn) return 'Seu comentário:'
+  const nome = comentario.authorDisplayName?.trim()
+  return nome ? `Comentário de ${nome}:` : 'Comentário:'
+}
+
 /** Junta o começo escolhido ao que já está escrito na resposta. */
 export function comComeco(atual: string, comeco: string): string {
   const base = atual.trim()
@@ -366,6 +377,14 @@ export function ShowcaseCard({
           {explorador ? null : (
             <p className="mt-3 line-clamp-4 text-muted-foreground text-sm">{thread.body}</p>
           )}
+          {/* O primeiro comentário visível (Construtor, prancha P9): vem junto da lista, já
+              redigido pelo BFF como qualquer comentário; texto escapado, sem markdown. */}
+          {construtor && thread.primeiroComentario ? (
+            <p className="mt-3 line-clamp-3 rounded-xl bg-(--sz-ground-alt) px-3 py-2.5 text-sm">
+              <b>{rotuloDoComentario(thread.primeiroComentario)}</b>{' '}
+              {thread.primeiroComentario.texto}
+            </p>
+          ) : null}
           <p className="mt-auto flex items-center gap-4 pt-3 text-[0.8125rem] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MessageCircle className="size-4" aria-hidden />
@@ -616,6 +635,14 @@ export function ThreadDetail({
         </p>
         <div className="lesson-prose">{threadBody}</div>
         {isWall && thread.authorship ? <Autoria autoria={thread.authorship} /> : null}
+        {/* O "De onde veio" do Construtor (11/12/2026): dado do post, embaixo da descrição. Post
+            antigo não tem o campo (a frase está dentro da descrição) e fica como sempre foi. */}
+        {isWall && thread.origem ? (
+          <p className="text-muted-foreground text-sm">
+            <span className="font-bold text-foreground">{ORIGEM_PREFIXO}</span>{' '}
+            {textoDaOrigem(thread.origem)}
+          </p>
+        ) : null}
         {/* Card "Jogar": no Mural (vitrine) OU numa conversa do Clube que referencia um
             jogo ("Mostrar meu jogo no Clube") — o hub garante que o playId é visível. */}
         {thread.playId ? (

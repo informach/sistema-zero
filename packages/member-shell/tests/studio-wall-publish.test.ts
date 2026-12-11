@@ -597,3 +597,47 @@ describe('a Cena Viva liberada (C7b-a): vai ao Mural sem fala, nunca com a voz d
     }
   })
 })
+
+// Construtor (11/12/2026): o "De onde veio" vai ao hub como dado do post, não colado no texto.
+describe('o "De onde veio" da publicação', () => {
+  test('vai normalizado no prepare e na criação (Estúdio livre e aula)', async () => {
+    const f = fixture()
+    const origem = JSON.stringify([
+      { tipo: 'recorded', quantidade: 1 },
+      { tipo: 'pinta', quantidade: 2 },
+    ])
+    expect((await f.publishFree({ origem })).status).toBe(200)
+    expect((await f.publishLesson({ origem: '[]' })).status).toBe(200)
+    const esperado = [
+      { tipo: 'pinta', quantidade: 2 },
+      { tipo: 'recorded', quantidade: 1 },
+    ]
+    expect(f.bodiesOf('prepare').map((body) => body.origem)).toEqual([esperado, []])
+    expect(f.bodiesOf('create').map((body) => body.origem)).toEqual([esperado, []])
+    // A descrição segue só a da criança.
+    expect(f.bodiesOf('create')[0]?.description).toBe('Um jogo de pular.')
+  })
+
+  test('ausente ou torta: publica como antes, sem o campo', async () => {
+    const f = fixture()
+    for (const origem of [undefined, 'não é json', '[{"tipo":"internet","quantidade":1}]']) {
+      const res = await f.publishFree(origem === undefined ? {} : { origem })
+      expect(res.status).toBe(200)
+    }
+    for (const body of [...f.bodiesOf('prepare'), ...f.bodiesOf('create')])
+      expect('origem' in body).toBe(false)
+  })
+
+  test('na troca com jogo e texto iguais, a origem nova também atualiza o post', async () => {
+    const f = fixture()
+    await f.publishFree()
+    const playId = String(f.bodiesOf('create')[0]?.playId)
+    f.state.existing = { id: 'thread-1', playId, wall: { slug: CREATORS } }
+    const res = await f.publishFree({
+      wall: SCHOOL_SLUG,
+      origem: '[{"tipo":"molda","quantidade":3}]',
+    })
+    expect(res.status).toBe(200)
+    expect(f.bodiesOf('update')[0]?.origem).toEqual([{ tipo: 'molda', quantidade: 3 }])
+  })
+})

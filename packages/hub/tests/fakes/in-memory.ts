@@ -96,9 +96,11 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
@@ -549,6 +551,26 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }
     return null
   }
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    const wanted = new Set(sourceKeys)
+    const rows: ShowcaseSourceRow[] = []
+    for (const [id, key] of this.sourceKeys) {
+      if (!wanted.has(key)) continue
+      const t = this.threads.find((x) => x.id === id)
+      if (!t || t.authorId !== authorId || !this.linkable(t)) continue
+      rows.push({
+        sourceKey: key,
+        threadId: t.id,
+        channelId: t.channelId,
+        playId: t.playId,
+        status: t.status,
+      })
+    }
+    return rows
+  }
   async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
     const holder = this.sourceHolder(sourceKey)
     return holder ? this.publicationRow(holder) : null
@@ -592,6 +614,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     t.body = input.body
     t.studioMeta = input.studioMeta
     if (input.authorship !== undefined) t.authorship = input.authorship
+    t.origem = input.origem ?? null
     if (input.title) t.title = input.title
     if (input.coverImageUrl) t.coverImageUrl = input.coverImageUrl
     t.gameUpdatedAt = input.now
@@ -776,6 +799,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       challengeKey: input.challengeKey ?? null,
       studioMeta: input.studioMeta ?? null,
       authorship: input.authorship ?? null,
+      ...(input.origem != null ? { origem: input.origem } : {}),
       gameUpdatedAt: null,
       authorGrade: input.authorGrade ?? null,
       lastActivityAt: input.now,
@@ -1262,6 +1286,28 @@ export class InMemoryThreadRepository implements ThreadRepository {
 
   async findCommentById(id: string): Promise<Comment | null> {
     return this.comments.find((c) => c.id === id) ?? null
+  }
+
+  async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    const participants = opts.participantsOfSpace
+      ? (this.wallParticipants?.(opts.participantsOfSpace) ?? new Set<string>())
+      : null
+    const primeiros = new Map<string, Comment>()
+    for (const c of [...this.comments].sort(
+      (a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1),
+    ))
+      if (
+        threadIds.includes(c.threadId) &&
+        !primeiros.has(c.threadId) &&
+        c.status === 'visible' &&
+        !c.hiddenByMove &&
+        (!participants || participants.has(c.authorId))
+      )
+        primeiros.set(c.threadId, c)
+    return [...primeiros.values()]
   }
 
   async listComments(

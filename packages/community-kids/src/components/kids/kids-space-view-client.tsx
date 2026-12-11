@@ -20,7 +20,7 @@ import type {
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeConstrutorContext, ComunidadeFaixaContext } from './kids-space-detail'
-import { type MuralSort, sortQuery } from './mural-sort'
+import type { MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { useKidsSpaceReport } from './use-kids-space-report'
@@ -145,7 +145,6 @@ export function KidsSpaceViewClient({
   const [replyBody, setReplyBody] = useState('')
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
-  // Paginação por cursor — espaços acumulam conversas/respostas além da 1ª página.
   const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
@@ -159,8 +158,9 @@ export function KidsSpaceViewClient({
     setLoading(true)
     setReloadNonce((value) => value + 1)
   }, [])
-  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged)
-  const { threads, restart: restartThreads, isTurn, showFirstPage } = threadPages
+  const primeiroComentario = construtor && isWall // o cartão do Construtor traz o 1º comentário
+  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged, primeiroComentario)
+  const { threads, restart: restartThreads, isTurn, showFirstPage, firstPageQuery } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
   const [loadingMoreComments, setLoadingMoreComments] = useState(false)
@@ -279,7 +279,7 @@ export function KidsSpaceViewClient({
       const stale = () => (isCurrent ? !isCurrent() : false) || !isTurn(turn)
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads${sortQuery(sort, '?')}`,
+          `/api/hub/channels/${enc(channelId)}/threads${firstPageQuery}`,
         )
         if (stale()) return
         if (page.audienceBand !== space?.audienceBand) {
@@ -298,7 +298,7 @@ export function KidsSpaceViewClient({
         setFeedState('unavailable')
       }
     },
-    [sort, restartThreads, isTurn, showFirstPage, space?.audienceBand, audienceChanged],
+    [firstPageQuery, restartThreads, isTurn, showFirstPage, space?.audienceBand, audienceChanged],
   )
 
   // Busca DEDICADA da prateleira do Desafio: `?challenge=<key>` faz o hub devolver SÓ

@@ -25,6 +25,7 @@ import type {
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublicProjectMetadata } from '@sistemazero/core/studio/public-metadata'
 import type { StudioPythonAnalysisAuthorization } from '@sistemazero/core/studio/python-language-authorization'
 import type {
@@ -184,6 +185,8 @@ type StudioLessonPublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
 }
 
 type StudioStandalonePublicationPreparation = {
@@ -194,6 +197,8 @@ type StudioStandalonePublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
   challengeKey?: string | null
   liveWorkspace?: { id: string; revision: number; playId: string; publicationToken: string }
   /** Id do projeto no Estúdio livre: republicar o mesmo projeto atualiza o post. */
@@ -2107,6 +2112,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         mine?: boolean
         /** "Minha turma" (Arquiteto): só estes autores; lista vazia = nenhum post. */
         authors?: readonly string[]
+        /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        primeiroComentario?: boolean
       } = {},
     ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
@@ -2119,6 +2126,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
           authors: params.authors ? params.authors.join(',') : undefined,
+          primeiroComentario: params.primeiroComentario ? '1' : undefined,
         },
       })
     },
@@ -2288,6 +2296,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       studioMeta?: StudioPublicProjectMetadata | null
       /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
       authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio', { method: 'POST', body })
     },
@@ -2316,6 +2325,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       studioMeta?: StudioPublicProjectMetadata | null
       /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
       authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone', {
         method: 'POST',
@@ -2335,6 +2345,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       studioMeta?: StudioPublicProjectMetadata | null
       /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
       authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio/update', {
         method: 'POST',
@@ -2355,6 +2366,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       studioMeta?: StudioPublicProjectMetadata | null
       /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
       authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone/update', {
         method: 'POST',

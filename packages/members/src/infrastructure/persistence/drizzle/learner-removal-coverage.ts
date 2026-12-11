@@ -38,6 +38,7 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   lesson_progress: deleted,
   quiz_attempts: deleted,
   studio_submissions: deleted,
+  studio_student_test_runs: deleted,
   learning_preferences: deleted,
   pensa_boards: deleted,
   learning_course_ratings: deleted,
@@ -110,6 +111,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   lesson_learner_notes: deleted,
   // Os pedidos do Mural do Explorador para um adulto (nome, miniatura e decisão, 11/12/2026).
   mural_requests: deleted,
+  // As imagens que a criança baixou das criações (formato e data, 11/12/2026).
+  creation_exports: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth

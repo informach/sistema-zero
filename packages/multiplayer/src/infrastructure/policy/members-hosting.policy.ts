@@ -47,12 +47,15 @@ export class MembersHostingPolicy implements HostingPolicy {
     // O projeto salvo é privado de quem o fez: só o próprio perfil autor abre a sala dele.
     if (input.origin.profileId !== input.actor.subjectId.toLowerCase()) return refused
     if (!input.actor.edge) return refused
-    return this.ask({
-      purpose: 'host',
-      author: authorOf(input.origin),
-      language: input.language,
-      edge: input.actor.edge,
-    })
+    return this.ask(
+      {
+        purpose: 'host',
+        author: authorOf(input.origin),
+        language: input.language,
+        edge: input.actor.edge,
+      },
+      'host',
+    )
   }
 
   async authorizeContinuation(input: {
@@ -61,23 +64,55 @@ export class MembersHostingPolicy implements HostingPolicy {
     now: Date
   }): Promise<HostingDecision> {
     if (input.origin.kind !== 'saved-project') return refused
-    return this.ask({
-      purpose: 'host',
-      author: authorOf(input.origin),
-      language: input.language,
-      edge: null,
-    })
+    return this.ask(
+      {
+        purpose: 'host',
+        author: authorOf(input.origin),
+        language: input.language,
+        edge: null,
+      },
+      'host',
+    )
   }
 
   async authorizeSeat(input: {
     actor: MultiplayerActor
     room: SeatPolicyRoom
+    admitted: boolean
     now: Date
   }): Promise<HostingDecision> {
-    return this.deps.seats.authorizeSeat(input)
+    // Anfitrião e equipe (até a 5.5) entram como antes; quem tem o pedido aprovado por quem
+    // hospeda entra com a decisão de participar de agora.
+    const direct = await this.deps.seats.authorizeSeat(input)
+    if (direct.allowed || !input.admitted) return direct
+    return this.authorizeParticipation(input)
   }
 
-  private async ask(body: HostingDecisionRequest): Promise<HostingDecision> {
+  async authorizeParticipation(input: {
+    actor: MultiplayerActor
+    now: Date
+  }): Promise<HostingDecision> {
+    const { actor } = input
+    if (!actor.edge) return { allowed: false, reason: 'SPACE_FORBIDDEN' }
+    const kids = actor.edge['x-auth-kids-context'] !== undefined
+    return this.ask(
+      {
+        purpose: 'participate',
+        participant: {
+          accountId: actor.accountId.toLowerCase(),
+          profileId: actor.subjectId.toLowerCase(),
+          audience: kids ? 'kids' : 'adult',
+        },
+        edge: actor.edge,
+      },
+      'participate',
+    )
+  }
+
+  private async ask(
+    body: HostingDecisionRequest,
+    purpose: 'host' | 'participate',
+  ): Promise<HostingDecision> {
     let response: Response
     try {
       response = await (this.deps.fetch ?? fetch)(
@@ -116,7 +151,12 @@ export class MembersHostingPolicy implements HostingPolicy {
       return unavailable
     }
     const decision = parsed.data
-    if (!decision.allowed) return refused
+    if (!decision.allowed) {
+      if (decision.reason === 'guardian')
+        return { allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }
+      if (decision.reason === 'daily_limit') return { allowed: false, reason: 'ACCESS_ENDED' }
+      return purpose === 'host' ? refused : { allowed: false, reason: 'SPACE_FORBIDDEN' }
+    }
     return {
       allowed: true,
       policyVersion: decision.policyVersion,
@@ -141,6 +181,7 @@ export class HostOrTeamSeats implements Pick<HostingPolicy, 'authorizeSeat'> {
   async authorizeSeat(input: {
     actor: MultiplayerActor
     room: SeatPolicyRoom
+    admitted: boolean
     now: Date
   }): Promise<HostingDecision> {
     if (input.actor.subjectId.toLowerCase() === input.room.hostProfileId.toLowerCase())

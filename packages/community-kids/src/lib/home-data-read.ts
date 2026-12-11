@@ -1,5 +1,6 @@
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import type { ExportacaoFormato } from '@sistemazero/core/creations/exportacoes'
 import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { readKidsPlatformPreferences } from '@sistemazero/core/kids-platform'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '@sistemazero/core/pensa'
@@ -92,6 +93,7 @@ async function cloudRead(
             coverImageUrl: creationThumb(item.thumb),
             updatedAt: item.itemUpdatedAt,
             tool: space.id,
+            itemId: item.itemId,
           },
         ]
       : [],
@@ -142,10 +144,28 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
   }
 }
 
+/** Uma criação do Meu acervo com os selos que a conta sabe: no Mural e imagem baixada. */
+export interface AcervoItem extends HomeCreation {
+  /** O post no Mural (só o que está no ar): o "Ver" abre o post. */
+  publicado?: { href: string }
+  /** A imagem que a criança baixou (o arquivo fica no aparelho; a conta sabe o formato e quando). */
+  imagem?: { formato: ExportacaoFormato; exportadoEm: string }
+}
+
+/** Os selos do acervo, lidos em lote (uma chamada por tipo de selo, nunca uma por criação). */
+export interface AcervoMarcas {
+  /** Projeto do Estúdio → endereço do post no ar no Mural. */
+  publicados(projectIds: readonly string[]): Promise<ReadonlyMap<string, string>>
+  /** Desenho do Pinta → a última imagem baixada. */
+  imagens(): Promise<ReadonlyMap<string, { formato: ExportacaoFormato; exportadoEm: string }>>
+}
+
 /**
  * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): as criações de todas as
  * ferramentas numa lista só, da mais nova para a mais antiga, com os mesmos leitores do Início
- * (só metadados: nome, data, miniatura e o endereço para abrir).
+ * (só metadados: nome, data, miniatura e o endereço para abrir). Com `marcas`, os selos "Publicado"
+ * (jogos do Estúdio no Mural) e "Imagem" (desenhos do Pinta baixados) vêm em duas leituras em lote;
+ * selo que não carregou não aparece (a criação continua na lista).
  */
 export async function readCreationArchive({
   read,
@@ -153,6 +173,7 @@ export async function readCreationArchive({
   available,
   plannerAvailable,
   limit = 12,
+  marcas,
 }: {
   read: Read
   cloudIndex?: HomeReaders['cloudIndex']
@@ -160,17 +181,36 @@ export async function readCreationArchive({
   available: readonly CreativeTool[]
   plannerAvailable: boolean
   limit?: number
-}): Promise<{ items: HomeCreation[]; complete: boolean }> {
+  marcas?: AcervoMarcas
+}): Promise<{ items: AcervoItem[]; complete: boolean }> {
   const abre = new Set(available)
   const reads = await Promise.all([
     ...CLOUD.map((space) => cloudRead(read, space, abre.has(space.id), cloudIndex, limit)),
     boardRead(read, abre.has('pensa')),
     ...(plannerAvailable ? [pensaRead(read)] : []),
   ])
+  const items = reads
+    .flatMap((pagina) => pagina.items)
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+  const ids = (tool: CreativeTool) =>
+    items.flatMap((item) => (item.tool === tool && item.itemId ? [item.itemId] : []))
+  const jogos = ids('estudio-completo')
+  const desenhos = ids('pinta')
+  const [publicados, imagens] = await Promise.all([
+    marcas && jogos.length ? safe(() => marcas.publicados(jogos)) : null,
+    marcas && desenhos.length ? safe(() => marcas.imagens()) : null,
+  ])
   return {
-    items: reads
-      .flatMap((pagina) => pagina.items)
-      .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
+    items: items.map((item): AcervoItem => {
+      const post =
+        item.tool === 'estudio-completo' && item.itemId ? publicados?.get(item.itemId) : undefined
+      const imagem = item.tool === 'pinta' && item.itemId ? imagens?.get(item.itemId) : undefined
+      return {
+        ...item,
+        ...(post ? { publicado: { href: post } } : {}),
+        ...(imagem ? { imagem } : {}),
+      }
+    }),
     complete: reads.every((pagina) => pagina.complete),
   }
 }

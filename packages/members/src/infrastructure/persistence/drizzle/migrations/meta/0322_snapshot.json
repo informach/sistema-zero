@@ -1,5 +1,5 @@
 {
-  "id": "dc9193cc-4f95-4cd1-89f4-652d81a2a000",
+  "id": "0f1c229b-e8a9-4176-a118-e8284a2c79fa",
   "prevId": "2481600c-a1ee-448f-97e0-305343023377",
   "version": "7",
   "dialect": "postgresql",
@@ -10747,6 +10747,95 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.creation_exports": {
+      "name": "creation_exports",
+      "schema": "members",
+      "columns": {
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tool": {
+          "name": "tool",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "format": {
+          "name": "format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exported_at": {
+          "name": "exported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "creation_exports_recent_idx": {
+          "name": "creation_exports_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "tool",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "exported_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "creation_exports_profile_id_tool_item_id_pk": {
+          "name": "creation_exports_profile_id_tool_item_id_pk",
+          "columns": [
+            "profile_id",
+            "tool",
+            "item_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "creation_exports_tool_check": {
+          "name": "creation_exports_tool_check",
+          "value": "\"members\".\"creation_exports\".\"tool\" in ('pinta')"
+        },
+        "creation_exports_format_check": {
+          "name": "creation_exports_format_check",
+          "value": "\"members\".\"creation_exports\".\"format\" in ('png', 'gif', 'folha', 'svg')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.creation_history_decisions": {
@@ -30427,12 +30516,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "explanation": {
-          "name": "explanation",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -33863,109 +33946,6 @@
         "studio_sealed_objects_audience_check": {
           "name": "studio_sealed_objects_audience_check",
           "value": "\"members\".\"studio_sealed_objects\".\"audience\" in ('adult', 'kids')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.studio_student_test_runs": {
-      "name": "studio_student_test_runs",
-      "schema": "members",
-      "columns": {
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "varchar(80)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "project_name": {
-          "name": "project_name",
-          "type": "varchar(120)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "total": {
-          "name": "total",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "passed": {
-          "name": "passed",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "first_failed": {
-          "name": "first_failed",
-          "type": "varchar(60)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ran_at": {
-          "name": "ran_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_student_test_runs_recent_idx": {
-          "name": "studio_student_test_runs_recent_idx",
-          "columns": [
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "ran_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "studio_student_test_runs_subject_kind_subject_id_project_id_pk": {
-          "name": "studio_student_test_runs_subject_kind_subject_id_project_id_pk",
-          "columns": [
-            "subject_kind",
-            "subject_id",
-            "project_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "studio_student_test_runs_ck": {
-          "name": "studio_student_test_runs_ck",
-          "value": "\"members\".\"studio_student_test_runs\".\"subject_kind\" in ('adult_account','learner_profile') and \"members\".\"studio_student_test_runs\".\"total\" between 1 and 20 and \"members\".\"studio_student_test_runs\".\"passed\" between 0 and \"members\".\"studio_student_test_runs\".\"total\""
         }
       },
       "isRLSEnabled": false

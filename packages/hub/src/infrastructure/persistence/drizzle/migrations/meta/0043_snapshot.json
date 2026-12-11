@@ -1,5 +1,5 @@
 {
-  "id": "7e247e19-ba97-4f5f-ab32-b3bb58196d4a",
+  "id": "461b52d9-af4a-4eaf-afb9-ccb0422755bb",
   "prevId": "6f78ec94-8c53-4e2c-9d91-22a315e12eb2",
   "version": "7",
   "dialect": "postgresql",
@@ -3659,8 +3659,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "authorship": {
-          "name": "authorship",
+        "origem": {
+          "name": "origem",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false

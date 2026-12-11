@@ -300,6 +300,44 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     expect(hijack.status).toBe(403)
   })
 
+  test('Meu acervo: os projetos no Mural numa leitura só, só os do próprio autor', async () => {
+    const a = randomUUID(),
+      b = randomUUID()
+    for (const id of [a, b]) ctx.members.communitiesByUser.set(id, new Set(['estudio-completo']))
+    const p1 = await publish(ctx, STANDALONE, child(a), standaloneBody({ sourceProjectId: 'p1' }))
+    await publish(ctx, STANDALONE, child(b), standaloneBody({ sourceProjectId: 'p2' }))
+    const res = await post(ctx, '/hub/internal/showcase-sources', child(a), {
+      spaceSlug: 'mural-dos-criadores',
+      projectIds: ['p1', 'p2', 'p3', 'p1'],
+    })
+    expect(res.status).toBe(200)
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    const body = (await res.json()) as {
+      items: Array<{
+        projectId: string
+        threadId: string
+        playId: string
+        status: string
+        wall: { slug: string }
+      }>
+    }
+    // O p2 é de outra criança e o p3 não foi publicado: só o p1 volta.
+    expect(body.items).toEqual([
+      {
+        projectId: 'p1',
+        threadId: p1.thread.id,
+        playId: p1.thread.playId,
+        status: p1.thread.status,
+        wall: { slug: 'mural-dos-criadores' },
+      },
+    ])
+    const tooMany = await post(ctx, '/hub/internal/showcase-sources', child(a), {
+      spaceSlug: 'mural-dos-criadores',
+      projectIds: Array.from({ length: 51 }, (_, i) => `p${i}`),
+    })
+    expect(tooMany.status).toBe(400)
+  })
+
   test('post apagado perde o vínculo; oculto continua atualizável e oculto', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))

@@ -92,6 +92,7 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
+import { creationExportsRoutes } from './routes/creation-exports.routes'
 import {
   CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
   creationSourceCutAdminRoutes,
@@ -197,6 +198,8 @@ export interface HttpDeps {
   guardianProgress?: Parameters<typeof guardianProgressRoutes>[0]
   /** Os pedidos do Mural do Explorador: a criança pede, o responsável decide (11/12/2026). */
   muralPedidos?: Parameters<typeof muralPedidosRoutes>[0]
+  /** As imagens exportadas das criações (o Meu acervo do Construtor, 11/12/2026). */
+  creationExports?: Parameters<typeof creationExportsRoutes>[0]
   /** P1-03: direitos positivos (S2S, equipe e responsável). */
   accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
   /** Etapa 5.1 do Multiplayer: quem pode hospedar, pela regra do editor (S2S, token próprio). */
@@ -581,6 +584,11 @@ export function createServer(deps: HttpDeps) {
   app.use(
     muralPedidosRoutes(
       deps.muralPedidos ?? { service: undefined, internalToken: deps.members.internalToken },
+    ),
+  )
+  app.use(
+    creationExportsRoutes(
+      deps.creationExports ?? { service: undefined, internalToken: deps.members.internalToken },
     ),
   )
   app.use(

@@ -53,6 +53,7 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
               ...(query.authors !== undefined
                 ? { authors: query.authors ? query.authors.split(',') : [] }
                 : {}),
+              primeiroComentario: query.primeiroComentario === '1',
             },
           ),
         { params: IdParams, query: ThreadListQuery },

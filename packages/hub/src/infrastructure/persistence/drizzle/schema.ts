@@ -1,6 +1,7 @@
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
 import type { ShowcasePublicationFact } from '@sistemazero/core/hub-showcase-delivery'
 import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import { communityAgreementReceipts } from './community-agreements.schema'
 
 export { communityAgreementReceipts } from './community-agreements.schema'
@@ -293,6 +294,10 @@ export const threads = hub.table(
     // Zappy, escritos pela criança na publicação. Nulo = post sem o quadro.
     authorship:
       jsonb('authorship').$type<import('../../../domain/thread/thread').ThreadAuthorship>(),
+    // "De onde veio" dos recursos do projeto (Construtor, 11/12/2026): [{tipo, quantidade}] das
+    // chaves `share.origin.*`, já normalizado pelo service. `[]` = tudo feito no Estúdio; nulo =
+    // post antigo ou de outra faixa (o antigo tem a frase dentro do `body`). Cai com o post.
+    origem: jsonb('origem').$type<OrigemDoPost>(),
     // Identidade do PROJETO (hash autor+aula/oficina/projeto): republicar o mesmo
     // projeto ATUALIZA este post. Zerada quando o post é apagado/recusado.
     showcaseSourceKey: text('showcase_source_key'),

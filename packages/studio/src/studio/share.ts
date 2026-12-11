@@ -1,3 +1,4 @@
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublication } from '@sistemazero/core/studio/python-publication'
 import { createContext, useContext } from 'react'
 import type { EditableStudioProject as Project } from '../core/editableProject'
@@ -64,6 +65,12 @@ export interface StudioSharePublishInput {
   title: string
   /** Descrição final, já revisada/editada pela criança. */
   description: string
+  /**
+   * "De onde veio" dos recursos do projeto (faixa Construtor): `[{tipo, quantidade}]`, com o tipo
+   * igual ao sufixo das chaves `share.origin.*`. Vai como dado do post (o host manda em `origem`);
+   * a descrição não leva mais a frase. Ausente fora do Construtor; `[]` = tudo feito no Estúdio.
+   */
+  origem?: OrigemDoPost
   /**
    * Tag do DESAFIO do mês (`m:YYYY-MM`) — presente quando a criança marcou o
    * checkbox "Participar do Desafio" (só aparece com `adapter.challenge`). O

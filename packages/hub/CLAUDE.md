@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/hub
 
+## "De onde veio" como dado do post (Construtor, 11/12/2026, migration 0043)
+
+- `threads.origem` (jsonb, `0043_whole_frog_thor`): `[{tipo, quantidade}]` com os tipos de
+  `@sistemazero/core/mural/origem` (`TIPOS_DE_ORIGEM`, os sufixos das chaves `share.origin.*` do
+  Estúdio). `[]` = tudo feito no Estúdio; nulo = post antigo ou de outra faixa (o antigo guarda a
+  frase no fim do `body`, e a UI mostra o `body` como sempre).
+- Entra pelas quatro rotas `showcase-thread-studio*` (criar e atualizar, aula e Estúdio livre; o
+  prepare herda o campo). A borda (TypeBox) recusa tipo desconhecido; o service normaliza com
+  `normalizarOrigem` (soma repetidos, ordem fixa). Atualizar troca a origem inteira.
+- Vai no hash semântico da reserva SÓ quando existe: reserva preparada antes desta coluna mantém o
+  mesmo hash. A view só traz `origem` quando a coluna não é nula.
+- Dado da criança na linha do post: sai com o post na remoção, anda com ele na junção (o inventário
+  conta linhas de `threads`), sem tratamento à parte.
+
+## Primeiro comentário no cartão do Mural (Construtor, 11/12/2026, sem migration)
+
+- `GET /hub/channels/:id/threads?primeiroComentario=1`: cada post com comentário traz
+  `primeiroComentario` ({id, authorId, authorKind, authorDisplayName, authorPublic, isOwn, texto}).
+  Sem o parâmetro a lista é a de sempre e nada é lido a mais.
+- Uma leitura só por página (`firstVisibleComments`, `DISTINCT ON (thread_id)`, usa o índice
+  `comments_thread_status_created_idx`): só `visible`, fora da troca de mural (`moved_at`), e na
+  clínica só de participantes. O pendente do próprio viewer não entra.
+- O nome passa pela `PublicAuthorIdentities.project` como os comentários; o BFF redige o comentário
+  de dentro com a mesma régua (`hub-redact.ts`, `comComentarioDentro`). `texto` sem markdown, até
+  160 caracteres (`trechoDoComentario`, core `mural/primeiro-comentario`).
+
 ## Suporte na área da criança: o Hub só para olhar (09/12/2026, sem migration)
 
 - A sessão de suporte que olha a área de uma criança (`x-auth-kids-context: support`, com o operador

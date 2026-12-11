@@ -1,0 +1,273 @@
+import { afterEach, expect } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import {
+  ADMISSION_REQUEST_TTL_MS,
+  INVITATION_IDLE_MS,
+  MAX_PENDING_ADMISSIONS_PER_ROOM,
+} from '@sistemazero/core/multiplayer/invitation'
+import { InvitationService } from '../../src/application/invitations/invitation.service'
+import { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { dbTest } from '../helpers/db-test'
+import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
+import {
+  key,
+  publicationBinding,
+  RegisteredPublications,
+  refusalCode,
+  roomService,
+  teamActor,
+} from '../helpers/room-service'
+
+const rigs: MultiplayerRig[] = []
+afterEach(async () => {
+  await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
+})
+
+/**
+ * A regra da equipe para abrir e para lugares sem pedido; quem tem pedido aprovado entra pela
+ * decisão de participar, que o teste controla (`participation`).
+ */
+function policyWith(participation: { decision: HostingDecision }): HostingPolicy {
+  const team = new ConstructionTeamPolicy()
+  return {
+    authorizeRoom: (input) => team.authorizeRoom(input),
+    authorizeContinuation: () => team.authorizeContinuation(),
+    authorizeParticipation: async () => participation.decision,
+    authorizeSeat: async (input) =>
+      input.admitted && input.actor.subjectId !== input.room.hostProfileId
+        ? participation.decision
+        : team.authorizeSeat(input),
+  }
+}
+
+const allowed: HostingDecision = {
+  allowed: true,
+  policyVersion: 2,
+  rightsEpoch: 0,
+  accessEnd: null,
+  recheckAt: null,
+}
+
+/** Um perfil de criança da conta de quem hospeda (a mesma família). */
+function childOf(host: MultiplayerActor, name = 'Gabriel'): MultiplayerActor {
+  const id = randomUUID()
+  return {
+    subjectId: id,
+    accountId: host.accountId,
+    role: 'customer',
+    delegatedSession: true,
+    edge: {
+      'x-auth-user-id': id,
+      'x-auth-account-id': host.accountId,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'student',
+      'x-auth-profile-name': encodeURIComponent(name),
+    },
+  }
+}
+
+async function setup() {
+  const rig = await createMultiplayerRig()
+  rigs.push(rig)
+  const participation = { decision: allowed }
+  const policy = policyWith(participation)
+  const publications = new RegisteredPublications()
+  const processId = randomUUID()
+  const rooms = roomService(rig, { publications, policy, processId })
+  const invitations = new InvitationService({ db: rig.db.orm, policy, clock: rig.clock.now })
+  const host = teamActor()
+  // A sala é de quem hospeda (como no projeto salvo, autor e anfitrião são a mesma conta):
+  // a família, nesta etapa, é a conta da autora da sala.
+  const binding = publications.register(
+    publicationBinding({ accountId: host.accountId, profileId: host.subjectId }),
+  )
+  const room = await rooms.create(host, {
+    origin: { kind: 'publication', publicationId: binding.publicationId },
+    idempotencyKey: key(),
+  })
+  // A sala aberta (saguão): adiantar o relógio não a fecha por reserva vencida, então os prazos
+  // do convite e do pedido são provados por si.
+  await new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId }).open(room.roomId)
+  return { rig, rooms, invitations, host, room, participation }
+}
+
+async function seatsOf(rig: MultiplayerRig, profileId: string) {
+  const rows = await rig.db.sql<{ n: string }[]>`
+    select count(*)::text as n from multiplayer.room_participants where profile_id=${profileId}`
+  return Number(rows[0]?.n ?? 0)
+}
+
+dbTest('conhecer o convite não dá lugar: sem pedido aprovado, ninguém entra', async () => {
+  const { rig, rooms, invitations, host, room } = await setup()
+  const { invitation } = await invitations.issue(host, room.roomId)
+  // Um adulto de outra conta com o código: não pede (outra família é a 5.3b) e não ocupa lugar.
+  const stranger: MultiplayerActor = {
+    subjectId: randomUUID(),
+    accountId: randomUUID(),
+    role: 'customer',
+    delegatedSession: false,
+  }
+  expect(await refusalCode(invitations.request(stranger, invitation.code))).toBe(
+    'PARENT_PERMISSION_REQUIRED',
+  )
+  expect(
+    await refusalCode(
+      rooms.reserveSeat(stranger, { roomId: room.roomId, generation: room.generation }),
+    ),
+  ).toBe('SPACE_FORBIDDEN')
+  // A criança da família com o código, mas sem a aprovação de quem hospeda: também não entra.
+  const child = childOf(host)
+  await invitations.request(child, invitation.code)
+  expect(
+    await refusalCode(
+      rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation }),
+    ),
+  ).toBe('SPACE_FORBIDDEN')
+  expect(await seatsOf(rig, stranger.subjectId)).toBe(0)
+  expect(await seatsOf(rig, child.subjectId)).toBe(0)
+})
+
+dbTest('só quem hospeda gera o convite, e gerar outro revoga o anterior', async () => {
+  const { invitations, host, room } = await setup()
+  expect(await refusalCode(invitations.issue(childOf(host), room.roomId))).toBe('INVITE_INVALID')
+  const first = await invitations.issue(host, room.roomId)
+  const second = await invitations.issue(host, room.roomId)
+  expect(first.invitation.code).not.toBe(second.invitation.code)
+  expect(await refusalCode(invitations.resolve(first.invitation.code))).toBe('INVITE_INVALID')
+  expect((await invitations.resolve(second.invitation.code)).invitation.audience).toBe('kids')
+})
+
+dbTest('código inválido, desconhecido, vencido ou de sala fechada responde igual', async () => {
+  const { rig, rooms, invitations, host, room } = await setup()
+  const { invitation } = await invitations.issue(host, room.roomId)
+  for (const code of ['curto', 'a'.repeat(43), 42, null])
+    expect(await refusalCode(invitations.resolve(code))).toBe('INVITE_INVALID')
+  rig.clock.set(new Date(rig.clock.now().getTime() + INVITATION_IDLE_MS + 1).toISOString())
+  expect(await refusalCode(invitations.resolve(invitation.code))).toBe('INVITE_INVALID')
+  // Sala fechada: o convite novo some junto.
+  const fresh = await invitations.issue(host, room.roomId)
+  expect((await invitations.resolve(fresh.invitation.code)).invitation.audience).toBe('kids')
+  await rooms.close(host, { roomId: room.roomId, generation: room.generation })
+  expect(await refusalCode(invitations.resolve(fresh.invitation.code))).toBe('INVITE_INVALID')
+})
+
+dbTest('a família pede, quem hospeda vê o nome e aprova, e a criança entra', async () => {
+  const { rooms, invitations, host, room } = await setup()
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const child = childOf(host, 'Ana Júlia')
+  // Quem hospeda não pede para entrar na própria sala.
+  expect(await refusalCode(invitations.request(host, invitation.code))).toBe('INVITE_INVALID')
+  const asked = await invitations.request(child, invitation.code)
+  expect(asked.request).toMatchObject({ status: 'pending', room: null })
+  // Repetir o pedido devolve o mesmo pedido.
+  expect((await invitations.request(child, invitation.code)).request.id).toBe(asked.request.id)
+  // Só quem hospeda vê e decide.
+  expect(await refusalCode(invitations.pending(child, room.roomId))).toBe('INVITE_INVALID')
+  expect(
+    await refusalCode(invitations.decide(child, room.roomId, asked.request.id, 'approve')),
+  ).toBe('INVITE_INVALID')
+  // Uma sala que não existe responde igual a uma sala de outra pessoa.
+  expect(await refusalCode(invitations.pending(host, randomUUID()))).toBe('INVITE_INVALID')
+  const pending = await invitations.pending(host, room.roomId)
+  expect(pending.requests.map((item) => item.label)).toEqual(['Ana Júlia'])
+  const approved = await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+  expect(approved.request).toEqual({
+    id: asked.request.id,
+    status: 'approved',
+    room: { roomId: room.roomId, generation: room.generation },
+  })
+  // Outra pessoa não lê o pedido de ninguém.
+  expect(await refusalCode(invitations.status(childOf(host), asked.request.id))).toBe(
+    'INVITE_INVALID',
+  )
+  expect((await invitations.status(child, asked.request.id)).request.status).toBe('approved')
+  // Decidir de novo não muda o que foi decidido.
+  expect(
+    (await invitations.decide(host, room.roomId, asked.request.id, 'deny')).request.status,
+  ).toBe('approved')
+  const seat = await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+  expect(seat).toBeTruthy()
+})
+
+dbTest('a chave dos pais desligada barra o pedido e o lugar', async () => {
+  const { rooms, invitations, host, room, participation } = await setup()
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const child = childOf(host)
+  participation.decision = { allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }
+  expect(await refusalCode(invitations.request(child, invitation.code))).toBe(
+    'PARENT_PERMISSION_REQUIRED',
+  )
+  // Aprovado antes, a chave desligada depois: o lugar pergunta de novo e recusa.
+  participation.decision = allowed
+  const asked = await invitations.request(child, invitation.code)
+  await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+  participation.decision = { allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }
+  expect(
+    await refusalCode(
+      rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation }),
+    ),
+  ).toBe('PARENT_PERMISSION_REQUIRED')
+})
+
+dbTest('pedido recusado não entra; pedido esquecido vence em 10 minutos', async () => {
+  const { rig, rooms, invitations, host, room } = await setup()
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const denied = childOf(host)
+  const asked = await invitations.request(denied, invitation.code)
+  expect(
+    (await invitations.decide(host, room.roomId, asked.request.id, 'deny')).request.status,
+  ).toBe('denied')
+  expect(
+    await refusalCode(
+      rooms.reserveSeat(denied, { roomId: room.roomId, generation: room.generation }),
+    ),
+  ).toBe('SPACE_FORBIDDEN')
+  const late = childOf(host)
+  const waiting = await invitations.request(late, invitation.code)
+  rig.clock.set(new Date(rig.clock.now().getTime() + ADMISSION_REQUEST_TTL_MS).toISOString())
+  expect((await invitations.status(late, waiting.request.id)).request.status).toBe('expired')
+  expect(
+    (await invitations.decide(host, room.roomId, waiting.request.id, 'approve')).request.status,
+  ).toBe('expired')
+})
+
+dbTest('gerar outro convite derruba os pedidos que esperavam pelo anterior', async () => {
+  const { invitations, host, room } = await setup()
+  const leaked = await invitations.issue(host, room.roomId)
+  const approved = childOf(host)
+  const kept = await invitations.request(approved, leaked.invitation.code)
+  await invitations.decide(host, room.roomId, kept.request.id, 'approve')
+  const waiting = childOf(host)
+  const asked = await invitations.request(waiting, leaked.invitation.code)
+  await invitations.issue(host, room.roomId)
+  // O pedido que esperava não é mais aprovável; quem já foi aprovado segue (tirar é expulsar).
+  expect((await invitations.status(waiting, asked.request.id)).request.status).toBe('revoked')
+  expect(
+    (await invitations.decide(host, room.roomId, asked.request.id, 'approve')).request.status,
+  ).toBe('revoked')
+  expect((await invitations.status(approved, kept.request.id)).request.status).toBe('approved')
+  // O código vazado também não serve para pedir.
+  expect(await refusalCode(invitations.request(childOf(host), leaked.invitation.code))).toBe(
+    'INVITE_INVALID',
+  )
+})
+
+dbTest('pedir com código inválido responde igual à consulta', async () => {
+  const { invitations, host } = await setup()
+  for (const code of ['curto', 'a'.repeat(43), 42, null])
+    expect(await refusalCode(invitations.request(childOf(host), code))).toBe('INVITE_INVALID')
+})
+
+dbTest('no máximo oito pedidos esperando por sala', async () => {
+  const { invitations, host, room } = await setup()
+  const { invitation } = await invitations.issue(host, room.roomId)
+  for (let i = 0; i < MAX_PENDING_ADMISSIONS_PER_ROOM; i++)
+    await invitations.request(childOf(host, `Criança ${i}`), invitation.code)
+  expect(await refusalCode(invitations.request(childOf(host), invitation.code))).toBe(
+    'RATE_LIMITED',
+  )
+})
