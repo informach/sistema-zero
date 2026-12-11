@@ -31,6 +31,7 @@ import {
   useState,
 } from 'react'
 import { toast } from 'sonner'
+import type { BandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { RemixLock } from '@/lib/remix-lock'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
@@ -260,6 +261,12 @@ function PlayLinkActions({
  */
 export const ComunidadeConstrutorContext = createContext(false)
 
+/**
+ * A faixa da proposta visual no Mural e no Clube (redesenho por faixa, 11/12/2026): o topo, os
+ * filtros, os cartões e o fechamento no desenho `fx-*`. `null` = o espaço de sempre.
+ */
+export const ComunidadeFaixaContext = createContext<BandVisual | null>(null)
+
 /** Os começos de um bom comentário: do que gostou, uma ideia e uma pergunta. */
 export const COMECOS_DE_COMENTARIO = [
   { rotulo: 'Gostei de…', texto: 'Gostei de ' },
@@ -292,6 +299,7 @@ export function ShowcaseCard({
   // O jogo foi atualizado depois de publicado: o selo avisa; data e ordem não mudam.
   const updated = showcaseUpdatedLabel(thread)
   const construtor = useContext(ComunidadeConstrutorContext)
+  const faixa = useContext(ComunidadeFaixaContext)
   const reacoes = construtor
     ? thread.reactions.reduce((total, reacao) => total + reacao.count, 0)
     : 0
@@ -299,7 +307,12 @@ export function ShowcaseCard({
   // título em Baloo, autor com a bolinha, a descrição em até 4 linhas, os contadores e
   // as pílulas de jogar embaixo.
   return (
-    <article className="kids-carta group flex w-full flex-col overflow-hidden">
+    <article
+      className={cn(
+        faixa ? 'fx-carta' : 'kids-carta',
+        'group flex w-full flex-col overflow-hidden',
+      )}
+    >
       <button
         type="button"
         onClick={onOpen}

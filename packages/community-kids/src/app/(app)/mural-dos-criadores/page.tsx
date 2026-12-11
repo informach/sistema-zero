@@ -1,5 +1,6 @@
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { bandVisual } from '@/lib/band-visual'
 import { getChallengeReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
@@ -44,6 +45,7 @@ export default async function MuralPage() {
       remixTier={remixTier}
       challenge={challenge}
       construtor={platform.presentationBand === 'construtor'}
+      faixa={bandVisual(platform.presentationBand)}
     />
   )
 }

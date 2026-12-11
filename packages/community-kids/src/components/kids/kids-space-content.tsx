@@ -24,6 +24,7 @@ import { ComunidadeAbas } from './construtor/comunidade-abas'
 import { KidsBand } from './kids-band'
 import {
   ComunidadeConstrutorContext,
+  ComunidadeFaixaContext,
   GamePicker,
   ShowcaseCard,
   Tag,
@@ -33,6 +34,8 @@ import {
   ChannelsPanel,
   ClubeClosing,
   ClubeHeader,
+  EspacoFechamentoDaFaixa,
+  EspacoTopoDaFaixa,
   MuralClosing,
   MuralHeader,
 } from './kids-space-sections'
@@ -161,6 +164,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   const { channels, channel } = navigation
   const { thread } = discussion
   const construtor = useContext(ComunidadeConstrutorContext)
+  const faixa = useContext(ComunidadeFaixaContext)
 
   const detail = thread ? (
     <ThreadDetail
@@ -193,7 +197,18 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         {construtor ? (
           <ComunidadeAbas atual={isWall ? '/mural-dos-criadores' : '/clube-dos-criadores'} />
         ) : null}
-        {isWall ? (
+        {faixa ? (
+          <EspacoTopoDaFaixa
+            faixa={faixa}
+            space={space}
+            wall={isWall}
+            sort={feed.sort}
+            onSortChange={feed.onSortChange}
+            viewerId={viewerId}
+            channelIds={spaceChannelIds}
+            onOpenThreadById={context.onOpenThreadById}
+          />
+        ) : isWall ? (
           <MuralHeader space={space} sort={feed.sort} onSortChange={feed.onSortChange} />
         ) : (
           <ClubeHeader
@@ -205,7 +220,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         )}
       </KidsBand>
 
-      <KidsBand tone={isWall ? 'menta' : 'ceu'}>
+      <KidsBand tone={faixa ? 'creme' : isWall ? 'menta' : 'ceu'}>
         {isWall ? (
           <>
             {composer.curation && composer.canComposeInChannel ? (
@@ -249,10 +264,17 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         )}
       </KidsBand>
 
-      <KidsBand tone="lilas">
+      <KidsBand tone={faixa ? 'creme' : 'lilas'}>
         {/* O remix e o "Publicar" pedem a MESMA coisa (Estúdio livre na jornada), então
             a presença do `onRemix` é a régua do botão de publicar. */}
-        {isWall ? (
+        {faixa ? (
+          <EspacoFechamentoDaFaixa
+            faixa={faixa}
+            wall={isWall}
+            canPublish={discussion.onRemix !== null}
+            canInteract={space.canInteract}
+          />
+        ) : isWall ? (
           <MuralClosing canPublish={discussion.onRemix !== null} canInteract={space.canInteract} />
         ) : (
           <ClubeClosing />
