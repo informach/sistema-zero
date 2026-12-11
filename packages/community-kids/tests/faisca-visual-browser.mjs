@@ -15,6 +15,9 @@ const telas = [
   ['inicio-rever', '/?band=faisca&state=review'],
   ['aprender', '/trilhas?band=faisca'],
   ['curso', '/curso?band=faisca'],
+  ['aula-isso', '/aula?band=faisca&state=isso'],
+  ['aula-quase', '/aula?band=faisca&state=quase'],
+  ['aula-fim', '/aula?band=faisca&state=fim'],
 ].filter(([nome]) => !only.length || only.some((o) => nome.includes(o)))
 await runKidsComponentBrowser(
   {

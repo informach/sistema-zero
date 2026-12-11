@@ -262,6 +262,15 @@ function ObjectivesCard({
                 tone: 'falta',
               },
       )
+      player.onProjectCheckResult?.({
+        passed: required.length === 0 || result.passed,
+        objectives: objectives.map((objective) => ({
+          label: objective.label,
+          hint: objective.hint ?? null,
+          optional: Boolean(objective.optional),
+          passed: Boolean(result.results.find((r) => r.id === objective.id)?.passed),
+        })),
+      })
       const ganho = result.gamification?.xpAwarded ?? 0
       setXp(ganho > 0 ? ganho : null)
       // Só quando passou (11/10/2026), como o "Verificar minha ação": a resposta "ainda não" não

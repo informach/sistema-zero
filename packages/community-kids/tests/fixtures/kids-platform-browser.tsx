@@ -4,6 +4,11 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import {
+  FaiscaAulaConcluida,
+  FaiscaAulaTopo,
+  FaiscaRespostaFaixa,
+} from '../../src/components/kids/faisca/faisca-aula'
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
@@ -74,7 +79,40 @@ function Fixture() {
                   className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
                   data-ready="true"
                 >
-                  {location.pathname === '/curso' ? (
+                  {location.pathname === '/aula' ? (
+                    <>
+                      <FaiscaAulaTopo
+                        cursoHref="/curso"
+                        cursoNome="O caminho da estrela"
+                        percentual={75}
+                        estrelas={2}
+                      />
+                      <div className="kids-carta h-96" />
+                      {state === 'fim' ? (
+                        <FaiscaAulaConcluida
+                          feitos={['O gato chegou na estrela', 'Usou o bloco pular']}
+                          proximaHref="/curso"
+                          cursoHref="/curso"
+                          onFechar={() => {}}
+                        />
+                      ) : (
+                        <FaiscaRespostaFaixa
+                          resposta={{
+                            passed: state !== 'quase',
+                            objectives: [
+                              {
+                                label: 'O gato chegou na estrela.',
+                                hint: 'Use a seta para a direita.',
+                                optional: false,
+                                passed: state !== 'quase',
+                              },
+                            ],
+                          }}
+                          onFechar={() => {}}
+                        />
+                      )}
+                    </>
+                  ) : location.pathname === '/curso' ? (
                     <FaiscaCursoHeroi
                       titulo="O caminho da estrela"
                       frase="Leve o gato até a estrela."
