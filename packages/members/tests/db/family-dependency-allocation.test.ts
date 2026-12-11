@@ -2,9 +2,11 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { GrantSource } from '@sistemazero/core/access-rights'
+import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
 import { eq, sql } from 'drizzle-orm'
 import { AllocateAccessProfileService } from '../../src/application/access-rights/allocate-access-profile.service'
+import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
@@ -12,15 +14,20 @@ import {
   FamilyDependencyUnavailableError,
   FamilyDependentIneligibleError,
 } from '../../src/domain/access-rights/family-dependency.errors'
-import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
+import {
+  PURCHASE_FULFILLMENT_POLICY,
+  purchaseSourceId,
+} from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
+import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessRightsOperations,
   profileAllocations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { purchasedComponentFixture } from '../support/purchased-component.fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2026-12-10T12:00:00.000Z')
@@ -83,6 +90,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         unknown?: boolean
         familyId?: string
         until?: (id: string) => string
+        otherSources?: readonly GrantSource[]
       } = {},
     ) {
       let calls = 0
@@ -93,9 +101,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           async read(request) {
             calls++
             // O RPC não pode acontecer sob a trava comercial da própria fonte.
-            const rows = await db().execute<{ available: boolean }>(sql`
-            select pg_try_advisory_xact_lock(hashtextextended(${`access-source:${fixture.source.kind}:${fixture.source.id}`},0)) as available`)
-            expect(rows[0]?.available).toBe(true)
+            for (const source of [fixture.source, ...(options.otherSources ?? [])]) {
+              const rows = await db().execute<{ available: boolean }>(sql`
+              select pg_try_advisory_xact_lock(hashtextextended(${`access-source:${source.kind}:${source.id}`},0)) as available`)
+              expect(rows[0]?.available).toBe(true)
+            }
             const frame: FamilyDependencyFacts = {
               source: 'auth-family-dependency-facts-v1',
               request,
@@ -131,6 +141,156 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .where(eq(profileAllocations.id, id))
       return row
     }
+
+    function familyPurchase(
+      component = purchasedComponentFixture({
+        grossCents: 29700,
+        netCents: 29700,
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'digital_catalog', audience: 'family' }],
+          actions: ['read', 'start'],
+          profileCapacity: 2,
+        },
+      }),
+      patch: Partial<ComponentFulfillmentCommand> = {},
+    ): ComponentFulfillmentCommand {
+      return {
+        operationId: randomUUID(),
+        orderId: randomUUID(),
+        componentId: component.id,
+        generation: 1,
+        snapshotSha256: 'd'.repeat(64),
+        component,
+        parentComponent: null,
+        beneficiary: { kind: 'family', familyId: randomUUID() },
+        fundedAt: clock().toISOString(),
+        period: { startsAt: clock().toISOString(), endsAt: '2027-01-10T12:00:00.000Z' },
+        ...patch,
+      }
+    }
+
+    function purchaseFixture(command: ComponentFulfillmentCommand) {
+      if (command.beneficiary.kind !== 'family') throw new Error('Família ausente na fixture.')
+      return {
+        rights: new DrizzleAccessRightsRepository(db()),
+        source: {
+          kind: 'purchase' as const,
+          id: purchaseSourceId(command.orderId, command.componentId),
+          version: command.generation,
+        },
+        familyId: command.beneficiary.familyId,
+      }
+    }
+
+    function purchases(dependency?: FamilyDependencyAdmission) {
+      return new FulfillPurchasedComponentsService({
+        clock,
+        purchases: new DrizzlePurchaseFulfillmentRepository(db()),
+        dependency,
+      })
+    }
+
+    test('catálogo completo: seleção tardia e repetição preservam o corte da identidade', async () => {
+      const command = familyPurchase()
+      expect(await purchases().fulfill(command)).toMatchObject({ status: 'completed' })
+      const fixture = purchaseFixture(command),
+        current = admission(fixture),
+        service = purchases(current.dependency)
+      const selection = {
+        operationId: randomUUID(),
+        orderId: command.orderId,
+        componentId: command.componentId,
+        beneficiary: command.beneficiary,
+        profileIds: [randomUUID()],
+      }
+      const before = JSON.stringify(selection)
+      const first = await service.selectProfiles(selection)
+      const again = await service.selectProfiles(selection)
+      expect(again).toEqual(first)
+      expect(first.allocated).toBe(1)
+      const id = first.allocationIds[0]
+      if (!id) throw new Error('Alocação ausente.')
+      expect(await allocation(id)).toMatchObject({
+        profileId: selection.profileIds[0],
+        sourceId: fixture.source.id,
+        endsAt: null,
+        familyDependentUntil: new Date(cutoff),
+        familyDependencyAgeVersion: 7,
+      })
+      expect(JSON.stringify(selection)).toBe(before)
+      expect(current.calls()).toBe(2)
+      const changed = admission(fixture, { until: () => '2027-11-10T03:00:00.000Z' })
+      await expect(
+        purchases(changed.dependency).selectProfiles({ ...selection, operationId: randomUUID() }),
+      ).rejects.toBeInstanceOf(FamilyDependencyUnavailableError)
+      expect((await allocation(id))?.familyDependentUntil).toEqual(new Date(cutoff))
+    })
+
+    test.each([
+      'purchase_component',
+      'existing_family_license',
+    ] as const)('catálogo completo: extra %s confirma fatos antes das duas travas comerciais', async (parentKind) => {
+      const base = familyPurchase(),
+        baseFixture = purchaseFixture(base),
+        profileId = randomUUID()
+        const endsAt = base.period.endsAt
+        if (!endsAt) throw new Error('Base mensal sem fim na fixture.')
+      if (parentKind === 'existing_family_license')
+        expect(await purchases().fulfill(base)).toMatchObject({ status: 'completed' })
+      const extra = purchasedComponentFixture({
+        description: 'Dependente extra mensal',
+        grossCents: 4990,
+        netCents: 4990,
+        delivery: {
+          kind: 'family_profile_extension',
+          parent:
+            parentKind === 'purchase_component'
+              ? { kind: parentKind, componentId: base.componentId }
+              : { kind: parentKind, licenseId: baseFixture.source.id, expectedLicenseVersion: 1 },
+          additionalProfiles: 1,
+          allocation: { kind: 'selected_profiles', profileIds: [profileId] },
+        },
+        ...(parentKind === 'existing_family_license'
+          ? {
+              duration: {
+                kind: 'co_termed' as const,
+                parentComponentId: baseFixture.source.id,
+                parentContractVersion: 1,
+                  endsAt,
+              },
+              billingAgreementRef: null,
+              autoRenew: false,
+            }
+          : {}),
+      })
+      const command = familyPurchase(extra, {
+        orderId: parentKind === 'purchase_component' ? base.orderId : randomUUID(),
+        beneficiary: base.beneficiary,
+        parentComponent: parentKind === 'purchase_component' ? base.component : null,
+      })
+      const fixture = purchaseFixture(command),
+        current = admission(fixture, { otherSources: [baseFixture.source] }),
+        service = purchases(current.dependency)
+      const before = JSON.stringify(command)
+      const result = await service.fulfill(command)
+      expect(result.status).toBe('completed')
+      if (result.status !== 'completed') throw new Error('Entrega não concluída.')
+      expect(result.allocationIds).toHaveLength(1)
+      const id = result.allocationIds[0]
+      if (!id) throw new Error('Alocação extra ausente.')
+      expect(await allocation(id)).toMatchObject({
+        sourceId: fixture.source.id,
+        profileId,
+        familyDependentUntil: new Date(cutoff),
+        familyDependencyAgeVersion: 7,
+        endsAt: null,
+      })
+      expect(current.calls()).toBe(1)
+      expect(JSON.stringify(command)).toBe(before)
+      expect(await service.fulfill(command)).toEqual(result)
+      expect((await allocation(id))?.version).toBe(1)
+    })
 
     test('sem prova Auth a nova vaga não é criada e não deixa recibo parcial', async () => {
       const { rights, source } = await seed()

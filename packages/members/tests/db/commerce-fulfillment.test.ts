@@ -1,13 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
-import {
-  familyGraceAccessEnd,
-  PurchasedOfferComponentSchema,
-  riderCycleComponent,
-} from '@sistemazero/core/family-commerce'
+import { familyGraceAccessEnd, riderCycleComponent } from '@sistemazero/core/family-commerce'
 import { and, eq, sql } from 'drizzle-orm'
-import type { z } from 'zod'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import type { AccessSelection } from '../../src/domain/access-rights/access-facts'
@@ -23,49 +18,13 @@ import {
   profileAllocations,
   purchaseSourcePeriods,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  type PurchasedComponentInput as ComponentInput,
+  purchasedComponentFixture as component,
+} from '../support/purchased-component.fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
-type ComponentInput = z.input<typeof PurchasedOfferComponentSchema>
 const fundedAt = '2026-12-01T12:05:00.000Z'
-const agreement = randomUUID()
-
-function component(patch: Partial<ComponentInput>) {
-  return PurchasedOfferComponentSchema.parse({
-    id: randomUUID(),
-    description: 'Família completa mensal',
-    grossCents: 9700,
-    discountCents: 0,
-    netCents: 9700,
-    sourceOffer: {
-      productId: randomUUID(),
-      offerId: randomUUID(),
-      offerRevision: 3,
-      termsVersion: 'termos-familia-v2',
-      termsSha256: 'c'.repeat(64),
-      acceptanceRecordRef: randomUUID(),
-      acceptedAt: '2026-12-01T12:01:00.000Z',
-    },
-    delivery: {
-      kind: 'resource_access',
-      resources: [
-        { kind: 'journey', audience: 'kids' },
-        { kind: 'arquipelago', worldRef: 'vagalume' },
-      ],
-      actions: ['start', 'continue', 'execute', 'read'],
-      profileCapacity: 2,
-    },
-    acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
-    duration: { kind: 'billing_cycle', intervalMonths: 1 },
-    occurrencePriceAllocations: [],
-    billingAgreementRef: agreement,
-    autoRenew: true,
-    guaranteeDays: 7,
-    refundPolicyVersion: 'refund-v1',
-    profileAllocationPolicyVersion: 'allocation-v1',
-    fulfillmentPolicyVersion: 'fulfillment-v1',
-    ...patch,
-  })
-}
 
 async function failure(promise: Promise<unknown>) {
   return promise.then(
