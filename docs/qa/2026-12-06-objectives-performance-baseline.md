@@ -2061,3 +2061,31 @@ Matriz 48824975060 APROVADA nos nove jobs, fonte `8d5fd0b1e6`: 1257 funcionais/2
 grupos, cinco PostgreSQL, três de inventário, dez externos de observador/navegador/
 ciclo e tipos dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995
 objetivos. Resumo em `output/deferred-f5e33/qualification-summary.json`.
+
+### Vínculo dos candidatos à curadoria privada — 11/12
+
+Fonte `2a80a4b7a4`, perfil `8df41e7d56`. Focal 48829663727 APROVADO: 229 contratos
+(três novos Core e oito do host), sete casos CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. O host usa transporte SDK/
+compilador controlado com hashes, recibos, snapshots e autorização reais; isso
+não prova semântica adicional em uma imagem/SDK real. Sem execução das referências.
+
+Native 48829663433 APROVADO nos três jobs: 60 projetos/77 arquivos compilados sem
+execução, com quatro conferências novas de identidade de imports deferred, os
+cinco testes do guard e regressões/reconciliação. JSON dos projetos permanece
+173053 bytes, SHA256 `782c315a861588a57931865616aaa7c944873aad34ace858701e4773b941acad`.
+ZIP: 118061 bytes, digest GitHub
+`26a6aaf3240d809db462c71e681945edd09159a95a08faf97264ae0fdd9f4b61`.
+Referências protegidas 48829663453: três jobs aprovados, 77 contratos, fence do
+SDK original, cinco PostgreSQL e tipos Members.
+
+Matriz 48830480040 APROVADA nos nove jobs: 1268 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos
+dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos.
+Perfil `78316556c3e07a529ae2be62955987fae6fb1eb6a463c2d45108e46625e09c3f`
+gerado/conferido remotamente 48829663396 e importado; sete bundles gerados idênticos.
+Dados/resumo em `output/host-methods-2a80/`. Sem processos pesados locais.
+
+Ainda não é medição de latência nem aprovação pedagógica. Identidades de acessos/
+métodos, conceitos, leitores/migração, SDKs/abas aceitos e latência integral
+permanecem pendentes. Sem integração de saída ou deploy deste motor parcial.

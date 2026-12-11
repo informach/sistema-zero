@@ -15,13 +15,13 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, imports em funções qualificados no Core; composição/conceitos/destinos pendentes
+## Estado atual — 11/12, candidatos privados vinculados ao SDK; composição/conceitos/destinos pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Em revisão — candidatos privados vinculados ao SDK original:** o coordenador do
+**Incremento qualificado — candidatos privados vinculados ao SDK original:** o coordenador do
 host prepara a projeção declarativa, descobre os imports no mesmo fluxo de curadoria
 e sela candidatos com o contexto/captura SDK. A saída tem tag explícita e não pode
 conter lookups, probes ou papéis de execução. Não substitui o cache dos probes.
@@ -29,9 +29,14 @@ O leitor de identidades de imports aceita escopos de função apenas com a orige
 deferred e o índice nativo coerentes. Ainda pendentes a composição de identidades
 de acesso/métodos/conceitos e os leitores públicos. Testes novos preparados para
 mutação, recaptura SDK, revogação/cancelamento, origem desconhecida e pedidos
-alterados durante espera; sem resultados remotos deste incremento por enquanto.
+alterados durante espera. Focal 48829663727 APROVADO: 229 contratos, sete casos
+nativos de classes SDK, dois ciclos RPC/SQLite e tipos. Native 48829663433 APROVADO
+nos três jobs, incluindo 60 projetos compilados sem execução e as identidades
+deferred nos scopes nativos. Referências protegidas 48829663453 APROVADAS nos três
+jobs. Matriz 48830480040 APROVADA nos nove jobs: 1268 funcionais, banco, inventário,
+observador e tipos dos cinco pacotes.
 
-**Incremento qualificado — imports dentro de funções:** projeção declarativa separada, reutilizando
+**Base anterior — imports dentro de funções:** projeção declarativa separada, reutilizando
 o mesmo carregador/member lookup/import dotted-as. Não cria globais com nomes locais
 nem altera uma projeção já preparada para probes. O consumidor passa a conservar a
 origem léxica de aliases opacos importados e a aplicar a mesma recusa de alterações
@@ -3848,3 +3853,59 @@ no grader canônico e qualificar o programa original antes de retirar a recusa
 privada para estrutura. Não basta trocar o namespace usado pelos probes nem
 atribuir identidade de API por nome. Permanecem leitores/migração, compatibilidade,
 desempenho integral e corte único. Sem integração de saída ou deploy neste lote.
+
+#### Candidatos privados com vínculo à captura original do SDK — 11/12
+
+Fonte `2a80a4b7a4`; perfil importado em `8df41e7d56`. O coordenador privado oferece
+`resolveObjectMethods` para IDs nativos do relatório já conferido. Prepara a
+projeção declarativa e descobre os imports na curadoria existente, mantendo o SDK
+original de cada snapshot, distinto do SDK do compilador. Reatesta fonte, captura
+e autorização antes de emitir uma resposta selada pelo contexto e digest.
+
+A resposta tem `declarationImports: true`, `objectMethods` e lookups vazios. O
+leitor do recibo rejeita sua combinação com probes/papéis/dependências de execução.
+O selo cobre também os candidatos: alteração, remoção da tag ou relabelagem não
+ganha um recibo válido. Recapturar o SDK invalida as respostas anteriores daquele
+input, e retirada/cancelamento conserva o encerramento conjunto. A preparação
+declarativa não substitui o namespace que sustenta os probes. Não gera resultado
+pedagógico, não executa referências e não modifica projeto ou progresso.
+
+O leitor Core de identidades de imports aceita bindings de função apenas quando
+o índice/escopo nativos correspondem a uma aresta deferred da projeção apropriada.
+Não cria identidade a partir de nomes escritos. O escopo é indexado por ID, com
+consulta constante; o namespace normal continua sem nomes locais nos globais.
+Isso qualifica a peça Core, sem ainda ligá-la aos callbacks de acesso/método e à
+composição de conceitos do grader. Esses callbacks são o próximo corte.
+
+Focal [48829663727](https://github.com/informach/sistema-zero/actions/runs/48829663727)
+APROVADO nos cinco jobs: 229 contratos, sete CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. São três novos contratos Core
+de origem deferred e oito de transporte/proveniência no host. Cobrem pedido
+alterado durante espera, SDK original diferente do compilador, origem inconclusiva,
+ausência de inventário, adulteração/relabelagem, recaptura e revogação de sessão,
+referências ou cancelamento. As curadorias desses testes usam transporte controlado;
+não contabilizá-las como execução adicional no SDK real.
+
+Native [48829663433](https://github.com/informach/sistema-zero/actions/runs/48829663433)
+APROVADO nos três jobs: os 60 projetos/77 arquivos compilados sem execução,
+conferência de identidades deferred em quatro formas de import nativas, cinco
+testes do guard, controle histórico, tipos e regressões/reconciliação. Referências
+protegidas [48829663453](https://github.com/informach/sistema-zero/actions/runs/48829663453)
+APROVADAS nos três jobs: 77 testes de contratos, fence do SDK original, cinco
+PostgreSQL e tipos Members.
+
+Matriz [48830480040](https://github.com/informach/sistema-zero/actions/runs/48830480040)
+APROVADA nos nove jobs, fonte `8df41e7d56`: 1268 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos.
+Perfil `78316556c3e07a529ae2be62955987fae6fb1eb6a463c2d45108e46625e09c3f`
+gerado/conferido no GitHub 48829663396 e importado; sete bundles gerados idênticos.
+Resumo em `output/host-methods-2a80/qualification-summary.json`. Nenhum processo
+pesado local. Sem nova prova de imagem/SDK real, ativação de leitores ou deploy.
+
+**Próximo corte:** compor identidades canônicas de acessos/métodos por binding e
+escopo com esses candidatos/capturas, incluindo aliases em corpos de função. Depois
+preparar os conceitos no grader canônico, qualificar execução no programa original
+e retirar a recusa privada de estrutura apenas quando completa. Continuam
+pendentes leitores/migração, compatibilidade, latência integral, reconciliação do
+staging e corte público único. Sem integração de saída deste motor parcial.
