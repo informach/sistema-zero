@@ -25,6 +25,7 @@ function fixture() {
   const evidence = GrantEvidenceSchema.parse({
     source: { ...source, state: 'confirmed' },
     allocation: null,
+    familyDependency: null,
     grant: {
       id: randomUUID(),
       source,

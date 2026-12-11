@@ -17,6 +17,7 @@ const profileId = randomUUID(),
 const evidence = (startsAt: string, endsAt: string | null): GrantEvidence => {
   const source = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
   return {
+    familyDependency: null,
     grant: {
       id: randomUUID(),
       source,

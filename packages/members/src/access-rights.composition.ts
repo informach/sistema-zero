@@ -15,13 +15,15 @@ import { LearningIdentityUnavailableError } from './domain/learning/learning-ide
 import type { AccessRightsRepository } from './domain/ports/access-rights-repository.port'
 import type { AccessIdentityAuthority } from './domain/ports/access-scope.port'
 import type { LearnerStorageAuthority } from './domain/ports/learner-storage-authority.port'
-import { createFamilyDependencyAdmission } from './family-dependency.composition'
+import {
+  createCurrentAccessRights,
+  createFamilyDependencyAdmission,
+} from './family-dependency.composition'
 import { createAccessIdentityHttpGateway } from './infrastructure/gateways/access-identity-http.gateway'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
 import { createScholarshipFamilyDirectoryHttpGateway } from './infrastructure/gateways/scholarship-family-directory-http.gateway'
 import { createStaffAccessRightsAuthorityHttpGateway } from './infrastructure/gateways/staff-access-rights-authority-http.gateway'
-import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
@@ -80,7 +82,7 @@ export function createAccessRights(input: {
         },
       }
   const guardian = auth ? createGuardianAuthorizationHttpGateway(auth) : undefined
-  const rights = new DrizzleAccessRightsRepository(db)
+  const rights = createCurrentAccessRights(input)
   const allocations = new AllocateAccessProfileService({
     rights,
     dependency: createFamilyDependencyAdmission(input),

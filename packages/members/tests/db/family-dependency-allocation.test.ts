@@ -7,6 +7,7 @@ import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
 import { createLogger } from '@sistemazero/core/logging'
 import { eq, sql } from 'drizzle-orm'
 import { AllocateAccessProfileService } from '../../src/application/access-rights/allocate-access-profile.service'
+import { CurrentFamilyDependencyService } from '../../src/application/access-rights/current-family-dependency.service'
 import { WorkContinuityService } from '../../src/application/access-rights/work-continuity.service'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
@@ -21,6 +22,7 @@ import {
   PURCHASE_FULFILLMENT_POLICY,
   purchaseSourceId,
 } from '../../src/domain/commerce/purchase-delivery'
+import type { FamilyDependencyFactsReader } from '../../src/domain/ports/family-dependency-facts.port'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
@@ -103,45 +105,51 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         until?: (id: string) => string
         otherSources?: readonly GrantSource[]
         afterFacts?: () => Promise<void>
+        ageVersion?: () => number
       } = {},
     ) {
       let calls = 0
+      const facts: FamilyDependencyFactsReader = {
+        async read(request) {
+          calls++
+          // O RPC não pode acontecer sob a trava comercial da própria fonte.
+          for (const source of [fixture.source, ...(options.otherSources ?? [])]) {
+            const rows = await db().execute<{ available: boolean }>(sql`
+              select pg_try_advisory_xact_lock(hashtextextended(${`access-source:${source.kind}:${source.id}`},0)) as available`)
+            expect(rows[0]?.available).toBe(true)
+          }
+          await options.afterFacts?.()
+          const frame: FamilyDependencyFacts = {
+            source: 'auth-family-dependency-facts-v1',
+            request,
+            checkedAt: request.window.checkedAt,
+            validUntil: request.window.validUntil,
+            records: request.profileIds.map((profileId) =>
+              options.unknown
+                ? { state: 'unknown', profileId }
+                : {
+                    state: 'known',
+                    profileId,
+                    familyId: options.familyId ?? fixture.familyId,
+                    profileAgeVersion: options.ageVersion?.() ?? 7,
+                    dependentUntil: options.until?.(profileId) ?? cutoff,
+                  },
+            ),
+          }
+          return frame
+        },
+      }
       const dependency = new FamilyDependencyAdmission({
         clock,
         sources: new DrizzleFamilyDependencySourceReader(db()),
-        facts: {
-          async read(request) {
-            calls++
-            // O RPC não pode acontecer sob a trava comercial da própria fonte.
-            for (const source of [fixture.source, ...(options.otherSources ?? [])]) {
-              const rows = await db().execute<{ available: boolean }>(sql`
-              select pg_try_advisory_xact_lock(hashtextextended(${`access-source:${source.kind}:${source.id}`},0)) as available`)
-              expect(rows[0]?.available).toBe(true)
-            }
-            await options.afterFacts?.()
-            const frame: FamilyDependencyFacts = {
-              source: 'auth-family-dependency-facts-v1',
-              request,
-              checkedAt: request.window.checkedAt,
-              validUntil: request.window.validUntil,
-              records: request.profileIds.map((profileId) =>
-                options.unknown
-                  ? { state: 'unknown', profileId }
-                  : {
-                      state: 'known',
-                      profileId,
-                      familyId: options.familyId ?? fixture.familyId,
-                      profileAgeVersion: 7,
-                      dependentUntil: options.until?.(profileId) ?? cutoff,
-                    },
-              ),
-            }
-            return frame
-          },
-        },
+        facts,
       })
       return {
         dependency,
+        currentRights: new DrizzleAccessRightsRepository(db(), {
+          reader: new CurrentFamilyDependencyService({ facts, clock }),
+          clock,
+        }),
         calls: () => calls,
         service: new AllocateAccessProfileService({ rights: fixture.rights, dependency }),
       }
@@ -397,7 +405,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         operations = new DrizzleAccessRightsOperationsRepository(db()),
         continuity = new WorkContinuityService({
           clock,
-          rights: fixture.rights,
+          rights: current.currentRights,
           operations,
           ownership: new DrizzleWorkOwnership(db()),
           logger: createLogger({ level: 'error' }),
@@ -406,7 +414,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       now = cut + 10 * DAY
       const selection = { profileId, resource: licensedResource, action: 'start' as const }
       expect(
-        licenseCoverage(selection, await fixture.rights.evidence(selection), clock()).state,
+        licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
       ).not.toBe('covered')
       const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(db(), {
         now: clock(),
@@ -427,8 +435,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ] as const) {
         const query = { profileId, resource: work, action }
         expect(
-          licenseCoverage(query, await fixture.rights.evidence(query), new Date(instant)).state ===
-            'covered',
+          licenseCoverage(query, await current.currentRights.evidence(query), new Date(instant))
+            .state === 'covered',
         ).toBe(covered)
       }
       expect(await continuity.runCycle()).toBe(0)
@@ -483,6 +491,118 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .from(accessRightsOperations)
           .where(eq(accessRightsOperations.id, command.operationId)),
       ).toEqual([])
+    })
+
+    test('leitura consulta fatos atuais para legadoNULL e ignora corte salvo após correção de idade', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      let currentEnd = cutoff,
+        ageVersion = 7
+      const current = admission(fixture, { until: () => currentEnd, ageVersion: () => ageVersion })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      await db()
+        .update(profileAllocations)
+        .set({ familyDependentUntil: null, familyDependencyAgeVersion: null })
+        .where(eq(profileAllocations.id, allocationId))
+      const selection = {
+        profileId,
+        resource: { kind: 'course', courseId: randomUUID() },
+        action: 'start',
+      } satisfies Parameters<typeof licenseCoverage>[0]
+      const initial = await current.currentRights.evidence(selection)
+      expect(licenseCoverage(selection, initial, clock()).state).toBe('covered')
+      expect(initial[0]?.familyDependency).toMatchObject({
+        state: 'known',
+        profileAgeVersion: 7,
+        dependentUntil: cutoff,
+      })
+      await db()
+        .update(profileAllocations)
+        .set({ familyDependentUntil: new Date(cutoff), familyDependencyAgeVersion: 7 })
+        .where(eq(profileAllocations.id, allocationId))
+      currentEnd = new Date(base - 1).toISOString()
+      ageVersion = 8
+      const corrected = await current.currentRights.evidence(selection)
+      expect(licenseCoverage(selection, corrected, clock()).state).toBe('expired')
+      expect(corrected[0]?.familyDependency).toMatchObject({
+        state: 'known',
+        profileAgeVersion: 8,
+        dependentUntil: currentEnd,
+      })
+      expect(await allocation(allocationId)).toMatchObject({
+        state: 'active',
+        familyDependentUntil: new Date(cutoff),
+        familyDependencyAgeVersion: 7,
+      })
+      expect(current.calls()).toBe(3)
+    })
+
+    test('falha da fonte financeira não bloqueia licença independente nem exige outro RPC', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID()
+      let outage = false
+      const current = admission(fixture, {
+        afterFacts: async () => {
+          if (outage) throw new FamilyDependencyUnavailableError()
+        },
+      })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId: randomUUID(),
+        source: fixture.source,
+        profileId,
+      })
+      const selection = {
+        profileId,
+        resource: { kind: 'course', courseId: randomUUID() },
+        action: 'start',
+      } satisfies Parameters<typeof licenseCoverage>[0]
+      outage = true
+      expect(
+        licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
+      ).toBe('unavailable')
+      const source = { kind: 'manual', id: randomUUID(), version: 1 } satisfies GrantSource
+      const beneficiary = { kind: 'profile', profileId } satisfies Parameters<
+        DrizzleAccessRightsRepository['applySource']
+      >[0]['beneficiary']
+      const grantId = randomUUID()
+      await fixture.rights.applySource(
+        {
+          operationId: randomUUID(),
+          expectedVersion: 0,
+          source,
+          beneficiary,
+          profileCapacity: null,
+          state: 'confirmed',
+          grants: [
+            {
+              id: grantId,
+              source,
+              beneficiary,
+              resource: selection.resource,
+              actions: ['start'],
+              startsAt: clock().toISOString(),
+              endsAt: null,
+              policyVersion: 'independent-manual-fixture-v1',
+              status: 'active',
+            },
+          ],
+        },
+        clock(),
+      )
+      const before = current.calls(),
+        rows = await current.currentRights.evidence(selection)
+      expect(licenseCoverage(selection, rows, clock())).toMatchObject({
+        state: 'covered',
+        sourceGrantIds: [grantId],
+      })
+      expect(current.calls()).toBe(before)
     })
 
     test('concessão manual e compra histórica conservam a alocação sem prova de dependência', async () => {

@@ -142,6 +142,8 @@ jobs:
           bun --no-env-file test packages/members/tests/unit/family-profile-allocations.test.ts
           packages/members/tests/unit/family-dependency-facts-gateway.test.ts
           packages/members/tests/unit/family-dependency-admission.test.ts
+          packages/members/tests/unit/family-dependency-license.test.ts
+          packages/members/tests/unit/family-commerce-current-dependency.test.ts
           packages/members/tests/access-decision-service.test.ts
           packages/members/tests/access-rights-decision.test.ts
           packages/members/tests/unit/creation-exports.test.ts

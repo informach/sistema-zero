@@ -25,6 +25,7 @@ function studioGrant(
   return {
     source: { kind: 'manual', id: sourceId, version: 1, state: 'confirmed' },
     allocation: null,
+    familyDependency: null,
     grant: {
       id,
       source: { kind: 'manual', id: sourceId, version: 1 },

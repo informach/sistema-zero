@@ -35,6 +35,7 @@ const scope: AccessIdentityScope = {
   validUntil: '2026-11-29T12:00:02.000Z',
 }
 const grant: GrantEvidence = {
+  familyDependency: null,
   grant: {
     id: randomUUID(),
     beneficiary: { kind: 'profile', profileId },

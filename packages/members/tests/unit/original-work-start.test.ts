@@ -16,6 +16,7 @@ function fixture() {
     catalogAudience: 'family' as const,
   }
   const evidence = GrantEvidenceSchema.parse({
+    familyDependency: null,
     grant: {
       id: grantId,
       source,

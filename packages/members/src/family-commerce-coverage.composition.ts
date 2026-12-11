@@ -1,4 +1,5 @@
 import { FamilyCommerceCoverageService } from './application/commerce/family-commerce-coverage.service'
+import { createCurrentFamilyDependency } from './family-dependency.composition'
 import { createFamilyCommerceAuthorityHttpGateway } from './infrastructure/gateways/family-commerce-authority-http.gateway'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyCommerceCoverageRepository } from './infrastructure/persistence/drizzle/family-commerce-coverage.repository'
@@ -25,6 +26,7 @@ export function familyCommerceCoverageHttpDeps(input: {
   return new FamilyCommerceCoverageService({
     authority: familyCommerceAuthority(input),
     reader: new DrizzleFamilyCommerceCoverageRepository(input.db),
+    dependency: createCurrentFamilyDependency(input),
     clock: input.clock,
   })
 }

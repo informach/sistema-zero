@@ -81,7 +81,7 @@ export class AccessDecisionService {
       ) {
         try {
           window.current()
-          facts.grants = await this.deps.rights.evidence(selection)
+          facts.grants = await this.deps.rights.evidence(selection, { window })
           window.current()
         } catch (error) {
           facts.grants = null

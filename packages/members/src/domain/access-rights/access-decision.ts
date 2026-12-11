@@ -187,6 +187,24 @@ export function licenseCoverage(
       if (grant.endsAt !== null && Date.parse(grant.endsAt) <= now) expired = true
       continue
     }
+    const dependency = evidence.familyDependency
+    if (dependency !== null) {
+      if (
+        dependency.state === 'unavailable' ||
+        dependency.profileId !== selection.profileId ||
+        grant.beneficiary.kind !== 'family' ||
+        dependency.familyId !== grant.beneficiary.familyId ||
+        now < Date.parse(dependency.window.checkedAt) ||
+        now >= Date.parse(dependency.window.validUntil)
+      ) {
+        unavailable = true
+        continue
+      }
+      if (now >= Date.parse(dependency.dependentUntil)) {
+        expired = true
+        continue
+      }
+    }
     matching.push({ ...evidence, grant })
   }
   if (matching.length > 0) {
@@ -199,6 +217,10 @@ export function licenseCoverage(
     for (const evidence of matching) {
       earlier(evidence.grant.endsAt)
       earlier(evidence.allocation?.endsAt)
+      if (evidence.familyDependency?.state === 'known') {
+        earlier(evidence.familyDependency.dependentUntil)
+        earlier(evidence.familyDependency.window.validUntil)
+      }
     }
     return {
       state: 'covered',

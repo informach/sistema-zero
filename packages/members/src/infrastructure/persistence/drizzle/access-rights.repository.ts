@@ -3,16 +3,18 @@ import {
   AccessGrantSchema,
   resourcesCovering,
 } from '@sistemazero/core/access-rights'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
+import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import {
   type AccessSelection,
   AccessSelectionSchema,
   GrantEvidenceSchema,
 } from '../../../domain/access-rights/access-facts'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
-import { effectiveProfileAllocationEnd } from '../../../domain/access-rights/family-dependency-policy'
+import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import {
   type AccessSourceCommand,
@@ -23,7 +25,11 @@ import {
   ReleaseAccessProfileSchema,
 } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
-import type { AccessRightsRepository } from '../../../domain/ports/access-rights-repository.port'
+import type {
+  AccessEvidenceContext,
+  AccessRightsRepository,
+} from '../../../domain/ports/access-rights-repository.port'
+import type { CurrentFamilyDependencyReader } from '../../../domain/ports/current-family-dependency.port'
 import { revokeDerivedContinuity } from './access-continuity-security'
 import {
   type AccessSourceTransaction,
@@ -32,8 +38,9 @@ import {
   replay,
   sourceKey,
 } from './access-source-ledger'
-import { accessSqlBudget } from './access-sql-budget'
+import { accessSqlBudget, setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
+import { familyDependentSourcePredicate } from './family-dependency-state'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import {
   activeProfileAllocationAt,
@@ -58,7 +65,13 @@ function clock(now: Date) {
 }
 /** Persistência em sombra; chamadas são internas e dependem de autorização no caso de uso. */
 export class DrizzleAccessRightsRepository implements AccessRightsRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly currentDependency?: {
+      reader: CurrentFamilyDependencyReader
+      clock: () => Date
+    },
+  ) {}
 
   async applySource(input: AccessSourceCommand, now: Date) {
     return this.db.transaction((tx) => applyAccessSourceInTransaction(tx, input, now))
@@ -122,13 +135,84 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     })
   }
 
-  async evidence(input: AccessSelection) {
-    return readAccessGrantEvidence(this.db, input)
+  async evidence(input: AccessSelection, context?: AccessEvidenceContext) {
+    const selection = AccessSelectionSchema.parse(input)
+    return this.currentEvidence(selection.profileId, selection, context)
   }
 
   /** Inventário privado para a coleção do próprio aprendiz já autorizado; não concede acesso. */
-  async profileEvidence(profileId: string) {
-    return readGrantEvidenceRows(this.db, IdentityUuidSchema.parse(profileId), null)
+  async profileEvidence(profileId: string, context?: AccessEvidenceContext) {
+    return this.currentEvidence(IdentityUuidSchema.parse(profileId), null, context)
+  }
+
+  /** O RPC fica entre snapshots SQL fechados. Chamadas sob travas usam a projeção On com prova preparada. */
+  private async currentEvidence(
+    profileId: string,
+    selection: AccessSelection | null,
+    context?: AccessEvidenceContext,
+  ) {
+    const current = this.currentDependency
+    const window =
+      context?.window ??
+      (current
+        ? createAuthorityWindow({
+            clock: current.clock,
+            unavailable: () => new FamilyDependencyUnavailableError(),
+          })
+        : undefined)
+    if (!window) return readGrantEvidenceRows(this.db, profileId, selection?.resource ?? null)
+    const read = async (dependency?: FamilyDependencySnapshot) => {
+      window.current()
+      dependency?.assertCurrent()
+      const rows = await this.db.transaction(
+        async (tx) => {
+          const budget = async () => {
+            await setAccessSqlBudget(tx, window.remainingMs())
+            window.current()
+            dependency?.assertCurrent()
+          }
+          const rows = await readGrantEvidenceRows(
+            tx,
+            profileId,
+            selection?.resource ?? null,
+            budget,
+            dependency,
+          )
+          window.current()
+          dependency?.assertCurrent()
+          return rows
+        },
+        { accessMode: 'read only', isolationLevel: 'repeatable read' },
+      )
+      window.current()
+      dependency?.assertCurrent()
+      return rows
+    }
+    const initial = await read(context?.dependency)
+    if (context?.dependency || !current) return initial
+    const at = window.current()
+    // União positiva: uma licença independente já suficiente dispensa a dependência.
+    if (selection && licenseCoverage(selection, initial, at).state === 'covered') return initial
+    const required = initial.some(
+      (entry) =>
+        entry.familyDependency !== null &&
+        entry.source.state === 'confirmed' &&
+        entry.source.version === entry.grant.source.version &&
+        entry.grant.status === 'active' &&
+        entry.allocation?.state === 'active' &&
+        Date.parse(entry.grant.startsAt) <= at.getTime() &&
+        (entry.grant.endsAt === null || Date.parse(entry.grant.endsAt) > at.getTime()),
+    )
+    if (!required) return initial
+    let dependency: FamilyDependencySnapshot
+    try {
+      dependency = await current.reader.prepare([profileId], window)
+    } catch (cause) {
+      if (!(cause instanceof FamilyDependencyUnavailableError)) throw cause
+      window.current()
+      return initial
+    }
+    return read(dependency)
   }
 
   async recordDecision(input: Parameters<AccessRightsRepository['recordDecision']>[0]) {
@@ -318,9 +402,16 @@ export async function readAccessGrantEvidence(
   executor: Database | AccessSourceTransaction,
   input: AccessSelection,
   beforeSql: () => Promise<void> = async () => {},
+  dependency?: FamilyDependencySnapshot,
 ) {
   const selection = AccessSelectionSchema.parse(input)
-  return readGrantEvidenceRows(executor, selection.profileId, selection.resource, beforeSql)
+  return readGrantEvidenceRows(
+    executor,
+    selection.profileId,
+    selection.resource,
+    beforeSql,
+    dependency,
+  )
 }
 
 /** Consulta em lote, com a mesma régua/decodificação de fontes, sem um SELECT por perfil. */
@@ -328,10 +419,11 @@ export async function readProfileGrantEvidenceBatchOn(
   executor: Database | AccessSourceTransaction,
   profileIds: readonly string[],
   beforeSql: () => Promise<void>,
+  dependency?: FamilyDependencySnapshot,
 ) {
   const ids = [...new Set(profileIds.map((id) => IdentityUuidSchema.parse(id)))]
   if (ids.length > 200) throw new Error('Lote de concessões excedido.')
-  const rows = await readGrantEvidenceBatchRows(executor, ids, null, beforeSql)
+  const rows = await readGrantEvidenceBatchRows(executor, ids, null, beforeSql, dependency)
   const result = new Map(
     ids.map((id) => [
       id,
@@ -348,10 +440,11 @@ async function readGrantEvidenceRows(
   profileId: string,
   resource: AccessSelection['resource'] | null,
   beforeSql: () => Promise<void> = async () => {},
+  dependency?: FamilyDependencySnapshot,
 ) {
-  return (await readGrantEvidenceBatchRows(executor, [profileId], resource, beforeSql)).map(
-    (row) => row.evidence,
-  )
+  return (
+    await readGrantEvidenceBatchRows(executor, [profileId], resource, beforeSql, dependency)
+  ).map((row) => row.evidence)
 }
 
 /** Sem recurso (`null`), lê o inventário inteiro do perfil; com recurso, só o que o cobre. */
@@ -360,6 +453,7 @@ async function readGrantEvidenceBatchRows(
   profileIds: readonly string[],
   resource: AccessSelection['resource'] | null,
   beforeSql: () => Promise<void> = async () => {},
+  dependency?: FamilyDependencySnapshot,
 ) {
   if (!profileIds.length) return []
   const targetProfile = sql<string>`grant_targets.profile_id`
@@ -370,6 +464,7 @@ async function readGrantEvidenceBatchRows(
       grant: accessGrants,
       source: accessGrantSources,
       allocation: profileAllocations,
+      dependencyRequired: familyDependentSourcePredicate(),
       legacy: entitlements,
       continuityLegacyCurrent: sql<boolean>`not exists (
           select 1 from ${accessWorkContinuity} continuity_receipt
@@ -432,7 +527,15 @@ async function readGrantEvidenceBatchRows(
     )
     .limit(1_001 * profileIds.length)
   return rows.map(
-    ({ targetProfileId, grant, source, allocation, legacy, continuityLegacyCurrent }) => {
+    ({
+      targetProfileId,
+      grant,
+      source,
+      allocation,
+      legacy,
+      continuityLegacyCurrent,
+      dependencyRequired,
+    }) => {
       const legacyCurrent =
         source.kind !== 'legacy' ||
         (legacy !== null &&
@@ -448,6 +551,9 @@ async function readGrantEvidenceBatchRows(
       return {
         profileId: targetProfileId,
         evidence: GrantEvidenceSchema.parse({
+          familyDependency: dependencyRequired
+            ? (dependency?.license(targetProfileId) ?? { state: 'unavailable' })
+            : null,
           grant: AccessGrantSchema.parse({
             id: grant.id,
             beneficiary,
@@ -476,11 +582,7 @@ async function readGrantEvidenceBatchRows(
                 version: allocation.version,
                 state: allocation.state,
                 startsAt: allocation.startsAt.toISOString(),
-                endsAt:
-                  effectiveProfileAllocationEnd(
-                    allocation.endsAt,
-                    allocation.familyDependentUntil,
-                  )?.toISOString() ?? null,
+                endsAt: allocation.endsAt?.toISOString() ?? null,
               }
             : null,
         }),

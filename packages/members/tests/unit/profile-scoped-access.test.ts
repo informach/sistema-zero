@@ -14,6 +14,7 @@ test('o perfil assumido não consulta nem herda produtos da conta, e outra crian
     id = randomUUID(),
     sourceId = randomUUID()
   const evidence: GrantEvidence = {
+    familyDependency: null,
     source: { kind: 'manual', id: sourceId, version: 1, state: 'confirmed' },
     allocation: null,
     grant: {

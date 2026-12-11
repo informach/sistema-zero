@@ -18,15 +18,16 @@ export const FamilyDependencyFactsRequestSchema = z.strictObject({
 })
 export type FamilyDependencyFactsRequest = z.infer<typeof FamilyDependencyFactsRequestSchema>
 
+export const KnownFamilyDependencyFactSchema = z.strictObject({
+  state: z.literal('known'),
+  profileId: IdentityUuidSchema,
+  familyId: IdentityUuidSchema,
+  profileAgeVersion: VersionSchema,
+  /** Marco civil exclusivo; pode estar no passado. O fato não concede licença ou guarda. */
+  dependentUntil: InstantSchema,
+})
 export const FamilyDependencyFactSchema = z.discriminatedUnion('state', [
-  z.strictObject({
-    state: z.literal('known'),
-    profileId: IdentityUuidSchema,
-    familyId: IdentityUuidSchema,
-    profileAgeVersion: VersionSchema,
-    /** Marco civil exclusivo; pode estar no passado. O fato não concede licença ou guarda. */
-    dependentUntil: InstantSchema,
-  }),
+  KnownFamilyDependencyFactSchema,
   z.strictObject({ state: z.literal('unknown'), profileId: IdentityUuidSchema }),
 ])
 export type FamilyDependencyFact = z.infer<typeof FamilyDependencyFactSchema>

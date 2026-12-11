@@ -44,7 +44,12 @@ function evidence(resource: ResourceRef, patch: Partial<AccessGrant> = {}): Gran
     status: 'active',
     ...patch,
   }
-  return { grant, allocation: null, source: { ...grant.source, state: 'confirmed' } }
+  return {
+    grant,
+    allocation: null,
+    familyDependency: null,
+    source: { ...grant.source, state: 'confirmed' },
+  }
 }
 
 describe('P1-03: política separada da licença', () => {

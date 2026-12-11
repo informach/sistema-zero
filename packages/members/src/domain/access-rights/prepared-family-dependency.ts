@@ -5,17 +5,18 @@ import {
   FamilyDependencyUnavailableError,
   FamilyDependentIneligibleError,
 } from './family-dependency.errors'
+import { FamilyDependencySnapshot } from './family-dependency-snapshot'
 
 /** Prova efêmera da operação; não integra comando, hash, recibo ou autorização de acompanhamento. */
 export class PreparedFamilyDependency {
-  private readonly records: ReadonlyMap<string, FamilyDependencyFacts['records'][number]>
+  private readonly facts: FamilyDependencySnapshot
 
   constructor(
     private readonly source: FamilyDependencySource,
     private readonly window: AuthorityWindowClock,
     facts: FamilyDependencyFacts | null,
   ) {
-    this.records = new Map(facts?.records.map((record) => [record.profileId, record]))
+    this.facts = new FamilyDependencySnapshot(window, facts)
   }
 
   assertCurrent() {
@@ -27,7 +28,7 @@ export class PreparedFamilyDependency {
   }
 
   get required() {
-    return this.records.size > 0
+    return this.facts.size > 0
   }
 
   get validUntil() {
@@ -43,7 +44,7 @@ export class PreparedFamilyDependency {
     const now = this.window.current()
     if (source.kind !== this.source.kind || source.id !== this.source.id)
       throw new FamilyDependencyUnavailableError()
-    const record = this.records.get(profileId)
+    const record = this.facts.fact(profileId)
     // A fonte pode ter mudado desde a pré-leitura: ausência de prova nunca vira isenção.
     if (!record) throw new FamilyDependencyUnavailableError()
     if (

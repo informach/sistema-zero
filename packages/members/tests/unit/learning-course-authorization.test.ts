@@ -182,6 +182,7 @@ function setup() {
           policyVersion: 'v1',
         },
         allocation: null,
+        familyDependency: null,
         source: { ...source, state: 'confirmed' },
       },
     ]

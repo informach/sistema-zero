@@ -39,7 +39,12 @@ function evidence(patch: Partial<AccessGrant> = {}): GrantEvidence {
     status: 'active',
     ...patch,
   }
-  return { grant, allocation: null, source: { ...grant.source, state: 'confirmed' } }
+  return {
+    grant,
+    allocation: null,
+    familyDependency: null,
+    source: { ...grant.source, state: 'confirmed' },
+  }
 }
 function facts(grants: readonly GrantEvidence[] | null = [evidence()]): CurrentAccessFacts {
   return {

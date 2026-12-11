@@ -1,10 +1,6 @@
 import { GrantSourceSchema } from '@sistemazero/core/access-rights'
 import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
-import { canonicalJson } from '@sistemazero/core/creations'
-import {
-  FamilyDependencyFactsRequestSchema,
-  FamilyDependencyFactsSchema,
-} from '@sistemazero/core/family-continuity'
+import { FamilyDependencyFactsRequestSchema } from '@sistemazero/core/family-continuity'
 import { FamilyDependencyUnavailableError } from '../../domain/access-rights/family-dependency.errors'
 import { PreparedFamilyDependency } from '../../domain/access-rights/prepared-family-dependency'
 import type {
@@ -12,6 +8,7 @@ import type {
   FamilyDependencySource,
   FamilyDependencySourceReader,
 } from '../../domain/ports/family-dependency-facts.port'
+import { readFamilyDependencyFacts } from './read-family-dependency-facts'
 
 const SourceSchema = GrantSourceSchema.omit({ version: true })
 
@@ -79,16 +76,7 @@ export class FamilyDependencyAdmission {
     const required = await requiredFor(source, window)
     window.current()
     if (!required) return new PreparedFamilyDependency(source, window, null)
-    try {
-      const facts = FamilyDependencyFactsSchema.parse(
-        await this.deps.facts.read(request, AbortSignal.timeout(window.remainingMs())),
-      )
-      if (canonicalJson(facts.request) !== canonicalJson(request))
-        throw new FamilyDependencyUnavailableError()
-      window.narrow(facts.validUntil)
-      return new PreparedFamilyDependency(source, window, facts)
-    } catch {
-      throw new FamilyDependencyUnavailableError()
-    }
+    const facts = await readFamilyDependencyFacts(this.deps.facts, request, window)
+    return new PreparedFamilyDependency(source, window, facts)
   }
 }

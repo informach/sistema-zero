@@ -1,5 +1,6 @@
 import { AccessGrantSchema, grantResourceCovers } from '@sistemazero/core/access-rights'
 import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
+import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
 import {
   FamilyQuoteCoverageSchema,
   FamilyQuoteLibrarySelectionSchema,
@@ -9,11 +10,13 @@ import { and, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import { type GrantEvidence, GrantEvidenceSchema } from '../../../domain/access-rights/access-facts'
-import { effectiveProfileAllocationEnd } from '../../../domain/access-rights/family-dependency-policy'
 import { classifyLegacyRight } from '../../../domain/access-rights/legacy-coverage'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import type { AccessEvidenceContext } from '../../../domain/ports/access-rights-repository.port'
 import type { FamilyCheckoutScope } from '../../../domain/ports/family-commerce-authority.port'
+import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
+import { familyDependentSourcePredicate } from './family-dependency-state'
 import {
   accessGrantSources,
   accessGrants,
@@ -40,6 +43,7 @@ async function currentPlanBase(
   tx: CoverageTransaction,
   plans: readonly (readonly ReturnType<typeof AccessGrantSchema.parse>[])[],
   now: Date,
+  beforeSql: () => Promise<void>,
 ) {
   const versions = new Map<string, number>()
   for (const group of plans)
@@ -51,6 +55,7 @@ async function currentPlanBase(
     lte(purchaseSourcePeriods.periodStartsAt, now),
     gt(purchaseSourcePeriods.periodEndsAt, now),
   )
+  await beforeSql()
   const bases = await tx
     .select()
     .from(purchaseSourcePeriods)
@@ -65,6 +70,7 @@ async function currentPlanBase(
   const [row] = bases
   const licenseVersion = row ? versions.get(row.sourceId) : undefined
   if (bases.length !== 1 || !row || licenseVersion === undefined) return null
+  await beforeSql()
   const [extras] = await tx
     .select({
       total: sql<number>`coalesce(sum(${purchaseSourcePeriods.additionalProfiles}), 0)::int`,
@@ -81,6 +87,7 @@ async function currentPlanBase(
     .where(and(current, eq(purchaseSourcePeriods.baseSourceId, row.sourceId)))
   // Renovação do plano de 12 meses já contratada: outra base confirmada da mesma família começa
   // exatamente no fim desta (o período novo de `renew_license`).
+  await beforeSql()
   const [successor] = await tx
     .select({ sourceId: purchaseSourcePeriods.sourceId })
     .from(purchaseSourcePeriods)
@@ -125,16 +132,81 @@ async function currentPlanBase(
 export class DrizzleFamilyCommerceCoverageRepository {
   constructor(private readonly db: Database) {}
 
+  /** Só os perfis alocados na base dependente precisam do RPC; este snapshot termina antes dele. */
+  async financialProfiles(
+    scope: NonNullable<FamilyCheckoutScope['family']>,
+    window: AuthorityWindowClock,
+  ) {
+    window.current()
+    if (!scope.profileIds.length) return []
+    const result = await this.db.transaction(
+      async (tx) => {
+        await setAccessSqlBudget(tx, window.remainingMs())
+        const now = window.current()
+        const rows = await tx
+          .selectDistinct({ profileId: profileAllocations.profileId })
+          .from(profileAllocations)
+          .innerJoin(
+            accessGrantSources,
+            and(
+              eq(accessGrantSources.kind, profileAllocations.sourceKind),
+              eq(accessGrantSources.id, profileAllocations.sourceId),
+            ),
+          )
+          .innerJoin(
+            accessGrants,
+            and(
+              eq(accessGrants.sourceKind, accessGrantSources.kind),
+              eq(accessGrants.sourceId, accessGrantSources.id),
+              eq(accessGrants.sourceVersion, accessGrantSources.version),
+            ),
+          )
+          .where(
+            and(
+              inArray(profileAllocations.profileId, [...scope.profileIds]),
+              eq(profileAllocations.beneficiaryKind, 'family'),
+              eq(profileAllocations.beneficiaryId, scope.familyId),
+              eq(profileAllocations.state, 'active'),
+              eq(accessGrantSources.state, 'confirmed'),
+              familyDependentSourcePredicate(),
+              eq(accessGrants.status, 'active'),
+              lte(accessGrants.startsAt, now),
+              or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
+            ),
+          )
+          .orderBy(profileAllocations.profileId)
+          .limit(scope.profileIds.length + 1)
+        window.current()
+        return rows.map((row) => row.profileId)
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+    window.current()
+    return result
+  }
+
   async read(
     scope: NonNullable<FamilyCheckoutScope['family']>,
     now: Date,
     assertCurrent: () => void,
     requestedLibraries: readonly ActivityLibrarySlug[] = [],
+    context?: AccessEvidenceContext,
   ) {
+    const dependency = context?.dependency
+    context?.window.current()
+    dependency?.assertCurrent()
     const result = await this.db.transaction(
       async (tx) => {
-        await tx.execute(sql`set local statement_timeout = '2000ms'`)
-        assertCurrent()
+        const budget = async () => {
+          await setAccessSqlBudget(
+            tx,
+            context?.window.remainingMs() ?? dependency?.remainingMs() ?? 2000,
+          )
+          context?.window.current()
+          dependency?.assertCurrent()
+          assertCurrent()
+        }
+        await budget()
         const selection = FamilyQuoteLibrarySelectionSchema.parse(requestedLibraries),
           libraries = selection.length
             ? await tx
@@ -144,6 +216,7 @@ export class DrizzleFamilyCommerceCoverageRepository {
             : []
         if (libraries.length !== selection.length) throw new ParentAuthorityUnavailableError()
         const selectedLibraryIds = libraries.map((library) => library.id)
+        await budget()
         const legacy = scope.legacyAccountIds.length
           ? await tx
               .select()
@@ -163,6 +236,7 @@ export class DrizzleFamilyCommerceCoverageRepository {
             !['adult_scope', 'visitor_neutral', 'not_access'].includes(classifyLegacyRight(row)),
         )
         if (relevant.length) {
+          await budget()
           const qualified = await tx
             .select()
             .from(accessGrantSources)
@@ -193,11 +267,13 @@ export class DrizzleFamilyCommerceCoverageRepository {
           )
             throw new ParentAuthorityUnavailableError()
         }
+        await budget()
         const rows = await tx
           .select({
             grant: accessGrants,
             source: accessGrantSources,
             allocation: profileAllocations,
+            dependencyRequired: familyDependentSourcePredicate(),
             legacy: entitlements,
           })
           .from(accessGrants)
@@ -308,15 +384,14 @@ export class DrizzleFamilyCommerceCoverageRepository {
                         : { kind: 'institution', institutionId: row.allocation.beneficiaryId },
                     state: row.allocation.state,
                     startsAt: row.allocation.startsAt.toISOString(),
-                    endsAt:
-                      effectiveProfileAllocationEnd(
-                        row.allocation.endsAt,
-                        row.allocation.familyDependentUntil,
-                      )?.toISOString() ?? null,
+                    endsAt: row.allocation.endsAt?.toISOString() ?? null,
                     version: row.allocation.version,
                   }
                 : null
             const fact = GrantEvidenceSchema.parse({
+              familyDependency: row.dependencyRequired
+                ? (dependency?.license(profileId) ?? { state: 'unavailable' })
+                : null,
               grant,
               allocation,
               source: {
@@ -351,7 +426,7 @@ export class DrizzleFamilyCommerceCoverageRepository {
             group.filter((grant) => grant.actions.includes('start')).map((grant) => grant.resource),
           ),
         )
-        const base = plans.length ? await currentPlanBase(tx, plans, now) : null
+        const base = plans.length ? await currentPlanBase(tx, plans, now, budget) : null
         const coverage = FamilyQuoteCoverageSchema.parse({
           asOf: now.toISOString(),
           admittedProfiles: scope.profileIds.length,
@@ -401,12 +476,14 @@ export class DrizzleFamilyCommerceCoverageRepository {
             ).length,
           })),
         })
-        assertCurrent()
+        await budget()
         return coverage
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
     assertCurrent()
+    context?.window.current()
+    dependency?.assertCurrent()
     return result
   }
 }

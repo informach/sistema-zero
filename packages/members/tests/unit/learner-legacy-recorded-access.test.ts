@@ -170,6 +170,7 @@ test('perfil assumido usa a vaga efetiva, sem herdar matrícula da conta mesmo c
       institutionId = randomUUID(),
       grantId = randomUUID()
     const evidence: GrantEvidence = {
+      familyDependency: null,
       grant: {
         id: grantId,
         beneficiary: { kind: 'institution', institutionId },

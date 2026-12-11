@@ -29,6 +29,7 @@ function fixture() {
   const grant = (actions: AccessAction[], end = at + 1000): GrantEvidence => ({
     source: { kind: 'manual', id: sourceId, version: 1, state: 'confirmed' },
     allocation: null,
+    familyDependency: null,
     grant: {
       id: randomUUID(),
       source: { kind: 'manual', id: sourceId, version: 1 },

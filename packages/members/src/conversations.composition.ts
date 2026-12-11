@@ -3,11 +3,11 @@ import { LearnerConversationsService } from './application/teacher-threads/learn
 import { SystemTeamBroadcastService } from './application/teacher-threads/system-team-broadcast.service'
 import { SystemTeamConversationsService } from './application/teacher-threads/system-team-conversations.service'
 import type { CourseRepository } from './domain/ports/course-repository.port'
+import { createCurrentAccessRights } from './family-dependency.composition'
 import { createConversationDeliveryLifecycleHttpGateway } from './infrastructure/gateways/conversation-delivery-lifecycle-http.gateway'
 import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
 import { createStaffConversationAuthorityHttpGateway } from './infrastructure/gateways/staff-conversation-authority-http.gateway'
 import { createStaffRecipientDirectoryHttpGateway } from './infrastructure/gateways/staff-recipient-directory-http.gateway'
-import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleBroadcastEligibilityReader } from './infrastructure/persistence/drizzle/broadcast-eligibility.reader'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningConversationRepository } from './infrastructure/persistence/drizzle/learning-conversation.repository'
@@ -63,7 +63,7 @@ export function createConversations(input: {
       clock,
       new DrizzleBroadcastEligibilityReader({
         db,
-        rights: new DrizzleAccessRightsRepository(db),
+        rights: createCurrentAccessRights({ db, env, clock }),
         courses: input.courses,
         live: new DrizzleLearningLiveLessonReader(db),
         eventLifecycle: createLearningEventDeliveryLifecycleHttpGateway({

@@ -189,7 +189,10 @@ import { NativeOwnGamificationUnavailableError } from './domain/gamification/nat
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
 import { createStudioRuntimeHosts } from './domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from './domain/studio/runtime-policy'
-import { createFamilyDependencyAdmission } from './family-dependency.composition'
+import {
+  createCurrentAccessRights,
+  createFamilyDependencyAdmission,
+} from './family-dependency.composition'
 import type { Env } from './infrastructure/config/env'
 import { loadStudioAuthoringPolicy } from './infrastructure/config/studio-authoring-policy'
 import { createAdminPublicationMediaClient } from './infrastructure/course-publication/admin-media.client'
@@ -234,7 +237,6 @@ import {
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
 import { createVimeoVideoDeleter } from './infrastructure/live/vimeo-video-deleter'
 import { withSentryMirror } from './infrastructure/observability/sentry'
-import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
@@ -563,7 +565,10 @@ export async function createApplication(env: Env): Promise<Application> {
   // Sistema Zero Escola, lote E6: as vagas e as licenças da escola (contrato, Biblioteca Escolar e
   // Jornada do professor).
   const schoolAccessRepository = new DrizzleSchoolAccessRepository(db)
-  const schoolSeats = new SchoolSeatAccess({ grants: new DrizzleAccessRightsRepository(db), clock })
+  const schoolSeats = new SchoolSeatAccess({
+    grants: createCurrentAccessRights({ db, env, clock }),
+    clock,
+  })
   // A regra do Zappy da escola: o estado da turma vem do serviço das escolas pela borda (HMAC do
   // consumidor `members`). Sem a borda configurada, a criança com vaga fica com o Zappy desligado
   // (`indisponivel`); quem não tem vaga não é afetado.
@@ -584,7 +589,7 @@ export async function createApplication(env: Env): Promise<Application> {
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
     }),
-    inventory: new DrizzleAccessRightsRepository(db),
+    inventory: createCurrentAccessRights({ db, env, clock }),
     courses,
     clock,
   })

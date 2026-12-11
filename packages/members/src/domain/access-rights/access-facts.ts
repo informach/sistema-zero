@@ -6,7 +6,8 @@ import {
   GrantSourceSchema,
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
-import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
+import { AuthorityWindowSchema, InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
+import { KnownFamilyDependencyFactSchema } from '@sistemazero/core/family-continuity'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 
@@ -43,10 +44,18 @@ export const GrantAllocationSchema = z
   .readonly()
 export type GrantAllocation = z.infer<typeof GrantAllocationSchema>
 
+/** Fato financeiro corrente; null preserva a natureza de uma fonte independente. */
+export const FamilyDependencyLicenseSchema = z.discriminatedUnion('state', [
+  z.strictObject({ state: z.literal('unavailable') }),
+  KnownFamilyDependencyFactSchema.extend({ window: AuthorityWindowSchema }),
+])
+export type FamilyDependencyLicense = z.infer<typeof FamilyDependencyLicenseSchema>
+
 export const GrantEvidenceSchema = z
   .strictObject({
     grant: AccessGrantSchema,
     allocation: GrantAllocationSchema.nullable(),
+    familyDependency: FamilyDependencyLicenseSchema.nullable(),
     source: GrantSourceSchema.extend({
       state: z.enum(['confirmed', 'revoked', 'unknown', 'unavailable']),
     }).readonly(),
