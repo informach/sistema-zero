@@ -37,7 +37,6 @@ await runKidsComponentBrowser(
         await page.getByRole('button', { name: 'Começar', exact: true }).click()
         await assertFonts()
         const tour = page.locator('[data-sz-conheca]'),
-          card = page.locator('.sz-conheca-cartao'),
           help = page.locator('.sz-lesson-nav-help')
         await page.waitForFunction(
           () => document.querySelector('[data-sz-conheca]')?.getAttribute('data-alvo') === 'ajuda',
@@ -51,8 +50,21 @@ await runKidsComponentBrowser(
                 requestAnimationFrame(() => requestAnimationFrame(resolve))
               }),
           )
-          const bounds = await card.boundingBox()
-          const viewport = page.viewportSize()
+          const { bounds, viewport, target, positioning } = await page.evaluate(() => {
+            const tour = document.querySelector('[data-sz-conheca]')
+            const card = document.querySelector('.sz-conheca-cartao')
+            const control = document.querySelector(
+              tour?.getAttribute('data-alvo') === 'proxima'
+                ? '.sz-lesson-nav-next'
+                : '.sz-lesson-nav-help',
+            )
+            return {
+              bounds: card?.getBoundingClientRect().toJSON(),
+              target: control?.getBoundingClientRect().toJSON(),
+              positioning: card?.getAttribute('style'),
+              viewport: { width: innerWidth, height: innerHeight },
+            }
+          })
           assert.ok(viewport)
           assert.ok(
             bounds &&
@@ -62,13 +74,6 @@ await runKidsComponentBrowser(
               bounds.y + bounds.height <= viewport.height,
             `${band}/${width}x${height}/${phase}: cartão fora da tela (${JSON.stringify(bounds)})`,
           )
-          const target = await page
-            .locator(
-              (await tour.getAttribute('data-alvo')) === 'proxima'
-                ? '.sz-lesson-nav-next'
-                : '.sz-lesson-nav-help',
-            )
-            .boundingBox()
           assert.ok(target)
           assert.equal(
             bounds.x < target.x + target.width &&
@@ -76,7 +81,7 @@ await runKidsComponentBrowser(
               bounds.y < target.y + target.height &&
               bounds.y + bounds.height > target.y,
             false,
-            `${band}/${viewport.width}x${viewport.height}/${phase}: cartão encobre o controle real`,
+            `${band}/${viewport.width}x${viewport.height}/${phase}: cartão encobre o controle real (${JSON.stringify({ bounds, target, positioning })})`,
           )
           assert.equal(
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
