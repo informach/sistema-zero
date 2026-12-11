@@ -598,7 +598,7 @@ function Ideias({
                       src={
                         item.coverImageUrl ??
                         cenaComposta({
-                          fundo: (['floresta', 'noite', 'praia'] as const)[index % 3],
+                          fundo: (['floresta', 'noite', 'praia'] as const)[index % 3] ?? 'praia',
                           pecas: [{ id: 'gato', x: 560, y: 440, escala: 2 }],
                         })
                       }

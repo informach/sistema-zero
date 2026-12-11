@@ -452,9 +452,11 @@ describe('section gates across HTTP and persistence', () => {
     if (!first || !second) throw new Error('Missing sections')
     first.objective = '  Escolha o pulo que funciona nos três casos de teste.  '
     second.objective = ''
-    const view = await json(ctx.read())
-    expect(view.sections[0].objective).toBe('Escolha o pulo que funciona nos três casos de teste.')
-    expect('objective' in view.sections[1]).toBe(false)
+    const view = (await (await ctx.read()).json()) as {
+      sections: Array<{ objective?: string }>
+    }
+    expect(view.sections[0]?.objective).toBe('Escolha o pulo que funciona nos três casos de teste.')
+    expect(view.sections[1] && 'objective' in view.sections[1]).toBe(false)
   })
   test('hides future content and refuses navigation, draft saves and attempts there', async () => {
     const ctx = setup()
