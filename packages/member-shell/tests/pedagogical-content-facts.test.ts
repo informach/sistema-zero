@@ -53,3 +53,19 @@ test('Estúdio: esqueleto nativo não conta como conteúdo; código salvo conta'
     verifiedPedagogicalContent('studio', { kind: 'pro', files: {} }, '{}').hasContent,
   ).toBeNull()
 })
+
+const blankPintaInputs = [
+  { kind: 'pixel-sprite', name: 'Vazio', frameSize: 16 },
+  { kind: 'vector-sprite', name: 'Vazio', frameSize: 16 },
+  { kind: 'pixel-background', name: 'Vazio', width: 16, height: 16 },
+  { kind: 'vector-background', name: 'Vazio', width: 16, height: 16 },
+  { kind: 'tileset', name: 'Vazio', tileSize: 16 },
+  { kind: 'vector-tileset', name: 'Vazio', tileSize: 16 },
+  { kind: 'tilemap', name: 'Vazio', tilesetId: 'tiles-fixture', cols: 4, rows: 4 },
+] satisfies Parameters<typeof createAsset>[0][]
+test.each(
+  blankPintaInputs,
+)('Pinta: a fábrica nativa de $kind não registra conteúdo antes de criar', (input) => {
+  const asset = createAsset(input)
+  expect(verifiedPedagogicalContent('pinta', asset, pintaJson(asset)).hasContent).toBe(false)
+})

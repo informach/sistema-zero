@@ -16,7 +16,9 @@ Incorporada a staging até `1ffdd2a3a9045bcfdaf48b1188849e4a8608a69f`, incluindo
 
 ## Evidências após a integração
 
+- 142 testes após a última conciliação das migrations: protocolos, novos desenhos da aula e cobertura de exclusão/junção; zero falhas.
 - 154 testes de protocolo, progresso da equipe, exclusão e cobertura de junção; zero falhas.
+- 10 testes das fábricas e critérios nativos: os sete formatos vazios do Pinta permanecem sem conteúdo criado; pintura por índice, Molda e código do Estúdio também verificados.
 - 10 testes PostgreSQL do Pensa, incluindo a regressão UTC6; zero falhas.
 - 11 cenários PostgreSQL de indicadores canônicos e proteção de pequenos grupos; zero falhas.
 - 75 testes PostgreSQL da Escola: 859 asserções, isolamento, autoridade e agregação; zero falhas.
