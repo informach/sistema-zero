@@ -78,7 +78,17 @@ export const TOOLS: Array<{ id: VectorTool; icon: LucideIcon; label: string; sho
   { id: 'picker', icon: Pipette, label: COPY.tools.picker, shortcut: 'I' },
 ]
 
+/** Borracha e Balde do vetor são da Faísca (proposta visual de 11/12/2026); as outras faixas seguem como antes. */
+export const FAISCA_ONLY_VECTOR_TOOLS: ReadonlySet<VectorTool> = new Set(['eraser', 'fill'])
+
+/** As ferramentas do vetor para a faixa: fora da Faísca, sem a Borracha e o Balde. */
+export function vectorToolsForBand(faisca: boolean): typeof TOOLS {
+  return faisca ? TOOLS : TOOLS.filter((tool) => !FAISCA_ONLY_VECTOR_TOOLS.has(tool.id))
+}
+
 export const TOOL_SHORTCUTS = toolShortcutMap(TOOLS)
+/** Os atalhos fora da Faísca (sem E e G, que eram livres antes). */
+export const TOOL_SHORTCUTS_WITHOUT_FAISCA = toolShortcutMap(vectorToolsForBand(false))
 
 /** No máximo de cores personalizadas guardadas na sessão (aparecem como swatches). */
 export const MAX_CUSTOM_COLORS = 6

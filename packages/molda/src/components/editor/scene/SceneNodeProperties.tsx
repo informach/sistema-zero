@@ -178,7 +178,7 @@ export function SceneNodeProperties({
         (can('model.coordinates') || can('model.pivot')) && (
           <ScenePieceCoordinates workshop={workshop} />
         )}
-      {primary && faisca && can('model.pieces') && (
+      {primary && faisca && mode !== 'pivot' && can('model.pieces') && (
         // A peça na Faísca (proposta visual de 11/12/2026, prancha F4): sem números de posição,
         // tamanho e giro; os passos por toque à vista, um grupo por transformação.
         <div className="space-y-4">
@@ -187,7 +187,12 @@ export function SceneNodeProperties({
               <h3 className="mld-kicker">
                 {{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
               </h3>
-              <SceneTransformSteps workshop={workshop} toolOverride={fixed} />
+              <SceneTransformSteps
+                workshop={workshop}
+                toolOverride={fixed}
+                simples
+                rotulo={{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
+              />
             </section>
           ))}
         </div>

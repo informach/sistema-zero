@@ -5,7 +5,7 @@ import { notFound, redirect } from 'next/navigation'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
-import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
@@ -69,6 +69,19 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
         />
+        {challengeCount > 0 ? (
+          <Link
+            href={`/trilhas/desafio?trilha=${challenges[0]?.trackId ?? ''}`}
+            prefetch={false}
+            className="fx-bloco flex-row! items-center gap-5 p-6 text-(--sz-ink)!"
+            style={corDa('ajuda')}
+          >
+            <span className="sz-display flex-1 text-3xl">Quer ir além? Tem desafio!</span>
+            <span className="fx-botao fx-botao--branco min-h-14 px-6 text-lg text-(--sz-ink)">
+              Ver desafios
+            </span>
+          </Link>
+        ) : null}
       </KidsBand>
     )
   return (

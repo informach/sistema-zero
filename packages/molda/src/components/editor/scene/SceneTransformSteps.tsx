@@ -26,6 +26,8 @@ const PLACE_BUTTON =
 export function SceneTransformSteps({
   workshop,
   toolOverride,
+  simples = false,
+  rotulo = 'Ajustar por cliques',
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
   /**
@@ -33,6 +35,13 @@ export function SceneTransformSteps({
    * Tamanho, Mover e Girar juntos no painel da peça (proposta visual de 11/12/2026).
    */
   toolOverride?: 'move' | 'rotate' | 'scale'
+  /**
+   * Faísca: sem as letras dos eixos (X, Y, Z) e sem "Esticar em uma direção"; ficam os nomes
+   * que a criança diz (lado, altura, frente e fundo) e os passos − e +.
+   */
+  simples?: boolean
+  /** O nome do grupo para o leitor de tela (Tamanho, Mover, Girar). */
+  rotulo?: string
 }) {
   const { selected, run } = workshop
   const tool = toolOverride ?? workshop.tool
@@ -124,7 +133,7 @@ export function SceneTransformSteps({
     measure([step, step, step])
   }
   return (
-    <section aria-label="Ajustar por cliques" className="space-y-2">
+    <section aria-label={rotulo} className="space-y-2">
       {tool === 'scale' && (
         <>
           <div className="grid grid-cols-2 gap-2">
@@ -135,7 +144,7 @@ export function SceneTransformSteps({
               Maior
             </Button>
           </div>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
+          <label className={`flex min-h-11 items-center gap-2 text-sm ${simples ? 'hidden' : ''}`}>
             <input
               type="checkbox"
               name="stretch"
@@ -165,9 +174,11 @@ export function SceneTransformSteps({
       {(tool !== 'scale' || stretch) &&
         axes.map((label, axis) => (
           <div key={label} className="flex min-h-11 items-center gap-2 text-sm">
-            <span aria-hidden="true" className="mld-axis" data-axis={AXIS_KEYS[axis]}>
-              {AXIS_KEYS[axis]?.toUpperCase()}
-            </span>
+            {simples ? null : (
+              <span aria-hidden="true" className="mld-axis" data-axis={AXIS_KEYS[axis]}>
+                {AXIS_KEYS[axis]?.toUpperCase()}
+              </span>
+            )}
             <span className="min-w-0 flex-1 font-semibold text-mld-text">
               {SCENE_SHELL_COPY.axes[axis]}
             </span>

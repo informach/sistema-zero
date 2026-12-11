@@ -11,6 +11,7 @@
  * As ações leem o estado VIVO das stores (`editor.getState()`), nunca o do
  * render — mesmo padrão do componente original (sem closures velhas).
  */
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { Dispatch, JSX, ReactNode, RefObject, SetStateAction } from 'react'
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -111,6 +112,7 @@ import {
   offsetInsideDoc,
   selectedShapeUnits,
   TOOL_SHORTCUTS,
+  TOOL_SHORTCUTS_WITHOUT_FAISCA,
   type VectorPaletteChoice,
   type VectorTool,
   vectorPaletteSwatches,
@@ -496,7 +498,10 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
   }, [selectedIds])
 
   // Arrow (não o `setTool` cru): amarra o genérico do hook ao id da ferramenta.
-  useToolShortcuts(TOOL_SHORTCUTS, (id) => setTool(id))
+  useToolShortcuts(
+    useCreatorPresentation()?.band === 'faisca' ? TOOL_SHORTCUTS : TOOL_SHORTCUTS_WITHOUT_FAISCA,
+    (id) => setTool(id),
+  )
 
   // Trocar de ferramenta no meio da captura (caixa, letra de atalho ou o
   // `toolFallback` da curadoria) cancela SEM restaurar: ela escolheu o que quer.

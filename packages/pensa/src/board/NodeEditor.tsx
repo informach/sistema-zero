@@ -80,9 +80,11 @@ export function NodeEditor({
   ])
   const inputId = useId()
   const textField = useRef<HTMLTextAreaElement>(null)
+  const adultSummary = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (focusOnMount) textField.current?.focus()
-  }, [focusOnMount])
+    // Na Faísca a caixa de texto está recolhida: o foco vai para o "Escrever (para um adulto)".
+    if (focusOnMount) (faisca ? adultSummary.current : textField.current)?.focus()
+  }, [focusOnMount, faisca])
   function apply() {
     try {
       if (reference && new URL(reference).protocol !== 'https:') throw Error()
@@ -108,7 +110,9 @@ export function NodeEditor({
       <h2 className="pz-title">{node.kind === 'group' ? 'Seu grupo' : 'Sua ideia'}</h2>
       {faisca ? (
         <details className="pz-board__adult">
-          <summary className="pz-muted">Escrever (para um adulto)</summary>
+          <summary ref={adultSummary} className="pz-muted">
+            Escrever (para um adulto)
+          </summary>
           <div className="pz-stack">
             <label htmlFor={inputId}>
               {node.kind === 'image' ? 'Descrição da imagem' : 'O que você está pensando?'}

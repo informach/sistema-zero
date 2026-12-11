@@ -56,4 +56,5 @@ test('o tablet em pé usa a barra de baixo só nas páginas da Faísca', () => {
   expect(faiscaTabletBar(null, '/')).toBe(false)
   expect(faiscaTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
   expect(faiscaTabletBar('faisca', '/estudio')).toBe(false)
+  expect(faiscaTabletBar('faisca', '/quarto')).toBe(false)
 })

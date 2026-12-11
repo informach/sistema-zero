@@ -463,6 +463,7 @@ function ResumedLessonPlayer({
             .map((objetivo) => objetivo.label)}
           proximaHref={nextLessonHref}
           cursoHref={courseHref}
+          publicacaoPendente={celebration.publicationPending}
           onFechar={() => {
             setCelebration(null)
             celebrationClosed()

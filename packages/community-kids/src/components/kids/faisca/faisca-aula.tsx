@@ -174,9 +174,12 @@ export function FaiscaAulaConcluida({
   feitos,
   proximaHref,
   cursoHref,
+  publicacaoPendente = false,
   onFechar,
 }: {
   feitos: readonly string[]
+  /** O curso pede o jogo publicado no Mural e isso ainda falta (o mesmo aviso da festa de sempre). */
+  publicacaoPendente?: boolean
   proximaHref: string | null
   cursoHref: string
   onFechar: () => void
@@ -225,6 +228,11 @@ export function FaiscaAulaConcluida({
             ))}
           </ul>
         </section>
+      ) : null}
+      {publicacaoPendente ? (
+        <p className="rounded-[1.25rem] bg-(--sz-yellow-surface) px-5 py-3 font-black text-[#5c4400] text-lg">
+          Falta mostrar seu jogo no Mural. Peça ajuda a um adulto.
+        </p>
       ) : null}
       <div className="flex flex-wrap items-center justify-center gap-5">
         <p className="flex items-center gap-3 rounded-[1.25rem] bg-(--sz-yellow-surface) px-5 py-4 font-black text-[#5c4400] text-xl">
