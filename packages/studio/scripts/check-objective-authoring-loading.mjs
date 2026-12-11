@@ -61,7 +61,7 @@ const evaluatorOutput = Object.entries(build.metafile?.outputs ?? {}).find(([, o
 if (!entryArtifact || !evaluatorOutput)
   throw new Error('The browser qualification needs an entry and a distinct evaluator chunk')
 const urlPath = (file) => `/${path.relative(scratch, path.resolve(file)).split(path.sep).join('/')}`
-const evaluatorPath = urlPath(evaluatorOutput[0])
+const evaluatorPath = urlPath(path.resolve(scratch, evaluatorOutput[0]))
 const artifacts = new Map(build.outputs.map((output) => [urlPath(output.path), output]))
 const html = `<!doctype html><html><body><div id="root"></div><script type="module" src="${urlPath(entryArtifact.path)}"></script></body></html>`
 const server = Bun.serve({

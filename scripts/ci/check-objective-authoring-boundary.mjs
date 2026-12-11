@@ -30,33 +30,40 @@ await writeFile(
   outputPath.replace(/\.json$/, '-metafile.json'),
   `${JSON.stringify(metadata, null, 2)}\n`,
 )
-const absolute = (input) => path.resolve(input)
-const keyByAbsolute = new Map(Object.keys(metadata.inputs).map((input) => [absolute(input), input]))
-const entryKey = keyByAbsolute.get(entrypoint)
-if (!entryKey) throw new Error('The component is missing from the actual compiler graph')
+// Source-level imports can retain unresolved/folded CommonJS facade names in
+// Bun 1.3.11. The emitted output graph is the authoritative loading boundary.
+const entryOutput = Object.entries(metadata.outputs).find(
+  ([, output]) => output.entryPoint && path.resolve(output.entryPoint) === entrypoint,
+)
+if (!entryOutput) throw new Error('The component is missing from the emitted output graph')
+const outputKeys = new Map(
+  Object.keys(metadata.outputs).map((key) => [path.posix.normalize(key), key]),
+)
 const initial = new Set()
-const pending = [entryKey]
+const initialInputs = new Set()
+const pending = [entryOutput[0]]
 const dynamic = []
 while (pending.length) {
-  const input = pending.pop()
-  if (initial.has(input)) continue
-  initial.add(input)
-  for (const dependency of metadata.inputs[input].imports) {
-    if (dependency.external) continue
-    const target = dependency.entryPoint ?? dependency.path
-    // Bun 1.3.11 can retain the source specifier (for example "react").
-    // Resolve from the actual importer and require the target to exist in the
-    // compiler graph; a conditions/alias mismatch must fail, never become external.
-    const key =
-      keyByAbsolute.get(absolute(target)) ??
-      keyByAbsolute.get(Bun.resolveSync(target, path.dirname(absolute(input))))
-    if (!key) throw new Error(`Incomplete compiler graph for ${JSON.stringify(dependency)}`)
-    if (dependency.kind === 'dynamic-import') dynamic.push({ from: input, to: key })
+  const outputKey = pending.pop()
+  if (initial.has(outputKey)) continue
+  initial.add(outputKey)
+  const output = metadata.outputs[outputKey]
+  for (const [input, contribution] of Object.entries(output.inputs))
+    if (contribution.bytesInOutput > 0) initialInputs.add(input)
+  for (const dependency of output.imports) {
+    if (dependency.external)
+      throw new Error(`Unexpected external import in the browser qualification: ${dependency.path}`)
+    const target = path.posix.normalize(
+      path.posix.join(path.posix.dirname(outputKey), dependency.path),
+    )
+    const key = outputKeys.get(target)
+    if (!key) throw new Error(`Incomplete emitted graph for ${JSON.stringify(dependency)}`)
+    if (dependency.kind === 'dynamic-import') dynamic.push({ from: outputKey, to: key })
     else pending.push(key)
   }
 }
-const relative = (input) => path.relative(root, absolute(input)).split(path.sep).join('/')
-const staticInputs = [...initial].map(relative).sort()
+const relative = (input) => path.relative(root, path.resolve(input)).split(path.sep).join('/')
+const staticInputs = [...initialInputs].map(relative).sort()
 const forbidden = staticInputs.filter((input) =>
   /(?:blockly\/projectCheckAuthoring\.ts|check\/initialProjectSymbols\.ts|generators\/js\.ts|ir\/schema\.ts|@babel\/parser\/)/.test(
     input,
@@ -65,7 +72,7 @@ const forbidden = staticInputs.filter((input) =>
 if (forbidden.length)
   throw new Error(`Objective evaluator is reachable before testing: ${forbidden.join(', ')}`)
 const evaluationBoundary = dynamic.find(({ to }) =>
-  relative(to).endsWith('packages/admin/src/lib/objectives-test.ts'),
+  metadata.outputs[to].entryPoint?.endsWith('/lib/objectives-test.ts'),
 )
 if (!evaluationBoundary) throw new Error('The real component must retain its deferred evaluator')
 for (const required of [
@@ -78,11 +85,13 @@ const report = {
   version: 1,
   source: execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   bun: Bun.version,
-  entry: relative(entryKey),
+  entry: relative(entryOutput[1].entryPoint),
+  initialChunks: [...initial].sort(),
   staticInputs,
   deferredEvaluation: {
-    from: relative(evaluationBoundary.from),
-    to: relative(evaluationBoundary.to),
+    from: evaluationBoundary.from,
+    to: evaluationBoundary.to,
+    entryPoint: relative(metadata.outputs[evaluationBoundary.to].entryPoint),
   },
   forbiddenStaticInputs: forbidden,
   limitations: [
