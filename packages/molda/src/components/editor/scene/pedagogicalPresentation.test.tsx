@@ -167,8 +167,8 @@ for (const [band, esperado] of [
     })
     const probe = sceneViewportProbe()
     const pedidos: boolean[] = []
-    const factory: typeof probe.factory = (canvas, callbacks) => ({
-      ...probe.factory(canvas, callbacks),
+    const factory: typeof probe.factory = (canvas, callbacks, reducedMotion) => ({
+      ...probe.factory(canvas, callbacks, reducedMotion),
       setGroundLabels: (visible: boolean) => {
         pedidos.push(visible)
       },
