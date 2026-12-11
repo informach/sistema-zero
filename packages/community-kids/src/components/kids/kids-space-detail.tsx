@@ -272,6 +272,16 @@ export const ComunidadeFaixaContext = createContext<BandVisual | null>(null)
 
 export { COMECOS_DE_COMENTARIO, COMECOS_DO_INVENTOR } from '@/lib/comecos-de-comentario'
 
+/** "Comentário de Ana:", "Seu comentário:" ou, sem nome que possa aparecer, "Comentário:". */
+export function rotuloDoComentario(comentario: {
+  isOwn?: boolean
+  authorDisplayName: string | null
+}): string {
+  if (comentario.isOwn) return 'Seu comentário:'
+  const nome = comentario.authorDisplayName?.trim()
+  return nome ? `Comentário de ${nome}:` : 'Comentário:'
+}
+
 /** Junta o começo escolhido ao que já está escrito na resposta. */
 export function comComeco(atual: string, comeco: string): string {
   const base = atual.trim()
@@ -363,6 +373,14 @@ export function ShowcaseCard({
           {explorador ? null : (
             <p className="mt-3 line-clamp-4 text-muted-foreground text-sm">{thread.body}</p>
           )}
+          {/* O primeiro comentário visível (Construtor, prancha P9): vem junto da lista, já
+              redigido pelo BFF como qualquer comentário; texto escapado, sem markdown. */}
+          {construtor && thread.primeiroComentario ? (
+            <p className="mt-3 line-clamp-3 rounded-xl bg-(--sz-ground-alt) px-3 py-2.5 text-sm">
+              <b>{rotuloDoComentario(thread.primeiroComentario)}</b>{' '}
+              {thread.primeiroComentario.texto}
+            </p>
+          ) : null}
           <p className="mt-auto flex items-center gap-4 pt-3 text-[0.8125rem] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MessageCircle className="size-4" aria-hidden />

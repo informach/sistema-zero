@@ -20,7 +20,7 @@ import type {
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeConstrutorContext, ComunidadeFaixaContext } from './kids-space-detail'
-import { type MuralSort, sortQuery } from './mural-sort'
+import { listaQuery, type MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { useKidsSpaceReport } from './use-kids-space-report'
@@ -157,7 +157,9 @@ export function KidsSpaceViewClient({
     setLoading(true)
     setReloadNonce((value) => value + 1)
   }, [])
-  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged)
+  // O cartão do Mural do Construtor mostra o primeiro comentário: o hub o traz junto da lista.
+  const primeiroComentario = construtor && isWall
+  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged, primeiroComentario)
   const { threads, restart: restartThreads, isTurn, showFirstPage } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
@@ -277,7 +279,7 @@ export function KidsSpaceViewClient({
       const stale = () => (isCurrent ? !isCurrent() : false) || !isTurn(turn)
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads${sortQuery(sort, '?')}`,
+          `/api/hub/channels/${enc(channelId)}/threads${listaQuery(sort, primeiroComentario, '?')}`,
         )
         if (stale()) return
         if (page.audienceBand !== space?.audienceBand) {
@@ -296,7 +298,15 @@ export function KidsSpaceViewClient({
         setFeedState('unavailable')
       }
     },
-    [sort, restartThreads, isTurn, showFirstPage, space?.audienceBand, audienceChanged],
+    [
+      sort,
+      primeiroComentario,
+      restartThreads,
+      isTurn,
+      showFirstPage,
+      space?.audienceBand,
+      audienceChanged,
+    ],
   )
 
   // Busca DEDICADA da prateleira do Desafio: `?challenge=<key>` faz o hub devolver SÓ

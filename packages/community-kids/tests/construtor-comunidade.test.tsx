@@ -4,6 +4,7 @@ import { ComunidadeAbas } from '../src/components/kids/construtor/comunidade-aba
 import {
   ComunidadeConstrutorContext,
   comComeco,
+  rotuloDoComentario,
   ShowcaseCard,
 } from '../src/components/kids/kids-space-detail'
 import type { HubThreadView } from '../src/lib/types'
@@ -128,4 +129,44 @@ test('o detalhe do post mostra o "De onde veio" guardado no post, e o post antig
   )
   expect(antigo.queryAllByText('De onde veio:').length).toBe(0)
   expect(antigo.container.textContent).toContain('De onde veio: desenhos meus do Pinta (1)')
+})
+
+test('no Construtor o cartão mostra o primeiro comentário com o nome curto', () => {
+  const comComentario = {
+    ...post,
+    primeiroComentario: {
+      id: 'c1',
+      authorId: null,
+      authorKind: 'learner_profile' as const,
+      authorDisplayName: 'Ana',
+      authorPublic: false,
+      isOwn: false,
+      texto: 'Gostei da porta escondida. Uma ideia: um som quando ela abre.',
+    },
+  }
+  const view = render(
+    <ComunidadeConstrutorContext.Provider value>
+      <ShowcaseCard thread={comComentario} viewerId="v" onOpen={() => {}} />
+    </ComunidadeConstrutorContext.Provider>,
+  )
+  expect(view.getByText('Comentário de Ana:').parentElement?.textContent).toBe(
+    'Comentário de Ana: Gostei da porta escondida. Uma ideia: um som quando ela abre.',
+  )
+  cleanup()
+  // Fora do Construtor, e no post sem comentário (lista antiga, sem o campo), nada muda.
+  const fora = render(<ShowcaseCard thread={comComentario} viewerId="v" onOpen={() => {}} />)
+  expect(fora.queryByText('Comentário de Ana:') === null).toBe(true)
+  cleanup()
+  const semCampo = render(
+    <ComunidadeConstrutorContext.Provider value>
+      <ShowcaseCard thread={post} viewerId="v" onOpen={() => {}} />
+    </ComunidadeConstrutorContext.Provider>,
+  )
+  expect(semCampo.queryByText('Comentário de', { exact: false }) === null).toBe(true)
+})
+
+test('o rótulo do comentário: o nome curto, o próprio e o sem nome', () => {
+  expect(rotuloDoComentario({ authorDisplayName: ' Ana ' })).toBe('Comentário de Ana:')
+  expect(rotuloDoComentario({ authorDisplayName: 'Léo', isOwn: true })).toBe('Seu comentário:')
+  expect(rotuloDoComentario({ authorDisplayName: null })).toBe('Comentário:')
 })

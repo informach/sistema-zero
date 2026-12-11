@@ -38,6 +38,12 @@ export interface ProjectCheckOutcome {
     hint: string | null
     optional: boolean
     passed: boolean
+    /**
+     * O que o jogo mostrou no fim (o valor da variável, a posição, o texto), quando a verificação
+     * leu um valor. Ausente nos objetivos de estrutura, na regra em JavaScript, no Python e com
+     * o executor antigo.
+     */
+    observado?: string
   }[]
 }
 

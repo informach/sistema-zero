@@ -64,10 +64,31 @@ o Explorador entra na staging primeiro.
   continua com a frase dentro da descrição; ao atualizar um deles, o diálogo tira a frase
   (`semOrigem`) e a origem vai como dado.
 
+## Primeiro comentário no cartão do Mural (11/12/2026, noite)
+
+- No Construtor, a lista do Mural pede `primeiroComentario=1` (`listaQuery` em `mural-sort.ts`) e o
+  hub devolve o primeiro comentário visível de cada post na mesma leitura (sem uma ida por cartão).
+  O `ShowcaseCard` mostra "Comentário de Ana: …" ("Seu comentário:" quando é do próprio).
+- Moderação: só comentário visível (pendente, oculto e o da troca de mural ficam de fora).
+  Privacidade: o nome é o mesmo dos comentários do Mural (projeção do hub e redação do BFF).
+
+## Valores reais na lista de conferência (11/12/2026, noite)
+
+- O executor (`studio-runtime`, `judgeCheck`) devolve `observado` por objetivo "O jogo faz algo":
+  a leitura FINAL do alvo em texto curto (`observedExecutionValue`, core `project-execution.ts`,
+  até 80 caracteres), nunca o valor esperado. O veredito continua só no `passed`.
+- O members repassa (`studio-runtime-checker.ts`) e põe na RESPOSTA da verificação; o progresso
+  guardado continua só com o veredito. O `section-project-check` leva ao `ProjectCheckOutcome` e a
+  coluna "Aconteceu" do `ConstrutorListaDeCasos` mostra o valor; sem ele (estrutura, regra em
+  JavaScript, retorno de função, Python, executor antigo), "Sim" ou "Ainda não".
+- ⚠️ Muda o perfil de validação do runtime (`runtime/validation-profile.json`, regenerado com Bun
+  1.3.11; o `python-playtest.generated.mjs` também, porque embute o core). O valor só aparece depois
+  do deploy do Worker (imagem qualificada pelo `deploy-qualified-runtime.yml`, da `main`). Antes
+  disso nada quebra: o members aceita a resposta com ou sem o campo.
+
 ## Pendente
 
-- Sem backend ainda: primeiro comentário no cartão do Mural; os valores reais ("aconteceu") na
-  verificação do projeto.
+- Deploy do `studio-runtime` com o `observado` (depois de a frente chegar à `main`).
 - Estúdio: o botão Começo no cabeçalho do palco não entrou, porque o "Rodar de novo" da barra já
   recomeça o jogo (decisão de 09/11/2026 de não duplicar o recomeçar no palco).
 - Conferência logada com um perfil Construtor na staging e medida de desempenho do Início, da aula e
