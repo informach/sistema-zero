@@ -44,7 +44,8 @@ try {
     )
     const output = stdout + stderr
     assert.match(output, /1 fail/)
-    assert.match(output, /PROJECT_CHECK_SYMBOL_UNRESOLVED/)
+    assert.match(output, /ProjectSymbolResolutionError: Não consegui identificar com segurança/)
+    assert.match(output, /at follow \(/)
     assert.match(
       output,
       /\(fail\) object member initializers stay opaque without discarding the module graph/,

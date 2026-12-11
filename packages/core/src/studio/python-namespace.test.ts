@@ -88,7 +88,7 @@ test('projection detaches inputs and returned paths/storage/origins without a gr
 
 test('object member initializers stay opaque without discarding the module graph', () => {
   const facts = graph('pen')
-  facts.symbols.push({ ...facts.symbols[0]!, id: 'b1', name: 'move' })
+  facts.symbols.push({ ...structuredClone(facts.symbols[0]!), id: 'b1', name: 'move' })
   facts.namespace!.events.push({ kind: 'alias', binding: 'b1', source: ['pen', 'forward'] })
   const namespace = prepareStudioPythonNamespace({
     ...input(),
