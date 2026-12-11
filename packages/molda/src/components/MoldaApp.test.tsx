@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { COPY } from '../core/copy'
@@ -771,5 +773,71 @@ describe('MoldaApp: molde do host (Arquipélago)', () => {
       db.close()
       setMoldaGenerationStoreFactory(null)
     }
+  })
+})
+
+/**
+ * A tela inicial por faixa (11/12/2026): só a apresentação muda. Abrir, renomear, duplicar e
+ * apagar seguem em todas as faixas.
+ */
+describe('galeria: a tela inicial por faixa', () => {
+  async function galeriaNaFaixa(band: AgeBand, assets: MoldaAsset[]): Promise<HTMLElement> {
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence(assets)}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', band) }}
+      />,
+    )
+    const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+    await waitFor(() => expect(creations(grid)).toHaveLength(assets.length))
+    return grid
+  }
+
+  test('Faísca: o "Montar" enorme abre o diálogo de criar, blocos grandes e as ações no "⋯"', async () => {
+    const grid = await galeriaNaFaixa('faisca', [makeModel()])
+    expect(screen.getByText('Vamos montar?')).toBeDefined()
+    expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+    expect(grid.className).toContain('sz-tool-grid--blocks')
+    expect(creations(grid)[0]?.className).toContain('sz-tool-block')
+    expect(screen.queryByRole('button', { name: `${COPY.gallery.duplicate} nave` })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Mais para nave' }))
+    fireEvent.click(screen.getByRole('button', { name: `${COPY.gallery.duplicate} nave` }))
+    await waitFor(() => expect(within(grid).queryByText('nave-2') !== null).toBe(true))
+    const montar = screen.getByRole('button', { name: 'Montar' })
+    expect(montar.className).toContain('sz-tool-band-start--faisca')
+    fireEvent.click(montar)
+    expect((await screen.findByRole('dialog')) !== null).toBe(true)
+  })
+
+  test('Explorador: a frase e o "Novo modelo", com os cartões de sempre', async () => {
+    const grid = await galeriaNaFaixa('explorador', [makeModel()])
+    expect(screen.getByText('Junte peças, gire e mude o tamanho.')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Novo modelo' })).toBeDefined()
+    expect(creations(grid)[0]?.className).toContain('sz-tool-card')
+    expect(screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeDefined()
+  })
+
+  test('Construtor: "Na sua faixa: Intermediário", a tabela e o "Ordenar"', async () => {
+    const grid = await galeriaNaFaixa('construtor', [makeSky(), makeTexture()])
+    expect(screen.getByText('Na sua faixa: Intermediário')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Novo projeto' })).toBeDefined()
+    expect(grid.className).toContain('sz-tool-table')
+    const linhas = creations(grid)
+    expect(linhas.every((li) => li.className.includes('sz-tool-row'))).toBe(true)
+    expect(linhas[0]?.textContent).toContain('Mudou')
+    expect(within(grid).getByRole('button', { name: `${COPY.gallery.remove} grama` })).toBeDefined()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar' }), {
+      target: { value: 'nome' },
+    })
+    const nomes = creations(grid).map((li) => li.querySelector('.sz-tool-row__name')?.textContent)
+    expect(nomes).toEqual([...nomes].sort((a, b) => (a ?? '').localeCompare(b ?? '', 'pt-BR')))
+  })
+
+  test('Inventor: a galeria de sempre', async () => {
+    await galeriaNaFaixa('inventor', [makeModel()])
+    expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
+    expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeDefined()
+    expect(screen.getByRole('button', { name: NEW_CARD_NAME })).toBeDefined()
   })
 })
