@@ -37,12 +37,13 @@ test('BFF de renovação exige sessão nominal/documento, origem e papéis sem c
       return { status: 200, body: { items: [], nextCursor: null } }
     },
   })
-  for (const item of [
+  const cases: { patch: Record<string, string>; status: number }[] = [
     { patch: { 'x-sz-session': crypto.randomUUID() }, status: 409 },
     { patch: { origin: 'https://other.test', 'sec-fetch-site': 'cross-site' }, status: 403 },
     { patch: { 'content-type': 'text/plain' }, status: 400 },
     { patch: { 'content-encoding': 'gzip' }, status: 400 },
-  ])
+  ]
+  for (const item of cases)
     expect((await handlers.list(request({}, item.patch))).status).toBe(item.status)
   expect((await handlers.list(request({ actorId: id }))).status).toBe(400)
   current = { ...session, role: 'staff' }

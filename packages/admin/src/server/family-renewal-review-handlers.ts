@@ -119,7 +119,7 @@ export function createFamilyRenewalReviewAdminHandlers(deps: Dependencies) {
   }
   return {
     list: (request: Request) =>
-      run(request, 'renewal-reviews', (raw) => {
+      run<z.output<typeof FamilyRenewalReviewPageSchema>>(request, 'renewal-reviews', (raw) => {
         const command = FamilyRenewalReviewQuerySchema.parse(raw)
         return {
           command,
@@ -128,7 +128,7 @@ export function createFamilyRenewalReviewAdminHandlers(deps: Dependencies) {
         }
       }),
     inspect: (request: Request) =>
-      run(request, 'renewal-inspect', (raw) => {
+      run<z.output<typeof FamilyRenewalInspectionSchema>>(request, 'renewal-inspect', (raw) => {
         const command = InspectFamilyRenewalSchema.parse(raw)
         return {
           command,
@@ -139,7 +139,7 @@ export function createFamilyRenewalReviewAdminHandlers(deps: Dependencies) {
         }
       }),
     retry: (request: Request) =>
-      run(request, 'renewal-retry', (raw) => {
+      run<z.output<typeof FamilyRenewalRetryReceiptSchema>>(request, 'renewal-retry', (raw) => {
         const command = RetryFamilyRenewalSchema.parse(raw)
         return {
           command,

@@ -36,6 +36,13 @@ pedido em uma linha. O rótulo visível foi simplificado (a data já está no ca
 as ações deste painel receberam altura mínima44px, largura limitada e quebra natural.
 A verificação original de excedente foi mantida, sem aumentar a janela.
 
+GREEN nativoe7caa16e2c/48827043068/job150131199671: fila indisponível, inspeção nominal,
+step-up sem repetição, confirmação explícita, resposta perdida com mesmo nonce, staff sem
+retomada,320–1280px e troca de sessão passaram. A rodada reprovou somente o tipo Admin:
+inferência do retorno genérico do BFF e união heterogênea de headers na fixture. Os tipos
+concretos vêm agora dos schemas de resposta e a fixture declara sua coleção de headers.
+Tipos remotos completos e a candidata conjunta ainda precisam de qualificação.
+
 Pendentes deste achado: qualificação do fluxo visual e da composição, avisos de
 encerramento operacional e qualificação da composição. Revisão geralF08/F17 e inventários
 da proposta continuam abertos. Nenhuma promoção/deploy foi realizado neste checkpoint.
