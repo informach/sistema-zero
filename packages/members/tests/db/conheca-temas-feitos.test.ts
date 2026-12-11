@@ -55,7 +55,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conheça a aula: temas já feitos', (
     const contents: Array<typeof lessonBlocks.$inferInsert.content> = [
       { kind: 'conheca', tema: 'video' },
       { kind: 'conheca', tema: 'botoes' },
-      { kind: 'video', provider: 'vimeo', videoId: '1' },
+      { kind: 'video', provider: 'vimeo', src: 'https://vimeo.com/1' },
     ]
     const blocos = contents.map((content) => ({
       content,
