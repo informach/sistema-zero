@@ -1,0 +1,23 @@
+{
+  "kind": "staging-global-kids-space-identity-baseline",
+  "capturedOn": "2026-12-10",
+  "source": "Authenticated Admin GET /api/hub/admin/spaces?audience=kids&limit=100",
+  "scope": "Global spaces only; institutional spaces excluded by this API",
+  "hashFields": "Sorted id/slug/audience/accessConfig rows, recursively sorted object keys; raw IDs not recorded.",
+  "status": 200,
+  "total": 2,
+  "slugs": [
+    "clube-dos-criadores",
+    "mural-dos-criadores"
+  ],
+  "hasAccessConfig": true,
+  "hashProtocol": "sha256-recursive-sorted-object-keys-v2",
+  "commercialIdentityHash": "7ebdcba5510d99ad42577ed9abd4dce96edbf5959a2607ff9eec7a3ee582612b",
+  "hub": [
+    {
+      "id": "2eb4a9d2-ed85-4bb2-9d6b-af2df44e2d5c",
+      "status": "SUCCESS",
+      "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+    }
+  ]
+}

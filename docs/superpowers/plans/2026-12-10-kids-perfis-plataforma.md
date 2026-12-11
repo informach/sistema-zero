@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes1–8 implementados e revisados. Lote9 em validação integrada; reviews001–016 com25achados:24resolvidos e1pendente de validação remota. Branch `feat/kids-perfis-plataforma-20261210`, worktree próprio, PR342 em rascunho para staging. Nenhum deploy desta entrega. Resultados globais e capturas: `docs/qa/kids-perfis-plataforma-20261210/`. MigrationHub0042 foi regenerada antes de publicação: enum nativo, coluna nullable e dois índices; substitui o CHECK descrito nas notas históricas abaixo.
+Lotes 1–8 implementados e revisados. Lote 9 aguarda a conferência autenticada e a comparação publicada; reviews001–016 com 25 achados resolvidos. CI completo da candidata `033ebb2127`: 31 checks aprovados (48662584457; deploy corretamente pulado na branch de trabalho). PR342 integrado à staging em `a61e0cc88e`, árvore idêntica à candidata. CI/deploy canônico48669828649 concluído SUCCESS: 32 jobs na tentativa final. Kids/Auth/Members/Hub/gateway/Família/Admin publicados nesse SHA, com réplicas anteriores retiradas; migradores oficiais Members/Auth/Hub confirmados. Os controles dos navegadores compartilhados ficaram bloqueados; janela isolada preparada para autenticação. Resultados e limites: `docs/qa/kids-perfis-plataforma-20261210/`. MigrationHub0042 foi regenerada antes da publicação: enum nativo, coluna nullable e dois índices; substitui o CHECK descrito nas notas históricas abaixo.
 
 ## Regras finais
 

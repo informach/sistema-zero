@@ -25,7 +25,7 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 | Sete apresentações, Faísca reconstruída | Core kids-platform, navegação, HomeEntry/FaiscaHome; matriz remota 84 casos | Matriz usa transporte controlado; candidata publicada ainda pendente |
 | Primeiro acesso sem trabalho anterior | Agregação de cursos, atividades e metadados; ausência confirmada vira start | Falha não comprova estreia; teste cobre fonte incompleta e trabalhos locais |
 | Retomar, concluir e voltar | Estados resume/review/return com destinos reais | Sem progresso ou conclusão inventados |
-| Prévia da equipe separada do estudo | Discriminante da coleção antes de fanout pessoal; review010 | RED→GREEN dirigido e SSR; CI completo da última árvore pendente |
+| Prévia da equipe separada do estudo | Discriminante da coleção antes de fanout pessoal; review010 | RED→GREEN dirigido e SSR; CI completo033ebb2127 aprovado |
 | Trilhas inspiradas na apresentação sequencial | TrackExplorer e curso mapa/lista, exposição progressiva, preferência persistida | Sem copiar identidade visual ou impor trava artificial |
 | Páginas internas por faixa | Core pages, Criar, Meu espaço, Oficinas, Recados, Ajuda, Certificados e Quarto | Componentes e testes dirigidos; não há sete sessões publicadas de alunos de teste |
 | Apoios sem excluir pessoas mais velhas | Ouvir/exemplos/ajuda, largeControls/reducedMotion por perfil | Controle Ouvir acionado no navegador; saída audível não qualificada |
@@ -37,7 +37,7 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 | Portfólio de toda a vida no perfil público | SQL por data precisa/ID; ano e faixa histórica comprovada | Somente aprovado e ainda público; legado sem faixa não recebe dado inventado |
 | Ranking em todas as faixas, pais desligam | CurrentRankingService: mensal XP, liga semanal, true/false/null | XP/histórico preservados; preferência infantil não concede participação |
 | Separação adulto/menor e aniversários | Fatos Auth atuais, prazo original, meia-noite SP, cursores/coortes | Tests HTTP/SQL/reviews; não há inferência pela faixa curricular |
-| Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–016,25achados:24resolvidos e1pendente de validação remota | Fechamento final depende dos gates do lote9 |
+| Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–016,25achados resolvidos | Fechamento final depende dos gates do lote9 |
 | Manter rapidez e trabalhos existentes | Baseline autenticado de sete rotas, SQL real e testes de acervo | Comparação publicada da candidata e conferência final pendentes |
 
 ## Condições para fechar o lote 9
@@ -47,3 +47,5 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 - Conferência autenticada dos fluxos disponíveis e preservação de dados existentes.
 - Comparação diagnóstica de desempenho em condições equivalentes, sem tratar amostra única como p95.
 - Relatório final com limites explícitos e atualização do estado dos lotes.
+
+CI completo da candidata033ebb2127: 31 gates aprovados em48662584457. PR342 integrada como a61e0cc88e, árvore completa idêntica. CI/deploy canônico48669828649 concluído SUCCESS com32jobs; versão e retirada de réplicas conferidas em deployment-verification.json, migradores em deployment-migration-proof.json. Conferência autenticada/comparação permanecem abertas: janela isolada preparada após bloqueio dos controles compartilhados. Referência anterior: baseline-v3.json/3adf; identidade comercial e números do perfil em commercial-baseline.json e progress-baseline.json.

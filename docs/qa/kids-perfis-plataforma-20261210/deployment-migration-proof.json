@@ -1,0 +1,37 @@
+{
+  "kind": "staging-official-migrator-execution",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "scope": "Confirms success messages from the official preDeploy migrators on the specified deployments. Does not dump the live migration journal or user rows. Migration lineage/constraints are separately qualified by real PostgreSQL CI.",
+  "proofs": [
+    {
+      "service": "members",
+      "deployment": "8e66fe2b-3b97-4767-9669-c1919fb07cb6",
+      "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+      "confirmed": true,
+      "timestamps": [
+        "2026-12-11 00:03:15.808"
+      ],
+      "source": "Railway runtime logs, deployment scoped, migrations applied successfully"
+    },
+    {
+      "service": "auth",
+      "deployment": "64c842d1-7261-4830-8dc3-9e4f6cef2f2a",
+      "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+      "confirmed": true,
+      "timestamps": [
+        "2026-12-11 00:06:16.307"
+      ],
+      "source": "Railway runtime logs, deployment scoped, Auth schema migrado e índices operacionais válidos"
+    },
+    {
+      "service": "hub",
+      "deployment": "018b4dc4-d1b4-419b-9fd2-8355f9729296",
+      "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+      "confirmed": true,
+      "timestamps": [
+        "2026-12-11 00:26:18.889"
+      ],
+      "source": "Railway runtime logs, deployment scoped, migrations applied successfully"
+    }
+  ]
+}
