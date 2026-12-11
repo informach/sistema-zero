@@ -12,6 +12,7 @@ import {
   GrantEvidenceSchema,
 } from '../../../domain/access-rights/access-facts'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
+import { effectiveProfileAllocationEnd } from '../../../domain/access-rights/family-dependency-policy'
 import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import {
   type AccessSourceCommand,
@@ -475,7 +476,11 @@ async function readGrantEvidenceBatchRows(
                 version: allocation.version,
                 state: allocation.state,
                 startsAt: allocation.startsAt.toISOString(),
-                endsAt: allocation.endsAt?.toISOString() ?? null,
+                endsAt:
+                  effectiveProfileAllocationEnd(
+                    allocation.endsAt,
+                    allocation.familyDependentUntil,
+                  )?.toISOString() ?? null,
               }
             : null,
         }),

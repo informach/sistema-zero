@@ -481,7 +481,8 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
   /**
    * Trechos de cobertura encerrados de cada trabalho iniciado: concessão da fonte para o recurso
    * licenciado (todas as versões) × alocação do perfil (licença familiar). O fim real é o menor
-   * entre o fim da concessão, a revogação/substituição dela e o fim da alocação. Fica de fora o
+   * entre o fim da concessão, a revogação/substituição dela e o fim efetivo da alocação (inclusive
+   * o corte civil da dependência). Fica de fora o
    * trecho que tem sucessor contínuo da mesma fonte (renovação sem lacuna) e o que já tem recibo.
    */
   async continuityCandidates(now: Date, limit: number): Promise<ContinuityCandidate[]> {
@@ -505,7 +506,8 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           g.starts_at as g_starts, g.ends_at as g_ends, g.policy_version, g.status as g_status,
           coalesce(g.revoked_at, case when g.status = 'revoked' then coalesce(e.ended_at, s.updated_at) end) as g_revoked,
           a.id as a_id, a.version as a_version, a.state as a_state, a.beneficiary_kind as a_kind,
-          a.beneficiary_id as a_owner, a.starts_at as a_starts, a.ends_at as a_ends,
+          a.beneficiary_id as a_owner, a.starts_at as a_starts,
+          least(a.ends_at, a.family_dependent_until) as a_ends,
           e.cause as e_cause, e.ended_at as e_ended
         from ${accessWorkStarts} ws
         join ${accessGrants} g on ${demo ? sql`g.source_kind <> 'work_continuity'` : sql`g.source_kind = ws.source_kind and g.source_id = ws.source_id`}
