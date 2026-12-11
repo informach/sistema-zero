@@ -1,0 +1,44 @@
+name: Objetivos — carregamento real da autoria
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-authoring-browser.yml
+      - packages/studio/scripts/check-objective-authoring-loading.mjs
+      - packages/admin/src/components/editor/section-completion-editor.tsx
+      - packages/admin/src/lib/objective-projects.ts
+      - packages/admin/src/lib/objectives-test.ts
+      - packages/studio/src/blockly/projectCheckModel.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-authoring-browser-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - working-directory: packages/studio
+        run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').accessSync(p);require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
+      - run: bun --no-env-file packages/studio/scripts/check-objective-authoring-loading.mjs output/objectives-authoring-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-authoring-browser
+          path: output/objectives-authoring-browser.json
