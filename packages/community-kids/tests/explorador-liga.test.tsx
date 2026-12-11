@@ -1,10 +1,11 @@
 import { afterEach, expect, test } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
 import { LeagueBoard } from '../src/components/kids/league-board'
+import type { LeagueMeView } from '../src/lib/types'
 
 afterEach(cleanup)
 
-const entry = (position: number, isMe = false) => ({
+const entry = (position: number, isMe = false): LeagueMeView['entries'][number] => ({
   position,
   weeklyXp: 500 - position * 10,
   isMe,
@@ -13,7 +14,7 @@ const entry = (position: number, isMe = false) => ({
   profileId: null,
   division: 'bronze',
 })
-const league = {
+const league: LeagueMeView = {
   tier: 'bronze',
   weekKey: 'w:2026-12-07',
   promotionCount: 3,
