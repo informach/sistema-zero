@@ -29,6 +29,9 @@ const posts: Array<{ url: string; method: string; body: unknown }> = []
 let replies: Array<{ status: number; body: unknown }> = []
 const realFetch = globalThis.fetch
 globalThis.fetch = (async (url: string, init?: RequestInit) => {
+  // O painel de planejamento lê o histórico ao abrir: leitura à parte, fora dos envios da tela.
+  if (String(url).endsWith('/planejamento') && (init?.method ?? 'GET') === 'GET')
+    return Response.json({ history: [] })
   posts.push({
     url: String(url),
     method: init?.method ?? 'GET',
