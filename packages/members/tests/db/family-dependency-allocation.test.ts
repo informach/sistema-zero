@@ -91,7 +91,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     // Frames Auth sintéticos identificados; todo o preparo, SQL e ledger são reais.
     function admission(
-      fixture: Awaited<ReturnType<typeof seed>>,
+      fixture: {
+        rights: DrizzleAccessRightsRepository
+        source: GrantSource
+        familyId: string
+      },
       options: {
         unknown?: boolean
         familyId?: string
