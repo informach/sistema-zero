@@ -1,67 +1,108 @@
-name: Kids — comparação SSR equivalente
+name: Kids — voz leve, builds e comparação pareada
 on:
   workflow_dispatch:
+    inputs:
+      candidate_ref:
+        description: SHA exato da correção de voz
+        required: true
+        default: '0a36c0e933f4bb854d7dcd91711d8cbd6d7143d8'
 permissions:
   contents: read
 jobs:
-  comparison:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: baseline
+            ref: 4b66a87166f8e11069a8c949c3b3387612d34de0
+          - version: candidate
+            ref: ${{ inputs.candidate_ref }}
     env:
       NODE_OPTIONS: --max-old-space-size=8192
+      EXPECTED_REF: ${{ matrix.ref }}
+      VERSION: ${{ matrix.version }}
     steps:
       - uses: actions/checkout@v5
         with:
-          path: harness
-      - uses: actions/checkout@v5
-        with:
-          ref: 3adf1b9eb6edae1fc435754bf6518530100a6c7c
-          path: baseline
-      - uses: actions/checkout@v5
-        with:
-          ref: a61e0cc88e202713382f2b419b3cd511c374cf3a
-          path: candidate
+          ref: ${{ matrix.ref }}
+      - run: |
+          [[ "$EXPECTED_REF" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED_REF"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: sudo "$(command -v bun)" --no-env-file harness/scripts/ci/configure-ubuntu-apt.mjs
-      - run: |
-          set -euo pipefail
-          for source in harness baseline candidate; do
-            (cd "$source" && bun install --frozen-lockfile)
-          done
-      - working-directory: harness/packages/community-kids
-        run: bunx playwright install --with-deps chromium
-      - working-directory: baseline/packages/community-kids
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/community-kids
         run: bun run build
-      - working-directory: candidate/packages/community-kids
-        run: bun run build
-      - name: Preservar builds exatos para investigação sem recompilação
+      - name: Preservar runtime e origem exata
         run: |
-          mkdir -p "$RUNNER_TEMP/kids-next-builds"
-          for source in baseline candidate; do
-            tar -czf "$RUNNER_TEMP/kids-next-builds/$source.tgz" -C "$source" packages/community-kids/.next/standalone packages/community-kids/.next/static packages/community-kids/public
-          done
-          sha256sum "$RUNNER_TEMP/kids-next-builds/"*.tgz > "$RUNNER_TEMP/kids-next-builds/SHA256SUMS"
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/runtime"
+          tar -czf "$RUNNER_TEMP/runtime/build.tgz" packages/community-kids/.next/standalone packages/community-kids/.next/static packages/community-kids/public packages/community-kids/scripts/serve-e2e.mjs
+          (cd "$RUNNER_TEMP/runtime" && sha256sum build.tgz > SHA256SUMS)
+          node -e "const fs=require('fs'),cp=require('child_process');const sha=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();if(sha!==process.env.EXPECTED_REF)throw Error('SOURCE_MISMATCH');fs.writeFileSync(process.env.RUNNER_TEMP+'/runtime/source.json',JSON.stringify({sha,version:process.env.VERSION})+'\n')"
       - uses: actions/upload-artifact@v4
         with:
-          name: kids-controlled-next-builds
-          path: ${{ runner.temp }}/kids-next-builds
+          name: kids-voice-runtime-${{ matrix.version }}
+          path: ${{ runner.temp }}/runtime
           retention-days: 1
+          compression-level: 0
           if-no-files-found: error
-      - name: Medir sem sessões reais
-        env:
-          QA_BASELINE_ROOT: ${{ github.workspace }}/baseline
-          QA_CANDIDATE_ROOT: ${{ github.workspace }}/candidate
-          QA_ARTIFACTS: ${{ runner.temp }}/kids-ssr-comparison
-          QA_TLS_KEY: ${{ runner.temp }}/kids-qa.key
-          QA_TLS_CERT: ${{ runner.temp }}/kids-qa.crt
+  comparison:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      QA_BASELINE_ROOT: ${{ github.workspace }}/baseline
+      QA_CANDIDATE_ROOT: ${{ github.workspace }}/candidate
+      QA_BASELINE_SHA: 4b66a87166f8e11069a8c949c3b3387612d34de0
+      QA_CANDIDATE_SHA: ${{ inputs.candidate_ref }}
+      QA_ARTIFACTS: ${{ runner.temp }}/kids-ssr-comparison
+      QA_TLS_KEY: ${{ runner.temp }}/kids-qa.key
+      QA_TLS_CERT: ${{ runner.temp }}/kids-qa.crt
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kids-voice-runtime-*
+          path: ${{ runner.temp }}/runtimes
+      - name: Conferir os dois runtimes e seus lançadores
+        run: |
+          set -euo pipefail
+          for source in baseline candidate; do
+            archive="$RUNNER_TEMP/runtimes/kids-voice-runtime-$source"
+            (cd "$archive" && sha256sum --check --strict SHA256SUMS)
+            VERSION="$source" ARCHIVE="$archive" node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync(process.env.ARCHIVE+'/source.json'));const expected=process.env.VERSION==='baseline'?process.env.QA_BASELINE_SHA:process.env.QA_CANDIDATE_SHA;if(m.sha!==expected||m.version!==process.env.VERSION)throw Error('RUNTIME_PROVENANCE_MISMATCH')"
+            mkdir -p "$source"
+            tar -xzf "$archive/build.tgz" -C "$source"
+          done
+          cmp baseline/packages/community-kids/scripts/serve-e2e.mjs candidate/packages/community-kids/scripts/serve-e2e.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/community-kids
+        run: bunx playwright install --with-deps chromium
+      - name: Comparação sem profiler
         run: |
           openssl req -x509 -newkey rsa:2048 -nodes -keyout "$QA_TLS_KEY" -out "$QA_TLS_CERT" -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' 2>/dev/null
-          bun harness/scripts/qa/kids-platform-ssr-comparison.ts
+          bun scripts/qa/kids-platform-ssr-comparison.ts
+      - name: Perfil separado da mesma origem
+        if: always()
+        env:
+          QA_PROFILE: 'true'
+        run: bun scripts/qa/kids-platform-ssr-comparison.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
