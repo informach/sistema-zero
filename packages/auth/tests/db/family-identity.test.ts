@@ -8783,6 +8783,52 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(family?.payer).toBe(f.principalId)
   })
 
+  test('governança bilateral: o instante de encerramento é o do recibo mesmo com o relógio avançando entre escritas', async () => {
+    let time = now.getTime()
+    const observed = observedDatabase((query) => {
+      if (query.startsWith('update "auth"."profile_guardians"')) time += 20
+    })
+    const service = governanceService(observed, () => new Date(time))
+    for (const action of ['approval', 'self_leave'] as const) {
+      const f = await governanceFixture()
+      if (action === 'approval') {
+        const pending = await service.request(
+          actor(f.principalId),
+          {
+            profileId: f.profileId,
+            targetUserId: f.recipientId,
+            expectedGuardianVersion: 1,
+            requestId: randomUUID(),
+          },
+          true,
+        )
+        const command = {
+          changeId: pending.changeId,
+          expectedVersion: 1,
+          decision: 'approve' as const,
+          requestId: randomUUID(),
+        }
+        const receipt = await service.respond(actor(f.recipientId), command, true)
+        expect((await governanceGuardian(f.profileId, f.recipientId)).endsAt?.toISOString()).toBe(
+          receipt.completedAt,
+        )
+        expect(await service.respond(actor(f.recipientId), command, true)).toEqual(receipt)
+      } else {
+        const command = {
+          profileId: f.profileId,
+          expectedGuardianVersion: 1,
+          requestId: randomUUID(),
+        }
+        const receipt = await service.leave(actor(f.principalId), command, true)
+        expect((await governanceGuardian(f.profileId, f.principalId)).endsAt?.toISOString()).toBe(
+          receipt.completedAt,
+        )
+        expect(await service.leave(actor(f.principalId), command, true)).toEqual(receipt)
+      }
+    }
+    expect(time).toBeGreaterThan(now.getTime())
+  })
+
   test('governança bilateral: sair preserva a gestão do outro e o último responsável permanece', async () => {
     const f = await governanceFixture()
     const command = { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() }
