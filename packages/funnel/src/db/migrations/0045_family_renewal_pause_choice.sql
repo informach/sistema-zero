@@ -1,0 +1,2 @@
+ALTER TABLE "funil"."family_renewal_requests" ADD COLUMN "reminder_days" integer;--> statement-breakpoint
+ALTER TABLE "funil"."family_renewal_requests" ADD CONSTRAINT "family_renewal_requests_reminder_ck" CHECK ("funil"."family_renewal_requests"."reminder_days" in (30,60));

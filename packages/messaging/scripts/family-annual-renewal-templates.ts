@@ -1,16 +1,6 @@
 import type { CreateTemplateInput } from '../src/domain/template/template.aggregate'
 
-interface EmailBlocks {
-  emailLayout(input: {
-    preheader: string
-    title: string
-    content: string
-    footerNote: string
-  }): string
-  p(html: string): string
-  ctaButton(label: string, href: string): string
-  fallbackLink(href: string): string
-}
+import type { EmailBlocks } from './email-blocks'
 
 /**
  * Aviso do fim do plano de 12 meses (proposta Família, "Plano de 12 meses": aviso 30 e 7 dias

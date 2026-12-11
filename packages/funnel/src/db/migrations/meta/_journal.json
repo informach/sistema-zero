@@ -302,6 +302,41 @@
       "when": 1796630412259,
       "tag": "0042_keen_radioactive_man",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796981202719,
+      "tag": "0043_family_renewal_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796982326904,
+      "tag": "0044_family_renewal_queue_invariants",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796986204548,
+      "tag": "0045_family_renewal_pause_choice",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796988411911,
+      "tag": "0046_family_renewal_buyer_authority",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796989137178,
+      "tag": "0047_family_renewal_purchaser_page",
+      "breakpoints": true
     }
   ]
 }

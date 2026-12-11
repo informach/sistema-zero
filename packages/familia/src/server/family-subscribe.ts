@@ -17,6 +17,8 @@ import {
   FamilyAccountWorkshopWithdrawRequestSchema,
   FamilyAccountWorkshopWithdrawViewSchema,
 } from '@sistemazero/core/commerce/family-order'
+import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
+import { isSameOriginRequest } from '@sistemazero/member-shell/lib/csrf'
 import {
   documentMatchesParentSession,
   parentSessionOf,
@@ -89,6 +91,20 @@ function upstreamMessage(result: Upstream): string | null {
 }
 
 function upstreamError(result: Upstream, unavailable: string) {
+  if (result.status === 403) {
+    const code =
+      typeof result.body === 'object' &&
+      result.body !== null &&
+      'error' in result.body &&
+      typeof result.body.error === 'object' &&
+      result.body.error !== null &&
+      'code' in result.body.error
+        ? result.body.error.code
+        : null
+    return code === 'PARENT_REAUTH_REQUIRED'
+      ? refuse('PARENT_REAUTH_REQUIRED', 403, 'Confirme sua identidade para continuar.')
+      : refuse('OWN_ACCOUNT_REQUIRED', 403, 'Sua conta não pode administrar este contrato.')
+  }
   if (result.status === 401) return refuse('UNAUTHENTICATED', 401)
   if (result.status === 409)
     return refuse(
@@ -114,7 +130,7 @@ function upstreamError(result: Upstream, unavailable: string) {
   return refuse('SERVICE_UNAVAILABLE', 503, unavailable)
 }
 
-async function ownRegularSession(deps: FamilySubscribeDeps) {
+async function ownRegularSession(deps: Pick<FamilySubscribeDeps, 'getSession'>) {
   const session = await deps.getSession()
   if (!session) return refuse('UNAUTHENTICATED', 401)
   if (session.act) return refuse('IMPERSONATION_FORBIDDEN', 403)
@@ -123,14 +139,24 @@ async function ownRegularSession(deps: FamilySubscribeDeps) {
   return session
 }
 
-function action(
-  deps: FamilySubscribeDeps,
-  input: ZodType,
-  output: ZodType,
-  run: (body: unknown) => Promise<Upstream>,
+export function familyAccountAction<Input, Output>(
+  deps: Pick<FamilySubscribeDeps, 'getSession'>,
+  input: ZodType<Input>,
+  output: ZodType<Output>,
+  run: (body: Input, request: Request) => Promise<Upstream>,
   unavailable: string,
+  options: { maxBodyBytes?: number; matches?: (input: Input, output: Output) => boolean } = {},
 ) {
   return async (req: Request) => {
+    if (
+      !isSameOriginRequest({
+        secFetchSite: req.headers.get('sec-fetch-site'),
+        origin: req.headers.get('origin'),
+        host:
+          req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host,
+      })
+    )
+      return refuse('ORIGIN_FORBIDDEN', 403, 'Reabra esta página para continuar.')
     const session = await ownRegularSession(deps)
     if (session instanceof Response) return session
     // O cookie pode ter mudado em outra aba; a tela pertence à conta que a abriu.
@@ -141,20 +167,38 @@ function action(
       !documentMatchesParentSession(req, parent)
     )
       return refuse('SESSION_CHANGED', 409)
-    const body = input.safeParse(await req.json().catch(() => null))
+    let raw: unknown
+    try {
+      raw = await readJsonBodyWithLimit(req, options.maxBodyBytes ?? 8192, req.signal)
+    } catch (error) {
+      req.signal.throwIfAborted()
+      return refuse(
+        error instanceof RequestBodyTooLargeError ? 'BODY_TOO_LARGE' : 'INVALID_INPUT',
+        error instanceof RequestBodyTooLargeError ? 413 : 400,
+      )
+    }
+    const body = input.safeParse(raw)
     if (!body.success) return refuse('INVALID_INPUT', 400)
-    const result = await run(body.data)
-    if (result.status !== 200) return upstreamError(result, unavailable)
-    const view = output.safeParse(result.body)
-    if (!view.success) return refuse('SERVICE_UNAVAILABLE', 503, unavailable)
-    return NextResponse.json(view.data, { headers: PRIVATE })
+    try {
+      req.signal.throwIfAborted()
+      const result = await run(body.data, req)
+      req.signal.throwIfAborted()
+      if (result.status !== 200) return upstreamError(result, unavailable)
+      const view = output.safeParse(result.body)
+      if (!view.success || (options.matches && !options.matches(body.data, view.data)))
+        return refuse('SERVICE_UNAVAILABLE', 503, unavailable)
+      return NextResponse.json(view.data, { headers: PRIVATE })
+    } catch {
+      req.signal.throwIfAborted()
+      return refuse('SERVICE_UNAVAILABLE', 503, unavailable)
+    }
   }
 }
 
 export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
   return {
     quote: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountSubscribeQuoteRequestSchema,
         FamilyAccountSubscribeQuoteViewSchema,
@@ -163,7 +207,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     order: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountSubscribeOrderRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
@@ -172,7 +216,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     status: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountSubscribeStatusRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
@@ -181,7 +225,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     libraryOffers: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountLibraryOffersRequestSchema,
         FamilyAccountLibraryOffersViewSchema,
@@ -190,7 +234,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     libraryQuote: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountLibraryQuoteRequestSchema,
         FamilyAccountLibraryQuoteViewSchema,
@@ -199,7 +243,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     workshopQuote: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountWorkshopQuoteRequestSchema,
         FamilyAccountWorkshopQuoteViewSchema,
@@ -208,7 +252,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     workshopOrder: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountWorkshopOrderRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
@@ -217,7 +261,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     workshopGroupQuote: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountWorkshopGroupQuoteRequestSchema,
         FamilyAccountWorkshopGroupQuoteViewSchema,
@@ -226,7 +270,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     workshopGroupOrder: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountWorkshopGroupOrderRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
@@ -235,7 +279,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
       ),
     },
     workshopGroupWithdraw: {
-      POST: action(
+      POST: familyAccountAction(
         deps,
         FamilyAccountWorkshopWithdrawRequestSchema,
         FamilyAccountWorkshopWithdrawViewSchema,

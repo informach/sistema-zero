@@ -15,13 +15,11 @@ import {
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
 } from './ports'
+import type { FamilyRenewalDirectorySource } from './renewal'
+import type { FamilyBillingRecipientSource, FamilyRenewalFamilySource } from './renewal-authority'
 
-/** Não promove resposta ausente, perfil estrangeiro ou leitura vencida a autoridade/cobertura. */
-export function gatewayFamilyAuthority(
-  gateway: GatewayClient,
-  clock: () => Date = () => new Date(),
-): FamilyAuthority {
-  const read = async (input: FamilyCommerceAuthorityRequest) => {
+function familyCommerceScopeReader(gateway: GatewayClient, clock: () => Date) {
+  return async (input: FamilyCommerceAuthorityRequest) => {
     const request = FamilyCommerceAuthorityRequestSchema.parse(input),
       startedAt = clock()
     const response = await gateway.postSigned('/auth/internal/family-commerce-authority', request)
@@ -31,10 +29,14 @@ export function gatewayFamilyAuthority(
       !parsed?.success ||
       (parsed.data.op !== 'checkout_scope' &&
         parsed.data.op !== 'selection_scope' &&
-        parsed.data.op !== 'course_credit_scope') ||
+        parsed.data.op !== 'course_credit_scope' &&
+        parsed.data.op !== 'billing_directory' &&
+        parsed.data.op !== 'billing_recipients') ||
       parsed.data.op !== request.op ||
       !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock()) ||
-      parsed.data.accountId !== ('accountId' in request ? request.accountId : undefined)
+      ('accountId' in request
+        ? !('accountId' in parsed.data) || parsed.data.accountId !== request.accountId
+        : 'accountId' in parsed.data)
     )
       throw new OrderDependencyUnavailableError(
         'P1-02',
@@ -66,6 +68,14 @@ export function gatewayFamilyAuthority(
       },
     }
   }
+}
+
+/** Não promove resposta ausente, perfil estrangeiro ou leitura vencida a autoridade/cobertura. */
+export function gatewayFamilyAuthority(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyAuthority {
+  const read = familyCommerceScopeReader(gateway, clock)
   return {
     async buyerFamily(accountId, familyId) {
       const { result, assertCurrent, remainingMs } = await read({
@@ -118,6 +128,77 @@ export function gatewayFamilyAuthority(
       if (result.op !== 'course_credit_scope' || result.familyId !== familyId)
         throw new OrderDependencyUnavailableError('P1-02', 'Resposta dos adultos divergente.')
       return result.family?.adultAccountIds ?? null
+    },
+  }
+}
+
+/** The existing current billing scope also identifies the two notice recipients. */
+export function gatewayFamilyRenewalFamilySource(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyRenewalFamilySource {
+  const read = familyCommerceScopeReader(gateway, clock)
+  return {
+    async capture(accountId, familyId) {
+      const proof = await read({ op: 'course_credit_scope', accountId, familyId })
+      if (proof.result.op !== 'course_credit_scope' || proof.result.familyId !== familyId)
+        throw new OrderDependencyUnavailableError('P1-02', 'Resposta familiar divergente.')
+      if (!proof.result.family)
+        throw new FamilyOrderConflictError('A conta não administra a cobrança desta família.')
+      return {
+        familyId,
+        adultAccountIds: proof.result.family.adultAccountIds,
+        assertCurrent: proof.assertCurrent,
+        remainingMs: proof.remainingMs,
+      }
+    },
+  }
+}
+
+export function gatewayFamilyBillingRecipientSource(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyBillingRecipientSource {
+  const read = familyCommerceScopeReader(gateway, clock)
+  return {
+    async capture(familyId) {
+      const proof = await read({ op: 'billing_recipients', familyId })
+      if (proof.result.op !== 'billing_recipients' || proof.result.familyId !== familyId)
+        throw new OrderDependencyUnavailableError('P1-02', 'Destinatários familiares divergentes.')
+      return {
+        familyId,
+        adultAccountIds: proof.result.adultAccountIds,
+        assertCurrent: proof.assertCurrent,
+        remainingMs: proof.remainingMs,
+      }
+    },
+  }
+}
+
+export function gatewayFamilyRenewalDirectorySource(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyRenewalDirectorySource {
+  const read = familyCommerceScopeReader(gateway, clock)
+  return {
+    async read(accountId, input, account) {
+      account.assertAccount(accountId)
+      const proof = await read({ op: 'billing_directory', accountId, ...input })
+      account.restrictBy(proof)
+      const result = proof.result
+      const cursor = input.cursor
+      if (
+        result.op !== 'billing_directory' ||
+        result.families.length > input.limit ||
+        (cursor && result.families.some((family) => family.familyId <= cursor)) ||
+        (result.nextCursor !== null && result.nextCursor !== result.families.at(-1)?.familyId)
+      )
+        throw new OrderDependencyUnavailableError(
+          'P1-02',
+          'Diretório financeiro familiar divergente.',
+        )
+      account.assertAccount(accountId)
+      return { families: result.families, nextCursor: result.nextCursor }
     },
   }
 }

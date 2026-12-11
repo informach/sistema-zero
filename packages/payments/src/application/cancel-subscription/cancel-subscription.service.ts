@@ -1,14 +1,24 @@
+import {
+  type FamilyRenewalExecution,
+  type FamilyRenewalExecutionResult,
+  FamilyRenewalExecutionSchema,
+} from '@sistemazero/core/commerce/family-renewal'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { DomainError, ValidationError } from '../../domain/shared/errors'
 import type { CancellationContext } from '../../domain/subscription/cancellation-record'
+import {
+  FamilyRenewalManagementRequiredError,
+  matchesFamilyRenewalContract,
+} from '../../domain/subscription/family-renewal'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
 import {
   createSubscriptionOperation,
   type SubscriptionOperationRepository,
 } from '../../domain/subscription/subscription-operation'
+import { isFamilyOrderSubscription } from '../../domain/subscription-recovery/billing-audience'
 import type { RecoveryPolicyRepository } from '../../domain/subscription-recovery/recovery-policy-repository.port'
 import type {
   RecoveryLease,
@@ -60,6 +70,8 @@ export class CancelSubscriptionService {
     if (!subscription || subscription.consumerId !== consumerId) {
       throw new SubscriptionNotFoundError(id)
     }
+    if (isFamilyOrderSubscription(subscription.metadata))
+      throw new FamilyRenewalManagementRequiredError()
     return this.cancel(subscription, { origin: 'CONSUMER', actorId: consumerId })
   }
 
@@ -104,6 +116,36 @@ export class CancelSubscriptionService {
         code: error instanceof DomainError ? error.code : 'UNEXPECTED',
       })
       throw error
+    }
+  }
+
+  /** Contract service only: consumer ownership and original contract coordinates are mandatory. */
+  async executeForFamily(
+    consumerId: string,
+    raw: FamilyRenewalExecution,
+  ): Promise<FamilyRenewalExecutionResult> {
+    const command = FamilyRenewalExecutionSchema.parse(raw)
+    const subscription = await this.subscriptions.findById(command.target.subscriptionId)
+    if (
+      !subscription ||
+      !matchesFamilyRenewalContract(subscription, consumerId, command.familyId, command.target)
+    )
+      throw new SubscriptionNotFoundError(command.target.subscriptionId)
+    this.logger.info('subscription.cancellation.family_contract', {
+      operationId: command.operationId,
+      familyId: command.familyId,
+      actorId: command.actorId,
+      orderId: command.target.orderId,
+      chargeId: command.target.chargeId,
+      subscriptionId: subscription.id,
+    })
+    const result = await this.cancel(subscription, { origin: 'CUSTOMER', actorId: command.actorId })
+    if (result.status !== 'CANCELED' && result.status !== 'EXPIRED')
+      throw new SubscriptionCancellationPendingError()
+    return {
+      operationId: command.operationId,
+      target: command.target,
+      status: result.status === 'CANCELED' ? 'canceled' : 'expired',
     }
   }
 
@@ -184,6 +226,7 @@ export class CancelSubscriptionService {
     if (!this.myRead) throw new Error('executeForEmail exige o SubscriptionMyReadRepository')
     const scoped = await this.myRead.findByEmailAndId(email, id)
     if (!scoped) throw new SubscriptionNotFoundError(id)
+    if (isFamilyOrderSubscription(scoped.metadata)) throw new FamilyRenewalManagementRequiredError()
     await this.cancel(scoped, { origin: 'CUSTOMER', actorId })
     const fresh = await this.subscriptions.findById(scoped.id)
     if (!fresh) throw new SubscriptionNotFoundError(scoped.id)

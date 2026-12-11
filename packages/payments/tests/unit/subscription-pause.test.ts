@@ -4,16 +4,17 @@ import { FamilyPauseReturnRequestSchema } from '@sistemazero/core/family-commerc
 import { createLogger } from '@sistemazero/core/logging'
 import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
 import { type AnyElysia, Elysia } from 'elysia'
-import { SubscriptionCancellationPendingError } from '../../src/application/cancel-subscription/cancel-subscription.service'
+import {
+  CancelSubscriptionService,
+  SubscriptionCancellationPendingError,
+} from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { toMySubscriptionView } from '../../src/application/mappers/subscription-view'
 import { PauseSubscriptionService } from '../../src/application/subscription-pause/pause-subscription.service'
 import {
   PAUSE_REMINDER_TEMPLATE_KEY,
   SendPauseReminderService,
 } from '../../src/application/subscription-pause/send-pause-reminder.service'
-import { ValidationError } from '../../src/domain/shared/errors'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
-import { SubscriptionNotFoundError } from '../../src/domain/subscription/subscription.errors'
 import type { FamilyPauseReturnSource } from '../../src/domain/subscription-pause/family-return.port'
 import {
   acceptsPauseReminder,
@@ -34,6 +35,8 @@ import { Money } from '../../src/domain/value-objects/money'
 import { createFamilyPauseReturnSource } from '../../src/infrastructure/gateways/family-return.gateway'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { myRoutes } from '../../src/interfaces/http/routes/my.routes'
+import { FakePixGateway, InMemorySubscriptionRepository, silentLogger } from '../fakes/in-memory'
+import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 // Proposta Família (03/12/2026), "Pausa mensal": cancelar a próxima renovação e oferecer lembrete
 // em 30 ou 60 dias, sem reativação automática. Preservação do período pago e retorno consciente.
@@ -222,142 +225,141 @@ function fakeReminders() {
   return { rows, calls, repository }
 }
 
-function pauseService(input: {
-  scoped: SubscriptionAggregate | null
-  cancel?: () => Promise<unknown>
-  reminders: PauseReminderRepository
-  paidEndsAt?: string | null
-}) {
-  const cancels: string[] = []
-  const service = new PauseSubscriptionService(
-    {
-      findByEmailAndId: async (email, id) =>
-        email === EMAIL && input.scoped?.id === id ? input.scoped : null,
-      listByEmail: async () => [],
-    },
-    {
-      executeForEmail: async (email, id, actorId) => {
-        cancels.push(`${email}:${id}:${actorId}`)
-        if (input.cancel) await input.cancel()
-        if (!input.scoped) throw new Error('Assinatura ausente no fixture.')
-        return {
-          ...toMySubscriptionView(input.scoped),
-          status: 'CANCELED',
-        }
-      },
-    },
-    input.reminders,
-    {
-      readForSubscriptions: async (ids) =>
-        new Map(
-          ids.map((id) => [
-            id,
-            {
-              nextExecution: null,
-              scheduleObservedAt: null,
-              paidCycle: null,
-              paidPeriod:
-                input.paidEndsAt === null
-                  ? null
-                  : { startsAt: '2026-11-20T03:00:00.000Z', endsAt: input.paidEndsAt ?? PAID_END },
-            },
-          ]),
-        ),
-    },
-    logger,
-    () => NOW,
-  )
-  return { service, cancels }
-}
-
-describe('PauseSubscriptionService', () => {
-  test('FAM24: não-base não exibe pausa nem chega ao cancelamento', async () => {
+describe('pausa pelo contrato compartilhado', () => {
+  async function setup(
+    options: { paidEndsAt?: string | null; nonBase?: boolean; intervalMonths?: number } = {},
+  ) {
+    const chargeId = crypto.randomUUID()
     const { billingAudienceSource, familyOrderId, familyId } = familyMetadata
-    for (const metadata of [{ billingAudienceSource, familyOrderId, familyId }]) {
-      const sub = subscription({ metadata }),
-        reminders = fakeReminders(),
-        f = pauseService({ scoped: sub, reminders: reminders.repository })
-      expect(isPausableSubscription(sub)).toBe(false)
-      expect(toMySubscriptionView(sub).pause.available).toBe(false)
-      expect(
-        await f.service.executeForEmail(EMAIL, sub.id, ACTOR, 30).then(
-          () => null,
-          (error: unknown) => error,
-        ),
-      ).toBeInstanceOf(SubscriptionPauseUnavailableError)
-      expect(f.cancels).toEqual([])
-      expect(reminders.rows.size).toBe(0)
+    const sub = subscription({
+      intervalMonths: options.intervalMonths,
+      metadata: options.nonBase
+        ? { billingAudienceSource, familyOrderId, familyId, chargeId }
+        : { ...familyMetadata, chargeId },
+    })
+    const subscriptions = new InMemorySubscriptionRepository()
+    await subscriptions.save(sub)
+    const myRead = {
+      listByEmail: async () => [],
+      findByEmailAndId: async (email: string, id: string) =>
+        email === EMAIL ? subscriptions.findById(id) : null,
+    }
+    const gateway = new FakePixGateway()
+    const cancellation = new CancelSubscriptionService(
+      subscriptions,
+      gateway,
+      silentLogger,
+      new InMemorySubscriptionOperationRepository(),
+      myRead,
+      () => NOW,
+    )
+    const reminders = fakeReminders()
+    const pause = new PauseSubscriptionService(
+      subscriptions,
+      cancellation,
+      reminders.repository,
+      {
+        readForSubscriptions: async (ids) =>
+          new Map(
+            ids.map((id) => [
+              id,
+              {
+                nextExecution: null,
+                scheduleObservedAt: null,
+                paidCycle: null,
+                paidPeriod:
+                  options.paidEndsAt === null
+                    ? null
+                    : {
+                        startsAt: '2026-12-01T03:00:00.000Z',
+                        endsAt: options.paidEndsAt ?? PAID_END,
+                      },
+              },
+            ]),
+          ),
+      },
+      silentLogger,
+      () => NOW,
+      myRead,
+    )
+    const command = {
+      purpose: 'family_renewal_cancel_v1' as const,
+      operationId: crypto.randomUUID(),
+      familyId: familyMetadata.familyId,
+      actorId: crypto.randomUUID(),
+      target: { orderId: familyMetadata.familyOrderId, chargeId, subscriptionId: sub.id },
+      reminderDays: 30 as const,
+    }
+    return { sub, subscriptions, gateway, cancellation, reminders, pause, command }
+  }
+  test('comprador e consumidor não pulam a confirmação compartilhada pelas rotas antigas', async () => {
+    const f = await setup()
+    for (const effect of [
+      () => f.cancellation.executeForEmail(EMAIL, f.sub.id, ACTOR),
+      () => f.cancellation.execute('funnel', f.sub.id),
+      () => f.pause.executeForEmail(EMAIL, f.sub.id, ACTOR, 30),
+    ])
+      await expect(effect()).rejects.toMatchObject({ code: 'FAMILY_RENEWAL_MANAGEMENT_REQUIRED' })
+    expect((await f.subscriptions.findById(f.sub.id))?.cancelRequestedAt).toBeNull()
+    expect(f.gateway.canceledSubscriptionIds).toEqual([])
+    expect(f.reminders.rows.size).toBe(0)
+    expect(toMySubscriptionView(f.sub).renewalManagement).toBe('family')
+  })
+  test('adulto real interrompe pelo executor canônico e o lembrete preserva o período pago na repetição', async () => {
+    const f = await setup()
+    const result = await f.pause.executeForFamily('funnel', f.command)
+    expect(result.status).toBe('canceled')
+    expect((await f.subscriptions.findById(f.sub.id))?.cancellationRecord).toMatchObject({
+      origin: 'CUSTOMER',
+      actorId: f.command.actorId,
+    })
+    const saved = f.reminders.rows.get(f.sub.id)
+    expect(saved?.actorId).toBe(f.command.actorId)
+    expect(saved?.days).toBe(30)
+    expect(saved?.remindAt.toISOString()).toBe('2027-01-19T03:00:00.000Z')
+    expect(await f.pause.executeForFamily('funnel', f.command)).toEqual(result)
+    expect(f.gateway.canceledSubscriptionIds.length).toBe(1)
+    expect(f.reminders.rows.size).toBe(1)
+  })
+  test('consumidor ou contrato alheio, anual e não-base não cancelam nem criam lembrete', async () => {
+    const f = await setup()
+    await expect(f.pause.executeForFamily('outro', f.command)).rejects.toMatchObject({
+      code: 'SUBSCRIPTION_NOT_FOUND',
+    })
+    await expect(
+      f.pause.executeForFamily('funnel', { ...f.command, familyId: crypto.randomUUID() }),
+    ).rejects.toMatchObject({ code: 'SUBSCRIPTION_NOT_FOUND' })
+    await expect(
+      f.pause.executeForEmail('outro@example.invalid', f.sub.id, ACTOR, 30),
+    ).rejects.toMatchObject({ code: 'SUBSCRIPTION_NOT_FOUND' })
+    expect(f.reminders.rows.size).toBe(0)
+    expect(f.gateway.canceledSubscriptionIds.length).toBe(0)
+    for (const options of [{ intervalMonths: 12 }, { nonBase: true }]) {
+      const invalid = await setup(options)
+      await expect(invalid.pause.executeForFamily('funnel', invalid.command)).rejects.toMatchObject(
+        { code: 'SUBSCRIPTION_PAUSE_UNAVAILABLE' },
+      )
+      expect(invalid.reminders.rows.size).toBe(0)
+      expect(invalid.gateway.canceledSubscriptionIds.length).toBe(0)
     }
   })
-  test('cancela pela conta e agenda o lembrete contado do fim pago', async () => {
-    const sub = subscription()
-    const { repository, rows } = fakeReminders()
-    const { service, cancels } = pauseService({ scoped: sub, reminders: repository })
-    const result = await service.executeForEmail(EMAIL, sub.id, ACTOR, 30)
-    expect(cancels).toEqual([`${EMAIL}:${sub.id}:${ACTOR}`])
-    expect(result.reminder).toEqual({ days: 30, remindAt: '2027-01-19T03:00:00.000Z' })
-    expect(result.subscription.pause).toEqual({ available: false, reminder: result.reminder })
-    expect(rows.get(sub.id)?.pausedFrom.toISOString()).toBe(PAID_END)
-  })
-
-  test('esperando a operadora: o lembrete fica gravado e a resposta é o aviso do cancelamento', async () => {
-    const sub = subscription()
-    const { repository, rows } = fakeReminders()
-    const { service } = pauseService({
-      scoped: sub,
-      reminders: repository,
-      cancel: async () => {
-        throw new SubscriptionCancellationPendingError()
-      },
+  test('resposta pendente conserva intenção e lembrete, sem declarar encerramento confirmado', async () => {
+    const f = await setup()
+    const providerId = f.sub.providerSubscriptionId
+    if (!providerId) throw new Error('Fixture sem assinatura na operadora')
+    f.gateway.failListChargesIds.add(providerId)
+    await expect(f.pause.executeForFamily('funnel', f.command)).rejects.toMatchObject({
+      code: 'SUBSCRIPTION_CANCELLATION_PENDING',
     })
-    await expect(service.executeForEmail(EMAIL, sub.id, ACTOR, 60)).rejects.toBeInstanceOf(
-      SubscriptionCancellationPendingError,
-    )
-    expect(rows.get(sub.id)?.days).toBe(60)
+    const saved = await f.subscriptions.findById(f.sub.id)
+    expect(saved?.status).toBe('ACTIVE')
+    expect(saved?.cancelRequestedAt !== null).toBe(true)
+    expect(f.reminders.rows.get(f.sub.id)?.days).toBe(30)
   })
-
-  test('cancelamento recusado por outro motivo: nenhum lembrete', async () => {
-    const sub = subscription()
-    const { repository, rows } = fakeReminders()
-    const { service } = pauseService({
-      scoped: sub,
-      reminders: repository,
-      cancel: async () => {
-        throw new Error('rede')
-      },
-    })
-    await expect(service.executeForEmail(EMAIL, sub.id, ACTOR, 30)).rejects.toThrow('rede')
-    expect(rows.size).toBe(0)
-  })
-
-  test('recusa dias fora da tabela, assinatura de outro e plano que não pausa', async () => {
-    const { repository, rows } = fakeReminders()
-    const family = subscription()
-    const { service } = pauseService({ scoped: family, reminders: repository })
-    await expect(service.executeForEmail(EMAIL, family.id, ACTOR, 45)).rejects.toBeInstanceOf(
-      ValidationError,
-    )
-    await expect(
-      service.executeForEmail('outra@example.com', family.id, ACTOR, 30),
-    ).rejects.toBeInstanceOf(SubscriptionNotFoundError)
-    const annual = subscription({ intervalMonths: 12 })
-    await expect(
-      pauseService({ scoped: annual, reminders: repository }).service.executeForEmail(
-        EMAIL,
-        annual.id,
-        ACTOR,
-        30,
-      ),
-    ).rejects.toBeInstanceOf(SubscriptionPauseUnavailableError)
-    expect(rows.size).toBe(0)
-  })
-
-  test('sem fim pago conhecido conta a partir do pedido', async () => {
-    const sub = subscription()
-    const { repository } = fakeReminders()
-    const { service } = pauseService({ scoped: sub, reminders: repository, paidEndsAt: null })
-    const result = await service.executeForEmail(EMAIL, sub.id, ACTOR, 30)
-    expect(result.reminder.remindAt).toBe('2027-01-03T15:00:00.000Z')
+  test('sem fim pago conhecido o lembrete usa o relógio do pedido, sem reativação', async () => {
+    const f = await setup({ paidEndsAt: null })
+    await f.pause.executeForFamily('funnel', f.command)
+    expect(f.reminders.rows.get(f.sub.id)?.remindAt.getTime()).toBe(+NOW + 30 * 86_400_000)
   })
 })
 
@@ -479,17 +481,12 @@ describe('SendPauseReminderService', () => {
     }
   })
 
-  test('base mensal legada pode pausar; sem familyId factual o lembrete aguarda sem consultar ou enviar', async () => {
+  test('lembrete histórico sem familyId factual aguarda sem consultar ou enviar', async () => {
     const sub = subscription({
       consumerId: 'actual-financial-owner',
       metadata: { ...familyMetadata, familyId: undefined },
     })
     expect(isPausableSubscription(sub)).toBe(true)
-    const rows = fakeReminders()
-    const paused = pauseService({ scoped: sub, reminders: rows.repository })
-    await paused.service.executeForEmail(EMAIL, sub.id, ACTOR, 30)
-    expect(paused.cancels).toHaveLength(1)
-    expect(rows.rows.size).toBe(1)
     sub.requestCancellation({ origin: 'CUSTOMER', actorId: ACTOR }, NOW)
     sub.cancel(NOW)
     let consulted = false

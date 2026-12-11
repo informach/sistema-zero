@@ -1,0 +1,150 @@
+name: QA temporário — gestão familiar da renovação
+on:
+  push:
+    branches: [qa/familia-renovacao-20261211]
+    paths:
+      - packages/core/**
+      - packages/payments/**
+      - packages/funnel/**
+      - packages/auth/**
+      - packages/api-gateway/**
+      - packages/member-shell/**
+      - packages/familia/**
+      - packages/messaging/**
+      - .github/workflows/qa-family-renewal.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: qa-family-renewal-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Renovação compartilhada nos componentes reais
+        run: node packages/familia/tests/family-renewal-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renovacao-familiar-${{ github.sha }}
+          path: .cache/fase1-familias/renovacao-familiar-f47
+  payments:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: family_renewal_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Contratos e executor existente
+        run: |
+          bun --no-env-file test packages/core/tests/family-commerce-authority.test.ts
+          bun --no-env-file test packages/core/src/commerce/family-renewal.test.ts packages/payments/tests/application/family-renewal-cancel.test.ts packages/payments/tests/application/cancel-plan-change.test.ts packages/api-gateway/tests/unit/family-renewal-config.test.ts
+          bun --no-env-file test packages/payments/tests/unit/subscription-pause.test.ts
+          bun --no-env-file test packages/payments/tests/integration/http-server.test.ts --test-name-pattern 'renovação familiar: fronteira privada'
+          bun --no-env-file test packages/messaging/tests/unit/family-renewal-templates.test.ts packages/messaging/tests/unit/family-annual-renewal-templates.test.ts packages/messaging/tests/unit/family-pause-templates.test.ts packages/messaging/tests/unit/subscription-recovery-templates.test.ts
+      - name: Projeção familiar em PostgreSQL real
+        working-directory: packages/payments
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/family_renewal_ci
+        run: bun --no-env-file test tests/db/family-renewal-facts.test.ts
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, payments, api-gateway, funnel, messaging, auth, familia, member-shell]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - name: Tipos completos
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: bun --no-env-file run --cwd packages/${{ matrix.package }} typecheck
+  funnel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: family_renewal_funnel_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Autoridade financeira e regressões
+        run: |
+          bun --no-env-file test packages/funnel/tests/unit/family-renewal-authority.test.ts packages/funnel/tests/unit/family-renewal-gateway.test.ts packages/funnel/tests/unit/family-renewal-cycle.test.ts packages/funnel/tests/unit/family-order-authority.test.ts packages/funnel/tests/unit/family-account-authority.test.ts
+          bun --no-env-file test packages/familia/tests/family-renewal-bff.test.ts packages/familia/tests/family-subscribe.test.ts packages/familia/tests/parent-course-availability.test.ts
+      - name: Migration nova e avisos existentes
+        working-directory: packages/funnel
+        env:
+          FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/family_renewal_funnel_ci
+          FAMILY_ORDERS_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-renewal-postgres.test.ts
+  auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: family_renewal_auth_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Diretório e autoridade financeira no PostgreSQL real
+        working-directory: packages/auth
+        env:
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/family_renewal_auth_ci
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/db/family-commerce-authority.test.ts

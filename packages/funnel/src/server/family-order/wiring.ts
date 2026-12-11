@@ -15,6 +15,11 @@ import { familyOrderCycleTick } from './cycle-runner'
 import { createEarlyExits, type EarlyExits } from './early-exit'
 import { createEarlyExitStore } from './early-exit-store'
 import {
+  gatewayFamilyBillingRecipientSource,
+  gatewayFamilyRenewalDirectorySource,
+  gatewayFamilyRenewalFamilySource,
+} from './family-authority.adapter'
+import {
   gatewayCatalogQuotes,
   gatewayCourseCreditFacts,
   gatewayCredits,
@@ -33,6 +38,9 @@ import {
 import { pendingWorkshopQuotes } from './ports'
 import { createRecurringRiderStore } from './recurring-rider-store'
 import { createRecurringRiders, type RecurringRiders } from './recurring-riders'
+import { createFamilyRenewals, type FamilyRenewals } from './renewal'
+import { gatewayFamilyRenewalPayments, gatewayFamilyRenewalSender } from './renewal.gateway'
+import { createFamilyRenewalStore } from './renewal-store'
 import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
 import { createWorkshopCancellations, type WorkshopCancellations } from './workshop-cancellation'
@@ -45,6 +53,7 @@ const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
 let earlyExits: EarlyExits | undefined
 let recurringRiders: RecurringRiders | undefined
+let renewals: FamilyRenewals | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
 let accountLibrary: AccountLibrary | undefined
@@ -115,6 +124,28 @@ export function familyRecurringRiders(
     log,
   })
   return recurringRiders
+}
+
+/** Shared billing administration; rights and payer ownership remain with their original services. */
+export function familyRenewals(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+  options: Readonly<{ accountUrl: string }>,
+): FamilyRenewals {
+  renewals ??= createFamilyRenewals({
+    store: createFamilyRenewalStore(db),
+    family: gatewayFamilyRenewalFamilySource(gateway),
+    billingRecipients: gatewayFamilyBillingRecipientSource(gateway),
+    directory: gatewayFamilyRenewalDirectorySource(gateway),
+    payments: gatewayFamilyRenewalPayments(gateway),
+    recipients: gatewayAnnualNoticeRecipients(gateway),
+    send: gatewayFamilyRenewalSender(gateway),
+    accountUrl: new URL('/conta/compras', options.accountUrl).href,
+    clock: () => new Date(),
+    log,
+  })
+  return renewals
 }
 
 /** Crédito do curso avulso pela conta do Família: o titular autoriza o outro adulto. */
@@ -208,6 +239,7 @@ export function startFamilyOrderCycle(
   const orders = familyOrderService(db, gateway, log)
   const exits = familyEarlyExits(db, gateway, log)
   const riders = familyRecurringRiders(db, gateway, log)
+  const renewals = familyRenewals(db, gateway, log, options)
   const annualNotices = createAnnualRenewalNotices({
     store: createAnnualNoticeStore(db),
     recipients: gatewayAnnualNoticeRecipients(gateway),
@@ -221,6 +253,7 @@ export function startFamilyOrderCycle(
       { event: 'family_order.annual_notice_cycle', run: annualNotices },
       { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
       { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
+      { event: 'family_order.renewal_cycle', run: () => renewals.cycle() },
       {
         event: 'family_order.workshop_cancellation_cycle',
         run: () => familyWorkshopCancellations(db, gateway, log).cycle(),

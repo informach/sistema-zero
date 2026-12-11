@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import {
+  FamilyRenewalFamiliesPageSchema,
+  FamilyRenewalFamiliesQuerySchema,
+} from '../commerce/family-renewal'
 import { InstantSchema, PolicyVersionSchema, VersionSchema } from '../contracts'
 import { FAMILY_ADULT_CAPACITY } from '../family-membership'
 import { IdentityUuidSchema } from '../identity'
@@ -331,10 +335,33 @@ export const FamilyCommerceAuthorityRequestSchema = z
       accountId: IdentityUuidSchema,
       familyId: IdentityUuidSchema,
     }),
+    FamilyRenewalFamiliesQuerySchema.extend({
+      op: z.literal('billing_directory'),
+      accountId: IdentityUuidSchema,
+    }),
+    /** Destinatários de um fato financeiro; esta leitura não autoriza compras/cancelamentos. */
+    z.strictObject({ op: z.literal('billing_recipients'), familyId: IdentityUuidSchema }),
   ])
   .readonly()
 export type FamilyCommerceAuthorityRequest = z.infer<typeof FamilyCommerceAuthorityRequestSchema>
 export const FamilyCommerceAuthorityResultSchema = z.discriminatedUnion('op', [
+  z
+    .strictObject({
+      op: z.literal('billing_recipients'),
+      familyId: IdentityUuidSchema,
+      adultAccountIds: z
+        .array(IdentityUuidSchema)
+        .max(FAMILY_ADULT_CAPACITY)
+        .refine((ids) => new Set(ids).size === ids.length)
+        .readonly(),
+      ...commerceWindow,
+    })
+    .refine(validCommerceWindow, 'Janela dos destinatários financeiros inválida.'),
+  FamilyRenewalFamiliesPageSchema.extend({
+    op: z.literal('billing_directory'),
+    accountId: IdentityUuidSchema,
+    ...commerceWindow,
+  }).refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
   z.strictObject({
     op: z.literal('buyer_family'),
     family: z

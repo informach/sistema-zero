@@ -1,7 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createGatewayClient } from '../../src/lib/gateway-client'
-import { gatewayFamilyAuthority } from '../../src/server/family-order/family-authority.adapter'
+import {
+  gatewayFamilyAuthority,
+  gatewayFamilyBillingRecipientSource,
+} from '../../src/server/family-order/family-authority.adapter'
 import {
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
@@ -23,16 +26,16 @@ function fixture(body: unknown, status = 200) {
     },
     { preconnect() {} },
   )
-  const port = gatewayFamilyAuthority(
-    createGatewayClient({
-      baseUrl: 'http://gateway.test',
-      consumerId: 'funnel',
-      hmacSecret: 'test-only-authority-secret',
-      fetchImpl,
-    }),
-    () => now,
-  )
+  const client = createGatewayClient({
+    baseUrl: 'http://gateway.test',
+    consumerId: 'funnel',
+    hmacSecret: 'test-only-authority-secret',
+    fetchImpl,
+  })
+  const port = gatewayFamilyAuthority(client, () => now)
   return {
+    client,
+    clock: () => now,
     port,
     calls,
     advance: () => {
@@ -45,6 +48,35 @@ const failure = (promise: Promise<unknown>) =>
     () => null,
     (error: unknown) => error,
   )
+
+test('destinatários usam finalidade/família/janela exatas e não fabricam um participante para quem consulta', async () => {
+  const familyId = randomUUID(),
+    accountId = randomUUID()
+  const body = {
+    op: 'billing_recipients',
+    familyId,
+    adultAccountIds: [accountId],
+    checkedAt: at,
+    validUntil: until,
+  }
+  const f = fixture(body)
+  const proof = await gatewayFamilyBillingRecipientSource(f.client, f.clock).capture(familyId)
+  expect(proof.adultAccountIds).toEqual([accountId])
+  expect(f.calls[0]?.body).toEqual({ op: 'billing_recipients', familyId })
+  f.advance()
+  expect(() => proof.assertCurrent()).toThrow()
+  for (const invalid of [
+    { ...body, familyId: randomUUID() },
+    { ...body, allowed: true },
+  ]) {
+    const wrong = fixture(invalid)
+    expect(
+      await failure(
+        gatewayFamilyBillingRecipientSource(wrong.client, wrong.clock).capture(familyId),
+      ),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+  }
+})
 
 test('compra usa escopo factual do Auth; ausência de família é recusa, não fonte fabricada', async () => {
   const accountId = randomUUID(),

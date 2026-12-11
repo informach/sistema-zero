@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { PageBand, PageBody } from '@/components/community/page'
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
+import { FamilyRenewalSection } from '@/components/familia/account/family-renewal-section'
 import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
 import {
   ChildrenSchoolAccessAfterRead,
@@ -42,6 +43,7 @@ export default async function PurchasesPage() {
         <Suspense fallback={null}>
           <ChildrenSchoolAccessAfterRead read={schoolAccess} />
         </Suspense>
+        {extrasViewer ? <FamilyRenewalSection viewerId={extrasViewer} /> : null}
         {extrasViewer ? <FamilyExtrasSection viewerId={extrasViewer} /> : null}
         {extrasViewer ? <CourseCreditsSection viewerId={extrasViewer} /> : null}
         {/* As bolsas da família (P1-09, vindas do Kids com o #32): sem bolsa, nada aparece. */}

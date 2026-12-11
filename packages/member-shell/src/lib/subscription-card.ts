@@ -1,5 +1,6 @@
 /** Contratos financeiros compartilhados entre BFF e formulário, sem importar o player. */
 export interface MySubscriptionView {
+  renewalManagement?: 'family' | 'purchaser'
   offerId?: string | null
   id: string
   status: string

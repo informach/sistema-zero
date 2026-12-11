@@ -1,4 +1,9 @@
 import { describe, expect, test } from 'bun:test'
+import {
+  FAMILY_RENEWAL_CANCEL_PATH,
+  FAMILY_RENEWAL_FACTS_PATH,
+  familyRenewalFactContracts,
+} from '@sistemazero/core/commerce/family-renewal'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
@@ -36,6 +41,7 @@ import { RecoverySourceService } from '../../src/application/subscription-recove
 import { ResolveSupersededRecoveryService } from '../../src/application/subscription-recovery/resolve-superseded-recovery.service'
 import { ReviewHistoricalAdmissionService } from '../../src/application/subscription-recovery/review-historical-admission.service'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import type { FamilyRenewalFactsReader } from '../../src/domain/ports/family-renewal-facts.port'
 import type {
   PaidOffersQuery,
   PaidOffersReader,
@@ -71,6 +77,7 @@ import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-bil
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 interface BuildOpts {
+  familyRenewalFacts?: FamilyRenewalFactsReader
   courseCreditFirstCharge?: boolean
   consumerASecret?: string
   recoveryConfigurationReady?: boolean
@@ -278,6 +285,7 @@ function buildApp(opts: BuildOpts = {}) {
     env,
     logger: silentLogger,
     consumers,
+    ...(opts.familyRenewalFacts ? { familyRenewalFacts: opts.familyRenewalFacts } : {}),
     rateLimiter: new InMemoryRateLimiter(opts.rateLimit ?? 1000),
     webhookRateLimiter: new InMemoryRateLimiter(opts.webhookRateLimit ?? 1000),
     readiness: opts.readiness ?? (async () => ({ ready: true, checks: { db: 'ok' } })),
@@ -628,6 +636,100 @@ function postHeaders(
   if (key) headers['idempotency-key'] = key
   return headers
 }
+
+describe('renovação familiar: fronteira privada do contrato', () => {
+  test('HMAC, token interno e finalidade são obrigatórios; contexto humano não alcança o executor', async () => {
+    let reads = 0
+    const { app } = buildApp({
+      internalToken: 'qa-family-internal',
+      familyRenewalFacts: {
+        read: async (_consumer, input) => {
+          reads++
+          return {
+            request: input,
+            window: {
+              checkedAt: '2026-12-11T12:00:00.000Z',
+              validUntil: '2026-12-11T12:00:02.000Z',
+            },
+            facts: familyRenewalFactContracts(input).map(({ target }) => ({
+              target,
+              resolution: 'found',
+              status: 'renewing',
+            })),
+          }
+        },
+      },
+    })
+    const target = {
+      orderId: crypto.randomUUID(),
+      chargeId: crypto.randomUUID(),
+      subscriptionId: crypto.randomUUID(),
+    }
+    const familyId = crypto.randomUUID()
+    for (const path of [FAMILY_RENEWAL_FACTS_PATH, FAMILY_RENEWAL_CANCEL_PATH]) {
+      const input =
+        path === FAMILY_RENEWAL_FACTS_PATH
+          ? { purpose: 'family_renewal_facts_v1', familyId, targets: [target] }
+          : {
+              purpose: 'family_renewal_cancel_v1',
+              familyId,
+              target,
+              operationId: crypto.randomUUID(),
+              actorId: crypto.randomUUID(),
+            }
+      const body = JSON.stringify(input)
+      const headers = {
+        ...postHeaders(body, { path }),
+        'x-internal-token': 'qa-family-internal',
+        'x-payments-renewal-source': 'funnel',
+      }
+      const send = (changed: Record<string, string>) =>
+        app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: { ...headers, ...changed },
+            body,
+          }),
+        )
+      expect((await send({ 'x-internal-token': '' })).status).toBe(401)
+      expect((await send({ 'x-signature': 'inválida' })).status).toBe(401)
+      expect((await send({ 'x-payments-renewal-source': 'outro' })).status).toBe(403)
+      expect((await send({ authorization: 'Bearer contexto-humano' })).status).toBe(400)
+      expect((await send({ 'x-auth-account-id': crypto.randomUUID() })).status).toBe(400)
+      if (path === FAMILY_RENEWAL_FACTS_PATH) {
+        const response = await send({})
+        expect(response.status).toBe(200)
+        expect(response.headers.get('cache-control')).toBe('private, no-store')
+        expect(await response.json()).toMatchObject({
+          request: input,
+          facts: [{ target, resolution: 'found', status: 'renewing' }],
+        })
+      } else expect((await send({})).status).toBe(404)
+    }
+    const multi = {
+      purpose: 'family_renewal_multi_family_facts_v1',
+      contracts: [{ familyId, target }],
+    }
+    const multiBody = JSON.stringify(multi)
+    const response = await app.handle(
+      new Request(`http://localhost${FAMILY_RENEWAL_FACTS_PATH}`, {
+        method: 'POST',
+        body: multiBody,
+        headers: {
+          ...postHeaders(multiBody, { path: FAMILY_RENEWAL_FACTS_PATH }),
+          'x-internal-token': 'qa-family-internal',
+          'x-payments-renewal-source': 'funnel',
+        },
+      }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      request: multi,
+      facts: [{ target, resolution: 'found' }],
+    })
+    expect(reads).toBe(2)
+  })
+})
 
 /** Headers de leitura/DELETE (corpo vazio, sem idempotency-key) — assina "<MÉTODO>.<path>.". */
 function getHeaders(

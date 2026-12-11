@@ -505,11 +505,13 @@ export function createApplication(env: Env): Application {
     pauseReminders,
   )
   const pauseSubscription = new PauseSubscriptionService(
-    subscriptionsMyRead,
+    subscriptions,
     cancelSubscription,
     pauseReminders,
     subscriptionBilling,
     logger,
+    () => new Date(),
+    subscriptionsMyRead,
   )
   // Sem o Messaging ou a página da conta, os lembretes esperam gravados (nada se perde).
   const pauseReminderWorker =
@@ -633,6 +635,7 @@ export function createApplication(env: Env): Application {
     getAdminSubscription,
     paidOffers: paymentsMyRead,
     familyFundingFacts: new DrizzleFamilyFundingFactsReader(db),
+    familyRenewalFacts: new DrizzleFamilyRenewalFactsReader(db),
     referralBonusFacts: new DrizzleReferralBonusFactsReader(db),
     getPaymentsStats,
     getDailyPaymentsStats,
@@ -782,4 +785,5 @@ import { createFamilyPauseReturnSource } from './infrastructure/gateways/family-
 import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'
 import { DrizzleFamilyFundingFactsReader } from './infrastructure/persistence/drizzle/family-funding-facts.repository'
+import { DrizzleFamilyRenewalFactsReader } from './infrastructure/persistence/drizzle/family-renewal-facts.repository'
 import { DrizzleReferralBonusFactsReader } from './infrastructure/persistence/drizzle/referral-bonus-facts.repository'

@@ -10,6 +10,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyCommerceAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import {
+  adultPublicIdentities,
   familyAccounts,
   familyMembers,
   profiles,
@@ -92,6 +93,79 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
     })
     return { accountId, familyId, profileId }
   }
+  test('diretório financeiro é paginado, inclui o segundo adulto atual e não expõe e-mail ou gestão sem cobrança', async () => {
+    const own = await family(),
+      partner = await family(),
+      unrelated = await family()
+    const repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
+    const soon = new Date(now.getTime() + 800)
+    await connection.db.insert(familyMembers).values({
+      familyId: own.familyId,
+      userId: partner.accountId,
+      permissions: ['manage_billing'],
+      startsAt: now,
+      endsAt: soon,
+    })
+    await connection.db.insert(adultPublicIdentities).values([
+      {
+        userId: own.accountId,
+        nickname: 'Pessoa A',
+        lastRequestId: randomUUID(),
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        userId: partner.accountId,
+        nickname: 'Pessoa B',
+        lastRequestId: randomUUID(),
+        createdAt: now,
+        updatedAt: now,
+      },
+    ])
+    const first = await repo.answer(
+      { op: 'billing_directory', accountId: partner.accountId, limit: 1 },
+      now,
+    )
+    if (first.op !== 'billing_directory' || !first.nextCursor)
+      throw new Error('Diretório sem cursor')
+    expect(first.families.length).toBe(1)
+    const next = await repo.answer(
+      { op: 'billing_directory', accountId: partner.accountId, cursor: first.nextCursor, limit: 1 },
+      now,
+    )
+    if (next.op !== 'billing_directory') throw new Error('Diretório divergente')
+    expect([...first.families, ...next.families].map((item) => item.familyId).sort()).toEqual(
+      [own.familyId, partner.familyId].sort(),
+    )
+    expect(next.nextCursor).toBeNull()
+    expect(JSON.stringify(first).includes('@')).toBe(false)
+    const owner = await repo.answer(
+      { op: 'billing_directory', accountId: own.accountId, limit: 25 },
+      now,
+    )
+    if (owner.op !== 'billing_directory') throw new Error('Diretório divergente')
+    expect(owner.validUntil).toBe(soon.toISOString())
+    expect(owner.families[0]?.adults.map((adult) => adult.nickname).sort()).toEqual([
+      'Pessoa A',
+      'Pessoa B',
+    ])
+    expect(owner.families[0]?.adults.filter((adult) => adult.isViewer).length).toBe(1)
+    await connection.db
+      .update(familyMembers)
+      .set({ permissions: ['manage_family'] })
+      .where(eq(familyMembers.userId, unrelated.accountId))
+    expect(
+      await repo.answer(
+        { op: 'billing_directory', accountId: unrelated.accountId, limit: 25 },
+        now,
+      ),
+    ).toMatchObject({ families: [], nextCursor: null })
+    now = soon
+    expect(
+      await repo.answer({ op: 'billing_directory', accountId: partner.accountId, limit: 25 }, now),
+    ).toMatchObject({ families: [{ familyId: partner.familyId }] })
+  })
+
   test('checkout correlaciona família, membros e perfis em uma leitura atual', async () => {
     const f = await family(),
       repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
@@ -217,6 +291,51 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
       .set({ state: 'closed' })
       .where(eq(familyAccounts.id, own.familyId))
     expect(await repo.answer(request, now)).toMatchObject({ family: null })
+  })
+
+  test('destinatários financeiros são atuais e limitados, sem autorizar o antigo comprador', async () => {
+    const own = await family(),
+      partner = await family(),
+      former = await family()
+    const repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
+    const soon = new Date(+now + 800)
+    await connection.db.insert(familyMembers).values([
+      {
+        familyId: own.familyId,
+        userId: partner.accountId,
+        permissions: ['manage_family'],
+        startsAt: now,
+        endsAt: soon,
+      },
+      {
+        familyId: own.familyId,
+        userId: former.accountId,
+        permissions: ['manage_billing'],
+        startsAt: new Date(+now - 1000),
+        endsAt: now,
+      },
+    ])
+    const request = { op: 'billing_recipients' as const, familyId: own.familyId }
+    expect(await repo.answer(request, now)).toEqual({
+      ...request,
+      adultAccountIds: [own.accountId, partner.accountId].sort(),
+      checkedAt: now.toISOString(),
+      validUntil: soon.toISOString(),
+    })
+    expect(
+      await repo.answer(
+        { op: 'course_credit_scope', accountId: former.accountId, familyId: own.familyId },
+        now,
+      ),
+    ).toMatchObject({ family: null })
+    await connection.db
+      .update(familyMembers)
+      .set({ endsAt: now })
+      .where(eq(familyMembers.familyId, own.familyId))
+    expect(await repo.answer(request, now)).toMatchObject({ adultAccountIds: [] })
+    expect(await repo.answer({ ...request, familyId: crypto.randomUUID() }, now)).toMatchObject({
+      adultAccountIds: [],
+    })
   })
 
   test('B conserva seleção na recuperação após saída de A sem promoção automática à cobrança', async () => {
