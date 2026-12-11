@@ -1,5 +1,10 @@
 name: QA temporário — classificação da dependência familiar
 on:
+  push:
+    branches: [qa/familia-continuidade-20261210]
+    paths:
+      - packages/members/**
+      - .github/workflows/qa-family-dependency-admission.yml
   workflow_dispatch: {}
 permissions:
   contents: read
