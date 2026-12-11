@@ -9036,14 +9036,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
 
   test('governança bilateral: sair preserva a gestão do outro e o último responsável permanece', async () => {
     const f = await governanceFixture()
+    const remainingBefore = await governanceGuardian(f.profileId, f.recipientId)
     const command = { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() }
     const receipt = await f.governance.leave(actor(f.principalId), command, true)
     expect(receipt).toMatchObject({ kind: 'self_leave', state: 'approved' })
     expect(await f.governance.leave(actor(f.principalId), command, true)).toEqual(receipt)
-    expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
-      role: 'principal',
-      state: 'active',
-    })
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(remainingBefore)
     expect(
       await repository.authorizeGuardian(f.recipientId, f.profileId, 'manage_consents', now, false),
     ).not.toBeNull()

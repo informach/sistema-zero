@@ -23,3 +23,8 @@ F08 continua separado: controle próprio aos18, dependência comercial até24 co
 
 
 Convites ainda pendentes: REDdc8621/48717724182/job149756263387 passou442 e recusou os dois novos casos (withdraw e replace),80,19s. A seleção exigia o emissor histórico mesmo depois de conferir a permissão nominal atual. A correção permite ao outro responsável autorizado gerir o convite deste perfil, conservando o limite de permissões próprias, o estado pendente/expirado, CAS, auditoria real e a nova cadeia de autoridade de quem reemite. Não aplica essa regra ao vínculo já aceito. A fixture de tipos do BFF usava um tipo Kids `parent` já removido; foi substituída pela sessão infantil `student` válida para testar a recusa, sem casts de compatibilidade.
+
+
+Navegador90f2/48717454203: ambos os jobs aprovados; os componentes reais passaram em1440,1024,768,390 e320px. A fixture usa responsável convidado com `manage_consents`, prova pedido sem retirada, cancelamento, recusa, saída própria, confirmação e retry com o mesmo nonce após perda de resposta. São provas de interface/transportes controlados, sem inferir consentimento no produto. SQL90f2 passou; tipos Core/Auth/Gateway/Família passaram; o tipo do BFF foi corrigido depois em14a08. O CI completo90f2 continua como qualificação intermediária e não autoriza implantação final.
+
+A saída passou também a preservar integralmente a linha de quem permanece, sem promoção da posição histórica. A autoridade de gestão já vem da prova/permissões; modificar uma função técnica poderia ampliar outros caminhos antigos de arquivamento/junção sem uma autorização própria. Esses caminhos continuam na revisão antes de ativar F17.

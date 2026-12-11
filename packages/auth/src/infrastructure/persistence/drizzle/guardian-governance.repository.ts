@@ -425,22 +425,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
       .returning({ userId: profileGuardians.userId })
     if (rows.length !== 1) throw new GuardianVersionConflictError()
     await revokeGuardianStudyAccess(tx, target.row.userId, context.profileId, now, context.budget)
-    if (target.row.role === 'principal') {
-      await context.budget()
-      const promoted = await tx
-        .update(profileGuardians)
-        .set({ role: 'principal' })
-        .where(
-          and(
-            eq(profileGuardians.profileId, context.profileId),
-            eq(profileGuardians.userId, remaining.row.userId),
-            eq(profileGuardians.state, 'active'),
-            eq(profileGuardians.authorizationVersion, remaining.row.authorizationVersion),
-          ),
-        )
-        .returning({ userId: profileGuardians.userId })
-      if (promoted.length !== 1) throw new GuardianVersionConflictError()
-    }
+    // A saída não promove a posição histórica nem muda permissões/provas de quem permanece.
     return { version: next, at: now }
   }
   private async complete(
