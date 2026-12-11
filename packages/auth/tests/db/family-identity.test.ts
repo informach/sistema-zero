@@ -8766,6 +8766,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       requestedBySessionId: actor(requesterId).sessionId,
       respondedBySessionId: actor(targetId).sessionId,
     })
+    if (!target.authorityDecisionRef) throw new Error('Guarda nominal sem prova.')
     const [proof] = await current()
       .db.select({ state: guardianAuthorities.state })
       .from(guardianAuthorities)
@@ -9041,7 +9042,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       const [session] = await current()
         .db.select({ revokedAt: refreshTokenFamilies.revokedAt })
         .from(refreshTokenFamilies)
-        .where(eq(refreshTokenFamilies.id, study.sessionId))
+        .where(eq(refreshTokenFamilies.id, study.claim.sessionId))
       expect(session?.revokedAt).toBeNull()
     } finally {
       await current().sql.unsafe('drop trigger governance_audit_failure on auth.audit_logs')
