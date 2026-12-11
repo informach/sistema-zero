@@ -8,9 +8,10 @@ const net = require('node:net')
 const path = require('node:path')
 const { performance } = require('node:perf_hooks')
 
-const [entry, receipt] = process.argv.slice(2)
+const [entry, receipt, scenario = 'login'] = process.argv.slice(2)
 assert(entry && path.isAbsolute(entry) && entry.endsWith('/server.js'))
 assert(receipt && path.isAbsolute(receipt))
+assert(['login', 'api'].includes(scenario))
 assert(!process.env.RAILWAY_ENVIRONMENT_ID, 'Executar somente no runner descartável de QA.')
 const profiler = new inspector.Session()
 profiler.connect()
@@ -64,18 +65,25 @@ async function run() {
   const startupMs = Math.round(performance.now() - started)
   const readings = []
   for (let i = 0; i < 3; i++) {
+    const invalidLogin = scenario === 'api' && i > 0 && !entry.includes('/community-kids/')
+    const requestPath =
+      scenario === 'login' ? '/login' : invalidLogin ? '/api/auth/login' : '/api/healthz'
     const requestStart = performance.now()
-    const response = await fetch(`http://127.0.0.1:${port}/login`, {
+    const response = await fetch(`http://127.0.0.1:${port}${requestPath}`, {
       signal: AbortSignal.timeout(20000),
       redirect: 'manual',
       cache: 'no-store',
+      ...(invalidLogin
+        ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' }
+        : {}),
     })
     const headersMs = Math.round(performance.now() - requestStart)
     const html = await response.text()
-    assert.equal(response.status, 200)
-    const main = html.match(/<main[\s\S]*?<\/main>/)?.[0]
-    assert(main, 'Conferir o conteúdo da página de entrada, sem scripts do build.')
+    assert.equal(response.status, invalidLogin ? 400 : 200)
+    const main = scenario === 'login' ? html.match(/<main[\s\S]*?<\/main>/)?.[0] : html
+    assert(main, 'Conferir o conteúdo da resposta, sem scripts do build.')
     readings.push({
+      path: requestPath,
       status: response.status,
       headersMs,
       totalMs: Math.round(performance.now() - requestStart),
@@ -105,6 +113,7 @@ async function run() {
     JSON.stringify(
       {
         runtime: process.version,
+        scenario,
         startupMs,
         readings,
         initialMemory,
