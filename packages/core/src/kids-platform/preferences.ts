@@ -14,6 +14,12 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    * trancado nem liberado por ela. Ausente = ainda não respondeu.
    */
   priorBlocks: z.boolean().optional(),
+  /**
+   * A terceira resposta do Arquiteto (proposta visual de 11/12/2026, "O que você já criou até
+   * aqui?"): "Já escrevi código". Vem sempre junto de `priorBlocks: true` (quem escreveu código
+   * passa pelo começo dos blocos do mesmo jeito). Só muda o ponto de entrada sugerido.
+   */
+  priorCode: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>

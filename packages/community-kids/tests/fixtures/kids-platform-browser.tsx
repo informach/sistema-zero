@@ -3,6 +3,11 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
+import {
+  ArquitetoHome,
+  ParaRetomar,
+  ParaRetomarItem,
+} from '../../src/components/kids/arquiteto/arquiteto-home'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
@@ -23,6 +28,7 @@ import { PlatformPreferences } from '../../src/components/kids/platform-preferen
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
+import { arqCriacoes, arqGamification, arqLiga, arqTrilha } from './arquiteto-data'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack } from './learning-track'
 
@@ -76,11 +82,15 @@ function Fixture() {
         <PlatformSupports viewerId={viewerId} band={band} readOnly={false}>
           <FocusModeProvider viewerId={viewerId}>
             <div className="flex min-h-screen">
-              <AppSidebar user={user} gamification={null} presentationBand={band} />
+              <AppSidebar
+                user={band === 'arquiteto' ? { ...user, firstName: 'Bia' } : user}
+                gamification={band === 'arquiteto' ? arqGamification : null}
+                presentationBand={band}
+              />
               <div className="min-w-0 flex-1">
                 <MobileTopbar user={user} gamification={null} presentationBand={band} />
                 <main
-                  className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
+                  className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                   data-ready="true"
                 >
                   {location.pathname === '/criar' ? (
@@ -166,6 +176,89 @@ function Fixture() {
                     <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                   ) : location.pathname === '/perfil' ? (
                     <PlatformPreferences />
+                  ) : band === 'arquiteto' ? (
+                    <ArquitetoHome
+                      greetName="Bia"
+                      bandName="Arquiteto"
+                      model={homeModel({
+                        ...sources,
+                        courses:
+                          state === 'start'
+                            ? []
+                            : [
+                                {
+                                  ...homeCourse(3, 'aula-4'),
+                                  title: 'Curso 3 · Jogo de plataforma',
+                                  progress: { completedLessons: 3, totalLessons: 7 },
+                                },
+                              ],
+                        tracks: {
+                          band: { band: 'arquiteto' } as never,
+                          official: [arqTrilha()],
+                          challenges: {
+                            band: 'visionario',
+                            items: [],
+                          },
+                          free: [],
+                          review: [],
+                          allAges: [],
+                        } as never,
+                      })}
+                      creations={state === 'start' ? [] : arqCriacoes}
+                      gamification={state === 'start' ? null : arqGamification}
+                      semana={{
+                        xpSemana: 340,
+                        dias: [true, true, false, true, true, false, false],
+                        hoje: 4,
+                        mostrarDias: true,
+                      }}
+                      liga={arqLiga}
+                      rankingShown
+                      retomada={{
+                        aula: 'Duas soluções para o pulo',
+                        partes: [
+                          { titulo: 'Veja', estado: 'feito' },
+                          { titulo: 'Mude', estado: 'feito' },
+                          { titulo: 'Teste', estado: 'feito' },
+                          { titulo: 'Compare', estado: 'agora' },
+                          { titulo: 'Integre', estado: 'depois' },
+                          { titulo: 'Explique', estado: 'depois' },
+                          { titulo: 'Envie', estado: 'depois' },
+                        ],
+                        proxima: {
+                          titulo: 'Compare',
+                          objetivo:
+                            'Escolha o pulo que funciona nos três casos de teste e explique o critério.',
+                        },
+                      }}
+                      trilha={arqTrilha()}
+                      desafio={{
+                        ...arqTrilha().items[6]!,
+                        title: 'Inimigo que muda de comportamento',
+                        subtitle: 'Quando perder metade da vida, ele muda de estado',
+                        pedagogicalClassifications: [
+                          { ageBand: 'arquiteto', topic: 'Máquina de estados', status: 'reviewed' },
+                        ] as never,
+                      }}
+                      paraRetomar={
+                        <ParaRetomar>
+                          <ParaRetomarItem
+                            href="/estudio"
+                            tipo="teste"
+                            titulo='Caso "Teto baixo" falhou'
+                            detalhe="Pulo duplo · Estúdio · ontem"
+                          />
+                          <ParaRetomarItem
+                            href="/pensa"
+                            tipo="duvida"
+                            titulo="O pulo por tempo deixa subir em parede?"
+                            detalhe="Dúvida aberta · Mapa do jogo · Pensa"
+                          />
+                        </ParaRetomar>
+                      }
+                      viewerId={viewerId}
+                      jaProgramou={state === 'start' ? 'blocos' : undefined}
+                    />
                   ) : band === 'explorador' ? (
                     <ExploradorHome
                       greetName="Lia"

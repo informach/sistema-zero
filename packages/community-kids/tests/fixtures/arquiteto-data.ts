@@ -1,0 +1,88 @@
+import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
+import type { HomeCreation } from '../../src/lib/home-model'
+import type { GamificationMeView, LeagueMeView } from '../../src/lib/types'
+
+/** Os números do Arquiteto nas pranchas (P1): 12 dias, 2.480 XP e 380 moedas. */
+export const arqGamification = {
+  xp: 2480,
+  streak: {
+    current: 12,
+    longest: 12,
+    activeToday: true,
+    weekDays: [true, true, false, true, true, false, false],
+  },
+  coins: { balance: 380 },
+} as unknown as GamificationMeView
+
+export const arqLiga: LeagueMeView = {
+  tier: 'ouro',
+  weekKey: 'w:2026-12-07',
+  promotionCount: 4,
+  relegationCount: 3,
+  myPosition: 4,
+  entries: [
+    { userId: 'eu', name: 'Bia', weeklyXp: 340, isMe: true },
+  ] as unknown as LeagueMeView['entries'],
+}
+
+export const arqTrilha = (): LearnerTrackView => ({
+  id: '2f0edb77-053e-4ec2-9f9e-eb9d74a286a3',
+  name: 'Criação de Jogos · Arquiteto',
+  objective: 'Comparar e integrar soluções',
+  areaSlug: 'criacao-de-jogos',
+  ageBand: 'arquiteto',
+  goals: [],
+  done: 3,
+  total: 9,
+  items: [
+    ['Menu, partida e fim', true],
+    ['Pontos e vidas', true],
+    ['Inimigos com estados', true],
+    ['Jogo de plataforma', false],
+    ['Diálogo com escolhas', false],
+    ['Arena com placar', false],
+    ['Fases e níveis', false],
+    ['Salvar o progresso', false],
+    ['Projeto final', false],
+  ].map(([title, done], index) => ({
+    kind: 'course' as const,
+    id: `arq-${index}`,
+    slug: `arq-${index}`,
+    title: String(title),
+    subtitle:
+      index === 3
+        ? 'Primeira versão: um personagem que corre, pula e chega ao fim de uma fase.'
+        : index === 4
+          ? 'Primeira versão: uma conversa com duas escolhas e dois finais diferentes.'
+          : index === 5
+            ? 'Primeira versão: coletar itens, somar pontos e mostrar um recorde.'
+            : null,
+    coverImageUrl: null,
+    ageBand: 'arquiteto' as const,
+    done: Boolean(done),
+    lessons: { done: done ? 7 : 0, total: 7 },
+    activity: null,
+    pedagogicalClassifications: [
+      {
+        ageBand: 'arquiteto' as const,
+        topic: ['Movimento e geometria', 'Árvores e grafos', 'Listas'][index % 3] ?? 'Listas',
+        status: 'reviewed' as const,
+      },
+    ] as unknown as LearnerTrackView['items'][number]['pedagogicalClassifications'],
+  })),
+})
+
+export const arqCriacoes: HomeCreation[] = [
+  ['Pulo duplo · versão 5', 'estudio-completo'],
+  ['Herói em 4 quadros', 'pinta'],
+  ['Torre da fase 2', 'molda'],
+  ['Mapa do jogo', 'pensa'],
+].map(([title, tool], index) => ({
+  kind: 'creation',
+  title: String(title),
+  href: `/criacao-${index}`,
+  description: null,
+  coverImageUrl: null,
+  updatedAt: `2026-12-1${index}T12:00:00Z`,
+  tool: tool as HomeCreation['tool'],
+}))

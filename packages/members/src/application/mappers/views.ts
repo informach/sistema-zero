@@ -943,6 +943,8 @@ export interface LessonDetailView {
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     /** A VISTA do critério: os objetivos sem a regra (`sectionCompletionView`). */
     completion?: SectionCompletionView
   })[]

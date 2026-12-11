@@ -1779,6 +1779,8 @@ export interface LessonDetailView {
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     completion?: SectionCompletionView | SectionCompletion
   })[]
   /** Presentation of an unconfigured lesson; completion still uses its original gates. */

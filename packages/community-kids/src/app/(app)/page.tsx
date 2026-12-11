@@ -3,6 +3,12 @@ import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { Suspense } from 'react'
+import {
+  type ArqRetomada,
+  type ArqSemana,
+  ArquitetoHome,
+} from '@/components/kids/arquiteto/arquiteto-home'
+import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { CourseCard } from '@/components/kids/course-card'
@@ -21,7 +27,8 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
-import { bandVisual } from '@/lib/band-visual'
+import { bandName, challengeGroups, mainTrack } from '@/lib/band-tracks'
+import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
@@ -89,6 +96,36 @@ async function partesDaRetomada(href: string | undefined) {
   return lesson?.status === 200 ? partesDaAula(lesson.body?.sectionProgress) : []
 }
 
+/**
+ * A aula de retomada do Arquiteto: o nome, as partes e a parte de agora com o objetivo que a
+ * autora escreveu ("Próxima parte: Compare. Escolha o pulo..."). Best-effort: sem a leitura, o
+ * herói mostra o curso.
+ */
+async function retomadaDaAula(href: string | undefined): Promise<ArqRetomada> {
+  const vazia: ArqRetomada = { aula: null, partes: [], proxima: null }
+  const match = href?.match(/^\/cursos\/([^/?#]+)\/aulas\/([^/?#]+)/)
+  if (!match) return vazia
+  const lesson = await shell.gateway
+    .gatewayFetchReadonly<{
+      title?: string
+      sections?: Array<{ id: string; title: string; objective?: string }>
+      sectionProgress?: Parameters<typeof partesDaAula>[0]
+    }>(`/members/courses/${match[1]}/lessons/${match[2]}`, {
+      timeoutMs: 1500,
+      query: { audience: 'kids' },
+    })
+    .catch(() => null)
+  if (lesson?.status !== 200 || !lesson.body) return vazia
+  const progress = lesson.body.sectionProgress
+  const agora = progress?.sections.find((secao) => secao.status !== 'completed') ?? null
+  const secao = agora ? lesson.body.sections?.find((item) => item.id === agora.id) : null
+  return {
+    aula: lesson.body.title ?? null,
+    partes: partesDaAula(progress),
+    proxima: agora ? { titulo: agora.title, objetivo: secao?.objective ?? null } : null,
+  }
+}
+
 async function PersonalBandChip({
   band,
 }: {
@@ -119,10 +156,11 @@ export default async function HomePage() {
   const band = platform.presentationBand
   const visual = bandVisual(band)
   const presentation = kidsPlatformPresentation(band)
+  const arquiteto = bandTheme(band) === 'arquiteto'
   const model = homeModel(
     learning.sources,
     learning.preference?.goal,
-    visual === 'explorador' && learning.preference?.priorBlocks === true,
+    (visual === 'explorador' || arquiteto) && learning.preference?.priorBlocks === true,
   )
   const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
   const courses = learning.collection?.viewMode === 'study' ? learning.collection.courses : []
@@ -158,7 +196,26 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
-        {visual === 'explorador' ? (
+        {arquiteto ? (
+          <ArquitetoInicio
+            greetName={greetName}
+            model={model}
+            creations={learning.sources.creations
+              .flatMap((read) => read.items)
+              .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
+            liveSlot={liveToday ? <LiveTodayCard live={liveToday} /> : null}
+            trilha={tracks ? mainTrack(tracks) : null}
+            desafio={
+              tracks
+                ? (challengeGroups(tracks)
+                    .flatMap((group) => group.items)
+                    .find((item) => !item.done) ?? null)
+                : null
+            }
+            viewerId={user?.id ?? null}
+            jaProgramou={jaProgramouDe(learning.preference)}
+          />
+        ) : visual === 'explorador' ? (
           <ExploradorInicio
             greetName={greetName}
             model={model}
@@ -217,7 +274,7 @@ export default async function HomePage() {
           </details>
         ) : null}
       </KidsBand>
-      {tracks && !visual && model.state !== 'start' ? (
+      {tracks && !visual && !arquiteto && model.state !== 'start' ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
           <CurrentTrackCard view={tracks} catalog={null} withReward={false} />
           <ChallengeInviteCard view={tracks} />
@@ -287,6 +344,44 @@ async function ExploradorInicio(
       missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
       liga={league?.status === 200 ? league.body : null}
       rankingShown={rankingShownFor(g)}
+    />
+  )
+}
+
+/** O Início do Arquiteto com a semana, a liga e a aula de retomada (lidas aqui, best-effort). */
+async function ArquitetoInicio(
+  props: Omit<
+    Parameters<typeof ArquitetoHome>[0],
+    'bandName' | 'gamification' | 'semana' | 'liga' | 'rankingShown' | 'retomada'
+  >,
+) {
+  const [gamification, league, catalog, retomada] = await Promise.all([
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getLeagueReadonly().catch(() => null),
+    ageBandsReadonly().catch(() => null),
+    props.model.primary?.kind === 'course'
+      ? retomadaDaAula(props.model.primary.href)
+      : Promise.resolve<ArqRetomada>({ aula: null, partes: [], proxima: null }),
+  ])
+  const g = gamification?.status === 200 ? (gamification.body ?? null) : null
+  const liga = league?.status === 200 ? (league.body ?? null) : null
+  const semana: ArqSemana | null = g
+    ? {
+        xpSemana: liga?.entries.find((entry) => entry.isMe)?.weeklyXp ?? null,
+        dias: g.streak.weekDays,
+        hoje: hojeNaSemana(),
+        mostrarDias: parentShowsStreak(g),
+      }
+    : null
+  return (
+    <ArquitetoHome
+      {...props}
+      bandName={bandName('arquiteto', catalog)}
+      gamification={g}
+      semana={semana}
+      liga={liga}
+      rankingShown={rankingShownFor(g)}
+      retomada={retomada}
     />
   )
 }

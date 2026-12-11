@@ -394,6 +394,16 @@ describe('section gates across HTTP and persistence', () => {
       'A verificação desta seção precisa ser configurada pelo professor.',
     )
   })
+  test('o objetivo escrito de cada parte chega a quem aprende, e o vazio não vai', async () => {
+    const ctx = setup()
+    const [first, second] = ctx.sections
+    if (!first || !second) throw new Error('Missing sections')
+    first.objective = '  Escolha o pulo que funciona nos três casos de teste.  '
+    second.objective = ''
+    const view = await json(ctx.read())
+    expect(view.sections[0].objective).toBe('Escolha o pulo que funciona nos três casos de teste.')
+    expect('objective' in view.sections[1]).toBe(false)
+  })
   test('hides future content and refuses navigation, draft saves and attempts there', async () => {
     const ctx = setup()
     const view = await json(ctx.read())

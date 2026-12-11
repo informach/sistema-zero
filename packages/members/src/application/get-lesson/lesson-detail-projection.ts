@@ -162,9 +162,12 @@ export function decorateLessonDetailView(input: {
       accessible ? view.blocks.filter((b) => accessible.has(b.id)) : view.blocks,
     ),
     sections: structure.sections.map(
-      ({ id, title, blockIds, workspaceBlockId, externalTool, completion }) => ({
+      ({ id, title, objective, blockIds, workspaceBlockId, externalTool, completion }) => ({
         id,
         title,
+        // O objetivo é a frase que a autora escreveu para quem aprende: o Início do Arquiteto
+        // mostra o da próxima parte ("Próxima parte: Compare. Escolha o pulo...").
+        ...(objective.trim() ? { objective: objective.trim() } : {}),
         blockIds: !privileged && sectionState(id)?.status === 'locked' ? [] : blockIds,
         workspaceBlockId:
           !privileged && sectionState(id)?.status === 'locked' ? null : workspaceBlockId,

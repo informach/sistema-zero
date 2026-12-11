@@ -18,7 +18,11 @@ import { cn } from '@/lib/cn'
  *  - `explorador` (rodapé do menu do Explorador, proposta visual de 11/12/2026): o item com o
  *    ladrilho, do tamanho dos itens do menu, e o número num selo vermelho.
  */
-export function RecadosBell({ variant = 'bell' }: { variant?: 'bell' | 'pill' | 'explorador' }) {
+export function RecadosBell({
+  variant = 'bell',
+}: {
+  variant?: 'bell' | 'pill' | 'explorador' | 'arquiteto'
+}) {
   const pathname = usePathname()
   const count = useTeacherUnread(pathname)
   const active = pathname === '/recados' || pathname.startsWith('/recados/')
@@ -30,6 +34,35 @@ export function RecadosBell({ variant = 'bell' }: { variant?: 'bell' | 'pill' | 
       : count === 1
         ? '1 recado novo da equipe'
         : `${count} recados novos da equipe`
+
+  if (variant === 'arquiteto') {
+    return (
+      <Link
+        href="/recados"
+        prefetch={false}
+        aria-current={active ? 'page' : undefined}
+        className="aq-menu-item"
+      >
+        <span className="aq-tile" style={{ '--aq-cor': '#2a3656' } as CSSProperties}>
+          <Mail className="size-[1.125rem]" strokeWidth={2} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1 truncate">
+          Recados
+          {count > 0 ? (
+            <span className="sr-only">{count === 1 ? ', 1 novo' : `, ${count} novos`}</span>
+          ) : null}
+        </span>
+        {count > 0 ? (
+          <span
+            aria-hidden="true"
+            className="grid h-6 min-w-6 place-items-center rounded-full bg-(--sz-hot) px-1.5 font-black text-(--sz-hot-fg) text-xs"
+          >
+            {countLabel}
+          </span>
+        ) : null}
+      </Link>
+    )
+  }
 
   if (variant === 'explorador') {
     return (
