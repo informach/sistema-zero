@@ -2,7 +2,7 @@
 // 25/11/2026): curso pago normal, com 6 meses de acesso (27/11/2026; antes, 1 ano). A página pública `/kids/vilao-em-aliado` é a página de
 // venda dele (o mesmo corpo de `/kids/vilao-em-aliado/oferta`); o presente sai pelos links de
 // campanha e de embaixador, que abrem a página no modo presente (`?presente=`). Quem assiste é o
-// adulto, na área dos pais do app Kids.
+// adulto, no Sistema Zero Família (Aprender, prateleira Para pais).
 //
 // Oferta no catálogo: a principal do produto (marcada no Admin) (a oferta de 6 meses, R$ 27, do curso
 // `transformando-o-vilao-em-aliado`). Registrado por último: a landing `/kids` segue abrindo o
@@ -34,17 +34,17 @@ const GUIA_LANDING: FunnelLanding = {
 const GUIA_CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do guia',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece na área dos pais, em Cursos para pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece no Sistema Zero Família, em Aprender, na prateleira Para pais.',
   ],
 }
 
 const GUIA_OBRIGADO: FunnelObrigado = {
   titulo: 'Seu guia está confirmado.',
-  intro: 'O próximo passo é abrir a primeira aula na área dos pais.',
+  intro: 'O próximo passo é abrir a primeira aula no Sistema Zero Família.',
   acesso:
-    'Se já tem conta no Sistema Zero Kids, entre como responsável com seu acesso habitual. No primeiro acesso, siga as instruções enviadas ao e-mail da compra para criar a senha.',
+    'Entre com o e-mail da compra. Um código de acesso chega nesse e-mail, e não é preciso criar senha nem cadastrar criança. Se você já tem conta no Sistema Zero, use o mesmo e-mail.',
   passosTitulo: 'Os primeiros passos',
-  botao: 'Entrar na área dos pais →',
+  botao: 'Entrar no Sistema Zero Família →',
   entrega: [
     'Transformando o vilão em aliado: 7 aulas curtas em vídeo.',
     'Apostila para consultar e certificado no final.',
@@ -55,11 +55,11 @@ const GUIA_OBRIGADO: FunnelObrigado = {
     {
       titulo: 'Entre com o e-mail da compra',
       texto:
-        'No primeiro acesso, siga as instruções para criar sua senha. Confira também a caixa de spam.',
+        'Na entrada, escolha Com código no e-mail, digite o e-mail da compra e toque em Enviar código. O código chega em alguns segundos. Confira também a caixa de spam.',
     },
     {
-      titulo: 'Abra Cursos para pais',
-      texto: 'Na área dos pais, o guia aparece no menu Cursos para pais.',
+      titulo: 'Abra Aprender',
+      texto: 'O guia fica em Aprender, na prateleira Para pais.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -76,6 +76,7 @@ export const VILAO_EM_ALIADO: FunnelDef = {
   basePath: '/kids/vilao-em-aliado',
   productName: 'Transformando o vilão em aliado',
   productSku: 'transformando-o-vilao-em-aliado',
+  parentsCourseSlug: 'transformando-o-vilao-em-aliado',
   apelido: 'guia',
   imagesBase: '/img/transformando-o-vilao-em-aliado',
   checkoutImage: 'vilao-em-aliado.webp',
@@ -96,7 +97,7 @@ export const VILAO_EM_ALIADO: FunnelDef = {
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: ['transformando-o-vilao-em-aliado'],
-  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-11-27' },
+  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-10' },
   content: {
     copy: GUIA_PRODUTO,
     landing: GUIA_LANDING,

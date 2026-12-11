@@ -309,7 +309,7 @@ export const PAGINA_9A17 = {
       visual: {
         image: {
           src: '/img/kids-aprender-criando/area-dos-pais-conversa.webp',
-          alt: 'Área dos pais com sugestões de perguntas para conversar sobre uma criação.',
+          alt: 'Para conversar sobre uma criação: perguntas sugeridas no Progresso de um filho, no Sistema Zero Família.',
           width: 1092,
           height: 288,
         },

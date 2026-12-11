@@ -184,7 +184,8 @@ const divider = `<hr class="dvd" style="border:0;border-top:1px solid ${BORDER};
 
 // ── Acesso infantil por aparelho (10/10/2026) ─────────────────────────────────
 // A criança entra pelo próprio perfil num computador que o responsável autorizou
-// na Área dos pais. Os rótulos em negrito são os da tela (community-kids:
+// em Minha família, no Sistema Zero Família. Os rótulos em negrito são os da tela do Família, e a
+// criança digita o código do Família em "Eu sou criador(a)" no Kids (antes, community-kids:
 // `app/(auth)/login/page.tsx`, `app/pais/parents-client.tsx`,
 // `app/pais/_components/child-card.tsx` e `components/kids/study-device-manager.tsx`).
 // A conta pode nascer sem perfil, por isso "Adicionar criança" vem antes de
@@ -193,8 +194,8 @@ const divider = `<hr class="dvd" style="border:0;border-top:1px solid ${BORDER};
 
 /** Preparação do computador, em texto puro (WhatsApp) e em HTML (e-mail). */
 const DEVICE_SETUP = {
-  text: 'Depois de entrar como responsável, clique em Adicionar criança. Se a criança já tem perfil, clique em Acesso nos aparelhos no cartão dela. Na página da criança, clique em Autorizar aparelho e prepare o computador em que seu filho vai usar a plataforma, pelo prazo que você escolher. Nesse computador, se aparecer Quem vai entrar?, ele clica em Eu sou criador(a) e entra no próprio perfil, sem a sua senha e sem o código do seu e-mail.',
-  html: 'Depois de entrar como responsável, clique em <strong>Adicionar criança</strong>. Se a criança já tem perfil, clique em <strong>Acesso nos aparelhos</strong> no cartão dela. Na página da criança, clique em <strong>Autorizar aparelho</strong> e prepare o computador em que seu filho vai usar a plataforma, pelo prazo que você escolher. Nesse computador, se aparecer <strong>Quem vai entrar?</strong>, ele clica em <strong>Eu sou criador(a)</strong> e entra no próprio perfil, sem a sua senha e sem o código do seu e-mail.',
+  text: 'Depois de entrar, abra Minha família e clique em Adicionar filho(a). Se a criança já tem perfil, clique em Acesso nos aparelhos no cartão dela. Na página da criança, clique em Autorizar aparelho e escolha o prazo. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
+  html: 'Depois de entrar, abra <strong>Minha família</strong> e clique em <strong>Adicionar filho(a)</strong>. Se a criança já tem perfil, clique em <strong>Acesso nos aparelhos</strong> no cartão dela. Na página da criança, clique em <strong>Autorizar aparelho</strong> e escolha o prazo. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em <strong>Eu sou criador(a)</strong> e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
 }
 
 /** Conta que já existia: a autorização feita antes continua valendo. */
@@ -225,8 +226,8 @@ export const seeds = [
       : 'Olá, {{nome}}! Há um novo acesso liberado para sua família.'
     const instruction = (where: 'botão' | 'link') =>
       first
-        ? `Crie sua senha pelo ${where} abaixo e entre na Área dos pais.`
-        : 'Entre na Área dos pais com o código enviado ao seu e-mail ou com sua senha.'
+        ? `Crie sua senha pelo ${where} abaixo e entre no Sistema Zero Família.`
+        : 'Entre no Sistema Zero Família com o código enviado ao seu e-mail ou com sua senha.'
     return [
       {
         key,
@@ -239,7 +240,7 @@ export const seeds = [
         body: emailLayout({
           preheader: first
             ? 'Crie sua senha e prepare o computador para seu filho entrar pelo próprio perfil.'
-            : 'O novo acesso já está na sua conta. Confira o computador do seu filho na Área dos pais.',
+            : 'O novo acesso já está na sua conta. Confira o computador do seu filho em Minha família.',
           title: first
             ? 'Compra confirmada! Falta preparar o acesso'
             : 'Há um novo acesso na sua conta',
@@ -248,7 +249,7 @@ export const seeds = [
             p(instruction('botão')),
             p(DEVICE_SETUP.html),
             ...(first ? [] : [p(DEVICE_ALREADY_READY)]),
-            ctaButton(first ? 'Criar senha da área dos pais' : 'Abrir a área dos pais', '{{link}}'),
+            ctaButton(first ? 'Criar senha e entrar' : 'Abrir Minha família', '{{link}}'),
             divider,
             small(
               'Cada criança e cada computador têm uma autorização própria. Você escolhe o prazo e pode encerrar o acesso quando precisar.',
@@ -292,20 +293,20 @@ export const seeds = [
     variables: ['nome', 'link'],
     body: emailLayout({
       preheader:
-        'Prepare o computador uma vez na Área dos pais. Perfis, criações e progresso continuam guardados.',
+        'Prepare o computador uma vez em Minha família, no Sistema Zero Família. Perfis, criações e progresso continuam guardados.',
       title: 'A entrada das crianças mudou',
       content: [
         p(
           'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
         ),
         p(
-          'Para isso, você prepara o computador dele uma vez. Entre como responsável e, na <strong>Área dos pais</strong>, clique em <strong>Acesso nos aparelhos</strong> no cartão da criança. Na página dela, clique em <strong>Autorizar aparelho</strong> e escolha o prazo. Se estiver no celular, escolha <strong>Em outro aparelho</strong> e passe o código para a criança digitar no computador dela.',
+          'Para isso, você prepara o computador dele uma vez. Entre no Sistema Zero Família e, em <strong>Minha família</strong>, clique em <strong>Acesso nos aparelhos</strong> no cartão da criança. Na página dela, clique em <strong>Autorizar aparelho</strong> e escolha o prazo. O Família mostra um código para a criança digitar no computador dela.',
         ),
         p(
-          'Nesse computador, se aparecer <strong>Quem vai entrar?</strong>, a criança clica em <strong>Eu sou criador(a)</strong> e escolhe o próprio perfil. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
+          'Nesse computador, a criança abre o Sistema Zero Kids, clica em <strong>Eu sou criador(a)</strong> e digita o código. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
         ),
         p('Os perfis, as criações e o progresso continuam guardados. Ninguém precisa recomeçar.'),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir Minha família', '{{link}}'),
         divider,
         small(
           'Por segurança, quem já estava com a plataforma aberta vai precisar entrar de novo uma vez.',
@@ -324,9 +325,50 @@ export const seeds = [
     variables: ['nome', 'link'],
     body: [
       'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
-      'Você prepara o computador dele uma vez: entre como responsável pelo link abaixo, clique em Acesso nos aparelhos no cartão da criança e, na página dela, em Autorizar aparelho. Se estiver no celular, escolha Em outro aparelho e passe o código para a criança digitar no computador dela.',
+      'Você prepara o computador dele uma vez: entre no Sistema Zero Família pelo link abaixo, clique em Acesso nos aparelhos no cartão da criança, em Minha família, e, na página dela, em Autorizar aparelho. O Família mostra um código para a criança digitar no computador dela.',
       '{{link}}',
-      'Nesse computador, se aparecer Quem vai entrar?, a criança clica em Eu sou criador(a) e escolhe o próprio perfil. Os perfis, as criações e o progresso continuam guardados.',
+      'Nesse computador, a criança abre o Sistema Zero Kids, clica em Eu sou criador(a) e digita o código. Os perfis, as criações e o progresso continuam guardados.',
+    ].join('\n\n'),
+  },
+  // Compra de curso PARA PAIS (10/12/2026): quem compra assiste no próprio Família (Para pais), sem
+  // criança nem aparelho, e entra com o código do e-mail. Novo ou recorrente, sem link de senha.
+  // `link` = `<familia>/login?next=/cursos/<slug>` (com sessão, abre direto o curso). A entrada do
+  // Família abre na senha: o texto manda escolher "Com código no e-mail" (rótulo real da tela).
+  {
+    key: 'parents-course-access',
+    channel: 'email' as const,
+    name: 'Curso para pais liberado (e-mail)',
+    subject: '{{nome}}, seu curso já está liberado',
+    variables: ['nome', 'curso', 'link'],
+    body: emailLayout({
+      preheader: 'Entre com o código que chega no seu e-mail e assista à primeira aula.',
+      title: 'Compra confirmada! Seu curso está liberado',
+      content: [
+        p(
+          'Olá, {{nome}}! Sua compra foi confirmada e o curso <strong>{{curso}}</strong> já está na sua conta, em Aprender, na prateleira Para pais.',
+        ),
+        p(
+          'Para assistir, toque no botão abaixo e escolha <strong>Com código no e-mail</strong>. Digite o e-mail desta compra e toque em <strong>Enviar código</strong>: um código de 6 números chega neste e-mail em alguns segundos. Digite o código e toque em <strong>Entrar</strong>. O curso abre logo em seguida.',
+        ),
+        p('Você não precisa criar senha nem cadastrar criança para assistir.'),
+        ctaButton('Assistir ao curso', '{{link}}'),
+        divider,
+        small('Não achou o código? Confira também as pastas Spam e Promoções.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque uma compra foi realizada com este endereço.',
+    }),
+  },
+  {
+    key: 'parents-course-access',
+    channel: 'whatsapp' as const,
+    name: 'Curso para pais liberado (WhatsApp)',
+    variables: ['nome', 'curso', 'link'],
+    body: [
+      'Olá, {{nome}}! Sua compra foi confirmada e o curso {{curso}} já está liberado na sua conta, em Aprender, na prateleira Para pais.',
+      'Para assistir, abra o link abaixo e escolha Com código no e-mail. Digite o e-mail da compra, toque em Enviar código, digite o código de 6 números que chega no seu e-mail e toque em Entrar.',
+      '{{link}}',
+      'Você não precisa criar senha nem cadastrar criança para assistir.',
     ].join('\n\n'),
   },
   {
@@ -530,7 +572,7 @@ export const seeds = [
         ctaButton('Ver o acompanhamento', '{{link}}'),
         divider,
         small(
-          'Para deixar de receber este resumo semanal, desligue <strong>Receber o resumo da semana por e-mail</strong> em <strong>Acompanhamento</strong>, na Área dos pais.',
+          'Para deixar de receber este resumo semanal, desligue <strong>Receber o resumo da semana por e-mail</strong> na aba <strong>Progresso</strong> da página do seu filho, em <strong>Minha família</strong>.',
         ),
       ].join('\n'),
       footerNote:
@@ -617,9 +659,9 @@ export const seeds = [
       content: [
         p('Olá, {{nome}}! A conta já está pronta, mas a primeira etapa ainda não foi iniciada.'),
         p(
-          'Entre na <strong>Área dos pais</strong> e prepare o computador da criança em <strong>Acesso nos aparelhos</strong>. No computador autorizado, ela escolhe o próprio perfil e abre a introdução para conhecer A Chave do Farol jogando. Depois vêm as três etapas de montagem. Vocês podem pausar e continuar dentro do prazo de acesso; não precisam fazer tudo no mesmo dia.',
+          'Entre no Sistema Zero Família e, em <strong>Minha família</strong>, prepare o computador da criança em <strong>Acesso nos aparelhos</strong>. No computador autorizado, ela escolhe o próprio perfil e abre a introdução para conhecer A Chave do Farol jogando. Depois vêm as três etapas de montagem. Vocês podem pausar e continuar dentro do prazo de acesso; não precisam fazer tudo no mesmo dia.',
         ),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir Minha família', '{{link}}'),
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque tem acesso ativo ao Desafio do Primeiro Jogo.',
@@ -659,7 +701,7 @@ export const seeds = [
           'Olá, {{nome}}! O acesso ao Desafio do Primeiro Jogo termina em <strong>{{data}}</strong>.',
         ),
         p(
-          'Falta uma semana. Em <strong>Acompanhamento</strong>, na Área dos pais, veja onde a criança parou. No computador autorizado, ela entra pelo próprio perfil e segue para a próxima etapa possível, sem precisar recomeçar.',
+          'Falta uma semana. Na aba <strong>Progresso</strong> da página da criança, em <strong>Minha família</strong>, veja onde ela parou. No computador autorizado, ela entra pelo próprio perfil e segue para a próxima etapa possível, sem recomeçar.',
         ),
         ctaButton('Ver onde a criança parou', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -684,9 +726,9 @@ export const seeds = [
           'Se o jogo ainda não ficou pronto, tudo bem: retomem agora e avancem até o próximo marco possível. No computador autorizado, a criança entra pelo próprio perfil e continua de onde parou. O projeto e o progresso continuam guardados na conta.',
         ),
         p(
-          'Se o acesso do computador tiver vencido, renove o prazo em <strong>Acesso nos aparelhos</strong>, na Área dos pais.',
+          'Se o acesso do computador tiver vencido, renove o prazo em <strong>Acesso nos aparelhos</strong>, em <strong>Minha família</strong>.',
         ),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir Minha família', '{{link}}'),
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote:
@@ -1330,14 +1372,14 @@ export const seeds = [
     key: 'course-not-started-vilao-em-aliado',
     channel: 'email' as const,
     name: 'Guia dos pais: ainda não começou (e-mail)',
-    subject: '{{nome}}, a primeira aula do guia já está na área dos pais',
+    subject: '{{nome}}, a primeira aula do guia já está no Sistema Zero Família',
     variables: ['nome', 'link'],
     body: emailLayout({
       preheader: 'As aulas são curtas e dá para assistir no celular ou no computador.',
       title: 'A primeira aula do guia',
       content: [
         p(
-          'Olá, {{nome}}. O guia <strong>Transformando o vilão em aliado</strong> está liberado na sua conta, em Cursos para pais.',
+          'Olá, {{nome}}. O guia <strong>Transformando o vilão em aliado</strong> está liberado na sua conta, em Aprender, na prateleira Para pais.',
         ),
         p(
           'Na primeira aula, a Helena mostra como a tela que hoje vira briga em casa pode ajudar o seu filho a planejar, seguir um passo a passo e lidar com o erro. As aulas são curtas, e dá para assistir no celular ou no computador.',
@@ -1359,7 +1401,7 @@ export const seeds = [
       title: 'O guia continua de onde você parou',
       content: [
         p(
-          'Olá, {{nome}}. Você começou o guia <strong>Transformando o vilão em aliado</strong>, e ele continua na área dos pais, de onde você parou.',
+          'Olá, {{nome}}. Você começou o guia <strong>Transformando o vilão em aliado</strong>, e ele continua no Sistema Zero Família, de onde você parou.',
         ),
         p(
           'Cada aula traz uma ideia para levar para a rotina com o seu filho. As aulas são curtas, e a apostila ajuda a lembrar o que você já viu.',
@@ -1384,7 +1426,7 @@ export const seeds = [
           'Olá, {{nome}}. Você concluiu o guia <strong>Transformando o vilão em aliado</strong>. Parabéns por ter chegado até o fim.',
         ),
         p(
-          'As aulas e a apostila continuam na área dos pais para você rever, e o certificado fica na última aula.',
+          'As aulas e a apostila continuam no Sistema Zero Família para você rever, e o certificado fica na última aula.',
         ),
         ctaButton('Abrir o guia', '{{link}}'),
         p(
@@ -1402,14 +1444,14 @@ export const seeds = [
     key: 'course-not-started-autismo-frustracoes',
     channel: 'email' as const,
     name: 'Curso da Vivianne: ainda não começou (e-mail)',
-    subject: '{{nome}}, a primeira aula com a Vivianne já está na área dos pais',
+    subject: '{{nome}}, a primeira aula com a Vivianne já está no Sistema Zero Família',
     variables: ['nome', 'link'],
     body: emailLayout({
       preheader: 'São 5 aulas curtas, para assistir no celular ou no computador.',
       title: 'A primeira aula do curso',
       content: [
         p(
-          'Olá, {{nome}}. O curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong> está liberado na sua conta, em Cursos para pais.',
+          'Olá, {{nome}}. O curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong> está liberado na sua conta, em Aprender, na prateleira Para pais.',
         ),
         p(
           'Na primeira aula, a psicóloga Vivianne Lima parte de uma cena conhecida, a hora de parar uma brincadeira, para mostrar o que a crise pode estar dizendo. As aulas são curtas, e dá para assistir no celular ou no computador.',
@@ -1431,7 +1473,7 @@ export const seeds = [
       title: 'O curso continua de onde você parou',
       content: [
         p(
-          'Olá, {{nome}}. Você começou o curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong>, e ele continua na área dos pais, de onde você parou.',
+          'Olá, {{nome}}. Você começou o curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong>, e ele continua no Sistema Zero Família, de onde você parou.',
         ),
         p(
           'As próximas aulas seguem o caminho de antes, durante e depois de uma crise, com exemplos do dia a dia. A apostila ajuda a lembrar o que você já viu.',
@@ -1456,7 +1498,7 @@ export const seeds = [
           'Olá, {{nome}}. Você concluiu o curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong>. Parabéns por ter chegado até o fim.',
         ),
         p(
-          'As aulas e a apostila continuam na área dos pais para você rever quando precisar, e o certificado fica na última aula.',
+          'As aulas e a apostila continuam no Sistema Zero Família para você rever quando precisar, e o certificado fica na última aula.',
         ),
         ctaButton('Abrir o curso', '{{link}}'),
         p(
@@ -1472,17 +1514,17 @@ export const seeds = [
     key: 'course-not-started-pais',
     channel: 'email' as const,
     name: 'Curso para pais: ainda não começou (e-mail)',
-    subject: '{{nome}}, o curso {{curso}} está na área dos pais',
+    subject: '{{nome}}, o curso {{curso}} está no Sistema Zero Família',
     variables: ['nome', 'curso', 'link'],
     body: emailLayout({
-      preheader: 'As aulas ficam na área dos pais, para você assistir no seu ritmo.',
-      title: 'O curso está na área dos pais',
+      preheader: 'As aulas ficam no Sistema Zero Família, para você assistir no seu ritmo.',
+      title: 'O curso está no Sistema Zero Família',
       content: [
         p(
-          'Olá, {{nome}}. O curso <strong>{{curso}}</strong> está liberado na sua conta, em Cursos para pais.',
+          'Olá, {{nome}}. O curso <strong>{{curso}}</strong> está liberado na sua conta, em Aprender, na prateleira Para pais.',
         ),
         p(
-          'As aulas ficam na área dos pais, e você assiste no seu ritmo, no celular ou no computador.',
+          'As aulas ficam no Sistema Zero Família, e você assiste no seu ritmo, no celular ou no computador.',
         ),
         ctaButton('Assistir à primeira aula', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -1497,11 +1539,11 @@ export const seeds = [
     subject: '{{nome}}, o curso {{curso}} continua de onde você parou',
     variables: ['nome', 'curso', 'link'],
     body: emailLayout({
-      preheader: 'As aulas continuam na área dos pais.',
+      preheader: 'As aulas continuam no Sistema Zero Família.',
       title: 'O curso continua de onde você parou',
       content: [
         p(
-          'Olá, {{nome}}. Você começou o curso <strong>{{curso}}</strong>, e ele continua na área dos pais, de onde você parou.',
+          'Olá, {{nome}}. Você começou o curso <strong>{{curso}}</strong>, e ele continua no Sistema Zero Família, de onde você parou.',
         ),
         ctaButton('Continuar o curso', '{{link}}'),
         fallbackLink('{{link}}'),
@@ -1522,7 +1564,7 @@ export const seeds = [
         p(
           'Olá, {{nome}}. Você concluiu o curso <strong>{{curso}}</strong>. Parabéns por ter chegado até o fim.',
         ),
-        p('As aulas continuam na área dos pais para você rever.'),
+        p('As aulas continuam no Sistema Zero Família para você rever.'),
         ctaButton('Abrir o curso', '{{link}}'),
         p(
           'Para o seu filho criar jogos com orientação, a Comunidade dos Criadores reúne cursos, o Estúdio e o Mural, para crianças de 5 a 17 anos.',
@@ -1834,9 +1876,9 @@ export const seeds = [
         p(
           'O curso indicado por <strong>{{indicador}}</strong> já está liberado na sua conta do <strong>Sistema Zero</strong>.',
         ),
-        p('Primeiro, crie a sua senha pelo botão abaixo e entre na Área dos pais.'),
+        p('Primeiro, crie a sua senha pelo botão abaixo e entre no Sistema Zero Família.'),
         p(DEVICE_SETUP.html),
-        ctaButton('Criar senha da área dos pais', '{{link}}'),
+        ctaButton('Criar senha e entrar', '{{link}}'),
         p('Depois, seu filho já pode abrir o curso no computador e começar.'),
         divider,
         small(
@@ -1892,7 +1934,7 @@ export const seeds = [
         ),
         p(DEVICE_SETUP.html),
         p(DEVICE_ALREADY_READY),
-        ctaButton('Abrir a área dos pais', '{{link}}'),
+        ctaButton('Abrir o Sistema Zero Família', '{{link}}'),
         divider,
         fallbackLink('{{link}}'),
       ].join('\n'),

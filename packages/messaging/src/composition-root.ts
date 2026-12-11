@@ -163,6 +163,8 @@ export function createApplication(env: Env): Application {
         Math.ceil((env.EMAIL_RATE_PER_SEC * env.SEND_POLL_INTERVAL_MS) / 1000),
       ),
       whatsappBatchSize: env.SEND_BATCH_SIZE,
+      // 24 h: depois disso a mensagem de WhatsApp (boas-vindas, link de senha) já perdeu o sentido.
+      whatsappMaxQueueAgeMs: 24 * 60 * 60 * 1000,
       laneLeaseMs: env.WA_LANE_LEASE_MS,
       claimLeaseMs: env.SEND_CLAIM_LEASE_MS,
       pacing: {

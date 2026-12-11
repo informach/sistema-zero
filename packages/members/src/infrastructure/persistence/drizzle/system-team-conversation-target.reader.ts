@@ -18,6 +18,7 @@ import {
   lessons,
   studioSubmissions,
 } from './schema'
+import { isSchoolOwnedHelpConversation } from './school-owned-help-conversation'
 import { withSystemTeamConversationPurpose } from './system-team-conversation-context'
 
 type Conversation = typeof learningConversations.$inferSelect
@@ -159,6 +160,8 @@ export class DrizzleSystemTeamConversationTargetReader
   ) {
     const unavailable = () => new ContentNotFoundError('Conversa não encontrada.')
     if (row.scopeKey !== 'profile') throw unavailable()
+    // A ajuda da oficina da escola é da escola (F2 da P1-14): a equipe do Sistema Zero não a abre.
+    if (await isSchoolOwnedHelpConversation(tx, row.id)) throw unavailable()
     return {
       subject: await qualifiedSubject(
         tx,

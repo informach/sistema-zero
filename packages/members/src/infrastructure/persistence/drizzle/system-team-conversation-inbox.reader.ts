@@ -15,6 +15,7 @@ import {
   learningConversationStaffReads,
   learningConversations,
 } from './schema'
+import { schoolOwnedHelpConversation } from './school-owned-help-conversation'
 import { withSystemTeamConversationRead } from './system-team-conversation-context'
 
 type InboxRow = Omit<SystemTeamConversationSummary, 'subject'> & {
@@ -35,7 +36,8 @@ export class DrizzleSystemTeamConversationInboxReader implements SystemTeamConve
         and incoming.author_role='student' and incoming.sequence>coalesce(r.read_sequence,0))`,
         base = sql`from ${learningConversations} c
           left join ${learningConversationStaffReads} r on r.conversation_id=c.id and r.staff_user_id=${staffId}::uuid
-          where c.scope_key='profile' ${query.audience ? sql`and c.audience=${query.audience}` : sql``}
+          where c.scope_key='profile' and not ${schoolOwnedHelpConversation(sql`c.id`)}
+          ${query.audience ? sql`and c.audience=${query.audience}` : sql``}
           and ((c.subject_kind='learner_profile' and exists(select 1 from ${canonicalLearnerProfiles} p
             where p.profile_id=c.subject_id and p.creator_account_snapshot_id=c.creator_account_snapshot_id and p.deleted_at is null))
             or(c.subject_kind='adult_account' and c.creator_account_snapshot_id=c.subject_id and not ${adultNamespaceClosed(sql`c.subject_id`)}))

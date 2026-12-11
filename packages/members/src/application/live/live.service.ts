@@ -2767,6 +2767,8 @@ export class LiveService {
    * origin is valid only for a child with an active seat and a current grant for this encounter,
    * in an open cohort, and goes to the team of the encounter (who conducts it, else the first
    * teacher of the cohort). Null = not this child's workshop now: the caller refuses.
+   * `institutionId` is the school that owns the cohort (F2 da P1-14): the help then belongs to the
+   * school and its educator answers it in the Escola app; null = an official workshop.
    */
   async workshopHelpOrigin(learnerId: string, occurrenceId: string) {
     const aggregate = await this.repository.findByOccurrence(occurrenceId)
@@ -2793,6 +2795,10 @@ export class LiveService {
     if (!session || !grant || !educatorId) return null
     return {
       educatorId,
+      institutionId:
+        aggregate.cohort.owner?.kind === 'institution'
+          ? aggregate.cohort.owner.institutionId
+          : null,
       courseId: aggregate.cohort.courseId,
       lessonId: session.lessonId ?? null,
       title: text(`Oficina · ${aggregate.cohort.title}`, 160),

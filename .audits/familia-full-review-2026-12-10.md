@@ -430,4 +430,10 @@ F39 GREENb5e405/48685871885/job149648345486:60cenários passaram2,6min em deskto
 
 Navegação autenticada real: quatro leituras de uso/limites retornaram409. A meta da sessão existia apenas em layouts internos. Publicação centralizada no layout autenticado, com a régua parental existente e sem leitura remota extra; quatro publicações repetidas retiradas. Reprodução pelo layout/cartão/transporte reais falhou antes e passou depois. A troca de sessão continua recusada409; suporte e sessão sem sid não recebem prova. Sete testes focais externos aprovados, incluindo três casos no subprocesso. CI acumulado, deploy e reconferência autenticada ainda necessários. Recibo: docs/qa/familia-documento-inicio-20261210.md.
 
+### F41 — releitura da intenção do Estúdio compara coordenadas SQL com o viewer (em qualificação)
+
+Navegador autenticado: reservas200 e quatro confirmações409/STUDIO_SEALED_TICKET_INVALID, Kids/Membersa61. A coordenada interna subjectKind não pertence ao scope do tíquete, mas participava da comparação JSON inteira. RED e64a9890a9/48691878460/job149669087517 reproduziu o erro no PostgreSQL real,50ms. Comparação agora usa o mesmo storageViewer autorizado da reserva/confirmação; não remove nonce, janela, revisão, audiência ou proveniência. A regressão cobre consulta antes da prova, recibo depois de confirmar e nonce diferente. GREEN, CI final, publicação e salvamento real continuam necessários. Recibo: docs/qa/familia-studio-ticket-20261210.md.
+
+F41 GREEN4e5d7d2bf5/48692635380/job149671690689:8casos/50asserções, zero falhas,13,39s; cenário Estúdio265ms. A rodada intermediária274eba falhou por uso incorreto do helper do teste novo; chamada corrigida sem relaxar a negativa. Workflow temporário retirado após coleta. A conferência de salvamento pelo BFF/R2 publicado continua necessária.
+
 O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à frente; não navegar nem atualizar durante a digitação. A resposta não significa que a sessão já está autenticada.

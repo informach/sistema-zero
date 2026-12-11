@@ -499,8 +499,10 @@ describe('E-7: a ajuda pedida na oficina da escola', () => {
     const encontro = [...turma.sessions].sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0]!
     f.setTime('2027-03-10T16:10:00.000Z')
     // A ajuda vira a conversa do perfil (`workshop_occurrence`), que o responsável lê nos Recados.
+    // F2 da P1-14: a turma é da escola, então a conversa também é (a educadora atende no Escola).
     expect(await f.live.workshopHelpOrigin(BIA, encontro.occurrenceId)).toEqual({
       educatorId: PAULA,
+      institutionId: ESCOLA,
       courseId: f.course.id,
       lessonId: f.course.lessons[0]!.id,
       title: 'Oficina · Jogos do 5º ano',

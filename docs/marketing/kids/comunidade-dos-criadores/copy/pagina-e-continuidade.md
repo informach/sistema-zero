@@ -204,7 +204,7 @@
 
 **sections[6].paras[0]**: Compare seu filho com o próprio percurso. O apoio pode variar entre atividades; reconhecer que precisa de ajuda também faz parte da autonomia. Abaixo de 9 anos, fique ao lado durante as atividades: ajude na leitura e nos controles e deixe que ele escolha e teste com você.
 
-**sections[6].visual.image.alt**: Área dos pais com sugestões de perguntas para conversar sobre uma criação.
+**sections[6].visual.image.alt**: Para conversar sobre uma criação: perguntas sugeridas no Progresso de um filho, no Sistema Zero Família.
 
 **sections[6].visual.caption**: A área do responsável reúne atividades e progresso e oferece perguntas para conversar sobre a criação.
 

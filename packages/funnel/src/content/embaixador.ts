@@ -179,7 +179,7 @@ export const PAINEL_EMBAIXADOR = {
     naoEncontrado: {
       titulo: 'Esta página não está disponível',
       texto:
-        'Confira se o link do e-mail foi copiado por inteiro. Você também pode abrir o painel pela sua conta: no app adulto, em Meu perfil; no Kids, na Área dos pais, em Conta.',
+        'Confira se o link do e-mail foi copiado por inteiro. Você também pode abrir o painel pela sua conta: no Sistema Zero Família, em Conta, na seção Embaixador.',
     },
     foraDoAr: {
       titulo: 'Não conseguimos abrir o seu painel agora',
@@ -529,7 +529,7 @@ export const EMBAIXADOR_DUVIDAS = {
     {
       pergunta: 'Como faço para participar?',
       paragrafos: [
-        'No app adulto, abra Meu perfil e a seção Embaixador. Na área Kids, entre como responsável, abra a Área dos pais, clique em Conta e procure o cartão Seja um embaixador do Sistema Zero. Nos dois, você participa com os dados da própria conta, e os seus links e o acesso ao painel ficam ali.',
+        'No Sistema Zero Família, abra Conta e a seção Embaixador. Você participa com os dados da própria conta, e os seus links e o acesso ao painel ficam ali.',
         'Se a equipe cadastrou você manualmente, o acesso ao painel chega pelo seu e-mail. Se já existe um cadastro com esse e-mail, a plataforma pode pedir que você abra o link enviado à caixa de entrada, para proteger o painel e a chave Pix.',
       ],
     },

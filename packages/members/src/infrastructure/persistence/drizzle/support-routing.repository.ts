@@ -26,6 +26,7 @@ import {
   type HelpRequestRecord,
   helpErrors,
   helpEventId,
+  isDeliverableRoute,
   nextDeliveryAttempt,
   type StoredHelpRoute,
 } from '../../../domain/support-routing/support-route'
@@ -606,7 +607,8 @@ export async function completeHelpRequestDeliveryInTransaction(
   now: Date,
 ) {
   const route = locked.route as unknown as StoredHelpRoute | null
-  if (locked.state !== 'delivering' || !route || route.decision.owner.kind !== 'platform')
+  // A escola só recebe a oficina mediada pela educadora (F2 da P1-14): a régua da decisão.
+  if (locked.state !== 'delivering' || !route || !isDeliverableRoute(route.decision))
     throw helpErrors.state()
   const [row] = await tx
     .update(helpRequests)

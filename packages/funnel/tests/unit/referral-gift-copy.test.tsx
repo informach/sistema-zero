@@ -341,7 +341,7 @@ describe('presente pela oferta do catálogo', () => {
       'Presente gratuito, sem cartão e sem assinatura automática',
     ])
     expect(texto).toContain('Transformando o vilão em aliado')
-    expect(texto).toContain('Cursos para pais')
+    expect(texto).toContain('na prateleira Para pais')
     expect(texto).not.toMatch(/Mural|seu filho|perfil|Cadê|7 dias/)
     expect(P.seoTitle).toBe('Presente para pais: Transformando o vilão em aliado | Sistema Zero')
 
@@ -364,7 +364,7 @@ describe('presente pela oferta do catálogo', () => {
     expect(html).toContain('você confirma que tem 18 anos ou mais')
     expect(html).not.toMatch(/Mural|perfil da criança|responsável pela criança|7 dias/)
     const t = resgateCopy('kids', OFERTA_PAIS, 'pais')
-    expect(t.concluido.proximo).toContain('abra o curso em Cursos para pais')
+    expect(t.concluido.proximo).toContain('abra o curso em Aprender, na prateleira Para pais')
     expect(t.concluido.nota).toBe('Este presente não tem prazo e não gera cobrança.')
     expect(cursoParaPaisHref('https://kids.example.com', 'transformando-o-vilao-em-aliado')).toBe(
       'https://kids.example.com/pais/cursos/transformando-o-vilao-em-aliado',
@@ -772,10 +772,11 @@ describe('painel do embaixador', () => {
     const page = await src('pages/kids/embaixadores.astro')
     expect(page).toContain('Seja embaixador | Sistema Zero')
     expect(page).toContain('ou a um adulto')
-    expect(page).toContain('Meu perfil')
-    // A seção Embaixador de Meu perfil no app adulto (`id="embaixador"` no community).
-    expect(page).toContain('/perfil#embaixador`')
-    expect(page).toContain('/pais/conta#embaixador`')
+    // A seção Embaixador da Conta do Sistema Zero Família (`id="embaixador"`): um botão só, porque o
+    // app adulto e a antiga área dos pais do Kids são o mesmo lugar desde o corte (fase 2).
+    expect(page).toContain('abra Conta e a seção Embaixador')
+    expect(page).toContain('/conta#embaixador`')
+    expect(page).not.toContain('/pais/conta#embaixador')
     expect(JSON.stringify(AMBASSADOR_SECTIONS)).toContain('a versão adulta')
   })
 })

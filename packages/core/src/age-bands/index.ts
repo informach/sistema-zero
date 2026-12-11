@@ -124,8 +124,8 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
 /**
  * Recursos das ferramentas que cada faixa libera por padrão (proposta, Faixas › Recursos das
  * ferramentas). A política em vigor é editável na autoria; este é o valor inicial e o de reserva.
- * Cada faixa contém a anterior. Pensa e Zappy chegam juntos no Construtor, porque o Pensa conversa
- * com o Zappy.
+ * Cada faixa contém a anterior. O planejador do Pensa e o Zappy chegam juntos no Construtor.
+ * O quadro manual do Pensa independe dessas capacidades de conversa com IA.
  */
 const FAISCA_TOOLS = ['studio', 'pinta', 'molda'] as const satisfies readonly CreatorCapability[]
 const CONSTRUTOR_TOOLS = [
