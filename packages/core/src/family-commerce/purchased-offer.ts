@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { ACCESS_ACTIONS, AccessActionSchema, ResourceRefSchema } from '../access-rights'
+import {
+  ACCESS_ACTIONS,
+  AccessActionSchema,
+  type ResourceRef,
+  ResourceRefSchema,
+} from '../access-rights'
 import {
   CentsSchema,
   InstantSchema,
@@ -142,13 +147,18 @@ export function isFamilyBaseDelivery(delivery: PurchasedComponentDelivery): bool
   return (
     delivery.kind === 'resource_access' &&
     delivery.profileCapacity !== null &&
-    (delivery.resources.some(
+    isFamilyBaseResources(delivery.resources)
+  )
+}
+
+/** Mesma classificação do conteúdo na entrega e na leitura das concessões vigentes. */
+export function isFamilyBaseResources(resources: readonly ResourceRef[]): boolean {
+  return (
+    resources.some(
       (resource) => resource.kind === 'digital_catalog' && resource.audience === 'family',
     ) ||
-      (delivery.resources.some(
-        (resource) => resource.kind === 'journey' && resource.audience === 'kids',
-      ) &&
-        !delivery.resources.some((resource) => resource.kind === 'activity_library')))
+    (resources.some((resource) => resource.kind === 'journey' && resource.audience === 'kids') &&
+      !resources.some((resource) => resource.kind === 'activity_library'))
   )
 }
 

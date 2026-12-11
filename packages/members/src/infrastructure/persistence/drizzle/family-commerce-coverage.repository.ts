@@ -3,6 +3,7 @@ import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import {
   FamilyQuoteCoverageSchema,
   FamilyQuoteLibrarySelectionSchema,
+  isFamilyBaseResources,
 } from '@sistemazero/core/family-commerce'
 import { and, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
@@ -346,11 +347,8 @@ export class DrizzleFamilyCommerceCoverageRepository {
         }
         const tools = ['studio', 'pinta', 'molda', 'pensa'] as const
         const plans = [...familyGrants.values()].filter((group) =>
-          group.some(
-            (grant) =>
-              grant.resource.kind === 'journey' &&
-              grant.resource.audience === 'kids' &&
-              grant.actions.includes('start'),
+          isFamilyBaseResources(
+            group.filter((grant) => grant.actions.includes('start')).map((grant) => grant.resource),
           ),
         )
         const base = plans.length ? await currentPlanBase(tx, plans, now) : null
