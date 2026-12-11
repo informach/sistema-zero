@@ -41,6 +41,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { ChevronDown } from '../../ui/icons'
 import { type PanelDisclosure, PanelLook } from '../../ui/Panel'
+import { useSession } from '../editorContext'
 import { PreviewPlayer } from '../PreviewPlayer'
 import { ScrollMoreHint } from '../ScrollMoreHint'
 import { useScrollMore } from '../useScrollMore'
@@ -78,8 +79,10 @@ export function VectorRightColumn(): JSX.Element {
   const layout = creatorBandLayout(useCreatorPresentation()?.band)
   const faisca = layout === 'faisca'
   // Explorador (proposta visual de 11/12/2026, prancha F3): a prévia é "Ver mexer" (poucos
-  // quadros, guia: organizar poucas imagens em sequência) e as camadas são as "Partes".
+  // quadros, guia: organizar poucas imagens em sequência) e as camadas são as "Partes", que só
+  // aparecem quando a criança as abre em "Mais ferramentas" (botão Partes da caixa).
   const explorador = layout === 'explorador'
+  const showParts = useSession((state) => state.showParts)
   const columnRef = useRef<HTMLDivElement>(null)
   const more = useScrollMore(columnRef)
   const [open, setOpen] = useState<Record<PanelKey, boolean>>({
@@ -114,6 +117,21 @@ export function VectorRightColumn(): JSX.Element {
     expandLabel: COPY.panel.expand(PANEL_LABEL[key]),
     collapseLabel: COPY.panel.collapse(PANEL_LABEL[key]),
   })
+
+  // Explorador: abrir as Partes na caixa conta como ABRIR o painel (a régua do accordion corre e
+  // pode recolher o mais antigo); fechar na caixa só tira a seção, como recolher à mão.
+  useLayoutEffect(() => {
+    if (!explorador) return
+    if (showParts) {
+      recentRef.current = touchRecent(recentRef.current, 'layers')
+      fitPendingRef.current = true
+      announceRef.current = true
+      victimsRef.current = []
+    }
+    setOpen((current) =>
+      current.layers === showParts ? current : { ...current, layers: showParts },
+    )
+  }, [explorador, showParts])
 
   useLayoutEffect(() => {
     if (!fitPendingRef.current) return
@@ -191,10 +209,12 @@ export function VectorRightColumn(): JSX.Element {
                 disclosure={disclosure('preview')}
                 {...(explorador ? { title: 'Ver mexer' } : {})}
               />
-              <VectorLayerPanel
-                disclosure={disclosure('layers')}
-                {...(explorador ? { title: 'Partes' } : {})}
-              />
+              {explorador && !showParts ? null : (
+                <VectorLayerPanel
+                  disclosure={disclosure('layers')}
+                  {...(explorador ? { title: 'Partes' } : {})}
+                />
+              )}
               <VectorColorsPanel disclosure={disclosure('colors')} />
               <VectorPropertiesPanel disclosure={disclosure('appearance')} />
             </>
@@ -219,6 +239,9 @@ export function VectorRightColumn(): JSX.Element {
  */
 export function VectorPanelsDisclosure(): JSX.Element {
   const [open, setOpen] = useState(false)
+  // Explorador: as Partes seguem a mesma régua da coluna larga (só depois de abertas na caixa).
+  const explorador = creatorBandLayout(useCreatorPresentation()?.band) === 'explorador'
+  const showParts = useSession((state) => state.showParts)
   return (
     <div className="pin-panel shrink-0 p-2">
       <button
@@ -236,7 +259,9 @@ export function VectorPanelsDisclosure(): JSX.Element {
       {open ? (
         <div className="pin-scroll-x flex gap-2 overflow-x-auto pt-2">
           <VectorColorsPanel />
-          <VectorLayerPanel />
+          {explorador && !showParts ? null : (
+            <VectorLayerPanel {...(explorador ? { title: 'Partes' } : {})} />
+          )}
           <VectorPropertiesPanel />
         </div>
       ) : null}
