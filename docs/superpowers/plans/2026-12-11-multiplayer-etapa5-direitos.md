@@ -229,7 +229,10 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   vira a única regra.
 - **A extensão no editor continua só para admin** até as telas (MP-45 a MP-48).
 
-### MP-16 · Aparelho `studio-play`
+### MP-16 · Aparelho `studio-play`: retirada
+
+**Correção de 11/12:** a MP-16 NÃO vai para nenhuma "etapa do desktop". O plano não tem desktop desde 07/12, e o projeto baixado não fala com a plataforma. A MP-16 foi retirada (nota na seção dela, no subplano 02). O que está abaixo era a proposta errada, guardada como histórico.
+
 
 - **Para onde vai:** para a Etapa 8, junto com o desktop (MP-49), que é o único consumidor.
   - No navegador, o Kids já usa a sessão do aparelho autorizado.
