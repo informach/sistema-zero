@@ -24,6 +24,28 @@ const target = z.strictObject({
   member: StudioPythonPublicNameSchema.nullable(),
 })
 const initial = z.strictObject({ name: StudioPythonPublicNameSchema, target })
+/** Actual function-object identity inside an ordinary SDK class, including its
+ * inherited methods. Absence is unknown, not proof that an attribute is missing.
+ * This inventory never constructs an instance or certifies its runtime behavior. */
+const classes = z.strictObject({
+  version: z.literal(1),
+  items: z
+    .array(
+      z.strictObject({
+        module: StudioPythonModuleNameSchema,
+        member: StudioPythonPublicNameSchema,
+        methods: z
+          .array(
+            z.strictObject({
+              name: StudioPythonPublicNameSchema,
+              canonical: StudioPythonPublicNameSchema,
+            }),
+          )
+          .max(limits.bindings),
+      }),
+    )
+    .max(limits.bindings),
+})
 /** Server-owned contract for the ORIGINAL execution SDK. This is declarative input,
  * not SDK discovery, installation, runtime-state evidence or an authority grant.
  * A concrete curator must capture/validate it against the selected SDK/configuration.
@@ -75,6 +97,7 @@ export const StudioPythonNamespaceSdkSchema = z
     mainGlobals: z.array(initial).max(limits.bindings),
     mainUnknown: z.array(StudioPythonPublicNameSchema).max(limits.bindings).optional(),
     builtins: z.array(initial).max(limits.bindings),
+    classes: classes.optional(),
   })
   .superRefine((sdk, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
@@ -148,6 +171,22 @@ export const StudioPythonNamespaceSdkSchema = z
             fail('O alias de valor SDK precisa apontar diretamente para um membro canônico.')
         }
       }
+    }
+    const classKeys = new Set<string>()
+    for (const item of sdk.classes?.items ?? []) {
+      const key = `${item.module}.${item.member}`
+      const member = memberIndexes.get(item.module)?.get(item.member)
+      if (classKeys.has(key) || !member || member.module !== null || member.origin)
+        fail('A classe SDK precisa pertencer a um membro canônico único.')
+      classKeys.add(key)
+      const methods = new Map(item.methods.map((method) => [method.name, method]))
+      if (methods.size !== item.methods.length) fail('A classe SDK repete um método.')
+      for (const method of item.methods) {
+        const original = methods.get(method.canonical)
+        if (!original || original.name !== original.canonical)
+          fail('O alias de método SDK precisa apontar diretamente para o método canônico.')
+      }
+      names += 1 + item.methods.length * 2
     }
     if (names > limits.bindingTokens) fail('O contrato SDK excede o orçamento público.')
     for (const entries of [sdk.mainGlobals, sdk.builtins]) {

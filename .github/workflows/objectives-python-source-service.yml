@@ -21,6 +21,7 @@ on:
       - packages/members/tests/unit/python-objective-*
       - packages/core/tests/fixtures/python-sdk.ts
       - packages/core/tests/fixtures/python-source.ts
+      - packages/studio/scripts/python/verify-sdk-class-curation.py
       - packages/studio-runtime/src/**
       - packages/studio-runtime/tests/python-source-*
       - packages/studio-runtime/tests/python-sdk-*
@@ -53,8 +54,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
       - run: bun install --frozen-lockfile
       - uses: ./.github/actions/objectives-qualified-kernel
+      - name: Curadoria nativa de classes SDK sem construir objetos nem executar descritores
+        run: python -I -B packages/studio/scripts/python/verify-sdk-class-curation.py
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-sdk-classes.test.ts
       - name: Provar a divergência do dono na fonte anterior e restaurar a candidata
         run: |
           git -c gc.auto=0 -c maintenance.auto=false fetch --no-tags --depth=1 origin 5204e92ea0b32b5560127c91a91adab6b6eb8f2d

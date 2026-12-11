@@ -6,7 +6,26 @@ _sz_sdk_sys = __import__('sys')
 _sz_sdk_module_type = type(_sz_sdk_sys)
 _sz_sdk_initial_cache = dict(_sz_sdk_sys.modules)
 _sz_sdk_snapshots = {}
+_sz_sdk_class_snapshots = {}
 _sz_sdk_raw_names = 0
+
+
+def _sz_sdk_snapshot_class(cls):
+    global _sz_sdk_raw_names
+    if type(cls) is not type or id(cls) in _sz_sdk_class_snapshots:
+        return
+    mro = type.__getattribute__(cls, '__mro__')
+    if len(mro) > 128:
+        raise RuntimeError('A hierarquia de classes SDK excede o orçamento.')
+    for base in mro:
+        if type(base) is not type:
+            return
+        if id(base) not in _sz_sdk_class_snapshots:
+            table = dict(type.__getattribute__(base, '__dict__'))
+            _sz_sdk_raw_names += len(table)
+            if _sz_sdk_raw_names > 100000 or len(_sz_sdk_class_snapshots) >= 4096:
+                raise RuntimeError('As classes SDK excedem o orçamento de curadoria.')
+            _sz_sdk_class_snapshots[id(base)] = (base, type.__getattribute__(base, '__mro__'), table)
 
 
 def _sz_sdk_snapshot(module):
@@ -25,6 +44,8 @@ def _sz_sdk_snapshot(module):
     exports = copied.get('__all__')
     exports = tuple(exports) if type(exports) in (list, tuple) and all(type(name) is str for name in exports) else None
     _sz_sdk_snapshots[id(module)] = (copied, exports)
+    for value in copied.values():
+        _sz_sdk_snapshot_class(value)
 
 
 for _sz_sdk_value in tuple(_sz_sdk_initial_cache.values()):
@@ -104,6 +125,41 @@ def _sz_sdk_same(left, right):
     # Scalar values are opaque API slots, never value-alias evidence or a
     # prediction of SDK runtime state (clocks/counters legitimately advance).
     return left is right or (_sz_sdk_scalar(left) and _sz_sdk_scalar(right))
+
+
+def _sz_sdk_methods(cls):
+    captured = _sz_sdk_class_snapshots.get(id(cls))
+    if captured is None or captured[0] is not cls:
+        return None
+    mro = type.__getattribute__(cls, '__mro__')
+    if mro is not captured[1]:
+        return None
+    resolved = {}
+    for base in mro:
+        original = _sz_sdk_class_snapshots.get(id(base))
+        current = type.__getattribute__(base, '__dict__')
+        if (original is None or original[0] is not base or
+                type.__getattribute__(base, '__mro__') is not original[1] or
+                len(current) != len(original[2]) or
+                any(key not in current or current[key] is not value for key, value in original[2].items())):
+            return None
+        for key, value in original[2].items():
+            # First MRO slot wins even if it is a property or opaque descriptor.
+            # Never invoke descriptors, instantiate SDK classes or inspect students.
+            resolved.setdefault(key, value)
+    if (resolved.get('__getattribute__') is not object.__getattribute__ or
+            '__getattr__' in resolved):
+        return None
+    groups = {}
+    for name, value in resolved.items():
+        if _sz_sdk_name(name) and not name.startswith('__') and type(value) is type(_sz_sdk_name):
+            groups.setdefault(id(value), []).append(name)
+    result = []
+    for names in groups.values():
+        preferred = object.__getattribute__(resolved[names[0]], '__name__')
+        canonical = preferred if preferred in names else min(names)
+        result.extend({'name': name, 'canonical': canonical} for name in names)
+    return sorted(result, key=lambda item: item['name'])
 
 
 def _sz_sdk_collect(roots):
@@ -322,6 +378,22 @@ def _sz_sdk_collect(roots):
                 origin = value_origin(value)
                 if origin is not None and origin != (module['name'], row['name']):
                     row['origin'] = {'module': origin[0], 'member': origin[1]}
+    classes = []
+    for module in modules:
+        captured = tables[by_name[module['name']]]
+        for row in module['members'] or []:
+            if row['module'] is not None or 'origin' in row or row['name'].startswith('__'):
+                continue
+            value = captured[0][row['name']]
+            if type(value) is not type:
+                continue
+            methods = _sz_sdk_methods(value)
+            if methods is not None:
+                count += 1 + len(methods) * 2
+                if count > 16000:
+                    raise RuntimeError('Os métodos SDK excedem o orçamento público.')
+                classes.append({'module': module['name'], 'member': row['name'], 'methods': methods})
+    classes.sort(key=lambda item: (item['module'], item['member']))
     globals_out, unknown = [], []
     for name, value in initial_entries.items():
         target = initial_target(name, value)
@@ -359,7 +431,8 @@ def _sz_sdk_collect(roots):
         bootstrap_imports.append({'name': name, 'native': fields.get('origin') in ('built-in', 'frozen')})
     return {'version': 1, 'modules': modules, 'cacheAliases': sorted(aliases, key=lambda item: item['name']),
             'mainGlobals': sorted(globals_out, key=lambda item: item['name']), 'mainUnknown': sorted(unknown),
-            'builtins': builtins_out, 'bootstrapImports': sorted(bootstrap_imports, key=lambda item: item['name'])}
+            'builtins': builtins_out, 'bootstrapImports': sorted(bootstrap_imports, key=lambda item: item['name']),
+            'classes': {'version': 1, 'items': classes}}
 
 
 def _sz_sdk_begin(roots):

@@ -3426,3 +3426,26 @@ de aula, autoria, missão e biblioteca, migrar critérios com backup/CAS, confer
 os status e a latência integral, reconciliar a staging atual e fazer o corte único.
 O contexto privado de agora recusa estrutura, e nenhum leitor público foi ativado.
 Sem integração do motor parcial, deploy, catálogo ou alteração de projetos/progresso.
+
+#### Conceitos Turtle — primeiro incremento de identidade do SDK, 11/12
+
+O receptor das duas aulas é construído explicitamente por `turtle.Turtle()`. Antes
+de resolver esse receptor no vínculo léxico, acrescentar ao mesmo contrato do SDK
+original um inventário opcional/versionado de classes e aliases de métodos.
+Capturar dicionários brutos da classe e da MRO no carregamento do módulo; revalidar
+essas identidades depois dos imports. Resolver a primeira entrada da MRO sem chamar
+descritores. Canonicalizar aliases pelo mesmo objeto função, usando o nome apenas
+para escolher a apresentação entre identidades já comprovadas.
+
+Metaclasses próprias, lookup dinâmico de instâncias e hierarquias/dicionários
+alterados não concedem evidência. Propriedades e descritores opacos bloqueiam o
+método herdado correspondente. Não instanciar Turtle nem outro objeto para curar
+o SDK. Contratos anteriores sem esse inventário continuam com métodos desconhecidos.
+O inventário não é comportamento, execução, autorização ou aprovação do aluno.
+
+Provas deste incremento: aliases reais/herança, homônimos distintos, descritores
+com erro caso executados, metaclass/lookup próprios, mutação de classe/base/MRO,
+donos/aliases inválidos e orçamento compartilhado. Rodar CPython/contratos/tipos no
+GitHub; conferir Turtle no SDK preservado por curadoria remota. Depois ligar fatos
+de construção/aliases do compilador aos conceitos. Guardar a recusa de estrutura
+na composição privada até o aceite completo. Estado: em implementação, sem aceite.

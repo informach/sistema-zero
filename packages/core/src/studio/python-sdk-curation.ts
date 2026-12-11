@@ -52,6 +52,7 @@ const captureSchema = z.strictObject({
   mainGlobals: sdkShape.mainGlobals,
   mainUnknown: sdkShape.mainUnknown.unwrap(),
   builtins: sdkShape.builtins,
+  classes: sdkShape.classes,
   bootstrapImports: z
     .array(z.strictObject({ name: StudioPythonModuleNameSchema, native: z.boolean() }))
     .max(2048),
@@ -210,6 +211,7 @@ export async function prepareStudioPythonSdkCuration(input: {
         mainGlobals: data.mainGlobals,
         mainUnknown: data.mainUnknown,
         builtins: data.builtins,
+        ...(data.classes ? { classes: data.classes } : {}),
       })
     },
   }

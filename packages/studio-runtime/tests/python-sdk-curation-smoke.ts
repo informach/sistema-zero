@@ -297,6 +297,23 @@ for (const item of cases) {
     })
     assert.equal(sdk.runtimeManifestSha256, target.configuration.runtime.manifestSha256)
     assert.equal(sdk.projectRevision, target.revision)
+    assert.equal(sdk.classes?.version, 1)
+    const turtle = sdk.classes?.items.find(
+      (row) => row.module === 'turtle' && row.member === 'Turtle',
+    )
+    if (item.name === 'turtle') {
+      assert(turtle, 'Original Turtle class identity required')
+      const methods = new Map(turtle.methods.map((method) => [method.name, method.canonical]))
+      for (const [name, canonical] of Object.entries({
+        dot: 'dot',
+        circle: 'circle',
+        forward: 'forward',
+        fd: 'forward',
+        back: 'back',
+        backward: 'back',
+      }))
+        assert.equal(methods.get(name), canonical, `Original Turtle method ${name}`)
+    }
     if (!originalArtifact) {
       const owned = await pythonSdkDockerSandbox(path.join(directory, 'service-adapter'), image)
       const request = await createStudioPythonSdkRequest({
@@ -381,6 +398,14 @@ for (const item of cases) {
       targetRevision: target.revision,
       bootstrapRevision: prepared.snapshot.revision,
       modules: sdk.modules.length,
+      classCount: sdk.classes?.items.length,
+      ...(turtle
+        ? {
+            turtleMethods: turtle.methods.filter((method) =>
+              ['dot', 'circle', 'forward', 'fd', 'back', 'backward'].includes(method.name),
+            ),
+          }
+        : {}),
       pages: prepared.header(observed.header).pages,
       bytes: prepared.header(observed.header).bytes,
       value: lookup.value,
