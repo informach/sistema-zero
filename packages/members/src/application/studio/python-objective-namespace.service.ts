@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import {
   type PythonProjectExecutionPlan,
@@ -211,6 +212,14 @@ export class PythonObjectiveNamespaceService {
       // Detach and bind the public mutable service DTO to its live private receipt.
       const batch = structuredClone(source.batch)
       const report = await verifyStudioPythonSourceBatchReport(source.report, batch)
+      if (report.inputs.find((item) => item.id === 'learner')?.status === 'failed') {
+        // Diagnostics are authenticated compiler output, not an execution verdict.
+        // Do not relabel them as evidence from the learner's original execution SDK.
+        await source.assertCurrent()
+        throw new ValidationError(
+          'Um arquivo Python não compila. Corrija o código antes de verificar o projeto.',
+        )
+      }
       const receipt = await source.attest()
       if (receipt.reportSha256 !== (await sha256Hex(canonicalJson(report))))
         throw new StudioPythonProjectCheckUnavailableError()

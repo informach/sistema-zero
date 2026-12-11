@@ -41,11 +41,13 @@ const root = path.resolve(import.meta.dirname, '../../..')
 const missionMode = process.argv.includes('--verify-mission')
 const wrongMission = process.argv.includes('--wrong')
 const revokeMission = process.argv.includes('--revoke')
-assert(missionMode || (!wrongMission && !revokeMission))
+const syntaxMission = process.argv.includes('--syntax')
+assert(missionMode || (!wrongMission && !revokeMission && !syntaxMission))
+assert([wrongMission, revokeMission, syntaxMission].filter(Boolean).length <= 1)
 const output = path.join(
   root,
   missionMode
-    ? `.cache/private-objective-mission/${revokeMission ? 'revoked' : wrongMission ? 'wrong' : 'correct'}`
+    ? `.cache/private-objective-mission/${syntaxMission ? 'syntax' : revokeMission ? 'revoked' : wrongMission ? 'wrong' : 'correct'}`
     : '.cache/private-namespace-benchmark',
 )
 const originalArtifact = process.env.SDK_CURATION_ORIGINAL_ARTIFACT
@@ -145,7 +147,10 @@ if (missionMode) {
       kind: 'file',
       content: `import calculo as caixa\n${wrongMission ? 'def outra(a,b): return a-b\ncaixa.juntar = outra\n' : ''}print("STUDENT_EXECUTED_ONCE")\n`,
     },
-    'calculo.py': { kind: 'file', content: 'def juntar(x,y): return x+y\n' },
+    'calculo.py': {
+      kind: 'file',
+      content: syntaxMission ? 'def juntar(x,y): return )\n' : 'def juntar(x,y): return x+y\n',
+    },
     'requirements.txt': { kind: 'file', content: '' },
   }
 }
@@ -541,16 +546,19 @@ if (missionMode) {
         return {}
       },
     })
-    assert(!revokeMission, 'A revoked context returned a verdict')
+    assert(!revokeMission && !syntaxMission, 'An invalid context returned a verdict')
     assert.equal(result.passed, !wrongMission)
     assert.equal(result.results.find((item) => item.checkId === 'function')?.passed, !wrongMission)
     assert.equal(result.results.find((item) => item.checkId === 'output')?.passed, true)
   } catch (error) {
-    if (!revokeMission) throw error
+    if (!revokeMission && !syntaxMission) throw error
+    if (syntaxMission) assert(error instanceof Error && error.message.includes('não compila'))
     rejected = true
   }
-  assert.equal(rejected, revokeMission)
-  assert(executionRetired && runtimeStopped)
+  assert.equal(rejected, revokeMission || syntaxMission)
+  assert.equal(executionRetired, !syntaxMission)
+  assert.equal(runtimeStopped, !syntaxMission)
+  if (syntaxMission) assert.equal(captures.length, 0)
   assert.equal(sourceRetirements, 1)
   assert([...jobs.values()].every((job) => job.retired))
   assert(captures.every((capture) => capture.stoppedAndDestroyed))
@@ -563,6 +571,7 @@ if (missionMode) {
       'controlled QA source receipts/authorization and SDK HTTP; real CPython, SDK curation, Members namespace/grader and isolated mission runner',
     wrongMission,
     revoked: revokeMission,
+    syntax: syntaxMission,
     rejected,
     result,
     targetRevision: metadata.revision,

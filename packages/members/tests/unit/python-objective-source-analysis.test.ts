@@ -2231,3 +2231,36 @@ test('a namespace lease returned after grading cancellation is retired instead o
   expect(f.liveSdkJobs()).toBe(0)
   expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
 })
+
+test('the semantic grader reports learner syntax diagnostics without relabeling compiler failure as an unavailable runtime or a verdict', async () => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  f.setReport((report) => ({
+    ...report,
+    inputs: report.inputs.map((item) =>
+      item.id !== 'learner'
+        ? item
+        : {
+            ...item,
+            status: 'failed',
+            files: item.files.map((file) => ({
+              ...file,
+              status: 'failed',
+              structure: undefined,
+              diagnostics: [{ message: 'SyntaxError' }],
+            })),
+          },
+    ),
+  }))
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    execute: async () => {
+      throw new Error('Invalid source cannot execute')
+    },
+  })
+  await expect(
+    checker.grade({ ...input, checks: semanticFunctionChecks(f.project.runtime.profileId) }),
+  ).rejects.toThrow('Um arquivo Python não compila')
+  expect(f.sdkRequests).toHaveLength(0)
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
+})
