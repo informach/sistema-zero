@@ -32,6 +32,7 @@ import {
   AccountRemovalRequiredError,
   FamilyAuthorityUnavailableError,
 } from '../../src/domain/family/family.errors'
+import { StudyAuthorityUnavailableError } from '../../src/domain/study-access/errors'
 import { AdultRemovalSoleGuardianError } from '../../src/domain/user/adult-removal-case.errors'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
@@ -127,6 +128,52 @@ describe.skipIf(!url)(
           ),
         ),
       ).toBeInstanceOf(FamilyAuthorityUnavailableError)
+    })
+
+    test('armazenamento não renova o prazo original enquanto espera a fonte de suporte', async () => {
+      const parent = await fixture.session(),
+        operator = await fixture.account(),
+        profile = await fixture.guarded(parent.userId),
+        db = fixture.connection.db
+      await db
+        .update(profiles)
+        .set({ birthDate: `${new Date().getUTCFullYear() - 10}-01-01` })
+        .where(eq(profiles.id, profile.id))
+      await db
+        .update(refreshTokenFamilies)
+        .set({
+          kidsContext: { kind: 'support', sessionId: parent.sessionId },
+          impersonatorUserId: operator.id,
+          impersonationWritable: false,
+        })
+        .where(eq(refreshTokenFamilies.id, parent.sessionId))
+      const at = new Date(),
+        actor = { userId: parent.userId, profileId: profile.id, sessionId: parent.sessionId }
+      let delay = false,
+        calls = 0
+      // Só o transporte da fonte de suporte é controlado; sessão, perfil, guarda e SQL são reais.
+      const storage = new DrizzleLearnerStorageRepository(db, () => at, {
+        async validateSession(claim, accountId, profileId, operatorId) {
+          expect(claim).toEqual({ kind: 'support', sessionId: parent.sessionId })
+          expect([accountId, profileId, operatorId]).toEqual([
+            parent.userId,
+            profile.id,
+            operator.id,
+          ])
+          calls++
+          if (delay) await Bun.sleep(2_100)
+          return true
+        },
+      })
+      expect(await storage.read(actor)).toMatchObject({
+        state: 'resolved',
+        identity: { profileId: profile.id, creatorAccountSnapshotId: profile.creator.id },
+      })
+      delay = true
+      expect(await rejectionOf(() => storage.read(actor))).toBeInstanceOf(
+        StudyAuthorityUnavailableError,
+      )
+      expect(calls).toBe(2)
     })
 
     async function setup() {

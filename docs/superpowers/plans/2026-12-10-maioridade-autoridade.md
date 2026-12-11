@@ -45,6 +45,13 @@ fontes e CSS reais em320–1280px, convite somente no fragmento, código por com
 explícito, recusa de recibo alheio, repetição exata após resposta perdida e aborto
 da prévia na troca de sessão. Transporte é controlado; execução remota pendente.
 
+GREEN nativo330f006f8d/48840038378/job150177190948, com as capturas320px conferidas:
+formulário, confirmação e encerramento da sessão. Auth tipos150177191201 também
+passou; a composição SQL da cadeia passou no mesmo run. O arquivo de artefatos está
+em continuidade-330f no diretório operacional da revisão. Members/comunidade/Admin
+tipos ainda estavam executando na coleta. Não conclui F08, não comprova sessão real
+de comprador em staging nem o histórico Família depois25.
+
 - [x] Centralizar os marcos em `core/family-continuity/policy.ts` e seus prazos em `drizzle/guardian-age-state.ts`, reutilizando o calendário e o primeiro instante civil real de São Paulo, inclusive horário de verão.
 - [x] Criar `guardianMinorAgePredicate` e `guardianParentalAgePredicate`: nenhuma guarda automática depois dos 18; delegação adulta atual somente até 25. Data ausente não inventa maioridade, data futura não concede autoridade e titularidade já confirmada não regride à guarda por correção de cadastro.
 - [ ] Aplicar o predicado e limitar os prazos nos leitores de autorização, diretório e cadastro parental, roster do Mural e contexto de consentimentos. Não aplicar a leitores históricos próprios do aprendiz.

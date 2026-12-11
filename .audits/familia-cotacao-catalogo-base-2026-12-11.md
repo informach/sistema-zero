@@ -17,4 +17,6 @@ vigentes com a ação de início. A regra histórica da Jornada fica no mesmo he
 sem torná-la requisito do catálogo novo. Nenhum RPC ou SELECT por recurso foi criado.
 
 Focal Core:15 testes/61 asserções, zero falhas. Biome dos arquivos mudou limpo.
-GREEN SQL e tipos da correção continuam necessários; não houve deploy desta candidata.
+GREEN PostgreSQL330f006f8d/48840038378/job150177190917:97 testes/483 asserções,
+zero falhas, incluindo a cotação antes/depois da extra. Os75 focais/291 asserções
+também passaram. Tipos acumulados ainda em execução na coleta; não houve deploy.
