@@ -1,21 +1,29 @@
-import { ForbiddenError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import {
+  ConfirmProfileMergeStaffCaseSchema,
+  PrepareProfileMergeStaffCaseSchema,
   ProfileMergeConsentCommandSchema,
   ProfileMergePurposeRequestSchema,
+  ProfileMergeStaffCaseViewSchema,
   StartProfileMergeCommandSchema,
 } from '@sistemazero/core/profile-merge'
 import { Elysia, t } from 'elysia'
+import { z } from 'zod'
 import type { GuardianService } from '../../../application/guardians/guardian.service'
 import type { ProfileMergeService } from '../../../application/profile-merge/profile-merge.service'
-import { resolveGatewayActor } from '../auth'
 import { requireInternalFactSource } from '../internal-auth'
-import { policyAdminActor } from '../policy-admin-actor'
 import { resolveParentGatewaySession } from './parent-session'
 
 type Merges = Pick<
   ProfileMergeService,
-  'start' | 'read' | 'candidates' | 'consent' | 'requestRevert' | 'purpose'
+  | 'start'
+  | 'read'
+  | 'candidates'
+  | 'consent'
+  | 'prepareStaffRevert'
+  | 'readStaffRevert'
+  | 'requestRevert'
+  | 'purpose'
 >
 
 /**
@@ -78,22 +86,51 @@ export function profileMergeRoutes(deps: {
     )
 }
 
-/** A volta de uma junção pronta: só o superadmin, pela borda (auditada). */
+/** Sessão própria; o SQL relê papel, impedimento e conferência antes de qualquer efeito. */
 export function profileMergeAdminRoutes(deps: {
+  service: GuardianService
   merges: Merges
   internalToken: string | undefined
 }) {
-  return new Elysia().post(
-    '/auth/admin/profile-merges/:runId/revert',
-    async ({ headers, params, set }) => {
+  const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
+  const own = async (headers: Record<string, string | undefined>) => {
+    const { actor } = await resolveParentGatewaySession(headers, deps)
+    return actor
+  }
+  const response = { 200: z.strictObject({ case: ProfileMergeStaffCaseViewSchema }) }
+  return new Elysia()
+    .onRequest(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
-      const staffId = policyAdminActor(headers, deps.internalToken)
-      if (resolveGatewayActor(headers)?.role !== 'superadmin')
-        throw new ForbiddenError('Só o superadmin desfaz uma junção.')
-      return { merge: await deps.merges.requestRevert(staffId, params.runId.toLowerCase()) }
-    },
-    { params: t.Object({ runId: t.String({ pattern: IDENTITY_UUID_PATTERN }) }) },
-  )
+    })
+    .post(
+      '/auth/admin/profile-merges/:runId/revert-cases',
+      async ({ headers, params, body }) => ({
+        case: await deps.merges.prepareStaffRevert(
+          await own(headers),
+          params.runId.toLowerCase(),
+          body,
+        ),
+      }),
+      { params: t.Object({ runId: id }), body: PrepareProfileMergeStaffCaseSchema, response },
+    )
+    .get(
+      '/auth/admin/profile-merges/:runId/revert-cases/:caseId',
+      async ({ headers, params }) => ({
+        case: await deps.merges.readStaffRevert(
+          await own(headers),
+          params.runId.toLowerCase(),
+          params.caseId.toLowerCase(),
+        ),
+      }),
+      { params: t.Object({ runId: id, caseId: id }), response },
+    )
+    .post(
+      '/auth/admin/profile-merges/:runId/revert',
+      async ({ headers, params, body }) => ({
+        case: await deps.merges.requestRevert(await own(headers), params.runId.toLowerCase(), body),
+      }),
+      { params: t.Object({ runId: id }), body: ConfirmProfileMergeStaffCaseSchema, response },
+    )
 }
 
 /** O propósito relido pelos pares antes de prever, aplicar ou desfazer (S2S, token interno). */

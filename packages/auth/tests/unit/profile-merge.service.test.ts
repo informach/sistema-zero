@@ -258,7 +258,13 @@ function fakeRepository(log: string[]) {
       return { ...state.run.steps }
     },
     requestRevert: async () => {
-      if (state.run) state.run.state = 'reverting'
+      throw new Error('Esta fixture não representa autorização nominal de equipe.')
+    },
+    prepareStaffRevert: async () => {
+      throw new Error('Esta fixture não representa autorização nominal de equipe.')
+    },
+    readStaffRevert: async () => {
+      throw new Error('Esta fixture não representa autorização nominal de equipe.')
     },
     failStep: async (
       lease: ProfileMergeLease,

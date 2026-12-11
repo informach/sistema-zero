@@ -32,3 +32,7 @@ export function isSqlTransientFailure(cause: unknown): boolean {
 export function isSqlConstraintFailure(cause: unknown, constraints: readonly string[]): boolean {
   return sqlFailureMatches(cause, ['23505'], constraints)
 }
+
+export function isSqlUniqueFailure(cause: unknown): boolean {
+  return sqlFailureMatches(cause, ['23505'])
+}

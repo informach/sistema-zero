@@ -47,6 +47,28 @@ test('só o superadmin desfaz uma junção pronta, com trilha', () => {
   expect(route?.audit).toEqual({})
 })
 
+test('conferência nominal tem rotas explícitas privadas, limitadas e inacessíveis ao Kids', () => {
+  for (const [method, path, id] of [
+    [
+      'POST',
+      `/auth/admin/profile-merges/${runId}/revert-cases`,
+      'auth-admin-profile-merge-revert-prepare',
+    ],
+    [
+      'GET',
+      `/auth/admin/profile-merges/${runId}/revert-cases/${profileId}`,
+      'auth-admin-profile-merge-revert-read',
+    ],
+  ]) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(id)
+    expect(route?.authorize?.roles).toEqual([...SUPERADMIN_ONLY])
+    expect(route?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    expect(route?.rateLimit?.by).toBe('principal')
+    expect(kidsMayAccess(child, path, method, id)).toBe(false)
+  }
+})
+
 test('o propósito é só do HMAC do serviço das escolas', () => {
   const [route] = profileMergeInstitutionsRoutes([])
   expect(route?.id).toBe('auth-internal-profile-merge-purpose')

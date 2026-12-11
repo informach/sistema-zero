@@ -20,6 +20,7 @@ import {
 } from './contracts'
 
 export * from './contracts'
+export * from './staff-revert'
 
 export function profileMergeConsentScopeHash(
   record: Pick<ProfileMergeConsentRecord, 'runId' | 'pair' | 'previewHash' | 'choices'>,

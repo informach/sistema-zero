@@ -28,8 +28,8 @@ export class StudyAccessRequiredError extends DomainError {
  */
 export class ParentReauthenticationRequiredError extends DomainError {
   readonly code = 'PARENT_REAUTH_REQUIRED'
-  constructor() {
-    super('Entre novamente como responsável para confirmar esta alteração.')
+  constructor(message = 'Entre novamente como responsável para confirmar esta alteração.') {
+    super(message)
   }
 }
 

@@ -1,4 +1,4 @@
-import { createAuthorityWindow } from '@sistemazero/core/contracts'
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { GuardianGovernanceReceiptSchema } from '@sistemazero/core/family-identity/guardian-governance'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -208,6 +208,7 @@ export async function writeGuardianProfiles<T>(
   ) => Promise<GuardianProfileSelection>,
   execute: (tx: GuardianTransaction, context: GuardianProfilesContext) => Promise<T>,
   profileStates: readonly ('active' | 'archived')[] = ['active'],
+  originalWindow?: AuthorityWindowClock,
 ) {
   return writeGuardianProfileState(
     db,
@@ -247,6 +248,7 @@ export async function writeGuardianProfiles<T>(
       return execute(tx, context)
     },
     profileStates,
+    originalWindow,
   )
 }
 
@@ -260,11 +262,14 @@ export async function writeGuardianProfileState<T>(
   ) => Promise<GuardianProfileSelection>,
   execute: (tx: GuardianTransaction, context: GuardianProfilesContext) => Promise<T>,
   profileStates: readonly ('active' | 'archived')[] = ['active'],
+  originalWindow?: AuthorityWindowClock,
 ) {
-  const window = createAuthorityWindow({
-    clock,
-    unavailable: () => new FamilyAuthorityUnavailableError(),
-  })
+  const window =
+    originalWindow ??
+    createAuthorityWindow({
+      clock,
+      unavailable: () => new FamilyAuthorityUnavailableError(),
+    })
   try {
     const result = await db.transaction(async (tx) => {
       const budget = async () => {

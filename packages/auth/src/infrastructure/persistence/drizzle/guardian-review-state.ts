@@ -19,6 +19,7 @@ import {
   familyMembers,
   guardianAuthorities,
   type guardianReviewCases,
+  profileAdultOwners,
   profileGuardians,
   profiles,
   userDeletionReceipts,
@@ -124,6 +125,7 @@ export function reviewStaffConflict(
   creatorId: string | null | SQLWrapper,
 ) {
   return sql<boolean>`coalesce(${creatorId}=${userId},false)
+    or exists(select 1 from ${profileAdultOwners} where ${profileAdultOwners.profileId}=${profileId} and ${profileAdultOwners.userId}=${userId})
     or exists(select 1 from ${profileGuardians} where ${profileGuardians.profileId}=${profileId} and ${profileGuardians.userId}=${userId})
     or exists(select 1 from ${familyMembers} where ${familyMembers.familyId}=${familyId} and ${familyMembers.userId}=${userId})`
 }

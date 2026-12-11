@@ -6,6 +6,7 @@ import postgres from 'postgres'
 import { LoginService } from '../../src/application/login/login.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
+import type { UserRole } from '../../src/domain/user/user.role'
 import { Email } from '../../src/domain/value-objects/email'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
@@ -61,21 +62,21 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
       impersonationRefreshTtlSeconds: 7200,
     }),
   )
-  const account = async () => {
+  const account = async (role: UserRole = 'customer') => {
     const user = UserAggregate.register({
       id: randomUUID(),
       email: Email.create(`${randomUUID()}@example.invalid`),
       passwordHash: await fakeHasher.hash('senha-sintetica-fam05'),
       firstName: 'Pessoa',
       lastName: 'Sintética',
-      role: 'customer',
+      role,
       passwordSet: true,
     })
     await people.create(user)
     return user
   }
-  const session = async () => {
-    const user = await account(),
+  const session = async (role: UserRole = 'customer') => {
+    const user = await account(role),
       { tokens } = await login.execute({ email: user.email, password: 'senha-sintetica-fam05' }),
       claims = await issuer.verifyAccessToken(tokens.accessToken),
       exp = decodeJwt(tokens.accessToken).exp

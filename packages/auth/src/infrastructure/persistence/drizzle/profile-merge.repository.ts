@@ -5,9 +5,11 @@ import {
   guardianActionRosterMatches,
 } from '@sistemazero/core/family-identity/guardian-action-consent'
 import {
+  type ConfirmProfileMergeStaffCase,
   PROFILE_MERGE_LIVE_STATES,
   PROFILE_MERGE_PREVIEW_TTL_MS,
   PROFILE_MERGE_STEPS,
+  type PrepareProfileMergeStaffCase,
   type ProfileMergeCandidate,
   type ProfileMergeChoices,
   type ProfileMergeConsentCommand,
@@ -21,6 +23,7 @@ import {
   ProfileMergePurposeRequestSchema,
   ProfileMergePurposeSchema,
   type ProfileMergeReason,
+  type ProfileMergeStaffCaseView,
   type ProfileMergeState,
   type ProfileMergeStep,
   type ProfileMergeView,
@@ -55,6 +58,7 @@ import {
   writeGuardianProfiles,
 } from './guardian-governance-state'
 import { readForOwnRegularSession } from './own-regular-read'
+import { DrizzleProfileMergeStaffRepository } from './profile-merge-staff.repository'
 import { readCurrentRegularSession } from './regular-session-state'
 import {
   institutionBadges as badges,
@@ -145,9 +149,15 @@ function lockKey(profileId: string) {
 }
 
 /** As travas do par, em ordem de id (a mesma ordem do gatilho `profile_merge_runs_one_live`). */
-async function lockPair(tx: Tx, pair: ProfileMergePair) {
-  for (const id of [pair.sourceProfileId, pair.targetProfileId].sort())
+async function lockPair(
+  tx: Tx,
+  pair: ProfileMergePair,
+  budget: () => Promise<void> = async () => {},
+) {
+  for (const id of [pair.sourceProfileId, pair.targetProfileId].sort()) {
+    await budget()
     await tx.execute(lockKey(id))
+  }
 }
 
 /** A mesma trava do resgate do bilhete (`school-learner:<escola>:<matrícula>`). */
@@ -370,7 +380,9 @@ async function institutionNameOf(
   db: Reader,
   institutionId: string,
   registrationId: string,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<string | null> {
+  await beforeSql()
   const [ticket] = await db
     .select({ name: tickets.institutionName })
     .from(tickets)
@@ -380,6 +392,7 @@ async function institutionNameOf(
     .orderBy(desc(tickets.createdAt))
     .limit(1)
   if (ticket) return ticket.name
+  await beforeSql()
   const [badge] = await db
     .select({ name: badges.institutionName })
     .from(badges)
@@ -449,16 +462,6 @@ function confirmedMergeConsentMatches(
   )
 }
 
-/** O erro de índice único (23505), também embrulhado em `cause` pelo Drizzle. */
-function isUniqueViolation(error: unknown): boolean {
-  let current: unknown = error
-  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
-    if ((current as { code?: unknown }).code === '23505') return true
-    current = (current as { cause?: unknown }).cause
-  }
-  return false
-}
-
 /** O passo seguinte: na aplicação, o primeiro não feito; na volta, o último feito. */
 export function nextProfileMergeStep(
   state: 'running' | 'reverting',
@@ -489,10 +492,22 @@ type LinkBefore = {
  * da mudança (uma queda entre os dois não deixa passo feito sem registro).
  */
 export class DrizzleProfileMergeRepository {
+  private readonly staffCases: DrizzleProfileMergeStaffRepository
+
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
-  ) {}
+  ) {
+    this.staffCases = new DrizzleProfileMergeStaffRepository({
+      db,
+      clock,
+      lockScope: async (tx, row, budget) => {
+        await lockMergeSchoolOn(tx, row, budget)
+        await lockPair(tx, row, budget)
+      },
+      view: (tx, row, budget) => this.viewOf(tx, row, undefined, budget),
+    })
+  }
 
   // ── Começar ────────────────────────────────────────────────────────────────────────────────
 
@@ -771,13 +786,24 @@ export class DrizzleProfileMergeRepository {
     return this.viewOf(this.db, row)
   }
 
-  private async viewOf(db: Reader, row: Row, actorId?: string): Promise<ProfileMergeView> {
+  private async viewOf(
+    db: Reader,
+    row: Row,
+    actorId?: string,
+    beforeSql: () => Promise<void> = async () => {},
+  ): Promise<ProfileMergeView> {
+    await beforeSql()
     const names = await db
       .select({ id: profiles.id, name: profiles.name })
       .from(profiles)
       .where(inArray(profiles.id, [row.sourceProfileId, row.targetProfileId]))
     const nameOf = (id: string) => names.find((entry) => entry.id === id)?.name ?? 'Perfil'
-    const institutionName = await institutionNameOf(db, row.institutionId, row.registrationId)
+    const institutionName = await institutionNameOf(
+      db,
+      row.institutionId,
+      row.registrationId,
+      beforeSql,
+    )
     const steps = stepsOf(row)
     const failedStep = row.state === 'failed' ? nextProfileMergeStep('reverting', steps) : null
     const consent =
@@ -1628,44 +1654,40 @@ export class DrizzleProfileMergeRepository {
     })
   }
 
-  /**
-   * A equipe desfaz uma junção pronta, ou retoma a volta de uma `failed` (superadmin). As travas
-   * do par vêm antes da linha (a mesma ordem do começo e do gatilho de uma junção viva por perfil).
-   */
-  async requestRevert(runId: string, staffId: string): Promise<void> {
-    try {
-      await this.db.transaction(async (tx) => {
-        const [hint] = await tx
-          .select({ source: runs.sourceProfileId, target: runs.targetProfileId })
-          .from(runs)
-          .where(eq(runs.id, runId))
-          .limit(1)
-        if (!hint) throw new ProfileMergeConflictError()
-        await lockPair(tx, { sourceProfileId: hint.source, targetProfileId: hint.target })
-        const [row] = await tx.select().from(runs).where(eq(runs.id, runId)).for('update').limit(1)
-        if (row?.state !== 'done' && row?.state !== 'failed') throw new ProfileMergeConflictError()
-        const now = this.clock()
-        await tx
-          .update(runs)
-          .set({
-            state: 'reverting',
-            reason: row.state === 'done' ? 'reverted_by_staff' : row.reason,
-            revertRequestedBy: staffId,
-            attempts: 0,
-            lastError: null,
-            nextAttemptAt: now,
-            leaseUntil: null,
-            leaseToken: null,
-            finishedAt: null,
-            updatedAt: now,
-          })
-          .where(eq(runs.id, runId))
-      })
-    } catch (error) {
-      // Outra junção viva já prende S ou F (o índice único ou o gatilho): a equipe resolve antes.
-      if (isUniqueViolation(error)) throw new ProfileMergeConflictError()
-      throw error
-    }
+  prepareStaffRevert(
+    actor: ProfileMergeActor,
+    runId: string,
+    command: PrepareProfileMergeStaffCase,
+  ): Promise<ProfileMergeStaffCaseView> {
+    return this.staffCases.prepare(
+      { userId: actor.actorId, sessionId: actor.sessionId },
+      runId,
+      command,
+    )
+  }
+
+  readStaffRevert(
+    actor: ProfileMergeActor,
+    runId: string,
+    caseId: string,
+  ): Promise<ProfileMergeStaffCaseView> {
+    return this.staffCases.read(
+      { userId: actor.actorId, sessionId: actor.sessionId },
+      runId,
+      caseId,
+    )
+  }
+
+  requestRevert(
+    actor: ProfileMergeActor,
+    runId: string,
+    command: ConfirmProfileMergeStaffCase,
+  ): Promise<ProfileMergeStaffCaseView> {
+    return this.staffCases.confirm(
+      { userId: actor.actorId, sessionId: actor.sessionId },
+      runId,
+      command,
+    )
   }
 
   // ── Os passos do Auth (cada um grava o passo na mesma transação da mudança) ─────────────────

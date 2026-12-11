@@ -5,8 +5,13 @@ import {
   learnerRemovalPeerReceiptHash,
   learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
-import { UnauthorizedError } from '@sistemazero/core/http'
-import { PROFILE_MERGE_PEERS, profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import {
+  type ConfirmProfileMergeStaffCase,
+  PROFILE_MERGE_PEERS,
+  type PrepareProfileMergeStaffCase,
+  profileMergeChoicesHash,
+} from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import { AccountRemovalRequiredError } from '../../src/domain/family/family.errors'
@@ -14,8 +19,11 @@ import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port
 import {
   ProfileMergeBirthDateMismatchError,
   ProfileMergeConflictError,
+  ProfileMergeConsentMismatchError,
   ProfileMergeNotAllowedError,
+  ProfileMergeNotFoundError,
 } from '../../src/domain/profile-merge/errors'
+import { ParentReauthenticationRequiredError } from '../../src/domain/study-access/errors'
 import { isRecentParentAuth } from '../../src/domain/study-access/policy'
 import type { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -35,7 +43,9 @@ import {
   learnerRemovalOperations,
   profileGuardians,
   profileMergeRuns,
+  profileMergeStaffCases,
   profiles,
+  refreshTokenFamilies,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
@@ -107,6 +117,25 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     })
 
   const actor = () => ({ actorId: adult.id, sessionId: adultSessionId })
+  const staffActor = async () => {
+    const staff = await fixture.session('superadmin')
+    return { actorId: staff.userId, sessionId: staff.sessionId }
+  }
+  const prepareRevert = (runId: string): PrepareProfileMergeStaffCase => ({
+    requestId: randomUUID(),
+    reason: 'recovery',
+    note: `Recuperação conferida da junção ${runId}.`,
+  })
+  const confirmRevert = (review: {
+    caseId: string
+    nonce: string
+    inspectionHash: string
+  }): ConfirmProfileMergeStaffCase => ({
+    caseId: review.caseId,
+    nonce: review.nonce,
+    inspectionHash: review.inspectionHash,
+    acknowledged: true,
+  })
   const claimsOf = (): AccessTokenClaims => ({
     sub: adult.id,
     sid: adultSessionId,
@@ -677,7 +706,10 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         merges.startFromProfiles(actor(), randomUUID(), pair, { target: later, source: later }),
       ),
     ).toBeInstanceOf(ProfileMergeConflictError)
-    await merges.requestRevert(held, STAFF)
+    const operator = await staffActor()
+    const review = await merges.prepareStaffRevert(operator, held, prepareRevert(held))
+    const receipt = await merges.requestRevert(operator, held, confirmRevert(review))
+    expect(receipt.state).toBe('confirmed')
     const retaken = await merges.readForStaff(held)
     expect([retaken.state, retaken.reason, retaken.finishedAt]).toEqual([
       'reverting',
@@ -702,11 +734,152 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         finishedAt: new Date(),
       })
       .where(eq(profileMergeRuns.id, runId))
-    expect(await failure(merges.requestRevert(runId, missingStaffId))).toBeInstanceOf(
-      UnauthorizedError,
-    )
+    expect(
+      await failure(
+        merges.requestRevert({ actorId: missingStaffId, sessionId: randomUUID() }, runId, {
+          caseId: randomUUID(),
+          nonce: randomUUID(),
+          inspectionHash: 'a'.repeat(64),
+          acknowledged: true,
+        }),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
     const row = await merges.readForStaff(runId)
     expect(row.state).toBe('failed')
+  })
+
+  async function failedMerge() {
+    const { student, target } = await takenPair(),
+      runId = randomUUID()
+    await merges.startFromProfiles(
+      actor(),
+      runId,
+      {
+        sourceProfileId: student.provisionalId,
+        targetProfileId: target,
+      },
+      { target: later, source: later },
+    )
+    await running(runId)
+    await conn.db
+      .update(profileMergeRuns)
+      .set({
+        state: 'failed',
+        reason: 'step_failed',
+        finishedAt: new Date(),
+      })
+      .where(eq(profileMergeRuns.id, runId))
+    return { runId, source: student.provisionalId, target }
+  }
+
+  test('caso nominal repete preparo e confirmação sem renovar prazo nem reabrir falha nova', async () => {
+    const { runId } = await failedMerge(),
+      operator = await staffActor(),
+      command = prepareRevert(runId)
+    const review = await merges.prepareStaffRevert(operator, runId, command)
+    const repeated = await merges.prepareStaffRevert(operator, runId, command)
+    expect([repeated.caseId, repeated.expiresAt]).toEqual([review.caseId, review.expiresAt])
+    const confirm = confirmRevert(review)
+    const receipts = await Promise.all([
+      merges.requestRevert(operator, runId, confirm),
+      merges.requestRevert(operator, runId, confirm),
+    ])
+    expect(receipts.map((receipt) => receipt.state)).toEqual(['confirmed', 'confirmed'])
+    expect(receipts[0]?.confirmedAt).toBe(receipts[1]?.confirmedAt)
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ state: 'failed', finishedAt: new Date() })
+      .where(eq(profileMergeRuns.id, runId))
+    const replay = await merges.requestRevert(operator, runId, confirm)
+    expect([replay.state, replay.current.state]).toEqual(['confirmed', 'failed'])
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
+  test('confirmação relê papel e revogação da sessão após a conferência', async () => {
+    const { runId } = await failedMerge()
+    const demoted = await staffActor(),
+      first = await merges.prepareStaffRevert(demoted, runId, prepareRevert(runId))
+    const person = await users.findById(demoted.actorId)
+    if (!person) throw new Error('Operador real ausente.')
+    const version = person.version
+    person.changeRole('staff')
+    expect(await users.update(person, version)).toBe(true)
+    expect(
+      await failure(merges.requestRevert(demoted, runId, confirmRevert(first))),
+    ).toBeInstanceOf(ForbiddenError)
+    const revoked = await staffActor(),
+      second = await merges.prepareStaffRevert(revoked, runId, prepareRevert(runId))
+    await conn.db
+      .update(refreshTokenFamilies)
+      .set({ revokedAt: new Date() })
+      .where(eq(refreshTokenFamilies.id, revoked.sessionId))
+    expect(
+      await failure(merges.requestRevert(revoked, runId, confirmRevert(second))),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
+  test('operador vinculado aos perfis não confere a própria junção', async () => {
+    const { runId } = await failedMerge(),
+      person = await users.findById(adult.id)
+    if (!person) throw new Error('Responsável real ausente.')
+    const version = person.version
+    person.changeRole('superadmin')
+    expect(await users.update(person, version)).toBe(true)
+    expect(
+      await failure(merges.prepareStaffRevert(actor(), runId, prepareRevert(runId))),
+    ).toBeInstanceOf(ForbiddenError)
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
+  test('caso exige sessão recente e não aceita nonce, operador ou escopo diferentes', async () => {
+    const { runId, target } = await failedMerge(),
+      operator = await staffActor()
+    const review = await merges.prepareStaffRevert(operator, runId, prepareRevert(runId)),
+      confirm = confirmRevert(review)
+    expect(
+      await failure(merges.requestRevert(operator, runId, { ...confirm, nonce: randomUUID() })),
+    ).toBeInstanceOf(ProfileMergeConsentMismatchError)
+    expect(await failure(merges.requestRevert(await staffActor(), runId, confirm))).toBeInstanceOf(
+      ProfileMergeNotFoundError,
+    )
+    await conn.db
+      .update(profiles)
+      .set({ name: 'Nome corrigido após a conferência', updatedAt: new Date() })
+      .where(eq(profiles.id, target))
+    expect(await failure(merges.requestRevert(operator, runId, confirm))).toBeInstanceOf(
+      ProfileMergeConsentMismatchError,
+    )
+    await conn.db
+      .update(refreshTokenFamilies)
+      .set({ authenticatedAt: new Date(Date.now() - 16 * 60_000) })
+      .where(eq(refreshTokenFamilies.id, operator.sessionId))
+    expect(
+      await failure(merges.prepareStaffRevert(operator, runId, prepareRevert(runId))),
+    ).toBeInstanceOf(ParentReauthenticationRequiredError)
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
+  test('caso vencido não confirma e pertence somente à sessão original', async () => {
+    const { runId } = await failedMerge(),
+      operator = await staffActor()
+    const review = await merges.prepareStaffRevert(operator, runId, prepareRevert(runId))
+    expect((await merges.readStaffRevert(operator, runId, review.caseId)).caseId).toBe(
+      review.caseId,
+    )
+    expect(
+      await failure(
+        merges.readStaffRevert({ ...operator, sessionId: randomUUID() }, runId, review.caseId),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    await conn.db
+      .update(profileMergeStaffCases)
+      .set({ expiresAt: new Date(Date.parse(review.preparedAt) + 1) })
+      .where(eq(profileMergeStaffCases.id, review.caseId))
+    expect(
+      await failure(merges.requestRevert(operator, runId, confirmRevert(review))),
+    ).toBeInstanceOf(ProfileMergeConsentMismatchError)
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
   })
 
   test('o arrendamento: um trabalhador por junção, e a falha solta com espera', async () => {

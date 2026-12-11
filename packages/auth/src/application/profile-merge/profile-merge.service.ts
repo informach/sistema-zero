@@ -5,8 +5,10 @@ import {
 } from '@sistemazero/core/family-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import {
+  type ConfirmProfileMergeStaffCase,
   PROFILE_MERGE_ITEM_MAX,
   PROFILE_MERGE_PEERS,
+  type PrepareProfileMergeStaffCase,
   type ProfileMergeCandidate,
   type ProfileMergeConsentCommand,
   type ProfileMergePair,
@@ -55,6 +57,8 @@ type Repository = Pick<
   | 'finish'
   | 'startReverting'
   | 'requestRevert'
+  | 'prepareStaffRevert'
+  | 'readStaffRevert'
   | 'failStep'
   | 'applyFence'
   | 'revertFence'
@@ -291,11 +295,27 @@ export class ProfileMergeService {
 
   // ── A equipe e os pares ────────────────────────────────────────────────────────────────────
 
-  /** A volta de uma junção pronta (ou a retomada de uma `failed`), pedida pela equipe. */
-  async requestRevert(staffId: string, runId: string): Promise<ProfileMergeView> {
-    await this.deps.repository.requestRevert(runId, staffId)
-    this.kick(runId)
-    return this.deps.repository.readForStaff(runId)
+  prepareStaffRevert(
+    actor: ProfileMergeActor,
+    runId: string,
+    command: PrepareProfileMergeStaffCase,
+  ) {
+    return this.deps.repository.prepareStaffRevert(actor, runId, command)
+  }
+
+  readStaffRevert(actor: ProfileMergeActor, runId: string, caseId: string) {
+    return this.deps.repository.readStaffRevert(actor, runId, caseId)
+  }
+
+  /** Só uma conferência nominal atual pode abrir a volta manual. */
+  async requestRevert(
+    actor: ProfileMergeActor,
+    runId: string,
+    command: ConfirmProfileMergeStaffCase,
+  ) {
+    const receipt = await this.deps.repository.requestRevert(actor, runId, command)
+    if (receipt.current.state === 'reverting') this.kick(runId)
+    return receipt
   }
 
   purpose(request: ProfileMergePurposeRequest): Promise<ProfileMergePurpose> {

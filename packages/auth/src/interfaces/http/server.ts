@@ -572,12 +572,14 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
-    app.use(
-      profileMergeAdminRoutes({
-        merges: deps.profileMerges,
-        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-      }),
-    )
+    if (deps.familyManagement)
+      app.use(
+        profileMergeAdminRoutes({
+          service: deps.familyManagement.guardians,
+          merges: deps.profileMerges,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
   }
   if (deps.adultRemovalPurpose)
     app.use(

@@ -1,4 +1,8 @@
-import { createAuthorityWindow } from '@sistemazero/core/contracts'
+import {
+  type AuthorityWindow,
+  type AuthorityWindowClock,
+  createAuthorityWindow,
+} from '@sistemazero/core/contracts'
 import { sql } from 'drizzle-orm'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type { Database } from './db'
@@ -17,13 +21,16 @@ export async function readAuthSnapshot<T>(
   db: Database,
   clock: () => Date,
   read: (tx: Transaction, window: AuthReadWindow) => Promise<T>,
-  originalWindow?: { checkedAt: string; validUntil: string },
+  originalWindow?: AuthorityWindow | AuthorityWindowClock,
 ): Promise<T> {
-  const window = createAuthorityWindow({
-    clock,
-    unavailable: () => new FamilyAuthorityUnavailableError(),
-    ...(originalWindow ? { parent: originalWindow } : {}),
-  })
+  const window =
+    originalWindow && 'current' in originalWindow
+      ? originalWindow
+      : createAuthorityWindow({
+          clock,
+          unavailable: () => new FamilyAuthorityUnavailableError(),
+          ...(originalWindow ? { parent: originalWindow } : {}),
+        })
   const now = new Date(window.openedAt)
   window.current()
   try {

@@ -49,6 +49,7 @@ import {
 import {
   PROFILE_MERGE_ORIGINS,
   PROFILE_MERGE_REASONS,
+  PROFILE_MERGE_STAFF_CASE_POLICY,
   PROFILE_MERGE_STATES,
 } from '@sistemazero/core/profile-merge'
 import type {
@@ -3118,6 +3119,64 @@ export const profileContinuityInvitations = auth.table(
   ],
 )
 
+/** Caso nominal da exceção; removido com a junção, sem impedir a remoção da conta do operador. */
+export const profileMergeStaffCases = auth.table(
+  'profile_merge_staff_cases',
+  {
+    id: uuid('id').primaryKey(),
+    policy: text('policy').notNull().default(PROFILE_MERGE_STAFF_CASE_POLICY),
+    runId: uuid('run_id')
+      .notNull()
+      .references(() => profileMergeRuns.id, { onDelete: 'cascade' }),
+    requestId: uuid('request_id').notNull(),
+    operatorUserId: uuid('operator_user_id').notNull(),
+    operatorSessionId: uuid('operator_session_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    state: text('state', { enum: ['prepared', 'confirmed'] }).notNull(),
+    reason: text('reason', { enum: ['dispute', 'recovery'] }).notNull(),
+    note: text('note').notNull(),
+    nonce: uuid('nonce').notNull(),
+    scopeHash: text('scope_hash').notNull(),
+    inspectionHash: text('inspection_hash').notNull(),
+    reviewed: jsonb('reviewed')
+      .$type<import('@sistemazero/core/profile-merge').ProfileMergeStaffSummary>()
+      .notNull(),
+    preparedAt: timestamp('prepared_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('profile_merge_staff_cases_request_uq').on(t.operatorUserId, t.requestId),
+    uniqueIndex('profile_merge_staff_cases_nonce_uq').on(t.nonce),
+    index('profile_merge_staff_cases_run_idx').on(t.runId, t.preparedAt, t.id),
+    check(
+      'profile_merge_staff_cases_policy_ck',
+      sql`${t.policy} = ${PROFILE_MERGE_STAFF_CASE_POLICY}`,
+    ),
+    check('profile_merge_staff_cases_reason_ck', sql`${t.reason} in ('dispute','recovery')`),
+    check(
+      'profile_merge_staff_cases_note_ck',
+      sql`char_length(btrim(${t.note})) between 1 and 2000`,
+    ),
+    check(
+      'profile_merge_staff_cases_hashes_ck',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.scopeHash} ~ '^[a-f0-9]{64}$' and ${t.inspectionHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'profile_merge_staff_cases_reviewed_ck',
+      sql`jsonb_typeof(${t.reviewed}) = 'object' and pg_column_size(${t.reviewed}) <= 65536`,
+    ),
+    check(
+      'profile_merge_staff_cases_window_ck',
+      sql`${t.expiresAt} > ${t.preparedAt} and ${t.expiresAt} <= ${t.preparedAt} + interval '15 minutes'`,
+    ),
+    check(
+      'profile_merge_staff_cases_state_ck',
+      sql`(${t.state} = 'prepared' and ${t.confirmedAt} is null) or (${t.state} = 'confirmed' and ${t.confirmedAt} >= ${t.preparedAt} and ${t.confirmedAt} < ${t.expiresAt})`,
+    ),
+  ],
+)
+
 /** Titularidade explícita do perfil adulto; o snapshot histórico do criador nunca é substituído. */
 export const profileAdultOwners = auth.table(
   'profile_adult_owners',
@@ -3249,4 +3308,5 @@ export const schema = {
   institutionBadges,
   institutionSchoolSessions,
   profileMergeRuns,
+  profileMergeStaffCases,
 }
