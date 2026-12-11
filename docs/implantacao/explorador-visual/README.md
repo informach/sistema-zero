@@ -60,12 +60,29 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
     versões do projeto com "Abrir". O Histórico do Pro não foi ligado: ele restaura a árvore de
     arquivos, e num projeto de blocos a fonte é o estado dos blocos.
 
+- **Previsão da aula (11/12/2026)**:
+  - **A Cena Viva no bloco de previsão**: a cena `cena-viva` entra na lista das cenas de previsão. A
+    lista continua fechada (cada id é uma demonstração desenhada no member-shell; uma cena sem
+    desenho mostraria a de outra pergunta), e a Cena Viva é o primeiro id que não é de um curso: o
+    palco vem do bloco, em `predictionStage` (cenário, 1 a 6 personagens prontos, um de cada, cada um
+    numa casa do palco 6 × 4, e o placar de 0 a 3 estrelas, opcional). Régua no core
+    (`learning/scene/cena-viva-previsao.ts`, `validatePredictionQuiz`/`isManifestQuiz`), DTO e
+    projeção no members (o palco não tem gabarito e vai inteiro, copiado campo a campo), importação
+    JSON e construtor de quiz no admin ("Cena Viva: o palco parado antes de rodar", com o editor do
+    palco e a prévia). O member-shell desenha o palco parado com as artes prontas do Estúdio
+    (`quiz-cena-viva-scene.tsx`); ele não anima o resultado, que a criança vê rodando no Estúdio.
+  - **O `PredictionQuiz` no jeito do Explorador** (só com `creatorBand` do Explorador): a pergunta
+    com o "Ouvir" da voz do Zappy (`ZappyOuvirButton`), "Sua previsão" e as alternativas em cartões
+    grandes (a primeira imagem da alternativa vira a figura do cartão), e o retorno "Isso! Você previu
+    certo." / "Aconteceu outra coisa. Compare." com "Você achou…" e "Aconteceu…". Correção, rascunho
+    e dado iguais; as outras faixas não mudam. CSS em `community-kids/src/app/faixa-aula.css`.
+  - Entrega: o members precisa estar no ar antes de alguém salvar uma pergunta com a Cena Viva (o
+    members antigo recusa o id e apagaria o palco). Nenhum curso usa a cena ainda.
+
 ## Falta (próxima rodada)
 
 - **L4 "Conte o que você mudou"**: o texto e a voz já ficam na conta (members 0320
   `lesson_learner_notes`, cartão "O que contou nas aulas" no Família). Falta o desenho como resposta.
-- **Previsão da aula**: a cena `cena-viva` no bloco de previsão (hoje as cenas são uma lista fechada
-  por curso) e o visual do Explorador no `PredictionQuiz`.
 
 ## Como conferir
 
@@ -75,7 +92,10 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
   (`exploradorStarterBoard.test.ts`, e2e `board.spec.ts`), `studio` (`cena-viva/__tests__/faisca.test.ts`,
   `cena-viva/__tests__/explorador.test.ts`, `components/blocks/faiscaEditor.test.ts`,
   `components/preview/UmaMudancaUmTeste.test.tsx`, `components/layout/ExploradorVersoes.test.tsx` e o
-  "jeito do Explorador" de `PreviewIframe.test.tsx`), `member-shell` (`cena-viva-band.test.ts`).
+  "jeito do Explorador" de `PreviewIframe.test.tsx`), `member-shell` (`cena-viva-band.test.ts`,
+  `prediction-quiz-explorador.test.tsx`), a previsão com a Cena Viva no `core`
+  (`tests/manifest-quiz.test.ts`), no `members` (`tests/unit/quiz.test.ts`) e no `admin`
+  (`tests/quiz-builder-cena-viva.test.tsx`, `tests/lesson-block-import.test.ts`).
 - Navegador: `node packages/community-kids/tests/kids-platform-browser.mjs` (roda no CI) fotografa o
   Início e a trilha do Explorador em 375, 768 e 1280 px em `.cache/fase1-familias/kids-platform/`.
 - Os cursos da trilha Criação de Jogos · Explorador ainda não existem: a trilha mostra o que o admin
