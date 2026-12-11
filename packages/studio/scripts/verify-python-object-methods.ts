@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { ProjectSymbolResolutionError } from '../../core/src/learning/project-symbol-resolution'
 import { prepareStudioPythonAccessIdentities } from '../../core/src/studio/python-access-roles'
 import { StudioPythonBindingsSchema } from '../../core/src/studio/python-bindings'
+import { prepareStudioPythonConcepts } from '../../core/src/studio/python-concepts'
 import { prepareStudioPythonImportIdentities } from '../../core/src/studio/python-import-roles'
 import {
   prepareStudioPythonImportCandidates,
@@ -14,6 +15,7 @@ import {
   prepareStudioPythonObjectMethods,
 } from '../../core/src/studio/python-object-methods'
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '../../core/src/studio/python-runtime-features'
+import { StudioPythonStructureFactsSchema } from '../../core/src/studio/python-structure'
 import { prepareStudioPythonRoleResolution } from '../../core/src/studio/python-symbol-roles'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Native qualification runs only in GitHub.')
@@ -81,6 +83,9 @@ const fixtures = z
     z.strictObject({
       name: z.string(),
       files: z.array(z.strictObject({ path: z.string(), bindings: StudioPythonBindingsSchema })),
+      structures: z.array(
+        z.strictObject({ path: z.string(), structure: StudioPythonStructureFactsSchema }),
+      ),
       query: z.strictObject({ file: z.string(), name: z.string(), path: z.array(z.string()) }),
       expected: z.string().nullable(),
       owner: z.string(),
@@ -97,6 +102,7 @@ const preparedRoles = new Map<
     files: (typeof fixtures)[number]['files']
     identifyAccess: ReturnType<typeof prepareStudioPythonAccessIdentities>
     identifyImport: ReturnType<typeof prepareStudioPythonImportIdentities>
+    objects: ReturnType<typeof prepareStudioPythonObjectAnalysis>
   }
 >()
 function verifyFixture(fixture: (typeof fixtures)[number]) {
@@ -259,8 +265,13 @@ function verifyFixture(fixture: (typeof fixtures)[number]) {
     checked++
     return
   }
-  const { namespace, resolve, identifyAccess, identifyImport } = prepare()
-  preparedRoles.set(fixture.name, { files: fixture.files, identifyAccess, identifyImport })
+  const { namespace, resolve, identifyAccess, identifyImport, objectAnalysis } = prepare()
+  preparedRoles.set(fixture.name, {
+    files: fixture.files,
+    identifyAccess,
+    identifyImport,
+    objects: objectAnalysis,
+  })
   const result = resolve(fixture.query.file, index ?? -1)
   if (fixture.expected === null) assert.deepEqual(result, { status: 'unresolved' }, fixture.name)
   else {
@@ -338,6 +349,129 @@ assert.equal(
 )
 console.log(
   'Native access roles: local/global renaming and SDK aliases map; reordered receiver-specific functions remain distinct.',
+)
+function conceptProject(name: string) {
+  const prepared = preparedRoles.get(name),
+    fixture = fixtures.find((item) => item.name === name)
+  assert.ok(prepared && fixture)
+  return {
+    revision,
+    runtimeManifestSha256: pin,
+    files: fixture.structures,
+    objects: prepared.objects,
+  }
+}
+function concept(
+  model: string,
+  current: string,
+  rule: unknown,
+  names: Record<string, string> = {},
+) {
+  const actual = conceptProject(current)
+  const plan = prepareStudioPythonConcepts({
+    current: actual,
+    references: [conceptProject(model)],
+    checks: [{ id: 'concept', rule }],
+    fileRole: (_owner, file) => file,
+  })
+  return plan.evaluate((request) => {
+    const name = names[request.name] ?? request.name
+    const symbol = actual.files
+      .find((file) => file.path === request.file)
+      ?.structure.bindings.symbols.find((symbol) => symbol.scope === 's0' && symbol.name === name)
+    assert.ok(symbol, `Missing controlled native role ${name}`)
+    return { file: request.file, binding: symbol.id }
+  })[0]?.present
+}
+assert.equal(
+  concept(
+    'role-global-model',
+    'role-global-renamed',
+    { type: 'callsFunction', name: 'pena.forward' },
+    { pena: 'desenho' },
+  ),
+  true,
+)
+assert.equal(
+  concept(
+    'role-global-model',
+    'role-global-renamed',
+    { type: 'definesFunction', name: 'original' },
+    { original: 'diferente' },
+  ),
+  true,
+)
+assert.equal(
+  concept(
+    'role-global-model',
+    'role-global-renamed',
+    { type: 'declaresVariable', name: 'pena' },
+    { pena: 'desenho' },
+  ),
+  true,
+)
+assert.equal(concept('role-global-model', 'role-global-renamed', { type: 'usesLoop' }), false)
+assert.equal(concept('role-global-model', 'concept-loop', { type: 'usesLoop' }), true)
+assert.equal(
+  concept('role-global-model', 'same-spelling-other-SDK-owner', {
+    type: 'callsFunction',
+    name: 'pena.forward',
+  }),
+  false,
+)
+assert.equal(
+  concept(
+    'role-receiver-model',
+    'concept-wrong-receiver',
+    { type: 'callsFunction', name: 'primeiro.forward' },
+    { primeiro: 'um' },
+  ),
+  false,
+)
+assert.equal(
+  concept('concept-SDK-call-model', 'concept-SDK-call-alias', {
+    type: 'callsFunction',
+    name: 'math.sqrt',
+  }),
+  true,
+)
+assert.equal(
+  concept('concept-project-call-model', 'concept-project-call-alias', {
+    type: 'callsFunction',
+    name: 'somar',
+  }),
+  true,
+)
+assert.throws(
+  () =>
+    concept(
+      'role-global-model',
+      'parameter-shadow',
+      { type: 'callsFunction', name: 'pena.forward' },
+      { pena: 'caneta' },
+    ),
+  ProjectSymbolResolutionError,
+)
+assert.throws(
+  () =>
+    concept(
+      'role-global-model',
+      'method-overwritten',
+      { type: 'callsFunction', name: 'pena.forward' },
+      { pena: 'caneta' },
+    ),
+  ProjectSymbolResolutionError,
+)
+assert.throws(
+  () =>
+    concept('role-local-model', 'role-local-renamed', {
+      type: 'callsFunction',
+      name: 'pena.forward',
+    }),
+  ProjectSymbolResolutionError,
+)
+console.log(
+  'Native concepts: 12 presence/absence/refusal cases; renamed roles, SDK aliases, wrong receiver/owner, shadow and mutation; static facts only.',
 )
 const first = fixtures[0]
 assert.ok(first)

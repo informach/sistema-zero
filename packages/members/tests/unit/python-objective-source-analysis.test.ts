@@ -44,6 +44,7 @@ import {
 } from '../../src/domain/studio/python-check-owner'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
+import { controlledPythonValidation } from '../fakes/python-execution-evidence'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
 
 // Controlled HTTP/compiler transport only. Real snapshots, policies, hashes, requests,
@@ -664,8 +665,8 @@ function namespaceReport(report: StudioPythonSourceBatchReport, module?: string,
 
 // Controlled compiler/transport facts; actual CPython semantics are exercised by
 // the compiled projects in objectives-python.yml, not by this fixture.
-async function objectMethodFixture(knownConstructor = true) {
-  const f = await fixture(true)
+async function objectMethodFixture(knownConstructor = true, probes?: 'supported') {
+  const f = await fixture(true, probes)
   f.setReport((report) => {
     const result = namespaceReport(report)
     for (const input of result.inputs)
@@ -814,6 +815,8 @@ function turtleSdkCapture(
                 { name: 'forward', canonical: 'forward' },
                 { name: 'back', canonical: 'backward' },
                 { name: 'backward', canonical: 'backward' },
+                { name: 'dot', canonical: 'dot' },
+                { name: 'circle', canonical: 'circle' },
               ],
             },
           ]
@@ -2649,6 +2652,161 @@ test('a handle-only SDK refuses visual preparation before capturing private name
   }
 })
 
+async function globalConceptFixture(method = 'forward', actual = 'fd', loop = true) {
+  const f = await objectMethodFixture(true, 'supported')
+  const source = (name: string, pen: string, method: string, loop: boolean) =>
+    `import turtle as tools\n${pen}=tools.Turtle()\ndef ${name}():\n ${pen}.${method}(5)\n return True\n${loop ? 'while False: pass\n' : ''}`
+  f.project.tree['main.py'] = { kind: 'file', content: source('desenhar', 'pena', actual, loop) }
+  const model = structuredClone(f.project)
+  model.tree['main.py'] = { kind: 'file', content: source('braco', 't', method, true) }
+  f.transformReport((report) => {
+    for (const input of report.inputs)
+      for (const file of input.files) {
+        const structure = file.structure
+        if (!structure) throw new Error('Facts required')
+        const graph = structure.bindings
+        const learner = input.id === 'learner'
+        const name = learner ? 'desenhar' : 'braco'
+        const pen = learner ? 'pena' : 't'
+        for (const symbol of graph.symbols.slice(1)) {
+          symbol.scope = 's0'
+          for (const definition of symbol.definitions) definition.scope = 's0'
+        }
+        graph.symbols[0]!.name = name
+        graph.symbols[0]!.definitions[0]!.tokens = [
+          ['shape', 'a'.repeat(64)],
+          ['binding', 'b2'],
+          ['access', 'a1'],
+        ]
+        graph.symbols[2]!.name = pen
+        graph.scopes[1]!.name = name
+        graph.imports[0]!.scope = 's0'
+        graph.calls[0]!.scope = 's0'
+        graph.calls[1]!.name = pen
+        graph.calls[1]!.path = [learner ? actual : method]
+        graph.accesses!.items[0]!.scope = 's0'
+        graph.accesses!.items[1]!.path = [learner ? actual : method]
+        graph.namespace!.events = [
+          { kind: 'import', index: 0 },
+          { kind: 'binding', binding: 'b2' },
+          { kind: 'binding', binding: 'b0' },
+        ]
+        structure.usesLoop = learner ? loop : true
+        structure.definedFunctions = [name]
+        structure.assignedNames = [pen]
+        structure.callTargets = ['tools.Turtle', `${pen}.${learner ? actual : method}`]
+      }
+    return report
+  })
+  const rules = [
+    { type: 'callsFunction' as const, name: `t.${method}` },
+    { type: 'definesFunction' as const, name: 'braco' },
+    { type: 'declaresVariable' as const, name: 't' },
+    { type: 'usesLoop' as const },
+  ]
+  const checks: SectionPythonProjectCheck[] = rules.map((rule, index) => ({
+    id: `concept-${index}`,
+    label: `Conceito ${index}`,
+    programmingLanguage: 'python',
+    profileId: f.project.runtime.profileId,
+    rule,
+  }))
+  return { f, input: { ...f.input, checks, references: f.makeReferences(model, model) } }
+}
+
+async function conceptHealthReport(
+  options: Parameters<typeof controlledPythonValidation>[0],
+  healthy: boolean,
+) {
+  const snapshot = await verifyStudioPythonExecutionMetadata(options.snapshot)
+  return controlledPythonValidation(
+    options,
+    {
+      version: 1,
+      revision: snapshot.revision,
+      runtimeManifestSha256: snapshot.configuration.runtime.manifestSha256,
+      pythonVersion: snapshot.configuration.python.dependencyLock.pythonVersion,
+      status: 'passed',
+      files: snapshot.files
+        .filter((file) => file.kind === 'source' && /\.pyi?$/.test(file.path))
+        .map(({ path, sha256 }) => ({ path, sha256, status: 'passed', diagnostics: [] })),
+    },
+    healthy,
+  )
+}
+
+for (const [method, alias] of [
+  ['forward', 'fd'],
+  ['back', 'backward'],
+  ['dot', 'dot'],
+  ['circle', 'circle'],
+])
+  test(`the canonical grader composes ${method}/${alias}, renamed receiver/function and loop concepts with original execution health`, async () => {
+    const { f, input } = await globalConceptFixture(method, alias)
+    const original = structuredClone(f.project)
+    let executions = 0
+    const checker = new PythonProjectCheckerService({
+      ...f.serviceOptions,
+      namespace: f.namespaceService,
+      validate: async (options) => {
+        executions++
+        expect(options.structure).toBe(false)
+        expect(
+          (await verifyStudioPythonExecutionMetadata(options.snapshot)).configuration.runtime
+            .manifestSha256,
+        ).toBe(original.runtime.manifestSha256)
+        return conceptHealthReport(options, true)
+      },
+    })
+    const result = await checker.grade(input)
+    expect(result.passed).toBe(true)
+    expect(result.results.every((item) => item.passed && item.kind === 'structure')).toBe(true)
+    expect(executions).toBe(1)
+    expect(f.project).toEqual(original)
+    expect(f.liveSdkJobs()).toBe(0)
+  })
+
+test('a wrong known SDK operation and a missing loop fail their own concepts without nominal fallback', async () => {
+  const { f, input } = await globalConceptFixture('forward', 'backward', false)
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    validate: (options) => conceptHealthReport(options, true),
+  })
+  const result = await checker.grade(input)
+  expect(result.results.map((item) => item.passed)).toEqual([false, true, true, false])
+  expect(result.passed).toBe(false)
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('static concept presence never approves a program whose original runtime execution failed', async () => {
+  const { f, input } = await globalConceptFixture()
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    validate: (options) => conceptHealthReport(options, false),
+  })
+  const result = await checker.grade(input)
+  expect(result.results.every((item) => !item.passed)).toBe(true)
+  expect(result.passed).toBe(false)
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('private concepts cannot release a grade after their reference context is withdrawn during execution', async () => {
+  const { f, input } = await globalConceptFixture()
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    validate: async (options) => {
+      const result = await conceptHealthReport(options, true)
+      f.withdrawReferences()
+      return result
+    },
+  })
+  await expect(checker.grade(input)).rejects.toThrow()
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
 function semanticFunctionChecks(profileId: string): SectionPythonProjectCheck[] {
   return ['own-module', 'imported-copy'].map((id, index) => ({
     id,
@@ -2856,7 +3014,7 @@ test.each([
 })
 
 test('private context never falls back when the namespace is unavailable, mismatched or the criteria include unmapped concepts', async () => {
-  for (const mode of ['no-namespace', 'wrong-owner', 'structure'] as const) {
+  for (const mode of ['no-namespace', 'wrong-owner'] as const) {
     const f = await fixture(true, 'supported')
     const checker = new PythonProjectCheckerService({
       ...f.serviceOptions,
@@ -2869,8 +3027,7 @@ test('private context never falls back when the namespace is unavailable, mismat
       checker.grade({
         ...f.input,
         ...(mode === 'wrong-owner' ? { userId: 'other' } : {}),
-        checks:
-          mode === 'structure' ? f.checks : semanticFunctionChecks(f.project.runtime.profileId),
+        checks: semanticFunctionChecks(f.project.runtime.profileId),
       }),
     ).rejects.toThrow('indisponível')
     expect(f.calls).toHaveLength(0)

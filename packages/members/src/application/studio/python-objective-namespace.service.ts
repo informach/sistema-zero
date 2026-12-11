@@ -9,6 +9,7 @@ import {
 import { StudioPortablePathSchema } from '@sistemazero/core/studio/project-environment'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { prepareStudioPythonAccessIdentities } from '@sistemazero/core/studio/python-access-roles'
+import { prepareStudioPythonConcepts } from '@sistemazero/core/studio/python-concepts'
 import {
   prepareStudioPythonFileRoles,
   StudioPythonFileNamespaceRequiredError,
@@ -147,6 +148,11 @@ type NamespaceResult = {
 }
 
 export type { NamespaceResult as PythonObjectiveNamespaceResult }
+export interface PreparedPythonObjectiveConcepts {
+  /** Static concept presence, never an execution verdict or client grant. */
+  present(checkId: string): boolean
+  assertCurrent(): Promise<void>
+}
 
 /** Server-only declaration coordinator. This is NOT an objective grader or an
  * execution proof. No reference source bytes or expected values enter SDK jobs.
@@ -691,6 +697,115 @@ export class PythonObjectiveNamespaceService {
       }
       const consumer = {
         contextSha256,
+        async prepareConcepts(): Promise<PreparedPythonObjectiveConcepts> {
+          if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
+          const requested = checks.filter(
+            (check) => check.rule.type !== 'behavior' && check.rule.type !== 'functionReturns',
+          )
+          const proofs: NamespaceResult[] = []
+          try {
+            await check()
+            const projects = []
+            for (const item of report.inputs) {
+              const target = batch.inputs.find((input) => input.id === item.id)?.snapshot
+              if (!target) throw new StudioPythonProjectCheckUnavailableError()
+              const firstCall = roleFiles(item.id).find((file) => file.bindings.calls.length)
+              if (firstCall)
+                proofs.push(
+                  await resolveNamespace(
+                    item.id,
+                    [],
+                    undefined,
+                    [],
+                    [],
+                    [{ file: firstCall.path, callIndex: 0 }],
+                  ),
+                )
+              else proofs.push(await resolveNamespace(item.id, []))
+              const declaration = firstCall ? declarationProjections.get(item.id) : undefined
+              const prepared = firstCall ? declaration : namespaceProjections.get(item.id)
+              if (
+                !prepared ||
+                prepared.receiptSha256 !== sdkLeases.get(item.id)?.receipt.receiptSha256
+              )
+                throw new StudioPythonProjectCheckUnavailableError()
+              projects.push({
+                id: item.id,
+                revision: target.revision,
+                runtimeManifestSha256: target.configuration.runtime.manifestSha256,
+                entrypoint: target.configuration.python.entrypoint,
+                files: roleFiles(item.id),
+                namespace: prepared.namespace,
+                ...(declaration ? { objects: declaration.objects } : {}),
+              })
+            }
+            const current = projects.find((project) => project.id === 'learner')
+            const references = projects.filter((project) => project.id !== 'learner')
+            if (!current) throw new StudioPythonProjectCheckUnavailableError()
+            const fileRoles = prepareStudioPythonFileRoles({ current, references })
+            const sourceProject = (project: (typeof projects)[number]) => ({
+              revision: project.revision,
+              runtimeManifestSha256: project.runtimeManifestSha256,
+              ...(project.objects ? { objects: project.objects } : {}),
+              files:
+                report.inputs
+                  .find((item) => item.id === project.id)
+                  ?.files.map((file) => ({
+                    path: file.path,
+                    structure: file.structure,
+                  })) ?? [],
+            })
+            const concepts = prepareStudioPythonConcepts({
+              current: sourceProject(current),
+              references: references.map(sourceProject),
+              checks: requested.map((item) => ({ id: item.id, rule: item.rule })),
+              fileRole: (owner, file) => fileRoles.target(owner, file),
+            })
+            const requests = new Map<string, StudioPythonRoleRequest>()
+            const roleKey = (request: StudioPythonRoleRequest) => canonicalJson(request)
+            for (const { file, name, kind } of concepts.roles()) {
+              const request = { file, name, kind }
+              requests.set(roleKey(request), request)
+            }
+            const targets = new Map<string, RoleBinding['target']>()
+            const selections = [...requests.values()]
+            for (let offset = 0; offset < selections.length; offset += 1024) {
+              const selected = selections.slice(offset, offset + 1024)
+              const result = await consumer.resolveSymbols(selected.map((symbol) => ({ symbol })))
+              proofs.push(result)
+              for (const role of result.roles ?? [])
+                targets.set(roleKey(role.reference), role.target)
+            }
+            await consumer.attest(proofs)
+            const results = new Map(
+              concepts
+                .evaluate(
+                  ({ file, name, kind }) =>
+                    targets.get(roleKey({ file, name, kind })) ??
+                    (() => {
+                      throw new StudioPythonProjectCheckUnavailableError()
+                    })(),
+                )
+                .map(({ id, present }) => [id, present]),
+            )
+            const assertCurrent = async () => {
+              await consumer.attest(proofs)
+              await check()
+            }
+            await assertCurrent()
+            return Object.freeze({
+              present(checkId: string) {
+                const value = results.get(checkId)
+                if (value === undefined) throw new StudioPythonProjectCheckUnavailableError()
+                return value
+              },
+              assertCurrent,
+            })
+          } catch (error) {
+            await retire()
+            throw error
+          }
+        },
         async prepareMission(
           plan: PythonProjectExecutionPlan,
         ): Promise<PreparedPythonObjectiveMission> {

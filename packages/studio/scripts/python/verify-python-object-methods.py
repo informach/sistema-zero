@@ -17,6 +17,7 @@ cases = []
 def case(name, source, root, path, expected, *, files=None, query_file='main.py', owner='turtle', deferred=False, preloaded=False):
     sources = {'main.py': source, **(files or {})}
     facts = []
+    structures = []
     for filename, text in sources.items():
         report = json.loads(service(json.dumps(limits)).request(json.dumps({
             'operation': 'structure', 'path': filename,
@@ -24,8 +25,10 @@ def case(name, source, root, path, expected, *, files=None, query_file='main.py'
         })))
         assert report['ok'] and not report['diagnostics'], (name, report)
         facts.append({'path': filename, 'bindings': report['structure']['bindings']})
+        structures.append({'path': filename, 'structure': report['structure']})
     cases.append({'name': name, 'files': facts, 'query': {'file': query_file, 'name': root, 'path': path},
-                  'expected': expected, 'owner': owner, 'deferred': deferred, 'preloaded': preloaded})
+                  'expected': expected, 'owner': owner, 'deferred': deferred, 'preloaded': preloaded,
+                  'structures': structures})
 
 
 start = 'import turtle as arte\ncaneta = arte.Turtle()\n'
@@ -99,6 +102,13 @@ case('role-receiver-model', 'import turtle\nprimeiro = turtle.Turtle(visible=Tru
 case('role-receiver-mismatch', 'import turtle\ndois = turtle.Turtle(visible=False)\num = turtle.Turtle(visible=True)\ndef diferente():\n    dois.fd(5)\ndef correta():\n    um.fd(5)\n', 'dois', ['fd'], 'forward')
 case('scoped-module-alias', 'def desenhar():\n    import turtle as lib\n    arte = lib\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True)
 case('opaque-SDK-value-prefix', 'import math\nmath.sqrt.extra(5)\n', 'math', ['sqrt', 'extra'], None)
+
+case('concept-wrong-receiver', 'import turtle\num = turtle.Turtle(visible=True)\ndois = turtle.Turtle(visible=False)\ndois.fd(5)\n', 'dois', ['fd'], 'forward')
+case('concept-project-call-alias', 'def somar(a, b):\n    return a + b\njuntar = somar\njuntar(1, 2)\n', 'juntar', [], None)
+case('concept-project-call-model', 'def somar(a, b):\n    return a + b\nsomar(1, 2)\n', 'somar', [], None)
+case('concept-loop', start + 'while False:\n    pass\ncaneta.fd(5)\n', 'caneta', ['fd'], 'forward')
+case('concept-SDK-call-model', 'import math\nmath.sqrt(4)\n', 'math', ['sqrt'], None)
+case('concept-SDK-call-alias', 'from math import sqrt as raiz\nraiz(4)\n', 'raiz', [], None)
 
 Path('python-object-method-fixtures.json').write_text(json.dumps(cases, ensure_ascii=False), encoding='utf-8')
 print(f'Native object methods: {len(cases)} compiled-only projects; no constructor or fixture code executed.')

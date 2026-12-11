@@ -21,6 +21,7 @@ type Site = { file: string; call: number }
 type Value = (
   | { kind: 'unknown' }
   | { kind: 'module'; module: string }
+  | { kind: 'declaration'; file: string; binding: string }
   // Canonical SDK root retained only for import-state refusal, not arbitrary
   // attribute lookup or construction/type inference.
   | { kind: 'external'; module: string; name: string; opaque?: true }
@@ -31,6 +32,11 @@ type Value = (
 export type StudioPythonObjectMethodCandidate =
   | { status: 'unresolved' }
   | { status: 'candidate'; owner: Class; method: string; receiver: Site }
+export type StudioPythonCallTarget =
+  | { kind: 'unknown' }
+  | { kind: 'sdk-method'; owner: Class; method: string; receiver: Site }
+  | { kind: 'sdk-value'; module: string; name: string }
+  | { kind: 'project'; file: string; binding: string }
 const unknown = (): Value => ({ kind: 'unknown' })
 const key = (file: string, binding: string) => JSON.stringify([file, binding])
 const originKey = (binding: string, definition: number) => JSON.stringify([binding, definition])
@@ -282,6 +288,8 @@ export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
                 ? binding(edge.retained.file, edge.retained.binding, depth + 1)
                 : fromNamespace(edge.value, depth + 1)
           }
+        } else if (symbol.kinds.includes('function') || symbol.kinds.includes('class')) {
+          value = { kind: 'declaration', file, binding: id }
         } else if (symbol.kinds.includes('variable')) {
           const ownerModules = fileModules.get(file)
           const module = ownerModules?.length === 1 ? ownerModules[0] : undefined
@@ -315,7 +323,9 @@ export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
     const canonical: StudioPythonNamespaceValue =
       value.kind === 'class' || value.kind === 'object' || value.kind === 'method'
         ? { kind: 'external', module: value.owner.module, name: value.owner.name }
-        : value
+        : value.kind === 'declaration'
+          ? { kind: 'unknown' }
+          : value
     assertStudioPythonImportStateAccess(canonical, path, write, (module) => sdkModules.has(module))
   }
   for (const file of files)
@@ -390,6 +400,51 @@ export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
       runtimeManifestSha256: sdk.runtimeManifestSha256,
     }),
     call,
+    callTarget(rawFile: string, rawIndex: number): StudioPythonCallTarget {
+      const file = StudioPortablePathSchema.parse(rawFile)
+      const index = z
+        .number()
+        .int()
+        .min(0)
+        .max(limits.bindingCalls - 1)
+        .parse(rawIndex)
+      const source = data.get(file),
+        native = source?.facts.calls[index]
+      if (!source || !native) throw new ProjectSymbolResolutionError()
+      if (unknownMutation) return { kind: 'unknown' }
+      const value = guarded.reference(file, native, 0)
+      const method = candidate(value)
+      if (method.status === 'candidate') {
+        const { status: _status, ...target } = method
+        return { kind: 'sdk-method', ...target }
+      }
+      if (value.kind === 'declaration')
+        return { kind: 'project', file: value.file, binding: value.binding }
+      if (value.kind === 'external' && !value.opaque)
+        return { kind: 'sdk-value', module: value.module, name: value.name }
+      if (value.kind === 'class')
+        return { kind: 'sdk-value', module: value.owner.module, name: value.owner.name }
+      return { kind: 'unknown' }
+    },
+    receiver(
+      rawFile: string,
+      rawId: string,
+    ): { status: 'unresolved' } | { status: 'candidate'; owner: Class; receiver: Site } {
+      const file = StudioPortablePathSchema.parse(rawFile)
+      const id = z
+        .string()
+        .regex(/^b(?:0|[1-9]\d{0,4})$/)
+        .parse(rawId)
+      if (!data.get(file)?.symbols.has(id)) throw new ProjectSymbolResolutionError()
+      const value = guarded.binding(file, id, 0)
+      if (
+        unknownMutation ||
+        (value.kind !== 'object' && value.kind !== 'method') ||
+        dirtyClasses.has(classKey(value.owner))
+      )
+        return { status: 'unresolved' }
+      return { status: 'candidate', owner: { ...value.owner }, receiver: { ...value.site } }
+    },
     access(rawFile: string, rawId: string): StudioPythonObjectMethodCandidate {
       const { file, access, root } = nativeAccess(rawFile, rawId)
       if (access.mode !== 'read') return { status: 'unresolved' }
