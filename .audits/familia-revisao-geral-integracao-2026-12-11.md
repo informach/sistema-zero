@@ -65,3 +65,17 @@ Na fusão,10 testes Construtor/41 asserções e29 testes Hub/67 asserções pass
 Biome nos quatro arquivos com conflitos/ajustes e diff check passaram. Os quatro
 workflows oficiais precisam ser disparados de novo para o novo SHA integrado;
 a qualificação anterior38b7f95818 não cobre esta atualização.
+
+## Integração da origem00a9b0d4e2
+
+Mais27 arquivos entraram em staging depois def4f84332a4: o relatório dos testes
+dos projetos passa por Auth atual e pelo armazenamento/lifecycle compartilhados,
+prévias/ensaios sem pessoa não recebem gravador e a exclusão retira esses resumos.
+As versões dos recibos foram preservadas; a conversa adulta fixa UTC ao conferir
+os hashes históricos. Não há migration nova nesse intervalo.
+
+Os cinco focais de serviço/HTTP/remetente passaram,26 asserções; Biome nos cinco
+arquivos centrais e diff check passaram. No teste do Hub foi conservado o clock
+explícito da revisão em vez de também editar as linhas do dublê depois da escrita.
+A origem é incorporada com backup local qa-familia-pre-ciclo-pedagogico-7432-20261211.
+Novamente, os quatro gates devem qualificar o SHA final desta fusão antes do deploy.

@@ -14,7 +14,7 @@ import {
 import { createProToolchainPreparer, proRuntimeProjectInput } from '../../lib/pro-toolchain'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 import { showcaseErrorMessage } from '../../lib/showcase-failure'
-import { reportStudentTestRun } from '../../lib/student-test-run-report'
+import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
@@ -417,6 +417,13 @@ function LessonStudioBlockView({
   })
   const { estudio, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
+  const reportTests = studentTestRunReporter({
+    kind: 'lesson',
+    band: creatorPresentation.presentation?.band ?? null,
+    viewerId: player?.viewerId ?? null,
+    lessonId: player?.lessonId ?? null,
+    readOnly: Boolean(player?.creatorPreferencesReadOnly || admission?.readOnly),
+  })
   // Id estável por bloco E por PERFIL (`viewerId`): irmãos no mesmo navegador não misturam o
   // rascunho. ⚠️ Charset seguro (sem `:`): id inválido vira ULID aleatório → perde tudo no refresh.
   const projectId = lessonStudioProjectId(blockId, player?.viewerId)
@@ -1512,9 +1519,7 @@ function LessonStudioBlockView({
             pedagogicalPresentation={creatorPresentation.presentation}
             presentationControls={creatorPresentation.controls}
             // O resumo dos casos de teste (Arquiteto: o resumo no envio e o "Para retomar").
-            {...(creatorPresentation.presentation?.band === 'arquiteto'
-              ? { onStudentTestsRun: reportStudentTestRun }
-              : {})}
+            {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
             key={studioVersion}
             ref={handleRef}
             initialProject={seed as Project}

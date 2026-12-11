@@ -195,6 +195,7 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           { policy: 'members-adult-namespace-v6', dispositions: MEMBERS_V6_DISPOSITIONS },
           { policy: 'members-adult-namespace-v7', dispositions: MEMBERS_V7_DISPOSITIONS },
           { policy: 'members-adult-namespace-v8', dispositions: MEMBERS_V7_DISPOSITIONS },
+          { policy: 'members-adult-namespace-v9', dispositions: MEMBERS_V7_DISPOSITIONS },
         ]
       : [{ policy: 'hub-adult-namespace-v4', dispositions: HUB_V4_DISPOSITIONS }]),
   ].find((policy) => policy.policy === receipt.policy)
@@ -203,7 +204,8 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
     (receipt.policy === 'members-adult-namespace-v5' ||
       receipt.policy === 'members-adult-namespace-v6' ||
       receipt.policy === 'members-adult-namespace-v7' ||
-      receipt.policy === 'members-adult-namespace-v8') &&
+      receipt.policy === 'members-adult-namespace-v8' ||
+      receipt.policy === 'members-adult-namespace-v9') &&
     (!receipt.privateCleanup ||
       receipt.privateCleanup.operationId !== receipt.operationId ||
       receipt.privateCleanup.accountId !== receipt.target.accountId)

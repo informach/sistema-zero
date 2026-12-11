@@ -73,6 +73,7 @@ import {
   parentControls,
   parentReportPrefs,
   parentReportsSent,
+  pedagogicalCreationEvents,
   pensaBoards,
   pensaExecutionEvents,
   pensaOperations,
@@ -97,6 +98,7 @@ import {
   studioLessonBindings,
   studioSealedHeads,
   studioSealedObjects,
+  studioStudentTestRuns,
   studioSubmissions,
   teacherBroadcastRecipients,
   teacherThreads,
@@ -554,6 +556,23 @@ export class DrizzleUserDataPurgeRepository
         .delete(pensaBoards)
         .where(
           and(eq(pensaBoards.subjectKind, 'adult_account'), eq(pensaBoards.subjectId, accountId)),
+        )
+      // Metadata follows its explicit namespace; an equal UUID never classifies a child as adult.
+      await tx
+        .delete(pedagogicalCreationEvents)
+        .where(
+          and(
+            eq(pedagogicalCreationEvents.subjectKind, 'adult_account'),
+            eq(pedagogicalCreationEvents.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(studioStudentTestRuns)
+        .where(
+          and(
+            eq(studioStudentTestRuns.subjectKind, 'adult_account'),
+            eq(studioStudentTestRuns.subjectId, accountId),
+          ),
         )
       // "Minha lista" (Família 1.8): só o namespace adulto explícito, como as preferências.
       await tx

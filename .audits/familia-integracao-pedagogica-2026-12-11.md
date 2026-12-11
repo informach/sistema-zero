@@ -33,3 +33,18 @@ prevId da0327 coincide com id da0326 e o when gerado1797017478443 sucede
 o público1797012575951. Não houve edição manual de SQL/snapshot/journal/when.
 Nenhuma migration foi aplicada por esta operação. Tipos/SQL/UI posteriores
 devem qualificar a nova árvore; F08/F17/F47 continuam sem conclusão nem deploy.
+
+## Composição posterior253a2e58dc
+
+Incorporada a frente geral com a cotação vinculada ao plano/extras e o dublê fetch
+com assinatura completa. As duas mudanças locais duplicadas foram comparadas
+byte a byte com a frente geral antes de serem substituídas pela fusão; não houve
+perda de trabalho. Também entram as27 alterações de staging00a9b0d4e2 sobre ciclo
+dos relatos de teste, isolamento de ensaios e exclusão, preservando as versões de
+recibo e o clock explícito do cenário Hub. Nenhuma migration nova nessa origem;
+a0327 privada gerada e sua cadeia permanecem inalteradas.
+
+No código anterior4a2547604b, o QA nominal passou12 jobs e reprovou somente os
+três dublês fetch do Kids sem preconnect. A fusão traz a correção tipada sem casts.
+O SQL amplo dessa árvore tinha12 jobs aprovados e grupo0 Members em execução na
+coleta. Isso não é prova verde da nova composição; nova qualificação é necessária.

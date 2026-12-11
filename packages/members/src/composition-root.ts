@@ -56,6 +56,7 @@ import {
 import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
+import { StudentTestRunsService } from './application/creations/student-test-runs.service'
 import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
 import { AdminLearnerScorecardService } from './application/gamification/admin-learner-scorecard.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
@@ -2647,7 +2648,15 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
     studentTestRuns: {
-      runs: new DrizzleStudentTestRunsRepository(db),
+      runs: new StudentTestRunsService({
+        actors: createCurrentLearningActorHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        store: new DrizzleStudentTestRunsRepository(db, clock),
+        clock,
+      }),
       clock,
       internalToken: env.INTERNAL_API_TOKEN,
     },
