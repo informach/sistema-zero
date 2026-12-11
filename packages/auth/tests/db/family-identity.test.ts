@@ -8840,7 +8840,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(await f.governance.respond(actor(targetId), response, true)).toEqual(completed)
     const target = await governanceGuardian(f.profileId, targetId)
     expect(target).toMatchObject({ state: 'revoked', authorizationVersion: 2 })
-    expect(target.endsAt?.toISOString()).toBe(completed.completedAt)
+    expect(target.endsAt?.toISOString() === completed.completedAt).toBe(true)
     const [record] = await current()
       .db.select()
       .from(guardianChanges)
@@ -8893,9 +8893,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           requestId: randomUUID(),
         }
         const receipt = await service.respond(actor(f.recipientId), command, true)
-        expect((await governanceGuardian(f.profileId, f.recipientId)).endsAt?.toISOString()).toBe(
-          receipt.completedAt,
-        )
+        expect(
+          (await governanceGuardian(f.profileId, f.recipientId)).endsAt?.toISOString() ===
+            receipt.completedAt,
+        ).toBe(true)
         expect(await service.respond(actor(f.recipientId), command, true)).toEqual(receipt)
       } else {
         const command = {
@@ -8904,9 +8905,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           requestId: randomUUID(),
         }
         const receipt = await service.leave(actor(f.principalId), command, true)
-        expect((await governanceGuardian(f.profileId, f.principalId)).endsAt?.toISOString()).toBe(
-          receipt.completedAt,
-        )
+        expect(
+          (await governanceGuardian(f.profileId, f.principalId)).endsAt?.toISOString() ===
+            receipt.completedAt,
+        ).toBe(true)
         expect(await service.leave(actor(f.principalId), command, true)).toEqual(receipt)
       }
     }
