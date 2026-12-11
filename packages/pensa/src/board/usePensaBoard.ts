@@ -17,6 +17,7 @@ export function usePensaBoard(
   transport: PensaTransport,
   readOnly: boolean,
   initialId?: string | null,
+  singleBoard = false,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
   const [board, setBoard] = useState<{
@@ -37,9 +38,10 @@ export function usePensaBoard(
     current = useRef(board)
   current.current = board
   const refresh = useCallback(async () => {
+    if (singleBoard) return
     const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
     if (active.current) setItems(rows)
-  }, [transport])
+  }, [transport, singleBoard])
   useEffect(() => {
     active.current = true
     let mounted = true
@@ -130,7 +132,7 @@ export function usePensaBoard(
     setBoard({ ...board, document: checked.data })
   }
   async function open(id: string) {
-    if (dirty || lock.current) return
+    if (dirty || lock.current || (singleBoard && id !== initialId)) return
     setLoading(true)
     setError(null)
     try {
@@ -147,7 +149,7 @@ export function usePensaBoard(
     }
   }
   function create(document: PensaBoardDocument = emptyPensaBoard()) {
-    if (readOnly || dirty || lock.current) return
+    if (singleBoard || readOnly || dirty || lock.current) return
     setError(null)
     setBoard({
       id: crypto.randomUUID(),
@@ -159,7 +161,7 @@ export function usePensaBoard(
     setRedo([])
   }
   function back() {
-    if (dirty || lock.current) return
+    if (singleBoard || dirty || lock.current) return
     setBoard(null)
     setUndo([])
     setRedo([])
@@ -191,7 +193,7 @@ export function usePensaBoard(
     )
   }
   async function remove() {
-    if (!board || readOnly || lock.current || dirty) return
+    if (singleBoard || !board || readOnly || lock.current || dirty) return
     lock.current = true
     setBusy(true)
     try {
