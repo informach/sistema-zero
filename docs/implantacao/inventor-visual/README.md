@@ -35,6 +35,18 @@ staging primeiro.
 | I10 | Ponte: "O que o texto quer dizer" embaixo do código |
 | I11 | Zappy: "Antes de usar, teste nos casos que você já conhece" |
 | I15 | Pensa: o quadro inicial com o projeto, as partes ligadas por "depende de" e os cartões Dúvida, Hipótese, Verifiquei e Fonte |
+| I1b | Primeira vez: "Qual tema você quer?" (espaço, floresta, cidade, fundo do mar) em `projectTheme`, com o primeiro projeto de três partes no tema |
+| I2b | Curso: "Antes de começar" com as trilhas para relembrar que o Members já oferece |
+| I3b | Aula: o teste só vai para o diário depois de uma mudança no projeto (o Estúdio avisa pelo `onStudioProjectChange`); na bancada, "Quem mais usa o que você mudou" lista as outras pilhas com a mesma variável ou função; a Ponte abre na aula para quem respondeu "Já escrevi código" (`priorCode`) |
+| I6b | Oficina: a pergunta "Só para quem conduz" (`toTeacher` na mensagem da sala; a turma não vê) |
+| I7b | Recados: o "Preciso de ajuda" do Inventor em três partes (queria, acontece, já tentei) |
+| I9 | Estúdio: a categoria de objetos se chama "Fichas e coleções"; no Investigar, a lista de fichas em tabela com a célula que mudou acesa |
+| I11b | A marca "veio do Zappy" é a do Construtor (no `data` do bloco); o Mural do Inventor conta esses blocos no "De onde veio" (tipo `zappy` em `core/mural/origem`) |
+| I12 | Jogo 3D, pelo Investigar: "Onde está" com x, y e z em palavras (a ponte lê `position` e o z) e a câmera lenta (um quadro a cada 150 ms pela pausa do motor) |
+| I13 | Pinta: "o que muda" de cada quadro em relação ao anterior (vetor pelo `motionId`, pixel pelas camadas); a trava por grupo já existia (o cadeado tranca o grupo inteiro) |
+| I14 | Molda: frente, lado e cima juntas (fotos da cena, a vista do palco não muda) e o tamanho em casas comparado com outra peça |
+| I15b | Pensa: o planejador por etapas com "depende de" (das dependências das missões), estimei e revisei, "O que você precisa aprender", "Para a próxima vez" (no aparelho) e as ideias do Zappy marcadas |
+| I16 | Tablet: tocar no bloco da gaveta e depois no lugar do encaixe (aparelho de toque) |
 | — | Galerias das ferramentas: a do Construtor; Molda e Pinta com as casas da mesa, o giro de 45° e a casa do mapa do Construtor; o tablet em pé com a barra de baixo |
 
 ## O que fica neste aparelho (sem backend novo)
@@ -43,6 +55,7 @@ staging primeiro.
 - O "Conte o que você aprendeu": `sz:aprendi:<perfil>:<aula>:sei|suponho|verificar`.
 - O jeito de participar das Oficinas: `sz:oficina:jeito:<perfil>`.
 - As partes do projeto no Estúdio: `sz:estudio:partes:<projeto>`.
+- As notas do planejador do Pensa: `sz:pensa:plano:<projeto>`.
 
 A frente do Construtor criou a tabela do que a criança conta na aula (`lesson_learner_notes`,
 members 0320, com exclusão, junção de perfis e a leitura do responsável no Família), com os tipos
@@ -53,30 +66,20 @@ do Construtor; até lá, o diário e o "aprendi" do Inventor ficam no aparelho.
 
 ## Pendente
 
-- Estúdio:
-  - "Testar só esta parte": pede que o runtime rode só as pilhas de uma parte;
-  - "Quem mais usa o que você mudou" na aula: pede que o Estúdio conte ao player quais pilhas usam o
-    bloco mudado;
-  - "Testar o caso" que só libera depois de uma mudança: pede o aviso de mudança do Estúdio ao player;
-  - fichas e coleções: usar a categoria Objetos que já existe (hoje dentro de Programação e liberada
-    por nível) com o nome Fichas e a tabela da coleção no Investigar;
-  - Jogo 3D com "Onde está" em x, y e z explicados, vista de cima e câmera lenta;
-  - o bloco que veio do Zappy marcado no projeto e nos créditos do Mural (o mesmo pendente do
-    Construtor);
-  - a Ponte aberta desde a primeira aula para quem respondeu "Já escrevi código".
-- Pinta: o quadro anterior em transparência, os grupos e o ritmo já existem; faltam o "o que muda"
-  de cada quadro e a trava por grupo de camadas.
-- Molda: as três vistas juntas (frente, cima, ao lado de uma referência) e a escala comparada.
-- Pensa: o planejador com etapas, "depende de", estimativa revista e a ideia do Zappy marcada.
-- Plataforma:
-  - a escolha do tema na primeira vez (pede projetos de entrada por tema na autoria);
-  - o "Antes de começar" do curso com a aula para relembrar (pede a ligação na autoria);
-  - o tamanho e as imagens exportadas no acervo;
-  - o pedido de ajuda estruturado fora da aula (pede pedido de ajuda sem aula no members);
-  - a pergunta só para quem conduz dentro da oficina (hoje é o Pedir ajuda da sala).
-- Tablet deitado: tocar no bloco e depois no lugar do encaixe.
-- Conferência logada com um perfil Inventor na staging e a medida de desempenho do Início, da aula
-  e do Estúdio, depois do merge.
+Ficaram de fora três itens que pedem mudança maior do que esta frente:
+- **"Testar só esta parte" (Estúdio):** o código do jogo sai do IR de todas as pilhas, e o IR não
+  conhece bloco desligado. Rodar só as pilhas de uma parte pede uma variante do IR (ou do
+  gerador) e uma prévia de sessão que não grave no projeto.
+- **Vista de cima no Jogo 3D:** a câmera é do motor 3D, e os tetos de tamanho dos três motores não
+  têm folga (`three3dInvestigation.ts`). Pede subir um teto ou uma variante do motor, como a do
+  Investigar.
+- **Tamanho das criações no acervo:** o índice das criações na nuvem não traz o tamanho; pede o
+  campo no índice (o selo "Imagem" do Construtor já mostra as imagens baixadas).
+
+Também fica para depois:
+- levar o diário e o "aprendi" do Inventor para a conta (`lesson_learner_notes`, ver acima);
+- a conferência logada com um perfil Inventor na staging e a medida de desempenho do Início, da
+  aula e do Estúdio.
 
 ## Como conferir
 
