@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes 1–8 implementados e revisados. No lote 9, CI completo033ebb2127 (31gates), integraçãoPR342/a61, CI/deploy canônico48669828649 (32jobs), versões/migradores e conferência autenticada Faísca/Inventor concluídos. Mesmos espaços comerciais/hash; XP/moedas conservados em cada perfil durante a navegação. Reviews001–016:25achados resolvidos. Comparação SSR equivalente48702961457 concluída,48medições; regressão fria de Criar em investigação48704114248 e consolidação documental final pendente; limites das sessões/licenças e dos dados históricos em docs/qa/kids-perfis-plataforma-20261210/verification-report.md. MigrationHub0042 publicada usa enum nativo nullable e dois índices, substituindo o CHECK das notas históricas.
+Lotes 1–8 implementados e revisados, publicados pelaPR342/a61 com CI completo e deploy canônico aprovados. No lote9, conferência autenticada F/I, matriz7faixas, hash comercial e progresso conferidos. O custo frio encontrado na comparação foi corrigido por entrada leve de voz e revalidado em48707867488;26achados resolvidos/17rodadas. CI final48707705613 e integração/publicação da correçãoPR346 ainda pendentes. Relatório e limites: docs/qa/kids-perfis-plataforma-20261210/verification-report.md. Hub0042 usa enum nativo nullable e dois índices.
 
 ## Regras finais
 

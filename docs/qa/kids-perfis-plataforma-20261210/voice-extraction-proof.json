@@ -30,5 +30,11 @@
     }
   },
   "legacyExports": "Same ESM bindings reexported; authoring scene functions remain in legacy module.",
-  "status": "Awaiting Next graph, matched latency remeasure and complete CI/deploy."
+  "status": "Source equivalence, directed tests, Next graph and matched remeasure verified; complete CI and canonical deploy pending.",
+  "nextVerification": {
+    "run": 48707867488,
+    "result": "success",
+    "graph": "voice-next-profile-proof.json",
+    "matchedTiming": "voice-fixed-summary.json"
+  }
 }

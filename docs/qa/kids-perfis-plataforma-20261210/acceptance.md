@@ -1,6 +1,6 @@
 # Conferência dos requisitos aprovados
 
-Escopo: plataforma Kids. Os editores são consumidos pelos contratos publicados da frente própria. Implementação dos lotes 1–8 e revisão de código concluídas; o lote 9 já tem CI, publicação e conferência autenticada concluídos, com comparação equivalente concluída e custo adicional de Criar frio em investigação. Produção não faz parte desta entrega.
+Escopo: plataforma Kids. Os editores são consumidos pelos contratos publicados da frente própria. Lotes1–8 publicados e revisados. No lote9, conferência autenticada, identidade comercial e comparação equivalente concluídas; o custo adicional de Criar frio foi corrigido e a remedição aprovada. CI final e publicação da correção permanecem pendentes. Produção não faz parte desta entrega.
 
 ## Apresentação por faixa
 
@@ -37,8 +37,8 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 | Portfólio de toda a vida no perfil público | SQL por data precisa/ID; ano e faixa histórica comprovada | Somente aprovado e ainda público; legado sem faixa não recebe dado inventado |
 | Ranking em todas as faixas, pais desligam | CurrentRankingService: mensal XP, liga semanal, true/false/null | XP/histórico preservados; preferência infantil não concede participação |
 | Separação adulto/menor e aniversários | Fatos Auth atuais, prazo original, meia-noite SP, cursores/coortes | Tests HTTP/SQL/reviews; não há inferência pela faixa curricular |
-| Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–016,25achados resolvidos | Fechamento final depende dos gates do lote9 |
-| Manter rapidez e trabalhos existentes | Baseline e candidata publicadas: sete rotas, SQL real e testes de acervo; XP/moedas preservados por perfil na sessão; hash comercial igual | Referência histórica usa outro perfil. Comparação equivalente concluída, mas custo frio de Criar permanece em investigação; não é p95 nem prova de heap sem vazamento |
+| Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–017,26achados resolvidos | Fechamento final depende dos gates do lote9 |
+| Manter rapidez e trabalhos existentes | Sete rotas publicadas, SQL real e testes de acervo; XP/moedas preservados por perfil na sessão; hash comercial igual. Remedição equivalente: oito medianas menores e 535.460bytes de JavaScript decodificado removidos de Criar frio | Referência histórica usa outro perfil; remedição usa duas personas controladas no mesmo runner. Não é p95 nem prova de heap sem vazamento |
 
 ## Condições para fechar o lote 9
 
@@ -48,4 +48,4 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 - Comparação diagnóstica de desempenho em condições equivalentes, sem tratar amostra única como p95.
 - Relatório final com limites explícitos e atualização do estado dos lotes.
 
-CI completo da candidata033ebb2127: 31 gates aprovados em48662584457. PR342 integrada como a61e0cc88e, árvore completa idêntica. CI/deploy canônico48669828649 concluído SUCCESS com32jobs; versão e retirada de réplicas conferidas em deployment-verification.json, migradores em deployment-migration-proof.json. Conferência autenticada Faísca/Inventor, desktop/celular, concluída; espaços sem licença permanecem fechados e ranking retorna RANKING_NOT_IN_PLAN. Dados em published-*.json. commercial-after.json conserva o hash anterior dos mesmos dois espaços globais. progress-baseline.json pertence a outro perfil e não é antes/depois dos dois atuais. Comparação SSR equivalente48702961457 concluída (48medições); custo frio de Criar+65–66ms em investigação48704114248; resultados e limites em verification-report.md.
+CI completo da candidata033ebb2127: 31 gates aprovados em48662584457. PR342 integrada como a61e0cc88e, árvore completa idêntica. CI/deploy canônico48669828649 concluído SUCCESS com32jobs; versão e retirada de réplicas conferidas em deployment-verification.json, migradores em deployment-migration-proof.json. Conferência autenticada Faísca/Inventor, desktop/celular, concluída; espaços sem licença permanecem fechados e ranking retorna RANKING_NOT_IN_PLAN. Dados em published-*.json. commercial-after.json conserva o hash anterior dos mesmos dois espaços globais. progress-baseline.json pertence a outro perfil e não é antes/depois dos dois atuais. Comparação SSR equivalente48702961457 concluída (48medições); regressão fria motivou a correção de importação de voz0a36. Remedição48707867488 aprovada (48medições), grafo Next e equivalência de fonte conferidos independentemente em017. CI48707705613 e publicaçãoPR346 pendentes; resultados e limites em verification-report.md.

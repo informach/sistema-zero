@@ -1,6 +1,6 @@
 # Verificação da plataforma Kids por faixa
 
-**Implementação publicada e conferência autenticada concluída; desempenho de Criar frio em investigação.** Lotes 1–8 implementados e revisados. O lote 9 tem CI, deploy, versões, migradores, navegação real, preservação comercial e comparação equivalente concluídos. A comparação encontrou custo adicional de 65–66 ms na abertura fria de Criar; a qualificação permanece aberta até atribuir esse custo e repetir a medição.
+**Plataforma principal publicada; correção de carregamento qualificada, aguardando CI e publicação.** Lotes 1–8 implementados e revisados. O lote 9 concluiu a conferência autenticada, a preservação comercial e as comparações equivalentes. A dependência excessiva de Criar foi corrigida e revalidada; faltam o CI completo da correção e sua integração/publicação canônica.
 
 Código qualificado: `033ebb2127292786ad1d848d1283e34dadf7eac2`. [PR342](https://github.com/informach/sistema-zero/pull/342) integrada à staging como `a61e0cc88e202713382f2b419b3cd511c374cf3a`; `git diff --quiet` confirmou árvore completa idêntica. [CI12](https://github.com/informach/sistema-zero/actions/runs/48662584457): 31 checks aprovados. [CI/deploy canônico](https://github.com/informach/sistema-zero/actions/runs/48669828649): 32 jobs aprovados na tentativa final, incluindo deploy. Produção não faz parte desta entrega.
 
@@ -8,7 +8,7 @@ Código qualificado: `033ebb2127292786ad1d848d1283e34dadf7eac2`. [PR342](https:/
 
 | Verificação | Resultado | Limite |
 | --- | --- | --- |
-| Full review e deltas | Rodadas001–016:25resolvidos. Rodada017:correção do custo frio implementada/revisada; qualificação ainda pendente | Não encerrar017 apenas pelo teste de módulo; faltam grafo Next e remedição |
+| Full review e deltas | 26achados resolvidos em17rodadas;017 encerrado após grafo Next e remedição independentes | CI e deploy da correção continuam gates separados |
 | Suítes e tipos | CI12 da candidata exata: todos os 31 gates aprovados | Não atribui às outras frentes a mesma qualificação |
 | SQL e acervo | Bancos reais descartáveis, migrations e contratos de autoria/versões aprovados no CI; quadros Pensa comparados antes/depois | Sem alterar projetos reais para homologar |
 | Sete apresentações e estados | Matriz remota: 84 combinações do Início e 21 de trilhas; teclado, navegação e preferências | Transporte controlado; não são sete contas publicadas |
@@ -54,9 +54,32 @@ Comparação equivalente concluída: [48702961457](https://github.com/informach/
 
 Zero erros de página, respostas inesperadas de fixtures ou chamadas externas. Foram63cancelamentos:62durante navegação e1estacionário, este apenas na baseline/Faísca/Início, caminho/pinta. Caminho isolado não demonstra que foi prefetch; não se declaram todos os cancelamentos inofensivos. Criar frio transferiu553.172/566.138bytes adicionais e3requisições adicionais. O proxyTLS decodifica a compressão upstream: bytes pertencem ao transporte controlado e não devem ser comparados ao orçamento Railway. Heap estimado10,0–44,7MB anterior e10,0MB candidata, semGCforçado: sem conclusão sobre vazamento/ganho de memória.
 
-Os ganhos em Início e Criar aquecido não encerram a regressão de Criar frio. [Perfil remoto48704114248](https://github.com/informach/sistema-zero/actions/runs/48704114248) coleta CPU, recursos e manifestos de módulos separadamente; não altera o produto nem qualifica latência. A entrada de voz usada na orientação nova alcança catálogo/motor de cenas; não se atribui integralmente os65–66ms a uma única função pelo perfil. Perfil posterior48704719759 confirmou o chunk537.169B e o caminho de importação de voz/cenas. A correção de fonte foi implementada e revisada em017, com testes dirigidos aprovados; a exclusão no build Next e a remedição ainda estão pendentes.
+Os ganhos desse primeiro experimento não encerraram a regressão fria; ela motivou a rodada017 e a correção qualificada separadamente abaixo. [Perfil remoto48704114248](https://github.com/informach/sistema-zero/actions/runs/48704114248) coleta CPU, recursos e manifestos de módulos separadamente; não altera o produto nem qualifica latência. A entrada de voz usada na orientação nova alcança catálogo/motor de cenas; não se atribui integralmente os65–66ms a uma única função pelo perfil. Perfil posterior48704719759 confirmou o chunk537.169B e o caminho de importação de voz/cenas. A correção de fonte foi implementada e revisada em017, com testes dirigidos aprovados; a exclusão no build Next e a remedição foram confirmadas posteriormente em48707867488, descrito abaixo.
 
 Dados integrais em controlled-ssr-comparison.json, resumo recalculado em controlled-ssr-summary.json, com hash do artefato. As tentativas canceladas486971/486975 não qualificam;486977parou com configuração sintética inválida (segredo28<32, corrigido53 e validado no schema);487000preservou builds, mas o trial foi bloqueado pelo tutorial legado;487018parou no alvo de criação ausente na Home vazia antiga e revelou uma fixture opcional de bibliotecas ausente. Nenhum desses resultados demonstra defeito da candidata. A execução487029completou todas as48medições com as mesmas condições e asserts nos dois lados.
+
+## Correção do carregamento de voz
+
+A narração de texto importava também o catálogo e as regras das cenas. A fonte0a36c0e933 extraiu literalmente7807bytes de funções puras, com o mesmo SHA256895b025b… antes/depois; o entry legado reexporta os mesmos bindings. Nos dois clientes mudou apenas o caminho do import. Reprodução, fallback, chaves de MP3, foco de mídia, autoria e gesto síncrono do Safari conservaram a implementação. Teste de fronteira: RED232.056B, GREEN1.286B;48testes dirigidos/120asserts aprovados. Esse budget de módulo é distinto do build Next.
+
+[Remedição48707867488](https://github.com/informach/sistema-zero/actions/runs/48707867488) compilou a base atual4b66 e a correção0a36 em paralelo e mediu os dois runtimes no mesmo runner, sem profiler. Foram48navegações/8células, três amostras mantidas em cada lado, com as mesmas fixtures e critérios anteriores. Os lançadores, SHAs e archives foram conferidos. Esse par mede a correção na base atual; não se combinam seus números com3adf→a61 de outro runner para inventar um delta causal único.
+
+| Faixa / página | Cache | Base4b66 | Correção0a36 | Delta de mediana |
+| --- | --- | ---: | ---: | ---: |
+| Faísca / Início | Frio | 2.118ms | 2.097ms | −21ms |
+| Faísca / Início | Aquecido | 1.621ms | 1.461ms | −160ms |
+| Faísca / Criar | Frio | 568ms | 523ms | −45ms |
+| Faísca / Criar | Aquecido | 300ms | 289ms | −11ms |
+| Inventor / Início | Frio | 617ms | 570ms | −47ms |
+| Inventor / Início | Aquecido | 517ms | 515ms | −2ms |
+| Inventor / Criar | Frio | 539ms | 520ms | −19ms |
+| Inventor / Criar | Aquecido | 306ms | 298ms | −8ms |
+
+Todas as oito medianas foram menores; isso não significa melhora de toda amostra nem significância estatística. O outlier673ms de Inventor/Criar aquecido foi conservado. Zero errosJS, respostas inesperadas de fixture ou chamadas externas;59cancelamentos em fase de navegação, sem classificá-los genericamente como inofensivos. Heap estimado10MB nos dois lados, semGCforçado e sem conclusão sobre vazamento.
+
+Perfil separado, apenas uma abertura fria de Criar/Faísca por versão: JS decodificado1.486.067→950.607bytes, redução535.460bytes. O chunk de cenas537.169B estava na base e deixou de ser listado/carregado na correção; o maior JS posterior tem270.072B. O manifesto exato mantém ZappyOuvirButton síncrono nos dois lados: o recurso não foi retirado nem adiado sob demanda. Esses são bytes do transporte controlado com compressão decodificada, não transferência comprimida Railway.
+
+Revisão independente recalculou medianas/hash, leu os manifestos e encerrou017:26/26achados resolvidos em17rodadas. Evidências: controlled-ssr-voice-fixed.json, voice-fixed-summary.json, voice-next-profile-proof.json e voice-extraction-proof.json. [CI48707705613](https://github.com/informach/sistema-zero/actions/runs/48707705613) está em execução sobrec3ff6c1527, cujo runtime é idêntico a0a36: apenas oito arquivosJSON de evidência foram formatados, com igualdade dos dados verificada. A tentativa inicial do CI interrompeu Escola/importar no preparo das fontes Google, com ETIMEDOUT/ENETUNREACH antes de browser/asserts. Isso não qualifica o cenário interrompido nem comprova defeito de produto; a repetição manterá os mesmos gates. PR346 permanece em qualificação; publicação dessa correção ainda pendente.
 
 ## Preservações verificadas no código e testes
 
@@ -80,9 +103,9 @@ Artefatos published-faisca-*.json e published-inventor-*.json conservam os resul
 
 ## Veredicto
 
-Claim: implementação revisada e publicada; navegação autenticada e preservação comercial conferidas; comparação equivalente concluída, com regressão fria de Criar em investigação.
+Claim: implementação revisada e publicada; navegação autenticada e preservação comercial conferidas; correção do carregamento inicial qualificada; CI e publicação da correção pendentes.
 Command: CI12, CI/deploy canônico, navegação normal autorizada, leituras Railway e job comercial readonly vinculados acima.
-Exit code: CI12 SUCCESS, CI/deploy SUCCESS, comercial SUCCESS; comparação equivalente SUCCESS/48medições; perfil de atribuição em execução.
+Exit code: CI12 SUCCESS, CI/deploy SUCCESS, comercial SUCCESS; comparação original e remedição SUCCESS/48medições cada; CI final da correção em execução.
 Warnings: limites por licença/dados e limites estatísticos descritos acima; comparação histórica usa outro perfil.
-Errors: custo adicional frio de Criar ainda sem resolução; cancelamentos/pico original preservados nos dados.
-Verdict: IN_PROGRESS até resolver o custo frio de Criar e repetir a qualificação.
+Errors: nenhum achado de código aberto; cancelamentos/picos/outlier preservados; gates globais ainda em execução.
+Verdict: IN_PROGRESS até concluir CI, integrar/publicar a correção e consolidar o relatório final.

@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/member-shell/src/components/zappy-ouvir-button.tsx
 line: 3
 severity: medium
@@ -22,4 +22,4 @@ Extraia o núcleo puro de reprodução/texto/dicionário de voz para um módulo 
 ## Triage
 
 - Decision: `ACCEPTED`
-- Notes: Correção de fonte revisada: bloco puro movido literalmente, subpath leve consumido pelos dois clientes, bindings legados preservados e testes dirigidos aprovados. Permanece pending até prova do grafo Next real e remedição remota equivalente. O custo é real no cenário controlado; atribuição integral de latência e impacto em rede de produção não foram afirmados. Nenhuma fonte de produto alterada pelo revisor.
+- Notes: Resolvido após fonte0a36c0e933 e prova remota48707867488. Bloco puro movido literalmente, bindings legados e handlers preservados, testes dirigidos aprovados. Manifesto exato e inventário posterior confirmam saída do chunk de cenas537169B da entrada de Criar e JS decodificado1486067→950607B. No par4b66→0a36,48medições preservadas, medianas de Criar frio568→523ms(F) e539→520ms(I); as outras seis medianas também menores. OutlierInventorCriarquente673ms preservado; não se afirma melhora de toda amostra, significância estatística ou equivalência com a comparação anterior3adf/a61. Zero pageErrors/invalid/external;59abortos em fase de navegação, sem declaração genérica de inocuidade. CI completo e implantação da correção são gates separados ainda pendentes nesta rechecagem. Nenhuma fonte de produto alterada pelo revisor.
