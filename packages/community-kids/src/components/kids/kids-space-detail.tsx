@@ -33,6 +33,7 @@ import {
 import { toast } from 'sonner'
 import type { BandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
+import { comecosDoComentario } from '@/lib/comecos-de-comentario'
 import type { RemixLock } from '@/lib/remix-lock'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
 import { KidsBackButton } from './back-button'
@@ -267,12 +268,7 @@ export const ComunidadeConstrutorContext = createContext(false)
  */
 export const ComunidadeFaixaContext = createContext<BandVisual | null>(null)
 
-/** Os começos de um bom comentário: do que gostou, uma ideia e uma pergunta. */
-export const COMECOS_DE_COMENTARIO = [
-  { rotulo: 'Gostei de…', texto: 'Gostei de ' },
-  { rotulo: 'Uma ideia:', texto: 'Uma ideia: ' },
-  { rotulo: 'Como você fez…?', texto: 'Como você fez ' },
-] as const
+export { COMECOS_DE_COMENTARIO, COMECOS_DO_INVENTOR } from '@/lib/comecos-de-comentario'
 
 /** Junta o começo escolhido ao que já está escrito na resposta. */
 export function comComeco(atual: string, comeco: string): string {
@@ -557,6 +553,7 @@ export function ThreadDetail({
   remixLock?: RemixLock | null
 }) {
   const construtor = useContext(ComunidadeConstrutorContext)
+  const faixa = useContext(ComunidadeFaixaContext)
   // memo: o corpo do tópico não muda quando um comentário recebe reação.
   const threadBody = useMemo(() => renderUgcMarkdown(thread.body), [thread.body])
   const plays = thread.playsCount ?? 0
@@ -663,7 +660,7 @@ export function ThreadDetail({
           {construtor ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-bold text-muted-foreground text-sm">Comece com:</span>
-              {COMECOS_DE_COMENTARIO.map((comeco) => (
+              {comecosDoComentario(faixa).map((comeco) => (
                 <button
                   key={comeco.rotulo}
                   type="button"

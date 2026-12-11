@@ -3,7 +3,14 @@ import type { ChangeEvent, JSX } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
-import { ORIGEM_SEPARADOR, origensDoProjeto, semOrigem } from '../../core/projectOrigin'
+import {
+  juntarTestei,
+  ORIGEM_SEPARADOR,
+  origensDoProjeto,
+  semOrigem,
+  separarTestei,
+  TESTEI_SEPARADOR,
+} from '../../core/projectOrigin'
 import { projectPublicationId } from '../../core/projectPublication'
 import { withoutProjectSession } from '../../core/projectSession'
 import { captureCoverFromProject } from '../../cover/coverCapture'
@@ -33,6 +40,8 @@ export interface ShareDialogProps {
 }
 
 const MAX_DESCRIPTION = 280
+/** O "O que você fez e testou" do Inventor: curto, para caber com o Como jogar e o De onde veio. */
+const LIMITE_DO_TESTEI = 100
 const MAX_TITLE = 120
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 /**
@@ -113,6 +122,10 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   // A faixa Construtor (prancha P10 da proposta de 11/12/2026): a conferência antes de mostrar e o
   // "De onde veio" dos recursos, que vai junto com a descrição do post.
   const construtor = useStudioConfig().construtor
+  // O Inventor (prancha P11 da proposta dele): o resumo vira "Como jogar" e entra o "O que você
+  // fez e testou", numa linha do post antes do "De onde veio".
+  const inventor = useStudioConfig().inventor
+  const [testei, setTestei] = useState('')
   const [conferido, setConferido] = useState({ own: false, origin: false, privacy: false })
   const [generating, setGenerating] = useState(false)
   const [aiUses, setAiUses] = useState(0)
@@ -157,12 +170,16 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       }`
     : ''
   // O espaço da descrição da criança: o "De onde veio" ocupa o fim dos 280 caracteres do post.
-  const limiteDaDescricao = construtor
+  const limiteComOrigem = construtor
     ? Math.max(80, MAX_DESCRIPTION - textoDaOrigem.length - ORIGEM_SEPARADOR.length)
     : MAX_DESCRIPTION
+  // No Inventor o "testei" divide o espaço com o "Como jogar".
+  const limiteDaDescricao = inventor
+    ? Math.max(60, limiteComOrigem - TESTEI_SEPARADOR.length - LIMITE_DO_TESTEI)
+    : limiteComOrigem
   // Lido pelos efeitos da abertura sem refazê-los quando os recursos do projeto mudam.
-  const descricaoDaFaixa = useRef({ construtor, prefixoDaOrigem, limiteDaDescricao })
-  descricaoDaFaixa.current = { construtor, prefixoDaOrigem, limiteDaDescricao }
+  const descricaoDaFaixa = useRef({ construtor, inventor, prefixoDaOrigem, limiteDaDescricao })
+  descricaoDaFaixa.current = { construtor, inventor, prefixoDaOrigem, limiteDaDescricao }
 
   // Reseta tudo a cada abertura (o componente fica montado entre aberturas).
   useEffect(() => {
@@ -200,6 +217,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     setCopied(false)
     setJoinChallenge(false)
     setConferido({ own: false, origin: false, privacy: false })
+    setTestei('')
     setStatus(null)
     setAsNewPost(false)
     setWalls(null)
@@ -218,15 +236,18 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           if (abort.signal.aborted || !value.published) return
           setStatus(value)
           // Atualizar abre com o post de agora: a descrição e a capa que ele já tem.
-          if (editedFields.current.description === 0 && value.description?.trim())
+          if (editedFields.current.description === 0 && value.description?.trim()) {
+            const semAOrigem = descricaoDaFaixa.current.construtor
+              ? semOrigem(value.description, descricaoDaFaixa.current.prefixoDaOrigem)
+              : value.description
+            const partes = descricaoDaFaixa.current.inventor
+              ? separarTestei(semAOrigem)
+              : { comoJogar: semAOrigem, testei: '' }
             setDescription(
-              (descricaoDaFaixa.current.construtor
-                ? semOrigem(value.description, descricaoDaFaixa.current.prefixoDaOrigem)
-                : value.description
-              )
-                .trim()
-                .slice(0, descricaoDaFaixa.current.limiteDaDescricao),
+              partes.comoJogar.trim().slice(0, descricaoDaFaixa.current.limiteDaDescricao),
             )
+            if (partes.testei) setTestei(partes.testei.trim().slice(0, LIMITE_DO_TESTEI))
+          }
           if (!editedFields.current.title && editableTitle && value.title?.trim())
             setTitle(value.title.trim().slice(0, MAX_TITLE))
           // Só quando a criança ainda não escolheu outra capa enquanto o status carregava.
@@ -443,7 +464,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         project: structuredClone(withoutProjectSession(latest)),
         title: title.trim() || latest.name,
         description: construtor
-          ? `${description.trim().slice(0, limiteDaDescricao)}${ORIGEM_SEPARADOR}${textoDaOrigem}`.slice(
+          ? `${juntarTestei(description.trim().slice(0, limiteDaDescricao), inventor ? testei : '')}${ORIGEM_SEPARADOR}${textoDaOrigem}`.slice(
               0,
               MAX_DESCRIPTION,
             )
@@ -758,12 +779,17 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           {/* Resumo */}
           <label className="block">
             <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-              {t('share.field.summary')}
+              {t(inventor ? 'share.field.howToPlay' : 'share.field.summary')}
             </span>
+            {inventor ? (
+              <span className="mb-1 block text-sz-fg-mute text-xs">
+                {t('share.field.howToPlay.note')}
+              </span>
+            ) : null}
             <textarea
               name="share-description"
               autoComplete="off"
-              aria-label={t('share.field.summary')}
+              aria-label={t(inventor ? 'share.field.howToPlay' : 'share.field.summary')}
               value={description}
               maxLength={limiteDaDescricao}
               rows={3}
@@ -817,6 +843,29 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               </p>
             ) : null}
           </label>
+
+          {inventor ? (
+            <label className="block" data-sz-share-inventor="">
+              <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
+                {t('share.field.tested')}
+              </span>
+              <textarea
+                name="share-tested"
+                autoComplete="off"
+                aria-label={t('share.field.tested')}
+                value={testei}
+                maxLength={LIMITE_DO_TESTEI}
+                rows={2}
+                placeholder={t('share.field.tested.placeholder')}
+                onChange={(e) => setTestei(e.target.value.slice(0, LIMITE_DO_TESTEI))}
+                disabled={publishing}
+                className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
+              />
+              <span className="text-sz-fg-mute text-xs">
+                {testei.length}/{LIMITE_DO_TESTEI}
+              </span>
+            </label>
+          ) : null}
 
           {construtor ? (
             <div className="grid gap-4 sm:grid-cols-2" data-sz-share-construtor="">

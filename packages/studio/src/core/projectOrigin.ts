@@ -55,3 +55,22 @@ export function semOrigem(descricao: string, prefixo: string): string {
   const i = descricao.lastIndexOf(marca)
   return i >= 0 ? descricao.slice(0, i) : descricao
 }
+
+/**
+ * O "O que você fez e testou" do Inventor (proposta visual de 11/12/2026, prancha P11): uma linha
+ * depois do "Como jogar", dentro dos 280 caracteres do post. Na volta ao diálogo, a linha é separada
+ * de novo para cada campo receber o seu texto.
+ */
+export const TESTEI_SEPARADOR = '\nTestei: '
+
+export function juntarTestei(comoJogar: string, testei: string): string {
+  const texto = testei.trim()
+  return texto ? `${comoJogar.trim()}${TESTEI_SEPARADOR}${texto}` : comoJogar.trim()
+}
+
+export function separarTestei(descricao: string): { comoJogar: string; testei: string } {
+  const i = descricao.lastIndexOf(TESTEI_SEPARADOR)
+  return i >= 0
+    ? { comoJogar: descricao.slice(0, i), testei: descricao.slice(i + TESTEI_SEPARADOR.length) }
+    : { comoJogar: descricao, testei: '' }
+}

@@ -605,6 +605,11 @@ export const en: Record<string, string> = {
   'share.origin.upload': 'files I uploaded ({count})',
   'share.origin.recorded': 'sounds I recorded ({count})',
   'share.origin.note': 'It goes with the post description.',
+  'share.field.howToPlay': 'How to play',
+  'share.field.howToPlay.note':
+    'Someone who never saw the game should be able to play with just this.',
+  'share.field.tested': 'What you made and tested',
+  'share.field.tested.placeholder': 'E.g.: I made the drone patrol and tested speeds 2 and 6',
   'share.retry': 'Try again',
   'share.updateAction': 'Update on the Wall',
   'share.update.title': 'Update on the Creators Wall',

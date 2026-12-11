@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { origensDoProjeto, semOrigem } from './projectOrigin'
+import { juntarTestei, origensDoProjeto, semOrigem, separarTestei } from './projectOrigin'
 
 describe('De onde veio', () => {
   it('conta cada recurso pela origem guardada nele, na ordem fixa', () => {
@@ -29,5 +29,18 @@ describe('De onde veio', () => {
   it('ao atualizar, tira o "De onde veio" que o diálogo juntou da outra vez', () => {
     expect(semOrigem('Meu jogo.\n\nDe onde veio: x (1)', 'De onde veio:')).toBe('Meu jogo.')
     expect(semOrigem('Meu jogo.', 'De onde veio:')).toBe('Meu jogo.')
+  })
+})
+
+describe('o "testei" do Inventor no texto do post', () => {
+  it('junta numa linha só quando há texto e separa de volta', () => {
+    expect(juntarTestei('Setas para andar.', '')).toBe('Setas para andar.')
+    const junto = juntarTestei(' Setas para andar. ', ' Testei a velocidade 6. ')
+    expect(junto).toBe('Setas para andar.\nTestei: Testei a velocidade 6.')
+    expect(separarTestei(junto)).toEqual({
+      comoJogar: 'Setas para andar.',
+      testei: 'Testei a velocidade 6.',
+    })
+    expect(separarTestei('Só o como jogar.')).toEqual({ comoJogar: 'Só o como jogar.', testei: '' })
   })
 })
