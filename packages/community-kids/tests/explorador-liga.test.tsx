@@ -11,7 +11,6 @@ const entry = (position: number, isMe = false): LeagueMeView['entries'][number] 
   isMe,
   photoUrl: null,
   firstName: isMe ? 'Davi' : `Colega${position}`,
-  profileId: null,
   division: 'bronze',
 })
 const league: LeagueMeView = {
