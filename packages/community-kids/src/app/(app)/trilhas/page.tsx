@@ -127,6 +127,7 @@ export default async function TrilhasPage() {
           readOnly={isReadonlyImpersonation(session)}
           compacta={explorador}
           passos={construtor ? guia.steps : undefined}
+          inventor={visual === 'inventor'}
           rotulo={
             explorador && band
               ? `${areaName(main.areaSlug, catalog) ?? 'Sua trilha'} · ${bandName(band, catalog)}`

@@ -89,3 +89,16 @@ test('Construtor: o mesmo curso, com "As aulas do curso" e sem o Ouvir', () => {
   expect(view.queryByRole('button', { name: /Ouvir/ }) === null).toBe(true)
   expect(view.getByRole('link', { name: /Continuar/ }).className).toContain('fx-botao--co')
 })
+
+test('Inventor: o herói no roxo da faixa, o Continuar no tamanho dele e sem o Ouvir', () => {
+  const view = render(<ExploradorCurso course={curso()} faixa="inventor" />)
+  const heroi = view
+    .getByRole('heading', { level: 1, name: 'Repete três vezes' })
+    .closest('section')
+  expect(heroi?.className.includes('fx-hero')).toBe(true)
+  expect(heroi?.getAttribute('style')?.includes('#6b3fd1')).toBe(true)
+  expect(view.getByRole('heading', { name: 'As aulas do curso' })).toBeTruthy()
+  expect(view.queryByRole('button', { name: /Ouvir/ }) === null).toBe(true)
+  const continuar = view.getByRole('link', { name: /Continuar/ })
+  expect(continuar.className.includes('fx-botao--in')).toBe(true)
+})

@@ -80,6 +80,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           readOnly={isReadonlyImpersonation(session)}
           compacta={compacta}
           passos={jeitoDeProjeto(visual) ? kidsLearningGuidance(visual).steps : undefined}
+          inventor={visual === 'inventor'}
           rotulo={
             compacta && track.ageBand
               ? `${area ?? 'Trilha'} · ${bandName(track.ageBand, catalog)}`
