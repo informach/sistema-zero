@@ -19,10 +19,11 @@ import type {
 } from '@/lib/types'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
-import { ComunidadeConstrutorContext, ComunidadeFaixaContext } from './kids-space-detail'
+import { ComunidadeDaFaixa } from './kids-space-detail'
 import { listaQuery, type MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
+import { postingError } from './space-posting-error'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
 import { useThreadPages } from './use-thread-pages'
@@ -40,13 +41,6 @@ export type { RemixTier } from '@/lib/remix-lock'
 
 // Slugs/ids vêm do servidor (slug/UUID), mas codificamos por consistência/segurança.
 const enc = encodeURIComponent
-
-function postingError(e: ApiError): string {
-  if (e.code === 'POSTING_NOT_ALLOWED') return 'Aqui só a equipe pode escrever. 🙂'
-  if (e.code === 'USER_MUTED') return 'Você está de pausa pra escrever aqui.'
-  if (e.code === 'USER_BANNED') return 'Você não pode participar deste espaço.'
-  return e.message ?? 'Não consegui enviar. Tente de novo!'
-}
 
 export function KidsSpaceViewClient({
   slug,
@@ -623,10 +617,8 @@ export function KidsSpaceViewClient({
   }
 
   return (
-    <ComunidadeFaixaContext.Provider value={faixa}>
-      <ComunidadeConstrutorContext.Provider value={construtor}>
-        <KidsSpaceContent {...contentProps} />
-      </ComunidadeConstrutorContext.Provider>
-    </ComunidadeFaixaContext.Provider>
+    <ComunidadeDaFaixa faixa={faixa} construtor={construtor}>
+      <KidsSpaceContent {...contentProps} />
+    </ComunidadeDaFaixa>
   )
 }
