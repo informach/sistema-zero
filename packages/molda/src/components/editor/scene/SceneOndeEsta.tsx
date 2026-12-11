@@ -56,7 +56,7 @@ export function SceneOndeEsta({ workshop }: { workshop: ReturnType<typeof useSce
             <div className="flex gap-1">
               <button
                 type="button"
-                className="mld-chip-btn min-h-9 min-w-9 justify-center"
+                className="mld-chip-btn min-h-11 min-w-11 justify-center"
                 aria-label={`${nome} menos um`}
                 disabled={travada}
                 onClick={() => andar(eixo, -1)}
@@ -65,7 +65,7 @@ export function SceneOndeEsta({ workshop }: { workshop: ReturnType<typeof useSce
               </button>
               <button
                 type="button"
-                className="mld-chip-btn min-h-9 min-w-9 justify-center"
+                className="mld-chip-btn min-h-11 min-w-11 justify-center"
                 aria-label={`${nome} mais um`}
                 disabled={travada}
                 onClick={() => andar(eixo, 1)}
