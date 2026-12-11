@@ -27,7 +27,7 @@ import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
 import { FaiscaCompletionFixture, LessonNavigationFixture } from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
-import { learningTrack, learningTracks } from './learning-track'
+import { learningTrack, learningTrackItem, learningTracks } from './learning-track'
 
 // Real UI and presentation models; controlled transport/Next navigation are visual boundaries only.
 // This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
@@ -192,12 +192,12 @@ function Fixture() {
                               done: 7,
                             },
                           ],
-                          allAges: [{ ...learningTrack().items[1], title: 'Jogo da memória' }],
+                          allAges: [{ ...learningTrackItem(1), title: 'Jogo da memória' }],
                           challenges: {
                             band: 'inventor',
                             items: [
                               {
-                                ...learningTrack().items[2],
+                                ...learningTrackItem(2),
                                 title: 'Desafio do labirinto',
                                 trackId: learningTrack().id,
                                 trackName: learningTrack().name,

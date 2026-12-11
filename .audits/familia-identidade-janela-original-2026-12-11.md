@@ -17,7 +17,10 @@ sessão, autorização e marco civil futuro. O contexto de suporte recebe o mesm
 beforeRead dos dois consumidores, inclusive imediatamente após esperar sua fonte;
 não começa outra janela antes de ler o perfil/guarda ou a proveniência.
 
-Biome dos três arquivos passou. GREEN SQL, regressões de suporte e tipos posteriores
-continuam obrigatórios. O fato financeiro, a identidade e o criador histórico mantêm
+GREEN SQL e regressões de suporte e64578e1a1/48842588519/job150186456678:
+483 testes/3180 asserções em11 arquivos, zero falhas; inclui a espera real de2140ms
+antes recusada incorretamente. Os17 focais da composição também passaram. Biome dos
+três arquivos passou. Tipos posteriores continuam obrigatórios. O fato financeiro,
+a identidade e o criador histórico mantêm
 seus contratos. Não corrige por si só o corte da licença, o histórico adulto ou a
 recuperação excepcional F08/F17; esta candidata ainda não foi publicada.

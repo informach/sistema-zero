@@ -44,6 +44,12 @@ trilhas foi centralizada no helper existente, sem duplicação; suas sete faixas
 passaram pelo schema Core real. Tipos e navegador desta última limpeza ainda
 precisam executar. Isso não conclui a revisão dos309 arquivos ou dos avisos CSS.
 
+Tipos e64578e1a1/48842588519/job150186456427 recusaram as duas seleções por índice
+de Array: com noUncheckedIndexedAccess, o item pode estar ausente. O helper existente
+agora constrói o item tipado e o reutiliza na trilha e nesses dois cartões, sem
+assertion, non-null ou inventar item vazio. Validação das sete faixas no schema Core
+e Biome passaram novamente; nova tipagem e prova nativa necessárias.
+
 ## Inventário ainda em revisão
 
 - [ ] docs/aulas-interativas-tecnico/ESPEC-MANIFESTO.md

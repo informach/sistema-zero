@@ -1,5 +1,22 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
+import type {
+  LearnerTrackItemView,
+  LearnerTracksView,
+  LearnerTrackView,
+} from '@sistemazero/core/band-tracks'
+
+export const learningTrackItem = (index: number): LearnerTrackItemView => ({
+  kind: 'course',
+  id: `item-${index}`,
+  slug: `curso-${index}`,
+  title: `Proposta ${index + 1}`,
+  subtitle: null,
+  coverImageUrl: null,
+  ageBand: 'inventor',
+  done: index === 0,
+  lessons: { done: index === 0 ? 2 : 0, total: 2 },
+  activity: null,
+})
 
 export const learningTracks = (band: AgeBand): LearnerTracksView => ({
   band: { band, source: 'age', stale: false, classEndsOn: null },
@@ -19,16 +36,5 @@ export const learningTrack = (): LearnerTrackView => ({
   goals: ['Testar uma regra'],
   done: 1,
   total: 7,
-  items: Array.from({ length: 7 }, (_, index) => ({
-    kind: 'course',
-    id: `item-${index}`,
-    slug: `curso-${index}`,
-    title: `Proposta ${index + 1}`,
-    subtitle: null,
-    coverImageUrl: null,
-    ageBand: 'inventor',
-    done: index === 0,
-    lessons: { done: index === 0 ? 2 : 0, total: 2 },
-    activity: null,
-  })),
+  items: Array.from({ length: 7 }, (_, index) => learningTrackItem(index)),
 })
