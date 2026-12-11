@@ -19,7 +19,12 @@ export const GuardianActionConsentSchema = z
   .max(200)
   .superRefine((parties, ctx) => {
     const keys = parties.map((party) => `${party.profileId}:${party.userId}`)
-    if (keys.some((key, index) => index > 0 && key <= keys[index - 1]))
+    if (
+      keys.some((key, index) => {
+        const previous = keys[index - 1]
+        return previous !== undefined && key <= previous
+      })
+    )
       ctx.addIssue({
         code: 'custom',
         message: 'Responsáveis duplicados ou fora da ordem canônica.',

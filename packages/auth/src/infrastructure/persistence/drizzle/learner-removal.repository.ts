@@ -158,8 +158,10 @@ function removalGuardianRoster(
 
 function requireRemovalGuardian(context: GuardianCommandContext, userId: string, manages = false) {
   const guardian = context.guardians.get(userId)
-  if (!guardian || (manages && !guardian.row.permissions.includes('manage_consents')))
+  if (!guardian || (manages && !guardian.row.permissions.includes('manage_consents'))) {
+    if (manages) throw new ProfileNotFoundError()
     throw new LearnerRemovalPrincipalRequiredError()
+  }
   context.narrow(guardian.until)
   context.now()
   return guardian
@@ -194,7 +196,12 @@ async function removalAuthority(tx: Pick<Database, 'select'>, row: Row, now: Dat
       guardianActionRosterMatches(confirmation.guardians, current)
     : guardians.size === 1 && guardians.has(row.requestedBy)
   if (!agreed || !guardians.get(row.requestedBy)?.row.permissions.includes('manage_consents'))
-    return { allowed: false, until: null, canRestore: true, reason: 'guardian_consensus_changed' }
+    return {
+      allowed: false,
+      until: null,
+      canRestore: true,
+      reason: confirmation.guardians ? 'guardian_consensus_changed' : 'parental_authority_ended',
+    }
   const guardian = await removalGuardianAuthority(
     tx,
     row.requestedBy,

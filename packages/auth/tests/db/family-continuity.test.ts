@@ -389,6 +389,8 @@ describe.skipIf(!url)(
         ownershipVersion: 1,
       })
       expect(operation?.requestedBy).toBe(s.owner.userId)
+      if (second.state !== 'scheduled')
+        throw new Error('A confirmação própria precisa iniciar o prazo real.')
       const workerAt = new Date(Date.parse(second.eraseAfter) + 1)
       const worker = new DrizzleLearnerRemovalRepository(db, () => workerAt)
       expect(await worker.claimDue(20)).toMatchObject([
