@@ -91,6 +91,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         familyId?: string
         until?: (id: string) => string
         otherSources?: readonly GrantSource[]
+        afterFacts?: () => Promise<void>
       } = {},
     ) {
       let calls = 0
@@ -106,6 +107,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               select pg_try_advisory_xact_lock(hashtextextended(${`access-source:${source.kind}:${source.id}`},0)) as available`)
               expect(rows[0]?.available).toBe(true)
             }
+            await options.afterFacts?.()
             const frame: FamilyDependencyFacts = {
               source: 'auth-family-dependency-facts-v1',
               request,
@@ -291,6 +293,75 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await service.fulfill(command)).toEqual(result)
       expect((await allocation(id))?.version).toBe(1)
     })
+
+    test.each([
+      'allocation',
+      'purchase_selection',
+    ] as const)('o prazo SQL de %s reverte a transação e permite uma nova tentativa', async (writer) => {
+      const command = familyPurchase()
+      if (writer === 'purchase_selection') await purchases().fulfill(command)
+      const fixture = writer === 'allocation' ? await seed() : purchaseFixture(command)
+      const held = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let blocker: Promise<unknown> | undefined
+      const current = admission(fixture, {
+        async afterFacts() {
+          blocker = db().transaction(async (tx) => {
+            await tx.execute(
+              sql`select pg_advisory_xact_lock(hashtextextended(${`access-source:${fixture.source.kind}:${fixture.source.id}`},0))`,
+            )
+            held.resolve()
+            await release.promise
+          })
+          await held.promise
+        },
+      })
+      const operationId = randomUUID(),
+        allocationId = randomUUID(),
+        profileId = randomUUID()
+      const invoke = (dependency: FamilyDependencyAdmission) =>
+        writer === 'allocation'
+          ? new AllocateAccessProfileService({ rights: fixture.rights, dependency }).allocate({
+              operationId,
+              allocationId,
+              profileId,
+              source: fixture.source,
+            })
+          : purchases(dependency).selectProfiles({
+              operationId,
+              orderId: command.orderId,
+              componentId: command.componentId,
+              beneficiary: command.beneficiary,
+              profileIds: [profileId],
+            })
+      let error: unknown
+      const started = performance.now()
+      try {
+        error = await invoke(current.dependency).then(
+          () => null,
+          (cause: unknown) => cause,
+        )
+      } finally {
+        release.resolve()
+        await blocker
+      }
+      expect(error).toBeInstanceOf(FamilyDependencyUnavailableError)
+      expect(performance.now() - started).toBeLessThan(5000)
+      expect(
+        await db()
+          .select()
+          .from(accessRightsOperations)
+          .where(eq(accessRightsOperations.id, operationId)),
+      ).toEqual([])
+      expect(
+        await db()
+          .select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.profileId, profileId)),
+      ).toEqual([])
+      const retry = admission(fixture)
+      expect(await invoke(retry.dependency)).toBeDefined()
+    }, 10000)
 
     test('sem prova Auth a nova vaga não é criada e não deixa recibo parcial', async () => {
       const { rights, source } = await seed()
