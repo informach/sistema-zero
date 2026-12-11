@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import {
   FAMILY_DEPENDENCY_FACTS_PATH,
   FamilyDependencyFactsRequestSchema,
+  FamilyDependencyFactsSchema,
 } from '@sistemazero/core/family-continuity'
 import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
@@ -59,7 +60,9 @@ test('o Members lê fatos privados sem identidade humana e com resposta não arm
   const response = await f.post({ 'x-internal-token': token, 'x-consumer-id': 'members' })
   expect(response.status).toBe(200)
   expect(response.headers.get('cache-control')).toBe('private, no-store')
-  expect((await response.json()).records).toEqual([{ state: 'unknown', profileId }])
+  expect(FamilyDependencyFactsSchema.parse(await response.json()).records).toEqual([
+    { state: 'unknown', profileId },
+  ])
   expect(f.calls()).toBe(1)
 })
 
