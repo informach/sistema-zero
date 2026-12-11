@@ -1,3 +1,11 @@
+import {
+  CreatorGalleryBandIntro,
+  type CreatorGalleryOrder,
+  CreatorGalleryOrderSelect,
+  CreatorGalleryTable,
+  sortCreatorGallery,
+  useCreatorGalleryBand,
+} from '@sistemazero/ui/creator-gallery-band'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
@@ -164,6 +172,10 @@ function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
 
 export function GalleryScreen(): JSX.Element {
   const presentation = useCreatorPresentation()
+  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes, Explorador com a frase e o
+  // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
+  const bandVisual = useCreatorGalleryBand()
+  const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   const { gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } = usePintaApp()
   const hostChrome = usePintaHostChrome()
   const { showToast } = useToast()
@@ -282,10 +294,18 @@ export function GalleryScreen(): JSX.Element {
   // jogos homônimos não devem fundir). A ordem das seções segue o asset mais
   // recente (a lista já vem por updatedAt desc; o Map preserva a inserção).
   // A busca filtra ANTES do agrupamento: uma seção some quando nada nela casa.
+  // O "Ordenar" é da tabela do Construtor; nas outras faixas a lista segue por mudança.
+  const orderedAssets = useMemo(
+    () =>
+      bandVisual === 'construtor' && order !== 'recentes'
+        ? sortCreatorGallery(visibleAssets, order, (asset) => asset)
+        : visibleAssets,
+    [bandVisual, order, visibleAssets],
+  )
   const { projectSections, looseAssets } = useMemo(() => {
     const byProject = new Map<string, { name: string; assets: PintaGalleryEntry[] }>()
     const loose: PintaGalleryEntry[] = []
-    for (const asset of visibleAssets) {
+    for (const asset of orderedAssets) {
       const ref = asset.projectRef
       if (!ref) {
         loose.push(asset)
@@ -296,7 +316,7 @@ export function GalleryScreen(): JSX.Element {
       byProject.set(ref.id, entry)
     }
     return { projectSections: [...byProject.entries()], looseAssets: loose }
-  }, [visibleAssets])
+  }, [orderedAssets])
 
   // Ações do card POR ID, estáveis (o card é `memo`): trocar de diálogo ou digitar na busca
   // não re-renderiza centenas de cards.
@@ -338,6 +358,7 @@ export function GalleryScreen(): JSX.Element {
       selectable={selectionMode}
       selected={selectionMode && selectedIds.has(asset.id)}
       onToggleSelect={toggleSelection}
+      layout={bandVisual === 'faisca' ? 'block' : bandVisual === 'construtor' ? 'row' : 'card'}
     />
   )
 
@@ -581,6 +602,99 @@ export function GalleryScreen(): JSX.Element {
     </button>
   ) : null
 
+  /**
+   * A grade de cada faixa: blocos grandes na Faísca, a tabela de projetos no Construtor e a
+   * grade de sempre nas outras. O cartão "Criar novo" mora só na grade de sempre: nas faixas o
+   * botão grande da abertura é o convite (e o "Criar novo" segue no cabeçalho).
+   */
+  const renderItems = (items: readonly PintaGalleryEntry[], label: string): JSX.Element | null => {
+    if (bandVisual === 'construtor') {
+      return items.length > 0 ? (
+        <CreatorGalleryTable label={label}>{items.map(renderCard)}</CreatorGalleryTable>
+      ) : null
+    }
+    const card = bandVisual ? null : newCard
+    if (!card && items.length === 0) return null
+    return (
+      <div
+        className={
+          bandVisual === 'faisca'
+            ? `${GALLERY_GRID_CLASS} sz-tool-grid--blocks`
+            : GALLERY_GRID_CLASS
+        }
+      >
+        {card}
+        {items.map(renderCard)}
+      </div>
+    )
+  }
+  // Linha 2, 28px abaixo do título (a imagem): os dois trilhos de chips à esquerda (com a legend
+  // VISÍVEL: dois "Todos" precisam de nome), o contador (só ao buscar; o ÚNICO `role="status"` da
+  // galeria) e a busca à direita. Na Faísca ela mora dentro do "Procurar"; no Construtor ganha o
+  // "Ordenar" da tabela.
+  const toolbar = (
+    <div className="sz-tool-toolbar mt-7">
+      <div className="sz-tool-toolbar__start">
+        <FilterChips<GalleryStyleFilter>
+          label={COPY.gallery.filterStyle}
+          value={filters.style}
+          onChange={(style) => setFilters((f) => ({ ...f, style }))}
+          options={STYLE_FILTER_OPTIONS}
+        />
+        <FilterChips<GalleryRoleFilter>
+          label={COPY.gallery.filterRole}
+          value={filters.role}
+          onChange={(role) => setFilters((f) => ({ ...f, role }))}
+          options={ROLE_FILTER_OPTIONS}
+        />
+      </div>
+      <div className="sz-tool-toolbar__end">
+        {bandVisual === 'construtor' ? (
+          <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+        ) : null}
+        {searching ? (
+          <p role="status" className="font-semibold text-pin-muted text-sm">
+            {COPY.gallery.searchCount(visibleAssets.length, assets.length)}
+          </p>
+        ) : null}
+        <label className="sz-tool-search-wrap">
+          <Search aria-hidden="true" />
+          <input
+            ref={searchRef}
+            type="search"
+            name="pinta-gallery-search"
+            autoComplete="off"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              // Esc limpa (e o Dialog nunca está aberto aqui: o campo é da galeria).
+              if (event.key === 'Escape' && query) {
+                event.preventDefault()
+                setQuery('')
+              }
+            }}
+            aria-label={COPY.gallery.search}
+            placeholder={COPY.gallery.searchPlaceholder}
+            className="sz-tool-search pr-11"
+          />
+          {query ? (
+            <button
+              type="button"
+              aria-label={COPY.gallery.searchClear}
+              onClick={() => {
+                setQuery('')
+                searchRef.current?.focus()
+              }}
+              className="absolute right-1 inline-flex size-9 items-center justify-center rounded-full text-pin-muted hover:bg-pin-border/40 hover:text-pin-text"
+            >
+              <X aria-hidden="true" className="size-4" />
+            </button>
+          ) : null}
+        </label>
+      </div>
+    </div>
+  )
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* A área que ROLA: as três faixas de borda a borda, que rolam juntas (o cabeçalho não fica
@@ -644,7 +758,9 @@ export function GalleryScreen(): JSX.Element {
                     <ImageIcon aria-hidden="true" />
                     {COPY.gallery.importImage}
                   </Button>
-                  {presentation ? (
+                  {/* Nas faixas, o botão grande da abertura é o começar: na Faísca ele é o
+                      "Desenhar"; no Explorador e no Construtor, o "Criar novo" (o diálogo). */}
+                  {presentation && bandVisual !== 'faisca' ? (
                     <Button
                       variant="pillPrimary"
                       disabled={creating}
@@ -654,74 +770,37 @@ export function GalleryScreen(): JSX.Element {
                       Desenhar
                     </Button>
                   ) : null}
-                  <Button variant={presentation ? 'pill' : 'pillPrimary'} onClick={openCreate}>
-                    <Plus aria-hidden="true" />
-                    {COPY.gallery.create}
-                  </Button>
+                  {bandVisual === 'explorador' || bandVisual === 'construtor' ? null : (
+                    <Button variant={presentation ? 'pill' : 'pillPrimary'} onClick={openCreate}>
+                      <Plus aria-hidden="true" />
+                      {COPY.gallery.create}
+                    </Button>
+                  )}
                 </div>
               </div>
 
+              {bandVisual ? (
+                <CreatorGalleryBandIntro
+                  tool="pinta"
+                  visual={bandVisual}
+                  disabled={creating}
+                  onStart={bandVisual === 'faisca' ? () => void startDrawing() : openCreate}
+                />
+              ) : null}
               {ready && assets.length > 0 ? (
-                // Linha 2, 28px abaixo do título (a imagem): os dois trilhos de chips à esquerda
-                // (com a legend VISÍVEL: dois "Todos" precisam de nome), o contador (só ao
-                // buscar; o ÚNICO `role="status"` da galeria) e a busca à direita.
-                <div className="sz-tool-toolbar mt-7">
-                  <div className="sz-tool-toolbar__start">
-                    <FilterChips<GalleryStyleFilter>
-                      label={COPY.gallery.filterStyle}
-                      value={filters.style}
-                      onChange={(style) => setFilters((f) => ({ ...f, style }))}
-                      options={STYLE_FILTER_OPTIONS}
-                    />
-                    <FilterChips<GalleryRoleFilter>
-                      label={COPY.gallery.filterRole}
-                      value={filters.role}
-                      onChange={(role) => setFilters((f) => ({ ...f, role }))}
-                      options={ROLE_FILTER_OPTIONS}
-                    />
-                  </div>
-                  <div className="sz-tool-toolbar__end">
-                    {searching ? (
-                      <p role="status" className="font-semibold text-pin-muted text-sm">
-                        {COPY.gallery.searchCount(visibleAssets.length, assets.length)}
-                      </p>
-                    ) : null}
-                    <label className="sz-tool-search-wrap">
+                bandVisual === 'faisca' ? (
+                  // Faísca: poucas palavras na frente. Os filtros e a busca seguem aqui, guardados
+                  // no "Procurar" (aberto, é a mesma linha de sempre).
+                  <details className="mt-6">
+                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
                       <Search aria-hidden="true" />
-                      <input
-                        ref={searchRef}
-                        type="search"
-                        name="pinta-gallery-search"
-                        autoComplete="off"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                        onKeyDown={(event) => {
-                          // Esc limpa (e o Dialog nunca está aberto aqui: o campo é da galeria).
-                          if (event.key === 'Escape' && query) {
-                            event.preventDefault()
-                            setQuery('')
-                          }
-                        }}
-                        aria-label={COPY.gallery.search}
-                        placeholder={COPY.gallery.searchPlaceholder}
-                        className="sz-tool-search pr-11"
-                      />
-                      {query ? (
-                        <button
-                          type="button"
-                          aria-label={COPY.gallery.searchClear}
-                          onClick={() => {
-                            setQuery('')
-                            searchRef.current?.focus()
-                          }}
-                          className="absolute right-1 inline-flex size-9 items-center justify-center rounded-full text-pin-muted hover:bg-pin-border/40 hover:text-pin-text"
-                        >
-                          <X aria-hidden="true" className="size-4" />
-                        </button>
-                      ) : null}
-                    </label>
-                  </div>
-                </div>
+                      Procurar
+                    </summary>
+                    {toolbar}
+                  </details>
+                ) : (
+                  toolbar
+                )
               ) : null}
             </div>
           </header>
@@ -831,15 +910,10 @@ export function GalleryScreen(): JSX.Element {
                 // antes era um botão grande no meio da tela).
                 <div className="flex flex-col gap-6">
                   <p className="font-semibold text-base text-pin-muted">{COPY.gallery.empty}</p>
-                  {newCard ? <div className={GALLERY_GRID_CLASS}>{newCard}</div> : null}
+                  {renderItems([], COPY.gallery.title)}
                 </div>
               ) : projectSections.length === 0 ? (
-                newCard || visibleAssets.length > 0 ? (
-                  <div className={GALLERY_GRID_CLASS}>
-                    {newCard}
-                    {visibleAssets.map(renderCard)}
-                  </div>
-                ) : null
+                renderItems(orderedAssets, COPY.gallery.title)
               ) : (
                 // Seções por jogo do Pensa (desenhos com projectRef) + avulsos no fim. O cartão
                 // "Criar novo" mora nos AVULSOS: é lá que o desenho novo vai aparecer.
@@ -850,18 +924,15 @@ export function GalleryScreen(): JSX.Element {
                         <span aria-hidden="true">🎮 </span>
                         {section.name}
                       </h2>
-                      <div className={GALLERY_GRID_CLASS}>{section.assets.map(renderCard)}</div>
+                      {renderItems(section.assets, section.name)}
                     </section>
                   ))}
-                  {newCard || looseAssets.length > 0 ? (
+                  {(newCard && !bandVisual) || looseAssets.length > 0 ? (
                     <section aria-label={COPY.gallery.looseSection}>
                       <h2 className="sz-tool-card-title mb-3 text-lg text-pin-muted">
                         {COPY.gallery.looseSection}
                       </h2>
-                      <div className={GALLERY_GRID_CLASS}>
-                        {newCard}
-                        {looseAssets.map(renderCard)}
-                      </div>
+                      {renderItems(looseAssets, COPY.gallery.looseSection)}
                     </section>
                   ) : null}
                 </div>
