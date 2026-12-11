@@ -7,6 +7,8 @@ import {
   type ArqRetomada,
   type ArqSemana,
   ArquitetoHome,
+  ParaRetomar,
+  ParaRetomarItem,
 } from '@/components/kids/arquiteto/arquiteto-home'
 import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
@@ -43,6 +45,7 @@ import {
   getLeagueReadonly,
   getMissionsReadonly,
 } from '@/server/members'
+import { getPensaOpenQuestions } from '@/server/pensa-open-questions'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -352,17 +355,31 @@ async function ExploradorInicio(
 async function ArquitetoInicio(
   props: Omit<
     Parameters<typeof ArquitetoHome>[0],
-    'bandName' | 'gamification' | 'semana' | 'liga' | 'rankingShown' | 'retomada'
+    'bandName' | 'gamification' | 'semana' | 'liga' | 'rankingShown' | 'retomada' | 'paraRetomar'
   >,
 ) {
-  const [gamification, league, catalog, retomada] = await Promise.all([
+  const [gamification, league, catalog, retomada, duvidas] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getLeagueReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
     props.model.primary?.kind === 'course'
       ? retomadaDaAula(props.model.primary.href)
       : Promise.resolve<ArqRetomada>({ aula: null, partes: [], proxima: null }),
+    getPensaOpenQuestions(),
   ])
+  const paraRetomar = duvidas.length ? (
+    <ParaRetomar>
+      {duvidas.slice(0, 3).map((duvida) => (
+        <ParaRetomarItem
+          key={`${duvida.boardId}:${duvida.nodeId}`}
+          href={`/pensa?quadro=${encodeURIComponent(duvida.boardId)}`}
+          tipo="duvida"
+          titulo={duvida.text.length > 90 ? `${duvida.text.slice(0, 89)}…` : duvida.text}
+          detalhe={`Dúvida aberta · ${duvida.boardTitle} · Pensa`}
+        />
+      ))}
+    </ParaRetomar>
+  ) : null
   const g = gamification?.status === 200 ? (gamification.body ?? null) : null
   const liga = league?.status === 200 ? (league.body ?? null) : null
   const semana: ArqSemana | null = g
@@ -382,6 +399,7 @@ async function ArquitetoInicio(
       liga={liga}
       rankingShown={rankingShownFor(g)}
       retomada={retomada}
+      paraRetomar={paraRetomar}
     />
   )
 }

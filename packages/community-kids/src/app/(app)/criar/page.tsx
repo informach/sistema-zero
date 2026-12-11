@@ -23,6 +23,7 @@ import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { getCreativeTools, type KidsCreativeTool } from '@/server/creative-tools'
 import { ageBandsReadonly } from '@/server/members'
 import { listOwnCreationIndex } from '@/server/own-creation-index'
+import { getPensaOpenQuestions } from '@/server/pensa-open-questions'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { shell } from '@/server/shell-context'
 
@@ -85,11 +86,26 @@ export default async function CriarPage() {
   const visual = bandVisual(band)
   if (bandTheme(band) === 'arquiteto') {
     const abre = new Set(ordered.filter(opens).map((tool) => tool.id))
-    const grade = await readCreationsGrid({
-      read: shell.gateway.gatewayFetchReadonly,
-      cloudIndex: listOwnCreationIndex,
-      editable: (tool) => abre.has(tool),
-    })
+    const [grade, duvidas] = await Promise.all([
+      readCreationsGrid({
+        read: shell.gateway.gatewayFetchReadonly,
+        cloudIndex: listOwnCreationIndex,
+        editable: (tool) => abre.has(tool),
+      }),
+      getPensaOpenQuestions(),
+    ])
+    // "3 dúvidas abertas" na etiqueta do quadro do Pensa (pelo endereço da criação).
+    const abertas = new Map<string, number>()
+    for (const duvida of duvidas) {
+      const href = `/pensa?quadro=${encodeURIComponent(duvida.boardId)}`
+      abertas.set(href, (abertas.get(href) ?? 0) + 1)
+    }
+    const etiquetas = Object.fromEntries(
+      [...abertas].map(([href, total]) => [
+        href,
+        total === 1 ? '1 dúvida aberta' : `${total} dúvidas abertas`,
+      ]),
+    )
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
         <div className="flex flex-wrap items-start gap-4">
@@ -164,7 +180,11 @@ export default async function CriarPage() {
             {aviso}
           </p>
         ) : null}
-        <ArquitetoCriacoes criacoes={grade.items} incompleta={!grade.complete} />
+        <ArquitetoCriacoes
+          criacoes={grade.items}
+          incompleta={!grade.complete}
+          etiquetas={etiquetas}
+        />
         {ordered.length ? (
           <details id="acervo" className="aq-carta p-5">
             <summary className="min-h-11 cursor-pointer font-extrabold">

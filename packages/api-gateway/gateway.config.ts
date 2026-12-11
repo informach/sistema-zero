@@ -2840,6 +2840,17 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 180, windowMs: 60_000, by: 'principal' },
     },
     {
+      // As dúvidas em aberto dos quadros (proposta visual do Arquiteto). Antes de `:boardId`.
+      id: 'members-pensa-board-open-questions',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/open-questions',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-pensa-board',
       methods: ['GET', 'PUT', 'DELETE'],
       pathPattern: '/members/pensa/boards/:boardId',

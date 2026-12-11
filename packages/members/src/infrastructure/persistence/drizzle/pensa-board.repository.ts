@@ -4,6 +4,8 @@ import {
   type PensaBoardSave,
   PensaBoardSaveSchema,
   type PensaBoardView,
+  type PensaOpenQuestion,
+  pensaOpenQuestions,
 } from '@sistemazero/core/pensa'
 import { and, desc, eq, isNull, sql } from 'drizzle-orm'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
@@ -60,6 +62,41 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           .limit(100)
         context.assertCurrent()
         return rows.map((row) => ({ ...row, updatedAt: row.updatedAt.toISOString() }))
+      },
+    )
+  }
+  /**
+   * As dúvidas em aberto: só os registros do tipo Dúvida saem do banco (jsonpath), dos 100
+   * quadros mais recentes; o filtro de `resolved` e o teto ficam na regra do core.
+   */
+  openQuestions(context: LearningCreationContext): Promise<PensaOpenQuestion[]> {
+    return withLearningStorageRead(
+      this.db,
+      context.storage,
+      this.clock,
+      async (tx, _who, budget) => {
+        context.assertCurrent()
+        await budget()
+        const rows = await tx
+          .select({
+            id: pensaBoards.id,
+            title: pensaBoards.title,
+            updatedAt: pensaBoards.updatedAt,
+            nodes: sql<unknown>`jsonb_path_query_array(${pensaBoards.document}, '$.nodes[*] ? (@.role == "question")')`,
+          })
+          .from(pensaBoards)
+          .where(and(scope(context), isNull(pensaBoards.deletedAt)))
+          .orderBy(desc(pensaBoards.updatedAt))
+          .limit(100)
+        context.assertCurrent()
+        return pensaOpenQuestions(
+          rows.map((row) => ({
+            id: row.id,
+            title: row.title,
+            updatedAt: row.updatedAt.toISOString(),
+            nodes: Array.isArray(row.nodes) ? row.nodes : [],
+          })),
+        )
       },
     )
   }

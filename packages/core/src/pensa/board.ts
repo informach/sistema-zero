@@ -26,6 +26,11 @@ export const PensaBoardNodeSchema = z
       .max(2000)
       .nullable(),
     role: z.enum(['idea', 'question', 'decision', 'alternative']),
+    /**
+     * A dúvida já respondida (proposta visual do Arquiteto, 11/12/2026). Opcional: ausente = em
+     * aberto. Só faz sentido no registro do tipo Dúvida (`question`).
+     */
+    resolved: z.boolean().optional(),
   })
   .superRefine((node, ctx) => {
     if ((node.kind === 'image') !== (node.image !== null))
@@ -130,4 +135,51 @@ export function pensaBoardNode(kind: PensaBoardNode['kind'], x = 60, y = 60): Pe
     reference: null,
     role: 'idea',
   }
+}
+
+/** Uma dúvida em aberto num quadro do Pensa (o "Para retomar" e o "Dúvidas em aberto"). */
+export const PensaOpenQuestionSchema = z.strictObject({
+  boardId: z.uuid(),
+  boardTitle: z.string().max(120),
+  nodeId: z.uuid(),
+  text: z.string().max(4000),
+  updatedAt: z.iso.datetime(),
+})
+export type PensaOpenQuestion = z.infer<typeof PensaOpenQuestionSchema>
+export const PENSA_OPEN_QUESTIONS_MAX = 20
+
+/**
+ * As dúvidas em aberto dos quadros: os registros do tipo Dúvida com texto e sem `resolved`, dos
+ * quadros mais recentes para os mais antigos, no máximo 20.
+ */
+export function pensaOpenQuestions(
+  boards: ReadonlyArray<{
+    id: string
+    title: string
+    updatedAt: string
+    nodes: ReadonlyArray<{ id?: unknown; role?: unknown; text?: unknown; resolved?: unknown }>
+  }>,
+): PensaOpenQuestion[] {
+  return [...boards]
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+    .flatMap((board) =>
+      board.nodes.flatMap((node) =>
+        node.role === 'question' &&
+        node.resolved !== true &&
+        typeof node.id === 'string' &&
+        typeof node.text === 'string' &&
+        node.text.trim()
+          ? [
+              {
+                boardId: board.id,
+                boardTitle: board.title,
+                nodeId: node.id,
+                text: node.text.trim().slice(0, 4000),
+                updatedAt: board.updatedAt,
+              },
+            ]
+          : [],
+      ),
+    )
+    .slice(0, PENSA_OPEN_QUESTIONS_MAX)
 }
