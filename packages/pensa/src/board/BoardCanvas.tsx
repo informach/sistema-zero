@@ -247,22 +247,26 @@ export function BoardCanvas({
                             preserveAspectRatio="xMidYMid meet"
                           />
                         ) : null}
-                        <text x="18" y={node.kind === 'image' ? 180 : 36}>
-                          {wrap(
-                            node.text ||
+                        <foreignObject
+                          x="18"
+                          y={node.kind === 'image' ? 158 : 16}
+                          width="194"
+                          height={node.kind === 'image' ? 28 : 100}
+                          pointerEvents="none"
+                        >
+                          <p
+                            className="pz-board__node-text"
+                            style={node.kind === 'image' ? { WebkitLineClamp: 1 } : undefined}
+                          >
+                            {node.text ||
                               {
                                 group: 'Meu grupo',
                                 text: 'Sua ideia aqui',
                                 image: 'Imagem',
                                 drawing: 'Desenho',
-                              }[node.kind],
-                          ).map((line, i) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: static wrapped SVG text lines, including repeated words.
-                            <tspan key={`${node.id}-line-${i}`} x="18" dy={i === 0 ? 0 : 25}>
-                              {line}
-                            </tspan>
-                          ))}
-                        </text>
+                              }[node.kind]}
+                          </p>
+                        </foreignObject>
                         <text className="pz-board__labels" x="18" y="130">
                           {node.labels.join(' · ').slice(0, 28)}
                         </text>
@@ -282,13 +286,5 @@ function path(points: { x: number; y: number }[]) {
   return (
     points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ') +
     (points.length === 1 ? `l0.1 0.1` : '')
-  )
-}
-function wrap(text: string) {
-  return (
-    text
-      .slice(0, 100)
-      .match(/.{1,22}(?:\s|$)|.{1,22}/g)
-      ?.slice(0, 4) ?? []
   )
 }
