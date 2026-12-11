@@ -8,6 +8,8 @@ Incorporada a staging até `1ffdd2a3a9045bcfdaf48b1188849e4a8608a69f`, incluindo
 
 ## Achados corrigidos
 
+- Imagem implantável: incluído o comando do backfill factual do Pensa na lista explícita do Dockerfile; ele não roda no build nem no startup.
+- CSS do Admin: imports das ferramentas precedem os `@source`; lint completo passou sem mudar os tokens.
 - Precisão temporal: a comparação de snapshots usa PostgreSQL e UTC6. Um snapshot um microssegundo posterior ao evento permanece desconhecido. A falha foi reproduzida antes da correção; a suíte do Pensa passou depois dela. A data original do snapshot é preservada com sua precisão.
 - Tipos do mural recebidos da staging: conservar o objeto refinado em uma constante permite decorar o primeiro comentário sem perder a validação estrutural. Mantida a redação de nomes, links e avatares. Os 29 testes do módulo passaram.
 - Os seletores dos probes do Pensa foram atualizados para o rótulo real da Faísca, “Guardar uma ideia”, introduzido pela outra frente. A edição segue restrita à memória da prévia.
@@ -25,5 +27,7 @@ Incorporada a staging até `1ffdd2a3a9045bcfdaf48b1188849e4a8608a69f`, incluindo
 Os relatórios de cada lote detalham as verificações anteriores. Os probes de interface locais usam dados controlados e não substituem autenticação real em staging. A contagem de uso não constitui evidência de domínio; a faixa atual não reclassifica fatos históricos; ausências permanecem desconhecidas. O piso de dez pessoas e a supressão complementar são aplicados no serviço e validados no contrato de saída.
 
 ## Entrega operacional
+
+Código integrado à staging local e remota em `4352daa67950f0807c467fe005f2d5ad80107114`. CI: https://github.com/informach/sistema-zero/actions/runs/48841811326 (aguardava a execução anterior na integração). O registro final deve considerar os commits posteriores de revisão.
 
 Tipos após integração, CI completo, implantação, backfill factual do Pensa e conferência autenticada: em execução. Registrar os resultados e o SHA verificado antes de encerrar a entrega.

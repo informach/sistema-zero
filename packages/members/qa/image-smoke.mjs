@@ -150,6 +150,7 @@ for (const file of bundledCatalogs) {
   })
   assert.ok(policy.describe().releases.length > 0)
 }
+assert.ok(statSync('/app/packages/members/scripts/backfill-pedagogical-events.ts').isFile())
 const operations = readdirSync('/app/packages/members/scripts')
   .filter((name) => name.endsWith('.ts'))
   .map((name) => `/app/packages/members/scripts/${name}`)
