@@ -294,10 +294,20 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     .post(
       '/sessions/:id/chat',
       async ({ headers, params, body }) =>
-        deps.live.chat(await roomActor(headers, params.id), params.id, body.deviceId, body.text),
+        deps.live.chat(
+          await roomActor(headers, params.id),
+          params.id,
+          body.deviceId,
+          body.text,
+          body.toTeacher === true,
+        ),
       {
         params: idParams,
-        body: t.Object({ deviceId: uuid(), text: t.String({ minLength: 1, maxLength: 500 }) }),
+        body: t.Object({
+          deviceId: uuid(),
+          text: t.String({ minLength: 1, maxLength: 500 }),
+          toTeacher: t.Optional(t.Boolean()),
+        }),
       },
     )
     .post(
