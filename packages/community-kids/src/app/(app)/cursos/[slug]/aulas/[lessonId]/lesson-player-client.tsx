@@ -314,7 +314,7 @@ function ResumedLessonPlayer({
       cenaViva,
       creatorBand,
       ...(visual ? { onProjectCheckResult: aoVerificar } : {}),
-      ...(explorador ? { onPredictionResult: aoPrever } : {}),
+      ...(explorador || construtor ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -366,6 +366,7 @@ function ResumedLessonPlayer({
       creatorBand,
       visual,
       explorador,
+      construtor,
       aoVerificar,
       aoPrever,
       refreshLesson,
@@ -426,7 +427,11 @@ function ResumedLessonPlayer({
 
   return (
     <LessonPlayerProvider value={playerContext}>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0">
+      <div
+        className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
+        // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
+        data-sz-faixa={visual ?? undefined}
+      >
         {/* Conteúdo principal */}
         <div className="flex min-w-0 flex-1 flex-col gap-6">
           {/* Navegação mínima da aula: retorno, progresso real e controles dos menus.

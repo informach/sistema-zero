@@ -1,0 +1,88 @@
+/*
+ * A aula no jeito da faixa (redesenho por faixa, 11/12/2026). As peças da aula moram no
+ * member-shell e no tema do ui (`creator-theme.css`, fora de camada); aqui elas ganham, só nas
+ * faixas da proposta visual, o desenho das telas da faixa: botões com degrau e cantos de 18px,
+ * alternativas do quiz maiores, cartões com a sombra de degrau. O player marca a faixa com
+ * `data-sz-faixa` no contêiner da aula.
+ *
+ * ⚠️ Fora de `@layer` de propósito: o tema da aula também é, e uma regra em camada perderia para
+ * ele mesmo mais específica. Por isso cada regra começa por `[data-sz-faixa]`.
+ */
+
+/* Rodapé: Anterior, Preciso de ajuda e Próxima. */
+[data-sz-faixa]
+  .sz-lesson-sections
+  .sz-lesson-nav
+  :is(.sz-lesson-nav-prev, .sz-lesson-nav-help, .sz-lesson-nav-next) {
+  height: 3.25rem;
+  border-radius: 1.125rem;
+  padding-inline: 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 900;
+}
+[data-sz-faixa] .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-next {
+  border: 0;
+  background: #58a700;
+  color: #fff;
+  box-shadow: 0 4px 0 #3f7a00;
+}
+[data-sz-faixa] .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-next:active:not(:disabled) {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 #3f7a00;
+}
+[data-sz-faixa] .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev {
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--sz-line),
+    0 4px 0 2px var(--sz-card-step);
+}
+[data-sz-faixa="faisca"]
+  .sz-lesson-sections
+  .sz-lesson-nav
+  :is(.sz-lesson-nav-prev, .sz-lesson-nav-help, .sz-lesson-nav-next) {
+  height: 4rem;
+  border-radius: 1.25rem;
+  font-size: 1.25rem;
+}
+
+/* Os botões de ação da aula (Concluir aula, Tentar de novo, Enviar). */
+[data-sz-faixa] .sz-btn-gradient {
+  min-height: 3.25rem;
+  border-radius: 1.125rem;
+  background: var(--sz-action);
+  box-shadow: 0 4px 0 var(--sz-action-step);
+  font-weight: 900;
+}
+[data-sz-faixa="faisca"] .sz-btn-gradient {
+  min-height: 4rem;
+  border-radius: 1.25rem;
+  font-size: 1.25rem;
+}
+
+/* As alternativas do quiz: cartões maiores, a letra num quadrado. */
+[data-sz-faixa] .kids-3d[role="radio"] {
+  min-height: 3.75rem;
+  border-radius: 1.125rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+[data-sz-faixa="faisca"] .kids-3d[role="radio"] {
+  min-height: 4.5rem;
+  font-size: 1.25rem;
+}
+
+/* Os cartões da aula: objetivos do projeto, o quiz, o aviso do vídeo. */
+[data-sz-faixa] .sz-lesson-objectives,
+[data-sz-faixa] .sz-garden-quiz,
+[data-sz-faixa] .sz-garden-quiz-finish,
+[data-sz-faixa] .sz-lesson-video-gate-card {
+  border: 0;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--sz-line),
+    0 5px 0 2px var(--sz-card-step);
+}
+[data-sz-faixa] .sz-lesson-objectives {
+  padding: 0.75rem 1.125rem;
+}
