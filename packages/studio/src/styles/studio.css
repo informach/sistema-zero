@@ -2616,3 +2616,19 @@
 .blocklyBlockCanvas .sz-block-far > :not([data-sz-block-next]) {
   display: none;
 }
+
+/* O trecho que veio do Zappy no Estúdio Pro (Arquiteto, prancha F2), até a criança mexer nele. */
+.sz-zappy-line {
+  background: rgb(109 59 245 / 0.12);
+}
+.sz-zappy-gutter {
+  margin-left: 3px;
+  /* biome-ignore lint/complexity/noImportantStyles: sobrepõe a largura inline da decoração da gutter. */
+  width: 4px !important;
+  background: #6d3bf5;
+}
+.sz-zappy-label {
+  color: #b9a4ff;
+  font-style: italic;
+  opacity: 0.85;
+}
