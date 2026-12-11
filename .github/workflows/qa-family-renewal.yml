@@ -39,7 +39,9 @@ jobs:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
       - name: Contratos e executor existente
-        run: bun --no-env-file test packages/core/src/commerce/family-renewal.test.ts packages/payments/tests/application/family-renewal-cancel.test.ts packages/payments/tests/application/cancel-plan-change.test.ts
+        run: |
+          bun --no-env-file test packages/core/src/commerce/family-renewal.test.ts packages/payments/tests/application/family-renewal-cancel.test.ts packages/payments/tests/application/cancel-plan-change.test.ts packages/api-gateway/tests/unit/family-renewal-config.test.ts
+          bun --no-env-file test packages/payments/tests/integration/http-server.test.ts --test-name-pattern 'renovação familiar: fronteira privada'
       - name: Projeção familiar em PostgreSQL real
         working-directory: packages/payments
         env:

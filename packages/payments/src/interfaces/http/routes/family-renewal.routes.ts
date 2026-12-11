@@ -53,13 +53,11 @@ export function familyRenewalRoutes(deps: {
     .post(FAMILY_RENEWAL_FACTS_PATH, async ({ body, renewalConsumerId, set }) => {
       const input = FamilyRenewalFactsRequestSchema.safeParse(body)
       if (!input.success) throw new ValidationError('Consulta de renovação inválida.')
-      if (input.data.consumerId !== renewalConsumerId)
-        throw new ForbiddenError('Consumidor financeiro divergente.')
       if (!deps.reader) {
         set.status = 503
         return { code: 'FAMILY_RENEWAL_FACTS_UNAVAILABLE', message: 'Renovação indisponível.' }
       }
-      return deps.reader.read(input.data)
+      return deps.reader.read(renewalConsumerId, input.data)
     })
     .post(FAMILY_RENEWAL_CANCEL_PATH, ({ body, renewalConsumerId }) => {
       const command = FamilyRenewalExecutionSchema.safeParse(body)

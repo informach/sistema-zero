@@ -61,10 +61,12 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
     item.registerProviderSubscription(`qa-family-${crypto.randomUUID()}`)
     item.activate()
     await subscriptions.save(item)
-    return { target, item }
+    const persisted = await subscriptions.findById(item.id)
+    if (!persisted) throw new Error('Assinatura da fixture não foi persistida')
+    return { target, item: persisted }
   }
   const request = (targets: FamilyRenewalTarget[]) =>
-    ({ purpose: 'family_renewal_facts_v1', consumerId, familyId, targets }) as const
+    ({ purpose: 'family_renewal_facts_v1', familyId, targets }) as const
 
   test('25 contratos usam uma única consulta de assinaturas, sem expor dados financeiros', async () => {
     const targets: FamilyRenewalTarget[] = []
@@ -79,7 +81,7 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
         },
       },
     })
-    const result = await new DrizzleFamilyRenewalFactsReader(db).read(request(targets))
+    const result = await new DrizzleFamilyRenewalFactsReader(db).read(consumerId, request(targets))
     expect(queries).toBe(1)
     expect(result.facts.map((fact) => fact.target)).toEqual(targets)
     expect(
@@ -92,22 +94,28 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
     const { target } = await fixture()
     const reader = new DrizzleFamilyRenewalFactsReader(connection.db)
     for (const input of [
-      { ...request([target]), consumerId: 'outro' },
       { ...request([target]), familyId: crypto.randomUUID() },
       request([{ ...target, orderId: crypto.randomUUID() }]),
       request([{ ...target, chargeId: crypto.randomUUID() }]),
       request([{ ...target, subscriptionId: crypto.randomUUID() }]),
     ])
-      expect((await reader.read(input)).facts[0]).toMatchObject({
+      expect((await reader.read(consumerId, input)).facts[0]).toMatchObject({
         resolution: 'unqualified',
         status: null,
       })
+    expect((await reader.read('outro', request([target]))).facts[0]).toMatchObject({
+      resolution: 'unqualified',
+      status: null,
+    })
   })
   test('pedido de cancelamento pendente não é apresentado como renovação ativa', async () => {
     const { target, item } = await fixture()
     item.requestCancellation({ origin: 'CUSTOMER', actorId: crypto.randomUUID() })
     await subscriptions.save(item)
-    const result = await new DrizzleFamilyRenewalFactsReader(connection.db).read(request([target]))
+    const result = await new DrizzleFamilyRenewalFactsReader(connection.db).read(
+      consumerId,
+      request([target]),
+    )
     expect(result.facts[0]).toMatchObject({ resolution: 'found', status: 'cancellation_pending' })
   })
 })

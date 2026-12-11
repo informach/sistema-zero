@@ -30,7 +30,6 @@ export const FamilyRenewalFactsRequestSchema = z
   .strictObject({
     purpose: z.literal('family_renewal_facts_v1'),
     familyId: id,
-    consumerId: z.string().min(1).max(200).regex(/^\S+$/u),
     targets: z.array(FamilyRenewalTargetSchema).min(1).max(FAMILY_RENEWAL_PAGE_LIMIT),
   })
   .refine(

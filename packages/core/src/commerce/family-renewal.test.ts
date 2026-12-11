@@ -27,7 +27,6 @@ describe('renovação do contrato familiar', () => {
     const answer = {
       request: {
         purpose: 'family_renewal_facts_v1',
-        consumerId: 'funnel',
         familyId,
         targets: [target],
       },

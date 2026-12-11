@@ -21,7 +21,7 @@ export class DrizzleFamilyRenewalFactsReader implements FamilyRenewalFactsReader
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
   ) {}
-  async read(raw: Parameters<FamilyRenewalFactsReader['read']>[0]) {
+  async read(consumerId: string, raw: Parameters<FamilyRenewalFactsReader['read']>[1]) {
     const window = createAuthorityWindow({
       clock: this.clock,
       unavailable: () => new FamilyRenewalFactsUnavailableError(),
@@ -46,7 +46,7 @@ export class DrizzleFamilyRenewalFactsReader implements FamilyRenewalFactsReader
             .from(subscriptions)
             .where(
               and(
-                eq(subscriptions.consumerId, input.consumerId),
+                eq(subscriptions.consumerId, consumerId),
                 inArray(
                   subscriptions.id,
                   input.targets.map((target) => target.subscriptionId),
@@ -63,7 +63,7 @@ export class DrizzleFamilyRenewalFactsReader implements FamilyRenewalFactsReader
         window: window.snapshot(),
         facts: input.targets.map((target) => {
           const row = byId.get(target.subscriptionId)
-          return row && matchesFamilyRenewalContract(row, input.consumerId, input.familyId, target)
+          return row && matchesFamilyRenewalContract(row, consumerId, input.familyId, target)
             ? { target, resolution: 'found', status: familyRenewalStatus(row) }
             : { target, resolution: 'unqualified', status: null }
         }),
