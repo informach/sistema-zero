@@ -134,45 +134,43 @@ export class DrizzleSystemTeamConversationReadRepository
             throw new LearningConflictError()
         }
         current.assertCurrent()
-        const result: Array<{ id: string; readSequence: number; changed: boolean }> = []
-        for (const row of locked) {
+        const cuts = locked.map((row) => {
           const item = selected.get(row.id)
           if (!item) throw new LearningConflictError()
           if (item.throughSequence > row.lastMessageSequence) throw new LearningConflictError()
-          const [message] =
-            item.throughSequence > 0
-              ? await tx
-                  .select({ id: messages.id })
-                  .from(messages)
-                  .where(
-                    sql`${messages.conversationId}=${row.id}::uuid and ${messages.sequence}=${item.throughSequence}`,
-                  )
-              : []
-          if (item.throughSequence > 0 && !message) throw new LearningConflictError()
-          const [previous] = await tx
-            .select()
-            .from(reads)
-            .where(
-              sql`${reads.conversationId}=${row.id}::uuid and ${reads.staffUserId}=${staffId}::uuid`,
-            )
-          current.assertCurrent()
-          const [stored] = await tx.execute<{ readSequence: number }>(sql`
+          return { conversation_id: row.id, through_sequence: item.throughSequence }
+        })
+        // As conversas já estão cercadas e travadas na mesma ordem. O corte e o watermark
+        // são lidos e gravados em lote; timestamps permanecem no PostgreSQL, com microssegundos.
+        // Nenhuma linha é gravada se algum corte positivo não possuir a mensagem correspondente.
+        current.assertCurrent()
+        const result = await tx.execute<{ id: string; readSequence: number; changed: boolean }>(sql`
+          with requested as materialized (
+            select * from jsonb_to_recordset(${JSON.stringify(cuts)}::jsonb)
+              as cut(conversation_id uuid,through_sequence integer)
+          ), observed as materialized (
+            select c.id,cut.through_sequence,
+              case when cut.through_sequence=0 then c.created_at else m.created_at end as read_at,
+              previous.read_sequence as previous_sequence
+            from requested cut join ${conversations} c on c.id=cut.conversation_id
+            left join ${messages} m on m.conversation_id=c.id and m.sequence=cut.through_sequence
+            left join ${reads} previous on previous.conversation_id=c.id and previous.staff_user_id=${staffId}::uuid
+            where cut.through_sequence=0 or m.id is not null
+          ), stored as (
             insert into ${reads}(conversation_id,staff_user_id,read_sequence,read_at)
-            select c.id,${staffId}::uuid,${item.throughSequence},
-              case when ${item.throughSequence}=0 then c.created_at else(select m.created_at from ${messages} m where m.conversation_id=c.id and m.sequence=${item.throughSequence}) end
-            from ${conversations} c where c.id=${row.id}::uuid
+            select id,${staffId}::uuid,through_sequence,read_at from observed
+            where (select count(*) from observed)=${cuts.length}
+            order by id
             on conflict(conversation_id,staff_user_id) do update set
               read_sequence=greatest(${reads.readSequence},excluded.read_sequence),read_at=greatest(${reads.readAt},excluded.read_at)
-            returning read_sequence as "readSequence"`)
-          if (!stored) throw new LearningConflictError()
-          result.push({
-            id: row.id,
-            readSequence: stored.readSequence,
-            changed: !previous || stored.readSequence > previous.readSequence,
-          })
-        }
+            returning conversation_id as id,read_sequence as "readSequence"
+          )
+          select stored.id,stored."readSequence",
+            (observed.previous_sequence is null or stored."readSequence">observed.previous_sequence) as changed
+          from stored join observed on observed.id=stored.id order by stored.id`)
+        if (result.length !== cuts.length) throw new LearningConflictError()
         current.assertCurrent()
-        return { conversations: result }
+        return { conversations: [...result] }
       })
     } catch (cause) {
       if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()

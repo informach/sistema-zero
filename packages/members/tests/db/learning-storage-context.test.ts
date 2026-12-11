@@ -4317,7 +4317,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               ? 'school_ownership'
               : query.includes('pg_advisory_xact_lock')
                 ? 'account_lock'
-                : query.startsWith('insert into') &&
+                : query.includes('insert into') &&
                     query.includes('learning_conversation_staff_reads')
                   ? 'read_upsert'
                   : query.startsWith('select') &&
