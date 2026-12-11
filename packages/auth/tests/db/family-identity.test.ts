@@ -100,6 +100,7 @@ import { ConsentService } from '../../src/application/consents/consent.service'
 import { ConsentPolicyService } from '../../src/application/consents/consent-policy.service'
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
+import { GuardianGovernanceService } from '../../src/application/guardians/guardian-governance.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ParentAgeDeclarationService } from '../../src/application/guardians/parent-age-declaration.service'
 import { ParentLearnerDirectoryService } from '../../src/application/guardians/parent-learner-directory.service'
@@ -182,6 +183,7 @@ import {
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { guardianAuthorityDeadline } from '../../src/infrastructure/persistence/drizzle/guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianGovernanceRepository } from '../../src/infrastructure/persistence/drizzle/guardian-governance.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from '../../src/infrastructure/persistence/drizzle/impersonation-token.repository'
@@ -222,6 +224,7 @@ import {
   familyIdentityBackfillRuns,
   familyMembers,
   guardianAuthorities,
+  guardianChanges,
   guardianInvitations,
   impersonationTokens,
   institutionLinkSources,
@@ -8697,6 +8700,349 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       leafId = nextId
     }
   })
+
+  function governanceService(db = current().db, clock: () => Date = () => now) {
+    return new GuardianGovernanceService(new DrizzleGuardianGovernanceRepository(db, clock))
+  }
+
+  async function governanceFixture() {
+    const home = await household()
+    const permissions: ProfileGuardianPermission[] = [
+      'manage_consents',
+      'read_progress',
+      'organize_activities',
+    ]
+    const other = await companion(home.profileId, permissions)
+    return { ...home, recipientId: other.userId, permissions, governance: governanceService() }
+  }
+
+  async function governanceGuardian(profileId: string, userId: string) {
+    const [row] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, userId)))
+    if (!row) throw new Error('Responsável ausente na fixture.')
+    return row
+  }
+
+  test.each([
+    'principal',
+    'companion',
+  ] as const)('governança bilateral: %s pede e só a outra pessoa confirma a retirada', async (role) => {
+    const f = await governanceFixture(),
+      requesterId = role === 'principal' ? f.principalId : f.recipientId,
+      targetId = role === 'principal' ? f.recipientId : f.principalId
+    const command = {
+      profileId: f.profileId,
+      targetUserId: targetId,
+      expectedGuardianVersion: 1,
+      requestId: randomUUID(),
+    }
+    const pending = await f.governance.request(actor(requesterId), command, true)
+    expect(pending.state).toBe('pending')
+    expect((await governanceGuardian(f.profileId, targetId)).state).toBe('active')
+    const response = {
+      changeId: pending.changeId,
+      expectedVersion: pending.version,
+      decision: 'approve' as const,
+      requestId: randomUUID(),
+    }
+    expect(
+      await rejectionOf(() => f.governance.respond(actor(requesterId), response, true)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const inbox = await f.governance.view(actor(targetId), { profileId: f.profileId })
+    expect(new Set(inbox.changes[0]?.actions)).toEqual(new Set(['approve', 'decline']))
+    const completed = await f.governance.respond(actor(targetId), response, true)
+    expect(completed).toMatchObject({ state: 'approved', guardianAuthorizationVersion: 2 })
+    expect(await f.governance.respond(actor(targetId), response, true)).toEqual(completed)
+    const target = await governanceGuardian(f.profileId, targetId)
+    expect(target).toMatchObject({ state: 'revoked', authorizationVersion: 2 })
+    expect(target.endsAt?.toISOString()).toBe(completed.completedAt)
+    const [record] = await current()
+      .db.select()
+      .from(guardianChanges)
+      .where(eq(guardianChanges.id, pending.changeId))
+    expect(record).toMatchObject({
+      requestedBySessionId: actor(requesterId).sessionId,
+      respondedBySessionId: actor(targetId).sessionId,
+    })
+    const [proof] = await current()
+      .db.select({ state: guardianAuthorities.state })
+      .from(guardianAuthorities)
+      .where(eq(guardianAuthorities.id, target.authorityDecisionRef))
+    expect(proof?.state).toBe('confirmed')
+    const [profile] = await current()
+      .db.select({ creator: profiles.accountUserId })
+      .from(profiles)
+      .where(eq(profiles.id, f.profileId))
+    const [family] = await current()
+      .db.select({ payer: familyAccounts.principalUserId })
+      .from(familyAccounts)
+      .where(eq(familyAccounts.id, f.family.id))
+    expect(profile?.creator).toBe(f.principalId)
+    expect(family?.payer).toBe(f.principalId)
+  })
+
+  test('governança bilateral: sair preserva a gestão do outro e o último responsável permanece', async () => {
+    const f = await governanceFixture()
+    const command = { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() }
+    const receipt = await f.governance.leave(actor(f.principalId), command, true)
+    expect(receipt).toMatchObject({ kind: 'self_leave', state: 'approved' })
+    expect(await f.governance.leave(actor(f.principalId), command, true)).toEqual(receipt)
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+      role: 'principal',
+      state: 'active',
+    })
+    expect(
+      await repository.authorizeGuardian(f.recipientId, f.profileId, 'manage_consents', now, false),
+    ).not.toBeNull()
+    expect(
+      await rejectionOf(() =>
+        f.governance.leave(actor(f.recipientId), { ...command, requestId: randomUUID() }, true),
+      ),
+    ).toMatchObject({ code: 'FAMILY_STATE_CONFLICT' })
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+  })
+
+  test('governança bilateral: duas saídas simultâneas deixam exatamente um responsável', async () => {
+    const f = await governanceFixture()
+    const results = await Promise.allSettled(
+      [f.principalId, f.recipientId].map((userId) =>
+        f.governance.leave(
+          actor(userId),
+          { profileId: f.profileId, expectedGuardianVersion: 1, requestId: randomUUID() },
+          true,
+        ),
+      ),
+    )
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1)
+    const remaining = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(and(eq(profileGuardians.profileId, f.profileId), eq(profileGuardians.state, 'active')))
+    expect(remaining).toHaveLength(1)
+  })
+
+  test('governança bilateral: retirada e recusa não mudam o vínculo e não podem virar aprovação no replay', async () => {
+    for (const action of ['withdraw', 'decline'] as const) {
+      const f = await governanceFixture()
+      const request = await f.governance.request(
+        actor(f.principalId),
+        {
+          profileId: f.profileId,
+          targetUserId: f.recipientId,
+          expectedGuardianVersion: 1,
+          requestId: randomUUID(),
+        },
+        true,
+      )
+      const response = { changeId: request.changeId, expectedVersion: 1, requestId: randomUUID() }
+      const receipt =
+        action === 'withdraw'
+          ? await f.governance.withdraw(actor(f.principalId), response, true)
+          : await f.governance.respond(
+              actor(f.recipientId),
+              { ...response, decision: 'decline' },
+              true,
+            )
+      expect(receipt.state).toBe(action === 'withdraw' ? 'withdrawn' : 'declined')
+      expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+      expect(
+        await rejectionOf(() =>
+          f.governance.respond(actor(f.recipientId), { ...response, decision: 'approve' }, true),
+        ),
+      ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    }
+  })
+
+  test('governança bilateral: replay de confirmação não retira um vínculo reativado', async () => {
+    const f = await governanceFixture()
+    const request = await f.governance.request(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.recipientId,
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const response = {
+      changeId: request.changeId,
+      expectedVersion: 1,
+      decision: 'approve' as const,
+      requestId: randomUUID(),
+    }
+    await f.governance.respond(actor(f.recipientId), response, true)
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, f.recipientId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const invitation = await invitationService().issue(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        recipientEmail: recipient.email,
+        permissions: f.permissions,
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!invitation.delivery) throw new Error('Convite ausente.')
+    await invitationService().accept(
+      actor(f.recipientId),
+      invitation.delivery.token,
+      randomUUID(),
+      true,
+    )
+    expect(
+      await rejectionOf(() => f.governance.respond(actor(f.recipientId), response, true)),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+      state: 'active',
+      authorizationVersion: 3,
+    })
+  })
+
+  test('governança bilateral: prazo, SID e autenticação recente são conferidos na origem', async () => {
+    const f = await governanceFixture()
+    const command = {
+      profileId: f.profileId,
+      targetUserId: f.recipientId,
+      expectedGuardianVersion: 1,
+      requestId: randomUUID(),
+    }
+    const request = await f.governance.request(actor(f.principalId), command, true)
+    const response = {
+      changeId: request.changeId,
+      expectedVersion: 1,
+      decision: 'approve' as const,
+      requestId: randomUUID(),
+    }
+    const old = await parentSession(f.recipientId, Math.floor(now.getTime() / 1000) - 20 * 60)
+    expect(
+      await rejectionOf(() =>
+        f.governance.respond({ ...actor(f.recipientId), sessionId: old.sessionId }, response, true),
+      ),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, actor(f.recipientId).sessionId))
+    expect(
+      await rejectionOf(() => f.governance.respond(actor(f.recipientId), response, true)),
+    ).toBeInstanceOf(UnauthorizedError)
+    const later = new Date(now.getTime() + 7 * 86_400_000 + 1)
+    const fresh = await parentSession(f.recipientId, Math.floor(later.getTime() / 1000), later)
+    const late = governanceService(current().db, () => later)
+    expect(
+      await rejectionOf(() =>
+        late.respond({ ...actor(f.recipientId), sessionId: fresh.sessionId }, response, true),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+    expect(
+      (
+        await late.view(
+          { ...actor(f.recipientId), sessionId: fresh.sessionId },
+          { profileId: f.profileId },
+        )
+      ).changes,
+    ).toEqual([])
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+  })
+
+  test('governança bilateral: erro de auditoria reverte confirmação, guarda e estudo na mesma transação', async () => {
+    const f = await governanceFixture()
+    const study = await openStudySession(f.recipientId, f.profileId)
+    const request = await f.governance.request(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        targetUserId: f.recipientId,
+        expectedGuardianVersion: 1,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const response = {
+      changeId: request.changeId,
+      expectedVersion: 1,
+      decision: 'approve' as const,
+      requestId: randomUUID(),
+    }
+    await current().sql.unsafe(
+      `create function auth.governance_audit_failure() returns trigger language plpgsql as $$ begin if NEW.action='auth.guardian.governance.approved' then raise exception 'synthetic governance audit failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      'create trigger governance_audit_failure before insert on auth.audit_logs for each row execute function auth.governance_audit_failure()',
+    )
+    try {
+      expect(
+        await databaseError(() => f.governance.respond(actor(f.recipientId), response, true)),
+      ).toBe('P0001')
+      expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+        state: 'active',
+        authorizationVersion: 1,
+      })
+      const [pending] = await current()
+        .db.select()
+        .from(guardianChanges)
+        .where(eq(guardianChanges.id, request.changeId))
+      expect(pending).toMatchObject({ state: 'pending', responseHash: null, version: 1 })
+      const [session] = await current()
+        .db.select({ revokedAt: refreshTokenFamilies.revokedAt })
+        .from(refreshTokenFamilies)
+        .where(eq(refreshTokenFamilies.id, study.sessionId))
+      expect(session?.revokedAt).toBeNull()
+    } finally {
+      await current().sql.unsafe('drop trigger governance_audit_failure on auth.audit_logs')
+      await current().sql.unsafe('drop function auth.governance_audit_failure()')
+    }
+    expect((await f.governance.respond(actor(f.recipientId), response, true)).state).toBe(
+      'approved',
+    )
+  })
+
+  test('governança bilateral: a espera física não renova a janela nem deixa pedido parcial', async () => {
+    const f = await governanceFixture(),
+      held = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const blocker = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${f.principalId}`},0))`,
+      )
+      held.resolve()
+      await release.promise
+    })
+    await held.promise
+    const command = {
+      profileId: f.profileId,
+      targetUserId: f.recipientId,
+      expectedGuardianVersion: 1,
+      requestId: randomUUID(),
+    }
+    const started = performance.now()
+    let error: unknown
+    try {
+      error = await rejectionOf(() => f.governance.request(actor(f.principalId), command, true))
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(error).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+    expect(performance.now() - started).toBeGreaterThan(1700)
+    expect(performance.now() - started).toBeLessThan(5000)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianChanges)
+        .where(eq(guardianChanges.id, command.requestId)),
+    ).toEqual([])
+    expect((await f.governance.request(actor(f.principalId), command, true)).state).toBe('pending')
+  }, 15000)
 
   test('gestão de responsáveis lista só o perfil autorizado com páginas independentes e sem segredos', async () => {
     const f = await invitationFixture()

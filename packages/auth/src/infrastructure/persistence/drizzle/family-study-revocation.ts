@@ -10,12 +10,14 @@ export async function revokeGuardianStudyAccess(
   userId: string,
   profileId: string,
   now: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<void> {
   const grantsForGuardian = and(
     eq(studyGrants.accountUserId, userId),
     eq(studyGrants.profileId, profileId),
   )
   // Mantém a ordem existente aparelho → autorização; nenhuma sessão de outro perfil é encerrada.
+  await beforeSql()
   await tx
     .select({ id: studyDevices.id })
     .from(studyDevices)
@@ -40,6 +42,7 @@ export async function revokeGuardianStudyAccess(
         .where(grantsForGuardian),
     ),
   )
+  await beforeSql()
   await tx
     .update(refreshTokenFamilies)
     .set({
@@ -47,6 +50,7 @@ export async function revokeGuardianStudyAccess(
       updatedAt: now,
     })
     .where(sessionForGuardian)
+  await beforeSql()
   await tx
     .update(studyDevices)
     .set({ activeSessionId: null, activeGrantId: null })
@@ -67,11 +71,13 @@ export async function revokeGuardianStudyAccess(
         ),
       ),
     )
+  await beforeSql()
   await tx
     .update(studyGrants)
     .set({ revokedAt: sql`coalesce(${studyGrants.revokedAt}, ${now.toISOString()}::timestamptz)` })
     .where(grantsForGuardian)
   // Código cancelado conserva seu hash como tombstone; não ganha um destinatário ou um grant fictício.
+  await beforeSql()
   await tx
     .update(studyCodes)
     .set({ revokedAt: sql`coalesce(${studyCodes.revokedAt}, ${now.toISOString()}::timestamptz)` })

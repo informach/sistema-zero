@@ -83,8 +83,11 @@ export const GuardianGovernanceViewSchema = z
       .array(
         z.strictObject({
           receipt: GuardianGovernanceReceiptSchema,
-          canRespond: z.boolean(),
-          canWithdraw: z.boolean(),
+          actions: z
+            .array(z.enum(['approve', 'decline', 'withdraw']))
+            .max(3)
+            .refine((actions) => new Set(actions).size === actions.length)
+            .readonly(),
         }),
       )
       .max(25),

@@ -17,15 +17,47 @@ export function activeAccountPredicate() {
   )
 }
 
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+async function lockAccountFences(
+  tx: Transaction,
+  ids: readonly string[],
+  beforeSql: () => Promise<void>,
+) {
+  for (const id of ids) {
+    await beforeSql()
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${id}`},0))`)
+  }
+}
+
+/** Cerca inclusive IDs históricos: a validade de cada pessoa é conferida pelo seu próprio uso. */
+export async function lockAccountIdentities(
+  tx: Transaction,
+  userIds: readonly string[],
+  beforeSql: () => Promise<void>,
+) {
+  const ids = [...new Set(userIds)].sort()
+  if (!ids.length) return
+  await lockAccountFences(tx, ids, beforeSql)
+  await beforeSql()
+  await tx
+    .select({ id: users.id })
+    .from(users)
+    .where(inArray(users.id, ids))
+    .orderBy(asc(users.id))
+    .for('share')
+}
+
 /** Serialize credential/challenge issuance with removal; never trust an earlier UserAggregate. */
 export async function lockActiveAccounts(
-  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  tx: Transaction,
   userIds: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   const ids = [...new Set(userIds)].sort()
   if (ids.length === 0) return false
-  for (const id of ids)
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${id}`},0))`)
+  await lockAccountFences(tx, ids, beforeSql)
+  await beforeSql()
   const rows = await tx
     .select({ id: users.id })
     .from(users)
