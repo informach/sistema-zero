@@ -1,4 +1,6 @@
 import {
+  FamilyOwnedRenewalPageSchema,
+  FamilyOwnedRenewalQuerySchema,
   FamilyRenewalCancelRequestSchema,
   FamilyRenewalFamiliesPageSchema,
   FamilyRenewalFamiliesQuerySchema,
@@ -10,7 +12,11 @@ import {
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { familyAccountAction } from './family-subscribe'
 
-type Action = 'renewal-families' | 'renewal-contracts' | 'renewal-cancel'
+type Action =
+  | 'renewal-families'
+  | 'renewal-contracts'
+  | 'renewal-owned-contracts'
+  | 'renewal-cancel'
 export type FamilyRenewalRoutesDeps = {
   getSession(): Promise<SessionUser | null>
   run(
@@ -22,6 +28,16 @@ export type FamilyRenewalRoutesDeps = {
 const UNAVAILABLE = 'Não conseguimos conferir a renovação agora. Tente novamente.'
 export function createFamilyRenewalRoutes(deps: FamilyRenewalRoutesDeps) {
   return {
+    owned: {
+      POST: familyAccountAction(
+        deps,
+        FamilyOwnedRenewalQuerySchema,
+        FamilyOwnedRenewalPageSchema,
+        (body, request) => deps.run('renewal-owned-contracts', body, request.signal),
+        UNAVAILABLE,
+        { maxBodyBytes: 2048, matches: (input, page) => page.items.length <= input.limit },
+      ),
+    },
     families: {
       POST: familyAccountAction(
         deps,

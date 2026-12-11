@@ -15,6 +15,7 @@ import { familyOrderCycleTick } from './cycle-runner'
 import { createEarlyExits, type EarlyExits } from './early-exit'
 import { createEarlyExitStore } from './early-exit-store'
 import {
+  gatewayFamilyBillingRecipientSource,
   gatewayFamilyRenewalDirectorySource,
   gatewayFamilyRenewalFamilySource,
 } from './family-authority.adapter'
@@ -135,6 +136,7 @@ export function familyRenewals(
   renewals ??= createFamilyRenewals({
     store: createFamilyRenewalStore(db),
     family: gatewayFamilyRenewalFamilySource(gateway),
+    billingRecipients: gatewayFamilyBillingRecipientSource(gateway),
     directory: gatewayFamilyRenewalDirectorySource(gateway),
     payments: gatewayFamilyRenewalPayments(gateway),
     recipients: gatewayAnnualNoticeRecipients(gateway),

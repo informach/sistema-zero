@@ -78,7 +78,12 @@ export async function readFamilyRenewalContracts(
   return account.read(db, async (tx, beforeSql) => {
     await beforeSql()
     const rows = await tx
-      .select({ order: familyOrders, charge: orderCharges, request: familyRenewalRequests })
+      .select({
+        order: familyOrders,
+        charge: orderCharges,
+        request: familyRenewalRequests,
+        cursorCreatedAt: sql<string>`to_char(${familyOrders.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+      })
       .from(familyOrders)
       .innerJoin(orderCharges, eq(orderCharges.orderId, familyOrders.id))
       .leftJoin(
@@ -166,7 +171,7 @@ export async function readFamilyRenewalContracts(
       nextCursor:
         rows.length > input.limit && last
           ? {
-              createdAt: last.order.createdAt.toISOString(),
+              createdAt: last.cursorCreatedAt,
               orderId: last.order.id,
               chargeId: last.charge.id,
             }

@@ -2,7 +2,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import { resolve } from 'node:path'
 import {
   FamilyOwnedRenewalQuerySchema,
+  FamilyRenewalFactsResponseSchema,
   FamilyRenewalPageRequestSchema,
+  familyRenewalFactContracts,
 } from '@sistemazero/core/commerce/family-renewal'
 import { eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
@@ -17,6 +19,7 @@ import {
 } from '../../src/db/schema'
 import { CurrentFamilyAccountAuthority } from '../../src/server/family-order/account-authority'
 import { buildFamilyOrder } from '../../src/server/family-order/build-order'
+import { FamilyOrderConflictError } from '../../src/server/family-order/ports'
 import { createFamilyRenewals } from '../../src/server/family-order/renewal'
 import {
   CurrentFamilyRenewalAuthority,
@@ -288,6 +291,11 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     const service = createFamilyRenewals({
       store,
       family: f.source,
+      billingRecipients: {
+        capture: async () => {
+          throw new Error('Não consultar destinatários fora do fluxo do comprador')
+        },
+      },
       directory: {
         read: async () => {
           throw new Error('Sem diretório no ciclo')
@@ -387,6 +395,99 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(await store.ownsContract(first.command.familyId, first.command.target, stranger)).toBe(
       false,
     )
+  })
+
+  test('a porta própria lê em lote e o comprador que saiu confirma sem depender da participação atual', async () => {
+    const first = await fixture(),
+      second = await fixture(crypto.randomUUID(), first.accountId)
+    await fixture(first.command.familyId)
+    const store = createFamilyRenewalStore(db, () => now)
+    const currentAdult = crypto.randomUUID()
+    let factsReads = 0,
+      recipientReads = 0
+    const service = createFamilyRenewals({
+      store,
+      family: {
+        capture: async () => {
+          throw new FamilyOrderConflictError('Sem participação atual')
+        },
+      },
+      billingRecipients: {
+        capture: async (familyId) => {
+          recipientReads++
+          return {
+            familyId,
+            adultAccountIds: [currentAdult],
+            assertCurrent() {},
+            remainingMs: () => 1500,
+          }
+        },
+      },
+      directory: {
+        read: async () => {
+          throw new Error('Diretório de participantes não é do comprador')
+        },
+      },
+      payments: {
+        read: async (input, account) => {
+          factsReads++
+          account.assertAccount(first.accountId)
+          return FamilyRenewalFactsResponseSchema.parse({
+            request: input,
+            facts: familyRenewalFactContracts(input).map(({ target }) => ({
+              target,
+              resolution: 'found',
+              status: 'renewing',
+            })),
+            window: {
+              checkedAt: now.toISOString(),
+              validUntil: new Date(+now + 1500).toISOString(),
+            },
+          })
+        },
+        cancel: async () => 'completed',
+      },
+      recipients: async () => new Map(),
+      send: async () => true,
+      accountUrl: 'https://familia.test/conta/compras',
+      clock: () => now,
+      log() {},
+    })
+    const query = FamilyOwnedRenewalQuerySchema.parse({})
+    const own = await service.ownedForAccount(
+      first.accountId,
+      query,
+      await syntheticFamilyAccountAuthority(
+        'renewal-owned-contracts',
+        first.accountId,
+        query,
+        () => now,
+      ),
+    )
+    expect(own.items.map((item) => item.target.orderId).sort()).toEqual(
+      [first.command.target.orderId, second.command.target.orderId].sort(),
+    )
+    expect(factsReads).toBe(1)
+    expect(recipientReads).toBe(0)
+    expect(
+      (
+        await service.cancelForAccount(
+          first.accountId,
+          first.command,
+          await syntheticFamilyAccountAuthority(
+            'renewal-cancel',
+            first.accountId,
+            first.command,
+            () => now,
+          ),
+        )
+      ).state,
+    ).toBe('requested')
+    expect(recipientReads).toBe(1)
+    const [row] = await db.select().from(familyRenewalRequests)
+    expect(row?.requestAuthority).toBe('original_purchaser')
+    expect(row?.recipientAccountIds).toEqual([currentAdult])
+    expect(row?.actorId).toBe(first.accountId)
   })
 
   test('cursor do comprador conserva microssegundos e não pula contratos no mesmo milissegundo', async () => {
@@ -519,6 +620,11 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     const service = createFamilyRenewals({
       store,
       family: f.source,
+      billingRecipients: {
+        capture: async () => {
+          throw new Error('Não consultar destinatários fora do fluxo do comprador')
+        },
+      },
       directory: {
         read: async () => {
           throw new Error('Diretório não participa da retomada')

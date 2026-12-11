@@ -1,5 +1,7 @@
 import {
+  FamilyOwnedRenewalPageSchema,
   type FamilyOwnedRenewalQuery,
+  FamilyOwnedRenewalQuerySchema,
   type FamilyRenewalCancelRequest,
   FamilyRenewalCancelRequestSchema,
   type FamilyRenewalCursor,
@@ -19,7 +21,11 @@ import {
 import type { CurrentFamilyAccountAuthority } from './account-authority'
 import type { AnnualNoticeDeps } from './annual-notices'
 import { OrderDependencyUnavailableError } from './ports'
-import { CurrentFamilyRenewalAuthority, type FamilyRenewalFamilySource } from './renewal-authority'
+import {
+  CurrentFamilyRenewalAuthority,
+  type FamilyBillingRecipientSource,
+  type FamilyRenewalFamilySource,
+} from './renewal-authority'
 
 export const FAMILY_RENEWAL_REQUESTED_TEMPLATE = 'family-renewal-cancellation-requested'
 export type FamilyRenewalCandidate = Readonly<{
@@ -94,6 +100,7 @@ export interface FamilyRenewalDirectorySource {
 export type FamilyRenewalDeps = Readonly<{
   store: FamilyRenewalStore
   family: FamilyRenewalFamilySource
+  billingRecipients: FamilyBillingRecipientSource
   directory: FamilyRenewalDirectorySource
   payments: FamilyRenewalPayments
   recipients: AnnualNoticeDeps['recipients']
@@ -112,8 +119,62 @@ const unavailable = () =>
     'Não foi possível conferir a renovação do pacote.',
   )
 
+function renewalContractViews(
+  items: readonly FamilyRenewalCandidate[],
+  facts: FamilyRenewalFactsResponse,
+) {
+  if (facts.facts.length !== items.length) throw unavailable()
+  return items.map((item, index) => {
+    const fact = facts.facts[index]
+    if (fact?.resolution !== 'found' || !sameFamilyRenewalTarget(fact.target, item.target))
+      throw unavailable()
+    const status =
+      fact.status === 'canceled' || fact.status === 'expired'
+        ? fact.status
+        : item.requestState === 'needs_review'
+          ? 'needs_review'
+          : item.requestState === 'requested'
+            ? 'cancellation_pending'
+            : fact.status
+    return {
+      familyId: item.familyId,
+      contract: {
+        target: item.target,
+        label: item.label,
+        paidUntil: item.paidUntil,
+        status,
+        pauseAvailable: item.pauseAvailable === true && status === 'renewing',
+      },
+    }
+  })
+}
+
 export function createFamilyRenewals(deps: FamilyRenewalDeps) {
   return {
+    async ownedForAccount(accountId: string, raw: unknown, session: CurrentFamilyAccountAuthority) {
+      session.assertAccount(accountId)
+      session.assertFor('renewal-owned-contracts', raw)
+      const input = FamilyOwnedRenewalQuerySchema.parse(raw)
+      const page = await deps.store.listOwned(input, session)
+      session.assertAccount(accountId)
+      if (!page.items.length)
+        return FamilyOwnedRenewalPageSchema.parse({ items: [], nextCursor: page.nextCursor })
+      const facts = await deps.payments.read(
+        {
+          purpose: 'family_renewal_multi_family_facts_v1',
+          contracts: page.items.map((item) => ({ familyId: item.familyId, target: item.target })),
+        },
+        session,
+      )
+      session.assertAccount(accountId)
+      return FamilyOwnedRenewalPageSchema.parse({
+        items: renewalContractViews(page.items, facts).map((item) => ({
+          ...item.contract,
+          familyId: item.familyId,
+        })),
+        nextCursor: page.nextCursor,
+      })
+    },
     async familiesForAccount(
       accountId: string,
       raw: unknown,
@@ -153,26 +214,7 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
         session,
       )
       authority.assertFor(input.familyId)
-      const items = page.items.map((item, index) => {
-        const fact = facts.facts[index]
-        if (fact?.resolution !== 'found' || !sameFamilyRenewalTarget(fact.target, item.target))
-          throw unavailable()
-        const status =
-          fact.status === 'canceled' || fact.status === 'expired'
-            ? fact.status
-            : item.requestState === 'needs_review'
-              ? 'needs_review'
-              : item.requestState === 'requested'
-                ? 'cancellation_pending'
-                : fact.status
-        return {
-          target: item.target,
-          label: item.label,
-          paidUntil: item.paidUntil,
-          status,
-          pauseAvailable: item.pauseAvailable ?? false,
-        }
-      })
+      const items = renewalContractViews(page.items, facts).map((item) => item.contract)
       return FamilyRenewalPageSchema.parse({
         familyId: input.familyId,
         items,
@@ -184,14 +226,24 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
       raw: unknown,
       session: CurrentFamilyAccountAuthority,
     ) {
+      session.assertAccount(accountId)
       session.assertFor('renewal-cancel', raw)
       const input = FamilyRenewalCancelRequestSchema.parse(raw)
-      const authority = await CurrentFamilyRenewalAuthority.capture(
-        deps.family,
-        session,
-        accountId,
-        input.familyId,
-      )
+      const originalPurchaser = await deps.store.ownsContract(input.familyId, input.target, session)
+      const authority = originalPurchaser
+        ? await CurrentFamilyRenewalAuthority.captureOriginalPurchaser(
+            deps.billingRecipients,
+            session,
+            accountId,
+            input.familyId,
+            input.target,
+          )
+        : await CurrentFamilyRenewalAuthority.capture(
+            deps.family,
+            session,
+            accountId,
+            input.familyId,
+          )
       return deps.store.request(input, authority)
     },
     async cycle() {

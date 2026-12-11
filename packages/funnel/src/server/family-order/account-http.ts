@@ -97,6 +97,9 @@ export function familyAccountActions(
         'renewal-contracts': {
           run: (accountId, body, authority) => renewals.listForAccount(accountId, body, authority),
         },
+        'renewal-owned-contracts': {
+          run: (accountId, body, authority) => renewals.ownedForAccount(accountId, body, authority),
+        },
         'renewal-cancel': {
           reauthMessage: 'Confirme sua identidade para cancelar a renovação do pacote.',
           run: (accountId, body, authority) =>

@@ -62,6 +62,23 @@ function fixture(
   return { routes, calls }
 }
 describe('fronteira privada da renovação familiar', () => {
+  test('contratos próprios usam somente a sessão e recusam escolha de comprador no corpo', async () => {
+    const page = {
+      items: [{ familyId, target, label: 'Contrato próprio', status: 'renewing', paidUntil: null }],
+      nextCursor: null,
+    }
+    const f = fixture(adult, { status: 200, body: page })
+    const response = await f.routes.owned.POST(request({}))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual(page)
+    expect(f.calls).toEqual([{ action: 'renewal-owned-contracts', body: { limit: 25 } }])
+    expect((await f.routes.owned.POST(request({ accountId: userId }))).status).toBe(400)
+    expect(f.calls.length).toBe(1)
+    const absent = fixture(null)
+    expect((await absent.routes.owned.POST(request({}))).status).toBe(401)
+    expect(absent.calls.length).toBe(0)
+  })
   test('o recibo precisa conservar a escolha do lembrete solicitado', async () => {
     const commandWithReminder = { ...command, reminderDays: 30 }
     const missing = fixture()

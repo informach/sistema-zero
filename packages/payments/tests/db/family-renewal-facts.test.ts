@@ -37,9 +37,9 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
     await connection.sql`delete from payments.outbox where payload->>'consumerId'=${consumerId}`
     await connection.sql`delete from payments.subscriptions where consumer_id=${consumerId}`
   })
-  async function fixture(contractFamilyId = familyId) {
+  async function fixture(contractFamilyId = familyId, orderId: string = crypto.randomUUID()) {
     const target = {
-      orderId: crypto.randomUUID(),
+      orderId,
       chargeId: crypto.randomUUID(),
       subscriptionId: crypto.randomUUID(),
     }
@@ -84,7 +84,15 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
 
   test('25 contratos usam uma única consulta de assinaturas, sem expor dados financeiros', async () => {
     const targets: FamilyRenewalTarget[] = []
-    for (let index = 0; index < 25; index++) targets.push((await fixture()).target)
+    for (let index = 0; index < 25; index++)
+      targets.push(
+        (
+          await fixture(
+            familyId,
+            index === 0 ? '42424242-4242-4242-8242-424242424242' : crypto.randomUUID(),
+          )
+        ).target,
+      )
     const counted = countedReader()
     const result = await counted.reader.read(consumerId, request(targets))
     expect(counted.queries()).toBe(1)
@@ -92,8 +100,10 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
     expect(
       result.facts.every((fact) => fact.resolution === 'found' && fact.status === 'renewing'),
     ).toBe(true)
-    expect(JSON.stringify(result).includes('4242')).toBe(false)
-    expect(JSON.stringify(result).includes('provider')).toBe(false)
+    expect(Object.keys(result).sort()).toEqual(['facts', 'request', 'window'])
+    expect(Object.keys(result.window).sort()).toEqual(['checkedAt', 'validUntil'])
+    for (const fact of result.facts)
+      expect(Object.keys(fact).sort()).toEqual(['resolution', 'status', 'target'])
   })
   test('consumidor, família, pedido e cobrança fazem parte do escopo; ausência não vaza existência', async () => {
     const { target } = await fixture()

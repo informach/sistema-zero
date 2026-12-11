@@ -206,3 +206,15 @@ signal-runtime-3e9f118f-validated-launch.json; nenhum dado ou estado financeiro 
 Antes da publicação final, revalidar esse inventário e considerar consolidar as migrations
 provisórias não aplicadas pelo gerador oficial, preservando a história já aplicada e os recibos
 dos commits qualificados. Não editar SQL gerado, journal, snapshot ou timestamps à mão.
+
+Entrada própria conectada ao BFF/Gateway/Funil, com sessão documental e corpo estrito. A lista
+faz uma leitura em lote entre famílias; o cancelamento escolhe a autoridade no servidor e
+reconfere o comprador sob lock. A tela para esse modo ainda não está conectada.
+Prova negativa SQL5f5436f062/48776667981 reproduziu perda de microssegundos no cursor
+(.123456Z virava .123Z), podendo omitir um contrato da página seguinte. O cursor agora vem
+do timestamp UTC6 do PostgreSQL, mantendo a ordenação/indexação original. A mesma execução
+encontrou uma asserção de privacidade instável:4242 podia ocorrer num UUID legítimo. O teste
+agora inclui esse UUID deliberadamente e confere as chaves públicas exatas de cada fato.
+Focais locais15/51 em4 arquivos e Biome11 arquivos passaram; SQL corrigido e oito tipos
+seguem para nova qualificação remota. Pausa só é oferecida com status renewing, conforme
+o executor canônico, e a frase de período desconhecido não afirma que já houve pagamento.

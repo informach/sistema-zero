@@ -119,7 +119,7 @@ export function FamilyRenewalDialog({
         <p>
           {contract.paidUntil
             ? `O acesso já pago continua até ${renewalDate(contract.paidUntil)}.`
-            : 'O período já pago continua.'}{' '}
+            : 'Se houver período já pago, ele será preservado.'}{' '}
           Este pedido interrompe as próximas renovações e não solicita estorno.
         </p>
         <p>
