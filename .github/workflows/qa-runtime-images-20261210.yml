@@ -1,0 +1,31 @@
+name: QA temporário — imagens fixadas de staging
+on:
+  push:
+    branches: ['qa/familia-staging-integracao-20261210']
+    paths:
+      - '.github/workflows/qa-runtime-images-20261210.yml'
+      - 'packages/*/Dockerfile'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Conferir os runtimes pelos digests oficiais
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun_image='oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18'
+          node_image='node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070'
+          test "$(docker run --rm --network none "$bun_image" bun --version)" = '1.4.5'
+          test "$(docker run --rm --network none "$node_image" node --version)" = 'v22.24.0'
+      - name: Conferir as instruções dos Dockerfiles alterados sem compilar os aplicativos
+        shell: bash
+        run: |
+          set -euo pipefail
+          for package in admin api-gateway arquipelago-api catalog community-kids escola familia fiscal funnel helpdesk helpdesk-app hub institutions marketing marketing-app messaging palco-gravacao payments referrals; do
+            docker build --check --file "packages/$package/Dockerfile" .
+          done

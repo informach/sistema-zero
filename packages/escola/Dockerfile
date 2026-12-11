@@ -3,8 +3,8 @@
 # entra só para instalar o workspace (bun.lock) e o runtime é Node (`next build`/`next start` sob o
 # Bun não são suportados oficialmente).
 
-FROM node:22-bookworm-slim AS build
-COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
+FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build
+COPY --from=oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY . .
 RUN bun install --frozen-lockfile
@@ -22,7 +22,7 @@ ARG STUDIO_PRO_RUNTIME_URL
 # workers de static-export; ver o CLAUDE.md do Família).
 RUN cd packages/escola && npm run build
 
-FROM node:22-bookworm-slim AS runner
+FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 # O Railway injeta $PORT em runtime; a porta canônica do Escola fica de reserva.

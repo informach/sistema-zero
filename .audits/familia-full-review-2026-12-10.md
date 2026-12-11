@@ -401,3 +401,11 @@ SQL66c38e/48680469145/Institutions149629679006:74casos passaram; um beforeEach u
 ### F37 — teste de estudo normal declarava o consumidor do Admin (em qualificação)
 
 SQL1af5ef/48681039377/Auth149631647827:686casos DB passaram; proposta60/61, falhou só o novo caso de equipe no Família. O corpo retornou content_preview porque a própria fixture enviou x-consumer-id=admin-bff. Reprodução mínima66fa37/48682401841/job149636366612 confirmou a mesma falha59ms. A fixture passa a enviar member-shell como o BFF real; o trecho de prévia continua explicitamente admin-bff. Não alterar a autorização produtiva para satisfazer a fixture. GREEN da coleção e estudo real ainda necessário.
+
+F36/F37 GREEN4e155b/48682939134:Institutions149638230293 passou77casos/22,84s e tipos; Auth149638230759 passou os10casos do arquivo/16,21s. Regressões de rollback e origem real aprovadas. Workflow temporário retirado após coleta. Prova em docs/qa/familia-fixtures-20261210.md.
+
+### F38 — referências de runtime flutuantes trocavam a base do mesmo código (em qualificação)
+
+Sondas SSH readonly guardadas observaram os12serviços Bun flutuantes em1.4.5, enquanto Auth/Members preservam suas bases1.4.4 fixadas. Família/Kids/Escola responderamNode22.24.0; todos no SHAa61e0cc88e. Fixados os19Dockerfiles flutuantes pelas versões observadas e digests do índice oficial verificados contra SHA256 dos bytes. Sem alteração dos runtimes específicos previamente fixados. Smoke remoto dos digests/instruções, CI acumulado e publicação ainda necessários; não há deploy desta correção por enquanto. Recibos/limites em docs/qa/familia-imagens-staging-20261210.md.
+
+O deploy oficiala61/48669828649/tentativa2 terminou SUCCESS, job149616481331. A primeira falha SSH foi recuperada pela retomada da outra frente; não alegar mudança de código para corrigir transporte sem evidência da causa. A nova staging47772c está integrada na revisão e tem seu próprio CI/deploy. Produção continua somente leitura.
