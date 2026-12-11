@@ -3,6 +3,7 @@ import {
   FamilyOwnedRenewalPageSchema,
   FamilyOwnedRenewalQuerySchema,
   FamilyRenewalCancelRequestSchema,
+  FamilyRenewalFactsRequestSchema,
   FamilyRenewalFactsResponseSchema,
   FamilyRenewalFamiliesPageSchema,
   FamilyRenewalPageSchema,
@@ -15,6 +16,34 @@ const target = {
 }
 const familyId = '44444444-4444-4444-8444-444444444444'
 describe('renovação do contrato familiar', () => {
+  test('lote entre famílias é limitado e não aceita a mesma assinatura em escopos diferentes', () => {
+    const input = {
+      purpose: 'family_renewal_multi_family_facts_v1',
+      contracts: [{ familyId, target }],
+    }
+    expect(FamilyRenewalFactsRequestSchema.safeParse(input).success).toBe(true)
+    expect(
+      FamilyRenewalFactsRequestSchema.safeParse({
+        ...input,
+        contracts: [...input.contracts, { familyId: crypto.randomUUID(), target }],
+      }).success,
+    ).toBe(false)
+    expect(FamilyRenewalFactsRequestSchema.safeParse({ ...input, contracts: [] }).success).toBe(
+      false,
+    )
+    expect(
+      FamilyRenewalFactsRequestSchema.safeParse({
+        ...input,
+        contracts: Array.from({ length: 26 }, () => ({
+          familyId,
+          target: { ...target, subscriptionId: crypto.randomUUID() },
+        })),
+      }).success,
+    ).toBe(false)
+    expect(
+      FamilyRenewalFactsRequestSchema.safeParse({ ...input, accountId: familyId }).success,
+    ).toBe(false)
+  })
   test('consulta de contratos próprios não aceita comprador escolhido no corpo nem detalhes privados', () => {
     expect(FamilyOwnedRenewalQuerySchema.safeParse({}).success).toBe(true)
     expect(FamilyOwnedRenewalQuerySchema.safeParse({ accountId: familyId }).success).toBe(false)

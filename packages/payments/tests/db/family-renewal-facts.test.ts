@@ -37,7 +37,7 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
     await connection.sql`delete from payments.outbox where payload->>'consumerId'=${consumerId}`
     await connection.sql`delete from payments.subscriptions where consumer_id=${consumerId}`
   })
-  async function fixture() {
+  async function fixture(contractFamilyId = familyId) {
     const target = {
       orderId: crypto.randomUUID(),
       chargeId: crypto.randomUUID(),
@@ -52,7 +52,7 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
       intervalMonths: 1,
       idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
       metadata: {
-        familyId,
+        familyId: contractFamilyId,
         familyOrderId: target.orderId,
         chargeId: target.chargeId,
         billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE,
@@ -68,9 +68,7 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
   const request = (targets: FamilyRenewalTarget[]) =>
     ({ purpose: 'family_renewal_facts_v1', familyId, targets }) as const
 
-  test('25 contratos usam uma única consulta de assinaturas, sem expor dados financeiros', async () => {
-    const targets: FamilyRenewalTarget[] = []
-    for (let index = 0; index < 25; index++) targets.push((await fixture()).target)
+  function countedReader() {
     let queries = 0
     const db = drizzle(connection.sql, {
       schema,
@@ -81,8 +79,15 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
         },
       },
     })
-    const result = await new DrizzleFamilyRenewalFactsReader(db).read(consumerId, request(targets))
-    expect(queries).toBe(1)
+    return { reader: new DrizzleFamilyRenewalFactsReader(db), queries: () => queries }
+  }
+
+  test('25 contratos usam uma única consulta de assinaturas, sem expor dados financeiros', async () => {
+    const targets: FamilyRenewalTarget[] = []
+    for (let index = 0; index < 25; index++) targets.push((await fixture()).target)
+    const counted = countedReader()
+    const result = await counted.reader.read(consumerId, request(targets))
+    expect(counted.queries()).toBe(1)
     expect(result.facts.map((fact) => fact.target)).toEqual(targets)
     expect(
       result.facts.every((fact) => fact.resolution === 'found' && fact.status === 'renewing'),
@@ -107,6 +112,28 @@ describe.skipIf(!url)('fatos de renovação familiar — PostgreSQL real', () =>
       resolution: 'unqualified',
       status: null,
     })
+  })
+  test('25 famílias compartilham uma consulta e cada alvo mantém o próprio escopo', async () => {
+    const contracts: { familyId: string; target: FamilyRenewalTarget }[] = []
+    for (let index = 0; index < 25; index++) {
+      const id = crypto.randomUUID()
+      contracts.push({ familyId: id, target: (await fixture(id)).target })
+    }
+    const counted = countedReader()
+    const input = { purpose: 'family_renewal_multi_family_facts_v1' as const, contracts }
+    const result = await counted.reader.read(consumerId, input)
+    expect(counted.queries()).toBe(1)
+    expect(result.facts.every((fact) => fact.resolution === 'found')).toBe(true)
+    const swapped = await counted.reader.read(consumerId, {
+      ...input,
+      contracts: contracts.map((contract) => ({ ...contract, familyId })),
+    })
+    expect(swapped.facts.every((fact) => fact.resolution === 'unqualified')).toBe(true)
+    expect(
+      (await counted.reader.read('outro', input)).facts.every(
+        (fact) => fact.resolution === 'unqualified',
+      ),
+    ).toBe(true)
   })
   test('pedido de cancelamento pendente não é apresentado como renovação ativa', async () => {
     const { target, item } = await fixture()

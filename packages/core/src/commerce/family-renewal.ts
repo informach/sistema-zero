@@ -70,7 +70,7 @@ export const FamilyRenewalStatusSchema = z.enum([
 ])
 export type FamilyRenewalStatus = z.infer<typeof FamilyRenewalStatusSchema>
 
-export const FamilyRenewalFactsRequestSchema = z
+const FamilyScopedRenewalFactsRequestSchema = z
   .strictObject({
     purpose: z.literal('family_renewal_facts_v1'),
     familyId: id,
@@ -80,7 +80,49 @@ export const FamilyRenewalFactsRequestSchema = z
     (value) =>
       new Set(value.targets.map((target) => target.subscriptionId)).size === value.targets.length,
   )
+const MultiFamilyRenewalFactsRequestSchema = z.strictObject({
+  purpose: z.literal('family_renewal_multi_family_facts_v1'),
+  contracts: z
+    .array(z.strictObject({ familyId: id, target: FamilyRenewalTargetSchema }).readonly())
+    .min(1)
+    .max(FAMILY_RENEWAL_PAGE_LIMIT)
+    .refine(
+      (contracts) =>
+        new Set(contracts.map((contract) => contract.target.subscriptionId)).size ===
+        contracts.length,
+    ),
+})
+export const FamilyRenewalFactsRequestSchema = z.discriminatedUnion('purpose', [
+  FamilyScopedRenewalFactsRequestSchema,
+  MultiFamilyRenewalFactsRequestSchema,
+])
 export type FamilyRenewalFactsRequest = z.infer<typeof FamilyRenewalFactsRequestSchema>
+export function familyRenewalFactContracts(
+  input: FamilyRenewalFactsRequest,
+): readonly Readonly<{ familyId: string; target: FamilyRenewalTarget }>[] {
+  return input.purpose === 'family_renewal_multi_family_facts_v1'
+    ? input.contracts
+    : input.targets.map((target) => ({ familyId: input.familyId, target }))
+}
+export function sameFamilyRenewalFactsRequest(
+  left: FamilyRenewalFactsRequest,
+  right: FamilyRenewalFactsRequest,
+): boolean {
+  const first = familyRenewalFactContracts(left),
+    second = familyRenewalFactContracts(right)
+  return (
+    left.purpose === right.purpose &&
+    first.length === second.length &&
+    first.every((contract, index) => {
+      const other = second[index]
+      return (
+        other !== undefined &&
+        contract.familyId === other.familyId &&
+        sameFamilyRenewalTarget(contract.target, other.target)
+      )
+    })
+  )
+}
 
 export const FamilyRenewalFactSchema = z.discriminatedUnion('resolution', [
   z.strictObject({
@@ -100,14 +142,16 @@ export const FamilyRenewalFactsResponseSchema = z
     facts: z.array(FamilyRenewalFactSchema).min(1).max(FAMILY_RENEWAL_PAGE_LIMIT),
     window: AuthorityWindowSchema,
   })
-  .refine(
-    (value) =>
-      value.facts.length === value.request.targets.length &&
+  .refine((value) => {
+    const contracts = familyRenewalFactContracts(value.request)
+    return (
+      value.facts.length === contracts.length &&
       value.facts.every((fact, index) => {
-        const target = value.request.targets[index]
-        return target !== undefined && sameFamilyRenewalTarget(fact.target, target)
-      }),
-  )
+        const contract = contracts[index]
+        return contract !== undefined && sameFamilyRenewalTarget(fact.target, contract.target)
+      })
+    )
+  })
 export type FamilyRenewalFactsResponse = z.infer<typeof FamilyRenewalFactsResponseSchema>
 
 /** Sent only by the authenticated contract owner service after durable human confirmation. */

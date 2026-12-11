@@ -182,3 +182,10 @@ Para a lista dos próprios contratos em várias famílias, os fatos do Payments 
 num único lote de até25 pares família/alvo; não fazer um RPC por família. Manter o formato antigo
 aceito durante rollout e o consumidor financeiro real derivado da autenticação HMAC. A tela terá
 um modo explícito para contratos próprios, carregado sob demanda e reutilizando o diálogo/lista.
+
+Autoridade e0046 qualificadas em a1dd3c26c9/48773373007:todos os jobs passaram, incluindo
+oito tipos, PostgreSQL, bordas e navegador. A fonte do comprador segue sem entrada pública.
+Próxima qualificação:o Payments aceita também family_renewal_multi_family_facts_v1 no mesmo
+canal privado, com até25 pares família/alvo e uma consulta SQL. O formato antigo continua aceito.
+Correlação confere finalidade, família e alvo por posição. Focais11/61, incluindo HTTP real,
+passaram; nova prova SQL das25 famílias e tipos completos ainda necessários.

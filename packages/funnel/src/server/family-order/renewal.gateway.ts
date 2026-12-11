@@ -3,6 +3,7 @@ import {
   FAMILY_RENEWAL_FACTS_PATH,
   FamilyRenewalExecutionResultSchema,
   FamilyRenewalFactsResponseSchema,
+  sameFamilyRenewalFactsRequest,
   sameFamilyRenewalTarget,
 } from '@sistemazero/core/commerce/family-renewal'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
@@ -35,15 +36,7 @@ export function gatewayFamilyRenewalPayments(
       account.assertCurrent()
       const answer =
         result.status === 200 ? FamilyRenewalFactsResponseSchema.safeParse(result.body) : null
-      if (
-        !answer?.success ||
-        answer.data.request.familyId !== input.familyId ||
-        answer.data.request.targets.length !== input.targets.length ||
-        answer.data.request.targets.some((target, index) => {
-          const expected = input.targets[index]
-          return !expected || !sameFamilyRenewalTarget(target, expected)
-        })
-      )
+      if (!answer?.success || !sameFamilyRenewalFactsRequest(answer.data.request, input))
         throw unavailable()
       const window = createAuthorityWindow({ clock, parent: answer.data.window, unavailable })
       account.restrictBy({

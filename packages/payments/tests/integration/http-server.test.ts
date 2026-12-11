@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   FAMILY_RENEWAL_CANCEL_PATH,
   FAMILY_RENEWAL_FACTS_PATH,
+  familyRenewalFactContracts,
 } from '@sistemazero/core/commerce/family-renewal'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
@@ -650,7 +651,7 @@ describe('renovação familiar: fronteira privada do contrato', () => {
               checkedAt: '2026-12-11T12:00:00.000Z',
               validUntil: '2026-12-11T12:00:02.000Z',
             },
-            facts: input.targets.map((target) => ({
+            facts: familyRenewalFactContracts(input).map(({ target }) => ({
               target,
               resolution: 'found',
               status: 'renewing',
@@ -705,7 +706,28 @@ describe('renovação familiar: fronteira privada do contrato', () => {
         })
       } else expect((await send({})).status).toBe(404)
     }
-    expect(reads).toBe(1)
+    const multi = {
+      purpose: 'family_renewal_multi_family_facts_v1',
+      contracts: [{ familyId, target }],
+    }
+    const multiBody = JSON.stringify(multi)
+    const response = await app.handle(
+      new Request(`http://localhost${FAMILY_RENEWAL_FACTS_PATH}`, {
+        method: 'POST',
+        body: multiBody,
+        headers: {
+          ...postHeaders(multiBody, { path: FAMILY_RENEWAL_FACTS_PATH }),
+          'x-internal-token': 'qa-family-internal',
+          'x-payments-renewal-source': 'funnel',
+        },
+      }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      request: multi,
+      facts: [{ target, resolution: 'found' }],
+    })
+    expect(reads).toBe(2)
   })
 })
 

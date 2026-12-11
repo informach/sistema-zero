@@ -68,6 +68,45 @@ test('fatos usam a janela original e coordenadas sem depender da ordem das chave
   expect(session.remainingMs() <= 700).toBe(true)
   expect(f.calls[0]).toMatchObject({ signal: true, redirect: 'error' })
 })
+
+test('contratos de várias famílias viajam num único RPC e a resposta não troca a família do alvo', async () => {
+  const input: FamilyRenewalFactsRequest = {
+    purpose: 'family_renewal_multi_family_facts_v1',
+    contracts: [
+      { familyId, target },
+      { familyId: crypto.randomUUID(), target: { ...target, subscriptionId: crypto.randomUUID() } },
+    ],
+  }
+  const response = {
+    request: input,
+    facts: input.contracts.map(({ target }) => ({
+      target,
+      resolution: 'found',
+      status: 'renewing',
+    })),
+    window: { checkedAt: at.toISOString(), validUntil: new Date(+at + 1000).toISOString() },
+  }
+  const f = gateway(response)
+  const account = () =>
+    syntheticFamilyAccountAuthority('renewal-contracts', command.actorId, { familyId }, () => at)
+  expect((await f.port.read(input, await account())).facts.length).toBe(2)
+  expect(f.calls.length).toBe(1)
+  const wrong = gateway({
+    ...response,
+    request: {
+      ...input,
+      contracts: input.contracts.map((contract) => ({
+        ...contract,
+        familyId: crypto.randomUUID(),
+      })),
+    },
+  })
+  const refused = await wrong.port.read(input, await account()).then(
+    () => null,
+    (error: unknown) => error,
+  )
+  expect(refused instanceof Error).toBe(true)
+})
 test('404 genérico de implantação não prova recusa; somente o erro canônico do Payments a prova', async () => {
   expect(await gateway({ error: { code: 'NOT_FOUND' } }, 404).port.cancel(command, 1000)).toBe(
     'pending',

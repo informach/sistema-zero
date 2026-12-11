@@ -1,6 +1,7 @@
 import {
   FamilyRenewalFactsRequestSchema,
   FamilyRenewalFactsResponseSchema,
+  familyRenewalFactContracts,
 } from '@sistemazero/core/commerce/family-renewal'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { and, eq, inArray, sql } from 'drizzle-orm'
@@ -27,6 +28,7 @@ export class DrizzleFamilyRenewalFactsReader implements FamilyRenewalFactsReader
       unavailable: () => new FamilyRenewalFactsUnavailableError(),
     })
     const input = FamilyRenewalFactsRequestSchema.parse(raw)
+    const contracts = familyRenewalFactContracts(input)
     try {
       const rows = await this.db.transaction(
         async (tx) => {
@@ -49,7 +51,7 @@ export class DrizzleFamilyRenewalFactsReader implements FamilyRenewalFactsReader
                 eq(subscriptions.consumerId, consumerId),
                 inArray(
                   subscriptions.id,
-                  input.targets.map((target) => target.subscriptionId),
+                  contracts.map(({ target }) => target.subscriptionId),
                 ),
               ),
             )
@@ -61,9 +63,9 @@ export class DrizzleFamilyRenewalFactsReader implements FamilyRenewalFactsReader
       const response = FamilyRenewalFactsResponseSchema.parse({
         request: input,
         window: window.snapshot(),
-        facts: input.targets.map((target) => {
+        facts: contracts.map(({ familyId, target }) => {
           const row = byId.get(target.subscriptionId)
-          return row && matchesFamilyRenewalContract(row, consumerId, input.familyId, target)
+          return row && matchesFamilyRenewalContract(row, consumerId, familyId, target)
             ? { target, resolution: 'found', status: familyRenewalStatus(row) }
             : { target, resolution: 'unqualified', status: null }
         }),
