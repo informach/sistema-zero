@@ -21,6 +21,16 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
+**Incremento em revisão — candidatos a métodos de objetos:** consumidor Core cruza as
+origens nativas com os módulos/imports já projetados e a identidade de classe/método do
+SDK original. Inclui aliases de construtor, receptor e método, homônimos, arquivos próprios
+e invalidação conservadora de escritas/exclusões. Ainda NÃO é prova de tipo vivo, chamada
+executada, inicialização ou aprovação de objetivo. Imports locais/deferidos continuam
+inconclusivos até integração com o resolvedor compartilhado; não inferir pelo nome.
+Preparados38 projetos CPython compilados sem execução e controle histórico para o alias
+`mover = caneta.forward`, que antes interrompia o namespace. Tipos e regressões serão
+executados exclusivamente no GitHub; ainda sem resultado deste incremento.
+
 **Incremento mais recente qualificado:** origens de valores e exclusões léxicas no
 compilador, fonte `6e3a36aae2`, contratos importados em `1a3766100b`. O produtor liga
 caminhos/chamadas às definições reais e conserva reatribuições, parâmetros, sombra,

@@ -358,6 +358,7 @@ export function prepareStudioPythonNamespace(input: {
     path: readonly string[],
     builtin = false,
     owners?: Module[],
+    opaqueObjectMember = false,
   ): Slot | undefined => {
     spend(path.length)
     owners?.push(module)
@@ -389,7 +390,13 @@ export function prepareStudioPythonNamespace(input: {
     }
     for (const name of path.slice(1)) {
       if (!slot) return undefined
-      if (slot.value.kind !== 'module') return unresolved()
+      if (slot.value.kind !== 'module') {
+        // An initializer may retain an object member, but the module projection
+        // cannot inspect that object. Keep the alias unknown without invoking
+        // getattr or discarding the rest of the declared module graph.
+        if (opaqueObjectMember) return { storage: { ...slot.storage }, value: unknown() }
+        return unresolved()
+      }
       const owner = modules.get(slot.value.module) ?? unresolved()
       owners?.push(owner)
       slot = read(owner, name)
@@ -490,7 +497,7 @@ export function prepareStudioPythonNamespace(input: {
                 binding: symbol.id,
                 event,
               }
-            : cloneValue(follow(module, step.source, true)?.value ?? unknown())
+            : cloneValue(follow(module, step.source, true, undefined, true)?.value ?? unknown())
         setSlot(module, symbol.name, value, symbol.id, event)
       } else if (step.kind === 'unknown') {
         for (const binding of step.bindings) {

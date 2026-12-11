@@ -1,5 +1,5 @@
 {
   "extends": "../tsconfig.json",
-  "include": ["verify-python-namespace-projects.ts"],
+  "include": ["verify-python-namespace-projects.ts", "verify-python-object-methods.ts"],
   "exclude": ["../node_modules"]
 }

@@ -1,0 +1,312 @@
+import { z } from 'zod'
+import { ProjectStructureAnalysisLimitError } from '../learning/project-analysis-limit'
+import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolution'
+import { StudioPortablePathSchema } from './project-environment'
+import { copyStudioProjectJson } from './project-json'
+import { StudioPythonBindingsSchema } from './python-bindings'
+import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
+import type { prepareStudioPythonNamespace, StudioPythonNamespaceValue } from './python-namespace'
+import { StudioPythonNamespaceSdkSchema } from './python-namespace-sdk'
+import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
+import type { StudioPythonRoleFile } from './python-symbol-roles'
+
+type Class = { module: string; name: string }
+type Site = { file: string; call: number }
+type Value =
+  | { kind: 'unknown' }
+  | { kind: 'module'; module: string }
+  | { kind: 'class'; owner: Class }
+  | { kind: 'object'; owner: Class; site: Site }
+  | { kind: 'method'; owner: Class; site: Site; attribute: string; method: string }
+export type StudioPythonObjectMethodCandidate =
+  | { status: 'unresolved' }
+  | { status: 'candidate'; owner: Class; method: string; receiver: Site }
+const unknown = (): Value => ({ kind: 'unknown' })
+const key = (file: string, binding: string) => JSON.stringify([file, binding])
+const originKey = (binding: string, definition: number) => JSON.stringify([binding, definition])
+const classKey = (owner: Class) => JSON.stringify([owner.module, owner.name])
+const siteKey = (site: Site) => JSON.stringify([site.file, site.call])
+
+/** Private, host-owned declaration candidates, never execution or a grading grant.
+ * Caller must attest native source/revision/compiler and ORIGINAL SDK leases.
+ * A declared SDK class call does not prove its return type or a live instance.
+ * Site IDs identify AST construction sites, not individual runtime objects.
+ * No source rewrites, getattr, constructor/model execution or nominal fallback.
+ */
+export function prepareStudioPythonObjectMethods(input: {
+  files: readonly StudioPythonRoleFile[]
+  sdk: unknown
+  namespace: ReturnType<typeof prepareStudioPythonNamespace>
+}) {
+  let remaining = limits.nodes * 8
+  const spend = (count = 1) => {
+    remaining -= count
+    if (remaining < 0) throw new ProjectStructureAnalysisLimitError()
+  }
+  const sdk = StudioPythonNamespaceSdkSchema.parse(
+    copyStudioProjectJson(input.sdk, {
+      nodes: limits.nodes * 8,
+      textChars: STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes,
+      depth: 64,
+    }),
+  )
+  if (!sdk.classes) throw new ProjectSymbolResolutionError()
+  const files = z
+    .array(z.strictObject({ path: StudioPortablePathSchema, bindings: StudioPythonBindingsSchema }))
+    .max(STUDIO_PYTHON_INSPECTION_LIMITS.files)
+    .parse(
+      copyStudioProjectJson(input.files, {
+        nodes: limits.nodes * 8,
+        textChars: STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes,
+        depth: limits.bindingDepth,
+      }),
+    )
+  if (new Set(files.map((file) => file.path)).size !== files.length)
+    throw new ProjectSymbolResolutionError()
+  const classes = new Map(
+    sdk.classes.items.map((item) => [
+      classKey({ module: item.module, name: item.member }),
+      new Map(item.methods.map((method) => [method.name, method.canonical])),
+    ]),
+  )
+  const namespaceLookup = input.namespace.lookup
+  const modules = input.namespace.modules()
+  const imports = input.namespace.importGraph()
+  const fileModules = new Map<string, string[]>()
+  for (const module of modules)
+    if (module.source === 'project' && module.file) {
+      const values = fileModules.get(module.file) ?? []
+      values.push(module.module)
+      fileModules.set(module.file, values)
+    }
+  const lookup = (module: string, path: string[]): StudioPythonNamespaceValue => {
+    spend(path.length + 1)
+    const result = namespaceLookup({ module, path })
+    if (
+      result.context.revision !== sdk.projectRevision ||
+      result.context.runtimeManifestSha256 !== sdk.runtimeManifestSha256
+    )
+      throw new ProjectSymbolResolutionError()
+    return result.status === 'candidate' ? result.value : { kind: 'unknown' }
+  }
+  const data = new Map(
+    files.map((file) => {
+      const events = new Map<string, number>()
+      const unstable = new Set(file.bindings.namespace?.unstable ?? [])
+      for (const event of file.bindings.namespace?.events ?? []) {
+        spend()
+        if (event.kind === 'binding' || event.kind === 'alias')
+          events.set(event.binding, (events.get(event.binding) ?? 0) + 1)
+        else if (event.kind === 'unknown') for (const id of event.bindings) unstable.add(id)
+      }
+      return [
+        file.path,
+        {
+          facts: file.bindings,
+          events,
+          unstable,
+          symbols: new Map(file.bindings.symbols.map((symbol) => [symbol.id, symbol])),
+          origins: new Map(
+            (file.bindings.origins?.items ?? []).map((origin) => [
+              originKey(origin.binding, origin.definition),
+              origin.value,
+            ]),
+          ),
+          deletes: new Set(
+            (file.bindings.origins?.deletes ?? []).map((deletion) => deletion.binding),
+          ),
+        },
+      ] as const
+    }),
+  )
+  const importValues = new Map<string, StudioPythonNamespaceValue[]>()
+  for (const edge of imports)
+    if (edge.binding && edge.value) {
+      const id = key(edge.from.file, edge.binding)
+      const values = importValues.get(id) ?? []
+      values.push(edge.value)
+      importValues.set(id, values)
+    }
+  const dirtyClasses = new Set<string>(),
+    dirtySites = new Map<string, Set<string>>()
+  let unknownMutation = false
+  type Reference = { binding: string | null; name: string; path: readonly string[] }
+  const makeResolver = (guarded: boolean) => {
+    const cache = new Map<string, Value>(),
+      active = new Set<string>()
+    const fromNamespace = (value: StudioPythonNamespaceValue, depth: number): Value => {
+      spend()
+      if (value.kind === 'module') return { kind: 'module', module: value.module }
+      if (value.kind === 'external') {
+        const owner = { module: value.module, name: value.name }
+        return classes.has(classKey(owner)) ? { kind: 'class', owner } : unknown()
+      }
+      if (value.kind === 'declaration') return binding(value.file, value.binding, depth + 1)
+      return unknown()
+    }
+    const projected = (module: string, path: string[], depth: number): Value => {
+      spend(path.length + 1)
+      const result = namespaceLookup({ module, path })
+      if (
+        result.context.revision !== sdk.projectRevision ||
+        result.context.runtimeManifestSha256 !== sdk.runtimeManifestSha256
+      )
+        throw new ProjectSymbolResolutionError()
+      if (result.status !== 'candidate') return unknown()
+      if (result.value.kind !== 'unknown') return fromNamespace(result.value, depth + 1)
+      // Object-member aliases are opaque to module dictionaries. Their retained
+      // lexical storage can still lead to a native origin; unknown events and
+      // mutations are checked separately, never treated as class declarations.
+      return result.storage.file && result.storage.binding
+        ? binding(result.storage.file, result.storage.binding, depth + 1)
+        : unknown()
+    }
+    const follow = (value: Value, path: readonly string[], depth: number): Value => {
+      let current = value
+      for (const member of path) {
+        spend()
+        if (current.kind === 'module') current = projected(current.module, [member], depth + 1)
+        else if (current.kind === 'object') {
+          if (
+            guarded &&
+            (unknownMutation ||
+              dirtyClasses.has(classKey(current.owner)) ||
+              dirtySites.get(siteKey(current.site))?.has(member))
+          )
+            return unknown()
+          const method = classes.get(classKey(current.owner))?.get(member)
+          if (!method) return unknown()
+          current = {
+            kind: 'method',
+            owner: current.owner,
+            site: current.site,
+            attribute: member,
+            method,
+          }
+        } else return unknown()
+      }
+      return current
+    }
+    const reference = (file: string, ref: Reference, depth: number): Value => {
+      spend()
+      if (depth > limits.bindingDepth) throw new ProjectStructureAnalysisLimitError()
+      const ownerModules = fileModules.get(file)
+      const module = ownerModules?.length === 1 ? ownerModules[0] : undefined
+      if (!module || !data.get(file)?.facts.origins || file.endsWith('.pyi')) return unknown()
+      const root =
+        ref.binding === null
+          ? projected(module, [ref.name], depth + 1)
+          : binding(file, ref.binding, depth + 1)
+      return follow(root, ref.path, depth + 1)
+    }
+    const binding = (file: string, id: string, depth: number): Value => {
+      spend()
+      if (depth > limits.bindingDepth) throw new ProjectStructureAnalysisLimitError()
+      const identity = key(file, id),
+        cached = cache.get(identity)
+      if (cached) return cached
+      if (active.has(identity)) return unknown()
+      const source = data.get(file),
+        symbol = source?.symbols.get(id)
+      if (
+        !source ||
+        !symbol ||
+        !source.facts.origins ||
+        source.facts.status !== 'complete' ||
+        source.deletes.has(id) ||
+        symbol.writes !== 1 ||
+        symbol.definitions.length !== 1 ||
+        symbol.definitions[0]?.scope !== symbol.scope ||
+        source.facts.issues.some((issue) => issue !== 'star-import') ||
+        source.facts.namespace?.issues.some((issue) => issue !== 'dynamic-exports')
+      )
+        return unknown()
+      if (symbol.scope === 's0') {
+        if (
+          !source.facts.namespace ||
+          (source.events.get(id) !== 1 && !symbol.kinds.includes('import')) ||
+          source.unstable.has(id)
+        )
+          return unknown()
+      }
+      active.add(identity)
+      let value: Value = unknown()
+      try {
+        if (symbol.kinds.includes('import')) {
+          const edges = importValues.get(identity)
+          if (edges?.length === 1 && edges[0]) value = fromNamespace(edges[0], depth + 1)
+        } else if (symbol.kinds.includes('variable')) {
+          const ownerModules = fileModules.get(file)
+          const module = ownerModules?.length === 1 ? ownerModules[0] : undefined
+          if (symbol.scope === 's0' && module) {
+            const retained = lookup(module, [symbol.name])
+            if (retained.kind === 'module' || retained.kind === 'external')
+              value = fromNamespace(retained, depth + 1)
+          }
+          if (value.kind === 'unknown') {
+            const origin = source.origins.get(originKey(id, 0))
+            if (origin?.kind === 'path') value = reference(file, origin, depth + 1)
+            else if (origin?.kind === 'call') {
+              const call = source.facts.calls[origin.index]
+              const target = call ? reference(file, call, depth + 1) : unknown()
+              if (target.kind === 'class')
+                value = { kind: 'object', owner: target.owner, site: { file, call: origin.index } }
+            }
+          }
+        }
+      } finally {
+        active.delete(identity)
+      }
+      cache.set(identity, value)
+      return value
+    }
+    return { reference, binding }
+  }
+  const raw = makeResolver(false)
+  // Invalidate writes through receiver aliases by construction site. Unknown
+  // escapes and SDK/module mutations cannot certify an unchanged lookup.
+  for (const file of files)
+    for (const access of file.bindings.accesses?.items ?? []) {
+      if (access.mode === 'read') continue
+      spend()
+      const symbol = data.get(file.path)?.symbols.get(access.binding)
+      const value = symbol ? raw.binding(file.path, access.binding, 0) : unknown()
+      if (value.kind === 'object') {
+        const attributes = dirtySites.get(siteKey(value.site)) ?? new Set<string>()
+        const attribute = access.path[0]
+        if (attribute) attributes.add(attribute)
+        dirtySites.set(siteKey(value.site), attributes)
+        if (access.path.length > 1 || attribute?.startsWith('__'))
+          dirtyClasses.add(classKey(value.owner))
+      } else if (value.kind === 'class') dirtyClasses.add(classKey(value.owner))
+      else unknownMutation = true
+    }
+  const guarded = makeResolver(true)
+  return (rawFile: string, rawIndex: number): StudioPythonObjectMethodCandidate => {
+    const file = StudioPortablePathSchema.parse(rawFile)
+    const index = z
+      .number()
+      .int()
+      .nonnegative()
+      .max(limits.bindingCalls - 1)
+      .parse(rawIndex)
+    const source = data.get(file),
+      call = source?.facts.calls[index]
+    if (!source || !call) throw new ProjectSymbolResolutionError()
+    if (call.binding !== null && source.deletes.has(call.binding)) return { status: 'unresolved' }
+    const value = guarded.reference(file, call, 0)
+    if (
+      value.kind !== 'method' ||
+      unknownMutation ||
+      dirtyClasses.has(classKey(value.owner)) ||
+      dirtySites.get(siteKey(value.site))?.has(value.attribute)
+    )
+      return { status: 'unresolved' }
+    return {
+      status: 'candidate',
+      owner: { ...value.owner },
+      method: value.method,
+      receiver: { ...value.site },
+    }
+  }
+}

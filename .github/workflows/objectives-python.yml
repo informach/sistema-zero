@@ -11,6 +11,10 @@ on:
       - packages/studio/scripts/python/verify-semantic-bindings.py
       - packages/studio/scripts/python/verify-python-object-origins.py
       - packages/core/src/studio/python-object-origins*
+      - packages/core/src/studio/python-object-methods*
+      - packages/studio/scripts/python/verify-python-object-methods.py
+      - packages/studio/scripts/verify-python-object-methods.ts
+      - packages/core/tests/fixtures/python-object-alias-regression.ts
       - packages/studio/scripts/verify-python-bindings.ts
       - packages/studio/scripts/verify-python-role-resolution.ts
       - packages/core/src/studio/python-namespace*
@@ -94,6 +98,13 @@ jobs:
         run: python -I -B packages/studio/scripts/python/verify-python-object-origins.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-object-origins-fixtures.json
       - run: bun --no-env-file test --cwd packages/core src/studio/python-object-origins.test.ts
+      - name: Provar a falha do alias de objeto na fonte anterior e restaurar a candidata
+        run: |
+          git -c gc.auto=0 -c maintenance.auto=false fetch --no-tags --depth=1 origin 743a0b4837975dd9842e25038e1a32994f2d2f94
+          bun --no-env-file packages/core/tests/fixtures/python-object-alias-regression.ts
+      - name: Compilar candidatos a métodos sem executar o programa nem os construtores
+        run: python -I -B packages/studio/scripts/python/verify-python-object-methods.py
+      - run: bun --no-env-file packages/studio/scripts/verify-python-object-methods.ts python-object-method-fixtures.json
       - run: python -I -B packages/studio/scripts/python/verify-python-namespace.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-namespace-fixtures.json
       - run: python -I -B packages/studio/scripts/python/verify-python-namespace-projects.py
@@ -110,6 +121,7 @@ jobs:
             python-scope-layouts.json
             python-bindings-fixtures.json
             python-object-origins-fixtures.json
+            python-object-method-fixtures.json
             python-role-fixtures.json
             python-namespace-fixtures.json
             python-namespace-project-fixtures.json

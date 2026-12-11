@@ -1,0 +1,181 @@
+import assert from 'node:assert/strict'
+import { z } from 'zod'
+import { ProjectSymbolResolutionError } from '../../core/src/learning/project-symbol-resolution'
+import { StudioPythonBindingsSchema } from '../../core/src/studio/python-bindings'
+import { prepareStudioPythonNamespace } from '../../core/src/studio/python-namespace'
+import { StudioPythonNamespaceSdkSchema } from '../../core/src/studio/python-namespace-sdk'
+import { prepareStudioPythonObjectMethods } from '../../core/src/studio/python-object-methods'
+import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '../../core/src/studio/python-runtime-features'
+
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Native qualification runs only in GitHub.')
+const revision = 'a'.repeat(64),
+  pin = 'b'.repeat(64)
+const sdk = StudioPythonNamespaceSdkSchema.parse({
+  projectRevision: revision,
+  runtimeManifestSha256: pin,
+  mainGlobals: [],
+  builtins: [],
+  modules: ['turtle', 'other'].map((name) => ({
+    name,
+    kind: 'module',
+    preloaded: false,
+    starExports: 'public',
+    members: [{ name: 'Turtle', module: null }],
+  })),
+  classes: {
+    version: 1,
+    items: ['turtle', 'other'].map((module) => ({
+      module,
+      member: 'Turtle',
+      methods: [
+        { name: 'forward', canonical: 'forward' },
+        { name: 'fd', canonical: 'forward' },
+        { name: 'back', canonical: 'back' },
+        { name: 'backward', canonical: 'back' },
+        { name: 'dot', canonical: 'dot' },
+      ],
+    })),
+  },
+})
+const fixtures = z
+  .array(
+    z.strictObject({
+      name: z.string(),
+      files: z.array(z.strictObject({ path: z.string(), bindings: StudioPythonBindingsSchema })),
+      query: z.strictObject({ file: z.string(), name: z.string(), path: z.array(z.string()) }),
+      expected: z.string().nullable(),
+      owner: z.string(),
+    }),
+  )
+  .min(38)
+  .parse(await Bun.file(process.argv[2] ?? '').json())
+let checked = 0
+for (const fixture of fixtures) {
+  const source = fixture.files.find((file) => file.path === fixture.query.file)
+  assert.ok(source, fixture.name)
+  const matching = source.bindings.calls.flatMap((call, index) =>
+    call.name === fixture.query.name &&
+    JSON.stringify(call.path) === JSON.stringify(fixture.query.path)
+      ? [index]
+      : [],
+  )
+  assert.equal(matching.length, 1, `Unique query: ${fixture.name}`)
+  const index = matching[0]
+  assert.notEqual(index, undefined, fixture.name)
+  const prepare = () => {
+    const namespace = prepareStudioPythonNamespace({
+      revision,
+      runtimeManifestSha256: pin,
+      compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+      entrypoint: 'main.py',
+      files: fixture.files,
+      directories: [],
+      sdk,
+    })
+    return {
+      namespace,
+      resolve: prepareStudioPythonObjectMethods({ files: fixture.files, sdk, namespace }),
+    }
+  }
+  if (fixture.expected === 'technical') {
+    assert.throws(
+      () => prepare().resolve(fixture.query.file, index ?? -1),
+      ProjectSymbolResolutionError,
+      fixture.name,
+    )
+    checked++
+    continue
+  }
+  const { namespace, resolve } = prepare()
+  const result = resolve(fixture.query.file, index ?? -1)
+  if (fixture.expected === null) assert.deepEqual(result, { status: 'unresolved' }, fixture.name)
+  else {
+    assert.equal(result.status, 'candidate', fixture.name)
+    if (result.status !== 'candidate') throw new Error(fixture.name)
+    assert.deepEqual(result.owner, { module: fixture.owner, name: 'Turtle' }, fixture.name)
+    assert.equal(result.method, fixture.expected, fixture.name)
+    assert.ok(
+      fixture.files.some(
+        (file) => file.path === result.receiver.file && file.bindings.calls[result.receiver.call],
+      ),
+      fixture.name,
+    )
+    assert.equal('passed' in result, false)
+    const snapshot = structuredClone(result)
+    result.owner.name = 'tampered'
+    result.receiver.call = 999
+    assert.deepEqual(
+      resolve(fixture.query.file, index ?? -1),
+      snapshot,
+      `Detached result: ${fixture.name}`,
+    )
+  }
+  if (fixture.name === 'bound-method-alias') {
+    assert.equal(namespace.lookup({ module: '__main__', path: ['mover'] }).status, 'candidate')
+    assert.throws(
+      () => namespace.lookup({ module: '__main__', path: ['caneta', 'forward'] }),
+      ProjectSymbolResolutionError,
+    )
+  }
+  checked++
+}
+const first = fixtures[0]
+assert.ok(first)
+const namespace = prepareStudioPythonNamespace({
+  revision,
+  runtimeManifestSha256: pin,
+  compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+  entrypoint: 'main.py',
+  files: first.files,
+  directories: [],
+  sdk,
+})
+assert.throws(
+  () =>
+    prepareStudioPythonObjectMethods({
+      files: first.files,
+      sdk: { ...sdk, classes: undefined },
+      namespace,
+    }),
+  ProjectSymbolResolutionError,
+)
+assert.throws(
+  () =>
+    prepareStudioPythonObjectMethods({ files: [...first.files, ...first.files], sdk, namespace }),
+  ProjectSymbolResolutionError,
+)
+const oldFiles = first.files.map((file) => ({
+  ...file,
+  bindings: { ...file.bindings, origins: undefined },
+}))
+const oldResolver = prepareStudioPythonObjectMethods({ files: oldFiles, sdk, namespace })
+assert.deepEqual(oldResolver('main.py', 1), { status: 'unresolved' })
+const detachedFiles = structuredClone(first.files),
+  detachedSdk = structuredClone(sdk)
+const detached = prepareStudioPythonObjectMethods({
+  files: detachedFiles,
+  sdk: detachedSdk,
+  namespace,
+})
+const before = detached('main.py', 1)
+detachedFiles.length = 0
+detachedSdk.classes = undefined
+assert.deepEqual(detached('main.py', 1), before)
+const wrongNamespace = {
+  ...namespace,
+  lookup: (request: { module: string; path: readonly string[] }) => ({
+    ...namespace.lookup(request),
+    context: { revision: 'c'.repeat(64), runtimeManifestSha256: pin },
+  }),
+}
+assert.throws(
+  () =>
+    prepareStudioPythonObjectMethods({ files: first.files, sdk, namespace: wrongNamespace })(
+      'main.py',
+      1,
+    ),
+  ProjectSymbolResolutionError,
+)
+console.log(
+  `Native object method candidates: ${checked} projects; identity only, no execution or grading grant.`,
+)

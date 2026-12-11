@@ -86,6 +86,28 @@ test('projection detaches inputs and returned paths/storage/origins without a gr
   expect(result).not.toHaveProperty('passed')
 })
 
+test('object member initializers stay opaque without discarding the module graph', () => {
+  const facts = graph('pen')
+  facts.symbols.push({ ...facts.symbols[0]!, id: 'b1', name: 'move' })
+  facts.namespace!.events.push({ kind: 'alias', binding: 'b1', source: ['pen', 'forward'] })
+  const namespace = prepareStudioPythonNamespace({
+    ...input(),
+    files: [{ path: 'main.py', bindings: facts }],
+  })
+  expect(namespace.lookup({ module: '__main__', path: ['move'] })).toMatchObject({
+    status: 'candidate',
+    storage: { name: 'move', binding: 'b1' },
+    value: { kind: 'unknown' },
+  })
+  expect(namespace.lookup({ module: '__main__', path: ['pen'] })).toMatchObject({
+    status: 'candidate',
+    value: { kind: 'declaration', name: 'pen' },
+  })
+  expect(() => namespace.lookup({ module: '__main__', path: ['pen', 'forward'] })).toThrow(
+    ProjectSymbolResolutionError,
+  )
+})
+
 test('absence of a declaration is not a runtime-absence or correctness verdict', () => {
   expect(
     prepareStudioPythonNamespace(input()).lookup({ module: '__main__', path: ['missing'] }),
