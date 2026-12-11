@@ -34,12 +34,14 @@ export class FamilyProfileAllocationsService {
   private async authorize(
     actorInput: ParentProfileActor,
     familyInput: string,
-  ): Promise<FamilyAllocationWindow> {
+  ): Promise<FamilyAllocationWindow & Pick<AuthorityWindowClock, 'narrow'>> {
     const actor = ParentProfileActorSchema.parse(actorInput),
       familyId = IdentityUuidSchema.parse(familyInput)
     if (!this.deps.family) throw new ParentAuthorityUnavailableError()
-    const start = this.deps.clock().getTime()
-    if (!Number.isFinite(start)) throw new ParentAuthorityUnavailableError()
+    const window = createAuthorityWindow({
+      clock: this.deps.clock,
+      unavailable: () => new ParentAuthorityUnavailableError(),
+    })
     let proof: ReturnType<typeof FamilyAuthorityDecisionSchema.parse>
     try {
       proof = FamilyAuthorityDecisionSchema.parse(
@@ -48,31 +50,25 @@ export class FamilyProfileAllocationsService {
     } catch (error) {
       throw new ParentAuthorityUnavailableError(error)
     }
-    const deadline = Math.min(start + 2000, Date.parse(proof.validUntil))
-    let last = start
-    const assertCurrent = () => {
-      const now = this.deps.clock().getTime()
-      if (
-        ![start, now].every(Number.isFinite) ||
-        now < last ||
-        now >= deadline ||
-        Date.parse(proof.checkedAt) > now ||
-        proof.actor.userId !== actor.userId ||
-        proof.actor.sessionId !== actor.sessionId ||
-        proof.familyId !== familyId ||
-        proof.permission !== 'manage_family'
-      )
-        throw new ParentAuthorityUnavailableError()
-      last = now
-      return new Date(now)
-    }
-    assertCurrent()
+    const now = window.current()
+    if (
+      Date.parse(proof.checkedAt) > now.getTime() ||
+      proof.actor.userId !== actor.userId ||
+      proof.actor.sessionId !== actor.sessionId ||
+      proof.familyId !== familyId ||
+      proof.permission !== 'manage_family'
+    )
+      throw new ParentAuthorityUnavailableError()
+    window.narrow(proof.validUntil)
     if (!proof.allowed) throw new AccessDeniedError('Esta conta não gerencia esta família.')
     return {
       actorId: actor.userId,
       familyId,
-      validUntil: new Date(deadline).toISOString(),
-      assertCurrent,
+      get validUntil() {
+        return window.validUntil
+      },
+      assertCurrent: window.current,
+      narrow: window.narrow,
     }
   }
   /** Financiar usa a seleção comercial atual, sem conceder acompanhamento pedagógico. */
@@ -98,18 +94,8 @@ export class FamilyProfileAllocationsService {
     )
       throw new ParentAuthorityUnavailableError()
     if (!selection.allowed) throw new ContentNotFoundError('Perfil não encontrado nesta família.')
-    const deadline = Math.min(Date.parse(family.validUntil), Date.parse(selection.validUntil))
-    const window: FamilyAllocationWindow = {
-      ...family,
-      validUntil: new Date(deadline).toISOString(),
-      assertCurrent: () => {
-        const now = family.assertCurrent()
-        if (now.getTime() >= deadline) throw new ParentAuthorityUnavailableError()
-        return now
-      },
-    }
-    window.assertCurrent()
-    return window
+    family.narrow(selection.validUntil)
+    return family
   }
   async allocate(actor: ParentProfileActor, familyId: string, input: unknown) {
     const command = FamilyProfileAllocationChoiceSchema.parse(input)
@@ -133,3 +119,5 @@ export class FamilyProfileAllocationsService {
     return result
   }
 }
+
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'

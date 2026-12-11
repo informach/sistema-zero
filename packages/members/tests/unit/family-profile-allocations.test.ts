@@ -9,7 +9,7 @@ import type { FamilyAuthority } from '../../src/domain/ports/family-authority.po
 import type { FamilyCommerceAuthorityReader } from '../../src/domain/ports/family-commerce-authority.port'
 import type { FamilyProfileAllocationsRepository } from '../../src/domain/ports/family-profile-allocations.port'
 
-function setup(options: { commerce?: boolean } = {}) {
+function setup(options: { commerce?: boolean; authorityDelayMs?: number } = {}) {
   const base = Date.parse('2026-12-05T12:00:00Z'),
     familyId = randomUUID(),
     profileId = randomUUID()
@@ -28,14 +28,18 @@ function setup(options: { commerce?: boolean } = {}) {
     source: { kind: 'purchase' as const, id: randomUUID(), version: 1 },
   }
   const family: FamilyAuthority = {
-    authorize: async (request) => ({
-      ...request,
-      familyId: wrongFamily ? randomUUID() : request.familyId,
-      allowed: managed,
-      familyVersion: managed ? 1 : null,
-      checkedAt: new Date(base).toISOString(),
-      validUntil: new Date(base + 2000).toISOString(),
-    }),
+    authorize: async (request) => {
+      if (options.authorityDelayMs)
+        await new Promise((resolve) => setTimeout(resolve, options.authorityDelayMs))
+      return {
+        ...request,
+        familyId: wrongFamily ? randomUUID() : request.familyId,
+        allowed: managed,
+        familyVersion: managed ? 1 : null,
+        checkedAt: new Date(base).toISOString(),
+        validUntil: new Date(base + 2000).toISOString(),
+      }
+    },
   }
   const selections: string[][] = []
   const commerce: Pick<FamilyCommerceAuthorityReader, 'selectionScope'> = {
@@ -119,6 +123,15 @@ function setup(options: { commerce?: boolean } = {}) {
     },
   }
 }
+
+test('relógio civil parado não permite financiar depois de dois segundos físicos', async () => {
+  const h = setup({ authorityDelayMs: 2100 })
+  await expect(h.service.allocate(h.actor, h.familyId, h.command)).rejects.toBeInstanceOf(
+    ParentAuthorityUnavailableError,
+  )
+  expect(h.calls()).toBe(0)
+  expect(h.selections).toEqual([])
+})
 
 test('atribuir vaga exige sessão com gestão e seleção comercial atual da mesma família', async () => {
   const h = setup()
