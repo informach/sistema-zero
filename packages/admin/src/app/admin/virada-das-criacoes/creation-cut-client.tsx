@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { TransicaoTabs } from '@/components/admin/section-tabs'
+import { AdminStepUpPanel } from '@/components/admin/session-step-up-panel'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import {
   CREATION_CUT_FLOW,
@@ -28,7 +29,6 @@ import {
   creationCutSummaryLabel,
   newCreationCutOperation,
 } from '@/lib/creation-cut'
-import { STEP_UP_PROOF_REFUSAL_CODES } from '@/lib/session-step-up'
 
 const OPERATION_KEY = 'virada-das-criacoes-operacao'
 
@@ -213,7 +213,13 @@ export function CreationCutClient() {
         </Button>
       </Card>
 
-      {stepUp ? <StepUpPanel onDone={() => setStepUp(false)} /> : null}
+      {stepUp ? (
+        <AdminStepUpPanel
+          idPrefix="virada-step-up"
+          description="Os passos que mudam a fonte das criações pedem um login recente. Digite a senha da sua conta ou peça um código por e-mail. Depois, aplique o passo de novo."
+          onDone={() => setStepUp(false)}
+        />
+      ) : null}
 
       <h2 className="text-lg font-semibold">Os passos</h2>
       {CREATION_CUT_FLOW.map((info, index) => (
@@ -454,135 +460,6 @@ function StepCard({
           {result.partial ? null : <p className="text-sm">{texts.next}</p>}
         </div>
       ) : null}
-    </Card>
-  )
-}
-
-/** Confirmar a identidade (senha ou código) antes dos passos que mudam a fonte. */
-function StepUpPanel({ onDone }: { onDone: () => void }) {
-  const [password, setPassword] = useState(''),
-    [code, setCode] = useState(''),
-    [message, setMessage] = useState<string | null>(null),
-    [busy, setBusy] = useState(false)
-
-  async function confirm() {
-    setBusy(true)
-    setMessage(null)
-    try {
-      // A senha ou o código errado volta 401 com o código da recusa: fica no painel, sem ir ao
-      // login. O 401 da sessão que caiu segue para o login.
-      await apiSend(
-        '/api/session/step-up',
-        'POST',
-        code.trim() ? { code: code.trim() } : { password },
-        { refusalCodesOn401: STEP_UP_PROOF_REFUSAL_CODES },
-      )
-      setPassword('')
-      setCode('')
-      onDone()
-    } catch (cause) {
-      setMessage(creationCutErrorMessage(cause as ApiError))
-    } finally {
-      setBusy(false)
-    }
-  }
-  async function requestCode() {
-    setBusy(true)
-    setMessage(null)
-    try {
-      await apiSend('/api/session/step-up/request', 'POST')
-      setMessage('Mandamos um código para o e-mail da sua conta.')
-    } catch (cause) {
-      setMessage(creationCutErrorMessage(cause as ApiError))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  // O painel abre acima dos passos: rola até ele, senão quem aplicou um passo lá embaixo não o vê.
-  const anchor = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    anchor.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
-  }, [])
-
-  return (
-    <div ref={anchor}>
-      <StepUpCard
-        password={password}
-        code={code}
-        message={message}
-        busy={busy}
-        onPassword={setPassword}
-        onCode={setCode}
-        onConfirm={() => void confirm()}
-        onRequestCode={() => void requestCode()}
-        onDone={onDone}
-      />
-    </div>
-  )
-}
-
-function StepUpCard({
-  password,
-  code,
-  message,
-  busy,
-  onPassword,
-  onCode,
-  onConfirm,
-  onRequestCode,
-  onDone,
-}: {
-  password: string
-  code: string
-  message: string | null
-  busy: boolean
-  onPassword: (value: string) => void
-  onCode: (value: string) => void
-  onConfirm: () => void
-  onRequestCode: () => void
-  onDone: () => void
-}) {
-  return (
-    <Card className="space-y-3 p-4 sm:p-6" data-step-up>
-      <h2 className="text-lg font-semibold">Confirme a sua identidade</h2>
-      <p className="text-sm">
-        Os passos que mudam a fonte das criações pedem um login recente. Digite a senha da sua conta
-        ou peça um código por e-mail. Depois, aplique o passo de novo.
-      </p>
-      <Field label="Senha da sua conta" htmlFor="virada-step-up-password">
-        <Input
-          id="virada-step-up-password"
-          type="password"
-          value={password}
-          autoComplete="current-password"
-          onChange={(event) => onPassword(event.target.value)}
-        />
-      </Field>
-      <Field label="Ou o código do e-mail" htmlFor="virada-step-up-code">
-        <Input
-          id="virada-step-up-code"
-          value={code}
-          autoComplete="one-time-code"
-          onChange={(event) => onCode(event.target.value)}
-        />
-      </Field>
-      {message ? (
-        <p role="status" className="text-sm">
-          {message}
-        </p>
-      ) : null}
-      <div className="flex flex-wrap gap-2">
-        <Button onClick={onConfirm} disabled={busy || (!password && !code.trim())}>
-          Confirmar
-        </Button>
-        <Button variant="outline" onClick={onRequestCode} disabled={busy}>
-          Pedir um código por e-mail
-        </Button>
-        <Button variant="ghost" onClick={onDone} disabled={busy}>
-          Fechar
-        </Button>
-      </div>
     </Card>
   )
 }

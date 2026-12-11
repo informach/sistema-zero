@@ -138,6 +138,12 @@ export const NAV_GROUPS: NavGroup[] = [
         alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
       },
       {
+        label: 'Revisão de responsáveis',
+        href: '/admin/responsabilidades',
+        icon: ShieldCheck,
+        roles: ADMINISTRACAO,
+      },
+      {
         // Sistema Zero Escola (lote G): a equipe cria a escola, o contrato, as bibliotecas, as
         // cobranças e a implantação, e convida a gestão. A equipe lê; Admin muda (a borda confere).
         label: 'Escolas',

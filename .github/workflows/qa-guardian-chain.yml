@@ -60,6 +60,10 @@ jobs:
           packages/admin/tests/session-claims.test.ts
           packages/admin/tests/session-refresh-race.test.ts
           packages/admin/tests/session-step-up-no-retry.test.ts
+          packages/admin/tests/creation-cut-bff.test.ts
+          packages/admin/tests/creation-cut-ui.test.tsx
+          packages/admin/tests/api-step-up-refusal.test.ts
+          packages/admin/tests/nav.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -100,6 +104,8 @@ jobs:
         run: node packages/familia/tests/guardian-management-browser.mjs
       - name: Casos de análise, aceite e recuperação
         run: node packages/familia/tests/guardian-review-browser.mjs
+      - name: Inspeção e decisão da equipe
+        run: node packages/admin/tests/guardian-review-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

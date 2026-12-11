@@ -27,7 +27,7 @@ export async function runConsoleBrowser({ entry, artifactName, handle, verify })
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   const temp = mkdtempSync(join(tmpdir(), 'sz-console-browser-'))
   const errors = []
-  let server, browser
+  let server, browser, page
   try {
     execFileSync(
       'bun',
@@ -58,7 +58,13 @@ export async function runConsoleBrowser({ entry, artifactName, handle, verify })
         if (url.pathname.startsWith('/api/')) {
           let raw = ''
           for await (const chunk of req) raw += chunk
-          await handle({ url, method: req.method, body: raw ? JSON.parse(raw) : null, send })
+          await handle({
+            url,
+            method: req.method,
+            body: raw ? JSON.parse(raw) : null,
+            headers: req.headers,
+            send,
+          })
           return
         }
         if (url.pathname === '/fixture.js') {
@@ -90,7 +96,7 @@ export async function runConsoleBrowser({ entry, artifactName, handle, verify })
       headless: true,
       ...(process.env.SZ_CHECK_CHROMIUM ? { executablePath: process.env.SZ_CHECK_CHROMIUM } : {}),
     })
-    const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } })
+    page = await browser.newPage({ viewport: { width: 1280, height: 1000 } })
     page.setDefaultTimeout(15000)
     page.on('pageerror', (cause) => errors.push(cause.message))
     const origin = `http://127.0.0.1:${server.address().port}`
@@ -98,6 +104,12 @@ export async function runConsoleBrowser({ entry, artifactName, handle, verify })
     await assertConsoleBrowserFonts(page)
     await verify({ page, origin, artifacts })
     assert.deepEqual(errors, [], 'Erros da prova ou da página')
+  } catch (cause) {
+    if (page) {
+      await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
+      writeFileSync(join(artifacts, 'falha.html'), await page.content())
+    }
+    throw cause
   } finally {
     await browser?.close()
     if (server) await new Promise((done) => server.close(done))

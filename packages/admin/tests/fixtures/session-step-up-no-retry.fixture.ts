@@ -28,10 +28,18 @@ mock.module('@/lib/env', () => ({
   getEnv: () => ({ GATEWAY_URL: 'https://gateway.test', JWT_HS256_SECRET: SECRET }),
   isProd: () => false,
 }))
-const { confirmAdminStepUp } = await import('../../src/server/session-step-up')
+const { confirmAdminStepUp, requestAdminStepUpCode } = await import(
+  '../../src/server/session-step-up'
+)
 
-async function accessToken(expiresInSeconds: number) {
-  return new SignJWT({ typ: 'access', role: 'admin', status: 'active', email: 'a@exemplo.com' })
+async function accessToken(expiresInSeconds: number, sessionId?: string) {
+  return new SignJWT({
+    typ: 'access',
+    role: 'admin',
+    status: 'active',
+    email: 'a@exemplo.com',
+    ...(sessionId ? { sid: sessionId, auth_time: Math.floor(Date.now() / 1000) } : {}),
+  })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(crypto.randomUUID())
     .setIssuedAt()
@@ -133,4 +141,22 @@ test('o access vencido é renovado antes, sem a prova; a prova vai uma vez só',
   ])
   // A renovação não leva a prova.
   expect(sent[0]?.body).not.toContain('123456')
+})
+
+test('uma página da revisão com SID antigo não envia senha, código nem solicitação pela conta nova', async () => {
+  reset(await accessToken(600, crypto.randomUUID()), crypto.randomUUID())
+  const oldDocument = crypto.randomUUID()
+  for (const body of [{ password: 'não-encaminhar' }, { code: '123456' }])
+    expect(await confirmAdminStepUp(body, oldDocument)).toMatchObject({ status: 409 })
+  expect(await requestAdminStepUpCode(oldDocument)).toMatchObject({ status: 409 })
+  expect(sent).toEqual([])
+  expect(writes).toEqual([])
+})
+
+test('o marcador documental não concede uma sessão regular ausente', async () => {
+  reset(await accessToken(600), crypto.randomUUID())
+  expect(
+    await confirmAdminStepUp({ password: 'não-encaminhar' }, crypto.randomUUID()),
+  ).toMatchObject({ status: 403 })
+  expect(sent).toEqual([])
 })

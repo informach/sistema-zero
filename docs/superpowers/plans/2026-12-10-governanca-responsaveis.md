@@ -119,3 +119,34 @@ Checkpoint938e30/48732528007: os cinco tipos passaram; SQL457 testes3067 asserç
 BFFs e interface do Família conectados em seguida, ainda isolados: fronteira documental/origem/corpo limitada compartilhada, cinco aliases mínimos, caixa independente da lista de guardas, foco no caso devolvido pelo pedido e confirmação nominal das permissões. O nonce permanece na confirmação após falha; reautenticação não é tratada como aceite. O pedido parental não retira vínculos. A recuperação de um encerramento próprio passa pela análise e pelo aceite novamente. Datas compartilham um único formatter. Focais25 testes261 asserções, seis arquivos, zero falhas997ms. Prova de navegador preparada com componentes/fontes/CSS reais em cinco larguras e transporte controlado; aguarda execução remota.
 
 Separação de finalidade: o caso aberto por um operador no trabalho não vira um caso pessoal dele no portal Família. A consulta própria usa um predicado compartilhado entre página e leitura: destinatário, ou solicitante parental. O operador usa fila/inspeção e mantém a exigência de papel atual. Nova negativa SQL preparada. Interface e BFF do Admin ainda faltam; não ativar F17 com apenas o Família.
+
+
+### Checkpoint — inspeção e decisão pelo Admin (11/12/2026)
+
+- A caixa da Família e as duas provas visuais passaram no runner em `525478029b` e
+  `a7d8101d3c`: cinco larguras, aceite nominal, reautenticação, disputa e recuperação,
+  respostas perdidas com a mesma operação. A correção de 320 px quebra os textos das
+  ações; o rodapé compartilhado dos diálogos acomoda os botões sem recorte.
+- `a7d8101d3c` passou SQL, bordas e seis dos sete typechecks. O typecheck do Admin
+  identificou inferência excessiva de UUID no parâmetro de um teste negativo, corrigida
+  com o tipo verdadeiro `string`, sem cast. Não foi uma falha de autorização do produto.
+- A tela `/admin/responsabilidades` abre a fila e a inspeção privada, exige resultado e
+  conferência explícitos, conserva o comando após resposta perdida e descarta a inspeção
+  após conflito. Reconhecimento aprovado continua aguardando aceite na conta destinatária.
+- A confirmação de identidade foi extraída da virada das criações para um componente
+  compartilhado. O novo fluxo transmite o SID da página também na prova e no pedido de
+  código. Troca de conta em outra aba é recusada antes de encaminhar senha/código.
+  A prova continua indo uma única vez, sem refresh-on-401, preservando o refresh vigente.
+- As rotas da confirmação agora leem no máximo 8 KiB do stream e conferem origem.
+  Prova negativa anterior à correção reproduziu o encaminhamento indevido com SID antigo;
+  as regressões dirigidas posteriores passaram, incluindo as da virada das criações.
+- O DOM de testes removia o cabeçalho Origin ao substituir Request globalmente:
+  reprodução mínima mostrou Origin presente no Request nativo e nulo no do DOM.
+  As provas HTTP e de interface agora rodam em processos próprios, com o mesmo auxiliar,
+  preservando os módulos e APIs nativas de cada cenário. As asserções internas permanecem.
+- Verificação local dirigida mais recente: 32 testes externos, 241 asserções, oito arquivos,
+  sem falhas; fixtures internas executadas e verificadas pelos processos. Tipos completos,
+  SQL e navegador continuam sendo qualificados no runner sobre a revisão nova.
+- Ainda em andamento: preparação nominal de caso no Admin com seleção de pessoas e perfil
+  sem exigir UUID/versão técnica; composição completa de F08; revisão restante dos fluxos
+  destrutivos e demais itens da auditoria. Nenhuma migração F08/F17 foi aplicada a staging.

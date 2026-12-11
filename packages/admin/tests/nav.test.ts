@@ -28,6 +28,25 @@ const item = (label: string) => {
   return found
 }
 
+test('revisão excepcional de responsáveis exige administração em toda a seção', () => {
+  for (const role of ['superadmin', 'admin']) {
+    expect(canAccessSection(role, '/admin/responsabilidades')).toBe(true)
+    expect(
+      visibleGroups(role)
+        .flatMap((group) => group.items)
+        .some((entry) => entry.href === '/admin/responsabilidades'),
+    ).toBe(true)
+  }
+  for (const role of ['staff', 'customer', 'professor']) {
+    expect(canAccessSection(role, '/admin/responsabilidades')).toBe(false)
+    expect(
+      visibleGroups(role)
+        .flatMap((group) => group.items)
+        .some((entry) => entry.href === '/admin/responsabilidades'),
+    ).toBe(false)
+  }
+})
+
 describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/2026)', () => {
   test('ordem das partes: dia a dia, pessoas, conteúdo, negócio e configuração', () => {
     expect(NAV_GROUPS.map((g) => g.id)).toEqual([
@@ -51,7 +70,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
   test('os itens de cada parte, na ordem da proposta', () => {
     expect(NAV_GROUPS.map((g) => g.items.map((i) => i.label))).toEqual([
       ['Hoje', 'Caixa', 'Revisão da semana', 'Indicadores'],
-      ['Famílias', 'Escolas'],
+      ['Famílias', 'Revisão de responsáveis', 'Escolas'],
       [
         'Publicação',
         'Faixas e trilhas',

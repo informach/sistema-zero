@@ -1,4 +1,5 @@
 import 'server-only'
+import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { isStepUpProofRefusal, STEP_UP_PROOF_REFUSAL_MESSAGES } from '@/lib/session-step-up'
 import { type GatewayResponse, gatewayFetch, gatewayFetchWithoutRetry } from './gateway'
@@ -59,8 +60,12 @@ function unauthorizedStepUp(body: unknown): GatewayResponse<unknown> {
  * refresh fica. A prova vai uma vez só (\`gatewayFetchWithoutRetry\`): o refresh-on-401 mandaria a
  * mesma senha ou o mesmo código de novo e contaria o erro duas vezes.
  */
-export async function confirmAdminStepUp(body: unknown): Promise<GatewayResponse<unknown>> {
-  if (!(await getSession())) return { status: 401, body: { error: { code: 'UNAUTHENTICATED' } } }
+export async function confirmAdminStepUp(
+  body: unknown,
+  documentSessionId?: string | null,
+): Promise<GatewayResponse<unknown>> {
+  const refused = await checkDocumentSession(documentSessionId)
+  if (refused) return refused
   const parsed = StepUpBody.safeParse(body)
   if (!parsed.success)
     return {
@@ -89,8 +94,11 @@ export async function confirmAdminStepUp(body: unknown): Promise<GatewayResponse
 }
 
 /** O código de confirmação vai só para o e-mail da própria conta. */
-export async function requestAdminStepUpCode(): Promise<GatewayResponse<unknown>> {
-  if (!(await getSession())) return { status: 401, body: { error: { code: 'UNAUTHENTICATED' } } }
+export async function requestAdminStepUpCode(
+  documentSessionId?: string | null,
+): Promise<GatewayResponse<unknown>> {
+  const refused = await checkDocumentSession(documentSessionId)
+  if (refused) return refused
   let res: GatewayResponse<unknown>
   try {
     res = await gatewayFetch('/auth/session/step-up/request', { method: 'POST' })
@@ -99,4 +107,33 @@ export async function requestAdminStepUpCode(): Promise<GatewayResponse<unknown>
   }
   if (res.status !== 200 && res.status !== 201) return failure(res.status, res.body)
   return { status: 200, body: { ok: true, sent: (res.body as { sent?: unknown })?.sent === true } }
+}
+
+/** A página da revisão mantém seu SID original mesmo se outra aba trocar os cookies. */
+async function checkDocumentSession(documentSessionId?: string | null) {
+  const current = await getSession()
+  if (!current) return { status: 401, body: { error: { code: 'UNAUTHENTICATED' } } }
+  if (documentSessionId === undefined || documentSessionId === null) return null
+  if (
+    current.status !== 'active' ||
+    !TEAM_ADMIN_ROLES.some((role) => role === current.role) ||
+    !IdentityUuidSchema.safeParse(current.regularSessionId).success
+  )
+    return {
+      status: 403,
+      body: {
+        error: { code: 'REGULAR_SESSION_REQUIRED', message: 'Use sua própria conta da equipe.' },
+      },
+    }
+  if (documentSessionId !== current.regularSessionId)
+    return {
+      status: 409,
+      body: {
+        error: {
+          code: 'SESSION_CHANGED',
+          message: 'A sessão mudou. Reabra esta página antes de continuar.',
+        },
+      },
+    }
+  return null
 }
