@@ -88,6 +88,24 @@ export class MembersHostingPolicy implements HostingPolicy {
     return this.authorizeParticipation(input)
   }
 
+  async authorizeParticipationContinuation(input: {
+    participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+    now: Date
+  }): Promise<HostingDecision> {
+    return this.ask(
+      {
+        purpose: 'participate',
+        participant: {
+          accountId: input.participant.accountId.toLowerCase(),
+          profileId: input.participant.profileId.toLowerCase(),
+          audience: input.participant.audience,
+        },
+        edge: null,
+      },
+      'participate',
+    )
+  }
+
   async authorizeParticipation(input: {
     actor: MultiplayerActor
     now: Date

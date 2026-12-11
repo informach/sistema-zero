@@ -38,6 +38,7 @@ function policyEndingAt(accessEnd: () => Date): HostingPolicy {
     authorizeContinuation: () => withEnd(team.authorizeContinuation()),
     authorizeSeat: (input) => team.authorizeSeat(input),
     authorizeParticipation: (input) => team.authorizeParticipation(input),
+    authorizeParticipationContinuation: () => team.authorizeParticipationContinuation(),
   }
 }
 

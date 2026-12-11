@@ -213,6 +213,9 @@ describe('reconferência de sala aberta', () => {
           if (decision instanceof Error) throw decision
           return decision
         },
+        async authorizeParticipationContinuation() {
+          throw new Error('a reconferência da sala não pergunta por lugar')
+        },
       },
       store: {
         async extendAccess(roomId, generation, value) {
@@ -326,5 +329,103 @@ describe('participar (5.3a)', () => {
       allowed: false,
     })
     expect(seen).toEqual([])
+  })
+})
+
+describe('reconferência por lugar (5.3c)', () => {
+  const opened = {
+    roomId: OTHER,
+    generation: 1,
+    hostProfileId: OTHER,
+    origin: saved,
+    manifest: { engine: { language: 'javascript' } },
+    accessEnd: null,
+    recheckAt: null,
+  } as unknown as OpenedRoom
+  const participant = { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' as const }
+
+  function seats(
+    decision: HostingDecision | Error,
+    who: typeof participant | null | Error = participant,
+  ) {
+    return new RoomRightsService({
+      policy: {
+        async authorizeContinuation() {
+          throw new Error('não é desta prova')
+        },
+        async authorizeParticipationContinuation(input) {
+          expect(input.participant).toEqual(participant)
+          if (decision instanceof Error) throw decision
+          return decision
+        },
+      },
+      store: {
+        async extendAccess() {
+          throw new Error('o lugar não grava o prazo da sala')
+        },
+      },
+      participants: {
+        async approvedParticipant(roomId, profileId) {
+          expect([roomId, profileId]).toEqual([OTHER, PROFILE])
+          if (who instanceof Error) throw who
+          return who
+        },
+      },
+      clock: () => NOW,
+    })
+  }
+  const later = new Date(NOW.getTime() + 300_000)
+
+  test('quem entrou por pedido é reconferido pela conta e público do pedido', async () => {
+    expect(
+      await seats({
+        allowed: true,
+        policyVersion: 2,
+        rightsEpoch: 0,
+        accessEnd: later,
+        recheckAt: later,
+      }).recheckSeat(opened, PROFILE),
+    ).toEqual({ kind: 'allowed', accessEnd: later, recheckAt: later })
+  })
+
+  test('sem pedido aprovado (anfitrião, equipe) o lugar fica fora da reconferência', async () => {
+    expect(await seats(new Error('não pergunta'), null).recheckSeat(opened, PROFILE)).toEqual({
+      kind: 'exempt',
+    })
+  })
+
+  test('a chave dos pais desligada tira a pessoa com o código; prazo vencido também', async () => {
+    expect(
+      await seats({ allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }).recheckSeat(
+        opened,
+        PROFILE,
+      ),
+    ).toEqual({ kind: 'denied', code: 'PARENT_PERMISSION_REQUIRED' })
+    expect(
+      await seats({
+        allowed: true,
+        policyVersion: 2,
+        rightsEpoch: 0,
+        accessEnd: NOW,
+        recheckAt: null,
+      }).recheckSeat(opened, PROFILE),
+    ).toEqual({ kind: 'denied', code: 'ACCESS_ENDED' })
+  })
+
+  test('Members fora, exceção ou banco fora: indisponível, nunca permitido', async () => {
+    for (const service of [
+      seats({ allowed: false, reason: 'SERVICE_UNAVAILABLE' }),
+      seats(new Error('rede')),
+      seats(new Error('não pergunta'), new Error('banco')),
+    ])
+      expect(await service.recheckSeat(opened, PROFILE)).toEqual({ kind: 'unavailable' })
+  })
+
+  test('a pergunta ao Members vai sem sessão, pelo participante do pedido', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
+    )
+    await policy.authorizeParticipationContinuation({ participant, now: NOW })
+    expect(seen[0]?.body).toEqual({ purpose: 'participate', participant, edge: null })
   })
 })

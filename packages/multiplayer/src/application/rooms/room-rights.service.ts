@@ -1,5 +1,13 @@
+import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import type { OpenedRoom, RoomRuntimeStore } from './room-runtime.store'
+
+/** A reconferência de um lugar: `exempt` quando a pessoa não entrou por pedido (anfitrião, equipe). */
+export type SeatRightsRecheck =
+  | { readonly kind: 'exempt' }
+  | { readonly kind: 'allowed'; readonly accessEnd: Date | null; readonly recheckAt: Date | null }
+  | { readonly kind: 'denied'; readonly code: MultiplayerErrorCode }
+  | { readonly kind: 'unavailable' }
 
 export type RightsRecheck =
   | { readonly kind: 'allowed'; readonly accessEnd: Date | null; readonly recheckAt: Date | null }
@@ -14,11 +22,46 @@ export type RightsRecheck =
 export class RoomRightsService {
   constructor(
     private readonly deps: {
-      policy: Pick<HostingPolicy, 'authorizeContinuation'>
+      policy: Pick<HostingPolicy, 'authorizeContinuation' | 'authorizeParticipationContinuation'>
       store: Pick<RoomRuntimeStore, 'extendAccess'>
+      /** Quem entrou por pedido aprovado (5.3c). Sem ele, nenhum lugar é reconferido. */
+      participants?: {
+        approvedParticipant(
+          roomId: string,
+          profileId: string,
+        ): Promise<{ accountId: string; profileId: string; audience: 'kids' | 'adult' } | null>
+      }
       clock: () => Date
     },
   ) {}
+
+  /** Pergunta de novo pela pessoa de um lugar (5.3c). Indisponível nunca vira permitido. */
+  async recheckSeat(opened: OpenedRoom, profileId: string): Promise<SeatRightsRecheck> {
+    if (!this.deps.participants) return { kind: 'exempt' }
+    let participant: Awaited<
+      ReturnType<NonNullable<typeof this.deps.participants>['approvedParticipant']>
+    >
+    try {
+      participant = await this.deps.participants.approvedParticipant(opened.roomId, profileId)
+    } catch {
+      return { kind: 'unavailable' }
+    }
+    if (!participant || participant.profileId === opened.hostProfileId) return { kind: 'exempt' }
+    const now = this.deps.clock()
+    let decision: Awaited<ReturnType<HostingPolicy['authorizeParticipationContinuation']>>
+    try {
+      decision = await this.deps.policy.authorizeParticipationContinuation({ participant, now })
+    } catch {
+      return { kind: 'unavailable' }
+    }
+    if (!decision.allowed)
+      return decision.reason === 'SERVICE_UNAVAILABLE'
+        ? { kind: 'unavailable' }
+        : { kind: 'denied', code: decision.reason }
+    if (decision.accessEnd !== null && decision.accessEnd.getTime() <= now.getTime())
+      return { kind: 'denied', code: 'ACCESS_ENDED' }
+    return { kind: 'allowed', accessEnd: decision.accessEnd, recheckAt: decision.recheckAt }
+  }
 
   async recheck(opened: OpenedRoom): Promise<RightsRecheck> {
     const now = this.deps.clock()

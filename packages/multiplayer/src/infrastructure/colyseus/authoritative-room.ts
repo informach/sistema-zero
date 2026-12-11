@@ -14,7 +14,7 @@ import {
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { AuthorityError, type TickReport } from '../../application/rooms/room-authority'
-import type { RightsRecheck } from '../../application/rooms/room-rights.service'
+import type { RightsRecheck, SeatRightsRecheck } from '../../application/rooms/room-rights.service'
 import {
   type ConsumedSeat,
   type OpenedRoom,
@@ -64,7 +64,11 @@ export interface AuthoritativeRoomDeps {
    * Reconferência dos direitos (Etapa 5.1) no prazo guardado da sala. Sem ela, a sala com prazo
    * acaba no prazo (nunca continua sem prova).
    */
-  rights?: { recheck(opened: OpenedRoom): Promise<RightsRecheck> }
+  rights?: {
+    recheck(opened: OpenedRoom): Promise<RightsRecheck>
+    /** Reconferência da pessoa de um lugar (5.3c): só quem entrou por pedido aprovado. */
+    recheckSeat?(opened: OpenedRoom, profileId: string): Promise<SeatRightsRecheck>
+  }
   /** Relógio de parede (ms) do prazo dos direitos; o `now` é o monotônico do tick e da posse. */
   wallClock?: () => number
   now?: () => number
@@ -97,6 +101,11 @@ interface CreateOptions {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+/**
+ * A prova da participação de quem entrou por pedido (5.3c): confere já na entrada e, sem nenhuma
+ * resposta do Members, a pessoa sai neste prazo (a chave dos pais nunca fica sem prazo).
+ */
+const SEAT_PROOF_MS = 15 * 60_000
 
 const identityOf = (seat: { profileId: string; seatEpoch: number }) =>
   `${seat.profileId}:${seat.seatEpoch}`
@@ -167,6 +176,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #stopLost: (() => void) | null = null
     #lease = new LeaseGuard(limits.processLeaseMs, now())
     #rights = new RightsWatch(null, null)
+    /** Os direitos de cada lugar de quem entrou por pedido aprovado (5.3c). */
+    readonly #seatRights = new Map<string, RightsWatch>()
     #timers: ReturnType<typeof setInterval>[] = []
     /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
     #unconfirmed: TickReport | null = null
@@ -300,6 +311,19 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } catch (error) {
         this.#refuse(client, refusalOf(error))
       }
+      // Quem entrou por pedido aprovado é reconferido: na entrada e de tempos em tempos. Reconexão
+      // conserva a vigia que já existe; anfitrião e equipe saem dela na primeira resposta.
+      if (
+        deps.rights?.recheckSeat &&
+        seat.profileId !== runtime.opened.hostProfileId &&
+        !this.#seatRights.has(seat.profileId)
+      ) {
+        const wall = wallClock()
+        this.#seatRights.set(
+          seat.profileId,
+          new RightsWatch(new Date(wall + SEAT_PROOF_MS), new Date(wall)),
+        )
+      }
       this.#emptySince = null
       this.#broadcastInfo()
     }
@@ -315,6 +339,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const slot = binding.seat.slot as PlayerSlot
       if (code === CloseCode.CONSENTED || binding.consented) {
         this.#bindings.delete(profileId)
+        this.#seatRights.delete(profileId)
         if (runtime.authority.occupant(slot) === binding.identity) {
           this.#ready.delete(slot)
           runtime.authority.leave(slot)
@@ -771,6 +796,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const verdict = this.#rights.next(wall)
       if (verdict === 'expired') return this.#accessEnded()
       if (verdict === 'recheck') void this.#recheckRights(wall)
+      for (const [profileId, watch] of this.#seatRights) {
+        const seatVerdict = watch.next(wall)
+        if (seatVerdict === 'expired') {
+          this.#seatRights.delete(profileId)
+          void this.remove(profileId, 'ACCESS_ENDED')
+        } else if (seatVerdict === 'recheck') void this.#recheckSeat(profileId, watch, wall)
+      }
       const at = now()
       // Sem durabilidade de volta no prazo da retomada, a sala acaba com motivo.
       if (this.#durableLag(at) > RECOVERY_WINDOW_MS)
@@ -833,6 +865,37 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       if (result.kind === 'unavailable') log('room.rights_unavailable', { roomId: this.roomId })
       this.#rights.settle(
+        result.kind === 'allowed'
+          ? { accessEnd: result.accessEnd, recheckAt: result.recheckAt }
+          : null,
+      )
+    }
+
+    /** Pergunta de novo pela pessoa de um lugar; negado tira só ela (os colegas seguem). */
+    async #recheckSeat(profileId: string, watch: RightsWatch, wall: number) {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || !deps.rights?.recheckSeat) return
+      watch.begin(wall)
+      let result: SeatRightsRecheck = { kind: 'unavailable' }
+      try {
+        result = await deps.rights.recheckSeat(runtime.opened, profileId)
+      } catch {
+        result = { kind: 'unavailable' }
+      }
+      if (this.#ending || this.#seatRights.get(profileId) !== watch) return
+      if (result.kind === 'exempt') {
+        this.#seatRights.delete(profileId)
+        return
+      }
+      if (result.kind === 'denied') {
+        this.#seatRights.delete(profileId)
+        log('room.seat_rights_denied', { roomId: this.roomId })
+        await this.remove(profileId, result.code)
+        return
+      }
+      if (result.kind === 'unavailable')
+        log('room.seat_rights_unavailable', { roomId: this.roomId })
+      watch.settle(
         result.kind === 'allowed'
           ? { accessEnd: result.accessEnd, recheckAt: result.recheckAt }
           : null,
@@ -928,12 +991,15 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
      * caminho da saída consentida (o kernel solta o lugar e o banco grava a saída). Quem não está
      * conectado já saiu no banco; a varredura tira o lugar do kernel.
      */
-    async remove(profileId: string): Promise<boolean> {
+    async remove(
+      profileId: string,
+      code: MultiplayerErrorCode = 'SPACE_FORBIDDEN',
+    ): Promise<boolean> {
       if (this.#ending) return false
+      this.#seatRights.delete(profileId)
       const binding = this.#bindings.get(profileId)
       if (!binding) return false
-      if (this.#bySession.has(binding.client.sessionId))
-        this.#refuse(binding.client, 'SPACE_FORBIDDEN')
+      if (this.#bySession.has(binding.client.sessionId)) this.#refuse(binding.client, code)
       binding.consented = true
       binding.client.leave(ROOM_CLOSE_CODES.ended)
       return true

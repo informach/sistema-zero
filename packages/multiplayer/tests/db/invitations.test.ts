@@ -36,6 +36,7 @@ function policyWith(participation: { decision: HostingDecision }): HostingPolicy
     authorizeRoom: (input) => team.authorizeRoom(input),
     authorizeContinuation: () => team.authorizeContinuation(),
     authorizeParticipation: async () => participation.decision,
+    authorizeParticipationContinuation: () => team.authorizeParticipationContinuation(),
     authorizeSeat: async (input) =>
       input.admitted && input.actor.subjectId !== input.room.hostProfileId
         ? participation.decision

@@ -62,6 +62,17 @@ export class ConstructionTeamPolicy implements HostingPolicy {
       : { allowed: false as const, reason: 'SPACE_FORBIDDEN' as const }
   }
 
+  /** A construção não tem chave dos pais nem prazo de participação. */
+  async authorizeParticipationContinuation(): Promise<HostingDecision> {
+    return {
+      allowed: true,
+      policyVersion: CONSTRUCTION_POLICY_VERSION,
+      rightsEpoch: 0,
+      accessEnd: null,
+      recheckAt: null,
+    }
+  }
+
   async authorizeSeat(input: {
     actor: MultiplayerActor
     room?: SeatPolicyRoom

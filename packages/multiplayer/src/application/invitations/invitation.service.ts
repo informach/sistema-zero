@@ -351,6 +351,32 @@ export class InvitationService {
     })
   }
 
+  /**
+   * Quem entrou nesta sala por pedido aprovado, com a conta e o público gravados no pedido (a
+   * reconferência por lugar, 5.3c). `null`: entrou sem pedido (anfitrião, equipe) ou pedido antigo.
+   */
+  async approvedParticipant(
+    roomId: string,
+    profileId: string,
+  ): Promise<{ accountId: string; profileId: string; audience: 'kids' | 'adult' } | null> {
+    const [row] = await this.deps.db
+      .select({
+        accountId: admissionRequests.participantAccountId,
+        audience: admissionRequests.participantAudience,
+      })
+      .from(admissionRequests)
+      .where(
+        and(
+          eq(admissionRequests.roomId, roomId.toLowerCase()),
+          eq(admissionRequests.profileId, profileId.toLowerCase()),
+          eq(admissionRequests.status, 'approved'),
+        ),
+      )
+      .limit(1)
+    if (!row?.accountId || !row.audience) return null
+    return { accountId: row.accountId, profileId: profileId.toLowerCase(), audience: row.audience }
+  }
+
   /** Esta pessoa foi expulsa desta sala? (o lugar recusa sem perguntar mais nada). */
   async blocked(roomId: string, profileId: string): Promise<boolean> {
     const [row] = await this.deps.db

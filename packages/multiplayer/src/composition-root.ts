@@ -265,13 +265,14 @@ export function createApplication(
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
   // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
   const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
+  const invitations = new InvitationService({
+    db,
+    policy,
+    clock: overrides.clock ?? (() => new Date()),
+  })
   const handle = createHttpApi({
     rooms,
-    invitations: new InvitationService({
-      db,
-      policy,
-      clock: overrides.clock ?? (() => new Date()),
-    }),
+    invitations,
     connect: async (actor, input) => {
       if (!gateway) throw new Error('Sala ainda não está pronta.')
       const seat = await gateway.connect(actor, input)
@@ -494,6 +495,7 @@ export function createApplication(
         rights: new RoomRightsService({
           policy,
           store: runtime,
+          participants: invitations,
           clock: overrides.clock ?? (() => new Date()),
         }),
         log,
