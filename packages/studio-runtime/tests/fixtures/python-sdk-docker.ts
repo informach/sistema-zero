@@ -146,6 +146,15 @@ export async function pythonSdkDockerSandbox(
       const started = await command(['docker', 'start', '--attach', name])
       check()
       await Bun.write(path.join(directory, 'process.json'), JSON.stringify(started))
+      if (operation === 'sdk-curation' && started.exitCode !== 0) {
+        const diagnostic = await command([
+          'docker',
+          'cp',
+          `${name}:/workspace/sdk-service/python-sdk-curation-diagnostic.json`,
+          path.join(directory, 'sdk-header-diagnostic.json'),
+        ])
+        await Bun.write(path.join(directory, 'diagnostic-copy.json'), JSON.stringify(diagnostic))
+      }
       const inspected = await command([
         'docker',
         'inspect',

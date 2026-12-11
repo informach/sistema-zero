@@ -392,10 +392,17 @@ const fetchImpl = async (
   const reference = await verifyStudioPythonSdkReference(body)
   const job = jobs.get(reference.jobId)
   assert(job && !job.retired)
-  const owned = await pythonSdkDockerSandbox(
-    path.join(output, 'captures', `${iteration}-${captures.length}`),
-    image,
+  const captureDirectory = path.join(output, 'captures', `${iteration}-${captures.length}`)
+  await mkdir(captureDirectory, { recursive: true })
+  await writeFile(
+    path.join(captureDirectory, 'sdk-capture.json'),
+    JSON.stringify({
+      imports: job.open.request.imports,
+      revision: job.open.request.target.revision,
+      runtimeManifestSha256: job.open.request.target.configuration.runtime.manifestSha256,
+    }),
   )
+  const owned = await pythonSdkDockerSandbox(captureDirectory, image)
   const phases = { execMs: 0, writeMs: 0, readMs: 0, cleanupMs: 0 }
   const started = performance.now()
   const sandbox = {

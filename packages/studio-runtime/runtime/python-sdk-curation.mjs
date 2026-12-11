@@ -78,7 +78,20 @@ try {
     page.evaluate((probe) => globalThis.__studioPythonPlaytest.observe(probe), probe)
   const header = (await observe(plan.headerProbe)).observation
   const pages = []
-  for (const probe of plan.pageProbes(header)) pages.push((await observe(probe)).observation)
+  let pageProbes
+  try {
+    pageProbes = plan.pageProbes(header)
+  } catch (error) {
+    // SDK-only evidence: no learner/reference source is present in this process.
+    // Preserve the bounded native failure before validation refuses the header.
+    await fs.writeFile(
+      path.join(root, 'python-sdk-curation-diagnostic.json'),
+      JSON.stringify({ phase: 'header', imports: request.imports, header, errors }),
+      { flag: 'wx', mode: 0o600 },
+    )
+    throw error
+  }
+  for (const probe of pageProbes) pages.push((await observe(probe)).observation)
   const stopped = await page.evaluate(() => globalThis.__studioPythonPlaytest.finish())
   if (errors.length || page.frames().length !== 1)
     throw new Error('SDK bootstrap did not stop cleanly')

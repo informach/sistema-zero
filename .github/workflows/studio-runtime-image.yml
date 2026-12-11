@@ -144,6 +144,9 @@ jobs:
             .cache/studio-python-runtime/mission-docker/**/python-mission-result.json
             .cache/private-objective-mission/**/mission-phase-*.json
             .cache/private-objective-mission/**/process.json
+            .cache/private-objective-mission/**/sdk-capture.json
+            .cache/private-objective-mission/**/sdk-header-diagnostic.json
+            .cache/private-objective-mission/**/diagnostic-copy.json
             .cache/private-objective-mission/**/receipt.json
           include-hidden-files: true
           if-no-files-found: ignore
