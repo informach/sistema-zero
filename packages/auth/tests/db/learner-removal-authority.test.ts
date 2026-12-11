@@ -20,8 +20,15 @@ describe.skipIf(!url)('exclusão parental com prova nominal atual no PostgreSQL 
   let fixture: Awaited<ReturnType<typeof familyShowcaseAuthFixture>>
   beforeAll(async () => {
     if (!url) throw new Error('Banco descartável obrigatório.')
+    const started = performance.now()
     fixture = await familyShowcaseAuthFixture(url)
-  })
+    console.log(
+      JSON.stringify({
+        phase: 'fixture.learner_removal_authority',
+        milliseconds: performance.now() - started,
+      }),
+    )
+  }, 60_000)
   afterAll(async () => {
     await fixture?.close()
   })
