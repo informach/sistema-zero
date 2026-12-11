@@ -7088,7 +7088,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(guardian).toMatchObject({
       role: 'companion',
       state: 'active',
-      permissions: ['read_progress', 'organize_activities'],
+      permissions: ['organize_activities', 'read_progress'],
     })
     expect(
       await repository.authorizeMember(
