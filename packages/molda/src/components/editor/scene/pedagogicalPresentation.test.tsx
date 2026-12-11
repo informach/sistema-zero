@@ -156,7 +156,8 @@ for (const [band, esperado] of [
   ['explorador', true],
   ['construtor', true],
   ['faisca', false],
-  ['inventor', false],
+  // O Inventor recebe o jeito de projeto do Construtor (creatorBandDeProjeto).
+  ['inventor', true],
 ] as const) {
   test(`${band}: casas da mesa nas bordas do chão ${esperado ? 'ligadas' : 'desligadas'}`, async () => {
     const editor = createDocumentEditorStore({
@@ -189,7 +190,8 @@ for (const [band, esperado] of [
 }
 
 for (const band of ['construtor', 'inventor'] as const) {
-  test(`${band}: girar ${band === 'construtor' ? 'também em oitavos de volta' : 'só em quartos de volta'}`, async () => {
+  // O Inventor recebe o jeito de projeto do Construtor, com o giro em oitavos.
+  test(`${band}: girar também em oitavos de volta`, async () => {
     const editor = createDocumentEditorStore({
       asset: animatedScene(),
       sizeOf: structuredBytes,
@@ -209,10 +211,6 @@ for (const band of ['construtor', 'inventor'] as const) {
       fireEvent.click(screen.getByText('Ajustar por cliques'))
       const quarto = screen.getByRole('button', { name: 'Girar Lado · X mais' })
       const oitavo = screen.queryByRole('button', { name: 'Girar Lado · X mais um oitavo' })
-      if (band === 'inventor') {
-        expect(oitavo === null).toBe(true)
-        return
-      }
       expect(oitavo !== null).toBe(true)
       expect(quarto.textContent).toBe('+¼')
       expect(oitavo?.textContent).toBe('+⅛')
