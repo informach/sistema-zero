@@ -84,7 +84,7 @@ function routes(
 }
 
 const put = (
-  body: Uint8Array | string,
+  body: Uint8Array<ArrayBuffer> | string,
   options: { viewer?: string | null; type?: string; length?: string } = {},
 ) => {
   const headers: Record<string, string> = { 'content-type': options.type ?? 'image/png' }
@@ -175,7 +175,7 @@ describe('o BFF da aula: guardar e ler o desenho', () => {
       (await bff.learningDrawing.PUT(put(await quadro(), { viewer: 'outro' }), context)).status,
     ).toBe(409)
     expect((await bff.learningDrawing.GET(get(null), context)).status).toBe(409)
-    const suporte = routes(undefined, { ...child, act: { mode: 'read' } as SessionUser['act'] })
+    const suporte = routes(undefined, { ...child, act: { sub: child.id, mode: 'readonly' } })
     expect((await suporte.routes.learningDrawing.PUT(put(await quadro()), context)).status).toBe(
       403,
     )
