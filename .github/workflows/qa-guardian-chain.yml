@@ -26,7 +26,7 @@ jobs:
           POSTGRES_DB: marketing_review_tests
         ports: [15439:5432]
         options: >-
-          --health-cmd pg_isready --health-interval 5s
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
           --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
@@ -64,6 +64,34 @@ jobs:
           packages/admin/tests/creation-cut-ui.test.tsx
           packages/admin/tests/api-step-up-refusal.test.ts
           packages/admin/tests/nav.test.ts
+  schedule:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review_tests
+        ports: [15439:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Reproduzir concorrência do agendamento sem outras suítes
+        working-directory: packages/auth
+        env:
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
+        run: >-
+          bun --no-env-file test tests/db/family-identity.test.ts
+          --test-name-pattern 'agendamento: duas réplicas' --rerun-each 20
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
