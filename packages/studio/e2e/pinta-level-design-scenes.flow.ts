@@ -190,7 +190,6 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
     await field(COPY.tiles.objectName, name)
     await page.getByLabel(COPY.tiles.objectRole, { exact: true }).selectOption(value)
   }
-  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
   await page.getByRole('button', { name: COPY.tiles.objectShapes.polyline, exact: true }).click()
   for (const [x, y] of [
     [16, 16],

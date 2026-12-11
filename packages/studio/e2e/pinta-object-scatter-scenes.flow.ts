@@ -57,7 +57,6 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
   await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
-  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
   async function source(name: string) {
     if (isMobile) await setPintaMapPanelsOpen(page, true)
     const card = page.getByRole('button', { name: `Pôr ${name} no mapa`, exact: true })
