@@ -436,7 +436,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canÃ´nicos de criaÃ
       ticket: first.studioSealTicket,
     })
     expect(
-      await failure(repository.studioTicket(f.child, { ...lookup, nonce: randomUUID() })),
+      await failure(() => repository.studioTicket(f.child, { ...lookup, nonce: randomUUID() })),
     ).toMatchObject({ code: 'STUDIO_SEALED_WRITE_CONFLICT', reason: 'ticket-invalid' })
     const proof = studioProof(first.studioSealTicket),
       commit = {
