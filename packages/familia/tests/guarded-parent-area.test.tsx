@@ -87,7 +87,8 @@ describe('percurso parental por guarda', () => {
         (path) =>
           path.startsWith('/api/familia/learners?') ||
           path === `/api/familia/children/${id}/games` ||
-          path === `/api/familia/children/${id}/lesson-notes`,
+          path === `/api/familia/children/${id}/lesson-notes` ||
+          path === `/api/familia/children/${id}/lesson-drawings`,
       ),
     ).toBe(true)
   })

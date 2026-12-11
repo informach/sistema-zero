@@ -4,9 +4,13 @@ Revisão de 11/12/2026, após os seis lotes. Preservada a identidade visual exis
 
 ## Integração das frentes
 
-Incorporada a staging até `1ffdd2a3a9045bcfdaf48b1188849e4a8608a69f`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v10`, reunindo as duas frentes; recibos históricos continuam reconhecidos.
+Incorporada a staging até `a6b9a74a00edece4a95501ec998ef710a09e9661`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v10`, reunindo as duas frentes; recibos históricos continuam reconhecidos.
 
 ## Achados corrigidos
+
+- Incorporadas as correções da outra frente: limite do orquestrador da comunidade (`979e4cddb0`) e fixture do resultado da Escola que contabilizava a nova consulta de planejamento como gravação (`050b4d34a3`). Os 28 testes locais afetados da comunidade e a suíte completa da Escola passaram depois dessas correções.
+- O teste do acompanhamento parental passa a reconhecer a consulta de desenhos da aula para a mesma criança, autorizada por `read_progress`. A lista continua recusando outras consultas; não foi alterada a autorização do produto.
+- Windows: o verificador do grafo público usa o separador nativo para percorrer os arquivos e normaliza caminhos para os mesmos padrões de dependências privadas. Mantidos o percurso real, a barreira antes do tree-shaking e todas as asserções. Falha reproduzida isoladamente antes da correção; teste e suíte completa do member-shell passaram depois dela.
 
 - Imagem implantável: incluído o comando do backfill factual do Pensa na lista explícita do Dockerfile; ele não roda no build nem no startup.
 - CSS do Admin: imports das ferramentas precedem os `@source`; lint completo passou sem mudar os tokens.
@@ -15,6 +19,11 @@ Incorporada a staging até `1ffdd2a3a9045bcfdaf48b1188849e4a8608a69f`, incluindo
 - Os seletores dos probes do Pensa foram atualizados para o rótulo real da Faísca, “Guardar uma ideia”, introduzido pela outra frente. A edição segue restrita à memória da prévia.
 
 ## Evidências após a integração
+
+- Tipos dos sete pacotes do lote 6 passaram; nova conferência de member-shell e Members também passou após a conciliação final.
+- Builds de produção de Admin e Escola: saída 0, incluindo TypeScript e geração das rotas.
+- Suítes completas locais sem os bancos opt-in: Escola 260, Institutions 348, Members 4.362, member-shell 3.867, UI 155 e Família 647; zero falhas nas execuções finais. Os bancos têm provas separadas abaixo. As primeiras leituras de guardas de texto no Windows excederam o tempo; as mesmas suítes passaram completas depois, sem alterar timeout, regras ou código desses guardas.
+- No CI anterior à última consolidação: Admin 1.557, API Gateway 653, Core 5.105 e Kids 1.893 testes passaram. A aprovação do CI completo depende da execução final, não da soma destes checkpoints.
 
 - 142 testes após a última conciliação das migrations: protocolos, novos desenhos da aula e cobertura de exclusão/junção; zero falhas.
 - 154 testes de protocolo, progresso da equipe, exclusão e cobertura de junção; zero falhas.
@@ -32,4 +41,8 @@ Os relatórios de cada lote detalham as verificações anteriores. Os probes de 
 
 Código integrado à staging local e remota em `4352daa67950f0807c467fe005f2d5ad80107114`. CI: https://github.com/informach/sistema-zero/actions/runs/48841811326 (aguardava a execução anterior na integração). O registro final deve considerar os commits posteriores de revisão.
 
-Tipos após integração, CI completo, implantação, backfill factual do Pensa e conferência autenticada: em execução. Registrar os resultados e o SHA verificado antes de encerrar a entrega.
+Tipos e builds concluídos. CI completo, implantação e backfill factual do Pensa: em execução. A sessão da equipe no Admin foi confirmada pelo usuário; a conferência das novas páginas depende da publicação. A linha visual de base do Admin em staging foi lida no navegador real: Atkinson Hyperlegible Next, tinta `rgb(15, 26, 51)`, fundo `rgb(238, 242, 251)` e overflow visível.
+
+O usuário tentou entrar no Escola com a conta de administração da plataforma. A recusa por ausência de vínculo escolar é esperada; não se concedeu vínculo para contornar a regra. A conferência manual autenticada da Escola permanece limitada pela ausência de uma conta escolar. As provas de construção, interface, autorização, isolamento e agregação constam acima.
+
+Registrar o CI, a implantação, o backfill e o SHA verificado antes de encerrar a entrega.
