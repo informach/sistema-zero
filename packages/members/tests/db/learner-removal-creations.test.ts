@@ -4,6 +4,7 @@ import {
   type LearningStorageContext,
   ResolvedLearnerStorageScopeSchema,
 } from '@sistemazero/core/learning-identity'
+import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { DrizzleCreationExportRepository } from '../../src/infrastructure/persistence/drizzle/creation-export.repository'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -132,8 +133,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
       // O recibo esparso omite tabelas sem linhas; uma exportação anterior exige a contagem real.
       expect(receipt.deleted.creation_exports).toBe(hadExport ? 1 : undefined)
       expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
-      await expect(exports.registrar(input)).rejects.toThrow()
-      await expect(exports.recentes(context, 'pinta', 100)).rejects.toThrow()
+      // Aguarda o efeito SQL antes de inspecionar a rejeição; exige a recusa de ciclo de vida.
+      for (const work of [
+        () => exports.registrar(input),
+        () => exports.recentes(context, 'pinta', 100),
+      ]) {
+        let failure: unknown
+        try {
+          await work()
+        } catch (error) {
+          failure = error
+        }
+        expect(failure instanceof LearnerProfileConflictError).toBe(true)
+      }
       expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
       if (!hadExport)
         expect(await rows('canonical_learner_profiles', 'profile_id', profile)).toBe(0)
