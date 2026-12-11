@@ -64,8 +64,8 @@ class Turtle:
         self.assertEqual(classes['Turtle']['methods'], [{'name': 'fd', 'canonical': 'fd'}, {'name': 'forward', 'canonical': 'forward'}])
 
     def test_requested_reexports_keep_the_owner_without_unrelated_dependency_classes(self):
-        classes = self.capture('from collections import UserList\n', full=True)
-        self.assertEqual([(row['module'], row['member']) for row in classes], [('collections', 'UserList')])
+        classes = self.capture('from json import JSONDecoder\n', full=True)
+        self.assertEqual([(row['module'], row['member']) for row in classes], [('json.decoder', 'JSONDecoder')])
 
     def test_descriptors_shadow_inherited_methods_without_execution(self):
         classes = self.capture('''
