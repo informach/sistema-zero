@@ -125,6 +125,7 @@ export function SceneInventorVistas({
             <label className="flex flex-col gap-1 text-sm font-bold">
               Comparar com
               <select
+                name="comparar-com"
                 className="min-h-11 rounded-lg border border-mld-border bg-mld-surface px-2"
                 value={referenciaId}
                 onChange={(event) => setReferenciaId(event.target.value)}

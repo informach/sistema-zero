@@ -81,7 +81,7 @@ export default async function CoursePage({
     visual === 'inventor'
       ? ((await bandTracksReadonly().catch(() => null))?.review ?? []).map((track) => ({
           id: track.id,
-          title: track.title,
+          title: track.name,
         }))
       : []
   return (
