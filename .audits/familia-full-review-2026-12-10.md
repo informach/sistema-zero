@@ -597,3 +597,48 @@ Quebra natural dos balões/botões e colunas calculadas dos adesivos corrigem a 
 52ca844f5f/48791413995 aprovou navegador e dois tipos, incluindo50 capturas adicionais,
 conferidas visualmente nas telas afetadas. Detalhes:docs/qa/familia-faisca-responsividade-20261211.md.
 A candidata ainda exige quatro gates globais e conferência após publicação.
+
+### F55 — concordância ultrapassava o cartão em320px (corrigido na candidata privada)
+
+A prova nativaeccddd3df4/48809462315/job150068643060 mostrou o botão de concordância
+ultrapassando o cartão. A base dos quatro estilos de botão Família permite quebra de linha,
+largura máxima do recipiente e padding vertical. c7716563d8/48810212099 passou os13jobs,
+incluindo navegador com320–1280px, reautenticação explícita, resposta perdida, mesmas escolhas
+e encerramento na troca de sessão. As capturas320px antes/depois foram inspecionadas.
+O tema foi regenerado pelo script oficial; ainda não foi publicado em staging.
+
+### F56 — fatos de sessão própria sem contexto/autenticação suficientes (em qualificação)
+
+REDf2798d1500/48813915751/job150084350700:475pass/2fail/3154assert. A fonteOwnRegular
+aceitava portadorEscola; o pedido não comportava fatos de autenticação persistida. A correção
+recusa Escola/autenticação futura, compartilha o snapshot/prazo monotônico original e permite
+pedido opt-in de autenticação sem mudar a resposta antiga. b18e1c06be passou o jobSQL;
+a rodada inteira reprovou os tipos de uma fixtureKids nova, corrigida depois.
+O Funil passa a exigir autenticação factual nas ações já sensíveis e também no serviço/store
+da renovação, antes de replay. Focais87/402 e8/31 passaram. Continua na candidata privada,
+com SQL/tipos da composição e a revisãoF08/F17/F47 ainda pendentes.
+
+### F57 — cartão Conheça bloqueia o avanço real em tela estreita (correção em qualificação)
+
+Prova87277639ae/48816104968/job150092120805, com MainContainer/LessonSections reais:
+o cartãofinal intercepta o clique em Próxima parte. A captura mostra uma coluna de texto
+espremida entre mascote/áudio; o fallback de posição sobrepunha o alvo quando a altura não
+cabia acima ou abaixo. A correção distribui cabeçalhos em grade, mede conteúdo por
+ResizeObserver e escolhe uma região livre acima/abaixo/lados. Conteúdo alto rola nessa região;
+o alvo permanece fora do cartão. A janela acompanha redimensionamento.
+Dois casos locais de geometria/experiência,13assert, passaram. A prova nativa reforçada
+confere interseção, clique real,320×568 e redimensionamento. GREEN remoto ainda pendente.
+
+A captura atômica863d5c2140 e o diagnósticoeccb82f14f/48823684704 revelaram outra causa:
+o reset global de movimento reduzido cria transições CSS de top/max-height com duração
+positiva em elementos cujo transition-property inicial é all. O cartão calculado em491px
+ainda aparecia em601px, sobre o botão, com duas transições ativas. A geometria do passeio
+passa a declarar transition-property:none; as animações próprias do dedo/anel permanecem.
+Não foi adicionado atraso à prova nem removida a verificação de interseção.
+
+GREENf90cdef795/48824680577/job150122566901: a prova do player real passou nas três
+faixas, quatro tamanhos (incluindo320×568), redimensionamento, gravação única, clique real
+na ajuda/avanço e trava de conclusão. CapturasFaísca/Explorador320×568 foram inspecionadas:
+cartão dentro da janela, próximo controle livre e conteúdo alto com rolagem.
+O workflow temporário foi retirado; a prova permanece no CI e na suíteUI oficiais.
+Isso ainda não qualifica a composição inteira nem confirma publicação em staging.

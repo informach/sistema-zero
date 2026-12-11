@@ -37,20 +37,63 @@ await runKidsComponentBrowser(
         await page.getByRole('button', { name: 'Começar', exact: true }).click()
         await assertFonts()
         const tour = page.locator('[data-sz-conheca]'),
-          card = page.locator('.sz-conheca-cartao'),
           help = page.locator('.sz-lesson-nav-help')
         await page.waitForFunction(
           () => document.querySelector('[data-sz-conheca]')?.getAttribute('data-alvo') === 'ajuda',
         )
         const capture = async (phase) => {
-          const bounds = await card.boundingBox()
+          // A mudança de fase agenda a medição do alvo no quadro seguinte. Conferir o layout
+          // efetivamente desenhado, sem aguardar por uma geometria específica que esconda falhas.
+          await page.evaluate(
+            () =>
+              new Promise((resolve) => {
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+              }),
+          )
+          const { bounds, viewport, target, positioning } = await page.evaluate(() => {
+            const tour = document.querySelector('[data-sz-conheca]')
+            const card = document.querySelector('.sz-conheca-cartao')
+            const control = document.querySelector(
+              tour?.getAttribute('data-alvo') === 'proxima'
+                ? '.sz-lesson-nav-next'
+                : '.sz-lesson-nav-help',
+            )
+            const computed = card ? getComputedStyle(card) : null
+            return {
+              bounds: card?.getBoundingClientRect().toJSON(),
+              target: control?.getBoundingClientRect().toJSON(),
+              positioning: {
+                inline: card?.getAttribute('style'),
+                top: computed?.top,
+                transform: computed?.transform,
+                translate: computed?.translate,
+                position: computed?.position,
+                transition: computed?.transition,
+                animations: card?.getAnimations().map((animation) => ({
+                  state: animation.playState,
+                  effect: animation.effect?.getKeyframes(),
+                })),
+              },
+              viewport: { width: innerWidth, height: innerHeight },
+            }
+          })
+          assert.ok(viewport)
           assert.ok(
             bounds &&
               bounds.x >= 0 &&
               bounds.y >= 0 &&
-              bounds.x + bounds.width <= width &&
-              bounds.y + bounds.height <= height,
+              bounds.x + bounds.width <= viewport.width &&
+              bounds.y + bounds.height <= viewport.height,
             `${band}/${width}x${height}/${phase}: cartão fora da tela (${JSON.stringify(bounds)})`,
+          )
+          assert.ok(target)
+          assert.equal(
+            bounds.x < target.x + target.width &&
+              bounds.x + bounds.width > target.x &&
+              bounds.y < target.y + target.height &&
+              bounds.y + bounds.height > target.y,
+            false,
+            `${band}/${viewport.width}x${viewport.height}/${phase}: cartão encobre o controle real (${JSON.stringify({ bounds, target, positioning })})`,
           )
           assert.equal(
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -62,6 +105,12 @@ await runKidsComponentBrowser(
           })
         }
         await capture('ajuda')
+        if (band === 'faisca' && width === 1280) {
+          await page.setViewportSize({ width: 390, height })
+          await capture('redimensionado-390')
+          await page.setViewportSize({ width, height })
+          await capture('redimensionado-1280')
+        }
         await help.click()
         assert.equal(await help.getAttribute('aria-expanded'), 'true')
         await page.waitForFunction(
@@ -73,7 +122,9 @@ await runKidsComponentBrowser(
         assert.deepEqual(saved[0].answers, { conheca: 'botoes' })
         const before = navigations.length
         await page.locator('.sz-lesson-nav-next').click()
-        await page.getByText('Continuar aprendendo', { exact: true }).first().waitFor()
+        // O cabeçalho repetido fica oculto na pele imersiva; a ação de conclusão é a entrada
+        // acessível exclusiva da segunda parte, independentemente desse cabeçalho visual.
+        await page.getByRole('button', { name: 'Concluir aula', exact: true }).waitFor()
         assert.equal(navigations.length, before + 1)
         assert.deepEqual(navigations.at(-1), { sectionId: 'second' })
         assert.equal(await tour.count(), 0)

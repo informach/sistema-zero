@@ -7,8 +7,10 @@ import {
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
+import { MainContainer } from '../../src/components/kids/main-container'
 
 const band = AgeBandSchema.parse(new URLSearchParams(location.search).get('band'))
 document.documentElement.dataset.band = band
@@ -79,23 +81,25 @@ createRoot(root).render(
   >
     <KidsLessonCopy>
       <LearningExecutionProvider value={execution}>
-        <main className="min-h-screen px-4 py-6" data-ready="">
-          <LessonSections
-            lesson={lesson}
-            immersive
-            kids
-            renderBlocks={(blocks) =>
-              blocks.map((block) => (
-                <ConhecaBlockView key={block.id} block={block} content={content} />
-              ))
-            }
-            completionAction={
-              <button type="button" disabled>
-                Concluir aula
-              </button>
-            }
-          />
-        </main>
+        <PathnameContext.Provider value="/cursos/curso/aulas/aula">
+          <MainContainer>
+            <LessonSections
+              lesson={lesson}
+              immersive
+              kids
+              renderBlocks={(blocks) =>
+                blocks.map((block) => (
+                  <ConhecaBlockView key={block.id} block={block} content={content} />
+                ))
+              }
+              completionAction={
+                <button type="button" disabled>
+                  Concluir aula
+                </button>
+              }
+            />
+          </MainContainer>
+        </PathnameContext.Provider>
       </LearningExecutionProvider>
     </KidsLessonCopy>
   </LessonPlayerProvider>,
