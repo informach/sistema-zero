@@ -165,6 +165,13 @@ import type {
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
 import {
+  LESSON_INVESTIGATION_LABELS,
+  LESSON_INVESTIGATION_STATES,
+  LESSON_INVESTIGATION_TEXT_MAX,
+  type LessonInvestigationLabel,
+  type LessonInvestigationState,
+} from '@sistemazero/core/learning/lesson-learner-investigations'
+import {
   LESSON_LEARNER_DRAWING_HEIGHT,
   LESSON_LEARNER_DRAWING_KINDS,
   LESSON_LEARNER_DRAWING_MAX_BYTES,
@@ -8568,8 +8575,9 @@ export const creatorJourneyAdultSyncs = members.table(
 /**
  * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da aula
  * do Explorador, a previsão de cada parte do Construtor e o "O que você aprendeu a fazer?" do fim da
- * aula do Construtor. Um registro por perfil, aula, parte e tipo (`nulls not distinct`: a reflexão e
- * o "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
+ * aula do Construtor (e, do Inventor, o "Conte o que você aprendeu" em três partes: `aprendi_sei`,
+ * `aprendi_suponho` e `aprendi_verificar`, members 0327). Um registro por perfil, aula, parte e tipo
+ * (`nulls not distinct`: a reflexão e os "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
  * recentes no acompanhamento do Família. É texto da criança: sai na exclusão do perfil e na purga
  * da conta e vai com a junção do perfil da escola (`learner-removal-coverage.ts`,
  * `members-merge-plan.ts`).
@@ -8648,6 +8656,52 @@ export const lessonLearnerDrawings = members.table(
     check(
       'lesson_learner_drawings_size_check',
       sql`${t.width} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_WIDTH))} and ${t.height} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_HEIGHT))} and ${t.bytes} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_MAX_BYTES))}`,
+    ),
+  ],
+)
+
+/**
+ * O diário de testes do Inventor na conta (proposta visual de 11/12/2026, pranchas P5 a P7 e P13):
+ * cada teste da investigação da aula (o caso que falha, o que esperava, a hipótese com Sei, Suponho
+ * ou Vou verificar, a mudança e o resultado). O id vem da tela (gravar de novo o mesmo id troca o
+ * registro, só no mesmo perfil e aula); a parte é opcional e fica nula quando saiu da aula. Até
+ * `LESSON_INVESTIGATIONS_PER_PROFILE_MAX` por perfil: passou disso, os mais antigos saem. É texto da
+ * criança: sai na exclusão do perfil e na purga da conta e vai com a junção do perfil da escola
+ * (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const lessonLearnerInvestigations = members.table(
+  'lesson_learner_investigations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    sectionId: uuid('section_id'),
+    caso: text('caso').notNull(),
+    esperava: text('esperava').notNull(),
+    hipotese: text('hipotese').notNull(),
+    rotulo: text('rotulo').$type<LessonInvestigationLabel>().notNull(),
+    mudanca: text('mudanca').notNull(),
+    resultado: text('resultado').notNull(),
+    estado: text('estado').$type<LessonInvestigationState>().notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('lesson_learner_investigations_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_investigations_rotulo_check',
+      sql`${t.rotulo} in (${sqlList(LESSON_INVESTIGATION_LABELS)})`,
+    ),
+    check(
+      'lesson_learner_investigations_estado_check',
+      sql`${t.estado} in (${sqlList(LESSON_INVESTIGATION_STATES)})`,
+    ),
+    check(
+      'lesson_learner_investigations_text_check',
+      sql`char_length(${t.hipotese}) between 1 and ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.caso}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.esperava}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.mudanca}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.resultado}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))}`,
     ),
   ],
 )

@@ -102,3 +102,65 @@ test('os desenhos no acompanhamento: só a sessão adulta', () => {
   for (const claim of [student, support, school])
     expect(kidsMayAccess(claim, PARENT_DRAWINGS, 'GET', ID)).toBe(false)
 })
+
+// O diário de testes do Inventor (11/12/2026): a criança lê os testes da aula, grava um pelo id da
+// tela e lê os recentes do perfil todo; o responsável lê os recentes no acompanhamento.
+const INVESTIGATIONS = `/members/lessons/${ID}/investigations`
+const INVESTIGATION = `${INVESTIGATIONS}/${ID}`
+const RECENT = '/members/learner-investigations/recent'
+const PARENT_INVESTIGATIONS = `/members/parents/children/${ID}/investigations`
+
+test('o diário de testes: JWT ativo, token interno, corpo pequeno; a criança lê e grava', () => {
+  for (const [method, path, id] of [
+    ['GET', INVESTIGATIONS, 'members-lesson-investigations-get'],
+    ['PUT', INVESTIGATION, 'members-lesson-investigation-put'],
+    ['GET', RECENT, 'members-learner-investigations-recent'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id]).toEqual([method, path, id])
+    expect(route).toMatchObject({
+      service: 'members',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { by: 'principal' },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+    expect(route?.transforms).toEqual(section?.transforms)
+  }
+  expect(registry.resolve('PUT', INVESTIGATION, 'v1')?.route.maxBodyBytes).toBeLessThanOrEqual(
+    64 * 1024,
+  )
+  expect(registry.resolve('PUT', INVESTIGATIONS, 'v1')).toBeUndefined()
+  expect(registry.resolve('GET', INVESTIGATION, 'v1')).toBeUndefined()
+  expect(registry.resolve('DELETE', INVESTIGATION, 'v1')).toBeUndefined()
+  expect(registry.resolve('PUT', RECENT, 'v1')).toBeUndefined()
+  expect(kidsMayAccess(student, INVESTIGATIONS, 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(student, INVESTIGATION, 'PUT', ID)).toBe(true)
+  expect(kidsMayAccess(student, RECENT, 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(support, INVESTIGATIONS, 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(support, RECENT, 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(support, INVESTIGATION, 'PUT', ID)).toBe(false)
+  for (const [method, path] of [
+    ['GET', INVESTIGATIONS],
+    ['PUT', INVESTIGATION],
+    ['GET', RECENT],
+  ] as const)
+    expect(kidsMayAccess(school, path, method, ID)).toBe(false)
+})
+
+test('o diário de testes no acompanhamento: só a sessão adulta', () => {
+  const route = registry.resolve('GET', PARENT_INVESTIGATIONS, 'v1')?.route
+  expect(route?.id).toBe('members-guardian-lesson-investigations')
+  expect(route).toMatchObject({
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+  })
+  expect(route?.transforms).toEqual(section?.transforms)
+  expect(registry.resolve('PUT', PARENT_INVESTIGATIONS, 'v1')).toBeUndefined()
+  for (const claim of [student, support, school])
+    expect(kidsMayAccess(claim, PARENT_INVESTIGATIONS, 'GET', ID)).toBe(false)
+  expect(kidsMayAccess(student, `/members//parents/children/${ID}/investigations`, 'GET', ID)).toBe(
+    false,
+  )
+})

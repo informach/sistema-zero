@@ -6,12 +6,32 @@
 O repositório recebe `LearningCreationContext`, usa as transações, travas de ciclo de vida e
 orçamento originais das criações privadas, e nunca aceita um sujeito arbitrário do navegador.
 O resultado informado pelo cliente é um resumo de execução, não prova de aprendizagem.
-A remoção infantil `members-learner-v11` inclui `studio_student_test_runs`; a adulta
+A remoção infantil `members-learner-v11` incluiu `studio_student_test_runs` (atual: `v12`, com o diário de testes do Inventor); a adulta
 `members-adult-namespace-v9` inclui o mesmo dado no namespace adulto. A purga legada apaga
 esse resumo e os eventos pedagógicos adultos sem atingir perfis com UUID igual.
 Recibos das políticas anteriores continuam reconhecidos. Testes reais impedem recriação tardia.
 A remoção das conversas canônicas fixa UTC apenas na transação: seus hashes foram capturados
 em UTC e não podem depender do fuso padrão da conexão. A regressão usa America/Sao_Paulo.
+
+## O diário de testes do Inventor (11/12/2026, migration 0327)
+
+`lesson_learner_investigations` (Inventor, pranchas P5 a P7 e P13): um registro por teste da
+investigação da aula (caso, esperava, hipótese com rótulo `sei|suponho|vou-verificar`, mudança,
+resultado e estado `aberta|confirmada|ainda-nao`), com o id criado pela tela. Gravar de novo o mesmo
+id troca a linha só no mesmo perfil e aula (`setWhere`); id de outro dono dá 409
+`LESSON_INVESTIGATION_TAKEN`. Teto de 500 por perfil (os de `updated_at` mais antigo saem na mesma
+transação). A parte que não está na estrutura publicada vira `null` (a subida do aparelho pode citar
+parte que saiu); `createdAt` vem do aparelho, nunca no futuro. Contrato:
+`@sistemazero/core/learning/lesson-learner-investigations`. Rotas: `GET
+/members/lessons/:id/investigations`, `PUT /members/lessons/:id/investigations/:investigationId`,
+`GET /members/learner-investigations/recent` (60 recentes do perfil + `totals`; a criança vem da
+identidade da sessão, o adulto lê vazio, o crachá da escola é recusado) e `GET
+/members/parents/children/:id/investigations` (`read_progress`, 12 recentes). Serviços:
+`LessonInvestigationsService` e `GetGuardianLessonNotesService.investigations`. Dado da criança:
+sai na exclusão do perfil (regra `members-learner-v12`) e na purga; na junção vai para F por id
+(nunca colide). A mesma migration abriu o CHECK de `lesson_learner_notes` para os três "aprendi" do
+Inventor (`aprendi_sei`, `aprendi_suponho`, `aprendi_verificar`, aula toda, sem parte). Testes:
+`tests/unit/lesson-learner-investigations.test.ts` e `tests/db/lesson-learner-investigations.test.ts`.
 
 ## O desenho como resposta na aula (11/12/2026, migration 0323)
 
@@ -34,7 +54,7 @@ Na junção fica no perfil da escola (o arquivo está na pasta dele). Testes:
 (`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
 arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
 (`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
-(introduzida em `members-learner-v8`; política atual `members-learner-v11`, incluindo o histórico pedagógico) e na purga, e fica no perfil da escola na junção.
+(introduzida em `members-learner-v8`; política atual `members-learner-v12`, incluindo o histórico pedagógico) e na purga, e fica no perfil da escola na junção.
 
 ## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
 

@@ -100,6 +100,7 @@ import { LearnerSectionProgressionService } from './application/learning/learner
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
+import { LessonInvestigationsService } from './application/learning/lesson-learner-investigations.service'
 import { LessonLearnerNotesService } from './application/learning/lesson-learner-notes.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
@@ -291,6 +292,7 @@ import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persiste
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonLearnerDrawingRepository } from './infrastructure/persistence/drizzle/lesson-learner-drawing.repository'
+import { DrizzleLessonInvestigationRepository } from './infrastructure/persistence/drizzle/lesson-learner-investigation.repository'
 import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence/drizzle/lesson-learner-note.repository'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
@@ -1166,10 +1168,13 @@ export async function createApplication(env: Env): Promise<Application> {
   const lessonLearnerNotes = new DrizzleLessonLearnerNoteRepository(db)
   // E o desenho como resposta (Explorador): o arquivo no bucket, a chave na linha.
   const lessonLearnerDrawings = new DrizzleLessonLearnerDrawingRepository(db)
+  // E o diário de testes do Inventor: um registro por teste, pelo id da tela.
+  const lessonInvestigations = new DrizzleLessonInvestigationRepository(db)
   const guardianLessonNotes = new GetGuardianLessonNotesService({
     authority: guardianAuthority,
     notes: lessonLearnerNotes,
     drawings: lessonLearnerDrawings,
+    investigations: lessonInvestigations,
     clock,
   })
   // Mural do Explorador (11/12/2026): a criança pede para mostrar um jogo; o responsável decide.
@@ -2206,6 +2211,12 @@ export async function createApplication(env: Env): Promise<Application> {
         content: learningRepository,
         notes: lessonLearnerNotes,
         drawings: lessonLearnerDrawings,
+        clock,
+      }),
+      investigations: new LessonInvestigationsService({
+        lessons: learningExecution,
+        content: learningRepository,
+        investigations: lessonInvestigations,
         clock,
       }),
     },
