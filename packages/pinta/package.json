@@ -13,7 +13,8 @@
     "./workshop-reader": "./src/assets/workshopReader.ts",
     "./studio-library": "./src/export/studioLibrary.ts",
     "./styles.css": "./src/styles/pinta.css",
-    "./assets/lesson": "./src/assets/lesson.ts"
+    "./assets/lesson": "./src/assets/lesson.ts",
+    "./quadro": "./src/quadro/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
