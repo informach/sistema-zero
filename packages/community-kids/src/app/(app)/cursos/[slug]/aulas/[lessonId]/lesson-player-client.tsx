@@ -242,12 +242,8 @@ function ResumedLessonPlayer({
   // plano e da previsão, a faixa que fala da hipótese e o fim com os testes do diário.
   const inventor = visual === 'inventor'
   // O que a criança contou nesta aula (a previsão de cada parte, o "aprendi" e a reflexão), lido da
-  // conta ao abrir (11/12/2026). O Inventor guarda o diário e o "aprendi" dele no aparelho.
-  const registrosDaAula = useRegistrosDaAula(
-    lesson.id,
-    viewerId,
-    explorador || (construtor && !inventor),
-  )
+  // conta ao abrir (11/12/2026). O Inventor também: o "aprendi" em três partes vai para a conta.
+  const registrosDaAula = useRegistrosDaAula(lesson.id, viewerId, explorador || construtor)
   const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
   // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
   const aoPrever = useCallback(
@@ -668,6 +664,8 @@ function ResumedLessonPlayer({
                 lessonId={lesson.id}
                 contexto={lesson.title}
                 voz={voiceInput}
+                textoDe={registrosDaAula.textoDe}
+                aoGuardar={registrosDaAula.guardado}
               />
             ) : construtor ? (
               <ConstrutorAprendi

@@ -6,9 +6,9 @@ import { z } from 'zod'
  * Suponho ou Vou verificar), a mudança feita e o resultado. O guia pede registrar o caso que falhou,
  * a mudança e o resultado.
  *
- * ⚠️ Fica SÓ NESTE APARELHO (como a previsão e o "o que aprendi" do Construtor): dado novo da criança
- * na conta pede tabela coberta pela exclusão, pela junção de perfis e pelo inventário, e isso é uma
- * decisão à parte (ver `docs/implantacao/inventor-visual/README.md`). A chave é por perfil.
+ * A investigação escreve primeiro NESTE aparelho (a tela não espera a rede), com a chave do perfil;
+ * depois cada entrada sobe para a conta (`lib/diario-na-conta.ts`, tabela
+ * `members.lesson_learner_investigations`). O Início e o Meu espaço leem da conta.
  */
 
 export const ROTULOS = ['sei', 'suponho', 'vou-verificar'] as const

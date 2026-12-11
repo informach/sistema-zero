@@ -7,9 +7,19 @@ import { IdentityUuidSchema } from '../identity'
  * - `reflexao`: o "Conte o que você mudou" do fim da aula do Explorador (a aula toda);
  * - `previsao`: o "Antes de rodar" de cada parte do Construtor (uma por parte);
  * - `aprendi`: o "O que você aprendeu a fazer?" do fim da aula do Construtor (a aula toda).
+ * - `aprendi_sei`, `aprendi_suponho` e `aprendi_verificar`: o "Conte o que você aprendeu" do fim da
+ *   aula do Inventor, em três partes (a aula toda).
  * Um registro por perfil, aula, parte e tipo: gravar de novo troca o texto.
  */
-export const LESSON_LEARNER_NOTE_KINDS = ['reflexao', 'previsao', 'aprendi'] as const
+export const LESSON_LEARNER_NOTE_KINDS = [
+  'reflexao',
+  'previsao',
+  'aprendi',
+  // O "Conte o que você aprendeu" do Inventor, em três partes (a aula toda; prancha P7).
+  'aprendi_sei',
+  'aprendi_suponho',
+  'aprendi_verificar',
+] as const
 export const LessonLearnerNoteKindSchema = z.enum(LESSON_LEARNER_NOTE_KINDS)
 export type LessonLearnerNoteKind = z.infer<typeof LessonLearnerNoteKindSchema>
 

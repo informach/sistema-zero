@@ -175,6 +175,7 @@
     "./morada/schema": "./src/morada/schema.ts",
     "./learning/pinta-lesson-model": "./src/learning/pinta-lesson-model.ts",
     "./learning/curriculum-refs": "./src/learning/curriculum-refs.ts",
+    "./learning/lesson-learner-investigations": "./src/learning/lesson-learner-investigations.ts",
     "./learning/lesson-learner-notes": "./src/learning/lesson-learner-notes.ts",
     "./mural/pedidos": "./src/mural/pedidos.ts",
     "./mural/origem": "./src/mural/origem.ts",

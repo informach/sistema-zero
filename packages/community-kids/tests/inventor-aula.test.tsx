@@ -107,18 +107,51 @@ test('a faixa do Inventor fala da hipótese', () => {
   expect(errada.getByRole('button', { name: /Voltar à hipótese/ })).toBeTruthy()
 })
 
-test('"Conte o que você aprendeu" em Sei, Suponho e Vou verificar, guardado no aparelho', () => {
-  const view = render(
-    <InventorAprendi viewerId="v" lessonId="aula-3" contexto="Aula" voz={false} />,
-  )
-  const sei = view.getByLabelText('Sei')
-  fireEvent.change(sei, { target: { value: 'Velocidade alta pula a checagem.' } })
-  fireEvent.blur(sei)
-  expect(window.localStorage.getItem('sz:aprendi:v:aula-3:sei')).toBe(
-    'Velocidade alta pula a checagem.',
-  )
-  expect(view.getByLabelText('Suponho')).toBeTruthy()
-  expect(view.getByLabelText('Vou verificar')).toBeTruthy()
+test('"Conte o que você aprendeu" em três partes vai para a conta, e o que estava no aparelho sobe', async () => {
+  window.localStorage.setItem('sz:aprendi:v:aula-3:sei', 'Velocidade alta pula a checagem.')
+  const enviados: { kind: string; text: string }[] = []
+  const original = globalThis.fetch
+  globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
+    const corpo = JSON.parse(String(init?.body)) as { kind: string; text: string }
+    enviados.push(corpo)
+    return Response.json({
+      note: {
+        kind: corpo.kind,
+        sectionId: null,
+        text: corpo.text,
+        spoken: false,
+        updatedAt: '2026-12-11T12:00:00.000Z',
+      },
+    })
+  }) as unknown as typeof fetch
+  const guardados: string[] = []
+  try {
+    const view = render(
+      <InventorAprendi
+        viewerId="v"
+        lessonId="aula-3"
+        contexto="Aula"
+        voz={false}
+        textoDe={() => ''}
+        aoGuardar={(nota) => guardados.push(nota.kind)}
+      />,
+    )
+    // A subida: o "Sei" do aparelho foi para a conta e saiu do aparelho.
+    await waitFor(() => expect(view.queryByLabelText('Sei') !== null).toBe(true))
+    expect(enviados[0]).toMatchObject({
+      kind: 'aprendi_sei',
+      text: 'Velocidade alta pula a checagem.',
+    })
+    expect(window.localStorage.getItem('sz:aprendi:v:aula-3:sei')).toBe(null)
+    expect(guardados).toEqual(['aprendi_sei'])
+    fireEvent.change(view.getByLabelText('Suponho'), { target: { value: 'O laço repete rápido' } })
+    fireEvent.click(view.getAllByRole('button', { name: 'Guardar' })[1] as HTMLElement)
+    await waitFor(() => expect(enviados.length).toBe(2))
+    expect(enviados[1]).toMatchObject({ kind: 'aprendi_suponho', text: 'O laço repete rápido' })
+    expect(view.getByLabelText('Vou verificar')).toBeTruthy()
+  } finally {
+    globalThis.fetch = original
+  }
 })
 
 test('com a hipótese guardada, o teste só vai para o diário depois de uma mudança no projeto', async () => {
