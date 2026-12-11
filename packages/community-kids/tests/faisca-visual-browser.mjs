@@ -45,6 +45,55 @@ await runKidsComponentBrowser(
           () => document.documentElement.scrollWidth > innerWidth + 1,
         )
         assert.equal(overflow, false, `${nome}/${width}: horizontal overflow`)
+        const clippedControls = await page.locator('main a, main button').evaluateAll((controls) =>
+          controls.flatMap((control) => {
+            const bounds = control.getBoundingClientRect()
+            if (
+              !bounds.width ||
+              !bounds.height ||
+              getComputedStyle(control).visibility === 'hidden'
+            )
+              return []
+            let ancestor = control.parentElement
+            while (ancestor) {
+              if (['hidden', 'clip'].includes(getComputedStyle(ancestor).overflowX)) {
+                const clip = ancestor.getBoundingClientRect()
+                if (bounds.left < clip.left - 1 || bounds.right > clip.right + 1)
+                  return [
+                    {
+                      text: control.textContent?.trim(),
+                      left: bounds.left,
+                      right: bounds.right,
+                      clipLeft: clip.left,
+                      clipRight: clip.right,
+                    },
+                  ]
+              }
+              ancestor = ancestor.parentElement
+            }
+            return []
+          }),
+        )
+        assert.deepEqual(clippedControls, [], `${nome}/${width}: clipped controls`)
+        if (nome === 'espaco') {
+          const overlaps = await page
+            .locator('section[aria-labelledby="faisca-adesivos"] li > span:first-child')
+            .evaluateAll((stickers) =>
+              stickers.flatMap((sticker, index) => {
+                const a = sticker.getBoundingClientRect()
+                return stickers.slice(index + 1).flatMap((other, otherIndex) => {
+                  const b = other.getBoundingClientRect()
+                  return a.left < b.right &&
+                    a.right > b.left &&
+                    a.top < b.bottom &&
+                    a.bottom > b.top
+                    ? [{ first: index, second: index + otherIndex + 1 }]
+                    : []
+                })
+              }),
+            )
+          assert.deepEqual(overlaps, [], `espaco/${width}: overlapping stickers`)
+        }
         await page.screenshot({
           path: join(artifacts, `${nome}-${width}.png`),
           fullPage: true,
