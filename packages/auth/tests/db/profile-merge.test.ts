@@ -686,6 +686,29 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     ])
   })
 
+  test('reversão manual não aceita identificador de equipe sem conta e sessão reais', async () => {
+    const { student, target } = await takenPair()
+    const runId = randomUUID(),
+      missingStaffId = randomUUID()
+    expect(await users.findById(missingStaffId)).toBeNull()
+    const pair = { sourceProfileId: student, targetProfileId: target }
+    await merges.startFromProfiles(actor(), runId, pair, { target: later, source: later })
+    await running(runId)
+    await conn.db
+      .update(profileMergeRuns)
+      .set({
+        state: 'failed',
+        reason: 'step_failed',
+        finishedAt: new Date(),
+      })
+      .where(eq(profileMergeRuns.id, runId))
+    expect(await failure(merges.requestRevert(runId, missingStaffId))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+    const row = await merges.readForStaff(runId)
+    expect(row.state).toBe('failed')
+  })
+
   test('o arrendamento: um trabalhador por junção, e a falha solta com espera', async () => {
     const { student, target } = await takenPair()
     const runId = randomUUID()
