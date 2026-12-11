@@ -34,6 +34,10 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
+      - name: Provar a captura tardia na fonte anterior e restaurar a candidata
+        run: |
+          git -c gc.auto=0 -c maintenance.auto=false fetch --no-tags --depth=1 origin b96d4f0e733b847d7b9ef9a50eb9d1141b6f9d38
+          bun --no-env-file packages/core/tests/fixtures/python-mission-capture-regression.ts
       - run: bun --no-env-file test --cwd packages/core tests/python-project-execution.test.ts tests/python-mission-observation.test.ts tests/python-mission-selection.test.ts src/studio/python-module-probe.test.ts
       - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/core/tsconfig.json
       - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
