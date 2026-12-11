@@ -26,3 +26,8 @@ consulta HTTP ou cópia da regra de avanço foi acrescentado ao produto.
 O histórico comercial de c8dffaa9cc passou no SQL48779872497:Catalog67/340,preparo1192ms
 e duas leituras25,29ms. Tipos/interfaces/CI do mesmo SHA são acompanhados separadamente.
 A revisão integral e F08/F17/F47 continuam abertas.
+
+A prova8099532bab/48781505018 parou no seletor inicial do teste novo:ele exigia visibilidade
+do título que o player imersivo conserva em sr-only. O log confirmou Preparar e os controles
+na página. A prova agora confere a presença semântica desse título; os cliques visíveis,
+HTTP e estado posterior continuam obrigatórios. Nenhum prazo ou estilo de produto alterado.
