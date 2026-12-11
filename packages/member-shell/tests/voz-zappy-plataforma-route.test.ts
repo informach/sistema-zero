@@ -155,7 +155,7 @@ test('a sessão de suporte (só leitura) é recusada', async () => {
   const suporte: SessionUser = {
     ...CRIANCA,
     kids: { kind: 'support', sessionId: '00000000-0000-4000-8000-000000000006' },
-    act: { sub: '00000000-0000-4000-8000-000000000007', mode: 'read' } as SessionUser['act'],
+    act: { sub: '00000000-0000-4000-8000-000000000007', mode: 'readonly' },
   }
   const f = setup({ user: suporte })
   expect((await f.pedir(['Oi!'])).status).toBe(403)
