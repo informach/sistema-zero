@@ -1,8 +1,9 @@
 /*
- * Apresentação da faixa Faísca (5–6 anos), proposta visual aprovada em 11/12/2026 (canvas
- * "Faísca: proposta visual da plataforma e das ferramentas"). Só as peças `fx-*`, usadas pelos
- * componentes de `components/kids/faisca/` quando a faixa é a Faísca. As outras faixas não
- * carregam nenhuma destas classes.
+ * Apresentação das faixas Faísca (5–6 anos) e Explorador (7–8 anos), propostas visuais de
+ * 11/12/2026 (canvas "Faísca: proposta visual…" e "Explorador: proposta visual…"). Só as peças
+ * `fx-*`, usadas pelos componentes de `components/kids/faisca/` e `components/kids/explorador/`
+ * quando `bandVisual()` responde uma dessas faixas. As outras faixas não carregam nenhuma destas
+ * classes. O Explorador usa as mesmas peças um passo menores (os modificadores `--ex`).
  *
  * Cores: só os tokens da paleta (`--sz-*`, gerados em `ui/src/styles/palettes/community.css`) e
  * as identidades das ferramentas e das gavetas que já existem. Dentro de `@layer components`
@@ -190,6 +191,103 @@
     color: #fff;
     background: var(--fx-cor);
     box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+  }
+
+  /* Explorador: o menu tem cinco itens e os Recados no rodapé, então tudo é um passo menor. */
+  .fx-menu-item--ex {
+    min-height: 3.75rem;
+    gap: 0.875rem;
+    border-radius: 1.125rem;
+    font-size: 1.1875rem;
+  }
+  .fx-ladrilho--ex {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+  }
+  .fx-botao--ex {
+    min-height: 3.625rem;
+    padding: 0 1.625rem;
+    border-radius: 1.125rem;
+    font-size: 1.25rem;
+  }
+  .fx-botao--ex.fx-botao--g {
+    min-height: 4.375rem;
+    padding: 0 2.25rem;
+    border-radius: 1.375rem;
+    font-size: 1.5rem;
+  }
+
+  /* Cartão branco com degrau (as colunas do Explorador: missões, liga, dias seguidos). */
+  .fx-carta {
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 5px 0 2px var(--sz-card-step);
+  }
+  .fx-carta-plana {
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--sz-line);
+  }
+
+  /* Barra de progresso com relevo (missões, aula). */
+  .fx-barra {
+    display: flex;
+    height: 1rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #dde5f0;
+  }
+  .fx-barra > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--fx-cor, var(--sz-green));
+    box-shadow:
+      inset 0 -4px 0 rgb(0 0 0 / 0.12),
+      inset 0 4px 0 rgb(255 255 255 / 0.3);
+  }
+
+  /* Um passo do plano (aula, Pensa): feito, agora e depois. */
+  .fx-passo {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    border-radius: 1.125rem;
+    padding: 0.75rem 0.875rem;
+    font-weight: 800;
+  }
+  .fx-passo-bola {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .fx-passo[data-estado="feito"] .fx-passo-bola {
+    color: #fff;
+    background: #2fbf71;
+    box-shadow: 0 3px 0 #0b7a54;
+  }
+  .fx-passo[data-estado="agora"] {
+    background: var(--sz-over-action);
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+  }
+  .fx-passo[data-estado="agora"] .fx-passo-bola {
+    color: #fff;
+    background: var(--sz-action);
+    box-shadow: 0 3px 0 var(--sz-action-step);
+  }
+  .fx-passo[data-estado="depois"] {
+    color: var(--sz-ink-muted);
+  }
+  .fx-passo[data-estado="depois"] .fx-passo-bola {
+    background: #fff;
+    box-shadow: inset 0 0 0 3px var(--sz-line);
   }
 }
 

@@ -1,6 +1,6 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
-import { faiscaTabletBar } from '../src/components/kids/faisca/faisca-nav'
+import { bandTabletBar } from '../src/components/kids/faisca/faisca-nav'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 import { homeModel } from '../src/lib/home-model'
 import { emptyHome, homeCourse, homeCreation } from './fixtures/home-data'
@@ -50,11 +50,12 @@ test('curso: as estrelas mostram a parte de 3 das aulas concluídas', () => {
 })
 
 test('o tablet em pé usa a barra de baixo só nas páginas da Faísca', () => {
-  expect(faiscaTabletBar('faisca', '/')).toBe(true)
-  expect(faiscaTabletBar('faisca', '/trilhas')).toBe(true)
-  expect(faiscaTabletBar('explorador', '/')).toBe(false)
-  expect(faiscaTabletBar(null, '/')).toBe(false)
-  expect(faiscaTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
-  expect(faiscaTabletBar('faisca', '/estudio')).toBe(false)
-  expect(faiscaTabletBar('faisca', '/quarto')).toBe(false)
+  expect(bandTabletBar('faisca', '/')).toBe(true)
+  expect(bandTabletBar('faisca', '/trilhas')).toBe(true)
+  expect(bandTabletBar('explorador', '/')).toBe(true)
+  expect(bandTabletBar('construtor', '/')).toBe(false)
+  expect(bandTabletBar(null, '/')).toBe(false)
+  expect(bandTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
+  expect(bandTabletBar('faisca', '/estudio')).toBe(false)
+  expect(bandTabletBar('faisca', '/quarto')).toBe(false)
 })

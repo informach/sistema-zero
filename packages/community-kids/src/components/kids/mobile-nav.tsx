@@ -10,9 +10,10 @@ import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
-import { faiscaTabletBar } from './faisca/faisca-nav'
+import { bandTabletBar } from './faisca/faisca-nav'
 import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
 import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
@@ -58,7 +59,7 @@ export function MobileTopbar({
   const pathname = usePathname()
   return (
     <LessonMobileTopbar
-      until={faiscaTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
+      until={bandTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
       brand={
         <Link href="/" aria-label="Início" className="flex shrink-0 items-center" prefetch={false}>
           <KidsLogo fundo="escuro" />
@@ -206,8 +207,8 @@ export function MobileTabbar({
   })
   const aberta = itens.find((item) => item.href === gaveta) ?? null
   const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
-  const faisca = presentationBand === 'faisca'
-  const tabletBar = faiscaTabletBar(presentationBand, pathname)
+  const faisca = bandVisual(presentationBand) !== null
+  const tabletBar = bandTabletBar(presentationBand, pathname)
 
   return (
     <>
@@ -235,7 +236,7 @@ export function MobileTabbar({
           const Icon = item.icon
           const conteudo = faisca ? (
             <>
-              {/* Faísca: o ladrilho colorido da parte, como no menu do computador. */}
+              {/* Faísca e Explorador: o ladrilho colorido da parte, como no menu do computador. */}
               <span
                 aria-hidden="true"
                 className={cn(
@@ -299,7 +300,7 @@ export function MobileTabbar({
           )
         })}
       </nav>
-      {/* Na Faísca, entre 768 e 1023px a barra fixa fica por cima do fim da página: este vão
+      {/* Na Faísca e no Explorador, entre 768 e 1023px a barra fixa fica por cima do fim da página: este vão
           (no fluxo, abaixo do conteúdo) devolve o espaço que o `md:pb-0` da página tira. */}
       {tabletBar ? <div aria-hidden className="hidden h-24 shrink-0 md:block lg:hidden" /> : null}
     </>

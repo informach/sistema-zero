@@ -99,6 +99,17 @@ const HELP: Record<PedagogicalCreatorTool, Record<AgeBand, string>> = {
   },
 }
 
+/**
+ * O jeito de tela das ferramentas para as faixas que têm apresentação visual própria (propostas
+ * visuais de 11/12/2026: Faísca e Explorador). As demais faixas, e a falta de faixa, usam a tela
+ * comum (`null`). Mora aqui, ao lado da projeção, para Pinta, Molda, Pensa e Estúdio perguntarem a
+ * mesma coisa em vez de cada um comparar a faixa por conta própria.
+ */
+export type CreatorBandLayout = 'faisca' | 'explorador'
+export function creatorBandLayout(band: AgeBand | null | undefined): CreatorBandLayout | null {
+  return band === 'faisca' || band === 'explorador' ? band : null
+}
+
 /** Pure projection. The host supplies the effective band and confirmed access preferences. */
 export function creatorPedagogicalPresentation(
   tool: PedagogicalCreatorTool,

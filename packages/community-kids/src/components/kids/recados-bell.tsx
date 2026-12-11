@@ -4,6 +4,7 @@ import { useTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
 import { Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { CSSProperties } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
@@ -13,9 +14,11 @@ import { cn } from '@/lib/cn'
  *  - `pill` (rodapé do menu, telas-modelo de 11/09/2026): pílula de largura cheia em
  *    branco a 8%, e cheia na cor de ação quando a criança está nos Recados;
  *  - `bell` (top bar do celular): o círculo com o ícone, porque a tab bar de 5 abas
- *    não cabe mais um item.
+ *    não cabe mais um item;
+ *  - `explorador` (rodapé do menu do Explorador, proposta visual de 11/12/2026): o item com o
+ *    ladrilho, do tamanho dos itens do menu, e o número num selo vermelho.
  */
-export function RecadosBell({ variant = 'bell' }: { variant?: 'bell' | 'pill' }) {
+export function RecadosBell({ variant = 'bell' }: { variant?: 'bell' | 'pill' | 'explorador' }) {
   const pathname = usePathname()
   const count = useTeacherUnread(pathname)
   const active = pathname === '/recados' || pathname.startsWith('/recados/')
@@ -27,6 +30,38 @@ export function RecadosBell({ variant = 'bell' }: { variant?: 'bell' | 'pill' })
       : count === 1
         ? '1 recado novo da equipe'
         : `${count} recados novos da equipe`
+
+  if (variant === 'explorador') {
+    return (
+      <Link
+        href="/recados"
+        prefetch={false}
+        aria-current={active ? 'page' : undefined}
+        className="fx-menu-item fx-menu-item--ex"
+      >
+        <span
+          className="fx-ladrilho fx-ladrilho--ex"
+          style={{ '--fx-cor': '#2a3656' } as CSSProperties}
+        >
+          <Mail className="size-6" strokeWidth={2.25} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1 truncate">
+          Recados
+          {count > 0 ? (
+            <span className="sr-only">{count === 1 ? ', 1 novo' : `, ${count} novos`}</span>
+          ) : null}
+        </span>
+        {count > 0 ? (
+          <span
+            aria-hidden="true"
+            className="grid h-7 min-w-7 place-items-center rounded-full bg-(--sz-hot) px-2 font-black text-(--sz-hot-fg) text-sm"
+          >
+            {countLabel}
+          </span>
+        ) : null}
+      </Link>
+    )
+  }
 
   if (variant === 'pill') {
     return (

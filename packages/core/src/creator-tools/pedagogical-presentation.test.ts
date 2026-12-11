@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '../age-bands'
 import {
   CreatorPedagogicalPresentationSchema,
+  creatorBandLayout,
   creatorPedagogicalPresentation,
   PEDAGOGICAL_CREATOR_TOOLS,
   partitionCreatorActions,
@@ -51,4 +52,13 @@ describe('apresentação pedagógica das quatro ferramentas', () => {
       })
     }
   }
+})
+
+test('o jeito de tela próprio vale só para a Faísca e o Explorador', () => {
+  expect(creatorBandLayout('faisca')).toBe('faisca')
+  expect(creatorBandLayout('explorador')).toBe('explorador')
+  expect(creatorBandLayout('construtor')).toBeNull()
+  expect(creatorBandLayout('realizador')).toBeNull()
+  expect(creatorBandLayout(null)).toBeNull()
+  expect(creatorBandLayout(undefined)).toBeNull()
 })
