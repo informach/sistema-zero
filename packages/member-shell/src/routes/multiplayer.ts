@@ -97,6 +97,14 @@ export interface MultiplayerRoutesDeps {
 }
 
 type RoomContext = { params: Promise<{ roomId: string }> }
+type DecisionContext = {
+  params: Promise<{ roomId: string; requestId: string; decision: string }>
+}
+type RequestContext = { params: Promise<{ requestId: string }> }
+/** Convites (5.3a): o código só segue para a borda, nunca é guardado aqui. */
+const CodeInput = z.strictObject({ code: z.string().regex(/^[A-Za-z0-9_-]{43}$/) })
+/** Os verbos da tela em português viram os da borda; outro valor não decide nada. */
+const VERDICT = { aprovar: 'approve', recusar: 'deny' } as const
 
 /** A cópia pronta para a borda: o pedido de origem e o que prende a chave de idempotência. */
 type SavedCopy = { origin: SavedProjectRoomRequest; revision: number; nonce: string }
@@ -512,6 +520,94 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         if (!roomId) return invalid()
         return passthrough(
           await deps.gateway.gatewayFetch(room(roomId, 'artifact'), { method: 'GET' }),
+        )
+      },
+    },
+    /** Convites e pedidos de entrada (Etapa 5.3a), só da equipe enquanto durar a construção. */
+    invitation: {
+      async POST(_request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        if (!roomId) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(room(roomId, 'invitations'), {
+            method: 'POST',
+            body: {},
+          }),
+        )
+      },
+    },
+    pendingAdmissions: {
+      async GET(_request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        if (!roomId) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(room(roomId, 'admissions'), { method: 'GET' }),
+        )
+      },
+    },
+    decideAdmission: {
+      async POST(_request: Request, context: DecisionContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const { roomId, requestId, decision } = await context.params
+        const target = RoomId.safeParse(roomId)
+        const asked = RoomId.safeParse(requestId)
+        const verdict = Object.hasOwn(VERDICT, decision)
+          ? VERDICT[decision as keyof typeof VERDICT]
+          : null
+        if (!target.success || !asked.success || !verdict) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/rooms/${target.data.toLowerCase()}/admissions/${asked.data.toLowerCase()}/${verdict}`,
+            { method: 'POST', body: {} },
+          ),
+        )
+      },
+    },
+    resolveInvitation: {
+      async POST(request: Request) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const parsed = CodeInput.safeParse(await readJson(request))
+        if (!parsed.success) return json({ error: { code: 'INVITE_INVALID' } }, 404)
+        return passthrough(
+          await deps.gateway.gatewayFetch('/multiplayer/v1/invitations/resolve', {
+            method: 'POST',
+            body: parsed.data,
+          }),
+        )
+      },
+    },
+    requestAdmission: {
+      async POST(request: Request) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const parsed = CodeInput.safeParse(await readJson(request))
+        if (!parsed.success) return json({ error: { code: 'INVITE_INVALID' } }, 404)
+        return passthrough(
+          await deps.gateway.gatewayFetch('/multiplayer/v1/invitations/request', {
+            method: 'POST',
+            body: parsed.data,
+          }),
+        )
+      },
+    },
+    admissionStatus: {
+      async GET(_request: Request, context: RequestContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const { requestId } = await context.params
+        const parsed = RoomId.safeParse(requestId)
+        if (!parsed.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/admissions/${parsed.data.toLowerCase()}`,
+            { method: 'GET' },
+          ),
         )
       },
     },

@@ -926,3 +926,59 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
       expect(s.calls).toEqual([])
     })
 })
+
+describe('BFF dos convites (Etapa 5.3a, só a equipe)', () => {
+  const requestId = 'b0000000-0000-4000-8000-0000000000bb'
+  const code = 'A'.repeat(43)
+  const body = (value: unknown) =>
+    new Request('https://kids.test/api/multiplayer/convites', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(value),
+    })
+  const decision = (verb: string, room = roomId, request = requestId) => ({
+    params: Promise.resolve({ roomId: room, requestId: request, decision: verb }),
+  })
+
+  test('cada rota segue para a rota certa da borda, pela sessão da pessoa', async () => {
+    const s = setup()
+    await s.routes.invitation.POST(post({}), ctx)
+    await s.routes.pendingAdmissions.GET(post({}), ctx)
+    await s.routes.decideAdmission.POST(post({}), decision('aprovar'))
+    await s.routes.decideAdmission.POST(post({}), decision('recusar'))
+    await s.routes.resolveInvitation.POST(body({ code }))
+    await s.routes.requestAdmission.POST(body({ code }))
+    await s.routes.admissionStatus.GET(post({}), {
+      params: Promise.resolve({ requestId }),
+    })
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path])).toEqual([
+      ['jwt', 'POST', `/multiplayer/v1/rooms/${roomId}/invitations`],
+      ['jwt', 'GET', `/multiplayer/v1/rooms/${roomId}/admissions`],
+      ['jwt', 'POST', `/multiplayer/v1/rooms/${roomId}/admissions/${requestId}/approve`],
+      ['jwt', 'POST', `/multiplayer/v1/rooms/${roomId}/admissions/${requestId}/deny`],
+      ['jwt', 'POST', '/multiplayer/v1/invitations/resolve'],
+      ['jwt', 'POST', '/multiplayer/v1/invitations/request'],
+      ['jwt', 'GET', `/multiplayer/v1/admissions/${requestId}`],
+    ])
+    expect(s.calls[4]?.opts.body).toEqual({ code })
+  })
+
+  test('verbo, id ou código inválidos não chegam à borda', async () => {
+    const s = setup()
+    for (const verb of ['approve', 'Aprovar', 'deny', ''])
+      expect((await s.routes.decideAdmission.POST(post({}), decision(verb))).status).toBe(400)
+    expect((await s.routes.decideAdmission.POST(post({}), decision('aprovar', 'x'))).status).toBe(
+      400,
+    )
+    for (const value of [{ code: 'curto' }, { code, extra: 1 }, {}])
+      expect((await s.routes.requestAdmission.POST(body(value))).status).toBe(404)
+    expect(s.calls).toEqual([])
+  })
+
+  test('fora da equipe, as rotas nem existem', async () => {
+    const s = setup({ session: user('customer') })
+    expect((await s.routes.invitation.POST(post({}), ctx)).status).toBe(404)
+    expect((await s.routes.requestAdmission.POST(body({ code }))).status).toBe(404)
+    expect(s.calls).toEqual([])
+  })
+})
