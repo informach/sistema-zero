@@ -291,10 +291,22 @@ ordem inversa) e o staging volta a passar.
   defeito vale para os serviços que ainda partem por `bun run --filter` (api-gateway, auth,
   catalog, payments e outros): desligamento sem a rotina deles.
 
+- Conserto da partida integrado em 4b66a87166 (CI 48702540923, onda completa verde). Redeploy do
+  `multiplayer` (f8a10710) com a partida nova: as duas réplicas antigas registraram
+  `app.shutdown signal=SIGTERM` e `app.drained` (transferred 0, sem sala aberta) em menos de 1 s;
+  as novas, dois `app.started` com `processId` diferentes.
+- **Achado da onda:** ao aplicar a mudança de configuração do `multiplayer` (o comando de partida),
+  o próprio Railway disparou um deploy da origem sem branch, que caiu na cabeça da `main`
+  (16a89d7913, sem o pacote: FAILED, "couldn't locate the dockerfile"). O CI publicou o SHA certo
+  logo depois. Vale para os serviços de origem sem branch (Institutions, Escola, IA, Multiplayer):
+  mudança de build/deploy no arquivo do serviço gera esse deploy extra da `main`; nos que existem na
+  `main`, ele pode subir por instantes o código da `main` até a onda do CI chegar.
+
 ## Pendências
 
-- Conferir `app.drained` no deploy seguinte ao conserto da partida e a sala pela borda com duas
-  pessoas (conta da equipe).
+- A sala pela borda com duas pessoas (conta da equipe) e um redeploy com a sala aberta
+  (`transferred` 1).
+- O deploy extra da `main` quando a IaC muda a configuração de um serviço de origem sem branch.
 - O volume do Redis do template no plano da IaC (passo 9): não dá para provar sem o painel.
 - `MP_NODE_ADDRESS=auto` supõe um IP privado por família no contêiner do Railway; conferido no
   passo 12.
