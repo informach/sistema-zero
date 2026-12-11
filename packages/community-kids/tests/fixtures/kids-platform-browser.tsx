@@ -4,6 +4,8 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -72,7 +74,17 @@ function Fixture() {
                   className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
                   data-ready="true"
                 >
-                  {location.pathname === '/trilhas' ? (
+                  {location.pathname === '/curso' ? (
+                    <FaiscaCursoHeroi
+                      titulo="O caminho da estrela"
+                      frase="Leve o gato até a estrela."
+                      capa={null}
+                      concluidas={1}
+                      total={3}
+                    />
+                  ) : location.pathname === '/trilhas' && band === 'faisca' ? (
+                    <FaiscaTrilha track={learningTrack()} viewerId={viewerId} />
+                  ) : location.pathname === '/trilhas' ? (
                     <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                   ) : location.pathname === '/perfil' ? (
                     <PlatformPreferences />

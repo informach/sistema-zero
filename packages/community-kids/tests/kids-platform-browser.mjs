@@ -146,6 +146,20 @@ await runKidsComponentBrowser(
           })
         }
         await page.goto(`${origin}/trilhas?band=${band}`)
+        if (band === 'faisca') {
+          // A trilha da Faísca é o caminho em curva, com todas as etapas abertas e sem cadeado.
+          const etapas = page.getByRole('list', { name: 'Etapas da trilha' })
+          assert.equal(await etapas.getByRole('listitem').count(), 7)
+          assert.equal(await etapas.getByRole('link').count(), 7)
+          await page.getByRole('button', { name: 'Lista', exact: true }).click()
+          assert.equal(await etapas.getByRole('listitem').count(), 7)
+          await page.getByRole('button', { name: 'Caminho', exact: true }).click()
+          await page.screenshot({
+            path: join(artifacts, `${band}-trilha-${width}.png`),
+            fullPage: true,
+          })
+          continue
+        }
         await page.getByRole('region', { name: 'Etapas da trilha' }).waitFor()
         await page.getByRole('button', { name: 'Lista', exact: true }).click()
         assert.equal(await page.locator('main ol > li').count(), 7)
