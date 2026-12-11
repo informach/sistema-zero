@@ -1,5 +1,17 @@
 # @sistemazero/studio
 
+## A marca "veio do Zappy" no bloco (Construtor, 11/12/2026)
+
+- `blockly/zappyMark.ts`: no editor do Construtor (`StudioFeatures.construtor`), tocar num bloco do
+  CATÁLOGO na resposta do Zappy arma a sugestão (`highlightStore.armZappySuggestion`, 10 minutos,
+  um bloco só); o próximo bloco desse tipo que a criança puser na bancada ganha `{"szZappy": true}`
+  no `data` (junto do que já houver, como o `szAssembler`), com desfazer (`updateBlockMetadata`).
+- A marca é dado do projeto (viaja no `blocksState`: autosave, conta, publicação; o saneamento já
+  aceita `data`). O selo roxo "Zappy" (`ZappyIcon`, sem `saveState`) e o contorno tracejado
+  (`.sz-zappy-marca>.blocklyPath`, CSS posto uma vez na página) são derivados, como o cadeado.
+- "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
+  fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
+
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
 - Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
