@@ -139,3 +139,39 @@ test('Construtor: "Onde está" em casas da mesa, com − e +, e as medidas exata
     editor.getState().dispose()
   }
 })
+
+for (const [band, esperado] of [
+  ['explorador', true],
+  ['construtor', true],
+  ['faisca', false],
+  ['inventor', false],
+] as const) {
+  test(`${band}: casas da mesa nas bordas do chão ${esperado ? 'ligadas' : 'desligadas'}`, async () => {
+    const editor = createDocumentEditorStore({
+      asset: animatedScene(),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const pedidos: boolean[] = []
+    const factory: typeof probe.factory = (canvas, callbacks) => ({
+      ...probe.factory(canvas, callbacks),
+      setGroundLabels: (visible: boolean) => {
+        pedidos.push(visible)
+      },
+    })
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+        <SceneWorkshop editor={editor} viewportFactory={factory} />
+      </CreatorPresentationProvider>,
+    )
+    try {
+      await waitFor(() => expect(pedidos.length).toBeGreaterThan(0))
+      expect(pedidos.at(-1)).toBe(esperado)
+    } finally {
+      view.unmount()
+      editor.getState().dispose()
+    }
+  })
+}
