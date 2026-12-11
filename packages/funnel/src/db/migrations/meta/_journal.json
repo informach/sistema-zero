@@ -309,6 +309,13 @@
       "when": 1796981202719,
       "tag": "0043_family_renewal_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796982326904,
+      "tag": "0044_family_renewal_queue_invariants",
+      "breakpoints": true
     }
   ]
 }

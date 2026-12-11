@@ -23,6 +23,7 @@ export const FamilyRenewalStatusSchema = z.enum([
   'cancellation_pending',
   'canceled',
   'expired',
+  'needs_review',
 ])
 export type FamilyRenewalStatus = z.infer<typeof FamilyRenewalStatusSchema>
 
@@ -42,7 +43,7 @@ export const FamilyRenewalFactSchema = z.discriminatedUnion('resolution', [
   z.strictObject({
     target: FamilyRenewalTargetSchema,
     resolution: z.literal('found'),
-    status: FamilyRenewalStatusSchema,
+    status: FamilyRenewalStatusSchema.exclude(['needs_review']),
   }),
   z.strictObject({
     target: FamilyRenewalTargetSchema,
@@ -93,17 +94,19 @@ export const FamilyRenewalExecutionResultSchema = z
 export type FamilyRenewalExecutionResult = z.infer<typeof FamilyRenewalExecutionResultSchema>
 
 export const FamilyRenewalCursorSchema = z
-  .strictObject({ createdAt: InstantSchema, orderId: id })
+  .strictObject({ createdAt: InstantSchema, orderId: id, chargeId: id })
   .readonly()
 export const FamilyRenewalPageRequestSchema = z.strictObject({
   familyId: id,
   cursor: FamilyRenewalCursorSchema.optional(),
   limit: z.number().int().min(1).max(FAMILY_RENEWAL_PAGE_LIMIT).default(FAMILY_RENEWAL_PAGE_LIMIT),
 })
+export type FamilyRenewalPageRequest = z.infer<typeof FamilyRenewalPageRequestSchema>
+export type FamilyRenewalCursor = z.infer<typeof FamilyRenewalCursorSchema>
 export const FamilyRenewalContractSchema = z
   .strictObject({
     target: FamilyRenewalTargetSchema,
-    label: z.string().trim().min(1).max(200),
+    label: z.string().trim().min(1).max(500),
     paidUntil: InstantSchema.nullable(),
     status: FamilyRenewalStatusSchema,
   })
@@ -113,6 +116,7 @@ export const FamilyRenewalPageSchema = z.strictObject({
   items: z.array(FamilyRenewalContractSchema).max(FAMILY_RENEWAL_PAGE_LIMIT),
   nextCursor: FamilyRenewalCursorSchema.nullable(),
 })
+export type FamilyRenewalPage = z.infer<typeof FamilyRenewalPageSchema>
 export const FamilyRenewalCancelRequestSchema = z
   .strictObject({
     operationId: id,

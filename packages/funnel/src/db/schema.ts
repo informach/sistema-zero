@@ -550,6 +550,7 @@ export const familyOrders = funil.table(
   (t) => [
     uniqueIndex('family_orders_idempotency_uq').on(t.accountId, t.idempotencyKey),
     index('family_orders_family_idx').on(t.familyId, t.state),
+    index('family_orders_renewal_page_idx').on(t.familyId, t.createdAt, t.id),
     index('family_orders_state_idx').on(t.state, t.updatedAt),
     index('family_orders_attention_page_idx').on(t.createdAt, t.id),
     check('family_orders_state_check', sql`${t.state} in (${sqlList(FAMILY_ORDER_STATES)})`),
@@ -1134,6 +1135,14 @@ export const familyRenewalRequests = funil.table(
       sql`cardinality(${t.recipientAccountIds}) between 1 and 2 and array_position(${t.recipientAccountIds},null) is null and ${t.actorId}=any(${t.recipientAccountIds}) and (cardinality(${t.recipientAccountIds})=1 or ${t.recipientAccountIds}[1]<>${t.recipientAccountIds}[2]) and ${t.notifiedAccountIds}<@${t.recipientAccountIds}`,
     ),
     check('family_renewal_requests_attempts_ck', sql`${t.attempts}>=0`),
+    check(
+      'family_renewal_requests_notified_ck',
+      sql`cardinality(${t.notifiedAccountIds})<=2 and array_position(${t.notifiedAccountIds},null) is null and (cardinality(${t.notifiedAccountIds})<>2 or ${t.notifiedAccountIds}[1]<>${t.notifiedAccountIds}[2])`,
+    ),
+    check(
+      'family_renewal_requests_queue_ck',
+      sql`(${t.nextAttemptAt} is not null)=(${t.state}='requested' or not (${t.recipientAccountIds}<@${t.notifiedAccountIds}))`,
+    ),
     check(
       'family_renewal_requests_lease_ck',
       sql`(${t.leaseToken} is null)=(${t.leaseUntil} is null)`,

@@ -8,7 +8,12 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { Database } from '../../db/client'
-import { FamilyOrderConflictError, FamilyOrderValidationError } from './ports'
+import {
+  FamilyOrderConflictError,
+  FamilyOrderInventoryUnavailableError,
+  FamilyOrderNotFoundError,
+  FamilyOrderValidationError,
+} from './ports'
 
 // A porta só captura ações registradas; toda ação nova recebe a MESMA guarda. O serviço
 // valida seu DTO próprio, enquanto esta capacidade vincula o corpo JSON exato recebido.
@@ -212,6 +217,8 @@ export class CurrentFamilyAccountAuthority {
         error instanceof FamilyAccountAuthorityDeniedError ||
         error instanceof FamilyAccountAuthorityUnavailableError ||
         error instanceof FamilyOrderConflictError ||
+        error instanceof FamilyOrderInventoryUnavailableError ||
+        error instanceof FamilyOrderNotFoundError ||
         error instanceof FamilyOrderValidationError
       )
         throw error
