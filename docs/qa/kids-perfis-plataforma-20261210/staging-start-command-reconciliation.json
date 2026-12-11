@@ -1,0 +1,596 @@
+{
+  "kind": "staging-declared-start-command-reconciliation",
+  "capturedBefore": "2026-12-11T05:18:42.261Z",
+  "updatedAt": "2026-12-11T05:20:41.798Z",
+  "verifiedAt": "2026-12-11T05:21:00.850Z",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "sourceSha": "f3b670acffd8768c9e74363ca3c72222fdba416f",
+  "originalInfraCommit": "600863425a",
+  "review": {
+    "commandsChecked": 11,
+    "directedTestsPass": 15,
+    "directedTestsFail": 0,
+    "assertions": 63
+  },
+  "services": [
+    {
+      "name": "api-gateway",
+      "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "before": "bun run --filter @sistemazero/api-gateway start",
+      "after": "bun packages/api-gateway/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "71559fc7df91fd2de9df4f990935c247b9b6aecb9513f144d9cffa1d85c6c6b6",
+      "expectedConfigSha256": "b0815bc0f3c107d607cd5a7632b07b5378bb1add5b08a715308461459591401e",
+      "afterConfigSha256": "b0815bc0f3c107d607cd5a7632b07b5378bb1add5b08a715308461459591401e"
+    },
+    {
+      "name": "auth",
+      "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "before": "bun run --filter @sistemazero/auth start",
+      "after": "bun packages/auth/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "83db70821e2a2d14fb2c66244b3ed1f81f62b32fbf3deb5ee4196342edafcb7a",
+      "expectedConfigSha256": "d742aaec2360218e676facf3e3284f4750377b29e023ede55980d54f9fd1983d",
+      "afterConfigSha256": "d742aaec2360218e676facf3e3284f4750377b29e023ede55980d54f9fd1983d"
+    },
+    {
+      "name": "catalog",
+      "id": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+      "before": "bun run --filter @sistemazero/catalog start",
+      "after": "bun packages/catalog/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "f73802de4abbd189a42d17178b7d1094143ba5b06bc052b0bcbc04b9d59972ca",
+      "expectedConfigSha256": "d236647cfd455b292123c87b312a361987a1e31e825da773e43c3f42822da908",
+      "afterConfigSha256": "d236647cfd455b292123c87b312a361987a1e31e825da773e43c3f42822da908"
+    },
+    {
+      "name": "fiscal",
+      "id": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+      "before": "bun run --filter @sistemazero/fiscal start",
+      "after": "bun packages/fiscal/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "3172b1aa89b6ca09d31ee21418199a41ff3a1d04a4bcb1c66576543e7a1a8969",
+      "expectedConfigSha256": "6afd21c6c570b8a5f8896ecd8c61f82e9dc9906b017db286975920233d049f40",
+      "afterConfigSha256": "6afd21c6c570b8a5f8896ecd8c61f82e9dc9906b017db286975920233d049f40"
+    },
+    {
+      "name": "helpdesk",
+      "id": "9afe3810-715b-48a8-9772-108d576293b4",
+      "before": "bun run --filter @sistemazero/helpdesk start",
+      "after": "bun packages/helpdesk/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "a550d082f5215bb3ddcd0591f039c1b135e1aebf7d18d13710c74dea3a874c8a",
+      "expectedConfigSha256": "7b79ca8f83af4d118f6a60ac846b6cf072c22c472b4beb5070f6473bb2472681",
+      "afterConfigSha256": "7b79ca8f83af4d118f6a60ac846b6cf072c22c472b4beb5070f6473bb2472681"
+    },
+    {
+      "name": "marketing",
+      "id": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+      "before": "bun run --filter @sistemazero/marketing start",
+      "after": "bun packages/marketing/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "6798f3816fb76fffb4802edeca1b8b82a832b445c949b0dd4de7970cddefd591",
+      "expectedConfigSha256": "6f20784e1dcd6c3eaa79a13446cc43608bdd038c3737936e2c02a72d19b435a9",
+      "afterConfigSha256": "6f20784e1dcd6c3eaa79a13446cc43608bdd038c3737936e2c02a72d19b435a9"
+    },
+    {
+      "name": "messaging",
+      "id": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+      "before": "bun run --filter @sistemazero/messaging start",
+      "after": "bun packages/messaging/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "4d12fd0161610cad7bca82d468fbb1785af442571ed408cbabf872dce714ee3c",
+      "expectedConfigSha256": "d03a14e4d86621e00dec59d7cfce8da9da6911bd173845825677ce1ff43f201a",
+      "afterConfigSha256": "d03a14e4d86621e00dec59d7cfce8da9da6911bd173845825677ce1ff43f201a"
+    },
+    {
+      "name": "payments",
+      "id": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+      "before": "bun run --filter @sistemazero/payments start",
+      "after": "bun packages/payments/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "8f72c32138f635026c184b7dac9b04df433e7c9a822837e0f76907aed81a8ed2",
+      "expectedConfigSha256": "96a11c2cf37bca9b9eab669be1173f280d8243605f81a6acaa2822d6cfbc8512",
+      "afterConfigSha256": "96a11c2cf37bca9b9eab669be1173f280d8243605f81a6acaa2822d6cfbc8512"
+    },
+    {
+      "name": "referrals",
+      "id": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+      "before": "bun run --filter @sistemazero/referrals start",
+      "after": "bun packages/referrals/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "65b275e37df102db637734d076392ec7ea130c385be68be836b52a03c174a4c9",
+      "expectedConfigSha256": "e7d4230cba07341c3c65dc02801f6496173e0529493ba3a6a1bfee65b9159c80",
+      "afterConfigSha256": "e7d4230cba07341c3c65dc02801f6496173e0529493ba3a6a1bfee65b9159c80"
+    },
+    {
+      "name": "ai",
+      "id": "f8d45a72-17da-4c04-aef5-ffa2baf2e770",
+      "before": "bun run --filter @sistemazero/ai start",
+      "after": "bun packages/ai/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "aee9b9db62be2c2eec8ddf3b5a9b17769987a835cad2dcebf664f454b1722390",
+      "expectedConfigSha256": "e410c7aedb350a4da215ca7cfe51befa2aeab514adb1125bf9397cc0cc311c0a",
+      "afterConfigSha256": "e410c7aedb350a4da215ca7cfe51befa2aeab514adb1125bf9397cc0cc311c0a"
+    },
+    {
+      "name": "institutions",
+      "id": "3c791a84-6eff-49a1-b282-8953447eab9b",
+      "before": "bun run --filter @sistemazero/institutions start",
+      "after": "bun packages/institutions/src/index.ts",
+      "updatedFields": ["startCommand"],
+      "onlyStartCommandChanged": true,
+      "staged": null,
+      "beforeConfigSha256": "ad818ad0fda9c269634fa0fa2d5e1b5f353a5619a97dd8c47be28a259c1e43c5",
+      "expectedConfigSha256": "157455b04541e47fc97023efd830a4dc09abfc2f73e427ee3a8a2a63e7051173",
+      "afterConfigSha256": "157455b04541e47fc97023efd830a4dc09abfc2f73e427ee3a8a2a63e7051173"
+    }
+  ],
+  "environmentStagedBefore": null,
+  "environmentStagedAfter": null,
+  "latestDeploymentIdsUnchangedAllServices": 27,
+  "triggeredDeployments": 0,
+  "fieldsOutsideStartCommandChanged": 0,
+  "canonicalGuardChanges": 0,
+  "freshPinnedPlan": "Pending confirmation by canonical CI; no old plan reused.",
+  "snapshotNormalization": "Recursive object-key sort, arrays preserve order, SHA256 of UTF-8 JSON; configs exclude variable values.",
+  "globalDeploymentBefore": [
+    {
+      "id": "00b27b18-0587-460b-ba90-b6b24c423e45",
+      "name": "hub",
+      "deployment": {
+        "id": "df676acc-6754-4b41-ad26-893cf49db7b1",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "0c0ccb7c-53d7-4ab2-804f-66c904eac954",
+      "name": "escola",
+      "deployment": {
+        "id": "a2f8f9dc-d0c3-4550-97c4-ec1bb984defd",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+      "name": "catalog",
+      "deployment": {
+        "id": "098c2f89-2ed4-4ff7-bd4a-4eb036471408",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+      "name": "referrals",
+      "deployment": {
+        "id": "5a59de0c-0ab9-4ece-a81f-2091be68edd0",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+      "name": "payments",
+      "deployment": {
+        "id": "515e6b0f-aa47-468f-88e2-4ae56543089e",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "name": "api-gateway",
+      "deployment": {
+        "id": "3da35792-0a0d-47a2-b638-03da43d56d06",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+      "name": "fiscal",
+      "deployment": {
+        "id": "0aea9ee6-5396-4f7d-9bc3-216368e7fc64",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "3c791a84-6eff-49a1-b282-8953447eab9b",
+      "name": "institutions",
+      "deployment": {
+        "id": "0740ae4d-d33c-4f44-a60c-9500f59423ff",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "6c5d1cb9-3756-443a-a352-06068d34ca30",
+      "name": "Postgres",
+      "deployment": {
+        "id": "e78ed79a-6e20-4b5b-9b14-671224b1cb5d",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+      "name": "marketing",
+      "deployment": {
+        "id": "831d49a2-2703-4c64-9823-3f209dc08b02",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "name": "auth",
+      "deployment": {
+        "id": "abb5f083-cf5c-4b5d-9771-88855cb8ae26",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+      "name": "messaging",
+      "deployment": {
+        "id": "b436bf8e-3e42-4790-95b3-5593b18828ee",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "95f3752d-95f7-45ab-a52a-19aa126d77ab",
+      "name": "marketing-app",
+      "deployment": {
+        "id": "7f8ccf6c-ddde-4704-9260-6c84a771eba2",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9afe3810-715b-48a8-9772-108d576293b4",
+      "name": "helpdesk",
+      "deployment": {
+        "id": "7420ea2d-ac02-4c9e-9b4a-9ab25e7729e1",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9df05175-e77a-4843-934a-eaee66d412a3",
+      "name": "evolution-api",
+      "deployment": {
+        "id": "49e99efa-5f8f-4bfc-a3af-12d7c28f0030",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "name": "community",
+      "deployment": {
+        "id": "f78821ed-ba03-4ff8-aa42-a8c96baa94da",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd",
+      "name": "live-recorder",
+      "deployment": {
+        "id": "2991364c-fb75-4b50-bede-de7886f263b7",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+      "name": "funnel",
+      "deployment": {
+        "id": "570e9172-7eb5-42db-8f6b-783b0c3f64aa",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "a9c67d3c-9880-4707-bb16-22a5e7a52c30",
+      "name": "palco-gravacao",
+      "deployment": {
+        "id": "40beb63b-b4ec-41b7-a22e-8c5b798ad6b8",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+      "name": "members",
+      "deployment": {
+        "id": "6529779d-5924-4703-a70c-d45453cd3ff0",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "b17a9c56-af5d-47d6-b931-b68270c9fd16",
+      "name": "multiplayer",
+      "deployment": {
+        "id": "f8a10710-416d-4b3f-9db4-10653d560dd3",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "dfa706a7-bebf-44c8-96bb-1248ca685b4e",
+      "name": "helpdesk-app",
+      "deployment": {
+        "id": "e469c45c-fc3c-4c0c-a7a9-cc2a846dec46",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+      "name": "admin",
+      "deployment": {
+        "id": "d5186995-1577-449e-be58-d3ef5505947a",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "ee19a264-7708-471a-adf9-c9db1cfdb9a2",
+      "name": "arquipelago-api",
+      "deployment": {
+        "id": "9b120aca-a7d1-4b54-920d-a8481b1f29eb",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "f8d45a72-17da-4c04-aef5-ffa2baf2e770",
+      "name": "ai",
+      "deployment": {
+        "id": "dfa55d88-14b4-4374-a64a-b2ab049742a4",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "fc39f624-0adf-4e0d-bab0-0496b2791a79",
+      "name": "redis-multiplayer",
+      "deployment": {
+        "id": "cd86f0b2-a5f7-4319-912a-de1ab29c03e2",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "name": "community-kids",
+      "deployment": {
+        "id": "37bec621-6654-4c7d-a6ce-a5d9092b77f7",
+        "status": "SUCCESS"
+      }
+    }
+  ],
+  "globalDeploymentAfter": [
+    {
+      "id": "00b27b18-0587-460b-ba90-b6b24c423e45",
+      "name": "hub",
+      "deployment": {
+        "id": "df676acc-6754-4b41-ad26-893cf49db7b1",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "0c0ccb7c-53d7-4ab2-804f-66c904eac954",
+      "name": "escola",
+      "deployment": {
+        "id": "a2f8f9dc-d0c3-4550-97c4-ec1bb984defd",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+      "name": "catalog",
+      "deployment": {
+        "id": "098c2f89-2ed4-4ff7-bd4a-4eb036471408",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+      "name": "referrals",
+      "deployment": {
+        "id": "5a59de0c-0ab9-4ece-a81f-2091be68edd0",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+      "name": "payments",
+      "deployment": {
+        "id": "515e6b0f-aa47-468f-88e2-4ae56543089e",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "name": "api-gateway",
+      "deployment": {
+        "id": "3da35792-0a0d-47a2-b638-03da43d56d06",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+      "name": "fiscal",
+      "deployment": {
+        "id": "0aea9ee6-5396-4f7d-9bc3-216368e7fc64",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "3c791a84-6eff-49a1-b282-8953447eab9b",
+      "name": "institutions",
+      "deployment": {
+        "id": "0740ae4d-d33c-4f44-a60c-9500f59423ff",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "6c5d1cb9-3756-443a-a352-06068d34ca30",
+      "name": "Postgres",
+      "deployment": {
+        "id": "e78ed79a-6e20-4b5b-9b14-671224b1cb5d",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+      "name": "marketing",
+      "deployment": {
+        "id": "831d49a2-2703-4c64-9823-3f209dc08b02",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "name": "auth",
+      "deployment": {
+        "id": "abb5f083-cf5c-4b5d-9771-88855cb8ae26",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+      "name": "messaging",
+      "deployment": {
+        "id": "b436bf8e-3e42-4790-95b3-5593b18828ee",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "95f3752d-95f7-45ab-a52a-19aa126d77ab",
+      "name": "marketing-app",
+      "deployment": {
+        "id": "7f8ccf6c-ddde-4704-9260-6c84a771eba2",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9afe3810-715b-48a8-9772-108d576293b4",
+      "name": "helpdesk",
+      "deployment": {
+        "id": "7420ea2d-ac02-4c9e-9b4a-9ab25e7729e1",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9df05175-e77a-4843-934a-eaee66d412a3",
+      "name": "evolution-api",
+      "deployment": {
+        "id": "49e99efa-5f8f-4bfc-a3af-12d7c28f0030",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "name": "community",
+      "deployment": {
+        "id": "f78821ed-ba03-4ff8-aa42-a8c96baa94da",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd",
+      "name": "live-recorder",
+      "deployment": {
+        "id": "2991364c-fb75-4b50-bede-de7886f263b7",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+      "name": "funnel",
+      "deployment": {
+        "id": "570e9172-7eb5-42db-8f6b-783b0c3f64aa",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "a9c67d3c-9880-4707-bb16-22a5e7a52c30",
+      "name": "palco-gravacao",
+      "deployment": {
+        "id": "40beb63b-b4ec-41b7-a22e-8c5b798ad6b8",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+      "name": "members",
+      "deployment": {
+        "id": "6529779d-5924-4703-a70c-d45453cd3ff0",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "b17a9c56-af5d-47d6-b931-b68270c9fd16",
+      "name": "multiplayer",
+      "deployment": {
+        "id": "f8a10710-416d-4b3f-9db4-10653d560dd3",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "dfa706a7-bebf-44c8-96bb-1248ca685b4e",
+      "name": "helpdesk-app",
+      "deployment": {
+        "id": "e469c45c-fc3c-4c0c-a7a9-cc2a846dec46",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+      "name": "admin",
+      "deployment": {
+        "id": "d5186995-1577-449e-be58-d3ef5505947a",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "ee19a264-7708-471a-adf9-c9db1cfdb9a2",
+      "name": "arquipelago-api",
+      "deployment": {
+        "id": "9b120aca-a7d1-4b54-920d-a8481b1f29eb",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "f8d45a72-17da-4c04-aef5-ffa2baf2e770",
+      "name": "ai",
+      "deployment": {
+        "id": "dfa55d88-14b4-4374-a64a-b2ab049742a4",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "fc39f624-0adf-4e0d-bab0-0496b2791a79",
+      "name": "redis-multiplayer",
+      "deployment": {
+        "id": "cd86f0b2-a5f7-4319-912a-de1ab29c03e2",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "name": "community-kids",
+      "deployment": {
+        "id": "37bec621-6654-4c7d-a6ce-a5d9092b77f7",
+        "status": "SUCCESS"
+      }
+    }
+  ],
+  "latestDeploymentIdAndStatusPairsUnchanged": 27,
+  "postSnapshotCapturedAt": "2026-12-11T05:23:27.412Z"
+}
