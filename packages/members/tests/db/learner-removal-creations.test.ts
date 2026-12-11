@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { DrizzleCreationExportRepository } from '../../src/infrastructure/persistence/drizzle/creation-export.repository'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -74,6 +75,25 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
 
     // Repetir a mesma operação devolve o mesmo recibo.
     expect(await purge(account, profile, operationId)).toEqual(receipt)
+  }, 120_000)
+
+  test('recibo da exclusão apaga os marcadores de exportação e bloqueia uma gravação atrasada', async () => {
+    const account = randomUUID(),
+      profile = randomUUID(),
+      exports = new DrizzleCreationExportRepository(database.connection.db),
+      input = {
+        profileId: profile,
+        ferramenta: 'pinta' as const,
+        itemId: 'desenho-exportado',
+        formato: 'png' as const,
+        agora: at,
+      }
+    await exports.registrar(input)
+    const receipt = await purge(account, profile)
+    expect(receipt.deleted.creation_exports).toBe(1)
+    expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
+    await expect(exports.registrar(input)).rejects.toThrow()
+    expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
   }, 120_000)
 
   test('fonte das criações pausada (lote V2): o par termina e apaga o V1 também', async () => {

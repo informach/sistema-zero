@@ -22,6 +22,15 @@ A integração automática preservou a ação real de continuar e incorporou o v
 observado na conferência do Construtor. Focal DOM:71 testes/264 asserções,
 zero falhas em Construtor e LessonSections. Não qualifica os demais arquivos do lote.
 
+A qualificação5a70094149/48844582673 encontrou erros de tipos no enriquecimento do
+primeiro comentário do Mural, em hub-redact.ts (também observado por Kids no
+job150193366095). Reatribuir a resposta unknown destruía a prova de objeto/authorId;
+o helper genérico tampouco delimitava o objeto que transforma. Agora o helper exige
+objeto, lê o campo estreitado sem cast e os enriquecedores preservam esse objeto
+numa constante. Retirados casts locais; não foi acrescentada assertion ou supressão.
+Os29 testes/67 asserções de privacidade e comentários passaram. Tipos posteriores
+continuam necessários; nenhuma regra de visibilidade foi relaxada.
+
 A candidata privada recebeu F59 e a correção de contrato completo da exclusão
 própria no Auth. F60 passou SQL em330f006f8d. F61 e a limpeza de fixtures estão
 em qualificação e ainda não foram publicados.
