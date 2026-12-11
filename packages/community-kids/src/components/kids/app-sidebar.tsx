@@ -149,6 +149,7 @@ export function NavGroup({
    */
   ladrilho?: boolean
 }) {
+  const Icon = item.icon
   const dentro = isNavActive(pathname, item.href, navMatch(item))
   if (ladrilho)
     return (
