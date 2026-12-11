@@ -15,6 +15,11 @@ F50: navegação da resposta acoplada a seletores globais, reproduzida e corrigi
 com a ação real do player. Prova local66/237; prova nativa ampliada e ainda não executada.
 Detalhes em docs/qa/familia-faisca-navegacao-20261211.md. Não encerra a revisão dos56 arquivos.
 
+F51 corrige foco/Escape/rolagem da celebração com a primitiva compartilhada; F52 centraliza
+o polling dos dois menus. Recibos isolados verdes5a3636fc4e/48784803189 e
+ba021765bd/48785418235. As provas foram ampliadas para375/320px e imagens reais; próxima
+rodada também abre Apoios. Os56 arquivos continuam sujeitos à conferência completa.
+
 - [ ] packages/community-kids/src/app/(app)/como-fazer/page.tsx
 - [ ] packages/community-kids/src/app/(app)/criar/page.tsx
 - [ ] packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx

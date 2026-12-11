@@ -533,3 +533,51 @@ deb822 já assinada pelo keyring original e um diretório de partes vazio, prese
 arquivos dos fornecedores. Nenhuma validação de assinatura foi relaxada. Contratos locais:
 RED2 falhas; GREEN21 testes/476 asserções. A instalação real e os tipos globais aguardam
 a próxima execução completa; estes contratos locais não qualificam as suítes remotas.
+
+### Qualificação posterior e publicação recebida
+
+a3b5385ce6 passou no CI completo48772134761, tipos48772145780 e interfaces48772151735.
+O SQL adicional48772140288 falhou durante a preparação de25 revisões do teste histórico de
+Catalog. O caso agora mede a leitura separadamente do preparo real, sem aumentar seus5s:
+c8dffaa9cc/48779872497 aprovou todos os grupos SQL; Catalog67/340, duas leituras25,29ms.
+O CI completo desse checkpoint foi substituído/cancelado após indexar os quatro gates da
+correção seguinte. Não confundir esses recibos com qualificação global da HEAD atual.
+
+O CI oficial48767178001 publicou b4998a4700. Na leitura posterior,27 serviços SUCCESS e
+nenhuma operação pendente. Kids66b8fcf8 está nessa fonte. Reabertura do projeto próprio de QA
+confirmou13 itens, execução e indicador de salvamento após autosave normal; nenhum conteúdo
+editado. Medição em documento novo com cache normal:primeira513/568ms, reaberturas96/139,
+95/135,192/234ms (controles/execução), mediana96/139 versus91/133 do recibo3e9f. Conservadas
+a primeira abertura anterior2731/2224, as demais amostras e uma medida incompleta; não são
+p95, LCP/INP nem prova de causalidade. Recibo local staging-editor-after-b499.json.
+
+### F50 — resposta da Faísca simulava clique por classe CSS (corrigido, qualificação isolada)
+
+Composição com a ação real de LessonSections substitui a procura global de botões. Preserva
+salvamento, bloqueios e conclusão; mudança efetiva de seção fecha a resposta. Regressão
+local falhou antes e passou depois. Navegador cobre503, recuperação por Enter e trava final.
+Detalhes:docs/qa/familia-faisca-navegacao-20261211.md. Não publicado por esta revisão.
+
+### F51 — celebração sem foco modal/Escape (corrigido, qualificação isolada)
+
+Reutiliza useModalA11y e rolagem do conteúdo sem perder o topo. Elimina o link duplicado.
+e3f0b47871/48783293407 aprovou os três jobs, incluindo67/241 e84 estados+21 trilhas.
+O harness não copiava os posters reais do build; agora usa sync-assets.ts e exige decode
+da imagem.5a3636fc4e/48784803189 aprovou novamente navegador e dois tipos. Arte de celebração
+em staging respondeu200/image-webp,17258bytes e hash igual ao manifesto. Nada foi alterado
+no acervo remoto. Detalhes:docs/qa/familia-faisca-celebracao-20261211.md.
+
+### F52 — duas consultas periódicas de recados no Kids (corrigido, qualificação isolada)
+
+Menus desktop/móvel mantinham dois pollings mesmo com um escondido. KidsTeacherUnreadProvider
+centraliza a fonte por perfil/documento, oculta e encerra após mudança da sessão e não usa
+cache global entre pessoas. Regressão local esperava1 e recebeu2; conjunto69/253 passou
+após a correção. ba021765bd/48785418235 aprovou navegador e dois tipos; prova nativa conta
+um GET na montagem e um no refresh para ambos os selos. Detalhes:docs/qa/familia-recados-polling-20261211.md.
+
+F47:b2252414a4/48782323307 passou nos12jobs, oito tipos e SQL35/203. Comprador que saiu,
+dois adultos atuais, pausa e alertas após persistência estão conectados na branch isolada.
+Fila/inspeção nominal e avisos factuais de encerramento operacional continuam em implementação.
+F08/F17 e a concordância para exclusão/união de perfis continuam abertos e não publicados.
+A inspeção atual de Cloudflare e fluxos próprios da Família continuam sem login, conforme a
+orientação do usuário de prosseguir nas demais verificações. A revisão integral segue aberta.
