@@ -19,9 +19,9 @@ import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity
 import type { Logger } from '@sistemazero/core/logging'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { isSameOriginRequest } from '../lib/csrf'
 import { GUARDIAN_REVIEW_DOCUMENT_HEADER } from '../lib/guardian-review-document'
 import type { SessionUser } from '../lib/types'
+import { adminDocumentAuthority } from './admin-document-authority'
 import type { CallOpts, GatewayResponse } from './gateway'
 
 type Context = { params: Promise<{ id: string }> }
@@ -68,27 +68,12 @@ export function createGuardianReviewAdminHandlers(deps: Dependencies) {
         current.headers.set('cache-control', 'private, no-store')
         return current
       }
-      if (current.status !== 'active' || !TEAM_ADMIN_ROLES.some((role) => role === current.role))
+      const authority = adminDocumentAuthority(request, current, TEAM_ADMIN_ROLES)
+      if (!authority.ok) {
+        if (authority.reason === 'regular_required') return error('REGULAR_SESSION_REQUIRED', 403)
+        if (authority.reason === 'session_changed') return error('SESSION_CHANGED', 409)
         return error('FORBIDDEN', 403)
-      if (
-        !IdentityUuidSchema.safeParse(current.id).success ||
-        !IdentityUuidSchema.safeParse(current.regularSessionId).success
-      )
-        return error('REGULAR_SESSION_REQUIRED', 403)
-      if (request.headers.get(GUARDIAN_REVIEW_DOCUMENT_HEADER) !== current.regularSessionId)
-        return error('SESSION_CHANGED', 409)
-      if (
-        request.method !== 'GET' &&
-        !isSameOriginRequest({
-          secFetchSite: request.headers.get('sec-fetch-site'),
-          origin: request.headers.get('origin'),
-          host:
-            request.headers.get('x-forwarded-host') ??
-            request.headers.get('host') ??
-            new URL(request.url).host,
-        })
-      )
-        return error('FORBIDDEN', 403)
+      }
       request.signal.throwIfAborted()
       return await work()
     } catch (cause) {
@@ -107,6 +92,7 @@ export function createGuardianReviewAdminHandlers(deps: Dependencies) {
     const statuses: Record<string, number> = {
       UNAUTHORIZED: 401,
       FORBIDDEN: 403,
+      SESSION_CHANGED: 409,
       PARENT_REAUTH_REQUIRED: 403,
       PROFILE_NOT_FOUND: 404,
       FAMILY_STATE_CONFLICT: 409,
@@ -125,6 +111,7 @@ export function createGuardianReviewAdminHandlers(deps: Dependencies) {
   ) {
     const result = await deps.gateway(path, {
       ...options,
+      documentSessionId: request.headers.get(GUARDIAN_REVIEW_DOCUMENT_HEADER) ?? undefined,
       signal: request.signal,
       timeoutMs: 15000,
     })

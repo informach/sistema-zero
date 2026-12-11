@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Conferência nominal de reversão de junções (11/12/2026)
+
+- `/admin/juncoes` é do superadmin. Primeiro conferir par/run e motivo de disputa
+  ou recuperação; depois confirmar caso/nonce/hash explicitamente. A fonte Auth
+  revalida papel, sessão própria, autenticação recente e impedimento pessoal.
+- `admin-document-authority.ts` centraliza o documento da sessão e a origem.
+  `gatewayFetch` recebe documentSessionId para conservar o mesmo SID na saída,
+  inclusive depois do refresh. Esse campo não concede autoridade nem substitui JWT.
+- `use-admin-document-operation.ts` é compartilhado pela renovação operacional
+  e junções: aborto e instância da sessão descartam respostas tardias. Step-up não
+  repete decisão automaticamente. Confirmação incerta exige consulta do caso.
+
 ## Dificuldade dentro da faixa (09/12/2026)
 
 - `PedagogicalClassificationsEditor` é compartilhado pela ficha da atividade e pela aba Faixa e

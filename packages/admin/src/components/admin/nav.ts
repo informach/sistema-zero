@@ -1,4 +1,4 @@
-import { TEAM_ROLES } from '@sistemazero/core/identity'
+import { SUPERADMIN_ONLY, TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   BookOpen,
   Bot,
@@ -142,6 +142,12 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/admin/responsabilidades',
         icon: ShieldCheck,
         roles: ADMINISTRACAO,
+      },
+      {
+        label: 'Reversão de junções',
+        href: '/admin/juncoes',
+        icon: History,
+        roles: SUPERADMIN_ONLY,
       },
       {
         // Sistema Zero Escola (lote G): a equipe cria a escola, o contrato, as bibliotecas, as

@@ -188,7 +188,6 @@ function fakeRepository(log: string[]) {
       }
     },
     read: async () => view(),
-    readForStaff: async () => view(),
     candidates: async () => [],
     consent: async (
       _actor: unknown,

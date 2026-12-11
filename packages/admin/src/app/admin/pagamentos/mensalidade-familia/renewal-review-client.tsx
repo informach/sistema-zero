@@ -14,7 +14,7 @@ import { Card } from '@sistemazero/ui/card'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { z } from 'zod'
 import { AdminStepUpPanel } from '@/components/admin/session-step-up-panel'
-import { useRenewalOperation } from './use-renewal-operation'
+import { useAdminDocumentOperation } from '@/lib/use-admin-document-operation'
 
 const BASE = '/api/payments/mensalidade-familia/renovacoes'
 const ACTION_BUTTON_CLASS = 'h-auto min-h-11 max-w-full whitespace-normal py-2'
@@ -46,7 +46,7 @@ export function FamilyRenewalReviewClient({
     [cursor, setCursor] = useState<Cursor>(null),
     [previous, setPrevious] = useState<Cursor[]>([])
   const close = useCallback(() => setClosed(true), [])
-  const run = useRenewalOperation(documentSessionId, close)
+  const run = useAdminDocumentOperation(documentSessionId, close)
   const load = useCallback(() => {
     if (closed) return
     setLoading(true)
@@ -175,7 +175,7 @@ function RenewalInspection({
     retryAttempt = useRef<z.output<typeof RetryFamilyRenewalSchema> | null>(null),
     inFlight = useRef(false),
     id = useId()
-  const run = useRenewalOperation(documentSessionId, onSessionChange)
+  const run = useAdminDocumentOperation(documentSessionId, onSessionChange)
   useEffect(() => {
     if (!inspection) return
     const remaining = Date.parse(inspection.expiresAt) - Date.now()

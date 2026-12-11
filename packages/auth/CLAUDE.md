@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Reversão manual de junção (revisão Família, 11/12/2026)
+
+- Não aceitar staffId como autorização. `profile-merge-staff.repository.ts` exige
+  conta superadmin atual, senha e sessão própria regular, autenticação recente e
+  ausência de vínculo pessoal com ambos os perfis. Reutiliza as cercas da governança.
+- Caso preparado15min não amplia a janela factual2s. Reutilizar a MESMA instância
+  física entre hint/read e escrita, orçamento SQL e conferência pós-COMMIT.
+- Caso+fila gravam juntos. Confirmação repetida lê recibo/status e não retoma uma
+  nova falha. Compensação técnica automática continua pelo arrendamento do worker.
+- Auth0071 acrescenta casos com FK cascade do run; sem FK para conta do operador.
+  CHECKs de migrations geradas precisam de literais SQL e condições IS NOT NULL
+  explícitas; parâmetro interpolado gera `$1` inválido em DDL. Nunca editar o SQL
+  gerado para consertar: ajustar schema e regenerar antes de qualquer implantação.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.

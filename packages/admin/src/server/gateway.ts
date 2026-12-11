@@ -32,6 +32,8 @@ export interface CallOpts {
   signal?: AbortSignal
   /** Prova adicional do BFF; nunca substitui o JWT humano na borda. */
   signAsAdminBff?: boolean
+  /** A chamada sensível deve sair com a mesma família regular que apresentou o documento. */
+  documentSessionId?: string
 }
 
 /**
@@ -57,6 +59,20 @@ async function clientForwardHeaders(): Promise<Record<string, string>> {
 
 async function rawFetch(path: string, opts: CallOpts, access: string | null): Promise<Response> {
   opts.signal?.throwIfAborted()
+  if (opts.documentSessionId) {
+    let sid: unknown
+    try {
+      sid = access ? decodeJwt(access).sid : null
+    } catch {
+      sid = null
+    }
+    // Só compara a origem: o Gateway verifica a assinatura e o Auth relê a sessão própria.
+    if (sid !== opts.documentSessionId)
+      return Response.json(
+        { error: { code: 'SESSION_CHANGED', message: 'A sessão mudou. Reabra esta página.' } },
+        { status: 409, headers: { 'cache-control': 'private, no-store' } },
+      )
+  }
   const env = getEnv()
   const url = new URL(path, env.GATEWAY_URL)
   if (opts.query) {

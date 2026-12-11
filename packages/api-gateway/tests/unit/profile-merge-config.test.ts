@@ -48,7 +48,7 @@ test('só o superadmin desfaz uma junção pronta, com trilha', () => {
 })
 
 test('conferência nominal tem rotas explícitas privadas, limitadas e inacessíveis ao Kids', () => {
-  for (const [method, path, id] of [
+  const cases: ReadonlyArray<readonly ['POST' | 'GET', string, string]> = [
     [
       'POST',
       `/auth/admin/profile-merges/${runId}/revert-cases`,
@@ -59,7 +59,8 @@ test('conferência nominal tem rotas explícitas privadas, limitadas e inacessí
       `/auth/admin/profile-merges/${runId}/revert-cases/${profileId}`,
       'auth-admin-profile-merge-revert-read',
     ],
-  ]) {
+  ]
+  for (const [method, path, id] of cases) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect(route?.id).toBe(id)
     expect(route?.authorize?.roles).toEqual([...SUPERADMIN_ONLY])

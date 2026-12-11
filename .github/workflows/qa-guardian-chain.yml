@@ -80,6 +80,8 @@ jobs:
       - name: Borda privada da revisão no Admin e regressões de sessão
         run: >-
           bun --no-env-file test packages/admin/tests/guardian-review-handlers.test.ts
+          packages/admin/tests/profile-merge-revert-handlers.test.ts
+          packages/admin/tests/gateway-document-session.test.ts
           packages/admin/tests/session-claims.test.ts
           packages/admin/tests/session-refresh-race.test.ts
           packages/admin/tests/session-step-up-no-retry.test.ts
@@ -211,6 +213,8 @@ jobs:
           cd packages/familia
           bun --no-env-file test tests/profile-merge-screens.test.tsx
           node tests/profile-merge-browser.mjs
+      - name: Reversão excepcional, resposta perdida e sessão nominal no Admin
+        run: node packages/admin/tests/profile-merge-revert-browser.mjs
       - name: Inspeção e decisão da equipe
         run: node packages/admin/tests/guardian-review-browser.mjs
       - uses: actions/upload-artifact@v4

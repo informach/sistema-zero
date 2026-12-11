@@ -47,15 +47,17 @@ orquestra e acorda seu worker. Gateway/BFF/Admin preservam a identidade original
 - [ ] Integrar ao fechamento F17 e ao rollout conjunto, sem perder o restante da
   revisão, a transição histórica F08 ou a qualificação geral de staging.
 
-## Implementação candidata, ainda sem qualificação SQL
+## Implementação candidata e qualificação parcial
 
 Repositório de casos acrescentado; assinatura insegura por staffId removida. O
 serviço passa ator/comando e só acorda o trabalhador com estado atual reverting.
 Auth expõe preparo, consulta e confirmação pela sessão própria; Gateway tem rotas
 JWT explícitas. Testes reais adicionais cobrem replay concorrente, revogação,
 rebaixamento de papel, impedimento pessoal, escopo alterado, nonce, sessão e prazo.
-Focais Core/Auth/Gateway:25 testes99 asserções aprovados. SQL e tipos pendentes na
-nuvem. BFF/Admin, provas de janela física e qualificação ampla ainda obrigatórios.
+Focais atuais:58 testes367 asserções aprovados. SQL fb66187ad1/48875901031 chain
+passou17 testes112 asserções da junção; só tipos Gateway falhou numa tupla de teste,
+já corrigida. BFF/Admin implementados; provas de janela física e qualificação
+nativa/ampla no novo SHA ainda obrigatórias. Ver audit familia-reversao-nominal.
 Nada desta implementação privada foi implantado em staging.
 
 ## Preparo local em andamento

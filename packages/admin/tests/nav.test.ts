@@ -28,6 +28,18 @@ const item = (label: string) => {
   return found
 }
 
+test('reversão nominal fica visível e acessível somente ao superadmin', () => {
+  for (const role of ['superadmin', 'admin', 'staff', 'customer', 'professor']) {
+    const allowed = role === 'superadmin'
+    expect(canAccessSection(role, '/admin/juncoes')).toBe(allowed)
+    expect(
+      visibleGroups(role)
+        .flatMap((group) => group.items)
+        .some((entry) => entry.href === '/admin/juncoes'),
+    ).toBe(allowed)
+  }
+})
+
 test('revisão excepcional de responsáveis exige administração em toda a seção', () => {
   for (const role of ['superadmin', 'admin']) {
     expect(canAccessSection(role, '/admin/responsabilidades')).toBe(true)
@@ -70,7 +82,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
   test('os itens de cada parte, na ordem da proposta', () => {
     expect(NAV_GROUPS.map((g) => g.items.map((i) => i.label))).toEqual([
       ['Hoje', 'Caixa', 'Revisão da semana', 'Indicadores'],
-      ['Famílias', 'Revisão de responsáveis', 'Escolas'],
+      ['Famílias', 'Revisão de responsáveis', 'Reversão de junções', 'Escolas'],
       [
         'Publicação',
         'Faixas e trilhas',

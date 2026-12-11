@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import type { z } from 'zod'
 import { apiSend } from '@/lib/api'
 
-export function renewalReviewFailure(cause: unknown) {
+function adminDocumentFailure(cause: unknown) {
   return {
     code:
       cause && typeof cause === 'object' && 'code' in cause && typeof cause.code === 'string'
@@ -14,12 +14,12 @@ export function renewalReviewFailure(cause: unknown) {
     message:
       cause && typeof cause === 'object' && 'message' in cause && typeof cause.message === 'string'
         ? cause.message
-        : 'Não conseguimos conferir a renovação agora. Tente novamente.',
+        : 'Não conseguimos realizar esta conferência agora. Tente novamente.',
   }
 }
 
 /** Somente a instância da sessão que iniciou a chamada pode receber seus fatos ou recibo. */
-export function useRenewalOperation(documentSessionId: string, onSessionChange: () => void) {
+export function useAdminDocumentOperation(documentSessionId: string, onSessionChange: () => void) {
   const controller = useRef<AbortController | null>(null)
   const capture = useLearningRequestInstance(
     documentSessionId,
@@ -49,8 +49,12 @@ export function useRenewalOperation(documentSessionId: string, onSessionChange: 
         return { state: 'ready' as const, data: parsed.data }
       } catch (cause) {
         if (!active()) return null
-        const error = renewalReviewFailure(cause)
-        if (error.code === 'SESSION_CHANGED' || error.code === 'UNAUTHENTICATED') {
+        const error = adminDocumentFailure(cause)
+        if (
+          error.code === 'SESSION_CHANGED' ||
+          error.code === 'UNAUTHENTICATED' ||
+          error.code === 'UNAUTHORIZED'
+        ) {
           current.abort()
           onSessionChange()
           return null

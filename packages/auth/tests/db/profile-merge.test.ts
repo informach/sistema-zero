@@ -14,7 +14,10 @@ import {
 } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
-import { AccountRemovalRequiredError } from '../../src/domain/family/family.errors'
+import {
+  AccountRemovalRequiredError,
+  FamilyAuthorityUnavailableError,
+} from '../../src/domain/family/family.errors'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import {
   ProfileMergeBirthDateMismatchError,
@@ -902,6 +905,75 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       }),
     )
     expect(pgCode(rejected)).toBe('23514')
+    expect((await merges.readStaffRevert(operator, runId, review.caseId)).state).toBe('prepared')
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
+  test('prazo físico não reinicia entre leitura da equipe e transação de preparo', async () => {
+    const { runId } = await failedMerge(),
+      operator = await staffActor(),
+      at = new Date()
+    const repository = new DrizzleProfileMergeRepository(conn.db, () => at)
+    const options = conn.sql.options,
+      previous = options.debug
+    let begins = 0,
+      pausedAfterRead = false,
+      pausedBeforeWrite = false
+    options.debug = (_connection, query) => {
+      const text = query.trim().toLowerCase()
+      if (text.startsWith('begin')) {
+        begins++
+        if (begins === 2) {
+          pausedBeforeWrite = true
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1100)
+        }
+      }
+      if (text === 'commit' && begins === 1) {
+        pausedAfterRead = true
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1100)
+      }
+    }
+    try {
+      const rejected = await failure(
+        repository.prepareStaffRevert(operator, runId, prepareRevert(runId)),
+      )
+      expect([pausedAfterRead, pausedBeforeWrite]).toEqual([true, true])
+      expect(rejected).toBeInstanceOf(FamilyAuthorityUnavailableError)
+    } finally {
+      options.debug = previous
+    }
+    expect(
+      await conn.db
+        .select()
+        .from(profileMergeStaffCases)
+        .where(eq(profileMergeStaffCases.runId, runId)),
+    ).toHaveLength(0)
+    expect((await merges.readForStaff(runId)).state).toBe('failed')
+  })
+
+  test('consulta do caso recusa entrega depois de COMMIT físico tardio com relógio civil parado', async () => {
+    const { runId } = await failedMerge(),
+      operator = await staffActor()
+    const review = await merges.prepareStaffRevert(operator, runId, prepareRevert(runId)),
+      at = new Date()
+    const repository = new DrizzleProfileMergeRepository(conn.db, () => at),
+      options = conn.sql.options,
+      previous = options.debug
+    let delayed = false
+    options.debug = (_connection, query) => {
+      if (!delayed && query.trim().toLowerCase() === 'commit') {
+        delayed = true
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2100)
+      }
+    }
+    try {
+      expect(
+        await failure(repository.readStaffRevert(operator, runId, review.caseId)),
+      ).toBeInstanceOf(FamilyAuthorityUnavailableError)
+      expect(delayed).toBe(true)
+    } finally {
+      options.debug = previous
+    }
     expect((await merges.readStaffRevert(operator, runId, review.caseId)).state).toBe('prepared')
     expect((await merges.readForStaff(runId)).state).toBe('failed')
   })

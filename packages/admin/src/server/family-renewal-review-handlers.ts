@@ -11,11 +11,10 @@ import {
   RequestBodyTooLargeError,
   readJsonBodyWithLimit,
 } from '@sistemazero/core/http'
-import { IdentityUuidSchema, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import { z } from 'zod'
-import { isSameOriginRequest } from '../lib/csrf'
-import { GUARDIAN_REVIEW_DOCUMENT_HEADER } from '../lib/guardian-review-document'
 import type { SessionUser } from '../lib/types'
+import { adminDocumentAuthority } from './admin-document-authority'
 import type { CallOpts, GatewayResponse } from './gateway'
 
 type Dependencies = {
@@ -36,6 +35,7 @@ const invalid = () => fail('INVALID_INPUT', 'Conferência inválida.', 400)
 const refusal = z.object({ error: z.object({ code: z.string() }) })
 const errors: Record<string, { status: number; message: string }> = {
   UNAUTHENTICATED: { status: 401, message: 'Entre novamente com sua conta da equipe.' },
+  SESSION_CHANGED: { status: 409, message: 'A sessão mudou. Reabra esta página.' },
   FAMILY_OPERATIONS_FORBIDDEN: {
     status: 403,
     message: 'Sua conta atual não pode realizar esta conferência.',
@@ -67,26 +67,20 @@ export function createFamilyRenewalReviewAdminHandlers(deps: Dependencies) {
         return current
       }
       const roles = action === 'renewal-retry' ? TEAM_ADMIN_ROLES : TEAM_ROLES
-      if (current.status !== 'active' || !roles.some((role) => role === current.role))
-        return fail('FORBIDDEN', 'Sem permissão para esta operação.', 403)
-      if (
-        !IdentityUuidSchema.safeParse(current.id).success ||
-        !IdentityUuidSchema.safeParse(current.regularSessionId).success
-      )
-        return fail('UNAUTHENTICATED', 'Use sua sessão regular atual.', 401)
-      if (request.headers.get(GUARDIAN_REVIEW_DOCUMENT_HEADER) !== current.regularSessionId)
-        return fail('SESSION_CHANGED', 'A sessão mudou. Reabra esta página.', 409)
-      if (
-        !isSameOriginRequest({
-          secFetchSite: request.headers.get('sec-fetch-site'),
-          origin: request.headers.get('origin'),
-          host:
-            request.headers.get('x-forwarded-host') ??
-            request.headers.get('host') ??
-            new URL(request.url).host,
-        })
-      )
-        return fail('FORBIDDEN', 'Origem não permitida.', 403)
+      const authority = adminDocumentAuthority(request, current, roles)
+      if (!authority.ok) {
+        if (authority.reason === 'regular_required')
+          return fail('UNAUTHENTICATED', 'Use sua sessão regular atual.', 401)
+        if (authority.reason === 'session_changed')
+          return fail('SESSION_CHANGED', 'A sessão mudou. Reabra esta página.', 409)
+        return fail(
+          'FORBIDDEN',
+          authority.reason === 'origin'
+            ? 'Origem não permitida.'
+            : 'Sem permissão para esta operação.',
+          403,
+        )
+      }
       if (
         request.headers.has('content-encoding') ||
         !/^application\/json(?:;|$)/i.test(request.headers.get('content-type') ?? '')
@@ -96,6 +90,7 @@ export function createFamilyRenewalReviewAdminHandlers(deps: Dependencies) {
       const result = await deps.gateway(`/funnel/internal/family-renewal-reviews/${action}`, {
         method: 'POST',
         body: prepared.command,
+        documentSessionId: authority.actor.sessionId,
         signal: request.signal,
         timeoutMs: 7000,
       })

@@ -46,7 +46,6 @@ type Repository = Pick<
   | 'startFromTicket'
   | 'storePreview'
   | 'read'
-  | 'readForStaff'
   | 'candidates'
   | 'consent'
   | 'purpose'
