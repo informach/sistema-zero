@@ -1,0 +1,50 @@
+name: QA temporário — preparação e origem da sessão
+on:
+  push:
+    branches: ['qa/familia-staging-integracao-20261210']
+    paths:
+      - '.github/workflows/qa-familia-fixtures-20261210.yml'
+      - 'packages/institutions/tests/db/isolation.test.ts'
+      - 'packages/auth/tests/proposta/p1-02-course-native.test.ts'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: packages/institutions
+            command: bun --no-env-file test tests/db/isolation.test.ts -t 'semente abortada'
+          - package: packages/auth
+            command: bun --no-env-file test tests/proposta/p1-02-course-native.test.ts -t 'equipe estuda no Família'
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review_tests
+        ports: ['5432/tcp']
+        options: --health-cmd "pg_isready -U postgres -d marketing_review_tests" --health-interval 5s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Criar banco descartável institucional
+        run: docker exec ${{ job.services.postgres.id }} createdb -U postgres institutions_review_test
+      - name: Executar a reprodução sem provedores externos
+        working-directory: ${{ matrix.package }}
+        env:
+          INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/institutions_review_test
+          INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/marketing_review_tests
+          P102_TEST_REQUIRED: '1'
+        run: ${{ matrix.command }}

@@ -270,7 +270,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await connection?.close()
   })
 
-  beforeEach(async () => {
+  async function resetSeed(beforeCommit: () => void = () => {}) {
     await connection.sql`truncate institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
     // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
@@ -515,6 +515,25 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       seedB = escolaE2[B]
     if (!seedA || !seedB) throw new Error('As duas escolas precisam de sementes completas.')
     semente = { A: seedA, B: seedB }
+    beforeCommit()
+  }
+
+  beforeEach(() => resetSeed())
+
+  test('semente abortada conserva os dados e referências da preparação anterior', async () => {
+    const previous = { A, B }
+    const cause = new Error('preparação sintética interrompida')
+    expect(
+      await erroDe(() =>
+        resetSeed(() => {
+          throw cause
+        }),
+      ),
+    ).toBe(cause)
+    const rows = await connection.sql<{ id: string }[]>`
+      select id from institutions.institutions where id in (${previous.A}, ${previous.B})`
+    expect(rows.map((row) => row.id).sort()).toEqual([previous.A, previous.B].sort())
+    expect({ A, B }).toEqual(previous)
   })
 
   test('toda tabela do schema tem FORCE ROW LEVEL SECURITY e as duas políticas', async () => {
