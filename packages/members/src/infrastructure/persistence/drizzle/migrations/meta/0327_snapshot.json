@@ -1,5 +1,5 @@
 {
-  "id": "36d72a34-2bb7-4611-b134-b9d8cef4b71d",
+  "id": "9a8c22df-67d2-4a4b-8333-2178505a2cf6",
   "prevId": "07dee42b-1b97-42fc-8e93-f508167982ff",
   "version": "7",
   "dialect": "postgresql",
@@ -30460,6 +30460,13 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "family_dependency_probed_at": {
+          "name": "family_dependency_probed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'1970-01-01T00:00:00Z'::timestamptz"
         }
       },
       "indexes": {
@@ -30530,6 +30537,62 @@
           ],
           "isUnique": false,
           "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"family_dependent_until\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profile_allocations_dependency_probe_idx": {
+          "name": "profile_allocations_dependency_probe_idx",
+          "columns": [
+            {
+              "expression": "family_dependency_probed_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profile_allocations_source_dependency_probe_idx": {
+          "name": "profile_allocations_source_dependency_probe_idx",
+          "columns": [
+            {
+              "expression": "source_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "family_dependency_probed_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family'",
           "concurrently": false,
           "method": "btree",
           "with": {}

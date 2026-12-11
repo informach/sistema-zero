@@ -28,6 +28,7 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
+import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
@@ -64,6 +65,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       kind: GrantSource['kind'] = 'purchase',
       policy = PURCHASE_FULFILLMENT_POLICY,
       actions: AccessAction[] = ['read', 'start'],
+      capacity = 1,
     ) {
       const rights = new DrizzleAccessRightsRepository(db())
       const source = { kind, id: randomUUID(), version: 1 }
@@ -75,7 +77,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           source,
           state: 'confirmed',
           beneficiary,
-          profileCapacity: 1,
+          profileCapacity: capacity,
           grants: [
             {
               id: randomUUID(),
@@ -732,7 +734,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await read(capture(new Date(base - 1).toISOString()))).state).toBe('expired')
     })
 
-    test('o corte civil libera capacidade antes do worker e impede readmitir o mesmo titular', async () => {
+    test('só o fato atual encerra a linha vencida e libera capacidade antes do worker', async () => {
       const fixture = await seed(),
         first = randomUUID(),
         second = randomUUID()
@@ -753,14 +755,166 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         () => {},
         { cursor: null, limit: 20 },
       )
-      expect(sources.sources.find((row) => row.source.id === fixture.source.id)?.allocated).toBe(0)
+      expect(sources.sources.find((row) => row.source.id === fixture.source.id)?.allocated).toBe(1)
       const b = command(second)
       await current.service.allocate(b)
-      expect((await allocation(a.allocationId))?.state).toBe('active')
+      expect(await allocation(a.allocationId)).toMatchObject({
+        state: 'ended',
+        endsAt: clock(),
+        familyDependentUntil: new Date(due),
+      })
       expect((await allocation(b.allocationId))?.state).toBe('active')
       await expect(current.service.allocate(command(first))).rejects.toBeInstanceOf(
         FamilyDependentIneligibleError,
       )
+    })
+
+    test('DOB corrigido para elegível não libera a vaga só porque o corte salvo venceu', async () => {
+      const fixture = await seed(),
+        first = randomUUID(),
+        second = randomUUID(),
+        allocationId = randomUUID()
+      let until = new Date(base + 1000).toISOString()
+      const current = admission(fixture, { until: (id) => (id === first ? until : cutoff) })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId: first,
+      })
+      now = base + 2000
+      until = cutoff
+      await expect(
+        current.service.allocate({
+          operationId: randomUUID(),
+          allocationId: randomUUID(),
+          source: fixture.source,
+          profileId: second,
+        }),
+      ).rejects.toThrow('Todas as vagas')
+      expect((await allocation(allocationId))?.state).toBe('active')
+      const worker = new DrizzleFamilyDependencyReconciliationRepository(db())
+      expect(
+        await worker.reconcile(
+          fixture.source,
+          await current.dependency.prepareExisting(fixture.source),
+        ),
+      ).toBe(0)
+      expect(await allocation(allocationId)).toMatchObject({
+        state: 'active',
+        version: 2,
+        familyDependentUntil: new Date(cutoff),
+        familyDependencyProbedAt: clock(),
+      })
+    })
+
+    test('corte corrigido anterior à alocação fecha só aquela linha e não reabre após nova correção', async () => {
+      const fixture = await seed(),
+        first = randomUUID(),
+        allocationId = randomUUID()
+      let until = cutoff
+      const current = admission(fixture, { until: () => until })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId: first,
+      })
+      now = base + 2000
+      until = new Date(base - 1).toISOString()
+      const worker = new DrizzleFamilyDependencyReconciliationRepository(db())
+      expect(
+        await worker.reconcile(
+          fixture.source,
+          await current.dependency.prepareExisting(fixture.source),
+        ),
+      ).toBe(1)
+      const terminal = await allocation(allocationId)
+      expect(terminal).toMatchObject({
+        state: 'ended',
+        version: 2,
+        startsAt: new Date(base),
+        endsAt: clock(),
+        familyDependentUntil: new Date(until),
+      })
+      until = cutoff
+      expect(
+        await worker.reconcile(
+          fixture.source,
+          await current.dependency.prepareExisting(fixture.source),
+        ),
+      ).toBe(0)
+      expect(await allocation(allocationId)).toEqual(terminal)
+    })
+
+    test('CAS recusa candidato alterado depois da captura sem encerrar nem avançar o probe', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      let until = cutoff
+      const current = admission(fixture, { until: () => until })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      now = base + 2000
+      until = new Date(base - 1).toISOString()
+      const dependency = await current.dependency.prepareExisting(fixture.source)
+      await db()
+        .update(profileAllocations)
+        .set({ version: 2 })
+        .where(eq(profileAllocations.id, allocationId))
+      const before = await allocation(allocationId)
+      expect(
+        await new DrizzleFamilyDependencyReconciliationRepository(db()).reconcile(
+          fixture.source,
+          dependency,
+        ),
+      ).toBe(0)
+      expect(await allocation(allocationId)).toEqual(before)
+    })
+
+    test('probe durável limita o lote e permite avançar por fatos desconhecidos sem liberar capacidade', async () => {
+      const fixture = await seed('purchase', PURCHASE_FULFILLMENT_POLICY, ['read', 'start'], 30)
+      const rows = Array.from({ length: 30 }, () => ({
+        id: randomUUID(),
+        sourceKind: fixture.source.kind,
+        sourceId: fixture.source.id,
+        beneficiaryKind: 'family',
+        beneficiaryId: fixture.familyId,
+        profileId: randomUUID(),
+        version: 1,
+        state: 'active',
+        startsAt: clock(),
+      }))
+      await db().insert(profileAllocations).values(rows)
+      const current = admission(fixture, { unknown: true })
+      const dependency = await current.dependency.prepareExisting(fixture.source)
+      expect(dependency.reconciliationCandidates).toHaveLength(20)
+      const ids = new Set(
+        dependency.reconciliationCandidates.map((candidate) => candidate.allocationId),
+      )
+      const worker = new DrizzleFamilyDependencyReconciliationRepository(db())
+      expect(await worker.reconcile(fixture.source, dependency)).toBe(0)
+      const after = await db()
+        .select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, fixture.source.id))
+      expect(after.filter((row) => row.familyDependencyProbedAt.getTime() === now)).toHaveLength(20)
+      expect(
+        after.every(
+          (row) => row.state === 'active' && row.version === 1 && row.familyDependentUntil === null,
+        ),
+      ).toBe(true)
+      const next = await current.dependency.prepareExisting(fixture.source)
+      expect(next.reconciliationCandidates).toHaveLength(20)
+      expect(
+        next.reconciliationCandidates
+          .slice(0, 10)
+          .every((candidate) => !ids.has(candidate.allocationId)),
+      ).toBe(true)
     })
 
     test('a escolha parental usa a mesma prova privada antes de abrir a transação', async () => {

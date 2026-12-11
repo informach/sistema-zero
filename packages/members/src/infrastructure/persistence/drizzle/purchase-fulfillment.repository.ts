@@ -50,10 +50,14 @@ import {
   sourceKey,
 } from './access-source-ledger'
 import { accessSqlBudget } from './access-sql-budget'
+import {
+  reconcilePreparedFamilyDependencyOn,
+  reconcileFamilyDependencyOn,
+} from './family-dependency-reconciliation'
 import { lockPublishableActivityLibraries } from './activity-library.repository'
 import type { Database } from './db'
 import { requiresFamilyDependencyOn } from './family-dependency-source.reader'
-import { activeProfileAllocationAt, allocateProfileInSource } from './profile-allocation-state'
+import { activeProfileAllocation, allocateProfileInSource } from './profile-allocation-state'
 import {
   accessGrantSources,
   accessGrants,
@@ -581,6 +585,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
       }
       const allocationIds: string[] = []
+      await reconcilePreparedFamilyDependencyOn(tx, plan.source, dependency)
       if (command.generation === 1)
         for (const profileId of [...plan.preselected].sort()) {
           const allocationId = stableAccessId(
@@ -902,6 +907,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       await budget()
       const familyDependent = await requiresFamilyDependencyOn(tx, source, at())
       if (familyDependent && !dependency) throw new FamilyDependencyUnavailableError()
+      if (familyDependent && dependency) await reconcileFamilyDependencyOn(tx, current, dependency)
       const allocationIds: string[] = []
       await budget()
       const assigned = await tx
@@ -911,7 +917,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           and(
             eq(profileAllocations.sourceKind, source.kind),
             eq(profileAllocations.sourceId, source.id),
-            activeProfileAllocationAt(at()),
+            activeProfileAllocation(),
             inArray(profileAllocations.profileId, command.profileIds),
           ),
         )
@@ -921,12 +927,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         const existing = activeByProfile.get(profileId)
         if (existing) {
           if (familyDependent && dependency) {
-            const metadata = dependency.allocation(source, profileId, ownerId)
-            if (
-              existing.familyDependencyAgeVersion !== metadata.familyDependencyAgeVersion ||
-              existing.familyDependentUntil?.getTime() !== metadata.familyDependentUntil.getTime()
-            )
-              throw new FamilyDependencyUnavailableError()
+            dependency.allocation(source, profileId, ownerId)
           }
           allocationIds.push(existing.id)
           continue
@@ -960,7 +961,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           and(
             eq(profileAllocations.sourceKind, source.kind),
             eq(profileAllocations.sourceId, source.id),
-            activeProfileAllocationAt(at()),
+            activeProfileAllocation(),
           ),
         )
       const receipt = ProfileSelectionReceiptSchema.parse({

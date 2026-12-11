@@ -10,6 +10,7 @@ import type { AllocateAccessProfile } from '../../../domain/access-rights/source
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
 import { lockCurrentLegacySource } from './legacy-access-source-state'
+import { lockProfileAllocation } from './profile-allocation-lock'
 import {
   accessGrantSources,
   accessGrants,
@@ -17,12 +18,7 @@ import {
   profileReservationCancellations,
 } from './schema'
 
-/** Source then allocation: IDs remain global across different sources. */
-export async function lockProfileAllocation(tx: AccessSourceTransaction, allocationId: string) {
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`profile-allocation:${allocationId}`}, 0))`,
-  )
-}
+export { lockProfileAllocation } from './profile-allocation-lock'
 
 /** Caller owns its operation fence; the CAS preserves terminal allocation history. */
 export async function endProfileAllocation(
@@ -154,7 +150,7 @@ export async function allocateProfileInSource(
       and(
         eq(profileAllocations.sourceKind, source.kind),
         eq(profileAllocations.sourceId, source.id),
-        activeProfileAllocationAt(now),
+        activeProfileAllocation(),
       ),
     )
   if (allocations?.alreadyAssigned)
@@ -181,13 +177,7 @@ export async function allocateProfileInSource(
   return { validUntil }
 }
 
-/** Uma vaga que terminou civilmente não ocupa capacidade enquanto aguarda o worker. */
-export function activeProfileAllocationAt(now: Date) {
-  return and(
-    eq(profileAllocations.state, 'active'),
-    or(
-      isNull(profileAllocations.familyDependentUntil),
-      gt(profileAllocations.familyDependentUntil, now),
-    ),
-  )
+/** Only a physical, source-locked/CAS closure frees capacity; cached age never does. */
+export function activeProfileAllocation() {
+  return eq(profileAllocations.state, 'active')
 }

@@ -1,5 +1,41 @@
 # F08 — fatos financeiros correntes nos leitores (em andamento)
 
+## Capacidade/reconciliação candidata — ainda sem implantação
+
+9b8887d505 corrige somente a captura do profileId estreitado no callback do teste.
+Na árvore89852704, Members passou127 focais439 asserções e119 SQL589 asserções;
+o único gate restante era esse erro de tipos no teste. Não confundir com a nova
+etapa abaixo, que ainda precisa qualificação remota.
+
+Contagens agora usam linhas fisicamente active. A pré-leitura prepara no máximo
+20 candidatos adicionais e uma consulta Auth com no máximo100 perfis. A transação
+reconcilia uma vez, antes da contagem/seleção, sob fonte→alocação e CAS das versões.
+Ausente/desconhecido não libera vaga. Corte corrigido anterior à alocação fecha a
+linha com endsAt físico e marco civil separado; linha terminal não reabre. A
+seleção de perfis existentes valida o fato atual, sem tratar metadados antigos
+como autoridade. O helper de locks foi separado para evitar dependência circular.
+
+O probe só agenda trabalho durável; não é prova financeira. Epoch1970 significa
+não verificado. Índices parciais permitem selecionar lotes globais e por fonte.
+O ciclo existente usa lock de sessão e prepara HTTP fora das transações; inicia
+também no boot. Lote20 limita SQL por janela2s. O teste SQL novo cobre DOB
+corrigido, preservação terminal, CAS e progresso de20/30 fatos desconhecidos.
+41 testes118 asserções focais passaram; PostgreSQL/tipos ainda não executados
+para esta etapa.
+
+0327 não aplicada foi REGENERADA oficialmente a partir do journal0326 da geral0a,
+com backup integral emops/0327-before-probes-8985-20261211 e tag local anterior.
+Novo SQL SHA256:0ae988924f555b78697f66d2e0264893c4ecc8b6777551917a59222bddb9ae3d.
+when1797029860645, prevId confere0326, sem parâmetrosDDL. O hash8ec3 anterior foi
+substituído sem implantação. Sem mudança manual de SQL/snapshot/journal.
+
+ANTES de implantar: qualificar fluxo e plano de consultas; evitar revisitar toda
+a população conhecida a cada minuto. Planejar sinalização durável de DOB do Auth
+e priorização/consumo sem perda concorrente, conservando a checagem factual em
+cada uso. A continuidade ativa ainda precisa fato corrente antes do worker,
+sem se basear no cachedcut; preservar30/90 no marco civil original. Também faltam
+demos/recados/coleções/outros leitores e a ponte adulta histórica. F08 incompleto.
+
 ## Atualização da qualificação e do início nativo
 
 QA48892272868 emffea: o novo SQL pediu free_tool/Pinta, que a fixture de catálogo

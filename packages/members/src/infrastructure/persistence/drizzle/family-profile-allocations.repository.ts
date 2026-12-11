@@ -17,9 +17,10 @@ import type {
 } from '../../../domain/ports/family-profile-allocations.port'
 import { lockSource, replay, sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
+import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import type { Database } from './db'
 import {
-  activeProfileAllocationAt,
+  activeProfileAllocation,
   allocateProfileInSource,
   endProfileAllocation,
 } from './profile-allocation-state'
@@ -91,6 +92,7 @@ export class DrizzleFamilyProfileAllocationsRepository
       await budget(tx, window)
       await lockSource(tx, command.source)
       await budget(tx, window)
+      await reconcilePreparedFamilyDependencyOn(tx, command.source, dependency)
       await allocateProfileInSource(
         tx,
         {
@@ -220,7 +222,7 @@ export class DrizzleFamilyProfileAllocationsRepository
           .where(
             and(
               eq(profileAllocations.profileId, query.profileId),
-              activeProfileAllocationAt(window.assertCurrent()),
+              activeProfileAllocation(),
               eq(accessGrantSources.beneficiaryKind, 'family'),
               eq(accessGrantSources.beneficiaryId, window.familyId),
               query.cursor ? gt(profileAllocations.id, query.cursor) : undefined,

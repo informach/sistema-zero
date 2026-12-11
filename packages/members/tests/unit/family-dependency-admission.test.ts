@@ -27,6 +27,7 @@ function setup(required = true) {
   const admission = new FamilyDependencyAdmission({
     clock: () => new Date(now),
     sources: {
+      allocationCandidates: async () => [],
       requiresDependency: async (source) => {
         classified.push(source.id)
         return required

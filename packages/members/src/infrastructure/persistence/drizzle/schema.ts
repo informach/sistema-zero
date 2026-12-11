@@ -6157,6 +6157,10 @@ export const profileAllocations = members.table(
     familyDependentUntil: timestamp('family_dependent_until', { withTimezone: true }),
     /** Versão do nascimento no Auth que fundamentou o marco; não é autoridade parental. */
     familyDependencyAgeVersion: integer('family_dependency_age_version'),
+    /** Durable fair scheduling only; never a current Auth fact or permission to free capacity. */
+    familyDependencyProbedAt: timestamp('family_dependency_probed_at', { withTimezone: true })
+      .notNull()
+      .default(sql`'1970-01-01T00:00:00Z'::timestamptz`),
   },
   (t) => [
     foreignKey({
@@ -6196,6 +6200,16 @@ export const profileAllocations = members.table(
     index('profile_allocations_family_dependency_due_idx')
       .on(t.familyDependentUntil, t.id)
       .where(sql`${t.state} = 'active' and ${t.familyDependentUntil} is not null`),
+    index('profile_allocations_dependency_probe_idx')
+      .on(t.familyDependencyProbedAt, t.id)
+      .where(
+        sql`${t.state} = 'active' and ${t.sourceKind} = 'purchase' and ${t.beneficiaryKind} = 'family'`,
+      ),
+    index('profile_allocations_source_dependency_probe_idx')
+      .on(t.sourceKind, t.sourceId, t.familyDependencyProbedAt, t.id)
+      .where(
+        sql`${t.state} = 'active' and ${t.sourceKind} = 'purchase' and ${t.beneficiaryKind} = 'family'`,
+      ),
   ],
 )
 

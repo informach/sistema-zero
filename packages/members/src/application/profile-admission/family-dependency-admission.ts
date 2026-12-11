@@ -3,6 +3,7 @@ import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/c
 import { FamilyDependencyFactsRequestSchema } from '@sistemazero/core/family-continuity'
 import { FamilyDependencyUnavailableError } from '../../domain/access-rights/family-dependency.errors'
 import { PreparedFamilyDependency } from '../../domain/access-rights/prepared-family-dependency'
+import { FAMILY_DEPENDENCY_RECONCILIATION_BATCH } from '../../domain/access-rights/family-dependency-policy'
 import type {
   FamilyDependencyFactsReader,
   FamilyDependencySource,
@@ -30,6 +31,11 @@ export class FamilyDependencyAdmission {
     return this.capture(sourceInput, profileIds, inheritedWindow, (source, window) =>
       this.deps.sources.requiresDependency(source, window),
     )
+  }
+
+  /** Background reconciliation has no new beneficiary; only the bounded existing candidates. */
+  prepareExisting(source: FamilyDependencySource, window?: AuthorityWindowClock) {
+    return this.prepare(source, [], window)
   }
 
   /** Nova fonte do mesmo pedido: o plano comercial confiável ainda será revalidado sob trava. */
@@ -67,16 +73,29 @@ export class FamilyDependencyAdmission {
         clock: this.deps.clock,
         unavailable: () => new FamilyDependencyUnavailableError(),
       })
-    const request = FamilyDependencyFactsRequestSchema.parse({
-      purpose: 'family_dependency_facts_v1',
-      profileIds,
-      window: window.snapshot(),
-    })
+    const selected = profileIds.length
+      ? FamilyDependencyFactsRequestSchema.shape.profileIds.parse(profileIds)
+      : []
     window.current()
     const required = await requiredFor(source, window)
     window.current()
     if (!required) return new PreparedFamilyDependency(source, window, null)
+    const limit = Math.min(FAMILY_DEPENDENCY_RECONCILIATION_BATCH, 100 - selected.length)
+    const candidates = await this.deps.sources.allocationCandidates(source, window, limit)
+    window.current()
+    if (
+      candidates.length > limit ||
+      new Set(candidates.map((candidate) => candidate.allocationId)).size !== candidates.length
+    )
+      throw new FamilyDependencyUnavailableError()
+    const ids = [...new Set([...selected, ...candidates.map((candidate) => candidate.profileId)])]
+    if (ids.length === 0) return new PreparedFamilyDependency(source, window, null)
+    const request = FamilyDependencyFactsRequestSchema.parse({
+      purpose: 'family_dependency_facts_v1',
+      profileIds: ids,
+      window: window.snapshot(),
+    })
     const facts = await readFamilyDependencyFacts(this.deps.facts, request, window)
-    return new PreparedFamilyDependency(source, window, facts)
+    return new PreparedFamilyDependency(source, window, facts, candidates)
   }
 }

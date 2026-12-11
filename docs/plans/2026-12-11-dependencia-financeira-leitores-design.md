@@ -60,6 +60,33 @@ Chamadas de leitura encontradas:
 
 ## Capacidade sem consulta por filho
 
+Detalhamento de implementação da reconciliação:
+- Contar linhas fisicamente active; cachedcut nunca desconta capacidade sozinho.
+- Pré-leitura do source seleciona no máximo100 candidatos, com versões de fonte
+  e alocação, ordenados pelo último probe. O pedido Auth reúne candidatos e novos
+  perfis, com teto100 e uma consulta; quando o pedido já ocupa100 posições, a
+  reconciliação fica para o worker. Não abrir RPC depois de travar a fonte.
+- PreparedFamilyDependency retém candidatos imutáveis e fatos atuais separados
+  da regra de elegibilidade da NOVA vaga. Fato conhecido já vencido pode encerrar
+  a própria linha candidata, mas nunca admitir. Ausente/desconhecido não libera.
+- Sob fonte→alocação, conferir IDs/proprietário/sourceVersion/allocationVersion
+  e CAS. Atualizar metadados com correçãoDOB atual; se vencido, endsAt é o momento
+  físico e familyDependentUntil guarda o corte civil. Linha ended nunca reabre.
+- Acrescentar probeAt apenas para agendamento durável, jamais para autorização.
+  Valor inicial1970 significa não verificado, sem afirmar fato Auth. Índices
+  parciais globais e por fonte permitem lotes limitados sem ordenar100000 linhas.
+  Atualizar probeAt de fatos unknown sem liberar vagas evita inanição do restante;
+  falha de RPC não avança a fila. Só mudanças de metadados/estado incrementam a
+  versão comercial; o probe inalterado não cria conflito em todo uso.
+- Worker pega fontes com probes antigos em lotes e prepara os mesmos fatos fora
+  do SQL. Reutiliza o gravador/CAS; cada operação tem sua própria janela real2s.
+  Comparar versões novamente sob lock e marcar probe somente no commit. Não
+  usar memória como cursor durável. O fluxo síncrono usa o mesmo gravador antes
+  da contagem para liberar uma vaga vencida sem aguardar o próximo ciclo.
+- Continuidade consulta o marco civil delimitado pelo período real, preservando
+  o início original e sem inventar intervalo se DOB moveu o corte para antes dele.
+  A migração0327 não aplicada será regenerada oficialmente; não editar SQL/meta.
+
 O contrato aceita capacidade de até100000. Não buscar todos os fatos de todos os
 perfis a cada compra. Uma contagem conservadora de linhas fisicamente ativas pode
 ocupar temporariamente vagas, mas nunca vender além do teto. Só descontar corte

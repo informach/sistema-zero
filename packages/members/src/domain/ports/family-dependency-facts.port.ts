@@ -11,8 +11,21 @@ export interface FamilyDependencyFactsReader {
 }
 
 export type FamilyDependencySource = Pick<GrantSource, 'kind' | 'id'>
+export type FamilyDependencyAllocationCandidate = Readonly<{
+  allocationId: string
+  allocationVersion: number
+  sourceVersion: number
+  profileId: string
+  familyId: string
+  startsAt: string
+}>
 
 /** Pré-leitura sem travas comerciais. A escrita deve conferir novamente a fonte real. */
 export interface FamilyDependencySourceReader {
   requiresDependency(source: FamilyDependencySource, window: AuthorityWindowClock): Promise<boolean>
+  allocationCandidates(
+    source: FamilyDependencySource,
+    window: AuthorityWindowClock,
+    limit: number,
+  ): Promise<readonly FamilyDependencyAllocationCandidate[]>
 }

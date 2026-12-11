@@ -22,6 +22,7 @@ import {
   replay,
 } from './access-source-ledger'
 import { accessSqlBudget } from './access-sql-budget'
+import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import type { Database } from './db'
 import {
   allocateProfileInSource,
@@ -86,6 +87,7 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
         await budget()
         const now = dependency?.assertCurrent() ?? this.clock()
         currentWindow(startedAt, now)
+        await reconcilePreparedFamilyDependencyOn(tx, command.source, dependency)
         const allocation = await allocateProfileInSource(
           tx,
           {

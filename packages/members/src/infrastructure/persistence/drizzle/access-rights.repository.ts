@@ -39,11 +39,12 @@ import {
   sourceKey,
 } from './access-source-ledger'
 import { accessSqlBudget, setAccessSqlBudget } from './access-sql-budget'
+import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import type { Database } from './db'
 import { familyDependentSourcePredicate } from './family-dependency-state'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import {
-  activeProfileAllocationAt,
+  activeProfileAllocation,
   allocateProfileInSource,
   endProfileAllocation,
 } from './profile-allocation-state'
@@ -92,6 +93,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
       await budget()
       await lockSource(tx, command.source)
       await budget()
+      await reconcilePreparedFamilyDependencyOn(tx, command.source, dependency)
       await allocateProfileInSource(
         tx,
         command,
@@ -294,7 +296,7 @@ export async function applyAccessSourceInTransaction(
       and(
         eq(profileAllocations.sourceKind, command.source.kind),
         eq(profileAllocations.sourceId, command.source.id),
-        activeProfileAllocationAt(now),
+        activeProfileAllocation(),
       ),
     )
   if (
