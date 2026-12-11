@@ -27,6 +27,12 @@ export const INVENTOR_COPY = {
       braces: 'o que fica dentro do bloco, como o encaixe do “se”.',
     },
   },
+  fichas: {
+    categoria: '📦 Fichas e coleções',
+    tabela: (nome: string) => `A coleção ${nome}, uma ficha por linha`,
+    mudou: 'O que acendeu mudou; o resto ficou igual.',
+    igual: 'Nada mudou desde a leitura anterior.',
+  },
   mural: {
     comoJogar: 'Como jogar',
     comoJogarNota: 'Quem nunca viu o jogo precisa conseguir jogar só com isto.',

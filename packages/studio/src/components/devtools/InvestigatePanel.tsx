@@ -1,4 +1,4 @@
-import { type JSX, useMemo } from 'react'
+import { Fragment, type JSX, useMemo } from 'react'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { IconPause, IconPlay, IconRefresh } from '#ui'
@@ -18,6 +18,7 @@ import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioTutor } from '../../studio/tutor'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { blockAtScriptLine, blockLabel, declarationLine } from './investigateBlocks'
 import { INVESTIGATE_COPY } from './investigateCopy'
 import { pythonDeclarationLine } from './pythonInvestigation'
@@ -60,6 +61,8 @@ export function InvestigatePanel(): JSX.Element {
   const investigating = useUIStore((s) => s.investigating)
   // O Construtor: os "Valores do jogo", com o valor do começo ao lado do de agora.
   const construtor = useStudioConfig().construtor && !python
+  // O Inventor: a lista de fichas vira tabela, com o que mudou aceso (prancha F2).
+  const inventor = useStudioConfig().inventor && !python
   // Ligar esquece a janela anterior: a nova começa limpa.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `investigating` é o GATILHO da janela nova
   const investigation = useMemo(() => investigationWindowFor(ui), [ui, investigating])
@@ -164,6 +167,7 @@ export function InvestigatePanel(): JSX.Element {
         values={reading.values}
         frame={reading.frame}
         starts={construtor ? reading.starts : null}
+        tabela={inventor}
       />
     )
   } else if (reading.paused) {
@@ -208,6 +212,7 @@ export function InvestigatePanel(): JSX.Element {
         values={reading.values}
         frame={reading.frame}
         starts={construtor ? reading.starts : null}
+        tabela={inventor}
       />
     )
   } else {
@@ -246,6 +251,7 @@ export function InvestigatePanel(): JSX.Element {
         values={reading.values}
         frame={reading.frame}
         starts={construtor ? reading.starts : null}
+        tabela={inventor}
       />
     )
   }
@@ -330,6 +336,7 @@ function ValuesCard({
   values,
   frame,
   starts = null,
+  tabela = false,
 }: {
   t: Translator
   python: boolean
@@ -337,6 +344,8 @@ function ValuesCard({
   frame: number | null
   /** O valor do começo de cada um (Construtor); sem ele, só o de agora. */
   starts?: Readonly<Record<string, string>> | null
+  /** A lista de fichas em tabela, com o que mudou aceso (Inventor). */
+  tabela?: boolean
 }): JSX.Element {
   const construtor = starts !== null
   const blocks = useBlockFinder(python)
@@ -358,37 +367,91 @@ function ValuesCard({
       {values.map((value) => {
         const target = blocks.forName(value.name)
         return (
-          <div
-            key={value.name}
-            className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] items-center gap-2.5 border-t border-sz-border py-1.5"
-          >
-            <span className="font-mono text-sm font-bold">{value.name}</span>
-            <span className="font-mono text-sm">
-              {value.text}
-              {starts?.[value.name] !== undefined ? (
-                <span className="ml-1.5 text-xs text-sz-fg-soft">
-                  {t('inv.startsAt', { value: starts[value.name] ?? '' })}
-                </span>
-              ) : null}
-              {value.changed ? (
-                <span className="sz-pro-badge sz-pro-badge--quiet ml-1.5">{t('inv.changed')}</span>
-              ) : null}
-            </span>
-            {target ? (
-              <button
-                type="button"
-                className="sz-pro-btn sz-pro-btn--sm"
-                onClick={() => blocks.reveal(target)}
-              >
-                {t('inv.showBlock')}
-              </button>
-            ) : (
-              <span />
-            )}
-          </div>
+          <Fragment key={value.name}>
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] items-center gap-2.5 border-t border-sz-border py-1.5">
+              <span className="font-mono text-sm font-bold">{value.name}</span>
+              <span className="font-mono text-sm">
+                {value.text}
+                {starts?.[value.name] !== undefined ? (
+                  <span className="ml-1.5 text-xs text-sz-fg-soft">
+                    {t('inv.startsAt', { value: starts[value.name] ?? '' })}
+                  </span>
+                ) : null}
+                {value.changed ? (
+                  <span className="sz-pro-badge sz-pro-badge--quiet ml-1.5">
+                    {t('inv.changed')}
+                  </span>
+                ) : null}
+              </span>
+              {target ? (
+                <button
+                  type="button"
+                  className="sz-pro-btn sz-pro-btn--sm"
+                  onClick={() => blocks.reveal(target)}
+                >
+                  {t('inv.showBlock')}
+                </button>
+              ) : (
+                <span />
+              )}
+            </div>
+            {tabela && value.rows ? <TabelaDaColecao value={value} /> : null}
+          </Fragment>
         )
       })}
     </article>
+  )
+}
+
+/**
+ * A coleção de fichas em tabela (o Inventor, prancha F2): uma linha por item e uma coluna por
+ * campo. A célula que mudou desde a leitura anterior diferente acende; o resto ficou igual.
+ */
+function TabelaDaColecao({ value }: { value: InvestigationValue }): JSX.Element | null {
+  const rows = value.rows
+  if (!rows) return null
+  const antes = value.rowsBefore
+  const mudou = (i: number, c: number) =>
+    antes !== undefined &&
+    antes.cols[c] === rows.cols[c] &&
+    (antes.items[i]?.[c] ?? null) !== rows.items[i]?.[c]
+  const algumMudou = rows.items.some((row, i) => row.some((_, c) => mudou(i, c)))
+  return (
+    <div className="pb-2" data-sz-inventor-colecao="">
+      <table className="w-full border-collapse font-mono text-xs">
+        <caption className="sr-only">{INVENTOR_COPY.fichas.tabela(value.name)}</caption>
+        <thead>
+          <tr>
+            <th className="px-1 text-left text-sz-fg-soft">#</th>
+            {rows.cols.map((col) => (
+              <th key={col} className="px-1 text-left text-sz-fg-soft">
+                {col}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.items.map((row, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a posição na lista É o item
+            <tr key={i}>
+              <td className="px-1 text-sz-fg-soft">{i + 1}</td>
+              {row.map((cell, c) => (
+                <td
+                  key={rows.cols[c]}
+                  className={mudou(i, c) ? 'rounded bg-sz-accent/20 px-1 font-bold' : 'px-1'}
+                  data-mudou={mudou(i, c) ? '' : undefined}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="m-0 mt-1 text-xs text-sz-fg-soft">
+        {algumMudou ? INVENTOR_COPY.fichas.mudou : INVENTOR_COPY.fichas.igual}
+      </p>
+    </div>
   )
 }
 

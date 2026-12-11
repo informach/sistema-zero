@@ -39,7 +39,9 @@ import { createCheckScope, instrumentCheckScript } from '../check/instrumentChec
 import { investigationWindowFor, perfWindowFor } from '../state/devtools'
 import {
   DEVTOOLS_COMMAND_MESSAGE,
+  DEVTOOLS_MAX_COLS,
   DEVTOOLS_MAX_PATH,
+  DEVTOOLS_MAX_ROWS,
   DEVTOOLS_MAX_VALUES,
   DEVTOOLS_PERF_MESSAGE,
   DEVTOOLS_PERF_SLICE_MS,
@@ -288,6 +290,31 @@ export function buildDevtoolsBridgeRuntime(
     }
     return null;
   }
+  // Uma lista de fichas vira tabela (o Inventor, prancha F2): até 6 itens e 4 campos simples.
+  function rows(value) {
+    if (!Array.isArray(value) || value.length === 0) return null;
+    var cols = [], items = [], i, c;
+    for (i = 0; i < value.length && i < ${DEVTOOLS_MAX_ROWS}; i++) {
+      var item = value[i];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+      var keys = Object.keys(item);
+      for (c = 0; c < keys.length && cols.length < ${DEVTOOLS_MAX_COLS}; c++) {
+        var kind = typeof item[keys[c]];
+        if ((kind === 'number' || kind === 'string' || kind === 'boolean') && cols.indexOf(keys[c]) < 0) cols.push(keys[c]);
+      }
+    }
+    if (cols.length === 0) return null;
+    for (i = 0; i < value.length && i < ${DEVTOOLS_MAX_ROWS}; i++) {
+      var row = [];
+      for (c = 0; c < cols.length; c++) {
+        var cell = null;
+        try { cell = text(value[i][cols[c]]); } catch (error) {}
+        row.push(String(cell === null ? '' : cell).slice(0, 24));
+      }
+      items.push(row);
+    }
+    return { cols: cols.map(function (col) { return String(col).slice(0, 30); }), items: items };
+  }
   function values() {
     var reader = globalThis[scope], out = [];
     if (!reader || typeof reader.names !== 'function') return out;
@@ -298,7 +325,12 @@ export function buildDevtoolsBridgeRuntime(
       if (!found) continue;
       var shown = null;
       try { shown = text(found.v); } catch (error) {}
-      if (shown) out.push({ name: String(names[i]).slice(0, 60), text: shown.slice(0, 80) });
+      if (!shown) continue;
+      var reading = { name: String(names[i]).slice(0, 60), text: shown.slice(0, 80) };
+      var table = null;
+      try { table = rows(found.v); } catch (error) {}
+      if (table) reading.rows = table;
+      out.push(reading);
     }
     return out;
   }

@@ -47,6 +47,7 @@ import {
   attachSpriteThumbWatcher,
   refreshSpriteThumbs,
 } from '../../blockly/fields/FieldSpritePicker'
+import { comFichasDoInventor } from '../../blockly/inventorToolbox'
 import { jsonStringify } from '../../blockly/jsonPlainCopy'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
 import { attachLockIcons } from '../../blockly/lockIcon'
@@ -103,6 +104,7 @@ import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
@@ -537,6 +539,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // Perfil de aprendizado: o professor fixa o nível (config); o aluno pode
   // revelar o avançado (settings), se o professor permitir.
   const studioConfig = useStudioConfig()
+  const inventor = studioConfig.inventor
   // O editor no jeito da faixa Faísca e as palavras do Explorador: fixados na montagem do editor
   // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
   const faiscaRef = useRef(studioConfig.faisca)
@@ -624,7 +627,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
           ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
           : e.blockly.toolboxCategory,
       )
-    const core = buildCoreToolbox(extras, profile, ids)
+    const comum = buildCoreToolbox(extras, profile, ids)
+    // O Inventor chama os objetos de "Fichas e coleções" (prancha F2); os blocos são os mesmos.
+    const core = inventor ? comFichasDoInventor(comum, INVENTOR_COPY.fichas.categoria) : comum
     if (!offersMoreBlocks) return core
     return {
       ...core,
@@ -633,7 +638,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         { kind: MORE_BLOCKS_KIND, text: t('blocks.moreBlocks') },
       ] as typeof core.contents,
     }
-  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech])
+  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech, inventor])
   const toolbox = faiscaPalette ?? regularToolbox
   initialToolboxRef.current ??= toolbox
 
