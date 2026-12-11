@@ -57,6 +57,7 @@ jobs:
           packages/core/tests/guardian-review.test.ts
           packages/core/tests/guardian-governance.test.ts
           packages/core/tests/guardian-action-consent.test.ts
+          packages/core/tests/account-session-authentication.test.ts
           packages/core/tests/profile-merge.test.ts packages/auth/tests/unit/profile-merge.service.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
       - name: Coortes e regressões do trabalhador da junção com sessões reais

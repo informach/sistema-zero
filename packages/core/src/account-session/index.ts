@@ -14,6 +14,8 @@ export const OwnRegularSessionRequestSchema = z
   .strictObject({
     purpose: z.literal('own_regular_session'),
     actor: z.strictObject({ userId: IdentityUuidSchema, sessionId: IdentityUuidSchema }).readonly(),
+    /** Fatos adicionais somente no protocolo solicitado; não altera respostas de leitores antigos. */
+    includeAuthentication: z.literal(true).optional(),
   })
   .readonly()
 export type OwnRegularSessionRequest = z.infer<typeof OwnRegularSessionRequestSchema>
@@ -24,6 +26,13 @@ export const ResolvedOwnRegularSessionSchema = z
     accountId: IdentityUuidSchema,
     role: z.enum(USER_ROLES),
     userVersion: z.number().int().min(0).max(2147483647),
+    authentication: z
+      .strictObject({
+        authenticatedAt: InstantSchema.nullable(),
+        passwordSet: z.boolean(),
+      })
+      .readonly()
+      .optional(),
     checkedAt: InstantSchema,
     validUntil: InstantSchema,
   })
@@ -34,6 +43,16 @@ export const ResolvedOwnRegularSessionSchema = z
       ctx.addIssue({
         code: 'custom',
         message: 'Identidade ou janela da sessão regular inconsistente.',
+      })
+    if (
+      (proof.request.includeAuthentication === true) !== (proof.authentication !== undefined) ||
+      (proof.authentication?.authenticatedAt !== null &&
+        proof.authentication?.authenticatedAt !== undefined &&
+        Date.parse(proof.authentication.authenticatedAt) > start)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Fatos de autenticação fora do pedido ou do instante conferido.',
       })
   })
 export const OwnRegularSessionScopeSchema = z
