@@ -4350,6 +4350,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
             samples,
           }),
         )
+        expect(samples.every((sample) => sample.ownershipQueries <= 1)).toBe(true)
       }
     },
     60_000,
