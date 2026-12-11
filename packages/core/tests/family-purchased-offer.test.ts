@@ -14,7 +14,7 @@ const acceptedAt = '2026-11-29T12:01:00.000Z'
 const expiresAt = '2026-11-29T12:15:00.000Z'
 
 test('a base familiar reconhece o catálogo integral e preserva a entrega histórica', () => {
-  const base = component().delivery
+  const base = PurchasedOfferComponentSchema.parse(component()).delivery
   expect(isFamilyBaseDelivery(base)).toBe(true)
   expect(
     isFamilyBaseDelivery({
