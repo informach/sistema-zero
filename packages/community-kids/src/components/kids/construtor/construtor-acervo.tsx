@@ -31,18 +31,41 @@ export function quandoFoi(iso: string, agora = new Date()): string {
   return data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })
 }
 
+/** O formato de cada criação no acervo do Inventor (o guia: reconhecer diferenças entre formatos). */
+const FORMATO: Record<CreativeToolId, string> = {
+  'estudio-completo': 'Projeto do Estúdio',
+  pinta: 'Desenho do Pinta',
+  molda: 'Modelo do Molda',
+  pensa: 'Quadro do Pensa',
+}
+
+/** "ontem às 19h40": o dia como no Construtor e a hora, para achar a versão certa (Inventor). */
+export function quandoComHora(iso: string, agora = new Date()): string {
+  const dia = quandoFoi(iso, agora)
+  const data = new Date(iso)
+  if (!dia || Number.isNaN(data.getTime())) return dia
+  const hora = `${data.getHours()}h${String(data.getMinutes()).padStart(2, '0')}`
+  return `${dia} às ${hora}`
+}
+
 /**
  * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): tudo o que a criança criou
  * numa lista só, com a ferramenta, o nome, quando mudou e o Abrir; os filtros por ferramenta no alto.
  * Fiel aos dados: hoje o acervo só sabe que a criação é editável (publicado e imagem exportada não
  * vêm no índice), então o selo é "Editável".
+ *
+ * O Inventor (prancha P9 da proposta dele) vê também o formato de cada criação ("Projeto do
+ * Estúdio · editável") e quando ela mudou com a hora. O tamanho e as imagens exportadas ainda não
+ * vêm no índice do acervo (ver o README da implantação).
  */
 export function ConstrutorAcervo({
   criacoes,
   completo,
+  inventor = false,
 }: {
   criacoes: readonly HomeCreation[]
   completo: boolean
+  inventor?: boolean
 }) {
   const [filtro, setFiltro] = useState<CreativeToolId | 'tudo'>('tudo')
   const ferramentas = new Set(criacoes.flatMap((criacao) => (criacao.tool ? [criacao.tool] : [])))
@@ -85,7 +108,9 @@ export function ConstrutorAcervo({
             const ferramenta = criacao.tool ? FAISCA_FERRAMENTA[criacao.tool] : null
             const Icone = ferramenta?.Icone ?? Blocks
             const cor = FAISCA_COR[ferramenta?.parte ?? 'criar'].cor
-            const quando = quandoFoi(criacao.updatedAt)
+            const quando = inventor
+              ? quandoComHora(criacao.updatedAt)
+              : quandoFoi(criacao.updatedAt)
             return (
               <li
                 key={`${criacao.href}|${criacao.title}`}
@@ -109,7 +134,9 @@ export function ConstrutorAcervo({
                 <span className="flex min-w-0 flex-1 flex-col">
                   <b className="truncate font-black">{criacao.title}</b>
                   <span className="font-bold text-(--sz-ink-muted) text-sm">
-                    {ferramenta?.nome ?? 'Criação'}
+                    {inventor && criacao.tool
+                      ? `${FORMATO[criacao.tool]} · editável`
+                      : (ferramenta?.nome ?? 'Criação')}
                     {quando ? ` · ${quando}` : ''}
                   </span>
                 </span>
@@ -119,7 +146,7 @@ export function ConstrutorAcervo({
                 <Link
                   href={criacao.href}
                   prefetch={false}
-                  className="fx-botao fx-botao--co fx-botao--branco min-h-11 shrink-0 px-4 text-base"
+                  className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--branco min-h-11 shrink-0 px-4 text-base`}
                   aria-label={`Abrir ${criacao.title}`}
                 >
                   Abrir

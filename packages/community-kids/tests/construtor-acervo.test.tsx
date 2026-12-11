@@ -1,6 +1,10 @@
 import { afterEach, expect, test } from 'bun:test'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import { ConstrutorAcervo, quandoFoi } from '../src/components/kids/construtor/construtor-acervo'
+import {
+  ConstrutorAcervo,
+  quandoComHora,
+  quandoFoi,
+} from '../src/components/kids/construtor/construtor-acervo'
 import { readCreationArchive } from '../src/lib/home-data-read'
 
 afterEach(cleanup)
@@ -70,4 +74,25 @@ test('o leitor junta as ferramentas da mais nova para a mais antiga', async () =
   expect(acervo.items.map((item) => item.title)).toEqual(['desenho', 'ponte', 'jogo'])
   expect(acervo.items.find((item) => item.title === 'ponte')?.href).toBe('/criar#acervo')
   expect(acervo.complete).toBe(true)
+})
+
+test('Inventor: o formato de cada criação e quando mudou com a hora', () => {
+  const agora = new Date(2026, 11, 11, 15)
+  expect(quandoComHora(new Date(2026, 11, 10, 19, 40).toISOString(), agora)).toBe('ontem às 19h40')
+  expect(quandoComHora('não é data', agora)).toBe('')
+  const view = render(
+    <ConstrutorAcervo
+      completo
+      inventor
+      criacoes={[
+        criacao('Estação Órbita', 'estudio-completo', '2026-12-11T10:00:00Z'),
+        criacao('Plano', 'pensa', '2026-12-10T10:00:00Z'),
+      ]}
+    />,
+  )
+  expect(view.getByText(/Projeto do Estúdio · editável/)).toBeTruthy()
+  expect(view.getByText(/Quadro do Pensa · editável/)).toBeTruthy()
+  expect(
+    view.getByRole('link', { name: 'Abrir Estação Órbita' }).className.includes('fx-botao--in'),
+  ).toBe(true)
 })
