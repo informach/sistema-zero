@@ -43,6 +43,7 @@ import {
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import { familyRiderReviewGatewayRoutes } from './src/infrastructure/config/family-rider-review-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
+import { guardianReviewGatewayRoutes } from './src/infrastructure/config/guardian-review-routes'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import { learningHistoryGatewayRoutes } from './src/infrastructure/config/learning-history-routes'
@@ -1678,6 +1679,7 @@ const config: GatewayConfigInput = {
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
     ...familyIdentityGatewayRoutes(authInternalTransforms),
     ...familyMembershipGatewayRoutes(authInternalTransforms),
+    ...guardianReviewGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
     // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
     ...profileMergeGatewayRoutes(authInternalTransforms),

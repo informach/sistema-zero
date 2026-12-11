@@ -73,6 +73,11 @@ import {
   GuardianInvitationPreviewSchema,
   GuardianManagementViewSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
+import {
+  GuardianReviewInspectionSchema,
+  GuardianReviewReceiptSchema,
+  OwnGuardianReviewViewSchema,
+} from '@sistemazero/core/family-identity/guardian-review'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
   INSTITUTION_STAFF_ROLES,
@@ -279,6 +284,7 @@ import { conversationDeliveryLifecycleRoutes } from '../../src/interfaces/http/r
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardianGovernanceRoutes } from '../../src/interfaces/http/routes/guardian-governance.routes'
 import { guardianManagementRoutes } from '../../src/interfaces/http/routes/guardian-management.routes'
+import { guardianReviewRoutes } from '../../src/interfaces/http/routes/guardian-review.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { learnerCertificateIdentityRoutes } from '../../src/interfaces/http/routes/learner-certificate-identity.routes'
@@ -8888,7 +8894,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .db.select()
       .from(refreshTokenFamilies)
       .where(eq(refreshTokenFamilies.id, study.claim.sessionId))
-    expect(session?.revokedAt?.toISOString()).toBe(result.completedAt)
+    expect(session?.revokedAt?.toISOString() === result.completedAt).toBe(true)
     const own = await f.reviews.own(actor(f.recipientId), pending.caseId)
     for (const secret of [
       'openedBySessionId',
@@ -10370,6 +10376,153 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       }),
     )
   }
+
+  function guardianReviewHttpApp() {
+    return guardianGovernanceHttpApp().use(
+      guardianReviewRoutes({
+        guardians: new GuardianService(repository, () => now),
+        reviews: reviewService(),
+        internalToken: 'family-http-test-internal-token',
+      }),
+    )
+  }
+
+  test('API excepcional usa sessões reais, recusa decisão no corpo e não revela inspeção aos participantes', async () => {
+    const f = await reviewFixture(),
+      a = await parentSession(f.principalId),
+      operator = await parentSession(f.staffId)
+    const app = guardianReviewHttpApp(),
+      staffHeaders = { ...operator.headers, 'x-auth-user-role': 'admin' }
+    const request = (
+      method: string,
+      path: string,
+      headers: Record<string, string>,
+      body?: unknown,
+    ) =>
+      app.handle(
+        new Request(`http://auth.test${path}`, {
+          method,
+          headers,
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        }),
+      )
+    const path = `/auth/profiles/${f.profileId}/guardian-disputes`
+    const body = {
+      targetUserId: f.recipientId,
+      operation: 'end_guardianship',
+      expectedGuardianVersion: 1,
+      requestId: randomUUID(),
+    }
+    expect((await request('POST', path, a.headers, { ...body, approved: true })).status).toBe(400)
+    const response = await request('POST', path, a.headers, body)
+    expect(response.status).toBe(201)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const pending = GuardianReviewReceiptSchema.parse(await response.json())
+    const inspectionPath = `/auth/admin/guardian-review-cases/${pending.caseId}`
+    expect((await request('GET', inspectionPath, a.headers)).status).toBe(403)
+    const inspected = await request('GET', inspectionPath, staffHeaders)
+    expect(inspected.status).toBe(200)
+    const inspection = GuardianReviewInspectionSchema.parse(await inspected.json())
+    const decision = {
+      expectedVersion: 1,
+      inspectionHash: inspection.inspectionHash,
+      decision: 'approve',
+      reviewConfirmed: true,
+      requestId: randomUUID(),
+    }
+    expect(
+      (
+        await request('POST', `${inspectionPath}/decision`, staffHeaders, {
+          ...decision,
+          reviewedByUserId: f.staffId,
+        })
+      ).status,
+    ).toBe(400)
+    const decided = await request('POST', `${inspectionPath}/decision`, staffHeaders, decision)
+    expect(decided.status).toBe(200)
+    expect(GuardianReviewReceiptSchema.parse(await decided.json()).state).toBe('approved')
+    const participant = await request(
+      'GET',
+      `/auth/guardian-review-cases/${pending.caseId}`,
+      a.headers,
+    )
+    expect(participant.status).toBe(200)
+    expect(OwnGuardianReviewViewSchema.parse(await participant.json()).receipt.state).toBe(
+      'approved',
+    )
+  })
+
+  test('API de reconhecimento aguarda o aceite da conta destinatária sem licença ou guarda anteriores', async () => {
+    const f = await reviewFixture(),
+      candidateId = await newUser(),
+      candidate = await parentSession(candidateId),
+      operator = await parentSession(f.staffId)
+    const app = guardianReviewHttpApp(),
+      staffHeaders = { ...operator.headers, 'x-auth-user-role': 'admin' }
+    const post = (path: string, headers: Record<string, string>, body: unknown) =>
+      app.handle(
+        new Request(`http://auth.test${path}`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(body),
+        }),
+      )
+    const prepared = await post('/auth/admin/guardian-review-cases', staffHeaders, {
+      profileId: f.profileId,
+      targetUserId: candidateId,
+      reason: 'recovery',
+      operation: 'recognize_guardianship',
+      expectedGuardianVersion: null,
+      permissions: ['read_progress'],
+      requestId: randomUUID(),
+    })
+    expect(prepared.status).toBe(201)
+    const pending = GuardianReviewReceiptSchema.parse(await prepared.json())
+    const inspected = await app.handle(
+      new Request(`http://auth.test/auth/admin/guardian-review-cases/${pending.caseId}`, {
+        headers: staffHeaders,
+      }),
+    )
+    expect(inspected.status).toBe(200)
+    const inspection = GuardianReviewInspectionSchema.parse(await inspected.json())
+    const decided = await post(
+      `/auth/admin/guardian-review-cases/${pending.caseId}/decision`,
+      staffHeaders,
+      {
+        expectedVersion: 1,
+        inspectionHash: inspection.inspectionHash,
+        decision: 'approve',
+        reviewConfirmed: true,
+        requestId: randomUUID(),
+      },
+    )
+    expect(decided.status).toBe(200)
+    const receipt = GuardianReviewReceiptSchema.parse(await decided.json())
+    expect(receipt.state).toBe('awaiting_acceptance')
+    const accept = { expectedVersion: receipt.version, requestId: randomUUID() }
+    const accepted = await post(
+      `/auth/guardian-review-cases/${pending.caseId}/accept`,
+      candidate.headers,
+      accept,
+    )
+    expect(accepted.status).toBe(200)
+    expect(GuardianReviewReceiptSchema.parse(await accepted.json())).toMatchObject({
+      state: 'approved',
+      resultGuardianVersion: 1,
+    })
+    const [saved] = await current()
+      .db.select()
+      .from(guardianReviewCases)
+      .where(eq(guardianReviewCases.id, pending.caseId))
+    expect(saved).toMatchObject({
+      openedBySessionId: operator.sessionId,
+      reviewedBySessionId: operator.sessionId,
+      acceptedBySessionId: candidate.sessionId,
+    })
+    expect(
+      await current().db.select().from(familyMembers).where(eq(familyMembers.userId, candidateId)),
+    ).toHaveLength(0)
+  })
 
   test('API legada de retirada não encerra a guarda sem a concordância da outra pessoa', async () => {
     const f = await governanceFixture(),

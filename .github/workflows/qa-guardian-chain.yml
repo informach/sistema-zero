@@ -47,6 +47,7 @@ jobs:
           bun --no-env-file test packages/member-shell/tests/guardian-management-route.test.ts
           packages/member-shell/tests/guardian-governance-route.test.ts
           packages/api-gateway/tests/unit/family-identity-config.test.ts
+          packages/api-gateway/tests/unit/guardian-review-config.test.ts
           packages/core/tests/guardian-review.test.ts
           packages/core/tests/guardian-governance.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts

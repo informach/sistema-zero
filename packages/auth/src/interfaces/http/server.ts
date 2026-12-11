@@ -26,6 +26,7 @@ import type { GetOwnProfileService } from '../../application/get-me/get-own-prof
 import type { GuardianService } from '../../application/guardians/guardian.service'
 import type { GuardianGovernanceService } from '../../application/guardians/guardian-governance.service'
 import type { GuardianInvitationService } from '../../application/guardians/guardian-invitation.service'
+import type { GuardianReviewService } from '../../application/guardians/guardian-review.service'
 import type { GuardianshipPolicyService } from '../../application/guardians/guardianship-policy.service'
 import type { ChangeImpersonationModeService } from '../../application/impersonation/change-impersonation-mode.service'
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
@@ -118,6 +119,7 @@ import { guardedProfileDiscoveryRoutes } from './routes/guarded-profile-discover
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianGovernanceRoutes } from './routes/guardian-governance.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
+import { guardianReviewRoutes } from './routes/guardian-review.routes'
 import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
 import { guardiansRoutes } from './routes/guardians.routes'
 import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
@@ -167,6 +169,7 @@ export interface HttpDeps {
     guardians: GuardianService
     invitations: GuardianInvitationService
     governance?: GuardianGovernanceService
+    reviews?: GuardianReviewService
     /** Pertença adulta, apelido e saídas (proposta Família, 1.5). */
     membership?: FamilyMembershipService
   }
@@ -370,6 +373,14 @@ export function createServer(deps: HttpDeps) {
         guardianGovernanceRoutes({
           guardians: deps.familyManagement.guardians,
           governance: deps.familyManagement.governance,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.familyManagement.reviews)
+      app.use(
+        guardianReviewRoutes({
+          guardians: deps.familyManagement.guardians,
+          reviews: deps.familyManagement.reviews,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )
