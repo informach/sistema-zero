@@ -8367,30 +8367,26 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .from(profileGuardians)
       .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.role, 'principal')))
     if (!principal) throw new Error('Principal ausente na fixture.')
-    const authorityId = randomUUID()
-    await current().db.insert(guardianAuthorities).values({
-      id: authorityId,
-      profileId,
-      userId,
-      method: 'invitation_chain',
-      purpose: 'profile_guardianship',
-      state: 'confirmed',
-      policyVersion: 'guardian-test-v1',
-      evidenceRef: randomUUID(),
-      parentAuthorityId: principal.authorityDecisionRef,
-      assessedAt: now,
-    })
-    await current().db.insert(profileGuardians).values({
-      profileId,
-      userId,
-      role: 'companion',
-      state: 'active',
-      permissions,
-      authorityDecisionRef: authorityId,
-      activationBasis: 'accepted_invitation',
-      acceptedAt: now,
-      startsAt: now,
-    })
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, userId))
+    if (!recipient) throw new Error('Destinatário ausente na fixture.')
+    const service = invitationService()
+    const issued = await service.issue(
+      actor(principal.userId),
+      {
+        profileId,
+        recipientEmail: recipient.email,
+        permissions,
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('A fixture exige a primeira emissão do convite.')
+    await service.accept(actor(userId), issued.delivery.token, randomUUID(), true)
+    const authorityId = issued.invitationId
     return { userId, authorityId }
   }
 
