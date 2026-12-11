@@ -10,12 +10,13 @@ export function gatewayFamilyAccountAuthority(
   clock: () => Date = () => new Date(),
 ): FamilyAccountSessionAuthority {
   return {
-    capture: (actor, action, body) =>
+    capture: (actor, action, body, assurance) =>
       CurrentFamilyAccountAuthority.capture({
         actor,
         action,
         body,
         clock,
+        ...assurance,
         async read(request, remainingMs) {
           const response = await gateway.postSigned(
             '/auth/internal/own-regular-session',

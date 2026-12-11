@@ -9,12 +9,13 @@ export function syntheticFamilyAccountSessions(
   clock: () => Date = () => new Date(),
 ): FamilyAccountSessionAuthority {
   return {
-    capture: (actor, action, body) =>
+    capture: (actor, action, body, assurance) =>
       CurrentFamilyAccountAuthority.capture({
         actor,
         action,
         body,
         clock,
+        ...assurance,
         read: async (request) => {
           // Um relógio só: duas leituras podiam cair em milissegundos diferentes e dar 2001 ms, que o
           // esquema da prova recusa (validade de no máximo 2 s).
@@ -27,6 +28,14 @@ export function syntheticFamilyAccountSessions(
             userVersion: 1,
             checkedAt: new Date(at).toISOString(),
             validUntil: new Date(at + 2000).toISOString(),
+            ...(request.includeAuthentication
+              ? {
+                  authentication: {
+                    authenticatedAt: new Date(at).toISOString(),
+                    passwordSet: false,
+                  },
+                }
+              : {}),
           }
         },
       }),
@@ -46,5 +55,6 @@ export function syntheticFamilyAccountAuthority(
     },
     action,
     body,
+    action === 'renewal-cancel' ? { requireRecentAuthentication: true } : undefined,
   )
 }

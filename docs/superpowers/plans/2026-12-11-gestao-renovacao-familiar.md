@@ -254,3 +254,14 @@ e sem publicação. Focais combinados29/134 emCore/renovação e8/15 nas bordas 
 Nova composição exige recibos próprios; os anteriores não qualificam o merge.
 Permanecem a fila nominal, inspeção/retry factual, avisos operacionais e o complementoF08.
 Não houve cobrança, mensagem real ou aplicação de migrations em staging nesta integração.
+
+A revisão da sessão factual levou a um protocolo adicional opt-in noAuth: a resposta antiga
+continua idêntica; somente um pedidoincludeAuthentication:true recebe a última autenticação
+persistida e o fato de senha preparada. Essa informação não concede papel ou licença.
+A capacidade do Funil confere a autenticação real e limita irreversivelmente sua janela.
+A porta solicita essa conferência nas ações já classificadas como sensíveis; a renovação
+reconfere a capacidade também no serviço e no store, inclusive antes do replay.
+Teste HTTP controlado comprovou recusa de fonte antiga/indisponível e de autenticação antiga
+mesmo comauthTime recente na borda. OTP recente continua válido sem senha preparada.
+Focais87/402 em nove arquivos e8/31 em autenticação/capacidade passaram; SQL e tipos da
+árvore modificada continuam pendentes. A fila nominal e os avisos factuais ainda faltam.

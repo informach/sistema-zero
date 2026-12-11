@@ -4,7 +4,7 @@ import {
   OwnRegularSessionScopeSchema,
 } from '@sistemazero/core/account-session'
 import { InstantSchema } from '@sistemazero/core/contracts'
-import { sha256Hex } from '@sistemazero/core/security'
+import { GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS, sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { Database } from '../../db/client'
@@ -38,6 +38,13 @@ export class FamilyAccountAuthorityUnavailableError extends Error {
     super('Não foi possível conferir sua sessão atual antes desta operação.')
   }
 }
+export class FamilyAccountReauthenticationRequiredError extends Error {
+  readonly code = 'PARENT_REAUTH_REQUIRED'
+  constructor() {
+    super('Confirme sua identidade novamente para continuar.')
+  }
+}
+export type FamilyAccountAssurance = Readonly<{ requireRecentAuthentication?: true }>
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Sessão própria atual, sem privilégio TEAM; esta capacidade nunca sai do servidor. */
@@ -46,6 +53,8 @@ export class CurrentFamilyAccountAuthority {
   #last: number
   #lastMono: number
   #guards: { assertCurrent(): void; remainingMs(): number }[] = []
+  #authenticatedUntil: number | null = null
+  #authenticationRestricted = false
   private constructor(
     readonly accountId: string,
     private readonly sessionId: string,
@@ -65,6 +74,8 @@ export class CurrentFamilyAccountAuthority {
     action: string
     body: unknown
     clock: () => Date
+    includeAuthentication?: true
+    requireRecentAuthentication?: true
     read(request: OwnRegularSessionRequest, remainingMs: number): Promise<unknown>
   }) {
     const mono = performance.now(),
@@ -76,6 +87,9 @@ export class CurrentFamilyAccountAuthority {
     const request = OwnRegularSessionRequestSchema.parse({
       purpose: 'own_regular_session',
       actor: { userId: input.actor.userId, sessionId: input.actor.sessionId },
+      ...(input.includeAuthentication || input.requireRecentAuthentication
+        ? { includeAuthentication: true }
+        : {}),
     })
     const action = ActionSchema.parse(input.action),
       hash = commandHash(action, input.body)
@@ -113,7 +127,30 @@ export class CurrentFamilyAccountAuthority {
       remainingMs: () =>
         Math.min(until - current.#last, until - started - (current.#lastMono - mono)),
     })
+    const authenticatedAt = parsed.data.authentication?.authenticatedAt
+    if (authenticatedAt)
+      current.#authenticatedUntil =
+        Date.parse(authenticatedAt) + GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS * 1000
+    if (input.requireRecentAuthentication) current.requireRecentAuthentication()
     return current
+  }
+  /** Usa o fato persistido do Auth; o authTime do JWT não estende nem substitui esta janela. */
+  requireRecentAuthentication() {
+    this.assertCurrent()
+    const until = this.#authenticatedUntil
+    if (until === null || !Number.isFinite(until) || until <= this.#last)
+      throw new FamilyAccountReauthenticationRequiredError()
+    if (!this.#authenticationRestricted) {
+      this.#authenticationRestricted = true
+      this.restrictBy({
+        assertCurrent: () => {
+          if (this.#last >= until || this.#lastMono - this.startedMono >= until - this.started)
+            throw new FamilyAccountAuthorityUnavailableError()
+        },
+        remainingMs: () =>
+          Math.min(until - this.#last, until - this.started - (this.#lastMono - this.startedMono)),
+      })
+    }
   }
   assertCurrent() {
     const at = this.clock().getTime(),
@@ -216,6 +253,7 @@ export class CurrentFamilyAccountAuthority {
       if (
         error instanceof FamilyAccountAuthorityDeniedError ||
         error instanceof FamilyAccountAuthorityUnavailableError ||
+        error instanceof FamilyAccountReauthenticationRequiredError ||
         error instanceof FamilyOrderConflictError ||
         error instanceof FamilyOrderInventoryUnavailableError ||
         error instanceof FamilyOrderNotFoundError ||
@@ -237,5 +275,6 @@ export interface FamilyAccountSessionAuthority {
     actor: FamilyAccountActor,
     action: string,
     body: unknown,
+    assurance?: FamilyAccountAssurance,
   ): Promise<CurrentFamilyAccountAuthority>
 }

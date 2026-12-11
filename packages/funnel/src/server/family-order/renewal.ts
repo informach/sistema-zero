@@ -229,6 +229,7 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
     ) {
       session.assertAccount(accountId)
       session.assertFor('renewal-cancel', raw)
+      session.requireRecentAuthentication()
       const input = FamilyRenewalCancelRequestSchema.parse(raw)
       const originalPurchaser = await deps.store.ownsContract(input.familyId, input.target, session)
       const authority = originalPurchaser

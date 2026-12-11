@@ -4,6 +4,7 @@ import {
   CurrentFamilyAccountAuthority,
   FamilyAccountAuthorityDeniedError,
   FamilyAccountAuthorityUnavailableError,
+  FamilyAccountReauthenticationRequiredError,
 } from '../../src/server/family-order/account-authority'
 
 const start = Date.parse('2026-12-04T12:00:00.000Z')
@@ -23,6 +24,8 @@ function capture(
     clock?: () => Date
     state?: 'denied'
     wrongSid?: boolean
+    requireRecent?: true
+    authenticatedAgoMs?: number | null
   } = {},
 ) {
   const actor = {
@@ -35,6 +38,7 @@ function capture(
     action: 'course-credit-authorize',
     body: { sourcePaymentId: actor.userId },
     clock: options.clock ?? (() => new Date(start)),
+    ...(options.requireRecent ? { requireRecentAuthentication: true } : {}),
     async read(request) {
       elapsed += options.readElapsed ?? 0
       const echo = options.wrongSid
@@ -50,6 +54,17 @@ function capture(
             userVersion: 1,
             checkedAt: new Date(start).toISOString(),
             validUntil: new Date(start + (options.ttl ?? 2000)).toISOString(),
+            ...(request.includeAuthentication
+              ? {
+                  authentication: {
+                    authenticatedAt:
+                      options.authenticatedAgoMs === null
+                        ? null
+                        : new Date(start - (options.authenticatedAgoMs ?? 0)).toISOString(),
+                    passwordSet: false,
+                  },
+                }
+              : {}),
           }
     },
   })
@@ -59,6 +74,24 @@ const rejection = (promise: Promise<unknown>) =>
     () => null,
     (error: unknown) => error,
   )
+
+test('comando sensível exige autenticação persistida recente e não renova o prazo ao repetir', async () => {
+  counters()
+  expect(
+    await rejection(capture({ requireRecent: true, authenticatedAgoMs: null })),
+  ).toBeInstanceOf(FamilyAccountReauthenticationRequiredError)
+  expect(
+    await rejection(capture({ requireRecent: true, authenticatedAgoMs: 900000 })),
+  ).toBeInstanceOf(FamilyAccountReauthenticationRequiredError)
+  const unknown = await capture()
+  expect(() => unknown.requireRecentAuthentication()).toThrow(
+    FamilyAccountReauthenticationRequiredError,
+  )
+  const current = await capture({ requireRecent: true, authenticatedAgoMs: 899900 })
+  expect(() => current.requireRecentAuthentication()).not.toThrow()
+  elapsed = 101
+  expect(() => current.assertCurrent()).toThrow(FamilyAccountAuthorityUnavailableError)
+})
 test('OwnRegular atual permite customer sem TEAM e vincula conta, SID, operação e corpo', async () => {
   counters()
   const current = await capture()

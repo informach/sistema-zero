@@ -10,6 +10,7 @@ import {
   type CurrentFamilyAccountAuthority,
   FamilyAccountAuthorityDeniedError,
   FamilyAccountAuthorityUnavailableError,
+  FamilyAccountReauthenticationRequiredError,
   type FamilyAccountSessionAuthority,
 } from './account-authority'
 import type { AccountCourseCredit } from './account-course-credit'
@@ -253,6 +254,7 @@ export async function handleFamilyAccountAction(
       { userId: accountId, sessionId: carrier.sessionId, sessionExpiresAt },
       action,
       body,
+      handler.reauthMessage ? { requireRecentAuthentication: true } : undefined,
     )
     authority.assertActor(accountId, carrier.sessionId)
     const email = request.headers.get('x-auth-user-email')?.trim() || null
@@ -260,6 +262,12 @@ export async function handleFamilyAccountAction(
     authority.assertCurrent()
     return json(result, 200, PRIVATE)
   } catch (error) {
+    if (error instanceof FamilyAccountReauthenticationRequiredError)
+      return json(
+        { error: { code: error.code, message: handler.reauthMessage ?? error.message } },
+        403,
+        PRIVATE,
+      )
     if (error instanceof FamilyAccountAuthorityDeniedError)
       return json({ error: { code: 'UNAUTHENTICATED', message: error.message } }, 401, PRIVATE)
     if (error instanceof FamilyAccountAuthorityUnavailableError)

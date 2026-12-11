@@ -114,14 +114,15 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Autoridade financeira e regressões
         run: |
-          bun --no-env-file test packages/funnel/tests/unit/family-renewal-authority.test.ts packages/funnel/tests/unit/family-renewal-gateway.test.ts packages/funnel/tests/unit/family-renewal-cycle.test.ts packages/funnel/tests/unit/family-order-authority.test.ts packages/funnel/tests/unit/family-account-authority.test.ts
+          bun --no-env-file test packages/funnel/tests/unit/family-renewal-authority.test.ts packages/funnel/tests/unit/family-renewal-gateway.test.ts packages/funnel/tests/unit/family-renewal-cycle.test.ts packages/funnel/tests/unit/family-order-authority.test.ts packages/funnel/tests/unit/family-account-authority.test.ts packages/funnel/tests/unit/family-account-authentication.test.ts packages/funnel/tests/unit/family-account-http.test.ts
           bun --no-env-file test packages/familia/tests/family-renewal-bff.test.ts packages/familia/tests/family-subscribe.test.ts packages/familia/tests/parent-course-availability.test.ts
       - name: Migration nova e avisos existentes
         working-directory: packages/funnel
         env:
           FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/family_renewal_funnel_ci
           FAMILY_ORDERS_TEST_REQUIRED: '1'
-        run: bun --no-env-file test tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-renewal-postgres.test.ts
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/family_renewal_funnel_ci
+        run: bun --no-env-file test tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-renewal-postgres.test.ts tests/integration/family-account-session-postgres.test.ts
   auth:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

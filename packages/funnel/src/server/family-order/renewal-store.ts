@@ -75,6 +75,7 @@ export function createFamilyRenewalStore(
     },
     async request(input, authority) {
       authority.assertFor(input.familyId)
+      authority.account.requireRecentAuthentication()
       return authority.account.write(db, async (tx, beforeSql) => {
         const lockOrder = async () => {
           await beforeSql()
