@@ -46,7 +46,8 @@ export function ZappyOuvirButton({
       type="button"
       variant="outline"
       // O alvo de toque do público infantil (o ui desenha 36px), como no balão.
-      className={cn('min-h-11 gap-2 rounded-full', className)}
+      // `sz-zappy-ouvir`: o gancho para o app pintar o botão no jeito da faixa.
+      className={cn('sz-zappy-ouvir min-h-11 gap-2 rounded-full', className)}
       aria-label={voz.falando ? 'Parar' : rotulo}
       onClick={() => {
         if (voz.falando) {

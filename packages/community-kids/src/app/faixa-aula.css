@@ -86,3 +86,20 @@
 [data-sz-faixa] .sz-lesson-objectives {
   padding: 0.75rem 1.125rem;
 }
+
+/*
+ * O "Ouvir" do member-shell em qualquer tela das faixas da proposta visual: a pílula branca com
+ * degrau do `fx-ouvir` (a raiz recebe a faixa em `data-sz-faixa-plataforma`, ver `FaixaNaRaiz`).
+ */
+html[data-sz-faixa-plataforma] .sz-zappy-ouvir:not(.fx-ouvir) {
+  min-height: 3.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  padding-inline: 1.25rem;
+  color: var(--sz-action);
+  font-weight: 800;
+  box-shadow:
+    0 0 0 2px var(--sz-line),
+    0 4px 0 2px var(--sz-card-step);
+}
