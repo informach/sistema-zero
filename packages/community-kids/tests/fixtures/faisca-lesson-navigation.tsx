@@ -2,7 +2,10 @@ import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesso
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { useState } from 'react'
-import { FaiscaRespostaFaixa } from '../../src/components/kids/faisca/faisca-aula'
+import {
+  FaiscaAulaConcluida,
+  FaiscaRespostaFaixa,
+} from '../../src/components/kids/faisca/faisca-aula'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
 
 const lesson: LessonDetailView = {
@@ -82,5 +85,28 @@ export function FaiscaLessonNavigationFixture({ viewerId }: { viewerId: string }
         />
       </KidsLessonCopy>
     </LessonPlayerProvider>
+  )
+}
+
+export function FaiscaCompletionFixture() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Comemorar conclusão
+      </button>
+      {open ? (
+        <FaiscaAulaConcluida
+          feitos={[
+            'O gato chegou até a estrela',
+            'Usou os blocos para pular e voltar',
+            'Conferiu o resultado do projeto com calma',
+          ]}
+          proximaHref="/curso"
+          cursoHref="/curso"
+          onFechar={() => setOpen(false)}
+        />
+      ) : null}
+    </>
   )
 }

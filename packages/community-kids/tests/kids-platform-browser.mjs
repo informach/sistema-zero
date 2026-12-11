@@ -287,6 +287,35 @@ await runKidsComponentBrowser(
       path: join(artifacts, 'faisca-aula-navegacao-320.png'),
       fullPage: true,
     })
+    await page.goto(`${origin}/aula-fim?band=faisca`)
+    const celebrate = page.getByRole('button', { name: 'Comemorar conclusão', exact: true })
+    await celebrate.click()
+    const celebration = page.getByRole('dialog', { name: 'Você conseguiu!', exact: true })
+    await celebration.waitFor()
+    await page.waitForFunction(() => document.activeElement?.getAttribute('role') === 'dialog')
+    await assertFonts()
+    const mascotBounds = await celebration.locator('img').first().boundingBox()
+    assert.ok(mascotBounds && mascotBounds.y >= 0, 'Topo da celebração deve ser alcançável')
+    for (let index = 0; index < 6; index++) {
+      await page.keyboard.press('Tab')
+      assert.equal(
+        await celebration.evaluate((element) => element.contains(document.activeElement)),
+        true,
+      )
+    }
+    const continueCelebration = celebration.getByRole('link', { name: 'Continuar', exact: true })
+    await continueCelebration.scrollIntoViewIfNeeded()
+    const continueBounds = await continueCelebration.boundingBox()
+    assert.ok(
+      continueBounds && continueBounds.y >= 0 && continueBounds.y + continueBounds.height <= 1000,
+    )
+    await page.screenshot({
+      path: join(artifacts, 'faisca-aula-concluida-320.png'),
+      fullPage: true,
+    })
+    await page.keyboard.press('Escape')
+    await celebration.waitFor({ state: 'hidden' })
+    assert.equal(await celebrate.evaluate((element) => element === document.activeElement), true)
     writeFileSync(
       join(artifacts, 'matrix.json'),
       JSON.stringify(
@@ -299,6 +328,11 @@ await runKidsComponentBrowser(
             failurePreservedSection: true,
             keyboardRecovery: true,
             completionGuard: true,
+          },
+          faiscaCompletion: {
+            focusContained: true,
+            escapeRestoresFocus: true,
+            scrollAccessible: true,
           },
           records,
         },

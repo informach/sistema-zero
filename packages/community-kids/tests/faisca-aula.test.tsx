@@ -1,6 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import type { SectionProgressView } from '@sistemazero/core/learning'
 import { cleanup, fireEvent, render } from '@testing-library/react'
+import { useState } from 'react'
 import {
   estrelasDestaAula,
   FaiscaAulaConcluida,
@@ -102,4 +103,38 @@ test('a resposta usa a ação recebida do player sem procurar outro botão na p�
   )
   fireEvent.click(view.getByRole('button', { name: 'Continuar' }))
   expect(continuar).toHaveBeenCalledTimes(1)
+})
+
+test('a celebração mantém foco no diálogo, fecha com Escape e devolve ao gatilho', () => {
+  function Fixture() {
+    const [open, setOpen] = useState(false)
+    return (
+      <>
+        <button type="button" onClick={() => setOpen(true)}>
+          Comemorar
+        </button>
+        {open ? (
+          <FaiscaAulaConcluida
+            feitos={[]}
+            proximaHref={null}
+            cursoHref="/curso"
+            onFechar={() => setOpen(false)}
+          />
+        ) : null}
+      </>
+    )
+  }
+  const view = render(<Fixture />)
+  const trigger = view.getByRole('button', { name: 'Comemorar' })
+  trigger.focus()
+  fireEvent.click(trigger)
+  const dialog = view.getByRole('dialog', { name: 'Você conseguiu!' })
+  expect(document.activeElement === dialog).toBe(true)
+  const continueLink = view.getByRole('link', { name: 'Continuar' })
+  continueLink.focus()
+  fireEvent.keyDown(continueLink, { key: 'Tab' })
+  expect(dialog.contains(document.activeElement)).toBe(true)
+  fireEvent.keyDown(dialog, { key: 'Escape' })
+  expect(view.queryByRole('dialog') === null).toBe(true)
+  expect(document.activeElement === trigger).toBe(true)
 })

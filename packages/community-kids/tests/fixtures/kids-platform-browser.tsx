@@ -22,7 +22,7 @@ import { PlatformPreferences } from '../../src/components/kids/platform-preferen
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
-import { FaiscaLessonNavigationFixture } from './faisca-lesson-navigation'
+import { FaiscaCompletionFixture, FaiscaLessonNavigationFixture } from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack } from './learning-track'
 
@@ -83,7 +83,9 @@ function Fixture() {
                   className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
                   data-ready="true"
                 >
-                  {location.pathname === '/aula-player' ? (
+                  {location.pathname === '/aula-fim' ? (
+                    <FaiscaCompletionFixture />
+                  ) : location.pathname === '/aula-player' ? (
                     <FaiscaLessonNavigationFixture viewerId={viewerId} />
                   ) : location.pathname === '/criar' ? (
                     <FaiscaFerramentas
