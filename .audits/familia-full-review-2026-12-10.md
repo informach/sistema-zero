@@ -622,3 +622,10 @@ ResizeObserver e escolhe uma região livre acima/abaixo/lados. Conteúdo alto ro
 o alvo permanece fora do cartão. A janela acompanha redimensionamento.
 Dois casos locais de geometria/experiência,13assert, passaram. A prova nativa reforçada
 confere interseção, clique real,320×568 e redimensionamento. GREEN remoto ainda pendente.
+
+A captura atômica863d5c2140 e o diagnósticoeccb82f14f/48823684704 revelaram outra causa:
+o reset global de movimento reduzido cria transições CSS de top/max-height com duração
+positiva em elementos cujo transition-property inicial é all. O cartão calculado em491px
+ainda aparecia em601px, sobre o botão, com duas transições ativas. A geometria do passeio
+passa a declarar transition-property:none; as animações próprias do dedo/anel permanecem.
+Não foi adicionado atraso à prova nem removida a verificação de interseção.

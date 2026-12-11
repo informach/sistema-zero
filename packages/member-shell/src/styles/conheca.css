@@ -117,6 +117,15 @@
     z-index: 90;
     pointer-events: none;
   }
+  /* A geometria segue o alvo no mesmo quadro. O reset global de movimento reduzido define
+     duração positiva em todos os elementos; sem propriedade explícita, isso também anima
+     top/height por causa do valor inicial `all` e deixa o controle coberto durante o resize. */
+  .sz-conheca-cartao,
+  .sz-conheca-veu,
+  .sz-conheca-anel,
+  .sz-conheca-dedo {
+    transition-property: none;
+  }
   .sz-conheca-veu {
     position: fixed;
     background: rgb(15 26 51 / 0.46);
