@@ -47,7 +47,11 @@ import {
   arqTracksView,
   arqTrilha,
 } from './arquiteto-data'
-import { FaiscaCompletionFixture, LessonNavigationFixture } from './faisca-lesson-navigation'
+import {
+  ArquitetoCompletionFixture,
+  FaiscaCompletionFixture,
+  LessonNavigationFixture,
+} from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack, learningTrackItem, learningTracks } from './learning-track'
 
@@ -113,7 +117,9 @@ function Fixture() {
                     className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                     data-ready="true"
                   >
-                    {location.pathname === '/aula-concluida' ? (
+                    {location.pathname === '/aula-arquiteto-concluida' ? (
+                      <ArquitetoCompletionFixture />
+                    ) : location.pathname === '/aula-fim' ? (
                       <FaiscaCompletionFixture />
                     ) : location.pathname === '/aula-player' ? (
                       <LessonNavigationFixture

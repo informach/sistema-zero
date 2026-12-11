@@ -26,12 +26,24 @@ const records = []
 let failPreference = false
 const navigations = []
 let sharedUnreadReads = 0
+let holdLeague = false
+let releaseLeague = () => {}
+let leagueArrived = () => {}
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/kids-platform-browser.tsx',
     artifacts: 'kids-platform',
     sessionId: '33333333-3333-4333-8333-333333333333',
     async api(req, url, send) {
+      if (url.pathname === '/api/members/gamification/league') {
+        assert.equal(req.headers['x-sz-session'], '33333333-3333-4333-8333-333333333333')
+        if (holdLeague)
+          await new Promise((resolve) => {
+            releaseLeague = resolve
+            leagueArrived()
+          })
+        return send({ league: { tier: 'ouro', position: 4 } })
+      }
       if (url.pathname === '/api/members/lessons/faisca-navigation/navigation') {
         assert.equal(req.method, 'POST')
         assert.equal(req.headers['x-sz-viewer'], '11111111-1111-4111-8111-111111111111')
@@ -398,6 +410,47 @@ await runKidsComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'faisca-apoios-320.png'), fullPage: true })
     await page.keyboard.press('Escape')
     await supports.waitFor({ state: 'hidden' })
+    await page.goto(`${origin}/aula-arquiteto-concluida?band=arquiteto`)
+    const arqCelebrate = page.getByRole('button', {
+      name: 'Comemorar conclusão Arquiteto',
+      exact: true,
+    })
+    await arqCelebrate.click()
+    await page.getByText('na liga', { exact: true }).waitFor()
+    const arqDialog = page.getByRole('dialog', { name: 'Aula concluída', exact: true })
+    for (let tab = 0; tab < 4; tab++) {
+      await page.keyboard.press('Tab')
+      assert.equal(
+        await arqDialog.evaluate((element) => element.contains(document.activeElement)),
+        true,
+      )
+    }
+    await page.keyboard.press('Escape')
+    await arqDialog.waitFor({ state: 'hidden' })
+    assert.equal(await arqCelebrate.evaluate((element) => element === document.activeElement), true)
+    holdLeague = true
+    const reachedLeague = new Promise((resolve) => {
+      leagueArrived = resolve
+    })
+    const leagueRequest = page.waitForRequest(
+      (request) => new URL(request.url()).pathname === '/api/members/gamification/league',
+    )
+    await arqCelebrate.click()
+    await leagueRequest
+    await reachedLeague
+    const leagueCancelled = page.waitForEvent('requestfailed', {
+      predicate: (request) =>
+        new URL(request.url()).pathname === '/api/members/gamification/league',
+    })
+    await page.evaluate(() => window.dispatchEvent(new Event('sz:session-changed')))
+    await leagueCancelled
+    releaseLeague()
+    holdLeague = false
+    assert.equal(await page.getByText('na liga', { exact: true }).count(), 0)
+    await page.screenshot({
+      path: join(artifacts, 'arquiteto-celebracao-sessao-320.png'),
+      fullPage: true,
+    })
     for (const band of ['faisca', 'explorador', 'construtor']) {
       const beforeNavigation = navigations.length
       await page.goto(`${origin}/aula-player?band=${band}`)

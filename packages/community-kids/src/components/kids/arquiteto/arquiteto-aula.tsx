@@ -1,8 +1,15 @@
 'use client'
 
+import {
+  type LeaguePosition,
+  LeaguePositionReplySchema,
+} from '@sistemazero/member-shell/lib/league-position'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
+import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Check, CircleHelp, Play, X, Zap } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useState } from 'react'
+import { apiGet } from '@/lib/api'
 import { tierInfo } from '@/lib/league-info'
 import type { GamificationDelta } from '@/lib/types'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
@@ -100,40 +107,43 @@ export function ArquitetoAulaConcluida({
   cursoHref: string
   onFechar: () => void
 }) {
-  const titulo = useRef<HTMLHeadingElement>(null)
-  const [liga, setLiga] = useState<{ tier: string; position: number } | null>(null)
-  useEffect(() => {
-    titulo.current?.focus()
+  const dialog = useModalA11y({ open: true, onClose: onFechar })
+  const titleId = useId()
+  const [liga, setLiga] = useState<LeaguePosition | null>(null)
+  const [sessionEnded, setSessionEnded] = useState(false)
+  const endSession = useCallback(() => {
+    setLiga(null)
+    setSessionEnded(true)
   }, [])
+  const capture = useLearningRequestInstance('arquiteto-aula-concluida', endSession)
   useEffect(() => {
-    if (!mostrarLiga) return
-    let vivo = true
-    fetch('/api/members/gamification/league', { credentials: 'same-origin' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((body: { league?: { tier: string; position: number } | null } | null) => {
-        if (vivo && body?.league && body.league.position > 0) setLiga(body.league)
+    setLiga(null)
+    if (!mostrarLiga || sessionEnded) return
+    const controller = new AbortController()
+    const current = capture()
+    apiGet<unknown>('/api/members/gamification/league', undefined, { signal: controller.signal })
+      .then((body) => {
+        const reply = LeaguePositionReplySchema.safeParse(body)
+        if (!controller.signal.aborted && current() && reply.success) setLiga(reply.data.league)
       })
       .catch(() => undefined)
     return () => {
-      vivo = false
+      controller.abort()
     }
-  }, [mostrarLiga])
+  }, [mostrarLiga, sessionEnded, capture])
   const xp = ganhos?.xpAwarded ?? 0
   return (
     <div
+      ref={dialog}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="aq-aula-concluida"
+      aria-labelledby={titleId}
       className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-(--chao) px-4 py-10 md:items-center"
     >
       <div className="aq-carta flex w-full max-w-[47.5rem] flex-col items-center gap-5 px-6 py-9 text-center md:px-10">
         <KidsMascot expression="celebrating" className="size-28 shrink-0" />
-        <h2
-          id="aq-aula-concluida"
-          ref={titulo}
-          tabIndex={-1}
-          className="sz-display text-[2.25rem] leading-tight outline-none"
-        >
+        <h2 id={titleId} className="sz-display text-[2.25rem] leading-tight outline-none">
           Aula concluída
         </h2>
         <p className="font-bold text-(--sz-ink-muted)">
@@ -154,7 +164,7 @@ export function ArquitetoAulaConcluida({
               <span>seguidos</span>
             </li>
           ) : null}
-          {liga ? (
+          {mostrarLiga && !sessionEnded && liga ? (
             <li className="aq-kpi rounded-2xl px-5 py-3 shadow-[inset_0_0_0_2px_var(--pen-linha)]">
               <b className="text-[#b98100]">
                 {tierInfo(liga.tier).labelPt} · {liga.position}º

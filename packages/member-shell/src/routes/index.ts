@@ -10,6 +10,7 @@ import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
+import { createGamificationLeagueRoutes } from './gamification-league'
 import { createLearningRoutes } from './learning'
 import { createLessonDrawingRoutes } from './lesson-drawing'
 import { createMoradaFileRoutes } from './morada-files'
@@ -1173,17 +1174,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * A divisão e a posição na liga da semana (a festa do fim da aula no Arquiteto). Só o que a
    * tela mostra: sem a lista dos colegas.
    */
-  const gamificationLeague = {
-    GET: async () => {
-      const { status, body } = await members.getLeague()
-      if (status !== 200 || !body)
-        return NextResponse.json({ league: null }, { status: status === 401 ? 401 : 200 })
-      return NextResponse.json(
-        { league: { tier: body.tier, position: body.myPosition } },
-        { status: 200 },
-      )
-    },
-  }
+  const gamificationLeague = createGamificationLeagueRoutes({ session, gateway })
 
   /** Ranking geral acumulado — paginação validada no BFF, identidade já redigida no members. */
   const gamificationRanking = {

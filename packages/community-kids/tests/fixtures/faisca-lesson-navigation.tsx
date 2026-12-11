@@ -2,6 +2,7 @@ import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesso
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { useState } from 'react'
+import { ArquitetoAulaConcluida } from '../../src/components/kids/arquiteto/arquiteto-aula'
 import { ConstrutorRespostaFaixa } from '../../src/components/kids/construtor/construtor-aula'
 import {
   FaiscaAulaConcluida,
@@ -111,6 +112,31 @@ export function FaiscaCompletionFixture() {
             'Conferiu o resultado do projeto com calma',
           ]}
           proximaHref="/curso"
+          cursoHref="/curso"
+          onFechar={() => setOpen(false)}
+        />
+      ) : null}
+    </>
+  )
+}
+
+export function ArquitetoCompletionFixture() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Comemorar conclusão Arquiteto
+      </button>
+      {open ? (
+        <ArquitetoAulaConcluida
+          aula="Duas soluções"
+          curso="Meu jogo"
+          ganhos={null}
+          mostrarDias={false}
+          mostrarLiga
+          feitos={[]}
+          publicacaoPendente={false}
+          proximaHref={null}
           cursoHref="/curso"
           onFechar={() => setOpen(false)}
         />
