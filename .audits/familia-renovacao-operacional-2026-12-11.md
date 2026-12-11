@@ -53,6 +53,15 @@ falha de contato ou envio não vira entrega concluída. Nenhum HTTP ocorre sob t
 Modelo factualfamily-renewal-ended não atribui autoria nem inventa prazo de acesso.
 Migration0049 gerada oficialmente, ainda sem aplicação ou qualificação SQL remota.
 
+O jobSQL da rodadaefb6fa584a/48829186645 passou com0049 e os novos casos; o navegador
+também passou. A rodada foi substituída automaticamente antes do último tipoAdmin terminar.
+O CI global anterior encontrou interferência da suíteDOM no BFF: GlobalRegistrator troca
+Request/Headers e remove o headerOrigin/Sec-Fetch-Site de uma requisição construída para
+simular origem cruzada. Reproduzido com preloadDOM:1pass/1fail (403 esperado,200 observado).
+A prova HTTP passa a usar o mesmo processo isolado que as demais portas sensíveis do Admin;
+as verificações de origem continuam intactas no produto e no teste. Nova prova com o preload
+e tipos completos ainda precisam de conferência.
+
 Pendentes deste achado: qualificação do fluxo visual e da composição, avisos de
 encerramento operacional e qualificação da composição. Revisão geralF08/F17 e inventários
 da proposta continuam abertos. Nenhuma promoção/deploy foi realizado neste checkpoint.
