@@ -101,7 +101,7 @@ const release = await createStudioRuntimeRelease({
   kinds: missionMode ? ['pro'] : ['classic', 'pro'],
   modes: missionMode ? ['code'] : ['blocks', 'bridge', 'code'],
   capabilities: missionMode ? ['edit', 'execute'] : ['execute'],
-  extensions: [],
+  extensions: conceptMode ? [{ id: 'python-turtle', versions: ['1.0.0'] }] : [],
   sourceTargets: ['browser', 'desktop'],
   requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
   artifacts: build.manifest.files.map(({ path, sha256 }) => ({ path, sha256 })),
@@ -122,7 +122,9 @@ const project = authoring.project
 assert(project.programmingLanguage === 'python' && project.kind === 'pro')
 project.id = 'namespace_benchmark_project'
 project.runtime = selection
-project.installedExtensions = []
+project.installedExtensions = conceptMode
+  ? [{ id: 'python-turtle', version: '1.0.0', installedAt: project.updatedAt }]
+  : []
 project.python.entrypoint = 'main.py'
 project.python.dependencyLock.runtimeManifestSha256 = selection.manifestSha256
 project.tree = {
