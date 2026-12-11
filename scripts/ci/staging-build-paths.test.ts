@@ -5,12 +5,14 @@ import gatewayDefinition from '../../.railway/services/api-gateway.json'
 import arquipelagoDefinition from '../../.railway/services/arquipelago-api.json'
 import communityDefinition from '../../.railway/services/community.json'
 import membersDefinition from '../../.railway/services/members.json'
+import { sharedApplicationIds } from '../release/kids-journey-targets.mjs'
 import { railwayCliVersion, railwayEnvironments } from './railway-config.mjs'
 import {
   buildPathsPatch,
   reconcileBuildPaths,
   waitForBuildPathWorkflow,
 } from './staging-build-paths.mjs'
+import { launchCommandsPatch } from './staging-launch-commands.mjs'
 
 const tree = 'a'.repeat(40)
 const id = 'e00eca0b-5323-4424-9b58-fdb073cfce82'
@@ -260,24 +262,56 @@ function gatewayStartChange() {
   }
 }
 
-test('comando de inicialização aprovado fica para o apply sem impedir a fase de caminhos', async () => {
+const startEnv = {
+  HELPDESK_SERVICE_ID: '9afe3810-715b-48a8-9772-108d576293b4',
+  INSTITUTIONS_SERVICE_ID: '3c791a84-6eff-49a1-b282-8953447eab9b',
+}
+function startConfig(changes: ReturnType<typeof gatewayStartChange>[]) {
+  return {
+    services: Object.fromEntries(
+      changes.map((change) => {
+        const name = change.address.slice('service.'.length)
+        const id =
+          sharedApplicationIds[name] ??
+          startEnv[`${name.toUpperCase()}_SERVICE_ID` as keyof typeof startEnv]
+        return [id, { deploy: change.before }]
+      }),
+    ),
+  }
+}
+
+test('comando aprovado passa pela fase própria sem enfraquecer a fase de caminhos', async () => {
   const { plan } = fixture()
   const pending = { ...plan, changeSet: { ...plan.changeSet, changes: [gatewayStartChange()] } }
   let commits = 0
-  expect(buildPathsPatch(pending, { services: {} }, tree)).toEqual({ services: {} })
-  await expect(
-    reconcileBuildPaths(pending, { services: {} }, tree, {
-      async assertIdle() {},
-      async commit() {
-        commits++
-        return 'unexpected'
+  expect(() => buildPathsPatch(pending, { services: {} }, tree)).toThrow()
+  expect(
+    launchCommandsPatch(pending, startConfig(pending.changeSet.changes), tree, startEnv),
+  ).toEqual({
+    services: {
+      [sharedApplicationIds['api-gateway']]: {
+        deploy: { startCommand: gatewayDefinition.deploy.startCommand },
       },
-    }),
+    },
+  })
+  await expect(
+    reconcileBuildPaths(
+      { ...pending, changeSet: { ...pending.changeSet, changes: [] } },
+      { services: {} },
+      tree,
+      {
+        async assertIdle() {},
+        async commit() {
+          commits++
+          return 'unexpected'
+        },
+      },
+    ),
   ).resolves.toEqual({ count: 0 })
   expect(commits).toBe(0)
 })
 
-test('plano dos onze servidores migra a inicialização sem produzir patch de build', () => {
+test('onze transições aprovadas, inclusive Members legado, produzem somente comandos sem deploy', () => {
   const { plan } = fixture()
   const changes = [
     'api-gateway',
@@ -303,9 +337,15 @@ test('plano dos onze servidores migra a inicialização sem produzir patch de bu
       after: approved,
     }
   })
-  expect(
-    buildPathsPatch({ ...plan, changeSet: { ...plan.changeSet, changes } }, { services: {} }, tree),
-  ).toEqual({ services: {} })
+  const patch = launchCommandsPatch(
+    { ...plan, changeSet: { ...plan.changeSet, changes } },
+    startConfig(changes),
+    tree,
+    startEnv,
+  )
+  expect(Object.keys(patch.services)).toHaveLength(11)
+  for (const service of Object.values(patch.services))
+    expect(Object.keys(service.deploy)).toEqual(['startCommand'])
 })
 
 test('exceção de inicialização recusa comandos não aprovados e mudanças adicionais', () => {
@@ -318,10 +358,11 @@ test('exceção de inicialização recusa comandos não aprovados e mudanças ad
     { ...change, before: { ...change.before, startCommand: 'unreviewed-command' } },
   ]) {
     expect(() =>
-      buildPathsPatch(
+      launchCommandsPatch(
         { ...plan, changeSet: { ...plan.changeSet, changes: [unexpected] } },
-        { services: {} },
+        startConfig([change]),
         tree,
+        startEnv,
       ),
     ).toThrow()
   }
@@ -347,9 +388,22 @@ test('comando e caminhos do mesmo serviço preservam a confirmação da base do 
       ],
     },
   }
+  const initial = {
+    services: { [serviceId]: { build: previous, deploy: gatewayStartChange().before } },
+  }
+  expect(launchCommandsPatch(pending, initial, tree, startEnv)).toEqual({
+    services: { [serviceId]: { deploy: { startCommand: gatewayDefinition.deploy.startCommand } } },
+  })
+  const freshPlan = {
+    ...pending,
+    changeSet: {
+      ...pending.changeSet,
+      changes: pending.changeSet.changes.filter((change) => change.field === 'build'),
+    },
+  }
   let reads = 0
   await expect(
-    reconcileBuildPaths(pending, { services: { [serviceId]: { build: previous } } }, tree, {
+    reconcileBuildPaths(freshPlan, { services: { [serviceId]: { build: previous } } }, tree, {
       async assertIdle() {},
       async config() {
         return { services: { [serviceId]: { build: ++reads === 1 ? previous : desired } } }
