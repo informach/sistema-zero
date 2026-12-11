@@ -513,3 +513,11 @@ Nova sondagem pública sem login:Gateway/health e páginas de login Família/Kid
 levaram3,3–5,6s e posteriores264–539ms; conservar os dados frios, sem atribuir causalidade ou p95.
 Recibo local:public-health-after-72f13.json. Usuário autorizou continuar sem login: fluxos próprios
 da Família e nova inspeção DNS/TLS no painel Cloudflare permanecem sem essa prova atual.
+
+### F49 — benefícios do pacote ainda exigiam Jornada (em qualificação)
+
+A prova nova de F47 revelou rejeição anterior ao SQL: FamilyOfferBenefitsSchema recusava
+capacidade familiar com digitalCatalog=true e journey=false. Regressão dirigida confirmou a
+falha; corrigida a exigência central para cobertura atual ou histórica, sem acrescentar Jornada
+fictícia nem aceitar capacidade sem cobertura. Os demais benefícios obrigatórios permanecem.
+Recibo e cuidados de implantação: docs/qa/familia-beneficios-sem-jornada-20261211.md.
