@@ -811,6 +811,58 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(after.activeFamilyPlan).toBeNull()
     }, 30_000)
 
+    test('catálogo integral registra a base e entrega um extra posterior com o mesmo período', async () => {
+      const plan = component({
+        grossCents: 29700,
+        netCents: 29700,
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'digital_catalog', audience: 'family' }],
+          actions: ['read', 'start'],
+          profileCapacity: 2,
+        },
+      })
+      const base = command(plan)
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const extra = component({
+        grossCents: 4990,
+        netCents: 4990,
+        delivery: {
+          kind: 'family_profile_extension',
+          parent: { kind: 'existing_family_license', licenseId: baseId, expectedLicenseVersion: 1 },
+          additionalProfiles: 1,
+          allocation: { kind: 'pending_selection' },
+        },
+        duration: {
+          kind: 'co_termed',
+          parentComponentId: baseId,
+          parentContractVersion: 1,
+          endsAt: '2027-01-01T12:05:00.000Z',
+        },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const delivery = command(extra, { beneficiary: base.beneficiary })
+      expect(await service.fulfill(delivery)).toMatchObject({ status: 'completed' })
+      const periods = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.sourceId, baseId))
+      expect(periods).toHaveLength(1)
+      expect(periods[0]).toMatchObject({
+        baseSourceId: null,
+        periodStartsAt: new Date(base.period.startsAt),
+        periodEndsAt: new Date('2027-01-01T12:05:00.000Z'),
+      })
+      expect(await grantsOf(delivery.orderId, extra.id)).toMatchObject([
+        {
+          resource: { kind: 'digital_catalog', audience: 'family' },
+          endsAt: new Date(familyGraceAccessEnd('2027-01-01T12:05:00.000Z')),
+        },
+      ])
+    })
+
     test('proposta Família: criança extra numa base vigente entra no contrato e termina com ela', async () => {
       const plan = component({})
       const base = command(plan)

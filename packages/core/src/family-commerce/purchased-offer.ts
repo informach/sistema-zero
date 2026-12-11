@@ -134,17 +134,21 @@ export const PurchasedComponentDeliverySchema = z.discriminatedUnion('kind', [
 export type PurchasedComponentDelivery = z.infer<typeof PurchasedComponentDeliverySchema>
 
 /**
- * Plano base da família (proposta Família): capacidade familiar, Jornada Kids e nenhuma biblioteca.
+ * Plano base: capacidade familiar e catálogo integral. Compras históricas preservam a régua
+ * de Jornada Kids sem biblioteca avulsa; o recurso antigo não é requisito das novas ofertas.
  * É a mesma regra no Members (período da base) e no funil (uma base por família).
  */
 export function isFamilyBaseDelivery(delivery: PurchasedComponentDelivery): boolean {
   return (
     delivery.kind === 'resource_access' &&
     delivery.profileCapacity !== null &&
-    delivery.resources.some(
-      (resource) => resource.kind === 'journey' && resource.audience === 'kids',
-    ) &&
-    !delivery.resources.some((resource) => resource.kind === 'activity_library')
+    (delivery.resources.some(
+      (resource) => resource.kind === 'digital_catalog' && resource.audience === 'family',
+    ) ||
+      (delivery.resources.some(
+        (resource) => resource.kind === 'journey' && resource.audience === 'kids',
+      ) &&
+        !delivery.resources.some((resource) => resource.kind === 'activity_library')))
   )
 }
 
