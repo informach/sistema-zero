@@ -11,6 +11,7 @@ import {
   AccessSelectionSchema,
   GrantEvidenceSchema,
 } from '../../../domain/access-rights/access-facts'
+import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import {
   type AccessSourceCommand,
@@ -49,6 +50,8 @@ import {
   profileAllocations,
 } from './schema'
 
+import { transientSqlFailure } from './transient-sql-failure'
+
 function clock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio de concessão inválido.')
 }
@@ -64,7 +67,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     const command = AllocateAccessProfileSchema.parse(input)
     clock(now)
     const hash = sha256Hex(JSON.stringify({ kind: 'allocate', command }))
-    return this.db.transaction(async (tx) => {
+    const transaction = this.db.transaction(async (tx) => {
       const budget = accessSqlBudget(tx, dependency)
       await budget()
       const prior = await replay(tx, command.operationId, hash)
@@ -92,6 +95,10 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
       )
       dependency?.assertCurrent()
       return result
+    })
+    return transaction.catch((cause: unknown) => {
+      if (dependency && transientSqlFailure(cause)) throw new FamilyDependencyUnavailableError()
+      throw cause
     })
   }
 

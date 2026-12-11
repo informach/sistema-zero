@@ -20,6 +20,7 @@ import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
 import { accessGrantSources, accessRightsOperations, profileAllocations } from './schema'
+import { transientSqlFailure } from './transient-sql-failure'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** Same transaction as the allocation: a recoverable audit, without child names or payment data. */
@@ -79,7 +80,7 @@ export class DrizzleFamilyProfileAllocationsRepository
         command,
       }),
     )
-    return this.db.transaction(async (tx) => {
+    const transaction = this.db.transaction(async (tx) => {
       await budget(tx, window)
       const prior = await replay(tx, command.operationId, hash)
       if (prior) return { ...prior, allocationId: command.operationId, state: 'active' as const }
@@ -112,6 +113,10 @@ export class DrizzleFamilyProfileAllocationsRepository
         command,
       )
     })
+    return transaction.catch((cause: unknown) => {
+      if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+      throw cause
+    })
   }
   async release(
     input: Parameters<FamilyProfileAllocationsRepository['release']>[0],
@@ -126,7 +131,7 @@ export class DrizzleFamilyProfileAllocationsRepository
         command,
       }),
     )
-    return this.db.transaction(async (tx) => {
+    const transaction = this.db.transaction(async (tx) => {
       await budget(tx, window)
       const prior = await replay(tx, command.operationId, hash)
       if (prior) return { ...prior, allocationId: command.allocationId, state: 'ended' as const }
@@ -178,6 +183,10 @@ export class DrizzleFamilyProfileAllocationsRepository
         window,
         command,
       )
+    })
+    return transaction.catch((cause: unknown) => {
+      if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+      throw cause
     })
   }
   async list(

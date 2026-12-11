@@ -38,6 +38,7 @@ import {
   renewalReview,
 } from '../../../domain/commerce/purchase-delivery'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { PurchaseFulfillment } from '../../../domain/ports/purchase-fulfillment.port'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
 import {
@@ -489,7 +490,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
     validClock(now)
     const hash = sha256Hex(JSON.stringify({ kind: 'purchase-fulfillment-v2', command }))
     const sourceOperationId = stableAccessId('purchase-source-operation', command.operationId)
-    return this.db.transaction(async (tx) => {
+    const transaction = this.db.transaction(async (tx) => {
       const budget = accessSqlBudget(tx, dependency)
       await lockAccessOperations(tx, [command.operationId, sourceOperationId], budget)
       await budget()
@@ -621,6 +622,10 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       )
       dependency?.assertCurrent()
       return receipt
+    })
+    return transaction.catch((cause: unknown) => {
+      if (dependency && transientSqlFailure(cause)) throw new FamilyDependencyUnavailableError()
+      throw cause
     })
   }
 
@@ -853,7 +858,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       kind: 'purchase' as const,
       id: purchaseSourceId(command.orderId, command.componentId),
     }
-    return this.db.transaction(async (tx) => {
+    const transaction = this.db.transaction(async (tx) => {
       const remaining = authorization?.remainingMs
       const authority =
         dependency ??
@@ -968,6 +973,11 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       authorization?.assertCurrent()
       dependency?.assertCurrent()
       return receipt
+    })
+    return transaction.catch((cause: unknown) => {
+      if (dependency && transientSqlFailure(cause)) throw new FamilyDependencyUnavailableError()
+      if (authorization && transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+      throw cause
     })
   }
 }
