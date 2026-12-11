@@ -201,6 +201,13 @@ function PrimeiraVez({
   primary: HomeAction | null
   pintaAvailable: boolean
 }) {
+  // A primeira escolha é a etapa sugerida da trilha (curso ou atividade); uma ferramenta sugerida
+  // (sem trilha) já é a segunda escolha, então a primeira leva à trilha.
+  const trilha =
+    primary &&
+    (primary.kind === 'course' || primary.kind === 'activity' || primary.kind === 'track')
+      ? primary
+      : null
   const cenaEstudio = cenaComposta({
     fundo: 'praia',
     extras: casas(700, 1060, 470),
@@ -215,9 +222,9 @@ function PrimeiraVez({
         aria-labelledby="explorador-comecar"
         className="fx-carta flex flex-wrap items-center gap-6 p-6 md:p-8"
       >
-        <KidsMascot expression="celebrating" className="size-36 shrink-0" />
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <h2 id="explorador-comecar" className="sz-display text-4xl">
+        <KidsMascot expression="celebrating" className="size-24 shrink-0 md:size-36" />
+        <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-3">
+          <h2 id="explorador-comecar" className="sz-display text-3xl md:text-4xl">
             Escolha uma experiência para começar
           </h2>
           <p className="font-bold text-(--sz-ink-muted) text-xl">
@@ -227,9 +234,9 @@ function PrimeiraVez({
       </section>
       <nav aria-label="Escolha como começar" className="grid gap-6 md:grid-cols-2">
         <Escolha
-          href={primary?.href ?? '/trilhas'}
-          titulo={primary?.title ?? 'Fazer o gato andar'}
-          frase="Estúdio · monte blocos e veja o gato se mexer"
+          href={trilha ? trilha.href : '/trilhas'}
+          titulo={trilha ? trilha.title : 'Começar a trilha'}
+          frase="Aprender · veja um exemplo, mude uma parte e teste"
           ferramenta="estudio-completo"
           arte={<img src={cenaEstudio} alt="" className="size-full object-cover" />}
         />

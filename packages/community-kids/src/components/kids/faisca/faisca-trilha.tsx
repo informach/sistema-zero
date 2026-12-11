@@ -137,7 +137,7 @@ export function FaiscaTrilha({
           <aside aria-label="Seu dia" className="flex flex-col gap-5">
             {lado}
           </aside>
-        ) : (
+        ) : compacta ? null : (
           <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
             <div className="kids-carta flex flex-col gap-3 p-5">
               <p className="sz-display text-2xl">Ver como</p>

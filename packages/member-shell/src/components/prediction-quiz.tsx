@@ -105,6 +105,7 @@ function PredictionQuizSession({
       setAnswers(nextAnswers)
       saveDraft(nextAnswers, index, selected)
       setFeedback(correction)
+      player?.onPredictionResult?.({ questionId: question.id, correct: correction.correct })
     } catch (error) {
       setError(
         (error as ApiError)?.code === 'LEARNING_CONFLICT'

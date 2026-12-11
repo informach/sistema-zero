@@ -31,6 +31,12 @@ import { toast } from 'sonner'
 import { KidsBackButton } from '@/components/kids/back-button'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
 import {
+  ExploradorAulaConcluida,
+  ExploradorAulaTopo,
+  ExploradorPlano,
+  planoDaParte,
+} from '@/components/kids/explorador/explorador-aula'
+import {
   estrelasDestaAula,
   FaiscaAulaConcluida,
   FaiscaAulaTopo,
@@ -45,6 +51,7 @@ import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
+import { bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
@@ -60,6 +67,8 @@ import type {
 
 interface Props {
   creatorBand?: LessonPlayerContextValue['creatorBand']
+  /** O saldo de moedas Zappy (a barra de cima do Explorador); `null` esconde. */
+  moedas?: number | null
   course: CourseDetailView
   lesson: LessonDetailView
   /**
@@ -115,6 +124,7 @@ function ResumedLessonPlayer({
   recordedSpeech = false,
   cenaViva,
   creatorBand,
+  moedas = null,
 }: Props) {
   const router = useRouter()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
@@ -191,9 +201,20 @@ function ResumedLessonPlayer({
     gamification: GamificationDelta | null
   } | null>(null)
   const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
-  // A aula da Faísca (proposta visual de 11/12/2026, pranchas P5 e P6): barra de cima própria, a
-  // faixa de resposta de cada verificação do projeto e a festa do fim com as estrelas.
-  const faisca = creatorBand === 'faisca'
+  // A aula da Faísca e a do Explorador (propostas visuais de 11/12/2026, pranchas P5 a P7): barra de
+  // cima própria, a faixa de resposta de cada verificação do projeto e a festa do fim. O Explorador
+  // tem ainda o plano da parte à vista e conta as previsões certas.
+  const visual = bandVisual(creatorBand)
+  const faisca = visual === 'faisca'
+  const explorador = visual === 'explorador'
+  const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
+  // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
+  const aoPrever = useCallback(
+    ({ questionId, correct }: { questionId: string; correct: boolean }) => {
+      setPrevisoes((antes) => (questionId in antes ? antes : { ...antes, [questionId]: correct }))
+    },
+    [],
+  )
   const [resposta, setResposta] = useState<ProjectCheckOutcome | null>(null)
   const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
   const aoVerificar = useCallback((outcome: ProjectCheckOutcome) => {
@@ -277,7 +298,8 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
-      ...(faisca ? { onProjectCheckResult: aoVerificar } : {}),
+      ...(visual ? { onProjectCheckResult: aoVerificar } : {}),
+      ...(explorador ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -327,8 +349,10 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
-      faisca,
+      visual,
+      explorador,
       aoVerificar,
+      aoPrever,
       refreshLesson,
       lessonDrafts,
       draftSource,
@@ -353,6 +377,17 @@ function ResumedLessonPlayer({
       Concluir aula
     </button>
   )
+  // O plano da parte de agora (Explorador): os objetivos obrigatórios, marcados pelo guardado e pela
+  // verificação feita nesta tela.
+  const parteAtual = (lesson.sections ?? [])[(secao ?? posicaoInicial)?.index ?? 0]
+  const planoAtual = explorador
+    ? planoDaParte({
+        objetivos: parteAtual?.completion?.projectChecks ?? [],
+        guardados: lesson.sectionProgress?.sections.find((p) => p.id === parteAtual?.id)
+          ?.objectives,
+        resposta,
+      })
+    : []
   // O recado do rodapé (o que falta para concluir), na voz da criança.
   const completionMessage = kidsLessonCompletionMessage(requirements, {
     completed: lesson.completed,
@@ -370,7 +405,14 @@ function ResumedLessonPlayer({
             {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
                 a própria setinha (que vai à trilha do NÍVEL), a mesma palavra levaria
                 a dois lugares em telas seguidas. */}
-            {faisca ? (
+            {explorador ? (
+              <ExploradorAulaTopo
+                cursoHref={courseHref}
+                cursoNome={course.title}
+                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+                moedas={moedas}
+              />
+            ) : faisca ? (
               <FaiscaAulaTopo
                 cursoHref={courseHref}
                 cursoNome={course.title}
@@ -396,6 +438,7 @@ function ResumedLessonPlayer({
             )}
           </div>
 
+          {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
           <LessonSections
             key={`${viewerId}:${lesson.id}`}
             lesson={lesson}
@@ -449,14 +492,33 @@ function ResumedLessonPlayer({
         </aside>
       </div>
 
-      {faisca && resposta && !celebration ? (
+      {visual && resposta && !celebration ? (
         <FaiscaRespostaFaixa
           key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
           resposta={resposta}
           onFechar={() => setResposta(null)}
         />
       ) : null}
-      {celebration && faisca ? (
+      {celebration && explorador ? (
+        <ExploradorAulaConcluida
+          ganhos={celebration.gamification}
+          previsoes={
+            Object.keys(previsoes).length
+              ? {
+                  certas: Object.values(previsoes).filter(Boolean).length,
+                  total: Object.keys(previsoes).length,
+                }
+              : null
+          }
+          publicacaoPendente={celebration.publicationPending}
+          proximaHref={nextLessonHref}
+          cursoHref={courseHref}
+          onFechar={() => {
+            setCelebration(null)
+            celebrationClosed()
+          }}
+        />
+      ) : celebration && faisca ? (
         <FaiscaAulaConcluida
           feitos={(ultimaCumprida?.objectives ?? [])
             .filter((objetivo) => objetivo.passed)

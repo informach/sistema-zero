@@ -59,7 +59,7 @@ export function JaMontouBlocos({
             : 'Assim a gente sabe por onde começar.'}
         </p>
       </div>
-      <div className="flex gap-3" role="group" aria-label="Sua resposta">
+      <div className="flex flex-wrap gap-3" role="group" aria-label="Sua resposta">
         {[
           { valor: false, texto: 'Ainda não' },
           { valor: true, texto: 'Já montei' },
@@ -72,8 +72,8 @@ export function JaMontouBlocos({
             onClick={() => responder(valor)}
             className={
               escolha === valor
-                ? 'fx-botao fx-botao--ex min-h-12 px-5 text-lg'
-                : 'fx-botao fx-botao--ex fx-botao--branco min-h-12 px-5 text-lg'
+                ? 'fx-botao fx-botao--ex min-h-12 px-4 text-lg'
+                : 'fx-botao fx-botao--ex fx-botao--branco min-h-12 px-4 text-lg'
             }
             style={
               escolha === valor
