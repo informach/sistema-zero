@@ -91,5 +91,14 @@ case('deferred-import-state-via-project-reexport-and-local-alias', 'def desenhar
 case('deferred-import-state-via-project-module', 'def desenhar():\n    import helper\n    helper.state.append("unsafe")\n    import turtle\n    pena = turtle.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'technical', deferred=True, files={'helper.py': 'from sys import path as state\n'})
 case('deferred-never-executed', 'def desenhar():\n    from turtle import Turtle as criar\n    pena = criar()\n    pena.fd(5)\n    raise RuntimeError("never execute")\n    while True: pass\n', 'pena', ['fd'], 'forward', deferred=True)
 
+case('role-local-model', 'def original():\n    import turtle as lib\n    pena = lib.Turtle()\n    pena.forward(5)\n', 'pena', ['forward'], 'forward', deferred=True)
+case('role-local-renamed', 'def diferente():\n    import turtle as arte\n    desenho = arte.Turtle()\n    desenho.fd(5)\n', 'desenho', ['fd'], 'forward', deferred=True)
+case('role-global-model', 'import turtle as lib\npena = lib.Turtle()\ndef original():\n    pena.forward(5)\n', 'pena', ['forward'], 'forward')
+case('role-global-renamed', 'import turtle as arte\ndesenho = arte.Turtle()\ndef diferente():\n    desenho.fd(5)\n', 'desenho', ['fd'], 'forward')
+case('role-receiver-model', 'import turtle\nprimeiro = turtle.Turtle(visible=True)\nsegundo = turtle.Turtle(visible=False)\ndef original():\n    primeiro.forward(5)\n', 'primeiro', ['forward'], 'forward')
+case('role-receiver-mismatch', 'import turtle\num = turtle.Turtle(visible=True)\ndois = turtle.Turtle(visible=False)\ndef diferente():\n    dois.fd(5)\n', 'dois', ['fd'], 'forward')
+case('scoped-module-alias', 'def desenhar():\n    import turtle as lib\n    arte = lib\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True)
+case('opaque-SDK-value-prefix', 'import math\nmath.sqrt.extra(5)\n', 'math', ['sqrt', 'extra'], None)
+
 Path('python-object-method-fixtures.json').write_text(json.dumps(cases, ensure_ascii=False), encoding='utf-8')
 print(f'Native object methods: {len(cases)} compiled-only projects; no constructor or fixture code executed.')

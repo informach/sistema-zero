@@ -44,6 +44,13 @@ export function prepareStudioPythonRoleResolution(input: {
    * unknown import identity, never a spelling-based import signature. */
   importIdentity?(input: { owner: number | null; file: string; binding: string }): readonly string[]
   accessIdentity?(input: { owner: number | null; file: string; access: string }): string | undefined
+  /** Optional canonical identities from a verified scoped/object analysis.
+   * Absence keeps structural local alpha identity without SDK/type inference. */
+  scopedAccessIdentity?(input: {
+    owner: number | null
+    file: string
+    access: string
+  }): string | undefined
 }) {
   let remaining = limits.nodes * 8
   const spend = (count = 1) => {
@@ -178,7 +185,7 @@ export function prepareStudioPythonRoleResolution(input: {
         if (kind === 'access') {
           const access = accessIndices.get(file)!.get(value)!
           const root = symbols.get(access.binding)!
-          if (root.scope !== 's0') {
+          if (root.scope !== 's0' && !input.scopedAccessIdentity) {
             // Structural alpha identity only: preserve the literal property/API
             // path and native operation. A local must never borrow a same-named
             // module's curated identity. This does not prove a runtime object,
@@ -194,7 +201,8 @@ export function prepareStudioPythonRoleResolution(input: {
           if (!cached.has(value)) {
             const owner = owners.get(file)
             if (owner === undefined) throw new ProjectSymbolResolutionError()
-            const identity = input.accessIdentity?.({ owner, file: file.path, access: value })
+            const identify = root.scope === 's0' ? input.accessIdentity : input.scopedAccessIdentity
+            const identity = identify?.({ owner, file: file.path, access: value })
             cached.set(
               value,
               identity === undefined
@@ -207,6 +215,18 @@ export function prepareStudioPythonRoleResolution(input: {
             )
           }
           const identity = cached.get(value)
+          if (root.scope !== 's0') {
+            // Keep the lexical receiver relationship even when a host-owned
+            // analysis supplies a canonical SDK member/method identity. An
+            // unknown local retains structural alpha identity only; it never
+            // borrows the SDK identity of a same-spelled module or parameter.
+            tokens.push(
+              identity === undefined
+                ? ['local-access', localIdentity(root.id), access.mode, access.path]
+                : ['local-access', localIdentity(root.id), access.mode, 'canonical', identity],
+            )
+            continue
+          }
           if (identity === undefined) return undefined
           tokens.push(['access', identity])
           continue

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { z } from 'zod'
 import { ProjectSymbolResolutionError } from '../../core/src/learning/project-symbol-resolution'
+import { prepareStudioPythonAccessIdentities } from '../../core/src/studio/python-access-roles'
 import { StudioPythonBindingsSchema } from '../../core/src/studio/python-bindings'
 import { prepareStudioPythonImportIdentities } from '../../core/src/studio/python-import-roles'
 import {
@@ -8,8 +9,12 @@ import {
   prepareStudioPythonNamespace,
 } from '../../core/src/studio/python-namespace'
 import { StudioPythonNamespaceSdkSchema } from '../../core/src/studio/python-namespace-sdk'
-import { prepareStudioPythonObjectMethods } from '../../core/src/studio/python-object-methods'
+import {
+  prepareStudioPythonObjectAnalysis,
+  prepareStudioPythonObjectMethods,
+} from '../../core/src/studio/python-object-methods'
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '../../core/src/studio/python-runtime-features'
+import { prepareStudioPythonRoleResolution } from '../../core/src/studio/python-symbol-roles'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Native qualification runs only in GitHub.')
 const revision = 'a'.repeat(64),
@@ -42,6 +47,13 @@ const sdk = StudioPythonNamespaceSdkSchema.parse({
   },
 })
 sdk.modules.push(
+  {
+    name: 'math',
+    kind: 'module',
+    preloaded: false,
+    starExports: 'public',
+    members: [{ name: 'sqrt', module: null }],
+  },
   {
     name: 'sys',
     kind: 'module',
@@ -76,9 +88,17 @@ const fixtures = z
       preloaded: z.boolean(),
     }),
   )
-  .min(60)
+  .min(68)
   .parse(await Bun.file(process.argv[2] ?? '').json())
 let checked = 0
+const preparedRoles = new Map<
+  string,
+  {
+    files: (typeof fixtures)[number]['files']
+    identifyAccess: ReturnType<typeof prepareStudioPythonAccessIdentities>
+    identifyImport: ReturnType<typeof prepareStudioPythonImportIdentities>
+  }
+>()
 function verifyFixture(fixture: (typeof fixtures)[number]) {
   const source = fixture.files.find((file) => file.path === fixture.query.file)
   assert.ok(source, fixture.name)
@@ -159,13 +179,75 @@ function verifyFixture(fixture: (typeof fixtures)[number]) {
           'function',
         )
       }
+    const objectAnalysis = prepareStudioPythonObjectAnalysis({
+      files: fixture.files,
+      sdk: fixtureSdk,
+      namespace,
+    })
+    const identifyAccess = prepareStudioPythonAccessIdentities({
+      files: fixture.files,
+      namespace,
+      objectAnalysis,
+      fileRole: (path) => path,
+      declarationRole: (request) => request,
+    })
+    const identifyImport = prepareStudioPythonImportIdentities({
+      files: fixture.files,
+      namespace,
+      objectAnalysis,
+      fileRole: (path) => path,
+      declarationRole: (request) => request,
+    })
+    for (const file of fixture.files)
+      for (const access of file.bindings.accesses?.items ?? []) {
+        const method = objectAnalysis.access(file.path, access.id)
+        if (method.status === 'candidate') {
+          assert.equal(
+            identifyAccess(file.path, access.id),
+            JSON.stringify([
+              access.mode,
+              'sdk-method',
+              method.owner.module,
+              method.owner.name,
+              method.method,
+            ]),
+            fixture.name,
+          )
+          assert.equal(
+            objectAnalysis.namespaceAccess(file.path, access.id),
+            undefined,
+            `Methods cannot masquerade as module lookups: ${fixture.name}`,
+          )
+        }
+      }
+    if (
+      fixture.name === 'deferred-project-method-alias' ||
+      fixture.name === 'deferred-top-level-method-import'
+    ) {
+      const file = fixture.files.find((file) => file.path === 'main.py')
+      const native = file?.bindings.imports[0]
+      assert.ok(native && native.kind !== 'star')
+      assert.deepEqual(identifyImport('main.py', native.binding), [
+        JSON.stringify(['sdk-method', 'turtle', 'Turtle', 'forward']),
+      ])
+    }
+    if (fixture.name === 'opaque-SDK-value-prefix') {
+      const access = fixture.files[0]?.bindings.accesses?.items.find(
+        (access) => access.path.length === 2,
+      )
+      assert.ok(access)
+      assert.equal(
+        identifyAccess('main.py', access.id),
+        undefined,
+        'Opaque SDK values cannot inherit prefix identities',
+      )
+    }
     return {
       namespace,
-      resolve: prepareStudioPythonObjectMethods({
-        files: fixture.files,
-        sdk: fixtureSdk,
-        namespace,
-      }),
+      objectAnalysis,
+      identifyAccess,
+      identifyImport,
+      resolve: objectAnalysis.call,
     }
   }
   if (fixture.expected === 'technical') {
@@ -177,7 +259,8 @@ function verifyFixture(fixture: (typeof fixtures)[number]) {
     checked++
     return
   }
-  const { namespace, resolve } = prepare()
+  const { namespace, resolve, identifyAccess, identifyImport } = prepare()
+  preparedRoles.set(fixture.name, { files: fixture.files, identifyAccess, identifyImport })
   const result = resolve(fixture.query.file, index ?? -1)
   if (fixture.expected === null) assert.deepEqual(result, { status: 'unresolved' }, fixture.name)
   else {
@@ -220,6 +303,38 @@ for (const fixture of fixtures) {
   }
 }
 if (failures.length) throw new AggregateError(failures, 'Native object-method candidate failures.')
+function functionRole(modelName: string, currentName: string) {
+  const model = preparedRoles.get(modelName),
+    current = preparedRoles.get(currentName)
+  assert.ok(model && current)
+  return prepareStudioPythonRoleResolution({
+    current: current.files,
+    references: [model.files],
+    importIdentity: ({ owner, file, binding }) =>
+      (owner === null ? current : model).identifyImport(file, binding),
+    accessIdentity: ({ owner, file, access }) =>
+      (owner === null ? current : model).identifyAccess(file, access),
+    scopedAccessIdentity: ({ owner, file, access }) =>
+      (owner === null ? current : model).identifyAccess(file, access),
+  })({ file: 'main.py', name: 'original', kind: 'function' })
+}
+for (const kind of ['local', 'global']) {
+  assert.deepEqual(functionRole(`role-${kind}-model`, `role-${kind}-renamed`), {
+    status: 'mapped',
+    file: 'main.py',
+    name: 'diferente',
+    binding: preparedRoles
+      .get(`role-${kind}-renamed`)
+      ?.files[0]?.bindings.symbols.find((symbol) => symbol.name === 'diferente')?.id,
+  })
+}
+assert.throws(
+  () => functionRole('role-receiver-model', 'role-receiver-mismatch'),
+  ProjectSymbolResolutionError,
+)
+console.log(
+  'Native access roles: local/global receiver renaming and SDK method aliases map; mismatched receivers remain inconclusive.',
+)
 const first = fixtures[0]
 assert.ok(first)
 const namespace = prepareStudioPythonNamespace({

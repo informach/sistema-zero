@@ -21,6 +21,17 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
+**Em revisão — identidades de acessos/métodos por escopo:** a análise Core única
+passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
+dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.
+Os leitores de identidades compõem método canônico/import aliases com contexto
+de revisão/SDK; o comparador de papéis pode receber identidade local explícita,
+conservando o vínculo léxico do receptor. O host prepara e sela seletores de acesso/
+binding em outra resposta declarativa, sem probes ou resultado de objetivo.
+Preparados 68 projetos nativos, pares local/global com nomes e aliases diferentes,
+contraprova de receptor trocado e testes de contexto, adulteração e espera. Ainda
+sem resultado remoto deste lote; callbacks dos leitores/conceitos não ativados.
+
 **Incremento qualificado — candidatos privados vinculados ao SDK original:** o coordenador do
 host prepara a projeção declarativa, descobre os imports no mesmo fluxo de curadoria
 e sela candidatos com o contexto/captura SDK. A saída tem tag explícita e não pode

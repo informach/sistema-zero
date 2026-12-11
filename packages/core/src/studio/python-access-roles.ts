@@ -9,6 +9,7 @@ import {
   type prepareStudioPythonNamespace,
   STUDIO_PYTHON_NAMESPACE_MODULES_MAX,
 } from './python-namespace'
+import type { prepareStudioPythonObjectAnalysis } from './python-object-methods'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 import {
   StudioPythonAccessIdentityRequiredError,
@@ -17,12 +18,17 @@ import {
 } from './python-symbol-roles'
 
 /** Host-only static member identities, NOT observations, grades or grants. Source,
- * SDK and callbacks must have live verified leases. Root-local/object accesses
- * remain unknown. No getter, learner source or additional import executes.
+ * SDK and callbacks must have live verified leases. A supplied object analysis
+ * identifies declared SDK methods/scoped module paths, never live instances.
+ * No getter, learner source or additional import executes.
  */
 export function prepareStudioPythonAccessIdentities(input: {
   files: readonly StudioPythonRoleFile[]
   namespace?: ReturnType<typeof prepareStudioPythonNamespace>
+  objectAnalysis?: Pick<
+    ReturnType<typeof prepareStudioPythonObjectAnalysis>,
+    'access' | 'namespaceAccess' | 'context'
+  >
   fileRole(path: string): string | undefined
   declarationRole(request: StudioPythonRoleRequest & { binding: string }): {
     file: string
@@ -61,6 +67,18 @@ export function prepareStudioPythonAccessIdentities(input: {
   const namespace = input.namespace,
     fileRole = input.fileRole,
     declarationRole = input.declarationRole
+  const methodAccess = input.objectAnalysis?.access,
+    scopedAccess = input.objectAnalysis?.namespaceAccess
+  if (input.objectAnalysis) {
+    if (!namespace) throw new StudioPythonAccessIdentityRequiredError()
+    const expected = namespace.lookup({ module: '__main__', path: ['__name__'] }).context
+    const actual = input.objectAnalysis.context()
+    if (
+      expected.revision !== actual.revision ||
+      expected.runtimeManifestSha256 !== actual.runtimeManifestSha256
+    )
+      unavailable()
+  }
   const modules = namespace?.modules() ?? []
   if (modules.length > STUDIO_PYTHON_NAMESPACE_MODULES_MAX)
     throw new ProjectStructureAnalysisLimitError()
@@ -80,18 +98,41 @@ export function prepareStudioPythonAccessIdentities(input: {
     const source = fileIndex.get(path) ?? unavailable()
     const access = source.accesses.get(id) ?? unavailable()
     const root = source.symbols.get(access.binding) ?? unavailable()
-    if (root.scope !== 's0') {
+    if (methodAccess) {
+      const method = methodAccess(path, id)
+      if (method.status === 'candidate') {
+        const result = JSON.stringify([
+          access.mode,
+          'sdk-method',
+          method.owner.module,
+          method.owner.name,
+          method.method,
+        ])
+        cache.set(key, result)
+        return result
+      }
+    }
+    if (!scopedAccess && root.scope !== 's0') {
       cache.set(key, undefined)
       return undefined
     }
-    const module = byFile.get(path) ?? unavailable()
     let lookup: ReturnType<typeof namespace.lookup>
-    try {
-      lookup = namespace.lookup({ module, path: [root.name, ...access.path] })
-    } catch (error) {
-      if (!(error instanceof ProjectSymbolResolutionError)) throw error
-      cache.set(key, undefined)
-      return undefined
+    if (scopedAccess) {
+      const projected = scopedAccess(path, id)
+      if (!projected) {
+        cache.set(key, undefined)
+        return undefined
+      }
+      lookup = projected
+    } else {
+      const module = byFile.get(path) ?? unavailable()
+      try {
+        lookup = namespace.lookup({ module, path: [root.name, ...access.path] })
+      } catch (error) {
+        if (!(error instanceof ProjectSymbolResolutionError)) throw error
+        cache.set(key, undefined)
+        return undefined
+      }
     }
     if (lookup.status !== 'candidate') {
       cache.set(key, undefined)

@@ -136,6 +136,42 @@ test('renamed attributes use actual own storage identities, not the access spell
 test('a shadowed local root cannot borrow the identity of a same-named module', () => {
   expect(identify(program(false, true))('main.py', 'a0')).toBeUndefined()
 })
+
+test('scoped analysis must belong to the namespace revision and original SDK', () => {
+  const input = program()
+  for (const context of [
+    { revision: 'c'.repeat(64), runtimeManifestSha256: 'a'.repeat(64) },
+    { revision: 'b'.repeat(64), runtimeManifestSha256: 'c'.repeat(64) },
+  ])
+    expect(() =>
+      prepareStudioPythonAccessIdentities({
+        ...input,
+        fileRole: (path) => path,
+        declarationRole: (request) => request,
+        objectAnalysis: {
+          context: () => context,
+          access: () => ({ status: 'unresolved' }),
+          namespaceAccess: () => undefined,
+        },
+      }),
+    ).toThrow(ProjectSymbolResolutionError)
+})
+
+test('an explicitly inconclusive scoped access cannot fall back to a global storage spelling', () => {
+  const input = program()
+  const scoped = prepareStudioPythonAccessIdentities({
+    ...input,
+    fileRole: (path) => path,
+    declarationRole: (request) => request,
+    objectAnalysis: {
+      context: () => ({ revision: 'b'.repeat(64), runtimeManifestSha256: 'a'.repeat(64) }),
+      access: () => ({ status: 'unresolved' }),
+      namespaceAccess: () => undefined,
+    },
+  })
+  expect(scoped('main.py', 'a0')).toBeUndefined()
+  expect(identify(input)('main.py', 'a0')).toBeDefined()
+})
 test('a mutated function retains its observed storage instead of the original value origin', () => {
   expect(identify(program(true, false, true))('main.py', 'a0')).toBe(
     identify(program())('main.py', 'a0'),

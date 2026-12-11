@@ -9,6 +9,7 @@ import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
 import type {
   prepareStudioPythonNamespace,
   StudioPythonNamespaceImport,
+  StudioPythonNamespaceLookup,
   StudioPythonNamespaceValue,
 } from './python-namespace'
 import { StudioPythonNamespaceSdkSchema } from './python-namespace-sdk'
@@ -17,15 +18,16 @@ import type { StudioPythonRoleFile } from './python-symbol-roles'
 
 type Class = { module: string; name: string }
 type Site = { file: string; call: number }
-type Value =
+type Value = (
   | { kind: 'unknown' }
   | { kind: 'module'; module: string }
   // Canonical SDK root retained only for import-state refusal, not arbitrary
   // attribute lookup or construction/type inference.
-  | { kind: 'external'; module: string; name: string }
+  | { kind: 'external'; module: string; name: string; opaque?: true }
   | { kind: 'class'; owner: Class }
   | { kind: 'object'; owner: Class; site: Site }
   | { kind: 'method'; owner: Class; site: Site; attribute: string; method: string }
+) & { projection?: StudioPythonNamespaceLookup }
 export type StudioPythonObjectMethodCandidate =
   | { status: 'unresolved' }
   | { status: 'candidate'; owner: Class; method: string; receiver: Site }
@@ -41,11 +43,21 @@ const siteKey = (site: Site) => JSON.stringify([site.file, site.call])
  * Site IDs identify AST construction sites, not individual runtime objects.
  * No source rewrites, getattr, constructor/model execution or nominal fallback.
  */
-export function prepareStudioPythonObjectMethods(input: {
+type ObjectAnalysisInput = {
   files: readonly StudioPythonRoleFile[]
   sdk: unknown
   namespace: ReturnType<typeof prepareStudioPythonNamespace>
-}) {
+}
+
+export function prepareStudioPythonObjectMethods(input: ObjectAnalysisInput) {
+  return prepareStudioPythonObjectAnalysis(input).call
+}
+
+/** One bounded analysis for native calls, member accesses and retained bindings.
+ * Namespace projections and method candidates remain distinct kinds of evidence;
+ * neither certifies a live object, initialization, execution or grading result.
+ */
+export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
   let remaining = limits.nodes * 8
   const spend = (count = 1) => {
     remaining -= count
@@ -121,6 +133,9 @@ export function prepareStudioPythonObjectMethods(input: {
           events,
           unstable,
           symbols: new Map(file.bindings.symbols.map((symbol) => [symbol.id, symbol])),
+          accesses: new Map(
+            (file.bindings.accesses?.items ?? []).map((access) => [access.id, access]),
+          ),
           origins: new Map(
             (file.bindings.origins?.items ?? []).map((origin) => [
               originKey(origin.binding, origin.definition),
@@ -170,13 +185,16 @@ export function prepareStudioPythonObjectMethods(input: {
       )
         throw new ProjectSymbolResolutionError()
       if (result.status !== 'candidate') return unknown()
-      if (result.value.kind !== 'unknown') return fromNamespace(result.value, depth + 1)
+      if (result.value.kind !== 'unknown')
+        return { ...fromNamespace(result.value, depth + 1), projection: result }
       // Object-member aliases are opaque to module dictionaries. Their retained
       // lexical storage can still lead to a native origin; unknown events and
       // mutations are checked separately, never treated as class declarations.
-      return result.storage.file && result.storage.binding
-        ? binding(result.storage.file, result.storage.binding, depth + 1)
-        : unknown()
+      const value =
+        result.storage.file && result.storage.binding
+          ? binding(result.storage.file, result.storage.binding, depth + 1)
+          : unknown()
+      return { ...value, projection: result }
     }
     const follow = (value: Value, path: readonly string[], depth: number): Value => {
       let current = value
@@ -185,7 +203,8 @@ export function prepareStudioPythonObjectMethods(input: {
         if (current.kind === 'module') current = projected(current.module, [member], depth + 1)
         // Carry the original SDK root through opaque member paths solely for
         // the shared import-state guard. It can never become a class or method.
-        else if (current.kind === 'external') continue
+        else if (current.kind === 'external')
+          current = { kind: 'external', module: current.module, name: current.name, opaque: true }
         else if (current.kind === 'object') {
           if (
             guarded &&
@@ -324,19 +343,7 @@ export function prepareStudioPythonObjectMethods(input: {
       else unknownMutation = true
     }
   const guarded = makeResolver(true)
-  return (rawFile: string, rawIndex: number): StudioPythonObjectMethodCandidate => {
-    const file = StudioPortablePathSchema.parse(rawFile)
-    const index = z
-      .number()
-      .int()
-      .nonnegative()
-      .max(limits.bindingCalls - 1)
-      .parse(rawIndex)
-    const source = data.get(file),
-      call = source?.facts.calls[index]
-    if (!source || !call) throw new ProjectSymbolResolutionError()
-    if (call.binding !== null && source.deletes.has(call.binding)) return { status: 'unresolved' }
-    const value = guarded.reference(file, call, 0)
+  const candidate = (value: Value): StudioPythonObjectMethodCandidate => {
     if (
       value.kind !== 'method' ||
       unknownMutation ||
@@ -350,5 +357,66 @@ export function prepareStudioPythonObjectMethods(input: {
       method: value.method,
       receiver: { ...value.site },
     }
+  }
+  const nativeAccess = (rawFile: string, rawAccess: string) => {
+    const file = StudioPortablePathSchema.parse(rawFile)
+    const id = z
+      .string()
+      .regex(/^a(?:0|[1-9]\d{0,4})$/)
+      .parse(rawAccess)
+    const source = data.get(file),
+      access = source?.accesses.get(id)
+    const root = access ? source?.symbols.get(access.binding) : undefined
+    if (!access || !root) throw new ProjectSymbolResolutionError()
+    return { file, access, root }
+  }
+  const call = (rawFile: string, rawIndex: number): StudioPythonObjectMethodCandidate => {
+    const file = StudioPortablePathSchema.parse(rawFile)
+    const index = z
+      .number()
+      .int()
+      .nonnegative()
+      .max(limits.bindingCalls - 1)
+      .parse(rawIndex)
+    const source = data.get(file),
+      call = source?.facts.calls[index]
+    if (!source || !call) throw new ProjectSymbolResolutionError()
+    if (call.binding !== null && source.deletes.has(call.binding)) return { status: 'unresolved' }
+    return candidate(guarded.reference(file, call, 0))
+  }
+  return {
+    context: () => ({
+      revision: sdk.projectRevision,
+      runtimeManifestSha256: sdk.runtimeManifestSha256,
+    }),
+    call,
+    access(rawFile: string, rawId: string): StudioPythonObjectMethodCandidate {
+      const { file, access, root } = nativeAccess(rawFile, rawId)
+      if (access.mode !== 'read') return { status: 'unresolved' }
+      return candidate(
+        guarded.reference(file, { binding: root.id, name: root.name, path: access.path }, 0),
+      )
+    },
+    binding(rawFile: string, rawId: string): StudioPythonObjectMethodCandidate {
+      const file = StudioPortablePathSchema.parse(rawFile)
+      const id = z
+        .string()
+        .regex(/^b(?:0|[1-9]\d{0,4})$/)
+        .parse(rawId)
+      if (!data.get(file)?.symbols.has(id)) throw new ProjectSymbolResolutionError()
+      return candidate(guarded.binding(file, id, 0))
+    },
+    namespaceAccess(rawFile: string, rawId: string): StudioPythonNamespaceLookup | undefined {
+      const { file, access, root } = nativeAccess(rawFile, rawId)
+      const value = guarded.reference(
+        file,
+        { binding: root.id, name: root.name, path: access.path },
+        0,
+      )
+      // An opaque SDK root is carried only for import-state refusal. Its prefix
+      // must never become an identity for a deeper attribute or descriptor.
+      if ((value.kind === 'external' && value.opaque) || value.kind === 'method') return undefined
+      return value.projection ? structuredClone(value.projection) : undefined
+    },
   }
 }

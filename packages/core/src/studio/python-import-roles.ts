@@ -10,6 +10,7 @@ import type {
   StudioPythonNamespaceImport,
   StudioPythonNamespaceValue,
 } from './python-namespace'
+import type { prepareStudioPythonObjectAnalysis } from './python-object-methods'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 import {
   StudioPythonImportIdentityRequiredError,
@@ -24,6 +25,7 @@ import {
 export function prepareStudioPythonImportIdentities(input: {
   files: readonly StudioPythonRoleFile[]
   namespace?: ReturnType<typeof prepareStudioPythonNamespace>
+  objectAnalysis?: Pick<ReturnType<typeof prepareStudioPythonObjectAnalysis>, 'binding' | 'context'>
   fileRole(path: string): string | undefined
   declarationRole(request: StudioPythonRoleRequest & { binding: string }): {
     file: string
@@ -59,6 +61,17 @@ export function prepareStudioPythonImportIdentities(input: {
   )
   if (fileIndex.size !== files.length) unavailable()
   const namespace = input.namespace
+  const methodBinding = input.objectAnalysis?.binding
+  if (input.objectAnalysis) {
+    if (!namespace) throw new StudioPythonImportIdentityRequiredError()
+    const expected = namespace.lookup({ module: '__main__', path: ['__name__'] }).context
+    const actual = input.objectAnalysis.context()
+    if (
+      expected.revision !== actual.revision ||
+      expected.runtimeManifestSha256 !== actual.runtimeManifestSha256
+    )
+      unavailable()
+  }
   const fileRole = input.fileRole,
     declarationRole = input.declarationRole
   let indexed: Map<string, StudioPythonNamespaceImport[]> | undefined
@@ -158,7 +171,14 @@ export function prepareStudioPythonImportIdentities(input: {
     }
     const records = indexed.get(key)
     if (!records?.length) unavailable()
-    const result = records.map((record) => identity(record.value ?? unavailable()))
+    const result = records.map((record) => {
+      if (record.value?.kind === 'unknown' && methodBinding) {
+        const method = methodBinding(path, binding)
+        if (method.status !== 'candidate') unavailable()
+        return JSON.stringify(['sdk-method', method.owner.module, method.owner.name, method.method])
+      }
+      return identity(record.value ?? unavailable())
+    })
     resolved.set(key, result)
     return [...result]
   }

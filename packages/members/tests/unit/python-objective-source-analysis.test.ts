@@ -870,6 +870,138 @@ test('unknown object origins stay inconclusive under a sealed SDK context', asyn
   expect(f.liveSdkJobs()).toBe(0)
 })
 
+test('host seals access and retained-binding identities without turning SDK declarations into execution lookups', async () => {
+  const f = await objectMethodFixture()
+  f.transformReport((report) => {
+    for (const input of report.inputs)
+      for (const file of input.files) {
+        const graph = file.structure?.bindings
+        if (!graph?.origins) throw new Error('Origins required')
+        graph.symbols.push({
+          id: 'b3',
+          scope: 's1',
+          name: 'move',
+          kinds: ['variable'],
+          reads: 1,
+          writes: 1,
+          definitions: [
+            {
+              kind: 'variable',
+              scope: 's1',
+              category: 'expression',
+              tokens: [['shape', 'd'.repeat(64)]],
+            },
+          ],
+        })
+        graph.origins.items.push({
+          binding: 'b3',
+          definition: 0,
+          value: { kind: 'path', binding: 'b2', name: 'pen', path: ['fd'] },
+        })
+      }
+    return report
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveObjectIdentities('learner', [
+      { file: 'main.py', kind: 'access', access: 'a1' },
+      { file: 'main.py', kind: 'binding', binding: 'b3' },
+      { file: 'main.py', kind: 'access', access: 'a0' },
+    ])
+    expect(result.declarationImports).toBe(true)
+    expect(result.lookups).toEqual([])
+    expect(result.objectMethods).toBeUndefined()
+    expect(result.probes).toBeUndefined()
+    expect(result.objectIdentities?.slice(0, 2)).toEqual([
+      {
+        file: 'main.py',
+        kind: 'access',
+        access: 'a1',
+        candidate: {
+          status: 'candidate',
+          owner: { module: 'turtle', name: 'Turtle' },
+          method: 'forward',
+          receiver: { file: 'main.py', call: 0 },
+        },
+      },
+      {
+        file: 'main.py',
+        kind: 'binding',
+        binding: 'b3',
+        candidate: {
+          status: 'candidate',
+          owner: { module: 'turtle', name: 'Turtle' },
+          method: 'forward',
+          receiver: { file: 'main.py', call: 0 },
+        },
+      },
+    ])
+    expect(result.objectIdentities?.[2]).toMatchObject({
+      candidate: { status: 'unresolved' },
+      namespace: {
+        status: 'candidate',
+        value: { kind: 'external', module: 'turtle', name: 'Turtle' },
+      },
+    })
+    await lease.attest([result])
+    const changed = structuredClone(result)
+    const candidate = changed.objectIdentities?.[0]?.candidate
+    if (candidate?.status !== 'candidate') throw new Error('Method required')
+    candidate.method = 'back'
+    await expect(lease.attest([changed])).rejects.toThrow()
+    await expect(lease.attest([{ ...result, objectMethods: [] }])).rejects.toThrow()
+    const expanded = await lease.resolve('learner', [{ module: 'math', path: ['sqrt'] }])
+    await expect(lease.attest([result])).rejects.toThrow()
+    await lease.attest([expanded])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('nonexistent native access IDs cannot create an identity and owned sessions are retired', async () => {
+  const f = await objectMethodFixture()
+  const lease = await f.namespaceService.analyze(f.input)
+  await expect(
+    lease.resolveObjectIdentities('learner', [{ file: 'main.py', kind: 'access', access: 'a999' }]),
+  ).rejects.toThrow()
+  await lease.retire()
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('access identity requests detach their native selectors before SDK admission awaits', async () => {
+  const f = await objectMethodFixture()
+  let entered: (() => void) | undefined, unblock: (() => void) | undefined
+  const started = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const paused = new Promise<void>((resolve) => {
+    unblock = resolve
+  })
+  f.setBeforeSdkCurate(async () => {
+    entered?.()
+    await paused
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  const requested = [{ file: 'main.py', kind: 'access' as const, access: 'a1' }]
+  const pending = lease.resolveObjectIdentities('learner', requested)
+  try {
+    await started
+    requested[0]!.access = 'a0'
+    unblock?.()
+    const result = await pending
+    expect(result.objectIdentities?.[0]).toMatchObject({
+      access: 'a1',
+      candidate: { status: 'candidate', method: 'forward' },
+    })
+    await lease.attest([result])
+  } finally {
+    unblock?.()
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
 test('missing original-SDK method inventory cannot produce candidates through a module-name fallback', async () => {
   const f = await objectMethodFixture()
   f.setSdkCapture((open) => ({
