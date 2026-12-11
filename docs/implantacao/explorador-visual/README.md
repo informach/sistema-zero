@@ -62,10 +62,8 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
 
 ## Falta (próxima rodada)
 
-- **L4 "Conte o que você mudou"**: guardar a reflexão da aula (voz transcrita, frase, desenho). Pede
-  tabela nova no members com dado da criança, que entra nas rotinas de exclusão, junção de perfis,
-  conversão da Jornada e inventário (`learner-removal-coverage`, `members-merge-plan`,
-  `subject-domain-inventory`) e no acompanhamento do Família.
+- **L4 "Conte o que você mudou"**: o texto e a voz já ficam na conta (members 0320
+  `lesson_learner_notes`, cartão "O que contou nas aulas" no Família). Falta o desenho como resposta.
 - **Previsão da aula**: a cena `cena-viva` no bloco de previsão (hoje as cenas são uma lista fechada
   por curso) e o visual do Explorador no `PredictionQuiz`.
 
