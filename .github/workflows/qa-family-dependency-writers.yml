@@ -1,0 +1,36 @@
+name: QA temporário — alocação com dependência familiar
+on:
+  push:
+    branches: [qa/familia-continuidade-20261210]
+    paths:
+      - packages/members/**
+      - .github/workflows/qa-family-dependency-writers.yml
+permissions:
+  contents: read
+jobs:
+  writers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fase1_auth
+        ports: [15453:5432]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Alocação e classificação em PostgreSQL real
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15453/fase1_auth
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/db/family-dependency-allocation.test.ts tests/db/family-dependency-source.test.ts
