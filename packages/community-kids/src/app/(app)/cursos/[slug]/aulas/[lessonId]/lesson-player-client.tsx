@@ -5,6 +5,7 @@ import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue
 import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
+  type ProjectCheckOutcome,
 } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
 import {
@@ -29,6 +30,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsBackButton } from '@/components/kids/back-button'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
+import {
+  estrelasDestaAula,
+  FaiscaAulaConcluida,
+  FaiscaAulaTopo,
+  FaiscaRespostaFaixa,
+  partesFeitas,
+} from '@/components/kids/faisca/faisca-aula'
 import { useFocusMode } from '@/components/kids/focus-mode'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
@@ -183,6 +191,15 @@ function ResumedLessonPlayer({
     gamification: GamificationDelta | null
   } | null>(null)
   const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
+  // A aula da Faísca (proposta visual de 11/12/2026, pranchas P5 e P6): barra de cima própria, a
+  // faixa de resposta de cada verificação do projeto e a festa do fim com as estrelas.
+  const faisca = creatorBand === 'faisca'
+  const [resposta, setResposta] = useState<ProjectCheckOutcome | null>(null)
+  const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
+  const aoVerificar = useCallback((outcome: ProjectCheckOutcome) => {
+    setResposta(outcome)
+    if (outcome.passed) setUltimaCumprida(outcome)
+  }, [])
 
   // Numeração global da aula nos círculos da mini-trilha.
   const flatLessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course.modules])
@@ -260,6 +277,7 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
+      ...(faisca ? { onProjectCheckResult: aoVerificar } : {}),
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -309,6 +327,8 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
+      faisca,
+      aoVerificar,
       refreshLesson,
       lessonDrafts,
       draftSource,
@@ -350,15 +370,30 @@ function ResumedLessonPlayer({
             {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
                 a própria setinha (que vai à trilha do NÍVEL), a mesma palavra levaria
                 a dois lugares em telas seguidas. */}
-            <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
-            <KidsLessonProgress
-              progress={lesson.sectionProgress}
-              posicao={secao ?? posicaoInicial}
-              // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
-              // único requisito pendente é o próprio bloco. Medi-lo faria a barra
-              // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
-              atividades={blockedByComingSoon ? [] : requirements}
-            />
+            {faisca ? (
+              <FaiscaAulaTopo
+                cursoHref={courseHref}
+                cursoNome={course.title}
+                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+                estrelas={estrelasDestaAula({
+                  progress: lesson.sectionProgress,
+                  resposta: ultimaCumprida,
+                  concluida: lesson.completed,
+                })}
+              />
+            ) : (
+              <>
+                <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
+                <KidsLessonProgress
+                  progress={lesson.sectionProgress}
+                  posicao={secao ?? posicaoInicial}
+                  // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
+                  // único requisito pendente é o próprio bloco. Medi-lo faria a barra
+                  // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
+                  atividades={blockedByComingSoon ? [] : requirements}
+                />
+              </>
+            )}
           </div>
 
           <LessonSections
@@ -414,7 +449,27 @@ function ResumedLessonPlayer({
         </aside>
       </div>
 
-      {celebration ? (
+      {faisca && resposta && !celebration ? (
+        <FaiscaRespostaFaixa
+          key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+          resposta={resposta}
+          onFechar={() => setResposta(null)}
+        />
+      ) : null}
+      {celebration && faisca ? (
+        <FaiscaAulaConcluida
+          feitos={(ultimaCumprida?.objectives ?? [])
+            .filter((objetivo) => objetivo.passed)
+            .map((objetivo) => objetivo.label)}
+          proximaHref={nextLessonHref}
+          cursoHref={courseHref}
+          publicacaoPendente={celebration.publicationPending}
+          onFechar={() => {
+            setCelebration(null)
+            celebrationClosed()
+          }}
+        />
+      ) : celebration ? (
         <LessonCelebration
           progressBefore={celebration.progress}
           progressAfter={celebration.progressAfter}

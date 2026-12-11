@@ -10,6 +10,7 @@ on:
       - packages/member-shell/**
       - packages/familia/**
       - packages/ui/**
+      - packages/members/**
       - .github/workflows/qa-guardian-chain.yml
 permissions:
   contents: read
@@ -92,13 +93,50 @@ jobs:
         run: >-
           bun --no-env-file test tests/db/family-identity.test.ts
           --test-name-pattern 'agendamento: snapshot anterior'
+  members:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: [55432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Dependência e chaves do Multiplayer na mesma árvore
+        run: >-
+          bun --no-env-file test packages/members/tests/unit/family-profile-allocations.test.ts
+          packages/members/tests/unit/family-dependency-facts-gateway.test.ts
+          packages/members/tests/unit/family-dependency-admission.test.ts
+          packages/members/tests/unit/multiplayer-hosting.test.ts
+          packages/members/tests/unit/multiplayer-hosting-coverage.test.ts
+      - name: Migrations oficiais e alocações no PostgreSQL real
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+        run: >-
+          bun --no-env-file test tests/db/access-rights.repository.test.ts
+          tests/db/family-dependency-source.test.ts tests/db/family-dependency-allocation.test.ts
+          tests/db/parent-controls.repository.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth, api-gateway, member-shell, familia, admin, ui]
+        package: [core, auth, api-gateway, member-shell, familia, admin, ui, members, community-kids]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:

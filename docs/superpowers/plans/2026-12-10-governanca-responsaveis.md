@@ -174,3 +174,19 @@ Decisão posterior do usuário: exclusão definitiva ou união de perfis exige c
 dos responsáveis afetados; equipe apenas em disputa ou recuperação. O requisito está aprovado.
 Implementar consentimento específico da ação e proteção do histórico/acesso de cada afetado;
 não liberar a ação unilateral apenas removendo a restrição legada ao responsável principal.
+
+Integração de staging b4998a4700 preservada nesta branch. Sondagem somente leitura em
+11/12/2026 12:59UTC no Members de staging:321 migrations,0319_multiplayer_parent_controls
+presente pelo hash918e7288...,0319 isolada de F08 ausente pelo hash8ec3ea45... e nenhuma
+das duas colunas de dependência criada. Recibo local members-continuity-inventory.json.
+O checkpoint c7904bb072 foi preservado na tag qa-familia-continuidade-pre-multiplayer-20261211.
+
+Os únicos conflitos de merge foram journal/snapshot0319. Foram escolhidos integralmente
+os arquivos gerados já integrados/aplicados. A migration provisória não aplicada foi retirada,
+e o gerador oficial produziu0320_family_dependency_allocations,when1796994042498,posterior
+à0319 when1796978701627. A DDL nova é equivalente à anterior, e prevId deriva do snapshot
+aplicado; nenhum SQL/journal/snapshot/when foi editado à mão. Colunas seguem opcionais para
+o legado e o par novo conserva sua CHECK/índice; sem atualização de dados ou aplicação remota.
+Focais27/80 em três arquivos passaram. O workflow isolado agora qualifica também Members,
+chaves do Multiplayer, migrations no PostgreSQL18 e tipos Kids. Exige recibo remoto novo.
+F08/F17 e o consentimento destrutivo continuam incompletos e não podem ser publicados.

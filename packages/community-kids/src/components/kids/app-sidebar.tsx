@@ -11,6 +11,8 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
+import { faiscaTabletBar } from './faisca/faisca-nav'
+import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
 import { useFocusMode } from './focus-mode'
 import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
@@ -36,6 +38,26 @@ export { isNavActive }
 /** Medidas do modelo (1440px): item de 46px, canto de 12px, rótulo de 16px. */
 const ITEM_BASE =
   'flex h-[2.875rem] shrink-0 items-center gap-3.5 rounded-[0.75rem] px-3.5 font-semibold text-base transition-colors'
+
+/**
+ * O item do menu da Faísca (proposta visual de 11/12/2026): o ladrilho colorido atrás do ícone,
+ * item de 68px e rótulo de 20px. Só nessa faixa: as outras seguem o traço puro das telas-modelo.
+ */
+export function FaiscaNavLink({ item, active }: { item: NavItem; active: boolean }) {
+  const Icon = item.icon
+  return (
+    <ArquipelagoNavLink
+      href={item.href}
+      aria-current={active ? 'page' : undefined}
+      className="fx-menu-item"
+    >
+      <span className="fx-ladrilho" style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}>
+        <Icon className="size-7" strokeWidth={2.25} aria-hidden />
+      </span>
+      {item.label}
+    </ArquipelagoNavLink>
+  )
+}
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon
@@ -197,6 +219,9 @@ export function AppSidebar({
   // biome-ignore lint/correctness/useExhaustiveDependencies: só o pathname reseta a escolha
   useEffect(() => setAberto(null), [pathname])
   const abertoAgora = openGroupFor(pathname, aberto)
+  const faisca = presentationBand === 'faisca'
+  // Na Faísca o menu do computador começa em 1024px nas páginas: no tablet em pé fica a barra de baixo.
+  const tabletBar = faiscaTabletBar(presentationBand, pathname)
 
   return (
     <aside
@@ -206,7 +231,8 @@ export function AppSidebar({
       inert={navCollapsed}
       aria-hidden={navCollapsed}
       className={cn(
-        'kids-menu sticky top-0 hidden h-screen min-h-0 shrink-0 flex-col border-(--menu-2) bg-(--menu) text-(--menu-texto) md:flex',
+        'kids-menu sticky top-0 hidden h-screen min-h-0 shrink-0 flex-col border-(--menu-2) bg-(--menu) text-(--menu-texto)',
+        tabletBar ? 'lg:flex' : 'md:flex',
         'overflow-hidden transition-[width,padding,border,opacity] duration-300 ease-in-out motion-reduce:transition-none',
         navCollapsed
           ? 'w-0 border-r-0 px-0 opacity-0 pointer-events-none'
@@ -238,6 +264,8 @@ export function AppSidebar({
         }).map((item) => {
           const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
+          if (faisca && !filhos.length)
+            return <FaiscaNavLink key={item.href} item={item} active={active} />
           if (!filhos.length) return <NavLink key={item.href} item={item} active={active} />
           return (
             <NavGroup
@@ -263,7 +291,10 @@ export function AppSidebar({
           </Link>
         ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
-        <HelpShortcut variant="pill" label={kidsPlatformPresentation(presentationBand).helpLabel} />
+        <HelpShortcut
+          variant={faisca ? 'faisca' : 'pill'}
+          label={kidsPlatformPresentation(presentationBand).helpLabel}
+        />
         <RecadosBell variant="pill" />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu

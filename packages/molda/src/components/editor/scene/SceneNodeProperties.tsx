@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { CSSProperties } from 'react'
 import { COPY } from '../../../core/copy'
 import { SCENE_SHELL_COPY } from '../../../core/sceneShellCopy'
@@ -52,6 +53,7 @@ export function SceneNodeProperties({
   }
 }) {
   const copy = COPY.scene
+  const faisca = useCreatorPresentation()?.band === 'faisca'
   const chosenMode = workshop.tool
   // O portão: mover, girar e mudar tamanho são `model.pieces`; o ponto de giro e as medidas,
   // `model.precise`. Trancado não aparece.
@@ -170,11 +172,33 @@ export function SceneNodeProperties({
             />
           </section>
         )}
-      {primary && mode !== 'pivot' && (can('model.coordinates') || can('model.pivot')) && (
-        <ScenePieceCoordinates workshop={workshop} />
+      {primary &&
+        mode !== 'pivot' &&
+        !faisca &&
+        (can('model.coordinates') || can('model.pivot')) && (
+          <ScenePieceCoordinates workshop={workshop} />
+        )}
+      {primary && faisca && mode !== 'pivot' && can('model.pieces') && (
+        // A peça na Faísca (proposta visual de 11/12/2026, prancha F4): sem números de posição,
+        // tamanho e giro; os passos por toque à vista, um grupo por transformação.
+        <div className="space-y-4">
+          {(['scale', 'move', 'rotate'] as const).map((fixed) => (
+            <section key={fixed} className="space-y-2">
+              <h3 className="mld-kicker">
+                {{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
+              </h3>
+              <SceneTransformSteps
+                workshop={workshop}
+                toolOverride={fixed}
+                simples
+                rotulo={{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
+              />
+            </section>
+          ))}
+        </div>
       )}
       {primary && mode === 'pivot' && <ScenePivotChoices workshop={workshop} />}
-      {primary && mode !== 'pivot' && can('model.pieces') && (
+      {primary && mode !== 'pivot' && !faisca && can('model.pieces') && (
         <details className={DISCLOSURE}>
           <summary>Ajustar por cliques</summary>
           <SceneTransformSteps workshop={workshop} />

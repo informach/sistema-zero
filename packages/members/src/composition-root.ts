@@ -1970,6 +1970,16 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
+    multiplayerHosting: {
+      service: new MultiplayerHostingService({
+        freeStudio: freeStudioAccess,
+        parentControls,
+        usage: usageTime,
+        clock: () => new Date(),
+        resolveEdgeActor: resolveStudioFreeActor,
+      }),
+      token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
+    },
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
@@ -2845,6 +2855,7 @@ import { ResolveLearnerExecutionService } from './application/learning/resolve-l
 import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { LearningPreferencesService } from './application/profile-preferences/learning-preferences.service'
+import { MultiplayerHostingService } from './application/studio/multiplayer-hosting.service'
 import { createCanonicalCreationRetirement } from './canonical-creation-retirement.composition'
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'
@@ -2880,6 +2891,7 @@ import { DrizzleParentControlsRepository } from './infrastructure/persistence/dr
 import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
 import { DrizzleToolAccessRepository } from './infrastructure/persistence/drizzle/tool-access.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
+import { resolveStudioFreeActor } from './interfaces/http/auth'
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
 import { createLearnerBands } from './learner-band.composition'
 import { createLearningCourseExecution } from './learning-course-execution.composition'

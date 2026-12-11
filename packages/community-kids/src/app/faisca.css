@@ -1,0 +1,205 @@
+/*
+ * Apresentação da faixa Faísca (5–6 anos), proposta visual aprovada em 11/12/2026 (canvas
+ * "Faísca: proposta visual da plataforma e das ferramentas"). Só as peças `fx-*`, usadas pelos
+ * componentes de `components/kids/faisca/` quando a faixa é a Faísca. As outras faixas não
+ * carregam nenhuma destas classes.
+ *
+ * Cores: só os tokens da paleta (`--sz-*`, gerados em `ui/src/styles/palettes/community.css`) e
+ * as identidades das ferramentas e das gavetas que já existem. Dentro de `@layer components`
+ * para as utilitárias do Tailwind continuarem vencendo (ver o CLAUDE.md do pacote).
+ */
+@layer components {
+  /* Herói de cada parte: a cor da parte, o degrau por baixo e a arte por trás. */
+  .fx-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.25rem;
+    color: #fff;
+    background: var(--fx-cor, var(--sz-action));
+    box-shadow: 0 8px 0 var(--fx-degrau, var(--sz-action-step));
+  }
+  .fx-hero-arte {
+    position: absolute;
+    inset: 0;
+    line-height: 0;
+  }
+  .fx-hero-arte > svg,
+  .fx-hero-arte > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .fx-hero :where(h1, h2).fx-sombra {
+    text-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
+  }
+
+  /* Bloco de cor clicável (Aprender, Criar, Meu espaço, as ferramentas, os temas da ajuda). */
+  .fx-bloco {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.875rem;
+    color: #fff;
+    background: var(--fx-cor);
+    box-shadow: 0 8px 0 var(--fx-degrau);
+    transition:
+      translate 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .fx-bloco:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 0 var(--fx-degrau);
+  }
+  .fx-bloco:active {
+    translate: 0 6px;
+    box-shadow: 0 2px 0 var(--fx-degrau);
+  }
+  .fx-bloco:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+
+  /* Peça branca sobre a cor (o ícone grande dos blocos, as setas). */
+  .fx-peca {
+    display: grid;
+    place-items: center;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.22);
+  }
+
+  /* Balão de fala do Zappy, com a ponta virada para ele. */
+  .fx-balao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1.625rem;
+    background: #fff;
+    color: var(--sz-ink);
+    padding: 1rem 1rem 1rem 1.5rem;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 5px 0 2px var(--sz-card-step);
+  }
+  .fx-balao::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    margin-top: -12px;
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    transform: rotate(45deg);
+    box-shadow: -2px 2px 0 0 var(--sz-line);
+  }
+
+  /* As estrelas acesas (amarelo da marca com o degrau âmbar) e as apagadas. */
+  .fx-estrela {
+    color: #c9d3e3;
+  }
+  .fx-estrela[data-acesa="true"] {
+    color: var(--sz-yellow);
+    filter: drop-shadow(0 2px 0 #b98100);
+  }
+
+  /* Botão grande da Faísca (o "Continuar", o "Começar"). */
+  .fx-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 4.25rem;
+    padding: 0 2.25rem;
+    border-radius: 1.375rem;
+    font-weight: 900;
+    font-size: 1.4rem;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--fx-cor, var(--sz-green));
+    box-shadow: 0 6px 0 var(--fx-degrau, #005639);
+    transition:
+      translate 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .fx-botao:active {
+    translate: 0 5px;
+    box-shadow: 0 1px 0 var(--fx-degrau, #005639);
+  }
+  .fx-botao:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+  .fx-botao--g {
+    min-height: 5.25rem;
+    padding: 0 2.75rem;
+    font-size: 1.75rem;
+    border-radius: 1.625rem;
+  }
+  .fx-botao--branco {
+    color: var(--sz-action);
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 6px 0 2px var(--sz-card-step);
+  }
+
+  /* O "Ouvir" da Faísca: pílula branca com relevo, alvo grande. */
+  .fx-ouvir {
+    min-height: 3.25rem;
+    border: 0;
+    background: #fff;
+    color: var(--sz-action);
+    font-weight: 800;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 4px 0 2px var(--sz-card-step);
+  }
+
+  /* Menu da Faísca: ladrilho colorido atrás do ícone, item mais alto. */
+  .fx-menu-item {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1.25rem;
+    padding: 0.5rem 0.75rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--menu-texto);
+  }
+  .fx-menu-item:hover {
+    background: var(--menu-vidro);
+    color: #fff;
+  }
+  .fx-menu-item[aria-current="page"] {
+    background: var(--menu-2);
+    color: #fff;
+    box-shadow: inset 0 0 0 3px var(--sz-action-light);
+  }
+  .fx-ladrilho {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    color: #fff;
+    background: var(--fx-cor);
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-bloco,
+  .fx-botao {
+    transition: none;
+  }
+}
+[data-sz-reduced-motion="true"] :is(.fx-bloco, .fx-botao) {
+  transition: none;
+  translate: none;
+}

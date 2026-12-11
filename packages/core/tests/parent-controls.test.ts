@@ -26,6 +26,8 @@ describe('chaves dos pais', () => {
       liveChat: true,
       // Trilhas por faixa (U2): as falas gravadas da Cena Viva nascem desligadas.
       recordedVoices: false,
+      multiplayerParticipate: false,
+      multiplayerHost: false,
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })

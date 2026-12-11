@@ -20,10 +20,12 @@ import type { Vec2, VectorGradient, VectorShape } from '../../../vector/model'
 import {
   Brush,
   Circle,
+  Eraser,
   Hand,
   Hexagon,
   type LucideIcon,
   MousePointer2,
+  PaintBucket,
   PenLine,
   PenTool,
   Pipette,
@@ -39,6 +41,8 @@ export type VectorTool =
   | 'reshape'
   | 'pan'
   | 'brush'
+  | 'eraser'
+  | 'fill'
   | 'pen'
   | 'rect'
   | 'ellipse'
@@ -58,6 +62,10 @@ export const TOOLS: Array<{ id: VectorTool; icon: LucideIcon; label: string; sho
   { id: 'reshape', icon: PenTool, label: COPY.vector.reshape, shortcut: 'A' },
   { id: 'pan', icon: Hand, label: COPY.vector.pan, shortcut: 'H' },
   { id: 'brush', icon: Brush, label: COPY.vector.brush, shortcut: 'B' },
+  // Borracha e Balde do vetor (proposta visual da Faísca, 11/12/2026): agem na forma TOCADA, como
+  // o pixel age no ponto tocado. A Borracha tira a forma; o Balde pinta a forma com a cor de agora.
+  { id: 'eraser', icon: Eraser, label: COPY.tools.eraser, shortcut: 'E' },
+  { id: 'fill', icon: PaintBucket, label: COPY.tools.fill, shortcut: 'G' },
   // P está livre no mapa do vetor (o Lápis P é do pixel; mapas são por editor).
   // Ícone PenLine — o PenTool é do "editar os pontos".
   { id: 'pen', icon: PenLine, label: COPY.vector.pen, shortcut: 'P' },
@@ -70,7 +78,17 @@ export const TOOLS: Array<{ id: VectorTool; icon: LucideIcon; label: string; sho
   { id: 'picker', icon: Pipette, label: COPY.tools.picker, shortcut: 'I' },
 ]
 
+/** Borracha e Balde do vetor são da Faísca (proposta visual de 11/12/2026); as outras faixas seguem como antes. */
+export const FAISCA_ONLY_VECTOR_TOOLS: ReadonlySet<VectorTool> = new Set(['eraser', 'fill'])
+
+/** As ferramentas do vetor para a faixa: fora da Faísca, sem a Borracha e o Balde. */
+export function vectorToolsForBand(faisca: boolean): typeof TOOLS {
+  return faisca ? TOOLS : TOOLS.filter((tool) => !FAISCA_ONLY_VECTOR_TOOLS.has(tool.id))
+}
+
 export const TOOL_SHORTCUTS = toolShortcutMap(TOOLS)
+/** Os atalhos fora da Faísca (sem E e G, que eram livres antes). */
+export const TOOL_SHORTCUTS_WITHOUT_FAISCA = toolShortcutMap(vectorToolsForBand(false))
 
 /** No máximo de cores personalizadas guardadas na sessão (aparecem como swatches). */
 export const MAX_CUSTOM_COLORS = 6

@@ -40,6 +40,16 @@ export interface ParentControls {
    * projetos. Começa desligada; ligar é escolha da família.
    */
   readonly recordedVoices: boolean
+  /**
+   * Multiplayer (Etapa 5.2): entrar nas salas de jogo de outras pessoas. Começa desligada; sem ela a
+   * criança não ocupa lugar em sala nenhuma. Desligar tira só a criança da partida.
+   */
+  readonly multiplayerParticipate: boolean
+  /**
+   * Multiplayer (Etapa 5.2): abrir salas com os jogos que a criança criou. Começa desligada;
+   * desligar fecha as salas das criações dela.
+   */
+  readonly multiplayerHost: boolean
 }
 
 export type ParentControlsPatch = Partial<ParentControls>
@@ -55,6 +65,8 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   liveVoice: true,
   liveChat: true,
   recordedVoices: false,
+  multiplayerParticipate: false,
+  multiplayerHost: false,
 })
 
 /** Faixa do limite por dia, em minutos (de 15 em 15). */
@@ -78,6 +90,8 @@ const BOOLEAN_KEYS = [
   'liveVoice',
   'liveChat',
   'recordedVoices',
+  'multiplayerParticipate',
+  'multiplayerHost',
 ] as const
 
 export function isParentDailyLimit(value: unknown): value is number | null {

@@ -22,6 +22,7 @@ import {
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
 import { BoardCanvas } from './BoardCanvas'
+import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { NodeEditor } from './NodeEditor'
 import { usePensaBoard } from './usePensaBoard'
 
@@ -433,7 +434,9 @@ function BoardWorkspace({
               type="button"
               className="pz-card pz-board__new"
               disabled={adapter.readOnly}
-              onClick={() => state.create()}
+              onClick={() =>
+                state.create(presentation.band === 'faisca' ? faiscaStarterBoard() : undefined)
+              }
             >
               <PlusIcon size={32} />
               <span className="pz-title">Nova ideia</span>
@@ -580,6 +583,7 @@ function BoardWorkspace({
                     focusOnMount={selected.id === focusNewId}
                     document={doc}
                     expanded={more || !early}
+                    faisca={presentation.band === 'faisca' && !more}
                     blocked={blocked}
                     onApply={(patch) => updateNode(selected.id, patch)}
                     onMove={(x, y) => move(selected.id, x, y)}

@@ -64,6 +64,13 @@
       "when": 1796892536021,
       "tag": "0008_room_recovery_journal",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796978064992,
+      "tag": "0009_rights_recheck_at",
+      "breakpoints": true
     }
   ]
 }

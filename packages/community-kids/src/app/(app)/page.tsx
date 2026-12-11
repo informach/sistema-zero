@@ -123,7 +123,11 @@ export default async function HomePage() {
         {band === 'faisca' ? (
           <FaiscaHome
             greetName={greetName}
-            continueSlot={primary}
+            model={model}
+            creations={learning.sources.creations
+              .flatMap((read) => read.items)
+              .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
+            liveSlot={liveToday ? <LiveTodayCard live={liveToday} /> : null}
             pintaAvailable={pintaAvailable}
           />
         ) : (

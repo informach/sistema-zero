@@ -399,6 +399,10 @@ export const parentControls = members.table(
     liveChat: boolean('live_chat').notNull().default(true),
     /** Trilhas por faixa (U2): falas gravadas nos projetos (Cena Viva), desligada por padrão. */
     recordedVoices: boolean('recorded_voices').notNull().default(false),
+    /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas. Desligada por padrão. */
+    multiplayerParticipate: boolean('multiplayer_participate').notNull().default(false),
+    /** Multiplayer (Etapa 5.2): abrir salas com os próprios jogos. Desligada por padrão. */
+    multiplayerHost: boolean('multiplayer_host').notNull().default(false),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),

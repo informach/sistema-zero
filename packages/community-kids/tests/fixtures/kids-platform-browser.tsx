@@ -4,6 +4,16 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
+import {
+  FaiscaAulaConcluida,
+  FaiscaAulaTopo,
+  FaiscaRespostaFaixa,
+} from '../../src/components/kids/faisca/faisca-aula'
+import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar'
+import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
+import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -72,12 +82,91 @@ function Fixture() {
                   className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
                   data-ready="true"
                 >
-                  {location.pathname === '/trilhas' ? (
+                  {location.pathname === '/criar' ? (
+                    <FaiscaFerramentas
+                      ferramentas={[
+                        { id: 'pinta', nome: 'Pinta', frase: 'Desenhar e pintar', href: '/pinta' },
+                        { id: 'molda', nome: 'Molda', frase: 'Montar com formas', href: '/molda' },
+                        {
+                          id: 'estudio-completo',
+                          nome: 'Estúdio',
+                          frase: 'Fazer o gato andar',
+                          href: '/estudio',
+                        },
+                        { id: 'pensa', nome: 'Pensa', frase: 'Guardar uma ideia', href: '/pensa' },
+                      ]}
+                    />
+                  ) : location.pathname === '/espaco' ? (
+                    <FaiscaEspacoTopo
+                      nome="Lia"
+                      fotoDoAvatar={null}
+                      trilhas={
+                        {
+                          official: [learningTrack()],
+                          free: [],
+                          review: [],
+                          allAges: [],
+                          challenges: null,
+                          band: { band: 'faisca' },
+                        } as never
+                      }
+                    />
+                  ) : location.pathname === '/ajuda' ? (
+                    <ChameUmAdulto />
+                  ) : location.pathname === '/aula' ? (
+                    <>
+                      <FaiscaAulaTopo
+                        cursoHref="/curso"
+                        cursoNome="O caminho da estrela"
+                        percentual={75}
+                        estrelas={2}
+                      />
+                      <div className="kids-carta h-96" />
+                      {state === 'fim' ? (
+                        <FaiscaAulaConcluida
+                          feitos={['O gato chegou na estrela', 'Usou o bloco pular']}
+                          proximaHref="/curso"
+                          cursoHref="/curso"
+                          onFechar={() => {}}
+                        />
+                      ) : (
+                        <FaiscaRespostaFaixa
+                          resposta={{
+                            passed: state !== 'quase',
+                            objectives: [
+                              {
+                                label: 'O gato chegou na estrela.',
+                                hint: 'Use a seta para a direita.',
+                                optional: false,
+                                passed: state !== 'quase',
+                              },
+                            ],
+                          }}
+                          onFechar={() => {}}
+                        />
+                      )}
+                    </>
+                  ) : location.pathname === '/curso' ? (
+                    <FaiscaCursoHeroi
+                      titulo="O caminho da estrela"
+                      frase="Leve o gato até a estrela."
+                      capa={null}
+                      concluidas={1}
+                      total={3}
+                    />
+                  ) : location.pathname === '/trilhas' && band === 'faisca' ? (
+                    <FaiscaTrilha track={learningTrack()} viewerId={viewerId} />
+                  ) : location.pathname === '/trilhas' ? (
                     <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                   ) : location.pathname === '/perfil' ? (
                     <PlatformPreferences />
                   ) : band === 'faisca' ? (
-                    <FaiscaHome greetName="Lia" pintaAvailable continueSlot={entry} />
+                    <FaiscaHome
+                      greetName="Lia"
+                      pintaAvailable
+                      model={model}
+                      creations={sources.creations.flatMap((read) => read.items)}
+                    />
                   ) : (
                     <>
                       <h1 className="sz-display text-3xl">Olá, Lia!</h1>

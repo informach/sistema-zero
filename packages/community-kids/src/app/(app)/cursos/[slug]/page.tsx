@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { CourseList } from '@/components/kids/course-list'
 import { CourseTrail } from '@/components/kids/course-trail'
+import { FaiscaCursoHeroi } from '@/components/kids/faisca/faisca-curso-heroi'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { LearningView } from '@/components/kids/learning-view'
@@ -66,20 +67,37 @@ export default async function CoursePage({
       ? courseMuralHref(await getMyWallsReadonly())
       : undefined
   const back = resolveCourseBack(de)
+  // A Faísca abre o curso com o herói da cena (proposta visual de 11/12/2026, prancha P4).
+  const faisca = platform.presentationBand === 'faisca'
   return (
     <>
-      <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
-        <div className="mx-auto flex w-full max-w-[40rem] items-center justify-start gap-4">
+      {faisca ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <h1 className="sz-display min-w-0 text-left text-[clamp(1.125rem,3vw,1.75rem)] leading-tight [overflow-wrap:anywhere]">
-            {course.title}
-          </h1>
-        </div>
-      </KidsBand>
+          <FaiscaCursoHeroi
+            titulo={course.title}
+            frase={course.subtitle}
+            capa={course.coverImageUrl}
+            concluidas={course.progress.completedLessons}
+            total={course.progress.totalLessons}
+          />
+        </KidsBand>
+      ) : (
+        <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
+          <div className="mx-auto flex w-full max-w-[40rem] items-center justify-start gap-4">
+            <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
+            <h1 className="sz-display min-w-0 text-left text-[clamp(1.125rem,3vw,1.75rem)] leading-tight [overflow-wrap:anywhere]">
+              {course.title}
+            </h1>
+          </div>
+        </KidsBand>
+      )}
 
-      <KidsBand tone="creme">
-        <LearningOrientation band={platform.presentationBand} />
-      </KidsBand>
+      {faisca ? null : (
+        <KidsBand tone="creme">
+          <LearningOrientation band={platform.presentationBand} />
+        </KidsBand>
+      )}
       {accessPeriod ? (
         <KidsBand tone="creme">
           <p className="mb-5 text-sm text-muted-foreground">{accessPeriod}</p>

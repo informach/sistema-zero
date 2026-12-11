@@ -132,12 +132,14 @@ export function cenaDrawerCss(): string {
       `${scope} .${drawerClass(drawer.id)}{--sz-cv-cor:${drawer.colour};--sz-cv-icone:url("${drawer.icon}")}`,
   ).join('')
   return [
-    `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:12px;min-height:64px;min-width:56px;margin:6px 4px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:none}`,
-    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:64px}`,
-    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:44px;height:44px;background:var(--sz-cv-icone) center/contain no-repeat}`,
+    // Proposta visual da Faísca (11/12/2026): gavetas de 76px com o degrau por baixo, como os
+    // botões da plataforma; a escolhida ganha o contorno branco e escuro.
+    `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:20px;min-height:76px;min-width:76px;margin:8px 6px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
+    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:76px}`,
+    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:50px;height:50px;background:var(--sz-cv-icone) center/contain no-repeat}`,
     `${scope} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none}`,
     `${scope} .sz-cv-gaveta-nome{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`,
-    `${scope} .blocklyToolboxSelected.sz-cv-gaveta{outline:4px solid #ffffff;outline-offset:-4px}`,
+    `${scope} .blocklyToolboxSelected.sz-cv-gaveta{box-shadow:0 0 0 4px #ffffff,0 0 0 8px #0f1a33,inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
     '.cv-palavra.blocklyText,.cv-palavra .blocklyText{font-size:15px!important;font-weight:800}',
     perDrawer,
   ].join('\n')

@@ -81,6 +81,7 @@ async function cloudRead(
             description: `Guardado em ${TOOL_SIGNATURE[space.id].nome}.`,
             coverImageUrl: null,
             updatedAt: item.itemUpdatedAt,
+            tool: space.id,
           },
         ]
       : [],
@@ -108,6 +109,7 @@ async function pensaRead(read: Read): Promise<HomeCreationRead> {
       href: `/pensa?plano=${encodeURIComponent(project.id)}`,
       description: 'Seu plano guardado no Pensa.',
       coverImageUrl: null,
+      tool: 'pensa',
     })),
   }
 }
@@ -125,6 +127,7 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
       href: editable ? `/pensa?quadro=${encodeURIComponent(board.id)}` : '/criar#acervo',
       description: 'Sua ideia guardada no Pensa.',
       coverImageUrl: null,
+      tool: 'pensa' as const,
     })),
   }
 }

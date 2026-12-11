@@ -136,14 +136,18 @@ async function fixture(
   const free = new AuthorizeFreeRuntimeService(
     new FreeStudioAccessService(
       {
-        async execute() {
+        // A leitura qualificada (Multiplayer 5.1): o editor só lê o `access`.
+        async executeQualified() {
+          const ref = audience === 'adult' ? 'adult-estudio-completo' : 'estudio-completo'
           return {
-            grants: [],
-            communities: state.owned
-              ? [audience === 'adult' ? 'adult-estudio-completo' : 'estudio-completo']
-              : [],
-            hasMaster: false,
-            hasMasterKids: false,
+            access: {
+              grants: [],
+              communities: state.owned ? [ref] : [],
+              hasMaster: false,
+              hasMasterKids: false,
+            },
+            nextChangeAt: null,
+            coverage: state.owned ? { [ref]: null } : {},
           }
         },
       },

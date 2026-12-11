@@ -87,6 +87,8 @@ export function roomService(
     publications?: RoomOriginResolver
     policy?: HostingPolicy
     clock?: () => Date
+    /** O processo dono das salas criadas (o mesmo do `RoomRuntimeStore` que as abre). */
+    processId?: string
   } = {},
 ) {
   return new RoomService({
@@ -94,7 +96,7 @@ export function roomService(
     policy: options.policy ?? new ConstructionTeamPolicy(),
     origins: options.publications ?? new RegisteredPublications(),
     clock: options.clock ?? rig.clock.now,
-    processId: randomUUID(),
+    processId: options.processId ?? randomUUID(),
   })
 }
 
