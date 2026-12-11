@@ -83,8 +83,7 @@ export function KidsSpaceViewClient({
    * exige posse; participar sim — o gate é no publish).
    */
   challenge?: { key: string; title: string; emoji: string } | null
-  /** "Minha turma / Toda a faixa" (Arquiteto com turma da oficina): a lista começa na turma. */
-  turma?: boolean
+  turma?: boolean // Arquiteto com turma da oficina: o Mural começa em "Minha turma".
   /**
    * Tela de "sem acesso" customizada (ex.: `KidsLockedClube`/`KidsLockedMural`),
    * mostrada quando o servidor vem BLOQUEADO (teaser do hub). Ausente → recado
@@ -147,7 +146,7 @@ export function KidsSpaceViewClient({
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
   // Paginação por cursor — espaços acumulam conversas/respostas além da 1ª página.
-  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural; recarrega a lista
+  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
     setThread(null)
