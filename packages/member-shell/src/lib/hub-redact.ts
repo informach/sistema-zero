@@ -107,23 +107,22 @@ export function attachAdultPublicIdentities(
       items: body.items.map((item) => attachAdultPublicIdentities(item, identities)),
     }
   if ('authorId' in body && typeof body.authorId === 'string') {
-    body = comComentarioDentro(body, (comentario) =>
-      attachAdultPublicIdentities(comentario, identities),
+    // Uma variável nova (e não `body`): reatribuir perderia o estreitamento do `in` acima.
+    const item: Record<string, unknown> & { authorId: string } = comComentarioDentro(
+      { ...(body as Record<string, unknown>), authorId: body.authorId },
+      (comentario) => attachAdultPublicIdentities(comentario, identities),
     )
-    if ('authorKind' in body && body.authorKind === 'learner_profile') return body
-    const identity =
-      'authorKind' in body && body.authorKind === 'adult_account'
-        ? identities.get(body.authorId)
-        : undefined
+    if (item.authorKind === 'learner_profile') return item
+    const identity = item.authorKind === 'adult_account' ? identities.get(item.authorId) : undefined
     if (!identity)
       return {
-        ...body,
+        ...item,
         authorPublic: false,
         authorDisplayName: null,
         authorAvatarUrl: null,
       }
     return {
-      ...body,
+      ...item,
       authorPublic: true,
       authorDisplayName: identity.nickname?.trim() || 'Criador(a)',
       authorAvatarUrl: identity.photoUrl ?? null,
@@ -181,13 +180,14 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
     } as unknown as T
   }
   if ('authorId' in body) {
-    body = comComentarioDentro(body, (comentario) => attachAuthorAvatars(comentario, avatars))
-    const item = body as unknown as { authorId: string | null }
+    // Uma variável nova (e não `body`): reatribuir perderia o estreitamento do `in` acima.
+    const comDentro = comComentarioDentro(body, (comentario) =>
+      attachAuthorAvatars(comentario, avatars),
+    )
+    const item = comDentro as unknown as { authorId: string | null; authorKind?: unknown }
     const info =
-      'authorKind' in body && body.authorKind === 'learner_profile' && item.authorId
-        ? avatars[item.authorId]
-        : undefined
-    if (!info) return body
+      item.authorKind === 'learner_profile' && item.authorId ? avatars[item.authorId] : undefined
+    if (!info) return comDentro
     return { ...item, authorAvatarUrl: info.photoUrl } as unknown as T
   }
   return body

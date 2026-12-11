@@ -242,6 +242,9 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'mural_requests', owner: 'profile' },
   // As imagens baixadas ficam com as criações de que falam (em S).
   { table: 'creation_exports', owner: 'profile' },
+  // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
+  // rodada em F grava o dela.
+  { table: 'studio_student_test_runs', owner: 'subject' },
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },
