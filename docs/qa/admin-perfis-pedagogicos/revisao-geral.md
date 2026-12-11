@@ -8,6 +8,8 @@ Incorporada a staging até `bedd1c1919734878de1d982353b7ea10a7818d36`, incluindo
 
 ## Achados corrigidos
 
+- CI PostgreSQL: a limpeza da fixture de faixa por turma estava anterior às novas tabelas com chaves estrangeiras. Falha reproduzida localmente nos três casos; as duas suítes agora usam a mesma lista explícita de limpeza, mantendo a transação da semente e todas as restrições. Suíte completa de Instituições: 78 passaram, 866 asserções; tipos passaram. Não foi alterada a regra do produto.
+
 - Resultados de testes do Estúdio: reproduzida em PostgreSQL uma gravação tardia após remoção do perfil. O novo serviço exige autoridade atual do Auth e o armazenamento usa as travas de ciclo de vida, contexto privado e prazo original. Remoções adulta/infantil e purga legada incluem o dado, sem atingir uma criança de UUID igual. A purga legada também remove eventos pedagógicos do namespace adulto.
 - Conversas canônicas: a remoção agora calcula a prova na mesma zona UTC da captura original, dentro da transação. A regressão reproduziu a falha com conexão America/Sao_Paulo e passou após a correção; mantidos hashes, prazos e travas existentes.
 - Prévias e ensaios do Arquiteto: o gravador do novo resumo de testes só é fornecido a um host com pessoa real e, na aula, vínculo e modo de escrita. A seleção anterior por faixa foi reproduzida em teste antes da correção. O servidor mantém sua própria autorização atual.
@@ -27,7 +29,7 @@ Incorporada a staging até `bedd1c1919734878de1d982353b7ea10a7818d36`, incluindo
 - Tipos dos sete pacotes do lote 6 passaram; nova conferência de Core, member-shell e Members também passou após a conciliação final e as correções de ciclo de vida.
 - Builds de produção de Admin e Escola: saída 0, incluindo TypeScript e geração das rotas.
 - Suítes completas locais sem os bancos opt-in: Escola 260, Institutions 348, Members 4.374, member-shell 3.873, UI 155 e Família 647; zero falhas nas execuções finais. Os bancos têm provas separadas abaixo. As primeiras leituras de guardas de texto no Windows excederam o tempo; as mesmas suítes passaram completas depois, sem alterar timeout, regras ou código desses guardas.
-- No CI anterior à última consolidação: Admin 1.557, API Gateway 653, Core 5.105 e Kids 1.893 testes passaram. A aprovação do CI completo depende da execução final, não da soma destes checkpoints.
+- CI do código `00a9b0d4e209ad4fced293ba3980ff88ee316646`: 29 grupos aprovados, incluindo os quatro grupos de tipos, imagem final, sandbox sem rede e navegadores Chromium/Firefox/WebKit. Suíte de pacotes: Admin 1.557, Core 5.108, Kids 1.896, Escola 260, Família 647, Institutions 348, Members 4.374 e member-shell 3.873 passaram, sem falhas. A primeira preparação do banco falhou com 403 externo do repositório Microsoft; a repetição passou pela preparação, pelo Members PostgreSQL e pelo Pensa integrado. Instituições detectou a fixture de limpeza corrigida acima. O CI completo será repetido no commit que contém essa correção.
 
 - Revisão das mudanças concorrentes do Arquiteto: 138 testes focados e 25 testes PostgreSQL dos resultados de testes, exclusões e indicadores passaram. Na conferência ampliada, 33 testes PostgreSQL de exclusão adulta e conversas passaram; uma repetição dos três casos de ciclo de vida confirmou também zero linhas após a gravação recusada.
 - Prévias: 4 testes do gravador/adaptador e 6 dos ensaios do Admin passaram. Repetidas as 28 combinações e as interações nativas após a integração do Arquiteto: zero erros e zero chamadas à conta.
@@ -37,7 +39,7 @@ Incorporada a staging até `bedd1c1919734878de1d982353b7ea10a7818d36`, incluindo
 - 10 testes das fábricas e critérios nativos: os sete formatos vazios do Pinta permanecem sem conteúdo criado; pintura por índice, Molda e código do Estúdio também verificados.
 - 10 testes PostgreSQL do Pensa, incluindo a regressão UTC6; zero falhas.
 - 11 cenários PostgreSQL de indicadores canônicos e proteção de pequenos grupos; zero falhas.
-- 75 testes PostgreSQL da Escola: 859 asserções, isolamento, autoridade e agregação; zero falhas.
+- Suíte completa de Instituições PostgreSQL: 78 testes, 866 asserções, incluindo faixa por turma, isolamento, autoridade e agregação; zero falhas.
 - 82 testes de contratos, autorização, BFFs, apoios e gateway; zero falhas.
 - Chromium: 28 combinações ferramenta × faixa, zero erros de página e zero chamadas `/api/`. Interações confirmaram edição temporária do Pensa, renderização nativa do Molda e troca para extensão avançada no Estúdio.
 - Indicadores Admin e Escola em 390/1440 px: filtros completos, objetivo/conteúdo, recuperação de erro e teclado, sem erros ou rolagem horizontal.

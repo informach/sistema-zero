@@ -108,6 +108,7 @@ import {
   lessonSetOption,
 } from '../fakes/in-memory-assignments'
 import { FakeSchoolWallGateway } from '../fakes/in-memory-school-wall'
+import { RESET_INSTITUTIONS_SQL } from '../support/reset-institutions'
 
 /**
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
@@ -288,9 +289,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         tarefaA: string,
         tarefaB: string
       let semente: { A: Seed; B: Seed }
-      await seedTx.execute(
-        sql`truncate institutions.assignment_pedagogical_observations, institutions.assignment_pedagogical_plans, institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`,
-      )
+      await seedTx.execute(RESET_INSTITUTIONS_SQL)
       // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
       const a = await seedStaff.createInstitution({
         kind: 'escola',
