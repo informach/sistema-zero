@@ -1,4 +1,5 @@
 import 'server-only'
+import { type PedidoMural, PedidosMuralSchema } from '@sistemazero/core/mural/pedidos'
 import { createMuralPedidosRoutes } from '@sistemazero/member-shell/routes/mural-pedidos'
 import { type CriacaoParaMostrar, criacoesDoIndice } from '@/lib/mural-criacoes'
 import { listOwnCreationIndex } from './own-creation-index'
@@ -15,6 +16,19 @@ export async function criacoesParaMostrar(): Promise<CriacaoParaMostrar[]> {
     return criacoesDoIndice(await listOwnCreationIndex('studio', LISTA))
   } catch {
     return []
+  }
+}
+
+/** Os pedidos recentes da criança da sessão; `null` = não deu para ler agora. */
+export async function pedidosDoMural(): Promise<readonly PedidoMural[] | null> {
+  try {
+    const result = await shell.gateway.gatewayFetchReadonly('/members/mural/pedidos', {
+      timeoutMs: 1500,
+    })
+    const parsed = PedidosMuralSchema.safeParse(result.status === 200 ? result.body : null)
+    return parsed.success ? parsed.data.pedidos : null
+  } catch {
+    return null
   }
 }
 
