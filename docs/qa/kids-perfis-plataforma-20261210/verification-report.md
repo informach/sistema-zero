@@ -8,7 +8,7 @@ Código qualificado: `033ebb2127292786ad1d848d1283e34dadf7eac2`. [PR342](https:/
 
 | Verificação | Resultado | Limite |
 | --- | --- | --- |
-| Full review e deltas | 26achados resolvidos em17rodadas;017 encerrado após grafo Next e remedição independentes | CI e deploy da correção continuam gates separados |
+| Full review e deltas | 27achados/18rodadas:26resolvidos,1pendente. A voz está qualificada; o boot corrigido do gateway aguarda confirmação | Não encerrar018 apenas pelo teste local |
 | Suítes e tipos | CI12 da candidata exata: todos os 31 gates aprovados | Não atribui às outras frentes a mesma qualificação |
 | SQL e acervo | Bancos reais descartáveis, migrations e contratos de autoria/versões aprovados no CI; quadros Pensa comparados antes/depois | Sem alterar projetos reais para homologar |
 | Sete apresentações e estados | Matriz remota: 84 combinações do Início e 21 de trilhas; teclado, navegação e preferências | Transporte controlado; não são sete contas publicadas |
@@ -80,6 +80,16 @@ Todas as oito medianas foram menores; isso não significa melhora de toda amostr
 Perfil separado, apenas uma abertura fria de Criar/Faísca por versão: JS decodificado1.486.067→950.607bytes, redução535.460bytes. O chunk de cenas537.169B estava na base e deixou de ser listado/carregado na correção; o maior JS posterior tem270.072B. O manifesto exato mantém ZappyOuvirButton síncrono nos dois lados: o recurso não foi retirado nem adiado sob demanda. Esses são bytes do transporte controlado com compressão decodificada, não transferência comprimida Railway.
 
 Revisão independente recalculou medianas/hash, leu os manifestos e encerrou017:26/26achados resolvidos em17rodadas. Evidências: controlled-ssr-voice-fixed.json, voice-fixed-summary.json, voice-next-profile-proof.json e voice-extraction-proof.json. [CI48707705613](https://github.com/informach/sistema-zero/actions/runs/48707705613) está em execução sobrec3ff6c1527, cujo runtime é idêntico a0a36: apenas oito arquivosJSON de evidência foram formatados, com igualdade dos dados verificada. A tentativa inicial do CI interrompeu Escola/importar no preparo das fontes Google, com ETIMEDOUT/ENETUNREACH antes de browser/asserts. Isso não qualifica o cenário interrompido nem comprova defeito de produto; a repetição manterá os mesmos gates. PR346 permanece em qualificação; publicação dessa correção ainda pendente.
+
+## Inicialização do gateway após o lançamento direto
+
+A tentativa48720507448/8f passou nos31grupos de testes. O plano foi validado três vezes com zero alterações e nenhum apply: a operação dos11comandos correspondeu aos manifests. O gateway novo, entretanto, não iniciou: o default ./gateway.config.ts era relativo ao cwd, que passou a /app com o comando direto. O deployment novo foi observado FAILED e o anterior4b66 continuou marcadoSUCCESS; isso não mede todo o tráfego entre as observações.
+
+A outra frente publicou aPR349/fba21ff898, integrada comoeb1a1ed6a6. O default agora parte da URL do módulo para o arquivo do pacote; caminhos explícitos relativos e precedência do JSON inline permanecem. A fonte publicada foi integrada e testada da raiz:91pass/0fail/512asserts, incluindo a configuração real em subprocesso. A revisão018 reproduziu RED no default relativo anterior e GREEN com1048rotas reais no corrigido.
+
+A triagem estática dos outros dez serviços não confirmou outro defeito de cwd; não é validação de boot. Foram consultados somente nomes de variáveis diretas: Fiscal tem NFSE_CERT_PFX_BASE64 e não tem NFSE_CERT_PFX_PATH; Payments tem EFI_CERTIFICATE_BASE64 e não tem EFI_CERTIFICATE_PATH. Nenhum valor foi lido.
+
+Revisão018 permanece aberta até o gateway corrigido ficar saudável em staging. A substituta48727966780/eb1 está em execução. Evidências: gateway-startup-regression.json, staging-start-command-reconciliation.json e reviews-018/.
 
 ## Preservações verificadas no código e testes
 

@@ -1,0 +1,71 @@
+{
+  "kind": "gateway-root-working-directory-startup-regression",
+  "capturedAt": "2026-12-11T06:33:24.305Z",
+  "canonicalRun": 48720507448,
+  "canonicalSha": "8f1dfa64f5e3e07121f566261553feeffc441232",
+  "successfulTestJobs": 31,
+  "canonicalConclusion": "failure",
+  "failedStep": "deploy-staging",
+  "deploymentsObserved": [
+    {
+      "id": "a0ae3d9e-2f4a-4815-80d3-1d36e8ab7da8",
+      "status": "FAILED",
+      "sha": "8f1dfa64f5e3e07121f566261553feeffc441232"
+    },
+    {
+      "id": "3da35792-0a0d-47a2-b638-03da43d56d06",
+      "status": "SUCCESS",
+      "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0"
+    },
+    {
+      "id": "ffe2d31f-2fa1-4047-b175-4ab8df8797f7",
+      "status": "REMOVED",
+      "sha": "4cece7cad078ce0e79808e300a83706b5c69a13e"
+    }
+  ],
+  "error": {
+    "timestamp": "2026-12-11 06:17:28.415",
+    "level": "error",
+    "message": "error: Cannot find module '/app/gateway.config.ts' from '/app/packages/api-gateway/src/infrastructure/config/load-gateway-config.ts'"
+  },
+  "scope": "Startup failed before the new gateway became healthy; the prior deployment was observed SUCCESS, not an assertion about all traffic.",
+  "cause": "Direct Bun entrypoint starts in /app; the implicit ./gateway.config.ts previously depended on the package working directory.",
+  "publishedFix": {
+    "pr": 349,
+    "commit": "fba21ff898506269f4755fb42e758fea7061c134",
+    "mergedSha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+    "effect": "Default path resolves from the env module to the package config; explicit relative override and inline JSON precedence preserved."
+  },
+  "directedRootTests": {
+    "pass": 91,
+    "fail": 0,
+    "assertions": 512,
+    "includes": "Real config in package cwd and monorepo cwd; no .env files, network, server listener or real credentials."
+  },
+  "otherServicesTriage": {
+    "count": 10,
+    "result": "No other concrete cwd startup defect found by static review; not a boot qualification.",
+    "certificateVariableNamePresence": {
+      "fiscal": {
+        "NFSE_CERT_PFX_BASE64": true,
+        "NFSE_CERT_PFX_PATH": false,
+        "EFI_CERTIFICATE_BASE64": false,
+        "EFI_CERTIFICATE_PATH": false
+      },
+      "payments": {
+        "NFSE_CERT_PFX_BASE64": false,
+        "NFSE_CERT_PFX_PATH": false,
+        "EFI_CERTIFICATE_BASE64": true,
+        "EFI_CERTIFICATE_PATH": false
+      }
+    },
+    "scope": "Direct service variable names only; no values read."
+  },
+  "review": {
+    "round": 18,
+    "issue": "issue_001.md",
+    "status": "pending",
+    "requires": "Healthy corrected gateway in staging."
+  },
+  "replacementCanonicalRun": 48727966780
+}

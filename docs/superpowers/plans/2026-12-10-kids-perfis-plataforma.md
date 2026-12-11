@@ -19,7 +19,7 @@ Pedagógicos do Sistema Zero de 06/12/2026.
 
 ## Estado atual
 
-Lotes 1–8 implementados e revisados, publicados pelaPR342/a61 com CI completo e deploy canônico aprovados. No lote9, conferência autenticada F/I, matriz7faixas, hash comercial e progresso conferidos. O custo frio encontrado na comparação foi corrigido por entrada leve de voz e revalidado em48707867488;26achados resolvidos/17rodadas. CI final48707705613 e integração/publicação da correçãoPR346 ainda pendentes. Relatório e limites: docs/qa/kids-perfis-plataforma-20261210/verification-report.md. Hub0042 usa enum nativo nullable e dois índices.
+Lotes1–8 implementados/revisados e publicados pelaPR342/a61. Lote9:QA F/I, matriz7faixas, identidade comercial e voz qualificada concluídos;27achados/18rodadas,26resolvidos e1pendente de boot do gateway corrigido pelaPR349. A tentativa8f passou31testes e planozero, mas falhou no caminho padrão de configuração. Fonte corrigida consumida e91testes aprovados; publicação canônica48727966780@eb1 em execução. Produção fora do escopo. Relatório: docs/qa/kids-perfis-plataforma-20261210/verification-report.md.
 
 ## Regras finais
 

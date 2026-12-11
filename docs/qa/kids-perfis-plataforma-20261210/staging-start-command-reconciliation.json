@@ -153,7 +153,12 @@
   "triggeredDeployments": 0,
   "fieldsOutsideStartCommandChanged": 0,
   "canonicalGuardChanges": 0,
-  "freshPinnedPlan": "Pending confirmation by canonical CI; no old plan reused.",
+  "freshPinnedPlan": {
+    "status": "pending",
+    "run": 48727966780,
+    "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+    "scope": "Final replacement pipeline plan; previous source already verified zero drift."
+  },
   "snapshotNormalization": "Recursive object-key sort, arrays preserve order, SHA256 of UTF-8 JSON; configs exclude variable values.",
   "globalDeploymentBefore": [
     {
@@ -592,5 +597,17 @@
     }
   ],
   "latestDeploymentIdAndStatusPairsUnchanged": 27,
-  "postSnapshotCapturedAt": "2026-12-11T05:23:27.412Z"
+  "postSnapshotCapturedAt": "2026-12-11T05:23:27.412Z",
+  "firstFreshPinnedPlan": {
+    "status": "verified",
+    "run": 48720507448,
+    "sha": "8f1dfa64f5e3e07121f566261553feeffc441232",
+    "changes": 0,
+    "validatedPlans": 3,
+    "sourceTree": "5cc50428c7bbfbf1946bf0866fad23fe47c13719",
+    "applySkippedBecauseNoChanges": true,
+    "applicationRolloutResult": "Separate gateway startup failure after the configuration checks passed."
+  },
+  "environmentBeforeCapturedAt": "2026-12-11T05:20:10.721Z",
+  "deploymentObservationScope": "ID/status equality at the recorded snapshots; not an assertion about every possible intervening event."
 }
