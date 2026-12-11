@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { readJsonBodyWithLimit } from '@sistemazero/core/http'
-import { isProjectCheckResponse } from '@sistemazero/core/learning'
+import { EXECUTION_OBSERVED_MAX, isProjectCheckResponse } from '@sistemazero/core/learning'
 import type { Logger } from '@sistemazero/core/logging'
 import {
   createCheckScope,
@@ -150,6 +150,10 @@ export function createStudioRuntimeChecker(
           id: objective.id,
           passed: item.passed,
           ...(item.detail !== undefined ? { detail: item.detail.slice(0, 1000) } : {}),
+          // O que o jogo mostrou (coluna "Aconteceu" do Construtor); executor antigo não manda.
+          ...(item.observado !== undefined
+            ? { observado: item.observado.slice(0, EXECUTION_OBSERVED_MAX) }
+            : {}),
         }
       }),
       ...(result.screenshots ? { screenshots: result.screenshots } : {}),

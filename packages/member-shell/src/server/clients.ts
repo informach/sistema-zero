@@ -2073,6 +2073,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         grade?: InstitutionGrade
         /** Só os jogos do próprio autor ("Os meus", lote 17). */
         mine?: boolean
+        /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        primeiroComentario?: boolean
       } = {},
     ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
@@ -2084,6 +2086,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           sort: params.sort,
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
+          primeiroComentario: params.primeiroComentario ? '1' : undefined,
         },
       })
     },

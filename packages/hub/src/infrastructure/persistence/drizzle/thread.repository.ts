@@ -22,6 +22,7 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
@@ -169,6 +170,21 @@ function commentVisibility(opts: { viewerId: string; includeAllPending: boolean 
     ? eq(comments.status, 'pending')
     : and(eq(comments.status, 'pending'), eq(comments.authorId, opts.viewerId))
   return or(eq(comments.status, 'visible'), pendingArm) as SQL
+}
+
+/** O filtro do primeiro comentário do cartão: só o visível, fora da troca, dos participantes. */
+export function firstVisibleCommentFilters(
+  threadIds: string[],
+  opts: FirstVisibleCommentsOpts,
+): SQL[] {
+  const where: SQL[] = [
+    inArray(comments.threadId, threadIds),
+    eq(comments.status, 'visible'),
+    sql`${comments.movedAt} is null`,
+  ]
+  if (opts.participantsOfSpace)
+    where.push(participantAuthor(comments.authorId, opts.participantsOfSpace))
+  return where
 }
 
 export class DrizzleThreadRepository implements ThreadRepository {
@@ -1574,6 +1590,19 @@ export class DrizzleThreadRepository implements ThreadRepository {
       .limit(opts.limit + 1)
     const hasMore = rows.length > opts.limit
     return { items: rows.slice(0, opts.limit).map(toComment), hasMore }
+  }
+
+  async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    if (threadIds.length === 0) return []
+    const rows = await this.db
+      .selectDistinctOn([comments.threadId])
+      .from(comments)
+      .where(and(...firstVisibleCommentFilters(threadIds, opts)))
+      .orderBy(comments.threadId, asc(comments.createdAt), asc(comments.id))
+    return rows.map(toComment)
   }
 
   async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {

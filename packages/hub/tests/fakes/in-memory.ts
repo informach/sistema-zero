@@ -96,6 +96,7 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
@@ -1282,6 +1283,28 @@ export class InMemoryThreadRepository implements ThreadRepository {
 
   async findCommentById(id: string): Promise<Comment | null> {
     return this.comments.find((c) => c.id === id) ?? null
+  }
+
+  async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    const participants = opts.participantsOfSpace
+      ? (this.wallParticipants?.(opts.participantsOfSpace) ?? new Set<string>())
+      : null
+    const primeiros = new Map<string, Comment>()
+    for (const c of [...this.comments].sort(
+      (a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1),
+    ))
+      if (
+        threadIds.includes(c.threadId) &&
+        !primeiros.has(c.threadId) &&
+        c.status === 'visible' &&
+        !c.hiddenByMove &&
+        (!participants || participants.has(c.authorId))
+      )
+        primeiros.set(c.threadId, c)
+    return [...primeiros.values()]
   }
 
   async listComments(

@@ -195,6 +195,13 @@ export interface ListThreadsOpts {
   participantsOfSpace?: string | null
 }
 
+export interface FirstVisibleCommentsOpts {
+  context?: HubActorIdentityContext
+  viewerId: string
+  /** Clínica (lote 17): só os comentários de quem é participante agora deste servidor. */
+  participantsOfSpace?: string | null
+}
+
 export interface ListCommentsOpts {
   context?: HubActorIdentityContext
   viewerId: string
@@ -440,6 +447,12 @@ export interface ThreadRepository {
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }>
+  /**
+   * O PRIMEIRO comentário visível de cada tópico, numa leitura só (o cartão do Mural do
+   * Construtor). Só `visible` e fora da troca de mural; pendente, oculto ou apagado não entra,
+   * nem o pendente do próprio viewer. Tópico sem comentário assim não aparece na lista.
+   */
+  firstVisibleComments(threadIds: string[], opts: FirstVisibleCommentsOpts): Promise<Comment[]>
   updateComment(
     comment: Comment,
     expectedChannelId: string,

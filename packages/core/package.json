@@ -172,6 +172,7 @@
     "./learning/lesson-learner-notes": "./src/learning/lesson-learner-notes.ts",
     "./mural/pedidos": "./src/mural/pedidos.ts",
     "./mural/origem": "./src/mural/origem.ts",
+    "./mural/primeiro-comentario": "./src/mural/primeiro-comentario.ts",
     "./creations/exportacoes": "./src/creations/exportacoes.ts",
     "./http/gzip-file": "./src/http/gzip-file.ts",
     "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",

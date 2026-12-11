@@ -172,6 +172,22 @@ test('a lista de casos: os obrigatórios, se aconteceram, a previsão e o caso q
   expect(view.getByText(/Olhe o bloco "perto da porta"/)).toBeTruthy()
 })
 
+test('"Aconteceu" mostra o que o jogo mostrou quando a verificação leu; senão, Sim ou Ainda não', () => {
+  const resposta = verificacao(false)
+  const comValor = {
+    ...resposta,
+    objectives: resposta.objectives.map((objetivo, i) =>
+      i === 1 ? { ...objetivo, observado: 'fechada' } : objetivo,
+    ),
+  }
+  const view = render(<ConstrutorListaDeCasos resposta={comValor} previsao="" />)
+  const celulas = view
+    .getAllByRole('row')
+    .map((linha) => linha.querySelectorAll('td')[1]?.textContent)
+  // O cabeçalho não tem <td>; o primeiro caso (sem leitura) diz "Sim"; o segundo, o valor.
+  expect(celulas).toEqual([undefined, 'Sim', 'fechada'])
+})
+
 test('a faixa: "Quase! 1 de 2 casos batem." com a dica, e "Isso!" quando tudo bate', () => {
   const quase = render(
     <ConstrutorRespostaFaixa resposta={verificacao(false)} onFechar={() => {}} />,
