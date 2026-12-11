@@ -17,6 +17,7 @@ import { navWallsOf } from '@/components/kids/nav'
 import { PlatformFrame } from '@/components/kids/platform-frame'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
 import { SessionBoundary } from '@/components/kids/session-boundary'
+import { KidsTeacherUnreadProvider } from '@/components/kids/teacher-unread-provider'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
 import { bandName } from '@/lib/band-tracks'
@@ -279,44 +280,49 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             allowWrite={!session.kids}
           />
         ) : null}
-        <FocusModeProvider viewerId={session.id}>
-          <div className="kids-shell-row flex flex-1">
-            <Suspense fallback={<SidebarFallback />}>
-              <SidebarChrome session={session} />
-            </Suspense>
-            <FocusModeToggle target="nav" />
-            <FocusModeToggle target="outline" />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <Suspense
-                fallback={
-                  <div className="sticky top-0 z-40 h-14 border-(--menu-2) border-b bg-(--menu) md:hidden" />
-                }
-              >
-                <TopbarChrome session={session} />
+        <KidsTeacherUnreadProvider
+          key={`${session.id}:${session.kids?.sessionId ?? 'account'}`}
+          viewerId={session.id}
+        >
+          <FocusModeProvider viewerId={session.id}>
+            <div className="kids-shell-row flex flex-1">
+              <Suspense fallback={<SidebarFallback />}>
+                <SidebarChrome session={session} />
               </Suspense>
-              <MainContainer>
-                {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
-                <LessonCompletionRefreshProvider key={session.id}>
-                  <PlatformFrame>
-                    <KidsLessonCopy>
-                      <PintaAccountSession audience="kids" session={session}>
-                        {children}
-                      </PintaAccountSession>
-                    </KidsLessonCopy>
-                  </PlatformFrame>
-                </LessonCompletionRefreshProvider>
-              </MainContainer>
-              {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
+              <FocusModeToggle target="nav" />
+              <FocusModeToggle target="outline" />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <Suspense
+                  fallback={
+                    <div className="sticky top-0 z-40 h-14 border-(--menu-2) border-b bg-(--menu) md:hidden" />
+                  }
+                >
+                  <TopbarChrome session={session} />
+                </Suspense>
+                <MainContainer>
+                  {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
+                  <LessonCompletionRefreshProvider key={session.id}>
+                    <PlatformFrame>
+                      <KidsLessonCopy>
+                        <PintaAccountSession audience="kids" session={session}>
+                          {children}
+                        </PintaAccountSession>
+                      </KidsLessonCopy>
+                    </PlatformFrame>
+                  </LessonCompletionRefreshProvider>
+                </MainContainer>
+                {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
                 das ferramentas para não oferecer porta trancada), e sem o boundary o
                 celular esperaria a ida ao gateway para ver QUALQUER menu — o oposto do
                 que o comentário acima promete. O fallback é a MESMA barra sem o dado:
                 as cinco abas aparecem na hora e só a gaveta chega depois. */}
-              <Suspense fallback={<MobileTabbar />}>
-                <TabbarChrome />
-              </Suspense>
+                <Suspense fallback={<MobileTabbar />}>
+                  <TabbarChrome />
+                </Suspense>
+              </div>
             </div>
-          </div>
-        </FocusModeProvider>
+          </FocusModeProvider>
+        </KidsTeacherUnreadProvider>
         {/* As festas da faixa nova, das trilhas e das ferramentas — fora da chrome, sem fallback. */}
         <Suspense fallback={null}>
           <CelebrationChrome session={session} />

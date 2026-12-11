@@ -25,6 +25,7 @@ const widths = [375, 768, 1280]
 const records = []
 let failPreference = false
 const navigations = []
+let sharedUnreadReads = 0
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/kids-platform-browser.tsx',
@@ -45,7 +46,16 @@ await runKidsComponentBrowser(
           ? send({ error: { code: 'UNAVAILABLE' } }, 503)
           : send({ ok: true })
       }
-      if (url.pathname === '/api/members/teacher-threads/unread-count') return send({ count: 0 })
+      if (url.pathname === '/api/members/teacher-threads/unread-count') {
+        if (
+          new URL(req.headers.referer ?? '/', 'http://fixture').searchParams.get('prova') ===
+          'recados'
+        ) {
+          sharedUnreadReads++
+          return send({ count: 2 + sharedUnreadReads })
+        }
+        return send({ count: 0 })
+      }
       if (url.pathname === '/api/members/preferences') {
         assert.equal(req.method, 'PUT')
         assert.equal(req.headers['x-sz-viewer'], '11111111-1111-4111-8111-111111111111')
@@ -250,6 +260,19 @@ await runKidsComponentBrowser(
       await page.screenshot({ path: join(artifacts, 'faisca-ouvir.png'), fullPage: true })
     }
     await page.setViewportSize({ width: 320, height: 1000 })
+    await page.goto(`${origin}/?band=faisca&state=start&prova=recados`)
+    await page.getByRole('link', { name: '3 recados novos da equipe', exact: true }).waitFor()
+    assert.equal(await page.locator('a[href="/recados"]').filter({ hasText: '3 novos' }).count(), 1)
+    assert.equal(sharedUnreadReads, 1)
+    const refreshedUnread = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === '/api/members/teacher-threads/unread-count',
+    )
+    await page.evaluate(() => window.dispatchEvent(new Event('sz:teacher-unread')))
+    await refreshedUnread
+    await page.getByRole('link', { name: '4 recados novos da equipe', exact: true }).waitFor()
+    assert.equal(await page.locator('a[href="/recados"]').filter({ hasText: '4 novos' }).count(), 1)
+    assert.equal(sharedUnreadReads, 2)
     await page.goto(`${origin}/aula-player?band=faisca`)
     // O título imersivo é sr-only; a ação visível e o HTTP abaixo provam a interação.
     await page
@@ -342,6 +365,7 @@ await runKidsComponentBrowser(
             escapeRestoresFocus: true,
             scrollAccessible: true,
           },
+          sharedUnread: { requests: sharedUnreadReads, presentations: 2, explicitRefreshes: 1 },
           records,
         },
         null,

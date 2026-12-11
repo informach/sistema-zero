@@ -27,7 +27,7 @@ jobs:
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
       - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
-      - run: bun --no-env-file test tests/faisca-aula.test.tsx tests/lesson-sections.test.tsx
+      - run: bun --no-env-file test tests/faisca-aula.test.tsx tests/lesson-sections.test.tsx tests/recados-polling.test.tsx
         working-directory: packages/community-kids
       - run: node packages/community-kids/tests/kids-platform-browser.mjs
       - uses: actions/upload-artifact@v4
