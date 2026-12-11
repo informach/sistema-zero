@@ -4,6 +4,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { cn, IconSparkles } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { ProAssistanceSummaryTooLarge } from '../../core/proAssistance'
+import { marcarSugestaoDoZappy } from '../../core/zappyApoio'
 import { useDiagnosticsStore } from '../../state/diagnosticsStore'
 import { glossErrorMessage } from '../../state/errorGloss'
 import { useHighlightStore } from '../../state/highlightStore'
@@ -668,6 +669,9 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
   // conhece antes de entrar, e o apoio do Zappy é contado ao mostrar no Mural.
   const inventor = useStudioConfig().inventor
   const goToBlock = (reference: StudioTutorBlockReference) => {
+    // O Inventor: o bloco deste tipo que a criança tirar logo depois fica marcado como apoio do
+    // Zappy (os créditos do Mural contam).
+    if (inventor) marcarSugestaoDoZappy(reference.blockType)
     if (project?.kind !== 'pro') setMode('blocks')
     focusTutorReference({
       ...(reference.blockId ? { blockId: reference.blockId } : {}),

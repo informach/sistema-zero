@@ -110,6 +110,7 @@ import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import { attachFaiscaEditor } from './faiscaEditor'
+import { InventorApoioDoZappy } from './InventorApoioDoZappy'
 import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
 import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
@@ -541,6 +542,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // revelar o avançado (settings), se o professor permitir.
   const studioConfig = useStudioConfig()
   const inventor = studioConfig.inventor
+  const inventorProjectId = useProjectStore((s) => (inventor ? (s.project?.id ?? null) : null))
   // O editor no jeito da faixa Faísca e as palavras do Explorador: fixados na montagem do editor
   // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
   const faiscaRef = useRef(studioConfig.faisca)
@@ -1798,6 +1800,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
       {inventor && workspace && !restoreFailed ? (
         <InventorQuemMaisUsa workspace={workspace} />
+      ) : null}
+      {inventor && workspace ? (
+        <InventorApoioDoZappy workspace={workspace} projectId={inventorProjectId} />
       ) : null}
       {searchAvailable && !restoreFailed && workspace && (
         <div

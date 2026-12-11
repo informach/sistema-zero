@@ -40,6 +40,7 @@ export const INVENTOR_COPY = {
       `${n === 1 ? 'Outra pilha usa' : `Outras ${n} pilhas usam`} ${nome}. Teste ${n === 1 ? 'ela' : 'elas'} também:`,
   },
   mural: {
+    zappy: (n: number) => `blocos com apoio do Zappy (${n})`,
     comoJogar: 'Como jogar',
     comoJogarNota: 'Quem nunca viu o jogo precisa conseguir jogar só com isto.',
     testei: 'O que você fez e testou',

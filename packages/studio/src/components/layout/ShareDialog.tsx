@@ -13,6 +13,7 @@ import {
 } from '../../core/projectOrigin'
 import { projectPublicationId } from '../../core/projectPublication'
 import { withoutProjectSession } from '../../core/projectSession'
+import { blocosDoZappy, chaveDoApoio, lerApoio } from '../../core/zappyApoio'
 import { captureCoverFromProject } from '../../cover/coverCapture'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
@@ -162,13 +163,25 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const statusPendingRef = useRef(false)
   const editedFields = useRef({ title: false, description: 0 })
   const origens = useMemo(() => origensDoProjeto(project?.assets), [project?.assets])
+  // O Inventor: os blocos que vieram do Zappy e ainda estão no projeto (pranchas F4 e P11).
+  const doZappy = useMemo(() => {
+    if (!inventor || !project?.id) return 0
+    try {
+      return blocosDoZappy(
+        lerApoio(window.localStorage.getItem(chaveDoApoio(project.id))),
+        project.blocksState,
+      )
+    } catch {
+      return 0
+    }
+  }, [inventor, project?.id, project?.blocksState])
+  const linhasDaOrigem = [
+    ...origens.map((origem) => t(origem.chave, { count: origem.count })),
+    ...(doZappy > 0 ? [INVENTOR_COPY.mural.zappy(doZappy)] : []),
+  ]
   const prefixoDaOrigem = t('share.origin.prefix')
   const textoDaOrigem = construtor
-    ? `${prefixoDaOrigem} ${
-        origens.length
-          ? origens.map((origem) => t(origem.chave, { count: origem.count })).join('; ')
-          : t('share.origin.none')
-      }`
+    ? `${prefixoDaOrigem} ${linhasDaOrigem.length ? linhasDaOrigem.join('; ') : t('share.origin.none')}`
     : ''
   // O espaço da descrição da criança: o "De onde veio" ocupa o fim dos 280 caracteres do post.
   const limiteComOrigem = construtor
@@ -894,10 +907,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
                   {t('share.origin.title')}
                 </span>
                 <ul className="m-0 list-none space-y-1 p-0 text-sm text-sz-fg">
-                  {origens.length ? (
-                    origens.map((origem) => (
-                      <li key={origem.chave}>{t(origem.chave, { count: origem.count })}</li>
-                    ))
+                  {linhasDaOrigem.length ? (
+                    linhasDaOrigem.map((linha) => <li key={linha}>{linha}</li>)
                   ) : (
                     <li>{t('share.origin.none')}</li>
                   )}
