@@ -446,9 +446,11 @@ export function LessonSectionAuthoring({
               {block.content.kind === 'conheca' &&
                 (() => {
                   // Só AVISA (não impede publicar): a experiência pula o que a parte não tem.
+                  // O espaço de trabalho da parte (Estúdio, Pinta, Molda) também é dela.
+                  const espaco = doc.sections.find((s) => s.id === location)?.workspaceBlockId
                   const aviso = conhecaParteIssue(
                     block.content.tema,
-                    ids.flatMap((other) => {
+                    [...ids, ...(espaco ? [espaco] : [])].flatMap((other) => {
                       const b = blocks.get(other)
                       return b ? [{ content: b.content }] : []
                     }),

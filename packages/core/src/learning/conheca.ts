@@ -9,7 +9,7 @@
  * - `dicas` (Construtor em diante e adultos): dicas curtas, com "Pular tudo".
  *
  * Nunca é critério de conclusão e nunca trava a parte (como a fala do Zappy). Feita, fica gravada
- * no progresso do bloco (`answers.conheca === 'feito'`), e o members avisa a aula de que o tema
+ * no progresso do bloco (`answers.conheca` = o próprio tema), e o members avisa a aula de que o tema
  * já foi feito em qualquer aula, para não repetir.
  *
  * Contrato PURO, sem framework: core, members, admin e member-shell leem as mesmas listas.

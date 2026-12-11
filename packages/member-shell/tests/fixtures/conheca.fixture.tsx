@@ -74,6 +74,20 @@ describe('Conheça a aula: os alvos', () => {
     pararVideo()
   })
 
+  test('não confunde controles parecidos de outras telas nem aponta botão desligado', () => {
+    document.body.innerHTML = `
+      <button>Reduzir a transmissão</button>
+      <button aria-label="Tela cheia">livro</button>
+      <div class="sz-lesson-block"><button>Expandir</button></div>
+      <nav class="sz-lesson-nav sz-lesson-nav-immersive">
+        <button class="sz-lesson-nav-next" disabled>Próxima parte</button>
+      </nav>`
+    expect(encontrarAlvo('editor-reduzir')).toBeNull()
+    expect(encontrarAlvo('video-tela-cheia')).toBeNull()
+    expect(encontrarAlvo('editor-expandir')?.textContent).toBe('Expandir')
+    expect(encontrarAlvo('proxima')).toBeNull()
+  })
+
   test('o próximo passo possível pula o que a parte não tem', () => {
     expect(proximoPassoPossivel(['divisoria', 'ajuda'], 0, (a) => a === 'ajuda')).toBe(1)
     expect(proximoPassoPossivel(['divisoria', 'ajuda'], 0, () => false)).toBe(-1)
@@ -117,6 +131,29 @@ describe('Conheça a aula: a experiência', () => {
     await act(async () => espera(1000))
     expect(fala()).toBe(CONHECA_FIM.mostra)
     expect(concluiu).toBe(1)
+  })
+
+  test('parte sem o controle do tema: avisa e NÃO grava como feito', async () => {
+    aula()
+    const host = document.createElement('div')
+    document.body.append(host)
+    let concluiu = 0
+    root = createRoot(host)
+    await act(async () =>
+      root?.render(
+        <ConhecaTour
+          tema="estudio"
+          estilo="mostra"
+          onConcluir={() => concluiu++}
+          onFechar={() => {}}
+        />,
+      ),
+    )
+    await act(async () => espera(30))
+    expect(document.querySelector('.sz-conheca-fala')?.textContent).toBe(
+      'Nesta parte da aula não tem o que este passeio mostra.',
+    )
+    expect(concluiu).toBe(0)
   })
 
   test('dicas (mais velhos e adultos): o véu não segura o toque e a dica anda sozinha', async () => {

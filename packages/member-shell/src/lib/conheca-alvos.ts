@@ -11,7 +11,7 @@
  *   o contador "N de M descobertas";
  * - project-play-activity.tsx: "Ampliar jogo", `.sz-project-play-workspace`;
  * - lesson-video-float.tsx: `.sz-lesson-video-float-size` ("Aumentar o vídeo");
- * - studio/pinta/molda block: "Expandir" / "Reduzir";
+ * - studio/pinta/molda block: "Expandir" e o "Reduzir" marcado com `data-sz-expanded-exit="editor"`;
  * - lesson-sections.tsx: a divisória "Mudar o tamanho dos dois lados" e o `.sz-lesson-nav-help`,
  *   `.sz-lesson-nav-next` e o "Concluir aula" (`.sz-lesson-nav-immersive button.sz-btn-gradient`).
  */
@@ -21,6 +21,10 @@ export const EXPANDED_ACTIVITY = '.sz-activity-workspace--expanded'
 const SCENE_EXPANDED = '.sz-scene-workspace--expanded'
 const GAME_EXPANDED = `.sz-project-play-workspace${EXPANDED_ACTIVITY}`
 const SPLIT_HANDLE = '[role="separator"][aria-label="Mudar o tamanho dos dois lados"]'
+/** O "Reduzir" do editor expandido (Estúdio, Pinta, Molda): marcado pelo próprio bloco. */
+const EDITOR_REDUZIR = '[data-sz-expanded-exit="editor"]'
+/** O botão de tela cheia do NOSSO player de vídeo (o livro e o jogo usam o mesmo nome). */
+const VIDEO_PLAYER = '.sz-lesson-block .group\\/player'
 
 /** O elemento aparece na tela (tem caixa e não está escondido)? */
 export function visivel(el: Element | null | undefined): el is HTMLElement {
@@ -30,11 +34,10 @@ export function visivel(el: Element | null | undefined): el is HTMLElement {
   return r.width > 0 && r.height > 0
 }
 
+/** Texto EXATO: "contém" acharia "Reduzir a transmissão" da aula ao vivo no lugar do editor. */
 function botaoComTexto(raiz: ParentNode, texto: string): HTMLElement | null {
-  for (const el of raiz.querySelectorAll<HTMLElement>('button, a[href]'))
+  for (const el of raiz.querySelectorAll<HTMLElement>('button'))
     if (el.textContent?.replace(/\s+/g, ' ').trim() === texto && visivel(el)) return el
-  for (const el of raiz.querySelectorAll<HTMLElement>('button, a[href]'))
-    if (el.textContent?.replace(/\s+/g, ' ').trim().includes(texto) && visivel(el)) return el
   return null
 }
 
@@ -56,12 +59,11 @@ export function hospedeDoTour(doc: Document = document): HTMLElement {
 export function encontrarAlvo(alvo: ConhecaAlvo | 'proxima', doc: Document = document) {
   switch (alvo) {
     case 'video-tela-cheia':
-      return (
-        primeiroVisivel(doc, 'button[aria-label="Tela cheia"]') ??
-        primeiroVisivel(doc, '.sz-lesson-block iframe, .sz-lesson-block video')
-      )
+      // Só o nosso player tem o botão que dá para observar. Vídeo do YouTube ou nativo: o passo
+      // é pulado (o botão deles mora dentro do iframe).
+      return primeiroVisivel(doc, `${VIDEO_PLAYER} button[aria-label="Tela cheia"]`)
     case 'video-sair-tela-cheia':
-      return primeiroVisivel(doc, 'button[aria-label="Sair da tela cheia"]')
+      return primeiroVisivel(doc, `${VIDEO_PLAYER} button[aria-label="Sair da tela cheia"]`)
     case 'experiencia-ampliar':
       return botaoComTexto(doc, 'Ampliar experiência')
     case 'experiencia-descobrir':
@@ -78,12 +80,17 @@ export function encontrarAlvo(alvo: ConhecaAlvo | 'proxima', doc: Document = doc
       const aberto = doc.querySelector(GAME_EXPANDED)
       return aberto ? botaoComTexto(aberto, 'Voltar à aula') : null
     }
-    case 'editor-expandir':
-      return botaoComTexto(doc, 'Expandir')
+    case 'editor-expandir': {
+      for (const bloco of doc.querySelectorAll('.sz-lesson-block')) {
+        const botao = botaoComTexto(bloco, 'Expandir')
+        if (botao) return botao
+      }
+      return null
+    }
     case 'editor-mexer':
       return null
     case 'editor-reduzir':
-      return botaoComTexto(doc, 'Reduzir')
+      return primeiroVisivel(doc, EDITOR_REDUZIR)
     case 'divisoria': {
       const alca = primeiroVisivel(doc, SPLIT_HANDLE)
       return alca && alca.getAttribute('aria-disabled') !== 'true' ? alca : null
@@ -91,9 +98,10 @@ export function encontrarAlvo(alvo: ConhecaAlvo | 'proxima', doc: Document = doc
     case 'ajuda':
       return primeiroVisivel(doc, '.sz-lesson-nav-help')
     case 'proxima':
+      // Na última parte quem segue é o "Concluir aula"; um botão desligado não leva a lugar nenhum.
       return (
-        primeiroVisivel(doc, '.sz-lesson-nav-next') ??
-        primeiroVisivel(doc, '.sz-lesson-nav-immersive button.sz-btn-gradient')
+        primeiroVisivel(doc, '.sz-lesson-nav-immersive button.sz-btn-gradient:not(:disabled)') ??
+        primeiroVisivel(doc, '.sz-lesson-nav-next:not(:disabled)')
       )
   }
 }
@@ -109,7 +117,7 @@ export function passoSemAlvo(alvo: ConhecaAlvo): boolean {
 /** O passo pode começar agora? (Ex.: "Reduzir" só faz sentido com a ferramenta expandida.) */
 export function passoPossivel(alvo: ConhecaAlvo, doc: Document = document): boolean {
   if (alvo === 'experiencia-descobrir') return doc.querySelector(SCENE_EXPANDED) !== null
-  if (alvo === 'editor-mexer') return botaoComTexto(doc, 'Reduzir') !== null
+  if (alvo === 'editor-mexer') return doc.querySelector(EDITOR_REDUZIR) !== null
   if (alvo === 'video-sair-tela-cheia')
     return doc.fullscreenElement !== null || encontrarAlvo(alvo, doc) !== null
   return encontrarAlvo(alvo, doc) !== null
@@ -166,10 +174,10 @@ export function observarPasso(
         if (!doc.querySelector(GAME_EXPANDED)) concluir()
         return
       case 'editor-expandir':
-        if (botaoComTexto(doc, 'Reduzir')) concluir()
+        if (doc.querySelector(EDITOR_REDUZIR)) concluir()
         return
       case 'editor-reduzir':
-        if (!botaoComTexto(doc, 'Reduzir')) concluir()
+        if (!doc.querySelector(EDITOR_REDUZIR)) concluir()
         return
       case 'divisoria': {
         const agora = encontrarAlvo('divisoria', doc)?.getAttribute('aria-valuenow') ?? null
@@ -189,13 +197,22 @@ export function observarPasso(
     if (!el) return
     if (alvo === 'jogo-video-maior' && el.closest('.sz-lesson-video-float-size')) concluir()
     if (alvo === 'editor-mexer') {
-      const reduzir = botaoComTexto(doc, 'Reduzir')
+      const reduzir = doc.querySelector(EDITOR_REDUZIR)
       const raiz = reduzir?.closest('.fixed') ?? null
       if (raiz?.contains(el) && !reduzir?.contains(el) && !el.closest('[data-sz-conheca]'))
         concluir()
     }
   }
-  const observer = new MutationObserver(conferir)
+  // O editor (Blockly) muda classes o tempo todo: confere no máximo uma vez por quadro.
+  let agendado = false
+  const observer = new MutationObserver(() => {
+    if (agendado) return
+    agendado = true
+    requestAnimationFrame(() => {
+      agendado = false
+      if (!acabou) conferir()
+    })
+  })
   observer.observe(doc.body, {
     subtree: true,
     childList: true,

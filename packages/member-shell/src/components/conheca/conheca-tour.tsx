@@ -34,9 +34,10 @@ import {
   Volume2,
   X,
 } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
+  EXPANDED_ACTIVITY,
   encontrarAlvo,
   hospedeDoTour,
   observarPasso,
@@ -70,7 +71,7 @@ const NOME_DO_ICONE: Record<ConhecaIcone, string> = {
 }
 
 type Caixa = { x: number; y: number; w: number; h: number }
-type Fase = 'passo' | 'isso' | 'fim'
+type Fase = 'passo' | 'isso' | 'fim' | 'vazio'
 
 const caixaDe = (el: Element | null): Caixa | null => {
   if (!el) return null
@@ -112,11 +113,12 @@ export function ConhecaTour({
   onFechar: () => void
 }) {
   const roteiro = CONHECA_ROTEIROS[tema]
-  const alvos = roteiro.passos.map((p) => p.alvo)
+  const alvos = useMemo(() => roteiro.passos.map((p) => p.alvo), [roteiro])
   const [indice, setIndice] = useState(() =>
     proximoPassoPossivel(alvos, 0, (a) => passoPossivel(a)),
   )
-  const [fase, setFase] = useState<Fase>(indice === -1 ? 'fim' : 'passo')
+  // Nenhum passo dá para fazer nesta parte (o controle não está aqui): diz isso e NÃO grava feito.
+  const [fase, setFase] = useState<Fase>(indice === -1 ? 'vazio' : 'passo')
   const [quase, setQuase] = useState(false)
   const [mostrar, setMostrar] = useState(estilo === 'mostra')
   const [demo, setDemo] = useState(0)
@@ -129,7 +131,11 @@ export function ConhecaTour({
 
   const passo = indice >= 0 ? roteiro.passos[indice] : undefined
   const alvoAtual: ConhecaAlvo | 'proxima' | null =
-    fase === 'fim' ? 'proxima' : passo && !passoSemAlvo(passo.alvo) ? passo.alvo : null
+    fase === 'fim'
+      ? 'proxima'
+      : fase !== 'vazio' && passo && !passoSemAlvo(passo.alvo)
+        ? passo.alvo
+        : null
   const bloqueia = estilo !== 'dicas'
 
   const avancar = useCallback(() => {
@@ -142,6 +148,9 @@ export function ConhecaTour({
       setFase('passo')
     }
   }, [alvos, indice, estilo])
+  // A pausa do "Isso!" não recomeça a cada desenho (o alvo se mexendo ao abrir um painel).
+  const avancarAgora = useRef(avancar)
+  avancarAgora.current = avancar
 
   // O fim grava o "feito" uma vez só.
   useEffect(() => {
@@ -160,22 +169,28 @@ export function ConhecaTour({
   }, [fase, passo])
   useEffect(() => {
     if (fase !== 'isso') return
-    const id = window.setTimeout(avancar, 900)
+    const id = window.setTimeout(() => avancarAgora.current(), 900)
     return () => window.clearTimeout(id)
-  }, [fase, avancar])
+  }, [fase])
 
   // Mede o controle e o lugar de desenhar a cada quadro (o player muda de layout ao ampliar).
   useEffect(() => {
     let quadro = 0
-    const medir = () => {
+    let el: HTMLElement | null = null
+    let ultimaBusca = 0
+    const medir = (agora: number) => {
       const proximoHost = hospedeDoTour()
       setHost((atual) => (atual === proximoHost ? atual : proximoHost))
-      const el = alvoAtual ? encontrarAlvo(alvoAtual) : null
-      const nova = caixaDe(el)
+      // Procurar o controle varre os botões da página: no máximo a cada 250 ms, ou quando ele sai.
+      if (alvoAtual && (!el?.isConnected || agora - ultimaBusca > 250)) {
+        el = encontrarAlvo(alvoAtual)
+        ultimaBusca = agora
+      }
+      const nova = caixaDe(alvoAtual ? el : null)
       setCaixa((atual) => (mesmaCaixa(atual, nova) ? atual : nova))
       quadro = window.requestAnimationFrame(medir)
     }
-    medir()
+    medir(performance.now())
     return () => window.cancelAnimationFrame(quadro)
   }, [alvoAtual])
 
@@ -203,7 +218,16 @@ export function ConhecaTour({
 
   useEffect(() => {
     const aoTeclar = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onFechar()
+      if (event.key !== 'Escape') return
+      // Com algo ampliado, o Esc é a resposta do passo (sair da tela cheia, reduzir o editor,
+      // voltar da experiência): não fecha o passeio.
+      if (
+        document.fullscreenElement ||
+        document.querySelector(EXPANDED_ACTIVITY) ||
+        document.querySelector('[data-sz-expanded-exit="editor"]')
+      )
+        return
+      onFechar()
     }
     document.addEventListener('keydown', aoTeclar)
     return () => document.removeEventListener('keydown', aoTeclar)
@@ -247,7 +271,7 @@ export function ConhecaTour({
   }
 
   const fechaOuQuase = () => {
-    if (fase === 'fim') return onFechar()
+    if (fase === 'fim' || fase === 'vazio') return onFechar()
     if (!bloqueia) return
     setQuase(true)
     setMostrar(true)
@@ -264,21 +288,30 @@ export function ConhecaTour({
 
   const total = roteiro.passos.length
   const fala =
-    fase === 'fim'
-      ? CONHECA_FIM[estilo]
-      : fase === 'isso'
-        ? 'Isso!'
-        : quase
-          ? 'Quase! Toque no botão que brilha.'
-          : (passo?.fala[estilo] ?? '')
-  const pose = fase === 'passo' ? (quase ? 'thinking' : 'speaking') : 'celebrating'
+    fase === 'vazio'
+      ? 'Nesta parte da aula não tem o que este passeio mostra.'
+      : fase === 'fim'
+        ? CONHECA_FIM[estilo]
+        : fase === 'isso'
+          ? 'Isso!'
+          : quase
+            ? 'Quase! Toque no botão que brilha.'
+            : (passo?.fala[estilo] ?? '')
+  const pose =
+    fase === 'vazio'
+      ? 'thinking'
+      : fase === 'passo'
+        ? quase
+          ? 'thinking'
+          : 'speaking'
+        : 'celebrating'
 
   return createPortal(
     <div
       className={`sz-conheca sz-conheca--${estilo}`}
       data-sz-conheca=""
       data-fase={fase}
-      data-alvo={fase === 'fim' ? 'proxima' : (passo?.alvo ?? '')}
+      data-alvo={fase === 'fim' ? 'proxima' : fase === 'vazio' ? '' : (passo?.alvo ?? '')}
       role="region"
       aria-label={roteiro.titulo}
     >
@@ -325,7 +358,7 @@ export function ConhecaTour({
               <p className="sz-conheca-adesivo">
                 <Sparkles aria-hidden="true" className="size-5" /> {roteiro.adesivo}!
               </p>
-            ) : estilo === 'mostra' ? null : (
+            ) : estilo === 'mostra' || fase === 'vazio' ? null : (
               <p className="sz-conheca-passo">
                 {estilo === 'dicas' ? 'Dica' : 'Passo'} {Math.max(1, indice + 1)} de {total}
               </p>
@@ -414,7 +447,7 @@ export function ConhecaTour({
                   : 'Pular tudo'}
             </button>
           )}
-          {fase === 'fim' && (
+          {(fase === 'fim' || fase === 'vazio') && (
             <button type="button" className="sz-conheca-botao" onClick={onFechar}>
               <X aria-hidden="true" className="size-4" /> Fechar
             </button>

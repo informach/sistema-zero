@@ -81,7 +81,7 @@ function Video() {
   const caixa = useRef<HTMLDivElement>(null)
   const [cheia, setCheia] = useState(false)
   return (
-    <div ref={caixa} className="relative h-56 rounded-2xl bg-slate-800" data-video="">
+    <div ref={caixa} className="group/player relative h-56 rounded-2xl bg-slate-800" data-video="">
       <Botao
         className="absolute right-3 bottom-3"
         label={cheia ? 'Sair da tela cheia' : 'Tela cheia'}
@@ -172,7 +172,14 @@ function Jogo() {
 function Editor() {
   const [grande, setGrande] = useState(false)
   const barra = (
-    <Botao onClick={() => setGrande((g) => !g)}>{grande ? 'Reduzir' : 'Expandir'}</Botao>
+    <button
+      type="button"
+      className="rounded-xl border-2 border-border bg-white px-4 py-2 font-bold"
+      {...(grande ? { 'data-sz-expanded-exit': 'editor' } : {})}
+      onClick={() => setGrande((g) => !g)}
+    >
+      {grande ? 'Reduzir' : 'Expandir'}
+    </button>
   )
   return grande ? (
     <div className="fixed inset-0 z-50 bg-white p-6">
