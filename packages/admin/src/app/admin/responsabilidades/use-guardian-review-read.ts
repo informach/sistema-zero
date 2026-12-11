@@ -5,7 +5,8 @@ import type { z } from 'zod'
 import { apiGet } from '@/lib/api'
 
 type Load<T> =
-  | { state: 'idle' | 'loading' }
+  | { state: 'idle' }
+  | { state: 'loading' }
   | { state: 'error'; code: string | null; message: string }
   | { state: 'ready'; data: T }
 
