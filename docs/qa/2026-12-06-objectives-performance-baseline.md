@@ -2162,3 +2162,62 @@ Perfil `139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`
 inalterado. Resumo em `output/scoped-host-960/qualification-summary.json`.
 Conceitos, leitores/migração, SDK/abas aceitos e latência integral
 permanecem pendentes. Sem ativação, integração de saída ou deploy deste lote.
+
+### Conceitos privados no grader canônico — qualificação aprovada
+
+Fonte `75b5d2acec`, QA mista `49b907b4ea`, tipo Core `1b5fb3561b`, perfil
+remoto/contraprova `80efe87edc`, tipos/captura do host `576375454f`, trabalho SDK
+evitado para conceitos puros em `1cc44e6e11`.
+Uma análise privada prepara conceitos e papéis
+em lote; o mesmo grader combina presença estática com resultados/saúde observados
+no SDK original. Não há um segundo grader nem retorno ao nome literal após recusa
+semântica. O contexto privado ainda não está nos leitores públicos.
+
+Os cinco tipos de conceito têm planejamento comum, índices de símbolos/chamadas,
+IDs admitidos e provas sob os recibos SDK atuais. Métodos usam dono/canônico e
+sítio declarado do receptor. Laços/condicionais permanecem conceitos sintáticos,
+sem afirmar execução do trecho. Objetivos de comportamento continuam separados.
+Binding privado local sem contrato de papel é inconclusivo; não usa homônimo global.
+
+Doze contratos adicionais do host incluem nomes livres, quatro métodos Turtle,
+operação errada, laço ausente, saúde, revogação, dois resultados mistos, captura de
+critérios, recaptura SDK, critério sem referência e conceitos puros com zero
+produtores SDK. Isso verifica trabalho evitado, sem medir latência integral.
+Transporte/compilador controlados.
+Native: 74 projetos CPython compilados sem execução e 12 conferências de conceitos,
+com inventário SDK explícito; isso não substitui imagem/SDK originais nem latência.
+
+A primeira rodada detectou `TS2345` no descritor de papel e foi rejeitada. A origem
+do descritor recebeu tipo explícito em `1b5fb3561b`, sem cast ou supressão. A
+contraprova histórica usa o grader `77fc57c3b4`, exige sua recusa do caso positivo
+e restaura a candidata antes dos contratos seguintes.
+Os tipos Members apontaram também `projects` implícito e captura de opcional em
+await; `576375454f` tipa a coleção e captura a referência antes da espera.
+
+Native 48883338898 APROVADO nos três jobs: 74 projetos/91 arquivos, 40 candidatos,
+28 inconclusivos, seis recusas técnicas e 12 casos de conceitos, tipos e regressões.
+Core não mudou depois. JSON: 423288 bytes, SHA256
+`777ef1a09c7dbfb7cfb3cc9d3be88e77264273b10d8bd25e5bcde7b48c88f541`.
+ZIP: 124795 bytes, digest GitHub
+`e9221d06e8ee30176ddc189035ea05ab2fa699bc675c86e0c17b6c6e8b81bd19`.
+
+Focal final 48885214199 APROVADO nos cinco jobs: 250 contratos (5/27/64/115/21/18),
+sete CPython SDK, dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+Contraprovas históricas e contratos positivos finais passaram. Referências
+48885214153 APROVADAS nos três jobs: 96 contratos, cinco PostgreSQL, fence SDK e
+tipos Members.
+
+Matriz final 48885244999 APROVADA nos nove jobs, fonte `1cc44e6e11`: 1289 funcionais/
+29 grupos, cinco PostgreSQL, três inventário, dez externos de observador/navegador/
+ciclo e tipos dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995
+objetivos. Rodadas anteriores rejeitadas por tipos não são usadas como aceite.
+
+Perfil
+`13206f6a04ddcc5117270e1edc268ee2d82d35114e341ac98f7032cc1bf3b1d2`
+gerado em 48883049408 e importado; conferência 48883339391 aprovada. Sete bundles
+idênticos. Não foi feita geração/teste pesado local, integração de saída ou deploy.
+Dados/resumo em `output/concepts-1b5f/qualification-summary.json`.
+
+Restam prova em SDK original para esta composição, papéis locais necessários,
+leitores/migração de todos os destinos/status, compatibilidade de abas/SDK e
+medição da latência integral antes da reconciliação e corte público único.

@@ -4039,3 +4039,88 @@ execução/observações e saúde do programa original continuam necessárias. M
 recusa privada de estrutura até a composição completa; depois qualificar imagem/
 SDK, leitores/migração, compatibilidade e latência integral, reconciliar staging
 atual e fazer o corte público único. Sem integração de saída ou deploy deste lote.
+
+#### Conceitos Python no grader canônico — implementação e qualificação
+
+Fonte inicial `75b5d2acec`, contratos mistos em `49b907b4ea`, tipagem Core em
+`1b5fb3561b`, perfil remoto/contraprova em `80efe87edc`, tipagem/captura do host
+em `576375454f`, otimização de conceitos puros em `1cc44e6e11`. O mesmo
+`PythonProjectCheckerService` admite conceitos no contexto privado autorizado.
+Prepara a análise uma vez, compõe conceitos e seletores e exige execução saudável
+no SDK original antes de qualquer aprovação. Sem referências privadas, o contrato
+público explícito continua até a migração/corte dos leitores; uma falha privada não
+entra nesse caminho. Ainda não ativar esta composição nos destinos públicos.
+
+O Core planeja os papéis dos critérios em lote e depois avalia presença estática:
+laços/condicionais pelos fatos nativos, variáveis/funções pelo binding mapeado,
+chamadas por declaração própria ou identidade do SDK. Métodos também conservam
+o sítio declarado de construção do receptor; chamar o mesmo método em outro
+objeto não basta. Aliases coerentes de função, import e método mantêm a origem.
+Ausência de prova, sombra, mutação ou ambiguidade não geram alternativa nominal.
+Os fatos e índices são copiados e limitados; símbolos/chamadas são indexados antes
+de comparar critérios, sem consulta ao host para cada chamada.
+
+O namespace devolve um preparo privado com consulta por ID admitido e atestação
+das fontes, autorização e capturas exatas. As respostas declarativas continuam
+distintas das provas de execução. Recapturar SDK de referência invalida o preparo;
+alterar o DTO original dos critérios não altera o preparo já capturado. O grader
+não pede uma segunda extração estrutural ao executor original: usa os fatos da
+compilação privada e mantém a comprovação de compilação/saúde no executor original.
+Laços/condicionais sem papel de arquivo ou nomes não abrem produtores SDK: o mesmo
+planejador usa somente os fatos atestados. Um contrato exige zero admissões SDK
+nesse caso. Isso comprova trabalho evitado, não a latência integral do aluno.
+
+Escopo: as sete regras atuais da Tartaruga e as formas gerais dos cinco tipos de
+conceito. Binding privado ainda exige papel de módulo; receptor exclusivamente
+local sem esse contrato é recusado tecnicamente, sem procurar um global homônimo.
+Não anunciar equivalência geral de algoritmos nem cobertura de objetos dinâmicos.
+Conceito sintático não garante que o trecho executou ou cumpriu o resultado de uma
+atividade; observações de comportamento continuam julgadas pelo mesmo grader.
+
+Doze contratos novos do host: quatro pares de métodos, nomes livres, laço e variável;
+operação errada/laço ausente; execução com erro; revogação; dois cenários mistos de
+conceito/retorno; captura de critérios/recaptura SDK; critério sem referência e
+conceitos puros sem produtores SDK.
+O transporte desses contratos é controlado. Qualificação nativa contém 74 projetos
+CPython sem executar seus programas/construtores e 12 casos novos de conceitos,
+incluindo receptor/dono errado, import/alias, sombra e mutação. Inventário SDK dos
+fixtures é explícito; não equivale a nova prova na imagem/SDK reais.
+
+A primeira rodada encontrou `TS2345`: o descritor de papel alargava `kind` para
+string. `1b5fb3561b` declara o tipo do objeto na origem, sem cast/supressão. O focal
+histórico exige que o grader `77fc57c3b4` recuse o cenário selecionado e restaura a
+candidata antes de executar os contratos positivos.
+Os tipos Members também detectaram a coleção `projects` sem tipo e a leitura de
+um opcional capturado durante await. `576375454f` tipa a coleção na origem e
+captura a referência em constante antes da espera, sem supressões.
+
+Native [48883338898](https://github.com/informach/sistema-zero/actions/runs/48883338898)
+APROVADO nos três jobs: 74 projetos/91 arquivos, 40 candidatos esperados,
+28 inconclusivos e seis recusas técnicas; 12 casos de conceitos, tipos Core/script
+e regressões/reconciliação. A fonte Core não mudou depois desse aceite. JSON:
+423288 bytes, SHA256 `777ef1a09c7dbfb7cfb3cc9d3be88e77264273b10d8bd25e5bcde7b48c88f541`.
+ZIP: 124795 bytes, digest GitHub
+`e9221d06e8ee30176ddc189035ea05ab2fa699bc675c86e0c17b6c6e8b81bd19`.
+
+Focal final [48885214199](https://github.com/informach/sistema-zero/actions/runs/48885214199)
+APROVADO nos cinco jobs: 250 contratos (5/27/64/115/21/18), sete CPython de classes
+SDK, dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test. Ambas as
+contraprovas históricas deste fluxo passaram e restauraram a candidata antes dos
+contratos positivos. Referências [48885214153](https://github.com/informach/sistema-zero/actions/runs/48885214153)
+APROVADAS nos três jobs: 96 contratos, cinco PostgreSQL, fence SDK e tipos Members.
+
+Matriz final [48885244999](https://github.com/informach/sistema-zero/actions/runs/48885244999)
+APROVADA nos nove jobs, fonte `1cc44e6e11`: 1289 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos. As rodadas
+anteriores rejeitadas por tipos não são usadas como aceite da candidata.
+
+Perfil 48883339391 APROVADO, gerado em 48883049408 e importado:
+`13206f6a04ddcc5117270e1edc268ee2d82d35114e341ac98f7032cc1bf3b1d2`;
+sete bundles de execução idênticos. Nenhuma geração pesada local.
+Dados/resumo em `output/concepts-1b5f/qualification-summary.json`.
+
+Próximo: qualificar esta composição no programa/SDK originais, fechar papéis locais
+necessários e ligar os leitores/critério migrado de todos os destinos/status.
+Compatibilidade de abas/SDK, migração protegida, latência integral, reconciliação
+do staging e corte único permanecem obrigatórios antes da publicação.
