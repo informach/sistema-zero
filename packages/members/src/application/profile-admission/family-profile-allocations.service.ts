@@ -1,3 +1,4 @@
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import {
   FamilyAuthorityDecisionSchema,
@@ -119,5 +120,3 @@ export class FamilyProfileAllocationsService {
     return result
   }
 }
-
-import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
