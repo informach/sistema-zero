@@ -71,8 +71,15 @@ import {
   parseLessonEvidenceResponse,
 } from '@sistemazero/core/lesson-sets'
 import type { Logger } from '@sistemazero/core/logging'
+import { indicatorGuideReferences } from '@sistemazero/core/pedagogical-guide/indicator-references'
 import { validatePedagogicalObservation } from '@sistemazero/core/pedagogical-guide/observation'
 import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
+import {
+  observationIndicatorGroups,
+  PedagogicalContentQuerySchema,
+  PedagogicalIndicatorFiltersSchema,
+  type PedagogicalIndicators,
+} from '@sistemazero/core/pedagogical-indicators'
 import {
   PedagogicalObservationSaveSchema,
   PedagogicalObservationSchema,
@@ -550,6 +557,58 @@ export class InstitutionSchoolActivitiesService {
    * O mesmo pedido devolve a mesma atividade (`created: false`). O mesmo pedido de outra pessoa não
    * abre a atividade de uma turma que ela não alcança (404).
    */
+  async pedagogicalIndicatorContents(
+    institutionId: string,
+    classId: string,
+    input: unknown,
+    actor: SchoolActor,
+  ) {
+    const parsed = PedagogicalContentQuerySchema.safeParse(input)
+    if (!parsed.success) throw new SchoolInvalidError('Busca de conteúdos inválida.')
+    const id = readUuid(classId, MSG.class)
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+      await this.classForRead(tx, id, role, actor.userId)
+      return tx.pedagogicalIndicatorContents(id, parsed.data)
+    })
+  }
+  async pedagogicalIndicators(
+    institutionId: string,
+    classId: string,
+    input: unknown,
+    actor: SchoolActor,
+  ): Promise<PedagogicalIndicators> {
+    const parsed = PedagogicalIndicatorFiltersSchema.safeParse(input),
+      now = this.now()
+    if (!parsed.success)
+      throw new SchoolInvalidError(parsed.error.issues[0]?.message ?? MSG.invalid)
+    const f = parsed.data,
+      id = readUuid(classId, MSG.class)
+    if (f.to > saoPauloDayKey(now))
+      throw new SchoolInvalidError('O período não pode terminar no futuro.')
+    if (f.objectiveRef && !indicatorGuideReferences(f).length)
+      throw new SchoolInvalidError('O objetivo não pertence à faixa e à área escolhidas.')
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+      await this.classForRead(tx, id, role, actor.userId)
+      const measures = await tx.pedagogicalIndicators(id, f)
+      return {
+        version: 1,
+        scope: 'class',
+        generatedAt: now.toISOString(),
+        window: { from: f.from, to: f.to, timeZone: 'America/Sao_Paulo' },
+        groups: observationIndicatorGroups(measures),
+        stock: null,
+        coverage: {
+          testExclusions: 'institution_context',
+          notes: [
+            'Somente registros desta turma autorizada, na instituição da sessão. Projetos particulares e conversas da família não entram nesta leitura.',
+            'As observações usam a data observada e a última correção. Faixa de referência da tarefa, dificuldade e apoios são dimensões distintas.',
+            'Grupos com menos de dez pessoas e seus complementos ficam protegidos. O acompanhamento individual continua no trabalho autorizado de cada aluno.',
+            'O cadastro atual da turma aparece na área Alunos; ele não é usado como denominador das observações históricas. Matrículas sem perfil usam a identidade da inscrição escolar, nunca a conta pagadora.',
+          ],
+        },
+      }
+    })
+  }
   async pedagogicalObservations(
     institutionId: string,
     activityId: string,

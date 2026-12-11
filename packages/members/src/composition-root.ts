@@ -2044,6 +2044,10 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     lessonQuestions: {
       health: new CourseHealthService(courseHealth, clock),
+      pedagogy: new PedagogicalIndicatorsService(
+        new DrizzlePedagogicalIndicatorsRepository(db),
+        clock,
+      ),
       indicators: new LearningIndicatorsService(new DrizzleLearningIndicatorsRepository(db), clock),
       questions: new LessonQuestionService(
         new DrizzleLessonQuestionRepository(db, clock),
@@ -2845,6 +2849,7 @@ import { CourseHealthService } from './application/editorial/course-health.servi
 import { EditorialService } from './application/editorial/editorial.service'
 import { LearningIndicatorsService } from './application/editorial/learning-indicators.service'
 import { LessonQuestionService } from './application/editorial/lesson-question.service'
+import { PedagogicalIndicatorsService } from './application/editorial/pedagogical-indicators.service'
 import { TeachingScope } from './application/editorial/teaching-scope'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
@@ -2883,6 +2888,7 @@ import { DrizzleLearningSectionFactsReader } from './infrastructure/persistence/
 import { DrizzleLearningSectionProgressRepository } from './infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { DrizzleLessonQuestionRepository } from './infrastructure/persistence/drizzle/lesson-question.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
+import { DrizzlePedagogicalIndicatorsRepository } from './infrastructure/persistence/drizzle/pedagogical-indicators.repository'
 import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
 import { DrizzleToolAccessRepository } from './infrastructure/persistence/drizzle/tool-access.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'

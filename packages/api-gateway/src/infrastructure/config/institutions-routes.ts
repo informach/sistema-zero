@@ -1021,6 +1021,18 @@ export function institutionsGateway(opts: {
       },
       {
         ...espaco,
+        id: 'institutions-space-school-pedagogical-contents',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/pedagogical-contents`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-pedagogical-indicators',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/pedagogical-indicators`,
+      },
+      {
+        ...espaco,
         id: 'institutions-space-school-activity-planning-read',
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/activities/:activityId/pedagogical-plan`,

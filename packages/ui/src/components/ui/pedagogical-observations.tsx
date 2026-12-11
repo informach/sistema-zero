@@ -1,12 +1,19 @@
 'use client'
 import { AGE_BAND_DEFINITIONS, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import {
+  LEARNING_DIFFICULTIES,
+  LEARNING_DIFFICULTY_LABELS,
+  LearningDifficultySchema,
+} from '@sistemazero/core/learning-difficulty'
+import {
   currentPedagogicalObservations,
   PEDAGOGICAL_OBSERVATION_STATES,
+  PEDAGOGICAL_SUPPORT_KINDS,
   type PedagogicalObservation,
   PedagogicalObservationHistorySchema,
   type PedagogicalObservationRevision,
   PedagogicalObservationSaveSchema,
+  PedagogicalSupportKindSchema,
 } from '@sistemazero/core/pedagogical-observations'
 import {
   type GuideReferenceCatalog,
@@ -242,6 +249,31 @@ function PedagogicalObservationPanel({
                             operou:{' '}
                             {who.find(([key]) => key === version.observation.operationBy)?.[1]}.
                           </p>
+                          <p>
+                            Dificuldade da tarefa:{' '}
+                            {version.observation.taskDifficulty
+                              ? LEARNING_DIFFICULTY_LABELS[version.observation.taskDifficulty]
+                              : 'não registrada'}
+                            . Ferramenta:{' '}
+                            {version.observation.tool
+                              ? {
+                                  pensa: 'Pensa',
+                                  molda: 'Molda',
+                                  studio: 'Estúdio',
+                                  pinta: 'Pinta',
+                                }[version.observation.tool]
+                              : 'não registrada'}
+                            .
+                          </p>
+                          <p>
+                            Categorias de apoio:{' '}
+                            {version.observation.supportKinds?.length
+                              ? version.observation.supportKinds
+                                  .map((k) => PEDAGOGICAL_SUPPORT_KINDS[k])
+                                  .join(', ')
+                              : 'não registradas'}
+                            .
+                          </p>
                           <p className="break-all text-xs text-muted-foreground">
                             Versão do conteúdo: {version.contentRevision} · planejamento{' '}
                             {version.planningRevision || 'não registrado'}
@@ -385,6 +417,95 @@ function PedagogicalObservationPanel({
                       ))}
                     </Select>
                   </div>
+                  <details className="grid gap-3 rounded-xl border border-border p-3">
+                    <summary className="cursor-pointer font-medium">
+                      Classificações da tarefa para acompanhamento (opcionais)
+                    </summary>
+                    <p className="my-3 text-sm text-muted-foreground">
+                      Classifique o contexto desta tarefa. Dados não preenchidos ficam
+                      desconhecidos. Acessibilidade e ajuda para operar o aparelho não alteram
+                      automaticamente o estado observado.
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className={field}>
+                        <label htmlFor={`${id}-difficulty`}>
+                          Dificuldade da tarefa nesta faixa e tema
+                        </label>
+                        <Select
+                          id={`${id}-difficulty`}
+                          className={control}
+                          disabled={busy}
+                          value={draft.taskDifficulty ?? ''}
+                          onChange={(e) =>
+                            update({
+                              taskDifficulty: e.target.value
+                                ? LearningDifficultySchema.parse(e.target.value)
+                                : null,
+                            })
+                          }
+                        >
+                          <option value="">Não registrada</option>
+                          {LEARNING_DIFFICULTIES.map((v) => (
+                            <option key={v} value={v}>
+                              {LEARNING_DIFFICULTY_LABELS[v]}
+                            </option>
+                          ))}
+                        </Select>
+                      </div>
+                      <div className={field}>
+                        <label htmlFor={`${id}-tool`}>Ferramenta usada nesta tarefa</label>
+                        <Select
+                          id={`${id}-tool`}
+                          className={control}
+                          disabled={busy}
+                          value={draft.tool ?? ''}
+                          onChange={(e) =>
+                            update({
+                              tool: (e.target.value || null) as PedagogicalObservation['tool'],
+                            })
+                          }
+                        >
+                          <option value="">Não registrada</option>
+                          {Object.entries({
+                            pensa: 'Pensa',
+                            molda: 'Molda',
+                            studio: 'Estúdio',
+                            pinta: 'Pinta',
+                          }).map(([v, label]) => (
+                            <option key={v} value={v}>
+                              {label}
+                            </option>
+                          ))}
+                        </Select>
+                      </div>
+                    </div>
+                    <fieldset className="mt-4 grid gap-2" disabled={busy}>
+                      <legend className="mb-2 font-medium">Categorias dos apoios oferecidos</legend>
+                      {Object.entries(PEDAGOGICAL_SUPPORT_KINDS).map(([key, label]) => (
+                        <label key={key} className="flex min-h-9 items-start gap-2 text-sm">
+                          <input
+                            className="mt-1 accent-primary"
+                            type="checkbox"
+                            checked={draft.supportKinds?.some((v) => v === key) ?? false}
+                            onChange={(e) => {
+                              const kind = PedagogicalSupportKindSchema.parse(key)
+                              update({
+                                supportKinds: e.target.checked
+                                  ? kind === 'none'
+                                    ? ['none']
+                                    : [
+                                        ...(draft.supportKinds ?? []).filter((v) => v !== 'none'),
+                                        kind,
+                                      ]
+                                  : (draft.supportKinds ?? []).filter((v) => v !== kind),
+                              })
+                            }}
+                          />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  </details>
                   {fields.map(([key, label]) => (
                     <div className={field} key={key}>
                       <label htmlFor={`${id}-${key}`}>{label}</label>

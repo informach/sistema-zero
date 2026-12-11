@@ -639,6 +639,15 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     return found.instructionVersion
   }
 
+  async pedagogicalIndicatorContents() {
+    return { items: [], hasMore: false }
+  }
+  async pedagogicalIndicators(
+    _classId: string,
+    _filters: import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorFilters,
+  ): Promise<import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorMeasure[]> {
+    return []
+  }
   async pedagogicalObservations(activityId: string, enrollmentId: string) {
     return this.mine(this.s.observations)
       .filter((r) => r.activityId === activityId && r.enrollmentId === enrollmentId)

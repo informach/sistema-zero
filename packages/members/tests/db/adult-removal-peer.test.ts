@@ -283,7 +283,7 @@ async function seed(kidsCreatorId?: string) {
   await db()
     .insert(pedagogicalCreationEvents)
     .values(
-      (['adult_account', 'learner_profile'] as const).map((subjectKind, i) => ({
+      (['adult_account', 'learner_profile'] as const).map((subjectKind) => ({
         eventKey: randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', ''),
         subjectKind,
         subjectId: accountId,

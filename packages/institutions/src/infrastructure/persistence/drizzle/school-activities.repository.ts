@@ -55,6 +55,10 @@ import type {
 } from '../../../domain/school-activities'
 import type { Database } from './db'
 import {
+  readSchoolPedagogicalContents,
+  readSchoolPedagogicalIndicators,
+} from './pedagogical-indicators'
+import {
   assignmentInstructions,
   assignmentMessages,
   assignmentPedagogicalObservations,
@@ -554,6 +558,18 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
     return row.version
   }
 
+  pedagogicalIndicatorContents(
+    classId: string,
+    query: import('@sistemazero/core/pedagogical-indicators').PedagogicalContentQuery,
+  ) {
+    return readSchoolPedagogicalContents(this.tx, this.institutionId, classId, query)
+  }
+  pedagogicalIndicators(
+    classId: string,
+    filters: import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorFilters,
+  ) {
+    return readSchoolPedagogicalIndicators(this.tx, this.institutionId, classId, filters)
+  }
   async pedagogicalObservations(activityId: string, enrollmentId: string) {
     const rows = await this.tx
       .select({ record: assignmentPedagogicalObservations.record })

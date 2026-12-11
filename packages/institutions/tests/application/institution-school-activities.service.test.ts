@@ -110,6 +110,32 @@ function montar() {
 const jornada = { kind: 'jornada_aula', lessonId: AULA }
 const biblioteca = { kind: 'biblioteca_atividade', activityId: ATIVIDADE }
 
+test('indicadores e catálogo pedagógico são restritos à turma autorizada de agora', async () => {
+  const { service, quinto } = montar(),
+    filters = { from: '2026-12-11', to: '2027-03-09' }
+  const report = await service.pedagogicalIndicators(A, quinto, filters, paula)
+  expect(report.scope).toBe('class')
+  expect(report.stock).toBeNull()
+  expect(report.groups.some((g) => g.id === 'usage')).toBe(false)
+  expect(
+    await falha(() => service.pedagogicalIndicators(A, quinto, filters, marcos)),
+  ).toBeInstanceOf(SchoolNotFoundError)
+  expect(
+    await falha(() => service.pedagogicalIndicatorContents(A, quinto, {}, marcos)),
+  ).toBeInstanceOf(SchoolNotFoundError)
+  expect(
+    await falha(() =>
+      service.pedagogicalIndicators(A, quinto, { ...filters, profileId: perfil(1) }, paula),
+    ),
+  ).toBeInstanceOf(SchoolInvalidError)
+  expect(
+    await falha(() =>
+      service.pedagogicalIndicators(A, quinto, { from: '2026-02-30', to: '2027-03-09' }, paula),
+    ),
+  ).toBeInstanceOf(SchoolInvalidError)
+  expect((await service.pedagogicalIndicatorContents(A, quinto, {}, paula)).items).toEqual([])
+})
+
 test('observações assinadas: repetição, correção e outro aluno não misturam registros', async () => {
   const { service, quinto, ana, bia } = montar()
   const created = await service.create(A, { classId: quinto, content: jornada, open: true }, paula)

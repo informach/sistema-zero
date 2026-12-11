@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { AgeBandSchema } from '../age-bands'
+import { LEARNING_DIFFICULTIES } from '../learning-difficulty'
 import { GuideReferenceIdSchema } from '../pedagogical-planning'
 export const PEDAGOGICAL_OBSERVATION_STATES = [
   'Ainda não observado',
@@ -7,9 +8,43 @@ export const PEDAGOGICAL_OBSERVATION_STATES = [
   'Com pista durante a tarefa',
   'Com autonomia nesta situação',
 ] as const
+export const PEDAGOGICAL_SUPPORT_KINDS = {
+  none: 'Nenhum apoio oferecido nesta situação',
+  model: 'Modelo',
+  collaboration: 'Colaboração',
+  hint: 'Pista durante a tarefa',
+  reading: 'Leitura',
+  communication: 'Comunicação',
+  device: 'Operação do aparelho',
+  accessibility: 'Acessibilidade',
+  planning: 'Organização da tarefa',
+  other: 'Outro apoio descrito no registro',
+} as const
+export const PedagogicalSupportKindSchema = z.enum([
+  'none',
+  'model',
+  'collaboration',
+  'hint',
+  'reading',
+  'communication',
+  'device',
+  'accessibility',
+  'planning',
+  'other',
+])
 const note = z.string().trim().min(10).max(2000)
 export const PedagogicalObservationSchema = z.strictObject({
   ageBand: AgeBandSchema,
+  taskDifficulty: z.enum(LEARNING_DIFFICULTIES).nullable().optional(),
+  tool: z.enum(['pensa', 'molda', 'studio', 'pinta']).nullable().optional(),
+  supportKinds: z
+    .array(PedagogicalSupportKindSchema)
+    .max(10)
+    .refine(
+      (a) => new Set(a).size === a.length && (!a.includes('none') || a.length === 1),
+      'Nenhum apoio não pode ser combinado com outros apoios.',
+    )
+    .optional(),
   guideEdition: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   sourceSha256: z.string().regex(/^[a-f0-9]{64}$/),
   objectiveRef: GuideReferenceIdSchema,

@@ -1,5 +1,7 @@
 import { isAgeBand } from '@sistemazero/core/age-bands'
+import { indicatorGuideSection } from '@sistemazero/core/pedagogical-guide/indicator-references'
 import { guideReferenceCatalog } from '@sistemazero/core/pedagogical-guide/planning'
+import { PedagogicalAreaSchema } from '@sistemazero/core/pedagogical-indicators'
 import { isAdminRole } from '@/lib/types'
 import { getSession } from '@/server/session'
 
@@ -17,7 +19,9 @@ export async function GET(request: Request) {
   try {
     const result = guideReferenceCatalog(band, {
       query: query.get('q') ?? '',
-      section: query.get('section') ?? '',
+      section: query.get('area')
+        ? indicatorGuideSection(band, PedagogicalAreaSchema.parse(query.get('area')))
+        : (query.get('section') ?? ''),
       selected: (query.get('selected') ?? '').split(',').filter(Boolean).slice(0, 4),
     })
     return Response.json(result, { headers: { 'cache-control': 'private, no-store' } })

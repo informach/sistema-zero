@@ -381,6 +381,14 @@ export interface SchoolActivitiesTx {
   /** Grava uma versão nova da instrução e devolve o número dela. */
   addInstruction(activityId: string, body: string, createdBy: string, at: Date): Promise<number>
   /** As versões da instrução, da mais nova para a mais velha. */
+  pedagogicalIndicatorContents(
+    classId: string,
+    query: import('@sistemazero/core/pedagogical-indicators').PedagogicalContentQuery,
+  ): Promise<import('@sistemazero/core/pedagogical-indicators').PedagogicalContentOptions>
+  pedagogicalIndicators(
+    classId: string,
+    filters: import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorFilters,
+  ): Promise<import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorMeasure[]>
   pedagogicalObservations(
     activityId: string,
     enrollmentId: string,

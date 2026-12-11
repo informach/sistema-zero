@@ -18,7 +18,7 @@ import {
   teamHoursLimit,
 } from '@sistemazero/core/team-operations'
 import { Badge } from '@sistemazero/ui/badge'
-import { Button } from '@sistemazero/ui/button'
+import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Select } from '@sistemazero/ui/select'
 import { Spinner } from '@sistemazero/ui/spinner'
@@ -510,6 +510,34 @@ function LearningTab({ query }: { query: string }) {
           : 'Só os cursos em que você é autor ou revisor. Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa. As contas de teste da equipe podem entrar nestes números.'}
       </p>
       {platformWide ? <PlatformLearning data={data} activation={activation} bands={bands} /> : null}
+      <Card className="flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
+        <div className="min-w-0 space-y-1">
+          <h2 className="font-display text-lg font-bold">Perfis pedagógicos</h2>
+          <p className="text-sm text-muted-foreground">
+            Consulte faixas no evento, objetivos do guia, registros humanos, apoios e cobertura.
+          </p>
+        </div>
+        <Link className={buttonVariants({ variant: 'outline' })} href="/admin/indicadores/perfis">
+          Ver recortes pedagógicos
+        </Link>
+      </Card>
+      {data.coverage ? (
+        <p className="text-sm text-muted-foreground">
+          Os fatos das aulas abaixo exigem identidade canônica. A coorte comercial é legada; o
+          histórico de faixas começa nos novos eventos. Fatos legados sem vínculo comprovado não
+          recebem uma identidade por suposição.
+        </p>
+      ) : null}
+      {data.coverage?.unqualifiedLessonFacts !== null &&
+      data.coverage?.unqualifiedLessonFacts !== undefined &&
+      data.coverage.unqualifiedLessonPeople !== null ? (
+        <p className="text-sm text-muted-foreground">
+          Pendentes de vínculo canônico neste período:{' '}
+          {data.coverage.unqualifiedLessonFacts.toLocaleString('pt-BR')} fatos de{' '}
+          {data.coverage.unqualifiedLessonPeople.toLocaleString('pt-BR')} pessoas. Esses fatos não
+          comprovam ativação ou conclusão no recorte canônico.
+        </p>
+      ) : null}
       <CourseLearning data={data} />
     </div>
   )
@@ -530,7 +558,7 @@ function PlatformLearning({
         question="Os pais começam em até 7 dias?"
         answer={
           data.parentActivation.rate === null ? (
-            'A ativação não é exibida por privacidade.'
+            'A ativação não está disponível: vínculo não comprovado ou proteção de privacidade neste recorte.'
           ) : (
             <>
               <span className="font-mono text-3xl font-bold">

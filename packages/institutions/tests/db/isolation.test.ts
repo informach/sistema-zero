@@ -9,10 +9,12 @@ import {
   type SchoolStudentLessonAssignmentView,
   schoolWallSegmentGrades,
 } from '@sistemazero/core/institutions'
+import { PedagogicalIndicatorFiltersSchema } from '@sistemazero/core/pedagogical-indicators'
 import { SCHOOL_PRICE_BANDS } from '@sistemazero/core/school-pricing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { observationFixture } from '../../../core/tests/fixtures/pedagogical-observation'
 import { InstitutionAssignmentService } from '../../src/application/institution-assignment.service'
 import { InstitutionEnrollmentService } from '../../src/application/institution-enrollment.service'
 import { InstitutionIdentityService } from '../../src/application/institution-identity.service'
@@ -64,6 +66,10 @@ import {
   muralTenantFactory,
   tenantRepositoryFactory,
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
+import {
+  readSchoolPedagogicalContents,
+  readSchoolPedagogicalIndicators,
+} from '../../src/infrastructure/persistence/drizzle/pedagogical-indicators'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
 import { DrizzleProfileMergeInstitutionsRepository } from '../../src/infrastructure/persistence/drizzle/profile-merge.repository'
 import {
@@ -4507,6 +4513,90 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const paula = { userId: PAULA, name: 'Paula', roles: ['professor' as const] }
     return { ...base, quinto, sexto, PAULA, PERFIL, paula, gateway, activities }
   }
+
+  test('indicadores pedagógicos escolares: unidade, última correção, piso por pessoas e RLS no SQL real', async () => {
+    const filters = PedagogicalIndicatorFiltersSchema.parse({
+      from: '2026-12-11',
+      to: '2026-12-11',
+    })
+    const ids: {
+      id: string
+      enrollment: string
+      record: import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision
+    }[] = []
+    await withStaff(connection.db, async (tx) => {
+      for (let i = 0; i < 10; i++) {
+        const [registration] = await tx.execute<{ id: string }>(
+          sql`insert into institutions.learner_registrations(institution_id,stable_key,name_key,full_name,birth_date,class_name,status) values (${A},${`ra:indicador${i}`},${`nome:indicador ${i}`},${`Aluno privado ${i}`},'2016-01-01','5º A','matriculada') returning id`,
+        )
+        const [enrollment] = await tx.execute<{ id: string }>(
+          sql`insert into institutions.class_enrollments(institution_id,class_id,registration_id,status,activated_at) values (${A},${semente.A.turma},${registration!.id},'ativa',now()) returning id`,
+        )
+        await tx.execute(
+          sql`insert into institutions.assignment_students(assignment_id,institution_id,class_enrollment_id,content_revision_id,instruction_version,added_by) values (${semente.A.atividade},${A},${enrollment!.id},${REVISAO},1,${PROF_SEMENTE_A})`,
+        )
+        for (let n = 0; n < 2; n++) {
+          const id = randomUUID(),
+            record = {
+              id,
+              revision: 1,
+              observation: {
+                ...observationFixture(),
+                taskDifficulty: 'basic' as const,
+                tool: i < 5 ? ('pinta' as const) : ('molda' as const),
+                supportKinds: ['accessibility' as const],
+                action: 'SEGREDO_ESCOLAR_INDIVIDUAL da atividade observada.',
+              },
+              correctionReason: '',
+              createdBy: PROF_SEMENTE_A,
+              createdAt: '2026-12-11T15:00:00Z',
+              contentRevision: REVISAO,
+              planningRevision: 1,
+            }
+          await tx.execute(
+            sql`insert into institutions.assignment_pedagogical_observations(id,revision,institution_id,assignment_id,class_enrollment_id,record) values (${id},1,${A},${semente.A.atividade},${enrollment!.id},${JSON.stringify(record)}::jsonb)`,
+          )
+          ids.push({ id, enrollment: enrollment!.id, record })
+        }
+      }
+    })
+    const read = (space: string, query = filters) =>
+      withInstitution(connection.db, space, (tx) =>
+        readSchoolPedagogicalIndicators(tx, A, semente.A.turma!, query),
+      )
+    const rows = await read(A)
+    expect(rows.find((m) => m.id === 'observations')?.value).toBe(20)
+    expect(rows.find((m) => m.id === 'observed_people')?.value).toBe(10)
+    expect(JSON.stringify(rows)).not.toContain('SEGREDO_ESCOLAR_INDIVIDUAL')
+    expect((await read(B)).every((m) => m.value === null)).toBe(true)
+    expect((await read(A, { ...filters, tool: 'pinta' })).every((m) => m.value === null)).toBe(true)
+    expect(
+      (
+        await withInstitution(connection.db, B, (tx) =>
+          readSchoolPedagogicalContents(tx, A, semente.A.turma!, {}),
+        )
+      ).items,
+    ).toEqual([])
+    expect(
+      (
+        await withInstitution(connection.db, A, (tx) =>
+          readSchoolPedagogicalContents(tx, A, semente.A.turma!, {}),
+        )
+      ).items.some((c) => c.id === AULA),
+    ).toBe(true)
+    const first = ids[0]!,
+      record = {
+        ...first.record,
+        revision: 2,
+        observation: { ...first.record.observation, observedOn: '2026-12-12' },
+      }
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`insert into institutions.assignment_pedagogical_observations(id,revision,institution_id,assignment_id,class_enrollment_id,record) values (${first.id},2,${A},${semente.A.atividade},${first.enrollment},${JSON.stringify(record)}::jsonb)`,
+      ),
+    )
+    expect((await read(A)).find((m) => m.id === 'observations')?.value).toBe(19)
+  })
 
   test('E4: o fluxo no SQL de verdade: atribuir, a versão por aluno, quem entra depois, os recados, o resultado e a família', async () => {
     const { C, quinto, sexto, PERFIL, paula, gestao, gateway, activities } =

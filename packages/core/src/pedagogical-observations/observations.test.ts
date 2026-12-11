@@ -67,3 +67,33 @@ test('projeção usa a versão mais recente, sem transformar estados em nota glo
     'Com autonomia nesta situação',
   ])
 })
+
+test('metadados antigos permanecem desconhecidos; apoio de acessibilidade não muda autonomia', () => {
+  const old = PedagogicalObservationSchema.parse(observationFixture())
+  expect(old.taskDifficulty).toBeUndefined()
+  expect(old.supportKinds).toBeUndefined()
+  expect(old.tool).toBeUndefined()
+  const accessible = PedagogicalObservationSchema.parse({
+    ...old,
+    state: 'Com autonomia nesta situação',
+    decisionBy: 'learner',
+    operationBy: 'other',
+    taskDifficulty: 'basic',
+    tool: 'pinta',
+    supportKinds: ['accessibility', 'device'],
+  })
+  expect(accessible.state).toBe('Com autonomia nesta situação')
+  expect(accessible.decisionBy).toBe('learner')
+  expect(accessible.operationBy).toBe('other')
+  expect(
+    PedagogicalObservationSchema.safeParse({ ...old, supportKinds: ['none', 'accessibility'] })
+      .success,
+  ).toBe(false)
+  expect(
+    PedagogicalObservationSchema.safeParse({
+      ...old,
+      supportKinds: ['accessibility', 'accessibility'],
+    }).success,
+  ).toBe(false)
+  expect(PedagogicalObservationSchema.parse({ ...old, supportKinds: [] }).supportKinds).toEqual([])
+})

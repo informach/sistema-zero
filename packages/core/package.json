@@ -184,7 +184,9 @@
     "./multiplayer/hosting-decision": "./src/multiplayer/hosting-decision.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
     "./http/await-with-signal": "./src/http/await-with-signal.ts",
-    "./security/sha256": "./src/security/sha256.ts"
+    "./security/sha256": "./src/security/sha256.ts",
+    "./pedagogical-indicators": "./src/pedagogical-indicators/index.ts",
+    "./pedagogical-guide/indicator-references": "./src/pedagogical-guide/indicator-references.ts"
   },
   "scripts": {
     "gen:activity-manifests": "bun ../../docs/aulas-interativas/manifestos-bibliotecas/generate.ts",

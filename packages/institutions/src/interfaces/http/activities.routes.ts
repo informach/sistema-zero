@@ -2,6 +2,7 @@ import { Elysia, t } from 'elysia'
 import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import { UpstreamUnavailableError } from '../../domain/invitation'
+import { SchoolInvalidError } from '../../domain/school'
 import {
   assertInternalCaller,
   familyAccount,
@@ -102,6 +103,12 @@ const emptyBody = t.Optional(t.Object({}))
  * acompanha tem `read_progress` na guarda de agora). As rotas do aluno chegam com a
  * sessão do crachá (E5): o serviço já tem as costuras (`student*`).
  */
+function indicatorQuery(request: Request) {
+  const params = new URL(request.url).searchParams
+  if (new Set(params.keys()).size !== params.size)
+    throw new SchoolInvalidError('Filtros repetidos.')
+  return Object.fromEntries(params)
+}
 export function activityRoutes(deps: {
   activities: InstitutionSchoolActivitiesService
   internalToken?: string
@@ -128,6 +135,54 @@ export function activityRoutes(deps: {
         return deps.activities.attention(institutionId, schoolActor(headers, institutionId))
       },
       { params: spaceParams },
+    )
+    .get(
+      '/:institutionId/school/classes/:classId/pedagogical-contents',
+      ({ params, headers, request }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.pedagogicalIndicatorContents(
+          institutionId,
+          params.classId.toLowerCase(),
+          indicatorQuery(request),
+          schoolActor(headers, institutionId),
+        )
+      },
+      {
+        params: classParams,
+        query: t.Object(
+          { q: t.Optional(t.String({ maxLength: 120 })), selected: t.Optional(uuid) },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .get(
+      '/:institutionId/school/classes/:classId/pedagogical-indicators',
+      ({ params, headers, request }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.pedagogicalIndicators(
+          institutionId,
+          params.classId.toLowerCase(),
+          indicatorQuery(request),
+          schoolActor(headers, institutionId),
+        )
+      },
+      {
+        params: classParams,
+        query: t.Object(
+          {
+            from: t.String({ maxLength: 10 }),
+            to: t.String({ maxLength: 10 }),
+            band: t.Optional(t.String({ maxLength: 24 })),
+            bandBasis: t.Optional(t.String({ maxLength: 24 })),
+            area: t.Optional(t.String({ maxLength: 40 })),
+            objectiveRef: t.Optional(t.String({ maxLength: 120 })),
+            difficulty: t.Optional(t.String({ maxLength: 24 })),
+            tool: t.Optional(t.String({ maxLength: 24 })),
+            contentId: t.Optional(uuid),
+          },
+          { additionalProperties: false },
+        ),
+      },
     )
     .get(
       '/:institutionId/school/classes/:classId/students',
