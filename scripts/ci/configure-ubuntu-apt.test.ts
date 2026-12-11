@@ -168,6 +168,7 @@ test('every Ubuntu job prepares signed sources before its first apt or Playwrigh
     'arquipelago',
     'virada-browser',
     'community-kids-e2e',
+    'community-kids-scenes',
     'studio-e2e-chromium',
     'studio-e2e-firefox',
     'studio-e2e-firefox-webgl',
