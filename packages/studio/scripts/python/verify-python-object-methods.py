@@ -56,7 +56,7 @@ case('module-slot-overwritten', start + 'arte.Turtle = replacement\ncaneta.forwa
 case('unknown-parameter-mutation', start + 'def mudar(obj):\n    obj.forward = replacement\nmudar(caneta)\ncaneta.forward(5)\n', 'caneta', ['forward'], None)
 case('different-object-site', start + 'outra = arte.Turtle()\noutra.forward = replacement\ncaneta.forward(5)\n', 'caneta', ['forward'], 'forward')
 case('unrelated-receiver-attribute', start + 'caneta.custom = 1\ncaneta.forward(5)\n', 'caneta', ['forward'], 'forward')
-case('magic-lookup-mutation', start + 'caneta.__getattribute__ = replacement\ncaneta.forward(5)\n', 'caneta', ['forward'], None)
+case('magic-lookup-mutation', start + 'caneta.__getattribute__ = replacement\ncaneta.forward(5)\n', 'caneta', ['forward'], 'technical')
 case('unknown-method', start + 'caneta.missing(5)\n', 'caneta', ['missing'], None)
 case('nested-object-not-a-method', start + 'caneta.child.forward(5)\n', 'caneta', ['child', 'forward'], None)
 case('cyclic-alias', 'one = two\ntwo = one\none.forward(5)\n', 'one', ['forward'], None)
