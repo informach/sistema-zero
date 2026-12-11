@@ -8496,6 +8496,127 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return { ...home, recipientId, command, service, issued, token: issued.delivery.token }
   }
 
+  async function invitationChainFixture() {
+    const f = await invitationFixture()
+    await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    const [root] = await current()
+      .db.select({ authorityId: profileGuardians.authorityDecisionRef })
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.principalId),
+        ),
+      )
+    if (!root) throw new Error('Prova de origem ausente na fixture.')
+    // Estado sintético de transferência já concluída: exercita a leitura nominal em profundidade.
+    // Não simula o consentimento ou a operação pública de saída dos responsáveis.
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.principalId),
+        ),
+      )
+    await current()
+      .db.update(profileGuardians)
+      .set({ role: 'principal' })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.recipientId),
+        ),
+      )
+    const successorId = await newUser()
+    const [successor] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, successorId))
+    if (!successor) throw new Error('Destinatário seguinte ausente.')
+    const invitation = await f.service.issue(
+      actor(f.recipientId),
+      {
+        ...f.command,
+        recipientEmail: successor.email,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    if (!invitation.delivery) throw new Error('Segredo de teste ausente.')
+    await f.service.accept(actor(successorId), invitation.delivery.token, randomUUID(), true)
+    return {
+      ...f,
+      successorId,
+      rootAuthorityId: root.authorityId,
+      successorAuthorityId: invitation.invitationId,
+    }
+  }
+
+  test('cadeia nominal: saída do vínculo preserva o sucessor, mas revogar a prova de origem o impede', async () => {
+    const f = await invitationChainFixture()
+    expect(
+      await repository.authorizeGuardian(f.successorId, f.profileId, 'manage_consents', now, false),
+    ).not.toBeNull()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(eq(guardianAuthorities.id, f.rootAuthorityId))
+    expect(
+      await repository.authorizeGuardian(f.successorId, f.profileId, 'manage_consents', now, false),
+    ).toBeNull()
+    expect(
+      await repository.authorizeGuardian(f.recipientId, f.profileId, 'manage_consents', now, false),
+    ).toBeNull()
+  })
+
+  test('cadeia nominal: origem vencida não sobrevive no segundo convite', async () => {
+    const f = await invitationChainFixture()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(now.getTime() + 1) })
+      .where(eq(guardianAuthorities.id, f.rootAuthorityId))
+    expect(
+      await repository.authorizeGuardian(
+        f.successorId,
+        f.profileId,
+        'read_progress',
+        new Date(now.getTime() + 2),
+        false,
+      ),
+    ).toBeNull()
+  })
+
+  test('cadeia nominal: ciclo e permissão fora do aceite são recusados sem alterar a prova', async () => {
+    const f = await invitationChainFixture()
+    await current()
+      .db.update(profileGuardians)
+      .set({ permissions: ['read_progress', 'manage_consents', 'organize_activities'] })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.successorId),
+        ),
+      )
+    expect(
+      await repository.authorizeGuardian(
+        f.successorId,
+        f.profileId,
+        'organize_activities',
+        now,
+        false,
+      ),
+    ).toBeNull()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ parentAuthorityId: f.successorAuthorityId })
+      .where(eq(guardianAuthorities.id, f.issued.invitationId))
+    expect(
+      await repository.authorizeGuardian(f.successorId, f.profileId, 'read_progress', now, false),
+    ).toBeNull()
+  })
+
   test('gestão de responsáveis lista só o perfil autorizado com páginas independentes e sem segredos', async () => {
     const f = await invitationFixture()
     await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
