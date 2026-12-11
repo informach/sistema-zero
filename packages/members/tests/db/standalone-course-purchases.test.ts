@@ -67,14 +67,17 @@ describe.skipIf(!url)('cursos avulsos para o crédito do curso: SQL no Postgres 
     offerId?: string | null
     snapshot?: Record<string, unknown>
   }) {
+    // Com as migrations de verdade, as colunas obrigatórias sem padrão (produto, concessão,
+    // idempotência e datas) precisam vir no insert; a tabela mínima do beforeAll tem padrões.
     await conn.sql`insert into members.entitlements
-      (id, user_id, product_kind, access_type, source_kind, source_id, subscription_id, status,
-       expires_at, offer_id, snapshot)
-      values (${randomUUID()}, ${row.userId}, ${row.productKind ?? 'course'},
+      (id, user_id, product_id, product_kind, access_type, source_kind, source_id, subscription_id,
+       status, expires_at, offer_id, snapshot, granted_at, idempotency_key, created_at, updated_at)
+      values (${randomUUID()}, ${row.userId}, ${randomUUID()}, ${row.productKind ?? 'course'},
         ${row.accessType ?? 'course'}, ${row.sourceKind ?? 'payment'}, ${row.sourceId},
         ${row.subscriptionId ?? null}, ${row.status ?? 'active'},
         ${row.expiresAt?.toISOString() ?? null}, ${row.offerId ?? null},
-        ${JSON.stringify(row.snapshot ?? { offerSlug: 'curso-x', name: 'Curso X' })}::jsonb)`
+        ${JSON.stringify(row.snapshot ?? { offerSlug: 'curso-x', name: 'Curso X' })}::jsonb,
+        ${NOW.toISOString()}, ${randomUUID()}, ${NOW.toISOString()}, ${NOW.toISOString()})`
   }
 
   test('só curso avulso ativo de pagamento, das contas pedidas; o resto fica fora', async () => {
