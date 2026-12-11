@@ -68,6 +68,7 @@ import {
 } from '../../blockly/runtimeMark'
 import { saveWorkspaceState } from '../../blockly/savedWorkspaceState'
 import { SearchAwareHorizontalFlyout } from '../../blockly/searchHorizontalFlyout'
+import { attachTapToPlace } from '../../blockly/tapToPlace'
 import {
   differsOnlyInStackPositions,
   forgetShownWhenTouched,
@@ -550,6 +551,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const exploradorRef = useRef(studioConfig.explorador)
   // A marca "veio do Zappy" só no editor do Construtor (fixada na montagem, como as outras faixas).
   const construtorRef = useRef(studioConfig.construtor)
+  // O Inventor no toque: tocar no bloco da gaveta e depois no lugar (prancha T2).
+  const inventorRef = useRef(studioConfig.inventor)
   const zappySuggestionRef = useRef(highlightApi)
   // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
   // na paleta da faixa Faísca).
@@ -1677,6 +1680,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
           takeSuggestion: (type) => zappySuggestionRef.current.getState().takeZappySuggestion(type),
         })
       : () => {}
+    const detachTapToPlace =
+      inventorRef.current && window.matchMedia?.('(pointer: coarse)').matches
+        ? attachTapToPlace(injected)
+        : () => {}
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
@@ -1759,6 +1766,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       detachProjectAreaGuard()
       detachLockIcons()
       detachZappyMarks()
+      detachTapToPlace()
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)
