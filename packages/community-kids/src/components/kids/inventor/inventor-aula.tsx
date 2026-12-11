@@ -120,6 +120,8 @@ export function InventorInvestigacao({
   parte,
   verificacao,
   voz,
+  mudou,
+  aoMarcarMudanca,
 }: {
   viewerId: string | null
   lessonId: string
@@ -130,6 +132,13 @@ export function InventorInvestigacao({
   verificacao: ProjectCheckOutcome | null
   /** A fala ligada pelos pais. */
   voz: boolean
+  /**
+   * O projeto mudou desde a marca (o aviso do Estúdio). Com a hipótese guardada, o teste só vale
+   * depois de uma mudança (prancha P5). Ausente = sem o aviso, o teste vale sempre.
+   */
+  mudou?: boolean
+  /** Zera a marca: chamado ao guardar a hipótese e ao começar outro teste. */
+  aoMarcarMudanca?: () => void
 }) {
   const formId = useId()
   const chave = chaveDoDiario(viewerId)
@@ -139,6 +148,7 @@ export function InventorInvestigacao({
   const [registrada, setRegistrada] = useState<EntradaDoDiario | null>(null)
   const [guardada, setGuardada] = useState(false)
   const [ocupado, setOcupado] = useState(false)
+  const [semMudanca, setSemMudanca] = useState(false)
 
   // Trocar de parte retoma a investigação aberta dela (ou começa uma nova).
   useEffect(() => {
@@ -180,6 +190,8 @@ export function InventorInvestigacao({
     try {
       gravarNoDiario(window.localStorage, chave, nova)
       setGuardada(true)
+      setSemMudanca(false)
+      aoMarcarMudanca?.()
     } catch {
       setGuardada(false)
     }
@@ -192,6 +204,12 @@ export function InventorInvestigacao({
     if (!verificacao || verificacao === ultimaVista.current) return
     ultimaVista.current = verificacao
     if (!rascunho.hipotese.trim()) return
+    // Hipótese guardada e nada mudou no projeto: o mesmo teste de antes não confirma nada.
+    if (guardada && mudou === false) {
+      setSemMudanca(true)
+      return
+    }
+    setSemMudanca(false)
     const { estado, texto } = resultadoDaVerificacao(verificacao)
     const feita = entrada({ estado, resultado: texto })
     try {
@@ -205,6 +223,8 @@ export function InventorInvestigacao({
   }, [verificacao])
 
   function novoTeste() {
+    aoMarcarMudanca?.()
+    setSemMudanca(false)
     setRegistrada(null)
     setRascunho((antes) => ({ ...VAZIO, caso: antes.caso }))
     setId(null)
@@ -322,6 +342,22 @@ export function InventorInvestigacao({
                 </span>
               ) : null}
             </div>
+            {guardada && mudou !== undefined ? (
+              <p
+                data-fx-teste-liberado={mudou ? '' : undefined}
+                className="font-bold text-[0.9375rem] text-[#4b2a9a]"
+              >
+                {mudou
+                  ? 'Você mudou o projeto. Agora teste o mesmo caso e use Verificar projeto.'
+                  : 'Primeiro mude uma coisa no projeto: o teste só vale depois de uma mudança.'}
+              </p>
+            ) : null}
+            {semMudanca ? (
+              <p role="alert" className="font-bold text-[#8a6100] text-[0.9375rem]">
+                Nada mudou desde a hipótese, então este teste não foi para o diário. Mude uma coisa
+                e teste de novo.
+              </p>
+            ) : null}
           </Passo>
         </ol>
       )}

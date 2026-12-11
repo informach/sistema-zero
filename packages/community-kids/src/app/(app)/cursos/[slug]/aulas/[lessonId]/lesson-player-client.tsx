@@ -252,6 +252,11 @@ function ResumedLessonPlayer({
   const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
   // A última verificação fica na lista de casos do Construtor mesmo depois de a faixa fechar.
   const [ultimaVerificacao, setUltimaVerificacao] = useState<ProjectCheckOutcome | null>(null)
+  // O Inventor só testa depois de uma mudança (prancha P5): o Estúdio avisa cada mudança do
+  // projeto e a investigação zera a marca ao guardar a hipótese. O mesmo valor não re-renderiza.
+  const [mudouOProjeto, setMudouOProjeto] = useState(false)
+  const aoMudarOProjeto = useCallback(() => setMudouOProjeto(true), [])
+  const aoMarcarMudanca = useCallback(() => setMudouOProjeto(false), [])
   const aoVerificar = useCallback((outcome: ProjectCheckOutcome) => {
     setResposta(outcome)
     setUltimaVerificacao(outcome)
@@ -335,6 +340,7 @@ function ResumedLessonPlayer({
       cenaViva,
       creatorBand,
       ...(ponteAberta ? { ponteAberta } : {}),
+      ...(inventor ? { onStudioProjectChange: aoMudarOProjeto } : {}),
       ...(visual ? { onProjectCheckResult: aoVerificar } : {}),
       ...(explorador || construtor ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
@@ -387,6 +393,8 @@ function ResumedLessonPlayer({
       cenaViva,
       creatorBand,
       ponteAberta,
+      inventor,
+      aoMudarOProjeto,
       visual,
       explorador,
       construtor,
@@ -511,6 +519,8 @@ function ResumedLessonPlayer({
               parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
               verificacao={ultimaVerificacao}
               voz={voiceInput}
+              mudou={mudouOProjeto}
+              aoMarcarMudanca={aoMarcarMudanca}
             />
           ) : construtor ? (
             <>

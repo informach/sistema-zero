@@ -120,3 +120,57 @@ test('"Conte o que você aprendeu" em Sei, Suponho e Vou verificar, guardado no 
   expect(view.getByLabelText('Suponho')).toBeTruthy()
   expect(view.getByLabelText('Vou verificar')).toBeTruthy()
 })
+
+test('com a hipótese guardada, o teste só vai para o diário depois de uma mudança no projeto', async () => {
+  let marcas = 0
+  const aoMarcarMudanca = () => {
+    marcas++
+  }
+  const view = render(
+    <InventorInvestigacao
+      {...props}
+      verificacao={null}
+      mudou={false}
+      aoMarcarMudanca={aoMarcarMudanca}
+    />,
+  )
+  fireEvent.change(view.getByLabelText('Qual caso falha?'), { target: { value: 'Drone 2' } })
+  fireEvent.change(view.getByLabelText('Por que você acha que acontece?'), {
+    target: { value: 'Com 6 ele pula a parede' },
+  })
+  fireEvent.click(view.getByRole('button', { name: /Guardar a hipótese/ }))
+  expect(marcas).toBe(1)
+  expect(view.getByText(/o teste só vale depois de uma mudança/)).toBeTruthy()
+  // O teste chega sem mudança: não registra e avisa.
+  view.rerender(
+    <InventorInvestigacao
+      {...props}
+      verificacao={verificacao(true)}
+      mudou={false}
+      aoMarcarMudanca={aoMarcarMudanca}
+    />,
+  )
+  expect(view.getByRole('alert').textContent).toContain('Nada mudou desde a hipótese')
+  expect(lerDiario(window.localStorage, chaveDoDiario('v'))[0]?.estado).toBe('aberta')
+  // O projeto muda e o próximo teste registra.
+  view.rerender(
+    <InventorInvestigacao
+      {...props}
+      verificacao={null}
+      mudou
+      aoMarcarMudanca={aoMarcarMudanca}
+    />,
+  )
+  expect(view.container.querySelector('[data-fx-teste-liberado]') !== null).toBe(true)
+  view.rerender(
+    <InventorInvestigacao
+      {...props}
+      verificacao={verificacao(false)}
+      mudou
+      aoMarcarMudanca={aoMarcarMudanca}
+    />,
+  )
+  await waitFor(() =>
+    expect(view.getByRole('heading', { name: 'Registrado no seu diário' })).toBeTruthy(),
+  )
+})
