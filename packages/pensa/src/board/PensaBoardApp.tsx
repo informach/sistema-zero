@@ -25,6 +25,7 @@ import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
+import { inventorStarterBoard } from './inventorStarterBoard'
 import { NodeEditor } from './NodeEditor'
 import { usePensaBoard } from './usePensaBoard'
 
@@ -444,7 +445,9 @@ function BoardWorkspace({
                       ? exploradorStarterBoard()
                       : presentation.band === 'construtor'
                         ? construtorStarterBoard()
-                        : undefined,
+                        : presentation.band === 'inventor'
+                          ? inventorStarterBoard()
+                          : undefined,
                 )
               }
             >
