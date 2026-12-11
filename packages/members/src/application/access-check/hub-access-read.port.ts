@@ -1,5 +1,6 @@
 import type { ParentControls } from '@sistemazero/core/parent-controls'
 import type { GrantEvidence } from '../../domain/access-rights/access-facts'
+import type { FamilyDependencySnapshot } from '../../domain/access-rights/family-dependency-snapshot'
 import type { Course } from '../../domain/course/course'
 import type { AccessCheckService } from './access-check.service'
 
@@ -14,7 +15,7 @@ export type HubAccessReadSession = Readonly<{
 /** The reader enforces the original authority budget before every SQL statement and after commit. */
 export interface HubAccessReadPort {
   read<T>(
-    window: { validUntil: string; assertCurrent(): number },
+    window: { validUntil: string; assertCurrent(): number; dependency?: FamilyDependencySnapshot },
     work: (session: HubAccessReadSession) => Promise<T>,
   ): Promise<T>
 }

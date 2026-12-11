@@ -5,7 +5,8 @@ import {
   type AccessSelection,
   AccessSelectionSchema,
 } from '../../../domain/access-rights/access-facts'
-import { DrizzleAccessRightsRepository } from './access-rights.repository'
+import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
+import { readAccessGrantEvidence } from './access-rights.repository'
 import type { Database } from './db'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -17,6 +18,7 @@ export async function readProfileLicenseEvidenceOn(
   at: () => number,
   budget: () => Promise<void>,
   lock: boolean,
+  dependency?: FamilyDependencySnapshot,
 ) {
   const selection = AccessSelectionSchema.parse(input)
   let keys: Set<string> | null = null,
@@ -47,7 +49,7 @@ export async function readProfileLicenseEvidenceOn(
       where a.profile_id=${selection.profileId}::uuid and a.state='active' order by a.id for share`)
   }
   await budget()
-  const evidence = await new DrizzleAccessRightsRepository(tx).evidence(selection)
+  const evidence = await readAccessGrantEvidence(tx, selection, budget, dependency)
   const selected = evidence.filter(
     (item) =>
       (ids === null || ids.has(item.grant.id)) &&

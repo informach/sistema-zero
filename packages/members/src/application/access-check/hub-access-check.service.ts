@@ -7,6 +7,7 @@ import {
 import { isTeamRole } from '@sistemazero/core/identity'
 import { saoPauloDayKey, saoPauloNextMidnight } from '@sistemazero/core/time'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { currentActorFamilyDependency } from '../../domain/access-rights/current-actor-family-dependency'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
 import type { HubAccessReadPort } from './hub-access-read.port'
@@ -74,8 +75,18 @@ export class HubAccessCheckService {
         liveMural: 'unavailable',
       }
     } else {
+      const dependency = currentActorFamilyDependency(context, {
+        get validUntil() {
+          return new Date(deadline).toISOString()
+        },
+        assertCurrent,
+        restrictUntil: (until) => {
+          deadline = Math.min(deadline, Date.parse(until))
+          assertCurrent()
+        },
+      })
       access = await this.deps.reader.read(
-        { validUntil: new Date(deadline).toISOString(), assertCurrent },
+        { validUntil: new Date(deadline).toISOString(), assertCurrent, dependency },
         async (session) => {
           const { access: accessReader, controls: controlReader } = session
           if (

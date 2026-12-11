@@ -14,6 +14,7 @@ import { ProfileCapacityService } from '../../src/application/kids-journey/profi
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import {
   FamilyDependencyUnavailableError,
   FamilyDependentIneligibleError,
@@ -30,12 +31,14 @@ import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/pe
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
+import { readProfileLicenseEvidenceOn } from '../../src/infrastructure/persistence/drizzle/profile-license-evidence'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessRightsOperations,
   profileAllocations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { purchasedComponentFixture } from '../support/purchased-component.fixture'
+import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2026-12-10T12:00:00.000Z')
@@ -668,6 +671,61 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             .where(eq(accessRightsOperations.id, command.operationId)),
         ).toEqual([])
       }
+    })
+
+    test('a licença nativa sob lock usa o fato Study atual mesmo com metadados legados nulos', async () => {
+      const fixture = await seed(),
+        current = admission(fixture),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      await db()
+        .update(profileAllocations)
+        .set({ familyDependentUntil: null, familyDependencyAgeVersion: null })
+        .where(eq(profileAllocations.id, allocationId))
+      const selection = {
+        profileId,
+        resource: { kind: 'free_tool' as const, tool: 'pinta' as const },
+        action: 'start' as const,
+      }
+      // Synthetic source frames, actual Core capture, SQL source/allocation and source locks.
+      const capture = (dependentUntil?: string) =>
+        LearningCreationContext.capture(
+          freeToolActorFixture({
+            clock,
+            subjectId: profileId,
+            familyId: fixture.familyId,
+            allocationRequired: true,
+            ...(dependentUntil ? { dependency: { profileAgeVersion: 8, dependentUntil } } : {}),
+          }),
+          clock,
+        )
+      const read = (context: LearningCreationContext) =>
+        db().transaction((tx) =>
+          readProfileLicenseEvidenceOn(
+            tx,
+            selection,
+            () => context.assertCurrent(),
+            async () => {},
+            true,
+            context.familyDependency,
+          ),
+        )
+      const covered = await read(capture(cutoff))
+      expect(covered.state).toBe('covered')
+      if (covered.state !== 'covered') throw new Error('Expected native coverage')
+      expect(covered.grants[0]?.familyDependency).toMatchObject({
+        state: 'known',
+        profileAgeVersion: 8,
+        dependentUntil: cutoff,
+      })
+      expect((await read(capture())).state).toBe('unavailable')
+      expect((await read(capture(new Date(base - 1).toISOString()))).state).toBe('expired')
     })
 
     test('o corte civil libera capacidade antes do worker e impede readmitir o mesmo titular', async () => {

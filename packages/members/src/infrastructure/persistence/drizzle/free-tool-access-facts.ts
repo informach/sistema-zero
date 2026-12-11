@@ -72,6 +72,7 @@ export async function readFreeToolAccessFactsOn(
       () => window.assertCurrent(),
       budget,
       selection.operation === 'reserve',
+      context.familyDependency,
     )
     if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
     licenseOwned = coverage.state === 'covered'

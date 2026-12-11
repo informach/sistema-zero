@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { z } from 'zod'
+import { currentActorFamilyDependency } from '../access-rights/current-actor-family-dependency'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
 import { SchoolLearningContext } from '../learning/school-learning-context'
 
@@ -133,6 +134,14 @@ export class LearningCreationContext {
         allocationRequired: true as const,
       })
     return this.#source.financialOrigin
+  }
+  /** Study facts and the original actor clock; no RPC or new lease inside a native transaction. */
+  get familyDependency() {
+    this.assertCurrent()
+    const source = this.#source
+    return source instanceof SchoolLearningContext
+      ? undefined
+      : currentActorFamilyDependency(source, this)
   }
   get requiresProfileAllocation() {
     const origin = this.financialOrigin

@@ -2,6 +2,20 @@
 
 ## Atualização da qualificação e do início nativo
 
+0fdcfdf80a qualificou o início com31 testes78 asserções locais; o gate remoto
+encontrou que o construtor aceitava também o ramo denied de LearnerStorageScope.
+A assinatura agora exige Extract<..., state:resolved>; nenhum cast ou supressão.
+
+Ferramentas livres, recompensas de curso e Hub usam os fatos Study já capturados.
+O adaptador financeiro chama o guard original do CurrentLearningActor e preserva
+seu orçamento monotônico; Core expõe o mesmo cálculo remainingMs, sem renovar a
+captura.16 testes47 asserções incluindo prazo50ms passaram; a rodada com Hub
+somou17 testes70 asserções. O teste SQL novo verifica a projeção nativa sob locks,
+legadoNULL, fato ausente e corte corrigido. Os frames desse teste são sintéticos,
+não uma emissão Auth real. A consulta/trava duplicada da recompensa ao vivo foi
+substituída pelo leitor de licença compartilhado. Falta a qualificação remota
+desta nova árvore; demonstrações e demais leitores positivos seguem em revisão.
+
 4c8aef15/QA48887728894: Members SQL passou118 testes584 asserções; os outros
 11 jobs funcionais também passaram. Só types(members) falhou por quatro objetos
 em dois testes antigos sem familyDependency:null. Os objetos foram corrigidos;

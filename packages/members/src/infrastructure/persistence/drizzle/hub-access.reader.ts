@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm'
 import { AccessCheckService } from '../../../application/access-check/access-check.service'
 import type { HubAccessReadPort } from '../../../application/access-check/hub-access-read.port'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
-import { DrizzleAccessRightsRepository } from './access-rights.repository'
+import { readProfileGrantEvidenceBatchOn } from './access-rights.repository'
 import { DrizzleCourseRepository } from './course.repository'
 import type { Database } from './db'
 import { readActiveEntitlements } from './entitlement.repository'
@@ -46,12 +46,19 @@ export function createHubAccessReader(db: Database, clock: () => Date): HubAcces
               clock,
               controls,
             )
-            const rights = new DrizzleAccessRightsRepository(tx),
-              courses = new DrizzleCourseRepository(tx)
+            const courses = new DrizzleCourseRepository(tx)
             const positive = {
               async profileEvidence(profileId: string) {
                 await budget()
-                const facts = await rights.profileEvidence(profileId)
+                const facts =
+                  (
+                    await readProfileGrantEvidenceBatchOn(
+                      tx,
+                      [profileId],
+                      budget,
+                      window.dependency,
+                    )
+                  ).get(profileId) ?? []
                 window.assertCurrent()
                 return facts
               },

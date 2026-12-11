@@ -22,6 +22,8 @@ export function freeToolActorFixture(input: {
   /** Virada, lote V5: a mesma sessão em fontes novas (cada fonte vale 2 s). */
   sessionId?: string
   familyId?: string
+  dependency?: { profileAgeVersion: number; dependentUntil: string }
+  monotonic?: () => number
 }) {
   const now = input.clock().getTime(),
     id = input.subjectId ?? randomUUID(),
@@ -47,9 +49,16 @@ export function freeToolActorFixture(input: {
             sessionExpiresAt: new Date(now + 60000).toISOString(),
           },
     ),
-    capture = beginCurrentLearningActor(actor, input.clock, randomUUID(), undefined, undefined, {
-      includeTeamAccess: input.teamRole ? true : undefined,
-    }),
+    capture = beginCurrentLearningActor(
+      actor,
+      input.clock,
+      randomUUID(),
+      undefined,
+      input.monotonic,
+      {
+        includeTeamAccess: input.teamRole ? true : undefined,
+      },
+    ),
     records = adult
       ? [{ kind: 'adult_account', accountId: id, account: { active: true, createdAt } }]
       : [
@@ -111,6 +120,9 @@ export function freeToolActorFixture(input: {
         authorizationVersion: 1,
         checkedAt,
         validUntil,
+        ...(input.dependency
+          ? { familyDependency: { state: 'known', profileId: id, familyId, ...input.dependency } }
+          : {}),
         verifiedActor: {
           kind: 'learner',
           actorId: authorizer,

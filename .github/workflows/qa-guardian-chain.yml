@@ -146,6 +146,8 @@ jobs:
           packages/members/tests/unit/family-commerce-current-dependency.test.ts
           packages/members/tests/unit/activity-operation-context.test.ts
           packages/members/tests/unit/original-work-start.test.ts
+          packages/members/tests/unit/learning-creation-dependency.test.ts
+          packages/core/tests/current-learning-actor-window.test.ts
           packages/members/tests/unit/activity-demo-continuity.test.ts
           packages/members/tests/work-continuity.test.ts
           packages/members/tests/guardian-coverage-deadline.test.ts

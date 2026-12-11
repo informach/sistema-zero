@@ -8,6 +8,11 @@ import type { FamilyDependencyLicense } from './access-facts'
 import { FamilyDependencyUnavailableError } from './family-dependency.errors'
 
 type FinancialRecords = Pick<FamilyDependencyFacts, 'records' | 'checkedAt' | 'validUntil'>
+/** A bound view of the source's existing physical clock, including its remaining SQL budget. */
+export type FamilyDependencyWindow = Pick<
+  AuthorityWindowClock,
+  'current' | 'narrow' | 'snapshot' | 'remainingMs'
+>
 
 /** Fatos efêmeros de uma única operação; nunca é cache ou comando aceito do navegador. */
 export class FamilyDependencySnapshot {
@@ -15,7 +20,7 @@ export class FamilyDependencySnapshot {
 
   /** Aggregate already observed licenses without replacing their physical operation clock. */
   static fromLicenses(
-    window: AuthorityWindowClock,
+    window: FamilyDependencyWindow,
     licenses: readonly (FamilyDependencyLicense | null)[],
   ) {
     const known = licenses.filter((license) => license?.state === 'known')
@@ -32,8 +37,8 @@ export class FamilyDependencySnapshot {
   }
 
   constructor(
-    private readonly window: AuthorityWindowClock,
-    facts: FinancialRecords | LearnerStorageScope | null,
+    private readonly window: FamilyDependencyWindow,
+    facts: FinancialRecords | Extract<LearnerStorageScope, { state: 'resolved' }> | null,
   ) {
     if (facts) {
       const valid = AuthorityWindowSchema.safeParse({

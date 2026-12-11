@@ -88,6 +88,7 @@ export type CurrentLearningActorContext = Projection &
     validUntil: string
     observedAt: string
     closed: boolean
+    remainingMs: number
     assertCurrent(): number
     recapture(): Promise<CurrentLearningActorContext>
   }>
@@ -162,6 +163,13 @@ export function beginCurrentLearningActor(
     budget = Math.min(budget, until - checked, jwtExpiresAt - checked)
     deadline = Math.min(deadline, until, started + budget)
     assertCurrent()
+  }
+  const remainingMs = () => {
+    const at = assertCurrent()
+    return Math.max(
+      1,
+      Math.floor(Math.min(deadline - at, budget - (lastMonotonic - monotonicStarted))),
+    )
   }
   const lifecycleRequest = freeze(
     LearningEventDeliveryLifecycleRequestSchema.parse({
@@ -363,6 +371,9 @@ export function beginCurrentLearningActor(
         get closed() {
           return terminal !== null
         },
+        get remainingMs() {
+          return remainingMs()
+        },
         assertCurrent,
         recapture,
       })
@@ -379,11 +390,7 @@ export function beginCurrentLearningActor(
     assertCurrent,
     failUnavailable: () => fail(),
     get remainingMs() {
-      const at = assertCurrent()
-      return Math.max(
-        1,
-        Math.floor(Math.min(deadline - at, budget - (lastMonotonic - monotonicStarted))),
-      )
+      return remainingMs()
     },
   }
 }
