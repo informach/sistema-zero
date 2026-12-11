@@ -1,5 +1,6 @@
 import type { LearningAttemptView, LearningBlockProgress } from '@sistemazero/core/learning'
 import {
+  isConhecaTema,
   isLegacyLessonLayout,
   legacyLessonSections,
   mergeVideoWatchAnswers,
@@ -82,6 +83,20 @@ export async function readLearningProgress(
       .where(and(owned(owner), eq(lessonBlockProgress.lessonId, lessonId))),
   ])
   return { sectionId: navigation[0]?.sectionId ?? null, blocks: blocks.map(progressView) }
+}
+/**
+ * Os temas do Conheça a aula que este dono já fez, em qualquer aula. A marca gravada é o próprio
+ * tema (`answers.conheca`), conferido contra o bloco na gravação (`prepareLearningProgress`).
+ */
+export async function readConhecaTemasFeitos(
+  db: Pick<Database, 'selectDistinct'>,
+  owner: Coordinates,
+): Promise<string[]> {
+  const rows = await db
+    .selectDistinct({ tema: sql<string | null>`${lessonBlockProgress.answers}->>'conheca'` })
+    .from(lessonBlockProgress)
+    .where(and(owned(owner), sql`${lessonBlockProgress.answers}->>'conheca' is not null`))
+  return rows.flatMap((row) => (isConhecaTema(row.tema) ? [row.tema] : []))
 }
 export async function writeLearningNavigation(
   tx: Transaction,

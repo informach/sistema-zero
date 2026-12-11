@@ -117,10 +117,19 @@ export function prepareLearningProgress(
   options: { saved?: LearningBlockProgress; materialCriterion: boolean; at: Date },
 ) {
   const { saved, materialCriterion, at } = options
-  if (!block || !['interactive', 'video', 'ebook'].includes(block.content.kind))
+  if (!block || !['interactive', 'video', 'ebook', 'conheca'].includes(block.content.kind))
     throw new LessonNotFoundError()
   if (block.contentRevision !== input.revision) throw new LearningConflictError()
   if (!isLearningAnswers(input.answers)) throw new ValidationError('Respostas inválidas.')
+  // Conheça a aula (11/12/2026): a única marca é o próprio tema, feito; sem posição nem pista.
+  // Guardar o TEMA (e não só "feito") é o que deixa ler "já fez este tema" sem cruzar com o bloco.
+  if (
+    block.content.kind === 'conheca' &&
+    (Object.keys(input.answers).length !== 1 ||
+      input.answers.conheca !== block.content.tema ||
+      input.positionSeconds !== null)
+  )
+    throw new ValidationError('O Conheça a aula só guarda que foi feito.')
   if (block.kind === 'ebook') {
     if (
       !materialCriterion ||

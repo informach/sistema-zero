@@ -681,6 +681,8 @@ export function sectionCompletionIssues(
           add(
             'A entrega obrigatória do projeto deve ficar em Entrega e compartilhamento ou no fechamento.',
           )
+      } else if (content.kind === 'conheca') {
+        add('O Conheça a aula nunca trava a parte: escolha outro critério de conclusão.')
       } else add('Use uma pergunta, desafio ou entrega como critério de conclusão.')
     }
     for (const requirement of c.materialItems ?? []) {

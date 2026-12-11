@@ -84,6 +84,8 @@ export interface LearningRepository {
     sections: LessonSection[],
   ): Promise<LessonStructure | null>
   getProgress(owner: LearningOwner, lessonId: string): Promise<LessonLearningProgress>
+  /** Os temas do Conheça a aula que o dono já fez, em QUALQUER aula (não repetir entre aulas). */
+  listConhecaTemasFeitos(owner: LearningOwner): Promise<string[]>
   saveNavigation(
     owner: LearningOwner,
     lessonId: string,

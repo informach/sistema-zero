@@ -513,6 +513,8 @@ export const lessonBlockKindEnum = members.enum('lesson_block_kind', [
   'purchase',
   // Bloco do MOLDA (29/11/2026) — modelagem 3D dentro da aula, com entrega ao professor.
   'molda',
+  // CONHEÇA A AULA (11/12/2026) — a experiência guiada do ambiente da aula; nunca trava.
+  'conheca',
 ])
 export const accessTypeEnum = members.enum('access_type', [
   'download',
