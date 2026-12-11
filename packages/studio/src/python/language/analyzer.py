@@ -977,8 +977,9 @@ class PythonBindingEvidence:
         if not isinstance(value, ast.Name): return unknown
         path = list(reversed(parts))
         names = [value.id, *path]
+        if any(len(part.encode("utf-16-le")) // 2 > self.limits["nameChars"] for part in names):
+            raise AnalysisLimitError("Um nome público Python excede o limite.")
         if (len(path) > self.depth_limit or
-                any(len(part.encode("utf-16-le")) // 2 > self.limits["nameChars"] for part in names) or
                 len(".".join(names).encode("utf-16-le")) // 2 > self.limits["callTargetChars"]):
             raise AnalysisLimitError("O caminho de origem Python excede o limite.")
         return {"kind": "path", "binding": self.node_bindings.get(id(value)), "name": value.id, "path": path}
