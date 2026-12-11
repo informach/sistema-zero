@@ -33,6 +33,9 @@ export class PensaBoardService {
   async list(actor: LearningDeliveryActor, audience: 'kids' | 'adult') {
     return this.deps.store.list(await this.current(actor, audience, 'read_own'))
   }
+  async openQuestions(actor: LearningDeliveryActor, audience: 'kids' | 'adult') {
+    return this.deps.store.openQuestions(await this.current(actor, audience, 'read_own'))
+  }
   async get(actor: LearningDeliveryActor, audience: 'kids' | 'adult', id: string) {
     return this.deps.store.get(await this.current(actor, audience, 'read_own'), id)
   }

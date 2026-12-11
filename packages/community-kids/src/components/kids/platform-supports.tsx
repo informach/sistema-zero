@@ -29,6 +29,16 @@ export function PlatformSupports({
   const [preferences, setPreferences] = useState(initial)
   const large = preferences?.largeControls === true
   const reduced = preferences?.reducedMotion === true
+  // A faixa na raiz do documento: as celebrações e as janelas abertas por cima da página ficam fora
+  // do envoltório abaixo e também precisam do estilo da faixa (`[data-band="arquiteto"]`).
+  useEffect(() => {
+    if (!band) return
+    const root = document.documentElement
+    root.dataset.band = band
+    return () => {
+      delete root.dataset.band
+    }
+  }, [band])
   useEffect(() => {
     const root = document.documentElement
     root.dataset.szLargeControls = String(large)
@@ -49,6 +59,7 @@ export function PlatformSupports({
     <Context.Provider value={{ band, preferences, readOnly, save }}>
       <div
         className="contents"
+        data-band={band ?? undefined}
         data-sz-large-controls={String(large)}
         data-sz-reduced-motion={String(reduced)}
       >
@@ -62,4 +73,9 @@ export function usePlatformSupports() {
   const value = useContext(Context)
   if (!value) throw new Error('Preferências precisam do contexto de apresentação.')
   return value
+}
+
+/** A faixa da apresentação, ou `null` fora do contexto (testes e telas sem o envoltório). */
+export function usePlatformBand(): AgeBand | null {
+  return useContext(Context)?.band ?? null
 }

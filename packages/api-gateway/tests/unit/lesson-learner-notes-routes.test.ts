@@ -64,3 +64,41 @@ test('a leitura do responsável: só a sessão adulta, nunca o perfil da crianç
     false,
   )
 })
+
+// O desenho como resposta (Explorador, 11/12/2026): as mesmas regras, com a leitura do responsável.
+const DRAWING = `/members/lessons/${ID}/learner-drawing`
+const PARENT_DRAWINGS = `/members/parents/children/${ID}/lesson-drawings`
+
+test('o desenho da aula: JWT ativo, token interno, corpo pequeno; a criança lê e grava', () => {
+  for (const [method, id] of [
+    ['GET', 'members-lesson-learner-drawing-get'],
+    ['PUT', 'members-lesson-learner-drawing-put'],
+  ] as const) {
+    const route = registry.resolve(method, DRAWING, 'v1')?.route
+    expect([method, route?.id]).toEqual([method, id])
+    expect(route).toMatchObject({
+      service: 'members',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { by: 'principal' },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+    expect(route?.transforms).toEqual(section?.transforms)
+  }
+  expect(registry.resolve('PUT', DRAWING, 'v1')?.route.maxBodyBytes).toBeLessThanOrEqual(64 * 1024)
+  expect(registry.resolve('DELETE', DRAWING, 'v1')).toBeUndefined()
+  expect(kidsMayAccess(student, DRAWING, 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(student, DRAWING, 'PUT', ID)).toBe(true)
+  expect(kidsMayAccess(support, DRAWING, 'PUT', ID)).toBe(false)
+  expect(kidsMayAccess(school, DRAWING, 'GET', ID)).toBe(false)
+  expect(kidsMayAccess(school, DRAWING, 'PUT', ID)).toBe(false)
+})
+
+test('os desenhos no acompanhamento: só a sessão adulta', () => {
+  const route = registry.resolve('GET', PARENT_DRAWINGS, 'v1')?.route
+  expect(route?.id).toBe('members-guardian-lesson-drawings')
+  expect(route?.transforms).toEqual(section?.transforms)
+  expect(registry.resolve('PUT', PARENT_DRAWINGS, 'v1')).toBeUndefined()
+  for (const claim of [student, support, school])
+    expect(kidsMayAccess(claim, PARENT_DRAWINGS, 'GET', ID)).toBe(false)
+})

@@ -452,6 +452,10 @@ export interface CourseView {
   salesPageUrl: string | null
   /** A oferta de venda do curso para pais (25/11/2026); ausente em members antigo. */
   salesOfferRef?: string | null
+  /** "Você vai entregar" (o que a criança entrega no fim do curso); ausente em members antigo. */
+  deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); ausente em members antigo. */
+  situations?: string[]
   status: string
   /** Plataforma do curso (`adult` | `kids`) — a chave-mestra cobre só `adult`. */
   audience: CourseAudience

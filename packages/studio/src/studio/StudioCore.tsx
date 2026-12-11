@@ -120,6 +120,7 @@ export function StudioCore(props: StudioCoreProps): JSX.Element {
       limits: props.limits,
       proBuildLimits: props.proRuntime?.limits,
       studentTestsServer: props.studentTestsServer,
+      studentTestsRun: props.onStudentTestsRun,
       locale: props.locale,
     }),
   )

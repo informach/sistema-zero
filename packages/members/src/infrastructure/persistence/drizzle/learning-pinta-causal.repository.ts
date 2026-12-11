@@ -8,6 +8,10 @@ import {
   PintaCausalReservePageSchema,
 } from '@sistemazero/core/creations/pinta-causal'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  type PedagogicalVerifiedContent,
+  PedagogicalVerifiedContentSchema,
+} from '@sistemazero/core/pedagogical-events'
 import { z } from 'zod'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
@@ -109,10 +113,18 @@ export class DrizzleLearningPintaCausalRepository implements LearningPintaCausal
       { repository, actor } = this.store(context)
     return repository.member(actor, command)
   }
-  attest(context: LearningCreationContext, input: PintaCausalAttestation) {
+  attest(
+    context: LearningCreationContext,
+    input: PintaCausalAttestation,
+    pedagogicalContent?: PedagogicalVerifiedContent,
+  ) {
     const command = PintaCausalAttestationSchema.parse(input),
       { repository, actor } = this.store(context)
-    return repository.attest(actor, command)
+    return repository.attest(
+      actor,
+      command,
+      pedagogicalContent ? PedagogicalVerifiedContentSchema.parse(pedagogicalContent) : undefined,
+    )
   }
   abort(context: LearningCreationContext, input: { opId: string }) {
     const command = operation.parse(input),

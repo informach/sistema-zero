@@ -22,7 +22,7 @@ export function TeacherLessonLink({
   if (!context) return null
   return (
     <a
-      className="inline-flex rounded-lg border px-3 py-2 text-sm underline"
+      className="sz-recado-aula inline-flex rounded-lg border px-3 py-2 text-sm underline"
       href={`${courseBasePath}/${encodeURIComponent(context.courseSlug)}/aulas/${encodeURIComponent(context.lessonId)}#section=${encodeURIComponent(context.sectionId)}`}
     >
       {copy.secoes.voltarParaSecao}: {context.sectionTitle}

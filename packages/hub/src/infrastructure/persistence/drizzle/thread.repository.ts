@@ -121,6 +121,7 @@ const toThread = (r: ThreadRow): Thread => ({
   playsCount: r.playsCount,
   challengeKey: r.challengeKey,
   studioMeta: r.studioMeta ?? null,
+  authorship: r.authorship ?? null,
   origem: r.origem ?? null,
   gameUpdatedAt: r.gameUpdatedAt ?? null,
   authorGrade: isInstitutionGrade(r.authorGrade) ? r.authorGrade : null,
@@ -362,6 +363,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
         playId: input.playId,
         challengeKey: input.challengeKey ?? null,
         studioMeta: input.studioMeta ?? null,
+        authorship: input.authorship ?? null,
         origem: input.origem ?? null,
         showcaseIdempotencyKey: input.idempotencyKey,
         showcaseSourceKey: input.showcaseSourceKey ?? null,
@@ -1266,6 +1268,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
           status:
             input.status === 'pending' && current.status === 'visible' ? 'pending' : current.status,
           studioMeta: input.studioMeta,
+          ...(input.authorship !== undefined ? { authorship: input.authorship } : {}),
           // A publicação de agora traz a origem inteira (a descrição nova não leva mais a frase).
           origem: input.origem ?? null,
           gameUpdatedAt: input.now,
@@ -1340,6 +1343,10 @@ export class DrizzleThreadRepository implements ThreadRepository {
     if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
     if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
     if (opts.authorId) filters.push(eq(threads.authorId, opts.authorId))
+    if (opts.authorIds)
+      filters.push(
+        opts.authorIds.length ? inArray(threads.authorId, [...opts.authorIds]) : sql`false`,
+      )
     if (opts.participantsOfSpace)
       filters.push(participantAuthor(threads.authorId, opts.participantsOfSpace))
     const challenge = filters.length > 0 ? and(...filters) : undefined

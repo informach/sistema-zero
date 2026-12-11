@@ -1423,6 +1423,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             body.operationId,
             body.revision,
             body.questionId,
+            body.explanation,
           )
         },
         { body: QuizAttemptBody, params: QuizAttemptParams },

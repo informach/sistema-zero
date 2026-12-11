@@ -83,6 +83,8 @@ export interface ThreadListFilters {
   grade?: InstitutionGrade | null
   /** "Os meus": só os posts do próprio autor. */
   mine?: boolean
+  /** "Minha turma" (Arquiteto): só os posts destes autores. Lista vazia = nenhum post. */
+  authors?: readonly string[]
   /** O cartão do Mural do Construtor: cada post traz o primeiro comentário visível (em lote). */
   primeiroComentario?: boolean
 }
@@ -346,6 +348,7 @@ export class ThreadService {
       sort,
       grade: filters.grade ?? null,
       authorId: filters.mine ? actor.userId : null,
+      ...(filters.authors ? { authorIds: filters.authors } : {}),
       // Clínica: só os jogos de quem participa agora.
       participantsOfSpace: this.access.participantsFilter(actor, space),
     })

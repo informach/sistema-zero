@@ -38,6 +38,18 @@ test('apoios escolhidos alcançam a apresentação e animação JS e são limpos
   await waitFor(() => expect(document.documentElement.dataset.szLargeControls).toBe('false'))
   expect(document.documentElement.dataset.szReducedMotion).toBe('false')
 })
+
+test('a faixa vai para a raiz do documento e para o envoltório (estilo do Arquiteto)', async () => {
+  const view = render(
+    <PlatformSupports viewerId="a" band="arquiteto" readOnly={false}>
+      <p>conteúdo</p>
+    </PlatformSupports>,
+  )
+  await waitFor(() => expect(document.documentElement.dataset.band).toBe('arquiteto'))
+  expect(view.container.querySelector('[data-band="arquiteto"]') !== null).toBe(true)
+  view.unmount()
+  expect(document.documentElement.dataset.band).toBeUndefined()
+})
 test('salva escolha por perfil e não altera a preferência confirmada se houver erro', async () => {
   globalThis.fetch = Object.assign(
     mock(async () => new Response('{}', { status: 503 })),

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import { pintaInventoryFloor } from '@sistemazero/core/creations'
+import { PINTA_PALETTE_LIBRARY_ITEM_ID, pintaInventoryFloor } from '@sistemazero/core/creations'
 import {
   PINTA_CAUSAL_LIMITS as L,
   type PintaCausalAttestation,
@@ -16,6 +16,10 @@ import {
   pintaCausalBlobKey,
   pintaCausalIntentHash,
 } from '@sistemazero/core/creations/pinta-causal'
+import {
+  type PedagogicalVerifiedContent,
+  PedagogicalVerifiedContentSchema,
+} from '@sistemazero/core/pedagogical-events'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { CREATION_LIMITS } from '../../../domain/creations/creation'
 import { CreationObjectNotPromotableError } from '../../../domain/creations/creation-object-state.errors'
@@ -34,6 +38,10 @@ import {
 } from './creation-sql-store'
 import { raiseInventoryFloor, usageWith } from './creations.repository'
 import { creatorAccountMatches } from './creator-account-matches'
+import {
+  type PedagogicalCreationEventInput,
+  recordPedagogicalCreationEvents,
+} from './pedagogical-creation-events'
 import { clearPending, expirePintaUnits as expire } from './pinta-causal-leases'
 import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement'
 import { bumpPintaEpoch } from './pinta-causal-scope'
@@ -476,11 +484,14 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
     })
   }
 
-  attest(a: Actor, p: PintaCausalAttestation) {
+  attest(a: Actor, p: PintaCausalAttestation, content?: PedagogicalVerifiedContent) {
     return this.transaction(a, true, async (tx, runtime) => {
       const { selection, budget } = runtime,
         { creations: c, units: u } = selection.tables
       const b = p.binding
+      const facts = content ? PedagogicalVerifiedContentSchema.parse(content) : undefined
+      if (facts && (facts.gzipSha256 !== b.candidateSha256 || !p.manifest))
+        throw new PintaCausalError('unverified-content', b.itemId)
       await budget()
       const [row] = await tx
         .select({ binding: c.pendingBinding, proof: c.pendingAttestation })
@@ -496,7 +507,9 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
       if (row.proof && !isDeepStrictEqual(row.proof, p))
         throw new PintaCausalError('operation-conflict', b.itemId)
       if (!row.proof) {
-        const bytes = Buffer.byteLength(JSON.stringify(p))
+        const bytes =
+          Buffer.byteLength(JSON.stringify(p)) +
+          (facts ? Buffer.byteLength(JSON.stringify(facts)) : 0)
         const used = sql<number>`coalesce((${u.pages}->>'proofBytes')::integer,0)+${bytes}`
         await budget()
         const patch = { pages: sql`jsonb_build_object('proofBytes',${used})` },
@@ -521,7 +534,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
         await budget()
         await tx
           .update(c)
-          .set({ pendingAttestation: p })
+          .set({ pendingAttestation: p, pendingPedagogicalContent: facts ?? null })
           .where(
             and(wherePersonal(a, selection), eq(c.pendingUnit, b.opId), eq(c.itemId, b.itemId)),
           )
@@ -605,9 +618,15 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
       )
       await budget()
       const pending = await tx
-        .select({ itemId: c.itemId, b: c.pendingBinding, p: c.pendingAttestation })
+        .select({
+          itemId: c.itemId,
+          b: c.pendingBinding,
+          p: c.pendingAttestation,
+          content: c.pendingPedagogicalContent,
+        })
         .from(c)
         .where(and(wherePersonal(a, selection), eq(c.pendingUnit, op.opId)))
+      const facts = new Map(pending.map((r) => [r.itemId, r.content]))
       const proofs = new Map<string, PintaCausalAttestation>()
       for (const r of pending) {
         if (!r.p || !r.b || !isDeepStrictEqual(r.b, r.p.binding))
@@ -695,6 +714,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
         epoch: nextEpoch,
         members: [],
       }
+      const pedagogicalEvents: PedagogicalCreationEventInput[] = []
       const undoGuards: Record<string, { rowId: string; slots?: number[] }> = Object.create(null)
       const priorDigests: Record<string, string | null> = Object.create(null)
       const priorAuthored: Record<string, PintaCausalAuthoredFingerprint> = Object.create(null)
@@ -726,6 +746,26 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
           sha256: b.candidateSha256,
           layoutRevision,
         })
+        if (
+          m.action === 'put' &&
+          selection.kind === 'canonical' &&
+          this.context &&
+          m.itemId !== PINTA_PALETTE_LIBRARY_ITEM_ID
+        ) {
+          const content = facts.get(m.itemId) ?? undefined
+          if (content && content.gzipSha256 !== b.candidateSha256)
+            throw new PintaCausalError('unverified-content', m.itemId)
+          pedagogicalEvents.push({
+            tool: 'pinta',
+            itemId: m.itemId,
+            revision: b.revision,
+            at: now,
+            documentVersion: m.formatVersion,
+            source: 'native_commit',
+            content,
+            firstProjectSave: b.baseRevision === 0,
+          })
+        }
         const value =
           m.action === 'delete'
             ? { deletedAt: now, storageRef: null, bytes: 0, thumb: null }
@@ -758,6 +798,8 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
             and(wherePersonal(a, selection), eq(c.itemId, m.itemId), eq(c.pendingUnit, p.opId)),
           )
       }
+      if (this.context)
+        await recordPedagogicalCreationEvents(tx, this.context, pedagogicalEvents, budget)
       // A protocol-aware commit publishes certified links. A queued single-item upload can no longer supersede them.
       await budget()
       await bumpPintaEpoch(tx, a, true, 1, selection)

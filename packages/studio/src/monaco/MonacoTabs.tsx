@@ -1,8 +1,11 @@
 import Editor, { type OnChange, type OnMount } from '@monaco-editor/react'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type * as monacoNs from 'monaco-editor'
 import type { JSX, ReactNode } from 'react'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useMeasuredWidth } from '../hooks/useMeasuredWidth'
+import { useProjectStoreApi } from '../state/projectStore'
+import { clearZappyMarks, zappyMarksFor } from '../state/zappyMarks'
 import { useStudioCodeObservation } from '../studio/code-observation'
 import { inferLanguage } from './languages'
 import {
@@ -414,6 +417,67 @@ export function MonacoTabs({
   }, [hasFile, saltedPrefix])
 
   const proMode = proProject !== undefined
+  // Arquiteto (prancha F2): o trecho que veio do Zappy fica marcado até a criança mexer nele.
+  const marcaZappy = useCreatorPresentation()?.band === 'arquiteto' && proMode
+  const projectApi = useProjectStoreApi()
+  const fileName = file?.name
+  useEffect(() => {
+    if (!marcaZappy || !mountedEditor || !fileName) return
+    const marks = zappyMarksFor(projectApi)
+    const collection = mountedEditor.createDecorationsCollection([])
+    const draw = () => {
+      const list = marks.getState().byFile[fileName] ?? []
+      collection.set(
+        list.flatMap((mark) => [
+          {
+            range: {
+              startLineNumber: mark.startLine,
+              startColumn: 1,
+              endLineNumber: mark.endLine,
+              endColumn: 1,
+            },
+            options: {
+              isWholeLine: true,
+              className: 'sz-zappy-line',
+              linesDecorationsClassName: 'sz-zappy-gutter',
+            },
+          },
+          {
+            range: {
+              startLineNumber: mark.endLine,
+              startColumn: Number.MAX_SAFE_INTEGER,
+              endLineNumber: mark.endLine,
+              endColumn: Number.MAX_SAFE_INTEGER,
+            },
+            options: {
+              after: {
+                content: '  sugestão do Zappy · adapte e teste',
+                inlineClassName: 'sz-zappy-label',
+              },
+            },
+          },
+        ]),
+      )
+    }
+    draw()
+    const unsubscribe = marks.subscribe(draw)
+    // Só a edição da criança tira a marca: trocar o texto pelo programa (`isFlush`) não conta.
+    const edits = mountedEditor.onDidChangeModelContent((event) => {
+      if (event.isFlush || !mountedEditor.hasTextFocus()) return
+      for (const change of event.changes)
+        clearZappyMarks(
+          projectApi,
+          fileName,
+          change.range.startLineNumber,
+          change.range.endLineNumber + change.text.split('\n').length - 1,
+        )
+    })
+    return () => {
+      unsubscribe()
+      edits.dispose()
+      collection.clear()
+    }
+  }, [marcaZappy, mountedEditor, fileName, projectApi])
   const proInput = useRef(proProject)
   proInput.current = proProject
   const proNavigate = useRef(onActiveFileChange)

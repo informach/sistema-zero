@@ -8,6 +8,10 @@ import {
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
+  PedagogicalObservationHistorySchema,
+  PedagogicalObservationSaveSchema,
+} from '@sistemazero/core/pedagogical-observations'
+import {
   type StaffConversationRequest,
   StaffConversationRequestSchema,
   StaffRecipientDirectoryQuerySchema,
@@ -179,6 +183,29 @@ export class SystemTeamConversationsService {
       })),
       nextCursor: result.nextCursor ? encodeConversationCursor(result.nextCursor) : null,
     })
+  }
+  async observations(
+    actor: StaffConversationRequest['actor'],
+    idInput: string,
+    input?: unknown,
+    authorName?: string | null,
+  ) {
+    const id = IdentityUuidSchema.parse(idInput),
+      command = input === undefined ? undefined : PedagogicalObservationSaveSchema.parse(input)
+    const current = await this.own(actor, command ? 'reply' : 'read'),
+      target = await this.deps.targets.byId(current.authorization, id)
+    current.assertCurrent()
+    const result = command
+      ? await this.deps.progress.saveObservation(
+          current.authorization,
+          target,
+          id,
+          command,
+          authorName,
+        )
+      : await this.deps.progress.observations(current.authorization, target, id)
+    current.assertCurrent()
+    return PedagogicalObservationHistorySchema.parse(result)
   }
   async review(actor: StaffConversationRequest['actor'], idInput: string) {
     const id = IdentityUuidSchema.parse(idInput),

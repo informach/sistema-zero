@@ -29,6 +29,7 @@ import {
   learningCreations,
   learningPintaCausalObjects,
   learningPintaCausalUnits,
+  pedagogicalCreationEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { useCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
@@ -88,6 +89,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
     item = put(),
     epoch = '0',
     opId = randomUUID(),
+    content?: import('@sistemazero/core/pedagogical-events').PedagogicalVerifiedContent,
   ) {
     const intent: PintaCausalIntent = {
       protocol: 1,
@@ -102,22 +104,26 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
     if (reserved.status.state !== 'reserved') throw new Error('Reserva ausente.')
     const binding = reserved.status.tickets[0]
     if (!binding) throw new Error('Vínculo ausente.')
-    await native().attest(context, {
-      purpose: 'pinta-unit-content-v1',
-      binding,
-      manifest: {
-        version: 1,
-        itemId: item.itemId,
-        name: item.name,
-        kind: item.kind,
-        nativeSchema: 7,
-        requiredNativeSchema: 1,
-        backupVersion: 7,
-        refs: [],
-        doorSelectors: [],
+    await native().attest(
+      context,
+      {
+        purpose: 'pinta-unit-content-v1',
+        binding,
+        manifest: {
+          version: 1,
+          itemId: item.itemId,
+          name: item.name,
+          kind: item.kind,
+          nativeSchema: 7,
+          requiredNativeSchema: 1,
+          backupVersion: 7,
+          refs: [],
+          doorSelectors: [],
+        },
+        transitions: [],
       },
-      transitions: [],
-    })
+      content,
+    )
     return { binding, page, intent }
   }
   const sealed = (context: LearningCreationContext, binding: PintaCausalBinding) =>
@@ -145,6 +151,141 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
     )
     return new DrizzleLearningPintaCausalRepository(database.connection.db, clock)
   }
+  test('unidade com desenhos relacionados publica os fatos em conjunto, uma vez por item', async () => {
+    const context = child(),
+      repo = native(),
+      members = [put('primeiro'), put('segundo')]
+    const intent: PintaCausalIntent = {
+      protocol: 1,
+      opId: randomUUID(),
+      baseEpoch: '0',
+      reader: 7,
+      members,
+      readSet: [],
+    }
+    const reserved = await repo.reserve(context, {
+      ...intent,
+      page: 0,
+      pages: 1,
+      intentHash: await pintaCausalIntentHash(intent),
+    })
+    if (reserved.status.state !== 'reserved') throw Error('reserva ausente')
+    for (const binding of reserved.status.tickets)
+      await repo.attest(
+        context,
+        {
+          purpose: 'pinta-unit-content-v1',
+          binding,
+          manifest: {
+            version: 1,
+            itemId: binding.itemId,
+            name: binding.itemId,
+            kind: 'pixel-sprite',
+            nativeSchema: 7,
+            requiredNativeSchema: 1,
+            backupVersion: 7,
+            refs: [],
+            doorSelectors: [],
+          },
+          transitions: [],
+        },
+        {
+          version: 1,
+          gzipSha256: 'a'.repeat(64),
+          jsonSha256: 'b'.repeat(64),
+          semanticSha256: (binding.itemId === 'primeiro' ? 'c' : 'd').repeat(64),
+          hasContent: binding.itemId === 'primeiro',
+        },
+      )
+    await repo.commit(context, { opId: intent.opId })
+    await repo.commit(context, { opId: intent.opId })
+    const rows = await database.connection.db
+      .select()
+      .from(pedagogicalCreationEvents)
+      .where(
+        eq(
+          pedagogicalCreationEvents.subjectId,
+          learningSubjectCoordinates(context.identity).userId,
+        ),
+      )
+    expect(rows).toHaveLength(2)
+    expect(new Set(rows.map((r) => r.hasContent))).toEqual(new Set([true, false]))
+    expect(rows.every((r) => r.firstProjectSave === true && r.revision === 1)).toBe(true)
+  })
+  test('metadado do Pinta precisa corresponder ao gzip reservado e não gera evento ao falhar', async () => {
+    const context = child()
+    expect(
+      await failure(
+        prepared(context, put(), '0', randomUUID(), {
+          version: 1,
+          gzipSha256: 'f'.repeat(64),
+          jsonSha256: 'b'.repeat(64),
+          semanticSha256: 'c'.repeat(64),
+          hasContent: true,
+        }),
+      ),
+    ).toMatchObject({ reason: 'unverified-content' })
+    expect(
+      await database.connection.db
+        .select()
+        .from(pedagogicalCreationEvents)
+        .where(
+          eq(
+            pedagogicalCreationEvents.subjectId,
+            learningSubjectCoordinates(context.identity).userId,
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+  test('evento do Pinta causal acompanha publicação, versão e repetição sem duplicar', async () => {
+    const context = child(),
+      content = {
+        version: 1 as const,
+        gzipSha256: 'a'.repeat(64),
+        jsonSha256: 'b'.repeat(64),
+        semanticSha256: 'c'.repeat(64),
+        hasContent: true,
+      }
+    const { binding } = await prepared(context, put(), '0', randomUUID(), content)
+    expect(
+      await database.connection.db
+        .select()
+        .from(pedagogicalCreationEvents)
+        .where(
+          eq(
+            pedagogicalCreationEvents.subjectId,
+            'profileId' in context.identity ? context.identity.profileId : '',
+          ),
+        ),
+    ).toHaveLength(0)
+    await native().commit(context, { opId: binding.opId })
+    await native().commit(context, { opId: binding.opId })
+    const events = await database.connection.db
+      .select()
+      .from(pedagogicalCreationEvents)
+      .where(
+        eq(
+          pedagogicalCreationEvents.subjectId,
+          'profileId' in context.identity ? context.identity.profileId : '',
+        ),
+      )
+    expect(events).toHaveLength(1)
+    expect(events[0]).toMatchObject({
+      tool: 'pinta',
+      revision: binding.revision,
+      documentVersion: 7,
+      documentSha256: content.jsonSha256,
+      hasContent: true,
+      contentChanged: true,
+      firstProjectSave: true,
+      effectiveBand: null,
+    })
+    const [head] = await database.connection.db
+      .select()
+      .from(learningCreations)
+      .where(eq(learningCreations.itemId, 'obra'))
+    expect(head?.pendingPedagogicalContent).toBeNull()
+  })
   test('criança de A continua reservando com Study de B após cerca adulta A', async () => {
     const creator = randomUUID(),
       profileId = creator,

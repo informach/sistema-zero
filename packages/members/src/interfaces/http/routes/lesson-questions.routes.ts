@@ -1,3 +1,4 @@
+import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import { LESSON_QUESTION_PAGE_MAX } from '@sistemazero/core/lesson-questions'
@@ -5,6 +6,7 @@ import { Elysia, t } from 'elysia'
 import type { CourseHealthService } from '../../../application/editorial/course-health.service'
 import type { LearningIndicatorsService } from '../../../application/editorial/learning-indicators.service'
 import type { LessonQuestionService } from '../../../application/editorial/lesson-question.service'
+import type { PedagogicalIndicatorsService } from '../../../application/editorial/pedagogical-indicators.service'
 import type { TeachingScope } from '../../../application/editorial/teaching-scope'
 import { assertInternalCaller } from '../auth'
 import { editorialActor, type Headers } from './editorial.routes'
@@ -14,6 +16,7 @@ export interface LessonQuestionRoutesDeps {
   /** A Saúde do curso (Lote 11): leitura da equipe, com o piso de privacidade. */
   health: CourseHealthService
   /** Indicadores de aprendizagem (Lote 13): só números agregados, com o piso de 10. */
+  pedagogy: PedagogicalIndicatorsService
   indicators: LearningIndicatorsService
   /** O alcance do professor (Lote 16): só os cursos em que ele é autor ou revisor. */
   scope: TeachingScope
@@ -30,6 +33,12 @@ const Body = t.Unknown()
  * Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe, com a mesma sessão própria
  * da Publicação. O mesmo nome de parâmetro (`:id`) em todas as rotas: o roteador recusa outro.
  */
+function indicatorQuery(request: Request) {
+  const params = new URL(request.url).searchParams
+  if (new Set(params.keys()).size !== params.size) throw new ValidationError('Filtros repetidos.')
+  return Object.fromEntries(params)
+}
+
 export function lessonQuestionRoutes(deps: LessonQuestionRoutesDeps) {
   // Todas as rotas daqui aceitam o professor (Lote 16), sempre nos cursos dele.
   const actor = (headers: Headers) =>
@@ -64,6 +73,51 @@ export function lessonQuestionRoutes(deps: LessonQuestionRoutesDeps) {
         {
           query: t.Object(
             { audience: t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')])) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .get(
+        '/members/admin/indicators/pedagogical/contents',
+        async ({ headers, request }) => {
+          const scope = await deps.scope.of(actor(headers))
+          return deps.pedagogy.contents(
+            indicatorQuery(request),
+            scope === 'all' ? null : [...scope],
+          )
+        },
+        {
+          query: t.Object(
+            { q: t.Optional(t.String({ maxLength: 120 })), selected: t.Optional(Uuid) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .get(
+        '/members/admin/indicators/pedagogical',
+        async ({ headers, request }) => {
+          const scope = await deps.scope.of(actor(headers)),
+            { excludeAccountIds, ...filters } = indicatorQuery(request)
+          return deps.pedagogy.read(
+            filters,
+            scope === 'all' ? null : [...scope],
+            scope === 'all' ? (excludeAccountIds ?? '').split(',').filter(Boolean) : [],
+          )
+        },
+        {
+          query: t.Object(
+            {
+              from: t.String({ maxLength: 10 }),
+              to: t.String({ maxLength: 10 }),
+              band: t.Optional(t.String({ maxLength: 24 })),
+              bandBasis: t.Optional(t.String({ maxLength: 24 })),
+              area: t.Optional(t.String({ maxLength: 40 })),
+              objectiveRef: t.Optional(t.String({ maxLength: 120 })),
+              difficulty: t.Optional(t.String({ maxLength: 24 })),
+              tool: t.Optional(t.String({ maxLength: 24 })),
+              contentId: t.Optional(Uuid),
+              excludeAccountIds: t.Optional(t.String({ maxLength: 8000 })),
+            },
             { additionalProperties: false },
           ),
         },

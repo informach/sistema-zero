@@ -613,6 +613,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       input.coverImageUrl && t.coverImageUrl !== input.coverImageUrl ? t.coverImageUrl : null
     t.body = input.body
     t.studioMeta = input.studioMeta
+    if (input.authorship !== undefined) t.authorship = input.authorship
     t.origem = input.origem ?? null
     if (input.title) t.title = input.title
     if (input.coverImageUrl) t.coverImageUrl = input.coverImageUrl
@@ -797,6 +798,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       playsCount: 0,
       challengeKey: input.challengeKey ?? null,
       studioMeta: input.studioMeta ?? null,
+      authorship: input.authorship ?? null,
       ...(input.origem != null ? { origem: input.origem } : {}),
       gameUpdatedAt: null,
       authorGrade: input.authorGrade ?? null,
@@ -1103,6 +1105,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
         (!opts.challengeKey || t.challengeKey === opts.challengeKey) &&
         (!opts.grade || t.authorGrade === opts.grade) &&
         (!opts.authorId || t.authorId === opts.authorId) &&
+        (!opts.authorIds || opts.authorIds.includes(t.authorId)) &&
         (!participants || participants.has(t.authorId)),
     )
     const sort = opts.sort ?? 'activity'

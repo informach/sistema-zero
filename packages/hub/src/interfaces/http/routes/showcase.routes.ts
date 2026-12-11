@@ -147,6 +147,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
           playId: body.playId,
           clientIdempotencyKey: body.clientIdempotencyKey,
           studioMeta: body.studioMeta ?? null,
+          ...(body.authorship !== undefined ? { authorship: body.authorship } : {}),
           origem: body.origem ?? null,
         })
         return { thread, deduped }
@@ -173,6 +174,7 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
             clientIdempotencyKey: body.clientIdempotencyKey,
             challengeKey: body.challengeKey ?? null,
             studioMeta: body.studioMeta ?? null,
+            ...(body.authorship !== undefined ? { authorship: body.authorship } : {}),
             origem: body.origem ?? null,
             liveWorkspace: body.liveWorkspace,
             sourceProjectId: body.sourceProjectId ?? null,

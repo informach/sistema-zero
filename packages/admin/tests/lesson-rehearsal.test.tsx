@@ -28,6 +28,62 @@ const { useLessonPreview } = await import(
 )
 const { LessonRehearsal } = await import('../src/components/editor/lesson-rehearsal')
 
+test('a faixa do ensaio muda a apresentação sem criar uma sessão de aluno', async () => {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const section = defaultLessonSection('preview', 'Prévia', ['probe'])
+  const content = { kind: 'video', provider: 'file', src: 'https://example.com/video.mp4' } as const
+  const doc: LessonDraftDocument<LessonBlockContent> = {
+    title: 'Prévia',
+    slug: 'previa',
+    estimatedMinutes: null,
+    attachments: [],
+    plannedVideos: [],
+    blocks: [{ id: 'probe', content }],
+    sections: [section],
+  }
+  const lesson: LessonDetailView = {
+    id: 'preview',
+    title: 'Prévia',
+    slug: 'previa',
+    courseSlug: 'previa',
+    moduleId: 'module',
+    completed: false,
+    positionSeconds: null,
+    estimatedMinutes: null,
+    attachments: [],
+    blocks: [{ id: 'probe', kind: 'video', content, sortOrder: 0 }],
+    sections: [section],
+  }
+  function Probe() {
+    return <output>{useLessonPreview()?.band}</output>
+  }
+  const request = spyOn(globalThis, 'fetch').mockRejectedValue(
+    new Error('O ensaio não deve acessar a conta.'),
+  )
+  try {
+    await act(async () =>
+      root.render(
+        <LessonRehearsal kids lesson={lesson} document={doc} renderBlocks={() => <Probe />} />,
+      ),
+    )
+    expect(container.querySelector('output')?.textContent).toBe('faisca')
+    const select = container.querySelector('select')!
+    await act(async () => {
+      select.value = 'inventor'
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    expect(container.querySelector('output')?.textContent).toBe('inventor')
+    expect(container.textContent).toContain('Faixa alterada')
+    expect(request).not.toHaveBeenCalled()
+  } finally {
+    request.mockRestore()
+    await act(async () => root.unmount())
+    container.remove()
+  }
+})
+
 /**
  * O palpite que abre a cena, quando ela tem previsão.
  *

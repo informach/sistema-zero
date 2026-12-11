@@ -1,6 +1,7 @@
 import { Check, Sparkles, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ArquitetoDesafio } from '@/components/kids/arquiteto/arquiteto-desafio'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
@@ -8,9 +9,9 @@ import { FaixaCartao, FaixaSecao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { FROM_CHALLENGES } from '@/lib/course-return'
-import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { ageBandsReadonly, bandTracksReadonly, getMyCourseReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
@@ -40,6 +41,30 @@ export default async function DesafioPage({
   if (!current) redirect('/trilhas')
   const others = groups.filter((group) => group.trackId !== current.trackId)
   const area = areaName(current.areaSlug, catalog) ?? current.trackName
+  if (bandTheme(platform.presentationBand) === 'arquiteto') {
+    const destaque = current.items.find((item) => !item.done) ?? current.items[0]
+    if (destaque) {
+      // As "Situações e mudanças" moram no curso do desafio (escritas no Admin). Best-effort.
+      const curso =
+        destaque.kind === 'course' && destaque.slug
+          ? await getMyCourseReadonly(destaque.slug).catch(() => null)
+          : null
+      const situacoes =
+        curso?.status === 200 && curso.body?.viewMode === 'study'
+          ? (curso.body.situations ?? [])
+          : []
+      return (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+          <ArquitetoDesafio
+            voltar={{ href: '/trilhas', label: 'Aprender' }}
+            destaque={destaque}
+            situacoes={situacoes}
+            outros={groups.flatMap((group) => group.items).filter((item) => item !== destaque)}
+          />
+        </KidsBand>
+      )
+    }
+  }
   const visual = bandVisual(platform.presentationBand)
   if (visual) {
     // O desafio no jeito da faixa (redesenho por faixa, 11/12/2026): o bloco amarelo do desafio,

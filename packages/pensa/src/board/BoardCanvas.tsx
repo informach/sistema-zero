@@ -1,5 +1,14 @@
-import type { PensaBoardDocument } from '@sistemazero/core/pensa'
+import type { PensaBoardDocument, PensaBoardNode } from '@sistemazero/core/pensa'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type PointerEvent, useRef, useState } from 'react'
+
+/** O nome de cada tipo de registro (a legenda e o rótulo no quadro do Arquiteto). */
+export const PAPEL: Record<PensaBoardNode['role'], string> = {
+  idea: 'Ideia',
+  question: 'Dúvida',
+  alternative: 'Possibilidade',
+  decision: 'Decisão',
+}
 
 export function BoardCanvas({
   document: doc,
@@ -22,6 +31,9 @@ export function BoardCanvas({
   onMove(id: string, x: number, y: number): void
   onStroke(points: { x: number; y: number }[]): void
 }) {
+  // No Arquiteto cada registro mostra o tipo (cor e rótulo) e o quadro tem a legenda (proposta
+  // visual de 11/12/2026, prancha F5). As outras faixas seguem o quadro de sempre.
+  const papeis = useCreatorPresentation()?.band === 'arquiteto'
   const svg = useRef<SVGSVGElement>(null),
     gesture = useRef<{
       pointer: number
@@ -177,23 +189,29 @@ export function BoardCanvas({
               .sort((a, b) => Number(b.kind === 'group') - Number(a.kind === 'group'))
               .map((node) => {
                 const position = offset?.id === node.id ? offset : node
+                const comPapel = papeis && node.kind !== 'group' && node.kind !== 'drawing'
                 return (
                   // biome-ignore lint/a11y/useSemanticElements: native SVG nodes need button semantics; an HTML button is invalid here.
                   <g
                     key={node.id}
                     data-node-id={node.id}
                     className={`pz-board__node${selection === node.id ? ' pz-board__node--selected' : ''}${node.kind === 'group' ? ' pz-board__node--group' : ''}`}
+                    data-role={comPapel ? node.role : undefined}
+                    data-resolved={comPapel && node.resolved ? 'true' : undefined}
                     transform={`translate(${position.x} ${position.y})`}
                     tabIndex={0}
                     role="button"
                     aria-label={
-                      node.text ||
-                      {
-                        drawing: 'Desenho',
-                        image: 'Imagem',
-                        group: 'Grupo',
-                        text: 'Ideia sem texto',
-                      }[node.kind]
+                      (comPapel
+                        ? `${PAPEL[node.role]}${node.role === 'question' && node.resolved ? ' resolvida' : ''}: `
+                        : '') +
+                      (node.text ||
+                        {
+                          drawing: 'Desenho',
+                          image: 'Imagem',
+                          group: 'Grupo',
+                          text: 'Ideia sem texto',
+                        }[node.kind])
                     }
                     aria-pressed={selection === node.id}
                     onClick={() => {
@@ -254,6 +272,12 @@ export function BoardCanvas({
                           height={node.kind === 'image' ? 28 : 100}
                           pointerEvents="none"
                         >
+                          {comPapel && node.kind === 'text' ? (
+                            <span className="pz-board__papel" aria-hidden>
+                              {PAPEL[node.role]}
+                              {node.role === 'question' && node.resolved ? ' · resolvida' : ''}
+                            </span>
+                          ) : null}
                           <p
                             className="pz-board__node-text"
                             style={node.kind === 'image' ? { WebkitLineClamp: 1 } : undefined}
@@ -277,6 +301,16 @@ export function BoardCanvas({
               })}
             {trace.length ? <path d={path(trace)} className="pz-board__stroke" /> : null}
           </svg>
+          {papeis ? (
+            <ul className="pz-board__legenda" aria-label="Tipos de registro">
+              {(Object.keys(PAPEL) as PensaBoardNode['role'][]).map((papel) => (
+                <li key={papel} data-role={papel}>
+                  <span className="pz-board__legenda-cor" aria-hidden />
+                  {PAPEL[papel]}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       )}
     </div>

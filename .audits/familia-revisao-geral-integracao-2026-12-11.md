@@ -46,3 +46,22 @@ Essas frentes continuam em implementação e qualificação; esta candidata não
 representa conclusão da revisão integral da proposta nem da infraestrutura.
 Sem alterações de produção. Os fluxos autenticados Família/Cloudflare permanecem
 sem sessão disponibilizada, conforme escolha do usuário de continuar sem login.
+
+## Atualização da origem durante a qualificação
+
+Staging avançou de0466ce2f87 paraf4f84332a4:409 arquivos, incluindo Arquiteto,
+planejamento/observações pedagógicas e migrations públicas Members0323–0326,
+Institutions0040–0043 e Hub0044. Estas migrations são preservadas como recebidas;
+a candidata geral continua sem a migração financeira privada. A inventariação
+não equivale a afirmar revisão integral desses novos arquivos.
+
+A fusão conserva a continuação real e uma única barra de resultado da aula,
+acrescentando a celebração Arquiteto. Conserva também os casos nativos de navegação,
+recados compartilhados e apoios320. As fixtures Faísca/Arquiteto usam contratos
+completos e acesso conferido aos itens, sem as never/as unknown ou não-nulo.
+Os dados pedagógicos dessas fixtures são exemplos visuais, sem publicar conteúdo.
+
+Na fusão,10 testes Construtor/41 asserções e29 testes Hub/67 asserções passaram.
+Biome nos quatro arquivos com conflitos/ajustes e diff check passaram. Os quatro
+workflows oficiais precisam ser disparados de novo para o novo SHA integrado;
+a qualificação anterior38b7f95818 não cobre esta atualização.

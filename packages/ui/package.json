@@ -21,7 +21,8 @@
     "./system-familia.css": "./src/styles/system-familia.css",
     "./system-escola.css": "./src/styles/system-escola.css",
     "./console.css": "./src/styles/console.css",
-    "./*": "./src/components/ui/*.tsx"
+    "./*": "./src/components/ui/*.tsx",
+    "./pedagogical-indicators": "./src/components/ui/pedagogical-indicators.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

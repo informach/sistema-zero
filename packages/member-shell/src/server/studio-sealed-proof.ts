@@ -17,12 +17,14 @@ import {
   type LearningStorageIdentity,
   LearningStorageIdentitySchema,
 } from '@sistemazero/core/learning-identity'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { admitRegionalProjectAssets } from '@sistemazero/studio/pinta-regional-admission'
 import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
+import { verifiedPedagogicalContent } from './pedagogical-content-facts'
 import { PintaCausalUnverifiedContent, readVerifiedCreationGzip } from './pinta-causal-content'
 import type { r2CreateObjectUgc, r2GetObjectUgc } from './r2'
 
@@ -66,6 +68,7 @@ function partSource(ticket: StudioSealedTicket, part: StudioSealedPlannedPart): 
  * then create immutable seals. No network copy can re-read a changed predecessor.
  */
 export async function proveStudioSealedWrite(options: {
+  onVerifiedContent?: (content: PedagogicalVerifiedContent) => void
   ticket: StudioSealedTicket
   storage: StudioSealedStorage
   signal: AbortSignal
@@ -205,6 +208,7 @@ export async function proveStudioSealedWrite(options: {
       })
     }
     await seal(studioSealedBlobKey(ticket.scope, ticket.nonce, 'sealed'), manifest)
+    options.onVerifiedContent?.(verifiedPedagogicalContent('studio', project, manifest.text))
     signal.throwIfAborted()
     return {
       ticket,

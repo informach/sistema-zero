@@ -2,6 +2,7 @@ import 'server-only'
 import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
+import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/routes/lesson-drawing'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
@@ -52,6 +53,11 @@ export const parentDashboard = createParentDashboardRoutes(
 export const parentGames = createParentGamesRoutes(shell.session, shell.gateway.gatewayFetch)
 /** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
 export const parentLessonNotes = createParentLessonNotesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Os desenhos que a criança fez como resposta na aula (Explorador), no mesmo cartão. */
+export const parentLessonDrawings = createParentLessonDrawingsRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )
