@@ -18,6 +18,7 @@ import type {
 } from '@/lib/types'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
+import { ComunidadeConstrutorContext } from './kids-space-detail'
 import { type MuralSort, sortQuery } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
@@ -56,6 +57,7 @@ export function KidsSpaceViewClient({
   remixTier = null,
   challenge = null,
   parentOffView,
+  construtor = false,
 }: {
   slug: string
   viewerId: string
@@ -96,6 +98,8 @@ export function KidsSpaceViewClient({
    * o `lockedView` (que tem compra): o fechamento é uma escolha da família.
    */
   parentOffView?: ReactNode
+  /** A faixa Construtor: as abas da Comunidade, as reações no cartão e os começos de comentário. */
+  construtor?: boolean
 }) {
   const isWall = mode === 'wall'
   const [space, setSpace] = useState<HubSpaceView | null>(null)
@@ -597,5 +601,9 @@ export function KidsSpaceViewClient({
     busy,
   }
 
-  return <KidsSpaceContent {...contentProps} />
+  return (
+    <ComunidadeConstrutorContext.Provider value={construtor}>
+      <KidsSpaceContent {...contentProps} />
+    </ComunidadeConstrutorContext.Provider>
+  )
 }

@@ -1,6 +1,7 @@
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
 import { getChallengeReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
 import { getSession } from '@/server/session'
 
@@ -16,10 +17,11 @@ export default async function MuralPage() {
   // Posse do Estúdio Completo + RANK do aluno → "Fazer a minha versão" (remix) nos
   // cards (`loadRemixTier`). O tema do DESAFIO do mês alimenta a prateleira do topo — visível a
   // quem vê o Mural (participar é que exige Clube+Estúdio; ver não).
-  const [session, challengeRes, remixTier] = await Promise.all([
+  const [session, challengeRes, remixTier, platform] = await Promise.all([
     getSession(),
     getChallengeReadonly().catch(() => null),
     loadRemixTier(),
+    getKidsPlatformContext(),
   ])
   const challenge =
     challengeRes?.status === 200 && challengeRes.body
@@ -41,6 +43,7 @@ export default async function MuralPage() {
       unavailableTitle="Mural dos Criadores"
       remixTier={remixTier}
       challenge={challenge}
+      construtor={platform.presentationBand === 'construtor'}
     />
   )
 }

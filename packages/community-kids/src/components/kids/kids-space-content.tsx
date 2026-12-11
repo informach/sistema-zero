@@ -10,7 +10,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Bot, ChevronRight, MessageCircle, Plus, Send } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useContext, useEffect, useRef } from 'react'
 import type { RemixLock } from '@/lib/remix-lock'
 import type {
   HubChannelView,
@@ -20,8 +20,15 @@ import type {
   HubThreadView,
 } from '@/lib/types'
 import { channelPresentation, emptyStateParts } from './channel-presentation'
+import { ComunidadeAbas } from './construtor/comunidade-abas'
 import { KidsBand } from './kids-band'
-import { GamePicker, ShowcaseCard, Tag, ThreadDetail } from './kids-space-detail'
+import {
+  ComunidadeConstrutorContext,
+  GamePicker,
+  ShowcaseCard,
+  Tag,
+  ThreadDetail,
+} from './kids-space-detail'
 import {
   ChannelsPanel,
   ClubeClosing,
@@ -153,6 +160,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   const { isWall, space, viewerId, spaceChannelIds } = context
   const { channels, channel } = navigation
   const { thread } = discussion
+  const construtor = useContext(ComunidadeConstrutorContext)
 
   const detail = thread ? (
     <ThreadDetail
@@ -182,6 +190,9 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   return (
     <>
       <KidsBand tone="creme">
+        {construtor ? (
+          <ComunidadeAbas atual={isWall ? '/mural-dos-criadores' : '/clube-dos-criadores'} />
+        ) : null}
         {isWall ? (
           <MuralHeader space={space} sort={feed.sort} onSortChange={feed.onSortChange} />
         ) : (

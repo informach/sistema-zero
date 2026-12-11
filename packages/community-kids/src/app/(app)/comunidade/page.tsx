@@ -13,6 +13,7 @@ import {
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { CommunityHeroBlock } from '@/components/kids/community-hero'
+import { ComunidadeAbas } from '@/components/kids/construtor/comunidade-abas'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
@@ -109,6 +110,7 @@ export default async function ComunidadePage() {
   return (
     <>
       <KidsBand tone="creme">
+        {band === 'construtor' ? <ComunidadeAbas atual="/comunidade" /> : null}
         <KidsPageHeader
           eyebrow="Criar fica melhor em companhia"
           eyebrowIcon={Users}

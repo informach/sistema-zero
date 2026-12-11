@@ -21,7 +21,15 @@ import {
   RefreshCw,
   Send,
 } from 'lucide-react'
-import { memo, type ReactNode, useCallback, useMemo, useState } from 'react'
+import {
+  createContext,
+  memo,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import type { RemixLock } from '@/lib/remix-lock'
@@ -245,6 +253,26 @@ function PlayLinkActions({
   )
 }
 
+/**
+ * A Comunidade do Construtor (proposta visual de 11/12/2026, prancha P9): o cartão do Mural mostra
+ * as reações que o post já recebeu, e a caixa de resposta oferece os começos de um comentário que
+ * ajuda ("Gostei de…", "Uma ideia:", "Como você fez…?"). Ligada pela página, só nesta faixa.
+ */
+export const ComunidadeConstrutorContext = createContext(false)
+
+/** Os começos de um bom comentário: do que gostou, uma ideia e uma pergunta. */
+export const COMECOS_DE_COMENTARIO = [
+  { rotulo: 'Gostei de…', texto: 'Gostei de ' },
+  { rotulo: 'Uma ideia:', texto: 'Uma ideia: ' },
+  { rotulo: 'Como você fez…?', texto: 'Como você fez ' },
+] as const
+
+/** Junta o começo escolhido ao que já está escrito na resposta. */
+export function comComeco(atual: string, comeco: string): string {
+  const base = atual.trim()
+  return base ? `${base} ${comeco}` : comeco
+}
+
 export function ShowcaseCard({
   thread,
   viewerId,
@@ -263,6 +291,10 @@ export function ShowcaseCard({
   const plays = thread.playsCount ?? 0
   // O jogo foi atualizado depois de publicado: o selo avisa; data e ordem não mudam.
   const updated = showcaseUpdatedLabel(thread)
+  const construtor = useContext(ComunidadeConstrutorContext)
+  const reacoes = construtor
+    ? thread.reactions.reduce((total, reacao) => total + reacao.count, 0)
+    : 0
   // O cartão do Mural das telas-modelo (11/09/2026): branco liso, capa em cima (2:1),
   // título em Baloo, autor com a bolinha, a descrição em até 4 linhas, os contadores e
   // as pílulas de jogar embaixo.
@@ -311,6 +343,18 @@ export function ShowcaseCard({
               <MessageCircle className="size-4" aria-hidden />
               <span className="sr-only">Comentários:</span> {thread.commentCount}
             </span>
+            {reacoes > 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden>
+                  {[...thread.reactions]
+                    .sort((a, b) => b.count - a.count)
+                    .slice(0, 2)
+                    .map((reacao) => reacao.emoji)
+                    .join('')}
+                </span>
+                <span className="sr-only">Reações:</span> {reacoes}
+              </span>
+            ) : null}
             {/* Jogo recém-publicado não anuncia "0 jogadas": era assim antes do redesenho, e
                 o zero na cara de quem acabou de publicar não ajuda em nada. */}
             {plays > 0 ? (
@@ -499,6 +543,7 @@ export function ThreadDetail({
   /** Cadeado do remix: o jogo usa ferramentas que os cursos ainda não deram — ver `PlayLinkActions`. */
   remixLock?: RemixLock | null
 }) {
+  const construtor = useContext(ComunidadeConstrutorContext)
   // memo: o corpo do tópico não muda quando um comentário recebe reação.
   const threadBody = useMemo(() => renderUgcMarkdown(thread.body), [thread.body])
   const plays = thread.playsCount ?? 0
@@ -602,6 +647,22 @@ export function ThreadDetail({
         </div>
       ) : (
         <div className="kids-carta space-y-2 p-4">
+          {construtor ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-bold text-muted-foreground text-sm">Comece com:</span>
+              {COMECOS_DE_COMENTARIO.map((comeco) => (
+                <button
+                  key={comeco.rotulo}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setReplyBody(comComeco(replyBody, comeco.texto))}
+                  className="min-h-10 rounded-full bg-(--sz-ground-alt) px-3.5 font-extrabold text-sm"
+                >
+                  {comeco.rotulo}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <RichEditor value={replyBody} onChange={setReplyBody} ariaLabel="Resposta" compact />
           <AttachmentUploader
             value={replyAttachments}

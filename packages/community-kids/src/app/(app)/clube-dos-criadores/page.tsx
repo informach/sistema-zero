@@ -1,6 +1,7 @@
 import { KidsClubeOffByParent } from '@/components/kids/kids-clube-off'
 import { KidsLockedClube } from '@/components/kids/kids-locked-clube'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
@@ -35,7 +36,7 @@ async function clubeOffByParent(): Promise<boolean> {
 }
 
 export default async function ClubePage() {
-  const session = await getSession()
+  const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   if (session?.activeProfile && (await clubeOffByParent())) return <KidsClubeOffByParent />
   return (
     <KidsSpaceViewClient
@@ -46,6 +47,7 @@ export default async function ClubePage() {
       lockedView={<KidsLockedClube />}
       parentOffView={<KidsClubeOffByParent />}
       unavailableTitle="Clube dos Criadores"
+      construtor={platform.presentationBand === 'construtor'}
     />
   )
 }
