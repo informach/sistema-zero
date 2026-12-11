@@ -1,0 +1,234 @@
+'use client'
+
+import type {
+  FamilyRenewalCancelRequest,
+  FamilyRenewalPage,
+  FamilyRenewalReceipt,
+} from '@sistemazero/core/commerce/family-renewal'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
+import { Button } from '@sistemazero/ui/button'
+import { useCallback, useRef, useState } from 'react'
+import {
+  type CaptureRenewalInstance,
+  RENEWAL_STATUS,
+  type RenewalContract,
+  readRenewalContracts,
+  readRenewalFamilies,
+  renewalDate,
+  renewalFamilyKey,
+  renewalFamilyLabel,
+  renewalKey,
+} from '@/lib/family-renewal'
+import { FamilyRenewalDialog } from './family-renewal-dialog'
+import { useFamilyRenewalPage } from './use-family-renewal-page'
+
+export function FamilyRenewalSection({ viewerId }: { viewerId: string }) {
+  return <FamilyRenewalDirectory key={viewerId} viewerId={viewerId} />
+}
+
+function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
+  const [ended, setEnded] = useState(false)
+  const endedRef = useRef(false)
+  const onSessionEnd = useCallback(() => {
+    endedRef.current = true
+    setEnded(true)
+  }, [])
+  const captureInstance = useLearningRequestInstance('family-renewal', onSessionEnd)
+  const capture = useCallback(() => {
+    const current = captureInstance()
+    return () => !endedRef.current && current()
+  }, [captureInstance])
+  const read = useCallback(
+    (cursor: string | null, signal: AbortSignal) => readRenewalFamilies(viewerId, cursor, signal),
+    [viewerId],
+  )
+  const page = useFamilyRenewalPage({ read, identity: renewalFamilyKey, capture, onSessionEnd })
+  const [selected, setSelected] = useState('')
+  const familyId =
+    selected || (page.items.length === 1 && !page.nextCursor ? page.items[0]?.familyId : '')
+  if (ended)
+    return (
+      <p role="alert">
+        A sessão ou a permissão mudou. Reabra Compras e assinatura para conferir seus contratos.
+      </p>
+    )
+  if (page.loaded && !page.items.length && !page.error) return null
+  return (
+    <section
+      aria-labelledby="renovacao-titulo"
+      className="sz-card flex min-w-0 flex-col gap-4 p-6 md:p-8"
+    >
+      <div className="flex flex-col gap-1.5">
+        <h2 id="renovacao-titulo" className="sz-h3">
+          Renovação do pacote familiar
+        </h2>
+        <p className="text-muted-foreground">
+          Os dois adultos que administram a cobrança podem conferir e interromper a renovação. O
+          período já pago continua.
+        </p>
+      </div>
+      {page.loading ? <p role="status">Conferindo suas famílias…</p> : null}
+      {page.error ? <p role="alert">Não conseguimos conferir suas famílias agora.</p> : null}
+      {page.items.length ? (
+        <label className="flex min-w-0 flex-col gap-2">
+          <span className="font-semibold">Família</span>
+          <select
+            className="w-full min-w-0 rounded-lg border border-border bg-background p-3 text-foreground"
+            value={familyId}
+            onChange={(event) => setSelected(event.target.value)}
+          >
+            <option value="">Escolha a família</option>
+            {page.items.map((family) => (
+              <option key={family.familyId} value={family.familyId}>
+                {renewalFamilyLabel(family)}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+      {page.nextCursor || page.error ? (
+        <Button
+          variant="outline"
+          className="self-start whitespace-normal"
+          disabled={page.loading}
+          onClick={() => void page.load(page.nextCursor)}
+        >
+          {page.error ? 'Conferir famílias de novo' : 'Ver mais famílias'}
+        </Button>
+      ) : null}
+      {familyId ? (
+        <FamilyRenewalContracts
+          key={familyId}
+          viewerId={viewerId}
+          familyId={familyId}
+          capture={capture}
+          onSessionEnd={onSessionEnd}
+        />
+      ) : null}
+    </section>
+  )
+}
+
+function FamilyRenewalContracts({
+  viewerId,
+  familyId,
+  capture,
+  onSessionEnd,
+}: {
+  viewerId: string
+  familyId: string
+  capture: CaptureRenewalInstance
+  onSessionEnd: () => void
+}) {
+  const read = useCallback(
+    (cursor: FamilyRenewalPage['nextCursor'], signal: AbortSignal) =>
+      readRenewalContracts(viewerId, familyId, cursor, signal),
+    [viewerId, familyId],
+  )
+  const page = useFamilyRenewalPage({ read, identity: renewalKey, capture, onSessionEnd })
+  const [confirming, setConfirming] = useState<{
+    contract: RenewalContract
+    command: FamilyRenewalCancelRequest
+  } | null>(null)
+  const [notice, setNotice] = useState('')
+  // A resposta pode se perder. Fechar e reabrir o diálogo conserva o mesmo pedido.
+  const commands = useRef(new Map<string, FamilyRenewalCancelRequest>())
+  function open(contract: RenewalContract) {
+    const key = renewalKey(contract)
+    const command: FamilyRenewalCancelRequest = commands.current.get(key) ?? {
+      operationId: crypto.randomUUID(),
+      familyId,
+      target: contract.target,
+      confirmed: true,
+    }
+    commands.current.set(key, command)
+    setConfirming({ contract, command })
+  }
+  function received(receipt: FamilyRenewalReceipt) {
+    commands.current.delete(receipt.target.subscriptionId)
+    setConfirming(null)
+    setNotice(
+      receipt.state === 'canceled'
+        ? 'Renovação interrompida. O período já pago continua.'
+        : receipt.state === 'needs_review'
+          ? 'Pedido registrado. Precisamos conferir a interrupção; procure o Atendimento.'
+          : 'Pedido registrado. Acompanhe aqui a confirmação da interrupção.',
+    )
+    const status = receipt.state === 'requested' ? 'cancellation_pending' : receipt.state
+    page.setState((previous) => ({
+      ...previous,
+      items: previous.items.map((item) =>
+        item.target.subscriptionId === receipt.target.subscriptionId ? { ...item, status } : item,
+      ),
+    }))
+  }
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      {notice ? <p role="status">{notice}</p> : null}
+      {page.loading ? <p role="status">Conferindo os contratos…</p> : null}
+      {page.error ? (
+        <p role="alert">
+          Não conseguimos conferir os contratos agora. Tente de novo antes de alterar a renovação.
+        </p>
+      ) : null}
+      {page.loaded && !page.loading && !page.items.length && !page.error ? (
+        <p>Não há assinatura com renovação para conferir nesta família.</p>
+      ) : null}
+      <ul className="flex min-w-0 flex-col divide-y divide-border">
+        {page.items.map((contract) => (
+          <li
+            key={renewalKey(contract)}
+            className="flex min-w-0 flex-wrap items-center gap-3 py-4 first:pt-0 last:pb-0"
+          >
+            <div className="flex min-w-0 flex-1 basis-[16rem] flex-col gap-1 [overflow-wrap:anywhere]">
+              <p className="font-bold">{contract.label}</p>
+              <p>{RENEWAL_STATUS[contract.status]}</p>
+              {contract.paidUntil ? (
+                <p className="text-muted-foreground">
+                  Período pago até {renewalDate(contract.paidUntil)}.
+                </p>
+              ) : null}
+              {contract.status === 'needs_review' ? (
+                <p>Procure o Atendimento para conferir este pedido.</p>
+              ) : null}
+            </div>
+            {contract.status === 'renewing' || contract.status === 'pending' ? (
+              <Button
+                variant="outline"
+                className="max-w-full whitespace-normal"
+                disabled={page.loading || page.error}
+                onClick={() => open(contract)}
+              >
+                Interromper renovação
+              </Button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="outline" disabled={page.loading} onClick={() => void page.load(null)}>
+          Atualizar contratos
+        </Button>
+        {page.nextCursor ? (
+          <Button
+            variant="outline"
+            disabled={page.loading}
+            onClick={() => void page.load(page.nextCursor)}
+          >
+            Ver mais contratos
+          </Button>
+        ) : null}
+      </div>
+      {confirming ? (
+        <FamilyRenewalDialog
+          viewerId={viewerId}
+          {...confirming}
+          capture={capture}
+          onSessionEnd={onSessionEnd}
+          onClose={() => setConfirming(null)}
+          onReceipt={received}
+        />
+      ) : null}
+    </div>
+  )
+}

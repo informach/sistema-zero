@@ -153,6 +153,7 @@ export const FamilyRenewalPageSchema = z.strictObject({
   items: z.array(FamilyRenewalContractSchema).max(FAMILY_RENEWAL_PAGE_LIMIT),
   nextCursor: FamilyRenewalCursorSchema.nullable(),
 })
+export type FamilyRenewalContract = z.infer<typeof FamilyRenewalContractSchema>
 export type FamilyRenewalPage = z.infer<typeof FamilyRenewalPageSchema>
 export const FamilyRenewalCancelRequestSchema = z
   .strictObject({

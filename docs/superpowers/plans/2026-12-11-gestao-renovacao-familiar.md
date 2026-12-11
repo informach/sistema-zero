@@ -88,3 +88,11 @@ públicos e permissão atual, sem e-mail ou dados fiscais. A nova rodada ainda p
 a correção e a composição acrescentada. BFF local:23 testes externos/186 asserções aprovados,
 mais as asserções da fixture HTTP nativa. O preload DOM do pacote removia Origin; a fixture
 HTTP agora roda fora desse preload, e o SSR conserva seu ambiente DOM no mesmo auxiliar.
+
+Checkpoint6f5005b1dc/48763739170:26 SQL/132 asserções em9,17s, incluindo retomada real
+da intenção com perda de resposta e aviso só ao destinatário pendente. Auth SQL e seis tipos
+aprovados; o sétimo (Família) encontrou inferência opcional dos headers na fixture, corrigida
+em b5e659f13b sem cast. Tela conectada em implementação: famílias e contratos paginados,
+permissão/sessão atuais, confirmação explícita, reautenticação sem reenvio automático e
+operação preservada na resposta perdida. Prova de navegador e tipos completos no runner
+ainda necessários. Incorporados F48 e o isolamento das fontes APT da árvore geral.
