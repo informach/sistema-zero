@@ -163,7 +163,7 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?faixa=inventor&namespace=professional-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=professional-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()

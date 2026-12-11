@@ -80,6 +80,20 @@ export interface InvestigationValue {
   name: string
   text: string
   changed: boolean
+  /** A lista de fichas em tabela (o Inventor). */
+  rows?: InvestigationRows
+  /** A tabela da última leitura DIFERENTE: o que mudou acende na tabela. */
+  rowsBefore?: InvestigationRows
+}
+
+/** Uma lista de fichas lida como tabela (ver `DevtoolsValueRows`). */
+export interface InvestigationRows {
+  cols: readonly string[]
+  items: readonly (readonly string[])[]
+}
+
+function sameRows(a: InvestigationRows | undefined, b: InvestigationRows | undefined): boolean {
+  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 }
 
 /** O que a ponte manda (o mesmo formato de `DevtoolsStateMessage`, sem o tipo e o documento). */
@@ -88,7 +102,7 @@ export interface InvestigationReading {
   paused: boolean
   canPause: boolean
   pauseLater: boolean
-  values: readonly { name: string; text: string }[]
+  values: readonly { name: string; text: string; rows?: InvestigationRows }[]
   /**
    * O erro: no JavaScript, as linhas do script na pilha; no Python, os passos do traceback com o
    * arquivo e a linha (`trace`). Os dois de dentro para fora.
@@ -142,15 +156,22 @@ export function createInvestigationWindow(): StoreApi<InvestigationWindow> {
   return createStore<InvestigationWindow>((set, get) => ({
     ...EMPTY_INVESTIGATION,
     receive: (reading) => {
-      const before = new Map(get().values.map((value) => [value.name, value.text]))
+      const before = new Map(get().values.map((value) => [value.name, value]))
       const starts: Record<string, string> = { ...get().starts }
       for (const value of reading.values)
         if (!(value.name in starts)) starts[value.name] = value.text
-      const values = reading.values.map((value) => ({
-        name: value.name,
-        text: value.text,
-        changed: before.has(value.name) && before.get(value.name) !== value.text,
-      }))
+      const values = reading.values.map((value): InvestigationValue => {
+        const anterior = before.get(value.name)
+        const tabelaMudou = anterior !== undefined && !sameRows(anterior.rows, value.rows)
+        const rowsBefore = tabelaMudou ? anterior.rows : anterior?.rowsBefore
+        return {
+          name: value.name,
+          text: value.text,
+          changed: anterior !== undefined && (anterior.text !== value.text || tabelaMudou),
+          ...(value.rows ? { rows: value.rows } : {}),
+          ...(value.rows && rowsBefore ? { rowsBefore } : {}),
+        }
+      })
       set({
         ready: true,
         frame: reading.frame,

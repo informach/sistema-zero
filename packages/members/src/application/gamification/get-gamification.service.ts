@@ -38,6 +38,7 @@ export class GetGamificationService {
       | 'getRanking'
       | 'getStudioUnlockRevision'
       | 'listActivityDates'
+      | 'sumXpOnDate'
       | 'hasActiveAudienceAccess'
     >,
     private readonly clock: () => Date,
@@ -138,12 +139,16 @@ export class GetGamificationService {
     // A semana dos dias seguidos (Explorador): quais dias desta semana tiveram atividade com XP.
     // Best-effort: sem a leitura, a tela mostra só o número da sequência.
     const week = weekRange(today)
-    const activeDates =
+    const [activeDates, xpToday] =
       opts.audience === 'kids'
-        ? await this.repo
-            .listActivityDates(userId, opts.audience, week.monday, week.sunday)
-            .catch(() => null)
-        : null
+        ? await Promise.all([
+            this.repo
+              .listActivityDates(userId, opts.audience, week.monday, week.sunday)
+              .catch(() => null),
+            // O XP de hoje (a meta do dia do Inventor). Best-effort como a semana.
+            this.repo.sumXpOnDate(userId, opts.audience, today).catch(() => null),
+          ])
+        : [null, null]
     const unlockedBySlug = new Map(badges.map((b) => [b.badgeSlug, b.unlockedAt]))
     return {
       xp: profile?.xp ?? 0,
@@ -155,6 +160,7 @@ export class GetGamificationService {
       streak: {
         ...streakView(profile, today),
         ...(activeDates ? { weekDays: weekDaysFrom(today, activeDates) } : {}),
+        ...(xpToday !== null ? { xpToday } : {}),
       },
       // As conquistas das oficinas ao vivo só aparecem depois de ganhas (não se divulgam).
       badges: BADGE_SLUGS.filter(

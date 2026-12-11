@@ -9,7 +9,7 @@ import { FaixaCartao, FaixaSecao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 import { ageBandsReadonly, bandTracksReadonly, getMyCourseReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -83,7 +83,7 @@ export default async function DesafioPage({
         >
           ‹ Aprender
         </Link>
-        {visual === 'construtor' ? (
+        {jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Para quem quer ir além" frase={`Desafio · ${area}`} />
         ) : (
           <FaiscaCabecalho

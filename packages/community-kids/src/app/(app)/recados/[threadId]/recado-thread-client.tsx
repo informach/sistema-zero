@@ -181,6 +181,7 @@ export function RecadoThreadClient({
             'fx-ladrilho shrink-0',
             visual === 'explorador' && 'fx-ladrilho--ex',
             visual === 'construtor' && 'fx-ladrilho--co',
+            visual === 'inventor' && 'fx-ladrilho--in',
           )}
           style={{ ['--fx-cor' as string]: '#2a3656' }}
         >

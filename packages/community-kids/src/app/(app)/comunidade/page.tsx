@@ -24,7 +24,8 @@ import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
-import { bandTheme } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { comecosDoComentario } from '@/lib/comecos-de-comentario'
 import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
@@ -141,7 +142,7 @@ export default async function ComunidadePage() {
   const [selos, walls] = await Promise.all([lerSelos(), getMyWallsReadonly()])
   const seloDe = (href: string) =>
     href === '/recados' ? selos.recados : href === '/ranking' ? selos.conquistas : null
-  if (band === 'construtor')
+  if (jeitoDeProjeto(bandVisual(band)))
     // Nossa turma no jeito do Construtor (redesenho por faixa, 11/12/2026): as abas, o topo, as
     // portas em cartões com o selo e o "um bom comentário" com os três começos.
     return (
@@ -171,11 +172,12 @@ export default async function ComunidadePage() {
             Um bom comentário ajuda a criar
           </h2>
           <p className="font-bold text-(--sz-ink-muted)">
-            Diga do que gostou, dê uma ideia e pergunte algo. Sem nomes completos, fotos ou
-            endereços.
+            {bandVisual(band) === 'inventor'
+              ? 'Fale de uma parte do projeto, não da pessoa, e conte o que você testou. Discordar pode: diga o motivo e leia a resposta. Sem nomes completos, fotos ou endereços.'
+              : 'Diga do que gostou, dê uma ideia e pergunte algo. Sem nomes completos, fotos ou endereços.'}
           </p>
           <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
-            {['Gostei de…', 'Uma ideia:', 'Como você fez…?'].map((comeco) => (
+            {comecosDoComentario(bandVisual(band)).map(({ rotulo: comeco }) => (
               <li
                 key={comeco}
                 className="rounded-full bg-(--sz-ground-alt) px-4 py-2 font-extrabold"

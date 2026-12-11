@@ -13,6 +13,7 @@ import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
 import { ConstrutorConferencia } from './ConstrutorConferencia'
+import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
 import { STAGE_PILL } from './stagePill'
 import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
@@ -120,7 +121,12 @@ export function ClassicStage({
         </button>
       </header>
       {subject === 'game' ? <ConstrutorConferencia /> : null}
-      {subject === 'game' ? <UmaMudancaUmTeste /> : null}
+      {subject === 'game' ? (
+        <>
+          <UmaMudancaUmTeste />
+          <InventorPartes />
+        </>
+      ) : null}
       <div className="relative min-h-0 flex-1">
         {children}
         {state &&

@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { z } from 'zod'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { listOwnCreationIndex } from '@/server/own-creation-index'
 import { getSession } from '@/server/session'
@@ -84,7 +84,7 @@ export async function CreatorWorks({
             id="creator-works-heading"
             className={visual === 'faisca' ? 'sz-display text-4xl' : 'sz-display text-3xl'}
           >
-            {visual === 'construtor' ? 'Por ferramenta' : 'Minhas criações'}
+            {jeitoDeProjeto(visual) ? 'Por ferramenta' : 'Minhas criações'}
           </h2>
           <p className="font-bold text-(--sz-ink-muted) text-lg">
             {visual === 'faisca'

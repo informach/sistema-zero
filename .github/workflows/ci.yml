@@ -1187,6 +1187,9 @@ jobs:
       - name: Cartões de divulgação com QR legível no PNG
         run: node packages/ui/tests/share-card-browser.mjs
 
+      - name: Capturar fontes reais uma vez para toda a bateria de telas
+        run: node --input-type=module -e "import { loadKidsBrowserFonts } from './packages/community-kids/tests/fixtures/kids-browser-fonts.mjs'; const fonts = await loadKidsBrowserFonts(); console.log('Fontes reais verificadas:', fonts.proofs.length);"
+
       - name: Plataforma Kids por faixa, estados e larguras
         run: |
           node packages/community-kids/tests/kids-platform-browser.mjs

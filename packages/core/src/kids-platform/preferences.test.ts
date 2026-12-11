@@ -32,6 +32,26 @@ describe('preferências independentes da plataforma', () => {
       expect(KidsPlatformPreferencePatchSchema.safeParse(value).success).toBe(false)
     expect(KidsPlatformPreferencePatchSchema.parse({ platform: null })).toEqual({ platform: null })
   })
+  test('guarda o "já escrevi código" e as formas de receber ajuda do Inventor', () => {
+    const platform = {
+      version: 1 as const,
+      priorBlocks: true,
+      priorCode: true,
+      helpExampleFirst: true,
+      helpSpoken: false,
+      helpPrivate: true,
+      projectTheme: 'fundo-do-mar' as const,
+    }
+    expect(KidsPlatformPreferencePatchSchema.parse({ platform })).toEqual({ platform })
+    expect(
+      KidsPlatformPreferencePatchSchema.safeParse({ platform: { version: 1, projectTheme: 'lua' } })
+        .success,
+    ).toBe(false)
+    expect(
+      KidsPlatformPreferencePatchSchema.safeParse({ platform: { version: 1, helpPrivate: 'sim' } })
+        .success,
+    ).toBe(false)
+  })
   test('guarda a resposta "já montou blocos?" e só aceita sim ou não', () => {
     expect(
       KidsPlatformPreferencePatchSchema.parse({ platform: { version: 1, priorBlocks: true } }),

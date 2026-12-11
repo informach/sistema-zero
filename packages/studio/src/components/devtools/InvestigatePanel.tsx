@@ -1,4 +1,4 @@
-import { type JSX, useMemo } from 'react'
+import { Fragment, type JSX, useEffect, useMemo, useState } from 'react'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { IconPause, IconPlay, IconRefresh } from '#ui'
@@ -18,6 +18,7 @@ import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioTutor } from '../../studio/tutor'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { blockAtScriptLine, blockLabel, declarationLine } from './investigateBlocks'
 import { INVESTIGATE_COPY } from './investigateCopy'
 import { pythonDeclarationLine } from './pythonInvestigation'
@@ -60,6 +61,8 @@ export function InvestigatePanel(): JSX.Element {
   const investigating = useUIStore((s) => s.investigating)
   // O Construtor: os "Valores do jogo", com o valor do começo ao lado do de agora.
   const construtor = useStudioConfig().construtor && !python
+  // O Inventor: a lista de fichas vira tabela, com o que mudou aceso (prancha F2).
+  const inventor = useStudioConfig().inventor && !python
   // Ligar esquece a janela anterior: a nova começa limpa.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `investigating` é o GATILHO da janela nova
   const investigation = useMemo(() => investigationWindowFor(ui), [ui, investigating])
@@ -164,6 +167,7 @@ export function InvestigatePanel(): JSX.Element {
         values={reading.values}
         frame={reading.frame}
         starts={construtor ? reading.starts : null}
+        tabela={inventor}
       />
     )
   } else if (reading.paused) {
@@ -197,6 +201,7 @@ export function InvestigatePanel(): JSX.Element {
             <IconStep />
             {t('inv.step')}
           </button>
+          {inventor ? <CameraLenta instance={ui} pausado /> : null}
           {stopButton}
         </div>
       </article>
@@ -208,6 +213,7 @@ export function InvestigatePanel(): JSX.Element {
         values={reading.values}
         frame={reading.frame}
         starts={construtor ? reading.starts : null}
+        tabela={inventor}
       />
     )
   } else {
@@ -235,6 +241,7 @@ export function InvestigatePanel(): JSX.Element {
               {t('inv.pause')}
             </button>
           ) : null}
+          {inventor && reading.canPause ? <CameraLenta instance={ui} pausado={false} /> : null}
           {stopButton}
         </div>
       </article>
@@ -246,6 +253,7 @@ export function InvestigatePanel(): JSX.Element {
         values={reading.values}
         frame={reading.frame}
         starts={construtor ? reading.starts : null}
+        tabela={inventor}
       />
     )
   }
@@ -330,6 +338,7 @@ function ValuesCard({
   values,
   frame,
   starts = null,
+  tabela = false,
 }: {
   t: Translator
   python: boolean
@@ -337,6 +346,8 @@ function ValuesCard({
   frame: number | null
   /** O valor do começo de cada um (Construtor); sem ele, só o de agora. */
   starts?: Readonly<Record<string, string>> | null
+  /** A lista de fichas em tabela, com o que mudou aceso (Inventor). */
+  tabela?: boolean
 }): JSX.Element {
   const construtor = starts !== null
   const blocks = useBlockFinder(python)
@@ -358,37 +369,163 @@ function ValuesCard({
       {values.map((value) => {
         const target = blocks.forName(value.name)
         return (
-          <div
-            key={value.name}
-            className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] items-center gap-2.5 border-t border-sz-border py-1.5"
-          >
-            <span className="font-mono text-sm font-bold">{value.name}</span>
-            <span className="font-mono text-sm">
-              {value.text}
-              {starts?.[value.name] !== undefined ? (
-                <span className="ml-1.5 text-xs text-sz-fg-soft">
-                  {t('inv.startsAt', { value: starts[value.name] ?? '' })}
-                </span>
-              ) : null}
-              {value.changed ? (
-                <span className="sz-pro-badge sz-pro-badge--quiet ml-1.5">{t('inv.changed')}</span>
-              ) : null}
-            </span>
-            {target ? (
-              <button
-                type="button"
-                className="sz-pro-btn sz-pro-btn--sm"
-                onClick={() => blocks.reveal(target)}
-              >
-                {t('inv.showBlock')}
-              </button>
-            ) : (
-              <span />
-            )}
-          </div>
+          <Fragment key={value.name}>
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] items-center gap-2.5 border-t border-sz-border py-1.5">
+              <span className="font-mono text-sm font-bold">{value.name}</span>
+              <span className="font-mono text-sm">
+                {value.text}
+                {starts?.[value.name] !== undefined ? (
+                  <span className="ml-1.5 text-xs text-sz-fg-soft">
+                    {t('inv.startsAt', { value: starts[value.name] ?? '' })}
+                  </span>
+                ) : null}
+                {value.changed ? (
+                  <span className="sz-pro-badge sz-pro-badge--quiet ml-1.5">
+                    {t('inv.changed')}
+                  </span>
+                ) : null}
+              </span>
+              {target ? (
+                <button
+                  type="button"
+                  className="sz-pro-btn sz-pro-btn--sm"
+                  onClick={() => blocks.reveal(target)}
+                >
+                  {t('inv.showBlock')}
+                </button>
+              ) : (
+                <span />
+              )}
+            </div>
+            {tabela && value.rows ? <TabelaDaColecao value={value} /> : null}
+            {tabela ? <OndeEsta value={value} /> : null}
+          </Fragment>
         )
       })}
     </article>
+  )
+}
+
+/**
+ * A coleção de fichas em tabela (o Inventor, prancha F2): uma linha por item e uma coluna por
+ * campo. A célula que mudou desde a leitura anterior diferente acende; o resto ficou igual.
+ */
+function TabelaDaColecao({ value }: { value: InvestigationValue }): JSX.Element | null {
+  const rows = value.rows
+  if (!rows) return null
+  const antes = value.rowsBefore
+  const mudou = (i: number, c: number) =>
+    antes !== undefined &&
+    antes.cols[c] === rows.cols[c] &&
+    (antes.items[i]?.[c] ?? null) !== rows.items[i]?.[c]
+  const algumMudou = rows.items.some((row, i) => row.some((_, c) => mudou(i, c)))
+  return (
+    <div className="pb-2" data-sz-inventor-colecao="">
+      <table className="w-full border-collapse font-mono text-xs">
+        <caption className="sr-only">{INVENTOR_COPY.fichas.tabela(value.name)}</caption>
+        <thead>
+          <tr>
+            <th className="px-1 text-left text-sz-fg-soft">#</th>
+            {rows.cols.map((col) => (
+              <th key={col} className="px-1 text-left text-sz-fg-soft">
+                {col}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.items.map((row, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a posição na lista É o item
+            <tr key={i}>
+              <td className="px-1 text-sz-fg-soft">{i + 1}</td>
+              {row.map((cell, c) => (
+                <td
+                  key={rows.cols[c]}
+                  className={mudou(i, c) ? 'rounded bg-sz-accent/20 px-1 font-bold' : 'px-1'}
+                  data-mudou={mudou(i, c) ? '' : undefined}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="m-0 mt-1 text-xs text-sz-fg-soft">
+        {algumMudou ? INVENTOR_COPY.fichas.mudou : INVENTOR_COPY.fichas.igual}
+      </p>
+    </div>
+  )
+}
+
+/** O passo da câmera lenta: um quadro a cada tanto (perto de 7 quadros por segundo). */
+const PASSO_DA_CAMERA_LENTA_MS = 150
+
+/**
+ * A câmera lenta do Inventor (prancha F5): o jogo pausa e avança um quadro de cada vez, sozinho,
+ * pela mesma pausa do motor que o Avançar 1 quadro usa. Nada muda no jogo; desligar deixa pausado.
+ */
+function CameraLenta({ instance, pausado }: { instance: object; pausado: boolean }): JSX.Element {
+  const [ligada, setLigada] = useState(false)
+  useEffect(() => {
+    if (!ligada) return
+    const passo = window.setInterval(
+      () => sendDevtoolsCommand(instance, 'step'),
+      PASSO_DA_CAMERA_LENTA_MS,
+    )
+    return () => window.clearInterval(passo)
+  }, [ligada, instance])
+  return (
+    <button
+      type="button"
+      aria-pressed={ligada}
+      className={`sz-pro-btn sz-pro-btn--sm${ligada ? ' sz-pro-btn--primary' : ''}`}
+      onClick={() => {
+        if (!ligada && !pausado) sendDevtoolsCommand(instance, 'pause')
+        setLigada(!ligada)
+      }}
+    >
+      {ligada ? INVENTOR_COPY.ondeEsta.lentaParar : INVENTOR_COPY.ondeEsta.lenta}
+    </button>
+  )
+}
+
+const POSICAO = /^x (-?[\d.,]+) · y (-?[\d.,]+)(?: · z (-?[\d.,]+))?$/
+
+/**
+ * "Onde está" do Inventor (prancha F5): a posição de um personagem com cada número explicado em
+ * palavras. Com o z (o Jogo 3D), o y é a altura e a mesa começa no 0; sem ele (2D), o y desce.
+ */
+function OndeEsta({ value }: { value: InvestigationValue }): JSX.Element | null {
+  const m = POSICAO.exec(value.text)
+  if (!m) return null
+  const [, x, y, z] = m
+  const C = INVENTOR_COPY.ondeEsta
+  const linhas = z
+    ? [
+        ['x', x, C.x3d],
+        ['y', y, C.y3d],
+        ['z', z, C.z3d],
+      ]
+    : [
+        ['x', x, C.x2d],
+        ['y', y, C.y2d],
+      ]
+  return (
+    <div className="pb-2 text-xs" data-sz-inventor-onde-esta="">
+      <p className="m-0 font-bold">{C.titulo(value.name)}</p>
+      <ul className="m-0 list-none p-0">
+        {linhas.map(([eixo, numero, texto]) => (
+          <li key={eixo}>
+            <span className="font-mono font-bold">
+              {eixo} {numero}
+            </span>
+            : {texto}
+          </li>
+        ))}
+      </ul>
+      {z ? <p className="m-0 mt-1 text-sz-fg-soft">{C.mesa}</p> : null}
+    </div>
   )
 }
 

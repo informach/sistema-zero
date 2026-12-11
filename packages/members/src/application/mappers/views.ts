@@ -283,6 +283,8 @@ export interface GamificationMeView {
     vacationUntil: string | null
     /** Segunda a domingo da semana atual: `true` onde houve atividade com XP (só no Kids). */
     weekDays?: boolean[]
+    /** O XP ganho hoje, dia civil de São Paulo (só no Kids): a meta do dia do Inventor. */
+    xpToday?: number
   }
   /** Catálogo COMPLETO na ordem do domain — badge bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]

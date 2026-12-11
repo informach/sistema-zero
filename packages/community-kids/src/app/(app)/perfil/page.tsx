@@ -18,6 +18,7 @@ import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaixaCartao } from '@/components/kids/faixa/aprender-faixa'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
+import { ComoPrefiroAjuda, MeuDiario } from '@/components/kids/inventor/inventor-espaco'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { MyBands } from '@/components/kids/my-bands'
@@ -26,7 +27,7 @@ import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { PlatformPreferences } from '@/components/kids/platform-preferences'
 import { StreakProtection } from '@/components/kids/streak-protection'
 import { completedTracks } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
@@ -42,6 +43,7 @@ import {
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 import { ProfileClient, type RankingOff } from './profile-client'
@@ -69,13 +71,16 @@ export default async function ProfilePage() {
   // O Explorador e o Construtor veem o percurso aberto, em números grandes (propostas visuais de
   // 11/12/2026, pranchas P11).
   const visual = bandVisual(band)
-  const explorador = visual === 'explorador' || visual === 'construtor'
+  const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
   // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
   // O seletor confere com o servidor depois de montar (espelho de seis horas é POR APARELHO).
   const paletteEscolhida = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
   // Sessão de suporte somente-leitura: o BFF já recusa o PUT, então o seletor abre desabilitado
   // com o motivo, em vez de deixar a pessoa clicar num 403.
   const readOnly = isReadonlyImpersonation(session)
+  // As preferências da plataforma (o "Como prefiro receber ajuda" do Inventor).
+  const preferencias =
+    visual === 'inventor' ? await getPlatformPreferences().catch(() => undefined) : undefined
 
   const [profileRes, gam, avatarRes, unlocksRes, studioRes, tracks, catalog, leagueRes] =
     await Promise.all([
@@ -150,7 +155,7 @@ export default async function ProfilePage() {
             />
             <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
           </>
-        ) : visual === 'construtor' ? (
+        ) : jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Meu espaço" frase={copy.space} />
         ) : explorador ? (
           <FaiscaCabecalho titulo="Meu espaço" fala={['Meu espaço', copy.space]} />
@@ -209,6 +214,21 @@ export default async function ProfilePage() {
               ) : null}
             </ul>
           </section>
+        ) : null}
+        {visual === 'inventor' ? (
+          // O Inventor (prancha P13): o diário de testes deste aparelho e como prefere ajuda.
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <MeuDiario viewerId={session.id} />
+            <ComoPrefiroAjuda
+              viewerId={session.id}
+              somenteLeitura={readOnly}
+              inicial={{
+                helpExampleFirst: preferencias?.helpExampleFirst,
+                helpSpoken: preferencias?.helpSpoken,
+                helpPrivate: preferencias?.helpPrivate,
+              }}
+            />
+          </div>
         ) : null}
         {visual ? (
           // As conquistas abertas, no jeito da faixa (redesenho por faixa, 11/12/2026).
@@ -276,7 +296,7 @@ export default async function ProfilePage() {
             {[
               {
                 href: '/criar#acervo',
-                titulo: visual === 'construtor' ? 'Meu acervo' : 'Minhas criações',
+                titulo: jeitoDeProjeto(visual) ? 'Meu acervo' : 'Minhas criações',
                 parte: 'criar' as const,
                 Icone: Sparkles,
               },

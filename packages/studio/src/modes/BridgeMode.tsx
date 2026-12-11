@@ -11,6 +11,7 @@ import type { MonacoCursorPosition } from '#monaco'
 import type { ParseProjectDiagnostic } from '#parsers'
 import { hasGuidedBlocklyMetadata } from '../blockly/guidedMetadata'
 import { BlocklyPanel } from '../components/blocks/BlocklyPanel'
+import { InventorVocabulario } from '../components/code/InventorVocabulario'
 import { ClassicDock } from '../components/layout/ClassicDock'
 import { EditorSkeleton } from '../components/layout/LoadingViews'
 import { ModeLimitationsNotice } from '../components/layout/ModeLimitationsNotice'
@@ -687,6 +688,7 @@ export function BridgeMode(): JSX.Element {
           />
         </Suspense>
       </div>
+      <InventorVocabulario />
     </div>
   )
 

@@ -18,6 +18,8 @@ export const TIPOS_DE_ORIGEM = [
   'licensed',
   'upload',
   'recorded',
+  // Os blocos com a marca "veio do Zappy" que continuam no projeto (o Inventor, prancha P11).
+  'zappy',
 ] as const
 export type TipoDeOrigem = (typeof TIPOS_DE_ORIGEM)[number]
 
@@ -64,6 +66,7 @@ export const FRASES_DA_ORIGEM: Record<TipoDeOrigem, (quantidade: number) => stri
   licensed: (n) => `de outra pessoa, com a licença contada (${n})`,
   upload: (n) => `arquivos que enviei (${n})`,
   recorded: (n) => `sons que gravei (${n})`,
+  zappy: (n) => `blocos com apoio do Zappy (${n})`,
 }
 
 /** O começo da linha, igual ao que os posts antigos têm dentro da descrição. */

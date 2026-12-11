@@ -1277,7 +1277,11 @@ export function SceneWorkshop({
                         />
                       </div>
                     </RequiresTool>
-                    <SceneNodeProperties workshop={workshop} booleanTools={booleanTools} />
+                    <SceneNodeProperties
+                      workshop={workshop}
+                      booleanTools={booleanTools}
+                      viewport={exportViewport}
+                    />
                   </>
                 )}
               </SceneInspectorSections>

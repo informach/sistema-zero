@@ -67,3 +67,29 @@ export function slotDestination(
   if (slot.source === 'editor') return 'studio'
   return null
 }
+
+/**
+ * De que etapas cada etapa depende, lido das dependências das missões (`dependencyIds`): a etapa A
+ * depende da B quando uma missão de A depende de uma missão de B. É o "depende de" do planejador
+ * do Inventor (proposta visual de 11/12/2026, prancha F9), em ordem do plano e sem repetir.
+ */
+export function dependenciasDasEtapas(plan: PensaPlan): Map<string, string[]> {
+  const etapaDaMissao = new Map(plan.missions.map((mission) => [mission.id, mission.stageId]))
+  const etapas = [...plan.stages].sort((a, b) => a.position - b.position)
+  const out = new Map<string, string[]>()
+  for (const etapa of etapas) {
+    const ids = new Set<string>()
+    for (const mission of plan.missions) {
+      if (mission.stageId !== etapa.id) continue
+      for (const dep of mission.dependencyIds) {
+        const outra = etapaDaMissao.get(dep)
+        if (outra && outra !== etapa.id) ids.add(outra)
+      }
+    }
+    out.set(
+      etapa.id,
+      etapas.filter((item) => ids.has(item.id)).map((item) => item.title),
+    )
+  }
+  return out
+}

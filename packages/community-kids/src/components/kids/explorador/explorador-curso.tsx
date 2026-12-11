@@ -1,6 +1,7 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Award, Check, Coins, Lock, Play, Zap } from 'lucide-react'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 import { cn } from '@/lib/cn'
 import type { StudyCourseDetailView } from '@/lib/types'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
@@ -41,6 +42,9 @@ export function premiosDoCurso(course: Pick<StudyCourseDetailView, 'modules' | '
   }
 }
 
+/** O herói do curso no roxo da faixa Inventor. */
+const HEROI_DO_INVENTOR = { '--fx-cor': '#6b3fd1', '--fx-degrau': '#4a2a9c' } as CSSProperties
+
 const SELO: Record<Estado, { texto: string; classe: string }> = {
   feito: { texto: 'Feita', classe: 'bg-[#dcf0e4] text-[#0b7a54]' },
   agora: { texto: 'Agora', classe: 'bg-(--sz-action) text-white' },
@@ -55,18 +59,27 @@ const SELO: Record<Estado, { texto: string; classe: string }> = {
  * trancada pela ordem aparece com o cadeado, como na trilha do curso.
  *
  * O Construtor (prancha P4 da proposta dele) usa a mesma tela um passo menor e sem o Ouvir.
+ * O Inventor (prancha P4 dele): o herói no roxo da faixa, com o nome em branco, e a aula de agora
+ * marcada no roxo.
  */
 export function ExploradorCurso({
   course,
   ordem,
   faixa = 'explorador',
+  antesDeComecar = [],
 }: {
   course: StudyCourseDetailView
   /** A posição do curso na trilha ("Curso 2 de 6"), quando se sabe. */
   ordem?: string | null
-  faixa?: 'explorador' | 'construtor'
+  faixa?: 'explorador' | 'construtor' | 'inventor'
+  /**
+   * "Antes de começar" do Inventor (prancha P4): as trilhas das faixas anteriores que o Members já
+   * oferece para relembrar, abertas para rever antes do curso.
+   */
+  antesDeComecar?: readonly { id: string; title: string }[]
 }) {
-  const construtor = faixa === 'construtor'
+  const construtor = faixa === 'construtor' || faixa === 'inventor'
+  const inventor = faixa === 'inventor'
   const aulas = aulasDoCurso(course)
   const agora = aulas.find((aula) => aula.estado === 'agora') ?? null
   const premios = premiosDoCurso(course)
@@ -86,7 +99,11 @@ export function ExploradorCurso({
     <div className="flex flex-col gap-8">
       <section
         aria-labelledby="explorador-curso"
-        className="fx-carta flex flex-col overflow-hidden lg:flex-row"
+        className={cn(
+          'flex flex-col overflow-hidden lg:flex-row',
+          inventor ? 'fx-hero lg:flex-row-reverse' : 'fx-carta',
+        )}
+        style={inventor ? HEROI_DO_INVENTOR : undefined}
       >
         <div
           className={cn('h-56 shrink-0 lg:h-auto', construtor ? 'lg:w-[28rem]' : 'lg:w-[32rem]')}
@@ -94,7 +111,12 @@ export function ExploradorCurso({
           <img src={arte} alt="" className="size-full object-cover" width={1180} height={600} />
         </div>
         <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
-          <span className="font-black text-[#0b7a54] text-sm uppercase tracking-[0.08em]">
+          <span
+            className={cn(
+              'font-black text-sm uppercase tracking-[0.08em]',
+              inventor ? 'text-[#e2d6ff]' : 'text-[#0b7a54]',
+            )}
+          >
             {ordem ?? 'Curso'} · {course.progress.completedLessons} de{' '}
             {course.progress.totalLessons} aulas feitas
           </span>
@@ -112,13 +134,17 @@ export function ExploradorCurso({
               />
             )}
           </div>
-          {course.subtitle ? <p className="font-bold text-lg">{course.subtitle}</p> : null}
+          {course.subtitle ? (
+            <p className={cn('font-bold text-lg', inventor && 'text-[#f1ecff]')}>
+              {course.subtitle}
+            </p>
+          ) : null}
           <div className="mt-auto flex flex-wrap gap-3 pt-2">
             {continuar ? (
               <FaiscaBotao
                 href={continuar}
                 grande
-                className={construtor ? 'fx-botao--co' : 'fx-botao--ex'}
+                className={inventor ? 'fx-botao--in' : construtor ? 'fx-botao--co' : 'fx-botao--ex'}
                 icone={<Play className="size-6" fill="currentColor" aria-hidden />}
               >
                 {course.progress.completedLessons > 0 ? 'Continuar' : 'Começar'}
@@ -128,6 +154,31 @@ export function ExploradorCurso({
         </div>
       </section>
 
+      {inventor && antesDeComecar.length ? (
+        <section
+          aria-labelledby="inventor-antes"
+          className="fx-carta-plana flex flex-col gap-3 p-5 md:px-7"
+        >
+          <h2 id="inventor-antes" className="sz-display text-xl">
+            Antes de começar
+          </h2>
+          <p className="font-bold text-(--sz-ink-muted) text-[0.9375rem]">
+            Este curso usa o que você já viu. Se quiser relembrar, estas trilhas continuam abertas:
+          </p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {antesDeComecar.slice(0, 3).map((trilha) => (
+              <li key={trilha.id}>
+                <Link
+                  href={`/trilhas/${trilha.id}`}
+                  className="fx-botao fx-botao--in fx-botao--branco min-h-11 px-4 text-base"
+                >
+                  {trilha.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section aria-labelledby="explorador-aulas" className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <h2 id="explorador-aulas" className="sz-display text-3xl">

@@ -3176,6 +3176,18 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     return [...days].sort()
   }
 
+  async sumXpOnDate(userId: string, audience: CourseAudience, date: string): Promise<number> {
+    return this.events
+      .filter(
+        (e) =>
+          e.userId === userId &&
+          e.audience === audience &&
+          e.amount > 0 &&
+          localDateSaoPaulo(e.createdAt) === date,
+      )
+      .reduce((total, e) => total + e.amount, 0)
+  }
+
   async getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string> {
     const mine = this.events.filter(
       (event) => event.userId === userId && event.audience === audience,

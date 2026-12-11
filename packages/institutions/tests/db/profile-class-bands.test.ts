@@ -11,7 +11,7 @@ import {
 import { DrizzleStaffInstitutionRepository } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { DrizzleProfileClassBandsRepository } from '../../src/infrastructure/persistence/drizzle/profile-class-bands.repository'
 import { withStaff } from '../../src/infrastructure/persistence/drizzle/tenant'
-import { RESET_INSTITUTIONS_SEED_SQL } from './reset-seed'
+import { RESET_INSTITUTIONS_SQL } from '../support/reset-institutions'
 
 /**
  * Trilhas por faixa (T3): a leitura da turma vigente e do piso de cada perfil, em todas as escolas,
@@ -53,8 +53,7 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
   })
 
   beforeEach(async () => {
-    // A mesma lista da bateria de isolamento (sem `cascade`, que avisa tabela por tabela).
-    await connection.db.execute(RESET_INSTITUTIONS_SEED_SQL)
+    await connection.db.execute(RESET_INSTITUTIONS_SQL)
   })
 
   async function school(slug: string): Promise<string> {

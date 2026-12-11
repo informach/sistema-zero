@@ -1,9 +1,9 @@
 'use client'
 
 import type { LearnerTrackItemView, LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { Check, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
+import { Check, Gift, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useState } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
@@ -30,6 +30,9 @@ export function desvioDaEtapa(index: number): number {
  * o caminho em curva com o nome de cada etapa (a de agora maior, com o balão "Começar") e, ao
  * lado, a escolha entre Caminho e Lista e o recado para o adulto.
  *
+ * O Inventor (prancha P3 da proposta dele) usa a trilha compacta no roxo da faixa: a etapa de agora
+ * com um cartão ao lado (o nome e o botão) e o baú no fim do caminho, que abre quando a trilha acaba.
+ *
  * Fiel aos dados: as etapas de uma trilha nunca são trancadas (dá para abrir qualquer uma), então
  * as que faltam aparecem "a fazer", com o número, e não com cadeado.
  *
@@ -46,6 +49,7 @@ export function FaiscaTrilha({
   rotulo = 'Sua trilha',
   lado,
   passos,
+  inventor = false,
 }: {
   track: LearnerTrackView
   viewerId: string
@@ -58,6 +62,8 @@ export function FaiscaTrilha({
   lado?: ReactNode
   /** Os passos de aprender da faixa, no banner (Construtor: "Organize uma pequena criação"). */
   passos?: readonly string[]
+  /** O Inventor: o banner roxo, o cartão da etapa de agora e o baú no fim. */
+  inventor?: boolean
 }) {
   const [view, setView] = useState<'path' | 'list'>(initialView ?? 'path')
   const [aviso, setAviso] = useState('')
@@ -77,7 +83,7 @@ export function FaiscaTrilha({
       <section
         aria-label={`Trilha ${track.name}`}
         className="fx-hero flex flex-wrap items-center gap-6 px-7 py-7 md:px-9"
-        style={corDa('aprender')}
+        style={inventor ? ROXO : corDa('aprender')}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 font-black text-sm uppercase tracking-[0.06em]">
@@ -144,7 +150,7 @@ export function FaiscaTrilha({
               Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
             </p>
           ) : view === 'path' ? (
-            <Caminho track={track} atual={atual} compacta={compacta} />
+            <Caminho track={track} atual={atual} compacta={compacta} inventor={inventor} />
           ) : (
             <Lista track={track} atual={atual} />
           )}
@@ -230,21 +236,28 @@ function VerComo({
   )
 }
 
+/** O roxo da faixa Inventor (`AGE_BANDS.inventor.defaultColor`) no banner da trilha. */
+const ROXO = { '--fx-cor': '#6b3fd1', '--fx-degrau': '#4a2a9c' } as CSSProperties
+
 function Caminho({
   track,
   atual,
   compacta = false,
+  inventor = false,
 }: {
   track: LearnerTrackView
   atual: LearnerTrackItemView | null
   compacta?: boolean
+  inventor?: boolean
 }) {
   const linha = compacta ? LINHA_EX : LINHA
-  const pontos = track.items.map((_, index) => ({
+  // O Inventor ganha uma parada a mais no fim do caminho: o baú da trilha.
+  const paradas = track.items.length + (inventor ? 1 : 0)
+  const pontos = Array.from({ length: paradas }, (_, index) => ({
     x: LARGURA / 2 + desvioDaEtapa(index) * PASSO,
     y: linha / 2 + index * linha,
   }))
-  const altura = track.items.length * linha
+  const altura = paradas * linha
   const curva = pontos
     .map((p, index) => {
       if (index === 0) return `M${p.x} ${p.y}`
@@ -315,11 +328,24 @@ function Caminho({
                 agora={index === indiceAtual}
                 numero={index + 1}
                 compacta={compacta}
+                inventor={inventor}
                 nomeAEsquerda={desvioDaEtapa(index) > 0}
               />
             </li>
           )
         })}
+        {inventor ? (
+          <li
+            className="absolute"
+            style={{
+              left: `${((pontos[track.items.length]?.x ?? LARGURA / 2) / LARGURA) * 100}%`,
+              top: pontos[track.items.length]?.y ?? 0,
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            <BauDaTrilha aberto={track.total > 0 && track.done >= track.total} />
+          </li>
+        ) : null}
       </ol>
     </div>
   )
@@ -331,6 +357,7 @@ function Etapa({
   agora,
   numero,
   compacta = false,
+  inventor = false,
   nomeAEsquerda = false,
 }: {
   item: LearnerTrackItemView
@@ -338,10 +365,12 @@ function Etapa({
   agora: boolean
   numero: number
   compacta?: boolean
+  inventor?: boolean
   nomeAEsquerda?: boolean
 }) {
   const status = itemStatus(item)
-  if (compacta) return <EtapaCompacta {...{ item, href, agora, numero, nomeAEsquerda, status }} />
+  if (compacta)
+    return <EtapaCompacta {...{ item, href, agora, numero, nomeAEsquerda, status, inventor }} />
   const no = item.done ? (
     <span className="grid size-28 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_9px_0_#b98100]">
       <Check className="size-14" strokeWidth={3.5} aria-hidden />
@@ -397,6 +426,7 @@ function EtapaCompacta({
   numero,
   nomeAEsquerda,
   status,
+  inventor = false,
 }: {
   item: LearnerTrackItemView
   href: string | null
@@ -404,7 +434,10 @@ function EtapaCompacta({
   numero: number
   nomeAEsquerda: boolean
   status: ReturnType<typeof itemStatus>
+  inventor?: boolean
 }) {
+  if (inventor && agora)
+    return <EtapaAgoraDoInventor {...{ item, href, numero, nomeAEsquerda, status }} />
   const no = item.done ? (
     <span className="grid size-24 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]">
       <Check className="size-11" strokeWidth={3.5} aria-hidden />
@@ -448,6 +481,86 @@ function EtapaCompacta({
     <span className="block">
       {conteudo}
       <span className="sr-only">Em preparação</span>
+    </span>
+  )
+}
+
+/**
+ * A etapa de agora do Inventor (prancha P3): o nó roxo com o anel e, ao lado, um cartão com o
+ * número, o nome e o botão verde, como o cartão de lição do Duolingo.
+ */
+function EtapaAgoraDoInventor({
+  item,
+  href,
+  numero,
+  nomeAEsquerda,
+  status,
+}: {
+  item: LearnerTrackItemView
+  href: string | null
+  numero: number
+  nomeAEsquerda: boolean
+  status: ReturnType<typeof itemStatus>
+}) {
+  const conteudo = (
+    <span className="relative flex items-center">
+      <span className="grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c,0_0_0_10px_rgb(107_63_209/0.18)]">
+        <Play className="size-11" fill="currentColor" aria-hidden />
+      </span>
+      <span
+        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 items-center gap-4 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+1.25rem)]' : 'left-[calc(100%+1.25rem)]'}`}
+      >
+        <span className="flex min-w-0 flex-col">
+          <span className="font-black text-[#4b2a9a] text-xs uppercase tracking-[0.06em]">
+            Etapa {numero} · agora
+          </span>
+          <span className="font-black text-lg leading-tight">{item.title}</span>
+        </span>
+        {href ? (
+          <span
+            className="fx-botao fx-botao--in min-h-11 shrink-0 px-4 text-base"
+            style={corDa('aprender')}
+          >
+            {status.action}
+          </span>
+        ) : null}
+      </span>
+    </span>
+  )
+  return href ? (
+    <Link
+      href={href}
+      prefetch={false}
+      aria-label={`${status.action}: ${item.title}`}
+      aria-current="step"
+      className="block rounded-full focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
+    >
+      {conteudo}
+    </Link>
+  ) : (
+    <span className="block" aria-current="step">
+      {conteudo}
+      <span className="sr-only">Em preparação</span>
+    </span>
+  )
+}
+
+/** O baú no fim do caminho do Inventor: fechado até a trilha acabar. */
+function BauDaTrilha({ aberto }: { aberto: boolean }) {
+  return (
+    <span className="relative flex items-center">
+      <span
+        className={
+          aberto
+            ? 'grid size-24 place-items-center rounded-[1.75rem] bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]'
+            : 'grid size-24 place-items-center rounded-[1.75rem] bg-[#fff3c4] text-[#b98100] shadow-[0_8px_0_#e5c468]'
+        }
+      >
+        <Gift className="size-11" aria-hidden />
+      </span>
+      <span className="absolute top-1/2 left-[calc(100%+1rem)] w-max max-w-52 -translate-y-1/2 font-black text-[#5f6d89] text-lg leading-tight">
+        {aberto ? 'Baú da trilha aberto' : 'Baú da trilha: termine as etapas para abrir'}
+      </span>
     </span>
   )
 }
