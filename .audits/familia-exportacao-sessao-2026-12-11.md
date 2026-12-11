@@ -45,3 +45,9 @@ e leitura atrasadas. O caminho sem registro parou antes das recusas porque a fix
 exigia0 numa contagem que o recibo esparso omite. Ajustada somente essa expectativa
 para undefined; a contagem1 segue obrigatória quando houve registro, assim como
 ausência de linha/âncora e as duas recusas. Novo GREEN necessário.
+
+GREEN real1371c8ce8d/48848819667/job150208580912:100 testes/510 asserções,
+zero falhas. Inclui os dois caminhos da exclusão e a ausência de recriação da
+âncora do perfil antigo. Os81 focais/320 asserções também passaram. Tipos completos
+e a bateria SQL ampla do código4e2a7bcd29 ainda estavam em execução na coleta;
+não são alegados como concluídos. Nenhum deploy desta candidata ocorreu.

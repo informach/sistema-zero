@@ -156,6 +156,8 @@ jobs:
           tests/db/parent-controls.repository.test.ts
           tests/db/commerce-fulfillment.test.ts tests/db/family-commerce-coverage.test.ts
           tests/db/learner-removal-creations.test.ts
+          tests/db/learning-preferences.test.ts
+          tests/db/learning-storage-budget.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
