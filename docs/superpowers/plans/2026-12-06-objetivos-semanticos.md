@@ -21,7 +21,16 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Incremento mais recente qualificado:** staging `a395dd944b` incorporada à branch
+**Incremento mais recente:** autoria com avaliador sob demanda. Matriz48679589612
+APROVADA na fonte `7c716617db`:1199 funcionais/27 grupos, banco/inventário,
+observador e tipos dos cinco pacotes. Chromium48680066371 APROVADO: quatro cenários
+com chunk atrasado, troca de projeto/parte e desmontagem; zero chamadas de execução,
+sem mutação e sem resultado tardio. Modelos do Admin:−14,96% Brotli; não é medição
+de latência. Gate de chunks48680704226 APROVADO, sem parser/gerador/verificador
+no carregamento inicial do componente de critérios. O custo
+da biblioteca completa permanece; foi retirado do carregamento não solicitado.
+
+**Base conciliada qualificada:** staging `a395dd944b` incorporada à branch
 isolada, preservando Multiplayer, extensões, crachá escolar e as regras novas da
 Jornada. Matriz completa48625471107 na fonte `fa757f87f5`:1182 funcionais/26 grupos,
 cinco PostgreSQL, observador e tipos dos cinco pacotes. Reconciliação48624964465:
@@ -52,8 +61,8 @@ não houve integração do motor na staging, implantação ou alteração de alu
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
 | Consumidor privado Python |175 contratos focais, identidades de acessos/sondas/frame e SDKs dos modelos selados; focal48621452677 e matriz48625471107 aprovados na base conciliada | Arranques compatíveis, objetos/locais/injeções tardias, fluxos/conceitos e julgamento/destinos |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
-| Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
-| Desempenho | Reuso SDK:6→2 capturas e26,9→9,4s em cenário controlado. Medição conciliada48627178072: biblioteca+23,83% Brotli | Investigar/corrigir peso adicional; latência pública e primeira verificação3D ainda sem aceite da meta de15s |
+| Autoria, fonte e observador | Autoria sob demanda na matriz48679589612:1199 funcionais e cinco pacotes tipados; quatro cenários Chromium48680066371; fronteira48680704226 aprovada; avaliador único | Aceite com loader Next final e demais consumidores/julgamento/migração |
+| Desempenho | Reuso SDK:6→2 capturas e26,9→9,4s controlados. Modelos Admin:−14,96% Brotli; gerador/parser fora da abertura de critérios; biblioteca completa ainda+23,83% | Latência pública e primeira verificação3D ainda sem aceite da meta de15s; custo do primeiro teste continua a medir |
 | Integração/publicação | Motor completo ainda não integrado às stagings nem publicado | Matching e fluxos restantes, consumidores/destinos, migração de critérios, desempenho e nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
@@ -3021,3 +3030,77 @@ sem fonte capturada; não criar um segundo verificador. Provar no GitHub a mesma
 autoria/relatórios e a ausência de gerador/schema/analisador no consumidor de
 modelos. Medir o peso desse consumidor real com o mesmo compilador/lock e registrar
 separadamente biblioteca completa, carregamento adiado e latência ainda não medida.
+
+Implementação candidata `346731c251`: modelo em projectCheckModel, fachada atual
+reexportada, leitores/transporte em objective-projects e relatório completo carregado
+sob demanda. Mesmas funções movidas, sem segunda implementação. Conferência textual
+de extração confirmou modelo, publicação, relatório e transporte inalterados (não é
+teste funcional). A fábrica dos seletores e os modelos de objetivos usam o subpath
+leve; a tela carrega o avaliador somente ao testar/simular JavaScript. Preparação e
+falha aparecem como estados próprios, com nova tentativa; nenhum deles vira resultado
+pedagógico. Papéis/autorização/revisões do servidor não foram alterados.
+
+Primeira matriz48678709308: banco/inventário/observador e tipos dos cinco pacotes
+passaram; o teste novo de carregamento falhou porque seu fixture tinha script.js
+com laço mas IR vazia. A regra existente corretamente ignora código gerado quando
+há IR. Fixture corrigido em7c716617db para rawJS e fonte coerentes; nova matriz
+48679589612 APROVADA nos nove jobs,1199 funcionais/27 grupos. Sem alterar o
+avaliador para fazer o teste passar.
+
+Medição48678710656 produziu relatório válido dos bundles antes de a etapa de grafo
+falhar. Modelos de objetivos do Admin:2249819→1953925 bytes; gzip550344→473638;
+Brotli403143→342836 (−14,96%). Gerador/schema/parser ausentes desse consumidor.
+Biblioteca COMPLETA:2929372 bytes, gzip710534/Brotli526888; a extração não elimina
+o custo de executar a nova análise, adia-o para quem a solicita. Não declarar ganho
+de tempo de página ou de verificação a partir desses bytes.
+
+O gate de fronteira anterior usava arestas de fonte do metafile, que no Bun1.3.11
+podem conservar specifiers de fachadas CommonJS removidas. Não reclassificar essas
+arestas como externas para obter verde. Em935a74e868, o gate percorre os CHUNKS
+emitidos e suas dependências estáticas reais, separa importação dinâmica e atribui
+as entradas com bytes emitidos. Controle negativo com o componente anterior deve
+falhar pelo verificador inicial, e a candidata deve manter a importação adiada.
+Qualificação48680066202 confirmou o controle negativo esperado, mas o shell não
+tinha rg para ler seu log; não chegou a executar o controle positivo. Conferência
+por string fixa usa o grep disponível, sem instalar outra dependência. Rodada
+48680704226 APROVADA nos controles negativo e positivo. Metafiles pequenos
+preservados no artefato.
+
+QA adicional em Chromium real: componente e avaliador reais compilados, sem mock
+do julgamento. Atrasar o chunk e testar mesma parte, projeto substituído, parte
+trocada e componente desmontado; zero chamadas pagas nos critérios estruturais,
+sem mutação dos modelos e sem resultado tardio do contexto anterior. Rodada
+48680066371 APROVADA nas quatro condições. O endereço do chunk é relativo à saída do compilador,
+ajustado na revisão935a74e868; não é uma mudança de comportamento do produto.
+Limite explícito: falha/retry de chunk precisa também do aceite com o loader Next
+efetivamente publicado. Bun/Chromium prova a fronteira e o ciclo, não aquele loader
+nem a latência integral. Nenhuma integração ou implantação deste incremento.
+
+Recibos do Chromium da fonte `935a74e868578cf40a45c1fc0179d61b4ac3f552`
+conferidos em output/objectives-deferred-authoring-20261210/browser-935a74e868:
+quatro combinações exatas (same/workspace/section/unmount), uma requisição do
+avaliador por ação, zero requisições de execução, originais inalterados e zero
+pageerrors. Artefato527 bytes, ZIP GitHub
+`sha256:6356e16eaa49bc9bacb90307ef948c098baf7b9f7ca83213aa4e1cb8623757a0`.
+Código de produto da matriz7c716617db e do browser935a74e868 é o mesmo; os commits
+intermediários alteram exclusivamente os scripts de QA. Perfil3e421b3f… permanece
+válido na matriz. Imagem e4b7b3fd22 segue como prova da distribuição de runtime;
+este lote não mudou os arquivos executáveis dessa distribuição, nem a regenerou.
+
+**Aceite da fronteira emitida:**
+[48680704226](https://github.com/informach/sistema-zero/actions/runs/48680704226),
+fonte `8a248791a1e3665a7c1548bb832f62e86a1c9371`, APROVADO. Controle anterior
+recusado pelo motivo exato, candidata com446 entradas em quatro chunks iniciais;
+zero entradas emitidas de parser Babel, gerador, schema IR e verificador nesses
+chunks. objectives-test está no chunk adiado, conservando o avaliador completo.
+As medidas/hashes da biblioteca e dos modelos são idênticas às da fonte346731c251:
+apenas QA mudou desde a implementação. Recibo/grafos149559 bytes ZIP GitHub,
+`sha256:d58d8bdcdfeb19312f81db680a76357226ef3492cad713bd0dce91fef4c55eba`.
+Artefatos pequenos conferidos em output/objectives-deferred-authoring-20261210.
+
+Este incremento de fronteira está qualificado isoladamente. Não é aceite de página
+Next, latência pública ou do motor semântico inteiro. Sem implantação, migração,
+alteração de catálogo/projetos/progresso e sem integração externa da branch. Próxima
+entrega continua sendo julgamento/consumidores com identidade autorizada de família
+e escola, seguido da migração protegida, orçamento integral e reconciliação final
+com as frentes. Não voltar a ampliar bibliotecas sem um critério/destino concreto.

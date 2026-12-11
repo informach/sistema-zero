@@ -1669,3 +1669,75 @@ Relatório e dois metafiles remotos:43193 bytes ZIP;
 Próxima prova: imports reais das telas/consumidores e fronteira de carregamento,
 seguida do aceite funcional e de latência. Não substituir o verificador por uma
 variante simplificada para reduzir o diagnóstico.
+
+## Carregamento da autoria sob demanda — 10/12
+
+Mudança de fronteira, sem reduzir o verificador: modelo de autoria em
+projectCheckModel, fachada atual reexportada; leitores privados e transporte em
+objective-projects, relatório completo carregado ao testar/simular. A API síncrona
+do servidor permanece. Gerador e validação IR continuam disponíveis para executar
+os testes, inclusive projetos sem script capturado. Um único modelo/avaliador.
+
+Oportunidade medida: gerador/schema eram os dois maiores acréscimos de bytes. Impacto4,
+confiança5, esforço2:score10. Ordenação, desempate, valores numéricos e aleatoriedade
+do modelo/relatórios/transporte preservados; as mesmas funções foram movidas.
+Comparação textual (desconta somente indentação/linhas vazias) registrada em
+output/objectives-deferred-authoring-20261210/extraction-integrity.json; não é prova
+funcional. Reversão do incremento de produto:git revert346731c251.
+
+Matriz [48679589612](https://github.com/informach/sistema-zero/actions/runs/48679589612)
+APROVADA, fonte `7c716617db1123c63e9338d2b94efcbe1e43fb08`:1199 funcionais/27 grupos,
+cinco PostgreSQL, três testes de inventário, dez externos do observador/navegador/ciclo,
+tipos Core/Studio/Members/Admin/runtime e runtime.test; perfil3e421b3f… válido.
+As suites novas exercitam também modelos, seletor/padrões e o carregamento do relatório.
+Fixture novo corrigido para IR/rawJS e script coerentes; o avaliador não foi alterado
+para contar script gerado como código adicional da criança.
+
+Medições da fonte346731c251 em48678710656 (relatório de bundles aprovado antes da
+falha do gate separado de grafo); mesmos resultados executáveis na fonte935a74e868:
+
+| Consumidor real de modelos do Admin | Staging conciliada | Candidata | Diferença |
+|---|---:|---:|---:|
+| Minificado, bytes |2249819|1953925|−295894|
+| gzip, bytes |550344|473638|−76706|
+| Brotli, bytes |403143|342836|−60307 (−14,96%)|
+
+Gerador JS, schema IR e parser Babel ausentes desse consumidor, conferidos no metafile.
+O bundle da biblioteca COMPLETA continua2929372 bytes/gzip710534/Brotli526888.
+Não afirmar que o custo da nova análise sumiu: ele foi adiado nos consumidores que
+ainda não pediram análise. O custo incremental da biblioteca completa permanece.
+Esses tamanhos não são a espera do aluno ou o bundle final de uma página Next.
+
+Chromium real [48680066371](https://github.com/informach/sistema-zero/actions/runs/48680066371),
+fonte `935a74e868578cf40a45c1fc0179d61b4ac3f552`, APROVADO:
+
+- Abrir os controles não pede o chunk do avaliador. Testar pede exatamente uma vez.
+- Com chunk atrasado, a mesma parte usa o avaliador real e cumpre o objetivo esperado.
+- Trocar projeto/parte antes da resposta usa o contexto novo, sem reaproveitar aprovação.
+- Desmontar o componente durante a espera não gera atualização tardia ou erro de página.
+- Nas quatro condições, zero requisições de execução paga e originais inalterados.
+
+Sem mock do avaliador. O arquivo virtual do QA só monta o componente e controla os
+fixtures; o código de produto não recebe métodos de teste. Os quatro recibos foram
+conferidos, artefato527 bytes, ZIP GitHub
+`sha256:6356e16eaa49bc9bacb90307ef948c098baf7b9f7ca83213aa4e1cb8623757a0`.
+
+Gate final do grafo48680704226 APROVADO. O gate usa os CHUNKS emitidos:
+no Bun1.3.11 as arestas de fonte podem apontar fachadas CommonJS que foram removidas.
+Não ignorar aresta desconhecida como externa. O controle negativo do componente
+antigo já apontou Babel/verificador no carregamento inicial; a rodada anterior parou
+porque rg não existia no runner. O shell passa a usar grep para a string exata de erro.
+
+Recibo da fonte `8a248791a1e3665a7c1548bb832f62e86a1c9371`:446 entradas em quatro
+chunks iniciais, nenhum byte emitido de Babel/gerador/schema IR/verificador neles;
+relatório completo em chunk adiado. Fonte anterior recusada pelo motivo exato.
+Relatório final mantém os mesmos bytes e SHA256 dos bundles da implementação346731c251;
+somente QA mudou. Artefato149559 bytes ZIP GitHub,
+`sha256:d58d8bdcdfeb19312f81db680a76357226ef3492cad713bd0dce91fef4c55eba`.
+Conferido em output/objectives-deferred-authoring-20261210/measurement-8a248791a1.
+
+**Limites:** build Bun e Chromium não qualificam o loader Next publicado ou falha/retry
+de chunk nessa distribuição. Esse aceite fica no gate final de integração. Não há
+benchmark integral novo nem ganho temporal público demonstrado. A meta15s3D permanece
+aberta. Testes/builds/browser somente no GitHub; localmente só edição, leitura pequena
+de recibos, Git e Biome. Sem staging/produção, migração ou alteração de projetos/alunos.
