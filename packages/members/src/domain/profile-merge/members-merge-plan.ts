@@ -238,6 +238,8 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'learning_conversations', owner: 'subject' },
   { table: 'zappy_conversations', owner: 'user_only' },
   { table: 'help_requests', owner: 'profile' },
+  // Os pedidos do Mural do Explorador ficam com as criações antigas de que falam (em S).
+  { table: 'mural_requests', owner: 'profile' },
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },

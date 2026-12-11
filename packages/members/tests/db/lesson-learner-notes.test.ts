@@ -141,6 +141,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('os registros da aula no Postgres', ()
         sql`insert into members.lesson_learner_notes (id, profile_id, lesson_id, section_id, kind, text, created_at, updated_at)
           values (${randomUUID()}, ${perfil}, ${aula}, ${values.sectionId}, ${values.kind}, ${values.text}, now(), now())`,
       )
+    // `execute` devolve a consulta (thenable), e o `rejects` pede uma Promise de verdade.
     for (const values of [
       { kind: 'previsao', sectionId: null, text: 'Sem parte' },
       { kind: 'reflexao', sectionId: parte, text: 'Com parte' },
@@ -148,6 +149,6 @@ describe.skipIf(!accessRightsDatabaseUrl)('os registros da aula no Postgres', ()
       { kind: 'reflexao', sectionId: null, text: '' },
       { kind: 'reflexao', sectionId: null, text: 'x'.repeat(281) },
     ])
-      await expect(insert(values)).rejects.toThrow()
+      await expect(Promise.resolve().then(() => insert(values))).rejects.toThrow()
   })
 })

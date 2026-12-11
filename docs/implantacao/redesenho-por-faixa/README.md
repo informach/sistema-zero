@@ -97,7 +97,28 @@ cai na voz do navegador. Para a plataforma inteira:
 - Sem o MP3 (gerando ou fora do ar), o botão espera a geração; se falhar, cai na voz do navegador
   como hoje, para não deixar a criança sem a leitura.
 
-## Pendências de antes (continuam)
+## Feito depois (11/12/2026, tarde)
+
+- R2 galerias das quatro ferramentas por faixa (`ui/creator-gallery-band.tsx`, Estúdio, Pinta, Molda,
+  Pensa); na Faísca as ações ficam à vista (o menu no cartão foi recusado por ela).
+- R3b a voz do Zappy no "Ouvir" da plataforma (`POST /api/voz-zappy/falas`, sem o nome da criança,
+  cache no R2 com a key do admin, cota em memória); ver `docs/voz-do-zappy.md`.
+- Registros da criança na conta (members 0320 `lesson_learner_notes`): a previsão e o "o que aprendi"
+  do Construtor, o "Conte o que você mudou" do Explorador, e o cartão "O que contou nas aulas" no
+  Família.
+- Pinta/Molda: letras e números no mapa e no chão, "Onde está" do Explorador, giro de 45°, Partes do
+  Pinta só quando abertas. Estúdio: a dica fixa do Zappy no Explorador.
+
+## Ainda falta
+
+- Explorador: Mural em grade com "Mostrar uma criação" e o pedido ao adulto (aprovação no Família);
+  motor da Cena Viva (bloco aceso, "vez N de M", número das estrelas, Começo, "Uma mudança, um
+  teste", versões); a cena da Cena Viva no bloco de previsão.
+- Construtor: publicado e imagem exportada no acervo; versões dentro do projeto de blocos; marca
+  "veio do Zappy" no bloco; origem estruturada no post e primeiro comentário no cartão do Mural;
+  valores reais ("aconteceu") na verificação.
+
+## Pendências de antes (lista original)
 
 - Explorador: reflexão da aula na conta (L4), Mural com o pedido aos pais (L6), motor da Cena Viva
   (bloco aceso, "vez N de M", estrelas, Começo, "Uma mudança, um teste"), dica fixa do Zappy no

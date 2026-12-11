@@ -42,6 +42,7 @@ import type { RatingViewer } from '@/components/kids/course-rating-flow'
 import {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
+  ExploradorConte,
   ExploradorPlano,
   planoDaParte,
 } from '@/components/kids/explorador/explorador-aula'
@@ -64,6 +65,7 @@ import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
+import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
 import { apiSend } from '@/lib/api'
 import { bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
@@ -228,6 +230,13 @@ function ResumedLessonPlayer({
   // O Inventor (pranchas P5 a P7 da proposta dele): a investigação em quatro passos no lugar do
   // plano e da previsão, a faixa que fala da hipótese e o fim com os testes do diário.
   const inventor = visual === 'inventor'
+  // O que a criança contou nesta aula (a previsão de cada parte, o "aprendi" e a reflexão), lido da
+  // conta ao abrir (11/12/2026). O Inventor guarda o diário e o "aprendi" dele no aparelho.
+  const registrosDaAula = useRegistrosDaAula(
+    lesson.id,
+    viewerId,
+    explorador || (construtor && !inventor),
+  )
   const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
   // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
   const aoPrever = useCallback(
@@ -415,15 +424,19 @@ function ResumedLessonPlayer({
         })
       : []
   const chavePrevisao = construtor ? chaveDaPrevisao(viewerId, lesson.id, parteAtual?.id) : null
-  // A previsão volta na lista de casos: lida do aparelho quando a verificação chega.
+  // A previsão da parte guardada na conta; sem ela, a que ficou no aparelho numa falha.
+  const previsaoNaConta = parteAtual?.id
+    ? registrosDaAula.textoDe('previsao', parteAtual.id.toLowerCase())
+    : ''
+  // A previsão volta na lista de casos quando a verificação chega.
   const previsaoGuardada = useMemo(() => {
     if (!chavePrevisao || !ultimaVerificacao) return ''
     try {
-      return window.localStorage.getItem(chavePrevisao) ?? ''
+      return window.localStorage.getItem(chavePrevisao) || previsaoNaConta
     } catch {
-      return ''
+      return previsaoNaConta
     }
-  }, [chavePrevisao, ultimaVerificacao])
+  }, [chavePrevisao, ultimaVerificacao, previsaoNaConta])
   // Trocar de parte começa a lista de casos de novo.
   const parteAtualId = parteAtual?.id
   // biome-ignore lint/correctness/useExhaustiveDependencies: só a troca de parte limpa a lista
@@ -501,6 +514,10 @@ function ResumedLessonPlayer({
                 <ConstrutorPrevisao
                   key={chavePrevisao ?? 'sem-parte'}
                   chave={chavePrevisao}
+                  lessonId={lesson.id}
+                  sectionId={parteAtual?.id}
+                  inicial={previsaoNaConta}
+                  aoGuardar={registrosDaAula.guardado}
                   viewerId={viewerId}
                   contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
                   voz={voiceInput}
@@ -596,11 +613,23 @@ function ResumedLessonPlayer({
             ) : construtor ? (
               <ConstrutorAprendi
                 chave={viewerId ? `sz:aprendi:${viewerId}:${lesson.id}` : null}
+                lessonId={lesson.id}
+                inicial={registrosDaAula.textoDe('aprendi', null)}
+                aoGuardar={registrosDaAula.guardado}
                 viewerId={viewerId}
                 contexto={lesson.title}
                 voz={voiceInput}
               />
-            ) : undefined
+            ) : (
+              <ExploradorConte
+                lessonId={lesson.id}
+                inicial={registrosDaAula.textoDe('reflexao', null)}
+                aoGuardar={registrosDaAula.guardado}
+                viewerId={viewerId}
+                contexto={lesson.title}
+                voz={voiceInput}
+              />
+            )
           }
           previsoes={
             Object.keys(previsoes).length

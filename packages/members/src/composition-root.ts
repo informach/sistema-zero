@@ -87,6 +87,7 @@ import { GetGuardianCourseProgressService } from './application/guardians/get-gu
 import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
 import { GetGuardianLessonNotesService } from './application/guardians/get-guardian-lesson-notes.service'
+import { PedidosMuralDoResponsavelService } from './application/guardians/pedidos-mural-do-responsavel.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
 import { LearningJourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
@@ -118,6 +119,7 @@ import { LivePublicationService } from './application/live/live-publication.serv
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
 import { LiveTeacherNotesService } from './application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
+import { PedidosMuralService } from './application/mural/pedidos-mural.service'
 import { ParentControlsService } from './application/parent-controls/parent-controls.service'
 import { AuthorizeParentReportAcceptanceService } from './application/parent-report/authorize-parent-report-acceptance.service'
 import { ParentReportSnapshotReader } from './application/parent-report/parent-report-snapshot.reader'
@@ -297,6 +299,7 @@ import { DrizzleLiveWorkspaceRepository } from './infrastructure/persistence/dri
 import { DrizzleMoradaHouseRepository } from './infrastructure/persistence/drizzle/morada-house.repository'
 import { DrizzleParentReportRepository } from './infrastructure/persistence/drizzle/parent-report.repository'
 import { DrizzleParentReportFactsReader } from './infrastructure/persistence/drizzle/parent-report-facts.reader'
+import { DrizzlePedidoMuralRepository } from './infrastructure/persistence/drizzle/pedido-mural.repository'
 import { DrizzlePensaBoardRepository } from './infrastructure/persistence/drizzle/pensa-board.repository'
 import { DrizzlePensaCheckpointsRepository } from './infrastructure/persistence/drizzle/pensa-checkpoints.repository'
 import { DrizzlePensaFunnelRepository } from './infrastructure/persistence/drizzle/pensa-funnel.repository'
@@ -1158,6 +1161,8 @@ export async function createApplication(env: Env): Promise<Application> {
     notes: lessonLearnerNotes,
     clock,
   })
+  // Mural do Explorador (11/12/2026): a criança pede para mostrar um jogo; o responsável decide.
+  const pedidosMural = new DrizzlePedidoMuralRepository(db)
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2014,6 +2019,15 @@ export async function createApplication(env: Env): Promise<Application> {
       dashboard: guardianDashboard,
       games: guardianGames,
       lessonNotes: guardianLessonNotes,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    muralPedidos: {
+      service: new PedidosMuralService({ pedidos: pedidosMural, clock }),
+      responsavel: new PedidosMuralDoResponsavelService({
+        authority: guardianAuthority,
+        pedidos: pedidosMural,
+        clock,
+      }),
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),

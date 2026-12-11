@@ -10,6 +10,7 @@ import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent
 import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
 import { createParentLearnerRemovalRoutes } from '@sistemazero/member-shell/routes/parent-learner-removal'
 import { createParentLessonNotesRoutes } from '@sistemazero/member-shell/routes/parent-lesson-notes'
+import { createParentMuralPedidosRoutes } from '@sistemazero/member-shell/routes/parent-mural-pedidos'
 import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
 import { shell } from './shell-context'
 
@@ -51,6 +52,11 @@ export const parentDashboard = createParentDashboardRoutes(
 export const parentGames = createParentGamesRoutes(shell.session, shell.gateway.gatewayFetch)
 /** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
 export const parentLessonNotes = createParentLessonNotesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Os pedidos do Mural do Explorador: o responsável vê os que esperam e aprova ou recusa. */
+export const parentMuralPedidos = createParentMuralPedidosRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )

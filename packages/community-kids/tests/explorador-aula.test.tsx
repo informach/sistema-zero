@@ -1,13 +1,19 @@
-import { afterEach, expect, test } from 'bun:test'
-import { cleanup, render } from '@testing-library/react'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
+  ExploradorConte,
   ExploradorPlano,
   planoDaParte,
 } from '../src/components/kids/explorador/explorador-aula'
 
-afterEach(cleanup)
+const originalFetch = globalThis.fetch
+beforeEach(() => window.localStorage.clear())
+afterEach(() => {
+  cleanup()
+  globalThis.fetch = originalFetch
+})
 
 const objetivos = [
   { id: 'o1', label: 'Troque os 3 blocos por um Repetir' },
@@ -82,4 +88,83 @@ test('fim: XP, moedas, previsões e o Continuar para a próxima aula', () => {
   expect(view.getByRole('link', { name: 'Continuar' }).getAttribute('href')).toBe(
     '/cursos/c/aulas/2',
   )
+})
+
+const AULA = '33333333-3333-4333-8333-333333333333'
+const ganhos = {
+  xpAwarded: 40,
+  totalXp: 380,
+  streak: { current: 5, best: 5, extended: true },
+  badgesUnlocked: [],
+  unitCompleted: false,
+  coinsAwarded: 20,
+}
+
+test('fim: o "Conte o que você mudou" vai para a conta como a reflexão da aula', async () => {
+  const corpos: unknown[] = []
+  globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body))
+    corpos.push(body)
+    return Response.json({
+      note: { ...body, updatedAt: '2026-12-11T12:00:00.000Z' },
+    })
+  }) as unknown as typeof fetch
+  const view = render(
+    <ExploradorAulaConcluida
+      ganhos={ganhos}
+      previsoes={null}
+      proximaHref={null}
+      cursoHref="/cursos/c"
+      conte={<ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />}
+      onFechar={() => {}}
+    />,
+  )
+  const botao = view.getByRole('button', { name: 'Guardar' }) as HTMLButtonElement
+  expect(botao.disabled).toBe(true)
+  fireEvent.change(view.getByLabelText('Conte o que você mudou'), {
+    target: { value: 'Troquei o 3 por 5 e o gato andou mais.' },
+  })
+  fireEvent.click(botao)
+  await waitFor(() => expect(view.getByRole('status').textContent).toBe('Guardado.'))
+  expect(corpos).toEqual([
+    {
+      kind: 'reflexao',
+      sectionId: null,
+      text: 'Troquei o 3 por 5 e o gato andou mais.',
+      spoken: false,
+    },
+  ])
+})
+
+test('o "Conte o que você mudou": sem a conta, fica no aparelho e a tela diz', async () => {
+  globalThis.fetch = (async () => new Response('{}', { status: 503 })) as unknown as typeof fetch
+  const view = render(<ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />)
+  fireEvent.change(view.getByLabelText('Conte o que você mudou'), {
+    target: { value: 'Mudei a cor.' },
+  })
+  fireEvent.click(view.getByRole('button', { name: 'Guardar' }))
+  await waitFor(() =>
+    expect(view.getByRole('status').textContent).toContain('Ficou neste aparelho'),
+  )
+  expect(window.localStorage.getItem(`sz:reflexao:v:${AULA}`)).toBe('Mudei a cor.')
+})
+
+test('o "Conte o que você mudou" mostra o que já está na conta; sem perfil, não aparece', () => {
+  const view = render(
+    <ExploradorConte
+      lessonId={AULA}
+      viewerId="v"
+      contexto="Aula"
+      voz={false}
+      inicial="Já contei."
+    />,
+  )
+  expect((view.getByLabelText('Conte o que você mudou') as HTMLTextAreaElement).value).toBe(
+    'Já contei.',
+  )
+  cleanup()
+  const semPerfil = render(
+    <ExploradorConte lessonId={AULA} viewerId={null} contexto="Aula" voz={false} />,
+  )
+  expect(semPerfil.queryByLabelText('Conte o que você mudou') === null).toBe(true)
 })

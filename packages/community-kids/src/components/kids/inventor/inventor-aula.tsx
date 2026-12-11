@@ -16,7 +16,6 @@ import {
   ROTULOS,
   type Rotulo,
 } from '@/lib/diario-de-testes'
-import { useTextoNoAparelho } from '../construtor/construtor-aula'
 
 /**
  * A aula do Inventor (11–12 anos, proposta visual de 11/12/2026, pranchas P5 a P7). No lugar do
@@ -32,6 +31,45 @@ import { useTextoNoAparelho } from '../construtor/construtor-aula'
  * aparelho (`lib/diario-de-testes.ts`) com o resultado: confirmada quando todos os casos batem,
  * "ainda não" quando algum falha. O Início mostra a hipótese em aberto.
  */
+
+/**
+ * Um texto da criança guardado NESTE aparelho (o "aprendi" do Inventor), pela chave do perfil e
+ * da aula. O Construtor passou a gravar o dele na conta; o do Inventor fica aqui até ganhar os
+ * tipos próprios na conta (ver o README da implantação).
+ */
+function useTextoNoAparelho(chave: string | null) {
+  const [texto, setTexto] = useState('')
+  const [guardado, setGuardado] = useState(false)
+  useEffect(() => {
+    setGuardado(false)
+    if (!chave) return setTexto('')
+    try {
+      const salvo = window.localStorage.getItem(chave) ?? ''
+      setTexto(salvo)
+      setGuardado(salvo.length > 0)
+    } catch {
+      setTexto('')
+    }
+  }, [chave])
+  return {
+    texto,
+    guardado,
+    mudar(valor: string) {
+      setTexto(valor.slice(0, CAMPO_MAX))
+      setGuardado(false)
+    },
+    guardar() {
+      if (!chave) return
+      try {
+        if (texto.trim()) window.localStorage.setItem(chave, texto.trim())
+        else window.localStorage.removeItem(chave)
+        setGuardado(texto.trim().length > 0)
+      } catch {
+        setGuardado(false)
+      }
+    },
+  }
+}
 
 /** O prefixo das entradas de uma parte da aula no diário. */
 export function idDaInvestigacao(lessonId: string, sectionId: string | null | undefined) {

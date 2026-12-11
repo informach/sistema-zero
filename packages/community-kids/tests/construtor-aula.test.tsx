@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { cleanup, fireEvent, render } from '@testing-library/react'
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import {
   ConstrutorAprendi,
   ConstrutorListaDeCasos,
@@ -14,8 +14,41 @@ import {
   ExploradorAulaTopo,
 } from '../src/components/kids/explorador/explorador-aula'
 
+const originalFetch = globalThis.fetch
 beforeEach(() => window.localStorage.clear())
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  globalThis.fetch = originalFetch
+})
+
+const AULA = '33333333-3333-4333-8333-333333333333'
+const PARTE = '44444444-4444-4444-8444-444444444444'
+type Chamada = { url: string; method: string; viewer: string | null; body: unknown }
+/** O servidor da aula: devolve o registro como ficou (ou falha, para a reserva do aparelho). */
+function servidor(falha = false) {
+  const chamadas: Chamada[] = []
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const body = init?.body ? JSON.parse(String(init.body)) : null
+    chamadas.push({
+      url: String(input),
+      method: init?.method ?? 'GET',
+      viewer: new Headers(init?.headers).get('x-sz-viewer'),
+      body,
+    })
+    if (falha)
+      return new Response(JSON.stringify({ error: { code: 'UPSTREAM_ERROR' } }), { status: 502 })
+    return Response.json({
+      note: {
+        kind: body.kind,
+        sectionId: body.sectionId,
+        text: body.text,
+        spoken: body.spoken,
+        updatedAt: '2026-12-11T12:00:00.000Z',
+      },
+    })
+  }) as unknown as typeof fetch
+  return chamadas
+}
 
 const verificacao = (passou: boolean) => ({
   passed: passou,
@@ -49,19 +82,83 @@ test('o plano em três colunas: A fazer, Fazendo e Feito', () => {
   )
 })
 
-test('a previsão fica guardada no aparelho, por perfil, aula e parte', () => {
-  const chave = chaveDaPrevisao('v', 'aula-1', 'parte-2')
-  expect(chave).toBe('sz:previsao:v:aula-1:parte-2')
-  expect(chaveDaPrevisao(null, 'aula-1', 'parte-2')).toBeNull()
-  const view = render(<ConstrutorPrevisao chave={chave} viewerId="v" contexto="Aula" voz={false} />)
+test('a previsão vai para a conta; "Guardada" só depois da resposta', async () => {
+  const chamadas = servidor()
+  const chave = chaveDaPrevisao('v', AULA, PARTE)
+  expect(chave).toBe(`sz:previsao:v:${AULA}:${PARTE}`)
+  expect(chaveDaPrevisao(null, AULA, PARTE)).toBeNull()
+  const guardadas: string[] = []
+  const view = render(
+    <ConstrutorPrevisao
+      chave={chave}
+      lessonId={AULA}
+      sectionId={PARTE}
+      viewerId="v"
+      contexto="Aula"
+      voz={false}
+      aoGuardar={(nota) => guardadas.push(nota.text)}
+    />,
+  )
   fireEvent.change(view.getByLabelText('O que vai acontecer quando você rodar o jogo?'), {
     target: { value: 'A porta continua fechada.' },
   })
   fireEvent.click(view.getByRole('button', { name: 'Guardar previsão' }))
-  expect(window.localStorage.getItem('sz:previsao:v:aula-1:parte-2')).toBe(
-    'A porta continua fechada.',
+  await waitFor(() => expect(guardadas).toEqual(['A porta continua fechada.']))
+  expect(chamadas).toEqual([
+    {
+      url: `/api/members/lessons/${AULA}/learner-notes`,
+      method: 'PUT',
+      viewer: 'v',
+      body: {
+        kind: 'previsao',
+        sectionId: PARTE,
+        text: 'A porta continua fechada.',
+        spoken: false,
+      },
+    },
+  ])
+  expect(view.getByRole('status').textContent).toContain('Previsão guardada')
+  // Na conta, o aparelho não guarda nada.
+  expect(window.localStorage.getItem(`sz:previsao:v:${AULA}:${PARTE}`)).toBeNull()
+})
+
+test('a gravação falhou: fica no aparelho, a tela diz, e a previsão volta ao abrir de novo', async () => {
+  servidor(true)
+  const chave = chaveDaPrevisao('v', AULA, PARTE)
+  const props = { chave, lessonId: AULA, sectionId: PARTE, viewerId: 'v', contexto: 'Aula' }
+  const view = render(<ConstrutorPrevisao {...props} voz={false} />)
+  fireEvent.change(view.getByLabelText('O que vai acontecer quando você rodar o jogo?'), {
+    target: { value: 'A porta abre.' },
+  })
+  fireEvent.click(view.getByRole('button', { name: 'Guardar previsão' }))
+  await waitFor(() =>
+    expect(view.getByRole('status').textContent).toContain('Ficou neste aparelho'),
   )
-  expect(view.getByRole('status').textContent).toContain('Guardada neste aparelho')
+  expect(view.queryByText(/Previsão guardada/) === null).toBe(true)
+  expect(window.localStorage.getItem(`sz:previsao:v:${AULA}:${PARTE}`)).toBe('A porta abre.')
+  cleanup()
+  const reaberta = render(<ConstrutorPrevisao {...props} voz={false} inicial="Da conta" />)
+  const caixa = reaberta.getByLabelText('O que vai acontecer quando você rodar o jogo?')
+  // O que ficou no aparelho é mais novo que o da conta.
+  expect((caixa as HTMLTextAreaElement).value).toBe('A porta abre.')
+})
+
+test('a previsão já guardada na conta aparece ao abrir a parte', () => {
+  servidor()
+  const view = render(
+    <ConstrutorPrevisao
+      chave={chaveDaPrevisao('v', AULA, PARTE)}
+      lessonId={AULA}
+      sectionId={PARTE}
+      viewerId="v"
+      contexto="Aula"
+      voz={false}
+      inicial="A porta continua fechada."
+    />,
+  )
+  const caixa = view.getByLabelText('O que vai acontecer quando você rodar o jogo?')
+  expect((caixa as HTMLTextAreaElement).value).toBe('A porta continua fechada.')
+  expect(view.getByRole('status').textContent).toContain('Previsão guardada')
 })
 
 test('a lista de casos: os obrigatórios, se aconteceram, a previsão e o caso que não bateu', () => {
@@ -101,7 +198,8 @@ test('o topo do Construtor tem o nome da aula; sem o pedido de ajuda na tela, le
   expect(view.getByRole('link', { name: /Como fazer/ }).getAttribute('href')).toBe('/como-fazer')
 })
 
-test('o fim da aula do Construtor: casos testados, sequência e o que aprendeu', () => {
+test('o fim da aula do Construtor: casos testados, sequência e o que aprendeu', async () => {
+  const chamadas = servidor()
   const view = render(
     <ExploradorAulaConcluida
       ganhos={{
@@ -118,7 +216,13 @@ test('o fim da aula do Construtor: casos testados, sequência e o que aprendeu',
       proximaHref="/cursos/c/aulas/3"
       cursoHref="/cursos/c"
       conte={
-        <ConstrutorAprendi chave="sz:aprendi:v:aula" viewerId="v" contexto="Aula" voz={false} />
+        <ConstrutorAprendi
+          chave={`sz:aprendi:v:${AULA}`}
+          lessonId={AULA}
+          viewerId="v"
+          contexto="Aula"
+          voz={false}
+        />
       }
       onFechar={() => {}}
     />,
@@ -129,7 +233,14 @@ test('o fim da aula do Construtor: casos testados, sequência e o que aprendeu',
     target: { value: 'Usar "e" quando as duas coisas precisam valer.' },
   })
   fireEvent.click(view.getByRole('button', { name: 'Guardar' }))
-  expect(window.localStorage.getItem('sz:aprendi:v:aula')).toBe(
-    'Usar "e" quando as duas coisas precisam valer.',
-  )
+  await waitFor(() => expect(view.getByRole('status').textContent).toBe('Guardado.'))
+  expect(chamadas.map((chamada) => chamada.body)).toEqual([
+    {
+      kind: 'aprendi',
+      sectionId: null,
+      text: 'Usar "e" quando as duas coisas precisam valer.',
+      spoken: false,
+    },
+  ])
+  expect(window.localStorage.getItem(`sz:aprendi:v:${AULA}`)).toBeNull()
 })
