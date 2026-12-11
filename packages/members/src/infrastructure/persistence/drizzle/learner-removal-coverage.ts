@@ -106,6 +106,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   help_requests: deleted,
   help_routes: deleted,
   help_route_events: deleted,
+  // O que a criança escreveu ou falou na aula (a reflexão, a previsão e o "aprendi", 11/12/2026).
+  lesson_learner_notes: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth
