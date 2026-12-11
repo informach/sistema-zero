@@ -1,0 +1,40 @@
+{
+  "kind": "voice-playback-extraction-source-and-directed-test-proof",
+  "capturedAt": "2026-12-11T03:31:31.791Z",
+  "scope": "Implementation equivalence and small browser-module boundary; not Next production latency qualification.",
+  "pureBlockBytes": 7807,
+  "pureBlockSha256Before": "895b025bbf2b40ef6fbd08bcd8b56e9aadf33ab077c9257f38fe3392a98ac730",
+  "pureBlockSha256After": "895b025bbf2b40ef6fbd08bcd8b56e9aadf33ab077c9257f38fe3392a98ac730",
+  "clientChange": "Import subpath only in ZappyOuvirButton and useSceneVoice; hook, handlers and synchronous media gesture unchanged.",
+  "browserBoundary": {
+    "redBytes": 232056,
+    "greenBytes": 1286,
+    "budgetBytes": 16384,
+    "target": "Bun browser bundle of actual playback imports, not Next route"
+  },
+  "directedTests": {
+    "core": {
+      "pass": 37,
+      "fail": 0,
+      "assertions": 80
+    },
+    "mediaFocus": {
+      "pass": 6,
+      "fail": 0,
+      "assertions": 26
+    },
+    "voicePlayer": {
+      "pass": 5,
+      "fail": 0,
+      "assertions": 14
+    }
+  },
+  "legacyExports": "Same ESM bindings reexported; authoring scene functions remain in legacy module.",
+  "status": "Source equivalence, directed tests, Next graph and matched remeasure verified; complete CI and canonical deploy pending.",
+  "nextVerification": {
+    "run": 48707867488,
+    "result": "success",
+    "graph": "voice-next-profile-proof.json",
+    "matchedTiming": "voice-fixed-summary.json"
+  }
+}

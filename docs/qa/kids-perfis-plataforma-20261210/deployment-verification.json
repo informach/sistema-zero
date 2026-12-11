@@ -1,0 +1,120 @@
+{
+  "kind": "staging-published-version-and-retirement",
+  "capturedAt": "2026-12-11 00:48:20 UTC",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "workflow": {
+    "id": 48669828649,
+    "attempt": 2,
+    "status": "completed",
+    "conclusion": "success",
+    "successfulJobs": 32
+  },
+  "services": [
+    {
+      "name": "kids",
+      "deployments": [
+        {
+          "id": "03e0b0d5-7477-4a29-978c-fd89eba88576",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "fe88e4d5-e072-47a9-a300-27ee75d2e99d",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "deployments": [
+        {
+          "id": "64c842d1-7261-4830-8dc3-9e4f6cef2f2a",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "b76b00a4-cec8-40a8-808f-004fa5a9363c",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "deployments": [
+        {
+          "id": "8e66fe2b-3b97-4767-9669-c1919fb07cb6",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "d15cf361-f6b5-4e3f-bb6d-961f59cc6d6e",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "hub",
+      "deployments": [
+        {
+          "id": "018b4dc4-d1b4-419b-9fd2-8355f9729296",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "2eb4a9d2-ed85-4bb2-9d6b-af2df44e2d5c",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "gateway",
+      "deployments": [
+        {
+          "id": "9be75dd1-79e6-407f-a5be-5bdb43ba7a7a",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "ff797617-2277-42ab-baf8-8d780a65f401",
+          "status": "REMOVED",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        }
+      ]
+    },
+    {
+      "name": "familia",
+      "deployments": [
+        {
+          "id": "c6c1ae60-9ace-4d1d-9d5b-bb38fae8aa74",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "d714bdf6-3456-4aba-bf95-a42e18c5b8ef",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "deployments": [
+        {
+          "id": "6df9a78c-8856-49fa-88da-65282940fa54",
+          "status": "SUCCESS",
+          "sha": "a61e0cc88e202713382f2b419b3cd511c374cf3a"
+        },
+        {
+          "id": "75f89f62-5fb2-4775-9e08-42aaca0ef973",
+          "status": "REMOVED",
+          "sha": "3adf1b9eb6edae1fc435754bf6518530100a6c7c"
+        }
+      ]
+    }
+  ],
+  "scope": "Provider snapshots for the named services. First row is the newest deployment; the immediately preceding deployment is separately checked for retirement. Workflow confirms its whole affected-service wave; retirement claim is limited to these snapshots."
+}

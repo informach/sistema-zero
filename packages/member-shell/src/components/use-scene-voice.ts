@@ -7,7 +7,7 @@ import {
   roteiroDoZappy,
   type SceneVozes,
   textoFalado,
-} from '@sistemazero/core/learning/scene'
+} from '@sistemazero/core/learning/voice'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
