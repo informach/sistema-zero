@@ -208,7 +208,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         now,
         false,
       )
-      if (authority?.guardian.role !== 'principal')
+      if (!authority)
         throw new ForbiddenError('A gestão dos responsáveis não está disponível para esta conta.')
       const guardians = await tx
         .select({

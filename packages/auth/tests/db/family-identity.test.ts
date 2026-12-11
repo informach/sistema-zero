@@ -9213,12 +9213,13 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
-  test('gestão de responsáveis recusa acompanhante invasor e SID encerrada sem revelar outras famílias', async () => {
+  test('gestão de responsáveis recusa falta de permissão, invasor e SID encerrada sem revelar outras famílias', async () => {
     const f = await invitationFixture(),
       stranger = await newUser(),
       service = new GuardianService(repository, () => now)
     await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
-    for (const userId of [f.recipientId, stranger])
+    const restricted = await companion(f.profileId, ['read_progress'])
+    for (const userId of [restricted.userId, stranger])
       expect(
         await rejectionOf(() => service.readManagement(actor(userId), { profileId: f.profileId })),
       ).toBeInstanceOf(ForbiddenError)

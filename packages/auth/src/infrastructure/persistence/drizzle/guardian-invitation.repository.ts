@@ -66,7 +66,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
             false,
             GUARDIAN_INVITATION_MAX_DEPTH - 1,
           )
-          if (authority?.guardian.role !== 'principal') return { outcome: 'not_found' }
+          if (!authority) return { outcome: 'not_found' }
           const actor = authority.guardian
           limitUntil(authority.validUntil)
           const [replay] = await tx
@@ -105,7 +105,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
                 )
                 .limit(1)
             : []
-          // Não permite delegar uma permissão que o principal não tem no estado atual.
+          // A prova nominal atual limita as permissões que qualquer responsável pode delegar.
           if (input.permissions.some((permission) => !actor.permissions.includes(permission)))
             return { outcome: 'conflict' }
           if (input.expiresAt <= now || input.expiresAt.getTime() - now.getTime() > 7 * 86_400_000)
@@ -213,7 +213,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
             now,
             false,
           )
-          if (authority?.guardian.role !== 'principal') return { outcome: 'not_found' }
+          if (!authority) return { outcome: 'not_found' }
           limitUntil(authority.validUntil)
           const [invitation] = await tx
             .select()
@@ -353,7 +353,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
           )
           const issuer = issuerAuthority?.guardian
           if (
-            issuer?.role !== 'principal' ||
+            !issuer ||
             issuer.authorityDecisionRef !== invitation.issuerAuthorityRef ||
             invitation.permissions.some((permission) => !issuer.permissions.includes(permission))
           )

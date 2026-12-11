@@ -294,8 +294,10 @@ Migration `0053_special_scrambler` (gerada; só três tabelas novas, sem índice
   parcial), idempotente por `(issued_by, request_id)` com hash do comando. Só o principal convida,
   com login recente; capacidade de 2 adultos; recusa durante 30 dias depois de uma saída comum.
 - **`family_member_exits`**: saída (`left`) ou retirada pelo principal (`removed`); o principal não
-  sai. A saída encerra `family_members`, as guardas de acompanhante dele nas crianças da família
-  (`revokeGuardianStudyAccess`) e os convites que ele emitiu, na mesma transação. A equipe analisa
+  sai. A saída encerra `family_members` e os convites financeiros que ele emitiu, na mesma
+  transação. A guarda nominal por criança permanece: F17 separa pertença/pagamento e
+  responsabilidade; retirada e saída da guarda usam o protocolo específico de concordância.
+  `endedGuardianships` conserva recibos antigos; novas saídas devolvem `[]`. A equipe analisa
   (`review_reason` death|security|responsibility_change) e só então o prazo de 30 dias deixa de valer.
 - **Aceite**: só a sessão do e-mail convidado, com login recente e os Termos
   (`FAMILY_PARTICIPATION_TERMS_VERSION`); entra em `family_members` com `['manage_family']` (a

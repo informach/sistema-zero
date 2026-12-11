@@ -88,7 +88,7 @@ export function readGuardianInvitationPreview(
             GUARDIAN_INVITATION_MAX_DEPTH - 1,
           )
           if (
-            authority?.guardian.role !== 'principal' ||
+            !authority ||
             authority.guardian.authorityDecisionRef !== invitation.issuerAuthorityRef ||
             invitation.permissions.some(
               (permission) => !authority.guardian.permissions.includes(permission),

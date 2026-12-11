@@ -31,7 +31,6 @@ import type {
 import { activeAccountPredicate, lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { withCurrentFamilyStaffCommand } from './family-membership-staff-command'
-import { revokeGuardianStudyAccess } from './family-study-revocation'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
   adultPublicIdentities,
@@ -40,8 +39,6 @@ import {
   familyAdultInvitations,
   familyMemberExits,
   familyMembers,
-  profileGuardians,
-  profiles,
   users,
 } from './schema'
 
@@ -668,48 +665,10 @@ export class DrizzleFamilyMembershipRepository implements FamilyMembershipReposi
                 eq(familyMembers.userId, input.targetUserId),
               ),
             )
-          // As guardas de ACOMPANHANTE nas crianças desta família terminam junto; a guarda
-          // principal de uma criança não depende da pertença administrativa e fica.
-          const companions = await tx
-            .select({
-              profileId: profileGuardians.profileId,
-              version: profileGuardians.authorizationVersion,
-            })
-            .from(profileGuardians)
-            .where(
-              and(
-                eq(profileGuardians.userId, input.targetUserId),
-                eq(profileGuardians.role, 'companion'),
-                inArray(profileGuardians.state, ['pending', 'active']),
-                inArray(
-                  profileGuardians.profileId,
-                  tx
-                    .select({ id: profiles.id })
-                    .from(profiles)
-                    .where(eq(profiles.familyId, input.familyId)),
-                ),
-              ),
-            )
-            .orderBy(asc(profileGuardians.profileId))
-            .limit(100)
-            .for('update')
-          for (const companion of companions) {
-            await tx
-              .update(profileGuardians)
-              .set({
-                state: 'revoked',
-                endsAt: now,
-                authorizationVersion: companion.version + 1,
-              })
-              .where(
-                and(
-                  eq(profileGuardians.profileId, companion.profileId),
-                  eq(profileGuardians.userId, input.targetUserId),
-                ),
-              )
-            await revokeGuardianStudyAccess(tx, input.targetUserId, companion.profileId, now)
-          }
-          const endedGuardianships = companions.map((row) => row.profileId)
+          // Pertença e pagamento não encerram uma responsabilidade nominal por criança.
+          // A saída/retirada da guarda usa o protocolo específico de concordância.
+          // Recibos anteriores conservam seu histórico no campo compatível.
+          const endedGuardianships: string[] = []
           await tx
             .update(familyAdultInvitations)
             .set({ state: 'withdrawn', version: sql`${familyAdultInvitations.version} + 1` })

@@ -156,7 +156,7 @@ export const FamilyExitCommandSchema = z.strictObject({ requestId: RequestIdSche
 export const FamilyExitResultSchema = z
   .strictObject({
     exitId: IdentityUuidSchema,
-    /** Crianças cuja guarda de acompanhante terminou junto com a saída. */
+    /** Histórico dos recibos antigos; novas saídas financeiras preservam a guarda e devolvem []. */
     endedGuardianships: z.array(IdentityUuidSchema).max(100).readonly(),
   })
   .readonly()

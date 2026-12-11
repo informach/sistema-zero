@@ -486,7 +486,7 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     ).toEqual([home.profileId])
   })
 
-  test('saída: registra quem saiu e as guardas que terminaram, com espera de 30 dias', async () => {
+  test('saída: registra o vínculo financeiro, conserva a guarda e aplica a espera de 30 dias', async () => {
     const s = stack()
     const principal = await adult('Ana', 'Prado')
     const home = await household(principal.id)
@@ -554,7 +554,7 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
 
     const requestId = randomUUID()
     const exit = await s.membership.leave(partnerSession.actor, home.familyId, { requestId }, true)
-    expect(exit.endedGuardianships).toEqual([home.profileId])
+    expect(exit.endedGuardianships).toEqual([])
     // Repetir o pedido devolve a mesma saída.
     expect(
       await s.membership.leave(partnerSession.actor, home.familyId, { requestId }, true),
@@ -563,9 +563,9 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
       .db.select()
       .from(profileGuardians)
       .where(eq(profileGuardians.userId, partner.id))
-    expect(guardian?.state).toBe('revoked')
-    expect((await s.guardians.listGuardedProfiles(partnerSession.actor)).profiles).toEqual([])
-    // Quem sai conserva a conta: a sessão continua válida, só sem a família.
+    expect(guardian).toMatchObject({ state: 'active', authorizationVersion: 1, endsAt: null })
+    expect((await s.guardians.listGuardedProfiles(partnerSession.actor)).profiles).toHaveLength(1)
+    // Quem sai conserva a conta, a sessão e a guarda nominal, encerrando só a pertença financeira.
     expect(
       (await rejectionOf(() => s.membership.readMembership(partnerSession.actor, home.familyId)))
         .code,
