@@ -1,56 +1,25 @@
 'use client'
 
+import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { Check, ClipboardList, Eye, RotateCcw } from 'lucide-react'
 import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { PassoDoPlano } from '../explorador/explorador-aula'
+import {
+  ContarNoFim,
+  RecadoDoTexto,
+  TEXTO_DA_CRIANCA_MAX,
+  useTextoDaCrianca,
+} from '../texto-da-crianca'
 
-/** O limite de uma previsão ou de um "o que aprendi" escrito pela criança. */
-export const TEXTO_DA_CRIANCA_MAX = 280
+export { TEXTO_DA_CRIANCA_MAX } from '../texto-da-crianca'
 
 /**
- * Um texto da criança guardado NESTE aparelho (a previsão da parte, o "o que aprendi" da aula).
- * A proposta do Construtor (11/12/2026) pede que fiquem com a criança; enquanto não há onde
- * guardar na conta, ficam no navegador, com a chave do perfil, como o rascunho do `PredictionQuiz`.
+ * A chave da previsão da parte NESTE aparelho, por perfil, aula e parte: a reserva quando a
+ * gravação na conta falha (11/12/2026).
  */
-export function useTextoNoAparelho(chave: string | null) {
-  const [texto, setTexto] = useState('')
-  const [guardado, setGuardado] = useState(false)
-  useEffect(() => {
-    setGuardado(false)
-    if (!chave) return setTexto('')
-    try {
-      const salvo = window.localStorage.getItem(chave) ?? ''
-      setTexto(salvo)
-      setGuardado(salvo.length > 0)
-    } catch {
-      setTexto('')
-    }
-  }, [chave])
-  function guardar() {
-    if (!chave) return
-    try {
-      if (texto.trim()) window.localStorage.setItem(chave, texto.trim())
-      else window.localStorage.removeItem(chave)
-      setGuardado(texto.trim().length > 0)
-    } catch {
-      setGuardado(false)
-    }
-  }
-  return {
-    texto,
-    guardado,
-    mudar(valor: string) {
-      setTexto(valor.slice(0, TEXTO_DA_CRIANCA_MAX))
-      setGuardado(false)
-    },
-    guardar,
-  }
-}
-
-/** A chave da previsão da parte, por perfil, aula e parte. */
 export function chaveDaPrevisao(
   viewerId: string | null,
   lessonId: string,
@@ -119,25 +88,41 @@ export function ConstrutorPlano({ passos }: { passos: readonly PassoDoPlano[] })
 }
 
 /**
- * "Antes de rodar" (prancha P5): a criança escreve ou fala o que espera que aconteça, e a previsão
- * volta na lista de casos depois da verificação.
+ * "Antes de rodar" (prancha P5): a criança escreve ou fala o que espera que aconteça, a previsão
+ * fica na conta (11/12/2026) e volta na lista de casos depois da verificação.
  */
 export function ConstrutorPrevisao({
   chave,
+  lessonId,
+  sectionId,
   viewerId,
   contexto,
   voz,
+  inicial = '',
+  aoGuardar,
 }: {
+  /** A reserva neste aparelho (`chaveDaPrevisao`); `null` sem perfil ou sem parte. */
   chave: string | null
+  lessonId: string
+  sectionId: string | null | undefined
   viewerId: string | null
   contexto: string
   /** A fala ligada pelos pais (a mesma capacidade do "Preciso de ajuda"). */
   voz: boolean
+  /** A previsão já guardada na conta (lida ao abrir a aula). */
+  inicial?: string
+  aoGuardar?: (nota: LessonLearnerNote) => void
 }) {
   const id = useId()
-  const previsao = useTextoNoAparelho(chave)
+  const previsao = useTextoDaCrianca({
+    destino: sectionId ? { lessonId, sectionId, kind: 'previsao' } : null,
+    viewerId,
+    inicial,
+    reserva: chave,
+    aoGuardar,
+  })
   const [ocupado, setOcupado] = useState(false)
-  if (!chave) return null
+  if (!chave || !sectionId) return null
   return (
     <section
       aria-labelledby={`${id}-titulo`}
@@ -169,15 +154,15 @@ export function ConstrutorPrevisao({
             value={previsao.texto}
             maxLength={TEXTO_DA_CRIANCA_MAX}
             onChange={previsao.mudar}
-            onSpoken={() => {}}
+            onSpoken={previsao.falou}
             onBusyChange={setOcupado}
             textareaId={`${id}-texto`}
           />
         ) : null}
         <button
           type="button"
-          disabled={ocupado || !previsao.texto.trim()}
-          onClick={previsao.guardar}
+          disabled={ocupado || previsao.estado === 'guardando' || !previsao.texto.trim()}
+          onClick={() => void previsao.guardar()}
           className="fx-botao fx-botao--co min-h-11 px-4 text-base disabled:opacity-55"
           style={
             { '--fx-cor': '#ffc02e', '--fx-degrau': '#c98c00', color: '#3d2c00' } as CSSProperties
@@ -185,11 +170,10 @@ export function ConstrutorPrevisao({
         >
           Guardar previsão
         </button>
-        {previsao.guardado ? (
-          <span role="status" className="font-bold text-(--sz-ink-muted) text-sm">
-            Guardada neste aparelho. Agora rode e compare.
-          </span>
-        ) : null}
+        <RecadoDoTexto
+          estado={previsao.estado}
+          guardadoTexto="Previsão guardada. Agora rode e compare."
+        />
       </div>
     </section>
   )
@@ -392,64 +376,37 @@ export function ConstrutorRespostaFaixa({
 }
 
 /**
- * "O que você aprendeu a fazer?" no fim da aula (prancha P7), escrito ou falado e guardado neste
- * aparelho.
+ * "O que você aprendeu a fazer?" no fim da aula (prancha P7), escrito ou falado e guardado na conta
+ * (11/12/2026); o aparelho fica só como reserva se a gravação falhar.
  */
 export function ConstrutorAprendi({
   chave,
+  lessonId,
   viewerId,
   contexto,
   voz,
+  inicial = '',
+  aoGuardar,
 }: {
+  /** A reserva neste aparelho; `null` sem perfil. */
   chave: string | null
+  lessonId: string
   viewerId: string | null
   contexto: string
   voz: boolean
+  inicial?: string
+  aoGuardar?: (nota: LessonLearnerNote) => void
 }) {
-  const id = useId()
-  const aprendi = useTextoNoAparelho(chave)
-  const [ocupado, setOcupado] = useState(false)
-  if (!chave) return null
   return (
-    <section className="fx-carta flex w-full max-w-3xl flex-col gap-3 p-5">
-      <label htmlFor={`${id}-texto`} className="font-black text-lg">
-        O que você aprendeu a fazer?
-      </label>
-      <textarea
-        id={`${id}-texto`}
-        value={aprendi.texto}
-        maxLength={TEXTO_DA_CRIANCA_MAX}
-        rows={2}
-        onChange={(event) => aprendi.mudar(event.target.value)}
-        className="w-full resize-none rounded-xl bg-(--sz-ground-alt) px-3 py-2.5 font-bold outline-none focus-visible:shadow-[inset_0_0_0_3px_var(--sz-action)]"
-      />
-      <div className="flex flex-wrap items-center gap-3">
-        {voz ? (
-          <VoiceInputButton
-            viewerId={viewerId}
-            context={contexto}
-            value={aprendi.texto}
-            maxLength={TEXTO_DA_CRIANCA_MAX}
-            onChange={aprendi.mudar}
-            onSpoken={() => {}}
-            onBusyChange={setOcupado}
-            textareaId={`${id}-texto`}
-          />
-        ) : null}
-        <button
-          type="button"
-          disabled={ocupado || !aprendi.texto.trim()}
-          onClick={aprendi.guardar}
-          className="fx-botao fx-botao--co fx-botao--branco min-h-11 px-4 text-base disabled:opacity-55"
-        >
-          Guardar
-        </button>
-        {aprendi.guardado ? (
-          <span role="status" className="font-bold text-(--sz-ink-muted) text-sm">
-            Guardado neste aparelho.
-          </span>
-        ) : null}
-      </div>
-    </section>
+    <ContarNoFim
+      titulo="O que você aprendeu a fazer?"
+      destino={chave ? { lessonId, sectionId: null, kind: 'aprendi' } : null}
+      reserva={chave}
+      viewerId={viewerId}
+      contexto={contexto}
+      voz={voz}
+      inicial={inicial}
+      aoGuardar={aoGuardar}
+    />
   )
 }

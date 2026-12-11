@@ -1,6 +1,7 @@
 'use client'
 
 import type { SectionProgressView } from '@sistemazero/core/learning'
+import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Check, CircleHelp, Coins, Flame, MessageCircle, Target, X, Zap } from 'lucide-react'
@@ -10,6 +11,7 @@ import { cn } from '@/lib/cn'
 import type { GamificationDelta } from '@/lib/types'
 import { corDa } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ContarNoFim } from '../texto-da-crianca'
 
 /**
  * A barra de cima da aula do Explorador (proposta visual de 11/12/2026, pranchas P5 a P7): o X que
@@ -218,6 +220,42 @@ function Ladrilho({
         {valor}
       </p>
     </div>
+  )
+}
+
+/**
+ * O "Conte o que você mudou" do fim da aula do Explorador (prancha P7): a reflexão da aula, escrita
+ * ou falada (o guia aceita relato oral e palavras curtas), guardada na conta (11/12/2026). O
+ * aparelho fica só como reserva se a gravação falhar.
+ */
+export function ExploradorConte({
+  lessonId,
+  viewerId,
+  contexto,
+  voz,
+  inicial = '',
+  aoGuardar,
+}: {
+  lessonId: string
+  viewerId: string | null
+  contexto: string
+  /** A fala ligada pelos pais (a mesma capacidade do "Preciso de ajuda"). */
+  voz: boolean
+  inicial?: string
+  aoGuardar?: (nota: LessonLearnerNote) => void
+}) {
+  return (
+    <ContarNoFim
+      titulo="Conte o que você mudou"
+      destino={viewerId ? { lessonId, sectionId: null, kind: 'reflexao' } : null}
+      reserva={viewerId ? `sz:reflexao:${viewerId}:${lessonId}` : null}
+      viewerId={viewerId}
+      contexto={contexto}
+      voz={voz}
+      inicial={inicial}
+      aoGuardar={aoGuardar}
+      placeholder="Eu mudei…"
+    />
   )
 }
 
