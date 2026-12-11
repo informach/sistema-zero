@@ -4,6 +4,7 @@ on:
     branches: [qa/familia-continuidade-20261210]
     paths:
       - packages/auth/**
+      - packages/core/**
       - packages/members/**
       - .github/workflows/qa-family-dependency-writers.yml
 permissions:
@@ -38,13 +39,14 @@ jobs:
           bun --no-env-file test tests/db/family-dependency-allocation.test.ts
           tests/db/family-dependency-source.test.ts tests/db/commerce-fulfillment.test.ts
           tests/db/free-tool-reservation-policy.test.ts tests/db/access-rights.repository.test.ts
+          tests/db/access-rights-p103.test.ts tests/db/family-commerce-coverage.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        package: [auth, members]
+        package: [core, auth, members]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
