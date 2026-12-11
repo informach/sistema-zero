@@ -11,23 +11,30 @@ import { useCallback, useId, useRef, useState } from 'react'
 import {
   type CaptureRenewalInstance,
   RENEWAL_STATUS,
-  type RenewalContract,
+  readOwnedRenewalContracts,
   readRenewalContracts,
   readRenewalFamilies,
   renewalDate,
   renewalFamilyKey,
   renewalFamilyLabel,
   renewalKey,
+  type ScopedRenewalContract,
 } from '@/lib/family-renewal'
 import { FamilyRenewalDialog } from './family-renewal-dialog'
 import { useFamilyRenewalPage } from './use-family-renewal-page'
 
 export function FamilyRenewalSection({ viewerId }: { viewerId: string }) {
-  return <FamilyRenewalDirectory key={viewerId} viewerId={viewerId} />
+  return <FamilyRenewalView key={viewerId} viewerId={viewerId} />
 }
 
-function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
-  const familySelectId = useId()
+type RenewalContext = {
+  viewerId: string
+  capture: CaptureRenewalInstance
+  onSessionEnd: () => void
+}
+
+function FamilyRenewalView({ viewerId }: { viewerId: string }) {
+  const [mode, setMode] = useState<'family' | 'owned'>('family')
   const [ended, setEnded] = useState(false)
   const endedRef = useRef(false)
   const onSessionEnd = useCallback(() => {
@@ -39,21 +46,12 @@ function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
     const current = captureInstance()
     return () => !endedRef.current && current()
   }, [captureInstance])
-  const read = useCallback(
-    (cursor: string | null, signal: AbortSignal) => readRenewalFamilies(viewerId, cursor, signal),
-    [viewerId],
-  )
-  const page = useFamilyRenewalPage({ read, identity: renewalFamilyKey, capture, onSessionEnd })
-  const [selected, setSelected] = useState('')
-  const familyId =
-    selected || (page.items.length === 1 && !page.nextCursor ? page.items[0]?.familyId : '')
   if (ended)
     return (
       <p role="alert">
         A sessão ou a permissão mudou. Reabra Compras e assinatura para conferir seus contratos.
       </p>
     )
-  if (page.loaded && !page.items.length && !page.error) return null
   return (
     <section
       aria-labelledby="renovacao-titulo"
@@ -65,11 +63,62 @@ function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
         </h2>
         <p className="text-muted-foreground">
           Os dois adultos que administram a cobrança podem conferir e interromper a renovação. O
-          período já pago continua.
+          período já pago continua. Você também pode conferir os contratos que comprou, mesmo se já
+          tiver saído da família.
         </p>
       </div>
+      <div role="group" aria-label="Contratos a conferir" className="flex flex-wrap gap-3">
+        <Button
+          className="max-w-full whitespace-normal"
+          variant="outline"
+          aria-pressed={mode === 'family'}
+          onClick={() => setMode('family')}
+        >
+          Famílias que administro
+        </Button>
+        <Button
+          className="max-w-full whitespace-normal"
+          variant="outline"
+          aria-pressed={mode === 'owned'}
+          onClick={() => setMode('owned')}
+        >
+          Contratos que comprei
+        </Button>
+      </div>
+      {mode === 'owned' ? (
+        <FamilyRenewalContracts
+          key="owned"
+          viewerId={viewerId}
+          capture={capture}
+          onSessionEnd={onSessionEnd}
+        />
+      ) : (
+        <FamilyRenewalDirectory viewerId={viewerId} capture={capture} onSessionEnd={onSessionEnd} />
+      )}
+    </section>
+  )
+}
+
+function FamilyRenewalDirectory({ viewerId, capture, onSessionEnd }: RenewalContext) {
+  const familySelectId = useId()
+  const read = useCallback(
+    (cursor: string | null, signal: AbortSignal) => readRenewalFamilies(viewerId, cursor, signal),
+    [viewerId],
+  )
+  const page = useFamilyRenewalPage({ read, identity: renewalFamilyKey, capture, onSessionEnd })
+  const [selected, setSelected] = useState('')
+  const familyId =
+    selected || (page.items.length === 1 && !page.nextCursor ? page.items[0]?.familyId : '')
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
       {page.loading ? <p role="status">Conferindo suas famílias…</p> : null}
       {page.error ? <p role="alert">Não conseguimos conferir suas famílias agora.</p> : null}
+      {page.loaded && !page.items.length && !page.error ? (
+        <p>
+          Você não administra a cobrança de nenhuma família. Em Contratos que comprei, pode conferir
+          suas próprias compras.
+        </p>
+      ) : null}
       {page.items.length ? (
         <div className="flex min-w-0 flex-col gap-2">
           <label htmlFor={familySelectId} className="font-semibold">
@@ -109,7 +158,7 @@ function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
           onSessionEnd={onSessionEnd}
         />
       ) : null}
-    </section>
+    </div>
   )
 }
 
@@ -118,20 +167,17 @@ function FamilyRenewalContracts({
   familyId,
   capture,
   onSessionEnd,
-}: {
-  viewerId: string
-  familyId: string
-  capture: CaptureRenewalInstance
-  onSessionEnd: () => void
-}) {
+}: RenewalContext & { familyId?: string }) {
   const read = useCallback(
     (cursor: FamilyRenewalPage['nextCursor'], signal: AbortSignal) =>
-      readRenewalContracts(viewerId, familyId, cursor, signal),
+      familyId
+        ? readRenewalContracts(viewerId, familyId, cursor, signal)
+        : readOwnedRenewalContracts(viewerId, cursor, signal),
     [viewerId, familyId],
   )
   const page = useFamilyRenewalPage({ read, identity: renewalKey, capture, onSessionEnd })
   const [confirming, setConfirming] = useState<{
-    contract: RenewalContract
+    contract: ScopedRenewalContract
     command: FamilyRenewalCancelRequest
   } | null>(null)
   const [notice, setNotice] = useState('')
@@ -139,11 +185,11 @@ function FamilyRenewalContracts({
   const reminderSelectId = useId()
   // A resposta pode se perder. Fechar e reabrir o diálogo conserva o mesmo pedido.
   const commands = useRef(new Map<string, FamilyRenewalCancelRequest>())
-  function open(contract: RenewalContract) {
+  function open(contract: ScopedRenewalContract) {
     const key = renewalKey(contract)
     const command: FamilyRenewalCancelRequest = commands.current.get(key) ?? {
       operationId: crypto.randomUUID(),
-      familyId,
+      familyId: contract.familyId,
       target: contract.target,
       confirmed: true,
       ...(reminders[key] ? { reminderDays: reminders[key] } : {}),
@@ -178,7 +224,11 @@ function FamilyRenewalContracts({
         </p>
       ) : null}
       {page.loaded && !page.loading && !page.items.length && !page.error ? (
-        <p>Não há assinatura com renovação para conferir nesta família.</p>
+        <p>
+          {familyId
+            ? 'Não há assinatura com renovação para conferir nesta família.'
+            : 'Não há assinatura familiar comprada por você para conferir.'}
+        </p>
       ) : null}
       <ul className="flex min-w-0 flex-col divide-y divide-border">
         {page.items.map((contract) => (

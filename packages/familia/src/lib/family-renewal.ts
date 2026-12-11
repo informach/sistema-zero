@@ -1,4 +1,5 @@
 import {
+  FamilyOwnedRenewalPageSchema,
   type FamilyRenewalContract,
   type FamilyRenewalFamiliesPage,
   FamilyRenewalFamiliesPageSchema,
@@ -9,6 +10,7 @@ import {
 import { apiSend } from './api'
 
 export type RenewalContract = FamilyRenewalContract
+export type ScopedRenewalContract = RenewalContract & { familyId: string }
 export type RenewalFamily = FamilyRenewalFamiliesPage['families'][number]
 export type CaptureRenewalInstance = () => () => boolean
 
@@ -71,5 +73,24 @@ export async function readRenewalContracts(
     ),
   )
   if (page.familyId !== familyId) throw new Error('Resposta de outra família')
-  return { items: page.items, nextCursor: page.nextCursor }
+  return {
+    items: page.items.map((item) => ({ ...item, familyId })),
+    nextCursor: page.nextCursor,
+  }
+}
+
+export async function readOwnedRenewalContracts(
+  viewerId: string,
+  cursor: FamilyRenewalPage['nextCursor'],
+  signal: AbortSignal,
+) {
+  return FamilyOwnedRenewalPageSchema.parse(
+    await apiSend<unknown>(
+      '/api/familia/conta/renovacao/contratados',
+      'POST',
+      cursor ? { cursor } : {},
+      { 'x-sz-viewer': viewerId },
+      { signal },
+    ),
+  )
 }

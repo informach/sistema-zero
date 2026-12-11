@@ -218,3 +218,12 @@ agora inclui esse UUID deliberadamente e confere as chaves públicas exatas de c
 Focais locais15/51 em4 arquivos e Biome11 arquivos passaram; SQL corrigido e oito tipos
 seguem para nova qualificação remota. Pausa só é oferecida com status renewing, conforme
 o executor canônico, e a frase de período desconhecido não afirma que já houve pagamento.
+
+924d07d544/48778765045 aprovou PostgreSQL do Funil33/187 e Payments4/40; a regressão UTC6
+passou16ms, a entrada própria29ms, e25famílias foram conferidas em uma consulta124ms no banco
+descartável. Esses tempos não são latência de staging. O tipo do Funil encontrou o Pick da porta
+HTTP sem ownedForAccount:incluir o método real, sem cast. Os demais gates ainda devem terminar.
+A tela agora oferece modo explícito de compras próprias, com carga sob demanda, sem depender do
+diretório atual. Lista, diálogo, sessão, paginação e nonce são compartilhados; cada linha conserva
+sua família factual. A prova controlada de navegador foi ampliada para comprador sem participação,
+duas famílias, nenhuma divulgação de integrantes e envio do alvo correto; ainda precisa rodar.

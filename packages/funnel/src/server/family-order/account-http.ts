@@ -82,7 +82,10 @@ export function familyAccountActions(
     library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
     /** A desistência da turma exclusiva no prazo (ausente: a ação não existe). */
     withdrawals?: Pick<WorkshopWithdrawals, 'withdrawForAccount'>
-    renewals?: Pick<FamilyRenewals, 'familiesForAccount' | 'listForAccount' | 'cancelForAccount'>
+    renewals?: Pick<
+      FamilyRenewals,
+      'familiesForAccount' | 'listForAccount' | 'ownedForAccount' | 'cancelForAccount'
+    >
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'

@@ -25,6 +25,8 @@ let failDirectory = true,
   holdRead = false,
   releaseRead = null,
   requested = false
+let ownedScenario = false,
+  ownedReads = 0
 let observedRead
 const readHeld = new Promise((resolve) => {
   observedRead = resolve
@@ -58,9 +60,35 @@ await runFamiliaComponentBrowser(
       assert.equal(request.headers['x-sz-viewer'], viewerId)
       if (url.pathname.endsWith('/familias')) {
         if (failDirectory) return send({ error: { code: 'UNAVAILABLE' } }, 503)
+        if (ownedScenario) return send({ families: [], nextCursor: null })
         return body.cursor
           ? send({ families: [family(otherFamilyId, 'Bia')], nextCursor: null })
           : send({ families: [family(familyId, 'Ana')], nextCursor: familyId })
+      }
+      if (url.pathname.endsWith('/contratados')) {
+        ownedReads++
+        assert.deepEqual(body, {})
+        return send({
+          items: [
+            {
+              familyId,
+              target,
+              label: 'Compra própria anterior',
+              paidUntil: null,
+              status: 'canceled',
+              pauseAvailable: false,
+            },
+            {
+              familyId: otherFamilyId,
+              target: otherTarget,
+              label: 'Outra compra própria',
+              paidUntil: null,
+              status: 'renewing',
+              pauseAvailable: false,
+            },
+          ],
+          nextCursor: null,
+        })
       }
       if (url.pathname.endsWith('/contratos')) {
         const answer = () =>
@@ -102,13 +130,13 @@ await runFamiliaComponentBrowser(
         'confirmed',
         'familyId',
         'operationId',
-        'reminderDays',
+        ...(!ownedScenario ? ['reminderDays'] : []),
         'target',
       ])
-      assert.equal(body.reminderDays, 30)
+      assert.equal(body.reminderDays, ownedScenario ? undefined : 30)
       assert.equal(body.confirmed, true)
-      assert.equal(body.familyId, familyId)
-      assert.deepEqual(body.target, target)
+      assert.equal(body.familyId, ownedScenario ? otherFamilyId : familyId)
+      assert.deepEqual(body.target, ownedScenario ? otherTarget : target)
       commands.push(body)
       if (needsReauth) return send({ error: { code: 'PARENT_REAUTH_REQUIRED' } }, 403)
       requested = true
@@ -118,8 +146,8 @@ await runFamiliaComponentBrowser(
       }
       return send({
         operationId: body.operationId,
-        familyId,
-        target,
+        familyId: body.familyId,
+        target: body.target,
         state: 'requested',
         requestedAt: '2026-12-11T12:00:00.000Z',
         completedAt: null,
@@ -213,8 +241,41 @@ await runFamiliaComponentBrowser(
     await page.getByRole('alert').waitFor()
     assert.equal(await page.getByText('Pacote da família com Bia', { exact: true }).count(), 0)
     assert.equal(await open.count(), 0)
+    assert.equal(ownedReads, 0)
+    ownedScenario = true
+    holdRead = false
+    await page.goto(origin)
+    await page
+      .getByText('Você não administra a cobrança de nenhuma família.', { exact: false })
+      .waitFor()
+    assert.equal(ownedReads, 0)
+    await page.getByRole('button', { name: 'Contratos que comprei', exact: true }).click()
+    await page.getByText('Outra compra própria', { exact: true }).waitFor()
+    await page.getByText('Compra própria anterior', { exact: true }).waitFor()
+    assert.equal(ownedReads, 1)
+    assert.equal(await page.getByLabel('Família', { exact: true }).count(), 0)
+    assert.equal(await page.getByText('Você e Ana', { exact: false }).count(), 0)
+    assert.equal(await open.count(), 1)
+    await open.click()
+    await dialog
+      .getByText('Se houver período já pago, ele será preservado.', { exact: true })
+      .waitFor()
+    await dialog.getByRole('checkbox').check()
+    await confirm.click()
+    await dialog.waitFor({ state: 'hidden' })
+    await page.getByText('Interrupção em confirmação', { exact: true }).waitFor()
+    assert.equal(commands.length, 4)
+    await page.screenshot({
+      path: join(artifacts, 'comprador-sem-participacao-320.png'),
+      fullPage: true,
+      animations: 'disabled',
+    })
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
   },
 )
 console.log(
-  'PASS renovação familiar: seleção/páginas, confirmação/SID, step-up sem autoenvio, resposta perdida e tela estreita',
+  'PASS renovação familiar: seleção/páginas, comprador sem participação, confirmação/SID, step-up sem autoenvio, resposta perdida e tela estreita',
 )
