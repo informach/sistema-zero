@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync, realpathSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { dirname, resolve, sep } from 'node:path'
 
 // Um compilador por processo: o cache do Bun.build 1.3.11 se corrompe após outra
 // compilação na suíte DOM. A prova continua compilando os componentes reais.
@@ -22,7 +22,7 @@ const privatePath =
 if (kind === 'player') {
   // O teste dos fields isolados não vê imports acrescentados pelo shell real. Inspecionar
   // também o grafo bruto impede que tree-shaking esconda uma dependência privada.
-  const repository = resolve(import.meta.dirname, '../../../..')
+  const repository = realpathSync(resolve(import.meta.dirname, '../../../..'))
   const pending = [entrypoint]
   const seen = new Set<string>()
   const ts = new Bun.Transpiler({ loader: 'ts' })
@@ -31,14 +31,18 @@ if (kind === 'player') {
     const path = pending.pop()
     if (!path || seen.has(path)) continue
     seen.add(path)
-    assert.equal(privatePath.test(path), false, `Import privado no player: ${path}`)
+    assert.equal(
+      privatePath.test(path.replaceAll('\\', '/')),
+      false,
+      `Import privado no player: ${path}`,
+    )
     if (!/\.[cm]?[jt]sx?$/.test(path)) continue
     for (const imported of (path.endsWith('x') ? tsx : ts).scanImports(
       readFileSync(path, 'utf8'),
     )) {
       if (!imported.path.startsWith('.') && !imported.path.startsWith('@sistemazero/')) continue
       const next = realpathSync(Bun.resolveSync(imported.path, dirname(path)))
-      if (next.startsWith(`${repository}/packages/`)) pending.push(next)
+      if (next.startsWith(`${repository}${sep}packages${sep}`)) pending.push(next)
     }
   }
   assert(seen.size > 200, 'A prova deve atravessar o player real, seus schemas e ferramentas.')
@@ -53,7 +57,7 @@ const build = await Bun.build({
   metafile: true,
 })
 assert(build.success, build.logs.map(String).join('\n'))
-const paths = Object.keys(build.metafile?.inputs ?? {})
+const paths = Object.keys(build.metafile?.inputs ?? {}).map((path) => path.replaceAll('\\', '/'))
 assert.equal(
   paths.some((path) => privatePath.test(path)),
   false,
