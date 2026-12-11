@@ -22,6 +22,14 @@ Rodada7463d9138d/48816841247:11jobs passaram e o SQL Funil falhou em1teste de tr
 (36pass/1fail). A fixture não fornecia a nova autenticação factual e não chegava à trava;
 preparação corrigida preservando a observação real de pg_blocking_pids.
 
-Pendentes deste achado: composição Gateway/Admin, fluxo visual e prova nativa, avisos de
+Checkpoint6c3cd197eb/48824235588 passou o SQL Funil incluindo os quatro casos operacionais
+novos e a regressão real Auth/extras. O tipo Funil apontou uma fixture opcional, corrigida
+com guarda explícita do pedido. O Gateway e o BFF/Admin foram compostos com SID do documento,
+DTO estrito, correlação da resposta e erros públicos fixos. FocaisBFF/Gateway4pass/35assert.
+A tela usa a mesma inspeção/nonce em nova tentativa, confirmação explícita, step-up sem
+repetição automática e invalidação na troca de sessão. Prova nativa foi adicionada às
+suítes oficiais; ainda não rodada para esta composição.
+
+Pendentes deste achado: qualificação do fluxo visual e da composição, avisos de
 encerramento operacional e qualificação da composição. Revisão geralF08/F17 e inventários
 da proposta continuam abertos. Nenhuma promoção/deploy foi realizado neste checkpoint.

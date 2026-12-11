@@ -1242,7 +1242,9 @@ jobs:
         run: node packages/admin/tests/campaign-browser.mjs
 
       - name: Catálogo de famílias, larguras e retomada de preparação
-        run: node packages/admin/tests/family-catalog-browser.mjs
+        run: |
+          node packages/admin/tests/family-catalog-browser.mjs
+          node packages/admin/tests/family-renewal-review-browser.mjs
       - name: Direitos de acesso, concessão manual e retomada da operação
         run: node packages/admin/tests/access-rights-browser.mjs
       - name: Bolsas, orçamento, aprovação por outra pessoa e resumo financeiro

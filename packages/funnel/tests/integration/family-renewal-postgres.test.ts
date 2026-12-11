@@ -224,6 +224,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
   test('admin retoma a mesma intenção uma única vez; recibo perdido é histórico, sem mudar autor ou avisos', async () => {
     const f = await reviewFixture()
     const [before] = await db.select().from(familyRenewalRequests)
+    if (!before) throw new Error('Intenção de teste ausente')
     const inspection = await inspectReview(f)
     expect(inspection.canRetry).toBe(true)
     const command = {
