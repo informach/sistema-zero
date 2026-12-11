@@ -99,6 +99,7 @@ import type {
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
@@ -549,6 +550,26 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }
     return null
   }
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    const wanted = new Set(sourceKeys)
+    const rows: ShowcaseSourceRow[] = []
+    for (const [id, key] of this.sourceKeys) {
+      if (!wanted.has(key)) continue
+      const t = this.threads.find((x) => x.id === id)
+      if (!t || t.authorId !== authorId || !this.linkable(t)) continue
+      rows.push({
+        sourceKey: key,
+        threadId: t.id,
+        channelId: t.channelId,
+        playId: t.playId,
+        status: t.status,
+      })
+    }
+    return rows
+  }
   async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
     const holder = this.sourceHolder(sourceKey)
     return holder ? this.publicationRow(holder) : null
@@ -591,6 +612,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       input.coverImageUrl && t.coverImageUrl !== input.coverImageUrl ? t.coverImageUrl : null
     t.body = input.body
     t.studioMeta = input.studioMeta
+    t.origem = input.origem ?? null
     if (input.title) t.title = input.title
     if (input.coverImageUrl) t.coverImageUrl = input.coverImageUrl
     t.gameUpdatedAt = input.now
@@ -774,6 +796,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       playsCount: 0,
       challengeKey: input.challengeKey ?? null,
       studioMeta: input.studioMeta ?? null,
+      ...(input.origem != null ? { origem: input.origem } : {}),
       gameUpdatedAt: null,
       authorGrade: input.authorGrade ?? null,
       lastActivityAt: input.now,

@@ -1,5 +1,6 @@
 import type { FamilyShowcaseCursor } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { CursorPos } from '../../application/cursor'
 import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { HubSubjectSnapshot } from '../identity/hub-general-context'
@@ -92,6 +93,8 @@ export interface CreateShowcaseThreadInput {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}, já saneado pelo service) — selo de nível do remix. */
   studioMeta?: ThreadStudioMeta | null
+  /** "De onde veio" (já normalizado pelo service); ausente/`null` = sem origem. */
+  origem?: OrigemDoPost | null
   /** Chave de idempotência (hash perfil:curso:cadeia[:clientKey]) — UNIQUE; conflito devolve o existente. */
   idempotencyKey: string
   /**
@@ -133,6 +136,8 @@ export interface UpdateShowcaseThreadInput {
   /** `null`/ausente = mantém a capa atual. */
   coverImageUrl?: string | null
   studioMeta: ThreadStudioMeta | null
+  /** A origem da publicação de agora: substitui a do post (`null` = o post fica sem origem). */
+  origem?: OrigemDoPost | null
   now: Date
 }
 
@@ -341,6 +346,15 @@ export interface ThreadRepository {
    * comentários são apagadas. Só post `visible` do próprio autor; senão `null`.
    */
   moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null>
+  /**
+   * Os posts de vitrine (não apagados/recusados) do PRÓPRIO autor que hoje representam cada uma
+   * destas chaves de projeto, numa consulta só (o Meu acervo do Construtor: quais criações estão no
+   * Mural). Chave sem post não volta.
+   */
+  findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]>
   /** Post de vitrine (não apagado/recusado) que hoje representa o projeto. */
   findShowcaseBySourceKey(
     sourceKey: string,
@@ -431,4 +445,13 @@ export interface ThreadRepository {
     expectedChannelId: string,
     context?: HubActorIdentityContext,
   ): Promise<boolean>
+}
+
+/** O post que representa uma chave de projeto (a leitura em lote do Meu acervo). */
+export interface ShowcaseSourceRow {
+  sourceKey: string
+  threadId: string
+  channelId: string
+  playId: string | null
+  status: Thread['status']
 }

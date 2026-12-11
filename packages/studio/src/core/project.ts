@@ -67,6 +67,12 @@ export interface Project {
    */
   studentTests?: StudioStudentTest[]
   /**
+   * As versões nomeadas dos blocos ("Guardar esta versão", `@sistemazero/core/studio/block-versions`):
+   * só no clássico em JavaScript, e a chave é OMITIDA sem versões (os projetos de antes seguem
+   * iguais). Viaja no meta, para a conta e para o arquivo baixado; a publicação não leva.
+   */
+  blockVersions?: import('@sistemazero/core/studio/block-versions').StudioBlockVersion[]
+  /**
    * A configuração e a cópia da última compilação do Multiplayer (`core/multiplayerProject.ts`).
    * Só no formato 3, e a chave é OMITIDA sem registro.
    */

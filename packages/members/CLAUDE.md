@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/members
 
+## Imagem exportada das criações (11/12/2026, migration PENDENTE)
+
+`creation_exports` (schema pronto; a migration fica para depois do merge da staging, que tem outra
+0320): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
+(`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
+arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
+(`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
+(`members-learner-v8`) e na purga, e fica no perfil da escola na junção.
+
 ## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
 
 `learningSubjectCoordinates` carrega `subjectKind` para SQL; não é o viewer do tíquete.

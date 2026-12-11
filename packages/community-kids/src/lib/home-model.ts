@@ -25,6 +25,8 @@ export interface HomeCreation extends HomeAction {
   updatedAt: string
   /** A ferramenta onde a criação mora (o selo da miniatura na Faísca). */
   tool?: CreativeToolId
+  /** O id da criação na conta (Estúdio, Pinta, Molda): a chave dos selos do Meu acervo. */
+  itemId?: string
 }
 export interface HomeCreationRead {
   items: readonly HomeCreation[]

@@ -400,6 +400,27 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
    * `cookies().set()` lança). Access expirado → devolve o 401 cru e o caller usa um
    * fallback; a rotação real acontece na próxima chamada `/api/*` do client.
    */
+  /**
+   * Leitura com o JWT da criança E a prova do member-shell (como `gatewayFetchDual`) feita no
+   * render do servidor: sem renovar a sessão e sem exigir a prova da aba (`x-sz-session`), porque a
+   * página não a tem. Só para rotas que LEEM (o Meu acervo pergunta ao hub quais criações estão no
+   * Mural por um POST que não grava nada).
+   */
+  async function gatewayFetchDualReadonly<T = unknown>(
+    path: string,
+    opts: CallOpts,
+  ): Promise<GatewayResponse<T>> {
+    if (!getEnv().MEMBER_SHELL_HMAC_SECRET)
+      return { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } as T }
+    const stable = opts.body === undefined ? undefined : JSON.parse(JSON.stringify(opts.body))
+    const access = await session.getAccessToken()
+    const res = await authenticatedFetch(path, { ...opts, body: stable }, access, true, true)
+    return {
+      status: res.status,
+      body: await readJson<T>(res),
+    }
+  }
+
   async function gatewayFetchReadonly<T = unknown>(
     path: string,
     opts: CallOpts = {},
@@ -544,6 +565,7 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
     gatewayFetchDual,
     gatewayFetchWithRefreshProof,
     gatewayFetchReadonly,
+    gatewayFetchDualReadonly,
     gatewayFetchHmac,
     loginRequest,
     verifyOtpRequest,

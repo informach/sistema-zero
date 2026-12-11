@@ -5,7 +5,7 @@ import { Blocks } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
-import type { HomeCreation } from '@/lib/home-model'
+import type { AcervoItem } from '@/lib/home-data-read'
 import { FAISCA_COR } from '../faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '../home/faisca-home'
 
@@ -31,17 +31,28 @@ export function quandoFoi(iso: string, agora = new Date()): string {
   return data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })
 }
 
+const FORMATO: Record<NonNullable<AcervoItem['imagem']>['formato'], string> = {
+  png: 'PNG',
+  gif: 'GIF',
+  folha: 'folha de sprites',
+  svg: 'SVG',
+}
+
+const SELO =
+  'rounded-full px-3 py-1 font-black text-xs uppercase tracking-[0.06em] whitespace-nowrap'
+
 /**
  * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): tudo o que a criança criou
  * numa lista só, com a ferramenta, o nome, quando mudou e o Abrir; os filtros por ferramenta no alto.
- * Fiel aos dados: hoje o acervo só sabe que a criação é editável (publicado e imagem exportada não
- * vêm no índice), então o selo é "Editável".
+ * Os selos são os que a conta sabe: "Editável" (toda criação), "Publicado" (o jogo do Estúdio está
+ * no ar no Mural; o "Ver" abre o post) e "Imagem" (a criança baixou a imagem do desenho do Pinta; o
+ * arquivo ficou no aparelho dela, então o selo diz o formato e quando, sem "Ver").
  */
 export function ConstrutorAcervo({
   criacoes,
   completo,
 }: {
-  criacoes: readonly HomeCreation[]
+  criacoes: readonly AcervoItem[]
   completo: boolean
 }) {
   const [filtro, setFiltro] = useState<CreativeToolId | 'tudo'>('tudo')
@@ -113,8 +124,34 @@ export function ConstrutorAcervo({
                     {quando ? ` · ${quando}` : ''}
                   </span>
                 </span>
-                <span className="hidden rounded-full bg-[#e2ebff] px-3 py-1 font-black text-[#1343b8] text-xs uppercase tracking-[0.06em] sm:inline">
-                  Editável
+                <span className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  <span className={cn(SELO, 'hidden bg-[#e2ebff] text-[#1343b8] sm:inline')}>
+                    Editável
+                  </span>
+                  {criacao.publicado ? (
+                    <>
+                      <span className={cn(SELO, 'bg-[#dcfce7] text-[#166534]')}>Publicado</span>
+                      <Link
+                        href={criacao.publicado.href}
+                        prefetch={false}
+                        className="font-black text-(--sz-ink) text-sm underline underline-offset-2"
+                        aria-label={`Ver ${criacao.title} no Mural`}
+                      >
+                        Ver
+                      </Link>
+                    </>
+                  ) : null}
+                  {criacao.imagem ? (
+                    <span
+                      className={cn(SELO, 'bg-[#f3e8ff] text-[#6b21a8]')}
+                      title={`Imagem ${FORMATO[criacao.imagem.formato]} baixada ${quandoFoi(criacao.imagem.exportadoEm)}`}
+                    >
+                      Imagem
+                      <span className="sr-only">
+                        {` ${FORMATO[criacao.imagem.formato]} baixada ${quandoFoi(criacao.imagem.exportadoEm)}`}
+                      </span>
+                    </span>
+                  ) : null}
                 </span>
                 <Link
                   href={criacao.href}
@@ -141,7 +178,8 @@ export function ConstrutorAcervo({
         </p>
       )}
       <p className="font-bold text-(--sz-ink-muted) text-sm">
-        Editável: dá para continuar criando. Abra para mudar, testar e guardar de novo.
+        Editável: dá para continuar criando. Publicado: está no Mural. Imagem: você baixou a imagem
+        deste desenho.
       </p>
     </section>
   )

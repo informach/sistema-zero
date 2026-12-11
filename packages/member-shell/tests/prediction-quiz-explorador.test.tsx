@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, describe, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import {
   CENA_VIVA_PREVISAO_CENARIOS,
@@ -11,7 +11,14 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { figuraDaAlternativa } from '../src/lib/figura-da-alternativa'
 import type { QuizBlock } from '../src/lib/types'
 
-if (typeof document === 'undefined') GlobalRegistrator.register()
+// ⚠️ A suíte do member-shell roda num processo só: o happy-dom ligado aqui troca `fetch`,
+// `Request`, `Response` e `Headers` de TODOS os arquivos seguintes (as rotas do BFF passavam a ver
+// a origem errada e respondiam 200/503 no lugar de 403/409). Quem liga, desliga no fim.
+const ligouOHappyDom = typeof document === 'undefined'
+if (ligouOHappyDom) GlobalRegistrator.register()
+afterAll(async () => {
+  if (ligouOHappyDom) await GlobalRegistrator.unregister()
+})
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
