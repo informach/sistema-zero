@@ -89,15 +89,15 @@ jobs:
         run: bun packages/studio/scripts/build-python-runtime.ts
       - name: Executar Python e Three reais sem rede externa
         run: |
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --wrong
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --revoke
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --syntax
           bun packages/studio-runtime/tests/python-source-analysis-smoke.ts
           bun packages/studio-runtime/tests/python-inspection-smoke.ts
           bun packages/studio-runtime/tests/python-mission-smoke.ts
           bun packages/studio-runtime/tests/python-module-probes-smoke.ts
           bun packages/studio-runtime/tests/python-namespace-probes-smoke.ts
-          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission
-          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --wrong
-          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --revoke
-          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --syntax
           bun packages/studio-runtime/tests/python-sdk-curation-smoke.ts
           bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
           bun packages/studio-runtime/tests/three-objectives-smoke.ts
@@ -113,7 +113,8 @@ jobs:
             .cache/studio-python-l0/sdk-curation-docker/**/process.json
             .cache/studio-python-l0/sdk-curation-docker/**/result.json
             .cache/studio-python-runtime/mission-docker/**/process.json
-            .cache/studio-python-runtime/mission-docker/**/python-mission-phase.json
+            .cache/studio-python-runtime/mission-docker/**/diagnostic-phase.json
+            .cache/studio-python-runtime/mission-docker/**/phase-copy.json
             .cache/studio-python-runtime/mission-docker/**/python-mission-result.json
             .cache/private-objective-mission/**/mission-phase-*.json
             .cache/private-objective-mission/**/process.json

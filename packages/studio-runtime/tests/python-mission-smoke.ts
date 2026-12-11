@@ -688,6 +688,26 @@ for (const item of cases.filter(
       path.join(directory, 'process.json'),
       JSON.stringify({ command, exitCode, stdout, stderr }),
     )
+    // The phase journal belongs to production UID1000 with mode0600. Retrieve it
+    // through the sandbox byte boundary; keep the learner image's permissions intact.
+    const phaseCopy = Bun.spawn(
+      [
+        'docker',
+        'cp',
+        `${container}:/workspace/mission/python-mission-phase.json`,
+        path.join(directory, 'diagnostic-phase.json'),
+      ],
+      { windowsHide: true, stdout: 'pipe', stderr: 'pipe' },
+    )
+    const [phaseExit, phaseOutput, phaseError] = await Promise.all([
+      phaseCopy.exited,
+      new Response(phaseCopy.stdout).text(),
+      new Response(phaseCopy.stderr).text(),
+    ])
+    await writeFile(
+      path.join(directory, 'phase-copy.json'),
+      JSON.stringify({ copied: phaseExit === 0, stdout: phaseOutput, stderr: phaseError }),
+    )
     assert.equal(exitCode, 0, stdout + stderr)
     const raw = JSON.parse(
       await readFile(path.join(directory, 'python-mission-result.json'), 'utf8'),
