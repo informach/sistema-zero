@@ -328,12 +328,16 @@ for (const kind of ['local', 'global']) {
       ?.files[0]?.bindings.symbols.find((symbol) => symbol.name === 'diferente')?.id,
   })
 }
-assert.throws(
-  () => functionRole('role-receiver-model', 'role-receiver-mismatch'),
-  ProjectSymbolResolutionError,
+const receiverRole = functionRole('role-receiver-model', 'role-receiver-mismatch')
+assert.equal(receiverRole.status, 'mapped')
+if (receiverRole.status !== 'mapped') throw new Error('Receiver role required')
+assert.equal(
+  receiverRole.name,
+  'correta',
+  'Reordered receiver dependencies must not merge same-class methods',
 )
 console.log(
-  'Native access roles: local/global receiver renaming and SDK method aliases map; mismatched receivers remain inconclusive.',
+  'Native access roles: local/global renaming and SDK aliases map; reordered receiver-specific functions remain distinct.',
 )
 const first = fixtures[0]
 assert.ok(first)
