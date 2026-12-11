@@ -17,7 +17,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/multiplayer db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/multiplayer start",
+    "startCommand": "bun packages/multiplayer/src/index.ts",
     "healthcheckPath": "/readyz",
     "healthcheckTimeout": 120,
     "overlapSeconds": 30,
