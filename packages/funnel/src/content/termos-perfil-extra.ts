@@ -10,7 +10,7 @@ import { EMPRESA, type LegalDoc } from './legal'
 import { POLITICA_PRIVACIDADE_PATH } from './legal/privacidade'
 
 /** A versão aceita no mini checkout (`termsForOffer` do perfil extra). */
-export const EXTRA_PROFILE_TERMS_VERSION = 'perfil-extra-2026-12-15'
+export const EXTRA_PROFILE_TERMS_VERSION = 'perfil-extra-2026-12-15-v2'
 
 /** O endereço do termo no funil. */
 export const EXTRA_PROFILE_TERMS_PATH = '/termos/perfil-extra'
@@ -34,7 +34,7 @@ export const TERMOS_PERFIL_EXTRA: LegalDoc = {
       titulo: '2. O que é e como funciona o perfil extra',
       paragrafos: [
         'Cada perfil extra soma 1 (uma) criança ao Plano da família. A criança desse perfil usa a plataforma com o mesmo acesso das outras crianças da conta: o perfil extra não muda o plano nem acrescenta conteúdo.',
-        'O perfil extra só é contratado com um Plano da família ativo na conta, pela tela Planos, na Conta da área dos pais. Pela tela, a conta tem até 3 (três) perfis extras; para mais crianças, o Responsável fala com o Atendimento.',
+        'O perfil extra só é contratado com um Plano da família ativo na conta, pela tela Assinar o pacote da família, na Conta do Sistema Zero Família. Pela tela, a conta tem até 3 (três) perfis extras; para mais crianças, o Responsável fala com o Atendimento.',
         'Cada perfil extra é uma assinatura separada. O Responsável pode ter mais de um, e cada um é cobrado e cancelado por conta própria.',
       ],
     },
@@ -49,7 +49,7 @@ export const TERMOS_PERFIL_EXTRA: LegalDoc = {
     {
       titulo: '4. Cancelamento e fim do perfil extra',
       paragrafos: [
-        'O Responsável pode cancelar cada perfil extra a qualquer momento, na Conta da área dos pais, sem multa e sem fidelidade. O cancelamento interrompe as cobranças futuras, e o perfil extra vale até o fim do mês já pago.',
+        'O Responsável pode cancelar cada perfil extra a qualquer momento, na Conta do Sistema Zero Família, em Compras e assinatura, sem multa e sem fidelidade. O cancelamento interrompe as cobranças futuras, e o perfil extra vale até o fim do mês já pago.',
         'Cancelar o Plano da família não cancela os perfis extras, a menos que o Responsável marque essa opção na mesma tela. Sem o Plano da família, o perfil extra não soma criança nenhuma e continua sendo cobrado até o Responsável cancelar; a Conta avisa quando isso acontece.',
         'Quando um perfil extra termina, nenhum perfil é apagado e nada do que as crianças criaram se perde. Só fica bloqueado criar um perfil novo acima do número que o Plano da família e os perfis extras ativos cobrem.',
       ],

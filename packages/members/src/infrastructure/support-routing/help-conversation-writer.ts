@@ -6,6 +6,7 @@ import { stableJson } from '../../domain/shared/stable-json'
 import {
   HelpAcceptedLearningSourceSchema,
   helpErrors,
+  isDeliverableRoute,
 } from '../../domain/support-routing/support-route'
 import { lockExistingCanonicalLearnerProfile } from '../persistence/drizzle/canonical-learner-profile'
 import { assertCanonicalConversationSource } from '../persistence/drizzle/conversation-source-control'
@@ -96,7 +97,14 @@ export function createHelpConversationWriter(deps: {
             throw helpErrors.state()
           const record = toHelpRequestRecord(locked),
             delivery = record.delivery
-          if (delivery.audience !== 'kids' || record.route?.decision.owner.kind !== 'platform')
+          // A escola só recebe a oficina mediada por ela (F2 da P1-14): a mesma régua da decisão.
+          if (
+            delivery.audience !== 'kids' ||
+            !record.route ||
+            !isDeliverableRoute(record.route.decision) ||
+            (record.route.decision.owner.kind === 'institution' &&
+              delivery.contextType !== 'workshop_occurrence')
+          )
             throw helpErrors.state()
           const receipt = await postLearningConversationInTransaction(
             tx,

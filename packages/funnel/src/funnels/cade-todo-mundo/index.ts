@@ -51,7 +51,7 @@ const CADE_OBRIGADO: FunnelObrigado = {
     {
       titulo: 'Crie o perfil do seu filho',
       texto:
-        'Na área dos pais, adicione a criança e autorize o computador em que ela vai participar.',
+        'No Sistema Zero Família, em Minha família, adicione a criança e autorize o computador em que ela vai participar.',
     },
     {
       titulo: 'Abram a primeira aula no computador',

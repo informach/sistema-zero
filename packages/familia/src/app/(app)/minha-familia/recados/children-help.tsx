@@ -60,7 +60,8 @@ const STATUS: Record<Conversation['workflowStatus'], string> = {
 
 function ownerLabel(owner: Conversation['owner']) {
   if (!owner) return 'Equipe desta conversa'
-  return owner.kind === 'platform' ? 'Equipe Sistema Zero' : 'Instituição do vínculo'
+  // A dona institucional hoje é sempre a escola: a ajuda da oficina da turma dela (F2 da P1-14).
+  return owner.kind === 'platform' ? 'Equipe Sistema Zero' : 'Escola'
 }
 function dayLabel(iso: string) {
   return new Date(iso).toLocaleDateString('pt-BR', {

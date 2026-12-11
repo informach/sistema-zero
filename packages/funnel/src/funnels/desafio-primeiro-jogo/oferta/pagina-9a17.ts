@@ -310,7 +310,7 @@ export const PAGINA_DESAFIO_9A17 = {
     depoisTitulo: 'Para começar em casa',
     depois: [
       'Receba as orientações de acesso por e-mail e WhatsApp.',
-      'Crie ou abra o perfil do seu filho na Área dos pais.',
+      'Crie ou abra o perfil do seu filho no Sistema Zero Família, em Minha família.',
       'Separe um computador com mouse, teclado e internet. Acompanhe o primeiro acesso.',
     ],
     jaTem: 'Já tem acesso ao Desafio ou à Comunidade?',
@@ -409,12 +409,12 @@ export const PAGINA_DESAFIO_9A17 = {
       'Hoje, o Sistema Zero organiza esse caminho em projetos guiados. Nosso propósito é oferecer oportunidades para a criança pensar, escolher, experimentar e comunicar o que criou, usando a programação de jogos como ferramenta e respeitando o apoio de que cada uma precisa.',
     ],
     paraComecar: [
-      'Vocês usam um computador ou notebook com internet, mouse e teclado. A aula e o Estúdio de criação ficam juntos no navegador. Na Área dos pais, você cria ou abre o perfil do seu filho e acompanha o primeiro acesso.',
+      'Vocês usam um computador ou notebook com internet, mouse e teclado. A aula e o Estúdio de criação ficam juntos no navegador. No Sistema Zero Família, em Minha família, você cria ou abre o perfil do seu filho e acompanha o primeiro acesso.',
       'As aulas são gravadas. Ele pode pausar, rever uma parte e continuar em outro momento. São três etapas para realizar dentro dos 6 meses de acesso, contados da aprovação do pagamento; não é preciso concluir em três dias.',
       'Você não precisa saber programar. A orientação mostra como montar cada parte, e sua presença acompanha a necessidade de apoio dele. O Caderno do Aluno ajuda a conferir os testes; dúvidas também podem ser enviadas por mensagens na plataforma. As respostas podem levar um tempo.',
     ],
     areaDosPais: [
-      'Na Área dos pais, você acompanha aulas concluídas, entregas e jogos publicados de cada filho. O painel também sugere perguntas para conversar sobre uma criação.',
+      'Em Minha família, no Sistema Zero Família, você acompanha aulas concluídas, entregas e jogos publicados de cada filho. A página dele também sugere perguntas para conversar sobre uma criação.',
       'Isso ajuda a sair de uma pergunta muito ampla, como “Foi tudo bem?”, para olhar uma escolha concreta: “O que você mudou para funcionar?”. Você conhece melhor o que despertou interesse, onde ele precisou de ajuda e o que conseguiu mostrar.',
     ],
     matematica: {
@@ -448,9 +448,9 @@ export const PAGINA_DESAFIO_9A17 = {
       src: 'kids-aprender-criando/area-dos-pais-conversa.webp',
       width: 1092,
       height: 288,
-      alt: 'Área dos pais com três sugestões de perguntas sobre uma criação.',
+      alt: 'Três perguntas sugeridas no Progresso de um filho, no Sistema Zero Família.',
     },
-    paisLegenda: 'Na Área dos pais: sugestões para conversar sobre uma criação.',
+    paisLegenda: 'Em Minha família, sugestões para conversar sobre uma criação.',
     preparoTitulo: 'Para começar em casa, separem um computador e um primeiro momento juntos.',
     caderno: {
       src: 'desafio-primeiro-jogo/farol-caderno.png',

@@ -1384,8 +1384,23 @@ volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo g
 - *O "Preciso de ajuda" da criança na turma da escola* (10/12/2026): a origem
   `workshop_occurrence` vale para a turma com dono `institution` como para a oficial
   (`workshopHelpOrigin`: vaga ativa e acesso do encontro; o educador é quem conduz). A conversa é
-  do perfil: o responsável a lê nos Recados do Família, e a equipe do Sistema Zero, na Caixa da
-  equipe (a rota segue `platform_educator`, dono `platform`).
+  do perfil: o responsável a lê nos Recados do Família ("Escola").
+- *A conversa é DA ESCOLA (F2 da P1-14, 10/12/2026, decisão da dona: só a escola atende):*
+  `workshopHelpOrigin` devolve `institutionId` (o dono da turma; nulo na oficina oficial) e o
+  pedido sai com o mediador `institution` (escola + educadora conferida). A regra do Core dá dono
+  `institution`, `assigned`, `origin_owner`, responsável = a educadora. `isDeliverableRoute`
+  (`support-route.ts`) entrega a escola SÓ nesse caso (com a educadora); a fila de coordenação da
+  escola (ajuda geral com principal) segue guardada com a família, porque não tem leitor. O
+  gravador (`help-conversation-writer.ts`) aceita a escola só em `workshop_occurrence`.
+  - A equipe do Sistema Zero não vê: a Caixa da equipe (`system-team-conversation-inbox.reader`),
+    a abertura pelo id (`system-team-conversation-target.reader`) e o "marcar como lida"
+    (`system-team-conversation-read.repository`) recusam a conversa com rota de dono
+    `institution` (`school-owned-help-conversation.ts`); o "aguardando a equipe" do resumo da fila
+    já contava só dono `platform`. Casos protegidos vão pelos canais formais (Helpdesk) e nunca
+    viram rota de escola.
+  - As conversas da escola gravadas antes da F2 ficam com dono `platform` (histórico, nada migra):
+    a Caixa da equipe continua vendo essas; a educadora também (a lista é pela turma).
+  - Prova: "F2 da P1-14" em `tests/db/support-routing.test.ts` e `tests/unit/support-route.test.ts`.
 - *A educadora da escola recebe e responde* (`SchoolWorkshopHelpService`,
   `school-workshop-help.routes.ts`, `GET /members/school/workshop-help[/:id]`,
   `POST …/:id/reply|read`, só a sessão do app Escola com vínculo de equipe, pelo `resolveLiveActor`):

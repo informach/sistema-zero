@@ -93,7 +93,7 @@ describe('lote 15: as chaves da tela Planos e do perfil extra', () => {
       url: `https://sz.example${EXTRA_PROFILE_TERMS_PATH}`,
       version: EXTRA_PROFILE_TERMS_VERSION,
     })
-    expect(EXTRA_PROFILE_TERMS_VERSION).toBe('perfil-extra-2026-12-15')
+    expect(EXTRA_PROFILE_TERMS_VERSION).toBe('perfil-extra-2026-12-15-v2')
     expect(EXTRA_PROFILE_TERMS_PATH).toBe('/termos/perfil-extra')
     expect(extraProfileTermsFor(offer('perfil-extra'), 'adult', 'https://sz.example')).toBe(null)
     expect(
