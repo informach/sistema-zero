@@ -1,11 +1,13 @@
 'use client'
 
 import { CommerceBlockSchema } from '@sistemazero/core/commerce'
+import { conhecaBlockIssue } from '@sistemazero/core/learning'
 import { renderMarkdown } from '../lib/markdown'
 import type {
   AudioBlock,
   CertificateBlock,
   ComingSoonBlock,
+  ConhecaBlock,
   DialogueBlock,
   EbookBlock,
   EmbedBlock,
@@ -25,6 +27,7 @@ import type {
 } from '../lib/types'
 import { CertificateBlockView } from './certificate-block'
 import { CommerceLessonBlock } from './commerce/commerce-card'
+import { ConhecaBlockView } from './conheca/conheca-block'
 import { DialogueBlockView } from './dialogue-block'
 import { EbookBlockView } from './ebook/ebook-block'
 import { InteractiveLessonBlock } from './learning-activity'
@@ -156,6 +159,10 @@ function BlockRenderer({
       )
     case 'coming_soon':
       return <ComingSoon content={content as unknown as ComingSoonBlock} />
+    case 'conheca':
+      return conhecaBlockIssue(content) === null ? (
+        <ConhecaBlockView block={block} content={content as unknown as ConhecaBlock} />
+      ) : null
     case 'materials':
       return (
         <MaterialsBlockView

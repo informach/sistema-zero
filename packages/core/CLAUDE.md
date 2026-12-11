@@ -2324,3 +2324,13 @@ viewer, rosterHash e continuação coerente. O limite 48 é por resposta, nunca 
 O módulo continua seguro para browser: o hash é calculado no Hub, sem crypto de servidor no DTO.
 A validação de transporte aplica-se a cada página; a coleção acumulada pela interface pode
 conter mais de 48 itens e não deve ser revalidada como uma única página de transporte.
+
+## Bloco Conheça a aula (11/12/2026)
+
+`learning/conheca.ts`: o contrato do bloco `{ kind: 'conheca', tema }` (cinco temas: vídeo,
+experiência, jogo, Estúdio, botões), os passos de cada tema com o controle REAL que apontam
+(`CONHECA_ALVOS`) e as falas nos três jeitos (`estiloConheca`: `mostra` na Faísca, `tenta` no
+Explorador, `dicas` nas demais faixas, nos adultos e sem faixa). Uma experiência serve a todas as
+faixas: a autoria nunca escolhe faixa. Nunca trava a aula (`case` vazio em `requirements.ts`) e
+`sectionCompletionIssues` recusa o bloco como critério. `conhecaParteIssue` só AVISA a autoria
+quando a parte não tem o controle do tema. Entra no manifesto v5 (`isManifestContent`).

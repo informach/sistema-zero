@@ -17,6 +17,7 @@ import {
 } from '@dnd-kit/sortable'
 import { liveLessonCompletionIssues } from '@sistemazero/core/course/modality'
 import {
+  conhecaParteIssue,
   hasSectionProgression,
   isGalleryBlock,
   LESSON_SECTION_TEMPLATES,
@@ -442,6 +443,22 @@ export function LessonSectionAuthoring({
                   Bloco de vídeo antigo: na aula ao vivo, a transmissão do encontro faz esse papel.
                 </p>
               )}
+              {block.content.kind === 'conheca' &&
+                (() => {
+                  // Só AVISA (não impede publicar): a experiência pula o que a parte não tem.
+                  // O espaço de trabalho da parte (Estúdio, Pinta, Molda) também é dela.
+                  const espaco = doc.sections.find((s) => s.id === location)?.workspaceBlockId
+                  const aviso = conhecaParteIssue(
+                    block.content.tema,
+                    [...ids, ...(espaco ? [espaco] : [])].flatMap((other) => {
+                      const b = blocks.get(other)
+                      return b ? [{ content: b.content }] : []
+                    }),
+                  )
+                  return aviso ? (
+                    <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{aviso}</p>
+                  ) : null
+                })()}
               {allIssues
                 .filter((issue) => issue.blockId === id)
                 .map((issue) => (

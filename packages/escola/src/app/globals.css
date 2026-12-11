@@ -10,6 +10,7 @@
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/tool-chrome.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";
 @import "../../../member-shell/src/styles/scene.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` e, desde a A4, os apelidos de marca

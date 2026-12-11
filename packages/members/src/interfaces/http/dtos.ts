@@ -26,6 +26,7 @@ import {
   CENA_VIVA_PREVISAO_MAX_ELENCO,
   CENA_VIVA_PREVISAO_MAX_ESTRELAS,
   CENA_VIVA_PREVISAO_PERSONAGENS,
+  CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
@@ -1463,6 +1464,18 @@ const CertificateBlockSchema = t.Object({
  * aluno não vê os demais blocos/anexos e não conclui a aula — ver `toLessonDetailView`
  * e o gate do `mark-lesson-complete`.
  */
+/**
+ * Conheça a aula (11/12/2026): só o tema. A régua (e o aviso de parte sem o controle) é a do
+ * core (`conheca.ts`); o jeito vem da faixa de quem joga.
+ */
+const ConhecaBlockSchema = t.Object(
+  {
+    kind: t.Literal('conheca'),
+    tema: t.Union(CONHECA_TEMAS.map((tema) => t.Literal(tema))),
+  },
+  { additionalProperties: false },
+)
+
 const ComingSoonBlockSchema = t.Object({
   kind: t.Literal('coming_soon'),
   message: t.Optional(t.String({ maxLength: 500 })),
@@ -1564,6 +1577,7 @@ export const LessonBlockContentSchema = t.Union([
   StudioBlockSchema,
   PintaBlockSchema,
   MoldaBlockSchema,
+  ConhecaBlockSchema,
   CertificateBlockSchema,
   ComingSoonBlockSchema,
   MaterialsBlockSchema,

@@ -904,6 +904,11 @@ export interface LessonBlockView {
    * o certificado já foi pego. Revogado conta como pego (reemitir devolve 410).
    */
   certificateState?: { issued: boolean } | null
+  /**
+   * Presente só no Conheça a aula: a criança já fez este tema em alguma aula (11/12/2026). O
+   * cartão aparece como feito, com "Ver de novo", em vez de pedir de novo.
+   */
+  conhecaJaFeito?: boolean
 }
 
 /**

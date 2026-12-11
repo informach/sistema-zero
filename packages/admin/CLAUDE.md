@@ -2922,3 +2922,11 @@ Quem indicou vê "Aprovar" apagado; o Members confere de novo. A tela reaproveit
 na nova tentativa (`operationKeeper`). Testes: `tests/scholarship-model.test.ts`,
 `tests/scholarships-bff.test.ts` e a prova `tests/scholarships-browser.mjs` (CI e
 `familias-escolas-ui.yml`). Guia: `docs/implantacao/fase-1/bolsas.md`.
+
+## Bloco Conheça a aula (11/12/2026)
+
+"Conheça a aula" no catálogo (entre os primeiros do Kids). O formulário escolhe SÓ o tema
+(`ConhecaTemaPicker`), sem faixa: o jeito vem da faixa de quem joga. Nunca é candidato a critério de
+conclusão; viaja no manifesto; a lista da parte mostra um aviso amarelo (`conhecaParteIssue`) quando a
+parte não tem o que o tema ensina. ⚠️ A descrição do catálogo não cita outro bloco: a busca lê a
+descrição e "estúdio" passaria a achar dois cartões.
