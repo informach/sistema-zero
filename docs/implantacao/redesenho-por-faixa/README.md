@@ -63,6 +63,25 @@ resumo:
 | R12 | Como fazer (subpáginas), atividades, bibliotecas e oficinas |
 | R13 | Bloqueios das ferramentas, erros, carregando, festas, perfil público e jogar |
 
+## Feito (11/12/2026)
+
+| Lote | Commit | O quê |
+| --- | --- | --- |
+| R1 | fddc878e93 | Aprender abaixo da trilha (`components/kids/faixa/aprender-faixa.tsx`), "Nesta trilha você vai", página do desafio |
+| R3a | 856933066e | O Ouvir comum no jeito da faixa em qualquer tela (`FaixaNaRaiz` + `sz-zappy-ouvir`) |
+| R4 | fa26a3d4f3 | Recados e a conversa |
+| R5 | 2d085c1905 | Meu espaço inteiro e certificados |
+| R6 | 097fa151a1 | Acervo do Criar por ferramenta |
+| R7 | a84a010df0 | Aulas do curso da Faísca em blocos, avisos do curso |
+| R8 | 0942c4f1f5 | Peças comuns da aula (`app/faixa-aula.css`, `data-sz-faixa`) |
+| R9 | 5f7c126e92 | Comunidade, Mural e Clube |
+| R10 | 3170c96e8a | Ranking e a pele da faixa nas telas comuns (`kids-carta`, `sz-btn-gradient`, `kids-tabs` em `main[data-sz-pagina]`) |
+| R11 | 154d797b24 | Barra de cima do celular e do tablet, Recados da Faísca no menu |
+| R12/R13 | edd2d82929 | O topo comum (`kids-page-header`) nas subpáginas, atividades, bibliotecas, oficinas, bloqueios e erros |
+
+A pele da faixa depende de `data-sz-faixa-plataforma` no `<html>`, posto pelo menu depois de carregar:
+na primeira pintura as peças comuns aparecem no desenho de sempre por um instante.
+
 ## A voz do Zappy no "Ouvir"
 
 Hoje o "Ouvir" toca o MP3 do ElevenLabs só quando a frase foi gerada na autoria da aula; fora disso
