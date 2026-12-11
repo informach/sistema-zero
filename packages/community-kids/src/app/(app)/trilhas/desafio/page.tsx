@@ -1,12 +1,15 @@
 import { Check, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ArquitetoDesafio } from '@/components/kids/arquiteto/arquiteto-desafio'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { KidsBand } from '@/components/kids/kids-band'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
+import { bandTheme } from '@/lib/band-visual'
 import { FROM_CHALLENGES } from '@/lib/course-return'
-import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { ageBandsReadonly, bandTracksReadonly, getMyCourseReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -23,10 +26,11 @@ export default async function DesafioPage({
 }) {
   const session = await getSession()
   if (!session) redirect('/login')
-  const [{ trilha }, view, catalog] = await Promise.all([
+  const [{ trilha }, view, catalog, platform] = await Promise.all([
     searchParams,
     bandTracksReadonly(),
     ageBandsReadonly(),
+    getKidsPlatformContext(),
   ])
   if (!view) throw new Error('Não foi possível abrir os desafios agora. Tente de novo.')
   const groups = challengeGroups(view)
@@ -34,6 +38,30 @@ export default async function DesafioPage({
   if (!current) redirect('/trilhas')
   const others = groups.filter((group) => group.trackId !== current.trackId)
   const area = areaName(current.areaSlug, catalog) ?? current.trackName
+  if (bandTheme(platform.presentationBand) === 'arquiteto') {
+    const destaque = current.items.find((item) => !item.done) ?? current.items[0]
+    if (destaque) {
+      // As "Situações e mudanças" moram no curso do desafio (escritas no Admin). Best-effort.
+      const curso =
+        destaque.kind === 'course' && destaque.slug
+          ? await getMyCourseReadonly(destaque.slug).catch(() => null)
+          : null
+      const situacoes =
+        curso?.status === 200 && curso.body?.viewMode === 'study'
+          ? (curso.body.situations ?? [])
+          : []
+      return (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+          <ArquitetoDesafio
+            voltar={{ href: '/trilhas', label: 'Aprender' }}
+            destaque={destaque}
+            situacoes={situacoes}
+            outros={groups.flatMap((group) => group.items).filter((item) => item !== destaque)}
+          />
+        </KidsBand>
+      )
+    }
+  }
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex min-w-0 flex-col gap-2">

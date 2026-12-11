@@ -18,6 +18,7 @@ import {
   resolveDeliverable,
   resolveSalesOfferRef,
   resolveSalesPageUrl,
+  resolveSituations,
   resolveStudioUnlockBlocks,
 } from './views'
 
@@ -38,6 +39,8 @@ export interface CourseView {
   salesOfferRef: string | null
   /** "Você vai entregar" (`metadata.deliverable`); `null` sem o texto. */
   deliverable: string | null
+  /** "Situações e mudanças" (`metadata.situations`). */
+  situations: string[]
   status: string
   /** Slug do curso de ORIGEM quando este é um clone (`metadata.clonedFrom`); senão null. */
   clonedFrom: string | null
@@ -89,6 +92,7 @@ export function toCourseView(c: Course): CourseView {
     salesPageUrl: resolveSalesPageUrl(c),
     salesOfferRef: resolveSalesOfferRef(c),
     deliverable: resolveDeliverable(c),
+    situations: resolveSituations(c),
     status: c.status,
     audience: c.audience,
     level: c.level,

@@ -651,6 +651,17 @@ export function resolveDeliverable(course: Course): string | null {
   return typeof raw === 'string' && raw.trim() ? raw.trim().slice(0, 400) : null
 }
 
+/** "Situações e mudanças" do curso (`metadata.situations`): só as linhas de texto válidas. */
+export function resolveSituations(course: Course): string[] {
+  const raw = course.metadata?.situations
+  return Array.isArray(raw)
+    ? raw
+        .filter((line): line is string => typeof line === 'string' && line.trim().length > 0)
+        .map((line) => line.trim().slice(0, 120))
+        .slice(0, 6)
+    : []
+}
+
 /** URL da página de vendas (funil) — `metadata.salesPageUrl` string não-vazia, senão `null`. */
 export function resolveSalesPageUrl(course: Course): string | null {
   const raw = course.metadata?.salesPageUrl
@@ -747,6 +758,8 @@ export interface CourseDetailView {
   hasCertificate?: boolean
   /** "Você vai entregar" (o texto da autora), ou `null`. */
   deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); vazio sem elas. */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null
@@ -820,6 +833,7 @@ export function toCourseDetailViewWithAccess(
   return {
     id: course.id,
     deliverable: resolveDeliverable(course),
+    situations: resolveSituations(course),
     slug: course.slug,
     title: course.title,
     subtitle: course.subtitle,

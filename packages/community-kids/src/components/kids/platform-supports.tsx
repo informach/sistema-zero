@@ -74,3 +74,8 @@ export function usePlatformSupports() {
   if (!value) throw new Error('Preferências precisam do contexto de apresentação.')
   return value
 }
+
+/** A faixa da apresentação, ou `null` fora do contexto (testes e telas sem o envoltório). */
+export function usePlatformBand(): AgeBand | null {
+  return useContext(Context)?.band ?? null
+}

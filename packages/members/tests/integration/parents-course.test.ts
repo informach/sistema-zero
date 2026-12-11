@@ -377,6 +377,37 @@ describe('Curso para pais — a oferta de venda (Lote 6, 25/11/2026)', () => {
     const cleared = await readJson(await patch({ deliverable: '' }, kept.version))
     expect(cleared.deliverable).toBeNull()
   })
+  test('"Situações e mudanças" guarda até 6 linhas aparadas; ausente preserva e [] limpa', async () => {
+    const env = buildApp({ now: NOW })
+    const linhas = [
+      '  Patrulha → vê a Bia → Perseguição ',
+      '',
+      ...Array.from({ length: 7 }, (_, i) => `L${i}`),
+    ]
+    const created = await readJson(
+      await request(env, '/members/admin/courses', {
+        method: 'POST',
+        body: { ...COURSE, learner: 'child', situations: linhas },
+      }),
+    )
+    expect(created.situations).toEqual([
+      'Patrulha → vê a Bia → Perseguição',
+      'L0',
+      'L1',
+      'L2',
+      'L3',
+      'L4',
+    ])
+    const patch = (body: Record<string, unknown>, version: number) =>
+      request(env, `/members/admin/courses/${created.id}`, {
+        method: 'PATCH',
+        body: { ...COURSE, learner: 'child', ...body, version },
+      })
+    const kept = await readJson(await patch({ title: 'Outro' }, created.version))
+    expect(kept.situations).toHaveLength(6)
+    const cleared = await readJson(await patch({ situations: [] }, kept.version))
+    expect(cleared.situations).toEqual([])
+  })
   test('o catálogo dos pais leva a oferta, a descrição e as aulas publicadas', async () => {
     const env = buildApp({ now: NOW })
     const { course, lessonIds } = seedParentsCourse(env)

@@ -41,7 +41,7 @@ import {
 import { pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import { pythonCourseUnlockIssue } from '@sistemazero/studio/python-course-unlocks'
 import { hasArtSlots } from '../../domain/course/art-slot-course'
-import type { CourseAudience } from '../../domain/course/course'
+import { type CourseAudience, normalizeSituations } from '../../domain/course/course'
 import {
   ArtSlotConflictError,
   CloneSameAudienceError,
@@ -240,6 +240,7 @@ export class CourseAdminService {
       salesPageUrl,
       salesOfferRef,
       deliverable,
+      situations,
       studioUnlockBlocks,
       liveCohortEligible,
       audience,
@@ -328,6 +329,7 @@ export class CourseAdminService {
         salesPageUrl,
         salesOfferRef,
         deliverable,
+        situations,
         studioUnlockBlocks,
         liveCohortEligible,
         modality: nextModality,
@@ -429,6 +431,7 @@ function withCourseMetadata(
     salesPageUrl: string | null
     salesOfferRef?: string | null
     deliverable?: string | null
+    situations?: string[] | null
     studioUnlockBlocks?: string[] | null
     liveCohortEligible?: boolean
     modality: CourseModality
@@ -446,6 +449,11 @@ function withCourseMetadata(
   if (patch.deliverable !== undefined) {
     if (patch.deliverable?.trim()) next.deliverable = patch.deliverable.trim()
     else delete next.deliverable
+  }
+  if (patch.situations !== undefined) {
+    const lines = normalizeSituations(patch.situations)
+    if (lines.length > 0) next.situations = lines
+    else delete next.situations
   }
   if (patch.studioUnlockBlocks !== undefined) {
     const blocks = normalizeUnlockBlocks(patch.studioUnlockBlocks)

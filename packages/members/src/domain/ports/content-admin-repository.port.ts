@@ -46,6 +46,12 @@ export interface CourseFields {
    */
   deliverable?: string | null
   /**
+   * "Situações e mudanças" do curso usado como desafio (proposta visual do Arquiteto): até 6 linhas
+   * curtas ("Patrulha → vê a Bia → Perseguição"), em `metadata.situations`. AUSENTE preserva;
+   * `null`/`[]` limpa.
+   */
+  situations?: string[] | null
+  /**
    * Blocos que este curso LIBERA no Estúdio livre após conclusão, sem exigir Mural. Persiste em
    * `metadata.studioUnlockBlocks` (jsonb, sem migração).
    * ⚠️ AUSENTE (`undefined`) **PRESERVA** a lista atual (régua do `audience`/`level`,

@@ -449,6 +449,8 @@ export interface CourseView {
   salesOfferRef?: string | null
   /** "Você vai entregar" (o que a criança entrega no fim do curso); ausente em members antigo. */
   deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); ausente em members antigo. */
+  situations?: string[]
   status: string
   /** Plataforma do curso (`adult` | `kids`) — a chave-mestra cobre só `adult`. */
   audience: CourseAudience

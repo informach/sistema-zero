@@ -29,7 +29,7 @@ export default async function TentativaPage({
       {back ? (
         <KidsBackButton href={back.href} label={back.label} showLabel className="mb-4" />
       ) : null}
-      <AttemptPlayer attemptId={attemptId} from={origin} />
+      <AttemptPlayer attemptId={attemptId} from={origin} viewerId={session.id} />
     </KidsBand>
   )
 }

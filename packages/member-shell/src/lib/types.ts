@@ -470,6 +470,8 @@ export interface CourseDetailView {
   hasCertificate?: boolean
   /** "Você vai entregar" (o texto da autora; opcional para tolerar o members anterior). */
   deliverable?: string | null
+  /** "Situações e mudanças" do curso usado como desafio (opcional para tolerar o anterior). */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null

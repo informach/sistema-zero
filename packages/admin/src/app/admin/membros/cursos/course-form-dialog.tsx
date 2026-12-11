@@ -60,6 +60,7 @@ interface FormState {
   subtitle: string
   description: string
   deliverable: string
+  situations: string
   coverImageUrl: string
   salesPageUrl: string
   /** A oferta de venda do curso para pais (slug no catálogo); vazio = sem venda na plataforma. */
@@ -94,6 +95,7 @@ const EMPTY: FormState = {
   subtitle: '',
   description: '',
   deliverable: '',
+  situations: '',
   coverImageUrl: '',
   salesPageUrl: '',
   salesOfferRef: '',
@@ -127,6 +129,7 @@ function formFromCourse(c: CourseView): FormState {
     subtitle: c.subtitle ?? '',
     description: c.description ?? '',
     deliverable: c.deliverable ?? '',
+    situations: (c.situations ?? []).join('\n'),
     coverImageUrl: c.coverImageUrl ?? '',
     salesPageUrl: c.salesPageUrl ?? '',
     salesOfferRef: c.salesOfferRef ?? '',
@@ -327,6 +330,11 @@ export function CourseFormDialog({
         description: form.description.trim() ? form.description.trim() : null,
         // "Você vai entregar" (o curso do Arquiteto mostra ao lado das aulas). Vazio limpa.
         deliverable: form.deliverable.trim() ? form.deliverable.trim() : null,
+        // "Situações e mudanças" (curso usado como desafio): uma por linha; vazio limpa.
+        situations: form.situations
+          .split('\n')
+          .map((line) => line.trim())
+          .filter(Boolean),
         coverImageUrl: form.coverImageUrl.trim() ? form.coverImageUrl.trim() : null,
         salesPageUrl: form.salesPageUrl.trim() ? form.salesPageUrl.trim() : null,
         // SEMPRE enviado: a venda do curso para pais pelo mini checkout. Fora do curso para pais
@@ -744,6 +752,17 @@ export function CourseFormDialog({
             maxLength={400}
             value={form.deliverable}
             onChange={(e) => setForm((f) => ({ ...f, deliverable: e.target.value }))}
+          />
+        </Field>
+        <Field
+          label="Situações e mudanças"
+          htmlFor="situations"
+          hint='Opcional. Para curso usado como desafio: uma situação por linha (até 6), como "Patrulha → vê o jogador → Perseguição".'
+        >
+          <Textarea
+            id="situations"
+            value={form.situations}
+            onChange={(e) => setForm((f) => ({ ...f, situations: e.target.value }))}
           />
         </Field>
         <Field

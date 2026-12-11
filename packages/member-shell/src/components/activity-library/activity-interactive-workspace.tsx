@@ -5,6 +5,7 @@ import type {
   ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
 import {
+  ACTIVITY_CHECKED_MAX,
   type ActivityInteractionState,
   createActivityInteractionState,
   type LearnerActivityInteraction,
@@ -15,6 +16,7 @@ import { Button } from '@sistemazero/ui/button'
 import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ZappyStill } from '../lesson-ui/mascot'
+import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { ActivityInteractionFields } from './activity-interaction-fields'
 import { type ActivityPlayerApi, ActivityRequestError } from './activity-player-api'
@@ -33,6 +35,7 @@ export function ActivityInteractiveWorkspace({
   onBusy,
   onDirty,
   feedbackMode = 'immediate',
+  comoConferiu,
 }: Readonly<{
   attemptId: string
   stepId: string
@@ -46,6 +49,11 @@ export function ActivityInteractiveWorkspace({
   onBusy: (busy: boolean) => void
   onDirty: (dirty: boolean) => void
   feedbackMode?: 'immediate' | 'after_finish'
+  /**
+   * "Como você conferiu?" com "Explicar falando" (proposta visual do Arquiteto): o campo opcional
+   * junto da resposta de escolha, número ou padrão. Ausente, a área fica como sempre.
+   */
+  comoConferiu?: { viewerId: string | null }
 }>) {
   const [state, setState] = useState<ActivityInteractionState>(
     () => response?.state ?? createActivityInteractionState(interaction),
@@ -53,6 +61,15 @@ export function ActivityInteractiveWorkspace({
   const [withSupport, setWithSupport] = useState(response?.withSupport ?? false)
   const [accessSupport, setAccessSupport] = useState(response?.support?.access ?? false)
   const [hintCount, setHintCount] = useState(response?.support?.openedHints ?? 0)
+  const savedState = response?.state
+  const [conferiu, setConferiu] = useState(
+    savedState && 'checked' in savedState ? (savedState.checked ?? '') : '',
+  )
+  const pedeConferiu =
+    comoConferiu !== undefined &&
+    (interaction.kind === 'choice' ||
+      interaction.kind === 'numeric' ||
+      interaction.kind === 'pattern')
   const [dirty, setDirty] = useState(false)
   const [result, setResult] = useState(response)
   const [error, setError] = useState<string | null>(null)
@@ -124,7 +141,7 @@ export function ActivityInteractiveWorkspace({
       expectedVersion,
       stepId,
       action,
-      state,
+      state: comConferiu(state, pedeConferiu ? conferiu : ''),
       withSupport,
       support: { access: accessSupport, solutionHint: withSupport, openedHints: hintCount },
     }
@@ -228,6 +245,39 @@ export function ActivityInteractiveWorkspace({
           markDirty()
         }}
       />
+      {pedeConferiu ? (
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${stepId}-conferiu`} className="font-semibold">
+            Como você conferiu?
+          </label>
+          <textarea
+            id={`${stepId}-conferiu`}
+            value={conferiu}
+            maxLength={ACTIVITY_CHECKED_MAX}
+            disabled={disabled}
+            rows={3}
+            placeholder="Conte o que você fez para ter certeza da resposta."
+            onChange={(event) => {
+              setConferiu(event.target.value)
+              markDirty()
+            }}
+            className="min-h-24 rounded-xl border-2 border-input bg-background p-3 text-base"
+          />
+          <VoiceInputButton
+            viewerId={comoConferiu?.viewerId ?? null}
+            context="Como você conferiu a resposta da atividade"
+            value={conferiu}
+            maxLength={ACTIVITY_CHECKED_MAX}
+            textareaId={`${stepId}-conferiu`}
+            disabled={disabled}
+            onChange={(next) => {
+              setConferiu(next)
+              markDirty()
+            }}
+            onSpoken={() => undefined}
+          />
+        </div>
+      ) : null}
       {!delayedFeedback && interaction.hints.length ? (
         <div className="flex flex-col items-start gap-2">
           {interaction.hints.slice(0, hintCount).map((hint, index) => (
@@ -401,4 +451,12 @@ export function ActivityInteractiveWorkspace({
       ) : null}
     </div>
   )
+}
+
+/** A resposta com o "Como você conferiu?" junto (só nos tipos que o aceitam; vazio sai). */
+function comConferiu(state: ActivityInteractionState, texto: string): ActivityInteractionState {
+  if (state.kind !== 'choice' && state.kind !== 'numeric' && state.kind !== 'pattern') return state
+  const { checked: _antes, ...resto } = state
+  const limpo = texto.trim()
+  return (limpo ? { ...resto, checked: limpo } : resto) as ActivityInteractionState
 }

@@ -169,3 +169,11 @@ export interface LessonWithContent extends Lesson {
   blocks: LessonBlock[]
   attachments: LessonAttachment[]
 }
+
+/** As linhas de "Situações e mudanças": aparadas, sem vazias, no máximo 6 de até 120 caracteres. */
+export function normalizeSituations(lines: readonly string[] | null | undefined): string[] {
+  return (lines ?? [])
+    .map((line) => line.trim().slice(0, 120))
+    .filter((line) => line.length > 0)
+    .slice(0, 6)
+}
