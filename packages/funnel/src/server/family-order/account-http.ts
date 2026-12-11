@@ -17,6 +17,7 @@ import type { AccountLibrary } from './account-library'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
+import type { FamilyRenewals } from './renewal'
 import type { WorkshopWithdrawals } from './workshop-withdrawal'
 
 const DEFAULT_BODY_LIMIT_BYTES = 2 * 1024
@@ -81,11 +82,30 @@ export function familyAccountActions(
     library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
     /** A desistência da turma exclusiva no prazo (ausente: a ação não existe). */
     withdrawals?: Pick<WorkshopWithdrawals, 'withdrawForAccount'>
+    renewals?: Pick<FamilyRenewals, 'familiesForAccount' | 'listForAccount' | 'cancelForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
   const withdrawals = deps.withdrawals
+  const renewals = deps.renewals
+  const renewalActions: Readonly<Record<string, FamilyAccountAction>> = renewals
+    ? {
+        'renewal-families': {
+          run: (accountId, body, authority) =>
+            renewals.familiesForAccount(accountId, body, authority),
+        },
+        'renewal-contracts': {
+          run: (accountId, body, authority) => renewals.listForAccount(accountId, body, authority),
+        },
+        'renewal-cancel': {
+          reauthMessage: 'Confirme sua identidade para cancelar a renovação do pacote.',
+          run: (accountId, body, authority) =>
+            renewals.cancelForAccount(accountId, body, authority),
+        },
+      }
+    : {}
   return {
+    ...renewalActions,
     'recurring-riders': {
       run: (accountId, _body, authority) => deps.riders.listForAccount(accountId, authority),
     },

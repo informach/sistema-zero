@@ -13,6 +13,7 @@ import {
   FamilyRenewalPageSchema,
   type FamilyRenewalReceipt,
   type FamilyRenewalTarget,
+  sameFamilyRenewalTarget,
 } from '@sistemazero/core/commerce/family-renewal'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
 import type { AnnualNoticeDeps } from './annual-notices'
@@ -82,7 +83,11 @@ export type FamilyRenewalDeps = Readonly<{
   directory: FamilyRenewalDirectorySource
   payments: FamilyRenewalPayments
   recipients: AnnualNoticeDeps['recipients']
-  send: AnnualNoticeDeps['send']
+  send(
+    input: Parameters<AnnualNoticeDeps['send']>[0],
+    key: string,
+    timeoutMs: number,
+  ): Promise<boolean>
   accountUrl: string
   clock(): Date
   log(message: string, meta: Record<string, unknown>): void
@@ -136,12 +141,7 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
       authority.assertFor(input.familyId)
       const items = page.items.map((item, index) => {
         const fact = facts.facts[index]
-        if (
-          fact?.resolution !== 'found' ||
-          fact.target.subscriptionId !== item.target.subscriptionId ||
-          fact.target.orderId !== item.target.orderId ||
-          fact.target.chargeId !== item.target.chargeId
-        )
+        if (fact?.resolution !== 'found' || !sameFamilyRenewalTarget(fact.target, item.target))
           throw unavailable()
         const status =
           fact.status === 'canceled' || fact.status === 'expired'
@@ -265,6 +265,7 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
                   variables: { nome: recipient.firstName, link: deps.accountUrl },
                 },
                 `family-renewal-request:${claim.receipt.operationId}:${accountId}`,
+                Math.min(10_000, budget()),
               )
             } catch {
               sent = false

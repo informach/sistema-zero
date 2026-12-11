@@ -11,6 +11,7 @@ import {
   familyAccountLibrary,
   familyAccountSubscribe,
   familyRecurringRiders,
+  familyRenewals,
   familyWorkshopWithdrawals,
 } from '../../../../server/family-order/wiring'
 
@@ -22,6 +23,7 @@ export const POST: APIRoute = ({ request, params }) => {
     authority: gatewayFamilyAccountAuthority(gateway),
     actions: familyAccountActions({
       riders: familyRecurringRiders(getDb(), gateway, log),
+      renewals: familyRenewals(getDb(), gateway, log, { accountUrl: env.COMMUNITY_URL }),
       courseCredit: familyAccountCourseCredit(getDb(), gateway, log),
       subscribe: familyAccountSubscribe(getDb(), gateway, log, {
         enabled: env.FAMILY_COMMERCE_ENABLED,

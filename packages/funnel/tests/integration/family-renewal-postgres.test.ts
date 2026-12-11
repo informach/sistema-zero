@@ -14,6 +14,7 @@ import {
 } from '../../src/db/schema'
 import { CurrentFamilyAccountAuthority } from '../../src/server/family-order/account-authority'
 import { buildFamilyOrder } from '../../src/server/family-order/build-order'
+import { createFamilyRenewals } from '../../src/server/family-order/renewal'
 import {
   CurrentFamilyRenewalAuthority,
   type FamilyRenewalFamilySource,
@@ -300,6 +301,78 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
         now,
       ),
     ).toBe(true)
+  })
+
+  test('ciclo retoma resposta perdida com a mesma operação e avisa somente o adulto ainda pendente', async () => {
+    const f = await fixture(),
+      store = createFamilyRenewalStore(db, () => now)
+    const actor = f.adults[1]
+    if (!actor) throw new Error('Fixture sem segundo adulto')
+    const calls: unknown[] = [],
+      keys: string[] = []
+    let attempts = 0,
+      missed = false
+    const contactBatches: string[][] = []
+    const service = createFamilyRenewals({
+      store,
+      family: f.source,
+      directory: {
+        read: async () => {
+          throw new Error('Diretório não participa da retomada')
+        },
+      },
+      payments: {
+        read: async () => {
+          throw new Error('Leitura privada não participa da retomada')
+        },
+        cancel: async (input) => {
+          calls.push(input)
+          attempts++
+          if (attempts === 1) throw new Error('Resposta perdida sintética')
+          return 'completed'
+        },
+      },
+      recipients: async (ids) => {
+        contactBatches.push([...ids])
+        return new Map(
+          ids.map((id) => [id, { email: `${id}@example.invalid`, firstName: 'Pessoa' }]),
+        )
+      },
+      send: async (_input, key) => {
+        keys.push(key)
+        if (!missed && key.endsWith(`:${actor}`)) {
+          missed = true
+          return false
+        }
+        return true
+      },
+      accountUrl: 'https://familia.test/conta/compras',
+      clock: () => now,
+      log() {},
+    })
+    await service.cancelForAccount(
+      actor,
+      f.command,
+      await syntheticFamilyAccountAuthority('renewal-cancel', actor, f.command, () => now),
+    )
+    expect(await service.cycle()).toBe(1)
+    const [pending] = await db.select().from(familyRenewalRequests)
+    expect(pending?.state).toBe('requested')
+    expect(pending?.actorId).toBe(actor)
+    expect(pending?.notifiedAccountIds.length).toBe(1)
+    now = new Date(+now + 60001)
+    expect(await service.cycle()).toBe(1)
+    const [done] = await db.select().from(familyRenewalRequests)
+    expect(done?.state).toBe('canceled')
+    expect(done?.notifiedAccountIds.slice().sort()).toEqual(f.adults.slice().sort())
+    expect(done?.nextAttemptAt).toBeNull()
+    expect(calls.length).toBe(2)
+    expect(calls[0]).toEqual(calls[1])
+    expect(contactBatches.map((batch) => batch.length)).toEqual([2, 1])
+    expect(keys.filter((key) => key.endsWith(`:${actor}`)).length).toBe(2)
+    expect(new Set(keys).size).toBe(2)
+    expect(await service.cycle()).toBe(0)
+    expect(calls.length).toBe(2)
   })
 
   test('constraint impede apagar o relógio de intenção pendente', async () => {

@@ -163,10 +163,11 @@ export function gatewayFamilyRenewalDirectorySource(
       const proof = await read({ op: 'billing_directory', accountId, ...input })
       account.restrictBy(proof)
       const result = proof.result
+      const cursor = input.cursor
       if (
         result.op !== 'billing_directory' ||
         result.families.length > input.limit ||
-        (input.cursor && result.families.some((family) => family.familyId <= input.cursor)) ||
+        (cursor && result.families.some((family) => family.familyId <= cursor)) ||
         (result.nextCursor !== null && result.nextCursor !== result.families.at(-1)?.familyId)
       )
         throw new OrderDependencyUnavailableError(

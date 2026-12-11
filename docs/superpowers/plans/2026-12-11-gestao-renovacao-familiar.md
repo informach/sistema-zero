@@ -52,6 +52,11 @@ provedor pelo BFF duplicaria o executor e perderia seus mecanismos de reconcilia
    repetição, perda de resposta e falha de entrega. SQL/Postgres e navegador reais no runner.
 7. [ ] Qualificação completa, migrations e implantação oficial de staging; conferir fontes,
    saúde, efeitos e desempenho, mantendo as flags comerciais conforme o aceite editorial real.
+8. [ ] Conferir cancelamento/pausa pela rota antiga do comprador e os encerramentos operacionais:
+   não manter um caminho familiar que pule a confirmação/avisos, nem inventar ator parental para
+   um evento da equipe ou da operadora. Preservar a pausa mensal e os lembretes previstos.
+9. [ ] Tornar a recusa canônica needs_review encontrável e tratável pela operação com fatos
+   atuais; não liberar novo efeito mediante simples edição de status ou clique sem prova.
 
 ## Estado
 
@@ -70,3 +75,16 @@ e constraints; journal43 posterior ao42. Nenhum schema, dado ou configuração d
 aplicado a staging. A autoridade financeira compartilha o leitor atual do Auth com os demais
 fluxos; nove testes focais/38 asserções aprovados. Store, ciclo, avisos e interface permanecem
 em implementação. F08/F17 seguem em branch independente.
+
+Checkpoint09576e88f1/48759796183/job149896456720:25 testes SQL/117 asserções, zero falhas,
+16,57s, incluindo seis cenários novos da intenção. O bloqueio real foi observado e o pedido
+reverteu em510ms na janela original de500ms. As migrations0043/0044 só rodaram no banco
+descartável. O ciclo, a composição e a borda documental estão sendo conectados; não publicados.
+
+Checkpoint6cbc466450/48760860216:Auth SQL7/28 em2,15s e demais SQL aprovados; seis dos sete
+typechecks passaram. Funnel recusou a leitura de cursor opcional dentro do callback, corrigida
+com uma constante local, sem cast. O diretório financeiro usa duas leituras limitadas, nomes
+públicos e permissão atual, sem e-mail ou dados fiscais. A nova rodada ainda precisa qualificar
+a correção e a composição acrescentada. BFF local:23 testes externos/186 asserções aprovados,
+mais as asserções da fixture HTTP nativa. O preload DOM do pacote removia Origin; a fixture
+HTTP agora roda fora desse preload, e o SSR conserva seu ambiente DOM no mesmo auxiliar.

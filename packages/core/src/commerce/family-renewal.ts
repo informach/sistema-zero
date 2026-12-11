@@ -48,6 +48,16 @@ export const FamilyRenewalTargetSchema = z
   })
   .readonly()
 export type FamilyRenewalTarget = z.infer<typeof FamilyRenewalTargetSchema>
+export function sameFamilyRenewalTarget(
+  left: FamilyRenewalTarget,
+  right: FamilyRenewalTarget,
+): boolean {
+  return (
+    left.orderId === right.orderId &&
+    left.chargeId === right.chargeId &&
+    left.subscriptionId === right.subscriptionId
+  )
+}
 
 export const FamilyRenewalStatusSchema = z.enum([
   'pending',
@@ -94,12 +104,7 @@ export const FamilyRenewalFactsResponseSchema = z
       value.facts.length === value.request.targets.length &&
       value.facts.every((fact, index) => {
         const target = value.request.targets[index]
-        return (
-          target !== undefined &&
-          fact.target.orderId === target.orderId &&
-          fact.target.chargeId === target.chargeId &&
-          fact.target.subscriptionId === target.subscriptionId
-        )
+        return target !== undefined && sameFamilyRenewalTarget(fact.target, target)
       }),
   )
 export type FamilyRenewalFactsResponse = z.infer<typeof FamilyRenewalFactsResponseSchema>

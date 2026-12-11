@@ -34,6 +34,9 @@ export function familyAccountGatewayRoutes(input: { funnelInternalToken: string 
     ...extra,
   })
   return [
+    route('renewal-families', 120),
+    route('renewal-contracts', 120),
+    route('renewal-cancel', 20, { audit: {} }),
     route('recurring-riders', 120),
     // Retirar pede ao Payments o valor novo depois: a resposta só grava o pedido.
     route('recurring-rider-leave', 20, { audit: {} }),
