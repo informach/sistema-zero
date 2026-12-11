@@ -297,6 +297,16 @@ export function createApplication(
         body: {},
       })
     },
+    onParticipantRemoved: async (roomId, profileId, owner) => {
+      if (owner === 'self') return gateway?.remove(roomId, profileId)
+      // A sala é de outro nó: o aviso vai a ele (o lugar já saiu no banco e a varredura confirma).
+      await peerRequest(owner, {
+        method: 'POST',
+        path: `/internal/v1/rooms/${roomId.toLowerCase()}/remove`,
+        token: env.INTERNAL_API_TOKEN,
+        body: { profileId },
+      })
+    },
     routing: {
       owner: (roomId) => routing.owner(roomId),
       socketRoute: (input) => routing.socketRoute(input),
@@ -330,6 +340,9 @@ export function createApplication(
       },
       shutdown: async (roomId) => {
         await gateway?.shutdown(roomId, 'host-closed')
+      },
+      remove: async (roomId, profileId) => {
+        await gateway?.remove(roomId, profileId)
       },
       drain: (nodeId) => {
         if (nodeId !== processId) throw new RoomRefusal('STALE_GENERATION')

@@ -923,6 +923,22 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       return released
     }
 
+    /**
+     * O serviço tira uma pessoa (expulsão, 5.3c): recusa com o código do contrato e sai pelo
+     * caminho da saída consentida (o kernel solta o lugar e o banco grava a saída). Quem não está
+     * conectado já saiu no banco; a varredura tira o lugar do kernel.
+     */
+    async remove(profileId: string): Promise<boolean> {
+      if (this.#ending) return false
+      const binding = this.#bindings.get(profileId)
+      if (!binding) return false
+      if (this.#bySession.has(binding.client.sessionId))
+        this.#refuse(binding.client, 'SPACE_FORBIDDEN')
+      binding.consented = true
+      binding.client.leave(ROOM_CLOSE_CODES.ended)
+      return true
+    }
+
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */
     async shutdown(reason: string) {
       await this.#end(reason, ROOM_CLOSE_CODES.ended, true)

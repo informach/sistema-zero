@@ -101,6 +101,7 @@ type DecisionContext = {
   params: Promise<{ roomId: string; requestId: string; decision: string }>
 }
 type RequestContext = { params: Promise<{ requestId: string }> }
+type KickContext = { params: Promise<{ roomId: string; profileId: string }> }
 /** Convites (5.3a): o código só segue para a borda, nunca é guardado aqui. */
 const CodeInput = z.strictObject({ code: z.string().regex(/^[A-Za-z0-9_-]{43}$/) })
 /** Os verbos da tela em português viram os da borda; outro valor não decide nada. */
@@ -593,6 +594,22 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
             method: 'POST',
             body: parsed.data,
           }),
+        )
+      },
+    },
+    kickParticipant: {
+      async POST(_request: Request, context: KickContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const { roomId, profileId } = await context.params
+        const target = RoomId.safeParse(roomId)
+        const person = RoomId.safeParse(profileId)
+        if (!target.success || !person.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/rooms/${target.data.toLowerCase()}/participants/${person.data.toLowerCase()}/kick`,
+            { method: 'POST', body: {} },
+          ),
         )
       },
     },

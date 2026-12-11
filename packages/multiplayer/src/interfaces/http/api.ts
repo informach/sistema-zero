@@ -21,12 +21,15 @@ const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect|artifact
 const INVITE_ROOM_ROUTE =
   /^\/v1\/rooms\/([0-9a-f-]{36})\/(invitations|admissions)(?:\/([0-9a-f-]{36})\/(approve|deny))?$/i
 const INVITE_ROUTE = /^\/v1\/invitations\/(resolve|request)$/
+/** Expulsar (5.3c): quem hospeda tira uma pessoa da sala. */
+const KICK_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants\/([0-9a-f-]{36})\/kick$/i
 const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
-const INTERNAL_ROOM_ROUTE = /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown)$/i
+const INTERNAL_ROOM_ROUTE = /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown|remove)$/i
 /**
  * O pedido que um nó repassou ao dono da sala. O dono nunca repassa de novo (sem segundo salto):
  * se a sala mudou de dono no meio, a recusa é passageira e o cliente pede outra vez.
  */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export const FORWARDED_HEADER = 'x-mp-forwarded'
 const UNAVAILABLE = { error: { code: 'SERVICE_UNAVAILABLE' } }
 
@@ -113,6 +116,12 @@ export interface HttpApiDeps {
    * conferido antes de fechar no banco).
    */
   onRoomClosed?: (roomId: string, owner: 'self' | TrustedNodeRoute) => Promise<void>
+  /** Avisa a sala aberta (aqui ou no nó dono) que uma pessoa foi expulsa (5.3c). */
+  onParticipantRemoved?: (
+    roomId: string,
+    profileId: string,
+    owner: 'self' | TrustedNodeRoute,
+  ) => Promise<void>
   /**
    * Várias réplicas (6.6, MP-24): quem é o dono da sala, o repasse ao nó dono e o destino do
    * socket que a borda pede. Sem isto, tudo é deste processo (uma réplica).
@@ -135,6 +144,8 @@ export interface HttpApiDeps {
   internal?: {
     recover(roomId: string, generation: number): Promise<unknown>
     shutdown(roomId: string): Promise<void>
+    /** Tira a pessoa da sala aberta neste processo (o aviso da expulsão vindo de outro nó). */
+    remove?(roomId: string, profileId: string): Promise<void>
     drain(nodeId: string): Promise<unknown>
     status(): Promise<unknown>
   }
@@ -223,6 +234,16 @@ export function createHttpApi(deps: HttpApiDeps) {
         await deps.internal.shutdown(roomId)
         return json(200, { ok: true })
       }
+      if (operation === 'remove') {
+        if (
+          !deps.internal.remove ||
+          typeof body.profileId !== 'string' ||
+          !UUID.test(body.profileId)
+        )
+          throw new RoomRefusal('RULES_INVALID')
+        await deps.internal.remove(roomId, body.profileId)
+        return json(200, { ok: true })
+      }
       if (typeof body.generation !== 'number' || !Number.isSafeInteger(body.generation))
         throw new RoomRefusal('RULES_INVALID')
       return json(200, await deps.internal.recover(roomId, body.generation))
@@ -243,6 +264,22 @@ export function createHttpApi(deps: HttpApiDeps) {
       const actor = actorFromGateway(request.headers)
       const service = deps.invitations
       if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      const kick = KICK_ROUTE.exec(url.pathname)
+      if (kick) {
+        if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        const [, roomId, profileId] = kick as unknown as [string, string, string]
+        const result = await service.kick(actor, roomId, profileId)
+        // A sala aberta desconecta a pessoa (aqui ou no nó dono); o banco já a tirou e bloqueou.
+        const owner = deps.routing ? await deps.routing.owner(roomId) : null
+        await deps
+          .onParticipantRemoved?.(
+            roomId.toLowerCase(),
+            profileId.toLowerCase(),
+            owner?.ok ? owner.owner : 'self',
+          )
+          .catch(() => undefined)
+        return json(200, result)
+      }
       const admission = ADMISSION_ROUTE.exec(url.pathname)
       if (admission) {
         if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
@@ -298,7 +335,8 @@ export function createHttpApi(deps: HttpApiDeps) {
     const invite =
       INVITE_ROOM_ROUTE.exec(url.pathname) ??
       INVITE_ROUTE.exec(url.pathname) ??
-      ADMISSION_ROUTE.exec(url.pathname)
+      ADMISSION_ROUTE.exec(url.pathname) ??
+      KICK_ROUTE.exec(url.pathname)
     if (invite) return invitationRoute(request, url)
     const roomRoute = ROOM_ROUTE.exec(url.pathname)
     const isCreate = url.pathname === '/v1/rooms'

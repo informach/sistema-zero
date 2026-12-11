@@ -18,9 +18,11 @@ import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import {
   admissionRequests,
+  roomBlocks,
   roomInvitations,
   rooms,
 } from '../../infrastructure/persistence/drizzle/schema'
+import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import {
   type MultiplayerDatabase,
   type RoomTransaction,
@@ -125,6 +127,12 @@ export class InvitationService {
           ),
         )
       if (!invitation) return refuse('INVITE_INVALID')
+      // Quem foi expulso desta sala não pede de novo (a resposta é a do convite inválido).
+      const [blocked] = await context.db
+        .select({ profileId: roomBlocks.profileId })
+        .from(roomBlocks)
+        .where(and(eq(roomBlocks.roomId, room.id), eq(roomBlocks.profileId, profileId)))
+      if (blocked) return refuse('INVITE_INVALID')
       await this.expirePending(context, room.id, at)
       const [existing] = await context.db
         .select()
@@ -153,6 +161,8 @@ export class InvitationService {
           invitationId: invitation.id,
           status: 'pending',
           displayLabel: labelOf(actor),
+          participantAccountId: actor.accountId.toLowerCase(),
+          participantAudience: actor.edge?.['x-auth-kids-context'] !== undefined ? 'kids' : 'adult',
           createdAt: at,
           expiresAt: new Date(at.getTime() + ADMISSION_REQUEST_TTL_MS),
         })
@@ -291,6 +301,69 @@ export class InvitationService {
         .returning()
       return this.view(updated as typeof admissionRequests.$inferSelect, room)
     })
+  }
+
+  /**
+   * Expulsar (5.3c): só quem hospeda tira alguém da sala aberta. A pessoa sai do lugar, o pedido
+   * dela deixa de valer, ela fica bloqueada nesta sala (não pede nem reserva de novo) e o convite
+   * atual gira (um código que circulou não traz ninguém de volta). Quem chama o serviço avisa o
+   * processo dono da sala, que desconecta a pessoa. Quem hospeda não se expulsa.
+   */
+  async kick(
+    actor: MultiplayerActor,
+    rawRoomId: string,
+    rawProfileId: string,
+  ): Promise<{ kicked: true }> {
+    const roomId = this.roomIdOf(rawRoomId)
+    const target = uuid.safeParse(rawProfileId)
+    if (!target.success) return refuse('RULES_INVALID')
+    const profileId = target.data.toLowerCase()
+    return this.inRoom(roomId, async (context, room) => {
+      const now = this.deps.clock()
+      this.assertHost(actor, room)
+      if (!this.open(room, now)) return refuse('STALE_GENERATION')
+      if (profileId === room.hostProfileId) return refuse('RULES_INVALID')
+      await context.db
+        .insert(roomBlocks)
+        .values({
+          roomId: room.id,
+          profileId,
+          blockedByProfileId: room.hostProfileId,
+          createdAt: now,
+        })
+        .onConflictDoNothing()
+      await context.db
+        .update(admissionRequests)
+        .set({ status: 'revoked', decidedAt: now })
+        .where(
+          and(
+            eq(admissionRequests.roomId, room.id),
+            eq(admissionRequests.profileId, profileId),
+            inArray(admissionRequests.status, ['pending', 'approved']),
+          ),
+        )
+      await new SeatRepository(context).leave({ roomId: room.id, profileId, now })
+      await context.db
+        .update(roomInvitations)
+        .set({ revokedAt: now })
+        .where(and(eq(roomInvitations.roomId, room.id), isNull(roomInvitations.revokedAt)))
+      return { kicked: true as const }
+    })
+  }
+
+  /** Esta pessoa foi expulsa desta sala? (o lugar recusa sem perguntar mais nada). */
+  async blocked(roomId: string, profileId: string): Promise<boolean> {
+    const [row] = await this.deps.db
+      .select({ profileId: roomBlocks.profileId })
+      .from(roomBlocks)
+      .where(
+        and(
+          eq(roomBlocks.roomId, roomId.toLowerCase()),
+          eq(roomBlocks.profileId, profileId.toLowerCase()),
+        ),
+      )
+      .limit(1)
+    return Boolean(row)
   }
 
   /** Há pedido aprovado desta pessoa nesta sala? (o lugar confere, junto com a decisão atual). */

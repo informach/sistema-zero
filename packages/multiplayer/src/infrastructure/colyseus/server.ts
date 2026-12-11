@@ -115,6 +115,18 @@ export class RoomGateway {
     await matchMaker.remoteRoomCall(room.roomId, 'shutdown', [reason]).catch(() => undefined)
   }
 
+  /**
+   * Tira uma pessoa da sala aberta neste processo (expulsão, 5.3c). O banco já registrou a saída e
+   * o bloqueio; aqui a conexão cai e o lugar sai do kernel pelo caminho da saída consentida.
+   */
+  async remove(roomId: string, profileId: string): Promise<void> {
+    const room = await this.#find(roomId.toLowerCase())
+    if (!room) return
+    await matchMaker
+      .remoteRoomCall(room.roomId, 'remove', [profileId.toLowerCase()])
+      .catch(() => undefined)
+  }
+
   /** As salas abertas no Colyseus deste processo (o matchmaker é local: um por processo). */
   async localRooms(): Promise<string[]> {
     const rooms = await matchMaker.query({ name: AUTHORITATIVE_ROOM_NAME })

@@ -982,3 +982,18 @@ describe('BFF dos convites (Etapa 5.3a, só a equipe)', () => {
     expect(s.calls).toEqual([])
   })
 })
+
+describe('BFF da expulsão (Etapa 5.3c, só a equipe)', () => {
+  const profileId = 'c0000000-0000-4000-8000-0000000000cc'
+  const kickCtx = (room = roomId, person = profileId) => ({
+    params: Promise.resolve({ roomId: room, profileId: person }),
+  })
+  test('segue para a borda com a sala e a pessoa; id inválido não chega', async () => {
+    const s = setup()
+    await s.routes.kickParticipant.POST(post({}), kickCtx())
+    expect((await s.routes.kickParticipant.POST(post({}), kickCtx(roomId, 'x'))).status).toBe(400)
+    expect(s.calls.map((call) => [call.opts.method, call.path])).toEqual([
+      ['POST', `/multiplayer/v1/rooms/${roomId}/participants/${profileId}/kick`],
+    ])
+  })
+})
