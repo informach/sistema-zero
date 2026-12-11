@@ -227,3 +227,9 @@ A tela agora oferece modo explícito de compras próprias, com carga sob demanda
 diretório atual. Lista, diálogo, sessão, paginação e nonce são compartilhados; cada linha conserva
 sua família factual. A prova controlada de navegador foi ampliada para comprador sem participação,
 duas famílias, nenhuma divulgação de integrantes e envio do alvo correto; ainda precisa rodar.
+
+380d44783e/48779270553 aprovou os tipos do Funil com a porta própria. A prova de navegador
+chegou ao diálogo do comprador sem participação, mas buscava como texto exato só a primeira
+frase de um parágrafo com duas frases. O seletor foi corrigido para conferir o parágrafo inteiro,
+preservando a exigência de não afirmar um período pago desconhecido. Não houve alteração de
+timeout ou do comportamento para acomodar o teste. Nova prova remota necessária.

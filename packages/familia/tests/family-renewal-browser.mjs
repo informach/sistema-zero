@@ -258,7 +258,10 @@ await runFamiliaComponentBrowser(
     assert.equal(await open.count(), 1)
     await open.click()
     await dialog
-      .getByText('Se houver período já pago, ele será preservado.', { exact: true })
+      .getByText(
+        'Se houver período já pago, ele será preservado. Este pedido interrompe as próximas renovações e não solicita estorno.',
+        { exact: true },
+      )
       .waitFor()
     await dialog.getByRole('checkbox').check()
     await confirm.click()
