@@ -73,13 +73,17 @@ export default async function CoursePage({
   // que o curso dá (propostas visuais de 11/12/2026, pranchas P4).
   const visual = bandVisual(platform.presentationBand)
   const faisca = visual === 'faisca'
-  const explorador = visual === 'explorador'
+  // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
+  const explorador = visual === 'explorador' || visual === 'construtor'
   return (
     <>
       {explorador ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <ExploradorCurso course={course} />
+          <ExploradorCurso
+            course={course}
+            faixa={visual === 'construtor' ? 'construtor' : 'explorador'}
+          />
         </KidsBand>
       ) : faisca ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">

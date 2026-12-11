@@ -259,6 +259,30 @@ export function DiasCartao({
   )
 }
 
+/**
+ * O topo das páginas do Construtor (proposta visual de 11/12/2026): o título, a frase da página e,
+ * à direita, os números. Sem o Ouvir: nesta faixa a criança já lê sozinha.
+ */
+export function ConstrutorTopo({
+  titulo,
+  frase,
+  extra,
+}: {
+  titulo: string
+  frase?: string
+  extra?: ReactNode
+}) {
+  return (
+    <header className="flex flex-wrap items-center gap-4">
+      <div className="min-w-0 flex-[1_1_16rem]">
+        <h1 className="sz-display text-4xl md:text-5xl">{titulo}</h1>
+        {frase ? <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">{frase}</p> : null}
+      </div>
+      {extra}
+    </header>
+  )
+}
+
 /** Uma parte da aula como a criança vê: feita, a de agora ou depois. */
 export interface ParteDaAula {
   titulo: string

@@ -198,9 +198,11 @@ await runKidsComponentBrowser(
           })
         }
         await page.goto(`${origin}/trilhas?band=${band}`)
-        if (band === 'faisca' || band === 'explorador') {
-          // A trilha da Faísca e a do Explorador são o caminho em curva, com todas as etapas abertas
-          // e sem cadeado (no Explorador, compacto e com o nome ao lado).
+        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
+          // A trilha da Faísca, a do Explorador e a do Construtor são o caminho em curva, com todas
+          // as etapas abertas e sem cadeado (nas duas últimas, compacto e com o nome ao lado).
+          if (band === 'construtor')
+            await page.getByRole('list', { name: 'Como aprender nesta trilha' }).waitFor()
           const etapas = page.getByRole('list', { name: 'Etapas da trilha' })
           assert.equal(await etapas.getByRole('listitem').count(), 7)
           assert.equal(await etapas.getByRole('link').count(), 7)

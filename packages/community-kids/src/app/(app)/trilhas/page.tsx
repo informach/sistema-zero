@@ -1,3 +1,4 @@
+import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
@@ -15,7 +16,7 @@ import {
 } from '@/components/kids/band-tracks/track-parts'
 import { CourseCard } from '@/components/kids/course-card'
 import { ExploradorLadoAprender } from '@/components/kids/explorador/explorador-aprender'
-import { ExploradorNumeros } from '@/components/kids/explorador/explorador-parts'
+import { ConstrutorTopo, ExploradorNumeros } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
@@ -29,7 +30,7 @@ import {
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
-import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
+import { bandVisual } from '@/lib/band-visual'
 import { rankingShownFor } from '@/lib/gamification-label'
 import {
   ageBandsReadonly,
@@ -66,11 +67,14 @@ export default async function TrilhasPage() {
     getPlatformPreferences(),
   ])
   if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
-  // A Faísca e o Explorador veem a trilha principal direto em caminho (propostas visuais de
-  // 11/12/2026, pranchas P3). O Explorador traz ainda a coluna do dia e os números no topo.
+  // A Faísca, o Explorador e o Construtor veem a trilha principal direto em caminho (propostas
+  // visuais de 11/12/2026, pranchas P3). O Explorador e o Construtor trazem ainda a coluna do dia e
+  // os números no topo; o Construtor, os passos de aprender da faixa no banner.
   const visual = bandVisual(platform.presentationBand)
-  const faisca = jeitoPequeno(visual)
-  const explorador = visual === 'explorador'
+  const faisca = visual !== null
+  const construtor = visual === 'construtor'
+  // `explorador` aqui é "tem a coluna do dia": o Explorador e o Construtor.
+  const explorador = visual === 'explorador' || construtor
   const [gamification, missions, league] = explorador
     ? await Promise.all([
         getGamificationReadonly({ withRanking: true }).catch(() => null),
@@ -94,26 +98,24 @@ export default async function TrilhasPage() {
     collection?.status === 200 && collection.body?.viewMode === 'study'
       ? collection.body.courses.filter((course) => !courseSlugs.has(course.courseSlug))
       : []
+  const numeros = g ? (
+    <ExploradorNumeros
+      dias={g.streak.current}
+      moedas={g.coins?.unlimited ? null : (g.coins?.balance ?? null)}
+      xp={g.xp}
+      mostrarDias={parentShowsStreak(g)}
+    />
+  ) : null
+  const guia = kidsLearningGuidance(platform.presentationBand)
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      {faisca ? (
+      {construtor ? (
+        <ConstrutorTopo titulo="Aprender" frase={guia.title} extra={numeros} />
+      ) : faisca ? (
         <FaiscaCabecalho
           titulo="Aprender"
           fala={['Aprender', main ? `Sua trilha: ${main.name}.` : 'Escolha uma trilha.']}
-          extra={
-            explorador ? (
-              g ? (
-                <ExploradorNumeros
-                  dias={g.streak.current}
-                  moedas={g.coins?.unlimited ? null : (g.coins?.balance ?? null)}
-                  xp={g.xp}
-                  mostrarDias={parentShowsStreak(g)}
-                />
-              ) : null
-            ) : (
-              <FaiscaApoios />
-            )
-          }
+          extra={explorador ? numeros : <FaiscaApoios />}
         />
       ) : null}
       {faisca && main ? (
@@ -124,6 +126,7 @@ export default async function TrilhasPage() {
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
           compacta={explorador}
+          passos={construtor ? guia.steps : undefined}
           rotulo={
             explorador && band
               ? `${areaName(main.areaSlug, catalog) ?? 'Sua trilha'} · ${bandName(band, catalog)}`
@@ -137,6 +140,7 @@ export default async function TrilhasPage() {
                 missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
                 liga={league?.status === 200 ? league.body : null}
                 rankingShown={rankingShownFor(g)}
+                outras={construtor ? others : undefined}
               />
             ) : undefined
           }
@@ -189,7 +193,7 @@ export default async function TrilhasPage() {
         </Link>
       ) : null}
 
-      {others.length > 0 ? (
+      {others.length > 0 && !(construtor && main) ? (
         <section aria-labelledby="mais-trilhas" className="flex flex-col gap-3.5">
           <h2 id="mais-trilhas" className="sz-display text-[1.375rem]">
             {main ? 'Mais trilhas da sua faixa' : 'Trilhas'}

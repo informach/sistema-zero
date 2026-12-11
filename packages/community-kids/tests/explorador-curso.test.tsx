@@ -82,3 +82,10 @@ test('a tela: o Continuar vai à aula de agora e as trancadas não são links', 
   expect(view.getByText('60 XP')).toBeTruthy()
   expect(view.getByText('Certificado')).toBeTruthy()
 })
+
+test('Construtor: o mesmo curso, com "As aulas do curso" e sem o Ouvir', () => {
+  const view = render(<ExploradorCurso course={curso()} faixa="construtor" />)
+  expect(view.getByRole('heading', { name: 'As aulas do curso' })).toBeTruthy()
+  expect(view.queryByRole('button', { name: /Ouvir/ }) === null).toBe(true)
+  expect(view.getByRole('link', { name: /Continuar/ }).className).toContain('fx-botao--co')
+})
