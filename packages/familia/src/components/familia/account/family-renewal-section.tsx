@@ -7,7 +7,7 @@ import type {
 } from '@sistemazero/core/commerce/family-renewal'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Button } from '@sistemazero/ui/button'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useId, useRef, useState } from 'react'
 import {
   type CaptureRenewalInstance,
   RENEWAL_STATUS,
@@ -27,6 +27,7 @@ export function FamilyRenewalSection({ viewerId }: { viewerId: string }) {
 }
 
 function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
+  const familySelectId = useId()
   const [ended, setEnded] = useState(false)
   const endedRef = useRef(false)
   const onSessionEnd = useCallback(() => {
@@ -70,9 +71,12 @@ function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
       {page.loading ? <p role="status">Conferindo suas famílias…</p> : null}
       {page.error ? <p role="alert">Não conseguimos conferir suas famílias agora.</p> : null}
       {page.items.length ? (
-        <label className="flex min-w-0 flex-col gap-2">
-          <span className="font-semibold">Família</span>
+        <div className="flex min-w-0 flex-col gap-2">
+          <label htmlFor={familySelectId} className="font-semibold">
+            Família
+          </label>
           <select
+            id={familySelectId}
             className="w-full min-w-0 rounded-lg border border-border bg-background p-3 text-foreground"
             value={familyId}
             onChange={(event) => setSelected(event.target.value)}
@@ -84,7 +88,7 @@ function FamilyRenewalDirectory({ viewerId }: { viewerId: string }) {
               </option>
             ))}
           </select>
-        </label>
+        </div>
       ) : null}
       {page.nextCursor || page.error ? (
         <Button
