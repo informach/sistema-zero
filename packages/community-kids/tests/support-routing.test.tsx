@@ -100,6 +100,27 @@ describe('central de ajuda da criança', () => {
     expect(screen.getByRole('button', { name: 'Cancelar pedido' })).toBeTruthy()
   })
 
+  test('Inventor: a dúvida em três partes vira o texto de sempre do pedido', async () => {
+    const calls = fakeFetch((call) =>
+      call.method === 'GET'
+        ? Response.json({ requests: [] })
+        : Response.json({ state: 'route_pending', requestId: pending.id, version: 1 }),
+    )
+    render(<HelpCenter visual="inventor" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByLabelText('O que você queria fazer?'), {
+      target: { value: 'parar o drone na parede' },
+    })
+    fireEvent.change(screen.getByLabelText('O que você já tentou?'), {
+      target: { value: 'mudei a velocidade' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+    await screen.findByText(/Sua pergunta ficou guardada/)
+    expect(calls.find((call) => call.method === 'POST')?.body).toMatchObject({
+      body: 'Eu queria: parar o drone na parede\nJá tentei: mudei a velocidade',
+    })
+  })
+
   test('relato protegido: só a confirmação, nada listado e sem destinatário no corpo', async () => {
     const calls = fakeFetch((call) =>
       call.method === 'GET'
