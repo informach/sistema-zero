@@ -143,7 +143,7 @@ export default async function CriarPage() {
           </nav>
         ) : null}
         {ordered.length ? (
-          <div id="acervo" className="kids-carta p-5 md:p-7">
+          <div id="acervo">
             <Suspense
               fallback={
                 <p role="status" className="font-semibold text-lg text-muted-foreground">
@@ -154,6 +154,7 @@ export default async function CriarPage() {
               <CreatorWorks
                 available={ordered.filter(opens).map((tool) => tool.id)}
                 plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
+                visual={visual}
               />
             </Suspense>
           </div>
@@ -272,7 +273,11 @@ export default async function CriarPage() {
                   </p>
                 }
               >
-                <CreatorWorks available={abertas} plannerAvailable={plannerAvailable} />
+                <CreatorWorks
+                  available={abertas}
+                  plannerAvailable={plannerAvailable}
+                  visual={visual}
+                />
               </Suspense>
             </div>
           </details>

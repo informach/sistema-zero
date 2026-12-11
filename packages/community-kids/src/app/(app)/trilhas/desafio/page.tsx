@@ -1,12 +1,17 @@
-import { Check, Sparkles } from 'lucide-react'
+import { Check, Sparkles, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FaixaCartao, FaixaSecao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -23,10 +28,11 @@ export default async function DesafioPage({
 }) {
   const session = await getSession()
   if (!session) redirect('/login')
-  const [{ trilha }, view, catalog] = await Promise.all([
+  const [{ trilha }, view, catalog, platform] = await Promise.all([
     searchParams,
     bandTracksReadonly(),
     ageBandsReadonly(),
+    getKidsPlatformContext(),
   ])
   if (!view) throw new Error('Não foi possível abrir os desafios agora. Tente de novo.')
   const groups = challengeGroups(view)
@@ -34,6 +40,120 @@ export default async function DesafioPage({
   if (!current) redirect('/trilhas')
   const others = groups.filter((group) => group.trackId !== current.trackId)
   const area = areaName(current.areaSlug, catalog) ?? current.trackName
+  const visual = bandVisual(platform.presentationBand)
+  if (visual) {
+    // O desafio no jeito da faixa (redesenho por faixa, 11/12/2026): o bloco amarelo do desafio,
+    // cada item em cartão com o que fazer, o "Como funciona" e os outros desafios.
+    const comoFunciona = [
+      'Você escolhe se quer fazer. Ninguém cobra.',
+      'Ficou difícil? Peça ajuda em Como fazer ou para quem está com você.',
+      'Pode parar no meio. Sua criação fica guardada.',
+    ]
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <Link
+          href="/trilhas"
+          prefetch={false}
+          className="fx-botao fx-botao--branco w-fit min-h-12 px-5 text-lg"
+        >
+          ‹ Aprender
+        </Link>
+        {jeitoDeProjeto(visual) ? (
+          <ConstrutorTopo titulo="Para quem quer ir além" frase={`Desafio · ${area}`} />
+        ) : (
+          <FaiscaCabecalho
+            titulo="Para ir além"
+            fala={['Para ir além', `Desafio de ${area}.`, ...comoFunciona]}
+          />
+        )}
+        <section
+          aria-label={`Desafio · ${area}`}
+          className="fx-bloco flex-row! flex-wrap items-center gap-5 p-6 text-(--sz-ink)!"
+          style={corDa('ajuda')}
+        >
+          <span className="fx-peca size-20 rounded-[1.4rem]" style={{ color: '#b98100' }}>
+            <Zap className="size-10" fill="currentColor" strokeWidth={1.5} aria-hidden />
+          </span>
+          <span className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
+            <span className="sz-display text-3xl">Desafio · {area}</span>
+            <span className="font-extrabold text-[#3d2a00] text-lg">
+              Escolhidos da faixa seguinte. Valem XP em dobro.
+            </span>
+          </span>
+        </section>
+        <FaixaSecao visual={visual} id="desafio-itens" titulo="Os desafios">
+          {current.items.map((item) => {
+            const status = itemStatus(item)
+            return (
+              <FaixaCartao
+                key={`${item.kind}:${item.id}`}
+                visual={visual}
+                href={itemHref(item, FROM_CHALLENGES)}
+                titulo={item.title}
+                linha={`${status.line} · ${status.action}`}
+                icone={
+                  <Zap
+                    className={visual === 'faisca' ? 'size-10' : 'size-6'}
+                    strokeWidth={2.25}
+                    aria-hidden
+                  />
+                }
+                capa={item.coverImageUrl}
+                parte="ajuda"
+                feito={item.done}
+              />
+            )
+          })}
+        </FaixaSecao>
+        <section
+          aria-labelledby="desafio-como"
+          className="fx-carta-plana flex flex-col gap-3 p-5 md:p-6"
+        >
+          <h2 id="desafio-como" className="sz-display text-2xl">
+            Como funciona
+          </h2>
+          <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-3">
+            {comoFunciona.map((texto) => (
+              <li key={texto} className="flex items-start gap-3 font-bold">
+                <span
+                  aria-hidden
+                  className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2fbf71] text-white"
+                >
+                  <Check className="size-5" strokeWidth={3} />
+                </span>
+                {texto}
+              </li>
+            ))}
+          </ul>
+          <p className="flex items-start gap-3 font-bold text-(--sz-ink-muted)">
+            <Sparkles className="mt-0.5 size-5 shrink-0" aria-hidden />O que você fizer aqui não se
+            perde: na próxima faixa estes desafios já aparecem prontos na sua trilha.
+          </p>
+        </section>
+        {others.length ? (
+          <FaixaSecao visual={visual} id="desafio-outros" titulo="Outros desafios">
+            {others.map((group) => (
+              <FaixaCartao
+                key={group.trackId}
+                visual={visual}
+                href={`/trilhas/desafio?trilha=${group.trackId}`}
+                titulo={areaName(group.areaSlug, catalog) ?? group.trackName}
+                linha={group.items.length === 1 ? '1 desafio' : `${group.items.length} desafios`}
+                icone={
+                  <Zap
+                    className={visual === 'faisca' ? 'size-10' : 'size-6'}
+                    strokeWidth={2.25}
+                    aria-hidden
+                  />
+                }
+                parte="ajuda"
+              />
+            ))}
+          </FaixaSecao>
+        ) : null}
+      </KidsBand>
+    )
+  }
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex min-w-0 flex-col gap-2">

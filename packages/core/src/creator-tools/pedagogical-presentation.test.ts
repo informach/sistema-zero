@@ -6,6 +6,7 @@ import {
   creatorBandIsConstrutor,
   creatorBandIsInventor,
   creatorBandLayout,
+  creatorBandVisual,
   creatorPedagogicalPresentation,
   PEDAGOGICAL_CREATOR_TOOLS,
   partitionCreatorActions,
@@ -84,4 +85,19 @@ test('o Inventor tem a pergunta própria e recebe o jeito de projeto do Construt
   expect(creatorBandDeProjeto('explorador')).toBe(false)
   expect(creatorBandDeProjeto('arquiteto')).toBe(false)
   expect(creatorBandDeProjeto(undefined)).toBe(false)
+})
+
+test('a tela inicial das ferramentas tem apresentação própria até o Construtor', () => {
+  expect(creatorBandVisual('faisca')).toBe('faisca')
+  expect(creatorBandVisual('explorador')).toBe('explorador')
+  expect(creatorBandVisual('construtor')).toBe('construtor')
+  for (const band of AGE_BANDS.filter(
+    (b) => b !== 'faisca' && b !== 'explorador' && b !== 'construtor',
+  )) {
+    expect(creatorBandVisual(band)).toBeNull()
+  }
+  expect(creatorBandVisual(null)).toBeNull()
+  expect(creatorBandVisual(undefined)).toBeNull()
+  // O trilho do Pinta/Molda não muda por causa da galeria.
+  expect(creatorBandLayout('construtor')).toBeNull()
 })

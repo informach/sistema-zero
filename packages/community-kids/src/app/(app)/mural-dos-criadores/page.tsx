@@ -45,6 +45,7 @@ export default async function MuralPage() {
       remixTier={remixTier}
       challenge={challenge}
       construtor={jeitoDeProjeto(bandVisual(platform.presentationBand))}
+      faixa={bandVisual(platform.presentationBand)}
     />
   )
 }

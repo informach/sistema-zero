@@ -1,5 +1,7 @@
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { redirect } from 'next/navigation'
+import { bandVisual } from '@/lib/band-visual'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 import { RecadoThreadClient } from './recado-thread-client'
@@ -28,7 +30,13 @@ export default async function RecadoThreadPage({
     const profile = mine.status === 200 ? mine.body?.profile : null
     voiceEnabled = profile?.id === session.id && profile.voiceInputEnabled === true
   }
+  const platform = await getKidsPlatformContext()
   return (
-    <RecadoThreadClient threadId={threadId} viewerId={session.id} voiceEnabled={voiceEnabled} />
+    <RecadoThreadClient
+      threadId={threadId}
+      viewerId={session.id}
+      voiceEnabled={voiceEnabled}
+      visual={bandVisual(platform.presentationBand)}
+    />
   )
 }

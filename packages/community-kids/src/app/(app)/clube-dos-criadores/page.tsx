@@ -49,6 +49,7 @@ export default async function ClubePage() {
       parentOffView={<KidsClubeOffByParent />}
       unavailableTitle="Clube dos Criadores"
       construtor={jeitoDeProjeto(bandVisual(platform.presentationBand))}
+      faixa={bandVisual(platform.presentationBand)}
     />
   )
 }

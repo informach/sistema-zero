@@ -15,6 +15,7 @@ import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
+import { AprenderDaFaixa } from '../../src/components/kids/faixa/aprender-faixa'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -154,6 +155,52 @@ function Fixture() {
                       capa={null}
                       concluidas={1}
                       total={3}
+                    />
+                  ) : location.pathname === '/aprender-mais' &&
+                    (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
+                    <AprenderDaFaixa
+                      visual={band}
+                      catalog={null}
+                      view={
+                        {
+                          band: { band, source: 'age', stale: false, classEndsOn: null },
+                          official: [learningTrack()],
+                          free: [],
+                          review: [
+                            {
+                              ...learningTrack(),
+                              id: 'rev',
+                              name: 'Criação de Jogos · Faísca',
+                              done: 7,
+                            },
+                          ],
+                          allAges: [{ ...learningTrack().items[1], title: 'Jogo da memória' }],
+                          challenges: {
+                            band: 'inventor',
+                            items: [{ ...learningTrack().items[2], title: 'Desafio do labirinto' }],
+                          },
+                        } as never
+                      }
+                      outras={[
+                        {
+                          ...learningTrack(),
+                          id: 'mat',
+                          name: 'Matemática',
+                          areaSlug: 'matematica',
+                          done: 0,
+                        },
+                        { ...learningTrack(), id: 'arte', name: 'Arte', areaSlug: 'arte', done: 3 },
+                      ]}
+                      semTrilhaPrincipal={false}
+                      ladoMostraExtras={false}
+                      cursos={[
+                        {
+                          ...homeCourse(1, 'aula-2'),
+                          title: 'Meu primeiro jogo',
+                          progress: { completedLessons: 1, totalLessons: 4, percent: 25 },
+                        } as never,
+                      ]}
+                      cursosFalharam={false}
                     />
                   ) : location.pathname === '/trilhas' &&
                     (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (

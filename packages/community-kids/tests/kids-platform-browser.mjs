@@ -197,6 +197,27 @@ await runKidsComponentBrowser(
             verdict: 'PASS',
           })
         }
+        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
+          // O Aprender abaixo da trilha principal, no jeito da faixa (redesenho por faixa).
+          await page.goto(`${origin}/aprender-mais?band=${band}`)
+          for (const secao of [
+            'Mais trilhas da sua faixa',
+            'Para todas as idades',
+            'Para relembrar',
+            'Seus outros cursos',
+            'Atividades',
+          ])
+            await page.getByRole('heading', { name: secao, exact: true }).waitFor()
+          assert.equal(
+            await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
+            false,
+            `${band}/aprender-mais/${width}: horizontal overflow`,
+          )
+          await page.screenshot({
+            path: join(artifacts, `${band}-aprender-mais-${width}.png`),
+            fullPage: true,
+          })
+        }
         await page.goto(`${origin}/trilhas?band=${band}`)
         if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
           // A trilha da Faísca, a do Explorador e a do Construtor são o caminho em curva, com todas

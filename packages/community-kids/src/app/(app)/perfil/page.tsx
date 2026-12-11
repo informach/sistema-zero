@@ -6,7 +6,7 @@ import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { drawersForBlocks } from '@sistemazero/member-shell/server/studio-unlocks'
-import { UserRound } from 'lucide-react'
+import { Award, BedDouble, Shirt, Sparkles, Trophy, UserRound } from 'lucide-react'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -16,6 +16,7 @@ import { ConstrutorTopo, NumeroGrande } from '@/components/kids/explorador/explo
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FaixaCartao } from '@/components/kids/faixa/aprender-faixa'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
@@ -172,6 +173,7 @@ export default async function ProfilePage() {
           division={division}
           band={band}
           catalog={catalog}
+          visual={visual}
         />
         {explorador && gamification ? (
           <section aria-labelledby="meu-percurso" className="flex flex-col gap-4">
@@ -208,62 +210,141 @@ export default async function ProfilePage() {
             </ul>
           </section>
         ) : null}
-        <details open={!young || explorador} className="kids-carta p-5">
-          <summary className="min-h-11 cursor-pointer font-bold">
-            {explorador ? 'Minhas medalhas e faixas' : 'Meu percurso e conquistas'}
-          </summary>
-          {gamification && band !== 'faisca' && !explorador ? (
-            <ul
-              aria-label="Meus números"
-              className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
+        {visual ? (
+          // As conquistas abertas, no jeito da faixa (redesenho por faixa, 11/12/2026).
+          <section
+            aria-labelledby="minhas-conquistas"
+            className="fx-carta flex flex-col gap-4 p-5 md:p-6"
+          >
+            <h2
+              id="minhas-conquistas"
+              className={visual === 'faisca' ? 'sz-display text-3xl' : 'sz-display text-2xl'}
             >
-              <Stat value={gamification.xp.toLocaleString('pt-BR')} label="XP desde o começo" />
-              {gamification.coins ? (
-                <Stat
-                  value={
-                    gamification.coins.unlimited
-                      ? '∞'
-                      : gamification.coins.balance.toLocaleString('pt-BR')
-                  }
-                  label="moedas Zappy"
-                />
-              ) : null}
-              {showStreak ? (
-                <Stat
-                  value={String(gamification.streak.current)}
-                  label={`dias seguidos · recorde ${gamification.streak.best}`}
-                />
-              ) : null}
-              {tracks ? (
-                <Stat
-                  value={String(completed.length)}
-                  label={completed.length === 1 ? 'trilha completa' : 'trilhas completas'}
-                />
-              ) : null}
-            </ul>
-          ) : null}
-          {tracks ? <MyBands view={tracks} catalog={catalog} /> : null}
-          {gamification ? (
-            <BadgeShowcase gamification={gamification} completedTracks={completed} />
-          ) : null}
-        </details>
-        <nav aria-label="Partes do meu espaço" className="grid gap-3 sm:grid-cols-2">
-          <CantinhoLink
-            href="/criar#acervo"
-            title={young ? 'Minhas criações' : 'Meu acervo'}
-            description="Encontre os trabalhos guardados na conta"
-          />
-          <CantinhoLink
-            href="/certificados"
-            title="Certificados"
-            description="Veja os certificados disponíveis no seu percurso"
-          />
-          <CantinhoLink
-            href="/ranking"
-            title="Ranking e liga"
-            description="Veja o ranking do mês e a liga da semana da sua faixa"
-          />
-        </nav>
+              Minhas conquistas
+            </h2>
+            {tracks ? <MyBands view={tracks} catalog={catalog} /> : null}
+            {gamification ? (
+              <BadgeShowcase gamification={gamification} completedTracks={completed} />
+            ) : null}
+          </section>
+        ) : (
+          <details open={!young || explorador} className="kids-carta p-5">
+            <summary className="min-h-11 cursor-pointer font-bold">
+              {explorador ? 'Minhas medalhas e faixas' : 'Meu percurso e conquistas'}
+            </summary>
+            {gamification && band !== 'faisca' && !explorador ? (
+              <ul
+                aria-label="Meus números"
+                className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
+              >
+                <Stat value={gamification.xp.toLocaleString('pt-BR')} label="XP desde o começo" />
+                {gamification.coins ? (
+                  <Stat
+                    value={
+                      gamification.coins.unlimited
+                        ? '∞'
+                        : gamification.coins.balance.toLocaleString('pt-BR')
+                    }
+                    label="moedas Zappy"
+                  />
+                ) : null}
+                {showStreak ? (
+                  <Stat
+                    value={String(gamification.streak.current)}
+                    label={`dias seguidos · recorde ${gamification.streak.best}`}
+                  />
+                ) : null}
+                {tracks ? (
+                  <Stat
+                    value={String(completed.length)}
+                    label={completed.length === 1 ? 'trilha completa' : 'trilhas completas'}
+                  />
+                ) : null}
+              </ul>
+            ) : null}
+            {tracks ? <MyBands view={tracks} catalog={catalog} /> : null}
+            {gamification ? (
+              <BadgeShowcase gamification={gamification} completedTracks={completed} />
+            ) : null}
+          </details>
+        )}
+        {visual ? (
+          <nav
+            aria-label="Partes do meu espaço"
+            className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+          >
+            {[
+              {
+                href: '/criar#acervo',
+                titulo: jeitoDeProjeto(visual) ? 'Meu acervo' : 'Minhas criações',
+                parte: 'criar' as const,
+                Icone: Sparkles,
+              },
+              {
+                href: '/certificados',
+                titulo: 'Certificados',
+                parte: 'aprender' as const,
+                Icone: Award,
+              },
+              {
+                href: '/ranking',
+                titulo: 'Ranking e liga',
+                parte: 'ajuda' as const,
+                Icone: Trophy,
+              },
+              // Na Faísca o quarto e o avatar já estão no topo.
+              ...(visual === 'faisca'
+                ? []
+                : [
+                    {
+                      href: '/quarto',
+                      titulo: 'Meu quarto',
+                      parte: 'espaco' as const,
+                      Icone: BedDouble,
+                    },
+                    {
+                      href: '/meu-avatar',
+                      titulo: 'Meu avatar',
+                      parte: 'rosa' as const,
+                      Icone: Shirt,
+                    },
+                  ]),
+            ].map(({ href, titulo, parte, Icone }) => (
+              <FaixaCartao
+                key={href}
+                visual={visual}
+                href={href}
+                titulo={titulo}
+                parte={parte}
+                icone={
+                  <Icone
+                    className={visual === 'faisca' ? 'size-10' : 'size-6'}
+                    strokeWidth={2.25}
+                    aria-hidden
+                  />
+                }
+              />
+            ))}
+          </nav>
+        ) : (
+          <nav aria-label="Partes do meu espaço" className="grid gap-3 sm:grid-cols-2">
+            <CantinhoLink
+              href="/criar#acervo"
+              title={young ? 'Minhas criações' : 'Meu acervo'}
+              description="Encontre os trabalhos guardados na conta"
+            />
+            <CantinhoLink
+              href="/certificados"
+              title="Certificados"
+              description="Veja os certificados disponíveis no seu percurso"
+            />
+            <CantinhoLink
+              href="/ranking"
+              title="Ranking e liga"
+              description="Veja o ranking do mês e a liga da semana da sua faixa"
+            />
+          </nav>
+        )}
         <PlatformPreferences />
         <div className="grid items-start gap-6 md:grid-cols-2">
           {gamification && showStreak ? (
@@ -275,12 +356,15 @@ export default async function ProfilePage() {
           ) : null}
           <section
             aria-labelledby="meu-cantinho"
-            className={`rounded-[1.75rem] bg-card p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
+            className={`${visual ? 'fx-carta-plana' : 'rounded-[1.75rem] bg-card'} p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
           >
-            <h2 id="meu-cantinho" className="sz-display text-xl md:text-[1.375rem]">
-              {young ? 'Meu cantinho' : 'Personalização'}
+            <h2
+              id="meu-cantinho"
+              className={visual ? 'sz-display text-2xl' : 'sz-display text-xl md:text-[1.375rem]'}
+            >
+              {visual ? 'As cores da plataforma' : young ? 'Meu cantinho' : 'Personalização'}
             </h2>
-            <ul className="mt-4 grid gap-3">
+            <ul className={visual ? 'hidden' : 'mt-4 grid gap-3'}>
               <li>
                 <CantinhoLink href="/quarto" title="Meu quarto" description="Arrume do seu jeito" />
               </li>

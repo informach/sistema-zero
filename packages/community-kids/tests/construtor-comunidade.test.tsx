@@ -60,3 +60,13 @@ test('as abas marcam a página atual', () => {
   )
   expect(view.getAllByRole('link')).toHaveLength(3)
 })
+
+test('na faixa, o cartão do Mural é um fx-carta', async () => {
+  const { ComunidadeFaixaContext } = await import('../src/components/kids/kids-space-detail')
+  const view = render(
+    <ComunidadeFaixaContext.Provider value="explorador">
+      <ShowcaseCard thread={post} viewerId="v" onOpen={() => {}} />
+    </ComunidadeFaixaContext.Provider>,
+  )
+  expect(view.container.querySelector('article')?.className).toContain('fx-carta')
+})

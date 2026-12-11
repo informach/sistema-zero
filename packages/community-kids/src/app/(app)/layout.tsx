@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
 import { CelebrationWatcher } from '@/components/kids/celebration-watcher'
+import { FaixaNaRaiz } from '@/components/kids/faixa/faixa-na-raiz'
 import { FocusModeProvider, SidebarFallback } from '@/components/kids/focus-mode'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
@@ -20,6 +21,7 @@ import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
 import { bandName } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView } from '@/lib/types'
@@ -115,17 +117,20 @@ async function SidebarChrome({ session }: { session: Session }) {
     walls,
   ] = await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
   return (
-    <AppSidebar
-      user={user}
-      presentationBand={presentationBand}
-      gamification={gamification}
-      avatarPhotoUrl={avatarPhotoUrl}
-      tools={tools}
-      arquipelagoLiberado={arquipelagoLiberado}
-      walls={navWallsOf(walls)}
-      parentAreaHref={parentAreaHref()}
-      bandLabel={bandLabel}
-    />
+    <>
+      <FaixaNaRaiz visual={bandVisual(presentationBand)} />
+      <AppSidebar
+        user={user}
+        presentationBand={presentationBand}
+        gamification={gamification}
+        avatarPhotoUrl={avatarPhotoUrl}
+        tools={tools}
+        arquipelagoLiberado={arquipelagoLiberado}
+        walls={navWallsOf(walls)}
+        parentAreaHref={parentAreaHref()}
+        bandLabel={bandLabel}
+      />
+    </>
   )
 }
 
